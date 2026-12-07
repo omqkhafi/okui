@@ -1,0 +1,210 @@
+// SPDX-License-Identifier: Apache-2.0
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { availableParallelism } from "node:os";
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
+
+import { HOSTS, ITEMS, PROBES, type HostDef } from "./lib/hosts";
+import {
+  describeEntry,
+  diffCss,
+  diffSnapshots,
+  diffSource,
+  unexpectedAdditions,
+} from "./lib/inspect";
+import { runHost, runProbe, type ProbeReport, type Report } from "./lib/pipeline";
+import { serveRegistry, repoRoot, type ServedRegistry } from "./lib/registry";
+
+const work = process.env.OKUI_HOSTS_WORK ?? join(import.meta.dir, ".work");
+const only = process.env.OKUI_HOSTS_ONLY?.split(",");
+const selected = (defs: HostDef[]) => defs.filter((def) => !only || only.includes(def.name));
+
+const registryJson = await Bun.file(join(repoRoot, "registry.json")).json();
+const targets = (name: string): string[] =>
+  registryJson.items
+    .find((item: { name: string }) => item.name === name)
+    .files.map((f: { target: string }) => f.target);
+const INSTALLED = ITEMS.flatMap(targets);
+
+// Each host is a Next build, so run a few at once rather than all of them.
+function pool(size: number) {
+  let active = 0;
+  const waiting: (() => void)[] = [];
+  return async <T>(task: () => Promise<T>): Promise<T> => {
+    if (active >= size) await new Promise<void>((resolve) => waiting.push(resolve));
+    active++;
+    try {
+      return await task();
+    } finally {
+      active--;
+      waiting.shift()?.();
+    }
+  };
+}
+
+let registry: ServedRegistry;
+const hostRuns = new Map<string, Promise<Report>>();
+const probeRuns = new Map<string, Promise<ProbeReport>>();
+
+// Started once, in beforeAll; every test of a host awaits that host's single run.
+beforeAll(async () => {
+  await mkdir(work, { recursive: true });
+  registry = await serveRegistry(join(work, "registry.log"));
+  const limit = pool(
+    Number(
+      process.env.OKUI_HOSTS_CONCURRENCY ?? Math.max(1, Math.min(3, availableParallelism() - 1)),
+    ),
+  );
+  const start = <T>(runs: Map<string, Promise<T>>, def: HostDef, task: () => Promise<T>) => {
+    const promise = limit(task);
+    promise.catch(() => {}); // surfaced by the tests that await it
+    runs.set(def.name, promise);
+  };
+  for (const def of selected(HOSTS)) start(hostRuns, def, () => runHost(def, work, registry));
+  for (const def of selected(PROBES)) start(probeRuns, def, () => runProbe(def, work, registry));
+});
+
+afterAll(() => registry?.stop());
+
+const report = (name: string) => hostRuns.get(name)!;
+const probe = (name: string) => probeRuns.get(name)!;
+
+for (const def of selected(HOSTS)) {
+  describe(`host ${def.name}`, () => {
+    test("installs the items and builds", async () => {
+      expect((await report(def.name)).items.typecheck.code).toBe(0);
+    });
+
+    test("explicit targets land in components/okui, lib/okui and hooks/okui, src-aware", async () => {
+      const r = await report(def.name);
+      const { added, removed } = diffSnapshots(r.baseline.files, r.items.files);
+      const expected = INSTALLED.map((target) => `${r.host.src}${target}`).sort();
+      expect(added.filter((path) => path !== r.items.probe).sort()).toEqual(expected);
+      expect(removed).toEqual([]);
+      for (const target of INSTALLED) expect(target).toMatch(/^(components|lib|hooks)\/okui\//);
+    });
+
+    test("writes nothing to components/ui and modifies no stock file", async () => {
+      const r = await report(def.name);
+      for (const [from, to] of [
+        [r.baseline.files, r.items.files],
+        [r.items.files, r.theme.files],
+      ] as const) {
+        const { added, changed, removed } = diffSnapshots(from, to);
+        const touched = [...added, ...changed, ...removed];
+        expect(touched.filter((path) => /components\/ui\//.test(path))).toEqual([]);
+        expect(touched).not.toContain(`${r.host.src}lib/utils.ts`);
+        // Only the CSS entry, package.json and the lockfile may change; nothing else existing.
+        const allowed = [r.cssFile, "package.json", "bun.lock"];
+        expect(changed.filter((path) => !allowed.includes(path))).toEqual([]);
+      }
+    });
+
+    test("only the hugeicons dependencies are added", async () => {
+      const r = await report(def.name);
+      const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
+      expect(
+        Object.keys(pkg.dependencies)
+          .filter((name) => name.startsWith("@hugeicons/"))
+          .sort(),
+      ).toEqual(["@hugeicons/core-free-icons", "@hugeicons/react"]);
+    });
+
+    test("the layer line comes before Tailwind's import", async () => {
+      const r = await report(def.name);
+      const globals = r.items.globals;
+      const layer = globals.indexOf("@layer ui-sdk, ok;");
+      const tailwind = globals.indexOf('@import "tailwindcss"');
+      expect(layer).toBeGreaterThanOrEqual(0);
+      expect(tailwind).toBeGreaterThan(layer);
+      expect(globals.match(/@layer ui-sdk, ok;/g)).toHaveLength(1);
+      expect(globals.match(/@layer ok \{/g)).toHaveLength(1);
+    });
+
+    test("imports use the host alias and the installed code typechecks", async () => {
+      const r = await report(def.name);
+      const hook = await Bun.file(
+        join(r.host.dir, `${r.host.src}hooks/okui/use-messages.tsx`),
+      ).text();
+      expect(hook).toContain(`from "${r.host.alias}lib/okui/messages"`);
+      expect(r.items.typecheck.output).toBe("");
+    });
+
+    test("no pixel change: foundation, icon and feedback only add --ok-* and ok-* CSS", async () => {
+      const r = await report(def.name);
+      const { added, removed } = diffCss(r.baseline.css, r.items.css);
+      expect(removed.map(describeEntry)).toEqual([]);
+      expect(unexpectedAdditions(added).map(describeEntry)).toEqual([]);
+      // The probe page uses the utilities, so they must have compiled.
+      const compiled = added.map((entry) => entry.path + entry.prop).join("\n");
+      expect(compiled).toContain("--ok-ease-out");
+      expect(compiled).toMatch(/\.ok-press/);
+      expect(compiled).toMatch(/\.ok-focus-ring/);
+    });
+
+    test("no host color token or stock rule in the source CSS changed before the theme", async () => {
+      const r = await report(def.name);
+      const { added, removed } = diffSource(r.baseline.globals, r.items.globals);
+      expect(removed.map((node) => node.id)).toEqual([]);
+      for (const node of added) {
+        expect(node.id).toMatch(
+          /^(@layer (ui-sdk, ok|ok)|@utility ok-.*|@media \(hover: hover\))$/,
+        );
+      }
+    });
+
+    test("theme-neutral is the only item that touches color tokens, and only in the CSS entry", async () => {
+      const r = await report(def.name);
+      const { added, changed, removed } = diffSnapshots(r.items.files, r.theme.files);
+      expect(added).toEqual([]);
+      expect(removed).toEqual([]);
+      expect(changed.filter((path) => path !== "bun.lock")).toEqual([r.cssFile]);
+      const { added: touched } = diffSource(r.items.globals, r.theme.globals);
+      expect(touched.map((node) => node.id).sort()).toEqual(
+        [":root", ".dark", "@theme inline"].sort(),
+      );
+      expect(r.theme.globals).toContain("--border-strong");
+      expect(r.items.globals).not.toContain("--border-strong");
+    });
+
+    test("without a registries entry the CLI refuses and writes nothing", async () => {
+      const r = await report(def.name);
+      expect(r.unconfigured.code).not.toBe(0);
+      expect(r.unconfigured.output).toContain('Unknown registry "@okui"');
+      expect(r.unconfigured.wroteNothing).toBe(true);
+    });
+  });
+}
+
+for (const def of selected(PROBES)) {
+  const kind = def.alias?.kind;
+  describe(`probe ${def.name}`, () => {
+    if (kind === "tilde") {
+      test("a ~/ alias is honored: imports are rewritten and typecheck", async () => {
+        const r = await probe(def.name);
+        const hook = await Bun.file(join(r.host.dir, "hooks/okui/use-messages.tsx")).text();
+        expect(hook).toContain('from "~/lib/okui/messages"');
+        expect(r.typecheck?.output).toBe("");
+      });
+    }
+    if (kind === "elsewhere") {
+      test("@/ pointing at ./app: targets stay at the root, so the import breaks", async () => {
+        const r = await probe(def.name);
+        expect(Object.keys(r.files ?? {})).toContain("lib/okui/messages.ts");
+        expect(Object.keys(r.files ?? {})).not.toContain("app/lib/okui/messages.ts");
+        expect(r.typecheck?.code).not.toBe(0);
+        const errors = r.typecheck?.output.trim().split("\n") ?? [];
+        expect(errors).toHaveLength(1);
+        expect(errors[0]).toContain("hooks/okui/use-messages.tsx");
+        expect(errors[0]).toContain("TS2307");
+      });
+    }
+    if (kind === "none") {
+      test("no alias at all: shadcn init refuses before any install", async () => {
+        const r = await probe(def.name);
+        expect(r.init.code).not.toBe(0);
+        expect(r.init.output).toContain("Could not find valid path aliases");
+      });
+    }
+  });
+}

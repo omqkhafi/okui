@@ -162,3 +162,6 @@ vite.config.ts.timestamp-*
 next-env.d.ts
 playwright-report
 test-results
+
+# P02 install harness: generated host projects
+/tests/hosts/.work

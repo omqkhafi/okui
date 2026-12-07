@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: Apache-2.0
+import { readdir, readFile } from "node:fs/promises";
+import { join, relative } from "node:path";
+
+import { parseCss, type CssNode } from "../../../scripts/css";
+
+// ---- File snapshots -------------------------------------------------------------------------
+
+export type Snapshot = Record<string, string>;
+export type SnapshotDiff = { added: string[]; changed: string[]; removed: string[] };
+
+const SKIP = new Set(["node_modules", ".next", ".git", "next-env.d.ts", "tsconfig.tsbuildinfo"]);
+
+async function walk(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const nested = await Promise.all(
+    entries
+      .filter((entry) => !SKIP.has(entry.name))
+      .map((entry) =>
+        entry.isDirectory()
+          ? walk(join(dir, entry.name))
+          : Promise.resolve([join(dir, entry.name)]),
+      ),
+  );
+  return nested.flat();
+}
+
+export async function snapshot(dir: string): Promise<Snapshot> {
+  const files = await walk(dir);
+  const out: Snapshot = {};
+  for (const file of files.sort()) {
+    out[relative(dir, file)] = Bun.hash(await readFile(file)).toString(16);
+  }
+  return out;
+}
+
+export function diffSnapshots(before: Snapshot, after: Snapshot): SnapshotDiff {
+  return {
+    added: Object.keys(after).filter((path) => !(path in before)),
+    changed: Object.keys(after).filter((path) => path in before && before[path] !== after[path]),
+    removed: Object.keys(before).filter((path) => !(path in after)),
+  };
+}
+
+// ---- CSS ------------------------------------------------------------------------------------
+
+// Minified output drops the last `;` in a block, which `parseCss` would lose.
+export function parse(css: string): CssNode[] {
+  return parseCss(css.replace(/\}/g, ";}"));
+}
+
+export async function compiledCss(dir: string): Promise<string> {
+  const files = (await walk(join(dir, ".next", "static"))).filter((file) => file.endsWith(".css"));
+  if (files.length === 0) throw new Error(`no compiled CSS under ${dir}/.next/static`);
+  return (await Promise.all(files.sort().map((file) => readFile(file, "utf8")))).join("\n");
+}
+
+export type CssEntry = { path: string; prop: string; value: string };
+
+// Every declaration (and bodiless statement) as `path { prop: value }`, so a rule moving or two
+// blocks merging does not read as a change. `path` is the chain of at-rules and selectors.
+export function flatten(nodes: CssNode[], path: string[] = []): CssEntry[] {
+  return nodes.flatMap((node): CssEntry[] => {
+    if (node.kind === "decl")
+      return [{ path: path.join(" | "), prop: node.prop, value: node.value }];
+    if (node.kind === "statement") return [{ path: path.join(" | "), prop: node.text, value: "" }];
+    return flatten(node.children, [...path, node.prelude]);
+  });
+}
+
+const key = (entry: CssEntry) => `${entry.path} { ${entry.prop}: ${entry.value} }`;
+
+export function diffCss(before: string, after: string) {
+  const a = new Map(flatten(parse(before)).map((entry) => [key(entry), entry]));
+  const b = new Map(flatten(parse(after)).map((entry) => [key(entry), entry]));
+  return {
+    added: [...b].filter(([k]) => !a.has(k)).map(([, entry]) => entry),
+    removed: [...a].filter(([k]) => !b.has(k)).map(([, entry]) => entry),
+  };
+}
+
+// What foundation, icon and feedback may add to a host's compiled CSS: --ok-* properties, ok-* rules and
+// the layer order statement.
+export function isOkEntry(entry: CssEntry): boolean {
+  if (entry.prop.startsWith("--ok-")) return true;
+  if (/^@layer\s+(ui-sdk|ok)(\s*,\s*(ui-sdk|ok))*$/.test(entry.prop)) return true;
+  return /\.ok-|\[data-ok-/.test(entry.path);
+}
+
+// Tailwind also emits a theme variable once CSS refers to it with var(). The ok block refers to
+// --radius-sm/xl/3xl, so those host theme variables appear too. They change nothing on their own.
+export function unexpectedAdditions(added: CssEntry[]): CssEntry[] {
+  const referenced = new Set(
+    added
+      .filter(isOkEntry)
+      .flatMap((entry) => [...entry.value.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1])),
+  );
+  return added.filter(
+    (entry) =>
+      !isOkEntry(entry) &&
+      !(entry.path === "@layer theme | :root,:host" && referenced.has(entry.prop)),
+  );
+}
+
+export const describeEntry = key;
+
+export type SourceNode = { id: string; json: string };
+
+// Top-level nodes of a CSS source file that exist only in `after` or only in `before` (multiset difference).
+export function diffSource(before: string, after: string) {
+  const nodes = (source: string): SourceNode[] =>
+    parse(source).map((node) => ({
+      id: node.kind === "rule" ? node.prelude : node.kind === "statement" ? node.text : node.prop,
+      json: JSON.stringify(node),
+    }));
+  const minus = (a: SourceNode[], b: SourceNode[]) => {
+    const rest = [...b];
+    return a.filter((node) => {
+      const index = rest.findIndex((other) => other.json === node.json);
+      if (index < 0) return true;
+      rest.splice(index, 1);
+      return false;
+    });
+  };
+  const [a, b] = [nodes(before), nodes(after)];
+  return { added: minus(b, a), removed: minus(a, b) };
+}
