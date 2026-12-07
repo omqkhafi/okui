@@ -22,6 +22,7 @@ One Next.js app (App Router, run on Bun) that is both the docs site and the regi
 | `app/`                                         | The Next.js app (docs site + registry host).                                |
 | `content/`                                     | Docs content.                                                               |
 | `docs/`                                        | Design documents. Do not edit unless the step says so.                      |
+| `scripts/`                                     | Repo tooling run by Bun (`registry:sync`). Never shipped.                   |
 | `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install fixtures (later). |
 | `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.      |
 | `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited.  |
@@ -35,18 +36,19 @@ Bun only: `bun install`, `bun run`, `bunx`. No npm, pnpm or yarn anywhere (scrip
 
 TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 
-| Script                   | What it does                                                        | Used by                |
-| ------------------------ | ------------------------------------------------------------------- | ---------------------- |
-| `bun run dev`            | Next dev server                                                     | Playwright, humans     |
-| `bun run build`          | `registry:build` then `next build`                                  | CI                     |
-| `bun run typecheck`      | `tsc --noEmit`                                                      | `verify`               |
-| `bun run lint`           | oxlint                                                              | `verify`               |
-| `bun run format`         | oxfmt, writes files                                                 | humans                 |
-| `bun run format:check`   | oxfmt `--check`                                                     | `verify`               |
-| `bun run test`           | `bun test ./tests/unit`                                             | `verify`               |
-| `bun run test:e2e`       | Playwright (starts the dev server); passes while there are no specs | humans (not in CI yet) |
-| `bun run registry:build` | `shadcn build` into `public/r/`                                     | `verify`, `build`      |
-| `bun run verify`         | typecheck, lint, format:check, test, registry:build                 | CI                     |
+| Script                   | What it does                                                             | Used by                       |
+| ------------------------ | ------------------------------------------------------------------------ | ----------------------------- |
+| `bun run dev`            | Next dev server                                                          | Playwright, humans            |
+| `bun run build`          | `registry:build` then `next build`                                       | CI                            |
+| `bun run typecheck`      | `tsc --noEmit`                                                           | `verify`                      |
+| `bun run lint`           | oxlint                                                                   | `verify`                      |
+| `bun run format`         | oxfmt, writes files                                                      | humans                        |
+| `bun run format:check`   | oxfmt `--check`                                                          | `verify`                      |
+| `bun run test`           | `bun test ./tests/unit`                                                  | `verify`                      |
+| `bun run test:e2e`       | Playwright (starts the dev server); passes while there are no specs      | humans (not in CI yet)        |
+| `bun run registry:sync`  | Copies `registry/okui/styles/*.css` into `registry.json` (CSS and theme) | humans, after editing a style |
+| `bun run registry:build` | `shadcn build` into `public/r/`                                          | `verify`, `build`             |
+| `bun run verify`         | typecheck, lint, format:check, test, registry:build                      | CI                            |
 
 Run `bun run verify` before every push. Tool scripts use `bun --bun` so they run on the Bun runtime, not Node. If a tool only works on Node, say so in the PR and propose the fallback; do not switch silently.
 

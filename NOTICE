@@ -9,4 +9,4 @@ license; the full upstream notice is kept in any file adapted from that source.
 - shadcn/ui (https://ui.shadcn.com) - MIT
 - motion (https://motion.dev) - MIT
 - Hugeicons free pack (@hugeicons/core-free-icons) - MIT
-- UI SDK (behavior base) - license and version to be recorded when first used
+- UI SDK (@ui-sdk/react and @ui-sdk/core 0.1.0-beta.24, behavior base) - Apache-2.0

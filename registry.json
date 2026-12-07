@@ -2,5 +2,286 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "okui",
   "homepage": "https://ui.omqkhafi.dev",
-  "items": []
+  "items": [
+    {
+      "name": "foundation",
+      "type": "registry:lib",
+      "title": "OKUI Foundation",
+      "description": "Motion, geometry, direction and radius-family tokens, shape presets, Arabic typography, ar/en messages and JS motion values.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "files": [
+        {
+          "path": "registry/okui/lib/messages.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/messages.ts"
+        },
+        {
+          "path": "registry/okui/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/motion.ts"
+        },
+        {
+          "path": "registry/okui/hooks/use-messages.tsx",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-messages.tsx"
+        }
+      ],
+      "css": {
+        "@layer ui-sdk, ok": {},
+        "@layer ok": {
+          ":where(:root)": {
+            "--ok-ease-out": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "--ok-ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+            "--ok-ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+            "--ok-dur-press": "120ms",
+            "--ok-dur-hover": "150ms",
+            "--ok-dur-popover": "180ms",
+            "--ok-dur-menu": "200ms",
+            "--ok-dur-modal": "300ms",
+            "--ok-dur-ripple": "800ms",
+            "--ok-dur-swap-in": "180ms",
+            "--ok-dur-swap-out": "120ms",
+            "--ok-press-scale": "0.97",
+            "--ok-press-scale-surface": "0.985",
+            "--ok-control-xs": "24px",
+            "--ok-control-sm": "28px",
+            "--ok-control-md": "32px",
+            "--ok-control-lg": "36px",
+            "--ok-hit-min": "44px",
+            "--ok-ring-width": "3px",
+            "--ok-ring-offset": "2px",
+            "--ok-ring-color": "var(--ring, currentColor)",
+            "--ok-icon-stroke": "1.5",
+            "--ok-hover-overlay": "color-mix(in oklab, currentColor 8%, transparent)",
+            "--ok-dir": "1",
+            "--ok-radius-full": "9999px",
+            "--ok-radius-control": "var(--radius-xl, 0.75rem)",
+            "--ok-radius-surface": "var(--radius-xl, 0.75rem)",
+            "--ok-radius-badge": "var(--ok-radius-full)",
+            "--ok-radius-avatar": "var(--ok-radius-full)",
+            "--ok-radius-check": "var(--radius-sm, 0.25rem)",
+            "--ok-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans Arabic\", sans-serif",
+            "--ok-font-heading": "var(--ok-font-sans)",
+            "--ok-leading-ar": "1.75"
+          },
+          "[dir=\"ltr\"]": {
+            "--ok-dir": "1"
+          },
+          "[dir=\"rtl\"]": {
+            "--ok-dir": "-1"
+          },
+          "[data-ok-shape=\"sharp\"]": {
+            "--ok-radius-control": "0",
+            "--ok-radius-surface": "0",
+            "--ok-radius-badge": "0",
+            "--ok-radius-avatar": "0",
+            "--ok-radius-check": "0"
+          },
+          "[data-ok-shape=\"rounded\"]": {
+            "--ok-radius-control": "var(--radius-xl, 0.75rem)",
+            "--ok-radius-surface": "var(--radius-xl, 0.75rem)",
+            "--ok-radius-badge": "var(--radius-md, 0.375rem)",
+            "--ok-radius-avatar": "var(--radius-xl, 0.75rem)",
+            "--ok-radius-check": "var(--radius-sm, 0.25rem)"
+          },
+          "[data-ok-shape=\"pill\"]": {
+            "--ok-radius-control": "var(--ok-radius-full)",
+            "--ok-radius-surface": "var(--radius-3xl, 1.5rem)",
+            "--ok-radius-badge": "var(--ok-radius-full)",
+            "--ok-radius-avatar": "var(--ok-radius-full)",
+            "--ok-radius-check": "var(--radius-md, 0.375rem)"
+          },
+          "[data-ok-mirror]": {
+            "scale": "var(--ok-dir) 1",
+            "transform-origin": "center"
+          },
+          "[data-ok-icon] :where(path, circle, ellipse, rect, line, polyline, polygon)": {
+            "stroke-width": "var(--ok-icon-stroke)"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            ":where(:root)": {
+              "--ok-dur-press": "1ms !important",
+              "--ok-dur-hover": "1ms !important",
+              "--ok-dur-popover": "1ms !important",
+              "--ok-dur-menu": "1ms !important",
+              "--ok-dur-modal": "1ms !important",
+              "--ok-dur-ripple": "1ms !important",
+              "--ok-dur-swap-in": "1ms !important",
+              "--ok-dur-swap-out": "1ms !important",
+              "--ok-press-scale": "1 !important",
+              "--ok-press-scale-surface": "1 !important"
+            }
+          }
+        },
+        "@utility ok-press": {
+          "transition-property": "transform",
+          "transition-duration": "var(--ok-dur-press)",
+          "transition-timing-function": "var(--ok-ease-out)",
+          "&:active:not(:disabled, [aria-disabled=\"true\"])": {
+            "transform": "scale(var(--ok-press-scale))"
+          }
+        },
+        "@utility ok-focus-ring": {
+          "&:focus-visible": {
+            "outline": "var(--ok-ring-width) solid var(--ok-ring-color)",
+            "outline-offset": "var(--ok-ring-offset)"
+          }
+        },
+        "@media (hover: hover)": {
+          ".ok-hover:hover:not(:disabled, [aria-disabled=\"true\"])": {
+            "background-image": "linear-gradient(var(--ok-hover-overlay), var(--ok-hover-overlay))"
+          }
+        },
+        "@utility ok-text": {
+          "&:lang(ar)": {
+            "letter-spacing": "0",
+            "text-transform": "none",
+            "line-height": "var(--ok-leading-ar)"
+          }
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "type": "registry:component",
+      "title": "Icon",
+      "description": "Hugeicons wrapper with token stroke width, accessible naming and RTL mirroring of directional icons.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@hugeicons/react@1.1.10", "@hugeicons/core-free-icons@4.4.0"],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/icon.tsx",
+          "type": "registry:component",
+          "target": "components/okui/icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feedback",
+      "type": "registry:lib",
+      "title": "Feedback",
+      "description": "A no-op feedback seam: components emit events, an optional provider handles them.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "files": [
+        {
+          "path": "registry/okui/lib/feedback.tsx",
+          "type": "registry:lib",
+          "target": "lib/okui/feedback.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-neutral",
+      "type": "registry:theme",
+      "title": "Neutral theme",
+      "description": "Opt-in achromatic light and dark colors with border-strong and status colors.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "cssVars": {
+        "theme": {
+          "color-border-strong": "var(--border-strong)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "color-danger": "var(--danger)",
+          "color-danger-foreground": "var(--danger-foreground)"
+        },
+        "light": {
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.145 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.145 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.145 0 0)",
+          "primary": "oklch(0.205 0 0)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.97 0 0)",
+          "secondary-foreground": "oklch(0.205 0 0)",
+          "muted": "oklch(0.97 0 0)",
+          "muted-foreground": "oklch(0.5 0 0)",
+          "accent": "oklch(0.97 0 0)",
+          "accent-foreground": "oklch(0.205 0 0)",
+          "destructive": "oklch(0.5 0.16 27)",
+          "border": "oklch(0.922 0 0)",
+          "border-strong": "oklch(0.6 0 0)",
+          "input": "oklch(0.922 0 0)",
+          "ring": "oklch(0.58 0 0)",
+          "chart-1": "oklch(0.87 0 0)",
+          "chart-2": "oklch(0.556 0 0)",
+          "chart-3": "oklch(0.439 0 0)",
+          "chart-4": "oklch(0.371 0 0)",
+          "chart-5": "oklch(0.269 0 0)",
+          "sidebar": "oklch(0.985 0 0)",
+          "sidebar-foreground": "oklch(0.145 0 0)",
+          "sidebar-primary": "oklch(0.205 0 0)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.97 0 0)",
+          "sidebar-accent-foreground": "oklch(0.205 0 0)",
+          "sidebar-border": "oklch(0.922 0 0)",
+          "sidebar-ring": "oklch(0.58 0 0)",
+          "success": "oklch(0.5 0.12 150)",
+          "success-foreground": "oklch(0.985 0 0)",
+          "warning": "oklch(0.5 0.1 70)",
+          "warning-foreground": "oklch(0.985 0 0)",
+          "info": "oklch(0.5 0.12 245)",
+          "info-foreground": "oklch(0.985 0 0)",
+          "danger": "oklch(0.5 0.16 27)",
+          "danger-foreground": "oklch(0.985 0 0)"
+        },
+        "dark": {
+          "background": "oklch(0.145 0 0)",
+          "foreground": "oklch(0.985 0 0)",
+          "card": "oklch(0.205 0 0)",
+          "card-foreground": "oklch(0.985 0 0)",
+          "popover": "oklch(0.205 0 0)",
+          "popover-foreground": "oklch(0.985 0 0)",
+          "primary": "oklch(0.922 0 0)",
+          "primary-foreground": "oklch(0.205 0 0)",
+          "secondary": "oklch(0.269 0 0)",
+          "secondary-foreground": "oklch(0.985 0 0)",
+          "muted": "oklch(0.269 0 0)",
+          "muted-foreground": "oklch(0.708 0 0)",
+          "accent": "oklch(0.269 0 0)",
+          "accent-foreground": "oklch(0.985 0 0)",
+          "destructive": "oklch(0.72 0.16 25)",
+          "border": "oklch(0.3 0 0)",
+          "border-strong": "oklch(0.58 0 0)",
+          "input": "oklch(0.33 0 0)",
+          "ring": "oklch(0.65 0 0)",
+          "chart-1": "oklch(0.87 0 0)",
+          "chart-2": "oklch(0.556 0 0)",
+          "chart-3": "oklch(0.439 0 0)",
+          "chart-4": "oklch(0.371 0 0)",
+          "chart-5": "oklch(0.269 0 0)",
+          "sidebar": "oklch(0.205 0 0)",
+          "sidebar-foreground": "oklch(0.985 0 0)",
+          "sidebar-primary": "oklch(0.922 0 0)",
+          "sidebar-primary-foreground": "oklch(0.205 0 0)",
+          "sidebar-accent": "oklch(0.269 0 0)",
+          "sidebar-accent-foreground": "oklch(0.985 0 0)",
+          "sidebar-border": "oklch(0.3 0 0)",
+          "sidebar-ring": "oklch(0.65 0 0)",
+          "success": "oklch(0.75 0.14 150)",
+          "success-foreground": "oklch(0.145 0 0)",
+          "warning": "oklch(0.8 0.13 80)",
+          "warning-foreground": "oklch(0.145 0 0)",
+          "info": "oklch(0.75 0.11 245)",
+          "info-foreground": "oklch(0.145 0 0)",
+          "danger": "oklch(0.72 0.16 25)",
+          "danger-foreground": "oklch(0.145 0 0)"
+        }
+      }
+    }
+  ]
 }

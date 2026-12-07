@@ -1,0 +1,173 @@
+// SPDX-License-Identifier: Apache-2.0
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { relative } from "node:path";
+
+import { declarations, findRule, walkRules } from "../../scripts/css";
+import { readStyle, root, shippedFiles, shippedRoot } from "./helpers/files";
+import { countExemptions, EXEMPTION_MARKER, findPhysical } from "./helpers/physical";
+
+const files = shippedFiles();
+const rel = (file: string) => relative(root, file).replaceAll("\\", "/");
+
+describe("physical-class lint", () => {
+  const bad: [string, string][] = [
+    ["a.tsx", '<div className="ml-2 p-1" />'],
+    ["a.tsx", '<div className="mr-2" />'],
+    ["a.tsx", '<div className="pl-4" />'],
+    ["a.tsx", '<div className="pr-4" />'],
+    ["a.tsx", '<div className="text-left" />'],
+    ["a.tsx", '<div className="text-right" />'],
+    ["a.tsx", '<div className="rounded-l-md" />'],
+    ["a.tsx", '<div className="rounded-r" />'],
+    ["a.tsx", '<div className="rounded-tl-lg" />'],
+    ["a.tsx", '<div className="border-l" />'],
+    ["a.tsx", '<div className="border-r-2" />'],
+    ["a.tsx", '<div className="absolute left-0" />'],
+    ["a.tsx", '<div className="absolute right-2" />'],
+    ["a.tsx", '<div className="-ml-1" />'],
+    ["a.tsx", '<div className="md:hover:pl-2" />'],
+    ["a.tsx", '<div className="data-[state=open]:mr-1" />'],
+    ["a.tsx", '<div className="[&>svg]:pr-1" />'],
+    ["a.tsx", 'cn("flex", cond && "text-left")'],
+    ["a.tsx", "const c = `ml-${n}`;\nconst d = `x ml-2`;"],
+    ["a.css", ".x { margin-left: 4px; }"],
+    ["a.css", ".x { padding-right: 4px; }"],
+    ["a.css", ".x { left: 0; }"],
+    ["a.css", ".x { right: 0; }"],
+    ["a.css", ".x { text-align: left; }"],
+    ["a.css", ".x { float: right; }"],
+    ["a.css", ".x { border-left: 1px solid; }"],
+    ["a.css", ".x { border-right-color: red; }"],
+    ["a.css", ".x { border-top-left-radius: 4px; }"],
+  ];
+
+  for (const [file, source] of bad) {
+    test(`catches ${source.replace(/\n/g, " ")}`, () => {
+      expect(findPhysical(source, file).length).toBeGreaterThan(0);
+    });
+  }
+
+  const good: [string, string][] = [
+    [
+      "a.tsx",
+      '<div className="ms-2 me-2 ps-4 pe-4 text-start text-end rounded-s-md rounded-e border-s border-e-2" />',
+    ],
+    ["a.tsx", '<div className="start-0 end-2 inset-s-0" />'],
+    ["a.tsx", 'import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";'],
+    ["a.tsx", '<div className="data-[side=left]:mt-1 flex-1" />'],
+    ["a.css", ".x { margin-inline-start: 4px; inset-inline-end: 0; text-align: start; }"],
+    ["a.css", ".x { border-start-start-radius: 4px; }"],
+  ];
+
+  for (const [file, source] of good) {
+    test(`allows ${source}`, () => {
+      expect(findPhysical(source, file)).toEqual([]);
+    });
+  }
+
+  test("a marked line is exempt, and exemptions are counted", () => {
+    const source = `<div className="ml-2" /> // ${EXEMPTION_MARKER} sample reason`;
+    expect(findPhysical(source, "a.tsx")).toEqual([]);
+    expect(countExemptions(source)).toBe(1);
+  });
+
+  test("no shipped file uses a physical class or property", () => {
+    for (const file of files) {
+      const found = findPhysical(readFileSync(file, "utf8"), file);
+      expect({ file: rel(file), found }).toEqual({ file: rel(file), found: [] });
+    }
+  });
+
+  test("the number of exemptions in shipped files is 0", () => {
+    const total = files.reduce((sum, file) => sum + countExemptions(readFileSync(file, "utf8")), 0);
+    expect(total).toBe(0);
+  });
+});
+
+describe("shipped-file hygiene", () => {
+  test("there are shipped files to check", () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
+
+  test("every shipped file starts with the SPDX header", () => {
+    for (const file of files) {
+      const first = readFileSync(file, "utf8").split("\n", 1)[0];
+      const expected = file.endsWith(".css")
+        ? "/* SPDX-License-Identifier: Apache-2.0 */"
+        : "// SPDX-License-Identifier: Apache-2.0";
+      expect({ file: rel(file), first }).toEqual({ file: rel(file), first: expected });
+    }
+  });
+
+  test("lib files load no motion library and no audio code", () => {
+    for (const name of ["motion.ts", "feedback.tsx", "messages.ts"]) {
+      const source = readFileSync(`${shippedRoot}/lib/${name}`, "utf8");
+      expect(source).not.toMatch(/from\s+["'](motion|motion\/react|framer-motion)["']/);
+      expect(source).not.toMatch(/AudioContext|new Audio\(|\.mp3|\.wav|\.ogg/);
+    }
+  });
+
+  test("shipped sources import only react, hugeicons and install-time @/ paths", () => {
+    const allowed =
+      /^(react|react-dom|@hugeicons\/(react|core-free-icons)|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/;
+    for (const file of files.filter((f) => /\.tsx?$/.test(f))) {
+      const source = readFileSync(file, "utf8");
+      for (const match of source.matchAll(/from\s+["']([^"']+)["']/g)) {
+        expect({ file: rel(file), specifier: match[1] }).toEqual({
+          file: rel(file),
+          specifier: expect.stringMatching(allowed),
+        });
+      }
+    }
+  });
+
+  test("foundation.css defines only --ok-* properties", () => {
+    const source = readFileSync(`${shippedRoot}/styles/foundation.css`, "utf8");
+    const props = [...source.matchAll(/(^|[\s;{])(--[\w-]+)\s*:/g)].map((match) => match[2]);
+    expect(props.length).toBeGreaterThan(0);
+    for (const prop of props) expect(prop).toStartWith("--ok-");
+  });
+
+  test("foundation.css utilities are exactly the ok-* set", () => {
+    const source = readFileSync(`${shippedRoot}/styles/foundation.css`, "utf8");
+    const names = [...source.matchAll(/@utility\s+([\w-]+)/g)].map((match) => match[1]);
+    expect(names.sort()).toEqual(["ok-focus-ring", "ok-press", "ok-text"]);
+  });
+
+  test("ok-hover only applies inside @media (hover: hover)", async () => {
+    const nodes = await readStyle("foundation.css");
+    let found = 0;
+    for (const node of nodes) {
+      if (node.kind !== "rule" || !node.prelude.startsWith("@media (hover: hover)")) continue;
+      for (const child of node.children) {
+        if (child.kind === "rule" && child.prelude.startsWith(".ok-hover:hover")) found++;
+      }
+    }
+    expect(found).toBe(1);
+    const source = readFileSync(`${shippedRoot}/styles/foundation.css`, "utf8");
+    expect(source.match(/\.ok-hover/g)).toHaveLength(1);
+  });
+
+  test("foundation.css has no bare element or universal selectors", async () => {
+    const nodes = await readStyle("foundation.css");
+    const selectors: string[] = [];
+    walkRules(nodes, (prelude) => {
+      if (prelude.startsWith("@") || prelude.startsWith("&")) return;
+      selectors.push(...prelude.split(/,(?![^(]*\))/).map((selector) => selector.trim()));
+    });
+    expect(selectors.length).toBeGreaterThan(0);
+    for (const selector of selectors) {
+      expect(selector).toMatch(/^(\[[a-z-]+(="[a-z]+")?\]|:where\(:root\)|\.ok-[a-z-]+)/);
+    }
+  });
+
+  test("theme-neutral.css defines only custom properties", async () => {
+    const nodes = await readStyle("theme-neutral.css");
+    for (const selector of [":root", ".dark", "@theme inline"]) {
+      for (const prop of Object.keys(declarations(findRule(nodes, selector))))
+        expect(prop).toStartWith("--");
+    }
+    expect(nodes.every((node) => node.kind === "rule")).toBe(true);
+  });
+});
