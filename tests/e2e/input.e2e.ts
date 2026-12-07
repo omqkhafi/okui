@@ -423,25 +423,23 @@ for (const { dir, theme } of COMBOS) {
       await expect(input).toBeFocused();
       expect((await probe(page)).feedback).toEqual(["press:pointer", "press:keyboard"]);
 
-      // Escape in a filled field clears it and goes no further, so a dialog around it stays open.
-      // The next one finds the field empty and reaches the page.
+      // Escape in a filled field clears it and marks the key handled, so a dialog around it stays
+      // open. The next one finds the field empty and is left for the page.
       await input.fill("third");
       await page.evaluate(() => {
-        const reached: boolean[] = [];
-        (window as unknown as { __escapes: boolean[] }).__escapes = reached;
+        const handled: boolean[] = [];
+        (window as unknown as { __escapes: boolean[] }).__escapes = handled;
         document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") reached.push(true);
+          if (event.key === "Escape") handled.push(event.defaultPrevented);
         });
       });
+      const escapes = () =>
+        page.evaluate(() => (window as unknown as { __escapes: boolean[] }).__escapes);
       await page.keyboard.press("Escape");
       await expect(input).toHaveValue("");
-      expect(
-        await page.evaluate(() => (window as never as { __escapes: boolean[] }).__escapes),
-      ).toEqual([]);
+      expect(await escapes()).toEqual([true]);
       await page.keyboard.press("Escape");
-      expect(
-        await page.evaluate(() => (window as never as { __escapes: boolean[] }).__escapes),
-      ).toEqual([true]);
+      expect(await escapes()).toEqual([true, false]);
     });
   });
 }
