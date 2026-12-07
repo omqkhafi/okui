@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: Apache-2.0
+import { describe, expect, test } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+
+import {
+  FEEDBACK_EVENTS,
+  FeedbackProvider,
+  useFeedback,
+  type EmitFeedback,
+  type FeedbackDetail,
+  type FeedbackHandlers,
+} from "../../registry/okui/lib/feedback";
+
+function capture(wrap: (probe: React.ReactElement) => React.ReactElement): EmitFeedback {
+  let emit: EmitFeedback | undefined;
+  function Probe() {
+    emit = useFeedback();
+    return null;
+  }
+  renderToStaticMarkup(wrap(<Probe />));
+  if (!emit) throw new Error("probe did not render");
+  return emit;
+}
+
+describe("feedback", () => {
+  test("the ten events", () => {
+    expect([...FEEDBACK_EVENTS]).toEqual([
+      "press",
+      "toggle",
+      "select",
+      "open",
+      "close",
+      "success",
+      "error",
+      "warning",
+      "notify",
+      "dismiss",
+    ]);
+  });
+
+  test("without a provider emit is a no-op and never throws", () => {
+    const emit = capture((probe) => probe);
+    for (const event of FEEDBACK_EVENTS)
+      expect(() => emit(event, { source: "pointer" })).not.toThrow();
+  });
+
+  test("the provider receives each event with its detail", () => {
+    const received: [string, FeedbackDetail][] = [];
+    const handlers: FeedbackHandlers = Object.fromEntries(
+      FEEDBACK_EVENTS.map((event) => [
+        event,
+        (detail: FeedbackDetail) => received.push([event, detail]),
+      ]),
+    );
+    const emit = capture((probe) => (
+      <FeedbackProvider handlers={handlers}>{probe}</FeedbackProvider>
+    ));
+
+    const sources = ["pointer", "keyboard", "agent"] as const;
+    FEEDBACK_EVENTS.forEach((event, index) =>
+      emit(event, { source: sources[index % 3] ?? "pointer", on: index % 2 === 0 }),
+    );
+
+    expect(received).toHaveLength(FEEDBACK_EVENTS.length);
+    FEEDBACK_EVENTS.forEach((event, index) => {
+      expect(received[index]).toEqual([
+        event,
+        { source: sources[index % 3] ?? "pointer", on: index % 2 === 0 },
+      ]);
+    });
+  });
+
+  test("events without a handler are ignored", () => {
+    const pressed: FeedbackDetail[] = [];
+    const emit = capture((probe) => (
+      <FeedbackProvider handlers={{ press: (detail) => pressed.push(detail) }}>
+        {probe}
+      </FeedbackProvider>
+    ));
+    emit("toggle", { source: "keyboard", on: true });
+    emit("press", { source: "agent" });
+    expect(pressed).toEqual([{ source: "agent" }]);
+  });
+
+  test("enabled={false} silences every handler", () => {
+    const calls: string[] = [];
+    const emit = capture((probe) => (
+      <FeedbackProvider enabled={false} handlers={{ press: () => calls.push("press") }}>
+        {probe}
+      </FeedbackProvider>
+    ));
+    emit("press", { source: "pointer" });
+    expect(calls).toEqual([]);
+  });
+});

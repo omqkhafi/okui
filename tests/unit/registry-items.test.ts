@@ -1,0 +1,100 @@
+// SPDX-License-Identifier: Apache-2.0
+import { describe, expect, test } from "bun:test";
+
+import { syncRegistry } from "../../scripts/registry-sync";
+import { root } from "./helpers/files";
+
+type Item = {
+  name: string;
+  type: string;
+  meta?: { license?: string };
+  dependencies?: string[];
+  registryDependencies?: string[];
+  files?: { path: string; target?: string; type: string }[];
+  css?: unknown;
+  cssVars?: unknown;
+};
+
+const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json();
+const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
+
+describe("registry items", () => {
+  test("foundation, icon, feedback and theme-neutral are the four items", () => {
+    expect(registry.items.map((item) => item.name).sort()).toEqual([
+      "feedback",
+      "foundation",
+      "icon",
+      "theme-neutral",
+    ]);
+  });
+
+  test("every item is Apache-2.0", () => {
+    for (const item of registry.items) expect(item.meta?.license).toBe("Apache-2.0");
+  });
+
+  test("every file has an explicit target under components/okui, lib/okui or hooks/okui", () => {
+    for (const item of registry.items) {
+      for (const file of item.files ?? []) {
+        expect(file.target).toMatch(/^(components|lib|hooks)\/okui\/[\w-]+\.tsx?$/);
+        expect(file.path).toStartWith("registry/okui/");
+      }
+    }
+  });
+
+  test("registry dependencies are @okui/* only", () => {
+    for (const item of registry.items) {
+      for (const dependency of item.registryDependencies ?? [])
+        expect(dependency).toStartWith("@okui/");
+    }
+    expect(byName["icon"]?.registryDependencies).toEqual(["@okui/foundation"]);
+  });
+
+  test("npm dependencies are pinned to an exact version and never Hugeicons Pro", () => {
+    for (const item of registry.items) {
+      for (const dependency of item.dependencies ?? []) {
+        expect(dependency).toMatch(/^@?[\w/.-]+@\d+\.\d+\.\d+(-[\w.]+)?$/);
+        expect(dependency).not.toContain("pro");
+      }
+    }
+  });
+
+  test("package.json pins UI SDK and the icon packs exactly", async () => {
+    const pkg = await Bun.file(`${root}/package.json`).json();
+    for (const name of [
+      "@ui-sdk/react",
+      "@ui-sdk/core",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons",
+      "motion",
+    ]) {
+      expect(pkg.dependencies[name]).toMatch(/^\d+\.\d+\.\d+(-[\w.]+)?$/);
+    }
+    expect(pkg.dependencies["@ui-sdk/react"]).toBe(pkg.dependencies["@ui-sdk/core"]);
+    const icon = byName["icon"]?.dependencies ?? [];
+    expect(icon).toContain(`@hugeicons/react@${pkg.dependencies["@hugeicons/react"]}`);
+    expect(icon).toContain(
+      `@hugeicons/core-free-icons@${pkg.dependencies["@hugeicons/core-free-icons"]}`,
+    );
+  });
+
+  test("the theme is a registry:theme with cssVars only", () => {
+    const theme = byName["theme-neutral"];
+    expect(theme?.type).toBe("registry:theme");
+    expect(theme?.files).toBeUndefined();
+  });
+});
+
+describe("registry.json is in sync with registry/okui/styles", () => {
+  test("run `bun run registry:sync` if this fails", async () => {
+    const synced = await syncRegistry(
+      structuredClone(registry) as { items: Record<string, unknown>[] },
+    );
+    expect(registry).toEqual(synced as typeof registry);
+    expect(byName["foundation"]?.css).toBeDefined();
+    expect(byName["theme-neutral"]?.cssVars).toBeDefined();
+  });
+
+  test("the foundation item carries the ui-sdk layer line first", () => {
+    expect(Object.keys(byName["foundation"]?.css as object)[0]).toBe("@layer ui-sdk, ok");
+  });
+});

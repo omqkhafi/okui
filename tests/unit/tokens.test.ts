@@ -1,0 +1,152 @@
+// SPDX-License-Identifier: Apache-2.0
+import { describe, expect, test } from "bun:test";
+
+import { declarations, findRule, walkRules } from "../../scripts/css";
+import {
+  DURATION,
+  DURATION_MS,
+  EASE_DRAWER,
+  EASE_IN_OUT,
+  EASE_OUT,
+  PRESS_SCALE,
+  PRESS_SCALE_SURFACE,
+  SPRING_PRESS,
+  SPRING_SWAP,
+} from "../../registry/okui/lib/motion";
+import { readStyle } from "./helpers/files";
+
+const nodes = await readStyle("foundation.css");
+const layer = findRule(nodes, "@layer ok");
+const tokens = declarations(findRule(layer, ":where(:root)"));
+
+function bezier(value: string | undefined): number[] {
+  const match = /^cubic-bezier\(([^)]+)\)$/.exec(value ?? "");
+  if (!match?.[1]) throw new Error(`not a cubic-bezier: ${value}`);
+  return match[1].split(",").map(Number);
+}
+
+const ms = (name: string) => {
+  const value = tokens[`--ok-dur-${name}`] ?? "";
+  expect(value).toMatch(/^\d+ms$/);
+  return Number.parseInt(value, 10);
+};
+
+describe("motion parity: CSS tokens equal motion.ts", () => {
+  test("easings", () => {
+    expect(bezier(tokens["--ok-ease-out"])).toEqual([...EASE_OUT]);
+    expect(bezier(tokens["--ok-ease-in-out"])).toEqual([...EASE_IN_OUT]);
+    expect(bezier(tokens["--ok-ease-drawer"])).toEqual([...EASE_DRAWER]);
+  });
+
+  test("durations", () => {
+    expect(ms("press")).toBe(DURATION_MS.press);
+    expect(ms("hover")).toBe(DURATION_MS.hover);
+    expect(ms("popover")).toBe(DURATION_MS.popover);
+    expect(ms("menu")).toBe(DURATION_MS.menu);
+    expect(ms("modal")).toBe(DURATION_MS.modal);
+    expect(ms("ripple")).toBe(DURATION_MS.ripple);
+    expect(ms("swap-in")).toBe(DURATION_MS.swapIn);
+    expect(ms("swap-out")).toBe(DURATION_MS.swapOut);
+  });
+
+  test("every duration is exported in both milliseconds and seconds", () => {
+    expect(Object.keys(DURATION).sort()).toEqual(Object.keys(DURATION_MS).sort());
+    for (const key of Object.keys(DURATION_MS) as (keyof typeof DURATION_MS)[]) {
+      expect(DURATION[key]).toBeCloseTo(DURATION_MS[key] / 1000, 10);
+    }
+  });
+
+  test("every duration token is covered by a motion.ts export", () => {
+    const names = Object.keys(tokens).filter((name) => name.startsWith("--ok-dur-"));
+    expect(names).toHaveLength(Object.keys(DURATION_MS).length);
+  });
+
+  test("press scales", () => {
+    expect(Number(tokens["--ok-press-scale"])).toBe(PRESS_SCALE);
+    expect(Number(tokens["--ok-press-scale-surface"])).toBe(PRESS_SCALE_SURFACE);
+  });
+
+  test("spring presets are spring transitions with positive physics", () => {
+    for (const spring of [SPRING_PRESS, SPRING_SWAP]) {
+      expect(spring.type).toBe("spring");
+      expect(spring.stiffness).toBeGreaterThan(0);
+      expect(spring.damping).toBeGreaterThan(0);
+      expect(spring.mass).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("foundation tokens", () => {
+  test("geometry", () => {
+    expect(tokens["--ok-control-xs"]).toBe("24px");
+    expect(tokens["--ok-control-sm"]).toBe("28px");
+    expect(tokens["--ok-control-md"]).toBe("32px");
+    expect(tokens["--ok-control-lg"]).toBe("36px");
+    expect(tokens["--ok-hit-min"]).toBe("44px");
+    expect(tokens["--ok-ring-width"]).toBe("3px");
+    expect(tokens["--ok-icon-stroke"]).toBeDefined();
+  });
+
+  test("direction is 1, and -1 under [dir=rtl]", () => {
+    expect(tokens["--ok-dir"]).toBe("1");
+    expect(declarations(findRule(layer, '[dir="rtl"]'))["--ok-dir"]).toBe("-1");
+    expect(declarations(findRule(layer, '[dir="ltr"]'))["--ok-dir"]).toBe("1");
+  });
+
+  test("font role tokens carry a system-ui fallback", () => {
+    expect(tokens["--ok-font-sans"]).toContain("system-ui");
+    expect(tokens["--ok-font-heading"]).toBeDefined();
+  });
+
+  test("reduced motion neutralizes every duration and press scale, once, in the tokens", () => {
+    const reduced = declarations(
+      findRule(findRule(layer, "@media (prefers-reduced-motion: reduce)"), ":where(:root)"),
+    );
+    for (const name of Object.keys(tokens).filter((key) => key.startsWith("--ok-dur-"))) {
+      expect(reduced[name]).toBe("1ms !important");
+    }
+    expect(reduced["--ok-press-scale"]).toBe("1 !important");
+    expect(reduced["--ok-press-scale-surface"]).toBe("1 !important");
+  });
+});
+
+describe("radius family and shape presets", () => {
+  const family = ["control", "surface", "badge", "avatar", "check"].map(
+    (name) => `--ok-radius-${name}`,
+  );
+
+  test("defaults define the whole family", () => {
+    for (const name of family) expect(tokens[name]).toBeDefined();
+    expect(tokens["--ok-radius-control"]).toStartWith("var(--radius-xl");
+    expect(tokens["--ok-radius-surface"]).toStartWith("var(--radius-xl");
+    expect(tokens["--ok-radius-badge"]).toBe("var(--ok-radius-full)");
+    expect(tokens["--ok-radius-avatar"]).toBe("var(--ok-radius-full)");
+  });
+
+  for (const shape of ["sharp", "rounded", "pill"]) {
+    test(`${shape} sets the whole family at once`, () => {
+      const preset = declarations(findRule(layer, `[data-ok-shape="${shape}"]`));
+      expect(Object.keys(preset).sort()).toEqual([...family].sort());
+    });
+  }
+
+  test("the family is only ever set inside the low-priority layer, so a project token always wins", () => {
+    const outside = nodes.filter(
+      (node) => node.kind === "decl" && node.prop.startsWith("--ok-radius"),
+    );
+    expect(outside).toHaveLength(0);
+    for (const node of nodes) {
+      if (node.kind !== "rule" || node.prelude === "@layer ok") continue;
+      walkRules([node], (_prelude, children) => {
+        expect(
+          Object.keys(declarations(children)).some((prop) => prop.startsWith("--ok-radius")),
+        ).toBe(false);
+      });
+    }
+  });
+
+  test("the ui-sdk layer is declared before ok and before any other layer", () => {
+    const first = nodes[0];
+    expect(first).toEqual({ kind: "statement", text: "@layer ui-sdk, ok" });
+  });
+});
