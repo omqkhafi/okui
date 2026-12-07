@@ -1,0 +1,9 @@
+import { Input } from "@/components/okui/input";
+
+export default function InputTypeEmailExample() {
+  return (
+    <div className="w-full max-w-xs">
+      <Input type="email" aria-label="Email" placeholder="name@example.com" />
+    </div>
+  );
+}

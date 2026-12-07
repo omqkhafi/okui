@@ -1,0 +1,35 @@
+"use client";
+
+import { useState } from "react";
+
+import { Button } from "@/components/okui/button";
+import { Input } from "@/components/okui/input";
+import { Label } from "@/components/okui/label";
+
+export default function InputFormExample() {
+  const [sent, setSent] = useState<string>();
+  return (
+    <form
+      className="flex w-full max-w-xs flex-col gap-3"
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSent(String(new FormData(event.currentTarget).get("email")));
+      }}
+      onReset={() => setSent(undefined)}
+    >
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="input-form-email" required>
+          Email
+        </Label>
+        <Input id="input-form-email" name="email" type="email" required />
+      </div>
+      <div className="flex items-center gap-2">
+        <Button type="submit">Send</Button>
+        <Button type="reset" variant="outline">
+          Reset
+        </Button>
+      </div>
+      {sent ? <p className="text-sm text-muted-foreground">Sent {sent}</p> : null}
+    </form>
+  );
+}
