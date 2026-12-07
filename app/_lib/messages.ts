@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: Apache-2.0
+// The site's own strings. The shipped components use lib/okui/messages.ts; this file is never shipped.
+import type { Locale } from "./locale";
+
+const en = {
+  siteName: "OKUI",
+  skipToContent: "Skip to content",
+  mainNav: "Main",
+  menu: "Menu",
+  nav: { installation: "Installation", components: "Components", themes: "Themes" },
+  switchLanguage: "Switch to Arabic",
+  languageName: "العربية",
+  darkTheme: "Dark theme",
+  footerLicense: "Licensed under Apache-2.0",
+  repository: "Repository",
+  preview: "Preview",
+  previewControls: "Preview settings",
+  direction: "Direction",
+  ltr: "LTR",
+  rtl: "RTL",
+  theme: "Theme",
+  light: "Light",
+  dark: "Dark",
+  shape: "Shape",
+  sharp: "Sharp",
+  rounded: "Rounded",
+  pill: "Pill",
+  install: "Install",
+  packageManager: "Package manager",
+  copy: "Copy command",
+  copied: "Copied",
+  available: "Available",
+  comingSoon: "Coming soon",
+  comingSoonNote: "Listed here, no page yet.",
+  emptyList: "Nothing here yet.",
+  notFoundTitle: "Page not found",
+  notFoundBody: "This page does not exist, or it has not been written yet.",
+  backHome: "Back to the home page",
+};
+
+export type SiteMessages = typeof en;
+
+const ar: SiteMessages = {
+  siteName: "OKUI",
+  skipToContent: "انتقل إلى المحتوى",
+  mainNav: "التنقل الرئيسي",
+  menu: "القائمة",
+  nav: { installation: "التثبيت", components: "المكوّنات", themes: "السمات" },
+  switchLanguage: "التبديل إلى الإنجليزية",
+  languageName: "English",
+  darkTheme: "السمة الداكنة",
+  footerLicense: "مرخّص بموجب Apache-2.0",
+  repository: "المستودع",
+  preview: "المعاينة",
+  previewControls: "إعدادات المعاينة",
+  direction: "الاتجاه",
+  ltr: "من اليسار إلى اليمين",
+  rtl: "من اليمين إلى اليسار",
+  theme: "السمة",
+  light: "فاتحة",
+  dark: "داكنة",
+  shape: "الشكل",
+  sharp: "حادّ",
+  rounded: "مستدير",
+  pill: "كبسولة",
+  install: "التثبيت",
+  packageManager: "مدير الحزم",
+  copy: "نسخ الأمر",
+  copied: "تم النسخ",
+  available: "المتاح",
+  comingSoon: "قريبًا",
+  comingSoonNote: "مدرجة هنا، ولا توجد صفحة لها بعد.",
+  emptyList: "لا شيء هنا بعد.",
+  notFoundTitle: "الصفحة غير موجودة",
+  notFoundBody: "هذه الصفحة غير موجودة، أو لم تُكتب بعد.",
+  backHome: "العودة إلى الصفحة الرئيسية",
+};
+
+export const siteMessages: Record<Locale, SiteMessages> = { en, ar };
+
+export const REPO_URL = "https://github.com/omqkhafi/okui";

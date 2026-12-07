@@ -52,3 +52,23 @@ jobs:
           restore-keys: bun-hosts-${{ runner.os }}-
       - run: bun install --frozen-lockfile
       - run: bun run test:hosts
+
+  # Not a required check: axe and browser flows against the dev server, in English and Arabic.
+  e2e:
+    name: e2e
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # Keep in sync with "packageManager" in package.json.
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      # The e2e specs fetch /r/*.json, which is served from the built registry.
+      - run: bun run registry:build
+      - run: bun run test:e2e
