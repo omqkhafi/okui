@@ -17,5 +17,6 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
-// Skips the registry (/r), Next internals and anything with a file extension.
-export const config = { matcher: ["/((?!_next/|r/|.*\\..*).*)"] };
+// Skips the registry (/r), the lab review pages (/lab), Next internals and anything with a file
+// extension.
+export const config = { matcher: ["/((?!_next/|r/|lab/|.*\\..*).*)"] };

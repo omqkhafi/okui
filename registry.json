@@ -55,6 +55,9 @@
             "--ok-ring-color": "var(--ring, currentColor)",
             "--ok-icon-stroke": "1.5",
             "--ok-hover-overlay": "color-mix(in oklab, currentColor 8%, transparent)",
+            "--ok-ripple-opacity": "0.06",
+            "--ok-spinner-size": "1rem",
+            "--ok-spinner-speed": "700ms",
             "--ok-dir": "1",
             "--ok-radius-full": "9999px",
             "--ok-radius-control": "var(--radius-xl, 0.75rem)",
@@ -111,7 +114,13 @@
               "--ok-dur-swap-in": "1ms !important",
               "--ok-dur-swap-out": "1ms !important",
               "--ok-press-scale": "1 !important",
-              "--ok-press-scale-surface": "1 !important"
+              "--ok-press-scale-surface": "1 !important",
+              "--ok-spinner-speed": "2400ms !important"
+            }
+          },
+          "@keyframes ok-spin": {
+            "to": {
+              "rotate": "360deg"
             }
           }
         },
@@ -133,6 +142,17 @@
           ".ok-hover:hover:not(:disabled, [aria-disabled=\"true\"])": {
             "background-image": "linear-gradient(var(--ok-hover-overlay), var(--ok-hover-overlay))"
           }
+        },
+        "@utility ok-spinner": {
+          "display": "inline-block",
+          "flex-shrink": "0",
+          "box-sizing": "border-box",
+          "inline-size": "var(--ok-spinner-size)",
+          "block-size": "var(--ok-spinner-size)",
+          "border": "calc(var(--ok-spinner-size) / 8) solid currentColor",
+          "border-inline-end-color": "transparent",
+          "border-radius": "var(--ok-radius-full)",
+          "animation": "ok-spin var(--ok-spinner-speed) linear infinite"
         },
         "@utility ok-text": {
           "&:lang(ar)": {
@@ -174,6 +194,30 @@
           "path": "registry/okui/lib/feedback.tsx",
           "type": "registry:lib",
           "target": "lib/okui/feedback.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "Button with built-in pending, opt-in result states and ripple, plus Button Group. Press feedback in CSS, motion loaded on demand.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "class-variance-authority@0.7.1",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/icon"],
+      "files": [
+        {
+          "path": "registry/okui/components/button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/button.tsx"
         }
       ]
     },

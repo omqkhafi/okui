@@ -2,6 +2,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const port = 3000;
+const devPort = 3100;
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -13,18 +14,41 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${port}`,
     trace: "off",
-    // Only for a machine whose Chromium is not the one this Playwright version installs.
-    launchOptions: process.env.OKUI_CHROMIUM
-      ? { executablePath: process.env.OKUI_CHROMIUM, args: ["--no-sandbox"] }
-      : {},
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        // Only for a machine whose Chromium is not the one this Playwright version installs.
+        launchOptions: process.env.OKUI_CHROMIUM
+          ? { executablePath: process.env.OKUI_CHROMIUM, args: ["--no-sandbox"] }
+          : {},
+      },
+    },
+    // Firefox runs the component specs only; the site specs stay on Chromium.
+    {
+      name: "firefox",
+      testMatch: "**/button*.e2e.ts",
+      use: { ...devices["Desktop Firefox"] },
+    },
+  ],
   // The production build: it is what is deployed, it hydrates at once, and a page is not compiled
   // on first request, which made the dev server too slow for the clicks the specs make.
-  webServer: {
-    command: `bun --bun next build && bun --bun next start --port ${port}`,
-    url: `http://localhost:${port}/en`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 240_000,
-  },
+  webServer: [
+    {
+      command: `bun --bun next build && bun --bun next start --port ${port}`,
+      url: `http://localhost:${port}/en`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 240_000,
+    },
+    // Development warnings (a missing aria-label) do not exist in a production build, so the one
+    // spec that checks them runs against the dev server.
+    {
+      command: `bun --bun next dev --port ${devPort}`,
+      url: `http://localhost:${devPort}/en`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
 });

@@ -64,8 +64,29 @@ export function flatten(nodes: CssNode[], path: string[] = []): CssEntry[] {
     if (node.kind === "decl")
       return [{ path: path.join(" | "), prop: node.prop, value: node.value }];
     if (node.kind === "statement") return [{ path: path.join(" | "), prop: node.text, value: "" }];
-    return flatten(node.children, [...path, node.prelude]);
+    // A minifier merges rules with equal bodies into one selector list, and a new utility can
+    // regroup an old one. Each selector is its own path, so a regrouping is not a change.
+    const selectors = node.prelude.startsWith("@") ? [node.prelude] : splitSelectors(node.prelude);
+    return selectors.flatMap((selector) => flatten(node.children, [...path, selector]));
   });
+}
+
+function splitSelectors(list: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < list.length; i++) {
+    const char = list[i];
+    if (char === "\\") i++;
+    else if (char === "(" || char === "[") depth++;
+    else if (char === ")" || char === "]") depth--;
+    else if (char === "," && depth === 0) {
+      parts.push(list.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  parts.push(list.slice(start).trim());
+  return parts;
 }
 
 const key = (entry: CssEntry) => `${entry.path} { ${entry.prop}: ${entry.value} }`;
@@ -84,21 +105,31 @@ export function diffCss(before: string, after: string) {
 export function isOkEntry(entry: CssEntry): boolean {
   if (entry.prop.startsWith("--ok-")) return true;
   if (/^@layer\s+(ui-sdk|ok)(\s*,\s*(ui-sdk|ok))*$/.test(entry.prop)) return true;
-  return /\.ok-|\[data-ok-/.test(entry.path);
+  return /\.ok-|\[data-ok-|@keyframes ok-/.test(entry.path);
 }
 
+// Button's classes compile to Tailwind utilities, and so does anything else the host's scan finds in
+// the packages the item installs. A utility is scoped to a class name that nothing in the host uses
+// yet, so it changes no existing pixel.
+const isUtility = (entry: CssEntry) => entry.path.startsWith("@layer utilities | ");
+
 // Tailwind also emits a theme variable once CSS refers to it with var(). The ok block refers to
-// --radius-sm/xl/3xl, so those host theme variables appear too. They change nothing on their own.
+// --radius-sm/xl/3xl, and a utility to its own color or spacing, so those host theme variables
+// appear too. They change nothing on their own.
 export function unexpectedAdditions(added: CssEntry[]): CssEntry[] {
   const referenced = new Set(
     added
-      .filter(isOkEntry)
+      .filter((entry) => isOkEntry(entry) || isUtility(entry))
       .flatMap((entry) => [...entry.value.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1])),
   );
   return added.filter(
     (entry) =>
       !isOkEntry(entry) &&
-      !(entry.path === "@layer theme | :root,:host" && referenced.has(entry.prop)),
+      !isUtility(entry) &&
+      !(
+        /^@layer theme \| (@supports [^|]+ \| )?:(root|host)$/.test(entry.path) &&
+        referenced.has(entry.prop)
+      ),
   );
 }
 

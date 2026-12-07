@@ -108,9 +108,10 @@ describe("shipped-file hygiene", () => {
     }
   });
 
-  test("shipped sources import only react, hugeicons and install-time @/ paths", () => {
+  test("shipped sources import only react, hugeicons, UI SDK, cva, motion and install-time @/ paths", () => {
+    // The project's own `cn` is the one non-okui @/ path: it is not shipped, the host provides it.
     const allowed =
-      /^(react|react-dom|@hugeicons\/(react|core-free-icons)|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/;
+      /^(react|react-dom|@hugeicons\/(react|core-free-icons)|@ui-sdk\/react\/(button|primitive)|class-variance-authority|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/;
     for (const file of files.filter((f) => /\.tsx?$/.test(f))) {
       const source = readFileSync(file, "utf8");
       for (const match of source.matchAll(/from\s+["']([^"']+)["']/g)) {
@@ -132,7 +133,7 @@ describe("shipped-file hygiene", () => {
   test("foundation.css utilities are exactly the ok-* set", () => {
     const source = readFileSync(`${shippedRoot}/styles/foundation.css`, "utf8");
     const names = [...source.matchAll(/@utility\s+([\w-]+)/g)].map((match) => match[1]);
-    expect(names.sort()).toEqual(["ok-focus-ring", "ok-press", "ok-text"]);
+    expect(names.sort()).toEqual(["ok-focus-ring", "ok-press", "ok-spinner", "ok-text"]);
   });
 
   test("ok-hover only applies inside @media (hover: hover)", async () => {
@@ -154,6 +155,8 @@ describe("shipped-file hygiene", () => {
     const selectors: string[] = [];
     walkRules(nodes, (prelude) => {
       if (prelude.startsWith("@") || prelude.startsWith("&")) return;
+      // Keyframe stops are not selectors.
+      if (/^(from|to|\d+%)$/.test(prelude)) return;
       selectors.push(...prelude.split(/,(?![^(]*\))/).map((selector) => selector.trim()));
     });
     expect(selectors.length).toBeGreaterThan(0);

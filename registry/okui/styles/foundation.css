@@ -28,6 +28,9 @@
     --ok-ring-color: var(--ring, currentColor);
     --ok-icon-stroke: 1.5;
     --ok-hover-overlay: color-mix(in oklab, currentColor 8%, transparent);
+    --ok-ripple-opacity: 0.06;
+    --ok-spinner-size: 1rem;
+    --ok-spinner-speed: 700ms;
 
     --ok-dir: 1;
 
@@ -96,6 +99,14 @@
       --ok-dur-swap-out: 1ms !important;
       --ok-press-scale: 1 !important;
       --ok-press-scale-surface: 1 !important;
+      --ok-spinner-speed: 2400ms !important;
+    }
+  }
+
+  /* Inside the layer, so the shadcn CLI keeps it here and not in the host's @theme. */
+  @keyframes ok-spin {
+    to {
+      rotate: 360deg;
     }
   }
 }
@@ -122,6 +133,19 @@
   .ok-hover:hover:not(:disabled, [aria-disabled="true"]) {
     background-image: linear-gradient(var(--ok-hover-overlay), var(--ok-hover-overlay));
   }
+}
+
+/* A progress ring: currentColor, sized by --ok-spinner-size. The Button and the Loader share it. */
+@utility ok-spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: var(--ok-spinner-size);
+  block-size: var(--ok-spinner-size);
+  border: calc(var(--ok-spinner-size) / 8) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--ok-radius-full);
+  animation: ok-spin var(--ok-spinner-speed) linear infinite;
 }
 
 @utility ok-text {

@@ -17,7 +17,8 @@
     "paths": {
       "@/lib/okui/*": ["./registry/okui/lib/*"],
       "@/components/okui/*": ["./registry/okui/components/*"],
-      "@/hooks/okui/*": ["./registry/okui/hooks/*"]
+      "@/hooks/okui/*": ["./registry/okui/hooks/*"],
+      "@/lib/utils": ["./app/_lib/utils.ts"]
     },
     "types": ["bun"],
     "plugins": [
