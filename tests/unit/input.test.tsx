@@ -8,7 +8,6 @@ import { declarations, findRule } from "../../scripts/css";
 import { buttonVariants } from "../../registry/okui/components/button";
 import {
   Input,
-  InputClear,
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
@@ -16,7 +15,6 @@ import {
 } from "../../registry/okui/components/input";
 import { Label } from "../../registry/okui/components/label";
 import { Textarea } from "../../registry/okui/components/textarea";
-import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { toWesternDigits } from "../../registry/okui/lib/digits";
 import { DURATION_MS } from "../../registry/okui/lib/motion";
 import { ar, en } from "../../registry/okui/lib/messages";

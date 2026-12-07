@@ -24,6 +24,6 @@ function composeRefs<T>(...refs: (Ref<T> | undefined)[]): RefCallback<T> {
 
 export function useComposedRefs<T>(...refs: (Ref<T> | undefined)[]): RefCallback<T> {
   // The refs are the dependency list: the callback changes only when one of them does.
-  // oxlint-disable-next-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/use-memo, react-hooks/exhaustive-deps
   return useMemo(() => composeRefs(...refs), refs);
 }
