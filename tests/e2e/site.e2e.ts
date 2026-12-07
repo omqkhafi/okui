@@ -134,7 +134,7 @@ test.describe("layout", () => {
     await open(page, "/en/components/icon");
     const pager = page.getByRole("navigation", { name: "Pages" });
     await expect(pager.getByRole("link", { name: /Previous\s*Button/ })).toBeVisible();
-    await expect(pager.getByRole("link", { name: /Next\s*Themes/ })).toBeVisible();
+    await expect(pager.getByRole("link", { name: /Next\s*Label/ })).toBeVisible();
     await expect(page.getByRole("link", { name: "Edit on GitHub" })).toHaveAttribute(
       "href",
       /\/edit\/main\/content\/en\/components\/icon\.mdx$/,
@@ -441,7 +441,7 @@ test("the components index lists the items and the coming soon section", async (
   const main = page.getByRole("main");
   await expect(main.locator(".cards").getByRole("link", { name: /Icon/ })).toBeVisible();
   await expect(main.getByRole("heading", { name: "Coming soon" })).toBeVisible();
-  await expect(main.locator(".cards").getByRole("link", { name: /Button/ })).toBeVisible();
+  await expect(main.locator(".cards").getByRole("link", { name: /^Button/ })).toBeVisible();
   await expect(main.getByRole("link", { name: "Field" })).toHaveCount(0);
 });
 
