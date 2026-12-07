@@ -7,6 +7,8 @@ export const en = {
   confirmByPerson: "A person must confirm this action",
   iconButtonNeedsLabel: "An icon-only Button needs an aria-label.",
   groupNeedsLabel: "A ButtonGroup needs an aria-label or aria-labelledby.",
+  clear: "Clear",
+  controlNeedsLabel: "An Input or Textarea needs a visible label or an aria-label.",
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -19,6 +21,8 @@ export const ar: Messages = {
   confirmByPerson: "يجب أن يؤكد شخص هذا الإجراء",
   iconButtonNeedsLabel: "يحتاج الزر الذي يحوي أيقونة فقط إلى aria-label.",
   groupNeedsLabel: "تحتاج مجموعة الأزرار إلى aria-label أو aria-labelledby.",
+  clear: "مسح",
+  controlNeedsLabel: "يحتاج حقل الإدخال أو منطقة النص إلى تسمية ظاهرة أو aria-label.",
 };
 
 export type Locale = "ar" | "en";

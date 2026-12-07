@@ -15,6 +15,7 @@
     --ok-dur-ripple: 800ms;
     --ok-dur-swap-in: 180ms;
     --ok-dur-swap-out: 120ms;
+    --ok-dur-shake: 450ms;
     --ok-press-scale: 0.97;
     --ok-press-scale-surface: 0.985;
 
@@ -23,6 +24,8 @@
     --ok-control-md: 32px;
     --ok-control-lg: 36px;
     --ok-hit-min: 44px;
+    --ok-textarea-min: 4rem;
+    --ok-textarea-max: 16rem;
     --ok-ring-width: 3px;
     --ok-ring-offset: 2px;
     --ok-ring-color: var(--ring, currentColor);
@@ -97,16 +100,37 @@
       --ok-dur-ripple: 1ms !important;
       --ok-dur-swap-in: 1ms !important;
       --ok-dur-swap-out: 1ms !important;
+      --ok-dur-shake: 1ms !important;
       --ok-press-scale: 1 !important;
       --ok-press-scale-surface: 1 !important;
       --ok-spinner-speed: 2400ms !important;
     }
   }
 
+  /* Text that is not language: an address, a number, a code. It reads left to right in every page
+     and sits at the page's start edge. This is the one physical rule in OKUI; it cannot be written
+     with start and end, because the control's own direction is ltr. */
+  [dir="rtl"] [data-ok-ltr] {
+    text-align: right; /* ok-allow-physical: identity text keeps its own direction, aligned to the RTL page's start */
+  }
+
   /* Inside the layer, so the shadcn CLI keeps it here and not in the host's @theme. */
   @keyframes ok-spin {
     to {
       rotate: 360deg;
+    }
+  }
+
+  @keyframes ok-shake {
+    15%,
+    45%,
+    75% {
+      translate: -4px 0;
+    }
+    30%,
+    60%,
+    90% {
+      translate: 4px 0;
     }
   }
 }
@@ -128,10 +152,27 @@
   }
 }
 
+/* A control that shakes once when it turns invalid, or holds something that did. A plain rule for
+   the same reason as ok-hover, and the animation never runs under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .ok-shake:is([data-invalid], :has([data-invalid])) {
+    animation: ok-shake var(--ok-dur-shake) var(--ok-ease-out);
+  }
+}
+
 /* A plain rule, not @utility: the shadcn CLI cannot merge a media query nested inside @utility. */
 @media (hover: hover) {
   .ok-hover:hover:not(:disabled, [aria-disabled="true"]) {
     background-image: linear-gradient(var(--ok-hover-overlay), var(--ok-hover-overlay));
+  }
+}
+
+/* The ring of a group that holds a text control. Only the control's focus counts, so a button
+   inside the group keeps its own ring. */
+@utility ok-focus-ring-group {
+  &:has(input:focus-visible, textarea:focus-visible) {
+    outline: var(--ok-ring-width) solid var(--ok-ring-color);
+    outline-offset: var(--ok-ring-offset);
   }
 }
 

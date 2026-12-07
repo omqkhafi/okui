@@ -13,6 +13,7 @@ export const DURATION_MS = {
   ripple: 800,
   swapIn: 180,
   swapOut: 120,
+  shake: 450,
 } as const;
 
 export const DURATION = Object.fromEntries(

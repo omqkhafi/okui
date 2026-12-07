@@ -36,8 +36,8 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
-import { resolveMessages } from "@/lib/okui/messages";
 import { DURATION, DURATION_MS, EASE_OUT, SPRING_SWAP } from "@/lib/okui/motion";
+import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
 // The touch target of a size: the hit minimum, or the control itself where neighbors sit close.
@@ -96,14 +96,6 @@ type PressSource = Parameters<
 
 // How long the success text stays before the button returns to idle.
 const RESULT_HOLD_MS = 1500;
-
-// Only development builds warn, in the language of the page.
-const warned = new Set<string>();
-function warnDev(key: "iconButtonNeedsLabel" | "groupNeedsLabel") {
-  if (process.env.NODE_ENV === "production" || warned.has(key)) return;
-  warned.add(key);
-  console.warn(`[okui] ${resolveMessages(document.documentElement.lang)[key]}`);
-}
 
 // What UI SDK reports as the source of a press, as the feedback seam names it. A press with no
 // person or agent behind it ("programmatic") is not a user activation and makes no feedback.
@@ -207,7 +199,7 @@ function Button({
   const named = Boolean(props["aria-label"] || props["aria-labelledby"]);
 
   React.useEffect(() => {
-    if (iconOnly && !named) warnDev("iconButtonNeedsLabel");
+    if (iconOnly && !named) warnOnce("iconButtonNeedsLabel");
   }, [iconOnly, named]);
 
   React.useEffect(() => () => clearTimeout(hold.current), []);
@@ -471,7 +463,7 @@ function ButtonGroup({
 }: React.ComponentProps<"div"> & VariantProps<typeof buttonGroupVariants>) {
   const named = Boolean(props["aria-label"] || props["aria-labelledby"]);
   React.useEffect(() => {
-    if (!named) warnDev("groupNeedsLabel");
+    if (!named) warnOnce("groupNeedsLabel");
   }, [named]);
   return (
     <div
