@@ -87,10 +87,11 @@ test.describe("layout", () => {
       "page",
     );
     // Planned components are visible but are not links.
-    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Button" });
+    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Label" });
     await expect(planned).toBeVisible();
     await expect(planned).toContainText("Soon");
-    await expect(nav.getByRole("link", { name: "Button" })).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: "Label" })).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: /^Button/ })).toBeVisible();
   });
 
   test("a sidebar group collapses and opens again", async ({ page }) => {
@@ -132,7 +133,7 @@ test.describe("layout", () => {
   }) => {
     await open(page, "/en/components/icon");
     const pager = page.getByRole("navigation", { name: "Pages" });
-    await expect(pager.getByRole("link", { name: /Previous\s*Components/ })).toBeVisible();
+    await expect(pager.getByRole("link", { name: /Previous\s*Button/ })).toBeVisible();
     await expect(pager.getByRole("link", { name: /Next\s*Themes/ })).toBeVisible();
     await expect(page.getByRole("link", { name: "Edit on GitHub" })).toHaveAttribute(
       "href",
@@ -411,7 +412,8 @@ test.describe("home", () => {
     );
 
     const soon = page.getByRole("region", { name: "Coming soon" });
-    await expect(soon.getByRole("listitem")).toHaveCount(16);
+    await expect(soon.getByRole("listitem")).toHaveCount(15);
+    await expect(soon.getByText("Button")).toHaveCount(0);
   });
 });
 
@@ -439,7 +441,8 @@ test("the components index lists the items and the coming soon section", async (
   const main = page.getByRole("main");
   await expect(main.locator(".cards").getByRole("link", { name: /Icon/ })).toBeVisible();
   await expect(main.getByRole("heading", { name: "Coming soon" })).toBeVisible();
-  await expect(main.getByRole("link", { name: "Button" })).toHaveCount(0);
+  await expect(main.locator(".cards").getByRole("link", { name: /Button/ })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Label" })).toHaveCount(0);
 });
 
 for (const endpoint of registryEndpoints()) {

@@ -4,6 +4,9 @@ export const en = {
   loading: "Loading",
   done: "Done",
   tryAgain: "Try again",
+  confirmByPerson: "A person must confirm this action",
+  iconButtonNeedsLabel: "An icon-only Button needs an aria-label.",
+  groupNeedsLabel: "A ButtonGroup needs an aria-label or aria-labelledby.",
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -13,6 +16,9 @@ export const ar: Messages = {
   loading: "جارٍ التحميل",
   done: "تم",
   tryAgain: "حاول مرة أخرى",
+  confirmByPerson: "يجب أن يؤكد شخص هذا الإجراء",
+  iconButtonNeedsLabel: "يحتاج الزر الذي يحوي أيقونة فقط إلى aria-label.",
+  groupNeedsLabel: "تحتاج مجموعة الأزرار إلى aria-label أو aria-labelledby.",
 };
 
 export type Locale = "ar" | "en";

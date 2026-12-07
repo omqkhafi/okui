@@ -110,6 +110,25 @@ for (const def of selected(HOSTS)) {
       ).toEqual(["@hugeicons/core-free-icons", "@hugeicons/react"]);
     });
 
+    test("button installs against the host's own cn, with pinned dependencies", async () => {
+      const r = await report(def.name);
+      const installed = await Bun.file(
+        join(r.host.dir, `${r.host.src}components/okui/button.tsx`),
+      ).text();
+      expect(installed).toContain(`from "${r.host.alias}lib/utils"`);
+      expect(installed).toContain(`from "${r.host.alias}components/okui/icon"`);
+      // cn is the host's own; the item ships no copy of it.
+      expect(Object.keys(r.items.files)).not.toContain(`${r.host.src}lib/okui/utils.ts`);
+      const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
+      const registryItem = registryJson.items.find(
+        (item: { name: string }) => item.name === "button",
+      );
+      for (const dependency of registryItem.dependencies as string[]) {
+        const at = dependency.lastIndexOf("@");
+        expect(pkg.dependencies[dependency.slice(0, at)]).toBe(dependency.slice(at + 1));
+      }
+    });
+
     test("the layer line comes before Tailwind's import", async () => {
       const r = await report(def.name);
       const globals = r.items.globals;
@@ -130,7 +149,7 @@ for (const def of selected(HOSTS)) {
       expect(r.items.typecheck.output).toBe("");
     });
 
-    test("no pixel change: foundation, icon and feedback only add --ok-* and ok-* CSS", async () => {
+    test("no pixel change: foundation, icon, feedback and button only add --ok-* and ok-* CSS", async () => {
       const r = await report(def.name);
       const { added, removed } = diffCss(r.baseline.css, r.items.css);
       expect(removed.map(describeEntry)).toEqual([]);
@@ -140,6 +159,7 @@ for (const def of selected(HOSTS)) {
       expect(compiled).toContain("--ok-ease-out");
       expect(compiled).toMatch(/\.ok-press/);
       expect(compiled).toMatch(/\.ok-focus-ring/);
+      expect(compiled).toMatch(/\.ok-spinner/);
     });
 
     test("no host color token or stock rule in the source CSS changed before the theme", async () => {
@@ -148,7 +168,7 @@ for (const def of selected(HOSTS)) {
       expect(removed.map((node) => node.id)).toEqual([]);
       for (const node of added) {
         expect(node.id).toMatch(
-          /^(@layer (ui-sdk, ok|ok)|@utility ok-.*|@media \(hover: hover\))$/,
+          /^(@layer (ui-sdk, ok|ok)|@utility ok-.*|@keyframes ok-.*|@media \(hover: hover\))$/,
         );
       }
     });
@@ -193,10 +213,14 @@ for (const def of selected(PROBES)) {
         expect(Object.keys(r.files ?? {})).toContain("lib/okui/messages.ts");
         expect(Object.keys(r.files ?? {})).not.toContain("app/lib/okui/messages.ts");
         expect(r.typecheck?.code).not.toBe(0);
+        // Every file that imports through the alias fails, and each failure is an unresolved module.
         const errors = r.typecheck?.output.trim().split("\n") ?? [];
-        expect(errors).toHaveLength(1);
-        expect(errors[0]).toContain("hooks/okui/use-messages.tsx");
-        expect(errors[0]).toContain("TS2307");
+        expect(errors.length).toBeGreaterThan(0);
+        for (const error of errors) {
+          expect(error).toMatch(/^(hooks|components|lib)\/okui\//);
+          expect(error).toContain("TS2307");
+        }
+        expect(errors.some((error) => error.includes("hooks/okui/use-messages.tsx"))).toBe(true);
       });
     }
     if (kind === "none") {

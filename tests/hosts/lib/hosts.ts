@@ -37,7 +37,7 @@ export const PROBES: HostDef[] = [
   { name: "alias-none", src: false, stock: [], alias: { kind: "none" } },
 ];
 
-export const ITEMS = ["foundation", "icon", "feedback"] as const;
+export const ITEMS = ["foundation", "icon", "feedback", "button"] as const;
 
 export type Host = {
   def: HostDef;
@@ -148,14 +148,15 @@ export function typecheck(h: Host): Promise<RunResult> {
   });
 }
 
-// A page that uses the installed code with only ok-* classes, so Tailwind compiles those utilities
-// and the host's typecheck and build exercise Icon, the messages hook and the feedback seam.
+// A page that uses the installed code, so Tailwind compiles the utilities and the host's typecheck
+// and build exercise Icon, the messages hook, the feedback seam, Button and ButtonGroup.
 export async function writeProbePage(h: Host): Promise<string> {
   const rel = `${h.src}app/okui-probe/page.tsx`;
   const source = `"use client";
 
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 
+import { Button, ButtonGroup, ButtonGroupSeparator } from "${h.alias}components/okui/button";
 import { Icon } from "${h.alias}components/okui/icon";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
@@ -167,14 +168,29 @@ function Probe() {
   const messages = useMessages("ar");
   const emit = useFeedback();
   return (
-    <button
-      type="button"
-      className="ok-press ok-focus-ring ok-hover ok-text"
-      data-ease={EASE_OUT.join(",")}
-      onClick={() => emit("press", { source: "pointer" })}
-    >
-      <Icon icon={ArrowLeft01Icon} aria-label={messages.done} />
-    </button>
+    <div data-ease={EASE_OUT.join(",")}>
+      <button
+        type="button"
+        className="ok-press ok-focus-ring ok-hover ok-text"
+        onClick={() => emit("press", { source: "pointer" })}
+      >
+        <Icon icon={ArrowLeft01Icon} aria-label={messages.done} />
+      </button>
+      <ButtonGroup aria-label="Probe actions">
+        <Button variant="outline" ripple onClick={() => new Promise<void>((done) => done())}>
+          <Icon icon={ArrowLeft01Icon} data-icon="inline-start" />
+          Back
+        </Button>
+        <ButtonGroupSeparator />
+        <Button loadingText="Saving" successText="Saved" onClick={async () => undefined}>
+          Save
+        </Button>
+        <Button size="icon" variant="destructive" aria-label="Remove" />
+        <Button render={<a href="/" />} variant="link">
+          Home
+        </Button>
+      </ButtonGroup>
+    </div>
   );
 }
 

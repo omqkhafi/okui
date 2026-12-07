@@ -4,7 +4,6 @@
 import type { Locale } from "./locale";
 
 export const PLANNED: readonly { id: string; en: string; ar: string }[] = [
-  { id: "button", en: "Button", ar: "الزر" },
   { id: "label", en: "Label", ar: "التسمية" },
   { id: "input", en: "Input", ar: "حقل الإدخال" },
   { id: "textarea", en: "Textarea", ar: "منطقة النص" },

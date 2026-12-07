@@ -11,8 +11,12 @@ describe("messages", () => {
   });
 
   test("seed strings", () => {
-    expect(en).toEqual({ loading: "Loading", done: "Done", tryAgain: "Try again" });
-    expect(ar).toEqual({ loading: "جارٍ التحميل", done: "تم", tryAgain: "حاول مرة أخرى" });
+    expect(en.loading).toBe("Loading");
+    expect(en.done).toBe("Done");
+    expect(en.tryAgain).toBe("Try again");
+    expect(ar.loading).toBe("جارٍ التحميل");
+    expect(ar.done).toBe("تم");
+    expect(ar.tryAgain).toBe("حاول مرة أخرى");
   });
 
   test("every string is non-empty", () => {

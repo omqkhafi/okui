@@ -68,7 +68,7 @@ jobs:
           # Keep in sync with "packageManager" in package.json.
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
-      - run: bunx playwright install --with-deps chromium
+      - run: bunx playwright install --with-deps chromium firefox
       # The e2e specs fetch /r/*.json, which is served from the built registry.
       - run: bun run registry:build
       - run: bun run test:e2e
