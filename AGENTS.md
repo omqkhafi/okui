@@ -49,6 +49,7 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 | `bun run test:e2e`       | Playwright with axe (builds and starts the production server)            | CI job `e2e` (not required)   |
 | `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)       | humans                        |
 | `bun run registry:sync`  | Copies `registry/okui/styles/*.css` into `registry.json` (CSS and theme) | humans, after editing a style |
+| `bun run examples:sync`  | Writes `content/examples/<item>/index.ts`, the list pages load from      | humans, after adding examples |
 | `bun run registry:build` | `shadcn build` into `public/r/`                                          | `verify`, `build`             |
 | `bun run verify`         | typecheck, lint, format:check, test, registry:build                      | CI                            |
 

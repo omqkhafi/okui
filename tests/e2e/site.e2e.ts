@@ -454,3 +454,26 @@ for (const endpoint of registryEndpoints()) {
     expect(await response.json()).toHaveProperty("name");
   });
 }
+
+// Button's own code carries this attribute name. A page ships it only when it shows a Button.
+async function loadsScriptWith(page: Page, url: string, marker: string): Promise<boolean> {
+  const bodies: Promise<string>[] = [];
+  page.on("response", (response) => {
+    if (response.url().endsWith(".js")) bodies.push(response.text());
+  });
+  await open(page, url);
+  await page.waitForLoadState("networkidle");
+  return (await Promise.all(bodies)).some((body) => body.includes(marker));
+}
+
+test.describe("examples are loaded per page", () => {
+  for (const url of ["/en", "/en/installation", "/en/components", "/ar/components/icon"]) {
+    test(`${url} ships no Button code`, async ({ page }) => {
+      expect(await loadsScriptWith(page, url, "data-agent-confirm")).toBe(false);
+    });
+  }
+
+  test("the Button page ships it", async ({ page }) => {
+    expect(await loadsScriptWith(page, "/en/components/button", "data-agent-confirm")).toBe(true);
+  });
+});
