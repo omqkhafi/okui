@@ -1,0 +1,37 @@
+{
+  "name": "okui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "OKUI: Arabic-first, RTL-complete shadcn registry for the OK (Omq Khafi) family.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --bun next dev",
+    "build": "bun run registry:build && bun --bun next build",
+    "typecheck": "bun --bun tsc --noEmit",
+    "lint": "bun --bun oxlint",
+    "format": "bun --bun oxfmt",
+    "format:check": "bun --bun oxfmt --check",
+    "test": "bun test ./tests/unit",
+    "test:e2e": "bun --bun playwright test --pass-with-no-tests",
+    "registry:build": "bun --bun shadcn build",
+    "verify": "bun run typecheck && bun run lint && bun run format:check && bun run test && bun run registry:build"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "shadcn": "^4.24.1",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "bun@1.4.4"
+}

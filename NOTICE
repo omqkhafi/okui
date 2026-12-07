@@ -1,0 +1,12 @@
+OKUI
+Copyright 2026 Omq Khafi
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+OKUI distributes source adapted from, or built on, the projects below. A source
+is listed here in the same PR that first uses it. Each entry names the upstream
+license; the full upstream notice is kept in any file adapted from that source.
+
+- shadcn/ui (https://ui.shadcn.com) - MIT
+- motion (https://motion.dev) - MIT
+- Hugeicons free pack (@hugeicons/core-free-icons) - MIT
+- UI SDK (behavior base) - license and version to be recorded when first used

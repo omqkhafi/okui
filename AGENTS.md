@@ -1,0 +1,115 @@
+# AGENTS.md
+
+Rules for every agent and contributor working in this repository. `CLAUDE.md` only points here.
+
+## What OKUI is
+
+A UI library for the OK (Omq Khafi) family: shadcn-compatible components on the UI SDK behavior base, Arabic-first with full RTL, a light/dark achromatic theme, and future sound support.
+
+It is consumed only through a shadcn registry served at `ui.omqkhafi.dev`. Nothing is published to npm.
+
+Components install into the user's project at `components/okui/<name>.tsx`, never `components/ui/`. Library code goes to `lib/okui/`, hooks to `hooks/okui/`.
+
+## Layout
+
+One Next.js app (App Router, run on Bun) that is both the docs site and the registry host. No monorepo.
+
+| Path                                           | Purpose                                                                     |
+| ---------------------------------------------- | --------------------------------------------------------------------------- |
+| `registry.json`                                | Registry index (shadcn schema). Valid with zero items.                      |
+| `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                    |
+| `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                  |
+| `app/`                                         | The Next.js app (docs site + registry host).                                |
+| `content/`                                     | Docs content.                                                               |
+| `docs/`                                        | Design documents. Do not edit unless the step says so.                      |
+| `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install fixtures (later). |
+| `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.      |
+| `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited.  |
+| `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.      |
+
+`public/r/` is git-ignored: it is derived from `registry.json` and `registry/`, so committing it would add generated diffs and stale-output risk to every PR. `bun run build` runs `registry:build` first, so every deploy and CI run produces it fresh.
+
+## Toolchain
+
+Bun only: `bun install`, `bun run`, `bunx`. No npm, pnpm or yarn anywhere (scripts, CI, docs). Lockfile: `bun.lock`. The Bun version is pinned in `package.json` (`packageManager`) and in `.github/workflows/ci.yml`; change both together.
+
+TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
+
+| Script                   | What it does                                                        | Used by                |
+| ------------------------ | ------------------------------------------------------------------- | ---------------------- |
+| `bun run dev`            | Next dev server                                                     | Playwright, humans     |
+| `bun run build`          | `registry:build` then `next build`                                  | CI                     |
+| `bun run typecheck`      | `tsc --noEmit`                                                      | `verify`               |
+| `bun run lint`           | oxlint                                                              | `verify`               |
+| `bun run format`         | oxfmt, writes files                                                 | humans                 |
+| `bun run format:check`   | oxfmt `--check`                                                     | `verify`               |
+| `bun run test`           | `bun test ./tests/unit`                                             | `verify`               |
+| `bun run test:e2e`       | Playwright (starts the dev server); passes while there are no specs | humans (not in CI yet) |
+| `bun run registry:build` | `shadcn build` into `public/r/`                                     | `verify`, `build`      |
+| `bun run verify`         | typecheck, lint, format:check, test, registry:build                 | CI                     |
+
+Run `bun run verify` before every push. Tool scripts use `bun --bun` so they run on the Bun runtime, not Node. If a tool only works on Node, say so in the PR and propose the fallback; do not switch silently.
+
+## Language
+
+English only in code, docs and commits. Arabic appears only inside product strings and the AR docs pages.
+
+## Licensing
+
+- Every shipped source file starts with `// SPDX-License-Identifier: Apache-2.0`.
+- A file adapted from MIT code also keeps the original copyright and permission notice.
+- `NOTICE` lists the sources: shadcn/ui, UI SDK, Hugeicons free, motion. Add a line there in the same PR that first uses a source.
+- Do not change `LICENSE`.
+
+## Code rules for shipped source (`registry/okui/**`)
+
+- Logical CSS only. Forbidden: `left`, `right`, `ml-`, `mr-`, `pl-`, `pr-`, `text-left`, `text-right`, `rounded-l`, `rounded-r`, `border-l`, `border-r`. Use `start`/`end`, `ms-`, `me-`, `ps-`, `pe-`, `text-start`, `text-end`, `rounded-s`, `rounded-e`, `border-s`, `border-e`.
+- Strings come from `lib/okui/messages.ts` (`ar`, `en`), never inline English.
+- Icons: Hugeicons free pack only.
+- UI SDK is pinned to an exact version.
+- No registry file path or target may contain `components/ui/` (enforced by `tests/unit/registry.test.ts`).
+
+## Agent skills
+
+Installed with the skills CLI (`bunx skills@latest add ...`) for Claude Code, Cursor and Codex. The real files live in `.agents/skills/<name>/` (read directly by Cursor and Codex); `.claude/skills/<name>` is a symlink to them, so there is one copy. `skills-lock.json` pins the upstream commit and hash. Never edit installed skills; refresh with `bunx skills@latest update`.
+
+| Skill    | Source           | Use it when                                                                                                  |
+| -------- | ---------------- | ------------------------------------------------------------------------------------------------------------ |
+| `ui-sdk` | `vercel-labs/ui` | Any work on UI SDK parts, behaviors, rendering, RTL, keyboard/focus/ARIA tests, agent tools.                 |
+| `shadcn` | `shadcn/ui`      | Authoring registry items, `registry.json`, shadcn CLI usage, or checking how a shadcn component is composed. |
+
+Our own skills, `okui` and `okui-component`, will live in `skills/` and be installed into the agent folders from there (added in later steps).
+
+UI SDK work: before writing code, read `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md` and `node_modules/@ui-sdk/react/docs/{llms.txt,core.md,rendering.md}`. They match the pinned version, so they win over the committed copy of the `ui-sdk` skill and over online docs. These paths are available after UI SDK is installed in P01. Until then the committed copies are the only reference. The committed copies are refreshed in the same PR as any UI SDK upgrade.
+
+OKUI rules win over the `shadcn` skill wherever they differ:
+
+- Components install to `components/okui/`, never `components/ui/`. Ignore `components/ui` paths, `@/components/ui/...` imports and `aliases.ui` examples in the skill.
+- No Radix or Base UI patterns (Radix or Base UI imports, `asChild`). Behavior comes from UI SDK parts; where the skill describes `render` for `ui-sdk` projects, the installed UI SDK docs decide.
+- Logical CSS only (see the forbidden list above).
+- Strings come from `lib/okui/messages.ts`, never inline English.
+- Run the shadcn CLI with `bunx --bun shadcn@latest`, never `npx` or `pnpm dlx`, even where the skill says so. This repo is a registry source, not a consumer project, so the skill's project-context commands (`shadcn info`) have no `components.json` to read here.
+
+## Agent operability
+
+Rules for shipped components so that agents can drive them:
+
+- Interactive controls stay on UI SDK parts. No hand-rolled clickable `div`s.
+- Every interactive control has an accessible name.
+- Links are rendered through `Button`.
+- Destructive actions carry `data-agent-confirm`.
+
+The agent contract test that enforces these comes in a later step.
+
+## Pull requests
+
+- Branch from `main`; never commit on `main`.
+- Title: `type(scope): summary`. Types: feat, fix, perf, docs, test, chore, refactor, security. Squash merges.
+- Labels: one `type:` label matching the title, plus `area:` and optionally `needs:` labels.
+- One theme per PR. Docs and decision lines are part of the step.
+- Size and speed are measured and reported in the PR, never used as a failing gate.
+- `.github/workflows/pr-metadata.yml` checks title and type label from the event payload only; it must never check out PR code.
+
+## Claude Code Cloud
+
+`gh pr create/list/merge` and `gh issue create` fail there. Use `gh api` (REST) or the GitHub tools instead, for example `gh api repos/omqkhafi/okui/pulls -f title=... -f head=... -f base=main`.

@@ -1,0 +1,31 @@
+name: PR metadata
+
+# Reads only the event payload. It must never check out or run PR code.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  pr-metadata:
+    name: pr-metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check title format and type label
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          pattern='^(feat|fix|perf|docs|test|chore|refactor|security)\(([a-z0-9-]+)\): .+'
+          if [[ ! "$TITLE" =~ $pattern ]]; then
+            echo "::error::PR title must be 'type(scope): summary' with type in feat, fix, perf, docs, test, chore, refactor, security and a lowercase scope."
+            exit 1
+          fi
+          type="${BASH_REMATCH[1]}"
+          type_labels="$(jq -r '[.[] | select(startswith("type:"))] | join(",")' <<<"$LABELS")"
+          if [[ "$type_labels" != "type:$type" ]]; then
+            echo "::error::Add exactly one type label, and make it match the title type: expected 'type:$type', found '${type_labels:-none}'."
+            exit 1
+          fi
