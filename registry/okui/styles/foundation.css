@@ -155,7 +155,8 @@
 /* A control that shakes once when it turns invalid, or holds something that did. A plain rule for
    the same reason as ok-hover, and the animation never runs under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .ok-shake:is([data-invalid], :has([data-invalid])) {
+  .ok-shake[data-invalid],
+  .ok-shake:has([data-invalid]) {
     animation: ok-shake var(--ok-dur-shake) var(--ok-ease-out);
   }
 }
