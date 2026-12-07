@@ -4,7 +4,7 @@
 import { useMemo, type Ref, type RefCallback } from "react";
 
 /** One ref callback that sets every ref it is given, and clears each one in turn. */
-export function composeRefs<T>(...refs: (Ref<T> | undefined)[]): RefCallback<T> {
+function composeRefs<T>(...refs: (Ref<T> | undefined)[]): RefCallback<T> {
   return (node) => {
     const cleanups = refs.map((ref) => {
       if (typeof ref === "function") return ref(node);
