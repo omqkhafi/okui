@@ -141,6 +141,39 @@ for (const { dir, theme } of COMBOS) {
       await settle(page, "resolve");
     });
 
+    test("one press runs onClick once, and an old result cannot overwrite a newer press", async ({
+      page,
+    }) => {
+      await harness(page, dir, theme);
+      const stateful = page.getByTestId("stateful");
+      // Two activations in the same moment: the second finds the button pending.
+      await stateful.focus();
+      await stateful.evaluate((el) => {
+        (el as HTMLButtonElement).click();
+        (el as HTMLButtonElement).click();
+      });
+      await expect(stateful).toHaveAttribute("data-state", "loading");
+      expect(await queued(page)).toBe(1);
+      await stateful.click({ force: true });
+      await page.keyboard.press("Enter");
+      expect(await queued(page)).toBe(1);
+
+      // The first press settles and shows its result. A second press starts before that result
+      // ends. The first result's timer must not take the second press back to idle.
+      await settle(page, "resolve");
+      await expect(stateful).toHaveAttribute("data-state", "success");
+      await stateful.click();
+      await expect(stateful).toHaveAttribute("data-state", "loading");
+      expect(await queued(page)).toBe(1);
+      await page.waitForTimeout(2000);
+      await expect(stateful).toHaveAttribute("data-state", "loading");
+
+      // Its own result still lands.
+      await settle(page, "resolve");
+      await expect(stateful).toHaveAttribute("data-state", "success");
+      await expect(stateful).toHaveAttribute("data-state", "idle", { timeout: 4000 });
+    });
+
     test("an ordinary async button never flashes a result", async ({ page }) => {
       await harness(page, dir, theme);
       const pending = button(page, "Pending one");
