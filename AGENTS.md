@@ -14,19 +14,19 @@ Components install into the user's project at `components/okui/<name>.tsx`, neve
 
 One Next.js app (App Router, run on Bun) that is both the docs site and the registry host. No monorepo.
 
-| Path                                           | Purpose                                                                     |
-| ---------------------------------------------- | --------------------------------------------------------------------------- |
-| `registry.json`                                | Registry index (shadcn schema). Valid with zero items.                      |
-| `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                    |
-| `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                  |
-| `app/`                                         | The Next.js app (docs site + registry host).                                |
-| `content/`                                     | Docs content.                                                               |
-| `docs/`                                        | Design documents. Do not edit unless the step says so.                      |
-| `scripts/`                                     | Repo tooling run by Bun (`registry:sync`). Never shipped.                   |
-| `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install fixtures (later). |
-| `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.      |
-| `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited.  |
-| `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.      |
+| Path                                           | Purpose                                                                    |
+| ---------------------------------------------- | -------------------------------------------------------------------------- |
+| `registry.json`                                | Registry index (shadcn schema). Valid with zero items.                     |
+| `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                   |
+| `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                 |
+| `app/`                                         | The Next.js app (docs site + registry host).                               |
+| `content/`                                     | Docs content.                                                              |
+| `docs/`                                        | Design documents. Do not edit unless the step says so.                     |
+| `scripts/`                                     | Repo tooling run by Bun (`registry:sync`). Never shipped.                  |
+| `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below). |
+| `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.     |
+| `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited. |
+| `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.     |
 
 `public/r/` is git-ignored: it is derived from `registry.json` and `registry/`, so committing it would add generated diffs and stale-output risk to every PR. `bun run build` runs `registry:build` first, so every deploy and CI run produces it fresh.
 
@@ -45,6 +45,7 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 | `bun run format`         | oxfmt, writes files                                                      | humans                        |
 | `bun run format:check`   | oxfmt `--check`                                                          | `verify`                      |
 | `bun run test`           | `bun test ./tests/unit`                                                  | `verify`                      |
+| `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them   | CI job `hosts` (not required) |
 | `bun run test:e2e`       | Playwright (starts the dev server); passes while there are no specs      | humans (not in CI yet)        |
 | `bun run registry:sync`  | Copies `registry/okui/styles/*.css` into `registry.json` (CSS and theme) | humans, after editing a style |
 | `bun run registry:build` | `shadcn build` into `public/r/`                                          | `verify`, `build`             |
@@ -91,6 +92,12 @@ OKUI rules win over the `shadcn` skill wherever they differ:
 - Logical CSS only (see the forbidden list above).
 - Strings come from `lib/okui/messages.ts`, never inline English.
 - Run the shadcn CLI with `bunx --bun shadcn@latest`, never `npx` or `pnpm dlx`, even where the skill says so. This repo is a registry source, not a consumer project, so the skill's project-context commands (`shadcn info`) have no `components.json` to read here.
+
+## Install harness
+
+`bun run test:hosts` builds the registry, serves `public/r` from the test process, generates Next hosts (fresh, default base, UI SDK base, Radix, each with and without `src/`, plus alias probes) into `tests/hosts/.work/` (git-ignored), runs `bunx --bun shadcn@latest add <local url>` per item, and builds each host with `bun --bun run build`. It needs network access for npm and the shadcn registry, and takes minutes. A host must declare `"@okui": "<registry>/{name}.json"` under `registries` in `components.json`, because `icon` depends on `@okui/foundation`; the harness does the same.
+
+Helpers: `lib/registry.ts` serves, `lib/hosts.ts` generates and installs, `lib/inspect.ts` snapshots and diffs files and CSS, `hosts.test.ts` holds every assertion. Env: `OKUI_HOSTS_ONLY=fresh,shadcn-base` runs a subset, `OKUI_HOSTS_CONCURRENCY` sets parallel hosts, `OKUI_HOSTS_SHADCN` and `OKUI_HOSTS_CREATE_NEXT_APP` pin tool versions (default `latest`).
 
 ## Agent operability
 
