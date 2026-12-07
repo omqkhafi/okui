@@ -1,0 +1,181 @@
+// SPDX-License-Identifier: Apache-2.0
+// The MDX pipeline: one parser and one list of remark plugins, used by the page renderer, the
+// outline (headings), the search index and the Markdown export, so they can never disagree.
+import type { Code, Heading, Root, RootContent } from "mdast";
+import type { MdxJsxAttribute, MdxJsxFlowElement } from "mdast-util-mdx-jsx";
+import remarkGfm from "remark-gfm";
+import remarkMdx from "remark-mdx";
+import remarkParse from "remark-parse";
+import { unified, type Plugin } from "unified";
+import { visit } from "unist-util-visit";
+import { VFile } from "vfile";
+
+import type { Locale } from "./locale";
+import { siteMessages } from "./messages";
+import { textOf } from "./text";
+
+export type OutlineHeading = { depth: 2 | 3; id: string; text: string };
+
+declare module "vfile" {
+  interface DataMap {
+    headings: OutlineHeading[];
+  }
+}
+
+// A heading ends with an MDX comment that names its anchor: `## Usage {/* #usage */}`. The id is
+// the same in every locale, so a link to a section survives a language switch.
+const ID_COMMENT = /^\s*\/\*\s*#([a-z][\w-]*)\s*\*\/\s*$/;
+
+/** Read the anchor off a heading and remove the comment from it. */
+function takeHeadingId(heading: Heading): string | undefined {
+  const last = heading.children.at(-1) as { type: string; value?: string } | undefined;
+  const id =
+    last?.type === "mdxTextExpression" ? ID_COMMENT.exec(last.value ?? "")?.[1] : undefined;
+  if (!id) return undefined;
+  heading.children.pop();
+  const tail = heading.children.at(-1);
+  if (tail?.type === "text") tail.value = tail.value.trimEnd();
+  return id;
+}
+
+// Gives every h2 and h3 its id, and fails the build when one has none or two share one.
+const remarkHeadingIds: Plugin<[], Root> = () => (tree, file) => {
+  const seen = new Set<string>();
+  const headings: OutlineHeading[] = [];
+  visit(tree, "heading", (node) => {
+    const id = takeHeadingId(node);
+    if (node.depth === 1) throw new Error(`${file.path}: the page title is the only h1`);
+    if (node.depth > 3) return;
+    if (!id) throw new Error(`${file.path}: heading "${textOf(node)}" needs {/* #id */}`);
+    if (seen.has(id)) throw new Error(`${file.path}: duplicate heading id "${id}"`);
+    seen.add(id);
+    node.data = { ...node.data, hProperties: { id } };
+    headings.push({ depth: node.depth as 2 | 3, id, text: textOf(node) });
+  });
+  file.data.headings = headings;
+};
+
+/** A fence info string such as `tsx title="app/layout.tsx" {2,4-5}`. */
+export function parseFenceMeta(meta: string | null | undefined): {
+  title?: string;
+  lines: number[];
+} {
+  const text = meta ?? "";
+  const title = /title=(?:"([^"]*)"|'([^']*)'|(\S+))/.exec(text);
+  const lines: number[] = [];
+  for (const part of (/\{([\d,\s-]+)\}/.exec(text)?.[1] ?? "").split(",")) {
+    const [from, to = from] = part.trim().split("-").map(Number);
+    if (from && to) for (let n = from; n <= to; n++) lines.push(n);
+  }
+  return { title: title ? (title[1] ?? title[2] ?? title[3]) : undefined, lines };
+}
+
+function attr(name: string, value: string): MdxJsxAttribute {
+  return { type: "mdxJsxAttribute", name, value };
+}
+
+function jsx(name: string, attributes: Record<string, string | undefined> = {}): MdxJsxFlowElement {
+  return {
+    type: "mdxJsxFlowElement",
+    name,
+    attributes: Object.entries(attributes).flatMap(([key, value]) =>
+      value === undefined ? [] : [attr(key, value)],
+    ),
+    children: [],
+  };
+}
+
+// Turns every fence into <CodeBlock>, which highlights it on the server. Only for rendering: the
+// outline and the Markdown export keep the plain `code` nodes.
+const remarkCodeBlocks: Plugin<[], Root> = () => (tree) => {
+  visit(tree, "code", (node: Code, index, parent) => {
+    if (index === undefined || !parent) return;
+    const { title, lines } = parseFenceMeta(node.meta);
+    parent.children[index] = jsx("CodeBlock", {
+      code: node.value,
+      lang: node.lang ?? "text",
+      title,
+      lines: lines.length ? lines.join(",") : undefined,
+    });
+  });
+};
+
+/** What the page template needs to know about a page. */
+export type TemplateOptions = {
+  locale: Locale;
+  kind: "home" | "doc" | "component" | "index";
+  group: string;
+  item?: string;
+  example?: string;
+  related: string[];
+};
+
+// A heading made by the template carries its anchor the same way an authored one does.
+function templateHeading(text: string, id: string): Heading {
+  return {
+    type: "heading",
+    depth: 2,
+    children: [
+      { type: "text", value: `${text} ` },
+      { type: "mdxTextExpression", value: `/* #${id} */` },
+    ],
+  };
+}
+
+// The part of a page that is the same for every page of its kind: the preview stage and the
+// install block of a component page, the page list of an index page, the related pages.
+const remarkTemplate: Plugin<[TemplateOptions], Root> = (options) => (tree) => {
+  const m = siteMessages[options.locale];
+  const before: RootContent[] = [];
+  const after: RootContent[] = [];
+  if (options.kind === "component") {
+    if (options.example) before.push(jsx("ComponentPreview", { name: options.example }));
+    if (options.item) {
+      before.push(
+        templateHeading(m.installation, "installation"),
+        jsx("InstallBlock", { item: options.item }),
+      );
+    }
+  }
+  if (options.kind === "index") {
+    after.push(
+      templateHeading(m.available, "available"),
+      jsx("SectionPages", { group: options.group }),
+    );
+    if (options.group === "components") {
+      after.push(templateHeading(m.comingSoon, "coming-soon"), jsx("PlannedList"));
+    }
+  }
+  if (options.related.length > 0) {
+    after.push(
+      templateHeading(m.related, "related"),
+      jsx("Related", { to: options.related.join(",") }),
+    );
+  }
+  tree.children = [...before, ...tree.children, ...after];
+};
+
+/** The remark plugins every use of a page's source shares. */
+export function pagePlugins(options: TemplateOptions) {
+  return [remarkGfm, [remarkTemplate, options], remarkHeadingIds] as const;
+}
+
+/** The same, plus the plugin that only rendering needs. */
+export function renderPlugins(options: TemplateOptions) {
+  return [...pagePlugins(options), remarkCodeBlocks] as const;
+}
+
+/** The syntax tree of a page, template included, and its h2 and h3 headings. */
+export function parseBody(
+  body: string,
+  path: string,
+  options: TemplateOptions,
+): { tree: Root; headings: OutlineHeading[] } {
+  const processor = unified()
+    .use(remarkParse)
+    .use(remarkMdx)
+    .use(pagePlugins(options) as never);
+  const file = new VFile({ path, value: body });
+  const tree = processor.runSync(processor.parse(file), file) as Root;
+  return { tree, headings: file.data.headings ?? [] };
+}

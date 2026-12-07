@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { SiteRoot } from "../_components/site-root";
+import { SiteRoot } from "../_components/layout/site-root";
 
 export const metadata: Metadata = { title: { default: "OKUI", template: "%s · OKUI" } };
 

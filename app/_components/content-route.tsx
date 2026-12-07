@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
-// What app/<locale>/[[...slug]]/page.tsx and not-found.tsx do, once for both locales.
+// What app/<locale>/[[...slug]]/page.tsx, and not-found.tsx do, once for both locales.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getPage, getPages } from "../_lib/content";
 import { localePath, type Locale } from "../_lib/locale";
-import { siteMessages } from "../_lib/messages";
-import { PageView } from "./page-view";
+import { REPO_URL, siteMessages } from "../_lib/messages";
+import { HomePage } from "./home/home-page";
+import { DocPage } from "./layout/doc-page";
+import { SearchTrigger } from "./layout/search";
+import { SiteFrame } from "./layout/site-frame";
 
 export type RouteProps = { params: Promise<{ slug?: string[] }> };
 
@@ -29,20 +32,44 @@ export async function contentMetadata(locale: Locale, { params }: RouteProps): P
 export async function ContentRoute({ locale, params }: RouteProps & { locale: Locale }) {
   const page = getPage(locale, (await params).slug ?? []);
   if (!page) notFound();
-  return <PageView page={page} />;
+  return page.kind === "home" ? <HomePage page={page} /> : <DocPage page={page} />;
 }
 
 export function NotFoundView({ locale }: { locale: Locale }) {
   const m = siteMessages[locale];
+  const links = [
+    { label: m.backHome, href: localePath(locale, "/") },
+    { label: m.nav.installation, href: localePath(locale, "/installation") },
+    { label: m.nav.components, href: localePath(locale, "/components") },
+    { label: m.nav.themes, href: localePath(locale, "/themes") },
+  ];
   return (
-    <section>
-      <h1 className="text-3xl font-semibold">{m.notFoundTitle}</h1>
-      <p className="mt-3 text-lg text-muted-foreground">{m.notFoundBody}</p>
-      <p className="mt-6">
-        <Link className="ok-focus-ring underline underline-offset-4" href={localePath(locale, "/")}>
-          {m.backHome}
-        </Link>
-      </p>
-    </section>
+    <SiteFrame locale={locale}>
+      <section className="not-found" aria-labelledby="not-found-title">
+        <p className="not-found-code" aria-hidden="true">
+          404
+        </p>
+        <h1 id="not-found-title" className="ok-text">
+          {m.notFoundTitle}
+        </h1>
+        <p className="page-lead ok-text">{m.notFoundBody}</p>
+        <SearchTrigger label={m.search} />
+        <h2 className="not-found-links-title">{m.notFoundLinks}</h2>
+        <ul className="not-found-links">
+          {links.map((link) => (
+            <li key={link.href}>
+              <Link className="link-quiet ok-focus-ring" href={link.href}>
+                {link.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <a className="link-quiet ok-focus-ring" href={REPO_URL}>
+              {m.repository}
+            </a>
+          </li>
+        </ul>
+      </section>
+    </SiteFrame>
   );
 }

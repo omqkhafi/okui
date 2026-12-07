@@ -1,14 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
-// The one place that reads content/<locale>/**/*.md. Pages, tests and (later) generated outputs
-// all start from `getPages`.
+// The one place that reads content/<locale>/**/*.mdx. Pages, navigation, search, the Markdown
+// export and the tests all start from `getPages`.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { Lexer, type Token, type TokensList } from "marked";
+import type { Root } from "mdast";
+import { parse as parseYaml } from "yaml";
 
 import type { Locale } from "./locale";
+import { parseBody, type OutlineHeading, type TemplateOptions } from "./mdx";
 
-export type PageKind = "home" | "doc" | "component" | "index";
+export const GROUPS = ["introduction", "components", "themes"] as const;
+export type Group = (typeof GROUPS)[number];
+export const STATUSES = ["new", "beta", "stable"] as const;
+export type Status = (typeof STATUSES)[number];
+export const KINDS = ["home", "doc", "component", "index"] as const;
+export type PageKind = (typeof KINDS)[number];
 
 export type Page = {
   locale: Locale;
@@ -16,65 +23,82 @@ export type Page = {
   slug: string[];
   /** Locale-free site path, for example "/components/icon". */
   path: string;
+  /** The source file, relative to the repository root. */
+  file: string;
   title: string;
   description: string;
   kind: PageKind;
+  group: Group;
   order: number;
-  /** Registry item to install, for the install block of a component page. */
+  status?: Status;
+  /** Registry item the page installs. Component pages need one. */
   item?: string;
-  /** Name of the live preview in app/_components/previews.tsx. */
-  preview?: string;
-  /** Names listed as coming soon on an index page. */
-  soon: string[];
-  tokens: TokensList;
+  /** Example shown on the preview stage, for example "icon/basic". */
+  example?: string;
+  /** Locale-free paths of related pages. */
+  related: string[];
+  /** What the page template was built from; render and export use the same options. */
+  template: TemplateOptions;
+  body: string;
+  tree: Root;
+  headings: OutlineHeading[];
 };
 
-const KINDS: readonly PageKind[] = ["home", "doc", "component", "index"];
 const CONTENT_ROOT = join(/* turbopackIgnore: true */ process.cwd(), "content");
 
 function walk(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
-    return entry.isDirectory() ? walk(path) : entry.name.endsWith(".md") ? [path] : [];
+    return entry.isDirectory() ? walk(path) : entry.name.endsWith(".mdx") ? [path] : [];
   });
 }
 
-function splitFrontmatter(source: string, file: string) {
-  const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(source);
-  if (!match) throw new Error(`${file}: missing frontmatter`);
-  const meta: Record<string, string> = {};
-  for (const line of (match[1] ?? "").split("\n")) {
-    const colon = line.indexOf(":");
-    if (colon > 0) meta[line.slice(0, colon).trim()] = line.slice(colon + 1).trim();
+function oneOf<T extends string>(value: unknown, options: readonly T[], file: string, key: string) {
+  if (!options.includes(value as T)) {
+    throw new Error(`${file}: "${key}" must be one of ${options.join(", ")}`);
   }
-  return { meta, body: match[2] ?? "" };
+  return value as T;
 }
 
 function loadPage(locale: Locale, file: string): Page {
-  const { meta, body } = splitFrontmatter(readFileSync(file, "utf8"), file);
-  const kind = meta.kind as PageKind;
-  if (!meta.title || !meta.description || !KINDS.includes(kind)) {
-    throw new Error(`${file}: frontmatter needs title, description and a valid kind`);
+  const source = readFileSync(file, "utf8");
+  const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(source);
+  if (!match) throw new Error(`${file}: missing frontmatter`);
+  const meta = (parseYaml(match[1] ?? "") ?? {}) as Record<string, unknown>;
+  const body = match[2] ?? "";
+  if (typeof meta.title !== "string" || typeof meta.description !== "string") {
+    throw new Error(`${file}: frontmatter needs title and description`);
   }
-  const rel = file.slice(join(CONTENT_ROOT, locale).length + 1).replace(/\.md$/, "");
+  const kind = oneOf(meta.kind, KINDS, file, "kind");
+  const rel = file.slice(join(CONTENT_ROOT, locale).length + 1).replace(/\.mdx$/, "");
   const slug = rel
     .split(/[\\/]/)
     .filter((part, i, all) => !(part === "index" && i === all.length - 1));
+  const group = oneOf(meta.group, GROUPS, file, "group");
+  const item = typeof meta.item === "string" ? meta.item : undefined;
+  const example = typeof meta.example === "string" ? meta.example : undefined;
+  const related = Array.isArray(meta.related) ? meta.related.map(String) : [];
+  if (kind === "component" && !item) throw new Error(`${file}: a component page needs "item"`);
+  const template: TemplateOptions = { locale, kind, group, item, example, related };
+  const { tree, headings } = parseBody(body, file, template);
   return {
     locale,
     slug,
     path: slug.length ? `/${slug.join("/")}` : "/",
+    file: `content/${locale}/${rel}.mdx`,
     title: meta.title,
     description: meta.description,
     kind,
-    order: Number(meta.order ?? 100),
-    item: meta.item,
-    preview: meta.preview,
-    soon: (meta.soon ?? "")
-      .split(",")
-      .map((name) => name.trim())
-      .filter(Boolean),
-    tokens: new Lexer().lex(body),
+    group,
+    order: typeof meta.order === "number" ? meta.order : 100,
+    status: meta.status === undefined ? undefined : oneOf(meta.status, STATUSES, file, "status"),
+    item,
+    example,
+    related,
+    template,
+    body,
+    tree,
+    headings,
   };
 }
 
@@ -86,7 +110,8 @@ export function getPages(locale: Locale): Page[] {
     pages = walk(join(CONTENT_ROOT, locale))
       .map((file) => loadPage(locale, file))
       .sort((a, b) => a.order - b.order || a.path.localeCompare(b.path));
-    cache.set(locale, pages);
+    // Edits show up on reload in development; a production build reads each file once.
+    if (process.env.NODE_ENV === "production") cache.set(locale, pages);
   }
   return pages;
 }
@@ -96,26 +121,6 @@ export function getPage(locale: Locale, slug: string[]): Page | undefined {
   return getPages(locale).find((page) => page.path === path);
 }
 
-// The pages directly below a section, for example "components", without the section's own index.
-export function getSectionPages(locale: Locale, section: string): Page[] {
-  return getPages(locale).filter((page) => page.slug.length === 2 && page.slug[0] === section);
-}
-
-// A heading may end with `{#id}`; the id keeps anchors identical across locales.
-export function splitHeading(text: string): { text: string; id?: string } {
-  const match = /^(.*?)\s*\{#([\w-]+)\}\s*$/.exec(text);
-  return match ? { text: match[1] ?? text, id: match[2] } : { text };
-}
-
-// A fence's info string is "<lang> [title]", for example "json components.json".
-export function splitFence(info: string | undefined): { lang: string; title?: string } {
-  const [lang = "", ...title] = (info ?? "").trim().split(/\s+/);
-  return { lang, title: title.join(" ") || undefined };
-}
-
-export function isToken<T extends Token["type"]>(
-  token: Token,
-  type: T,
-): token is Extract<Token, { type: T }> {
-  return token.type === type;
+export function getPageByPath(locale: Locale, path: string): Page | undefined {
+  return getPages(locale).find((page) => page.path === path);
 }
