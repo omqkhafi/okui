@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: Apache-2.0
+import Link from "next/link";
+
+import { getPageByPath, type Group, type Page } from "../../_lib/content";
+import { localePath, type Locale } from "../../_lib/locale";
+import { siteMessages } from "../../_lib/messages";
+import { getReadingOrder } from "../../_lib/nav";
+import { plannedItems } from "../../_lib/planned";
+import { StatusBadge } from "../status-badge";
+
+function PageCards({ pages, locale }: { pages: Page[]; locale: Locale }) {
+  return (
+    <ul className="cards">
+      {pages.map((page) => (
+        <li key={page.path}>
+          <Link href={localePath(locale, page.path)} className="card ok-focus-ring ok-hover">
+            <span className="card-title">
+              {page.title}
+              {page.status ? <StatusBadge locale={locale} status={page.status} /> : null}
+            </span>
+            <span className="card-text">{page.description}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Cards for the pages of one sidebar group, without its overview page. */
+export function SectionPages({ group, locale }: { group: Group; locale: Locale }) {
+  const pages = getReadingOrder(locale).filter(
+    (page) => page.group === group && page.kind !== "index",
+  );
+  return <PageCards pages={pages} locale={locale} />;
+}
+
+/** Cards for the pages named in the page's `related` list. */
+export function Related({ to, locale }: { to: string; locale: Locale }) {
+  const pages = to
+    .split(",")
+    .map((path) => getPageByPath(locale, path))
+    .filter((page): page is Page => page !== undefined);
+  return <PageCards pages={pages} locale={locale} />;
+}
+
+/** The planned components, each marked as planned. */
+export function PlannedList({ locale }: { locale: Locale }) {
+  const m = siteMessages[locale];
+  return (
+    <ul className="planned">
+      {plannedItems(locale).map((item) => (
+        <li key={item.id}>
+          <span>{item.title}</span>
+          <span className="badge">{m.planned}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}

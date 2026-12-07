@@ -20,7 +20,7 @@ One Next.js app (App Router, run on Bun) that is both the docs site and the regi
 | `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                   |
 | `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                 |
 | `app/`                                         | The Next.js app (docs site + registry host).                               |
-| `content/<locale>/`                            | Docs content as Markdown, `en` and `ar` with the same structure.           |
+| `content/<locale>/`, `content/examples/`       | Docs pages as MDX (`en`, `ar`, same structure) and live example TSX files. |
 | `docs/`                                        | Design documents. Do not edit unless the step says so.                     |
 | `scripts/`                                     | Repo tooling run by Bun (`registry:sync`). Never shipped.                  |
 | `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below). |
@@ -36,20 +36,21 @@ Bun only: `bun install`, `bun run`, `bunx`. No npm, pnpm or yarn in scripts, CI 
 
 TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 
-| Script                   | What it does                                                              | Used by                       |
-| ------------------------ | ------------------------------------------------------------------------- | ----------------------------- |
-| `bun run dev`            | Next dev server                                                           | Playwright, humans            |
-| `bun run build`          | `registry:build` then `next build`                                        | CI                            |
-| `bun run typecheck`      | `tsc --noEmit`                                                            | `verify`                      |
-| `bun run lint`           | oxlint                                                                    | `verify`                      |
-| `bun run format`         | oxfmt, writes files                                                       | humans                        |
-| `bun run format:check`   | oxfmt `--check`                                                           | `verify`                      |
-| `bun run test`           | `bun test ./tests/unit`                                                   | `verify`                      |
-| `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them    | CI job `hosts` (not required) |
-| `bun run test:e2e`       | Playwright with axe (starts the dev server; needs `registry:build` first) | CI job `e2e` (not required)   |
-| `bun run registry:sync`  | Copies `registry/okui/styles/*.css` into `registry.json` (CSS and theme)  | humans, after editing a style |
-| `bun run registry:build` | `shadcn build` into `public/r/`                                           | `verify`, `build`             |
-| `bun run verify`         | typecheck, lint, format:check, test, registry:build                       | CI                            |
+| Script                   | What it does                                                             | Used by                       |
+| ------------------------ | ------------------------------------------------------------------------ | ----------------------------- |
+| `bun run dev`            | Next dev server                                                          | Playwright, humans            |
+| `bun run build`          | `registry:build` then `next build`                                       | CI                            |
+| `bun run typecheck`      | `tsc --noEmit`                                                           | `verify`                      |
+| `bun run lint`           | oxlint                                                                   | `verify`                      |
+| `bun run format`         | oxfmt, writes files                                                      | humans                        |
+| `bun run format:check`   | oxfmt `--check`                                                          | `verify`                      |
+| `bun run test`           | `bun test ./tests/unit`                                                  | `verify`                      |
+| `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them   | CI job `hosts` (not required) |
+| `bun run test:e2e`       | Playwright with axe (builds and starts the production server)            | CI job `e2e` (not required)   |
+| `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)       | humans                        |
+| `bun run registry:sync`  | Copies `registry/okui/styles/*.css` into `registry.json` (CSS and theme) | humans, after editing a style |
+| `bun run registry:build` | `shadcn build` into `public/r/`                                          | `verify`, `build`             |
+| `bun run verify`         | typecheck, lint, format:check, test, registry:build                      | CI                            |
 
 Run `bun run verify` before every push. Tool scripts use `bun --bun` so they run on the Bun runtime, not Node. If a tool only works on Node, say so in the PR and propose the fallback; do not switch silently.
 

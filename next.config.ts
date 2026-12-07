@@ -6,9 +6,15 @@ const config: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   output: "standalone",
-  // The layout reads the theme stylesheet and unknown paths read content at request time.
+  // Pages read the theme stylesheet, the content and the registry files at build and request time.
   outputFileTracingIncludes: {
-    "/*": ["./registry/okui/styles/theme-neutral.css", "./content/**/*"],
+    "/*": [
+      "./registry/okui/styles/theme-neutral.css",
+      "./registry.json",
+      "./registry/okui/**/*",
+      "./public/r/**/*",
+      "./content/**/*",
+    ],
   },
   async headers() {
     return [

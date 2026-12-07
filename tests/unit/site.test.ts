@@ -1,50 +1,101 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import type { Token } from "marked";
+import type { Code, Root } from "mdast";
+import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
+import { visit } from "unist-util-visit";
 
-import { ItemList } from "../../app/_components/page-view";
-import { PREVIEWS } from "../../app/_components/previews";
-import { getPages, splitFence, splitHeading, type Page } from "../../app/_lib/content";
+import { FileList } from "../../app/_components/mdx/file-list";
+import { PlannedList } from "../../app/_components/mdx/page-lists";
+import { getPages, GROUPS, KINDS, STATUSES, type Page } from "../../app/_lib/content";
+import { examplePath, EXAMPLES_ROOT } from "../../app/_lib/examples";
 import { lightScopeCss } from "../../app/_lib/light-scope";
 import { LOCALES, localePath, preferredLocale, switchLocalePath } from "../../app/_lib/locale";
+import { pageToMarkdown } from "../../app/_lib/markdown";
+import { parseBody, parseFenceMeta, type TemplateOptions } from "../../app/_lib/mdx";
 import { siteMessages } from "../../app/_lib/messages";
+import { getNav, getNeighbours, getReadingOrder } from "../../app/_lib/nav";
+import { PLANNED } from "../../app/_lib/planned";
+import { getInstallPlan } from "../../app/_lib/registry-files";
+import { buildSearchIndex } from "../../app/_lib/search-index";
+import { normalize, searchEntries } from "../../app/_lib/search-match";
 import config from "../../next.config";
 import { registryEndpoints } from "../support/registry";
 import { root, walk } from "./helpers/files";
 import { findPhysical } from "./helpers/physical";
 
-const registry = JSON.parse(readFileSync(join(root, "registry.json"), "utf8")) as {
-  items: { name: string }[];
+type Registry = {
+  items: {
+    name: string;
+    files?: { path: string; target: string }[];
+    registryDependencies?: string[];
+  }[];
 };
+const registry = JSON.parse(readFileSync(join(root, "registry.json"), "utf8")) as Registry;
 
-function outline(page: Page) {
-  const headings: string[] = [];
-  const code: string[] = [];
-  for (const token of page.tokens as Token[]) {
-    if (token.type === "heading") {
-      const { id } = splitHeading(token.text);
-      headings.push(`${token.depth}:${id ?? ""}`);
-    }
-    if (token.type === "code") {
-      const { lang, title } = splitFence(token.lang);
-      code.push(`${lang}|${title ?? ""}|${token.text}`);
-    }
-  }
-  return { headings, code };
+function jsxNodes(page: Page): MdxJsxFlowElement[] {
+  const found: MdxJsxFlowElement[] = [];
+  visit(page.tree, "mdxJsxFlowElement", (node) => void found.push(node));
+  return found;
 }
+
+// The attributes two locales must share. A `title` is prose, so it may differ.
+function attrs(node: MdxJsxFlowElement) {
+  return node.attributes.flatMap((entry) => {
+    if (entry.type !== "mdxJsxAttribute" || entry.name === "title") return [];
+    const value = typeof entry.value === "string" ? entry.value : entry.value?.value;
+    return [`${entry.name}=${JSON.stringify(value)}`];
+  });
+}
+
+// What two pages of different locales must share: headings, code, and the components used.
+function outline(page: Page) {
+  const code: string[] = [];
+  visit(page.tree as Root, "code", (node: Code) => {
+    code.push(`${node.lang ?? ""}|${node.meta ?? ""}|${node.value}`);
+  });
+  return {
+    headings: page.headings.map((heading) => `${heading.depth}:${heading.id}`),
+    code,
+    components: jsxNodes(page).map((node) => `${node.name} ${attrs(node).join(" ")}`),
+  };
+}
+
+const exampleNames = () =>
+  walk(EXAMPLES_ROOT)
+    .filter((file) => file.endsWith(".tsx"))
+    .map((file) =>
+      relative(EXAMPLES_ROOT, file)
+        .replace(/\.tsx$/, "")
+        .replaceAll("\\", "/"),
+    );
+
+const pageExamples = (page: Page) => [
+  ...(page.example ? [page.example] : []),
+  ...jsxNodes(page).flatMap((node) =>
+    node.name === "ComponentPreview"
+      ? node.attributes.flatMap((entry) =>
+          entry.type === "mdxJsxAttribute" && entry.name === "name" ? [String(entry.value)] : [],
+        )
+      : [],
+  ),
+];
 
 describe("content", () => {
   const en = getPages("en");
   const ar = getPages("ar");
 
-  test("both locales have the same pages", () => {
+  test("both locales have the same pages, and no Markdown page is left", () => {
     expect(ar.map((page) => page.path)).toEqual(en.map((page) => page.path));
     expect(en.length).toBeGreaterThan(0);
+    for (const locale of LOCALES) {
+      const left = walk(join(root, "content", locale)).filter((file) => !file.endsWith(".mdx"));
+      expect(left).toEqual([]);
+    }
   });
 
   for (const page of en) {
@@ -55,34 +106,267 @@ describe("content", () => {
       const a = outline(page);
       const b = outline(twin);
       expect(b.headings).toEqual(a.headings);
-      expect(b.headings.length).toBe(a.headings.length);
       expect(b.code).toEqual(a.code);
-      expect(twin.kind).toBe(page.kind);
-      expect(twin.item).toBe(page.item);
-      expect(twin.preview).toBe(page.preview);
-      expect(twin.soon.length).toBe(page.soon.length);
+      expect(b.components).toEqual(a.components);
+      for (const key of [
+        "kind",
+        "group",
+        "order",
+        "status",
+        "item",
+        "example",
+        "related",
+      ] as const) {
+        expect(twin[key]).toEqual(page[key]);
+      }
     });
 
-    test(`${page.path}: clean heading order`, () => {
-      const depths = outline(page).headings.map((heading) => Number(heading.split(":")[0]));
+    test(`${page.path}: frontmatter and heading order are valid`, () => {
+      expect(GROUPS).toContain(page.group);
+      expect(KINDS).toContain(page.kind);
+      if (page.status) expect(STATUSES).toContain(page.status);
       // The template renders the only h1; the body starts at h2 and never skips a level.
+      const depths = page.headings.map((heading) => heading.depth);
       expect(depths.every((depth) => depth >= 2)).toBe(true);
       depths.forEach((depth, i) => expect(depth - (depths[i - 1] ?? 1)).toBeLessThanOrEqual(1));
-      expect(outline(page).headings.every((heading) => !heading.endsWith(":"))).toBe(true);
+      for (const path of page.related) expect(en.map((entry) => entry.path)).toContain(path);
     });
 
-    test(`${page.path}: item and preview refer to something that exists`, () => {
+    test(`${page.path}: item and examples refer to something that exists`, () => {
       if (page.item) expect(registry.items.map((item) => item.name)).toContain(page.item);
-      if (page.preview) expect(Object.keys(PREVIEWS)).toContain(page.preview);
-      if (page.kind === "component") expect(page.item).toBeDefined();
+      for (const name of pageExamples(page)) expect(existsSync(examplePath(name))).toBe(true);
+      if (page.kind === "component") {
+        expect(page.item).toBeDefined();
+        expect(page.example).toBeDefined();
+        // A component page has the sections the template promises.
+        const ids = page.headings.map((heading) => heading.id);
+        for (const id of ["installation", "usage", "api", "accessibility", "rtl"]) {
+          expect(ids).toContain(id);
+        }
+      }
     });
   }
 
   test("Arabic pages are Arabic, English pages carry no Arabic letters", () => {
-    const arabic = /[؀-ۿ]/;
-    for (const page of en) expect(arabic.test(page.title + page.description)).toBe(false);
+    const arabic = /[\u0600-\u06FF]/;
+    for (const page of en)
+      expect(arabic.test(page.title + page.description + page.body)).toBe(false);
     for (const page of ar) expect(arabic.test(page.description)).toBe(true);
   });
+});
+
+describe("MDX pipeline", () => {
+  const options: TemplateOptions = {
+    locale: "en",
+    kind: "doc",
+    group: "introduction",
+    related: [],
+  };
+
+  test("a fence's meta gives a title and the lines to mark", () => {
+    expect(parseFenceMeta('title="app/layout.tsx" {2,4-5}')).toEqual({
+      title: "app/layout.tsx",
+      lines: [2, 4, 5],
+    });
+    expect(parseFenceMeta("title=components.json")).toEqual({
+      title: "components.json",
+      lines: [],
+    });
+    expect(parseFenceMeta(null)).toEqual({ lines: [] });
+  });
+
+  test("a heading takes its anchor from the comment and loses the comment", () => {
+    const { headings } = parseBody(
+      "## Usage {/* #usage */}\n\n### Deep {/* #deep */}\n",
+      "x.mdx",
+      options,
+    );
+    expect(headings).toEqual([
+      { depth: 2, id: "usage", text: "Usage" },
+      { depth: 3, id: "deep", text: "Deep" },
+    ]);
+  });
+
+  test("a heading without an anchor, a duplicate and a second h1 fail the build", () => {
+    expect(() => parseBody("## Usage\n", "x.mdx", options)).toThrow(/needs/);
+    expect(() => parseBody("## A {/* #a */}\n\n## B {/* #a */}\n", "x.mdx", options)).toThrow(
+      /duplicate/,
+    );
+    expect(() => parseBody("# Title\n", "x.mdx", options)).toThrow(/only h1/);
+  });
+
+  test("the template adds the install block and the related pages to a component page", () => {
+    const tree = parseBody("## Usage {/* #usage */}\n", "x.mdx", {
+      ...options,
+      kind: "component",
+      item: "icon",
+      example: "icon/basic",
+      related: ["/foundation"],
+    }).tree;
+    const names: string[] = [];
+    visit(tree, "mdxJsxFlowElement", (node) => void names.push(node.name ?? ""));
+    expect(names).toEqual(["ComponentPreview", "InstallBlock", "Related"]);
+  });
+});
+
+describe("Markdown export", () => {
+  for (const locale of LOCALES) {
+    for (const page of getPages(locale)) {
+      test(`${locale}${page.path}: plain Markdown with no JSX left`, () => {
+        const markdown = pageToMarkdown(page);
+        expect(markdown.startsWith(`# ${page.title}`)).toBe(true);
+        // Code samples may hold JSX; the prose around them must not.
+        expect(markdown.replace(/```[\s\S]*?```/g, "")).not.toMatch(/<\/?[A-Z][A-Za-z]+/);
+        expect(markdown).not.toContain("{/*");
+        for (const heading of page.headings) expect(markdown).toContain(heading.text);
+        for (const block of outline(page).code)
+          expect(markdown).toContain(block.split("|").slice(2).join("|"));
+      });
+    }
+  }
+
+  test("a component page exports its example and its install command", () => {
+    const icon = getPages("en").find((page) => page.path === "/components/icon")!;
+    const markdown = pageToMarkdown(icon);
+    expect(markdown).toContain("bunx --bun shadcn@latest add @okui/icon");
+    expect(markdown).toContain("components/okui/icon.tsx");
+    expect(markdown).toContain('flip="never"');
+  });
+});
+
+describe("navigation and search", () => {
+  test("reading order follows the sidebar and has no gaps", () => {
+    for (const locale of LOCALES) {
+      const order = getReadingOrder(locale);
+      expect(order.map((page) => page.path)).toEqual([
+        "/installation",
+        "/foundation",
+        "/components",
+        "/components/icon",
+        "/themes",
+        "/themes/neutral",
+      ]);
+      expect(getNeighbours(locale, "/installation").previous).toBeUndefined();
+      expect(getNeighbours(locale, "/foundation").next?.path).toBe("/components");
+      expect(getNeighbours(locale, "/themes/neutral").next).toBeUndefined();
+    }
+  });
+
+  test("the sidebar lists the 16 planned components after the real ones, as entries without pages", () => {
+    const components = getNav("en").find((group) => group.id === "components")!;
+    const soon = components.entries.filter((entry) => entry.type === "soon");
+    expect(soon.map((entry) => entry.label)).toEqual(PLANNED.map((item) => item.en));
+    expect(PLANNED).toHaveLength(16);
+    expect(components.entries.at(-1)?.type).toBe("soon");
+  });
+
+  for (const locale of LOCALES) {
+    test(`${locale}: the search index covers every page and every heading`, () => {
+      const index = buildSearchIndex(locale);
+      const urls = index.map((entry) => entry.url);
+      expect(new Set(urls).size).toBe(urls.length);
+      for (const page of getPages(locale)) {
+        const url = localePath(locale, page.path);
+        expect(urls).toContain(url);
+        for (const heading of page.headings) expect(urls).toContain(`${url}#${heading.id}`);
+      }
+      expect(index.length).toBe(
+        getPages(locale).reduce((n, page) => n + 1 + page.headings.length, 0),
+      );
+    });
+  }
+
+  test("search finds pages by title and headings by text, in both languages", () => {
+    const en = buildSearchIndex("en");
+    expect(searchEntries(en, "icon")[0]?.url).toBe("/en/components/icon");
+    expect(searchEntries(en, "installation")[0]?.url).toBe("/en/installation");
+    expect(searchEntries(en, "shape presets")[0]?.url).toBe("/en/foundation#shapes");
+    expect(searchEntries(en, "zzzz")).toEqual([]);
+    expect(searchEntries(en, "   ")).toEqual([]);
+    const ar = buildSearchIndex("ar");
+    expect(searchEntries(ar, "الايقونة")[0]?.url).toBe("/ar/components/icon");
+    expect(searchEntries(ar, "التثبيت")[0]?.url).toBe("/ar/installation");
+    expect(normalize("إِيقُونَة")).toBe(normalize("ايقونه"));
+  });
+});
+
+describe("install instructions", () => {
+  const pages = getPages("en").filter((page) => page.item);
+
+  test("every item with a page is in the registry", () => {
+    expect(pages.length).toBeGreaterThan(0);
+  });
+
+  for (const page of pages) {
+    test(`${page.item}: the Manual file list matches registry.json`, () => {
+      const item = page.item!;
+      const plan = getInstallPlan(item);
+      // The item and the registry items it depends on, in install order.
+      const expected: string[] = [];
+      const collect = (name: string) => {
+        const entry = registry.items.find((candidate) => candidate.name === name)!;
+        for (const dependency of entry.registryDependencies ?? [])
+          collect(dependency.replace("@okui/", ""));
+        if (!expected.includes(name)) expected.push(name);
+      };
+      collect(item);
+      expect(plan.items).toEqual(expected);
+      const files = expected.flatMap(
+        (name) => registry.items.find((entry) => entry.name === name)!.files ?? [],
+      );
+      expect(plan.files.map((file) => file.target)).toEqual(files.map((file) => file.target));
+      for (const file of plan.files) {
+        const source = readFileSync(join(root, file.source), "utf8");
+        expect(file.lines).toBe(source.replace(/\n$/, "").split("\n").length);
+        expect(file.target).not.toContain("components/ui/");
+      }
+      for (const locale of LOCALES) {
+        const html = renderToStaticMarkup(FileList({ item, locale }));
+        for (const file of plan.files) expect(html).toContain(file.target);
+      }
+    });
+  }
+
+  test("a built item agrees with the line counts, when the registry was built", () => {
+    const built = join(root, "public", "r", "icon.json");
+    if (!existsSync(built)) return;
+    const json = JSON.parse(readFileSync(built, "utf8")) as {
+      files: { content: string; target: string }[];
+    };
+    const plan = getInstallPlan("icon").files.filter((file) => file.item === "icon");
+    expect(plan.map((file) => file.lines)).toEqual(
+      json.files.map((file) => file.content.replace(/\n$/, "").split("\n").length),
+    );
+  });
+
+  test("the planned components are listed with their status", () => {
+    for (const locale of LOCALES) {
+      const html = renderToStaticMarkup(PlannedList({ locale }));
+      expect(html.match(/<li/g)).toHaveLength(16);
+      expect(html).toContain(siteMessages[locale].planned);
+    }
+  });
+});
+
+describe("examples", () => {
+  test("every example is shown by a page, and every shown example exists", () => {
+    const used = new Set(getPages("en").flatMap(pageExamples));
+    expect([...used].sort()).toEqual(exampleNames().sort());
+  });
+
+  test("every example typechecks", async () => {
+    const proc = Bun.spawn(
+      ["bun", "--bun", "tsc", "--noEmit", "-p", "content/examples/tsconfig.json"],
+      {
+        cwd: root,
+        stdout: "pipe",
+        stderr: "pipe",
+      },
+    );
+    const output = await new Response(proc.stdout).text();
+    expect(output).toBe("");
+    expect(await proc.exited).toBe(0);
+  }, 60_000);
 });
 
 describe("locale routing", () => {
@@ -154,18 +438,14 @@ describe("registry endpoints", () => {
 });
 
 describe("site source", () => {
-  test("no physical-direction classes or properties in app/", () => {
-    const files = walk(join(root, "app")).filter((file) => /\.(tsx?|css)$/.test(file));
+  test("no physical-direction classes or properties in app/ and content/examples", () => {
+    const files = [...walk(join(root, "app")), ...walk(join(root, "content", "examples"))].filter(
+      (file) => /\.(tsx?|css)$/.test(file),
+    );
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
       expect(findPhysical(readFileSync(file, "utf8"), file), relative(root, file)).toEqual([]);
     }
-  });
-
-  test("an empty list shows its empty state", () => {
-    const html = renderToStaticMarkup(ItemList({ items: [], empty: "Nothing here yet." }));
-    expect(html).toContain("Nothing here yet.");
-    expect(html).not.toContain("<ul");
   });
 
   test(".light is derived from the :root block of the shipped theme", () => {

@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 import { registryEndpoints } from "../support/registry";
+import { CLEAR_CLIPBOARD_PERMISSIONS, open } from "./helpers";
+
+const header = (page: Page) => page.getByRole("banner");
+const cliPanel = (page: Page) => page.getByRole("tabpanel", { name: /^(CLI|سطر الأوامر)$/ });
+const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
 
 test.describe("language", () => {
   test("/ goes to /en, or to /ar when Arabic is clearly preferred", async ({ request }) => {
@@ -20,21 +25,21 @@ test.describe("language", () => {
   });
 
   test("each page sets lang and dir from its locale", async ({ page }) => {
-    await page.goto("/en/installation");
+    await open(page, "/en/installation");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
-    await page.goto("/ar/installation");
+    await open(page, "/ar/installation");
     await expect(page.locator("html")).toHaveAttribute("lang", "ar");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   });
 
   test("the language switch changes lang and dir and keeps the page", async ({ page }) => {
-    await page.goto("/en/components/icon");
-    await page.getByRole("link", { name: "العربية" }).click();
+    await open(page, "/en/components/icon");
+    await header(page).getByRole("link", { name: "العربية" }).click();
     await expect(page).toHaveURL(/\/ar\/components\/icon$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "ar");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-    await page.getByRole("link", { name: "English" }).click();
+    await header(page).getByRole("link", { name: "English" }).click();
     await expect(page).toHaveURL(/\/en\/components\/icon$/);
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
   });
@@ -43,9 +48,9 @@ test.describe("language", () => {
 test.describe("theme", () => {
   test("the toggle switches, persists across reload and does not flash", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
-    await page.goto("/en");
+    await open(page, "/en");
     const html = page.locator("html");
-    const toggle = page.getByRole("button", { name: "Dark theme" });
+    const toggle = header(page).getByRole("button", { name: "Dark theme" });
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await toggle.click();
     await expect(html).toHaveClass(/dark/);
@@ -61,120 +66,380 @@ test.describe("theme", () => {
 
   test("without a choice the system preference applies", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("/ar");
+    await open(page, "/ar");
     await expect(page.locator("html")).toHaveClass(/dark/);
-    await expect(page.getByRole("button", { name: "السمة الداكنة" })).toHaveAttribute(
+    await expect(header(page).getByRole("button", { name: "السمة الداكنة" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
   });
 });
 
-test.describe("install tabs", () => {
-  test.use({ permissions: ["clipboard-read", "clipboard-write"] });
+test.describe("layout", () => {
+  test("the sidebar marks the current page and shows planned components as disabled", async ({
+    page,
+  }) => {
+    await open(page, "/en/components/icon");
+    const nav = page.getByRole("navigation", { name: "Documentation" });
+    await expect(nav.getByRole("link", { name: /^Icon/ })).toHaveAttribute("aria-current", "page");
+    await expect(nav.getByRole("link", { name: "Installation" })).not.toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    // Planned components are visible but are not links.
+    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Button" });
+    await expect(planned).toBeVisible();
+    await expect(planned).toContainText("Soon");
+    await expect(nav.getByRole("link", { name: "Button" })).toHaveCount(0);
+  });
 
-  test("tabs switch the command and copy puts it on the clipboard", async ({ page }) => {
-    await page.goto("/en/components/icon");
-    const tabs = page.getByRole("tablist", { name: "Package manager" });
-    const panel = page.getByRole("tabpanel");
-    await expect(panel).toContainText("bunx --bun shadcn@latest add @okui/icon");
+  test("a sidebar group collapses and opens again", async ({ page }) => {
+    await open(page, "/en/installation");
+    const nav = page.getByRole("navigation", { name: "Documentation" });
+    const summary = nav.getByText("Introduction", { exact: true });
+    await expect(nav.getByRole("link", { name: "Foundation" })).toBeVisible();
+    await summary.click();
+    await expect(nav.getByRole("link", { name: "Foundation" })).toBeHidden();
+    await summary.click();
+    await expect(nav.getByRole("link", { name: "Foundation" })).toBeVisible();
+  });
+
+  test("on this page lists the headings and follows the reading position", async ({ page }) => {
+    await open(page, "/en/foundation");
+    const toc = page.getByRole("navigation", { name: "On this page" });
+    for (const name of [
+      "Installation",
+      "Usage",
+      "API reference",
+      "Tokens",
+      "Accessibility",
+      "RTL",
+      "Related",
+    ]) {
+      await expect(toc.getByRole("link", { name, exact: true })).toBeVisible();
+    }
+    await page.evaluate(() => document.getElementById("rtl")?.scrollIntoView());
+    await expect(toc.getByRole("link", { name: "RTL", exact: true })).toHaveAttribute(
+      "aria-current",
+      "location",
+    );
+    await toc.getByRole("link", { name: "Tokens", exact: true }).click();
+    await expect(page).toHaveURL(/#tokens$/);
+  });
+
+  test("the page ends with previous and next links in sidebar order, and an edit link", async ({
+    page,
+  }) => {
+    await open(page, "/en/components/icon");
+    const pager = page.getByRole("navigation", { name: "Pages" });
+    await expect(pager.getByRole("link", { name: /Previous\s*Components/ })).toBeVisible();
+    await expect(pager.getByRole("link", { name: /Next\s*Themes/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Edit on GitHub" })).toHaveAttribute(
+      "href",
+      /\/edit\/main\/content\/en\/components\/icon\.mdx$/,
+    );
+  });
+
+  test("the main content uses the width on a wide screen, in both directions", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const locale of ["en", "ar"]) {
+      await open(page, `/${locale}/foundation`);
+      const box = await page.locator("article").boundingBox();
+      const sidebar = await page
+        .getByRole("navigation", { name: /^(Documentation|التوثيق)$/ })
+        .boundingBox();
+      const toc = await page
+        .getByRole("navigation", { name: /On this page|في هذه الصفحة/ })
+        .boundingBox();
+      expect(box && sidebar && toc).toBeTruthy();
+      // Three columns: neither rail is squeezed out and the article sits between them.
+      const edges = [box!.x, sidebar!.x, toc!.x].sort((a, b) => a - b);
+      expect(edges[1]).toBe(box!.x);
+      expect(box!.width).toBeGreaterThan(600);
+    }
+  });
+});
+
+test.describe("search", () => {
+  test("Ctrl+K opens the palette, arrows and Enter open a result, focus returns on close", async ({
+    page,
+  }) => {
+    await open(page, "/en/installation");
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog", { name: "Search the documentation" });
+    await expect(dialog).toBeVisible();
+    const input = dialog.getByRole("combobox");
+    await expect(input).toBeFocused();
+    await input.fill("shape");
+    const options = dialog.getByRole("option");
+    await expect(options.first()).toContainText("Shape presets");
+    await expect(options.first()).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("ArrowDown");
+    await expect(options.nth(1)).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/en\/foundation#shapes$/);
+    await expect(dialog).toBeHidden();
+  });
+
+  test("the button opens it and Escape returns focus to the button", async ({ page }) => {
+    await open(page, "/en/components");
+    const button = header(page).getByRole("button", { name: "Search", exact: true });
+    await expect(button).toContainText(/Ctrl\s*K|⌘/);
+    await button.click();
+    const dialog = page.getByRole("dialog", { name: "Search the documentation" });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+  });
+
+  test("it searches the current locale only, and says so when nothing matches", async ({
+    page,
+  }) => {
+    await open(page, "/ar");
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog", { name: "البحث في التوثيق" });
+    await dialog.getByRole("combobox").fill("الأيقونة");
+    await expect(dialog.getByRole("option").first()).toContainText("الأيقونة");
+    await dialog.getByRole("combobox").fill("shape");
+    await expect(dialog.getByRole("option")).toHaveCount(0);
+    await expect(dialog.getByRole("status")).toContainText("لا نتائج");
+  });
+});
+
+test.describe("install block", () => {
+  test.use({ permissions: [...CLEAR_CLIPBOARD_PERMISSIONS] });
+
+  test("package-manager tabs switch the command and copy puts it on the clipboard", async ({
+    page,
+  }) => {
+    await open(page, "/en/components/icon");
+    const panel = cliPanel(page);
+    const tabs = panel.getByRole("tablist", { name: "Package manager" });
+    await expect(panel.getByRole("tabpanel", { name: "bun" })).toContainText(
+      "bunx --bun shadcn@latest add @okui/icon",
+    );
     for (const [name, command] of [
       ["npm", "npx shadcn@latest add @okui/icon"],
       ["pnpm", "pnpm dlx shadcn@latest add @okui/icon"],
       ["yarn", "yarn dlx shadcn@latest add @okui/icon"],
       ["bun", "bunx --bun shadcn@latest add @okui/icon"],
     ] as const) {
-      await tabs.getByRole("tab", { name }).click();
-      await expect(tabs.getByRole("tab", { name })).toHaveAttribute("aria-selected", "true");
-      await expect(panel).toHaveText(command);
+      await tabs.getByRole("tab", { name, exact: true }).click();
+      await expect(tabs.getByRole("tab", { name, exact: true })).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+      await expect(panel.getByRole("tabpanel", { name })).toHaveText(
+        new RegExp(command.replaceAll("/", "\\/")),
+      );
     }
-    await tabs.getByRole("tab", { name: "pnpm" }).click();
-    await page.getByRole("button", { name: "Copy command" }).click();
-    await expect(page.getByRole("status").filter({ hasText: "Copied" })).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      "pnpm dlx shadcn@latest add @okui/icon",
-    );
+    await tabs.getByRole("tab", { name: "pnpm", exact: true }).click();
+    await panel
+      .getByRole("tabpanel", { name: "pnpm" })
+      .getByRole("button", { name: "Copy code" })
+      .click();
+    await expect(panel.getByRole("status").filter({ hasText: "Copied" })).toHaveCount(1);
+    expect(await clipboard(page)).toBe("pnpm dlx shadcn@latest add @okui/icon");
   });
 
   test("arrow keys move between tabs, following the reading direction", async ({ page }) => {
-    await page.goto("/ar/components/icon");
-    const first = page.getByRole("tab", { name: "bun" });
-    await first.focus();
+    await open(page, "/ar/components/icon");
+    const tabs = cliPanel(page).getByRole("tablist", { name: "مدير الحزم" });
+    await tabs.getByRole("tab", { name: "bun", exact: true }).focus();
     // In Arabic the visual right is the start, so ArrowLeft moves forward.
     await page.keyboard.press("ArrowLeft");
-    await expect(page.getByRole("tab", { name: "npm" })).toBeFocused();
-    await expect(page.getByRole("tab", { name: "npm" })).toHaveAttribute("aria-selected", "true");
+    const npm = tabs.getByRole("tab", { name: "npm", exact: true });
+    await expect(npm).toBeFocused();
+    await expect(npm).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("Manual lists the files from the registry and copies them all", async ({ page }) => {
+    await open(page, "/en/components/icon");
+    await page.getByRole("tab", { name: "Manual", exact: true }).click();
+    const panel = page.getByRole("tabpanel", { name: "Manual" });
+    for (const target of [
+      "lib/okui/messages.ts",
+      "hooks/okui/use-messages.tsx",
+      "components/okui/icon.tsx",
+    ]) {
+      await expect(panel.getByRole("cell", { name: target, exact: true })).toBeVisible();
+    }
+    await expect(panel.getByRole("tabpanel", { name: "bun" })).toContainText(
+      "bun add @hugeicons/react@1.1.10 @hugeicons/core-free-icons@4.4.0",
+    );
+    await panel.getByRole("button", { name: "Copy all files" }).click();
+    await expect.poll(() => clipboard(page)).toContain("// components/okui/icon.tsx");
+    expect(await clipboard(page)).toContain("// lib/okui/messages.ts");
+  });
+
+  test("Copy page puts the page as Markdown on the clipboard", async ({ page }) => {
+    await open(page, "/en/components/icon");
+    await page.getByRole("button", { name: "Copy page" }).click();
+    await expect(page.getByRole("status").filter({ hasText: "Page copied" })).toHaveCount(1);
+    const text = await clipboard(page);
+    expect(text.startsWith("# Icon")).toBe(true);
+    expect(text).toContain("## API reference");
+    expect(text).not.toMatch(/<(PropsTable|InstallBlock|ComponentPreview)/);
   });
 });
 
-test("preview controls change the preview container only", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/en/components/foundation");
-  const preview = page.getByTestId("preview");
-  await expect(preview).toHaveAttribute("dir", "ltr");
-  await page.getByRole("radio", { name: "RTL" }).check();
-  await page.getByRole("radio", { name: "Dark" }).check();
-  await page.getByRole("radio", { name: "Pill" }).check();
-  await expect(preview).toHaveAttribute("dir", "rtl");
-  await expect(preview).toHaveAttribute("data-ok-shape", "pill");
-  await expect(preview).toHaveClass(/dark/);
-  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
-  await expect(page.locator("html")).not.toHaveClass(/dark/);
-  await expect(page.locator("html")).not.toHaveAttribute("data-ok-shape", /.*/);
-  // The preview really is dark inside a light page.
-  const [previewBg, pageBg] = await Promise.all([
-    preview.evaluate((el) => getComputedStyle(el).backgroundColor),
-    page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor),
-  ]);
-  expect(previewBg).not.toBe(pageBg);
+test.describe("preview stage", () => {
+  test("controls change the stage only, and Reset puts them back", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await open(page, "/en/foundation");
+    const preview = page.getByTestId("preview");
+    const reset = page.getByRole("button", { name: "Reset" });
+    await expect(preview).toHaveAttribute("dir", "ltr");
+    await expect(reset).toBeDisabled();
+    await page.getByRole("radio", { name: "RTL" }).check();
+    await page.getByRole("radio", { name: "Dark" }).check();
+    await page.getByRole("radio", { name: "Pill" }).check();
+    await expect(preview).toHaveAttribute("dir", "rtl");
+    await expect(preview).toHaveAttribute("data-ok-shape", "pill");
+    await expect(preview).toHaveClass(/dark/);
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
+    await expect(page.locator("html")).not.toHaveAttribute("data-ok-shape", /.*/);
+    // The stage really is dark inside a light page.
+    const [stageBg, pageBg] = await Promise.all([
+      preview.evaluate((el) => getComputedStyle(el).backgroundColor),
+      page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor),
+    ]);
+    expect(stageBg).not.toBe(pageBg);
+    await reset.click();
+    await expect(preview).toHaveAttribute("dir", "ltr");
+    await expect(preview).toHaveAttribute("data-ok-shape", "rounded");
+    await expect(preview).not.toHaveClass(/dark/);
+  });
+
+  test("a light stage stays light inside a dark page", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await open(page, "/en/themes/neutral");
+    const preview = page.getByTestId("preview");
+    await page.getByRole("radio", { name: "Light" }).check();
+    await expect(preview).toHaveClass(/light/);
+    const [stageBg, pageBg] = await Promise.all([
+      preview.evaluate((el) => getComputedStyle(el).backgroundColor),
+      page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor),
+    ]);
+    expect(stageBg).not.toBe(pageBg);
+  });
+
+  test("the Code tab shows the example file, and long code expands", async ({ page }) => {
+    await open(page, "/en/foundation");
+    await page.getByRole("tab", { name: "Code", exact: true }).click();
+    const code = page.getByRole("tabpanel", { name: "Code" });
+    await expect(code).toContainText("export default function FoundationExample");
+    const toggle = code.getByRole("button", { name: "Expand code" });
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.click();
+    await expect(code.getByRole("button", { name: "Collapse code" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+  });
+
+  test("code stays left-to-right on an Arabic page", async ({ page }) => {
+    await open(page, "/ar/components/icon");
+    const block = page.locator(".code-block").first();
+    await expect(block).toHaveAttribute("dir", "ltr");
+  });
 });
 
-test("a light preview stays light inside a dark page", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/en/themes/neutral");
-  const preview = page.getByTestId("preview");
-  await page.getByRole("radio", { name: "Light" }).check();
-  const [previewBg, pageBg] = await Promise.all([
-    preview.evaluate((el) => getComputedStyle(el).backgroundColor),
-    page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor),
-  ]);
-  expect(previewBg).not.toBe(pageBg);
+test.describe("mobile", () => {
+  test.use({ viewport: { width: 390, height: 800 } });
+
+  test("the menu works with the keyboard", async ({ page }) => {
+    await open(page, "/en/components");
+    const menu = header(page).getByRole("button", { name: "Menu" });
+    const drawer = page.getByRole("dialog", { name: "Menu" });
+    await expect(drawer).toBeHidden();
+    await menu.focus();
+    await page.keyboard.press("Enter");
+    await expect(drawer).toBeVisible();
+    // Focus moves into the drawer and stays there.
+    await page.keyboard.press("Tab");
+    expect(await drawer.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await expect(menu).toBeFocused();
+    await page.keyboard.press("Enter");
+    await drawer.getByRole("link", { name: /^Icon/ }).click();
+    await expect(page).toHaveURL(/\/en\/components\/icon$/);
+    await expect(page.getByRole("dialog", { name: "Menu" })).toBeHidden();
+  });
+
+  test("no horizontal scroll on the widest pages", async ({ page }) => {
+    for (const url of ["/en", "/ar", "/en/foundation", "/ar/components/icon"]) {
+      await open(page, url);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      expect(overflow, url).toBeLessThanOrEqual(0);
+    }
+  });
 });
 
-test("the mobile menu works with the keyboard", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto("/en");
-  const menu = page.getByRole("button", { name: "Menu" });
-  const nav = page.getByRole("navigation", { name: "Main" });
-  await expect(nav).toBeHidden();
-  await menu.focus();
-  await page.keyboard.press("Enter");
-  await expect(menu).toHaveAttribute("aria-expanded", "true");
-  await expect(nav).toBeVisible();
-  await page.keyboard.press("Tab");
-  await expect(nav.getByRole("link", { name: "Installation" })).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(nav).toBeHidden();
-  await expect(menu).toBeFocused();
-  await page.keyboard.press("Enter");
-  await nav.getByRole("link", { name: "Components" }).click();
-  await expect(page).toHaveURL(/\/en\/components$/);
-  await expect(nav).toBeHidden();
+test.describe("home", () => {
+  test("hero, live tiles and the planned components", async ({ page }) => {
+    await open(page, "/en");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Arabic-first");
+    await expect(page.getByText("bunx --bun shadcn@latest add @okui/icon").first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Browse components" })).toBeVisible();
+    await expect(page.getByText("Works with")).toBeVisible();
+
+    const direction = page.getByRole("region", { name: "Direction" });
+    await direction.getByRole("button", { name: "Toggle direction" }).click();
+    await expect(direction.getByText('dir="rtl"')).toBeVisible();
+
+    const shape = page.getByRole("region", { name: "Shape presets" });
+    await shape.getByRole("button", { name: "Pill" }).click();
+    await expect(shape.locator("[data-ok-shape]")).toHaveAttribute("data-ok-shape", "pill");
+
+    const type = page.getByRole("region", { name: "Arabic typography" });
+    await type.getByRole("button", { name: /ok-text on/ }).click();
+    await expect(type.getByRole("button", { name: /ok-text off/ })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+
+    const motion = page.getByRole("region", { name: "Motion tokens" });
+    await motion.getByRole("button", { name: /modal 300ms/ }).click();
+    await expect(motion.getByRole("button", { name: /modal 300ms/ })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+
+    const soon = page.getByRole("region", { name: "Coming soon" });
+    await expect(soon.getByRole("listitem")).toHaveCount(16);
+  });
 });
 
-test("the desktop navigation marks the current page", async ({ page }) => {
-  await page.goto("/en/installation");
-  await expect(
-    page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Installation" }),
-  ).toHaveAttribute("aria-current", "page");
+test.describe("not found", () => {
+  for (const [locale, title, searchName] of [
+    ["en", "Page not found", "Search"],
+    ["ar", "الصفحة غير موجودة", "بحث"],
+  ] as const) {
+    test(`${locale}: says what happened and offers search and links`, async ({ page }) => {
+      const response = await page.goto(`/${locale}/does-not-exist`);
+      expect(response?.status()).toBe(404);
+      await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      const main = page.getByRole("main");
+      await main.getByRole("button", { name: searchName }).click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(main.getByRole("link")).toHaveCount(5);
+    });
+  }
 });
 
 test("the components index lists the items and the coming soon section", async ({ page }) => {
-  await page.goto("/en/components");
-  await expect(page.getByRole("link", { name: /Foundation/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Icon/ })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Coming soon" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Button" })).toHaveCount(0);
+  await open(page, "/en/components");
+  const main = page.getByRole("main");
+  await expect(main.locator(".cards").getByRole("link", { name: /Icon/ })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Coming soon" })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Button" })).toHaveCount(0);
 });
 
 for (const endpoint of registryEndpoints()) {

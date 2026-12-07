@@ -1,0 +1,106 @@
+// SPDX-License-Identifier: Apache-2.0
+import { ArrowLeft01Icon, ArrowRight01Icon, Edit02Icon } from "@hugeicons/core-free-icons";
+import Link from "next/link";
+
+import { Icon } from "@/components/okui/icon";
+
+import type { Page } from "../../_lib/content";
+import { localePath } from "../../_lib/locale";
+import { pageToMarkdown } from "../../_lib/markdown";
+import { REPO_BRANCH, REPO_URL, siteMessages } from "../../_lib/messages";
+import { getNeighbours } from "../../_lib/nav";
+import { CopyButton } from "../copy-button";
+import { PageContent } from "../mdx/page-content";
+import { StatusBadge } from "../status-badge";
+import { ScrollKeeper } from "./scroll-keeper";
+import { SidebarNav } from "./sidebar";
+import { SiteFrame } from "./site-frame";
+import { TableOfContents } from "./toc";
+
+// The three-column layout of every documentation page: navigation, content, on this page.
+export function DocPage({ page }: { page: Page }) {
+  const { locale } = page;
+  const m = siteMessages[locale];
+  const { previous, next } = getNeighbours(locale, page.path);
+  return (
+    <SiteFrame locale={locale} current={page.path}>
+      <div className="docs">
+        <div className="docs-sidebar">
+          <ScrollKeeper className="docs-sidebar-scroll">
+            <SidebarNav locale={locale} current={page.path} label={m.docsNav} />
+          </ScrollKeeper>
+        </div>
+
+        <article className="docs-content">
+          <header className="page-header">
+            <div className="page-title">
+              <h1 className="ok-text">{page.title}</h1>
+              {page.status ? <StatusBadge locale={locale} status={page.status} /> : null}
+              <CopyButton
+                text={pageToMarkdown(page)}
+                label={m.copyPage}
+                done={m.copiedPage}
+                failed={m.copyFailed}
+                variant="text"
+                className="page-copy"
+              />
+            </div>
+            <p className="page-lead">{page.description}</p>
+          </header>
+
+          <div className="prose ok-text">
+            <PageContent page={page} />
+          </div>
+
+          <footer className="page-footer">
+            <a
+              className="link-quiet ok-focus-ring inline-flex items-center gap-2"
+              href={`${REPO_URL}/edit/${REPO_BRANCH}/${page.file}`}
+            >
+              <Icon icon={Edit02Icon} size={16} />
+              {m.editOnGithub}
+            </a>
+            <nav aria-label={m.pagination} className="pager">
+              {previous ? (
+                <Link
+                  href={localePath(locale, previous.path)}
+                  rel="prev"
+                  className="pager-link ok-focus-ring ok-hover"
+                  data-side="previous"
+                >
+                  <Icon icon={ArrowLeft01Icon} />
+                  <span>
+                    <span className="pager-label">{m.previous}</span>
+                    <span className="pager-title">{previous.title}</span>
+                  </span>
+                </Link>
+              ) : (
+                <span />
+              )}
+              {next ? (
+                <Link
+                  href={localePath(locale, next.path)}
+                  rel="next"
+                  className="pager-link ok-focus-ring ok-hover"
+                  data-side="next"
+                >
+                  <span>
+                    <span className="pager-label">{m.next}</span>
+                    <span className="pager-title">{next.title}</span>
+                  </span>
+                  <Icon icon={ArrowRight01Icon} />
+                </Link>
+              ) : null}
+            </nav>
+          </footer>
+        </article>
+
+        <div className="docs-toc">
+          {page.headings.length > 0 ? (
+            <TableOfContents label={m.onThisPage} headings={page.headings} />
+          ) : null}
+        </div>
+      </div>
+    </SiteFrame>
+  );
+}

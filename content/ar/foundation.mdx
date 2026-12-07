@@ -1,0 +1,132 @@
+---
+title: الأساس
+description: الرموز وأشكال الزوايا والأدوات والنصوص وقيم الحركة التي تُبنى عليها كل العناصر الأخرى.
+kind: component
+group: introduction
+order: 2
+status: beta
+item: foundation
+example: foundation/tokens
+related:
+  - /components/icon
+  - /themes/neutral
+---
+
+## الاستخدام {/* #usage */}
+
+ليس في الأساس مكوّن يُعرض. إنه يضيف CSS إلى ملف الأنماط العام، وثلاثة ملفات إلى مشروعك: `lib/okui/messages.ts` و`lib/okui/motion.ts` و`hooks/okui/use-messages.tsx`. وتعتمد عليه العناصر الأخرى، فنادرًا ما تثبّته بنفسك.
+
+```tsx title="components/retry.tsx"
+import { useMessages } from "@/hooks/okui/use-messages";
+
+export function Retry() {
+  const messages = useMessages();
+  return <button type="button">{messages.tryAgain}</button>;
+}
+```
+
+## مرجع الواجهة {/* #api */}
+
+### الرموز {/* #tokens */}
+
+الرموز متغيرات CSS على `:root` في الطبقة `ok`، فيمكن لشيفرة CSS الخاصة بك تجاوزها.
+
+<PropsTable>
+
+| الرمز              | الافتراضي                       | الاستخدام                                                                                     |
+| ------------------ | ------------------------------- | --------------------------------------------------------------------------------------------- |
+| `--ok-dur-press`   | `120ms`                         | ردّ فعل الضغط. وللتمرير `150ms`، وللنافذة المنبثقة `180ms`، وللقائمة `200ms`، وللحوار `300ms`. |
+| `--ok-ease-out`    | `cubic-bezier(0.16, 1, 0.3, 1)` | التسارع الافتراضي. ويجاوره `--ok-ease-in-out` و`--ok-ease-drawer`.                            |
+| `--ok-press-scale` | `0.97`                          | مقياس العنصر أثناء الضغط. وللأسطح `--ok-press-scale-surface` وقيمته `0.985`.                  |
+| `--ok-control-md`  | `32px`                          | ارتفاع عنصر التحكم. وهو `24px` للصغير جدًا، و`28px` للصغير، و`36px` للكبير.                    |
+| `--ok-hit-min`     | `44px`                          | أصغر مساحة لمس.                                                                               |
+| `--ok-ring-width`  | `3px`                           | سماكة حلقة التركيز، مع `--ok-ring-offset` بقيمة `2px`.                                        |
+| `--ok-icon-stroke` | `1.5`                           | سماكة خط الأيقونة.                                                                            |
+| `--ok-dir`         | `1`                             | `1` في الكتابة من اليسار إلى اليمين، و`-1` من اليمين إلى اليسار. تضبطه `dir`.                 |
+| `--ok-leading-ar`  | `1.75`                          | ارتفاع السطر للنص العربي.                                                                     |
+| `--ok-font-sans`   | خطوط النظام                     | خطوط النظام مع Noto Sans Arabic.                                                              |
+
+</PropsTable>
+
+عند تفعيل `prefers-reduced-motion: reduce` تصبح كل المدد `1ms` وتصبح مقاييس الضغط `1`.
+
+### أشكال الزوايا {/* #shapes */}
+
+اضبط `data-ok-shape` على أي عنصر لتغيير نصف قطر كل ما بداخله. وبدون السمة تُطبَّق القيم الافتراضية.
+
+<PropsTable>
+
+| الشكل     | عنصر التحكم | السطح        | الشارة      |
+| --------- | ----------- | ------------ | ----------- |
+| `sharp`   | 0           | 0            | 0           |
+| `rounded` | `radius-xl` | `radius-xl`  | `radius-md` |
+| `pill`    | كامل        | `radius-3xl` | كامل        |
+
+</PropsTable>
+
+تتبع الصورة الرمزية وخانة الاختيار الأشكال نفسها. وتقرأ المكوّنات `--ok-radius-control` و`--ok-radius-surface` و`--ok-radius-badge` و`--ok-radius-avatar` و`--ok-radius-check`، ولا تستخدم نصف قطر ثابتًا أبدًا.
+
+### الأدوات {/* #utilities */}
+
+أدوات Tailwind من الأساس، تستخدمها كل العناصر.
+
+<PropsTable>
+
+| الأداة          | الأثر                                                             |
+| --------------- | ----------------------------------------------------------------- |
+| `ok-press`      | تصغّر العنصر أثناء الضغط، بمدة الضغط وتسارعه.                      |
+| `ok-focus-ring` | حلقة تركيز ظاهرة عند `:focus-visible`.                            |
+| `ok-hover`      | طبقة خفيفة عند التمرير، وفقط على الأجهزة التي تدعم التمرير.       |
+| `ok-text`       | في العربية: لا تباعد حروف ولا أحرف كبيرة، مع ارتفاع السطر العربي. |
+
+</PropsTable>
+
+تقلب السمة `data-ok-mirror` العنصر أفقيًا عند الكتابة من اليمين إلى اليسار. وتطبّق `data-ok-icon` رمز سماكة الخط على ملف SVG.
+
+### النصوص {/* #messages */}
+
+يصدّر `lib/okui/messages.ts` مجموعتَي النصوص `en` و`ar`، والنوع `Messages`، والدالة `resolveMessages(lang)` التي تعيد المجموعة العربية لأي وسم لغة `ar` والإنجليزية فيما عداه. ولا تحمل المكوّنات نصوصًا إنجليزية مضمّنة.
+
+تختار `useMessages(lang?)` اللغة من وسيطها أولًا، ثم من `MessagesProvider`، ثم من أقرب سمة `lang` في المستند. وتبيّن صفحة [التثبيت](/installation) موضع المزوّد.
+
+### قيم الحركة {/* #motion */}
+
+يحمل `lib/okui/motion.ts` القيم نفسها التي في رموز CSS، لشيفرة الحركة. وهي أعداد ومصفوفات عادية، فتعمل مع أي مكتبة حركة.
+
+```ts
+import { DURATION, EASE_OUT, SPRING_PRESS } from "@/lib/okui/motion";
+
+const transition = { duration: DURATION.popover, ease: EASE_OUT };
+```
+
+تحمل `DURATION_MS` المللي ثانية، وتحمل `DURATION` الثواني، وتحمل `PRESS_SCALE` و`PRESS_SCALE_SURFACE` مقاييس الضغط. أما `SPRING_PRESS` و`SPRING_SWAP` فهما إعدادات النوابض.
+
+### نقطة الاتصال بالتغذية الراجعة {/* #feedback */}
+
+نقطة الاتصال بالتغذية الراجعة عنصر مستقل هو `@okui/feedback`. تُصدر المكوّنات أحداثًا مثل `press` و`toggle` و`success` و`error`، ولكل منها `source` هو `pointer` أو `keyboard` أو `agent`. وافتراضيًا لا يعالجها شيء. ويمكن لمزوّد معالجتها دون تغيير أي مكوّن.
+
+<InstallBlock item="feedback" manual={false} />
+
+```tsx
+import { FeedbackProvider } from "@/lib/okui/feedback";
+
+const handlers = { success: ({ source }) => console.log("success from", source) };
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return <FeedbackProvider handlers={handlers}>{children}</FeedbackProvider>;
+}
+```
+
+أبقِ `handlers` ثابتًا، بتعريفه خارج المكوّن أو بحفظه بـ `useMemo`.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- تمنح `ok-focus-ring` كل عنصر تحكم حلقة تركيز ظاهرة، ولون الحلقة بتباين لا يقل عن 3:1 في السمة المحايدة.
+- يحدد `--ok-hit-min` الحد الأدنى لمساحة اللمس بـ `44px`.
+- يحصل من فعّل تقليل الحركة على مدد `1ms` ودون تصغير عند الضغط.
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+- يتبع `--ok-dir` السمة `dir` لأقرب عنصر أب، فتتبع العناصر المنعكسة اتجاه حاويتها هي.
+- يستخدم النص العربي `ok-text` للحصول على تباعد الحروف وارتفاع السطر الصحيحين.
+- كل CSS في الأساس يستخدم الخصائص المنطقية، دون أي يسار أو يمين فيزيائي.

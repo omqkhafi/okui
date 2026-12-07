@@ -1,0 +1,85 @@
+---
+title: التثبيت
+description: ما يحتاجه مشروعك، وخطوات تثبيت أول عنصر من OKUI.
+kind: doc
+group: introduction
+order: 1
+---
+
+## المتطلبات {/* #prerequisites */}
+
+يُثبَّت OKUI عبر أداة shadcn، فيحتاج مشروعك إلى ما يلي.
+
+- مشروع مهيّأ بأداة shadcn، أي فيه ملف `components.json`، مع Tailwind CSS v4.
+- المسار المختصر `@/*` موجَّهًا إلى جذر المشروع، أو إلى `src/` إن كان في مشروعك.
+- الصنف `dark` على عنصر أب للصفحة إن استخدمت السمة المحايدة في الوضع الداكن.
+
+<Callout type="note" title="البيئات المجرَّبة">
+  جُرّب التثبيت على مشاريع Next.js أُنشئت بالأمر `shadcn init`، مع المجلد `src/` وبدونه، وعلى القواعد
+  الافتراضية وUI SDK وRadix.
+</Callout>
+
+## الإعداد {/* #setup */}
+
+<Steps>
+
+### أضف السجل {/* #registry */}
+
+أضف مدخل `@okui` تحت `registries` في ملف `components.json`:
+
+```json title="components.json"
+{
+  "registries": {
+    "@okui": "https://ui.omqkhafi.dev/r/{name}.json"
+  }
+}
+```
+
+فهرس السجل في `/r/registry.json`، وكل عنصر في `/r/<name>.json`.
+
+### ثبّت عنصرًا {/* #install */}
+
+مرِّر اسم العنصر مسبوقًا بـ `@okui/`. العناصر التي تعتمد على غيرها تثبّتها معها، فتأتي الأيقونة بالأساس.
+
+<InstallBlock item="icon" manual={false} />
+
+يحدث ثلاثة أشياء عند أول تثبيت، ويمكنك التحقق من كل منها في مشروعك بعد ذلك.
+
+- تُكتب المكوّنات في `components/okui/` لا في `components/ui/`. وتذهب شيفرة المكتبة إلى `lib/okui/` والخطّافات إلى `hooks/okui/`.
+- يضيف المثبّت سطر طبقات UI SDK، `@layer ui-sdk, ok;`، إلى ملف CSS العام قبل استيراد Tailwind. فلا تكتبه بنفسك.
+- يضيف الأساس رموزه وأشكال الزوايا وأدواته إلى ملف CSS العام.
+
+### غلّف التطبيق بـ MessagesProvider {/* #messages */}
+
+تقرأ المكوّنات نصوصها عبر `useMessages`. وبدون المزوّد، يستخدم أول عرض الإنجليزية ثم يتحول إلى لغة المستند بعد التهيئة، فتومض الصفحة العربية بالإنجليزية. غلّف التطبيق مرة واحدة في التخطيط الجذري:
+
+```tsx title="app/layout.tsx" {7}
+import { MessagesProvider } from "@/hooks/okui/use-messages";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ar" dir="rtl">
+      <body>
+        <MessagesProvider lang="ar">{children}</MessagesProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+اضبط `lang` و`dir` على `html` من لغة الصفحة. يقرأ الأساس `dir` ليعكس الأيقونات الاتجاهية.
+
+</Steps>
+
+## فعّل السمة {/* #theme */}
+
+لا تُثبَّت السمة المحايدة مع المكوّنات. ثبّتها حين تريدها:
+
+<InstallBlock item="theme-neutral" manual={false} />
+
+<Callout type="warning" title="تستبدل ألوانك">
+  تستبدل السمة رموز الألوان في ملف CSS العام، للفاتح والداكن معًا. فإن كان في مشروعك ألوان خاصة،
+  فستُستبدل.
+</Callout>
+
+تجد الرموز في صفحة [المحايدة](/themes/neutral).
