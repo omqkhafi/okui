@@ -29,7 +29,7 @@ export default defineConfig({
     // Firefox runs the component specs only; the site specs stay on Chromium.
     {
       name: "firefox",
-      testMatch: ["**/button*.e2e.ts", "**/input*.e2e.ts"],
+      testMatch: ["**/button*.e2e.ts", "**/input*.e2e.ts", "**/choice*.e2e.ts"],
       use: { ...devices["Desktop Firefox"] },
     },
   ],

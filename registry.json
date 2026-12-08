@@ -33,6 +33,11 @@
           "target": "lib/okui/control.ts"
         },
         {
+          "path": "registry/okui/lib/choice.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/choice.ts"
+        },
+        {
           "path": "registry/okui/lib/warn.ts",
           "type": "registry:lib",
           "target": "lib/okui/warn.ts"
@@ -41,6 +46,11 @@
           "path": "registry/okui/hooks/use-composed-refs.ts",
           "type": "registry:hook",
           "target": "hooks/okui/use-composed-refs.ts"
+        },
+        {
+          "path": "registry/okui/hooks/use-blocked-press.ts",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-blocked-press.ts"
         }
       ],
       "css": {
@@ -60,13 +70,20 @@
             "--ok-dur-swap-out": "120ms",
             "--ok-dur-shake": "450ms",
             "--ok-dur-draw": "350ms",
+            "--ok-dur-nudge": "200ms",
             "--ok-press-scale": "0.97",
             "--ok-press-scale-surface": "0.985",
+            "--ok-press-scale-choice": "0.92",
+            "--ok-shake-distance": "4px",
+            "--ok-nudge-distance": "2px",
             "--ok-control-xs": "24px",
             "--ok-control-sm": "28px",
             "--ok-control-md": "32px",
             "--ok-control-lg": "36px",
             "--ok-hit-min": "44px",
+            "--ok-choice-size-sm": "14px",
+            "--ok-choice-size-md": "16px",
+            "--ok-choice-size-lg": "20px",
             "--ok-textarea-min": "4rem",
             "--ok-textarea-max": "16rem",
             "--ok-ring-width": "3px",
@@ -134,8 +151,10 @@
               "--ok-dur-swap-out": "1ms !important",
               "--ok-dur-shake": "1ms !important",
               "--ok-dur-draw": "1ms !important",
+              "--ok-dur-nudge": "1ms !important",
               "--ok-press-scale": "1 !important",
               "--ok-press-scale-surface": "1 !important",
+              "--ok-press-scale-choice": "1 !important",
               "--ok-spinner-speed": "2400ms !important"
             }
           },
@@ -157,10 +176,10 @@
           },
           "@keyframes ok-shake": {
             "15%, 45%, 75%": {
-              "translate": "-4px 0"
+              "translate": "calc(var(--ok-shake-distance) * -1) 0"
             },
             "30%, 60%, 90%": {
-              "translate": "4px 0"
+              "translate": "var(--ok-shake-distance) 0"
             }
           }
         },
@@ -181,6 +200,10 @@
         "@media (prefers-reduced-motion: no-preference)": {
           ".ok-shake[data-invalid], .ok-shake:has([data-invalid])": {
             "animation": "ok-shake var(--ok-dur-shake) var(--ok-ease-out)"
+          },
+          ".ok-nudge[data-nudging]": {
+            "--ok-shake-distance": "var(--ok-nudge-distance)",
+            "animation": "ok-shake var(--ok-dur-nudge) var(--ok-ease-out)"
           },
           ".ok-draw path": {
             "stroke-dasharray": "var(--ok-draw-length)",
@@ -366,6 +389,46 @@
           "path": "registry/okui/lib/validity.ts",
           "type": "registry:lib",
           "target": "lib/okui/validity.ts"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "description": "A checkbox with indeterminate state, a group with a parent checkbox, sizes, an animated check and a nudge for a blocked press. Compose its label with Field.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback"],
+      "files": [
+        {
+          "path": "registry/okui/components/checkbox.tsx",
+          "type": "registry:component",
+          "target": "components/okui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:component",
+      "title": "Radio Group",
+      "description": "One choice out of several, with arrow keys, one tab stop, sizes and a dot that glides to the chosen option. Compose its labels with Field.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback"],
+      "files": [
+        {
+          "path": "registry/okui/components/radio-group.tsx",
+          "type": "registry:component",
+          "target": "components/okui/radio-group.tsx"
         }
       ]
     },

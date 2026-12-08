@@ -149,7 +149,7 @@ for (const def of selected(HOSTS)) {
       expect(r.items.typecheck.output).toBe("");
     });
 
-    test("no pixel change: foundation, icon, feedback, button, label, field, input and textarea only add --ok-* and ok-* CSS", async () => {
+    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox and radio group only add --ok-* and ok-* CSS", async () => {
       const r = await report(def.name);
       const { added, removed } = diffCss(r.baseline.css, r.items.css);
       expect(removed.map(describeEntry)).toEqual([]);
@@ -202,6 +202,50 @@ for (const def of selected(HOSTS)) {
       // The CSS of the stage already carries the draw keyframe, from the foundation.
       const { added: css } = diffCss(r.baseline.css, r.field.css);
       expect(css.map((entry) => entry.path + entry.prop).join("\n")).toMatch(/@keyframes ok-draw/);
+    });
+
+    test("checkbox and radio group install after Field, with pinned dependencies, and compile their CSS", async () => {
+      const r = await report(def.name);
+      // They are in the stage after Field, not the one before it.
+      for (const file of ["components/okui/checkbox.tsx", "components/okui/radio-group.tsx"]) {
+        expect(Object.keys(r.field.files)).not.toContain(`${r.host.src}${file}`);
+        expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
+      }
+      // The shared blocked-press hook comes with the foundation, before either item, so Switch
+      // and Toggle can reuse it without installing a checkbox.
+      for (const stage of [r.field, r.items]) {
+        expect(Object.keys(stage.files)).toContain(`${r.host.src}hooks/okui/use-blocked-press.ts`);
+      }
+      const checkbox = await Bun.file(
+        join(r.host.dir, `${r.host.src}components/okui/checkbox.tsx`),
+      ).text();
+      const radio = await Bun.file(
+        join(r.host.dir, `${r.host.src}components/okui/radio-group.tsx`),
+      ).text();
+      for (const source of [checkbox, radio]) {
+        expect(source).toContain(`from "${r.host.alias}lib/utils"`);
+        expect(source).toContain(`from "${r.host.alias}lib/okui/choice"`);
+        expect(source).toContain(`from "${r.host.alias}lib/okui/feedback"`);
+        expect(source).toContain(`from "${r.host.alias}hooks/okui/use-blocked-press"`);
+        expect(source).not.toContain("components/ui/");
+        expect(source).not.toMatch(/@radix-ui|@base-ui/);
+      }
+      expect(checkbox).not.toContain("motion/react");
+      expect(radio).toContain("motion/react");
+      const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
+      for (const name of ["checkbox", "radio-group"]) {
+        const item = registryJson.items.find((entry: { name: string }) => entry.name === name);
+        for (const dependency of item.dependencies as string[]) {
+          const at = dependency.lastIndexOf("@");
+          expect(pkg.dependencies[dependency.slice(0, at)]).toBe(dependency.slice(at + 1));
+        }
+      }
+      // The probe page uses both, so their utilities and the shared nudge compiled.
+      const { added } = diffCss(r.baseline.css, r.items.css);
+      const compiled = added.map((entry) => entry.path + entry.prop).join("\n");
+      expect(compiled).toMatch(/\.ok-nudge/);
+      expect(compiled).toMatch(/--ok-choice-size-md/);
+      expect(compiled).toMatch(/--ok-press-scale-choice/);
     });
 
     test("label, input and textarea install next to the host's own cn, with their helpers", async () => {

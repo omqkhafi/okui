@@ -35,7 +35,7 @@ import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
+import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
 import { DURATION, DURATION_MS, EASE_OUT, SPRING_SWAP } from "@/lib/okui/motion";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -90,21 +90,9 @@ const buttonVariants = cva(
 type ButtonVariants = VariantProps<typeof buttonVariants>;
 type ResultState = "idle" | "loading" | "success" | "error";
 type ResultLabels = Partial<Record<"loading" | "success" | "error", string>>;
-type PressSource = Parameters<
-  NonNullable<React.ComponentProps<typeof ButtonPrimitive>["onClick"]>
->[1]["source"];
 
 // How long the success text stays before the button returns to idle.
 const RESULT_HOLD_MS = 1500;
-
-// What UI SDK reports as the source of a press, as the feedback seam names it. A press with no
-// person or agent behind it ("programmatic") is not a user activation and makes no feedback.
-function feedbackSource(source: PressSource): FeedbackDetail["source"] | undefined {
-  if (source === "agent") return "agent";
-  if (source === "keyboard" || source === "virtual") return "keyboard";
-  if (source === "mouse" || source === "touch" || source === "pen") return "pointer";
-  return undefined;
-}
 
 const isThenable = (value: unknown): value is PromiseLike<unknown> =>
   typeof (value as { then?: unknown } | null)?.then === "function";

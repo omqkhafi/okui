@@ -19,15 +19,17 @@ const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json
 const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
 
 describe("registry items", () => {
-  test("foundation, icon, feedback, button, label, input, textarea, field and theme-neutral are the nine items", () => {
+  test("the items are foundation, icon, feedback, button, label, input, textarea, field, checkbox, radio-group and the theme", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual([
       "button",
+      "checkbox",
       "feedback",
       "field",
       "foundation",
       "icon",
       "input",
       "label",
+      "radio-group",
       "textarea",
       "theme-neutral",
     ]);
@@ -61,6 +63,34 @@ describe("registry items", () => {
         expect(dependency).not.toContain("pro");
       }
     }
+  });
+
+  test("checkbox and radio-group depend on the foundation and the feedback seam, and nothing else of ours", () => {
+    expect(byName["checkbox"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/feedback",
+    ]);
+    expect(byName["radio-group"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/feedback",
+    ]);
+  });
+
+  test("only radio-group asks for motion, and both pin UI SDK", () => {
+    const sdk = (item: string) =>
+      byName[item]?.dependencies?.filter((name) => name.startsWith("@ui-sdk/"));
+    expect(sdk("checkbox")).toEqual(["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"]);
+    expect(sdk("radio-group")).toEqual(sdk("checkbox"));
+    expect(byName["radio-group"]?.dependencies).toContain("motion@15.0.1");
+    expect(byName["checkbox"]?.dependencies?.some((name) => name.startsWith("motion@"))).toBe(
+      false,
+    );
+  });
+
+  test("the blocked-press hook ships with the foundation, for Switch and Toggle to reuse", () => {
+    expect(byName["foundation"]?.files?.map((file) => file.target)).toContain(
+      "hooks/okui/use-blocked-press.ts",
+    );
   });
 
   test("package.json pins UI SDK and the icon packs exactly", async () => {

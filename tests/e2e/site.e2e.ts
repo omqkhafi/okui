@@ -88,10 +88,10 @@ test.describe("layout", () => {
       "page",
     );
     // Planned components are visible but are not links.
-    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Checkbox" });
+    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Switch" });
     await expect(planned).toBeVisible();
     await expect(planned).toContainText("Soon");
-    await expect(nav.getByRole("link", { name: "Checkbox" })).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: "Switch" })).toHaveCount(0);
     await expect(nav.getByRole("link", { name: /^Button/ })).toBeVisible();
   });
 
@@ -413,7 +413,7 @@ test.describe("home", () => {
     );
 
     const soon = page.getByRole("region", { name: "Coming soon" });
-    await expect(soon.getByRole("listitem")).toHaveCount(11);
+    await expect(soon.getByRole("listitem")).toHaveCount(9);
     await expect(soon.getByText("Button")).toHaveCount(0);
   });
 });
@@ -465,7 +465,7 @@ test("the components index lists the items and the coming soon section", async (
   await expect(main.locator(".cards").getByRole("link", { name: /Icon/ })).toBeVisible();
   await expect(main.getByRole("heading", { name: "Coming soon" })).toBeVisible();
   await expect(main.locator(".cards").getByRole("link", { name: /^Button/ })).toBeVisible();
-  await expect(main.getByRole("link", { name: "Checkbox" })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: "Switch" })).toHaveCount(0);
 });
 
 for (const endpoint of registryEndpoints()) {

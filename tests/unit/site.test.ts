@@ -249,6 +249,8 @@ describe("navigation and search", () => {
         "/components/input",
         "/components/textarea",
         "/components/field",
+        "/components/checkbox",
+        "/components/radio-group",
         "/themes",
         "/themes/neutral",
       ]);
@@ -258,11 +260,11 @@ describe("navigation and search", () => {
     }
   });
 
-  test("the sidebar lists the 11 planned components after the real ones, as entries without pages", () => {
+  test("the sidebar lists the 9 planned components after the real ones, as entries without pages", () => {
     const components = getNav("en").find((group) => group.id === "components")!;
     const soon = components.entries.filter((entry) => entry.type === "soon");
     expect(soon.map((entry) => entry.label)).toEqual(PLANNED.map((item) => item.en));
-    expect(PLANNED).toHaveLength(11);
+    expect(PLANNED).toHaveLength(9);
     expect(components.entries.at(-1)?.type).toBe("soon");
   });
 
@@ -348,7 +350,7 @@ describe("install instructions", () => {
   test("the planned components are listed with their status", () => {
     for (const locale of LOCALES) {
       const html = renderToStaticMarkup(PlannedList({ locale }));
-      expect(html.match(/<li/g)).toHaveLength(11);
+      expect(html.match(/<li/g)).toHaveLength(9);
       expect(html).toContain(siteMessages[locale].planned);
     }
   });
@@ -388,7 +390,7 @@ describe("examples", () => {
   });
 
   test("an example without a twin is the same file in both languages", () => {
-    expect(exampleFile("icon/basic", "ar")).toBe("icon/basic.tsx");
+    expect(exampleFile("foundation/tokens", "ar")).toBe("foundation/tokens.tsx");
   });
 
   test("only the lazy loader imports examples, so a page route never carries them", () => {

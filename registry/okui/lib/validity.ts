@@ -107,11 +107,13 @@ function nearestValues(control: HTMLInputElement): [number, number] | undefined 
   return [low, high];
 }
 
+// A group of checkboxes is required through one hidden input of its own; the radios of a group
+// are inputs of their own, which all say `radio`.
 function missingVariant(control: Control): keyof Messages["fieldErrors"]["valueMissing"] {
   if (control.localName === "select") return "select";
   switch ((control as HTMLInputElement).type) {
     case "checkbox":
-      return "checkbox";
+      return control.matches("[data-slot=checkbox-group-input]") ? "checkboxGroup" : "checkbox";
     case "radio":
       return "radioGroup";
     case "file":

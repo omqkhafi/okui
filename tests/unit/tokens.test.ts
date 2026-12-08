@@ -9,6 +9,7 @@ import {
   EASE_IN_OUT,
   EASE_OUT,
   PRESS_SCALE,
+  PRESS_SCALE_CHOICE,
   PRESS_SCALE_SURFACE,
   SPRING_PRESS,
   SPRING_SWAP,
@@ -48,6 +49,7 @@ describe("motion parity: CSS tokens equal motion.ts", () => {
     expect(ms("swap-in")).toBe(DURATION_MS.swapIn);
     expect(ms("swap-out")).toBe(DURATION_MS.swapOut);
     expect(ms("draw")).toBe(DURATION_MS.draw);
+    expect(ms("nudge")).toBe(DURATION_MS.nudge);
   });
 
   test("every duration is exported in both milliseconds and seconds", () => {
@@ -65,6 +67,7 @@ describe("motion parity: CSS tokens equal motion.ts", () => {
   test("press scales", () => {
     expect(Number(tokens["--ok-press-scale"])).toBe(PRESS_SCALE);
     expect(Number(tokens["--ok-press-scale-surface"])).toBe(PRESS_SCALE_SURFACE);
+    expect(Number(tokens["--ok-press-scale-choice"])).toBe(PRESS_SCALE_CHOICE);
   });
 
   test("spring presets are spring transitions with positive physics", () => {
@@ -83,6 +86,9 @@ describe("foundation tokens", () => {
     expect(tokens["--ok-control-sm"]).toBe("28px");
     expect(tokens["--ok-control-md"]).toBe("32px");
     expect(tokens["--ok-control-lg"]).toBe("36px");
+    expect(tokens["--ok-choice-size-sm"]).toBe("14px");
+    expect(tokens["--ok-choice-size-md"]).toBe("16px");
+    expect(tokens["--ok-choice-size-lg"]).toBe("20px");
     expect(tokens["--ok-hit-min"]).toBe("44px");
     expect(tokens["--ok-ring-width"]).toBe("3px");
     expect(tokens["--ok-icon-stroke"]).toBeDefined();

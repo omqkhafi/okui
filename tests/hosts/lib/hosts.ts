@@ -46,6 +46,8 @@ export const ITEMS = [
   "field",
   "input",
   "textarea",
+  "checkbox",
+  "radio-group",
 ] as const;
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
@@ -189,7 +191,9 @@ import {
   FieldLabel,
   FieldValidIndicator,
 } from "${h.alias}components/okui/field";
+import { Checkbox, CheckboxGroup } from "${h.alias}components/okui/checkbox";
 import { Label } from "${h.alias}components/okui/label";
+import { RadioGroup, RadioGroupItem } from "${h.alias}components/okui/radio-group";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
@@ -253,6 +257,26 @@ function Probe() {
             <FieldLabel>About</FieldLabel>
             <Textarea />
             <FieldError errors={[{ message: "Too short" }]} />
+          </Field>
+        </FieldGroup>
+        <FieldGroup>
+          <Field name="terms" orientation="horizontal">
+            <Checkbox required />
+            <FieldLabel>Accept</FieldLabel>
+            <FieldError match="valueMissing" />
+          </Field>
+          <Field name="topics">
+            <CheckboxGroup defaultValue={["a"]} allValues={["a", "b"]} required>
+              <Checkbox parent size="sm" aria-label="All" />
+              <Checkbox value="a" aria-label="A" />
+              <Checkbox value="b" size="lg" aria-label="B" disabled />
+            </CheckboxGroup>
+          </Field>
+          <Field name="plan">
+            <RadioGroup defaultValue="free" size="lg" className="flex gap-6" required readOnly>
+              <RadioGroupItem value="free" aria-label="Free" />
+              <RadioGroupItem value="pro" size="sm" aria-label="Pro" />
+            </RadioGroup>
           </Field>
         </FieldGroup>
       </form>

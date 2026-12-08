@@ -23,9 +23,32 @@ export type FeedbackDetail = {
   on?: boolean;
 };
 
-export type FeedbackHandlers = Partial<Record<FeedbackEvent, (detail: FeedbackDetail) => void>>;
+/** What `toggle` carries beyond the source: the state the control moved to. */
+export type ToggleDetail = FeedbackDetail & { on: boolean };
 
-export type EmitFeedback = (event: FeedbackEvent, detail: FeedbackDetail) => void;
+type DetailOf<Event extends FeedbackEvent> = Event extends "toggle" ? ToggleDetail : FeedbackDetail;
+
+// A handler that takes the general `FeedbackDetail` still fits any event, `toggle` included.
+export type FeedbackHandlers = { [Event in FeedbackEvent]?: (detail: DetailOf<Event>) => void };
+
+export type EmitFeedback = <Event extends FeedbackEvent>(
+  event: Event,
+  detail: DetailOf<Event>,
+) => void;
+
+/**
+ * What UI SDK reports as the source of a change, as the feedback seam names it. A change with no
+ * person or agent behind it (`"programmatic"`: a reset, a controller, a restored value) is not a
+ * user activation and makes no feedback, so it has no answer here.
+ */
+export function feedbackSource(
+  source: "mouse" | "touch" | "pen" | "keyboard" | "virtual" | "programmatic" | "agent",
+): FeedbackDetail["source"] | undefined {
+  if (source === "agent") return "agent";
+  if (source === "keyboard" || source === "virtual") return "keyboard";
+  if (source === "mouse" || source === "touch" || source === "pen") return "pointer";
+  return undefined;
+}
 
 const noop: EmitFeedback = () => {};
 
@@ -42,7 +65,11 @@ export function FeedbackProvider({
   children: ReactNode;
 }) {
   const emit = useMemo<EmitFeedback>(
-    () => (enabled ? (event, detail) => handlers[event]?.(detail) : noop),
+    () =>
+      enabled
+        ? (event, detail) =>
+            (handlers[event] as ((detail: FeedbackDetail) => void) | undefined)?.(detail)
+        : noop,
     [handlers, enabled],
   );
   return <FeedbackContext.Provider value={emit}>{children}</FeedbackContext.Provider>;
