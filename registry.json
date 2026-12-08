@@ -109,6 +109,17 @@
             "--ok-ripple-opacity": "0.06",
             "--ok-spinner-size": "1rem",
             "--ok-spinner-speed": "700ms",
+            "--ok-skeleton": "color-mix(in srgb, var(--foreground) 12%, transparent)",
+            "--ok-skeleton-shine": "color-mix(in srgb, var(--background) 60%, transparent)",
+            "--ok-skeleton-shimmer-speed": "1.6s",
+            "--ok-skeleton-pulse-speed": "2s",
+            "--ok-pulse-min": "0.5",
+            "--ok-loader-sm": "16px",
+            "--ok-loader-md": "24px",
+            "--ok-loader-lg": "32px",
+            "--ok-loader-xl": "48px",
+            "--ok-loader-dots-stagger": "0.16",
+            "--ok-loader-bars-stagger": "0.12",
             "--ok-dir": "1",
             "--ok-radius-full": "9999px",
             "--ok-radius-control": "var(--radius-xl, 0.75rem)",
@@ -119,6 +130,9 @@
             "--ok-font-sans": "\"Estedad\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans Arabic\", sans-serif",
             "--ok-font-heading": "var(--ok-font-sans)",
             "--ok-leading-ar": "1.75"
+          },
+          ":where(.dark)": {
+            "--ok-skeleton-shine": "color-mix(in srgb, var(--foreground) 9%, transparent)"
           },
           "[dir=\"ltr\"]": {
             "--ok-dir": "1"
@@ -183,6 +197,47 @@
               "rotate": "360deg"
             }
           },
+          "@keyframes ok-shimmer": {
+            "from": {
+              "transform": "translateX(calc(var(--ok-dir) * -100%))"
+            },
+            "to": {
+              "transform": "translateX(calc(var(--ok-dir) * 100%))"
+            }
+          },
+          "@keyframes ok-pulse": {
+            "50%": {
+              "opacity": "var(--ok-pulse-min)"
+            }
+          },
+          "@keyframes ok-reveal": {
+            "from": {
+              "opacity": "0"
+            },
+            "to": {
+              "opacity": "1"
+            }
+          },
+          "@keyframes ok-loader-dot": {
+            "0%, 80%, 100%": {
+              "transform": "scale(0.55)",
+              "opacity": "0.45"
+            },
+            "40%": {
+              "transform": "scale(1)",
+              "opacity": "1"
+            }
+          },
+          "@keyframes ok-loader-bar": {
+            "0%, 100%": {
+              "transform": "scaleY(0.4)",
+              "opacity": "0.5"
+            },
+            "50%": {
+              "transform": "scaleY(1)",
+              "opacity": "1"
+            }
+          },
           "@keyframes ok-draw": {
             "from": {
               "stroke-dashoffset": "var(--ok-draw-length)"
@@ -225,6 +280,22 @@
           ".ok-draw path": {
             "stroke-dasharray": "var(--ok-draw-length)",
             "animation": "ok-draw var(--ok-dur-draw) var(--ok-ease-out) both"
+          },
+          ".ok-skeleton[data-animation=\"shimmer\"]": {
+            "animation": "none"
+          },
+          ".ok-skeleton[data-animation=\"shimmer\"]::after": {
+            "display": "block",
+            "animation": "ok-shimmer var(--ok-skeleton-shimmer-speed) ease-in-out infinite"
+          },
+          ".ok-loader-dots > span": {
+            "animation-name": "ok-loader-dot"
+          },
+          ".ok-loader-bars > span": {
+            "animation-name": "ok-loader-bar"
+          },
+          ".ok-loader-spinner": {
+            "animation-duration": "var(--ok-loader-speed, var(--ok-spinner-speed))"
           }
         },
         "@media (hover: hover)": {
@@ -248,6 +319,66 @@
           "border-inline-end-color": "transparent",
           "border-radius": "var(--ok-radius-full)",
           "animation": "ok-spin var(--ok-spinner-speed) linear infinite"
+        },
+        "@utility ok-skeleton": {
+          "position": "relative",
+          "overflow": "hidden",
+          "background-color": "var(--ok-skeleton)",
+          "&[data-animation=\"shimmer\"], &[data-animation=\"pulse\"]": {
+            "animation": "ok-pulse var(--ok-skeleton-pulse-speed) ease-in-out infinite"
+          },
+          "&::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset": "0",
+            "display": "none",
+            "background-image": "linear-gradient( 90deg, transparent 15%, var(--ok-skeleton-shine) 50%, transparent 85% )"
+          }
+        },
+        "@utility ok-loader": {
+          "position": "relative",
+          "display": "inline-flex",
+          "flex-shrink": "0",
+          "align-items": "center",
+          "justify-content": "center",
+          "vertical-align": "middle",
+          "block-size": "var(--ok-loader-size)",
+          "--ok-spinner-size": "var(--ok-loader-size)",
+          "&[data-delayed]": {
+            "animation": "ok-reveal 1ms linear var(--ok-loader-delay) both"
+          }
+        },
+        "@utility ok-loader-dots": {
+          "display": "flex",
+          "align-items": "center",
+          "gap": "calc(var(--ok-loader-size) / 6)",
+          "direction": "ltr",
+          "scale": "var(--ok-dir) 1",
+          "--ok-pulse-min": "0.25",
+          "& > span": {
+            "flex-shrink": "0",
+            "inline-size": "calc(var(--ok-loader-size) / 3)",
+            "block-size": "calc(var(--ok-loader-size) / 3)",
+            "border-radius": "var(--ok-radius-full)",
+            "background-color": "currentColor",
+            "animation": "ok-pulse var(--ok-loader-speed, 1s) ease-in-out calc(var(--ok-loader-speed, 1s) * var(--ok-loader-dots-stagger) * var(--ok-i, 0)) infinite backwards"
+          }
+        },
+        "@utility ok-loader-bars": {
+          "display": "flex",
+          "align-items": "center",
+          "gap": "calc(var(--ok-loader-size) / 8)",
+          "direction": "ltr",
+          "scale": "var(--ok-dir) 1",
+          "--ok-pulse-min": "0.25",
+          "& > span": {
+            "flex-shrink": "0",
+            "inline-size": "calc(var(--ok-loader-size) / 6)",
+            "block-size": "var(--ok-loader-size)",
+            "border-radius": "min(var(--ok-radius-control), calc(var(--ok-loader-size) / 12))",
+            "background-color": "currentColor",
+            "animation": "ok-pulse var(--ok-loader-speed, 1s) ease-in-out calc(var(--ok-loader-speed, 1s) * var(--ok-loader-bars-stagger) * var(--ok-i, 0)) infinite backwards"
+          }
         },
         "@utility ok-text": {
           "&:lang(ar)": {
@@ -577,6 +708,40 @@
           "path": "registry/okui/components/card.tsx",
           "type": "registry:component",
           "target": "components/okui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:component",
+      "title": "Skeleton",
+      "description": "A placeholder block for content that is on its way: a shimmer along the reading direction, a pulse, or no motion, in the control radius so the shape presets apply. CSS only, hidden from assistive technology, and an opacity pulse under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/skeleton.tsx",
+          "type": "registry:component",
+          "target": "components/okui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:component",
+      "title": "Loader",
+      "description": "A loading indicator, also known as a Spinner: a spinner that matches the one in a pending Button, dots, or bars, in four sizes, with a speed, an optional delay so a quick load never flashes, a status role with a label in Arabic and English, and an opacity pulse under reduced motion. CSS only.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/loader.tsx",
+          "type": "registry:component",
+          "target": "components/okui/loader.tsx"
         }
       ]
     },

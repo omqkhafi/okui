@@ -88,10 +88,10 @@ test.describe("layout", () => {
       "page",
     );
     // Planned components are visible but are not links.
-    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Skeleton" });
+    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Tooltip" });
     await expect(planned).toBeVisible();
     await expect(planned).toContainText("Soon");
-    await expect(nav.getByRole("link", { name: "Skeleton" })).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: "Tooltip" })).toHaveCount(0);
     await expect(nav.getByRole("link", { name: /^Button/ })).toBeVisible();
   });
 
@@ -413,7 +413,7 @@ test.describe("home", () => {
     );
 
     const soon = page.getByRole("region", { name: "Coming soon" });
-    await expect(soon.getByRole("listitem")).toHaveCount(3);
+    await expect(soon.getByRole("listitem")).toHaveCount(1);
     await expect(soon.getByText("Button")).toHaveCount(0);
   });
 });
@@ -465,12 +465,14 @@ test("the components index lists the items and the coming soon section", async (
   await expect(main.locator(".cards").getByRole("link", { name: /^Icon/ })).toBeVisible();
   await expect(main.getByRole("heading", { name: "Coming soon" })).toBeVisible();
   await expect(main.locator(".cards").getByRole("link", { name: /^Button/ })).toBeVisible();
-  await expect(main.getByRole("link", { name: "Skeleton" })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: "Tooltip" })).toHaveCount(0);
   // Separator and Badge are written now, so they are cards and not in the list of what is coming.
   await expect(main.locator(".cards").getByRole("link", { name: /^Separator/ })).toBeVisible();
   await expect(main.locator(".cards").getByRole("link", { name: /^Badge/ })).toBeVisible();
   await expect(main.locator(".cards").getByRole("link", { name: /^Avatar/ })).toBeVisible();
   await expect(main.locator(".cards").getByRole("link", { name: /^Card/ })).toBeVisible();
+  await expect(main.locator(".cards").getByRole("link", { name: /^Skeleton/ })).toBeVisible();
+  await expect(main.locator(".cards").getByRole("link", { name: /^Loader/ })).toBeVisible();
 });
 
 for (const endpoint of registryEndpoints()) {

@@ -140,7 +140,11 @@ describe("shipped-file hygiene", () => {
     expect(names.sort()).toEqual([
       "ok-focus-ring",
       "ok-focus-ring-group",
+      "ok-loader",
+      "ok-loader-bars",
+      "ok-loader-dots",
       "ok-press",
+      "ok-skeleton",
       "ok-spinner",
       "ok-text",
     ]);
@@ -171,7 +175,9 @@ describe("shipped-file hygiene", () => {
     });
     expect(selectors.length).toBeGreaterThan(0);
     for (const selector of selectors) {
-      expect(selector).toMatch(/^(\[[a-z-]+(="[a-z]+")?\]|:where\(:root\)|\.ok-[a-z-]+)/);
+      expect(selector).toMatch(
+        /^(\[[a-z-]+(="[a-z]+")?\]|:where\(:root\)|:where\(\.dark\)|\.ok-[a-z-]+)/,
+      );
     }
   });
 

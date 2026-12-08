@@ -54,6 +54,8 @@ export const ITEMS = [
   "badge",
   "avatar",
   "card",
+  "skeleton",
+  "loader",
 ] as const;
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
@@ -203,6 +205,8 @@ import { RadioGroup, RadioGroupItem } from "${h.alias}components/okui/radio-grou
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "${h.alias}components/okui/avatar";
 import { Badge } from "${h.alias}components/okui/badge";
 import { Card, CardContent, CardHeader, CardTitle, cardTargetClass } from "${h.alias}components/okui/card";
+import { Loader } from "${h.alias}components/okui/loader";
+import { Skeleton } from "${h.alias}components/okui/skeleton";
 import { Separator } from "${h.alias}components/okui/separator";
 import { Switch } from "${h.alias}components/okui/switch";
 import { Textarea } from "${h.alias}components/okui/textarea";
@@ -311,6 +315,11 @@ function Probe() {
         </ToggleGroupItem>
       </ToggleGroup>
       <Separator />
+      <Skeleton className="h-4 w-24" />
+      <Skeleton animation="pulse" className="size-8 rounded-full" />
+      <Loader />
+      <Loader variant="dots" delay={200} speed={1.2} />
+      <Loader variant="bars" size="sm" aria-hidden="true" />
       <Separator orientation="vertical" decorative={false} />
       <AvatarGroup aria-label="Team">
         <Avatar name="Ada Lovelace">
