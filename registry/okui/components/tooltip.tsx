@@ -39,14 +39,11 @@ import { cn } from "@/lib/utils";
 
 // D51: the pointer rests 200 ms before a tooltip opens (UI SDK's own default is 600), keyboard focus
 // opens it at once, and it closes as soon as the pointer and focus have left.
-const DEFAULT_DELAY = 200;
-const DEFAULT_CLOSE_DELAY = 0;
+type Delays = { delay: number; closeDelay: number };
 
-type Delays = { delay?: number; closeDelay?: number };
+const DelayContext = React.createContext<Delays>({ delay: 200, closeDelay: 0 });
 
-const DelayContext = React.createContext<Delays>({});
-
-type TooltipProviderProps = Delays & { children?: React.ReactNode };
+type TooltipProviderProps = Partial<Delays> & { children?: React.ReactNode };
 
 /**
  * Sets the delay of every Tooltip below it. A prop on one Tooltip wins, a nested provider wins over
@@ -74,8 +71,8 @@ function Tooltip({ delay, closeDelay, ...props }: TooltipProps) {
   return (
     <TooltipPrimitive
       {...props}
-      delay={delay ?? defaults.delay ?? DEFAULT_DELAY}
-      closeDelay={closeDelay ?? defaults.closeDelay ?? DEFAULT_CLOSE_DELAY}
+      delay={delay ?? defaults.delay}
+      closeDelay={closeDelay ?? defaults.closeDelay}
     />
   );
 }
@@ -152,11 +149,12 @@ function TooltipArrow({ className, ...props }: React.ComponentProps<typeof Toolt
     <TooltipArrowPrimitive
       {...props}
       className={cn(
-        "pointer-events-none absolute size-2 rotate-45 rounded-[1px] bg-foreground [direction:ltr]",
-        "data-[side=top]:top-[calc(100%-0.25rem)] data-[side=top]:start-[calc(var(--arrow-offset)-0.25rem)]",
-        "data-[side=bottom]:-top-1 data-[side=bottom]:start-[calc(var(--arrow-offset)-0.25rem)]",
-        "data-[side=left]:-end-1 data-[side=left]:top-[calc(var(--arrow-offset)-0.25rem)]",
-        "data-[side=right]:-start-1 data-[side=right]:top-[calc(var(--arrow-offset)-0.25rem)]",
+        // The measured offset is the middle of the arrow, so the square starts half its size before.
+        "pointer-events-none absolute size-2 rotate-45 rounded-[1px] bg-foreground [--arrow-from:calc(var(--arrow-offset)-0.25rem)] [direction:ltr]",
+        "data-[side=top]:-bottom-1 data-[side=top]:start-(--arrow-from)",
+        "data-[side=bottom]:-top-1 data-[side=bottom]:start-(--arrow-from)",
+        "data-[side=left]:-end-1 data-[side=left]:top-(--arrow-from)",
+        "data-[side=right]:-start-1 data-[side=right]:top-(--arrow-from)",
         className,
       )}
     />

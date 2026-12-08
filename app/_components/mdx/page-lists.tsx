@@ -5,7 +5,7 @@ import { getPageByPath, type Group, type Page } from "../../_lib/content";
 import { localePath, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
 import { getReadingOrder } from "../../_lib/nav";
-import { PLANNED, plannedItems } from "../../_lib/planned";
+import { plannedItems } from "../../_lib/planned";
 import { StatusBadge } from "../status-badge";
 
 function PageCards({ pages, locale }: { pages: Page[]; locale: Locale }) {
@@ -46,10 +46,11 @@ export function Related({ to, locale }: { to: string; locale: Locale }) {
 /** The planned components, each marked as planned. */
 export function PlannedList({ locale }: { locale: Locale }) {
   const m = siteMessages[locale];
-  if (PLANNED.length === 0) return null;
+  const items = plannedItems(locale);
+  if (items.length === 0) return null;
   return (
     <ul className="planned">
-      {plannedItems(locale).map((item) => (
+      {items.map((item) => (
         <li key={item.id}>
           <span>{item.title}</span>
           <span className="badge">{m.planned}</span>

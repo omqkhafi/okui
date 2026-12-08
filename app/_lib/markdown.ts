@@ -9,7 +9,7 @@ import { toMarkdown } from "mdast-util-to-markdown";
 import { getPageByPath, type Page } from "./content";
 import { exampleFile, exampleSource } from "./examples";
 import { localePath } from "./locale";
-import { PLANNED, plannedItems } from "./planned";
+import { plannedItems } from "./planned";
 import { getInstallPlan } from "./registry-files";
 import { getReadingOrder } from "./nav";
 import { siteMessages } from "./messages";
@@ -122,9 +122,7 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
         ),
       ];
     case "PlannedList":
-      return PLANNED.length > 0
-        ? [list(plannedItems(locale).map((item) => [text(item.title)]))]
-        : [];
+      return [list(plannedItems(locale).map((item) => [text(item.title)]))];
     case "Related":
       return [
         list(
