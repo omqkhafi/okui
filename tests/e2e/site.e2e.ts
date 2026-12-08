@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 import { registryEndpoints } from "../support/registry";
@@ -435,6 +436,28 @@ test.describe("not found", () => {
     });
   }
 });
+
+// The pages for Label, Input and Textarea show every example their MDX names, in both languages.
+for (const locale of ["en", "ar"] as const) {
+  for (const item of ["label", "input", "textarea"]) {
+    test(`${locale}: /components/${item} shows every example it lists`, async ({ page }) => {
+      const mdx = readFileSync(`content/${locale}/components/${item}.mdx`, "utf8");
+      const names = [...mdx.matchAll(/<ComponentPreview name="([^"]+)"/g)].map(
+        (match) => match[1]!,
+      );
+      expect(names.length).toBeGreaterThan(0);
+      const problems: string[] = [];
+      page.on("pageerror", (error) => problems.push(error.message));
+      await open(page, `/${locale}/components/${item}`);
+      await expect(page.locator(".stage-canvas")).toHaveCount(names.length + 1);
+      // The page also opens with the preview named in its front matter. Each canvas has a rendered control, not an empty frame.
+      for (const canvas of await page.locator(".stage-canvas").all()) {
+        await expect(canvas.locator("input, textarea, label").first()).toBeAttached();
+      }
+      expect(problems).toEqual([]);
+    });
+  }
+}
 
 test("the components index lists the items and the coming soon section", async ({ page }) => {
   await open(page, "/en/components");
