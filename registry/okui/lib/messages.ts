@@ -35,6 +35,8 @@ export type Messages = {
   confirmByPerson: string;
   iconButtonNeedsLabel: string;
   groupNeedsLabel: string;
+  toggleNeedsLabel: string;
+  toggleGroupNeedsLabel: string;
   clear: string;
   controlNeedsLabel: string;
   /** The marker after the label of an optional field, with its brackets. */
@@ -66,6 +68,8 @@ export const en: Messages = {
   confirmByPerson: "A person must confirm this action",
   iconButtonNeedsLabel: "An icon-only Button needs an aria-label.",
   groupNeedsLabel: "A ButtonGroup needs an aria-label or aria-labelledby.",
+  toggleNeedsLabel: "An icon-only Toggle needs an aria-label.",
+  toggleGroupNeedsLabel: "A ToggleGroup needs an aria-label or aria-labelledby.",
   clear: "Clear",
   controlNeedsLabel: "An Input or Textarea needs a visible label or an aria-label.",
   fieldOptional: "(optional)",
@@ -108,6 +112,8 @@ export const ar: Messages = {
   confirmByPerson: "يجب أن يؤكد شخص هذا الإجراء",
   iconButtonNeedsLabel: "يحتاج الزر الذي يحوي أيقونة فقط إلى aria-label.",
   groupNeedsLabel: "تحتاج مجموعة الأزرار إلى aria-label أو aria-labelledby.",
+  toggleNeedsLabel: "يحتاج زر التبديل الذي يحوي أيقونة فقط إلى aria-label.",
+  toggleGroupNeedsLabel: "تحتاج مجموعة أزرار التبديل إلى aria-label أو aria-labelledby.",
   clear: "مسح",
   controlNeedsLabel: "يحتاج حقل الإدخال أو منطقة النص إلى تسمية ظاهرة أو aria-label.",
   fieldOptional: "(اختياري)",

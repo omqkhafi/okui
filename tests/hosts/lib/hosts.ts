@@ -48,6 +48,8 @@ export const ITEMS = [
   "textarea",
   "checkbox",
   "radio-group",
+  "switch",
+  "toggle",
 ] as const;
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
@@ -194,7 +196,9 @@ import {
 import { Checkbox, CheckboxGroup } from "${h.alias}components/okui/checkbox";
 import { Label } from "${h.alias}components/okui/label";
 import { RadioGroup, RadioGroupItem } from "${h.alias}components/okui/radio-group";
+import { Switch } from "${h.alias}components/okui/switch";
 import { Textarea } from "${h.alias}components/okui/textarea";
+import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
 import { EASE_OUT } from "${h.alias}lib/okui/motion";
@@ -279,7 +283,25 @@ function Probe() {
             </RadioGroup>
           </Field>
         </FieldGroup>
+        <FieldGroup>
+          <Field name="alerts" orientation="horizontal">
+            <Switch defaultChecked required />
+            <FieldLabel>Alerts</FieldLabel>
+          </Field>
+          <Field name="digest" orientation="horizontal">
+            <Switch size="lg" readOnly />
+            <FieldLabel>Digest</FieldLabel>
+          </Field>
+          <Switch size="sm" aria-label="Small" disabled />
+        </FieldGroup>
       </form>
+      <Toggle variant="outline" size="sm" aria-label="Pin" />
+      <ToggleGroup aria-label="Formatting" multiple spacing={0} variant="outline">
+        <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+        <ToggleGroupItem value="italic" disabled>
+          Italic
+        </ToggleGroupItem>
+      </ToggleGroup>
     </div>
   );
 }

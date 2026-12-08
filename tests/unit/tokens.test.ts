@@ -50,6 +50,7 @@ describe("motion parity: CSS tokens equal motion.ts", () => {
     expect(ms("swap-out")).toBe(DURATION_MS.swapOut);
     expect(ms("draw")).toBe(DURATION_MS.draw);
     expect(ms("nudge")).toBe(DURATION_MS.nudge);
+    expect(ms("switch")).toBe(DURATION_MS.switch);
   });
 
   test("every duration is exported in both milliseconds and seconds", () => {
@@ -89,6 +90,15 @@ describe("foundation tokens", () => {
     expect(tokens["--ok-choice-size-sm"]).toBe("14px");
     expect(tokens["--ok-choice-size-md"]).toBe("16px");
     expect(tokens["--ok-choice-size-lg"]).toBe("20px");
+    for (const [size, width, height, thumb] of [
+      ["sm", "24px", "14px", "12px"],
+      ["md", "32px", "18px", "16px"],
+      ["lg", "48px", "28px", "20px"],
+    ]) {
+      expect(tokens[`--ok-switch-width-${size}`]).toBe(width);
+      expect(tokens[`--ok-switch-height-${size}`]).toBe(height);
+      expect(tokens[`--ok-switch-thumb-${size}`]).toBe(thumb);
+    }
     expect(tokens["--ok-hit-min"]).toBe("44px");
     expect(tokens["--ok-ring-width"]).toBe("3px");
     expect(tokens["--ok-icon-stroke"]).toBeDefined();
@@ -113,6 +123,7 @@ describe("foundation tokens", () => {
       expect(reduced[name]).toBe("1ms !important");
     }
     expect(reduced["--ok-press-scale"]).toBe("1 !important");
+    expect(reduced["--ok-switch-squish"]).toBe("1 !important");
     expect(reduced["--ok-press-scale-surface"]).toBe("1 !important");
   });
 });

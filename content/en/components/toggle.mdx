@@ -1,0 +1,157 @@
+---
+title: Toggle
+description: A button that stays pressed, and a group of them with one tab stop and arrow keys. One or several can be pressed, and the items can be spaced or joined into one bar.
+kind: component
+group: components
+order: 10
+status: new
+item: toggle
+example: toggle/basic
+related:
+  - /components/button
+  - /components/switch
+  - /components/field
+---
+
+## Usage {/* #usage */}
+
+Installing Toggle also installs Foundation and Feedback, and adds `@ui-sdk/react`, `@ui-sdk/core` and `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The file holds `Toggle`, `ToggleGroup` and `ToggleGroupItem`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+
+<ToggleGroup multiple aria-label="Text formatting">
+  <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+  <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+</ToggleGroup>;
+```
+
+Toggle is built on the UI SDK Toggle. Its pressed state is `data-pressed`, and it has `aria-pressed` for screen readers. Keep the label the same in both states, and give an icon-only toggle an `aria-label`. For a setting that takes effect at once, use a [Switch](/components/switch). A Toggle never submits a form and has no value in one: if you keep a group in a form, copy its value into hidden inputs.
+
+## Examples {/* #examples */}
+
+### Basic {/* #basic */}
+
+<ComponentPreview name="toggle/basic" />
+
+### Variants {/* #variants */}
+
+`default` has no edge until it is pressed, and `outline` has one always. A pressed toggle gets the accent fill and an edge in the strong border color, so the state shows to everyone and not by a tint alone.
+
+<ComponentPreview name="toggle/variants" />
+
+### Sizes {/* #sizes */}
+
+The heights are the Button's: 28, 32 and 36 px. On a touch screen the press target grows to 44 px.
+
+<ComponentPreview name="toggle/sizes" />
+
+### States {/* #states */}
+
+Off, pressed, disabled, and disabled and pressed. A disabled toggle can start pressed.
+
+<ComponentPreview name="toggle/states" />
+
+### Text formatting {/* #formatting */}
+
+A group with `multiple`: several toggles stay pressed. The group has one tab stop. Left and Right move focus without pressing, Home and End go to the ends, and Space or Enter presses.
+
+<ComponentPreview name="toggle/formatting" />
+
+### Single selection {/* #single */}
+
+Without `multiple`, pressing a toggle unpresses the others. Pressing the pressed one clears the group, unless `deselectable` is `false`, which keeps one pressed once any is. Pair it with `defaultValue`.
+
+<ComponentPreview name="toggle/single" />
+
+### Joined {/* #joined */}
+
+`spacing={0}` makes one bar. Only the outer corners are round and the items share one edge, written with the flow of the page so it is the same in both directions. The default spacing is `1`, a quarter of a rem.
+
+<ComponentPreview name="toggle/joined" />
+
+### Icon in right-to-left {/* #icon */}
+
+A directional icon flips through `Icon`, so the arrow points the way the page reads. There is nothing to set on the toggle. Icons that picture a thing stay as they are. Switch the page direction in the toolbar to see it.
+
+<ComponentPreview name="toggle/icon" />
+
+### In a FieldSet {/* #field */}
+
+A FieldSet names the group with its legend, and a `FieldDescription` can say more. A group needs a name: from a legend, `aria-label` or `aria-labelledby`.
+
+<ComponentPreview name="toggle/field" />
+
+## Keyboard {/* #keyboard */}
+
+A group is one tab stop, on the first pressed toggle or the first enabled one, and Tab returns to the one focused last. The arrow keys move focus without pressing and wrap at the ends. In right-to-left, Left and Right swap: UI SDK does it. Home and End go to the first and last toggle. Space and Enter press the focused toggle.
+
+## Motion {/* #motion */}
+
+A press scales the toggle to 0.97 through `ok-press`, and the pressed fill and edge change in CSS. There is no `motion` in this item. Under reduced motion there is no scale.
+
+## Blocked presses {/* #blocked */}
+
+A pointer press on a disabled toggle plays one small nudge and changes nothing: no state, no event, no sound. In a group a disabled toggle still takes focus by arrow key, with `aria-disabled`. Under reduced motion there is no nudge.
+
+## Feedback {/* #feedback */}
+
+Inside a `FeedbackProvider`, a Toggle and a group with `multiple` send `toggle` once per activation, with `on` set to the new state (in a group, whether the pressed list grew). A group of one at a time sends `select` when a toggle is pressed, and `toggle` with `on: false` when the press clears it. Changes from your code send nothing.
+
+## API reference {/* #api */}
+
+### Toggle {/* #api-toggle */}
+
+<PropsTable>
+
+| Prop              | Type                         | Default     | Description                                    |
+| ----------------- | ---------------------------- | ----------- | ---------------------------------------------- |
+| `pressed`         | `boolean`                    | none        | Whether it is pressed, when you control it.    |
+| `defaultPressed`  | `boolean`                    | `false`     | Whether it starts pressed, when you do not.    |
+| `onPressedChange` | `(pressed, details) => void` | none        | Called when a press changes it.                |
+| `variant`         | `"default" \| "outline"`     | `"default"` | The look. In a group, the group's.             |
+| `size`            | `"sm" \| "default" \| "lg"`  | `"default"` | 28, 32 or 36 px high. In a group, the group's. |
+| `disabled`        | `boolean`                    | `false`     | It cannot be pressed.                          |
+
+</PropsTable>
+
+A `button` with `aria-pressed`. Other props of the UI SDK Toggle pass through, and `className` is merged last.
+
+### ToggleGroup {/* #api-toggle-group */}
+
+<PropsTable>
+
+| Prop            | Type                         | Default        | Description                                                                    |
+| --------------- | ---------------------------- | -------------- | ------------------------------------------------------------------------------ |
+| `value`         | `string[]`                   | none           | The pressed values, when you control it.                                       |
+| `defaultValue`  | `string[]`                   | `[]`           | The first values, when you do not.                                             |
+| `onValueChange` | `(value, details) => void`   | none           | Called when the pressed values change.                                         |
+| `multiple`      | `boolean`                    | `false`        | Several can be pressed at once.                                                |
+| `deselectable`  | `boolean`                    | `true`         | Whether the pressed one can be pressed again to clear it. Not with `multiple`. |
+| `variant`       | `"default" \| "outline"`     | `"default"`    | The look of every item.                                                        |
+| `size`          | `"sm" \| "default" \| "lg"`  | `"default"`    | The size of every item.                                                        |
+| `spacing`       | `number`                     | `1`            | The space between items, in steps of 0.25rem. `0` joins them.                  |
+| `orientation`   | `"horizontal" \| "vertical"` | `"horizontal"` | Which arrow keys move, and the way a joined bar runs.                          |
+| `disabled`      | `boolean`                    | `false`        | Disables every item. They keep their focus, with `aria-disabled`.              |
+
+</PropsTable>
+
+A `div` with `role="group"`. Name it with `aria-label`, `aria-labelledby` or a FieldSet legend: in development it warns when it has none. Other props of the UI SDK ToggleGroup pass through.
+
+### ToggleGroupItem {/* #api-toggle-group-item */}
+
+A Toggle for use in a group. It needs a `value`, and takes `variant` and `size` for itself alone.
+
+## Accessibility {/* #accessibility */}
+
+- A toggle is a native button with `aria-pressed`. A group is `role="group"`, not a toolbar and not a radio group.
+- The label of a pressed toggle against its fill meets 4.5:1, and the edge of a pressed or outline toggle against the page meets 3:1, in every state, in light and dark. The focus ring meets 3:1.
+- The press target is at least 24 px, and 44 px on a touch screen.
+
+## RTL {/* #rtl */}
+
+A joined group rounds the corners at its start and its end, by the flow, and shares one edge between neighbors. Arrow keys swap, by UI SDK. Directional icons flip through `Icon`.

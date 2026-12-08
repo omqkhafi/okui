@@ -1,0 +1,129 @@
+---
+title: Switch
+description: A setting that is on or off and takes effect at once. The thumb travels on a spring in the direction of the page, and a switch works in a Field and in a form.
+kind: component
+group: components
+order: 9
+status: new
+item: switch
+example: switch/basic
+related:
+  - /components/checkbox
+  - /components/field
+  - /components/toggle
+---
+
+## Usage {/* #usage */}
+
+Installing Switch also installs Foundation and Feedback, and adds `@ui-sdk/react`, `@ui-sdk/core` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The file holds `Switch` and `SwitchThumb`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. For the
+  error text of a required switch, wrap the app in `MessagesProvider`.
+</Callout>
+
+```tsx
+import { Field, FieldDescription, FieldContent, FieldLabel } from "@/components/okui/field";
+import { Switch } from "@/components/okui/switch";
+
+<Field orientation="horizontal">
+  <Switch name="digest" />
+  <FieldContent>
+    <FieldLabel>Weekly digest</FieldLabel>
+    <FieldDescription>A summary of your week, every Monday.</FieldDescription>
+  </FieldContent>
+</Field>;
+```
+
+Switch is built on the UI SDK Switch. It has no `label` or `description` props: compose them with Field, or put the switch and its text inside a `Label`. A switch alone needs its text inside a label, and the label is part of the target. The thumb moves with `motion`, which loads after the first paint, so a page with a switch ships it as a separate chunk. Until then the thumb is simply where the markup puts it.
+
+Use a switch for a setting that takes effect as soon as it changes. For a choice that waits for a Save button, use a [Checkbox](/components/checkbox). Keep the label the same in both states: the label says what the setting is, and the switch shows whether it is on.
+
+## Examples {/* #examples */}
+
+### Basic {/* #basic */}
+
+<ComponentPreview name="switch/basic" />
+
+### Sizes {/* #sizes */}
+
+`size` sets the track and the thumb from the tokens: 24×14 with a 12 px thumb, 32×18 with 16 px, and 48×28 with 20 px. The press target is at least 24 px, and 44 px on a touch screen, and the label next to the switch is part of it. The label stays centered on the track in all three.
+
+<ComponentPreview name="switch/sizes" />
+
+### States {/* #states */}
+
+Off, on, disabled, read only and invalid. A read-only switch can take focus, is submitted, and cannot change. It keeps its full contrast.
+
+<ComponentPreview name="switch/states" />
+
+### Settings form {/* #settings */}
+
+Several horizontal Fields in a FieldSet. The control comes first in the markup, so it sits at the inline-start in both directions, and the label and description sit beside it. Each switch submits `name=on` while it is on and nothing while it is off, and Reset returns each to `defaultChecked`.
+
+<ComponentPreview name="switch/settings" />
+
+### Why it is disabled {/* #disabled-reason */}
+
+Say why in a `FieldDescription`. The field links it to the switch, so a screen reader reads the reason with it.
+
+<ComponentPreview name="switch/disabled-reason" />
+
+### Required {/* #required */}
+
+`required` blocks the submit until the switch is on. The error shows in the page language, the label gets its marker from the Field, and focus moves to the switch.
+
+<ComponentPreview name="switch/required" />
+
+## Keyboard {/* #keyboard */}
+
+The switch is one tab stop. Space turns it on or off. Enter submits the form and never turns it on or off.
+
+## Motion {/* #motion */}
+
+The thumb travels on a spring. A press widens it toward where it is going, and the track changes color over about 200 ms. Under reduced motion the thumb is at the other end at once and the press does not widen it: only the color changes.
+
+## Blocked presses {/* #blocked */}
+
+A pointer press on a disabled or read-only switch, or on its label, plays one small nudge and changes nothing: no state, no event, no sound, no focus. Under reduced motion there is none.
+
+## Feedback {/* #feedback */}
+
+Inside a `FeedbackProvider`, each activation sends `toggle` once, with `on` set to the new state, from a pointer, the keyboard or an agent. A reset, a change from your code and a blocked press send nothing.
+
+## API reference {/* #api */}
+
+### Switch {/* #api-switch */}
+
+<PropsTable>
+
+| Prop              | Type                         | Default     | Description                                                  |
+| ----------------- | ---------------------------- | ----------- | ------------------------------------------------------------ |
+| `checked`         | `boolean`                    | none        | Whether it is on, when you control it.                       |
+| `defaultChecked`  | `boolean`                    | `false`     | Whether it starts on, when you do not. A reset returns here. |
+| `onCheckedChange` | `(checked, details) => void` | none        | Called when a person or a reset changes it.                  |
+| `size`            | `"sm" \| "default" \| "lg"`  | `"default"` | The track: 24×14, 32×18 or 48×28 px.                         |
+| `name`            | `string`                     | none        | The name it submits under while on.                          |
+| `value`           | `string`                     | `"on"`      | What it submits while on.                                    |
+| `required`        | `boolean`                    | `false`     | It must be on for a form to submit.                          |
+| `disabled`        | `boolean`                    | `false`     | It cannot take focus or change, and is not submitted.        |
+| `readOnly`        | `boolean`                    | `false`     | It takes focus and is submitted, and cannot change.          |
+
+</PropsTable>
+
+A `button` with `role="switch"` and a hidden native checkbox for the form. Other props of the UI SDK Switch pass through, and `className` is merged last.
+
+### SwitchThumb {/* #api-switch-thumb */}
+
+`Switch` renders its own thumb. Pass a `SwitchThumb` as the child to put something in it, such as a spinner while a change is saved. It takes `className` and the other props of the UI SDK SwitchThumb.
+
+## Accessibility {/* #accessibility */}
+
+- The switch has `role="switch"` with `aria-checked`. It needs a name: from a wrapping `Label`, a Field, or `aria-label`.
+- The thumb against the track, and the track against the page, meet 3:1 in every state, in light and dark. The focus ring meets 3:1.
+- The press target is at least 24 px, and 44 px on a touch screen.
+- State is never told by position alone: the track also changes color.
+
+## RTL {/* #rtl */}
+
+The thumb sits at the start of the track when off and at the end when on, by the flow of the page, so it is on the other side in right-to-left without any rule for it. The press widens it toward its destination by logical margins. Nothing inside the control is mirrored.
