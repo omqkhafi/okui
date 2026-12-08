@@ -1,0 +1,118 @@
+---
+title: منطقة النص
+description: عنصر textarea أصلي ينمو مع نصه، ويتبع اتجاه ما يُكتب فيه، وله حالات حقل الإدخال نفسها.
+kind: component
+group: components
+order: 5
+status: new
+item: textarea
+example: textarea/basic
+related:
+  - /components/input
+  - /components/label
+---
+
+## الاستخدام {/* #usage */}
+
+يثبّت تثبيت منطقة النص معها الأساس، ويضيف `@ui-sdk/react` و`@ui-sdk/core`. وتستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، وأن يلفّ التطبيق الذي يعرض الرسائل شجرته
+  بـ`MessagesProvider`. وتبيّن صفحة التثبيت الأمرين.
+</Callout>
+
+```tsx
+import { Textarea } from "@/components/okui/textarea";
+
+<Textarea aria-label="Notes" value={value} onChange={(event) => setValue(event.target.value)} />;
+```
+
+منطقة النص مبنية على Textarea من UI SDK وتعرض عنصر `textarea` أصليًا. استخدمها كما تستخدمه: تعمل `value` و`defaultValue` و`onChange` و`name` و`rows` و`maxLength` و`form` كما في HTML. وليس فيها عدّاد: العدّاد سطر نص، ومكانه مجموعة الإدخال.
+
+تحتاج منطقة النص إلى تسمية ظاهرة أو `aria-label`. وفي التطوير، تُسجَّل رسالة تحذير عند غياب الاسم خارج الحقل.
+
+## أمثلة {/* #examples */}
+
+### أساسي {/* #basic */}
+
+<ComponentPreview name="textarea/basic" />
+
+### معبّأ {/* #filled */}
+
+لمنطقة النص التي فيها نص خلفية أقوى قليلًا.
+
+<ComponentPreview name="textarea/filled" />
+
+### نامية {/* #grow */}
+
+تنمو مع نصها من `--ok-textarea-min` (‏4rem) إلى `--ok-textarea-max` (‏16rem)، ثم تتمرّر. ويتبع النمو الكتابة واللصق وإعادة تعيين النموذج وتغيّر العرض.
+
+<ComponentPreview name="textarea/grow" />
+
+### ارتفاع ثابت {/* #fixed */}
+
+يوقف `autoResize={false}` النمو. فتحتفظ منطقة النص بارتفاعها، ويستطيع المستخدم تغيير حجمها.
+
+<ComponentPreview name="textarea/fixed" />
+
+### معطّلة {/* #disabled */}
+
+<ComponentPreview name="textarea/disabled" />
+
+### للقراءة فقط {/* #read-only */}
+
+تبقى منطقة النص للقراءة فقط قابلة للتركيز، ونصّها بالتباين الكامل، وبلا خلفية إدخال.
+
+<ComponentPreview name="textarea/read-only" />
+
+### غير صالحة {/* #invalid */}
+
+تعطي `aria-invalid` الحافة والحلقة الإتلافيتين، وتهتزّ منطقة النص مرة واحدة ما لم يطلب المستخدم تقليل الحركة.
+
+<ComponentPreview name="textarea/invalid" />
+
+### مضبوطة {/* #controlled */}
+
+<ComponentPreview name="textarea/controlled" />
+
+### داخل نموذج {/* #form */}
+
+تُرسَل منطقة النص مع نموذجها، وتعود إلى قيمتها الافتراضية عند إعادة التعيين.
+
+<ComponentPreview name="textarea/form" />
+
+### اختصار الإرسال {/* #submit-shortcut */}
+
+`submitShortcut` و`onSubmit` إضافتان لصناديق الرسائل. ولا يعمل الاختصار أثناء تركيب نص بطريقة إدخال، فلا يُرسِل تأكيد مرشّح في لوحة مفاتيح عربية أو صينية أو يابانية.
+
+<ComponentPreview name="textarea/submit-shortcut" />
+
+## مرجع الواجهة {/* #api */}
+
+### منطقة النص Textarea {/* #api-textarea */}
+
+<PropsTable>
+
+| الخاصية          | النوع                      | الافتراضي | الوصف                                                    |
+| ---------------- | -------------------------- | --------- | -------------------------------------------------------- |
+| `autoResize`     | `boolean`                  | `true`    | تنمو مع النص بين رمزَي الحد الأدنى والأقصى.               |
+| `dir`            | `"ltr" \| "rtl" \| "auto"` | `"auto"`  | تتبع أول حرف قوي يُكتب. اضبطها للتجاوز.                   |
+| `onValueChange`  | `(value: string) => void`  | لا شيء    | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML. |
+| `submitShortcut` | `"enter" \| "mod+enter"`   | لا شيء    | المفاتيح التي ترسل. مع `"enter"` يضيف Shift+Enter سطرًا.  |
+| `onSubmit`       | `(value: string) => void`  | لا شيء    | يستدعيها الاختصار بالنص. وبدونها يُرسَل النموذج.           |
+
+</PropsTable>
+
+وتُمرَّر بقية خصائص `textarea` الأصلي كما هي. وتأتي الارتفاعات من `--ok-textarea-min` و`--ok-textarea-max`.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- اسم منطقة النص هو تسميتها أو `aria-label`.
+- منطقة النص للقراءة فقط قابلة للتركيز والقراءة، والمعطّلة ليست كذلك.
+- حلقة التركيز والنص والنص البديل والحافة تستوفي التباين في كل حالة وفي الوضعين.
+- النص `text-base` دون نقطة التوقف `md` حتى لا تكبّر متصفحات الجوال الصفحة عند التركيز، و`text-sm` فوقها.
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+- الاتجاه `auto`: منطقة النص التي فيها نص عربي تجري من اليمين إلى اليسار، والتي فيها نص إنجليزي من اليسار إلى اليمين، أيًّا كان اتجاه الصفحة.
+- تستخدم الحشوات خصائص منطقية.

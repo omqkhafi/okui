@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 import { registryEndpoints } from "../support/registry";
@@ -87,10 +88,10 @@ test.describe("layout", () => {
       "page",
     );
     // Planned components are visible but are not links.
-    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Label" });
+    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Field" });
     await expect(planned).toBeVisible();
     await expect(planned).toContainText("Soon");
-    await expect(nav.getByRole("link", { name: "Label" })).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: "Field" })).toHaveCount(0);
     await expect(nav.getByRole("link", { name: /^Button/ })).toBeVisible();
   });
 
@@ -134,7 +135,7 @@ test.describe("layout", () => {
     await open(page, "/en/components/icon");
     const pager = page.getByRole("navigation", { name: "Pages" });
     await expect(pager.getByRole("link", { name: /Previous\s*Button/ })).toBeVisible();
-    await expect(pager.getByRole("link", { name: /Next\s*Themes/ })).toBeVisible();
+    await expect(pager.getByRole("link", { name: /Next\s*Label/ })).toBeVisible();
     await expect(page.getByRole("link", { name: "Edit on GitHub" })).toHaveAttribute(
       "href",
       /\/edit\/main\/content\/en\/components\/icon\.mdx$/,
@@ -412,7 +413,7 @@ test.describe("home", () => {
     );
 
     const soon = page.getByRole("region", { name: "Coming soon" });
-    await expect(soon.getByRole("listitem")).toHaveCount(15);
+    await expect(soon.getByRole("listitem")).toHaveCount(12);
     await expect(soon.getByText("Button")).toHaveCount(0);
   });
 });
@@ -436,13 +437,35 @@ test.describe("not found", () => {
   }
 });
 
+// The pages for Label, Input and Textarea show every example their MDX names, in both languages.
+for (const locale of ["en", "ar"] as const) {
+  for (const item of ["label", "input", "textarea"]) {
+    test(`${locale}: /components/${item} shows every example it lists`, async ({ page }) => {
+      const mdx = readFileSync(`content/${locale}/components/${item}.mdx`, "utf8");
+      const names = [...mdx.matchAll(/<ComponentPreview name="([^"]+)"/g)].map(
+        (match) => match[1]!,
+      );
+      expect(names.length).toBeGreaterThan(0);
+      const problems: string[] = [];
+      page.on("pageerror", (error) => problems.push(error.message));
+      await open(page, `/${locale}/components/${item}`);
+      await expect(page.locator(".stage-canvas")).toHaveCount(names.length + 1);
+      // The page also opens with the preview named in its front matter. Each canvas has a rendered control, not an empty frame.
+      for (const canvas of await page.locator(".stage-canvas").all()) {
+        await expect(canvas.locator("input, textarea, label").first()).toBeAttached();
+      }
+      expect(problems).toEqual([]);
+    });
+  }
+}
+
 test("the components index lists the items and the coming soon section", async ({ page }) => {
   await open(page, "/en/components");
   const main = page.getByRole("main");
   await expect(main.locator(".cards").getByRole("link", { name: /Icon/ })).toBeVisible();
   await expect(main.getByRole("heading", { name: "Coming soon" })).toBeVisible();
-  await expect(main.locator(".cards").getByRole("link", { name: /Button/ })).toBeVisible();
-  await expect(main.getByRole("link", { name: "Label" })).toHaveCount(0);
+  await expect(main.locator(".cards").getByRole("link", { name: /^Button/ })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Field" })).toHaveCount(0);
 });
 
 for (const endpoint of registryEndpoints()) {

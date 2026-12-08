@@ -149,7 +149,7 @@ for (const def of selected(HOSTS)) {
       expect(r.items.typecheck.output).toBe("");
     });
 
-    test("no pixel change: foundation, icon, feedback and button only add --ok-* and ok-* CSS", async () => {
+    test("no pixel change: foundation, icon, feedback, button, label, input and textarea only add --ok-* and ok-* CSS", async () => {
       const r = await report(def.name);
       const { added, removed } = diffCss(r.baseline.css, r.items.css);
       expect(removed.map(describeEntry)).toEqual([]);
@@ -160,6 +160,34 @@ for (const def of selected(HOSTS)) {
       expect(compiled).toMatch(/\.ok-press/);
       expect(compiled).toMatch(/\.ok-focus-ring/);
       expect(compiled).toMatch(/\.ok-spinner/);
+      expect(compiled).toMatch(/\.ok-shake/);
+      expect(compiled).toMatch(/@keyframes ok-shake/);
+      expect(compiled).toMatch(/\[data-ok-ltr\]/);
+    });
+
+    test("label, input and textarea install next to the host's own cn, with their helpers", async () => {
+      const r = await report(def.name);
+      for (const file of [
+        "components/okui/label.tsx",
+        "components/okui/input.tsx",
+        "components/okui/textarea.tsx",
+        "lib/okui/digits.ts",
+        "lib/okui/control.ts",
+        "lib/okui/warn.ts",
+        "hooks/okui/use-composed-refs.ts",
+      ]) {
+        expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
+      }
+      const input = await Bun.file(
+        join(r.host.dir, `${r.host.src}components/okui/input.tsx`),
+      ).text();
+      expect(input).toContain(`from "${r.host.alias}lib/utils"`);
+      expect(input).toContain(`from "${r.host.alias}lib/okui/control"`);
+      expect(input).not.toContain("components/okui/button");
+      expect(input).not.toContain("components/okui/textarea");
+      expect(Object.keys(r.items.files).some((path) => path.includes("components/ui/okui"))).toBe(
+        false,
+      );
     });
 
     test("no host color token or stock rule in the source CSS changed before the theme", async () => {
@@ -168,7 +196,7 @@ for (const def of selected(HOSTS)) {
       expect(removed.map((node) => node.id)).toEqual([]);
       for (const node of added) {
         expect(node.id).toMatch(
-          /^(@layer (ui-sdk, ok|ok)|@utility ok-.*|@keyframes ok-.*|@media \(hover: hover\))$/,
+          /^(@layer (ui-sdk, ok|ok)|@utility ok-.*|@keyframes ok-.*|@media \((hover: hover|prefers-reduced-motion: no-preference)\))$/,
         );
       }
     });

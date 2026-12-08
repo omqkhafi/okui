@@ -79,9 +79,13 @@ describe("physical-class lint", () => {
     }
   });
 
-  test("the number of exemptions in shipped files is 0", () => {
-    const total = files.reduce((sum, file) => sum + countExemptions(readFileSync(file, "utf8")), 0);
-    expect(total).toBe(0);
+  // Identity text (an email, a phone number) keeps its own direction and lines up with the start
+  // edge of an RTL page. That is one physical rule, in Foundation, and the only one.
+  test("the one exemption in shipped files is the identity-text rule in foundation.css", () => {
+    const counts = files
+      .map((file) => ({ file: rel(file), count: countExemptions(readFileSync(file, "utf8")) }))
+      .filter((entry) => entry.count > 0);
+    expect(counts).toEqual([{ file: "registry/okui/styles/foundation.css", count: 1 }]);
   });
 });
 
@@ -111,7 +115,7 @@ describe("shipped-file hygiene", () => {
   test("shipped sources import only react, hugeicons, UI SDK, cva, motion and install-time @/ paths", () => {
     // The project's own `cn` is the one non-okui @/ path: it is not shipped, the host provides it.
     const allowed =
-      /^(react|react-dom|@hugeicons\/(react|core-free-icons)|@ui-sdk\/react\/(button|primitive)|class-variance-authority|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/;
+      /^(react|react-dom|@hugeicons\/(react|core-free-icons)|@ui-sdk\/react\/(button|primitive|input|textarea|label)|class-variance-authority|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/;
     for (const file of files.filter((f) => /\.tsx?$/.test(f))) {
       const source = readFileSync(file, "utf8");
       for (const match of source.matchAll(/from\s+["']([^"']+)["']/g)) {
@@ -133,7 +137,13 @@ describe("shipped-file hygiene", () => {
   test("foundation.css utilities are exactly the ok-* set", () => {
     const source = readFileSync(`${shippedRoot}/styles/foundation.css`, "utf8");
     const names = [...source.matchAll(/@utility\s+([\w-]+)/g)].map((match) => match[1]);
-    expect(names.sort()).toEqual(["ok-focus-ring", "ok-press", "ok-spinner", "ok-text"]);
+    expect(names.sort()).toEqual([
+      "ok-focus-ring",
+      "ok-focus-ring-group",
+      "ok-press",
+      "ok-spinner",
+      "ok-text",
+    ]);
   });
 
   test("ok-hover only applies inside @media (hover: hover)", async () => {
@@ -156,7 +166,7 @@ describe("shipped-file hygiene", () => {
     walkRules(nodes, (prelude) => {
       if (prelude.startsWith("@") || prelude.startsWith("&")) return;
       // Keyframe stops are not selectors.
-      if (/^(from|to|\d+%)$/.test(prelude)) return;
+      if (/^(from|to|\d+%)(\s*,\s*(from|to|\d+%))*$/.test(prelude)) return;
       selectors.push(...prelude.split(/,(?![^(]*\))/).map((selector) => selector.trim()));
     });
     expect(selectors.length).toBeGreaterThan(0);

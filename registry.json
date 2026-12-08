@@ -7,7 +7,7 @@
       "name": "foundation",
       "type": "registry:lib",
       "title": "OKUI Foundation",
-      "description": "Motion, geometry, direction and radius-family tokens, shape presets, Arabic typography, ar/en messages and JS motion values.",
+      "description": "Motion, geometry, direction and radius-family tokens, shape presets, Arabic typography, ar/en messages, JS motion values and the shared control helpers.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -26,6 +26,21 @@
           "path": "registry/okui/hooks/use-messages.tsx",
           "type": "registry:hook",
           "target": "hooks/okui/use-messages.tsx"
+        },
+        {
+          "path": "registry/okui/lib/control.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/control.ts"
+        },
+        {
+          "path": "registry/okui/lib/warn.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/warn.ts"
+        },
+        {
+          "path": "registry/okui/hooks/use-composed-refs.ts",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-composed-refs.ts"
         }
       ],
       "css": {
@@ -43,6 +58,7 @@
             "--ok-dur-ripple": "800ms",
             "--ok-dur-swap-in": "180ms",
             "--ok-dur-swap-out": "120ms",
+            "--ok-dur-shake": "450ms",
             "--ok-press-scale": "0.97",
             "--ok-press-scale-surface": "0.985",
             "--ok-control-xs": "24px",
@@ -50,6 +66,8 @@
             "--ok-control-md": "32px",
             "--ok-control-lg": "36px",
             "--ok-hit-min": "44px",
+            "--ok-textarea-min": "4rem",
+            "--ok-textarea-max": "16rem",
             "--ok-ring-width": "3px",
             "--ok-ring-offset": "2px",
             "--ok-ring-color": "var(--ring, currentColor)",
@@ -113,14 +131,26 @@
               "--ok-dur-ripple": "1ms !important",
               "--ok-dur-swap-in": "1ms !important",
               "--ok-dur-swap-out": "1ms !important",
+              "--ok-dur-shake": "1ms !important",
               "--ok-press-scale": "1 !important",
               "--ok-press-scale-surface": "1 !important",
               "--ok-spinner-speed": "2400ms !important"
             }
           },
+          "[dir=\"rtl\"] [data-ok-ltr]": {
+            "text-align": "right"
+          },
           "@keyframes ok-spin": {
             "to": {
               "rotate": "360deg"
+            }
+          },
+          "@keyframes ok-shake": {
+            "15%, 45%, 75%": {
+              "translate": "-4px 0"
+            },
+            "30%, 60%, 90%": {
+              "translate": "4px 0"
             }
           }
         },
@@ -138,9 +168,20 @@
             "outline-offset": "var(--ok-ring-offset)"
           }
         },
+        "@media (prefers-reduced-motion: no-preference)": {
+          ".ok-shake[data-invalid], .ok-shake:has([data-invalid])": {
+            "animation": "ok-shake var(--ok-dur-shake) var(--ok-ease-out)"
+          }
+        },
         "@media (hover: hover)": {
           ".ok-hover:hover:not(:disabled, [aria-disabled=\"true\"])": {
             "background-image": "linear-gradient(var(--ok-hover-overlay), var(--ok-hover-overlay))"
+          }
+        },
+        "@utility ok-focus-ring-group": {
+          "&:has(input:focus-visible, textarea:focus-visible)": {
+            "outline": "var(--ok-ring-width) solid var(--ok-ring-color)",
+            "outline-offset": "var(--ok-ring-offset)"
           }
         },
         "@utility ok-spinner": {
@@ -218,6 +259,70 @@
           "path": "registry/okui/components/button.tsx",
           "type": "registry:component",
           "target": "components/okui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:component",
+      "title": "Label",
+      "description": "A label that names any control and carries a required marker drawn in CSS, without a string of its own.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/label.tsx",
+          "type": "registry:component",
+          "target": "components/okui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:component",
+      "title": "Input",
+      "description": "Text input with three sizes, bidi-aware direction and digits, and Input Group with addons, text and a clear button.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/icon"],
+      "files": [
+        {
+          "path": "registry/okui/components/input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/input.tsx"
+        },
+        {
+          "path": "registry/okui/lib/digits.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/digits.ts"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:component",
+      "title": "Textarea",
+      "description": "Multi-line text field that grows with its text between a minimum and a token maximum.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/textarea.tsx",
+          "type": "registry:component",
+          "target": "components/okui/textarea.tsx"
         }
       ]
     },

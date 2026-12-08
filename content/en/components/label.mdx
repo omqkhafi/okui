@@ -1,0 +1,81 @@
+---
+title: Label
+description: A native label that names a control, focuses it on click, and draws a required marker without being read twice.
+kind: component
+group: components
+order: 3
+status: new
+item: label
+example: label/basic
+related:
+  - /components/input
+  - /components/textarea
+---
+
+## Usage {/* #usage */}
+
+Installing Label also installs Foundation and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. Components
+  that show text read it from `MessagesProvider`, which the installation page also sets up.
+</Callout>
+
+```tsx
+import { Label } from "@/components/okui/label";
+import { Input } from "@/components/okui/input";
+
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" />
+```
+
+Label is built on the UI SDK Label and renders a native `label`. Clicking it focuses its control. It has no strings of its own: the text is yours.
+
+## Examples {/* #examples */}
+
+### Basic {/* #basic */}
+
+<ComponentPreview name="label/basic" />
+
+### Required {/* #required */}
+
+`required` draws a marker after the text. The marker is generated content with an empty alternative, so a screen reader hears "required" from the control once, not a star as well. Put `required` on the control too.
+
+<ComponentPreview name="label/required" />
+
+### Disabled {/* #disabled */}
+
+A label whose control is disabled is dimmed and does nothing when clicked.
+
+<ComponentPreview name="label/disabled" />
+
+### Wrapping a control {/* #wrapping */}
+
+A label that contains its control needs no `htmlFor`.
+
+<ComponentPreview name="label/wrapping" />
+
+## API reference {/* #api */}
+
+### Label {/* #api-label */}
+
+<PropsTable>
+
+| Prop       | Type      | Default | Description                                                  |
+| ---------- | --------- | ------- | ------------------------------------------------------------ |
+| `required` | `boolean` | `false` | Draws the required marker. It sets `data-required`.          |
+| `htmlFor`  | `string`  | none    | The `id` of the control. Not needed when the label wraps it. |
+
+</PropsTable>
+
+Other props of a native `label` pass through.
+
+## Accessibility {/* #accessibility */}
+
+- The label is the accessible name of its control. A click on it focuses the control and, for a checkbox, toggles it.
+- The required marker is not announced. The control's own `required` is.
+- The line height comes from the page and the Arabic line-height token, not `leading-none`, which would cut the marks above and below Arabic letters.
+
+## RTL {/* #rtl */}
+
+The marker sits after the text, so on the left in right-to-left. Its gap uses a logical margin.

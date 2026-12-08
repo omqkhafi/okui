@@ -37,7 +37,15 @@ export const PROBES: HostDef[] = [
   { name: "alias-none", src: false, stock: [], alias: { kind: "none" } },
 ];
 
-export const ITEMS = ["foundation", "icon", "feedback", "button"] as const;
+export const ITEMS = [
+  "foundation",
+  "icon",
+  "feedback",
+  "button",
+  "label",
+  "input",
+  "textarea",
+] as const;
 
 export type Host = {
   def: HostDef;
@@ -149,7 +157,7 @@ export function typecheck(h: Host): Promise<RunResult> {
 }
 
 // A page that uses the installed code, so Tailwind compiles the utilities and the host's typecheck
-// and build exercise Icon, the messages hook, the feedback seam, Button and ButtonGroup.
+// and build exercise Icon, the messages hook, the feedback seam, Button, ButtonGroup, Label, Input, Input Group and Textarea.
 export async function writeProbePage(h: Host): Promise<string> {
   const rel = `${h.src}app/okui-probe/page.tsx`;
   const source = `"use client";
@@ -158,6 +166,16 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 
 import { Button, ButtonGroup, ButtonGroupSeparator } from "${h.alias}components/okui/button";
 import { Icon } from "${h.alias}components/okui/icon";
+import {
+  Input,
+  InputClear,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "${h.alias}components/okui/input";
+import { Label } from "${h.alias}components/okui/label";
+import { Textarea } from "${h.alias}components/okui/textarea";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
 import { EASE_OUT } from "${h.alias}lib/okui/motion";
@@ -190,6 +208,21 @@ function Probe() {
           Home
         </Button>
       </ButtonGroup>
+      <form>
+        <Label htmlFor="probe-email" required>
+          Email
+        </Label>
+        <Input id="probe-email" name="email" type="email" required />
+        <InputGroup size="sm">
+          <InputGroupInput aria-label="Search" type="search" defaultValue="a" />
+          <InputGroupAddon align="inline-end">
+            <InputGroupText>kg</InputGroupText>
+          </InputGroupAddon>
+          <InputClear />
+        </InputGroup>
+        <Textarea aria-label="Notes" />
+        <Input aria-label="Phone" type="tel" />
+      </form>
     </div>
   );
 }
