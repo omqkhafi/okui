@@ -1,0 +1,37 @@
+import { Button } from "@/components/okui/button";
+import { Separator } from "@/components/okui/separator";
+
+// Inside a list the line sits in its own <li>, hidden from assistive technology: it is only a
+// line, and the list should count its items, not its lines.
+export default function SeparatorMenuExample() {
+  return (
+    <ul aria-label="Account" className="flex w-56 flex-col rounded-xl border p-1 text-sm">
+      <li>
+        <Button variant="ghost" className="w-full justify-start">
+          Profile
+        </Button>
+      </li>
+      <li>
+        <Button variant="ghost" className="w-full justify-start">
+          Settings
+        </Button>
+      </li>
+      <li aria-hidden="true">
+        <Separator className="my-1" />
+      </li>
+      <li>
+        <Button variant="ghost" className="w-full justify-start">
+          Help
+        </Button>
+      </li>
+      <li aria-hidden="true">
+        <Separator className="my-1" />
+      </li>
+      <li>
+        <Button variant="ghost" className="w-full justify-start">
+          Sign out
+        </Button>
+      </li>
+    </ul>
+  );
+}

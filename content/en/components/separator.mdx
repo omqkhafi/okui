@@ -1,0 +1,110 @@
+---
+title: Separator
+description: A 1 px line between groups of content, horizontal or vertical. It is hidden from assistive technology by default, never takes focus, and has no motion.
+kind: component
+group: components
+order: 11
+status: new
+item: separator
+example: separator/horizontal
+related:
+  - /components/button
+  - /components/field
+  - /components/badge
+---
+
+## Usage {/* #usage */}
+
+Installing Separator also installs Foundation, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Separator } from "@/components/okui/separator";
+
+<Separator />;
+```
+
+Separator is built on the UI SDK Separator. `orientation`, `decorative` and `render` pass through, and `className` is merged last, so a class such as `h-0.5` replaces the thickness. It is one line from the border color token. It is not a replacement for the separators that belong to other components: `ButtonGroupSeparator` and `FieldSeparator` stay where they are, and installing Button or Field never installs Separator.
+
+## Examples {/* #examples */}
+
+### Horizontal {/* #horizontal */}
+
+The default. A horizontal separator is a block as wide as its container, 1 px high. Space it with margins.
+
+<ComponentPreview name="separator/horizontal" />
+
+### Vertical, in a toolbar {/* #toolbar */}
+
+`orientation="vertical"` is a line 1 px wide that takes the height of its row: the row is as tall as its tallest item, and the line runs the whole of it. Put it in a flex row.
+
+<ComponentPreview name="separator/toolbar" />
+
+### Between text links {/* #links */}
+
+The same line between links in a row. It is a line at least one em tall, so it also sits between words of running text, centered on the line, without breaking it.
+
+<ComponentPreview name="separator/links" />
+
+### In a menu-like list {/* #menu */}
+
+Inside a list the line sits in its own `<li aria-hidden="true">`, so the list stays a valid list and counts its items, not its lines. A decorative separator is `role="none"`, which a list does not accept as a direct child.
+
+<ComponentPreview name="separator/menu" />
+
+### Decorative and semantic {/* #semantic */}
+
+The "or" between two sign-in methods says the methods are separate in words, so its lines are decorative. The line between the plan and the seats says there is a boundary, so it is announced.
+
+<ComponentPreview name="separator/semantic" />
+
+## Decorative or semantic {/* #decorative */}
+
+A **decorative** separator has `role="none"` and no `aria-orientation`: a screen reader skips it. A **semantic** separator has `role="separator"` and `aria-orientation`, and is announced. Both are built and tested, and the default is **decorative** for now.
+
+The default lives in one named constant, `SEPARATOR_DECORATIVE`, at the top of `components/okui/separator.tsx`:
+
+```tsx
+const SEPARATOR_DECORATIVE = true;
+```
+
+Set it to `false` to make every Separator in the project semantic unless it passes `decorative`. A prop on one Separator always wins over the constant. Which default is better for screen reader users is still to be confirmed with a real screen reader.
+
+## Keyboard {/* #keyboard */}
+
+A separator is never focusable: it has no `tabindex`, Tab passes over it, and calling `focus()` on it does nothing. A line that resizes panels is a splitter, which needs a value, and is another component.
+
+## Motion {/* #motion */}
+
+None, and no sound. There is no `motion` in this item.
+
+## API reference {/* #api */}
+
+### Separator {/* #api-separator */}
+
+<PropsTable>
+
+| Prop          | Type                         | Default        | Description                                                                             |
+| ------------- | ---------------------------- | -------------- | --------------------------------------------------------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Which way the line runs. A vertical one takes the height of its row.                    |
+| `decorative`  | `boolean`                    | `true`         | Hides it from assistive technology. The default is the constant `SEPARATOR_DECORATIVE`. |
+| `render`      | element or function          | none           | Renders another element in its place, such as `<li />` or `<hr />`.                     |
+| `className`   | `string`                     | none           | Merged last: it can replace the color or the thickness.                                 |
+
+</PropsTable>
+
+A `div` with `data-slot="separator"` and `data-orientation`. Other props of the UI SDK Separator pass through.
+
+## Accessibility {/* #accessibility */}
+
+- Decorative: `role="none"`, no `aria-orientation`. Semantic: `role="separator"` with `aria-orientation`.
+- Never focusable and never in the tab order.
+- In forced colors mode the line is drawn in the text color, so it does not disappear.
+- The line is the border color: it divides content, and the content is what carries the meaning.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The line is symmetric, and the margins you give it with `mx-*` are the same on both sides. In right-to-left a row reads from the right, so the order of what the line divides follows the page.

@@ -112,7 +112,7 @@
             "--ok-radius-badge": "var(--ok-radius-full)",
             "--ok-radius-avatar": "var(--ok-radius-full)",
             "--ok-radius-check": "var(--radius-sm, 0.25rem)",
-            "--ok-font-sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans Arabic\", sans-serif",
+            "--ok-font-sans": "\"Estedad\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans Arabic\", sans-serif",
             "--ok-font-heading": "var(--ok-font-sans)",
             "--ok-leading-ar": "1.75"
           },
@@ -486,6 +486,52 @@
           "path": "registry/okui/components/toggle.tsx",
           "type": "registry:component",
           "target": "components/okui/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:component",
+      "title": "Separator",
+      "description": "A 1 px line between groups of content, horizontal or vertical, hidden from assistive technology by default and never focusable. It stands apart from the separators of Button Group and Field.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/separator.tsx",
+          "type": "registry:component",
+          "target": "components/okui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:component",
+      "title": "Badge",
+      "description": "A short status, count or label in nine variants and two sizes, with logical icon spacing, counts that keep their sign in right-to-left, link badges through render, and an opt-in animated status change that loads motion only when used.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "class-variance-authority@0.7.1",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "files": [
+        {
+          "path": "registry/okui/components/badge.tsx",
+          "type": "registry:component",
+          "target": "components/okui/badge.tsx"
+        },
+        {
+          "path": "registry/okui/components/badge-animated.tsx",
+          "type": "registry:component",
+          "target": "components/okui/badge-animated.tsx"
         }
       ]
     },

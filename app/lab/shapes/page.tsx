@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: Apache-2.0
+import type { Metadata } from "next";
+
+import { Badge } from "@/components/okui/badge";
+import { Button } from "@/components/okui/button";
+import { Checkbox } from "@/components/okui/checkbox";
+import { Input } from "@/components/okui/input";
+
+export const metadata: Metadata = { title: "Shape fixtures" };
+
+function Samples({ id }: { id: string }) {
+  return (
+    <div id={id} className="flex flex-wrap items-center gap-4 p-4">
+      <Button data-testid="button">Button</Button>
+      <Input aria-label="Name" data-testid="input" className="w-40" />
+      <Badge data-testid="badge">Badge</Badge>
+      <Checkbox aria-label="Agree" data-testid="checkbox" />
+      <Button data-testid="button-class" className="rounded-[3px]">
+        Class
+      </Button>
+      <Input aria-label="Class" data-testid="input-class" className="w-40 rounded-[3px]" />
+      <Badge data-testid="badge-class" className="rounded-[3px]">
+        Class
+      </Badge>
+      <Checkbox aria-label="Class" data-testid="checkbox-class" className="rounded-[3px]" />
+    </div>
+  );
+}
+
+// Every component that should follow the shape presets, twice: on the page (the spec sets the
+// attribute on <html>) and in a container (the spec sets it there). It is a fixture, not a demo.
+export default function Page() {
+  return (
+    <main className="mx-auto flex max-w-3xl flex-col gap-8 p-6">
+      <h1 className="text-2xl font-semibold">Shape fixtures</h1>
+      <section aria-label="Page">
+        <Samples id="page-samples" />
+      </section>
+      <section aria-label="Container" id="shape-container">
+        <Samples id="container-samples" />
+      </section>
+    </main>
+  );
+}
