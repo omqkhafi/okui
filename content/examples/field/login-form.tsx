@@ -1,0 +1,46 @@
+"use client";
+
+import { useState } from "react";
+
+import { Button } from "@/components/okui/button";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/okui/field";
+import { Input } from "@/components/okui/input";
+
+export default function FieldLoginFormExample() {
+  const [signedIn, setSignedIn] = useState<string>();
+  return (
+    <form
+      className="flex w-full max-w-sm flex-col gap-6"
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSignedIn(String(new FormData(event.currentTarget).get("email")));
+      }}
+    >
+      <FieldGroup>
+        <Field name="email">
+          <FieldLabel>Email</FieldLabel>
+          <Input type="email" required autoComplete="email" placeholder="name@example.com" />
+          <FieldError />
+        </Field>
+        <Field name="password">
+          <FieldLabel>Password</FieldLabel>
+          <Input type="password" required minLength={8} autoComplete="current-password" />
+          <FieldDescription>At least 8 characters.</FieldDescription>
+          <FieldError />
+        </Field>
+      </FieldGroup>
+      <Button type="submit">Sign in</Button>
+      {signedIn ? (
+        <p className="text-sm text-muted-foreground">
+          Signed in as <bdi>{signedIn}</bdi>
+        </p>
+      ) : null}
+    </form>
+  );
+}

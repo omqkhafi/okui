@@ -16,6 +16,7 @@
     --ok-dur-swap-in: 180ms;
     --ok-dur-swap-out: 120ms;
     --ok-dur-shake: 450ms;
+    --ok-dur-draw: 350ms;
     --ok-press-scale: 0.97;
     --ok-press-scale-surface: 0.985;
 
@@ -101,6 +102,7 @@
       --ok-dur-swap-in: 1ms !important;
       --ok-dur-swap-out: 1ms !important;
       --ok-dur-shake: 1ms !important;
+      --ok-dur-draw: 1ms !important;
       --ok-press-scale: 1 !important;
       --ok-press-scale-surface: 1 !important;
       --ok-spinner-speed: 2400ms !important;
@@ -118,6 +120,16 @@
   @keyframes ok-spin {
     to {
       rotate: 360deg;
+    }
+  }
+
+  /* A stroke that draws itself. `--ok-draw-length` is the length of the path. */
+  @keyframes ok-draw {
+    from {
+      stroke-dashoffset: var(--ok-draw-length);
+    }
+    to {
+      stroke-dashoffset: 0;
     }
   }
 
@@ -152,12 +164,20 @@
   }
 }
 
-/* A control that shakes once when it turns invalid, or holds something that did. A plain rule for
-   the same reason as ok-hover, and the animation never runs under reduced motion. */
+/* Two plain rules that only run when motion is welcome. They share one media query on purpose: the
+   shadcn CLI merges at-rules by their query, so a second identical block would replace the first.
+   ok-shake: a control shakes once when it turns invalid, or holds something that did.
+   ok-draw: an icon whose stroke draws itself once. Under reduced motion neither has a rule, so the
+   control stays still and the whole stroke is simply there. */
 @media (prefers-reduced-motion: no-preference) {
   .ok-shake[data-invalid],
   .ok-shake:has([data-invalid]) {
     animation: ok-shake var(--ok-dur-shake) var(--ok-ease-out);
+  }
+
+  .ok-draw path {
+    stroke-dasharray: var(--ok-draw-length);
+    animation: ok-draw var(--ok-dur-draw) var(--ok-ease-out) both;
   }
 }
 

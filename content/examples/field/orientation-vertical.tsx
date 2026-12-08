@@ -1,0 +1,14 @@
+import { Field, FieldDescription, FieldLabel } from "@/components/okui/field";
+import { Input } from "@/components/okui/input";
+
+export default function FieldOrientationVerticalExample() {
+  return (
+    <div className="w-full max-w-sm">
+      <Field name="city" orientation="vertical">
+        <FieldLabel>City</FieldLabel>
+        <Input autoComplete="address-level2" />
+        <FieldDescription>The label sits above the control.</FieldDescription>
+      </Field>
+    </div>
+  );
+}

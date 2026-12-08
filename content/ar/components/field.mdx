@@ -1,0 +1,490 @@
+---
+title: الحقل
+description: عنصر تحكم مع تسميته ووصفه وأخطائه. يربط الحقل بينها، ويعرض الأخطاء بالعربية والإنجليزية بعد محاولة الإرسال، وينسّق الحقول والمجموعات.
+kind: component
+group: components
+order: 6
+status: new
+item: field
+example: field/basic
+related:
+  - /components/input
+  - /components/textarea
+  - /components/label
+---
+
+## الاستخدام {/* #usage */}
+
+يثبّت تثبيت الحقل معه الأساس والتسمية والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`@hugeicons/core-free-icons` و`class-variance-authority` و`motion`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. ولا يعتمد على حقل الإدخال ولا على منطقة النص ولا على الزر: فالحقل يعمل مع أي عنصر تحكم مبني على UI SDK.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، وأن يلفّ التطبيق شجرته بـ`MessagesProvider` لتأتي
+  علامة الاختياري ونصوص الأخطاء بلغة الصفحة. وتبيّن صفحة التثبيت الأمرين.
+</Callout>
+
+```tsx
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/okui/field";
+import { Input } from "@/components/okui/input";
+
+<Field name="email">
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" required />
+  <FieldDescription>We only use it to sign you in.</FieldDescription>
+  <FieldError />
+</Field>;
+```
+
+الحقل مبني على أجزاء Field من UI SDK. ويأتي الربط من UI SDK: تشير التسمية إلى عنصر التحكم، ويرتبط الوصف والخطأ به عبر `aria-describedby`، ويضبط الحقل `aria-invalid` و`data-invalid` و`data-valid` و`data-required` و`data-disabled`. فلا يكتب التطبيق `aria-invalid` ولا `data-invalid` بيده.
+
+الأجزاء هي `Field` و`FieldLabel` و`FieldDescription` و`FieldError` و`FieldContent` و`FieldTitle` و`FieldValidIndicator` و`FieldGroup` و`FieldSet` و`FieldLegend` و`FieldSeparator`.
+
+ليس هناك مكوّن Form. النموذج عنصر `form` أصلي: و`onSubmit` أو `action` لك، ويرسل المتصفح `name` كل حقل.
+
+## أمثلة {/* #examples */}
+
+### أساسي {/* #basic */}
+
+تسمية وعنصر تحكم ووصف. و`name` هو ما يرسله النموذج.
+
+<ComponentPreview name="field/basic" />
+
+### نموذج تسجيل الدخول {/* #login-form */}
+
+تحدد `required` و`type="email"` و`minLength` الأصلية ما هو صالح. وبعد محاولة الإرسال يعرض `FieldError` المجرّد نص أي مشكلة في عنصر التحكم في تلك اللحظة، ويتبع القيمة كلما تغيّرت.
+
+<ComponentPreview name="field/login-form" />
+
+### نموذج إنشاء حساب {/* #signup-form */}
+
+يسمّي `FieldSet` مع `FieldLegend` و`FieldDescription` قسمًا. ويرصّ `FieldGroup` الحقول فيه، ويفصل `FieldSeparator` بينها.
+
+<ComponentPreview name="field/signup-form" />
+
+## الاتجاه {/* #orientation */}
+
+تحدد `orientation` كيف يرتّب الحقل تسميته وعنصر التحكم.
+
+### رأسي {/* #orientation-vertical */}
+
+الافتراضي: التسمية وعنصر التحكم والوصف والخطأ في عمود.
+
+<ComponentPreview name="field/orientation-vertical" />
+
+### أفقي {/* #orientation-horizontal */}
+
+صف يقع عنصر التحكم فيه عند البداية. اكتب عنصر التحكم أولًا في الشيفرة، فيتفق ترتيب القراءة والتركيز والتخطيط في الاتجاهين. وضع التسمية والوصف في `FieldContent` لرصّهما بجانب عنصر التحكم.
+
+<ComponentPreview name="field/orientation-horizontal" />
+
+### متجاوب {/* #orientation-responsive */}
+
+عمود يصير صفًّا حين تتسع `FieldGroup` بما يكفي، عند نقطة توقف للحاوية قدرها 28rem. وهو يتبع عرض النموذج لا عرض النافذة، فتعمل الحقول نفسها في بطاقة ضيقة وفي صفحة عريضة. ويحتاج إلى `FieldGroup` حوله. اسحب زاوية الإطار لترى التغيّر.
+
+<ComponentPreview name="field/orientation-responsive" />
+
+## التسميات {/* #labels */}
+
+### مطلوب {/* #required-marker */}
+
+يُعلَّم الحقل المطلوب بنجمة. يضبط الحقل `data-required` حين يكون في عنصر التحكم `required`، وترسم التسمية النجمة بـCSS منه. وهي محتوى مولَّد ببديل نصي فارغ، فلا يقرؤها قارئ الشاشة مرة ثانية فوق حالة الإلزام في عنصر التحكم نفسه.
+
+<ComponentPreview name="field/required-marker" />
+
+### اختياري {/* #optional-marker */}
+
+لا تُعلَّم الحقول الاختيارية افتراضيًا. أضف `optional` إلى تسمية لتُكتب بعدها كلمة «(اختياري)» بلغة الصفحة.
+
+<ComponentPreview name="field/optional-marker" />
+
+### عنوان {/* #title */}
+
+`FieldTitle` سطر نص بجانب عنصر تحكم ليس تسميته، مثل اسم إعداد بجانب زر. وهو فتحة قائمة بذاتها، فلا ينطبق عليه نقر التسمية ولا اسمها.
+
+<ComponentPreview name="field/title" />
+
+## الأخطاء {/* #errors */}
+
+تظهر الأخطاء بعد محاولة الإرسال، ثم تتحدّث مباشرة مع تغيّر القيمة، وتزول حين تُصحَّح. وهذه قاعدة UI SDK، والحقل يتبعها. ويرتبط `FieldError` بعنصر التحكم عبر `aria-describedby`، ويأخذ عنصر التحكم حافة عدم الصلاحية ويهتزّ مرة واحدة.
+
+والخطأ الذي يظهر أو يزول ينساب في الارتفاع والشفافية وطمس خفيف على نابض، فيتحرك النموذج بسلاسة ولا يُحجز له سطر فارغ. وتحت تقليل الحركة تتغير الشفافية وحدها.
+
+لا يضيف `FieldError` الدور `role="alert"`. فيعلن UI SDK الخطأ الجديد أو المتغيّر عبر معلنه المشترك. ولم نجرّب بعد كيف يبدو ذلك مع قارئات شاشة حقيقية، فاعدّه غير مؤكد.
+
+وللتعبير عن الخطأ ثلاث طرق. ومظهرها واحد.
+
+### مشكلات أصلية {/* #error-match */}
+
+تسمّي `match` مشكلة صلاحية أصلية، مثل `valueMissing` أو `typeMismatch`. فيعرض الخطأ نص OKUI الخاص بتلك المشكلة بلغة الصفحة. و`FieldError` المجرّد بلا `match` يعرض نص أي مشكلة في عنصر التحكم الآن. والنصوص في [الرسائل](#messages).
+
+<ComponentPreview name="field/error-match" />
+
+### من مكتبة نماذج أو مخطط {/* #error-errors */}
+
+تقبل `errors` ما تبلّغ عنه مكتبة نماذج أو مدقّق Standard Schema: كائنات فيها `message` أو نصوصًا. وتُحذف المكررات. وتظهر رسالة واحدة نصًا، وعدة رسائل قائمة. ويظهر الخطأ ما دام في المصفوفة شيء.
+
+<ComponentPreview name="field/error-errors" />
+
+### نصك الخاص {/* #error-children */}
+
+يستبدل `children` النص. استخدمه لجواب من خادم. واقرنه بـ`invalid` على الحقل أو بـ`match` ليعرف الخطأ متى يظهر.
+
+<ComponentPreview name="field/error-children" />
+
+### من الخادم بعد فحص {/* #server-error */}
+
+حين يرفض الخادم، اضبط `invalid` على `true` في الحقل واعرض رسالته. وحين يعدّل الشخص القيمة، امسح الرسالة وأعد `invalid` إلى `undefined`، فيعود الحقل إلى التحقق الأصلي.
+
+ويحرس هذا المثال أيضًا من الجواب القديم. فالفحص يستغرق وقتًا، وقد يواصل الشخص الكتابة أو يرسل ثانية قبل أن ينتهي. يزيد عدّاد في ref عند كل تغيير وكل إرسال، وبعد `await` يرجع الكود إن تحرّك العدّاد، فلا يكتب جواب قديم فوق حالة أحدث.
+
+<ComponentPreview name="field/server-error" />
+
+### مع إجراء خادم {/* #server-action */}
+
+يعيد إجراء نموذج React 19 الأخطاء، ويقرؤها النموذج في العميل عبر `useActionState`. والجواب يخص القيمة التي رآها الخادم، فلا يظهر إلا ما دام الحقل يحمل تلك القيمة. وتبيّن [الأدلة](#guides) أدناه جانب الخادم.
+
+<ComponentPreview name="field/server-action" />
+
+### مؤشر الصلاحية {/* #valid-indicator */}
+
+يرسم `FieldValidIndicator` علامة صح على مدى نحو 350 ملي ثانية حين تنجح القيمة. ولا يُعرض إلا والحقل صالح: أي بعد أن ظهر التحقق ونجحت القيمة الآن. ولا يظهر أبدًا ما دامت `invalid` تُمرَّر من الشيفرة، ولا يأخذ مساحة قبل ذلك. وتحت تقليل الحركة تكون العلامة موجودة وحسب.
+
+ضعه بنفسك في إضافة `inline-end` من مجموعة إدخال. فالحقل لا يعتمد على حقل الإدخال، وحقل الإدخال لا يستورد الحقل.
+
+<ComponentPreview name="field/valid-indicator" />
+
+## المجموعات {/* #groups */}
+
+### أنماط العنوان {/* #legend-variants */}
+
+يسمّي `FieldLegend` مجموعة `FieldSet`. ونمط `legend` عنوان قسم، ونمط `label` بحجم تسمية الحقل.
+
+<ComponentPreview name="field/legend-variants" />
+
+### فاصل {/* #separator */}
+
+`FieldSeparator` خط بين الحقول بالدور `role="separator"`. والنص أبناءً له يتوسط الخط.
+
+<ComponentPreview name="field/separator" />
+
+### معطّل {/* #disabled */}
+
+`disabled` على الحقل يعطّل عنصر التحكم ويُعتّم تسميته ووصفه، ويُخرج العنصر من الإرسال.
+
+<ComponentPreview name="field/disabled" />
+
+### مجموعة معطّلة {/* #fieldset-disabled */}
+
+`FieldSet` عنصر `fieldset` أصلي. وحين تُعطَّل يُعطَّل كل عنصر تحكم بداخلها ويخرج من الإرسال.
+
+<ComponentPreview name="field/fieldset-disabled" />
+
+## الأدلة {/* #guides */}
+
+هذه الأدلة شيفرة مكتوبة لا أمثلة حية: فهي تحتاج إلى حزم لا تعتمد عليها OKUI.
+
+### React Hook Form {/* #guide-react-hook-form */}
+
+تحمل React Hook Form الحالة، ويعرضها الحقل. لفّ كل عنصر تحكم في `Controller`، وأعطِ الحقل `invalid={fieldState.invalid}`، ومرّر الخطأ إلى `FieldError` بوصفه `errors`. ويملك المحلّل، هنا Zod، القواعد، فيكون النموذج `noValidate` ولا يسأل المتصفح مرة ثانية.
+
+```tsx
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
+import { z } from "zod";
+
+import { Button } from "@/components/okui/button";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/okui/field";
+import { Input } from "@/components/okui/input";
+
+const schema = z.object({
+  name: z.string().min(2, "Use at least 2 characters"),
+  email: z.string().email("Enter a valid email address"),
+});
+
+type Values = z.infer<typeof schema>;
+
+export function ProfileForm({ save }: { save: (values: Values) => Promise<void> }) {
+  const form = useForm<Values>({
+    resolver: zodResolver(schema),
+    defaultValues: { name: "", email: "" },
+  });
+
+  return (
+    <form noValidate onSubmit={form.handleSubmit(save)}>
+      <FieldGroup>
+        <Controller
+          name="name"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field name={field.name} invalid={fieldState.invalid}>
+              <FieldLabel>Name</FieldLabel>
+              <Input {...field} autoComplete="name" />
+              <FieldError errors={[fieldState.error]} />
+            </Field>
+          )}
+        />
+        <Controller
+          name="email"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field name={field.name} invalid={fieldState.invalid}>
+              <FieldLabel>Email</FieldLabel>
+              <Input {...field} type="email" autoComplete="email" />
+              <FieldDescription>We only use it to sign you in.</FieldDescription>
+              <FieldError errors={[fieldState.error]} />
+            </Field>
+          )}
+        />
+        <Button type="submit">Save</Button>
+      </FieldGroup>
+    </form>
+  );
+}
+```
+
+تقبل `errors` عناصر فيها `message`، فيدخل `fieldState.error` من React Hook Form كما هو، ويُتجاهل `undefined`. و`invalid={false}` يُخفي الخطأ و`invalid={true}` يُظهره الآن، فيعرض الحقل ما تقرره المكتبة بالضبط. ولحقل بعدة قواعد، يعطي محلّل يجمع كل مشكلات الحقل (`criteriaMode: "all"` في Zod) المصفوفة `errors` قائمة تُعرض.
+
+ويستطيع أي مدقّق Standard Schema أن يغذّي `errors` بلا مكتبة نماذج، لأن مشكلاته كائنات فيها `message`:
+
+```tsx
+const result = await schema["~standard"].validate(value);
+const issues = result.issues ?? [];
+
+<Field name="email" invalid={issues.length > 0 ? true : undefined}>
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" />
+  <FieldError errors={issues} />
+</Field>;
+```
+
+### إجراءات الخادم {/* #guide-server-actions */}
+
+يفحص إجراء الخادم ما لا يستطيعه المتصفح، مثل اسم محجوز، ويعيد الأخطاء. ويعمل الإجراء على الخادم ويعيد بيانات بسيطة:
+
+```tsx
+"use server";
+
+export type SubscribeState = {
+  email: string;
+  errors?: { email?: string };
+  subscribed?: boolean;
+};
+
+export async function subscribe(
+  _previous: SubscribeState,
+  formData: FormData,
+): Promise<SubscribeState> {
+  const email = String(formData.get("email") ?? "");
+  if (await isSubscribed(email)) {
+    return { email, errors: { email: "This address is already subscribed" } };
+  }
+  await save(email);
+  return { email, subscribed: true };
+}
+```
+
+ويمرّر نموذج العميل الإجراء إلى `useActionState` وإلى النموذج:
+
+```tsx
+"use client";
+
+import { useActionState, useState } from "react";
+
+import { Button } from "@/components/okui/button";
+import { Field, FieldError, FieldLabel } from "@/components/okui/field";
+import { Input } from "@/components/okui/input";
+
+import { subscribe } from "./actions";
+
+export function SubscribeForm() {
+  const [state, action, pending] = useActionState(subscribe, { email: "" });
+  // The answer belongs to the value the server saw. Once the value is different, it is stale.
+  // The form is reset when the action ends, so the input starts again from `state.email`.
+  const [value, setValue] = useState("");
+  const message = value === state.email ? state.errors?.email : undefined;
+
+  return (
+    <form action={action}>
+      <Field name="email" invalid={message ? true : undefined}>
+        <FieldLabel>Email</FieldLabel>
+        <Input type="email" required defaultValue={state.email} onValueChange={setValue} />
+        <FieldError match="valueMissing" />
+        <FieldError match="typeMismatch" />
+        {message ? <FieldError match>{message}</FieldError> : null}
+      </Field>
+      <Button type="submit" disabled={pending}>
+        Subscribe
+      </Button>
+    </form>
+  );
+}
+```
+
+يعرض `invalid={message ? true : undefined}` خطأ الخادم ما دام موجودًا، ويعيد `undefined` الحقل إلى التحقق الأصلي، فتجيب `required` و`type="email"` قبل إرسال النموذج. ويعرض `FieldError` مع `match` وأبناء نصك ما دام الحقل غير صالح.
+
+وحين يأتي الجواب من `await` خاص بك لا من إجراء، فاحرس من النتيجة القديمة. احتفظ بعدّاد في ref، وزِده عند كل تغيير وكل إرسال، وارجع بعد `await` إن تحرّك:
+
+```tsx
+const latest = useRef(0);
+
+async function check(name: string) {
+  const turn = (latest.current += 1);
+  const taken = await isTaken(name);
+  if (turn !== latest.current) return; // a newer change or submit came first
+  setError(taken ? "That name is taken" : undefined);
+}
+
+// In the input: onValueChange={() => { latest.current += 1; setError(undefined); }}
+```
+
+## مرجع الواجهة {/* #api */}
+
+### الحقل Field {/* #api-field */}
+
+<PropsTable>
+
+| الخاصية       | النوع                                        | الافتراضي    | الوصف                                                                                                                                |
+| ------------- | -------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`        | `string`                                     | لا شيء       | الاسم الذي يرسله عنصر التحكم. وبلا اسم لا تُرسَل قيمة.                                                                                 |
+| `disabled`    | `boolean`                                    | `false`      | يعطّل عنصر التحكم ويُعتّم التسمية والوصف.                                                                                               |
+| `invalid`     | `boolean \| undefined`                       | `undefined`  | `true` يعرض الأخطاء الآن، و`false` يخفيها، و`undefined` يترك الأمر للتحقق الأصلي. وهي الطريقة الأولى لقول ما تعرفه شيفرتك.           |
+| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` | يضع `horizontal` عنصر التحكم عند البداية، فاكتبه أولًا. ويكون `responsive` عمودًا يصير صفًّا في `FieldGroup` عريضة، ويحتاج إلى المجموعة. |
+
+</PropsTable>
+
+عنصر `div`. وتُمرَّر بقية خصائص Field من UI SDK، ويُدمَج `className` أخيرًا. ويُصدَّر `fieldVariants`.
+
+### FieldLabel {/* #api-field-label */}
+
+<PropsTable>
+
+| الخاصية    | النوع     | الافتراضي | الوصف                                                             |
+| ---------- | --------- | --------- | ----------------------------------------------------------------- |
+| `optional` | `boolean` | `false`   | يضيف «(اختياري)» بعد النص، بلغة الصفحة. ويأتي من `fieldOptional`. |
+
+</PropsTable>
+
+عنصر `label` بمظهر التسمية Label. وتأتي نجمة الحقل المطلوب من `data-required` ولا تحتاج إلى خاصية. وتصير التسمية إتلافية ما دام الحقل غير صالح.
+
+### FieldDescription {/* #api-field-description */}
+
+نص مساعدة مرتبط بعنصر التحكم عبر `aria-describedby`. والرابط داخله مسطّر.
+
+### FieldError {/* #api-field-error */}
+
+<PropsTable>
+
+| الخاصية    | النوع                                                 | الافتراضي | الوصف                                                                                                            |
+| ---------- | ----------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------- |
+| `match`    | `boolean \| ValidityKey`                              | لا شيء    | متى يظهر. مفتاح صلاحية أصلي، مثل `"valueMissing"`، يعرض نص OKUI له. و`true` يعرضه دائمًا و`false` لا يعرضه أبدًا.  |
+| `errors`   | `readonly (string \| { message?: string } \| null)[]` | لا شيء    | رسائل من مكتبة نماذج أو مخطط. تُحذف المكررات. وتظهر واحدة نصًا وعدة رسائل قائمة. ويظهر ما دامت المصفوفة غير فارغة. |
+| `children` | `ReactNode`                                           | لا شيء    | محتواك الخاص، مثل خطأ من الخادم. ويستبدل النص و`errors`.                                                         |
+
+</PropsTable>
+
+وبلا `match` ولا `errors` ولا `children` يعرض نص أي مشكلة في عنصر التحكم. و`ValidityKey` اسم مشكلة صلاحية أصلية: `valueMissing` أو `typeMismatch` أو `patternMismatch` أو `tooShort` أو `tooLong` أو `rangeUnderflow` أو `rangeOverflow` أو `stepMismatch` أو `badInput`. ولا يضيف `role="alert"`.
+
+### FieldValidIndicator {/* #api-field-valid-indicator */}
+
+عنصر `span` فيه علامة صح متحركة، لا يُعرض إلا والحقل صالح. وهو مخفي عن شجرة إمكانية الوصول: فالحالة في عنصر التحكم. ضعه في إضافة من مجموعة إدخال.
+
+### FieldContent {/* #api-field-content */}
+
+عنصر `div` يرصّ تسمية ووصفًا بجانب عنصر تحكم.
+
+### FieldTitle {/* #api-field-title */}
+
+عنصر `div` بمظهر التسمية و`data-slot="field-title"`. وهو ليس تسمية ولا يسمّي عنصر تحكم.
+
+### FieldGroup {/* #api-field-group */}
+
+عنصر `div` يرصّ الحقول. وهو أيضًا حاوية الاتجاه المتجاوب، باسم الحاوية `field-group`.
+
+### FieldSet {/* #api-field-set */}
+
+عنصر `fieldset` أصلي. و`disabled` عليه يعطّل كل عنصر تحكم بداخله ويُخرجه من الإرسال.
+
+### FieldLegend {/* #api-field-legend */}
+
+<PropsTable>
+
+| الخاصية   | النوع                 | الافتراضي  | الوصف                                          |
+| --------- | --------------------- | ---------- | ---------------------------------------------- |
+| `variant` | `"legend" \| "label"` | `"legend"` | `legend` عنوان قسم. و`label` بحجم تسمية الحقل. |
+
+</PropsTable>
+
+### FieldSeparator {/* #api-field-separator */}
+
+عنصر `div` بالدور `role="separator"`. والأبناء، مثل كلمة «أو»، يتوسطون الخط.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- يربط UI SDK التسمية والوصف والخطأ بعنصر التحكم. والنقر على التسمية يركّز عنصر التحكم، ويُقرأ الوصف والخطأ معه عبر `aria-describedby`.
+- يضبط الحقل `aria-invalid` لعنصر التحكم، فلا يكتبه التطبيق.
+- للحقل المطلوب حالة الإلزام الأصلية في المتصفح. والنجمة محتوى مولَّد ببديل نصي فارغ، فلا تُقرأ مرة ثانية.
+- يُعلَن الخطأ الجديد أو المتغيّر عبر المعلن المشترك في UI SDK. ولا يُضاف `role="alert"`. ولم يُجرَّب هذا بعد مع قارئات شاشة حقيقية.
+- علامة `FieldValidIndicator` مخفية بـ`aria-hidden`: فهي تكرر ما يقوله عنصر التحكم أصلًا.
+- `FieldTitle` ليس تسمية. سمِّ عنصر التحكم بتسمية أو `aria-label`.
+- يعطّل `FieldSet` المعطَّل كل عنصر تحكم فيه، فيخرج من ترتيب Tab.
+- تتحرك الأخطاء والعلامة بـMotion. وتحت تقليل الحركة يغيّر الخطأ شفافيته فقط، ويتوقف اهتزاز عدم الصلاحية، وتكون العلامة موجودة وحسب.
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+- يستخدم التخطيط خصائص منطقية وصفًّا مرنًا، فيقع عنصر التحكم في الحقل الأفقي عند البداية، أي اليمين في الاتجاه من اليمين إلى اليسار، دون تغيير في الشيفرة.
+- يتبع الحقل المتجاوب نقطة توقف الحاوية في الاتجاهين.
+- تُزاح قائمة الأخطاء المتعددة عن حافة البداية.
+- نصوص الأخطاء وعلامة الاختياري مكتوبة بالعربية أيضًا، وتتبع لغة الصفحة.
+- الأرقام في نصوص الأخطاء، مثل عدد الأحرف، غربية في اللغتين.
+
+## الرسائل {/* #messages */}
+
+يقرأ الحقل نصوصه من رسائل OKUI، بلغة الصفحة. ويستبدل الفريق أيًّا منها بخاصية `messages` في `MessagesProvider`. وهي مفهرسة باللغة، ويكفي أن تسمّي فيها ما يختلف فقط. احفظ الكائن بـmemo، أو اجعله ثابتًا، حتى لا تتغير هوية الجدول في كل عرض.
+
+```tsx
+// A constant outside the component keeps one identity.
+const messages = {
+  en: {
+    fieldOptional: "(not required)",
+    fieldErrors: {
+      valueMissing: { text: "Tell us your email" },
+      tooShort: (n: number) => `Use ${n} characters or more`,
+    },
+  },
+};
+
+<MessagesProvider lang="en" messages={messages}>
+  {children}
+</MessagesProvider>;
+```
+
+<ComponentPreview name="field/messages" />
+
+ليس في النصوص نقطة في آخرها ولا اسم حقل ولا «من فضلك»، فتصلح تحت أي حقل. والأرقام غربية في اللغتين.
+
+| المفتاح                                  | متى يظهر                                                                                        |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `fieldOptional`                          | بعد نص تسمية فيها `optional`.                                                                   |
+| `fieldErrors.valueMissing.text`          | عنصر نصي أو منطقة نص فارغ. وتقابل عناصر checkbox وradio وselect وfile الأصلية صيغها بحسب النوع. |
+| `fieldErrors.valueMissing.checkbox`      | مربع اختيار أصلي مطلوب وغير محدَّد.                                                               |
+| `fieldErrors.valueMissing.radioGroup`    | مجموعة أزرار radio أصلية مطلوبة ولم يُختر شيء.                                                   |
+| `fieldErrors.valueMissing.checkboxGroup` | في الجدول لمجموعة مربعات اختيار. وغير موصول بعنصر تحكم بعد.                                     |
+| `fieldErrors.valueMissing.select`        | قائمة select أصلية مطلوبة وفارغة.                                                               |
+| `fieldErrors.valueMissing.file`          | حقل ملف مطلوب وفارغ.                                                                            |
+| `fieldErrors.typeMismatch.email`         | القيمة ليست بريدًا إلكترونيًا.                                                                    |
+| `fieldErrors.typeMismatch.url`           | القيمة ليست رابطًا.                                                                              |
+| `fieldErrors.typeMismatch.other`         | عدم تطابق النوع في أي نوع آخر.                                                                  |
+| `fieldErrors.patternMismatch`            | لا يطابق `pattern`. دالة في `title` عنصر التحكم، تلحقه بعد نقطتين.                              |
+| `fieldErrors.tooShort`                   | أقصر من `minLength`. دالة في العدد، مع صيغ الجمع العربية.                                       |
+| `fieldErrors.tooLong`                    | أطول من `maxLength`. دالة في العدد.                                                             |
+| `fieldErrors.rangeUnderflow`             | دون `min`. دالة في الحد الأدنى بعد تنسيقه.                                                      |
+| `fieldErrors.rangeOverflow`              | فوق `max`. دالة في الحد الأقصى بعد تنسيقه.                                                      |
+| `fieldErrors.stepMismatch`               | ليس على الخطوة. دالة في أقرب قيمتين. ويُستعمل `stepMismatchFallback` حين يتعذر حسابهما.          |
+| `fieldErrors.badInput`                   | لا يستطيع المتصفح قراءة القيمة. نص لـ`number` ونص لما سواه.                                     |

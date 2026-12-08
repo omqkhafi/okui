@@ -12,7 +12,7 @@ import { visit } from "unist-util-visit";
 import { FileList } from "../../app/_components/mdx/file-list";
 import { PlannedList } from "../../app/_components/mdx/page-lists";
 import { getPages, GROUPS, KINDS, STATUSES, type Page } from "../../app/_lib/content";
-import { examplePath, EXAMPLES_ROOT } from "../../app/_lib/examples";
+import { exampleFile, examplePath, EXAMPLES_ROOT } from "../../app/_lib/examples";
 import { lightScopeCss } from "../../app/_lib/light-scope";
 import { LOCALES, localePath, preferredLocale, switchLocalePath } from "../../app/_lib/locale";
 import { pageToMarkdown } from "../../app/_lib/markdown";
@@ -24,7 +24,7 @@ import { getInstallPlan } from "../../app/_lib/registry-files";
 import { buildSearchIndex } from "../../app/_lib/search-index";
 import { normalize, searchEntries } from "../../app/_lib/search-match";
 import config from "../../next.config";
-import { exampleIndex, exampleItems } from "../../scripts/examples-sync";
+import { exampleIndex, exampleIndexAr, exampleItems } from "../../scripts/examples-sync";
 import { registryEndpoints } from "../support/registry";
 import { root, walk } from "./helpers/files";
 import { findPhysical } from "./helpers/physical";
@@ -68,7 +68,7 @@ function outline(page: Page) {
 
 const exampleNames = () =>
   walk(EXAMPLES_ROOT)
-    .filter((file) => file.endsWith(".tsx"))
+    .filter((file) => file.endsWith(".tsx") && !file.endsWith(".ar.tsx"))
     .map((file) =>
       relative(EXAMPLES_ROOT, file)
         .replace(/\.tsx$/, "")
@@ -248,6 +248,7 @@ describe("navigation and search", () => {
         "/components/label",
         "/components/input",
         "/components/textarea",
+        "/components/field",
         "/themes",
         "/themes/neutral",
       ]);
@@ -257,11 +258,11 @@ describe("navigation and search", () => {
     }
   });
 
-  test("the sidebar lists the 12 planned components after the real ones, as entries without pages", () => {
+  test("the sidebar lists the 11 planned components after the real ones, as entries without pages", () => {
     const components = getNav("en").find((group) => group.id === "components")!;
     const soon = components.entries.filter((entry) => entry.type === "soon");
     expect(soon.map((entry) => entry.label)).toEqual(PLANNED.map((item) => item.en));
-    expect(PLANNED).toHaveLength(12);
+    expect(PLANNED).toHaveLength(11);
     expect(components.entries.at(-1)?.type).toBe("soon");
   });
 
@@ -347,7 +348,7 @@ describe("install instructions", () => {
   test("the planned components are listed with their status", () => {
     for (const locale of LOCALES) {
       const html = renderToStaticMarkup(PlannedList({ locale }));
-      expect(html.match(/<li/g)).toHaveLength(12);
+      expect(html.match(/<li/g)).toHaveLength(11);
       expect(html).toContain(siteMessages[locale].planned);
     }
   });
@@ -359,11 +360,35 @@ describe("examples", () => {
     expect([...used].sort()).toEqual(exampleNames().sort());
   });
 
-  test("each item's index lists exactly its examples: run `bun run examples:sync` if this fails", () => {
-    for (const [item, names] of Object.entries(exampleItems())) {
+  test("each item's indexes list exactly its examples: run `bun run examples:sync` if this fails", () => {
+    for (const [item, { names, twins }] of Object.entries(exampleItems())) {
       const index = readFileSync(join(EXAMPLES_ROOT, item, "index.ts"), "utf8");
       expect(index).toBe(exampleIndex(names));
+      const arabic = readFileSync(join(EXAMPLES_ROOT, item, "index.ar.ts"), "utf8");
+      expect(arabic).toBe(exampleIndexAr(names, twins));
     }
+  });
+
+  test("an Arabic twin has an English example, is written in Arabic, and is what the Arabic page runs", () => {
+    for (const [item, { names, twins }] of Object.entries(exampleItems())) {
+      for (const twin of twins) {
+        expect({ item, twin, english: names.includes(twin) }).toEqual({
+          item,
+          twin,
+          english: true,
+        });
+        const name = `${item}/${twin}`;
+        expect(exampleFile(name, "ar")).toBe(`${name}.ar.tsx`);
+        expect(exampleFile(name, "en")).toBe(`${name}.tsx`);
+        expect(readFileSync(join(EXAMPLES_ROOT, `${name}.ar.tsx`), "utf8")).toMatch(
+          /[\u0600-\u06FF]/,
+        );
+      }
+    }
+  });
+
+  test("an example without a twin is the same file in both languages", () => {
+    expect(exampleFile("icon/basic", "ar")).toBe("icon/basic.tsx");
   });
 
   test("only the lazy loader imports examples, so a page route never carries them", () => {

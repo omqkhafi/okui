@@ -1,6 +1,65 @@
 // SPDX-License-Identifier: Apache-2.0
 
-export const en = {
+/** The text of a Field error, for each problem the browser can find in a value. */
+export type FieldErrors = {
+  /** A value is required. The variant follows the kind of control. */
+  valueMissing: {
+    text: string;
+    checkbox: string;
+    radioGroup: string;
+    checkboxGroup: string;
+    select: string;
+    file: string;
+  };
+  typeMismatch: { email: string; url: string; other: string };
+  /** `title` is the control's own explanation of the format, when it has one. */
+  patternMismatch: (title?: string) => string;
+  /** `count` is the minimum number of characters. */
+  tooShort: (count: number) => string;
+  /** `count` is the maximum number of characters. */
+  tooLong: (count: number) => string;
+  /** `min` and `max` arrive already formatted for the type of the control. */
+  rangeUnderflow: (min: string) => string;
+  rangeOverflow: (max: string) => string;
+  /** The two values on either side of the typed one that the step allows. */
+  stepMismatch: (low: string, high: string) => string;
+  /** Used when the two nearest values cannot be computed. */
+  stepMismatchFallback: string;
+  badInput: { number: string; other: string };
+};
+
+export type Messages = {
+  loading: string;
+  done: string;
+  tryAgain: string;
+  confirmByPerson: string;
+  iconButtonNeedsLabel: string;
+  groupNeedsLabel: string;
+  clear: string;
+  controlNeedsLabel: string;
+  /** The marker after the label of an optional field, with its brackets. */
+  fieldOptional: string;
+  fieldErrors: FieldErrors;
+};
+
+export type MessageKey = keyof Messages;
+/** The keys whose value is a plain string, which a warning can print. */
+export type TextKey = {
+  [Key in MessageKey]: Messages[Key] extends string ? Key : never;
+}[MessageKey];
+
+// Numbers are written with Western digits in both languages, through Intl, so a count reads the
+// same on a page in Arabic as in English. The plural category decides the form of the noun.
+const count = (locale: "ar" | "en") => {
+  const rules = new Intl.PluralRules(locale);
+  const format = new Intl.NumberFormat(`${locale}-u-nu-latn`);
+  return { category: (n: number) => rules.select(n), format: (n: number) => format.format(n) };
+};
+
+const arCount = count("ar");
+const enCount = count("en");
+
+export const en: Messages = {
   loading: "Loading",
   done: "Done",
   tryAgain: "Try again",
@@ -9,10 +68,38 @@ export const en = {
   groupNeedsLabel: "A ButtonGroup needs an aria-label or aria-labelledby.",
   clear: "Clear",
   controlNeedsLabel: "An Input or Textarea needs a visible label or an aria-label.",
-} as const;
-
-export type MessageKey = keyof typeof en;
-export type Messages = Record<MessageKey, string>;
+  fieldOptional: "(optional)",
+  fieldErrors: {
+    valueMissing: {
+      text: "This field is required",
+      checkbox: "Check this box to continue",
+      radioGroup: "Choose one option",
+      checkboxGroup: "Choose at least one option",
+      select: "Choose an option from the list",
+      file: "Choose a file",
+    },
+    typeMismatch: {
+      email: "Enter a valid email address",
+      url: "Enter a valid URL",
+      other: "The value you entered isn't valid",
+    },
+    patternMismatch: (title) =>
+      title ? `Match the requested format: ${title}` : "Match the requested format",
+    tooShort: (n) =>
+      enCount.category(n) === "one"
+        ? `Enter at least ${enCount.format(n)} character`
+        : `Enter at least ${enCount.format(n)} characters`,
+    tooLong: (n) =>
+      enCount.category(n) === "one"
+        ? `Use no more than ${enCount.format(n)} character`
+        : `Use no more than ${enCount.format(n)} characters`,
+    rangeUnderflow: (min) => `Value must be ${min} or more`,
+    rangeOverflow: (max) => `Value must be ${max} or less`,
+    stepMismatch: (low, high) => `Enter a valid value; the two nearest are ${low} and ${high}`,
+    stepMismatchFallback: "Enter a valid value",
+    badInput: { number: "Enter a valid number", other: "Enter a valid value" },
+  },
+};
 
 export const ar: Messages = {
   loading: "جارٍ التحميل",
@@ -23,6 +110,44 @@ export const ar: Messages = {
   groupNeedsLabel: "تحتاج مجموعة الأزرار إلى aria-label أو aria-labelledby.",
   clear: "مسح",
   controlNeedsLabel: "يحتاج حقل الإدخال أو منطقة النص إلى تسمية ظاهرة أو aria-label.",
+  fieldOptional: "(اختياري)",
+  fieldErrors: {
+    valueMissing: {
+      text: "هذا الحقل مطلوب",
+      checkbox: "حدّد هذا الخيار للمتابعة",
+      radioGroup: "اختر أحد الخيارات",
+      checkboxGroup: "اختر خيارًا واحدًا على الأقل",
+      select: "اختر من القائمة",
+      file: "اختر ملفًا",
+    },
+    typeMismatch: {
+      email: "أدخل بريدًا إلكترونيًا صحيحًا",
+      url: "أدخل رابطًا صحيحًا",
+      other: "القيمة المدخلة غير صحيحة",
+    },
+    patternMismatch: (title) => (title ? `اتبع الصيغة المطلوبة: ${title}` : "اتبع الصيغة المطلوبة"),
+    // one and two have a word of their own; three to ten take the plural of the noun, and from
+    // eleven on the noun is singular again, after the number.
+    tooShort: (n) => {
+      const category = arCount.category(n);
+      if (category === "one") return "أدخل حرفًا واحدًا على الأقل";
+      if (category === "two") return "أدخل حرفين على الأقل";
+      if (category === "few") return `أدخل ${arCount.format(n)} أحرف على الأقل`;
+      return `أدخل ${arCount.format(n)} حرفًا على الأقل`;
+    },
+    tooLong: (n) => {
+      const category = arCount.category(n);
+      if (category === "one") return "يجب ألا يزيد عن حرف واحد";
+      if (category === "two") return "يجب ألا يزيد عن حرفين";
+      if (category === "few") return `يجب ألا يزيد عن ${arCount.format(n)} أحرف`;
+      return `يجب ألا يزيد عن ${arCount.format(n)} حرفًا`;
+    },
+    rangeUnderflow: (min) => `يجب ألا تقل القيمة عن ${min}`,
+    rangeOverflow: (max) => `يجب ألا تزيد القيمة عن ${max}`,
+    stepMismatch: (low, high) => `أدخل قيمة صالحة، أقرب قيمتين ${low} و${high}`,
+    stepMismatchFallback: "أدخل قيمة صالحة",
+    badInput: { number: "أدخل رقمًا صحيحًا", other: "أدخل قيمة صالحة" },
+  },
 };
 
 export type Locale = "ar" | "en";
@@ -33,4 +158,29 @@ export function resolveLocale(lang?: string | null): Locale {
 
 export function resolveMessages(lang?: string | null): Messages {
   return resolveLocale(lang) === "ar" ? ar : en;
+}
+
+type DeepPartial<T> = T extends string | ((...args: never[]) => unknown)
+  ? T
+  : { [Key in keyof T]?: DeepPartial<T[Key]> };
+
+/** A table with some entries replaced: a team's own wording, for one language. */
+export type PartialMessages = DeepPartial<Messages>;
+
+const isTable = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+/** `base` with `changes` laid over it, entry by entry. Neither argument is changed. */
+export function mergeMessages(base: Messages, changes?: PartialMessages): Messages {
+  return changes ? (merge(base, changes) as Messages) : base;
+}
+
+function merge(base: Record<string, unknown>, changes: Record<string, unknown>) {
+  const merged = { ...base };
+  for (const [key, value] of Object.entries(changes)) {
+    if (value === undefined) continue;
+    const current = base[key];
+    merged[key] = isTable(value) && isTable(current) ? merge(current, value) : value;
+  }
+  return merged;
 }

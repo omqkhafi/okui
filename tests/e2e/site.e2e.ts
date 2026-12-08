@@ -88,10 +88,10 @@ test.describe("layout", () => {
       "page",
     );
     // Planned components are visible but are not links.
-    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Field" });
+    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Checkbox" });
     await expect(planned).toBeVisible();
     await expect(planned).toContainText("Soon");
-    await expect(nav.getByRole("link", { name: "Field" })).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: "Checkbox" })).toHaveCount(0);
     await expect(nav.getByRole("link", { name: /^Button/ })).toBeVisible();
   });
 
@@ -413,7 +413,7 @@ test.describe("home", () => {
     );
 
     const soon = page.getByRole("region", { name: "Coming soon" });
-    await expect(soon.getByRole("listitem")).toHaveCount(12);
+    await expect(soon.getByRole("listitem")).toHaveCount(11);
     await expect(soon.getByText("Button")).toHaveCount(0);
   });
 });
@@ -437,9 +437,9 @@ test.describe("not found", () => {
   }
 });
 
-// The pages for Label, Input and Textarea show every example their MDX names, in both languages.
+// The pages for Label, Input, Textarea and Field show every example their MDX names, in both languages.
 for (const locale of ["en", "ar"] as const) {
-  for (const item of ["label", "input", "textarea"]) {
+  for (const item of ["label", "input", "textarea", "field"]) {
     test(`${locale}: /components/${item} shows every example it lists`, async ({ page }) => {
       const mdx = readFileSync(`content/${locale}/components/${item}.mdx`, "utf8");
       const names = [...mdx.matchAll(/<ComponentPreview name="([^"]+)"/g)].map(
@@ -450,9 +450,9 @@ for (const locale of ["en", "ar"] as const) {
       page.on("pageerror", (error) => problems.push(error.message));
       await open(page, `/${locale}/components/${item}`);
       await expect(page.locator(".stage-canvas")).toHaveCount(names.length + 1);
-      // The page also opens with the preview named in its front matter. Each canvas has a rendered control, not an empty frame.
+      // The page also opens with the preview named in its front matter. Each canvas has a rendered part, not an empty frame.
       for (const canvas of await page.locator(".stage-canvas").all()) {
-        await expect(canvas.locator("input, textarea, label").first()).toBeAttached();
+        await expect(canvas.locator("input, textarea, label, [data-slot]").first()).toBeAttached();
       }
       expect(problems).toEqual([]);
     });
@@ -465,7 +465,7 @@ test("the components index lists the items and the coming soon section", async (
   await expect(main.locator(".cards").getByRole("link", { name: /Icon/ })).toBeVisible();
   await expect(main.getByRole("heading", { name: "Coming soon" })).toBeVisible();
   await expect(main.locator(".cards").getByRole("link", { name: /^Button/ })).toBeVisible();
-  await expect(main.getByRole("link", { name: "Field" })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: "Checkbox" })).toHaveCount(0);
 });
 
 for (const endpoint of registryEndpoints()) {

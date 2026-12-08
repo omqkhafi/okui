@@ -47,6 +47,7 @@ describe("motion parity: CSS tokens equal motion.ts", () => {
     expect(ms("ripple")).toBe(DURATION_MS.ripple);
     expect(ms("swap-in")).toBe(DURATION_MS.swapIn);
     expect(ms("swap-out")).toBe(DURATION_MS.swapOut);
+    expect(ms("draw")).toBe(DURATION_MS.draw);
   });
 
   test("every duration is exported in both milliseconds and seconds", () => {

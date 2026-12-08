@@ -14,6 +14,7 @@ export const DURATION_MS = {
   swapIn: 180,
   swapOut: 120,
   shake: 450,
+  draw: 350,
 } as const;
 
 export const DURATION = Object.fromEntries(
