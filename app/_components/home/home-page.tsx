@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Page } from "../../_lib/content";
 import { localePath } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
+import { PLANNED } from "../../_lib/planned";
 import { BUTTON_OUTLINE, BUTTON_PRIMARY } from "../control";
 import { SiteFrame } from "../layout/site-frame";
 import { CodeBlock } from "../mdx/code-block";
@@ -60,13 +61,15 @@ export function HomePage({ page }: { page: Page }) {
         </div>
       </section>
 
-      <section className="home-section" aria-labelledby="soon-title">
-        <h2 id="soon-title" className="home-heading ok-text">
-          {m.comingSoon}
-        </h2>
-        <p className="home-lead ok-text">{m.comingSoonLead}</p>
-        <PlannedList locale={locale} />
-      </section>
+      {PLANNED.length > 0 ? (
+        <section className="home-section" aria-labelledby="soon-title">
+          <h2 id="soon-title" className="home-heading ok-text">
+            {m.comingSoon}
+          </h2>
+          <p className="home-lead ok-text">{m.comingSoonLead}</p>
+          <PlannedList locale={locale} />
+        </section>
+      ) : null}
     </SiteFrame>
   );
 }

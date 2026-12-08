@@ -115,7 +115,7 @@ describe("shipped-file hygiene", () => {
   test("shipped sources import only react, hugeicons, UI SDK, cva, motion and install-time @/ paths", () => {
     // The project's own `cn` is the one non-okui @/ path: it is not shipped, the host provides it.
     const allowed =
-      /^(react|react-dom|@hugeicons\/(react|core-free-icons)|@ui-sdk\/react\/(button|primitive|input|textarea|label|field|checkbox|radio|switch|toggle|separator|avatar)|class-variance-authority|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/;
+      /^(react|react-dom|@hugeicons\/(react|core-free-icons)|@ui-sdk\/react\/(button|primitive|input|textarea|label|field|checkbox|radio|switch|toggle|separator|avatar|tooltip)|class-variance-authority|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/;
     for (const file of files.filter((f) => /\.tsx?$/.test(f))) {
       const source = readFileSync(file, "utf8");
       for (const match of source.matchAll(/from\s+["']([^"']+)["']/g)) {
@@ -143,6 +143,7 @@ describe("shipped-file hygiene", () => {
       "ok-loader",
       "ok-loader-bars",
       "ok-loader-dots",
+      "ok-popup",
       "ok-press",
       "ok-skeleton",
       "ok-spinner",

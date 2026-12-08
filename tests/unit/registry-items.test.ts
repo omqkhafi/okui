@@ -21,7 +21,7 @@ const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json
 const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
 
 describe("registry items", () => {
-  test("the items are foundation, icon, feedback, button, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge, avatar, card, skeleton, loader and the theme", () => {
+  test("the items are foundation, icon, feedback, button, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge, avatar, card, skeleton, loader, tooltip and the theme", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual([
       "avatar",
       "badge",
@@ -42,6 +42,7 @@ describe("registry items", () => {
       "textarea",
       "theme-neutral",
       "toggle",
+      "tooltip",
     ]);
   });
 
@@ -187,6 +188,17 @@ describe("registry items", () => {
     ]);
     expect(byName["loader"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/loader.tsx",
+    ]);
+  });
+
+  test("tooltip depends on the foundation and UI SDK alone: no motion, no icon, no cva", () => {
+    expect(byName["tooltip"]?.registryDependencies).toEqual(["@okui/foundation"]);
+    expect(byName["tooltip"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+    ]);
+    expect(byName["tooltip"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/tooltip.tsx",
     ]);
   });
 

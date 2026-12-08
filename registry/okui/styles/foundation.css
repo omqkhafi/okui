@@ -75,6 +75,15 @@
     --ok-loader-dots-stagger: 0.16;
     --ok-loader-bars-stagger: 0.12;
 
+    /* The enter and exit of a popup (Tooltip, and the popups after it). It scales from --ok-popup-scale
+       to 1, slides --ok-popup-slide in from the side it landed on and fades, over --ok-dur-popover;
+       the exit takes --ok-popup-exit-ratio of that. Under reduced motion only the fade is left, and
+       --ok-popup-fade is its length: --ok-dur-popover is 1ms there, which is no fade at all. */
+    --ok-popup-scale: 0.96;
+    --ok-popup-slide: 4px;
+    --ok-popup-exit-ratio: 0.65;
+    --ok-popup-fade: 100ms;
+
     --ok-dir: 1;
 
     --ok-radius-full: 9999px;
@@ -302,6 +311,44 @@
     animation: ok-shimmer var(--ok-skeleton-shimmer-speed) ease-in-out infinite;
   }
 
+  /* Popups: scale, slide and fade over --ok-dur-popover, the exit --ok-popup-exit-ratio of that. A
+     popup that is not a tooltip sets --ok-popup-duration on itself (var(--ok-dur-menu), say).
+     data-side is the side it landed on, so the slide always comes from the trigger. */
+  .ok-popup {
+    transition-property: opacity, scale, translate;
+    transition-duration: var(--ok-popup-duration, var(--ok-dur-popover));
+  }
+
+  .ok-popup:is([data-starting-style], [data-ending-style]) {
+    scale: var(--ok-popup-scale);
+  }
+
+  .ok-popup[data-ending-style] {
+    transition-duration: calc(
+      var(--ok-popup-duration, var(--ok-dur-popover)) * var(--ok-popup-exit-ratio)
+    );
+  }
+
+  .ok-popup[data-side="top"]:is([data-starting-style], [data-ending-style]) {
+    translate: 0 var(--ok-popup-slide);
+  }
+
+  .ok-popup[data-side="bottom"]:is([data-starting-style], [data-ending-style]) {
+    translate: 0 calc(var(--ok-popup-slide) * -1);
+  }
+
+  .ok-popup[data-side="left"]:is([data-starting-style], [data-ending-style]) {
+    translate: var(--ok-popup-slide) 0;
+  }
+
+  .ok-popup[data-side="right"]:is([data-starting-style], [data-ending-style]) {
+    translate: calc(var(--ok-popup-slide) * -1) 0;
+  }
+
+  .ok-popup[data-instant] {
+    transition: none;
+  }
+
   /* Dots and bars move only here; the base rules of their utilities are the opacity pulse. */
   .ok-loader-dots > span {
     animation-name: ok-loader-dot;
@@ -331,6 +378,27 @@
   &:has(input:focus-visible, textarea:focus-visible) {
     outline: var(--ok-ring-width) solid var(--ok-ring-color);
     outline-offset: var(--ok-ring-offset);
+  }
+}
+
+/* The enter and exit of a popup, for the content part of UI SDK's popup components. It needs the
+   attributes they set while they open and close: data-starting-style on the first frame,
+   data-ending-style while leaving, data-side for where the popup landed and data-instant for one
+   that opened at once, which skips the motion. This is the whole of it under reduced motion: a
+   short fade, --ok-popup-fade long (--ok-dur-popover is 1ms there, so it cannot be the fade). The
+   scale and the slide are in the no-preference block below, for the same reason as the skeleton's. */
+@utility ok-popup {
+  transform-origin: var(--transform-origin);
+  transition-property: opacity;
+  transition-duration: var(--ok-popup-fade);
+  transition-timing-function: var(--ok-ease-out);
+
+  &:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+
+  &[data-instant] {
+    transition: none;
   }
 }
 

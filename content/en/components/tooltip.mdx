@@ -1,0 +1,246 @@
+---
+title: Tooltip
+description: A short name or hint for a control, on hover and keyboard focus. Plain text on an inverted surface, an optional arrow and shortcut, a delay of 200 ms by hand and none by keyboard, and a toggleable form for touch.
+kind: component
+group: components
+order: 17
+status: new
+item: tooltip
+example: tooltip/basic
+related:
+  - /components/button
+  - /components/toggle
+  - /foundation
+---
+
+## Usage {/* #usage */}
+
+Installing Tooltip also installs Foundation, and adds `@ui-sdk/react` and `@ui-sdk/core`. It adds no motion library: the enter and exit are CSS. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `tooltip.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Button } from "@/components/okui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
+
+<Tooltip>
+  <TooltipTrigger render={<Button variant="outline" />}>Share</TooltipTrigger>
+  <TooltipContent>Anyone with the link can view</TooltipContent>
+</Tooltip>;
+```
+
+Tooltip is built on the UI SDK Tooltip. The trigger is any element you give to `render`, usually a [Button](/components/button); there is no `asChild`. The exports are `Tooltip`, `TooltipTrigger`, `TooltipContent`, `TooltipShortcut` and `TooltipProvider`. Tooltips work without a provider.
+
+## When to use it {/* #rules */}
+
+- **Never put essential information only in a tooltip.** A touch screen has no hover, and a tap only presses the trigger. Anything a person needs to act, such as what a field wants or why something failed, goes on the page. A tooltip is for the name of an icon, the keys of an action, and a short extra.
+- **Plain text, a few words.** A tooltip cannot be focused, so a link or a button inside it cannot be reached with the keyboard. In development, `TooltipContent` warns once when it holds one. For anything with controls, use a popover.
+- **Name icon-only buttons with it.** `type="label"` makes the tooltip the button's name, [as below](#icon-button).
+- **For a button that cannot be pressed, say why.** A disabled button that stays focusable, with a tooltip, tells people what is missing: [see below](#disabled-button).
+
+## Examples {/* #examples */}
+
+### Anatomy {/* #anatomy */}
+
+<ComponentPreview name="tooltip/basic" />
+
+### Icon-only Button {/* #icon-button */}
+
+UI SDK names a trigger that has no name of its own, and describes one that has. For an icon-only Button, use `type="label"`: the tooltip becomes the button's name, so the name is in the first HTML the server sends and the button needs no `aria-label`. The Button's own warning for an unnamed icon button stays quiet, because the tooltip supplies the name.
+
+<ComponentPreview name="tooltip/icon-button" />
+
+<Callout type="warning" title="Do not name it twice">
+  A Button that already has an `aria-label`, inside a Tooltip with the default type, has two things
+  that say the same words: its name and the tooltip's description. A screen reader reads both,
+  "Settings, button, Settings". Use `type="label"` (the tooltip then names the button and replaces
+  the `aria-label`), or remove the `aria-label`.
+</Callout>
+
+### A button with its own name {/* #described */}
+
+A trigger with visible text is described by the tooltip: the text is the name, and the tooltip adds what the text does not say.
+
+<ComponentPreview name="tooltip/described" />
+
+### On a disabled Button {/* #disabled-button */}
+
+A natively disabled button cannot be focused, and some browsers send it no pointer events, so a tooltip on it never shows. Give the Button `disabled` and `focusableWhenDisabled`: it keeps `aria-disabled`, stays in the tab order, ignores presses, and shows its tooltip on hover and on focus. The tooltip says why.
+
+<ComponentPreview name="tooltip/disabled-button" />
+
+### With a shortcut {/* #shortcut */}
+
+`shortcut` on the Tooltip names the keys of what the trigger does, and `TooltipShortcut` shows them: `⌘S` on Apple platforms, `Ctrl+S` elsewhere, with `mod` meaning the platform's main key. The keys read left to right and use Western digits in every language, and they are hidden from assistive technology. The trigger gets `aria-keyshortcuts` instead, so a screen reader says them.
+
+The tooltip only shows the keys. Binding them is yours, with `registerShortcut` from `@ui-sdk/core/shortcuts` as the example does, or with the shortcut of a component that binds keys.
+
+<ComponentPreview name="tooltip/shortcut" />
+
+### Grouped in a toolbar {/* #toolbar */}
+
+Tooltips group without a provider. Once one is open, or closed less than 400 ms ago, the next opens at once, and only one is open at a time. The one that opens at once has `data-instant`, and its enter animation is skipped, so moving along a toolbar reads as one tooltip that follows the pointer.
+
+<ComponentPreview name="tooltip/toolbar" />
+
+### Arrow {/* #arrow */}
+
+`arrow` on `TooltipContent` adds a small pointer toward the trigger. It is off by default. It follows the side the tooltip landed on, including after a flip, and it points at the middle of the trigger even when `align` moves the box. With an arrow the default `sideOffset` is 8 instead of 4, so the tip does not touch the trigger.
+
+<ComponentPreview name="tooltip/arrow" />
+
+### Touch and toggleable {/* #toggleable */}
+
+A tap on a plain tooltip's trigger only presses it, and the tooltip stays closed. For an info button whose only job is the tip, add `toggleable`: pressing the trigger opens and closes the tooltip, with a finger, a mouse or the keyboard. An outside press or Escape closes it too, and its text is announced when a press opens it.
+
+<ComponentPreview name="tooltip/toggleable" />
+
+### Sides {/* #sides */}
+
+`side` is `top` by default. It flips to the other side when there is no room, and shifts along the trigger to stay on screen. It takes `top`, `bottom`, `left` and `right`, and the logical `inline-start` and `inline-end` (and `start` and `end`), which follow the page direction, so one value is right in English and in Arabic. Use the logical ones.
+
+<ComponentPreview name="tooltip/side-top" />
+
+<ComponentPreview name="tooltip/side-bottom" />
+
+<ComponentPreview name="tooltip/side-start" />
+
+<ComponentPreview name="tooltip/side-end" />
+
+### Align {/* #align */}
+
+`align` lines the tooltip up with the `start`, `center` or `end` of the trigger along its side. `start` and `end` follow the reading direction: `start` is the left edge in English and the right edge in Arabic.
+
+<ComponentPreview name="tooltip/align-start" />
+
+<ComponentPreview name="tooltip/align-center" />
+
+<ComponentPreview name="tooltip/align-end" />
+
+### Delay {/* #delay */}
+
+The pointer rests 200 ms on the trigger before the tooltip opens. Keyboard focus opens it at once. `delay` changes the wait on one tooltip, and `closeDelay` changes how long it stays once the pointer and focus have left; the default is 0. A tooltip does not close while the pointer is on it.
+
+<ComponentPreview name="tooltip/delay" />
+
+<ComponentPreview name="tooltip/close-delay" />
+
+### Disabled {/* #disabled */}
+
+`disabled` on the Tooltip stops it from opening while its trigger keeps working.
+
+<ComponentPreview name="tooltip/disabled" />
+
+### Open from code {/* #open */}
+
+`defaultOpen` starts it open. `open` with `onOpenChange` controls it, and every change carries a `reason` (`trigger-hover`, `trigger-focus`, `trigger-press`, `escape-key`, `outside-press`), which `details.cancel()` can stop.
+
+<ComponentPreview name="tooltip/default-open" />
+
+<ComponentPreview name="tooltip/controlled" />
+
+### Provider {/* #provider */}
+
+`TooltipProvider` sets `delay` and `closeDelay` for every Tooltip below it. A prop on one Tooltip wins, a nested provider wins over the one above it for what it sets, and without a provider the defaults apply. It exists so that code written for the Radix or Base UI shadcn, which wraps the app in one, still runs. It renders no element.
+
+<ComponentPreview name="tooltip/provider" />
+
+### Long text {/* #long-text */}
+
+The width stops at 20rem and the text wraps. Past two lines, use a popover.
+
+<ComponentPreview name="tooltip/long-text" />
+
+### Shape presets {/* #presets */}
+
+The tooltip follows `--ok-radius-surface`, so `data-ok-shape` on the page changes it with the cards: square under `sharp`, `radius-xl` under `rounded`, and `radius-3xl` under `pill`. Under `pill` a one-line tooltip is a full capsule, the same as a pill Button beside it, and a tooltip of three lines has 24px corners. Both read well, so there is no separate tooltip radius.
+
+## Motion {/* #motion */}
+
+The content grows out of its trigger: it scales from 0.96 to 1, slides 4px in from the side it landed on, and fades, over `--ok-dur-popover` (180 ms). It leaves faster, in 65% of that time. `transform-origin` is the point of the trigger it came from. A tooltip that opens at once, the next one in a group, skips the animation. These are the `ok-popup` utility from Foundation, which the other popups use as well.
+
+Under `prefers-reduced-motion: reduce` there is no scale and no slide. The fade stays, for `--ok-popup-fade` (100 ms): Foundation sets every duration, `--ok-dur-popover` included, to 1 ms under reduced motion, which would be no fade at all, so the fade has a value of its own. The scale and the slide are written inside `prefers-reduced-motion: no-preference`, so reduced motion needs no override and nothing to undo.
+
+## API reference {/* #api */}
+
+### Tooltip {/* #api-tooltip */}
+
+<PropsTable>
+
+| Prop                   | Type                       | Default | Description                                                                      |
+| ---------------------- | -------------------------- | ------- | -------------------------------------------------------------------------------- |
+| `delay`                | `number`                   | `200`   | Milliseconds the pointer rests before it opens. Keyboard focus opens at once.    |
+| `closeDelay`           | `number`                   | `0`     | Milliseconds before it closes once the pointer and focus have left.              |
+| `disabled`             | `boolean`                  | `false` | Stops it from opening. The trigger keeps working.                                |
+| `toggleable`           | `boolean`                  | `false` | A press on the trigger opens and closes it, so touch can show it.                |
+| `type`                 | `"label" \| "description"` | auto    | Names the trigger (`label`) or describes it. By default it names an unnamed one. |
+| `shortcut`             | `string`                   | none    | Keys of the trigger's action, like `"mod+s"`. A hint: it binds nothing.          |
+| `open`                 | `boolean`                  | none    | Controls it.                                                                     |
+| `defaultOpen`          | `boolean`                  | `false` | Starts it open.                                                                  |
+| `onOpenChange`         | `(open, details) => void`  | none    | `details.reason` says why, and `details.cancel()` stops it.                      |
+| `closeOnPress`         | `boolean`                  | `true`  | Whether pressing the trigger closes it.                                          |
+| `onOpenChangeComplete` | `(open) => void`           | none    | Runs once it has finished opening or closing, after the animation.               |
+
+</PropsTable>
+
+### TooltipTrigger {/* #api-trigger */}
+
+The element the tooltip names or describes. `render` takes the element to use, such as a Button; every other prop of a `button` passes through. A trigger outside the Tooltip takes a `controller` from `createTooltipController`, which `@ui-sdk/react/tooltip` exports.
+
+### TooltipContent {/* #api-content */}
+
+<PropsTable>
+
+| Prop               | Type                                                                                           | Default                  | Description                                                             |
+| ------------------ | ---------------------------------------------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------- |
+| `side`             | `"top" \| "bottom" \| "left" \| "right" \| "start" \| "end" \| "inline-start" \| "inline-end"` | `"top"`                  | Where it opens. It flips when there is no room. Exposed as `data-side`. |
+| `align`            | `"start" \| "center" \| "end"`                                                                 | `"center"`               | Along the side. `start` and `end` follow the reading direction.         |
+| `sideOffset`       | `number`                                                                                       | `4`, or `8` with `arrow` | Gap to the trigger, in pixels.                                          |
+| `alignOffset`      | `number`                                                                                       | `0`                      | Shift along the trigger, in pixels.                                     |
+| `collisionPadding` | `number`                                                                                       | `8`                      | Space kept from the edges of the window.                                |
+| `arrow`            | `boolean`                                                                                      | `false`                  | A pointer toward the trigger.                                           |
+| `className`        | `string`                                                                                       | none                     | Merged after the defaults.                                              |
+
+</PropsTable>
+
+Every other prop of a `div` passes through. `data-instant` is on the content while it is open from a neighbor's tooltip, and `data-starting-style` and `data-ending-style` mark the first frame and the exit.
+
+### TooltipShortcut {/* #api-shortcut */}
+
+Shows the keys of the Tooltip's `shortcut`, after the text. Its own `shortcut` prop shows other keys. It has `dir="ltr"` and `aria-hidden`.
+
+### TooltipProvider {/* #api-provider */}
+
+<PropsTable>
+
+| Prop         | Type     | Default | Description                                |
+| ------------ | -------- | ------- | ------------------------------------------ |
+| `delay`      | `number` | `200`   | The delay of every Tooltip below it.       |
+| `closeDelay` | `number` | `0`     | The close delay of every Tooltip below it. |
+
+</PropsTable>
+
+| Token                   | Default                 | What it is                                                                       |
+| ----------------------- | ----------------------- | -------------------------------------------------------------------------------- |
+| `--ok-popup-scale`      | `0.96`                  | The scale it grows from and shrinks to.                                          |
+| `--ok-popup-slide`      | `4px`                   | How far it slides in from its side.                                              |
+| `--ok-popup-exit-ratio` | `0.65`                  | The exit's share of the enter's duration.                                        |
+| `--ok-popup-fade`       | `100ms`                 | The fade under reduced motion, which has no duration token of its own to borrow. |
+| `--ok-popup-duration`   | `var(--ok-dur-popover)` | The enter. A popup that is not a tooltip sets its own on the element.            |
+
+## Accessibility {/* #accessibility */}
+
+- The content has the `tooltip` role and is in the page from the start, hidden, so it names or describes its trigger before focus reaches it. An unnamed trigger gets `aria-labelledby`, a named one gets `aria-describedby`. UI SDK makes this guess in the browser; `type="label"` makes it in the server's HTML.
+- It opens on hover and on keyboard focus, and closes when the pointer and focus have left. Focus never moves into it.
+- **Escape** closes it and leaves focus on the trigger. It does not close a dialog or a menu the trigger sits in: the first Escape closes the tooltip, the second the dialog.
+- **WCAG 1.4.13, content on hover or focus.** It is dismissible without moving the pointer or focus (Escape). It is hoverable: the pointer can move from the trigger onto the tooltip, and the tooltip stays. It is persistent: it stays until the pointer and focus have left, or it is dismissed.
+- A press on the trigger runs the button and closes the tooltip, so it does not cover what the press changed. It stays closed until the pointer comes back.
+- **Touch.** A tap only presses the trigger. `toggleable` opens it by tap.
+- The text of the tooltip is `text-background` on `bg-foreground`, the inverted pair of the theme, in light and in dark: more than 4.5:1 in both. The shortcut is the same color at 70%, which is above 4.5:1 too.
+- Do not put anything essential only in a tooltip.
+
+## RTL {/* #rtl */}
+
+`side` and `align` follow the page direction when you use `inline-start`, `inline-end`, `start` and `end`; UI SDK resolves them, so there is no mapping in OKUI. `data-side` still reports the physical side the tooltip landed on, which is what the slide and the arrow use. The arrow points at the middle of the trigger in both directions. The shortcut keeps its own left-to-right direction. Arabic text in the tooltip has no letter spacing and a taller line height, as in the other components.

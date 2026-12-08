@@ -46,6 +46,7 @@ export type Messages = {
   /** The name of that button once the rest are shown. */
   avatarShowFewer: string;
   clear: string;
+  tooltipPlainText: string;
   controlNeedsLabel: string;
   /** The marker after the label of an optional field, with its brackets. */
   fieldOptional: string;
@@ -85,6 +86,8 @@ export const en: Messages = {
   avatarShowMore: "Show {n} more",
   avatarShowFewer: "Show fewer",
   clear: "Clear",
+  tooltipPlainText:
+    "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
   controlNeedsLabel: "An Input or Textarea needs a visible label or an aria-label.",
   fieldOptional: "(optional)",
   fieldErrors: {
@@ -135,6 +138,8 @@ export const ar: Messages = {
   avatarShowMore: "عرض المزيد +{n}",
   avatarShowFewer: "عرض أقل",
   clear: "مسح",
+  tooltipPlainText:
+    "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",
   controlNeedsLabel: "يحتاج حقل الإدخال أو منطقة النص إلى تسمية ظاهرة أو aria-label.",
   fieldOptional: "(اختياري)",
   fieldErrors: {
