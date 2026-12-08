@@ -392,11 +392,13 @@ test.describe("switch sizes and hit area", () => {
     await phone.close();
   });
 
-  test("a click 5 px above a 14 px track takes the press target", async ({ page }) => {
+  test("a click 3 px above a 14 px track takes the press target", async ({ page }) => {
     await fixtures(page);
     const small = page.locator("#sw-sizes").getByRole("switch").first();
     const box = await rect(small);
-    await page.mouse.click(box.x, box.top - 5);
+    // The target reaches 5 px above the track (24 px around 14). Aim inside it, not at its edge:
+    // Firefox delivers a mouse position as a whole number, so a click on the edge falls outside.
+    await page.mouse.click(box.x, box.top - 3);
     expect(await checked(small)).toBe("false");
   });
 });
