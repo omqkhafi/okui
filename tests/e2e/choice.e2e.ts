@@ -2,7 +2,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { devices, expect, test, type Locator, type Page } from "@playwright/test";
 
-import { open } from "./helpers";
+import { centerPress, contrast, open, over, press, rect, toRgba } from "./helpers";
 
 type Dir = "ltr" | "rtl";
 type Theme = "light" | "dark";
@@ -27,11 +27,6 @@ const events = (page: Page) =>
     (window.__choice?.events ?? []).filter((event) => !event.startsWith("press:")),
   );
 const checked = (box: Locator) => box.getAttribute("aria-checked");
-const rect = (locator: Locator) =>
-  locator.evaluate((el) => {
-    const { left, right, top, bottom, width, height } = el.getBoundingClientRect();
-    return { left, right, top, bottom, width, height, x: left + width / 2, y: top + height / 2 };
-  });
 const focused = (page: Page) =>
   page.evaluate(() => {
     const el = document.activeElement as HTMLElement | null;
@@ -472,37 +467,6 @@ test.describe("the dot glides", () => {
   });
 });
 
-// What the nudge of a control did: the animations it ran, read once the press is done.
-async function press(page: Page, box: Locator, act: () => Promise<void>) {
-  // The mouse works in viewport coordinates, so the box must be on screen first.
-  await box.scrollIntoViewIfNeeded();
-  await box.evaluate((el) => {
-    const seen: [string, number, string][] = [];
-    (window as unknown as { __nudges: typeof seen }).__nudges = seen;
-    el.addEventListener("animationstart", (event) => {
-      const name = (event as AnimationEvent).animationName;
-      const effect = el
-        .getAnimations()
-        .find((a) => (a as CSSAnimation).animationName === name)?.effect;
-      seen.push([
-        name,
-        Number(effect?.getTiming().duration),
-        getComputedStyle(el).getPropertyValue("--ok-shake-distance"),
-      ]);
-    });
-  });
-  await act();
-  await page.waitForTimeout(450);
-  return page.evaluate(
-    () => (window as unknown as { __nudges: [string, number, string][] }).__nudges,
-  );
-}
-
-const centerPress = async (page: Page, box: Locator) => {
-  const { x, y } = await rect(box);
-  await page.mouse.click(x, y);
-};
-
 test.describe("a blocked press", () => {
   test("on a disabled box, plays one nudge and changes, emits and focuses nothing", async ({
     page,
@@ -659,39 +623,6 @@ test.describe("the sound seam", () => {
     expect((await events(page)).slice(3)).toEqual(["toggle:keyboard:true"]);
   });
 });
-
-// A color as the browser paints it, over the page: [r, g, b] in 0..255.
-async function paint(page: Page, read: () => string[]) {
-  void read;
-  return page;
-}
-void paint;
-
-// The relative luminance contrast of two [r, g, b, a] colors, the second one opaque.
-const luminance = ([r, g, b]: number[]) => {
-  const lin = (c: number) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-  return 0.2126 * lin(r!) + 0.7152 * lin(g!) + 0.0722 * lin(b!);
-};
-const contrast = (a: number[], b: number[]) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi! + 0.05) / (lo! + 0.05);
-};
-
-// Any CSS color to sRGB with alpha, by painting one pixel.
-const toRgba = (page: Page, color: string) =>
-  page.evaluate((value) => {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 1;
-    const context = canvas.getContext("2d", { willReadFrequently: true })!;
-    context.fillStyle = value;
-    context.fillRect(0, 0, 1, 1);
-    return [...context.getImageData(0, 0, 1, 1).data];
-  }, color);
-
-const over = (top: number[], bottom: number[]) => {
-  const alpha = top[3]! / 255;
-  return [0, 1, 2].map((i) => top[i]! * alpha + bottom[i]! * (1 - alpha));
-};
 
 for (const theme of ["light", "dark"] as const) {
   test.describe(`contrast, ${theme}`, () => {

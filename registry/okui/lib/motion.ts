@@ -16,6 +16,7 @@ export const DURATION_MS = {
   shake: 450,
   draw: 350,
   nudge: 200,
+  switch: 200,
 } as const;
 
 export const DURATION = Object.fromEntries(

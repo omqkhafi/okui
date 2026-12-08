@@ -49,7 +49,7 @@ export function useBlockedPress(): RefCallback<HTMLElement> {
       return (
         control.contains(target) ||
         labels.some((label) => label.contains(target)) ||
-        around(control, event.clientX, event.clientY)
+        (!onAnotherControl(control, target) && around(control, event.clientX, event.clientY))
       );
     };
     const press = (event: Event) => {
@@ -88,4 +88,14 @@ function around(control: HTMLElement, x: number, y: number) {
     y >= box.top - growY &&
     y <= box.bottom + growY
   );
+}
+
+const CONTROLS =
+  "button, a[href], input, select, textarea, [role='switch'], [role='checkbox'], [role='radio']";
+
+// Press targets of neighbors can overlap on a touch screen, such as the items of a joined group.
+// A press that lands on another control is that control's.
+function onAnotherControl(control: HTMLElement, target: Node) {
+  const other = target instanceof Element ? target.closest(CONTROLS) : null;
+  return other !== null && other !== control && !control.contains(other);
 }

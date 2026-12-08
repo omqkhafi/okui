@@ -149,7 +149,7 @@ for (const def of selected(HOSTS)) {
       expect(r.items.typecheck.output).toBe("");
     });
 
-    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox and radio group only add --ok-* and ok-* CSS", async () => {
+    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox, radio group, switch and toggle only add --ok-* and ok-* CSS", async () => {
       const r = await report(def.name);
       const { added, removed } = diffCss(r.baseline.css, r.items.css);
       expect(removed.map(describeEntry)).toEqual([]);
@@ -246,6 +246,46 @@ for (const def of selected(HOSTS)) {
       expect(compiled).toMatch(/\.ok-nudge/);
       expect(compiled).toMatch(/--ok-choice-size-md/);
       expect(compiled).toMatch(/--ok-press-scale-choice/);
+    });
+
+    test("switch and toggle install after Field and the choice items, with pinned dependencies, and compile their CSS", async () => {
+      const r = await report(def.name);
+      // They are in the last stage, with Field and the choice items already installed before them.
+      for (const file of ["components/okui/switch.tsx", "components/okui/toggle.tsx"]) {
+        expect(Object.keys(r.field.files)).not.toContain(`${r.host.src}${file}`);
+        expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
+      }
+      for (const file of ["components/okui/checkbox.tsx", "components/okui/radio-group.tsx"]) {
+        expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
+      }
+      const read = (file: string) =>
+        Bun.file(join(r.host.dir, `${r.host.src}components/okui/${file}`)).text();
+      const [switchSource, toggleSource] = [await read("switch.tsx"), await read("toggle.tsx")];
+      for (const source of [switchSource, toggleSource]) {
+        expect(source).toContain(`from "${r.host.alias}lib/utils"`);
+        expect(source).toContain(`from "${r.host.alias}lib/okui/feedback"`);
+        expect(source).toContain(`from "${r.host.alias}hooks/okui/use-blocked-press"`);
+        expect(source).not.toContain("components/ui/");
+        expect(source).not.toMatch(/@radix-ui|@base-ui/);
+      }
+      // The reused parts come from the foundation, and nothing of them is copied into the items.
+      expect(switchSource).toContain(`from "${r.host.alias}lib/okui/choice"`);
+      expect(switchSource).toContain("motion/react");
+      expect(toggleSource).not.toContain("motion/react");
+      const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
+      for (const name of ["switch", "toggle"]) {
+        const item = registryJson.items.find((entry: { name: string }) => entry.name === name);
+        for (const dependency of item.dependencies as string[]) {
+          const at = dependency.lastIndexOf("@");
+          expect(pkg.dependencies[dependency.slice(0, at)]).toBe(dependency.slice(at + 1));
+        }
+      }
+      // The probe page uses both, so their utilities and tokens compiled.
+      const { added } = diffCss(r.baseline.css, r.items.css);
+      const compiled = added.map((entry) => entry.path + entry.prop).join("\n");
+      expect(compiled).toMatch(/--ok-switch-width-md/);
+      expect(compiled).toMatch(/--ok-dur-switch/);
+      expect(compiled).toMatch(/\.ok-nudge/);
     });
 
     test("label, input and textarea install next to the host's own cn, with their helpers", async () => {

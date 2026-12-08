@@ -71,6 +71,7 @@
             "--ok-dur-shake": "450ms",
             "--ok-dur-draw": "350ms",
             "--ok-dur-nudge": "200ms",
+            "--ok-dur-switch": "200ms",
             "--ok-press-scale": "0.97",
             "--ok-press-scale-surface": "0.985",
             "--ok-press-scale-choice": "0.92",
@@ -84,6 +85,16 @@
             "--ok-choice-size-sm": "14px",
             "--ok-choice-size-md": "16px",
             "--ok-choice-size-lg": "20px",
+            "--ok-switch-width-sm": "24px",
+            "--ok-switch-height-sm": "14px",
+            "--ok-switch-thumb-sm": "12px",
+            "--ok-switch-width-md": "32px",
+            "--ok-switch-height-md": "18px",
+            "--ok-switch-thumb-md": "16px",
+            "--ok-switch-width-lg": "48px",
+            "--ok-switch-height-lg": "28px",
+            "--ok-switch-thumb-lg": "20px",
+            "--ok-switch-squish": "1.25",
             "--ok-textarea-min": "4rem",
             "--ok-textarea-max": "16rem",
             "--ok-ring-width": "3px",
@@ -152,9 +163,11 @@
               "--ok-dur-shake": "1ms !important",
               "--ok-dur-draw": "1ms !important",
               "--ok-dur-nudge": "1ms !important",
+              "--ok-dur-switch": "1ms !important",
               "--ok-press-scale": "1 !important",
               "--ok-press-scale-surface": "1 !important",
               "--ok-press-scale-choice": "1 !important",
+              "--ok-switch-squish": "1 !important",
               "--ok-spinner-speed": "2400ms !important"
             }
           },
@@ -429,6 +442,50 @@
           "path": "registry/okui/components/radio-group.tsx",
           "type": "registry:component",
           "target": "components/okui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "description": "A setting that is on or off, in three sizes. The thumb travels on a spring in the direction of the page, squishes toward where it is going, and a blocked press nudges. Compose its label with Field.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback"],
+      "files": [
+        {
+          "path": "registry/okui/components/switch.tsx",
+          "type": "registry:component",
+          "target": "components/okui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:component",
+      "title": "Toggle",
+      "description": "A button that stays pressed, and a group of them with one tab stop, arrow keys, one or several pressed, and joined or spaced items. Both flip for right-to-left.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback"],
+      "files": [
+        {
+          "path": "registry/okui/components/toggle.tsx",
+          "type": "registry:component",
+          "target": "components/okui/toggle.tsx"
         }
       ]
     },

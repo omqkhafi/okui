@@ -6,7 +6,7 @@ OKUI distributes source adapted from, or built on, the projects below. A source
 is listed here in the same PR that first uses it. Each entry names the upstream
 license; the full upstream notice is kept in any file adapted from that source.
 
-- shadcn/ui (https://ui.shadcn.com) - MIT. Adapted: button, button group, label, input, input group, textarea, field, checkbox, radio group.
+- shadcn/ui (https://ui.shadcn.com) - MIT. Adapted: button, button group, label, input, input group, textarea, field, checkbox, radio group, switch, toggle, toggle group.
 - motion (https://motion.dev) - MIT
 - Hugeicons free pack (@hugeicons/core-free-icons) - MIT
 - UI SDK (@ui-sdk/react and @ui-sdk/core 0.1.0-beta.24, behavior base) - Apache-2.0

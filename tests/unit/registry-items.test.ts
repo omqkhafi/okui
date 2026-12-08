@@ -19,7 +19,7 @@ const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json
 const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
 
 describe("registry items", () => {
-  test("the items are foundation, icon, feedback, button, label, input, textarea, field, checkbox, radio-group and the theme", () => {
+  test("the items are foundation, icon, feedback, button, label, input, textarea, field, checkbox, radio-group, switch, toggle and the theme", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual([
       "button",
       "checkbox",
@@ -30,8 +30,10 @@ describe("registry items", () => {
       "input",
       "label",
       "radio-group",
+      "switch",
       "textarea",
       "theme-neutral",
+      "toggle",
     ]);
   });
 
@@ -83,6 +85,26 @@ describe("registry items", () => {
     expect(sdk("radio-group")).toEqual(sdk("checkbox"));
     expect(byName["radio-group"]?.dependencies).toContain("motion@15.0.1");
     expect(byName["checkbox"]?.dependencies?.some((name) => name.startsWith("motion@"))).toBe(
+      false,
+    );
+  });
+
+  test("switch and toggle depend on the foundation and the feedback seam, and nothing else of ours", () => {
+    for (const name of ["switch", "toggle"]) {
+      expect(byName[name]?.registryDependencies).toEqual(["@okui/foundation", "@okui/feedback"]);
+    }
+  });
+
+  test("switch asks for motion and toggle for cva, and both pin UI SDK", () => {
+    const sdk = (item: string) =>
+      byName[item]?.dependencies?.filter((name) => name.startsWith("@ui-sdk/"));
+    expect(sdk("switch")).toEqual(["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"]);
+    expect(sdk("toggle")).toEqual(sdk("switch"));
+    expect(byName["switch"]?.dependencies).toContain("motion@15.0.1");
+    expect(byName["toggle"]?.dependencies).toContain("class-variance-authority@0.7.1");
+    // The toggle is CSS only: no motion in its item.
+    expect(byName["toggle"]?.dependencies?.some((name) => name.startsWith("motion@"))).toBe(false);
+    expect(byName["switch"]?.dependencies?.some((name) => name.startsWith("class-variance"))).toBe(
       false,
     );
   });
