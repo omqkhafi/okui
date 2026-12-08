@@ -8,7 +8,9 @@ import {
   createHost,
   initShadcn,
   install,
+  AFTER_FIELD,
   ITEMS,
+  WITH_FIELD,
   typecheck,
   writeProbePage,
   type Host,
@@ -26,7 +28,9 @@ export type Report = {
   // `shadcn add <icon url>` before the host has an `@okui` registry entry.
   unconfigured: RunResult & { wroteNothing: boolean };
   baseline: Stage;
-  // After foundation, icon and feedback (and the probe page), before any theme.
+  // After Field and what it needs (and a probe page with a native control), before Input and Textarea.
+  field: Stage & { typecheck: RunResult; build: RunResult };
+  // After every item (and the probe page), before any theme.
   items: Stage & { typecheck: RunResult; probe: string };
   // After theme-neutral.
   theme: Stage;
@@ -60,7 +64,13 @@ export async function runHost(
   await build(h);
   const baseline = await stage(h, cssFile);
 
-  for (const item of ITEMS) await install(h, registry, item);
+  for (const item of WITH_FIELD) await install(h, registry, item);
+  await writeProbePage(h, "field");
+  const fieldTsc = await typecheck(h);
+  const fieldBuild = await build(h);
+  const field = { ...(await stage(h, cssFile)), typecheck: fieldTsc, build: fieldBuild };
+
+  for (const item of AFTER_FIELD) await install(h, registry, item);
   const probe = await writeProbePage(h);
   const tsc = await typecheck(h);
   await build(h);
@@ -75,6 +85,7 @@ export async function runHost(
     cssFile,
     unconfigured: { ...unconfigured, wroteNothing },
     baseline,
+    field,
     items,
     theme,
   };

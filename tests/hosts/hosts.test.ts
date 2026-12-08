@@ -149,7 +149,7 @@ for (const def of selected(HOSTS)) {
       expect(r.items.typecheck.output).toBe("");
     });
 
-    test("no pixel change: foundation, icon, feedback, button, label, input and textarea only add --ok-* and ok-* CSS", async () => {
+    test("no pixel change: foundation, icon, feedback, button, label, field, input and textarea only add --ok-* and ok-* CSS", async () => {
       const r = await report(def.name);
       const { added, removed } = diffCss(r.baseline.css, r.items.css);
       expect(removed.map(describeEntry)).toEqual([]);
@@ -163,6 +163,45 @@ for (const def of selected(HOSTS)) {
       expect(compiled).toMatch(/\.ok-shake/);
       expect(compiled).toMatch(/@keyframes ok-shake/);
       expect(compiled).toMatch(/\[data-ok-ltr\]/);
+      // The valid indicator's check is drawn by a keyframe from the foundation.
+      expect(compiled).toMatch(/\.ok-draw/);
+      expect(compiled).toMatch(/@keyframes ok-draw/);
+    });
+
+    test("field installs without Input or Textarea, never imports Button, builds, and they install after it", async () => {
+      const r = await report(def.name);
+      // The stage before Input and Textarea: Field and its needs only.
+      expect(r.field.typecheck.output).toBe("");
+      expect(r.field.build.code).toBe(0);
+      const before = Object.keys(r.field.files);
+      for (const file of [
+        "components/okui/field.tsx",
+        "components/okui/label.tsx",
+        "lib/okui/validity.ts",
+        "lib/okui/messages.ts",
+        "hooks/okui/use-messages.tsx",
+      ]) {
+        expect(before).toContain(`${r.host.src}${file}`);
+      }
+      // Button is in the harness before Field, so only the controls Field must not need are checked.
+      for (const file of ["input", "textarea"]) {
+        expect(before).not.toContain(`${r.host.src}components/okui/${file}.tsx`);
+      }
+      const field = await Bun.file(
+        join(r.host.dir, `${r.host.src}components/okui/field.tsx`),
+      ).text();
+      expect(field).toContain(`from "${r.host.alias}lib/utils"`);
+      expect(field).toContain(`from "${r.host.alias}components/okui/label"`);
+      expect(field).not.toMatch(/components\/okui\/(input|textarea|button)/);
+      expect(field).not.toContain("components/ui/");
+      // Everything Field needs was in place before Input and Textarea; the later install adds them.
+      const { added } = diffSnapshots(r.field.files, r.items.files);
+      expect(added.filter((path) => path !== r.items.probe)).toContain(
+        `${r.host.src}components/okui/input.tsx`,
+      );
+      // The CSS of the stage already carries the draw keyframe, from the foundation.
+      const { added: css } = diffCss(r.baseline.css, r.field.css);
+      expect(css.map((entry) => entry.path + entry.prop).join("\n")).toMatch(/@keyframes ok-draw/);
     });
 
     test("label, input and textarea install next to the host's own cn, with their helpers", async () => {

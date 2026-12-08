@@ -43,9 +43,15 @@ export const ITEMS = [
   "feedback",
   "button",
   "label",
+  "field",
   "input",
   "textarea",
 ] as const;
+
+// Field is installed before Input and Textarea, to show it needs neither and that they can be
+// installed after it.
+export const WITH_FIELD = ITEMS.slice(0, ITEMS.indexOf("input"));
+export const AFTER_FIELD = ITEMS.slice(ITEMS.indexOf("input"));
 
 export type Host = {
   def: HostDef;
@@ -158,8 +164,9 @@ export function typecheck(h: Host): Promise<RunResult> {
 
 // A page that uses the installed code, so Tailwind compiles the utilities and the host's typecheck
 // and build exercise Icon, the messages hook, the feedback seam, Button, ButtonGroup, Label, Input, Input Group and Textarea.
-export async function writeProbePage(h: Host): Promise<string> {
+export async function writeProbePage(h: Host, stage: "field" | "full" = "full"): Promise<string> {
   const rel = `${h.src}app/okui-probe/page.tsx`;
+  if (stage === "field") return writeFieldProbe(h, rel);
   const source = `"use client";
 
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
@@ -174,6 +181,14 @@ import {
   InputGroupInput,
   InputGroupText,
 } from "${h.alias}components/okui/input";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldValidIndicator,
+} from "${h.alias}components/okui/field";
 import { Label } from "${h.alias}components/okui/label";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
@@ -222,6 +237,24 @@ function Probe() {
         </InputGroup>
         <Textarea aria-label="Notes" />
         <Input aria-label="Phone" type="tel" />
+        <FieldGroup>
+          <Field name="mail" orientation="responsive">
+            <FieldLabel optional>Mail</FieldLabel>
+            <InputGroup>
+              <InputGroupInput type="email" required />
+              <InputGroupAddon align="inline-end">
+                <FieldValidIndicator />
+              </InputGroupAddon>
+            </InputGroup>
+            <FieldDescription>Where we write to you</FieldDescription>
+            <FieldError match="typeMismatch" />
+          </Field>
+          <Field name="about" invalid>
+            <FieldLabel>About</FieldLabel>
+            <Textarea />
+            <FieldError errors={[{ message: "Too short" }]} />
+          </Field>
+        </FieldGroup>
       </form>
     </div>
   );
@@ -232,6 +265,54 @@ export default function Page() {
     <FeedbackProvider handlers={handlers}>
       <Probe />
     </FeedbackProvider>
+  );
+}
+`;
+  await mkdir(join(h.dir, rel, ".."), { recursive: true });
+  await writeFile(join(h.dir, rel), source);
+  return rel;
+}
+
+// The page of the step where only Field (and what it needs) is installed: a native control in a
+// Field, since Input and Textarea are not there yet.
+async function writeFieldProbe(h: Host, rel: string): Promise<string> {
+  const source = `"use client";
+
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
+  FieldValidIndicator,
+} from "${h.alias}components/okui/field";
+
+export default function Page() {
+  return (
+    <form>
+      <FieldSet>
+        <FieldLegend>Account</FieldLegend>
+        <FieldGroup>
+          <Field name="email" orientation="horizontal">
+            <input type="email" required />
+            <FieldContent>
+              <FieldLabel optional>Email</FieldLabel>
+              <FieldTitle>Title</FieldTitle>
+              <FieldDescription>Where we write to you</FieldDescription>
+              <FieldError match="valueMissing" />
+              <FieldError errors={["Too short"]} />
+              <FieldValidIndicator />
+            </FieldContent>
+          </Field>
+          <FieldSeparator>or</FieldSeparator>
+        </FieldGroup>
+      </FieldSet>
+    </form>
   );
 }
 `;

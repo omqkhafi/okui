@@ -20,8 +20,16 @@ describe("messages", () => {
   });
 
   test("every string is non-empty", () => {
-    for (const messages of [ar, en])
-      for (const value of Object.values(messages)) expect(value.length).toBeGreaterThan(0);
+    const strings = (value: unknown): string[] =>
+      typeof value === "string"
+        ? [value]
+        : typeof value === "object" && value !== null
+          ? Object.values(value).flatMap(strings)
+          : [];
+    for (const messages of [ar, en]) {
+      expect(strings(messages).length).toBeGreaterThan(20);
+      for (const value of strings(messages)) expect(value.length).toBeGreaterThan(0);
+    }
   });
 
   describe("resolver", () => {

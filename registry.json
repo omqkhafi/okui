@@ -59,6 +59,7 @@
             "--ok-dur-swap-in": "180ms",
             "--ok-dur-swap-out": "120ms",
             "--ok-dur-shake": "450ms",
+            "--ok-dur-draw": "350ms",
             "--ok-press-scale": "0.97",
             "--ok-press-scale-surface": "0.985",
             "--ok-control-xs": "24px",
@@ -132,6 +133,7 @@
               "--ok-dur-swap-in": "1ms !important",
               "--ok-dur-swap-out": "1ms !important",
               "--ok-dur-shake": "1ms !important",
+              "--ok-dur-draw": "1ms !important",
               "--ok-press-scale": "1 !important",
               "--ok-press-scale-surface": "1 !important",
               "--ok-spinner-speed": "2400ms !important"
@@ -143,6 +145,14 @@
           "@keyframes ok-spin": {
             "to": {
               "rotate": "360deg"
+            }
+          },
+          "@keyframes ok-draw": {
+            "from": {
+              "stroke-dashoffset": "var(--ok-draw-length)"
+            },
+            "to": {
+              "stroke-dashoffset": "0"
             }
           },
           "@keyframes ok-shake": {
@@ -171,6 +181,10 @@
         "@media (prefers-reduced-motion: no-preference)": {
           ".ok-shake[data-invalid], .ok-shake:has([data-invalid])": {
             "animation": "ok-shake var(--ok-dur-shake) var(--ok-ease-out)"
+          },
+          ".ok-draw path": {
+            "stroke-dasharray": "var(--ok-draw-length)",
+            "animation": "ok-draw var(--ok-dur-draw) var(--ok-ease-out) both"
           }
         },
         "@media (hover: hover)": {
@@ -323,6 +337,35 @@
           "path": "registry/okui/components/textarea.tsx",
           "type": "registry:component",
           "target": "components/okui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:component",
+      "title": "Field",
+      "description": "A control with its label, description and errors: orientations, localized validation messages, errors from a form library or a server, and an animated valid indicator.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "class-variance-authority@0.7.1",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/label", "@okui/icon"],
+      "files": [
+        {
+          "path": "registry/okui/components/field.tsx",
+          "type": "registry:component",
+          "target": "components/okui/field.tsx"
+        },
+        {
+          "path": "registry/okui/lib/validity.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/validity.ts"
         }
       ]
     },

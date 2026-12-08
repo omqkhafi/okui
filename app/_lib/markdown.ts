@@ -7,7 +7,7 @@ import { gfmToMarkdown } from "mdast-util-gfm";
 import { toMarkdown } from "mdast-util-to-markdown";
 
 import { getPageByPath, type Page } from "./content";
-import { exampleSource } from "./examples";
+import { exampleFile, exampleSource } from "./examples";
 import { localePath } from "./locale";
 import { plannedItems } from "./planned";
 import { getInstallPlan } from "./registry-files";
@@ -59,7 +59,13 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
   switch (node.name) {
     case "ComponentPreview": {
       const name = attribute(node, "name");
-      return [code(exampleSource(name).trimEnd(), "tsx", `title="content/examples/${name}.tsx"`)];
+      return [
+        code(
+          exampleSource(name, locale).trimEnd(),
+          "tsx",
+          `title="content/examples/${exampleFile(name, locale)}"`,
+        ),
+      ];
     }
     case "InstallBlock": {
       const item = attribute(node, "item");

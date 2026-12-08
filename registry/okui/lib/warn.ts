@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-import { resolveMessages, type MessageKey } from "@/lib/okui/messages";
+import { resolveMessages, type TextKey } from "@/lib/okui/messages";
 
-const warned = new Set<MessageKey>();
+const warned = new Set<TextKey>();
 
 /** Warns once per message, in development builds only, in the language of the page. */
-export function warnOnce(key: MessageKey) {
+export function warnOnce(key: TextKey) {
   if (process.env.NODE_ENV === "production" || warned.has(key)) return;
   warned.add(key);
   console.warn(`[okui] ${resolveMessages(document.documentElement.lang)[key]}`);

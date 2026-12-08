@@ -89,6 +89,8 @@ The attribute `data-ok-mirror` flips an element horizontally in right-to-left. `
 
 `useMessages(lang?)` picks the language from its argument, then from `MessagesProvider`, then from the nearest `lang` attribute in the document. [Installation](/installation) shows where to place the provider.
 
+To change a text, pass `messages` to `MessagesProvider`: an object keyed by language that names only the entries that differ. [Field](/components/field#messages) shows an example.
+
 ### Motion values {/* #motion */}
 
 `lib/okui/motion.ts` has the same values as the CSS tokens, for animation code. They are plain numbers and arrays, so they work with any animation library.

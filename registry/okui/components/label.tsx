@@ -39,19 +39,21 @@ type LabelProps = Omit<React.ComponentProps<typeof LabelPrimitive>, "className">
 // The line height comes from the page and, in Arabic, from the token: no `leading-none`, which
 // cuts the marks above and below Arabic letters. The marker is generated content with an empty
 // alternative, so a screen reader hears "required" from the control once and not a star as well.
+// Field labels wear the same look.
+const labelClassName = [
+  "ok-text flex w-fit items-center gap-2 text-sm font-medium select-none data-disabled:opacity-50",
+  "data-required:after:-ms-1.5 data-required:after:text-destructive data-required:after:content-['*'_/_'']",
+].join(" ");
+
 function Label({ className, required, ...props }: LabelProps) {
   return (
     <LabelPrimitive
       data-required={required ? "" : undefined}
-      className={cn(
-        "ok-text flex w-fit items-center gap-2 text-sm font-medium select-none data-disabled:opacity-50",
-        "data-required:after:-ms-1.5 data-required:after:text-destructive data-required:after:content-['*'_/_'']",
-        className,
-      )}
+      className={cn(labelClassName, className)}
       {...props}
     />
   );
 }
 
-export { Label };
+export { Label, labelClassName };
 export type { LabelProps };
