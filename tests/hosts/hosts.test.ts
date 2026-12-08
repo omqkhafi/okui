@@ -149,7 +149,7 @@ for (const def of selected(HOSTS)) {
       expect(r.items.typecheck.output).toBe("");
     });
 
-    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox, radio group, switch, toggle, separator and badge only add --ok-* and ok-* CSS", async () => {
+    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox, radio group, switch, toggle, separator, badge, avatar and card only add --ok-* and ok-* CSS", async () => {
       const r = await report(def.name);
       const { added, removed } = diffCss(r.baseline.css, r.items.css);
       expect(removed.map(describeEntry)).toEqual([]);
@@ -318,6 +318,35 @@ for (const def of selected(HOSTS)) {
       expect(badge).toContain('import("./badge-animated")');
       const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
       for (const name of ["separator", "badge"]) {
+        const item = registryJson.items.find((entry: { name: string }) => entry.name === name);
+        for (const dependency of item.dependencies as string[]) {
+          const at = dependency.lastIndexOf("@");
+          expect(pkg.dependencies[dependency.slice(0, at)]).toBe(dependency.slice(at + 1));
+        }
+      }
+      expect(r.items.typecheck.output).toBe("");
+    });
+
+    test("avatar and card install after Field, with pinned dependencies and no Radix or Base UI", async () => {
+      const r = await report(def.name);
+      for (const file of ["components/okui/avatar.tsx", "components/okui/card.tsx"]) {
+        expect(Object.keys(r.field.files)).not.toContain(`${r.host.src}${file}`);
+        expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
+      }
+      const read = (file: string) =>
+        Bun.file(join(r.host.dir, `${r.host.src}components/okui/${file}`)).text();
+      const [avatar, card] = [await read("avatar.tsx"), await read("card.tsx")];
+      for (const source of [avatar, card]) {
+        expect(source).not.toContain("components/ui/");
+        expect(source).not.toMatch(/@radix-ui|@base-ui/);
+        expect(source).toContain(`from "${r.host.alias}lib/utils"`);
+      }
+      // The avatar is on UI SDK; the card is plain elements, with no behavior library at all.
+      expect(avatar).toContain('from "@ui-sdk/react/avatar"');
+      expect(card).not.toMatch(/@ui-sdk|from "motion/);
+      expect(avatar).toContain(`from "${r.host.alias}components/okui/icon"`);
+      const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
+      for (const name of ["avatar", "card"]) {
         const item = registryJson.items.find((entry: { name: string }) => entry.name === name);
         for (const dependency of item.dependencies as string[]) {
           const at = dependency.lastIndexOf("@");

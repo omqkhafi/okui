@@ -82,6 +82,10 @@
             "--ok-control-md": "32px",
             "--ok-control-lg": "36px",
             "--ok-hit-min": "44px",
+            "--ok-avatar-sm": "24px",
+            "--ok-avatar-md": "32px",
+            "--ok-avatar-lg": "40px",
+            "--ok-avatar-xl": "56px",
             "--ok-choice-size-sm": "14px",
             "--ok-choice-size-md": "16px",
             "--ok-choice-size-lg": "20px",
@@ -532,6 +536,47 @@
           "path": "registry/okui/components/badge-animated.tsx",
           "type": "registry:component",
           "target": "components/okui/badge-animated.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:component",
+      "title": "Avatar",
+      "description": "A person or a team as an image with initials or a glyph for a fallback, in four sizes and two shapes, with a status badge and an overlapping group that mirrors in right-to-left. Initials are made from the name in Latin and Arabic, and the image fades in with CSS only.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "files": [
+        {
+          "path": "registry/okui/components/avatar.tsx",
+          "type": "registry:component",
+          "target": "components/okui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:component",
+      "title": "Card",
+      "description": "A surface of plain elements with a header, title, description, action, content and footer, two sizes and two variants, an interactive look that never takes focus, a selected look, and a helper to stretch a link or control over the whole card.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["class-variance-authority@0.7.1"],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/card.tsx",
+          "type": "registry:component",
+          "target": "components/okui/card.tsx"
         }
       ]
     },

@@ -3,12 +3,14 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { open } from "./helpers";
 
-// Which radius token each component reads. A Card joins this table when it ships.
+// Which radius token each component reads.
 const FOLLOWS = {
   button: "control",
   input: "control",
   badge: "badge",
   checkbox: "check",
+  avatar: "avatar",
+  card: "surface",
 } as const;
 const COMPONENTS = Object.keys(FOLLOWS) as (keyof typeof FOLLOWS)[];
 const PRESETS = ["sharp", "rounded", "pill"] as const;
@@ -58,18 +60,29 @@ const setShape = (page: Page, selector: string, preset: Preset | null) =>
   );
 
 // What each preset should look like, so "follows" cannot pass by both sides being the same default.
-const EXPECTED: Record<Preset, { control: string; badge: string; check: string }> = {
-  sharp: { control: "0px", badge: "0px", check: "0px" },
-  rounded: { control: "12px", badge: "6px", check: "4px" },
-  pill: { control: "9999px", badge: "9999px", check: "6px" },
+const EXPECTED: Record<
+  Preset,
+  { control: string; badge: string; check: string; avatar: string; surface: string }
+> = {
+  sharp: { control: "0px", badge: "0px", check: "0px", avatar: "0px", surface: "0px" },
+  rounded: { control: "12px", badge: "6px", check: "4px", avatar: "12px", surface: "12px" },
+  pill: { control: "9999px", badge: "9999px", check: "6px", avatar: "9999px", surface: "24px" },
 };
 
 // With no preset: controls and surfaces at radius-xl, the badge a pill, the check at radius-sm.
-const DEFAULT = { control: "12px", badge: "9999px", check: "4px" } as const;
+const DEFAULT = {
+  control: "12px",
+  badge: "9999px",
+  check: "4px",
+  avatar: "9999px",
+  surface: "12px",
+} as const;
 
 test.describe("shape presets", () => {
   for (const preset of PRESETS) {
-    test(`${preset} on <html> reaches Button, Input, Badge and Checkbox`, async ({ page }) => {
+    test(`${preset} on <html> reaches Button, Input, Badge, Checkbox, Avatar and Card`, async ({
+      page,
+    }) => {
       await fixtures(page);
       await setShape(page, "html", preset);
       for (const group of ["#page-samples", "#container-samples"] as const) {
@@ -108,7 +121,7 @@ test.describe("shape presets", () => {
     // A project's own stylesheet, unlayered, as a host writes it.
     await page.addStyleTag({
       content:
-        ":root { --ok-radius-badge: 2px; --ok-radius-control: 5px; --ok-radius-check: 1px; }",
+        ":root { --ok-radius-badge: 2px; --ok-radius-control: 5px; --ok-radius-check: 1px; --ok-radius-avatar: 4px; --ok-radius-surface: 6px; }",
     });
     for (const preset of PRESETS) {
       await setShape(page, "html", preset);
@@ -117,6 +130,8 @@ test.describe("shape presets", () => {
       expect(seen["button"]!.own, `${preset} button`).toBe("5px");
       expect(seen["input"]!.own, `${preset} input`).toBe("5px");
       expect(seen["checkbox"]!.own, `${preset} checkbox`).toBe("1px");
+      expect(seen["avatar"]!.own, `${preset} avatar`).toBe("4px");
+      expect(seen["card"]!.own, `${preset} card`).toBe("6px");
     }
     // A token set on <html> does not beat a preset set on a container below it: the nearest
     // element that sets a custom property decides, which is how inheritance works.

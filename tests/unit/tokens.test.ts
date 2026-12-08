@@ -99,6 +99,10 @@ describe("foundation tokens", () => {
       expect(tokens[`--ok-switch-height-${size}`]).toBe(height);
       expect(tokens[`--ok-switch-thumb-${size}`]).toBe(thumb);
     }
+    expect(tokens["--ok-avatar-sm"]).toBe("24px");
+    expect(tokens["--ok-avatar-md"]).toBe("32px");
+    expect(tokens["--ok-avatar-lg"]).toBe("40px");
+    expect(tokens["--ok-avatar-xl"]).toBe("56px");
     expect(tokens["--ok-hit-min"]).toBe("44px");
     expect(tokens["--ok-ring-width"]).toBe("3px");
     expect(tokens["--ok-icon-stroke"]).toBeDefined();

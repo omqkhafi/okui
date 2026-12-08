@@ -39,6 +39,12 @@ export type Messages = {
   toggleGroupNeedsLabel: string;
   badgeNeedsLabel: string;
   badgeStatusNeedsText: string;
+  avatarBadgeNeedsLabel: string;
+  avatarGroupNeedsLabel: string;
+  /** The name of the button that shows the avatars a group hides. `{n}` is how many. */
+  avatarShowMore: string;
+  /** The name of that button once the rest are shown. */
+  avatarShowFewer: string;
   clear: string;
   controlNeedsLabel: string;
   /** The marker after the label of an optional field, with its brackets. */
@@ -74,6 +80,10 @@ export const en: Messages = {
   toggleGroupNeedsLabel: "A ToggleGroup needs an aria-label or aria-labelledby.",
   badgeNeedsLabel: "An icon-only Badge needs an aria-label.",
   badgeStatusNeedsText: "A status Badge needs visible text: color and an icon alone do not say it.",
+  avatarBadgeNeedsLabel: "An AvatarBadge needs a label: color alone does not say the status.",
+  avatarGroupNeedsLabel: "An AvatarGroup needs an aria-label or aria-labelledby.",
+  avatarShowMore: "Show {n} more",
+  avatarShowFewer: "Show fewer",
   clear: "Clear",
   controlNeedsLabel: "An Input or Textarea needs a visible label or an aria-label.",
   fieldOptional: "(optional)",
@@ -120,6 +130,10 @@ export const ar: Messages = {
   toggleGroupNeedsLabel: "تحتاج مجموعة أزرار التبديل إلى aria-label أو aria-labelledby.",
   badgeNeedsLabel: "تحتاج الشارة التي تحوي أيقونة فقط إلى aria-label.",
   badgeStatusNeedsText: "تحتاج شارة الحالة إلى نص ظاهر: اللون والأيقونة وحدهما لا يكفيان.",
+  avatarBadgeNeedsLabel: "تحتاج شارة الصورة الرمزية إلى label: اللون وحده لا يقول الحالة.",
+  avatarGroupNeedsLabel: "تحتاج مجموعة الصور الرمزية إلى aria-label أو aria-labelledby.",
+  avatarShowMore: "عرض المزيد +{n}",
+  avatarShowFewer: "عرض أقل",
   clear: "مسح",
   controlNeedsLabel: "يحتاج حقل الإدخال أو منطقة النص إلى تسمية ظاهرة أو aria-label.",
   fieldOptional: "(اختياري)",
