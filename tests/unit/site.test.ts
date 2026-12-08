@@ -24,6 +24,7 @@ import { getInstallPlan } from "../../app/_lib/registry-files";
 import { buildSearchIndex } from "../../app/_lib/search-index";
 import { normalize, searchEntries } from "../../app/_lib/search-match";
 import config from "../../next.config";
+import { exampleIndex, exampleItems } from "../../scripts/examples-sync";
 import { registryEndpoints } from "../support/registry";
 import { root, walk } from "./helpers/files";
 import { findPhysical } from "./helpers/physical";
@@ -356,6 +357,23 @@ describe("examples", () => {
   test("every example is shown by a page, and every shown example exists", () => {
     const used = new Set(getPages("en").flatMap(pageExamples));
     expect([...used].sort()).toEqual(exampleNames().sort());
+  });
+
+  test("each item's index lists exactly its examples: run `bun run examples:sync` if this fails", () => {
+    for (const [item, names] of Object.entries(exampleItems())) {
+      const index = readFileSync(join(EXAMPLES_ROOT, item, "index.ts"), "utf8");
+      expect(index).toBe(exampleIndex(names));
+    }
+  });
+
+  test("only the lazy loader imports examples, so a page route never carries them", () => {
+    const importers = walk(join(root, "app"))
+      .filter((file) => /\.tsx?$/.test(file))
+      .filter((file) =>
+        /(import|from)\s*\(?\s*[`"'][^`"']*content\/examples/.test(readFileSync(file, "utf8")),
+      )
+      .map((file) => relative(root, file));
+    expect(importers).toEqual(["app/_components/mdx/lazy-example.tsx"]);
   });
 
   test("every example typechecks", async () => {
