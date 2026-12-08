@@ -15,6 +15,7 @@ export const DURATION_MS = {
   swapOut: 120,
   shake: 450,
   draw: 350,
+  nudge: 200,
 } as const;
 
 export const DURATION = Object.fromEntries(
@@ -23,6 +24,7 @@ export const DURATION = Object.fromEntries(
 
 export const PRESS_SCALE = 0.97;
 export const PRESS_SCALE_SURFACE = 0.985;
+export const PRESS_SCALE_CHOICE = 0.92;
 
 export const SPRING_PRESS = { type: "spring", stiffness: 600, damping: 35, mass: 0.8 } as const;
 export const SPRING_SWAP = { type: "spring", stiffness: 400, damping: 32, mass: 1 } as const;

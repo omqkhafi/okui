@@ -182,6 +182,7 @@ function control(fields: Partial<Record<string, unknown>> & { problem?: string }
     maxLength: -1,
     validationMessage: "",
     willValidate: true,
+    matches: () => false,
     validity: { [problem ?? "valid"]: true, customError: problem === "customError" },
     ...rest,
   } as unknown as Control;
@@ -197,6 +198,13 @@ describe("reading a control", () => {
     expect(missing({})).toBe("This field is required");
     expect(missing({ type: "checkbox" })).toBe("Check this box to continue");
     expect(missing({ type: "radio" })).toBe("Choose one option");
+    // The group of checkboxes is required through an input of its own.
+    expect(
+      missing({
+        type: "checkbox",
+        matches: (selector: string) => selector.includes("checkbox-group-input"),
+      }),
+    ).toBe("Choose at least one option");
     expect(missing({ type: "file" })).toBe("Choose a file");
     expect(missing({ localName: "select", type: "select-one" })).toBe(
       "Choose an option from the list",

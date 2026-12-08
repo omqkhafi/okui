@@ -17,14 +17,21 @@
     --ok-dur-swap-out: 120ms;
     --ok-dur-shake: 450ms;
     --ok-dur-draw: 350ms;
+    --ok-dur-nudge: 200ms;
     --ok-press-scale: 0.97;
     --ok-press-scale-surface: 0.985;
+    --ok-press-scale-choice: 0.92;
+    --ok-shake-distance: 4px;
+    --ok-nudge-distance: 2px;
 
     --ok-control-xs: 24px;
     --ok-control-sm: 28px;
     --ok-control-md: 32px;
     --ok-control-lg: 36px;
     --ok-hit-min: 44px;
+    --ok-choice-size-sm: 14px;
+    --ok-choice-size-md: 16px;
+    --ok-choice-size-lg: 20px;
     --ok-textarea-min: 4rem;
     --ok-textarea-max: 16rem;
     --ok-ring-width: 3px;
@@ -103,8 +110,10 @@
       --ok-dur-swap-out: 1ms !important;
       --ok-dur-shake: 1ms !important;
       --ok-dur-draw: 1ms !important;
+      --ok-dur-nudge: 1ms !important;
       --ok-press-scale: 1 !important;
       --ok-press-scale-surface: 1 !important;
+      --ok-press-scale-choice: 1 !important;
       --ok-spinner-speed: 2400ms !important;
     }
   }
@@ -133,16 +142,17 @@
     }
   }
 
+  /* The distance is a token, so a lighter nudge reuses the same keyframe. */
   @keyframes ok-shake {
     15%,
     45%,
     75% {
-      translate: -4px 0;
+      translate: calc(var(--ok-shake-distance) * -1) 0;
     }
     30%,
     60%,
     90% {
-      translate: 4px 0;
+      translate: var(--ok-shake-distance) 0;
     }
   }
 }
@@ -168,11 +178,18 @@
    shadcn CLI merges at-rules by their query, so a second identical block would replace the first.
    ok-shake: a control shakes once when it turns invalid, or holds something that did.
    ok-draw: an icon whose stroke draws itself once. Under reduced motion neither has a rule, so the
-   control stays still and the whole stroke is simply there. */
+   control stays still and the whole stroke is simply there.
+   ok-nudge: the same shake, lighter and shorter, for a press that is blocked (a disabled or
+   read-only control). `useBlockedPress` sets data-nudging for the length of one play. */
 @media (prefers-reduced-motion: no-preference) {
   .ok-shake[data-invalid],
   .ok-shake:has([data-invalid]) {
     animation: ok-shake var(--ok-dur-shake) var(--ok-ease-out);
+  }
+
+  .ok-nudge[data-nudging] {
+    --ok-shake-distance: var(--ok-nudge-distance);
+    animation: ok-shake var(--ok-dur-nudge) var(--ok-ease-out);
   }
 
   .ok-draw path {
