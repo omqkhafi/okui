@@ -131,3 +131,5 @@ export async function inkOffset(page: Page, locator: Locator) {
     [png.toString("base64"), await page.evaluate(() => window.devicePixelRatio)] as const,
   );
 }
+
+export const tid = (page: Page, id: string) => page.getByTestId(id);

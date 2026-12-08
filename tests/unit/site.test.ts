@@ -255,6 +255,8 @@ describe("navigation and search", () => {
         "/components/toggle",
         "/components/separator",
         "/components/badge",
+        "/components/avatar",
+        "/components/card",
         "/themes",
         "/themes/neutral",
       ]);
@@ -264,11 +266,11 @@ describe("navigation and search", () => {
     }
   });
 
-  test("the sidebar lists the 5 planned components after the real ones, as entries without pages", () => {
+  test("the sidebar lists the 3 planned components after the real ones, as entries without pages", () => {
     const components = getNav("en").find((group) => group.id === "components")!;
     const soon = components.entries.filter((entry) => entry.type === "soon");
     expect(soon.map((entry) => entry.label)).toEqual(PLANNED.map((item) => item.en));
-    expect(PLANNED).toHaveLength(5);
+    expect(PLANNED).toHaveLength(3);
     expect(components.entries.at(-1)?.type).toBe("soon");
   });
 
@@ -354,7 +356,7 @@ describe("install instructions", () => {
   test("the planned components are listed with their status", () => {
     for (const locale of LOCALES) {
       const html = renderToStaticMarkup(PlannedList({ locale }));
-      expect(html.match(/<li/g)).toHaveLength(5);
+      expect(html.match(/<li/g)).toHaveLength(3);
       expect(html).toContain(siteMessages[locale].planned);
     }
   });

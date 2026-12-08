@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { Metadata } from "next";
 
+import { Avatar } from "@/components/okui/avatar";
 import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
+import { Card } from "@/components/okui/card";
 import { Checkbox } from "@/components/okui/checkbox";
 import { Input } from "@/components/okui/input";
 
@@ -23,6 +25,14 @@ function Samples({ id }: { id: string }) {
         Class
       </Badge>
       <Checkbox aria-label="Class" data-testid="checkbox-class" className="rounded-[3px]" />
+      <Avatar name="Ada Lovelace" data-testid="avatar" />
+      <Avatar name="Class" data-testid="avatar-class" className="rounded-[3px]" />
+      <Card data-testid="card" className="w-32 py-2">
+        Card
+      </Card>
+      <Card data-testid="card-class" className="w-32 rounded-[3px] py-2">
+        Class
+      </Card>
     </div>
   );
 }

@@ -52,6 +52,8 @@ export const ITEMS = [
   "toggle",
   "separator",
   "badge",
+  "avatar",
+  "card",
 ] as const;
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
@@ -198,7 +200,9 @@ import {
 import { Checkbox, CheckboxGroup } from "${h.alias}components/okui/checkbox";
 import { Label } from "${h.alias}components/okui/label";
 import { RadioGroup, RadioGroupItem } from "${h.alias}components/okui/radio-group";
+import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "${h.alias}components/okui/avatar";
 import { Badge } from "${h.alias}components/okui/badge";
+import { Card, CardContent, CardHeader, CardTitle, cardTargetClass } from "${h.alias}components/okui/card";
 import { Separator } from "${h.alias}components/okui/separator";
 import { Switch } from "${h.alias}components/okui/switch";
 import { Textarea } from "${h.alias}components/okui/textarea";
@@ -308,6 +312,25 @@ function Probe() {
       </ToggleGroup>
       <Separator />
       <Separator orientation="vertical" decorative={false} />
+      <AvatarGroup aria-label="Team">
+        <Avatar name="Ada Lovelace">
+          <AvatarImage src="/ada.png" />
+          <AvatarFallback />
+          <AvatarBadge label="Online" />
+        </Avatar>
+        <Avatar name="نورة العتيبي" />
+        <AvatarGroupCount count={3} />
+      </AvatarGroup>
+      <Card interactive selected>
+        <CardHeader>
+          <CardTitle as="h2">
+            <a href="#card" className={cardTargetClass}>
+              Card
+            </a>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>Content</CardContent>
+      </Card>
       <Badge variant="success">Ready</Badge>
       <Badge animated contentKey="draft" variant="warning">
         Draft

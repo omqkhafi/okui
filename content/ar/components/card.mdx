@@ -1,0 +1,146 @@
+---
+title: البطاقة
+description: سطح لمجموعة من المحتوى المترابط، مبني من عناصر عادية. مقاسان ونوع خافت وحالة تفاعلية ومظهر للتحديد في بطاقات الاختيار.
+kind: component
+group: components
+order: 14
+status: new
+item: card
+example: card/basic
+related:
+  - /components/avatar
+  - /components/field
+  - /components/radio-group
+---
+
+## الاستخدام {/* #usage */}
+
+يثبّت تثبيت البطاقة معه الأساس ويضيف `class-variance-authority`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد هو `card.tsx`، وفيه `Card` و`CardHeader` و`CardTitle` و`CardDescription` و`CardAction` و`CardContent` و`CardFooter` و`cardVariants` و`cardTargetClass`. وليست فيه مكتبة سلوك: كل جزء `div` عادي.
+
+```tsx
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/okui/card";
+
+<Card>
+  <CardHeader>
+    <CardTitle>Project update</CardTitle>
+  </CardHeader>
+  <CardContent>Three tasks were finished.</CardContent>
+</Card>;
+```
+
+كل جزء اختياري، ويمكن استعمالها بأي ترتيب. وتتباعد الأجزاء بـ `--card-spacing` الذي يحدده المقاس، ونصف القطر من `--ok-radius-surface`.
+
+## أمثلة {/* #examples */}
+
+### التركيب {/* #anatomy */}
+
+<ComponentPreview name="card/basic" />
+
+### المقاسات {/* #sizes */}
+
+يباعد `default` بين الأجزاء 24 بكسل، و`sm` يباعد 16 بكسل. وكلاهما `--card-spacing` نفسه بقيمة مختلفة، فيمكن لجزء تكتبه أنت أن يستعمل `p-(--card-spacing)` ويتبع المقاس.
+
+<ComponentPreview name="card/size-default" />
+
+<ComponentPreview name="card/size-sm" />
+
+### الخافتة {/* #muted */}
+
+`variant="muted"` تعبئة هادئة بلا حافة، لبطاقة على سطح مزدحم.
+
+<ComponentPreview name="card/variant-muted" />
+
+### إجراء الترويسة {/* #action */}
+
+يوضع `CardAction` داخل `CardHeader` في عمود خاص به عند نهاية السطر، ممتدًا على العنوان والوصف. ويتبع اتجاه الصفحة، فهو جهة اليسار في الاتجاه من اليمين إلى اليسار. والتذييل صف في الاتجاه نفسه.
+
+<ComponentPreview name="card/header-action" />
+
+<ComponentPreview name="card/footer" />
+
+### العنوان كترويسة {/* #heading */}
+
+`CardTitle` هو `div` افتراضيًا، فالبطاقة لا تعرف موقعها من مخطط الصفحة. و`as` تجعله `h2` أو `h3` أو `h4`.
+
+<ComponentPreview name="card/heading" />
+
+### التفاعلية {/* #interactive */}
+
+`interactive` لبطاقة تستجيب للمؤشر كاملةً: تتغير الحافة والظل عند التمرير، وتنضغط البطاقة قليلًا (`--ok-press-scale-surface` عبر `ok-press`)، وتستغرق تغيّرات اللون 200 ملّي ثانية. ومع تقليل الحركة لا يوجد تصغير.
+
+والبطاقة نفسها لا تأخذ التركيز وليست موضع توقف بالمفتاح Tab. وإنما يأخذه العنصر الذي بداخلها: ضع الرابط أو الزر في العنوان ومدّه على البطاقة بـ `cardTargetClass`، فتصير البطاقة كلها منطقة نقره. وتظهر على البطاقة حلقة تركيز حين يكون التركيز بلوحة المفاتيح على شيء بداخلها.
+
+<ComponentPreview name="card/interactive" />
+
+<Callout type="note" title="العنصر الممدود">
+  `cardTargetClass` هو `after:absolute after:inset-0`: يغطي العنصر الزائف للعنصر أقرب سلف مموضَع، وهو
+  البطاقة. ولهذا يجب ألا يكون العنصر نفسه مموضَعًا (أضف `static` للزر)، وألا يكون عليه تحويل، فلا يصغّر
+  الزرُّ المضغوط نفسه (`active:transform-none!`). ولا تعطِ سلفًا بين البطاقة والعنصر `container-type`:
+  فيصير هو الصندوق الذي يمتد العنصر عليه.
+</Callout>
+
+### المحدّدة {/* #selected */}
+
+`selected` مظهر لا غير: حافة بلون أساسي وحلقة. والعنصر داخل البطاقة هو صاحب الحالة، فلا تضبط البطاقة ARIA ولا تعلن شيئًا. وتقبل `selected` القيم `true` و`false` و`"auto"`، وهذه الأخيرة تتبع عنصرًا في الداخل فيه `data-checked`.
+
+<ComponentPreview name="card/selected" />
+
+### بطاقة الاختيار {/* #choice */}
+
+بطاقة الاختيار هي Field حول مربع اختيار أو عنصر من مجموعة أزرار الاختيار، داخل بطاقة `interactive` بـ `selected="auto"`. يسمّي الحقلُ العنصرَ، ويمتد على البطاقة بـ `cardTargetClass`، ويعلن حالته بنفسه مرة واحدة.
+
+<ComponentPreview name="card/choice-checkbox" />
+
+ومع مجموعة أزرار الاختيار تتبع كل بطاقة زرها، وتنقل مفاتيح الأسهم بين البطاقات: فالمجموعة موضع توقف واحد.
+
+<ComponentPreview name="card/choice-radio" />
+
+### مع صورة رمزية {/* #profile */}
+
+تأخذ الصورة الرمزية في بطاقة حلقة شارتها بلون البطاقة.
+
+<ComponentPreview name="card/profile" />
+
+### بطاقة إعدادات {/* #settings */}
+
+<ComponentPreview name="card/settings" />
+
+## مرجع الواجهة {/* #api */}
+
+### Card {/* #api-card */}
+
+<PropsTable>
+
+| الخاصية       | النوع                  | الافتراضي   | الوصف                                                            |
+| ------------- | ---------------------- | ----------- | ---------------------------------------------------------------- |
+| `size`        | `"default" \| "sm"`    | `"default"` | يضبط `--card-spacing`: 24 أو 16 بكسل.                            |
+| `variant`     | `"default" \| "muted"` | `"default"` | بطاقة بحافة، أو تعبئة هادئة.                                     |
+| `interactive` | `boolean`              | `false`     | استجابة للتمرير والضغط. والبطاقة لا تأخذ تركيزًا مع ذلك.          |
+| `selected`    | `boolean \| "auto"`    | `false`     | مظهر التحديد. و`"auto"` تتبع عنصرًا في الداخل فيه `data-checked`. |
+| `className`   | `string`               | لا شيء      | يُدمَج أخيرًا، فنصف قطر أو لون فيه يغلب.                            |
+
+</PropsTable>
+
+### CardTitle {/* #api-title */}
+
+<PropsTable>
+
+| الخاصية | النوع                  | الافتراضي | الوصف                 |
+| ------- | ---------------------- | --------- | --------------------- |
+| `as`    | `"h2" \| "h3" \| "h4"` | `div`     | يعرض العنوان كترويسة. |
+
+</PropsTable>
+
+وبقية الأجزاء تأخذ خصائص `div`. ويُصدَّر `cardTargetClass` و`cardVariants`.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- البطاقة ليست معلمًا ولا عنصر تحكم. وتُقرأ من خلال المحتوى الذي تحويه.
+- لا دور للبطاقة `interactive` ولا `tabindex` ولا معالج مفاتيح. والعنصر الوحيد بداخلها هو الذي يأخذ التركيز وهو ما يقابله قارئ الشاشة.
+- `selected` يغيّر المظهر فقط. وحالة بطاقة الاختيار يعلنها مربع الاختيار أو زر الاختيار فيها، مرة واحدة.
+- العنوان `div` حتى تقول أي مستوى هو، فلا يُحسم مخطط الصفحة نيابةً عنك.
+- ألوان الحافة والحلقة تحقق 3:1 مقابل الصفحة، في الفاتح والداكن.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+إجراء الترويسة وترتيب التذييل يتبعان اتجاه الصفحة دون شيفرة خاصة بهما. والتباعد متماثل. بدّل اتجاه الصفحة من شريط الأدوات لتراه.

@@ -21,10 +21,12 @@ const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json
 const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
 
 describe("registry items", () => {
-  test("the items are foundation, icon, feedback, button, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge and the theme", () => {
+  test("the items are foundation, icon, feedback, button, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge, avatar, card and the theme", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual([
+      "avatar",
       "badge",
       "button",
+      "card",
       "checkbox",
       "feedback",
       "field",
@@ -148,6 +150,28 @@ describe("registry items", () => {
       const source = readFileSync(join(root, `registry/okui/components/${file}.tsx`), "utf8");
       expect(source).not.toMatch(/components\/okui\/separator|@ui-sdk\/react\/separator/);
     }
+  });
+
+  test("avatar depends on the foundation and the icon, and card on the foundation alone", () => {
+    expect(byName["avatar"]?.registryDependencies).toEqual(["@okui/foundation", "@okui/icon"]);
+    expect(byName["card"]?.registryDependencies).toEqual(["@okui/foundation"]);
+  });
+
+  test("avatar pins UI SDK and its icon, and card has no behavior library", () => {
+    expect(byName["avatar"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+      "class-variance-authority@0.7.1",
+    ]);
+    expect(byName["card"]?.dependencies).toEqual(["class-variance-authority@0.7.1"]);
+  });
+
+  test("avatar and card are one file each, under components/okui", () => {
+    expect(byName["avatar"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/avatar.tsx",
+    ]);
+    expect(byName["card"]?.files?.map((file) => file.target)).toEqual(["components/okui/card.tsx"]);
   });
 
   test("the blocked-press hook ships with the foundation, for Switch and Toggle to reuse", () => {

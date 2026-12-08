@@ -37,6 +37,8 @@ export default defineConfig({
         "**/separator*.e2e.ts",
         "**/badge*.e2e.ts",
         "**/shape*.e2e.ts",
+        "**/avatar*.e2e.ts",
+        "**/card*.e2e.ts",
         "**/estedad*.e2e.ts",
       ],
       use: { ...devices["Desktop Firefox"] },
