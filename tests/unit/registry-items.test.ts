@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 import { syncRegistry } from "../../scripts/registry-sync";
 import { root } from "./helpers/files";
@@ -19,8 +21,9 @@ const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json
 const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
 
 describe("registry items", () => {
-  test("the items are foundation, icon, feedback, button, label, input, textarea, field, checkbox, radio-group, switch, toggle and the theme", () => {
+  test("the items are foundation, icon, feedback, button, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge and the theme", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual([
+      "badge",
       "button",
       "checkbox",
       "feedback",
@@ -30,6 +33,7 @@ describe("registry items", () => {
       "input",
       "label",
       "radio-group",
+      "separator",
       "switch",
       "textarea",
       "theme-neutral",
@@ -107,6 +111,43 @@ describe("registry items", () => {
     expect(byName["switch"]?.dependencies?.some((name) => name.startsWith("class-variance"))).toBe(
       false,
     );
+  });
+
+  test("separator depends on the foundation alone, and badge on the foundation and the icon", () => {
+    expect(byName["separator"]?.registryDependencies).toEqual(["@okui/foundation"]);
+    expect(byName["badge"]?.registryDependencies).toEqual(["@okui/foundation", "@okui/icon"]);
+  });
+
+  test("separator and badge pin UI SDK, and only badge has cva and motion", () => {
+    const sdk = (item: string) =>
+      byName[item]?.dependencies?.filter((name) => name.startsWith("@ui-sdk/"));
+    expect(sdk("separator")).toEqual(["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"]);
+    expect(sdk("badge")).toEqual(sdk("separator"));
+    expect(byName["badge"]?.dependencies).toContain("class-variance-authority@0.7.1");
+    expect(byName["badge"]?.dependencies).toContain("motion@15.0.1");
+    // Separator has nothing to animate or to vary.
+    expect(byName["separator"]?.dependencies).toEqual(sdk("separator"));
+  });
+
+  test("badge ships its animated content as a second file next to it", () => {
+    expect(byName["badge"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/badge.tsx",
+      "components/okui/badge-animated.tsx",
+    ]);
+    expect(byName["separator"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/separator.tsx",
+    ]);
+  });
+
+  test("installing Button or Field never installs Separator", () => {
+    for (const item of registry.items) {
+      if (item.name === "separator") continue;
+      expect(item.registryDependencies ?? []).not.toContain("@okui/separator");
+    }
+    for (const file of ["button", "field", "toggle", "input"]) {
+      const source = readFileSync(join(root, `registry/okui/components/${file}.tsx`), "utf8");
+      expect(source).not.toMatch(/components\/okui\/separator|@ui-sdk\/react\/separator/);
+    }
   });
 
   test("the blocked-press hook ships with the foundation, for Switch and Toggle to reuse", () => {

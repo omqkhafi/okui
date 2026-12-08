@@ -37,6 +37,8 @@ export type Messages = {
   groupNeedsLabel: string;
   toggleNeedsLabel: string;
   toggleGroupNeedsLabel: string;
+  badgeNeedsLabel: string;
+  badgeStatusNeedsText: string;
   clear: string;
   controlNeedsLabel: string;
   /** The marker after the label of an optional field, with its brackets. */
@@ -70,6 +72,8 @@ export const en: Messages = {
   groupNeedsLabel: "A ButtonGroup needs an aria-label or aria-labelledby.",
   toggleNeedsLabel: "An icon-only Toggle needs an aria-label.",
   toggleGroupNeedsLabel: "A ToggleGroup needs an aria-label or aria-labelledby.",
+  badgeNeedsLabel: "An icon-only Badge needs an aria-label.",
+  badgeStatusNeedsText: "A status Badge needs visible text: color and an icon alone do not say it.",
   clear: "Clear",
   controlNeedsLabel: "An Input or Textarea needs a visible label or an aria-label.",
   fieldOptional: "(optional)",
@@ -114,6 +118,8 @@ export const ar: Messages = {
   groupNeedsLabel: "تحتاج مجموعة الأزرار إلى aria-label أو aria-labelledby.",
   toggleNeedsLabel: "يحتاج زر التبديل الذي يحوي أيقونة فقط إلى aria-label.",
   toggleGroupNeedsLabel: "تحتاج مجموعة أزرار التبديل إلى aria-label أو aria-labelledby.",
+  badgeNeedsLabel: "تحتاج الشارة التي تحوي أيقونة فقط إلى aria-label.",
+  badgeStatusNeedsText: "تحتاج شارة الحالة إلى نص ظاهر: اللون والأيقونة وحدهما لا يكفيان.",
   clear: "مسح",
   controlNeedsLabel: "يحتاج حقل الإدخال أو منطقة النص إلى تسمية ظاهرة أو aria-label.",
   fieldOptional: "(اختياري)",

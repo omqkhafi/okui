@@ -110,7 +110,10 @@ function InputControl({
   );
 }
 
-const TEXT = "text-base placeholder:text-muted-foreground md:text-sm";
+// The native editor of an input centers text by the font's own ascent and descent, which sat the
+// words about a pixel below those of a button of the same height. 2 px at the bottom brings them
+// level (measured in Estedad, in Chromium and Firefox, in Latin and in Arabic).
+const TEXT = "pb-0.5 text-base placeholder:text-muted-foreground md:text-sm";
 const FILE = "file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium";
 
 function Input({ className, size = "default", ...props }: InputProps) {

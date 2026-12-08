@@ -418,12 +418,16 @@ test.describe("reduced motion", () => {
 
 test("the width does not jump on first render", async ({ page, browser }) => {
   // Server markup, with no JavaScript at all.
+  // The web font is left out of both loads: its arrival changes the width of any text, and this
+  // test is about what hydration does to the width, not about the font.
   const plain = await browser.newContext({ javaScriptEnabled: false });
+  await plain.route("**/fonts/**", (route) => route.abort());
   const server = await plain.newPage();
   await server.goto("/lab/harness");
   const ssr = await rect(server.getByTestId("morph"));
   await plain.close();
 
+  await page.route("**/fonts/**", (route) => route.abort());
   await page.addInitScript(() => {
     const widths: number[] = [];
     (window as unknown as { __widths: number[] }).__widths = widths;

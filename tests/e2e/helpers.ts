@@ -93,3 +93,41 @@ export const centerPress = async (page: Page, box: Locator) => {
   const { x, y } = await rect(box);
   await page.mouse.click(x, y);
 };
+
+/**
+ * How far the painted text of an element sits from the middle of its box, in CSS pixels, positive
+ * when it is low: the center of mass of the pixels that differ from the element's own fill, read
+ * from a screenshot taken at a device scale of 4, so a quarter pixel is visible. It measures what
+ * a person sees, in the font the page really uses.
+ */
+export async function inkOffset(page: Page, locator: Locator) {
+  await locator.scrollIntoViewIfNeeded();
+  const box = (await locator.boundingBox())!;
+  const png = await page.screenshot({ clip: box, scale: "device" });
+  return page.evaluate(
+    async ([base64, scale]) => {
+      const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+      const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext("2d")!;
+      context.drawImage(bitmap, 0, 0);
+      const { data, width, height } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+      const at = (x: number, y: number) => [0, 1, 2].map((i) => data[(y * width + x) * 4 + i]!);
+      // The fill: a pixel in the padding, level with the middle, clear of the rounded corner.
+      const fill = at(Math.round(scale! * 3), Math.round(height / 2));
+      // The first and last rows belong to the edge and the corners, not to the text.
+      const margin = Math.round(scale! * 2);
+      let sum = 0;
+      let weighted = 0;
+      for (let y = margin; y < height - margin; y++) {
+        for (let x = Math.round(width * 0.2); x < Math.round(width * 0.8); x++) {
+          const p = at(x, y);
+          const d = [0, 1, 2].reduce((total, i) => total + Math.abs(p[i]! - fill[i]!), 0);
+          sum += d;
+          weighted += d * (y + 0.5);
+        }
+      }
+      return sum === 0 ? Number.NaN : weighted / sum / scale! - height / scale! / 2;
+    },
+    [png.toString("base64"), await page.evaluate(() => window.devicePixelRatio)] as const,
+  );
+}

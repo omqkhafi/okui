@@ -50,6 +50,8 @@ export const ITEMS = [
   "radio-group",
   "switch",
   "toggle",
+  "separator",
+  "badge",
 ] as const;
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
@@ -196,6 +198,8 @@ import {
 import { Checkbox, CheckboxGroup } from "${h.alias}components/okui/checkbox";
 import { Label } from "${h.alias}components/okui/label";
 import { RadioGroup, RadioGroupItem } from "${h.alias}components/okui/radio-group";
+import { Badge } from "${h.alias}components/okui/badge";
+import { Separator } from "${h.alias}components/okui/separator";
 import { Switch } from "${h.alias}components/okui/switch";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
@@ -302,6 +306,12 @@ function Probe() {
           Italic
         </ToggleGroupItem>
       </ToggleGroup>
+      <Separator />
+      <Separator orientation="vertical" decorative={false} />
+      <Badge variant="success">Ready</Badge>
+      <Badge animated contentKey="draft" variant="warning">
+        Draft
+      </Badge>
     </div>
   );
 }

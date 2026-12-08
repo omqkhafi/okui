@@ -4,8 +4,6 @@
 import type { Locale } from "./locale";
 
 export const PLANNED: readonly { id: string; en: string; ar: string }[] = [
-  { id: "separator", en: "Separator", ar: "الفاصل" },
-  { id: "badge", en: "Badge", ar: "الشارة" },
   { id: "avatar", en: "Avatar", ar: "الصورة الرمزية" },
   { id: "card", en: "Card", ar: "البطاقة" },
   { id: "skeleton", en: "Skeleton", ar: "الهيكل التحميلي" },

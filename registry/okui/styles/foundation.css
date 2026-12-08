@@ -63,7 +63,8 @@
     --ok-radius-avatar: var(--ok-radius-full);
     --ok-radius-check: var(--radius-sm, 0.25rem);
 
-    --ok-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+    --ok-font-sans:
+      "Estedad", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
     --ok-font-heading: var(--ok-font-sans);
     --ok-leading-ar: 1.75;
   }
