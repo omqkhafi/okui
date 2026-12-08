@@ -7,6 +7,7 @@ import { Button } from "@/components/okui/button";
 import { Card } from "@/components/okui/card";
 import { Checkbox } from "@/components/okui/checkbox";
 import { Input } from "@/components/okui/input";
+import { Skeleton } from "@/components/okui/skeleton";
 
 export const metadata: Metadata = { title: "Shape fixtures" };
 
@@ -27,6 +28,8 @@ function Samples({ id }: { id: string }) {
       <Checkbox aria-label="Class" data-testid="checkbox-class" className="rounded-[3px]" />
       <Avatar name="Ada Lovelace" data-testid="avatar" />
       <Avatar name="Class" data-testid="avatar-class" className="rounded-[3px]" />
+      <Skeleton data-testid="skeleton" className="h-8 w-32" />
+      <Skeleton data-testid="skeleton-class" className="h-8 w-32 rounded-[3px]" />
       <Card data-testid="card" className="w-32 py-2">
         Card
       </Card>

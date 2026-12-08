@@ -149,7 +149,7 @@ for (const def of selected(HOSTS)) {
       expect(r.items.typecheck.output).toBe("");
     });
 
-    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox, radio group, switch, toggle, separator, badge, avatar and card only add --ok-* and ok-* CSS", async () => {
+    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox, radio group, switch, toggle, separator, badge, avatar, card, skeleton and loader only add --ok-* and ok-* CSS", async () => {
       const r = await report(def.name);
       const { added, removed } = diffCss(r.baseline.css, r.items.css);
       expect(removed.map(describeEntry)).toEqual([]);
@@ -166,6 +166,12 @@ for (const def of selected(HOSTS)) {
       // The valid indicator's check is drawn by a keyframe from the foundation.
       expect(compiled).toMatch(/\.ok-draw/);
       expect(compiled).toMatch(/@keyframes ok-draw/);
+      // Skeleton and Loader: their utilities, keyframes and the one motion block they share.
+      expect(compiled).toMatch(/\.ok-skeleton/);
+      expect(compiled).toMatch(/@keyframes ok-shimmer/);
+      expect(compiled).toMatch(/@keyframes ok-pulse/);
+      expect(compiled).toMatch(/\.ok-loader/);
+      expect(compiled).toMatch(/@keyframes ok-loader-dot/);
     });
 
     test("field installs without Input or Textarea, never imports Button, builds, and they install after it", async () => {
@@ -352,6 +358,32 @@ for (const def of selected(HOSTS)) {
           const at = dependency.lastIndexOf("@");
           expect(pkg.dependencies[dependency.slice(0, at)]).toBe(dependency.slice(at + 1));
         }
+      }
+      expect(r.items.typecheck.output).toBe("");
+    });
+
+    test("skeleton and loader install after Card, with no package of their own and no behavior library", async () => {
+      const r = await report(def.name);
+      for (const file of ["components/okui/skeleton.tsx", "components/okui/loader.tsx"]) {
+        expect(Object.keys(r.field.files)).not.toContain(`${r.host.src}${file}`);
+        expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
+      }
+      const read = (file: string) =>
+        Bun.file(join(r.host.dir, `${r.host.src}components/okui/${file}`)).text();
+      const [skeleton, loader] = [await read("skeleton.tsx"), await read("loader.tsx")];
+      for (const source of [skeleton, loader]) {
+        expect(source).not.toContain("components/ui/");
+        expect(source).not.toMatch(/@radix-ui|@base-ui|@ui-sdk|@hugeicons|from "motion/);
+        expect(source).toContain(`from "${r.host.alias}lib/utils"`);
+      }
+      // Loader reads its label from the messages the foundation installed; Skeleton imports nothing of OKUI.
+      expect(loader).toContain(`from "${r.host.alias}hooks/okui/use-messages"`);
+      expect(skeleton).not.toMatch(/@\/(hooks|components|lib)\/okui/);
+      for (const item of ["skeleton", "loader"]) {
+        const entry = registryJson.items.find(
+          (candidate: { name: string }) => candidate.name === item,
+        );
+        expect(entry.dependencies ?? []).toEqual([]);
       }
       expect(r.items.typecheck.output).toBe("");
     });

@@ -1,0 +1,397 @@
+// SPDX-License-Identifier: Apache-2.0
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { renderToString } from "react-dom/server";
+
+import { declarations, findRule } from "../../scripts/css";
+import { Loader } from "../../registry/okui/components/loader";
+import { Skeleton } from "../../registry/okui/components/skeleton";
+import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
+import { ar, en } from "../../registry/okui/lib/messages";
+import { over, rgbContrast, toRgb } from "./helpers/color";
+import { readStyle, root } from "./helpers/files";
+
+const read = (path: string) => readFileSync(join(root, path), "utf8");
+const css = read("registry/okui/styles/foundation.css");
+const foundation = await readStyle("foundation.css");
+const server = (element: React.ReactElement) => renderToString(element).replace(/<!-- -->/g, "");
+const attr = (html: string, name: string) => new RegExp(`${name}="([^"]*)"`).exec(html)?.[1];
+
+describe("Skeleton", () => {
+  test("it is a hidden div with a slot, the shimmer by default, and no children", () => {
+    const html = server(<Skeleton className="h-4 w-24" />);
+    expect(html).toMatch(/^<div /);
+    expect(attr(html, "data-slot")).toBe("skeleton");
+    expect(attr(html, "aria-hidden")).toBe("true");
+    expect(attr(html, "data-animation")).toBe("shimmer");
+    expect(attr(html, "class")).toContain("ok-skeleton");
+    expect(attr(html, "class")).toContain("h-4 w-24");
+    expect(html).not.toContain("role=");
+  });
+
+  test("each animation is exposed as data-animation", () => {
+    for (const animation of ["shimmer", "pulse", "none"] as const) {
+      expect(attr(server(<Skeleton animation={animation} />), "data-animation")).toBe(animation);
+    }
+  });
+
+  test("it stays hidden whatever is passed, and takes the props of a div", () => {
+    const html = server(<Skeleton aria-hidden={false} id="x" data-testid="s" />);
+    expect(attr(html, "aria-hidden")).toBe("true");
+    expect(attr(html, "id")).toBe("x");
+    expect(attr(html, "data-testid")).toBe("s");
+  });
+
+  test("a className radius replaces the default, which is the control radius", () => {
+    // twMerge drops the default, so the replacement never depends on the order of the CSS.
+    expect(attr(server(<Skeleton className="rounded-full" />), "class")).toBe(
+      "ok-skeleton rounded-full",
+    );
+    expect(attr(server(<Skeleton className="rounded-[3px]" />), "class")).toBe(
+      "ok-skeleton rounded-[3px]",
+    );
+    expect(attr(server(<Skeleton />), "class")).toBe("ok-skeleton rounded-(--ok-radius-control)");
+  });
+
+  test("it is CSS only and has no client code, wrapper or shorthand component", () => {
+    const source = read("registry/okui/components/skeleton.tsx");
+    expect(source).not.toMatch(/"use client"|from "motion|@ui-sdk|@hugeicons|useEffect|useState/);
+    expect(source).not.toMatch(/SkeletonText|SkeletonAvatar|SkeletonCard/);
+    expect(source).not.toMatch(/animate-pulse|animate-spin/);
+  });
+});
+
+describe("Skeleton contrast, computed from the tokens", () => {
+  // The token is read from the foundation, and the colors it sits on from the neutral theme.
+  const share =
+    /--ok-skeleton:\s*color-mix\(in srgb, var\(--foreground\) (\d+)%, transparent\)/.exec(css);
+  const alpha = Number(share?.[1]) / 100;
+  const modes = readTheme();
+
+  function readTheme() {
+    const source = read("registry/okui/styles/theme-neutral.css");
+    const block = (selector: string) =>
+      Object.fromEntries(
+        [
+          ...new RegExp(`${selector} \\{([\\s\\S]*?)\\n\\}`)
+            .exec(source)![1]!
+            .matchAll(/(--[\w-]+):\s*([^;]+);/g),
+        ].map((m) => [m[1]!, m[2]!.trim()]),
+      );
+    return { light: block(":root"), dark: block("\\.dark") };
+  }
+
+  test("the placeholder is the text color at a share the test can read", () => {
+    expect(alpha).toBeGreaterThan(0);
+    expect(alpha).toBeLessThan(0.3);
+  });
+
+  for (const mode of ["light", "dark"] as const) {
+    for (const surface of ["background", "card", "popover"]) {
+      test(`${mode}: the placeholder is at least 1.3:1 against the ${surface}`, () => {
+        const colors = modes[mode];
+        const behind = toRgb(colors[`--${surface}`]!);
+        const block = over(toRgb(colors["--foreground"]!), behind, alpha);
+        expect(rgbContrast(block, behind)).toBeGreaterThanOrEqual(1.3);
+      });
+    }
+
+    test(`${mode}: it is clearly more visible than the muted fill that shadcn uses`, () => {
+      const colors = modes[mode];
+      const behind = toRgb(colors["--background"]!);
+      const block = over(toRgb(colors["--foreground"]!), behind, alpha);
+      const muted = rgbContrast(toRgb(colors["--muted"]!), behind);
+      expect(rgbContrast(block, behind)).toBeGreaterThan(muted);
+    });
+  }
+
+  test("a shine token exists for light and for dark, and the sweep never reads from muted", () => {
+    expect(css).toMatch(/--ok-skeleton-shine:\s*color-mix\(in srgb, var\(--background\)/);
+    expect(css).toMatch(
+      /:where\(\.dark\)\s*\{\s*--ok-skeleton-shine:\s*color-mix\(in srgb, var\(--foreground\)/,
+    );
+  });
+});
+
+describe("Skeleton motion, in the stylesheet", () => {
+  const motion = /@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}\n/.exec(
+    css,
+  )![1]!;
+
+  test("the sweep is a transform of ::after and runs along --ok-dir", () => {
+    const keyframes = /@keyframes ok-shimmer \{([\s\S]*?)\n  \}\n/.exec(css)![1]!;
+    expect(keyframes).toMatch(/translateX\(calc\(var\(--ok-dir\) \* -100%\)\)/);
+    expect(keyframes).toMatch(/translateX\(calc\(var\(--ok-dir\) \* 100%\)\)/);
+    // Only the compositor properties move: no background-position or size.
+    expect(keyframes).not.toMatch(/background|width|height|left|right/);
+    expect(motion).toMatch(
+      /\.ok-skeleton\[data-animation="shimmer"\]::after\s*\{[^}]*animation:\s*ok-shimmer/,
+    );
+  });
+
+  test("outside motion a shimmer and a pulse are the opacity pulse, and none has no animation", () => {
+    const utility = /@utility ok-skeleton \{([\s\S]*?)\n\}\n/.exec(css)![1]!;
+    expect(utility).toMatch(
+      /&\[data-animation="shimmer"\],\s*&\[data-animation="pulse"\]\s*\{\s*animation:\s*ok-pulse/,
+    );
+    expect(utility).not.toMatch(/data-animation="none"/);
+    // The pulse changes opacity and nothing else.
+    const pulse = /@keyframes ok-pulse \{([\s\S]*?)\n  \}\n/.exec(css)![1]!;
+    expect(pulse.replace(/\s+/g, " ").trim()).toBe("50% { opacity: var(--ok-pulse-min); }");
+  });
+
+  test("with motion the shimmer element is still and the sweep carries it; pulse and none are untouched", () => {
+    expect(motion).toMatch(/\.ok-skeleton\[data-animation="shimmer"\]\s*\{\s*animation:\s*none;/);
+    expect(motion).not.toMatch(/data-animation="(pulse|none)"/);
+  });
+});
+
+describe("the reduced-motion blocks", () => {
+  test("each media query exists once, so the shadcn CLI merges nothing away", async () => {
+    const queries = css.match(/@media \([^)]+\)/g) ?? [];
+    expect(new Set(queries).size).toBe(queries.length);
+    expect(css.match(/@media \(prefers-reduced-motion: no-preference\)/g)).toHaveLength(1);
+    expect(css.match(/@media \(prefers-reduced-motion: reduce\)/g)).toHaveLength(1);
+  });
+
+  test("and so does every selector inside the layer and the motion block", async () => {
+    const nodes = await readStyle("foundation.css");
+    const motion = nodes.find(
+      (node) =>
+        node.kind === "rule" && node.prelude === "@media (prefers-reduced-motion: no-preference)",
+    );
+    const preludes = (motion as { children: { kind: string; prelude?: string }[] }).children
+      .filter((child) => child.kind === "rule")
+      .map((child) => child.prelude);
+    expect(new Set(preludes).size).toBe(preludes.length);
+    for (const name of [
+      '.ok-skeleton[data-animation="shimmer"]',
+      '.ok-skeleton[data-animation="shimmer"]::after',
+      ".ok-loader-dots > span",
+      ".ok-loader-bars > span",
+      ".ok-loader-spinner",
+    ]) {
+      expect(preludes).toContain(name);
+    }
+  });
+
+  test("the reduce block still neutralizes the spinner speed once, and the new tokens are not durations", async () => {
+    const nodes = await readStyle("foundation.css");
+    const layer = findRule(nodes, "@layer ok");
+    const reduced = declarations(
+      findRule(findRule(layer, "@media (prefers-reduced-motion: reduce)"), ":where(:root)"),
+    );
+    expect(reduced["--ok-spinner-speed"]).toBe("2400ms !important");
+    const tokens = declarations(findRule(layer, ":where(:root)"));
+    // A token named --ok-dur-* would have to be neutralized there; these are not that kind.
+    expect(
+      Object.keys(tokens).filter((name) => /skeleton|loader|pulse/.test(name)),
+    ).not.toContainEqual(expect.stringMatching(/^--ok-dur-/));
+  });
+});
+
+describe("Loader", () => {
+  test("it is a status element with a slot, a variant and a hidden label", () => {
+    const html = server(<Loader />);
+    expect(html).toMatch(/^<span /);
+    expect(attr(html, "role")).toBe("status");
+    expect(attr(html, "data-slot")).toBe("loader");
+    expect(attr(html, "data-variant")).toBe("spinner");
+    expect(attr(html, "data-size")).toBe("default");
+    expect(html).toContain('<span class="sr-only">Loading</span>');
+    expect(html).not.toContain('aria-hidden="true" data-slot="loader"');
+  });
+
+  test("the defaults: a spinner of 24 px with no delay and no speed of its own", () => {
+    const html = server(<Loader />);
+    expect(html).toContain("[--ok-loader-size:var(--ok-loader-md)]");
+    expect(html).not.toContain("--ok-loader-speed");
+    expect(html).not.toContain("--ok-loader-delay");
+    expect(html).not.toContain("data-delayed");
+    expect(html).toContain("ok-spinner ok-loader-spinner");
+  });
+
+  test("the label is Loading in English and جارٍ التحميل in Arabic, and is the table's text", () => {
+    expect(en.loading).toBe("Loading");
+    expect(ar.loading).toBe("جارٍ التحميل");
+    expect(server(<Loader />)).toContain(">Loading</span>");
+    expect(
+      server(
+        <MessagesProvider lang="ar">
+          <Loader />
+        </MessagesProvider>,
+      ),
+    ).toContain(">جارٍ التحميل</span>");
+  });
+
+  test("label replaces the text, in either language", () => {
+    expect(server(<Loader label="Saving" />)).toContain(">Saving</span>");
+    expect(
+      server(
+        <MessagesProvider lang="ar">
+          <Loader label="جارٍ الحفظ" />
+        </MessagesProvider>,
+      ),
+    ).toContain(">جارٍ الحفظ</span>");
+  });
+
+  test("a team's own wording for loading is the label", () => {
+    expect(
+      server(
+        <MessagesProvider lang="en" messages={{ en: { loading: "One moment" } }}>
+          <Loader />
+        </MessagesProvider>,
+      ),
+    ).toContain(">One moment</span>");
+  });
+
+  test("aria-hidden gives it no role and no label, so a Button does not announce twice", () => {
+    for (const value of [true, "true"] as const) {
+      const html = server(<Loader aria-hidden={value} />);
+      expect(html).not.toContain("role=");
+      expect(html).not.toContain("sr-only");
+      expect(html).not.toContain("Loading");
+      expect(attr(html, "aria-hidden")).toBe("true");
+      expect(attr(html, "data-slot")).toBe("loader");
+    }
+    // `false` is not hidden: it is still a status.
+    expect(attr(server(<Loader aria-hidden={false} />), "role")).toBe("status");
+  });
+
+  test("the variants: one spinner, three dots, four bars, all hidden from assistive technology", () => {
+    const shapes = (variant: "spinner" | "dots" | "bars") => server(<Loader variant={variant} />);
+    expect(shapes("spinner")).toContain('class="ok-spinner ok-loader-spinner"');
+    const dots = shapes("dots");
+    expect(attr(dots, "data-variant")).toBe("dots");
+    expect(dots).toContain('class="ok-loader-dots"');
+    expect(dots.match(/--ok-i:/g)).toHaveLength(3);
+    const bars = shapes("bars");
+    expect(bars).toContain('class="ok-loader-bars"');
+    expect(bars.match(/--ok-i:/g)).toHaveLength(4);
+    for (const html of [shapes("spinner"), dots, bars]) {
+      expect(html).toMatch(/<span aria-hidden="true" data-slot="loader-shape"/);
+    }
+  });
+
+  test("each size is a token: 16, 24, 32 and 48", () => {
+    const tokens = declarations(findRule(findRule(foundation, "@layer ok"), ":where(:root)"));
+    expect([
+      tokens["--ok-loader-sm"],
+      tokens["--ok-loader-md"],
+      tokens["--ok-loader-lg"],
+      tokens["--ok-loader-xl"],
+    ]).toEqual(["16px", "24px", "32px", "48px"]);
+    for (const [size, token] of [
+      ["sm", "sm"],
+      ["default", "md"],
+      ["lg", "lg"],
+      ["xl", "xl"],
+    ] as const) {
+      const html = server(<Loader size={size} />);
+      expect(html).toContain(`[--ok-loader-size:var(--ok-loader-${token})]`);
+      expect(attr(html, "data-size")).toBe(size);
+    }
+  });
+
+  test("a custom size is --ok-loader-size: in the style, or in a class that replaces the token", () => {
+    expect(
+      server(<Loader style={{ "--ok-loader-size": "40px" } as React.CSSProperties} />),
+    ).toContain("--ok-loader-size:40px");
+    const html = server(<Loader className="[--ok-loader-size:40px]" />);
+    expect(attr(html, "class")).toContain("[--ok-loader-size:40px]");
+    expect(attr(html, "class")).not.toContain("--ok-loader-md");
+  });
+
+  test("speed is seconds per cycle, and only a positive one is written", () => {
+    expect(server(<Loader speed={1.5} />)).toContain("--ok-loader-speed:1.5s");
+    expect(server(<Loader speed={0.4} variant="dots" />)).toContain("--ok-loader-speed:0.4s");
+    expect(server(<Loader speed={0} />)).not.toContain("--ok-loader-speed");
+    expect(server(<Loader speed={-1} />)).not.toContain("--ok-loader-speed");
+  });
+
+  test("delay is milliseconds, CSS only: the label is in the markup from the start", () => {
+    const html = server(<Loader delay={200} />);
+    expect(html).toContain("--ok-loader-delay:200ms");
+    expect(html).toContain('data-delayed=""');
+    expect(html).toContain(">Loading</span>");
+    expect(attr(html, "role")).toBe("status");
+    expect(server(<Loader delay={0} />)).not.toContain("data-delayed");
+    const source = read("registry/okui/components/loader.tsx");
+    expect(source).not.toMatch(/setTimeout|useEffect|useState|requestAnimationFrame/);
+    const utility = /@utility ok-loader \{([\s\S]*?)\n\}\n/.exec(css)![1]!;
+    expect(utility).toMatch(
+      /&\[data-delayed\]\s*\{\s*animation:\s*ok-reveal 1ms linear var\(--ok-loader-delay\) both/,
+    );
+  });
+
+  test("it is plain markup and CSS: no motion, no UI SDK, no icon, no Spinner alias", () => {
+    const source = read("registry/okui/components/loader.tsx");
+    expect(source).not.toMatch(/from "motion|@ui-sdk|@hugeicons|@\/components\/okui\/icon/);
+    expect(source).not.toMatch(/export \{[^}]*Spinner/);
+    expect(source).not.toMatch(/animate-spin|animate-pulse/);
+  });
+
+  test("props and a className go through to the status element", () => {
+    const html = server(<Loader id="l" className="text-muted-foreground" data-testid="x" />);
+    expect(attr(html, "id")).toBe("l");
+    expect(attr(html, "data-testid")).toBe("x");
+    expect(attr(html, "class")).toContain("text-muted-foreground");
+  });
+});
+
+describe("Loader motion, in the stylesheet", () => {
+  const motion = /@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}\n/.exec(
+    css,
+  )![1]!;
+  const tokens = declarations(findRule(findRule(foundation, "@layer ok"), ":where(:root)"));
+
+  test("the spinner is Button's ok-spinner, and a custom speed applies only with motion", () => {
+    expect(read("registry/okui/components/button.tsx")).toContain("ok-spinner");
+    expect(read("registry/okui/components/loader.tsx")).toContain("ok-spinner ok-loader-spinner");
+    expect(motion).toMatch(
+      /\.ok-loader-spinner\s*\{\s*animation-duration:\s*var\(--ok-loader-speed, var\(--ok-spinner-speed\)\)/,
+    );
+    // Reduced motion turns it at the Button's slow speed, whatever the speed prop says.
+    expect(tokens["--ok-spinner-speed"]).toBe("700ms");
+  });
+
+  test("dots stagger by 0.16 of the cycle and bars by 0.12, each behind its neighbor", () => {
+    expect(tokens["--ok-loader-dots-stagger"]).toBe("0.16");
+    expect(tokens["--ok-loader-bars-stagger"]).toBe("0.12");
+    expect(css).toMatch(
+      /calc\(var\(--ok-loader-speed, 1s\) \* var\(--ok-loader-dots-stagger\) \* var\(--ok-i, 0\)\)/,
+    );
+    expect(css).toMatch(
+      /calc\(var\(--ok-loader-speed, 1s\) \* var\(--ok-loader-bars-stagger\) \* var\(--ok-i, 0\)\)/,
+    );
+  });
+
+  test("they run in the reading direction through --ok-dir, and dots are always round", () => {
+    for (const name of ["ok-loader-dots", "ok-loader-bars"]) {
+      const utility = new RegExp(`@utility ${name} \\{([\\s\\S]*?)\\n\\}\\n`).exec(css)![1]!;
+      expect(utility).toContain("direction: ltr");
+      expect(utility).toContain("scale: var(--ok-dir) 1");
+    }
+    const dots = /@utility ok-loader-dots \{([\s\S]*?)\n\}\n/.exec(css)![1]!;
+    expect(dots).toContain("border-radius: var(--ok-radius-full)");
+    expect(dots).not.toContain("--ok-radius-control");
+  });
+
+  test("outside motion dots and bars are the opacity pulse, and move only inside the media query", () => {
+    for (const name of ["ok-loader-dots", "ok-loader-bars"]) {
+      const utility = new RegExp(`@utility ${name} \\{([\\s\\S]*?)\\n\\}\\n`).exec(css)![1]!;
+      expect(utility).toMatch(/animation: ok-pulse /);
+      expect(utility).not.toMatch(/ok-loader-(dot|bar)(?![-\w])/);
+    }
+    expect(motion).toMatch(/\.ok-loader-dots > span\s*\{\s*animation-name:\s*ok-loader-dot;/);
+    expect(motion).toMatch(/\.ok-loader-bars > span\s*\{\s*animation-name:\s*ok-loader-bar;/);
+  });
+
+  test("the delay is not motion: it applies with and without reduced motion", () => {
+    expect(motion).not.toContain("ok-reveal");
+    expect(css).toMatch(
+      /@keyframes ok-reveal \{\s*from \{\s*opacity: 0;\s*\}\s*to \{\s*opacity: 1;/,
+    );
+  });
+});

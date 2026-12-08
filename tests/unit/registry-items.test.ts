@@ -21,7 +21,7 @@ const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json
 const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
 
 describe("registry items", () => {
-  test("the items are foundation, icon, feedback, button, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge, avatar, card and the theme", () => {
+  test("the items are foundation, icon, feedback, button, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge, avatar, card, skeleton, loader and the theme", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual([
       "avatar",
       "badge",
@@ -34,8 +34,10 @@ describe("registry items", () => {
       "icon",
       "input",
       "label",
+      "loader",
       "radio-group",
       "separator",
+      "skeleton",
       "switch",
       "textarea",
       "theme-neutral",
@@ -172,6 +174,20 @@ describe("registry items", () => {
       "components/okui/avatar.tsx",
     ]);
     expect(byName["card"]?.files?.map((file) => file.target)).toEqual(["components/okui/card.tsx"]);
+  });
+
+  test("skeleton and loader depend on the foundation alone, and have no dependencies of their own", () => {
+    for (const name of ["skeleton", "loader"]) {
+      expect(byName[name]?.registryDependencies).toEqual(["@okui/foundation"]);
+      // CSS only: no behavior library, no motion, no icon, not even cva.
+      expect(byName[name]?.dependencies ?? []).toEqual([]);
+    }
+    expect(byName["skeleton"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/skeleton.tsx",
+    ]);
+    expect(byName["loader"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/loader.tsx",
+    ]);
   });
 
   test("the blocked-press hook ships with the foundation, for Switch and Toggle to reuse", () => {

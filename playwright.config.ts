@@ -39,6 +39,8 @@ export default defineConfig({
         "**/shape*.e2e.ts",
         "**/avatar*.e2e.ts",
         "**/card*.e2e.ts",
+        "**/skeleton*.e2e.ts",
+        "**/loader*.e2e.ts",
         "**/estedad*.e2e.ts",
       ],
       use: { ...devices["Desktop Firefox"] },

@@ -11,6 +11,7 @@ const FOLLOWS = {
   checkbox: "check",
   avatar: "avatar",
   card: "surface",
+  skeleton: "control",
 } as const;
 const COMPONENTS = Object.keys(FOLLOWS) as (keyof typeof FOLLOWS)[];
 const PRESETS = ["sharp", "rounded", "pill"] as const;
@@ -80,7 +81,7 @@ const DEFAULT = {
 
 test.describe("shape presets", () => {
   for (const preset of PRESETS) {
-    test(`${preset} on <html> reaches Button, Input, Badge, Checkbox, Avatar and Card`, async ({
+    test(`${preset} on <html> reaches Button, Input, Badge, Checkbox, Avatar, Card and Skeleton`, async ({
       page,
     }) => {
       await fixtures(page);
