@@ -19,14 +19,15 @@ related:
 
 <PropsTable>
 
-| Prop             | Type                       | Default  | Description                                                              |
-| ---------------- | -------------------------- | -------- | ------------------------------------------------------------------------ |
-| `autoResize`     | `boolean`                  | `true`   | Grows with the text between the minimum and maximum tokens.              |
-| `fullWidth`      | `boolean`                  | `false`  | Fills the width of its container. Left out, the width is `20rem`.        |
-| `dir`            | `"ltr" \| "rtl" \| "auto"` | `"auto"` | Follows the first strong letter typed. Set it to override.               |
-| `onValueChange`  | `(value: string) => void`  | none     | Called with the new text. An extra: `onChange` works as in HTML.         |
-| `submitShortcut` | `"enter" \| "mod+enter"`   | none     | Which keys submit. With `"enter"`, Shift+Enter adds a line.              |
-| `onSubmit`       | `(value: string) => void`  | none     | Called by the shortcut with the text. Without it, the form is submitted. |
+| Prop             | Type                       | Default  | Description                                                                                          |
+| ---------------- | -------------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
+| `autoResize`     | `boolean`                  | `true`   | Grows with the text between the minimum and maximum tokens.                                          |
+| `fullWidth`      | `boolean`                  | `false`  | Fills the width of its container. Left out, the width is `20rem`.                                    |
+| `dir`            | `"ltr" \| "rtl" \| "auto"` | `"auto"` | Follows the first strong letter typed. Set it to override.                                           |
+| `alwaysLeft`     | `boolean`                  | `false`  | Keeps the text reading left to right and at the left, whatever the language. An explicit `dir` wins. |
+| `onValueChange`  | `(value: string) => void`  | none     | Called with the new text. An extra: `onChange` works as in HTML.                                     |
+| `submitShortcut` | `"enter" \| "mod+enter"`   | none     | Which keys submit. With `"enter"`, Shift+Enter adds a line.                                          |
+| `onSubmit`       | `(value: string) => void`  | none     | Called by the shortcut with the text. Without it, the form is submitted.                             |
 
 </PropsTable>
 
@@ -107,6 +108,12 @@ The textarea submits with its form and returns to its default on reset.
 
 <ComponentPreview name="textarea/submit-shortcut" />
 
+### Always left {/* #always-left */}
+
+`alwaysLeft` keeps the text reading left to right and at the left, whatever the language of the page or of what is typed. Use it for code, JSON or a list of links, which are not language. It works like `alwaysLeft` on an Input, where email, phone, link, number and password fields have it without being asked. An explicit `dir` wins.
+
+<ComponentPreview name="textarea/always-left" />
+
 ## Accessibility {/* #accessibility */}
 
 - The textarea is named by its Label or `aria-label`.
@@ -116,5 +123,5 @@ The textarea submits with its form and returns to its default on reset.
 
 ## RTL {/* #rtl */}
 
-- Direction is `auto`: a textarea with Arabic text runs right-to-left and with English text left-to-right, whatever the page direction.
+- Direction is `auto`: a textarea with Arabic text runs right-to-left and with English text left-to-right, whatever the page direction. `alwaysLeft` fixes it left to right for code and the like.
 - Padding uses logical properties.

@@ -35,8 +35,12 @@ import { cn } from "@/lib/utils";
 
 type TextareaProps = Omit<React.ComponentProps<typeof TextareaPrimitive>, "className"> & {
   className?: string;
-  /** Fills the width of its container. Left out, it has its natural width, as a native textarea does. */
+  /** Fills the width of its container. Left out, it is `20rem` wide. */
   fullWidth?: boolean;
+  /** Keeps the text reading left to right and at the left, whatever the language of the page or of
+   * what is typed. For code, JSON or a list of links. Off by default: the direction follows what is
+   * typed. An explicit `dir` wins. */
+  alwaysLeft?: boolean;
 };
 
 // Grows with its text from a minimum to a maximum, both from tokens, then scrolls. Free text, so
@@ -46,7 +50,8 @@ function Textarea({
   className,
   autoResize = true,
   fullWidth = false,
-  dir = "auto",
+  alwaysLeft = false,
+  dir = alwaysLeft ? "ltr" : "auto",
   ref,
   ...props
 }: TextareaProps) {
@@ -62,6 +67,9 @@ function Textarea({
         fullWidth ? "w-full" : "w-80",
         "text-base placeholder:text-muted-foreground md:text-sm",
         autoResize ? "max-h-(--ok-textarea-max) resize-none" : "resize-y",
+        // Empty, a field that follows what is typed has nothing to follow, and the browser reads
+        // that as left to right. It follows the page until there is text.
+        dir === "auto" && "not-data-filled:[direction:inherit]",
         className,
       )}
       {...props}
