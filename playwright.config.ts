@@ -56,13 +56,17 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       timeout: 240_000,
     },
-    // Development warnings (a missing aria-label) do not exist in a production build, so the one
-    // spec that checks them runs against the dev server.
-    {
-      command: `bun --bun next dev --port ${devPort}`,
-      url: `http://localhost:${devPort}/en`,
-      reuseExistingServer: !process.env.CI,
-      timeout: 120_000,
-    },
+    // Development warnings (a missing aria-label) do not exist in a production build, so the specs that
+    // check them run against the dev server. CI groups without such a spec set OKUI_E2E_DEV_SERVER=off.
+    ...(process.env.OKUI_E2E_DEV_SERVER === "off"
+      ? []
+      : [
+          {
+            command: `bun --bun next dev --port ${devPort}`,
+            url: `http://localhost:${devPort}/en`,
+            reuseExistingServer: !process.env.CI,
+            timeout: 120_000,
+          },
+        ]),
   ],
 });

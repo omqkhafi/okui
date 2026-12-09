@@ -36,22 +36,24 @@ Bun only: `bun install`, `bun run`, `bunx`. No npm, pnpm or yarn in scripts, CI 
 
 TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 
-| Script                   | What it does                                                                          | Used by                                                       |
-| ------------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `bun run dev`            | Next dev server                                                                       | Playwright, humans                                            |
-| `bun run build`          | `registry:build` then `next build`                                                    | CI                                                            |
-| `bun run typecheck`      | `tsc --noEmit`                                                                        | `verify`                                                      |
-| `bun run lint`           | oxlint                                                                                | `verify`                                                      |
-| `bun run format`         | oxfmt, writes files                                                                   | humans                                                        |
-| `bun run format:check`   | oxfmt `--check`                                                                       | `verify`                                                      |
-| `bun run test`           | `bun test ./tests/unit`                                                               | `verify`                                                      |
-| `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them                | CI job `hosts` (not required)                                 |
-| `bun run test:e2e`       | Playwright with axe (builds and starts the production server); CI runs it in 4 shards | CI jobs `e2e-shard` (4 shards), gated by `e2e` (not required) |
-| `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)                    | humans                                                        |
-| `bun run registry:sync`  | Copies `registry/okui/styles/*.css` into `registry.json` (CSS and theme)              | humans, after editing a style                                 |
-| `bun run examples:sync`  | Writes `content/examples/<item>/index.ts`, the list pages load from                   | humans, after adding examples                                 |
-| `bun run registry:build` | `shadcn build` into `public/r/`                                                       | `verify`, `build`                                             |
-| `bun run verify`         | typecheck, lint, format:check, test, registry:build                                   | CI                                                            |
+| Script                   | What it does                                                                                               | Used by                                                    |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `bun run dev`            | Next dev server                                                                                            | Playwright, humans                                         |
+| `bun run build`          | `registry:build` then `next build`                                                                         | CI                                                         |
+| `bun run typecheck`      | `tsc --noEmit`                                                                                             | `verify`                                                   |
+| `bun run lint`           | oxlint                                                                                                     | `verify`                                                   |
+| `bun run format`         | oxfmt, writes files                                                                                        | humans                                                     |
+| `bun run format:check`   | oxfmt `--check`                                                                                            | `verify`                                                   |
+| `bun run test`           | `bun test ./tests/unit`                                                                                    | `verify`                                                   |
+| `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them; CI runs one group of hosts per job | CI jobs `hosts (<hosts>)`, gated by `hosts` (not required) |
+| `bun run test:e2e`       | Playwright with axe (builds and starts the production server); CI runs one group of spec files per job     | CI jobs `e2e (<files>)`, gated by `e2e` (not required)     |
+| `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)                                         | humans                                                     |
+| `bun run registry:sync`  | Copies `registry/okui/styles/*.css` into `registry.json` (CSS and theme)                                   | humans, after editing a style                              |
+| `bun run examples:sync`  | Writes `content/examples/<item>/index.ts`, the list pages load from                                        | humans, after adding examples                              |
+| `bun run registry:build` | `shadcn build` into `public/r/`                                                                            | `verify`, `build`                                          |
+| `bun run verify`         | typecheck, lint, format:check, test, registry:build                                                        | CI                                                         |
+
+CI splits `e2e` and `hosts` into groups, one job per group, named by content (`e2e (button, badge-animated)`, `hosts (shadcn-radix, fresh)`). The groups are inline matrices in `.github/workflows/ci.yml`; the jobs named exactly `e2e` and `hosts` are the gates that pass only when every group passed. A new `tests/e2e/*.e2e.ts` spec or a new host in `tests/hosts/lib/hosts.ts` must be added to a group: `tests/unit/ci-groups.test.ts` (part of `verify`) fails when one is in no group or in two. A group that holds a spec using the dev server (port 3100) sets `dev: "on"`; the others set it `"off"`, which sets `OKUI_E2E_DEV_SERVER=off` so Playwright does not start it (default: started).
 
 Run `bun run verify` before every push. Tool scripts use `bun --bun` so they run on the Bun runtime, not Node. If a tool only works on Node, say so in the PR and propose the fallback; do not switch silently.
 
