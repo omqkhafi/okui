@@ -1,0 +1,380 @@
+// SPDX-License-Identifier: Apache-2.0
+"use client";
+
+import { Calendar01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
+import {
+  DatePicker as DatePickerPrimitive,
+  DatePickerClear,
+  DatePickerContent,
+  DatePickerHint,
+  DatePickerInput,
+  DatePickerPreset,
+  DatePickerTrigger,
+  type DatePickerValue,
+} from "@ui-sdk/react/date-picker";
+import * as React from "react";
+
+import { CalendarBody } from "@/components/okui/calendar";
+import { Icon } from "@/components/okui/icon";
+import { Loader } from "@/components/okui/loader";
+import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { GROUP_SURFACE } from "@/lib/okui/control";
+import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
+import {
+  dateProblem,
+  datePattern,
+  defaultPresets,
+  formatDate,
+  todayISO,
+  type DateMatchers,
+  type DatePreset,
+} from "@/lib/okui/date";
+import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
+import { cn } from "@/lib/utils";
+
+// A text field with the edge of every field around it. The input inside takes none of its own: the
+// group draws the edge, the fill and the focus, and reads the invalid and valid marks from it.
+const SURFACE = [
+  GROUP_SURFACE,
+  "inline-flex min-w-0 items-center gap-1",
+  "has-[[data-problem]]:border-destructive has-[[data-problem]]:hover:border-destructive has-[[data-problem]]:[--ok-ring-color:var(--destructive)]",
+].join(" ");
+
+const INPUT =
+  "ok-text m-0 min-w-0 flex-1 border-0 bg-transparent p-0 font-[inherit] text-inherit tabular-nums outline-none placeholder:text-muted-foreground focus-visible:outline-none";
+
+// The popup is a surface like the other popups: it grows out of the field over --ok-dur-popover.
+// As a sheet it is as wide as the screen with its top corners rounded.
+const POPUP = [
+  "group/popup ok-popup ok-text pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-3 text-popover-foreground shadow-md whitespace-normal [--ok-edge:var(--border-strong,var(--border))]",
+  "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(0.75rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none",
+].join(" ");
+
+const PRESET =
+  "ok-press ok-focus-ring ok-hover ok-text inline-flex h-(--ok-control-sm) items-center rounded-(--ok-radius-control-sm) border-0 bg-transparent px-2.5 text-start text-sm text-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground";
+
+type DatePickerProps = {
+  /** `"single"` chooses one date. `"range"` chooses a start and an end, with a field for each. */
+  mode?: "single" | "range";
+  /** An ISO date, or `[start, end]` in range mode, or `null`. It is `null` until the text is a date
+   * that can be chosen. Use it with `onValueChange` to hold it yourself. */
+  value?: DatePickerValue;
+  defaultValue?: DatePickerValue;
+  /** Called with the date when one is chosen in the calendar, or typed and then confirmed with Enter
+   * or by leaving the field. */
+  onValueChange?: (value: DatePickerValue) => void;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Whether choosing a date, or the end of a range, closes the calendar. */
+  closeOnSelect?: boolean;
+  /** How the calendar opens: `"popover"` below the field, `"sheet"` up from the bottom of the
+   * screen, or `"auto"` (the default), a sheet on a small touch screen and a popover elsewhere. */
+  presentation?: "auto" | "popover" | "sheet";
+  /** Shortcuts in the calendar: `true` for the built-in ones (today and tomorrow, or the last days
+   * and months for a range), or your own list of `{ label, value }`. */
+  presets?: boolean | DatePreset[];
+  /** A button that empties the field, shown while it holds something. */
+  clearable?: boolean;
+  /** Months shown side by side. A range shows two by default. */
+  months?: number;
+  /** A month select and a year select in the calendar, to jump far. */
+  selects?: boolean;
+  /** The earliest date that can be chosen or typed. */
+  min?: string;
+  /** The latest date that can be chosen or typed. */
+  max?: string;
+  /** Dates that cannot be chosen: dates, `{ from, to }`, `{ weekday }`, `{ before }`, `{ after }`, a
+   * function, or a list. */
+  unavailable?: DateMatchers;
+  /** The fewest days a range can span, counting both ends. */
+  minDays?: number;
+  /** The most days a range can span, counting both ends. */
+  maxDays?: number;
+  /** Whether a range may hold unavailable dates between its ends. */
+  allowUnavailable?: boolean;
+  /** The language of the date it writes and of the calendar. Defaults to the page's. */
+  locale?: string;
+  /** The first day of the week, 0 for Sunday. Defaults to the language's. */
+  weekStartsOn?: number;
+  /** The date counted as today. Defaults to today. */
+  today?: string;
+  timeZone?: string;
+  pageBy?: "month" | "page";
+  /** Height from the control tokens, level with an Input and a Button. */
+  size?: FieldSize;
+  fullWidth?: boolean;
+  /** Marks the date wrong: the edge turns red and the field shakes once. */
+  invalid?: boolean;
+  /** The edge takes the color of success. */
+  success?: boolean;
+  /** A spinner at the end, while the date is checked. */
+  loading?: boolean;
+  /** Why the date is wrong, under the field, tied to it and read out as an alert. It replaces the
+   * message the field writes itself. */
+  error?: React.ReactNode;
+  /** What the field shows before a date is typed. A range takes `[start, end]`. */
+  placeholder?: string | [string, string];
+  /** The name the date is sent under. A range sends both ends under it unless `startName` and
+   * `endName` are set. */
+  name?: string;
+  startName?: string;
+  endName?: string;
+  form?: string;
+  required?: boolean;
+  disabled?: boolean;
+  readOnly?: boolean;
+  id?: string;
+  className?: string;
+  /** The name of the field, or of the start in a range. */
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  "aria-describedby"?: string;
+  /** The name of the end field of a range. */
+  endLabel?: string;
+};
+
+function Presets({
+  presets,
+  mode,
+  today,
+}: {
+  presets: true | DatePreset[];
+  mode: "single" | "range";
+  today?: string;
+}) {
+  const messages = useMessages();
+  const list = presets === true ? defaultPresets(messages, mode, today ?? todayISO()) : presets;
+  return (
+    <div
+      role="group"
+      aria-label={messages.datePresets}
+      className="flex min-w-32 flex-col gap-0.5 border-e border-border pe-3"
+    >
+      {list.map((preset) => (
+        <DatePickerPreset
+          key={preset.label}
+          value={preset.value as DatePickerValue}
+          className={PRESET}
+        >
+          {preset.label}
+        </DatePickerPreset>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * A date typed or chosen from a calendar. The field takes the date as a person writes it, in the
+ * order of the language, and a button opens a calendar below it, or up from the bottom of the
+ * screen on a small touch screen. `mode="range"` chooses a start and an end, with a field for each
+ * and two months side by side. The value is an ISO date, `"2026-11-02"`, or `[start, end]`. It is
+ * built on the Date Picker of UI SDK.
+ */
+function DatePicker({
+  mode = "single",
+  value,
+  defaultValue,
+  onValueChange,
+  open,
+  defaultOpen,
+  onOpenChange,
+  closeOnSelect,
+  presentation = "auto",
+  presets,
+  clearable,
+  months,
+  selects,
+  min,
+  max,
+  unavailable,
+  minDays,
+  maxDays,
+  allowUnavailable,
+  locale,
+  weekStartsOn,
+  today,
+  timeZone,
+  pageBy,
+  size = "default",
+  fullWidth,
+  invalid,
+  success,
+  loading,
+  error,
+  placeholder,
+  name,
+  startName,
+  endName,
+  form,
+  required,
+  disabled,
+  readOnly,
+  id,
+  className,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
+  "aria-describedby": ariaDescribedby,
+  endLabel,
+}: DatePickerProps) {
+  const messages = useMessages();
+  const language = useLocale();
+  const errorId = React.useId();
+  const [shell, setShell] = React.useState<HTMLElement | null>(null);
+  const range = mode === "range";
+  const shown = months ?? (range ? 2 : 1);
+  const written = locale ?? (language === "ar" ? "ar" : "en");
+  const pattern = datePattern(written, {
+    day: messages.dayUnit,
+    month: messages.monthUnit,
+    year: messages.yearUnit,
+  });
+  const [first, second] = Array.isArray(placeholder)
+    ? placeholder
+    : [placeholder ?? (range ? messages.startDate : pattern), messages.endDate];
+  const mark = (extra?: boolean) => ({
+    "data-problem": invalid || Boolean(error) || extra ? "" : undefined,
+    "data-valid": success && !invalid && !error ? "" : undefined,
+  });
+
+  return (
+    <DatePickerPrimitive
+      mode={mode}
+      {...(value !== undefined ? { value } : { defaultValue })}
+      onValueChange={(next) => onValueChange?.(next)}
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={(next) => onOpenChange?.(next)}
+      closeOnSelect={closeOnSelect}
+      presentation={presentation}
+      months={shown}
+      pageBy={pageBy}
+      min={min}
+      max={max}
+      unavailable={unavailable}
+      minDays={minDays}
+      maxDays={maxDays}
+      allowUnavailable={allowUnavailable}
+      locale={locale}
+      weekStartsOn={weekStartsOn}
+      today={today}
+      timeZone={timeZone}
+      name={name}
+      startName={startName}
+      endName={endName}
+      form={form}
+      required={required}
+      disabled={disabled}
+      readOnly={readOnly}
+      id={id}
+      className={cn("flex flex-col gap-1.5", fullWidth ? "w-full" : "w-fit", className)}
+    >
+      {(state) => {
+        const problem =
+          !range && typeof state.value === "string"
+            ? dateProblem(state.value, { min, max, unavailable })
+            : null;
+        const wrong = state.invalid || problem !== null;
+        const limited = min !== undefined || max !== undefined || unavailable !== undefined;
+        const auto =
+          problem === "before" && min
+            ? messages.dateBefore(formatDate(min, written))
+            : problem === "after" && max
+              ? messages.dateAfter(formatDate(max, written))
+              : problem === "unavailable"
+                ? messages.dateUnavailable
+                : state.invalid
+                  ? limited
+                    ? messages.dateNotAllowed
+                    : messages.invalidDate
+                  : null;
+        const message = error ?? auto;
+        return (
+          <>
+            <div
+              ref={setShell}
+              data-slot="date-picker-field"
+              className={cn(
+                SURFACE,
+                FIELD_SIZE[size],
+                fullWidth ? "w-full" : range ? "w-80" : "w-60",
+              )}
+            >
+              <DatePickerInput
+                aria-label={
+                  ariaLabel ??
+                  (ariaLabelledby ? undefined : range ? messages.startDate : messages.dateLabel)
+                }
+                aria-labelledby={ariaLabelledby}
+                aria-describedby={cn(ariaDescribedby, message ? errorId : undefined) || undefined}
+                placeholder={first}
+                className={INPUT}
+                {...mark(wrong)}
+              />
+              {range ? (
+                <>
+                  <span aria-hidden="true" className="text-muted-foreground">
+                    –
+                  </span>
+                  <DatePickerInput
+                    end
+                    aria-label={endLabel ?? messages.endDate}
+                    placeholder={second}
+                    className={INPUT}
+                    {...mark(wrong)}
+                  />
+                </>
+              ) : null}
+              <span
+                className="ms-auto flex shrink-0 items-center gap-1"
+                style={endButtonsMargin(size)}
+              >
+                {loading ? (
+                  <Loader aria-hidden size="sm" className="[--ok-loader-size:1rem]" />
+                ) : null}
+                {clearable && !disabled && !readOnly ? (
+                  <DatePickerClear
+                    aria-label={messages.clearDate}
+                    style={squareButtonStyle(size)}
+                    className={cn(FIELD_BUTTON, "data-empty:hidden")}
+                  >
+                    <Icon icon={Cancel01Icon} className="size-3.5" />
+                  </DatePickerClear>
+                ) : null}
+                <DatePickerTrigger
+                  aria-label={messages.chooseDate}
+                  style={squareButtonStyle(size)}
+                  className={FIELD_BUTTON}
+                >
+                  <Icon icon={Calendar01Icon} className="size-4" />
+                </DatePickerTrigger>
+              </span>
+            </div>
+            <DatePickerHint className="sr-only" />
+            {message ? (
+              <p id={errorId} role="alert" className="text-sm text-destructive">
+                {message}
+              </p>
+            ) : null}
+            <DatePickerContent
+              anchor={shell}
+              align="start"
+              sideOffset={6}
+              collisionPadding={8}
+              aria-label={messages.calendarLabel}
+              className={POPUP}
+            >
+              <div className="flex gap-3 group-data-[presentation=sheet]/popup:justify-center">
+                {presets ? <Presets presets={presets} mode={mode} today={today} /> : null}
+                <CalendarBody months={shown} selects={selects} />
+              </div>
+            </DatePickerContent>
+          </>
+        );
+      }}
+    </DatePickerPrimitive>
+  );
+}
+
+export { DatePicker };
+export type { DatePickerProps, DatePreset };

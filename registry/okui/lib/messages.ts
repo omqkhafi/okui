@@ -104,6 +104,36 @@ export type Messages = {
   verificationCode: string;
   resendCode: string;
   resendIn: (time: string) => string;
+  dateLabel: string;
+  timeLabel: string;
+  startDate: string;
+  endDate: string;
+  chooseDate: string;
+  clearDate: string;
+  calendarLabel: string;
+  previousMonth: string;
+  nextMonth: string;
+  monthLabel: string;
+  yearLabel: string;
+  dayUnit: string;
+  monthUnit: string;
+  yearUnit: string;
+  invalidDate: string;
+  dateUnavailable: string;
+  dateNotAllowed: string;
+  dateBefore: (date: string) => string;
+  dateAfter: (date: string) => string;
+  timeBefore: (time: string) => string;
+  timeAfter: (time: string) => string;
+  datePresets: string;
+  presetToday: string;
+  presetTomorrow: string;
+  presetYesterday: string;
+  presetNextWeek: string;
+  presetLast7Days: string;
+  presetLast30Days: string;
+  presetThisMonth: string;
+  presetLastMonth: string;
   /** The name of the list of addresses an email Input suggests. */
   emailSuggestions: string;
   tooltipPlainText: string;
@@ -188,6 +218,36 @@ export const en: Messages = {
   verificationCode: "Verification code",
   resendCode: "Resend code",
   resendIn: (time) => `Resend code in ${time}`,
+  dateLabel: "Date",
+  timeLabel: "Time",
+  startDate: "Start date",
+  endDate: "End date",
+  chooseDate: "Choose date",
+  clearDate: "Clear date",
+  calendarLabel: "Calendar",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+  monthLabel: "Month",
+  yearLabel: "Year",
+  dayUnit: "DD",
+  monthUnit: "MM",
+  yearUnit: "YYYY",
+  invalidDate: "Enter a valid date.",
+  dateUnavailable: "This date isn't available.",
+  dateNotAllowed: "Enter a date that can be chosen.",
+  dateBefore: (date) => `Choose a date on or after ${date}.`,
+  dateAfter: (date) => `Choose a date on or before ${date}.`,
+  timeBefore: (time) => `Choose a time at or after ${time}.`,
+  timeAfter: (time) => `Choose a time at or before ${time}.`,
+  datePresets: "Shortcuts",
+  presetToday: "Today",
+  presetTomorrow: "Tomorrow",
+  presetYesterday: "Yesterday",
+  presetNextWeek: "In a week",
+  presetLast7Days: "Last 7 days",
+  presetLast30Days: "Last 30 days",
+  presetThisMonth: "This month",
+  presetLastMonth: "Last month",
   emailSuggestions: "Email suggestions",
   tooltipPlainText:
     "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
@@ -289,6 +349,36 @@ export const ar: Messages = {
   verificationCode: "رمز التحقق",
   resendCode: "إعادة إرسال الرمز",
   resendIn: (time) => `إعادة إرسال الرمز بعد ${time}`,
+  dateLabel: "التاريخ",
+  timeLabel: "الوقت",
+  startDate: "تاريخ البداية",
+  endDate: "تاريخ النهاية",
+  chooseDate: "اختيار التاريخ",
+  clearDate: "مسح التاريخ",
+  calendarLabel: "التقويم",
+  previousMonth: "الشهر السابق",
+  nextMonth: "الشهر التالي",
+  monthLabel: "الشهر",
+  yearLabel: "السنة",
+  dayUnit: "يوم",
+  monthUnit: "شهر",
+  yearUnit: "سنة",
+  invalidDate: "أدخل تاريخًا صحيحًا.",
+  dateUnavailable: "هذا التاريخ غير متاح.",
+  dateNotAllowed: "أدخل تاريخًا يمكن اختياره.",
+  dateBefore: (date) => `اختر تاريخًا في ${date} أو بعده.`,
+  dateAfter: (date) => `اختر تاريخًا في ${date} أو قبله.`,
+  timeBefore: (time) => `اختر وقتًا في ${time} أو بعده.`,
+  timeAfter: (time) => `اختر وقتًا في ${time} أو قبله.`,
+  datePresets: "اختصارات",
+  presetToday: "اليوم",
+  presetTomorrow: "غدًا",
+  presetYesterday: "أمس",
+  presetNextWeek: "بعد أسبوع",
+  presetLast7Days: "آخر 7 أيام",
+  presetLast30Days: "آخر 30 يومًا",
+  presetThisMonth: "هذا الشهر",
+  presetLastMonth: "الشهر الماضي",
   emailSuggestions: "اقتراحات البريد الإلكتروني",
   tooltipPlainText:
     "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",

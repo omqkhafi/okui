@@ -354,6 +354,9 @@ describe("registry items", () => {
       "lib/okui/password.ts",
       "components/okui/code-input.tsx",
       "lib/okui/code.ts",
+      "components/okui/date-input.tsx",
+      "lib/okui/date.ts",
+      "lib/okui/date-field.ts",
     ]);
   });
 

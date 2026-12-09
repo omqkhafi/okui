@@ -261,6 +261,8 @@ describe("navigation and search", () => {
         "/components/radio-group",
         "/components/switch",
         "/components/toggle",
+        "/components/calendar",
+        "/components/date-picker",
         "/components/separator",
         "/components/badge",
         "/components/avatar",

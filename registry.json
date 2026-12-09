@@ -642,6 +642,21 @@
           "path": "registry/okui/lib/code.ts",
           "type": "registry:lib",
           "target": "lib/okui/code.ts"
+        },
+        {
+          "path": "registry/okui/components/date-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/date-input.tsx"
+        },
+        {
+          "path": "registry/okui/lib/date.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/date.ts"
+        },
+        {
+          "path": "registry/okui/lib/date-field.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/date-field.ts"
         }
       ]
     },
@@ -912,6 +927,56 @@
           "path": "registry/okui/components/tooltip.tsx",
           "type": "registry:component",
           "target": "components/okui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:component",
+      "title": "Calendar",
+      "description": "A month grid to choose one date, several dates or a range, with the names and the first day of the week of the page's language, limits and unavailable days, month and year selects, custom days and keys that move through the days.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/icon"],
+      "files": [
+        {
+          "path": "registry/okui/components/calendar.tsx",
+          "type": "registry:component",
+          "target": "components/okui/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:component",
+      "title": "Date picker",
+      "description": "A date typed in the order of the page's language or chosen from a calendar that opens below the field, or up from the bottom on a small touch screen, with a range of two fields and two months, shortcuts, limits and unavailable days, a clear button, the states of a field and form support.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/calendar",
+        "@okui/loader"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/date-picker.tsx",
+          "type": "registry:component",
+          "target": "components/okui/date-picker.tsx"
         }
       ]
     },

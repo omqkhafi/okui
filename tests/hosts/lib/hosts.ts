@@ -50,6 +50,8 @@ export const ITEMS = [
   "radio-group",
   "switch",
   "toggle",
+  "calendar",
+  "date-picker",
   "separator",
   "badge",
   "avatar",
