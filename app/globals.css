@@ -728,7 +728,8 @@
   .prose > * + * {
     margin-block-start: 1rem;
   }
-  .prose h2 {
+  /* A heading inside an example (a calendar's month, say) is a component's, not the page's. */
+  .prose h2:not([data-slot]) {
     margin-block-start: 3.5rem;
     padding-block-start: 2rem;
     border-block-start: 1px solid var(--border);
@@ -737,7 +738,7 @@
     line-height: 1.3;
     letter-spacing: -0.01em;
   }
-  .prose h3 {
+  .prose h3:not([data-slot]) {
     margin-block-start: 2rem;
     font-size: 1.1875rem;
     font-weight: 650;
@@ -751,8 +752,8 @@
     direction: ltr;
     text-align: start;
   }
-  .prose h2 + *,
-  .prose h3 + * {
+  .prose h2:not([data-slot]) + *,
+  .prose h3:not([data-slot]) + * {
     margin-block-start: 1rem;
   }
   .prose .anchor {
