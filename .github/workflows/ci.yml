@@ -30,12 +30,27 @@ jobs:
       # The site build is not part of `verify`; run it here so a broken app cannot merge.
       - run: bun run build
 
-  # Not a required check: generates real Next hosts, installs the registry items into each and builds them.
-  hosts:
-    name: hosts
+  # Not a required check: generates real Next hosts, installs the registry items into each and builds them. One
+  # group per matrix entry, each running a subset with OKUI_HOSTS_ONLY. Every host and probe of
+  # `tests/hosts/lib/hosts.ts` must be in exactly one group (tests/unit/ci-groups.test.ts checks it). No assertion
+  # compares one host with another, so any split is valid. `alias` is the three alias probes.
+  hosts-group:
+    name: hosts (${{ matrix.label }})
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: shadcn-base, shadcn-base-src
+            only: shadcn-base,shadcn-base-src
+          - label: shadcn-ui-sdk, shadcn-ui-sdk-src
+            only: shadcn-ui-sdk,shadcn-ui-sdk-src
+          - label: shadcn-radix, fresh
+            only: shadcn-radix,fresh
+          - label: fresh-src, alias
+            only: fresh-src,alias-tilde,alias-elsewhere,alias-none
     steps:
       - uses: actions/checkout@v7
         with:
@@ -52,13 +67,57 @@ jobs:
           restore-keys: bun-hosts-${{ runner.os }}-
       - run: bun install --frozen-lockfile
       - run: bun run test:hosts
+        env:
+          OKUI_HOSTS_ONLY: ${{ matrix.only }}
 
-  # Not a required check: axe and browser flows against the dev server, in English and Arabic.
-  e2e:
-    name: e2e
+  # Not a required check: the stable `hosts` name for all install hosts. Passes only when every group passed;
+  # a failed, cancelled or skipped group fails it.
+  hosts:
+    name: hosts
+    if: always() && github.event_name == 'pull_request'
+    needs: hosts-group
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "hosts-group result: ${{ needs.hosts-group.result }}"
+          test "${{ needs.hosts-group.result }}" = "success"
+
+  # axe and browser flows against the production build, in English and Arabic. One group per matrix entry, each
+  # running `playwright test <its files>` (the config decides the browsers per file). Every tests/e2e/*.e2e.ts must
+  # be in exactly one group, or it never runs: tests/unit/ci-groups.test.ts checks it. Groups are balanced by summed
+  # test time over both browsers, from run 48237729100 (seconds in the comments). `dev: "on"` starts the dev web
+  # server (port 3100) and is required in a group that holds a spec using that port; the test checks both ways.
+  # The `e2e` job below is the one stable check name: it passes only when every group passed.
+  e2e-group:
+    name: e2e (${{ matrix.label }})
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # a11y 266, field 96, separator 13, shape 8, estedad 6
+          - id: a11y-field
+            label: a11y, field
+            dev: "off"
+            files: tests/e2e/a11y.e2e.ts tests/e2e/field.e2e.ts tests/e2e/separator.e2e.ts tests/e2e/shape.e2e.ts tests/e2e/estedad.e2e.ts
+          # tooltip 251, avatar 74, badge 47, loader 35
+          - id: tooltip-avatar
+            label: tooltip, avatar
+            dev: "on"
+            files: tests/e2e/tooltip.e2e.ts tests/e2e/avatar.e2e.ts tests/e2e/badge.e2e.ts tests/e2e/loader.e2e.ts
+          # button 325, badge-animated 41, skeleton 25
+          - id: button-badge-animated
+            label: button, badge-animated
+            dev: "on"
+            files: tests/e2e/button.e2e.ts tests/e2e/badge-animated.e2e.ts tests/e2e/skeleton.e2e.ts
+          # switch-toggle 133, input 105, choice 90, card 46, site 18
+          - id: switch-toggle-input
+            label: switch-toggle, input
+            dev: "on"
+            files: tests/e2e/switch-toggle.e2e.ts tests/e2e/input.e2e.ts tests/e2e/choice.e2e.ts tests/e2e/card.e2e.ts tests/e2e/site.e2e.ts
     steps:
       - uses: actions/checkout@v7
         with:
@@ -67,8 +126,66 @@ jobs:
         with:
           # Keep in sync with "packageManager" in package.json.
           bun-version: 1.4.4
+      # Bun's package cache is content-addressed, so restoring a stale one is safe.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-e2e-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-e2e-${{ runner.os }}-
       - run: bun install --frozen-lockfile
-      - run: bunx playwright install --with-deps chromium firefox
+      - id: playwright
+        run: echo "version=$(bun --bun playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      # Browser builds are keyed by the Playwright version, so a restored cache always matches the installed package.
+      - id: browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium-firefox
+      - if: steps.browsers.outputs.cache-hit != 'true'
+        run: bunx playwright install --with-deps chromium firefox
+      # System packages are not part of the browser cache, so they are installed on every run.
+      - if: steps.browsers.outputs.cache-hit == 'true'
+        run: bunx playwright install-deps chromium firefox
+      # `next build` runs inside the Playwright web server; Next reuses its compiler cache when the sources match.
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-e2e-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ hashFiles('app/**', 'registry/**', 'content/**', 'proxy.ts', 'next.config.ts') }}
+          restore-keys: next-e2e-${{ runner.os }}-${{ hashFiles('bun.lock') }}-
       # The e2e specs fetch /r/*.json, which is served from the built registry.
       - run: bun run registry:build
-      - run: bun run test:e2e
+      - run: bun run test:e2e ${{ matrix.files }} --reporter=github,json
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: e2e-results/${{ matrix.id }}.json
+          OKUI_E2E_DEV_SERVER: ${{ matrix.dev }}
+      # Per-group counts and time per spec file (retries included), for reading the timing of a run.
+      - if: always() && hashFiles('e2e-results/*.json') != ''
+        run: |
+          {
+            echo "### e2e (${{ matrix.label }})"
+            jq -r '.stats | "passed \(.expected), skipped \(.skipped), failed \(.unexpected), flaky \(.flaky), Playwright wall time \(.duration / 1000 | floor) s"' e2e-results/*.json
+            echo
+            echo '| Spec file | Tests | Summed test time (s) |'
+            echo '| --- | ---: | ---: |'
+            jq -r '.suites[] | [.file, ([.. | objects | select(has("results"))] | length), ([.. | objects | select(has("results")) | .results[].duration] | add / 1000 | floor)] | "| \(.[0]) | \(.[1]) | \(.[2]) |"' e2e-results/*.json
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-${{ matrix.id }}
+          path: e2e-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # Not a required check (yet): the stable `e2e` name for all browser specs. Passes only when every group passed;
+  # a failed, cancelled or skipped group fails it.
+  e2e:
+    name: e2e
+    if: always() && github.event_name == 'pull_request'
+    needs: e2e-group
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "e2e-group result: ${{ needs.e2e-group.result }}"
+          test "${{ needs.e2e-group.result }}" = "success"
