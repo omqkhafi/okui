@@ -6,6 +6,9 @@ const config: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   output: "standalone",
+  // Bundle shiki instead of externalizing it so Bun's module resolver doesn't fail on Turbopack's
+  // hashed `.next/dev/node_modules/shiki-<hash>` symlinks.
+  transpilePackages: ["shiki"],
   // Pages read the theme stylesheet, the content and the registry files at build and request time.
   outputFileTracingIncludes: {
     "/*": [
