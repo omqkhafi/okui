@@ -350,10 +350,18 @@
             "background-image": "linear-gradient(var(--ok-hover-overlay), var(--ok-hover-overlay))"
           }
         },
+        "@utility ok-focus-field": {
+          "&:focus-visible, &:focus-visible:hover": {
+            "border-color": "var(--ok-ring-color)",
+            "outline": "var(--ok-ring-width) solid color-mix(in oklab, var(--ok-ring-color) 25%, transparent)",
+            "outline-offset": "0"
+          }
+        },
         "@utility ok-focus-ring-group": {
-          "&:has(input:focus-visible, textarea:focus-visible)": {
-            "outline": "var(--ok-ring-width) solid var(--ok-ring-color)",
-            "outline-offset": "var(--ok-ring-offset)"
+          "&:has(input:focus-visible, textarea:focus-visible), &:has(input:focus-visible, textarea:focus-visible):hover": {
+            "border-color": "var(--ok-ring-color)",
+            "outline": "var(--ok-ring-width) solid color-mix(in oklab, var(--ok-ring-color) 25%, transparent)",
+            "outline-offset": "0"
           }
         },
         "@utility ok-popup": {

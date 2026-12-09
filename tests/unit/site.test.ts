@@ -47,7 +47,13 @@ function jsxNodes(page: Page): MdxJsxFlowElement[] {
 // The attributes two locales must share. A `title` is prose, so it may differ.
 function attrs(node: MdxJsxFlowElement) {
   return node.attributes.flatMap((entry) => {
-    if (entry.type !== "mdxJsxAttribute" || entry.name === "title") return [];
+    if (
+      entry.type !== "mdxJsxAttribute" ||
+      entry.name === "title" ||
+      entry.name === "group" ||
+      entry.name === "option"
+    )
+      return [];
     const value = typeof entry.value === "string" ? entry.value : entry.value?.value;
     return [`${entry.name}=${JSON.stringify(value)}`];
   });

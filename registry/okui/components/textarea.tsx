@@ -49,7 +49,7 @@ function Textarea({ className, autoResize = true, dir = "auto", ref, ...props }:
       autoResize={autoResize}
       className={cn(
         CONTROL_SURFACE,
-        "ok-focus-ring block min-h-(--ok-textarea-min) w-full min-w-0 overflow-y-auto px-2.5 py-1.5",
+        "ok-focus-field block min-h-(--ok-textarea-min) w-full min-w-0 overflow-y-auto px-2.5 py-1.5",
         "text-base placeholder:text-muted-foreground md:text-sm",
         autoResize ? "max-h-(--ok-textarea-max) resize-none" : "resize-y",
         className,

@@ -59,15 +59,54 @@ function ExampleTab(_props: ExampleTabProps) {
 }
 
 // A group of alternative examples as tabs. The tabs are named for the section they came from.
+//
+// A preview with an `option` (and a `group` that names the choice) is one answer to a second
+// choice shown beside the tabs, like "With ring": each tab keeps its text and its other content,
+// and shows the preview of the picked option. A tab with no preview for an option shows none.
+type OptionProps = { option?: string; group?: string };
+
 function ExampleTabs({ label, children }: { label: string; children?: ReactNode }) {
+  const choices: string[] = [];
+  const groups: string[] = [];
   const items = Children.toArray(children)
     .filter((child) => isValidElement<ExampleTabProps>(child))
-    .map((child) => ({
-      id: child.props.id,
-      label: child.props.label,
-      panel: child.props.children,
-    }));
-  return <Tabs label={label} items={items} variant="pill" anchors className="example-tabs" />;
+    .map((child) => {
+      const rest: ReactNode[] = [];
+      const byOption: Record<string, ReactNode> = {};
+      for (const node of Children.toArray(child.props.children)) {
+        const props = isValidElement<OptionProps>(node) ? node.props : undefined;
+        if (props?.option) {
+          if (!choices.includes(props.option)) choices.push(props.option);
+          if (props.group) groups.push(props.group);
+          byOption[props.option] = node;
+        } else {
+          rest.push(node);
+        }
+      }
+      return {
+        id: child.props.id,
+        label: child.props.label,
+        panel: rest,
+        byOption: choices.length ? byOption : undefined,
+      };
+    });
+  return (
+    <Tabs
+      label={label}
+      items={items}
+      variant="pill"
+      anchors
+      className="example-tabs"
+      options={
+        choices.length
+          ? {
+              label: groups[0] ?? label,
+              items: choices.map((choice) => ({ id: choice, label: choice })),
+            }
+          : undefined
+      }
+    />
+  );
 }
 
 // The components MDX pages can use, bound to the locale of the page.
@@ -108,7 +147,9 @@ export function mdxComponents(page: Page) {
     CodeBlock: (props: Omit<ComponentProps<typeof CodeBlock>, "locale">) => (
       <CodeBlock {...props} locale={locale} />
     ),
-    ComponentPreview: (props: { name: string }) => <ComponentPreview {...props} locale={locale} />,
+    ComponentPreview: ({ name }: { name: string; option?: string; group?: string }) => (
+      <ComponentPreview name={name} locale={locale} />
+    ),
     InstallBlock: (props: Omit<ComponentProps<typeof InstallBlock>, "locale">) => (
       <InstallBlock {...props} locale={locale} />
     ),

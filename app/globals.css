@@ -1035,8 +1035,35 @@
     gap: 0.5rem 1rem;
   }
   .tabs-list {
+    position: relative;
     display: flex;
     gap: 0.25rem;
+  }
+  /* The selected tab's background, one element that slides to the tab that is picked. It is placed
+     from the measured box, from the start edge, and only drawn once measured, so the server markup
+     and no-script pages keep the tab's own background. */
+  .tabs-indicator {
+    position: absolute;
+    inset-block-start: var(--i-y);
+    inset-inline-start: var(--i-x);
+    inline-size: var(--i-w);
+    block-size: var(--i-h);
+    border-radius: var(--ok-radius-control);
+    background: var(--background);
+    pointer-events: none;
+  }
+  .tabs-list[data-slide="on"] .tabs-indicator {
+    transition:
+      inset-block-start var(--ok-dur-menu) var(--ok-ease-out),
+      inset-inline-start var(--ok-dur-menu) var(--ok-ease-out),
+      inline-size var(--ok-dur-menu) var(--ok-ease-out),
+      block-size var(--ok-dur-menu) var(--ok-ease-out);
+  }
+  .tabs[data-variant="line"] .tabs-indicator {
+    inset-block-start: calc(var(--i-y) + var(--i-h) - 2px);
+    block-size: 2px;
+    border-radius: 0;
+    background: var(--foreground);
   }
   .tabs-tab {
     font-size: 0.875rem;
@@ -1046,7 +1073,7 @@
   .tabs-tab:hover {
     color: var(--foreground);
   }
-  .tabs-tab[aria-selected="true"] {
+  .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
     color: var(--foreground);
     font-weight: 600;
   }
@@ -1062,7 +1089,7 @@
     padding: 0.625rem 0.75rem;
     border-block-end: 2px solid transparent;
   }
-  .tabs[data-variant="line"] .tabs-tab[aria-selected="true"] {
+  .tabs[data-variant="line"] .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
     border-block-end-color: var(--foreground);
   }
   .tabs[data-variant="pill"] > .tabs-bar {
@@ -1079,7 +1106,7 @@
     padding-inline: 1rem;
     border-radius: var(--ok-radius-control);
   }
-  .tabs[data-variant="pill"] .tabs-tab[aria-selected="true"] {
+  .tabs[data-variant="pill"] .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
     background: var(--background);
   }
 
@@ -1136,7 +1163,9 @@
     border-radius: var(--ok-radius-control);
     font-weight: 500;
   }
-  .install-block .tabs[data-variant="line"] .tabs-tab[aria-selected="true"] {
+  .install-block
+    .tabs[data-variant="line"]
+    .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
     background: var(--background);
     font-weight: 500;
   }
@@ -1153,6 +1182,21 @@
   .install-block .tabs[data-variant="line"] .code-copy button {
     border-color: var(--border);
     border-radius: var(--ok-radius-control);
+  }
+  .install-block .tabs[data-variant="line"] .tabs-indicator {
+    inset-block-start: var(--i-y);
+    block-size: var(--i-h);
+    border-radius: var(--ok-radius-control);
+    background: var(--background);
+  }
+  /* Once the indicator is placed it is the background, so the tab itself is bare. */
+  .tabs .tabs-list[data-slide] > .tabs-tab {
+    position: relative;
+    z-index: 1;
+  }
+  .tabs .tabs-list[data-slide] > .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
+    background: transparent;
+    border-block-end-color: transparent;
   }
   /* A shell prompt before each command line. It is drawn, so Copy never takes it. */
   .install-block .code-block[data-lang="bash"] [data-line]::before {

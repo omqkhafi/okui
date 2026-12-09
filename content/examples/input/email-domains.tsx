@@ -1,0 +1,13 @@
+import { InputEmail } from "@/components/okui/input";
+
+export default function InputEmailDomainsExample() {
+  return (
+    <div className="w-full max-w-xs">
+      <InputEmail
+        aria-label="Email"
+        placeholder="name@example.com"
+        domains={["company.com", "company.co.uk", "company.org"]}
+      />
+    </div>
+  );
+}

@@ -20,13 +20,15 @@ related:
 
 <PropsTable>
 
-| Prop              | Type                        | Default          | Description                                                               |
-| ----------------- | --------------------------- | ---------------- | ------------------------------------------------------------------------- |
-| `size`            | `"sm" \| "default" \| "lg"` | `"default"`      | Height from the `--ok-control-*` tokens: 28, 32 or 36px.                  |
-| `type`            | `string`                    | `"text"`         | A native input type. It also sets the direction.                          |
-| `dir`             | `"ltr" \| "rtl" \| "auto"`  | by type          | `auto` for text and search, `ltr` for identity types. Set it to override. |
-| `normalizeDigits` | `boolean`                   | `true` for `tel` | Turns typed Eastern Arabic digits into Western ones.                      |
-| `onValueChange`   | `(value: string) => void`   | none             | Called with the new text. An extra: `onChange` works as in HTML.          |
+| Prop              | Type                            | Default          | Description                                                                     |
+| ----------------- | ------------------------------- | ---------------- | ------------------------------------------------------------------------------- |
+| `focusRing`       | `boolean`                       | `false`          | Shows the soft focus halo. Off for every variant: whoever wants it turns it on. |
+| `size`            | `"sm" \| "default" \| "lg"`     | `"default"`      | Height from the `--ok-control-*` tokens: 28, 32 or 36px.                        |
+| `variant`         | `"outline" \| "soft" \| "bare"` | `"outline"`      | The look: an edge and a light fill, a fill with no edge, or no box at all.      |
+| `type`            | `string`                        | `"text"`         | A native input type. It also sets the direction.                                |
+| `dir`             | `"ltr" \| "rtl" \| "auto"`      | by type          | `auto` for text and search, `ltr` for identity types. Set it to override.       |
+| `normalizeDigits` | `boolean`                       | `true` for `tel` | Turns typed Eastern Arabic digits into Western ones.                            |
+| `onValueChange`   | `(value: string) => void`       | none             | Called with the new text. An extra: `onChange` works as in HTML.                |
 
 </PropsTable>
 
@@ -46,7 +48,7 @@ A `div`. A group with a block addon or a Textarea grows with it. Name the input 
 
 ### InputGroupInput {/* #api-input-group-input */}
 
-The input inside a group. It takes the props of Input except `size`, and has no edge of its own.
+The input inside a group. It takes the props of Input except `size` and `variant`, and has no edge of its own.
 
 ### InputGroupAddon {/* #api-input-group-addon */}
 
@@ -84,6 +86,22 @@ Static text, muted, for a prefix, a suffix or a counter.
 
 A native `button`. Its children replace the default icon.
 
+### InputEmail {/* #api-input-email */}
+
+<PropsTable>
+
+| Prop            | Type                        | Default         | Description                                                                      |
+| --------------- | --------------------------- | --------------- | -------------------------------------------------------------------------------- |
+| `domains`       | `readonly string[]`         | `EMAIL_DOMAINS` | The providers offered after the @. An empty list turns suggestions off.          |
+| `size`          | `"sm" \| "default" \| "lg"` | `"default"`     | Height from the `--ok-control-*` tokens, as Input.                               |
+| `value`         | `string`                    | none            | The text, to control it. `defaultValue` sets it at first.                        |
+| `onValueChange` | `(value: string) => void`   | none            | Called with the new text, typed or picked from the list.                         |
+| `name`          | `string`                    | none            | The name the text submits under. `disabled`, `readOnly` and `required` work too. |
+
+</PropsTable>
+
+An email field that finishes the address. `EMAIL_DOMAINS` is exported: Gmail, Outlook, Hotmail, Yahoo, iCloud and Proton. Other props of an `input` pass through. It is built on UI SDK's Autocomplete.
+
 ## Usage {/* #usage */}
 
 Installing Input also installs Foundation, Feedback and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `@hugeicons/core-free-icons` and `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. It does not depend on Button or Textarea.
@@ -102,7 +120,7 @@ import { Label } from "@/components/okui/label";
 <Input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
 ```
 
-Input is built on the UI SDK Input and renders a native `input`. Use it as in HTML: `value`, `defaultValue`, `onChange`, `name`, `type`, `placeholder`, `required`, `disabled` and `form` all work. There are no variants.
+Input is built on the UI SDK Input and renders a native `input`. Use it as in HTML: `value`, `defaultValue`, `onChange`, `name`, `type`, `placeholder`, `required`, `disabled` and `form` all work. `variant` sets how it looks.
 
 An Input needs a visible Label or an `aria-label`. In development, an unnamed one outside a field logs a warning.
 
@@ -133,6 +151,25 @@ The input submits with its form and returns to its default on reset.
 `onValueChange` is an extra that gives the new text instead of the event. `onChange` works as in HTML.
 
 <ComponentPreview name="input/on-value-change" />
+
+## Variants {/* #variants */}
+
+`outline` is the field with an edge and a light fill. `soft` has no edge, only a fill; the edge comes back only when the field is invalid. `bare` is the text field alone, with no edge, fill, radius or inline padding, for a container of your own, so that container has to show the focus. Hover and focus draw no edge and no halo on `soft` or `bare`. The soft focus halo is off for all three; `focusRing` turns it on. An `outline` field without it still takes the ring color on its edge when focused. A bare field with the halo gets a rounded box and its usual inline padding, so the text does not touch it. The second choice beside the tabs below shows each one with and without it.
+
+### Outline {/* #variant-outline */}
+
+<ComponentPreview name="input/variant-outline-plain" group="Focus ring" option="Without ring" />
+<ComponentPreview name="input/variant-outline-ring" group="Focus ring" option="With ring" />
+
+### Soft {/* #variant-soft */}
+
+<ComponentPreview name="input/variant-soft-plain" group="Focus ring" option="Without ring" />
+<ComponentPreview name="input/variant-soft-ring" group="Focus ring" option="With ring" />
+
+### Bare {/* #variant-bare */}
+
+<ComponentPreview name="input/variant-bare-plain" group="Focus ring" option="Without ring" />
+<ComponentPreview name="input/variant-bare-ring" group="Focus ring" option="With ring" />
 
 ## Sizes {/* #sizes */}
 
@@ -225,6 +262,18 @@ A one-time code is text with `inputMode="numeric"` or `autoComplete="one-time-co
 ### Time {/* #type-time */}
 
 <ComponentPreview name="input/type-time" />
+
+## Email suggestions {/* #email */}
+
+Type a name and `InputEmail` offers the common providers below the field; type part of a provider after the @ and the list narrows. Arrow keys move through it, Enter fills the address in, and Escape closes it. The text stays free, so an address on any other domain is just typed out, and the field is a plain `type="email"` input to the form and the browser. It reads left to right and sits at the start edge, like every email field.
+
+### Your own domains {/* #email-domains */}
+
+<ComponentPreview name="input/email-domains" />
+
+### Controlled {/* #email-controlled */}
+
+<ComponentPreview name="input/email-controlled" />
 
 ## Digits {/* #digits */}
 

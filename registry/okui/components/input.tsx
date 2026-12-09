@@ -27,6 +27,13 @@
 
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from "@ui-sdk/react/autocomplete";
+import {
   Input as InputPrimitive,
   InputClear as InputClearPrimitive,
   InputGroup as InputGroupPrimitive,
@@ -45,6 +52,31 @@ import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
 type Size = "sm" | "default" | "lg";
+type Variant = "outline" | "soft" | "bare";
+
+// `outline` is the edge and the light fill every field has. `soft` has no edge, only a fill, and
+// the edge comes back when the field is invalid. `bare` is the text field alone, with no edge,
+// fill, radius or inline padding, for a container that draws its own. Neither shows a focus box
+// unless `focusRing` is set: the fill or the container carries the focus, and `focusRing` brings the
+// soft focus halo back. It is off by default for all three. An outline field without it still takes
+// the ring color on its edge when focused.
+const VARIANT: Record<Variant, string> = {
+  outline: "",
+  soft: "border-transparent bg-muted hover:border-transparent hover:bg-muted/70 data-filled:bg-muted",
+  bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent data-filled:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:text-destructive",
+};
+
+// No halo. An outline field still takes the ring color on its edge when focused, which is its
+// focus mark; soft and bare keep no edge, and an invalid soft field keeps its red one.
+const QUIET_FOCUS: Record<Variant, string> = {
+  outline: "focus-visible:outline-none!",
+  soft: "focus-visible:outline-none! [&:not([aria-invalid=true],[data-invalid])]:focus-visible:border-transparent!",
+  bare: "focus-visible:outline-none!",
+};
+
+// What `focusRing` puts back on a bare field: a rounded box with its inline padding, so the text
+// does not touch the halo.
+const BARE_RING = "rounded-(--ok-radius-control) px-2.5";
 
 // The heights are the control tokens, so an Input, a Button and a group sit level at every size.
 const HEIGHT: Record<Size, string> = {
@@ -77,6 +109,10 @@ type InputProps = Omit<React.ComponentProps<typeof InputPrimitive>, "className" 
   className?: string;
   /** Height from the control tokens: 28, 32 or 36 px. */
   size?: Size;
+  /** How the field looks: `outline` (default), `soft` with no edge, or `bare` with no box at all. */
+  variant?: Variant;
+  /** Shows the soft focus halo. Off by default for every variant. */
+  focusRing?: boolean;
   /** Turns typed Eastern Arabic digits into Western ones. On by default for `type="tel"`. */
   normalizeDigits?: boolean;
 };
@@ -89,8 +125,9 @@ function InputControl({
   autoComplete,
   normalizeDigits = type === "tel",
   ref,
+  className,
   ...props
-}: Omit<InputProps, "size">) {
+}: Omit<InputProps, "size" | "variant" | "focusRing">) {
   const composed = useComposedRefs(
     ref,
     warnWhenUnnamed,
@@ -105,6 +142,9 @@ function InputControl({
       data-ok-ltr={direction === "ltr" ? "" : undefined}
       inputMode={inputMode}
       autoComplete={autoComplete}
+      // Safari paints a search field with its own border and fill and ignores ours, unless the
+      // native appearance is taken off.
+      className={cn(type === "search" && "appearance-none", className)}
       {...props}
     />
   );
@@ -116,15 +156,25 @@ function InputControl({
 const TEXT = "pb-0.5 text-base placeholder:text-muted-foreground md:text-sm";
 const FILE = "file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium";
 
-function Input({ className, size = "default", ...props }: InputProps) {
+function Input({
+  className,
+  size = "default",
+  variant = "outline",
+  focusRing = false,
+  ...props
+}: InputProps) {
   return (
     <InputControl
+      data-variant={variant}
       className={cn(
         CONTROL_SURFACE,
-        "ok-focus-ring w-full min-w-0 px-2.5",
+        "ok-focus-field w-full min-w-0 px-2.5",
         TEXT,
         FILE,
         HEIGHT[size],
+        VARIANT[variant],
+        !focusRing && QUIET_FOCUS[variant],
+        variant === "bare" && focusRing && BARE_RING,
         className,
       )}
       {...props}
@@ -168,7 +218,10 @@ function InputGroup({
 }
 
 // The control of a group. The group draws the edge, the fill and the ring.
-function InputGroupInput({ className, ...props }: Omit<InputProps, "size">) {
+function InputGroupInput({
+  className,
+  ...props
+}: Omit<InputProps, "size" | "variant" | "focusRing">) {
   return <InputControl className={cn(BARE_CONTROL, "h-full px-2.5", TEXT, className)} {...props} />;
 }
 
@@ -262,8 +315,129 @@ function InputClear({
   );
 }
 
+// The providers an InputEmail suggests, the most common first.
+const EMAIL_DOMAINS = [
+  "gmail.com",
+  "outlook.com",
+  "hotmail.com",
+  "yahoo.com",
+  "icloud.com",
+  "proton.me",
+] as const;
+
+// What is typed before the @ is kept; the domains that start with what follows it are offered.
+// Nothing is offered for an empty name, and nothing once the address is one of the suggestions.
+function emailSuggestions(text: string, domains: readonly string[]) {
+  const at = text.indexOf("@");
+  const name = at < 0 ? text : text.slice(0, at);
+  if (!name || /\s/.test(name)) return [];
+  const typed = at < 0 ? "" : text.slice(at + 1).toLowerCase();
+  return domains.flatMap((domain) =>
+    domain.startsWith(typed) && `${name}@${domain}` !== text ? [`${name}@${domain}`] : [],
+  );
+}
+
+type InputEmailProps = Omit<
+  React.ComponentProps<typeof AutocompleteInput>,
+  "className" | "type" | "size" | "name" | "disabled" | "required" | "onChange"
+> & {
+  className?: string;
+  /** Height from the control tokens: 28, 32 or 36 px. */
+  size?: Size;
+  /** The providers to suggest after the @. Left out, the common ones; empty turns suggestions off. */
+  domains?: readonly string[];
+  value?: string;
+  defaultValue?: string;
+  /** Called with the new text, typed or picked. */
+  onValueChange?: (value: string) => void;
+  name?: string;
+  disabled?: boolean;
+  readOnly?: boolean;
+  required?: boolean;
+};
+
+// An email field that finishes the address: type a name and the providers are offered below it, type
+// part of a provider after the @ and the list narrows. The text stays free: anything typed is a
+// value, so an address on another domain is just typed out. It is a UI SDK Autocomplete, so the
+// keys, the focus and the announcements are the list's own. Its code is only loaded by whoever
+// imports InputEmail.
+function InputEmail({
+  className,
+  size = "default",
+  domains = EMAIL_DOMAINS,
+  value,
+  defaultValue = "",
+  onValueChange,
+  name,
+  disabled,
+  readOnly,
+  required,
+  ref,
+  ...props
+}: InputEmailProps) {
+  const messages = useMessages();
+  const [own, setOwn] = React.useState(defaultValue);
+  const text = value ?? own;
+  const items = React.useMemo(() => emailSuggestions(text, domains), [text, domains]);
+  const composed = useComposedRefs(ref, warnWhenUnnamed);
+  return (
+    <Autocomplete
+      value={text}
+      onValueChange={(next) => {
+        setOwn(next);
+        onValueChange?.(next);
+      }}
+      items={items}
+      filter={false}
+      name={name}
+      disabled={disabled}
+      readOnly={readOnly}
+      required={required}
+    >
+      <AutocompleteInput
+        ref={composed}
+        type="email"
+        dir="ltr"
+        data-ok-ltr=""
+        inputMode="email"
+        autoComplete="email"
+        autoCapitalize="none"
+        spellCheck={false}
+        className={cn(
+          CONTROL_SURFACE,
+          "ok-focus-field w-full min-w-0 px-2.5",
+          TEXT,
+          HEIGHT[size],
+          className,
+        )}
+        {...props}
+      />
+      <AutocompleteContent
+        sideOffset={4}
+        className="ok-popup ok-text m-0 max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]"
+      >
+        <AutocompleteList aria-label={messages.emailSuggestions}>
+          {items.map((item) => (
+            <AutocompleteItem
+              key={item}
+              value={item}
+              dir="ltr"
+              data-ok-ltr=""
+              className="flex cursor-default items-center rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
+            >
+              {item}
+            </AutocompleteItem>
+          ))}
+        </AutocompleteList>
+      </AutocompleteContent>
+    </Autocomplete>
+  );
+}
+
 export {
+  EMAIL_DOMAINS,
   Input,
+  InputEmail,
   InputClear,
   InputGroup,
   InputGroupAddon,
@@ -272,4 +446,4 @@ export {
   inputGroupAddonVariants,
   inputGroupVariants,
 };
-export type { InputProps };
+export type { InputEmailProps, InputProps };

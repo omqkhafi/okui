@@ -7,7 +7,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { declarations, findRule } from "../../scripts/css";
 import { buttonVariants } from "../../registry/okui/components/button";
 import {
+  EMAIL_DOMAINS,
   Input,
+  InputEmail,
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
@@ -361,5 +363,34 @@ describe("registry items", () => {
         expect(dependency).toMatch(/^@?[^@]+@\d+\.\d+\.\d+(-[\w.]+)?$/);
       expect(item(name).dependencies).toContain("@ui-sdk/react@0.1.0-beta.24");
     }
+  });
+});
+
+describe("InputEmail", () => {
+  test("is an email field that reads left to right and is a combobox for the list", () => {
+    const html = renderToStaticMarkup(<InputEmail aria-label="Email" />);
+    expect(html).toContain('type="email"');
+    expect(html).toContain('dir="ltr"');
+    expect(html).toContain("data-ok-ltr");
+    expect(html).toContain('inputMode="email"');
+    expect(html).toContain('role="combobox"');
+  });
+
+  test("keeps the text it is given and submits it under its name", () => {
+    const html = renderToStaticMarkup(
+      <InputEmail aria-label="Email" name="email" defaultValue="ada@example.com" />,
+    );
+    expect(html).toContain('value="ada@example.com"');
+    expect(html).toContain('name="email"');
+  });
+
+  test("offers the common providers, most common first, and the list is exported", () => {
+    expect(EMAIL_DOMAINS[0]).toBe("gmail.com");
+    expect(new Set(EMAIL_DOMAINS).size).toBe(EMAIL_DOMAINS.length);
+  });
+
+  test("the list is named in both languages", () => {
+    expect(en.emailSuggestions.length).toBeGreaterThan(0);
+    expect(ar.emailSuggestions).not.toBe(en.emailSuggestions);
   });
 });

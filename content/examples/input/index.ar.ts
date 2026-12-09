@@ -6,6 +6,8 @@ import ExampleDigitsOff from "./digits-off.ar";
 import ExampleDigitsTel from "./digits-tel.ar";
 import ExampleDigitsText from "./digits-text.ar";
 import ExampleDisabled from "./disabled.ar";
+import ExampleEmailControlled from "./email-controlled.ar";
+import ExampleEmailDomains from "./email-domains.ar";
 import ExampleFilled from "./filled.ar";
 import ExampleForm from "./form.ar";
 import ExampleGroupButton from "./group-button.ar";
@@ -38,6 +40,12 @@ import ExampleTypeText from "./type-text.ar";
 import ExampleTypeTime from "./type-time.ar";
 import ExampleTypeUrl from "./type-url.ar";
 import ExampleValid from "./valid.ar";
+import ExampleVariantBarePlain from "./variant-bare-plain.ar";
+import ExampleVariantBareRing from "./variant-bare-ring.ar";
+import ExampleVariantOutlinePlain from "./variant-outline-plain.ar";
+import ExampleVariantOutlineRing from "./variant-outline-ring.ar";
+import ExampleVariantSoftPlain from "./variant-soft-plain.ar";
+import ExampleVariantSoftRing from "./variant-soft-ring.ar";
 
 export const examples = {
   basic: ExampleBasic,
@@ -46,6 +54,8 @@ export const examples = {
   "digits-tel": ExampleDigitsTel,
   "digits-text": ExampleDigitsText,
   disabled: ExampleDisabled,
+  "email-controlled": ExampleEmailControlled,
+  "email-domains": ExampleEmailDomains,
   filled: ExampleFilled,
   form: ExampleForm,
   "group-button": ExampleGroupButton,
@@ -78,4 +88,10 @@ export const examples = {
   "type-time": ExampleTypeTime,
   "type-url": ExampleTypeUrl,
   valid: ExampleValid,
+  "variant-bare-plain": ExampleVariantBarePlain,
+  "variant-bare-ring": ExampleVariantBareRing,
+  "variant-outline-plain": ExampleVariantOutlinePlain,
+  "variant-outline-ring": ExampleVariantOutlineRing,
+  "variant-soft-plain": ExampleVariantSoftPlain,
+  "variant-soft-ring": ExampleVariantSoftRing,
 } as const;

@@ -397,12 +397,25 @@
   }
 }
 
-/* The ring of a group that holds a text control. Only the control's focus counts, so a button
+/* The focus of a text control is quiet: the edge takes the ring color and a soft halo sits against
+   it, with no gap. The offset ring of ok-focus-ring is for things that have no edge of their own. */
+@utility ok-focus-field {
+  &:focus-visible,
+  &:focus-visible:hover {
+    border-color: var(--ok-ring-color);
+    outline: var(--ok-ring-width) solid color-mix(in oklab, var(--ok-ring-color) 25%, transparent);
+    outline-offset: 0;
+  }
+}
+
+/* The same for a group that holds a text control. Only the control's focus counts, so a button
    inside the group keeps its own ring. */
 @utility ok-focus-ring-group {
-  &:has(input:focus-visible, textarea:focus-visible) {
-    outline: var(--ok-ring-width) solid var(--ok-ring-color);
-    outline-offset: var(--ok-ring-offset);
+  &:has(input:focus-visible, textarea:focus-visible),
+  &:has(input:focus-visible, textarea:focus-visible):hover {
+    border-color: var(--ok-ring-color);
+    outline: var(--ok-ring-width) solid color-mix(in oklab, var(--ok-ring-color) 25%, transparent);
+    outline-offset: 0;
   }
 }
 

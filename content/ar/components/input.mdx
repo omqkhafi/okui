@@ -20,13 +20,15 @@ related:
 
 <PropsTable>
 
-| الخاصية           | النوع                       | الافتراضي      | الوصف                                                     |
-| ----------------- | --------------------------- | -------------- | --------------------------------------------------------- |
-| `size`            | `"sm" \| "default" \| "lg"` | `"default"`    | الارتفاع من رموز `--ok-control-*`: ‏28 أو 32 أو 36 بكسل.  |
-| `type`            | `string`                    | `"text"`       | نوع `input` أصلي. ويحدد الاتجاه أيضًا.                     |
-| `dir`             | `"ltr" \| "rtl" \| "auto"`  | بحسب النوع     | `auto` للنص والبحث، و`ltr` لأنواع الهوية. اضبطها للتجاوز. |
-| `normalizeDigits` | `boolean`                   | `true` لـ`tel` | يحوّل الأرقام العربية الشرقية المكتوبة إلى غربية.          |
-| `onValueChange`   | `(value: string) => void`   | لا شيء         | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML.  |
+| الخاصية           | النوع                           | الافتراضي      | الوصف                                                             |
+| ----------------- | ------------------------------- | -------------- | ----------------------------------------------------------------- |
+| `variant`         | `"outline" \| "soft" \| "bare"` | `"outline"`    | الشكل: حدّ وتعبئة خفيفة، أو تعبئة بلا حدّ، أو بلا صندوق إطلاقًا.     |
+| `focusRing`       | `boolean`                       | `false`        | يُظهر هالة التركيز الخفيفة. معطّلة في كل الأشكال، ومن أرادها فعّلها. |
+| `size`            | `"sm" \| "default" \| "lg"`     | `"default"`    | الارتفاع من رموز `--ok-control-*`: ‏28 أو 32 أو 36 بكسل.          |
+| `type`            | `string`                        | `"text"`       | نوع `input` أصلي. ويحدد الاتجاه أيضًا.                             |
+| `dir`             | `"ltr" \| "rtl" \| "auto"`      | بحسب النوع     | `auto` للنص والبحث، و`ltr` لأنواع الهوية. اضبطها للتجاوز.         |
+| `normalizeDigits` | `boolean`                       | `true` لـ`tel` | يحوّل الأرقام العربية الشرقية المكتوبة إلى غربية.                  |
+| `onValueChange`   | `(value: string) => void`       | لا شيء         | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML.          |
 
 </PropsTable>
 
@@ -46,7 +48,7 @@ related:
 
 ### InputGroupInput {/* #api-input-group-input */}
 
-الحقل داخل المجموعة. يأخذ خصائص Input عدا `size`، وليس له حافة خاصة.
+الحقل داخل المجموعة. يأخذ خصائص Input عدا `size` و`variant`، وليس له حافة خاصة.
 
 ### InputGroupAddon {/* #api-input-group-addon */}
 
@@ -84,6 +86,22 @@ related:
 
 زر `button` أصلي. وأبناؤه يحلّون محل الأيقونة الافتراضية.
 
+### InputEmail {/* #api-input-email */}
+
+<PropsTable>
+
+| الخاصية         | النوع                       | الافتراضي       | الوصف                                                                   |
+| --------------- | --------------------------- | --------------- | ----------------------------------------------------------------------- |
+| `domains`       | `readonly string[]`         | `EMAIL_DOMAINS` | المزوّدون المقترحون بعد @. وقائمة فارغة توقف الاقتراحات.                 |
+| `size`          | `"sm" \| "default" \| "lg"` | `"default"`     | الارتفاع من رموز `--ok-control-*`، كما في حقل الإدخال.                  |
+| `value`         | `string`                    | لا شيء          | النص، للتحكم فيه. و`defaultValue` يضبطه في البداية.                     |
+| `onValueChange` | `(value: string) => void`   | لا شيء          | يُستدعى بالنص الجديد، مكتوبًا أو مختارًا من القائمة.                       |
+| `name`          | `string`                    | لا شيء          | الاسم الذي يُرسل به النص. وتعمل `disabled` و`readOnly` و`required` أيضًا. |
+
+</PropsTable>
+
+حقل بريد إلكتروني يُكمل العنوان. و`EMAIL_DOMAINS` مُصدَّر: Gmail وOutlook وHotmail وYahoo وiCloud وProton. وبقية خصائص `input` تمرّ إليه. وهو مبنيّ على Autocomplete من UI SDK.
+
 ## الاستخدام {/* #usage */}
 
 يثبّت تثبيت حقل الإدخال معه الأساس والتغذية الراجعة والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`@hugeicons/core-free-icons` و`class-variance-authority`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. ولا يعتمد على الزر ولا على منطقة النص.
@@ -101,7 +119,7 @@ import { Label } from "@/components/okui/label";
 <Input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
 ```
 
-حقل الإدخال مبني على Input من UI SDK ويعرض عنصر `input` أصليًا. استخدمه كما في HTML: تعمل `value` و`defaultValue` و`onChange` و`name` و`type` و`placeholder` و`required` و`disabled` و`form`. وليس له أنماط.
+حقل الإدخال مبني على Input من UI SDK ويعرض عنصر `input` أصليًا. استخدمه كما في HTML: تعمل `value` و`defaultValue` و`onChange` و`name` و`type` و`placeholder` و`required` و`disabled` و`form`. ويحدّد `variant` شكله.
 
 يحتاج حقل الإدخال إلى تسمية ظاهرة أو `aria-label`. وفي التطوير، تُسجَّل رسالة تحذير عند غياب الاسم خارج الحقل.
 
@@ -132,6 +150,25 @@ import { Label } from "@/components/okui/label";
 `onValueChange` إضافة تعطي النص الجديد بدل الحدث. وتعمل `onChange` كما في HTML.
 
 <ComponentPreview name="input/on-value-change" />
+
+## الأشكال {/* #variants */}
+
+`outline` حقل بحدّ وتعبئة خفيفة. و`soft` بلا حدّ وله تعبئة فقط، ويعود الحدّ عند عدم صلاحية الحقل فقط. و`bare` حقل النص وحده بلا حدّ ولا تعبئة ولا استدارة ولا حشوة أفقية، لحاوية من عندك، فعلى الحاوية إظهار التركيز. ولا يرسم التمرير ولا التركيز حدًّا ولا هالة على `soft` أو `bare`. وهالة التركيز الخفيفة معطّلة في الثلاثة، ويفعّلها `focusRing`. وحقل `outline` بدونها يأخذ لون الحلقة على حدّه عند التركيز. ويأخذ الحقل المجرد مع الهالة صندوقًا مستديرًا وحشوته الأفقية المعتادة كي لا يلامسها النص. والخيار الثاني بجانب التبويبات أدناه يعرض كلًّا منها مع الهالة وبدونها.
+
+### محدّد {/* #variant-outline */}
+
+<ComponentPreview name="input/variant-outline-plain" group="حلقة التركيز" option="بدون حلقة" />
+<ComponentPreview name="input/variant-outline-ring" group="حلقة التركيز" option="مع حلقة" />
+
+### ناعم {/* #variant-soft */}
+
+<ComponentPreview name="input/variant-soft-plain" group="حلقة التركيز" option="بدون حلقة" />
+<ComponentPreview name="input/variant-soft-ring" group="حلقة التركيز" option="مع حلقة" />
+
+### مجرد {/* #variant-bare */}
+
+<ComponentPreview name="input/variant-bare-plain" group="حلقة التركيز" option="بدون حلقة" />
+<ComponentPreview name="input/variant-bare-ring" group="حلقة التركيز" option="مع حلقة" />
 
 ## الأحجام {/* #sizes */}
 
@@ -224,6 +261,18 @@ import { Label } from "@/components/okui/label";
 ### وقت {/* #type-time */}
 
 <ComponentPreview name="input/type-time" />
+
+## اقتراحات البريد {/* #email */}
+
+اكتب اسمًا فيقترح `InputEmail` المزوّدين الشائعين تحت الحقل، واكتب جزءًا من المزوّد بعد @ فتضيق القائمة. تتنقل بين الاقتراحات بمفاتيح الأسهم، ويملأ Enter العنوان، ويغلق Escape القائمة. والنص حرّ، فيُكتب عنوان على أي نطاق آخر كما هو، والحقل بالنسبة إلى النموذج والمتصفح حقل `type="email"` عادي. ويُقرأ من اليسار إلى اليمين ويقع عند حافة البداية كأي حقل بريد.
+
+### نطاقاتك أنت {/* #email-domains */}
+
+<ComponentPreview name="input/email-domains" />
+
+### متحكَّم به {/* #email-controlled */}
+
+<ComponentPreview name="input/email-controlled" />
 
 ## الأرقام {/* #digits */}
 
