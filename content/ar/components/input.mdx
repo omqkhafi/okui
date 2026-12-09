@@ -229,6 +229,71 @@ related:
 
 </PropsTable>
 
+### DateInput {/* #api-date-input */}
+
+تاريخ يُكتب جزءًا جزءًا، من `@/components/okui/date-input`. وليس `Input` ولا يقبل غير الخصائص التالية.
+
+<PropsTable>
+
+| الخاصية         | النوع                                                | الافتراضي       | الوصف                                                                                                               |
+| --------------- | ---------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `value`         | `string \| null`                                     | لا شيء          | التاريخ، أو `null` ما دام جزء فارغًا. استعملها مع `onValueChange`.                                                   |
+| `defaultValue`  | `string \| null`                                     | لا شيء          | القيمة قبل أن يُكتب شيء. وإعادة ضبط النموذج ترجع إليها.                                                              |
+| `onValueChange` | `(value: string \| null) => void`                    | لا شيء          | تُستدعى بكل قيمة كاملة، وبـ`null` حين يُمسح جزء.                                                                      |
+| `granularity`   | `"day" \| "hour" \| "minute" \| "second"`            | `"day"`         | أصغر جزء يعرضه. والثلاثة الأخيرة تضيف الوقت.                                                                        |
+| `hourCycle`     | `12 \| 24`                                           | حسب اللغة       | نظام 12 أو 24 ساعة للوقت.                                                                                           |
+| `min`           | `string`                                             | لا شيء          | أبكر تاريخ. والتاريخ قبله خطأ ويُشرح تحت الحقل.                                                                      |
+| `max`           | `string`                                             | لا شيء          | آخر تاريخ. والتاريخ بعده خطأ ويُشرح تحت الحقل.                                                                       |
+| `unavailable`   | `DateMatchers`                                       | لا شيء          | تواريخ لا يمكن اختيارها: تواريخ أو `{ from, to }` أو `{ weekday }` أو `{ before }` أو `{ after }` أو دالة أو قائمة. |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`     | الارتفاع، من رموز عناصر التحكم.                                                                                     |
+| `fullWidth`     | `boolean`                                            | `false`         | يملأ عرض حاويته.                                                                                                    |
+| `invalid`       | `boolean`                                            | مفعّل مع `error` | يعلّم القيمة خطأ: تحمرّ الحافة ويهتز الحقل مرة.                                                                       |
+| `success`       | `boolean`                                            | `false`         | تأخذ الحافة لون النجاح.                                                                                             |
+| `loading`       | `boolean`                                            | `false`         | دائرة تحميل في النهاية أثناء فحص القيمة.                                                                            |
+| `error`         | `ReactNode`                                          | لا شيء          | لماذا القيمة خطأ، تحت الحقل، مربوطة به وتُقرأ تنبيهًا.                                                                |
+| `clearable`     | `boolean`                                            | `false`         | زر في النهاية يفرّغ الأجزاء كلها.                                                                                    |
+| `locale`        | `string`                                             | لغة الصفحة      | اللغة التي يعرض ترتيبها وفواصلها وساعتها.                                                                           |
+| `name`          | `string`                                             | لا شيء          | الاسم الذي يرسل به النموذج القيمة، بصيغة ISO.                                                                       |
+| `form`          | `string`                                             | لا شيء          | معرّف النموذج الذي ينتمي إليه الحقل حين يكون خارجه.                                                                  |
+| `required`      | `boolean`                                            | `false`         | يلزم قيمة قبل إرسال النموذج.                                                                                        |
+| `disabled`      | `boolean`                                            | `false`         | لا يُركَّز عليه ولا يتغير ولا يُرسل.                                                                                    |
+| `readOnly`      | `boolean`                                            | `false`         | لا يتغير، لكن يُركَّز عليه ويُرسل.                                                                                      |
+| `autoFocus`     | `boolean`                                            | `false`         | يضع المؤشر في الجزء الأول حين يظهر.                                                                                 |
+
+</PropsTable>
+
+### TimeInput {/* #api-time-input */}
+
+وقت يُكتب جزءًا جزءًا، من الملف نفسه. يقبل خصائص `DateInput` نفسها عدا `unavailable`، مع وقت في `min` و`max`.
+
+<PropsTable>
+
+| الخاصية         | النوع                                                | الافتراضي       | الوصف                                                             |
+| --------------- | ---------------------------------------------------- | --------------- | ----------------------------------------------------------------- |
+| `value`         | `string \| null`                                     | لا شيء          | التاريخ، أو `null` ما دام جزء فارغًا. استعملها مع `onValueChange`. |
+| `defaultValue`  | `string \| null`                                     | لا شيء          | القيمة قبل أن يُكتب شيء. وإعادة ضبط النموذج ترجع إليها.            |
+| `onValueChange` | `(value: string \| null) => void`                    | لا شيء          | تُستدعى بكل قيمة كاملة، وبـ`null` حين يُمسح جزء.                    |
+| `granularity`   | `"hour" \| "minute" \| "second"`                     | `"minute"`      | أصغر جزء يعرضه.                                                   |
+| `hourCycle`     | `12 \| 24`                                           | حسب اللغة       | نظام 12 أو 24 ساعة.                                               |
+| `min`           | `string`                                             | لا شيء          | أبكر وقت، مثل `"09:00"`.                                          |
+| `max`           | `string`                                             | لا شيء          | آخر وقت، مثل `"17:30"`.                                           |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`     | الارتفاع، من رموز عناصر التحكم.                                   |
+| `fullWidth`     | `boolean`                                            | `false`         | يملأ عرض حاويته.                                                  |
+| `invalid`       | `boolean`                                            | مفعّل مع `error` | يعلّم القيمة خطأ: تحمرّ الحافة ويهتز الحقل مرة.                     |
+| `success`       | `boolean`                                            | `false`         | تأخذ الحافة لون النجاح.                                           |
+| `loading`       | `boolean`                                            | `false`         | دائرة تحميل في النهاية أثناء فحص القيمة.                          |
+| `error`         | `ReactNode`                                          | لا شيء          | لماذا القيمة خطأ، تحت الحقل، مربوطة به وتُقرأ تنبيهًا.              |
+| `clearable`     | `boolean`                                            | `false`         | زر في النهاية يفرّغ الأجزاء كلها.                                  |
+| `locale`        | `string`                                             | لغة الصفحة      | اللغة التي يعرض ترتيبها وفواصلها وساعتها.                         |
+| `name`          | `string`                                             | لا شيء          | الاسم الذي يرسل به النموذج القيمة، بصيغة ISO.                     |
+| `form`          | `string`                                             | لا شيء          | معرّف النموذج الذي ينتمي إليه الحقل حين يكون خارجه.                |
+| `required`      | `boolean`                                            | `false`         | يلزم قيمة قبل إرسال النموذج.                                      |
+| `disabled`      | `boolean`                                            | `false`         | لا يُركَّز عليه ولا يتغير ولا يُرسل.                                  |
+| `readOnly`      | `boolean`                                            | `false`         | لا يتغير، لكن يُركَّز عليه ويُرسل.                                    |
+| `autoFocus`     | `boolean`                                            | `false`         | يضع المؤشر في الجزء الأول حين يظهر.                               |
+
+</PropsTable>
+
 ## الاستخدام {/* #usage */}
 
 يثبّت تثبيت حقل الإدخال معه الأساس والتغذية الراجعة والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`@hugeicons/core-free-icons` و`class-variance-authority`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. ولا يعتمد على الزر ولا على منطقة النص.
@@ -1043,9 +1108,143 @@ import { Label } from "@/components/okui/label";
 
 <ComponentPreview name="input/type-date" />
 
+التاريخ هو `DateInput`، من `@/components/okui/date-input`. يُكتب جزءًا جزءًا بالترتيب الذي تكتبه به لغة الصفحة: كل من اليوم والشهر والسنة حقل صغير قائم بنفسه، وكتابة جزء تنقلك إلى التالي. ومفتاحا السهم يغيّران الجزء، و Page Up و Page Down يغيّرانه أكثر، والتاريخ الملصق مثل `2026-11-02` يملأ الأجزاء كلها. وهو مبني على Date Input من UI SDK، وله حافة كل حقل وتعبئته وارتفاعاته وحالاته. وقيمته تاريخ ISO، `"2026-11-02"`، كما يعطي الحقل الأصلي. والأرقام دائمًا من 0 إلى 9 والتقويم ميلادي، فالقيمة تعني التاريخ نفسه في كل مكان. وللاختيار من تقويم أيضًا استعمل [منتقي التاريخ](/components/date-picker).
+
+ويُقرأ الحقل من اليسار إلى اليمين في كل اللغات: فالتاريخ أرقام. وليس `Input`، فله خياراته الخاصة أدناه.
+
+### حقل أصلي {/* #date-field */}
+
+الحقل الأصلي للتاريخ هو `Input` مع `type="date"`. يرسمه المتصفح، فيختلف شكله من متصفح إلى آخر ولا يقبل أيًّا من الخيارات التالية.
+
+<ComponentPreview name="input/date-field" />
+
+### القيمة {/* #date-value */}
+
+القيمة `null` حتى يحمل كل جزء شيئًا، فلا يرى التطبيق إلا تواريخ كاملة. و`onValueChange` تُستدعى بكل تاريخ كامل، وبـ`null` حين يُمسح جزء. أمسكها بـ`value` أو ابدأها بـ`defaultValue`.
+
+<ComponentPreview name="input/date-value" />
+
+### الحدود {/* #date-limits */}
+
+`min` و`max` تأخذان تواريخ ISO. والتاريخ خارجهما يحمرّ به الحقل ويُقال سبب ذلك تحته بلغة الصفحة، والنموذج الذي فيه لا يُرسل.
+
+<ComponentPreview name="input/date-limits" />
+
+### تواريخ غير متاحة {/* #date-unavailable */}
+
+`unavailable` تسمّي التواريخ التي لا يمكن اختيارها: تاريخًا، أو `{ from, to }` للأيام بين تاريخين، أو `{ weekday: [5, 6] }` لأيام الأسبوع (0 هو الأحد)، أو `{ before }` أو `{ after }` أو دالة أو قائمة بها. والتقويم ومنتقي التاريخ يأخذان الشيء نفسه.
+
+<ComponentPreview name="input/date-unavailable" />
+
+### التاريخ والوقت {/* #date-time */}
+
+`granularity` هو `"day"` (الافتراضي) أو `"hour"` أو `"minute"` أو `"second"`. والثلاثة الأخيرة تضيف الوقت، وتصير القيمة تاريخًا ووقتًا محليين مثل `"2026-11-02T14:30"`. و`hourCycle` يختار نظام 12 أو 24 ساعة؛ ومن دونه تقرر اللغة. وللوقت وحده استعمل [حقل الوقت](#type-time).
+
+<ComponentPreview name="input/date-time" />
+
+### اللغة {/* #date-locale */}
+
+ترتيب الأجزاء والفواصل يأتيان من `locale`، أو من لغة الصفحة إن تُرك. فيُكتب التاريخ نفسه بالترتيب الذي ينتظره من يتكلم تلك اللغة.
+
+<ComponentPreview name="input/date-locale" />
+
+### الأحجام {/* #date-sizes */}
+
+`size` هو `xs` أو `sm` أو `default` أو `lg` أو `xl` أو `2xl`، وهي ارتفاعات `Input` و`Button`، فتقف متساوية.
+
+#### صغير جدًا {/* #date-size-xs */}
+
+<ComponentPreview name="input/date-size-xs" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-xs-full" group="Width" option="Full width" />
+
+#### صغير {/* #date-size-sm */}
+
+<ComponentPreview name="input/date-size-sm" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-sm-full" group="Width" option="Full width" />
+
+#### الافتراضي {/* #date-size-default */}
+
+<ComponentPreview name="input/date-size-default" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-default-full" group="Width" option="Full width" />
+
+#### كبير {/* #date-size-lg */}
+
+<ComponentPreview name="input/date-size-lg" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-lg-full" group="Width" option="Full width" />
+
+#### كبير جدًا {/* #date-size-xl */}
+
+<ComponentPreview name="input/date-size-xl" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-xl-full" group="Width" option="Full width" />
+
+#### ضخم {/* #date-size-2xl */}
+
+<ComponentPreview name="input/date-size-2xl" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-2xl-full" group="Width" option="Full width" />
+
+### المسح {/* #date-clearable */}
+
+`clearable` يضيف زرًّا في النهاية يفرّغ الأجزاء كلها ويعيد المؤشر إلى الأول. ولا يظهر إلا ما دام شيء مكتوبًا، ولا في حقل معطّل أو للقراءة فقط.
+
+<ComponentPreview name="input/date-clearable" />
+
+### الحالات {/* #date-states */}
+
+`error` تقول لماذا التاريخ خطأ، تحت الحقل. فتحمرّ الحافة ويهتز الحقل مرة، وتُربط الرسالة بالحقل وتُقرأ تنبيهًا. و`invalid` يعلّمه خطأ دون رسالة. و`success` يعطي الحافة لون النجاح، و`loading` يضع دائرة تحميل في النهاية أثناء فحص التاريخ. والتاريخ خارج الحدود أو غير المتاح يعلّمه الحقل نفسه ويشرحه. و`disabled` و`readOnly` كما في أي حقل: والتاريخ المعطّل لا يُرسل.
+
+#### خطأ {/* #date-states-invalid */}
+
+<ComponentPreview name="input/date-invalid" />
+
+#### صحيح {/* #date-states-success */}
+
+<ComponentPreview name="input/date-success" />
+
+#### جارٍ الفحص {/* #date-states-loading */}
+
+<ComponentPreview name="input/date-loading" />
+
+#### للقراءة فقط {/* #date-states-readonly */}
+
+<ComponentPreview name="input/date-readonly" />
+
+#### معطّل {/* #date-states-disabled */}
+
+<ComponentPreview name="input/date-disabled" />
+
+### النماذج {/* #date-form */}
+
+`name` يرسل تاريخ ISO مع النموذج، و`required` يمنع الفارغ. والتاريخ المكتوب بعضه أقصر من أن يُرسل. والنص الذي يعرضه المتصفح حين يوقف النموذج هو نصه هو، بلغته. و`form` يربط حقلًا خارج النموذج به بمعرّفه، وإعادة ضبط النموذج تعيد التاريخ إلى `defaultValue`. واسم المجموعة هو `aria-label` أو `aria-labelledby` أو عنوان Field حولها، و«التاريخ» إن لم يكن شيء منها. وكل جزء زر دوّار باسم وحدته، والجزء الفارغ يُقرأ فارغًا.
+
+<ComponentPreview name="input/date-form" />
+
 ## حقل وقت {/* #type-time */}
 
 <ComponentPreview name="input/type-time" />
+
+الوقت هو `TimeInput`، من الملف نفسه الذي فيه `DateInput`. هو الساعة والدقائق، وعلى نظام 12 ساعة ص أو م بلغة الصفحة، كل منها جزء قائم بنفسه، بالمفاتيح والأحجام والحالات وخيارات النموذج نفسها للتاريخ. وقيمته `"14:30"`، أو `"14:30:15"` مع الثواني، و`null` ما دام جزء فارغًا. والحقل الأصلي للوقت هو `Input` مع `type="time"`.
+
+### حقل أصلي {/* #time-field */}
+
+<ComponentPreview name="input/time-field" />
+
+### الثواني {/* #time-seconds */}
+
+`granularity` هو `"hour"` أو `"minute"` (الافتراضي) أو `"second"`.
+
+<ComponentPreview name="input/time-seconds" />
+
+### الساعة {/* #time-clock */}
+
+`hourCycle` هو `12` أو `24`. ومن دونه تقرر اللغة.
+
+<ComponentPreview name="input/time-24" />
+
+### الحدود {/* #time-limits */}
+
+`min` و`max` تأخذان أوقاتًا مثل `"09:00"`. والوقت خارجهما يحمرّ به الحقل.
+
+<ComponentPreview name="input/time-limits" />
 
 ## الأرقام {/* #digits */}
 

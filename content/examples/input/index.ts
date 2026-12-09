@@ -26,6 +26,31 @@ import ExampleCodeResend from "./code-resend";
 import ExampleCodeSizes from "./code-sizes";
 import ExampleCodeSuccess from "./code-success";
 import ExampleControlled from "./controlled";
+import ExampleDateClearable from "./date-clearable";
+import ExampleDateDisabled from "./date-disabled";
+import ExampleDateField from "./date-field";
+import ExampleDateForm from "./date-form";
+import ExampleDateInvalid from "./date-invalid";
+import ExampleDateLimits from "./date-limits";
+import ExampleDateLoading from "./date-loading";
+import ExampleDateLocale from "./date-locale";
+import ExampleDateReadonly from "./date-readonly";
+import ExampleDateSize2xl from "./date-size-2xl";
+import ExampleDateSize2xlFull from "./date-size-2xl-full";
+import ExampleDateSizeDefault from "./date-size-default";
+import ExampleDateSizeDefaultFull from "./date-size-default-full";
+import ExampleDateSizeLg from "./date-size-lg";
+import ExampleDateSizeLgFull from "./date-size-lg-full";
+import ExampleDateSizeSm from "./date-size-sm";
+import ExampleDateSizeSmFull from "./date-size-sm-full";
+import ExampleDateSizeXl from "./date-size-xl";
+import ExampleDateSizeXlFull from "./date-size-xl-full";
+import ExampleDateSizeXs from "./date-size-xs";
+import ExampleDateSizeXsFull from "./date-size-xs-full";
+import ExampleDateSuccess from "./date-success";
+import ExampleDateTime from "./date-time";
+import ExampleDateUnavailable from "./date-unavailable";
+import ExampleDateValue from "./date-value";
 import ExampleDigitsArabic from "./digits-arabic";
 import ExampleDigitsOff from "./digits-off";
 import ExampleDigitsTel from "./digits-tel";
@@ -126,6 +151,10 @@ import ExampleTextScriptMany from "./text-script-many";
 import ExampleTextShortcut from "./text-shortcut";
 import ExampleTextSymbols from "./text-symbols";
 import ExampleTextSymbolsSet from "./text-symbols-set";
+import ExampleTime24 from "./time-24";
+import ExampleTimeField from "./time-field";
+import ExampleTimeLimits from "./time-limits";
+import ExampleTimeSeconds from "./time-seconds";
 import ExampleTypeCode from "./type-code";
 import ExampleTypeDate from "./type-date";
 import ExampleTypeEmail from "./type-email";
@@ -183,6 +212,31 @@ export const examples = {
   "code-sizes": ExampleCodeSizes,
   "code-success": ExampleCodeSuccess,
   controlled: ExampleControlled,
+  "date-clearable": ExampleDateClearable,
+  "date-disabled": ExampleDateDisabled,
+  "date-field": ExampleDateField,
+  "date-form": ExampleDateForm,
+  "date-invalid": ExampleDateInvalid,
+  "date-limits": ExampleDateLimits,
+  "date-loading": ExampleDateLoading,
+  "date-locale": ExampleDateLocale,
+  "date-readonly": ExampleDateReadonly,
+  "date-size-2xl": ExampleDateSize2xl,
+  "date-size-2xl-full": ExampleDateSize2xlFull,
+  "date-size-default": ExampleDateSizeDefault,
+  "date-size-default-full": ExampleDateSizeDefaultFull,
+  "date-size-lg": ExampleDateSizeLg,
+  "date-size-lg-full": ExampleDateSizeLgFull,
+  "date-size-sm": ExampleDateSizeSm,
+  "date-size-sm-full": ExampleDateSizeSmFull,
+  "date-size-xl": ExampleDateSizeXl,
+  "date-size-xl-full": ExampleDateSizeXlFull,
+  "date-size-xs": ExampleDateSizeXs,
+  "date-size-xs-full": ExampleDateSizeXsFull,
+  "date-success": ExampleDateSuccess,
+  "date-time": ExampleDateTime,
+  "date-unavailable": ExampleDateUnavailable,
+  "date-value": ExampleDateValue,
   "digits-arabic": ExampleDigitsArabic,
   "digits-off": ExampleDigitsOff,
   "digits-tel": ExampleDigitsTel,
@@ -283,6 +337,10 @@ export const examples = {
   "text-shortcut": ExampleTextShortcut,
   "text-symbols": ExampleTextSymbols,
   "text-symbols-set": ExampleTextSymbolsSet,
+  "time-24": ExampleTime24,
+  "time-field": ExampleTimeField,
+  "time-limits": ExampleTimeLimits,
+  "time-seconds": ExampleTimeSeconds,
   "type-code": ExampleTypeCode,
   "type-date": ExampleTypeDate,
   "type-email": ExampleTypeEmail,
