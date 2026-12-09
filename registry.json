@@ -579,6 +579,21 @@
           "path": "registry/okui/lib/url.ts",
           "type": "registry:lib",
           "target": "lib/okui/url.ts"
+        },
+        {
+          "path": "registry/okui/components/phone-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/phone-input.tsx"
+        },
+        {
+          "path": "registry/okui/lib/countries.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/countries.ts"
+        },
+        {
+          "path": "registry/okui/lib/phone.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/phone.ts"
         }
       ]
     },

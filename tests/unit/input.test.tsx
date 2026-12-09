@@ -344,6 +344,9 @@ describe("registry items", () => {
       "lib/okui/text-rules.ts",
       "lib/okui/shortcut.ts",
       "lib/okui/url.ts",
+      "components/okui/phone-input.tsx",
+      "lib/okui/countries.ts",
+      "lib/okui/phone.ts",
     ]);
   });
 

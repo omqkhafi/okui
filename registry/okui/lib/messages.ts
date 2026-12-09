@@ -51,6 +51,22 @@ export type Messages = {
   openLink: string;
   /** Said by a link field when what is typed is not a link it accepts. */
   invalidUrl: string;
+  /** The name of the button of a phone field that picks the country, before its code. */
+  countryCode: string;
+  /** The name of the search field in the list of countries. */
+  searchCountries: string;
+  /** Shown when no country matches what was typed in that search. */
+  noCountries: string;
+  /** The title of the group of countries a phone field puts first. */
+  commonCountries: string;
+  /** The title of the countries after them. */
+  otherCountries: string;
+  /** The name of the button of a phone field that dials the number. */
+  callNumber: string;
+  /** The name of the button of a phone field that opens a WhatsApp chat with the number. */
+  whatsappChat: string;
+  /** Said by a phone field when the number is not a whole number of its country. */
+  invalidPhone: string;
   /** The name of the list of addresses an email Input suggests. */
   emailSuggestions: string;
   tooltipPlainText: string;
@@ -96,6 +112,14 @@ export const en: Messages = {
   search: "Search",
   openLink: "Open link",
   invalidUrl: "Enter a valid link",
+  countryCode: "Country code",
+  searchCountries: "Search for a country or a code",
+  noCountries: "No country found",
+  commonCountries: "Common",
+  otherCountries: "Other countries",
+  callNumber: "Call this number",
+  whatsappChat: "Open a WhatsApp chat",
+  invalidPhone: "Enter a valid phone number",
   emailSuggestions: "Email suggestions",
   tooltipPlainText:
     "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
@@ -152,6 +176,14 @@ export const ar: Messages = {
   search: "بحث",
   openLink: "فتح الرابط",
   invalidUrl: "أدخل رابطًا صالحًا",
+  countryCode: "مفتاح الدولة",
+  searchCountries: "ابحث عن دولة أو مفتاح",
+  noCountries: "لا توجد دولة مطابقة",
+  commonCountries: "الأكثر استخدامًا",
+  otherCountries: "باقي الدول",
+  callNumber: "اتصال بهذا الرقم",
+  whatsappChat: "فتح محادثة في واتساب",
+  invalidPhone: "أدخل رقم هاتف صالحًا",
   emailSuggestions: "اقتراحات البريد الإلكتروني",
   tooltipPlainText:
     "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",

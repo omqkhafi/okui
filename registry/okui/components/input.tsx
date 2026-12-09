@@ -367,7 +367,9 @@ const space = (units: number) => `calc(var(--spacing) * ${units})`;
 // A key cap that is a combination is wider than a single key.
 const KBD_WIDE_ROOM = 16;
 // What a field puts in each affix before it is measured, so the first paint is close.
-const GUESS_START = "2.5rem";
+// A field that knows its prefix better (a phone field, whose code button has a known width) sets
+// `--ok-start-guess` on an element above it.
+const GUESS_START = "var(--ok-start-guess, 2.5rem)";
 const GUESS_SUFFIX = "2rem";
 
 type FieldLook = Pick<InputProps, "size" | "variant" | "focusRing" | "fullWidth">;
@@ -451,6 +453,9 @@ function useWidth(ref: React.RefObject<HTMLElement | null>, active: boolean): nu
   React.useLayoutEffect(() => {
     const element = ref.current;
     if (!active || !element || typeof ResizeObserver === "undefined") return;
+    // Measured at once, before the first paint, so the field does not draw with a guess and then
+    // move; the observer keeps it right as the content changes.
+    setWidth(element.offsetWidth);
     const watch = new ResizeObserver(() => setWidth(element.offsetWidth));
     watch.observe(element);
     return () => watch.disconnect();
@@ -565,6 +570,13 @@ function AdornedField({
   const hasSlot = shown !== null || loading !== undefined;
   const holds = shown !== null || loading === true;
   const hasStart = hasSlot || hasPrefix;
+  // The padding moves smoothly when something is added or taken away, but not as the field is first
+  // drawn: it is already where it belongs.
+  const [settled, setSettled] = React.useState(false);
+  React.useEffect(() => {
+    const frame = requestAnimationFrame(() => setSettled(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const startWidth = useWidth(startBox, hasPrefix);
   const suffixWidth = useWidth(suffixBox, hasSuffix);
 
@@ -657,7 +669,10 @@ function AdornedField({
         className={cn(
           fieldClass({ size, variant, focusRing, fullWidth }),
           // The key cap is under `peer` rules below: it is hidden once the field has text or focus.
-          "peer ps-(--ok-ps) pe-(--ok-pe) transition-[border-color,background-color,outline-color,padding-inline]",
+          "peer ps-(--ok-ps) pe-(--ok-pe)",
+          settled
+            ? "transition-[border-color,background-color,outline-color,padding-inline]"
+            : "transition-[border-color,background-color,outline-color]",
           // The spin buttons of a number field would sit under a suffix.
           props.type === "number" &&
             hasSuffix &&
