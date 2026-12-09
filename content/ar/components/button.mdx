@@ -19,22 +19,23 @@ related:
 
 <PropsTable>
 
-| الخاصية                 | النوع                                                                                | الافتراضي   | الوصف                                                                                          |
-| ----------------------- | ------------------------------------------------------------------------------------ | ----------- | ---------------------------------------------------------------------------------------------- |
-| `variant`               | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"`        | `"default"` | مظهر الزر.                                                                                     |
-| `size`                  | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` | الارتفاع من رموز `--ok-control-*`. أحجام الأيقونة مربعة وتحتاج `aria-label`.                   |
-| `ripple`                | `boolean`                                                                            | `false`     | تضيف تموّجًا عند الضغط.                                                                          |
-| `state`                 | `"idle" \| "loading" \| "success" \| "error"`                                        | لا شيء      | تتحكم في حالة النتيجة. وعند ضبطها تكون الغالبة دائمًا.                                          |
-| `loadingText`           | `string`                                                                             | لا شيء      | تحل محل التسمية أثناء التحميل.                                                                 |
-| `successText`           | `string`                                                                             | لا شيء      | تظهر نحو ثانية ونصف بعد إنجاز الوعد المعاد.                                                    |
-| `errorText`             | `string`                                                                             | لا شيء      | تظهر بعد رفض الوعد المعاد، حتى الضغطة التالية.                                                 |
-| `labels`                | `{ loading?: string; success?: string; error?: string }`                             | لا شيء      | تستبدل النصوص الافتراضية لهذا الزر. وتأتي الافتراضيات من الرسائل.                              |
-| `agentConfirm`          | `boolean \| string`                                                                  | `true`      | مع `variant="destructive"` تضبط `data-agent-confirm`. وتزيلها `false`، وتستبدل السلسلة الجملة. |
-| `onClick`               | `(event, { source }) => unknown`                                                     | لا شيء      | أعد وعدًا ليدخل الزر حالة الانتظار. وتخبرك `source` كيف ضُغط الزر.                               |
-| `disabled`              | `boolean`                                                                            | `false`     | توقف الضغطات وتُخرج الزر من ترتيب التبويب.                                                      |
-| `focusableWhenDisabled` | `boolean`                                                                            | `false`     | تُبقي الزر المعطَّل قابلًا للتركيز، مع `aria-disabled`.                                            |
-| `render`                | `ReactElement \| (props, state) => ReactElement`                                     | لا شيء      | تعرض عنصرًا آخر، مثل رابط. ولا يوجد `asChild`.                                                  |
-| `type`                  | `"button" \| "submit" \| "reset"`                                                    | `"button"`  | ما يفعله الزر الأصلي داخل النموذج.                                                             |
+| الخاصية                 | النوع                                                                                                                            | الافتراضي   | الوصف                                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
+| `variant`               | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"`                                                    | `"default"` | مظهر الزر.                                                                                     |
+| `size`                  | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "xl" \| "2xl" \| "icon-xl" \| "icon-2xl"` | `"default"` | الارتفاع من رموز `--ok-control-*`. أحجام الأيقونة مربعة وتحتاج `aria-label`.                   |
+| `fullWidth`             | `boolean`                                                                                                                        | `false`     | يملأ عرض حاويته.                                                                               |
+| `ripple`                | `boolean`                                                                                                                        | `false`     | تضيف تموّجًا عند الضغط.                                                                          |
+| `state`                 | `"idle" \| "loading" \| "success" \| "error"`                                                                                    | لا شيء      | تتحكم في حالة النتيجة. وعند ضبطها تكون الغالبة دائمًا.                                          |
+| `loadingText`           | `string`                                                                                                                         | لا شيء      | تحل محل التسمية أثناء التحميل.                                                                 |
+| `successText`           | `string`                                                                                                                         | لا شيء      | تظهر نحو ثانية ونصف بعد إنجاز الوعد المعاد.                                                    |
+| `errorText`             | `string`                                                                                                                         | لا شيء      | تظهر بعد رفض الوعد المعاد، حتى الضغطة التالية.                                                 |
+| `labels`                | `{ loading?: string; success?: string; error?: string }`                                                                         | لا شيء      | تستبدل النصوص الافتراضية لهذا الزر. وتأتي الافتراضيات من الرسائل.                              |
+| `agentConfirm`          | `boolean \| string`                                                                                                              | `true`      | مع `variant="destructive"` تضبط `data-agent-confirm`. وتزيلها `false`، وتستبدل السلسلة الجملة. |
+| `onClick`               | `(event, { source }) => unknown`                                                                                                 | لا شيء      | أعد وعدًا ليدخل الزر حالة الانتظار. وتخبرك `source` كيف ضُغط الزر.                               |
+| `disabled`              | `boolean`                                                                                                                        | `false`     | توقف الضغطات وتُخرج الزر من ترتيب التبويب.                                                      |
+| `focusableWhenDisabled` | `boolean`                                                                                                                        | `false`     | تُبقي الزر المعطَّل قابلًا للتركيز، مع `aria-disabled`.                                            |
+| `render`                | `ReactElement \| (props, state) => ReactElement`                                                                                 | لا شيء      | تعرض عنصرًا آخر، مثل رابط. ولا يوجد `asChild`.                                                  |
+| `type`                  | `"button" \| "submit" \| "reset"`                                                                                                | `"button"`  | ما يفعله الزر الأصلي داخل النموذج.                                                             |
 
 </PropsTable>
 
@@ -47,6 +48,7 @@ related:
 | الخاصية           | النوع                        | الافتراضي      | الوصف                                                 |
 | ----------------- | ---------------------------- | -------------- | ----------------------------------------------------- |
 | `orientation`     | `"horizontal" \| "vertical"` | `"horizontal"` | اتجاه المجموعة. وتضبط `data-orientation`.             |
+| `fullWidth`       | `boolean`                    | `false`        | يملأ عرض حاويته، وفي الصف تتقاسمه أجزاؤه بالتساوي.    |
 | `aria-label`      | `string`                     | لا شيء         | تسمّي المجموعة. وتحتاج إليها أو إلى `aria-labelledby`. |
 | `aria-labelledby` | `string`                     | لا شيء         | تسمّي المجموعة من عنصر آخر.                            |
 
@@ -133,27 +135,41 @@ import { Button, ButtonGroup } from "@/components/okui/button";
 
 ## الأحجام {/* #sizes */}
 
-تأتي الارتفاعات من رموز `--ok-control-*`: ‏32 بكسل افتراضيًا، و24 لـ `xs`، و28 لـ `sm`، و36 لـ `lg`. ونصف قطر الزوايا هو دائمًا `--ok-radius-control`، فتصل أنماط الشكل إلى كل حجم.
+تأتي الارتفاعات من رموز `--ok-control-*`: ‏32 بكسل افتراضيًا، و24 لـ `xs`، و28 لـ `sm`، و36 لـ `lg`، و40 لـ `xl`، و48 لـ `2xl`. ويتدرج نصف قطر الزوايا مع الحجم من `--ok-radius-control-xs` إلى `--ok-radius-control-2xl`، فتصل أنماط الشكل إلى كل حجم. والزر بعرض محتواه، و`fullWidth` يجعله يملأ حاويته، والخيار الثاني بجانب التبويبات يعرض كل حجم بالطريقتين. والخاصية نفسها موجودة في مجموعة الأزرار والتبديل ومجموعة التبديل والشارة.
 
 ### الافتراضي {/* #size-default */}
 
-<ComponentPreview name="button/size-default" />
+<ComponentPreview name="button/size-default" group="العرض" option="طبيعي" />
+<ComponentPreview name="button/size-default-full" group="العرض" option="عرض كامل" />
 
 ### صغير جدًا {/* #size-xs */}
 
-<ComponentPreview name="button/size-xs" />
+<ComponentPreview name="button/size-xs" group="العرض" option="طبيعي" />
+<ComponentPreview name="button/size-xs-full" group="العرض" option="عرض كامل" />
 
 ### صغير {/* #size-sm */}
 
-<ComponentPreview name="button/size-sm" />
+<ComponentPreview name="button/size-sm" group="العرض" option="طبيعي" />
+<ComponentPreview name="button/size-sm-full" group="العرض" option="عرض كامل" />
 
 ### كبير {/* #size-lg */}
 
-<ComponentPreview name="button/size-lg" />
+<ComponentPreview name="button/size-lg" group="العرض" option="طبيعي" />
+<ComponentPreview name="button/size-lg-full" group="العرض" option="عرض كامل" />
+
+### كبير جدًا {/* #size-xl */}
+
+<ComponentPreview name="button/size-xl" group="العرض" option="طبيعي" />
+<ComponentPreview name="button/size-xl-full" group="العرض" option="عرض كامل" />
+
+### ضخم {/* #size-2xl */}
+
+<ComponentPreview name="button/size-2xl" group="العرض" option="طبيعي" />
+<ComponentPreview name="button/size-2xl-full" group="العرض" option="عرض كامل" />
 
 ## أحجام الأيقونة {/* #icon-sizes */}
 
-أحجام الأيقونة وحدها مربعة: عرض كل منها كارتفاع الحجم المقابل أعلاه، فـ `icon` بعرض 32 بكسل، و`icon-xs` 24، و`icon-sm` 28، و`icon-lg` 36. وأعطِ كلًا منها `aria-label`.
+أحجام الأيقونة وحدها مربعة: عرض كل منها كارتفاع الحجم المقابل أعلاه، فـ `icon` بعرض 32 بكسل، و`icon-xs` 24، و`icon-sm` 28، و`icon-lg` 36، و`icon-xl` 40، و`icon-2xl` 48. وأعطِ كلًا منها `aria-label`.
 
 ### الافتراضي {/* #size-icon */}
 
@@ -170,6 +186,14 @@ import { Button, ButtonGroup } from "@/components/okui/button";
 ### كبير {/* #size-icon-lg */}
 
 <ComponentPreview name="button/size-icon-lg" />
+
+### كبير جدًا {/* #size-icon-xl */}
+
+<ComponentPreview name="button/size-icon-xl" />
+
+### ضخم {/* #size-icon-2xl */}
+
+<ComponentPreview name="button/size-icon-2xl" />
 
 ## الأيقونات {/* #icons */}
 
@@ -253,11 +277,13 @@ import { Button, ButtonGroup } from "@/components/okui/button";
 
 ### أزرار صغيرة {/* #group-size-sm */}
 
-<ComponentPreview name="button/group-size-sm" />
+<ComponentPreview name="button/group-size-sm" group="العرض" option="طبيعي" />
+<ComponentPreview name="button/group-size-sm-full" group="العرض" option="عرض كامل" />
 
 ### أزرار كبيرة {/* #group-size-lg */}
 
-<ComponentPreview name="button/group-size-lg" />
+<ComponentPreview name="button/group-size-lg" group="العرض" option="طبيعي" />
+<ComponentPreview name="button/group-size-lg-full" group="العرض" option="عرض كامل" />
 
 ## داخل المجموعة {/* #group-parts */}
 

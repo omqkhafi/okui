@@ -8,7 +8,9 @@ import ExampleGroupInput from "./group-input.ar";
 import ExampleGroupNested from "./group-nested.ar";
 import ExampleGroupSeparator from "./group-separator.ar";
 import ExampleGroupSizeLg from "./group-size-lg.ar";
+import ExampleGroupSizeLgFull from "./group-size-lg-full.ar";
 import ExampleGroupSizeSm from "./group-size-sm.ar";
+import ExampleGroupSizeSmFull from "./group-size-sm-full.ar";
 import ExampleGroupText from "./group-text.ar";
 import ExampleGroupVertical from "./group-vertical.ar";
 import ExampleIconEnd from "./icon-end.ar";
@@ -16,14 +18,24 @@ import ExampleIconOnly from "./icon-only.ar";
 import ExampleIconStart from "./icon-start.ar";
 import ExamplePending from "./pending.ar";
 import ExampleRipple from "./ripple.ar";
+import ExampleSize2xl from "./size-2xl.ar";
+import ExampleSize2xlFull from "./size-2xl-full.ar";
 import ExampleSizeDefault from "./size-default.ar";
+import ExampleSizeDefaultFull from "./size-default-full.ar";
 import ExampleSizeIcon from "./size-icon.ar";
+import ExampleSizeIcon2xl from "./size-icon-2xl.ar";
 import ExampleSizeIconLg from "./size-icon-lg.ar";
 import ExampleSizeIconSm from "./size-icon-sm.ar";
+import ExampleSizeIconXl from "./size-icon-xl.ar";
 import ExampleSizeIconXs from "./size-icon-xs.ar";
 import ExampleSizeLg from "./size-lg.ar";
+import ExampleSizeLgFull from "./size-lg-full.ar";
 import ExampleSizeSm from "./size-sm.ar";
+import ExampleSizeSmFull from "./size-sm-full.ar";
+import ExampleSizeXl from "./size-xl.ar";
+import ExampleSizeXlFull from "./size-xl-full.ar";
 import ExampleSizeXs from "./size-xs.ar";
+import ExampleSizeXsFull from "./size-xs-full.ar";
 import ExampleStateControlled from "./state-controlled.ar";
 import ExampleStateResult from "./state-result.ar";
 import ExampleVariantDefault from "./variant-default.ar";
@@ -42,7 +54,9 @@ export const examples = {
   "group-nested": ExampleGroupNested,
   "group-separator": ExampleGroupSeparator,
   "group-size-lg": ExampleGroupSizeLg,
+  "group-size-lg-full": ExampleGroupSizeLgFull,
   "group-size-sm": ExampleGroupSizeSm,
+  "group-size-sm-full": ExampleGroupSizeSmFull,
   "group-text": ExampleGroupText,
   "group-vertical": ExampleGroupVertical,
   "icon-end": ExampleIconEnd,
@@ -50,14 +64,24 @@ export const examples = {
   "icon-start": ExampleIconStart,
   pending: ExamplePending,
   ripple: ExampleRipple,
+  "size-2xl": ExampleSize2xl,
+  "size-2xl-full": ExampleSize2xlFull,
   "size-default": ExampleSizeDefault,
+  "size-default-full": ExampleSizeDefaultFull,
   "size-icon": ExampleSizeIcon,
+  "size-icon-2xl": ExampleSizeIcon2xl,
   "size-icon-lg": ExampleSizeIconLg,
   "size-icon-sm": ExampleSizeIconSm,
+  "size-icon-xl": ExampleSizeIconXl,
   "size-icon-xs": ExampleSizeIconXs,
   "size-lg": ExampleSizeLg,
+  "size-lg-full": ExampleSizeLgFull,
   "size-sm": ExampleSizeSm,
+  "size-sm-full": ExampleSizeSmFull,
+  "size-xl": ExampleSizeXl,
+  "size-xl-full": ExampleSizeXlFull,
   "size-xs": ExampleSizeXs,
+  "size-xs-full": ExampleSizeXsFull,
   "state-controlled": ExampleStateControlled,
   "state-result": ExampleStateResult,
   "variant-default": ExampleVariantDefault,

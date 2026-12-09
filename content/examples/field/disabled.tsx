@@ -6,7 +6,7 @@ export default function FieldDisabledExample() {
     <div className="w-full max-w-sm">
       <Field name="plan" disabled>
         <FieldLabel>Plan</FieldLabel>
-        <Input defaultValue="Team" />
+        <Input fullWidth defaultValue="Team" />
         <FieldDescription>Only an owner can change the plan.</FieldDescription>
       </Field>
     </div>

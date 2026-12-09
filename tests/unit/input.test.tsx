@@ -44,9 +44,12 @@ const modes = {
 
 describe("sizes are level with Button", () => {
   const pairs = [
+    ["xs", "xs"],
     ["sm", "sm"],
     ["default", "default"],
     ["lg", "lg"],
+    ["xl", "xl"],
+    ["2xl", "2xl"],
   ] as const;
   const height = (classes: string) => /(?:^|\s)h-\(--ok-control-(\w+)\)(?:\s|$)/.exec(classes)?.[1];
 
@@ -60,9 +63,12 @@ describe("sizes are level with Button", () => {
 
   test("a group takes its height from the same tokens", () => {
     for (const [size, token] of [
+      ["xs", "xs"],
       ["sm", "sm"],
       ["default", "md"],
       ["lg", "lg"],
+      ["xl", "xl"],
+      ["2xl", "2xl"],
     ] as const) {
       const html = renderToStaticMarkup(
         <InputGroup size={size}>

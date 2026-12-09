@@ -4,6 +4,7 @@ export default function InputTypeCodeExample() {
   return (
     <div className="w-full max-w-xs">
       <Input
+        fullWidth
         aria-label="Verification code"
         inputMode="numeric"
         autoComplete="one-time-code"

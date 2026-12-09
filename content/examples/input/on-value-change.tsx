@@ -9,6 +9,7 @@ export default function InputOnValueChangeExample() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
       <Input
+        fullWidth
         aria-label="Name"
         placeholder="Name"
         value={value}

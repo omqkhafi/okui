@@ -109,7 +109,7 @@ export function Harness() {
           <Button size="icon" aria-label="Add item" onClick={() => note("add")}>
             +
           </Button>
-          <Button size="xs">Extra small</Button>
+          <Button size="xs">Tiny</Button>
         </div>
         <div className="flex flex-wrap items-start gap-6">
           <ButtonGroup aria-label="Horizontal group" data-testid="group-h">

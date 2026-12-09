@@ -33,24 +33,30 @@ export default function FieldSignupFormExample() {
         <FieldGroup>
           <Field name="name">
             <FieldLabel>Full name</FieldLabel>
-            <Input required autoComplete="name" />
+            <Input fullWidth required autoComplete="name" />
             <FieldError />
           </Field>
           <Field name="email">
             <FieldLabel>Email</FieldLabel>
-            <Input type="email" required autoComplete="email" placeholder="name@example.com" />
+            <Input
+              fullWidth
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="name@example.com"
+            />
             <FieldDescription>We will send a confirmation to this address.</FieldDescription>
             <FieldError />
           </Field>
           <Field name="password">
             <FieldLabel>Password</FieldLabel>
-            <Input type="password" required minLength={8} autoComplete="new-password" />
+            <Input fullWidth type="password" required minLength={8} autoComplete="new-password" />
             <FieldError />
           </Field>
           <FieldSeparator />
           <Field name="bio">
             <FieldLabel optional>About you</FieldLabel>
-            <Textarea maxLength={200} />
+            <Textarea fullWidth maxLength={200} />
             <FieldDescription>Up to 200 characters.</FieldDescription>
             <FieldError />
           </Field>

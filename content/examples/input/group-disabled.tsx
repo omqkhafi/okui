@@ -8,7 +8,7 @@ import {
 export default function InputGroupDisabledExample() {
   return (
     <div className="w-full max-w-xs">
-      <InputGroup>
+      <InputGroup fullWidth>
         <InputGroupInput aria-label="Website" disabled defaultValue="example" />
         <InputGroupAddon>
           <InputGroupText>https://</InputGroupText>

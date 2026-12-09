@@ -70,8 +70,10 @@ const badgeVariants = cva(
         default: "h-5 px-2 text-xs",
         lg: "h-6 px-2.5 text-xs",
       },
+      /** Fills the width of its container. */
+      fullWidth: { true: "w-full", false: "" },
     },
-    defaultVariants: { variant: "default", size: "default" },
+    defaultVariants: { variant: "default", size: "default", fullWidth: false },
   },
 );
 
@@ -127,6 +129,7 @@ function Badge({
   className,
   variant = "default",
   size = "default",
+  fullWidth = false,
   render,
   animated = false,
   contentKey,
@@ -166,7 +169,7 @@ function Badge({
         "data-slot": "badge",
         "data-variant": variant,
         "data-size": size,
-        className: cn(badgeVariants({ variant, size }), className),
+        className: cn(badgeVariants({ variant, size, fullWidth }), className),
         ref: composed,
         children: animated ? (
           <React.Suspense fallback={body}>

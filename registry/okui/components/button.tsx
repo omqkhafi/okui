@@ -75,15 +75,22 @@ const buttonVariants = cva(
         xs: `[--ok-radius-self:var(--ok-radius-control-xs)] h-(--ok-control-xs) px-2 text-xs has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] ${HIT_DENSE}`,
         sm: `[--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] ${HIT}`,
         lg: `[--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
+        xl: `[--ok-radius-self:var(--ok-radius-control-xl)] h-(--ok-control-xl) px-3 text-base has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.125rem] ${HIT}`,
+        "2xl": `[--ok-radius-self:var(--ok-radius-control-2xl)] h-(--ok-control-2xl) px-4 text-lg has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.25rem] ${HIT}`,
         icon: `size-(--ok-control-md) [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
         "icon-xs": `[--ok-radius-self:var(--ok-radius-control-xs)] size-(--ok-control-xs) [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] ${HIT_DENSE}`,
         "icon-sm": `[--ok-radius-self:var(--ok-radius-control-sm)] size-(--ok-control-sm) [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] ${HIT}`,
         "icon-lg": `[--ok-radius-self:var(--ok-radius-control-lg)] size-(--ok-control-lg) [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
+        "icon-xl": `[--ok-radius-self:var(--ok-radius-control-xl)] size-(--ok-control-xl) [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.125rem] ${HIT}`,
+        "icon-2xl": `[--ok-radius-self:var(--ok-radius-control-2xl)] size-(--ok-control-2xl) [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.25rem] ${HIT}`,
       },
+      /** Fills the width of its container. */
+      fullWidth: { true: "w-full", false: "" },
     },
     defaultVariants: {
       variant: "default",
       size: "default",
+      fullWidth: false,
     },
   },
 );
@@ -162,6 +169,7 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  fullWidth = false,
   ripple = false,
   state: controlled,
   loadingText,
@@ -284,7 +292,7 @@ function Button({
       aria-disabled={blocked ? true : props["aria-disabled"]}
       // Our own text announces loading, so UI SDK's announcement would say it twice.
       pendingAnnouncement={overridden ? "" : (pendingAnnouncement ?? messages.loading)}
-      className={cn(buttonVariants({ variant, size }), className)}
+      className={cn(buttonVariants({ variant, size, fullWidth }), className)}
       onPointerDown={handlePointerDown}
       onClick={handleClick}
     >
@@ -473,9 +481,12 @@ const buttonGroupVariants = cva(
           "[&>[data-slot]~[data-slot]:not([popover])]:border-t-0",
         ],
       },
+      /** Fills the width of its container, and its parts share it equally in a row. */
+      fullWidth: { true: "w-full data-[orientation=horizontal]:*:flex-1", false: "" },
     },
     defaultVariants: {
       orientation: "horizontal",
+      fullWidth: false,
     },
   },
 );
@@ -483,6 +494,7 @@ const buttonGroupVariants = cva(
 function ButtonGroup({
   className,
   orientation = "horizontal",
+  fullWidth = false,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof buttonGroupVariants>) {
   const named = Boolean(props["aria-label"] || props["aria-labelledby"]);
@@ -494,7 +506,7 @@ function ButtonGroup({
       role="group"
       data-slot="button-group"
       data-orientation={orientation}
-      className={cn(buttonGroupVariants({ orientation }), className)}
+      className={cn(buttonGroupVariants({ orientation, fullWidth }), className)}
       {...props}
     />
   );

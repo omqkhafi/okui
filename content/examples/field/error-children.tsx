@@ -19,7 +19,7 @@ export default function FieldErrorChildrenExample() {
     >
       <Field name="coupon" invalid={message ? true : undefined}>
         <FieldLabel>Coupon code</FieldLabel>
-        <Input autoComplete="off" dir="ltr" onValueChange={() => setMessage(undefined)} />
+        <Input fullWidth autoComplete="off" dir="ltr" onValueChange={() => setMessage(undefined)} />
         <FieldDescription>Any code but WELCOME is turned down.</FieldDescription>
         <FieldError>{message}</FieldError>
       </Field>

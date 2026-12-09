@@ -12,7 +12,7 @@ export default function FieldSeparatorExample() {
         <FieldSeparator>or</FieldSeparator>
         <Field name="email">
           <FieldLabel>Email</FieldLabel>
-          <Input type="email" autoComplete="email" />
+          <Input fullWidth type="email" autoComplete="email" />
         </Field>
         <FieldSeparator />
         <Button type="submit">Continue</Button>

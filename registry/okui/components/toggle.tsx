@@ -67,8 +67,10 @@ const toggleVariants = cva(
         default: `h-(--ok-control-md) min-w-(--ok-control-md) px-2 ${HIT}`,
         lg: `[--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 ${HIT}`,
       },
+      /** Fills the width of its container. */
+      fullWidth: { true: "w-full", false: "" },
     },
-    defaultVariants: { variant: "default", size: "default" },
+    defaultVariants: { variant: "default", size: "default", fullWidth: false },
   },
 );
 
@@ -106,7 +108,15 @@ type ToggleProps = Omit<React.ComponentProps<typeof TogglePrimitive>, "className
  * the same in both states: a screen reader says whether it is pressed. In a `ToggleGroup` it takes
  * `variant` and `size` from the group, and the group decides whether it is pressed.
  */
-function Toggle({ className, variant, size, ref, onPressedChange, ...props }: ToggleProps) {
+function Toggle({
+  className,
+  variant,
+  size,
+  fullWidth,
+  ref,
+  onPressedChange,
+  ...props
+}: ToggleProps) {
   const group = React.useContext(GroupContext);
   const emit = useFeedback();
   const blocked = useBlockedPress();
@@ -128,7 +138,11 @@ function Toggle({ className, variant, size, ref, onPressedChange, ...props }: To
       data-variant={variant ?? group?.variant ?? "default"}
       data-size={size ?? group?.size ?? "default"}
       className={cn(
-        toggleVariants({ variant: variant ?? group?.variant, size: size ?? group?.size }),
+        toggleVariants({
+          variant: variant ?? group?.variant,
+          size: size ?? group?.size,
+          fullWidth,
+        }),
         className,
       )}
       onPressedChange={handlePressedChange}
@@ -164,6 +178,8 @@ type ToggleGroupProps<T extends string = string> = Omit<
     className?: string;
     /** The space between items, in steps of 0.25rem. `0` joins them into one bar. */
     spacing?: number;
+    /** Fills the width of its container, and its items share it equally in a row. */
+    fullWidth?: boolean;
   };
 
 /**
@@ -177,6 +193,7 @@ function ToggleGroup<T extends string = string>({
   variant = "default",
   size = "default",
   spacing = 1,
+  fullWidth = false,
   multiple,
   value,
   defaultValue,
@@ -216,7 +233,11 @@ function ToggleGroup<T extends string = string>({
         data-size={size}
         data-joined={spacing === 0 ? "" : undefined}
         style={(state) => ({ ...gap, ...(typeof style === "function" ? style(state) : style) })}
-        className={cn(GROUP, className)}
+        className={cn(
+          GROUP,
+          fullWidth && "w-full data-[orientation=horizontal]:*:flex-1",
+          className,
+        )}
         multiple={multiple}
         value={value}
         defaultValue={defaultValue}

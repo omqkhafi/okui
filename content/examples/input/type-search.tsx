@@ -3,7 +3,7 @@ import { Input } from "@/components/okui/input";
 export default function InputTypeSearchExample() {
   return (
     <div className="w-full max-w-xs">
-      <Input type="search" aria-label="Search" placeholder="Search the docs" />
+      <Input fullWidth type="search" aria-label="Search" placeholder="Search the docs" />
     </div>
   );
 }

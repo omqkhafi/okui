@@ -29,8 +29,21 @@ const modes = {
 };
 
 const VARIANTS = ["default", "outline", "secondary", "ghost", "destructive", "link"] as const;
-const SIZES = ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"] as const;
-const HEIGHT = { default: "md", xs: "xs", sm: "sm", lg: "lg" } as const;
+const SIZES = [
+  "default",
+  "xs",
+  "sm",
+  "lg",
+  "xl",
+  "2xl",
+  "icon",
+  "icon-xs",
+  "icon-sm",
+  "icon-lg",
+  "icon-xl",
+  "icon-2xl",
+] as const;
+const HEIGHT = { default: "md", xs: "xs", sm: "sm", lg: "lg", xl: "xl", "2xl": "2xl" } as const;
 
 describe("variant and size mapping", () => {
   test("every variant is a distinct set of classes", () => {
@@ -50,7 +63,14 @@ describe("variant and size mapping", () => {
   });
 
   test("icon sizes are squares from the same tokens", () => {
-    const squares = { icon: "md", "icon-xs": "xs", "icon-sm": "sm", "icon-lg": "lg" } as const;
+    const squares = {
+      icon: "md",
+      "icon-xs": "xs",
+      "icon-sm": "sm",
+      "icon-lg": "lg",
+      "icon-xl": "xl",
+      "icon-2xl": "2xl",
+    } as const;
     for (const [size, token] of Object.entries(squares)) {
       const classes = buttonVariants({ size: size as keyof typeof squares }).split(" ");
       expect(classes).toContain(`size-(--ok-control-${token})`);

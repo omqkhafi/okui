@@ -13,7 +13,7 @@ export default function FieldValidIndicatorExample() {
     >
       <Field name="email">
         <FieldLabel>Email</FieldLabel>
-        <InputGroup>
+        <InputGroup fullWidth>
           <InputGroupInput type="email" required defaultValue="a" autoComplete="email" />
           <InputGroupAddon align="inline-end">
             <FieldValidIndicator />

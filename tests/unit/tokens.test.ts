@@ -87,6 +87,8 @@ describe("foundation tokens", () => {
     expect(tokens["--ok-control-sm"]).toBe("28px");
     expect(tokens["--ok-control-md"]).toBe("32px");
     expect(tokens["--ok-control-lg"]).toBe("36px");
+    expect(tokens["--ok-control-xl"]).toBe("40px");
+    expect(tokens["--ok-control-2xl"]).toBe("48px");
     expect(tokens["--ok-choice-size-sm"]).toBe("14px");
     expect(tokens["--ok-choice-size-md"]).toBe("16px");
     expect(tokens["--ok-choice-size-lg"]).toBe("20px");
@@ -142,6 +144,8 @@ describe("radius family and shape presets", () => {
     "control-xs",
     "control-sm",
     "control-lg",
+    "control-xl",
+    "control-2xl",
     "surface-lg",
   ].map((name) => `--ok-radius-${name}`);
 

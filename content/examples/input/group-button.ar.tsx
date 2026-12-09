@@ -7,7 +7,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/okui/
 export default function InputGroupButtonExample() {
   return (
     <div className="w-full max-w-xs">
-      <InputGroup>
+      <InputGroup fullWidth>
         <InputGroupInput aria-label="الرابط" readOnly defaultValue="https://ui.omqkhafi.dev" />
         <InputGroupAddon align="inline-end">
           <Button variant="ghost" size="icon-xs" aria-label="نسخ الرابط">

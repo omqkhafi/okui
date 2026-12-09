@@ -32,7 +32,13 @@ export default function FieldServerActionExample() {
     <form className="flex w-full max-w-sm flex-col gap-4" action={action}>
       <Field name="email" invalid={message ? true : undefined}>
         <FieldLabel>البريد الإلكتروني</FieldLabel>
-        <Input type="email" required defaultValue={state.email} onValueChange={setValue} />
+        <Input
+          fullWidth
+          type="email"
+          required
+          defaultValue={state.email}
+          onValueChange={setValue}
+        />
         <FieldDescription>جرّب عنوانًا ينتهي بـ @example.com.</FieldDescription>
         <FieldError match="valueMissing" />
         <FieldError match="typeMismatch" />

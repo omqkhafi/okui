@@ -35,7 +35,7 @@ export default function FieldMessagesExample() {
       >
         <Field name="email">
           <FieldLabel>البريد الإلكتروني</FieldLabel>
-          <Input type="email" required autoComplete="email" />
+          <Input fullWidth type="email" required autoComplete="email" />
           <FieldError />
         </Field>
         <Button type="submit">إرسال</Button>

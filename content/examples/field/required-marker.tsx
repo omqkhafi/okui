@@ -7,11 +7,11 @@ export default function FieldRequiredMarkerExample() {
       <FieldGroup>
         <Field name="email">
           <FieldLabel>Email</FieldLabel>
-          <Input type="email" required autoComplete="email" />
+          <Input fullWidth type="email" required autoComplete="email" />
         </Field>
         <Field name="phone">
           <FieldLabel>Phone</FieldLabel>
-          <Input type="tel" autoComplete="tel" />
+          <Input fullWidth type="tel" autoComplete="tel" />
         </Field>
       </FieldGroup>
     </div>

@@ -6,7 +6,7 @@ export default function FieldOrientationVerticalExample() {
     <div className="w-full max-w-sm">
       <Field name="city" orientation="vertical">
         <FieldLabel>المدينة</FieldLabel>
-        <Input autoComplete="address-level2" />
+        <Input fullWidth autoComplete="address-level2" />
         <FieldDescription>تقع التسمية فوق عنصر التحكم.</FieldDescription>
       </Field>
     </div>

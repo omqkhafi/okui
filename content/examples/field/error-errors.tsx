@@ -21,7 +21,7 @@ export default function FieldErrorErrorsExample() {
     <div className="flex w-full max-w-sm flex-col gap-4">
       <Field name="password" invalid={issues.length > 0 ? true : undefined}>
         <FieldLabel>Password</FieldLabel>
-        <Input type="password" autoComplete="new-password" />
+        <Input fullWidth type="password" autoComplete="new-password" />
         <FieldError errors={issues} />
       </Field>
       <div className="flex flex-wrap gap-2">

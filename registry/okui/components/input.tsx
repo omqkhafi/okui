@@ -51,7 +51,7 @@ import { useFeedback } from "@/lib/okui/feedback";
 import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
-type Size = "sm" | "default" | "lg";
+type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
 type Variant = "outline" | "soft" | "bare";
 
 // `outline` is the edge and the light fill every field has. `soft` has no edge, only a fill, and
@@ -80,9 +80,12 @@ const BARE_RING = "rounded-(--ok-radius-control) px-2.5";
 
 // The heights are the control tokens, so an Input, a Button and a group sit level at every size.
 const HEIGHT: Record<Size, string> = {
+  xs: "h-(--ok-control-xs) rounded-(--ok-radius-control-xs) px-2 md:text-xs",
   sm: "h-(--ok-control-sm) rounded-(--ok-radius-control-sm)",
   default: "h-(--ok-control-md)",
   lg: "h-(--ok-control-lg) rounded-(--ok-radius-control-lg)",
+  xl: "h-(--ok-control-xl) rounded-(--ok-radius-control-xl) px-3 md:text-base",
+  "2xl": "h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) px-3.5 text-lg md:text-lg",
 };
 
 // Text that is language follows what is typed. An address, a number or a code is not language:
@@ -113,6 +116,8 @@ type InputProps = Omit<React.ComponentProps<typeof InputPrimitive>, "className" 
   variant?: Variant;
   /** Shows the soft focus halo. Off by default for every variant. */
   focusRing?: boolean;
+  /** Fills the width of its container. Left out, it has its natural width, as a native input does. */
+  fullWidth?: boolean;
   /** Turns typed Eastern Arabic digits into Western ones. On by default for `type="tel"`. */
   normalizeDigits?: boolean;
 };
@@ -127,7 +132,7 @@ function InputControl({
   ref,
   className,
   ...props
-}: Omit<InputProps, "size" | "variant" | "focusRing">) {
+}: Omit<InputProps, "size" | "variant" | "focusRing" | "fullWidth">) {
   const composed = useComposedRefs(
     ref,
     warnWhenUnnamed,
@@ -161,6 +166,7 @@ function Input({
   size = "default",
   variant = "outline",
   focusRing = false,
+  fullWidth = false,
   ...props
 }: InputProps) {
   return (
@@ -168,7 +174,8 @@ function Input({
       data-variant={variant}
       className={cn(
         CONTROL_SURFACE,
-        "ok-focus-field w-full min-w-0 px-2.5",
+        "ok-focus-field min-w-0 px-2.5",
+        fullWidth ? "w-full" : "w-80",
         TEXT,
         FILE,
         HEIGHT[size],
@@ -196,22 +203,32 @@ const inputGroupVariants = cva(
   ],
   {
     variants: {
-      size: { sm: HEIGHT.sm, default: HEIGHT.default, lg: HEIGHT.lg },
+      /** Fills the width of its container. Left out, the group is as wide as its content. */
+      fullWidth: { true: "", false: "inline-flex w-80" },
+      size: {
+        xs: HEIGHT.xs,
+        sm: HEIGHT.sm,
+        default: HEIGHT.default,
+        lg: HEIGHT.lg,
+        xl: HEIGHT.xl,
+        "2xl": HEIGHT["2xl"],
+      },
     },
-    defaultVariants: { size: "default" },
+    defaultVariants: { size: "default", fullWidth: false },
   },
 );
 
 function InputGroup({
   className,
   size = "default",
+  fullWidth = false,
   ...props
 }: Omit<React.ComponentProps<typeof InputGroupPrimitive>, "className"> &
   VariantProps<typeof inputGroupVariants> & { className?: string }) {
   return (
     <InputGroupPrimitive
       data-size={size}
-      className={cn(inputGroupVariants({ size }), className)}
+      className={cn(inputGroupVariants({ size, fullWidth }), className)}
       {...props}
     />
   );
@@ -222,7 +239,19 @@ function InputGroupInput({
   className,
   ...props
 }: Omit<InputProps, "size" | "variant" | "focusRing">) {
-  return <InputControl className={cn(BARE_CONTROL, "h-full px-2.5", TEXT, className)} {...props} />;
+  return (
+    <InputControl
+      className={cn(
+        BARE_CONTROL,
+        "h-full px-2.5",
+        TEXT,
+        // The group carries the size, and the text inside follows it.
+        "group-data-[size=xs]/input-group:md:text-xs group-data-[size=xl]/input-group:md:text-base group-data-[size=2xl]/input-group:text-lg group-data-[size=2xl]/input-group:md:text-lg",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 // Where an addon sits is its `order`, not its place in the markup. Write it after the control so
@@ -342,8 +371,10 @@ type InputEmailProps = Omit<
   "className" | "type" | "size" | "name" | "disabled" | "required" | "onChange"
 > & {
   className?: string;
-  /** Height from the control tokens: 28, 32 or 36 px. */
+  /** Height from the control tokens: 24 to 48 px. */
   size?: Size;
+  /** Fills the width of its container. Left out, it has its natural width, as a native input does. */
+  fullWidth?: boolean;
   /** The providers to suggest after the @. Left out, the common ones; empty turns suggestions off. */
   domains?: readonly string[];
   value?: string;
@@ -364,6 +395,7 @@ type InputEmailProps = Omit<
 function InputEmail({
   className,
   size = "default",
+  fullWidth = false,
   domains = EMAIL_DOMAINS,
   value,
   defaultValue = "",
@@ -405,7 +437,8 @@ function InputEmail({
         spellCheck={false}
         className={cn(
           CONTROL_SURFACE,
-          "ok-focus-field w-full min-w-0 px-2.5",
+          "ok-focus-field min-w-0 px-2.5",
+          fullWidth ? "w-full" : "w-80",
           TEXT,
           HEIGHT[size],
           className,

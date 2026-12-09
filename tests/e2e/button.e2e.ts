@@ -481,8 +481,8 @@ test("the hit area grows to 44px for touch without changing the visible size", a
   const icon = await hit("Add item", -5);
   expect(icon.height).toBe(32);
   expect(icon.hit).toBe(true);
-  // Extra small keeps its 24px target and does not grow into its neighbors.
-  const xs = await hit("Extra small", -5);
+  // Tiny keeps its 24px target and does not grow into its neighbors.
+  const xs = await hit("Tiny", -5);
   expect(xs.height).toBe(24);
   expect(xs.hit).toBe(false);
   await touch.close();

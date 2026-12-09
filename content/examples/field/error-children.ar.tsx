@@ -19,7 +19,7 @@ export default function FieldErrorChildrenExample() {
     >
       <Field name="coupon" invalid={message ? true : undefined}>
         <FieldLabel>رمز القسيمة</FieldLabel>
-        <Input autoComplete="off" dir="ltr" onValueChange={() => setMessage(undefined)} />
+        <Input fullWidth autoComplete="off" dir="ltr" onValueChange={() => setMessage(undefined)} />
         <FieldDescription>يُرفض أي رمز غير WELCOME.</FieldDescription>
         <FieldError>{message}</FieldError>
       </Field>

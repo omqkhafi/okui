@@ -6,7 +6,7 @@ export default function FieldBasicExample() {
     <div className="w-full max-w-sm">
       <Field name="username">
         <FieldLabel>Username</FieldLabel>
-        <Input autoComplete="username" />
+        <Input fullWidth autoComplete="username" />
         <FieldDescription>Choose a name people will know you by.</FieldDescription>
       </Field>
     </div>

@@ -20,15 +20,16 @@ related:
 
 <PropsTable>
 
-| الخاصية           | النوع                           | الافتراضي      | الوصف                                                             |
-| ----------------- | ------------------------------- | -------------- | ----------------------------------------------------------------- |
-| `variant`         | `"outline" \| "soft" \| "bare"` | `"outline"`    | الشكل: حدّ وتعبئة خفيفة، أو تعبئة بلا حدّ، أو بلا صندوق إطلاقًا.     |
-| `focusRing`       | `boolean`                       | `false`        | يُظهر هالة التركيز الخفيفة. معطّلة في كل الأشكال، ومن أرادها فعّلها. |
-| `size`            | `"sm" \| "default" \| "lg"`     | `"default"`    | الارتفاع من رموز `--ok-control-*`: ‏28 أو 32 أو 36 بكسل.          |
-| `type`            | `string`                        | `"text"`       | نوع `input` أصلي. ويحدد الاتجاه أيضًا.                             |
-| `dir`             | `"ltr" \| "rtl" \| "auto"`      | بحسب النوع     | `auto` للنص والبحث، و`ltr` لأنواع الهوية. اضبطها للتجاوز.         |
-| `normalizeDigits` | `boolean`                       | `true` لـ`tel` | يحوّل الأرقام العربية الشرقية المكتوبة إلى غربية.                  |
-| `onValueChange`   | `(value: string) => void`       | لا شيء         | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML.          |
+| الخاصية           | النوع                                                | الافتراضي      | الوصف                                                             |
+| ----------------- | ---------------------------------------------------- | -------------- | ----------------------------------------------------------------- |
+| `variant`         | `"outline" \| "soft" \| "bare"`                      | `"outline"`    | الشكل: حدّ وتعبئة خفيفة، أو تعبئة بلا حدّ، أو بلا صندوق إطلاقًا.     |
+| `focusRing`       | `boolean`                                            | `false`        | يُظهر هالة التركيز الخفيفة. معطّلة في كل الأشكال، ومن أرادها فعّلها. |
+| `fullWidth`       | `boolean`                                            | `false`        | يملأ عرض حاويته. وبدونها يكون العرض `20rem`.                      |
+| `size`            | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`    | الارتفاع من رموز `--ok-control-*`: ‏28 أو 32 أو 36 بكسل.          |
+| `type`            | `string`                                             | `"text"`       | نوع `input` أصلي. ويحدد الاتجاه أيضًا.                             |
+| `dir`             | `"ltr" \| "rtl" \| "auto"`                           | بحسب النوع     | `auto` للنص والبحث، و`ltr` لأنواع الهوية. اضبطها للتجاوز.         |
+| `normalizeDigits` | `boolean`                                            | `true` لـ`tel` | يحوّل الأرقام العربية الشرقية المكتوبة إلى غربية.                  |
+| `onValueChange`   | `(value: string) => void`                            | لا شيء         | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML.          |
 
 </PropsTable>
 
@@ -38,9 +39,10 @@ related:
 
 <PropsTable>
 
-| الخاصية | النوع                       | الافتراضي   | الوصف                               |
-| ------- | --------------------------- | ----------- | ----------------------------------- |
-| `size`  | `"sm" \| "default" \| "lg"` | `"default"` | ارتفاع المجموعة، يساوي ارتفاع الزر. |
+| الخاصية     | النوع                                                | الافتراضي   | الوصف                                        |
+| ----------- | ---------------------------------------------------- | ----------- | -------------------------------------------- |
+| `size`      | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | ارتفاع المجموعة، يساوي ارتفاع الزر.          |
+| `fullWidth` | `boolean`                                            | `false`     | يملأ عرض حاويته. وبدونها يكون العرض `20rem`. |
 
 </PropsTable>
 
@@ -90,13 +92,14 @@ related:
 
 <PropsTable>
 
-| الخاصية         | النوع                       | الافتراضي       | الوصف                                                                   |
-| --------------- | --------------------------- | --------------- | ----------------------------------------------------------------------- |
-| `domains`       | `readonly string[]`         | `EMAIL_DOMAINS` | المزوّدون المقترحون بعد @. وقائمة فارغة توقف الاقتراحات.                 |
-| `size`          | `"sm" \| "default" \| "lg"` | `"default"`     | الارتفاع من رموز `--ok-control-*`، كما في حقل الإدخال.                  |
-| `value`         | `string`                    | لا شيء          | النص، للتحكم فيه. و`defaultValue` يضبطه في البداية.                     |
-| `onValueChange` | `(value: string) => void`   | لا شيء          | يُستدعى بالنص الجديد، مكتوبًا أو مختارًا من القائمة.                       |
-| `name`          | `string`                    | لا شيء          | الاسم الذي يُرسل به النص. وتعمل `disabled` و`readOnly` و`required` أيضًا. |
+| الخاصية         | النوع                                                | الافتراضي       | الوصف                                                                   |
+| --------------- | ---------------------------------------------------- | --------------- | ----------------------------------------------------------------------- |
+| `domains`       | `readonly string[]`                                  | `EMAIL_DOMAINS` | المزوّدون المقترحون بعد @. وقائمة فارغة توقف الاقتراحات.                 |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`     | الارتفاع من رموز `--ok-control-*`، كما في حقل الإدخال.                  |
+| `fullWidth`     | `boolean`                                            | `false`         | يملأ عرض حاويته. وبدونها يكون العرض `20rem`.                            |
+| `value`         | `string`                                             | لا شيء          | النص، للتحكم فيه. و`defaultValue` يضبطه في البداية.                     |
+| `onValueChange` | `(value: string) => void`                            | لا شيء          | يُستدعى بالنص الجديد، مكتوبًا أو مختارًا من القائمة.                       |
+| `name`          | `string`                                             | لا شيء          | الاسم الذي يُرسل به النص. وتعمل `disabled` و`readOnly` و`required` أيضًا. |
 
 </PropsTable>
 
@@ -157,38 +160,52 @@ import { Label } from "@/components/okui/label";
 
 ### محدّد {/* #variant-outline */}
 
-<ComponentPreview name="input/variant-outline-plain" group="حلقة التركيز" option="بدون حلقة" />
+<ComponentPreview name="input/variant-outline-plain" group="حلقة التركيز" option="طبيعي" />
 <ComponentPreview name="input/variant-outline-ring" group="حلقة التركيز" option="مع حلقة" />
 
 ### ناعم {/* #variant-soft */}
 
-<ComponentPreview name="input/variant-soft-plain" group="حلقة التركيز" option="بدون حلقة" />
+<ComponentPreview name="input/variant-soft-plain" group="حلقة التركيز" option="طبيعي" />
 <ComponentPreview name="input/variant-soft-ring" group="حلقة التركيز" option="مع حلقة" />
 
 ### مجرد {/* #variant-bare */}
 
-<ComponentPreview name="input/variant-bare-plain" group="حلقة التركيز" option="بدون حلقة" />
+<ComponentPreview name="input/variant-bare-plain" group="حلقة التركيز" option="طبيعي" />
 <ComponentPreview name="input/variant-bare-ring" group="حلقة التركيز" option="مع حلقة" />
 
 ## الأحجام {/* #sizes */}
 
-تأتي الارتفاعات من رموز `--ok-control-*`، فيتساوى ارتفاع الحقل والزر من الحجم نفسه: 28 بكسل لـ`sm`، و32 افتراضيًا، و36 لـ`lg`. ونصف القطر هو `--ok-radius-control`. والنص `text-base` دون نقطة التوقف `md` حتى لا تكبّر متصفحات الجوال الصفحة عند التركيز، و`text-sm` فوقها.
+تأتي الارتفاعات من رموز `--ok-control-*`، فيتساوى ارتفاع الحقل والزر من الحجم نفسه: 24 بكسل لـ`xs`، و28 لـ`sm`، و32 افتراضيًا، و36 لـ`lg`، و40 لـ`xl`، و48 لـ`2xl`. ويتدرج نصف القطر مع الحجم من `--ok-radius-control-xs` إلى `--ok-radius-control-2xl`. والنص `text-base` دون نقطة التوقف `md` حتى لا تكبّر متصفحات الجوال الصفحة عند التركيز، و`text-sm` فوقها. وعرض حقل الإدخال `20rem`، و`fullWidth` يجعله يملأ حاويته، والخيار الثاني بجانب التبويبات يعرض كل حجم بالطريقتين. وتأخذ منطقة النص ومجموعة الإدخال وحقل البريد الخاصية نفسها.
+
+### صغير جدًا {/* #size-xs */}
+
+<ComponentPreview name="input/size-xs" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-xs-full" group="العرض" option="عرض كامل" />
 
 ### صغير {/* #size-sm */}
 
-<ComponentPreview name="input/size-sm" />
+<ComponentPreview name="input/size-sm" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-sm-full" group="العرض" option="عرض كامل" />
 
 ### الافتراضي {/* #size-default */}
 
-<ComponentPreview name="input/size-default" />
+<ComponentPreview name="input/size-default" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-default-full" group="العرض" option="عرض كامل" />
 
 ### كبير {/* #size-lg */}
 
-<ComponentPreview name="input/size-lg" />
+<ComponentPreview name="input/size-lg" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-lg-full" group="العرض" option="عرض كامل" />
 
-### بجانب زر {/* #size-button */}
+### كبير جدًا {/* #size-xl */}
 
-<ComponentPreview name="input/size-button" />
+<ComponentPreview name="input/size-xl" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-xl-full" group="العرض" option="عرض كامل" />
+
+### ضخم {/* #size-2xl */}
+
+<ComponentPreview name="input/size-2xl" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-2xl-full" group="العرض" option="عرض كامل" />
 
 ## الحالات {/* #states */}
 

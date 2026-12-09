@@ -5,7 +5,7 @@ export default function LabelWrappingExample() {
   return (
     <Label className="w-full max-w-xs flex-col items-stretch">
       Nickname
-      <Input placeholder="Optional" />
+      <Input fullWidth placeholder="Optional" />
     </Label>
   );
 }

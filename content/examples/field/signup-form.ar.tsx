@@ -33,24 +33,30 @@ export default function FieldSignupFormExample() {
         <FieldGroup>
           <Field name="name">
             <FieldLabel>الاسم الكامل</FieldLabel>
-            <Input required autoComplete="name" />
+            <Input fullWidth required autoComplete="name" />
             <FieldError />
           </Field>
           <Field name="email">
             <FieldLabel>البريد الإلكتروني</FieldLabel>
-            <Input type="email" required autoComplete="email" placeholder="name@example.com" />
+            <Input
+              fullWidth
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="name@example.com"
+            />
             <FieldDescription>سنرسل رسالة تأكيد إلى هذا العنوان.</FieldDescription>
             <FieldError />
           </Field>
           <Field name="password">
             <FieldLabel>كلمة المرور</FieldLabel>
-            <Input type="password" required minLength={8} autoComplete="new-password" />
+            <Input fullWidth type="password" required minLength={8} autoComplete="new-password" />
             <FieldError />
           </Field>
           <FieldSeparator />
           <Field name="bio">
             <FieldLabel optional>نبذة عنك</FieldLabel>
-            <Textarea maxLength={200} />
+            <Textarea fullWidth maxLength={200} />
             <FieldDescription>حتى 200 حرف.</FieldDescription>
             <FieldError />
           </Field>

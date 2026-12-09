@@ -17,14 +17,14 @@ export default function FieldOrientationResponsiveExample() {
             <FieldLabel>الاسم الأول</FieldLabel>
             <FieldDescription>صف حين تتسع المجموعة بما يكفي.</FieldDescription>
           </FieldContent>
-          <Input className="@md/field-group:w-40 @md/field-group:shrink-0" />
+          <Input fullWidth className="@md/field-group:w-40 @md/field-group:shrink-0" />
         </Field>
         <Field name="last" orientation="responsive">
           <FieldContent>
             <FieldLabel>اسم العائلة</FieldLabel>
             <FieldDescription>وعمود حين تضيق.</FieldDescription>
           </FieldContent>
-          <Input className="@md/field-group:w-40 @md/field-group:shrink-0" />
+          <Input fullWidth className="@md/field-group:w-40 @md/field-group:shrink-0" />
         </Field>
       </FieldGroup>
     </div>

@@ -21,7 +21,7 @@ export default function TextareaFormExample() {
         <Label htmlFor="textarea-form-message" required>
           الرسالة
         </Label>
-        <Textarea id="textarea-form-message" name="message" required />
+        <Textarea fullWidth id="textarea-form-message" name="message" required />
       </div>
       <div className="flex items-center gap-2">
         <Button type="submit">إرسال</Button>

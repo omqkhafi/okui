@@ -7,7 +7,7 @@ export default function LabelRequiredExample() {
       <Label htmlFor="label-required" required>
         Full name
       </Label>
-      <Input id="label-required" required autoComplete="name" />
+      <Input fullWidth id="label-required" required autoComplete="name" />
     </div>
   );
 }

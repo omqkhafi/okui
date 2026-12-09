@@ -9,6 +9,7 @@ export default function TextareaSubmitShortcutExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
       <Textarea
+        fullWidth
         aria-label="الرسالة"
         placeholder="اضغط Ctrl أو Command + Enter للإرسال"
         submitShortcut="mod+enter"

@@ -8,7 +8,7 @@ import {
 export default function InputGroupInvalidExample() {
   return (
     <div className="w-full max-w-xs">
-      <InputGroup>
+      <InputGroup fullWidth>
         <InputGroupInput
           aria-label="الموقع الإلكتروني"
           aria-invalid="true"

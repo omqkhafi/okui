@@ -6,7 +6,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/okui/
 export default function InputGroupIconEndExample() {
   return (
     <div className="w-full max-w-xs">
-      <InputGroup>
+      <InputGroup fullWidth>
         <InputGroupInput
           aria-label="البريد الإلكتروني"
           type="email"

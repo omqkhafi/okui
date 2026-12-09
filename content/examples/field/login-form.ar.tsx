@@ -25,12 +25,18 @@ export default function FieldLoginFormExample() {
       <FieldGroup>
         <Field name="email">
           <FieldLabel>البريد الإلكتروني</FieldLabel>
-          <Input type="email" required autoComplete="email" placeholder="name@example.com" />
+          <Input
+            fullWidth
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="name@example.com"
+          />
           <FieldError />
         </Field>
         <Field name="password">
           <FieldLabel>كلمة المرور</FieldLabel>
-          <Input type="password" required minLength={8} autoComplete="current-password" />
+          <Input fullWidth type="password" required minLength={8} autoComplete="current-password" />
           <FieldDescription>8 أحرف على الأقل.</FieldDescription>
           <FieldError />
         </Field>

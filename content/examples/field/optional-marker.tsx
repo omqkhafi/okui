@@ -7,11 +7,11 @@ export default function FieldOptionalMarkerExample() {
       <FieldGroup>
         <Field name="name">
           <FieldLabel>Full name</FieldLabel>
-          <Input required autoComplete="name" />
+          <Input fullWidth required autoComplete="name" />
         </Field>
         <Field name="company">
           <FieldLabel optional>Company</FieldLabel>
-          <Input autoComplete="organization" />
+          <Input fullWidth autoComplete="organization" />
         </Field>
       </FieldGroup>
     </div>

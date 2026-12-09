@@ -21,7 +21,7 @@ export default function InputFormExample() {
         <Label htmlFor="input-form-email" required>
           Email
         </Label>
-        <Input id="input-form-email" name="email" type="email" required />
+        <Input fullWidth id="input-form-email" name="email" type="email" required />
       </div>
       <div className="flex items-center gap-2">
         <Button type="submit">Send</Button>

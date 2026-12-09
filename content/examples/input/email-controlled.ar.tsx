@@ -9,6 +9,7 @@ export default function InputEmailControlledExample() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
       <InputEmail
+        fullWidth
         aria-label="البريد الإلكتروني"
         placeholder="name@example.com"
         value={email}

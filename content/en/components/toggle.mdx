@@ -27,6 +27,7 @@ related:
 | `onPressedChange` | `(pressed, details) => void` | none        | Called when a press changes it.                |
 | `variant`         | `"default" \| "outline"`     | `"default"` | The look. In a group, the group's.             |
 | `size`            | `"sm" \| "default" \| "lg"`  | `"default"` | 28, 32 or 36 px high. In a group, the group's. |
+| `fullWidth`       | `boolean`                    | `false`     | Fills the width of its container.              |
 | `disabled`        | `boolean`                    | `false`     | It cannot be pressed.                          |
 
 </PropsTable>
@@ -47,6 +48,7 @@ A `button` with `aria-pressed`. Other props of the UI SDK Toggle pass through, a
 | `variant`       | `"default" \| "outline"`     | `"default"`    | The look of every item.                                                        |
 | `size`          | `"sm" \| "default" \| "lg"`  | `"default"`    | The size of every item.                                                        |
 | `spacing`       | `number`                     | `1`            | The space between items, in steps of 0.25rem. `0` joins them.                  |
+| `fullWidth`     | `boolean`                    | `false`        | Fills the width of its container, and in a row its items share it equally.     |
 | `orientation`   | `"horizontal" \| "vertical"` | `"horizontal"` | Which arrow keys move, and the way a joined bar runs.                          |
 | `disabled`      | `boolean`                    | `false`        | Disables every item. They keep their focus, with `aria-disabled`.              |
 

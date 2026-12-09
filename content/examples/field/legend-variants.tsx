@@ -17,7 +17,7 @@ export default function FieldLegendVariantsExample() {
         <FieldGroup>
           <Field name="street">
             <FieldLabel>Street</FieldLabel>
-            <Input autoComplete="street-address" />
+            <Input fullWidth autoComplete="street-address" />
           </Field>
         </FieldGroup>
       </FieldSet>
@@ -27,7 +27,7 @@ export default function FieldLegendVariantsExample() {
         <FieldGroup>
           <Field name="billing-street">
             <FieldLabel>Street</FieldLabel>
-            <Input autoComplete="billing street-address" />
+            <Input fullWidth autoComplete="billing street-address" />
           </Field>
         </FieldGroup>
       </FieldSet>

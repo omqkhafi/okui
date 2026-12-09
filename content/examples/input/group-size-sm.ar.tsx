@@ -6,7 +6,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/okui/
 export default function InputGroupSizeSmExample() {
   return (
     <div className="w-full max-w-xs">
-      <InputGroup size="sm">
+      <InputGroup fullWidth size="sm">
         <InputGroupInput aria-label="بحث" placeholder="صغير" />
         <InputGroupAddon>
           <Icon icon={Search01Icon} />

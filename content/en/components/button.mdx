@@ -19,22 +19,23 @@ related:
 
 <PropsTable>
 
-| Prop                    | Type                                                                                 | Default     | Description                                                                                                 |
-| ----------------------- | ------------------------------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------------------------------- |
-| `variant`               | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"`        | `"default"` | The look of the button.                                                                                     |
-| `size`                  | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` | Height from the `--ok-control-*` tokens. The icon sizes are square and need `aria-label`.                   |
-| `ripple`                | `boolean`                                                                            | `false`     | Adds a ripple on press.                                                                                     |
-| `state`                 | `"idle" \| "loading" \| "success" \| "error"`                                        | none        | Controls the result state. When set, it always wins.                                                        |
-| `loadingText`           | `string`                                                                             | none        | Replaces the label while loading.                                                                           |
-| `successText`           | `string`                                                                             | none        | Shown for about 1.5 seconds after the returned Promise resolves.                                            |
-| `errorText`             | `string`                                                                             | none        | Shown after the returned Promise rejects, until the next press.                                             |
-| `labels`                | `{ loading?: string; success?: string; error?: string }`                             | none        | Overrides the default texts for this button. Defaults come from the messages.                               |
-| `agentConfirm`          | `boolean \| string`                                                                  | `true`      | For `variant="destructive"`, sets `data-agent-confirm`. `false` removes it; a string replaces the sentence. |
-| `onClick`               | `(event, { source }) => unknown`                                                     | none        | Return a Promise to make the button pending. `source` says how it was pressed.                              |
-| `disabled`              | `boolean`                                                                            | `false`     | Stops presses and removes the button from the tab order.                                                    |
-| `focusableWhenDisabled` | `boolean`                                                                            | `false`     | Keeps a disabled button focusable, with `aria-disabled`.                                                    |
-| `render`                | `ReactElement \| (props, state) => ReactElement`                                     | none        | Renders another element, such as a link. There is no `asChild`.                                             |
-| `type`                  | `"button" \| "submit" \| "reset"`                                                    | `"button"`  | What a native button does in a form.                                                                        |
+| Prop                    | Type                                                                                                                             | Default     | Description                                                                                                 |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------- |
+| `variant`               | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"`                                                    | `"default"` | The look of the button.                                                                                     |
+| `size`                  | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "xl" \| "2xl" \| "icon-xl" \| "icon-2xl"` | `"default"` | Height from the `--ok-control-*` tokens. The icon sizes are square and need `aria-label`.                   |
+| `fullWidth`             | `boolean`                                                                                                                        | `false`     | Fills the width of its container.                                                                           |
+| `ripple`                | `boolean`                                                                                                                        | `false`     | Adds a ripple on press.                                                                                     |
+| `state`                 | `"idle" \| "loading" \| "success" \| "error"`                                                                                    | none        | Controls the result state. When set, it always wins.                                                        |
+| `loadingText`           | `string`                                                                                                                         | none        | Replaces the label while loading.                                                                           |
+| `successText`           | `string`                                                                                                                         | none        | Shown for about 1.5 seconds after the returned Promise resolves.                                            |
+| `errorText`             | `string`                                                                                                                         | none        | Shown after the returned Promise rejects, until the next press.                                             |
+| `labels`                | `{ loading?: string; success?: string; error?: string }`                                                                         | none        | Overrides the default texts for this button. Defaults come from the messages.                               |
+| `agentConfirm`          | `boolean \| string`                                                                                                              | `true`      | For `variant="destructive"`, sets `data-agent-confirm`. `false` removes it; a string replaces the sentence. |
+| `onClick`               | `(event, { source }) => unknown`                                                                                                 | none        | Return a Promise to make the button pending. `source` says how it was pressed.                              |
+| `disabled`              | `boolean`                                                                                                                        | `false`     | Stops presses and removes the button from the tab order.                                                    |
+| `focusableWhenDisabled` | `boolean`                                                                                                                        | `false`     | Keeps a disabled button focusable, with `aria-disabled`.                                                    |
+| `render`                | `ReactElement \| (props, state) => ReactElement`                                                                                 | none        | Renders another element, such as a link. There is no `asChild`.                                             |
+| `type`                  | `"button" \| "submit" \| "reset"`                                                                                                | `"button"`  | What a native button does in a form.                                                                        |
 
 </PropsTable>
 
@@ -44,11 +45,12 @@ Other props of a native `button` pass through. `buttonVariants` is exported for 
 
 <PropsTable>
 
-| Prop              | Type                         | Default        | Description                                          |
-| ----------------- | ---------------------------- | -------------- | ---------------------------------------------------- |
-| `orientation`     | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the group. Sets `data-orientation`.     |
-| `aria-label`      | `string`                     | none           | Names the group. It needs this or `aria-labelledby`. |
-| `aria-labelledby` | `string`                     | none           | Names the group from another element.                |
+| Prop              | Type                         | Default        | Description                                                                |
+| ----------------- | ---------------------------- | -------------- | -------------------------------------------------------------------------- |
+| `orientation`     | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the group. Sets `data-orientation`.                           |
+| `fullWidth`       | `boolean`                    | `false`        | Fills the width of its container, and in a row its parts share it equally. |
+| `aria-label`      | `string`                     | none           | Names the group. It needs this or `aria-labelledby`.                       |
+| `aria-labelledby` | `string`                     | none           | Names the group from another element.                                      |
 
 </PropsTable>
 
@@ -133,33 +135,47 @@ Set `agentConfirm={false}` for a destructive look on an action that is safe to r
 
 ## Sizes {/* #sizes */}
 
-Heights come from the `--ok-control-*` tokens: 32px by default, 24px for `xs`, 28px for `sm` and 36px for `lg`. The corner radius is always `--ok-radius-control`, so the shape presets reach every size.
+Heights come from the `--ok-control-*` tokens: 32px by default, 24px for `xs`, 28px for `sm`, 36px for `lg`, 40px for `xl` and 48px for `2xl`. The corner radius scales with the size, from `--ok-radius-control-xs` to `--ok-radius-control-2xl`, so the shape presets reach every size. A Button is as wide as its content; `fullWidth` makes it fill its container, and the second choice beside the tabs shows each size both ways. The same prop exists on ButtonGroup, Toggle, ToggleGroup and Badge.
 
 ### Default {/* #size-default */}
 
-<ComponentPreview name="button/size-default" />
+<ComponentPreview name="button/size-default" group="Width" option="Natural" />
+<ComponentPreview name="button/size-default-full" group="Width" option="Full width" />
 
-### Extra small {/* #size-xs */}
+### Tiny {/* #size-xs */}
 
-<ComponentPreview name="button/size-xs" />
+<ComponentPreview name="button/size-xs" group="Width" option="Natural" />
+<ComponentPreview name="button/size-xs-full" group="Width" option="Full width" />
 
 ### Small {/* #size-sm */}
 
-<ComponentPreview name="button/size-sm" />
+<ComponentPreview name="button/size-sm" group="Width" option="Natural" />
+<ComponentPreview name="button/size-sm-full" group="Width" option="Full width" />
 
 ### Large {/* #size-lg */}
 
-<ComponentPreview name="button/size-lg" />
+<ComponentPreview name="button/size-lg" group="Width" option="Natural" />
+<ComponentPreview name="button/size-lg-full" group="Width" option="Full width" />
+
+### Extra large {/* #size-xl */}
+
+<ComponentPreview name="button/size-xl" group="Width" option="Natural" />
+<ComponentPreview name="button/size-xl-full" group="Width" option="Full width" />
+
+### 2× large {/* #size-2xl */}
+
+<ComponentPreview name="button/size-2xl" group="Width" option="Natural" />
+<ComponentPreview name="button/size-2xl-full" group="Width" option="Full width" />
 
 ## Icon sizes {/* #icon-sizes */}
 
-The icon-only sizes are squares: each one is as wide as the matching height above, so `icon` is 32px, `icon-xs` 24px, `icon-sm` 28px and `icon-lg` 36px. Give every one an `aria-label`.
+The icon-only sizes are squares: each one is as wide as the matching height above, so `icon` is 32px, `icon-xs` 24px, `icon-sm` 28px, `icon-lg` 36px, `icon-xl` 40px and `icon-2xl` 48px. Give every one an `aria-label`.
 
 ### Default {/* #size-icon */}
 
 <ComponentPreview name="button/size-icon" />
 
-### Extra small {/* #size-icon-xs */}
+### Tiny {/* #size-icon-xs */}
 
 <ComponentPreview name="button/size-icon-xs" />
 
@@ -170,6 +186,14 @@ The icon-only sizes are squares: each one is as wide as the matching height abov
 ### Large {/* #size-icon-lg */}
 
 <ComponentPreview name="button/size-icon-lg" />
+
+### Extra large {/* #size-icon-xl */}
+
+<ComponentPreview name="button/size-icon-xl" />
+
+### 2× large {/* #size-icon-2xl */}
+
+<ComponentPreview name="button/size-icon-2xl" />
 
 ## Icons {/* #icons */}
 
@@ -253,11 +277,13 @@ Size is a property of each button, not of the group, so a group takes whatever s
 
 ### Small buttons {/* #group-size-sm */}
 
-<ComponentPreview name="button/group-size-sm" />
+<ComponentPreview name="button/group-size-sm" group="Width" option="Natural" />
+<ComponentPreview name="button/group-size-sm-full" group="Width" option="Full width" />
 
 ### Large buttons {/* #group-size-lg */}
 
-<ComponentPreview name="button/group-size-lg" />
+<ComponentPreview name="button/group-size-lg" group="Width" option="Natural" />
+<ComponentPreview name="button/group-size-lg-full" group="Width" option="Full width" />
 
 ## Inside a group {/* #group-parts */}
 

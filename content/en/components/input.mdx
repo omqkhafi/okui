@@ -20,15 +20,16 @@ related:
 
 <PropsTable>
 
-| Prop              | Type                            | Default          | Description                                                                     |
-| ----------------- | ------------------------------- | ---------------- | ------------------------------------------------------------------------------- |
-| `focusRing`       | `boolean`                       | `false`          | Shows the soft focus halo. Off for every variant: whoever wants it turns it on. |
-| `size`            | `"sm" \| "default" \| "lg"`     | `"default"`      | Height from the `--ok-control-*` tokens: 28, 32 or 36px.                        |
-| `variant`         | `"outline" \| "soft" \| "bare"` | `"outline"`      | The look: an edge and a light fill, a fill with no edge, or no box at all.      |
-| `type`            | `string`                        | `"text"`         | A native input type. It also sets the direction.                                |
-| `dir`             | `"ltr" \| "rtl" \| "auto"`      | by type          | `auto` for text and search, `ltr` for identity types. Set it to override.       |
-| `normalizeDigits` | `boolean`                       | `true` for `tel` | Turns typed Eastern Arabic digits into Western ones.                            |
-| `onValueChange`   | `(value: string) => void`       | none             | Called with the new text. An extra: `onChange` works as in HTML.                |
+| Prop              | Type                                                 | Default          | Description                                                                     |
+| ----------------- | ---------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------- |
+| `focusRing`       | `boolean`                                            | `false`          | Shows the soft focus halo. Off for every variant: whoever wants it turns it on. |
+| `fullWidth`       | `boolean`                                            | `false`          | Fills the width of its container. Left out, the width is `20rem`.               |
+| `size`            | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`      | Height from the `--ok-control-*` tokens: 24, 28, 32, 36, 40 or 48px.            |
+| `variant`         | `"outline" \| "soft" \| "bare"`                      | `"outline"`      | The look: an edge and a light fill, a fill with no edge, or no box at all.      |
+| `type`            | `string`                                             | `"text"`         | A native input type. It also sets the direction.                                |
+| `dir`             | `"ltr" \| "rtl" \| "auto"`                           | by type          | `auto` for text and search, `ltr` for identity types. Set it to override.       |
+| `normalizeDigits` | `boolean`                                            | `true` for `tel` | Turns typed Eastern Arabic digits into Western ones.                            |
+| `onValueChange`   | `(value: string) => void`                            | none             | Called with the new text. An extra: `onChange` works as in HTML.                |
 
 </PropsTable>
 
@@ -38,9 +39,10 @@ Other props of a native `input` pass through. `className` is merged last.
 
 <PropsTable>
 
-| Prop   | Type                        | Default     | Description                             |
-| ------ | --------------------------- | ----------- | --------------------------------------- |
-| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Height of the group, level with Button. |
+| Prop        | Type                                                 | Default     | Description                                                       |
+| ----------- | ---------------------------------------------------- | ----------- | ----------------------------------------------------------------- |
+| `size`      | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | Height of the group, level with Button.                           |
+| `fullWidth` | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`. |
 
 </PropsTable>
 
@@ -90,13 +92,14 @@ A native `button`. Its children replace the default icon.
 
 <PropsTable>
 
-| Prop            | Type                        | Default         | Description                                                                      |
-| --------------- | --------------------------- | --------------- | -------------------------------------------------------------------------------- |
-| `domains`       | `readonly string[]`         | `EMAIL_DOMAINS` | The providers offered after the @. An empty list turns suggestions off.          |
-| `size`          | `"sm" \| "default" \| "lg"` | `"default"`     | Height from the `--ok-control-*` tokens, as Input.                               |
-| `value`         | `string`                    | none            | The text, to control it. `defaultValue` sets it at first.                        |
-| `onValueChange` | `(value: string) => void`   | none            | Called with the new text, typed or picked from the list.                         |
-| `name`          | `string`                    | none            | The name the text submits under. `disabled`, `readOnly` and `required` work too. |
+| Prop            | Type                                                 | Default         | Description                                                                      |
+| --------------- | ---------------------------------------------------- | --------------- | -------------------------------------------------------------------------------- |
+| `domains`       | `readonly string[]`                                  | `EMAIL_DOMAINS` | The providers offered after the @. An empty list turns suggestions off.          |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`     | Height from the `--ok-control-*` tokens, as Input.                               |
+| `fullWidth`     | `boolean`                                            | `false`         | Fills the width of its container. Left out, the width is `20rem`.                |
+| `value`         | `string`                                             | none            | The text, to control it. `defaultValue` sets it at first.                        |
+| `onValueChange` | `(value: string) => void`                            | none            | Called with the new text, typed or picked from the list.                         |
+| `name`          | `string`                                             | none            | The name the text submits under. `disabled`, `readOnly` and `required` work too. |
 
 </PropsTable>
 
@@ -158,38 +161,52 @@ The input submits with its form and returns to its default on reset.
 
 ### Outline {/* #variant-outline */}
 
-<ComponentPreview name="input/variant-outline-plain" group="Focus ring" option="Without ring" />
+<ComponentPreview name="input/variant-outline-plain" group="Focus ring" option="Natural" />
 <ComponentPreview name="input/variant-outline-ring" group="Focus ring" option="With ring" />
 
 ### Soft {/* #variant-soft */}
 
-<ComponentPreview name="input/variant-soft-plain" group="Focus ring" option="Without ring" />
+<ComponentPreview name="input/variant-soft-plain" group="Focus ring" option="Natural" />
 <ComponentPreview name="input/variant-soft-ring" group="Focus ring" option="With ring" />
 
 ### Bare {/* #variant-bare */}
 
-<ComponentPreview name="input/variant-bare-plain" group="Focus ring" option="Without ring" />
+<ComponentPreview name="input/variant-bare-plain" group="Focus ring" option="Natural" />
 <ComponentPreview name="input/variant-bare-ring" group="Focus ring" option="With ring" />
 
 ## Sizes {/* #sizes */}
 
-Heights come from the `--ok-control-*` tokens, so an input and a Button of the same size are the same height: 28px for `sm`, 32px by default and 36px for `lg`. The radius is `--ok-radius-control`. Text is `text-base` below the `md` breakpoint, so mobile browsers do not zoom on focus, and `text-sm` above it.
+Heights come from the `--ok-control-*` tokens, so an input and a Button of the same size are the same height: 24px for `xs`, 28px for `sm`, 32px by default, 36px for `lg`, 40px for `xl` and 48px for `2xl`. The radius scales with the size, from `--ok-radius-control-xs` to `--ok-radius-control-2xl`. Text is `text-base` below the `md` breakpoint, so mobile browsers do not zoom on focus, and `text-sm` above it. An input is `20rem` wide; `fullWidth` makes it fill its container, and the second choice beside the tabs shows each size both ways. Textarea, InputGroup and InputEmail take the same prop.
+
+### Tiny {/* #size-xs */}
+
+<ComponentPreview name="input/size-xs" group="Width" option="Natural" />
+<ComponentPreview name="input/size-xs-full" group="Width" option="Full width" />
 
 ### Small {/* #size-sm */}
 
-<ComponentPreview name="input/size-sm" />
+<ComponentPreview name="input/size-sm" group="Width" option="Natural" />
+<ComponentPreview name="input/size-sm-full" group="Width" option="Full width" />
 
 ### Default {/* #size-default */}
 
-<ComponentPreview name="input/size-default" />
+<ComponentPreview name="input/size-default" group="Width" option="Natural" />
+<ComponentPreview name="input/size-default-full" group="Width" option="Full width" />
 
 ### Large {/* #size-lg */}
 
-<ComponentPreview name="input/size-lg" />
+<ComponentPreview name="input/size-lg" group="Width" option="Natural" />
+<ComponentPreview name="input/size-lg-full" group="Width" option="Full width" />
 
-### Next to a Button {/* #size-button */}
+### Extra large {/* #size-xl */}
 
-<ComponentPreview name="input/size-button" />
+<ComponentPreview name="input/size-xl" group="Width" option="Natural" />
+<ComponentPreview name="input/size-xl-full" group="Width" option="Full width" />
+
+### 2× large {/* #size-2xl */}
+
+<ComponentPreview name="input/size-2xl" group="Width" option="Natural" />
+<ComponentPreview name="input/size-2xl-full" group="Width" option="Full width" />
 
 ## States {/* #states */}
 

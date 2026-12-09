@@ -6,7 +6,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/okui/
 export default function InputGroupIconStartExample() {
   return (
     <div className="w-full max-w-xs">
-      <InputGroup>
+      <InputGroup fullWidth>
         <InputGroupInput aria-label="Search" type="search" placeholder="Search" />
         <InputGroupAddon>
           <Icon icon={Search01Icon} />

@@ -26,11 +26,11 @@ export default function FieldFieldsetDisabledExample() {
         <FieldGroup>
           <Field name="street">
             <FieldLabel>Street</FieldLabel>
-            <Input defaultValue="King Fahd Road" />
+            <Input fullWidth defaultValue="King Fahd Road" />
           </Field>
           <Field name="city">
             <FieldLabel>City</FieldLabel>
-            <Input defaultValue="Riyadh" />
+            <Input fullWidth defaultValue="Riyadh" />
           </Field>
         </FieldGroup>
       </FieldSet>

@@ -14,7 +14,7 @@ export default function FieldErrorMatchExample() {
       <FieldGroup>
         <Field name="email">
           <FieldLabel>Email</FieldLabel>
-          <Input type="email" required autoComplete="email" />
+          <Input fullWidth type="email" required autoComplete="email" />
           <FieldError match="valueMissing" />
           <FieldError match="typeMismatch" />
         </Field>

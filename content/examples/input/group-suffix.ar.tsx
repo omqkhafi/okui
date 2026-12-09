@@ -8,7 +8,7 @@ import {
 export default function InputGroupSuffixExample() {
   return (
     <div className="w-full max-w-xs">
-      <InputGroup>
+      <InputGroup fullWidth>
         <InputGroupInput aria-label="النطاق" placeholder="example" />
         <InputGroupAddon align="inline-end">
           <InputGroupText>.dev</InputGroupText>

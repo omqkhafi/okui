@@ -7,7 +7,7 @@ import { Input } from "@/components/okui/input";
 export default function ButtonGroupInputExample() {
   return (
     <ButtonGroup aria-label="بحث">
-      <Input type="search" aria-label="ابحث في التوثيق" placeholder="بحث" />
+      <Input fullWidth type="search" aria-label="ابحث في التوثيق" placeholder="بحث" />
       <Button variant="outline" size="icon" aria-label="بحث">
         <Icon icon={Search01Icon} />
       </Button>

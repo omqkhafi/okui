@@ -36,6 +36,7 @@ export default function FieldServerErrorExample() {
       <Field name="handle" invalid={error ? true : undefined}>
         <FieldLabel>المعرّف</FieldLabel>
         <Input
+          fullWidth
           required
           onValueChange={() => {
             latest.current += 1;

@@ -61,15 +61,28 @@ export function Fixtures() {
           <Label htmlFor="fx-name" required>
             Full name
           </Label>
-          <Input id="fx-name" required placeholder="Full name" />
+          <Input fullWidth id="fx-name" required placeholder="Full name" />
           <Label htmlFor="fx-off">Off one</Label>
-          <Input id="fx-off" disabled defaultValue="locked" />
+          <Input fullWidth id="fx-off" disabled defaultValue="locked" />
           <Label htmlFor="fx-ro">Read-only</Label>
-          <Input id="fx-ro" readOnly defaultValue="read only text" />
+          <Input fullWidth id="fx-ro" readOnly defaultValue="read only text" />
           <Label htmlFor="fx-wrap">Wrapped</Label>
-          <Input id="fx-wrap" aria-invalid="true" defaultValue="wrong" data-testid="invalid" />
-          <Input aria-label="Valid one" data-valid="" defaultValue="right" data-testid="valid" />
           <Input
+            fullWidth
+            id="fx-wrap"
+            aria-invalid="true"
+            defaultValue="wrong"
+            data-testid="invalid"
+          />
+          <Input
+            fullWidth
+            aria-label="Valid one"
+            data-valid=""
+            defaultValue="right"
+            data-testid="valid"
+          />
+          <Input
+            fullWidth
             aria-label="Controlled"
             value={name}
             onChange={(event) => setName(event.target.value)}
@@ -84,12 +97,13 @@ export function Fixtures() {
                 {size}
               </Button>
               <Input
+                fullWidth
                 size={size}
                 aria-label={`Input ${size}`}
                 placeholder={size}
                 data-testid={`input-${size}`}
               />
-              <InputGroup size={size} data-testid={`group-${size}`}>
+              <InputGroup fullWidth size={size} data-testid={`group-${size}`}>
                 <InputGroupInput aria-label={`Group ${size}`} placeholder={size} />
               </InputGroup>
             </div>
@@ -99,23 +113,24 @@ export function Fixtures() {
         <section aria-label="Types" className="grid grid-cols-2 gap-3">
           {TYPES.map((type) => (
             <Input
+              fullWidth
               key={type}
               type={type}
               aria-label={`Type ${type}`}
               data-testid={`type-${type}`}
             />
           ))}
-          <Input aria-label="Code" inputMode="numeric" data-testid="type-code" />
+          <Input fullWidth aria-label="Code" inputMode="numeric" data-testid="type-code" />
         </section>
 
         <section aria-label="Digits" className="flex flex-col gap-3">
-          <Input type="tel" aria-label="Phone" data-testid="digits-tel" />
-          <Input aria-label="Digits on" normalizeDigits data-testid="digits-on" />
-          <Input aria-label="Digits off" data-testid="digits-off" />
+          <Input fullWidth type="tel" aria-label="Phone" data-testid="digits-tel" />
+          <Input fullWidth aria-label="Digits on" normalizeDigits data-testid="digits-on" />
+          <Input fullWidth aria-label="Digits off" data-testid="digits-off" />
         </section>
 
         <section aria-label="Groups" className="flex flex-col gap-3">
-          <InputGroup data-testid="g-icon">
+          <InputGroup fullWidth data-testid="g-icon">
             <InputGroupInput aria-label="Search" placeholder="Search" />
             <InputGroupAddon>
               <Icon icon={Search01Icon} />
@@ -123,12 +138,12 @@ export function Fixtures() {
             <InputClear />
           </InputGroup>
           <MessagesProvider lang="ar">
-            <InputGroup data-testid="g-ar">
+            <InputGroup fullWidth data-testid="g-ar">
               <InputGroupInput aria-label="Arabic search" defaultValue="بحث" />
               <InputClear />
             </InputGroup>
           </MessagesProvider>
-          <InputGroup data-testid="g-text">
+          <InputGroup fullWidth data-testid="g-text">
             <InputGroupInput aria-label="Website" defaultValue="omqkhafi" />
             <InputGroupAddon data-testid="g-prefix">
               <InputGroupText>https://</InputGroupText>
@@ -137,7 +152,7 @@ export function Fixtures() {
               <InputGroupText>.dev</InputGroupText>
             </InputGroupAddon>
           </InputGroup>
-          <InputGroup data-testid="g-button">
+          <InputGroup fullWidth data-testid="g-button">
             <InputGroupInput aria-label="Copy link" defaultValue="https://ui.omqkhafi.dev" />
             <InputGroupAddon align="inline-end">
               <Button variant="ghost" size="icon-xs" aria-label="Copy" data-testid="g-copy">
@@ -145,14 +160,14 @@ export function Fixtures() {
               </Button>
             </InputGroupAddon>
           </InputGroup>
-          <InputGroup data-testid="g-invalid">
+          <InputGroup fullWidth data-testid="g-invalid">
             <InputGroupInput aria-label="Group invalid" aria-invalid="true" defaultValue="x" />
           </InputGroup>
-          <InputGroup data-testid="g-text-area">
+          <InputGroup fullWidth data-testid="g-text-area">
             <InputGroupAddon align="block-start" data-testid="g-header">
               <InputGroupText>Notes</InputGroupText>
             </InputGroupAddon>
-            <Textarea aria-label="Group notes" value={bio} onValueChange={setBio} />
+            <Textarea fullWidth aria-label="Group notes" value={bio} onValueChange={setBio} />
             <InputGroupAddon align="block-end" data-testid="g-footer">
               <InputGroupText data-testid="counter">{bio.length} / 200</InputGroupText>
             </InputGroupAddon>
@@ -170,10 +185,16 @@ export function Fixtures() {
               );
             }}
           >
-            <Input name="first" aria-label="First" defaultValue="Ali" />
-            <Input name="locked" aria-label="Locked" defaultValue="no" disabled />
-            <Input name="ro" aria-label="Read only form" defaultValue="yes" readOnly />
-            <Textarea name="note" aria-label="Note" defaultValue="hello" data-testid="note" />
+            <Input fullWidth name="first" aria-label="First" defaultValue="Ali" />
+            <Input fullWidth name="locked" aria-label="Locked" defaultValue="no" disabled />
+            <Input fullWidth name="ro" aria-label="Read only form" defaultValue="yes" readOnly />
+            <Textarea
+              fullWidth
+              name="note"
+              aria-label="Note"
+              defaultValue="hello"
+              data-testid="note"
+            />
             <div className="flex gap-3">
               <Button type="submit">Send</Button>
               <Button type="reset" variant="outline">
@@ -182,7 +203,7 @@ export function Fixtures() {
             </div>
           </form>
           <div style={{ width }} className="flex flex-col gap-2" data-testid="resizable">
-            <Textarea aria-label="Grows" data-testid="grow" />
+            <Textarea fullWidth aria-label="Grows" data-testid="grow" />
           </div>
           <Button
             variant="outline"
@@ -190,7 +211,7 @@ export function Fixtures() {
           >
             Narrow
           </Button>
-          <Textarea aria-label="Fixed" autoResize={false} data-testid="fixed" />
+          <Textarea fullWidth aria-label="Fixed" autoResize={false} data-testid="fixed" />
         </section>
         <section aria-label="Warnings" className="flex flex-col gap-3">
           <Button variant="ghost" onClick={() => setUnnamed(true)}>
@@ -198,8 +219,8 @@ export function Fixtures() {
           </Button>
           {unnamed ? (
             <>
-              <Input data-testid="unnamed-input" />
-              <Textarea data-testid="unnamed-textarea" />
+              <Input fullWidth data-testid="unnamed-input" />
+              <Textarea fullWidth data-testid="unnamed-textarea" />
             </>
           ) : null}
         </section>

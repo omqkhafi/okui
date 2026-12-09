@@ -12,8 +12,9 @@ export default function InputGroupTextareaFooterExample() {
   const [value, setValue] = useState("");
   return (
     <div className="w-full max-w-sm">
-      <InputGroup>
+      <InputGroup fullWidth>
         <Textarea
+          fullWidth
           aria-label="Message"
           placeholder="Write a reply"
           maxLength={LIMIT}

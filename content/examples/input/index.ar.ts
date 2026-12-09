@@ -25,10 +25,18 @@ import ExampleGroupTextareaHeader from "./group-textarea-header.ar";
 import ExampleInvalid from "./invalid.ar";
 import ExampleOnValueChange from "./on-value-change.ar";
 import ExampleReadOnly from "./read-only.ar";
-import ExampleSizeButton from "./size-button.ar";
+import ExampleSize2xl from "./size-2xl.ar";
+import ExampleSize2xlFull from "./size-2xl-full.ar";
 import ExampleSizeDefault from "./size-default.ar";
+import ExampleSizeDefaultFull from "./size-default-full.ar";
 import ExampleSizeLg from "./size-lg.ar";
+import ExampleSizeLgFull from "./size-lg-full.ar";
 import ExampleSizeSm from "./size-sm.ar";
+import ExampleSizeSmFull from "./size-sm-full.ar";
+import ExampleSizeXl from "./size-xl.ar";
+import ExampleSizeXlFull from "./size-xl-full.ar";
+import ExampleSizeXs from "./size-xs.ar";
+import ExampleSizeXsFull from "./size-xs-full.ar";
 import ExampleTypeCode from "./type-code.ar";
 import ExampleTypeDate from "./type-date.ar";
 import ExampleTypeEmail from "./type-email.ar";
@@ -73,10 +81,18 @@ export const examples = {
   invalid: ExampleInvalid,
   "on-value-change": ExampleOnValueChange,
   "read-only": ExampleReadOnly,
-  "size-button": ExampleSizeButton,
+  "size-2xl": ExampleSize2xl,
+  "size-2xl-full": ExampleSize2xlFull,
   "size-default": ExampleSizeDefault,
+  "size-default-full": ExampleSizeDefaultFull,
   "size-lg": ExampleSizeLg,
+  "size-lg-full": ExampleSizeLgFull,
   "size-sm": ExampleSizeSm,
+  "size-sm-full": ExampleSizeSmFull,
+  "size-xl": ExampleSizeXl,
+  "size-xl-full": ExampleSizeXlFull,
+  "size-xs": ExampleSizeXs,
+  "size-xs-full": ExampleSizeXsFull,
   "type-code": ExampleTypeCode,
   "type-date": ExampleTypeDate,
   "type-email": ExampleTypeEmail,

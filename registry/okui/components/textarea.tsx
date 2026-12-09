@@ -35,12 +35,21 @@ import { cn } from "@/lib/utils";
 
 type TextareaProps = Omit<React.ComponentProps<typeof TextareaPrimitive>, "className"> & {
   className?: string;
+  /** Fills the width of its container. Left out, it has its natural width, as a native textarea does. */
+  fullWidth?: boolean;
 };
 
 // Grows with its text from a minimum to a maximum, both from tokens, then scrolls. Free text, so
 // its direction follows what is typed. There is no counter: a counter is a line of text in the
 // group around it.
-function Textarea({ className, autoResize = true, dir = "auto", ref, ...props }: TextareaProps) {
+function Textarea({
+  className,
+  autoResize = true,
+  fullWidth = false,
+  dir = "auto",
+  ref,
+  ...props
+}: TextareaProps) {
   const composed = useComposedRefs(ref, warnWhenUnnamed);
   return (
     <TextareaPrimitive
@@ -49,7 +58,8 @@ function Textarea({ className, autoResize = true, dir = "auto", ref, ...props }:
       autoResize={autoResize}
       className={cn(
         CONTROL_SURFACE,
-        "ok-focus-field block min-h-(--ok-textarea-min) w-full min-w-0 overflow-y-auto px-2.5 py-1.5",
+        "ok-focus-field block min-h-(--ok-textarea-min) min-w-0 overflow-y-auto px-2.5 py-1.5",
+        fullWidth ? "w-full" : "w-80",
         "text-base placeholder:text-muted-foreground md:text-sm",
         autoResize ? "max-h-(--ok-textarea-max) resize-none" : "resize-y",
         className,

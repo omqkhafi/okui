@@ -7,7 +7,7 @@ export default function LabelDisabledExample() {
       <Label htmlFor="label-disabled" data-disabled="">
         معرّف الحساب
       </Label>
-      <Input id="label-disabled" disabled defaultValue="OK-2041" />
+      <Input fullWidth id="label-disabled" disabled defaultValue="OK-2041" />
     </div>
   );
 }
