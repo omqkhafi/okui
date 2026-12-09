@@ -37,6 +37,8 @@ export type Page = {
   /** The sub-group of a component page in the sidebar. */
   category?: Category;
   status?: Status;
+  /** Locale-free path of the page this one belongs under. The sidebar lists it below that page. */
+  parent?: string;
   /** Registry item the page installs. Component pages need one. */
   item?: string;
   /** Example shown on the preview stage, for example "icon/basic". */
@@ -102,6 +104,7 @@ function loadPage(locale: Locale, file: string): Page {
     category:
       meta.category === undefined ? undefined : oneOf(meta.category, CATEGORIES, file, "category"),
     status: meta.status === undefined ? undefined : oneOf(meta.status, STATUSES, file, "status"),
+    parent: typeof meta.parent === "string" ? meta.parent : undefined,
     item,
     example,
     related,

@@ -498,21 +498,55 @@
   .sidebar-group summary:focus-visible {
     outline: var(--ok-ring-width) solid var(--ok-ring-color);
   }
+  /* There is no line on the list itself: each row draws its own segment, so the line can step
+     inward beside the pages listed below a page, as the page outline does. */
   .sidebar-group ul {
     display: flex;
     flex-direction: column;
-    gap: 1px;
-    border-inline-start: 1px solid var(--border);
     margin-inline-start: 0.5rem;
+  }
+  .sidebar-group ul.sidebar-children {
+    --step: 16px;
+    position: relative;
+    margin-inline: var(--step) 0;
+    padding-block: 8px;
+  }
+  /* The curves where the line steps in before the pages and out again after them. */
+  .sidebar-children::before,
+  .sidebar-children::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--step) * -1);
+    inline-size: calc(var(--step) + 1px);
+    block-size: 8px;
+    background: var(--border);
+    -webkit-mask: var(--curve) center / 100% 100% no-repeat;
+    mask: var(--curve) center / 100% 100% no-repeat;
+  }
+  .sidebar-children::before {
+    inset-block-start: 0;
+    --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 17 8'%3E%3Cpath d='M.5 0C.5 4 16.5 4 16.5 8' fill='none' stroke='%23000' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+  .sidebar-children::after {
+    inset-block-end: 0;
+    --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 17 8'%3E%3Cpath d='M16.5 0C16.5 4 .5 4 .5 8' fill='none' stroke='%23000' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+  .sidebar-children:dir(rtl)::before,
+  .sidebar-children:dir(rtl)::after {
+    scale: -1 1;
+  }
+  .sidebar-group .sidebar-children li > a {
+    padding-block: 0.25rem;
+    font-size: 0.8125rem;
   }
   .sidebar-subhead {
     padding: 0.875rem 0.75rem 0.25rem;
+    border-inline-start: 1px solid var(--border);
     font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--muted-foreground);
-    opacity: 0.75;
+    color: color-mix(in oklab, var(--muted-foreground) 75%, transparent);
   }
   .sidebar-subhead:lang(ar) {
     letter-spacing: 0;
@@ -524,9 +558,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-inline-start: -1px;
     padding: 0.375rem 0.75rem;
-    border-inline-start: 1px solid transparent;
+    border-inline-start: 1px solid var(--border);
     color: var(--muted-foreground);
   }
   .sidebar-group li > a {

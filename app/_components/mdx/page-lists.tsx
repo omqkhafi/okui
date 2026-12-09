@@ -29,7 +29,7 @@ function PageCards({ pages, locale }: { pages: Page[]; locale: Locale }) {
 /** Cards for the pages of one sidebar group, without its overview page. */
 export function SectionPages({ group, locale }: { group: Group; locale: Locale }) {
   const pages = getReadingOrder(locale).filter(
-    (page) => page.group === group && page.kind !== "index",
+    (page) => page.group === group && page.kind !== "index" && !page.parent,
   );
   return <PageCards pages={pages} locale={locale} />;
 }

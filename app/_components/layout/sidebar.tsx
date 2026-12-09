@@ -13,6 +13,42 @@ function previousCategory(entries: NavEntry[], index: number) {
   return before?.type === "page" ? before.category : undefined;
 }
 
+// A page and the pages listed below it. The pages below are always shown, so the sub-pages of a
+// component are one click away from the sidebar.
+function PageItem({
+  entry,
+  locale,
+  current,
+}: {
+  entry: Extract<NavEntry, { type: "page" }>;
+  locale: Locale;
+  current?: string;
+}) {
+  return (
+    <li>
+      <Link
+        href={localePath(locale, entry.page.path)}
+        aria-current={entry.page.path === current ? "page" : undefined}
+        className="ok-focus-ring"
+      >
+        {entry.label}
+        {entry.page.status && entry.page.status !== "stable" ? (
+          <StatusBadge locale={locale} status={entry.page.status} />
+        ) : null}
+      </Link>
+      {entry.children.length > 0 ? (
+        <ul className="sidebar-children">
+          {entry.children.map((child) =>
+            child.type === "page" ? (
+              <PageItem key={child.page.path} entry={child} locale={locale} current={current} />
+            ) : null,
+          )}
+        </ul>
+      ) : null}
+    </li>
+  );
+}
+
 // The grouped navigation. Groups are native <details>, so they collapse without any script. The
 // current page is marked on the server, so nothing changes after hydration.
 export function SidebarNav({
@@ -37,18 +73,7 @@ export function SidebarNav({
                   {entry.category && entry.category !== previousCategory(group.entries, index) ? (
                     <li className="sidebar-subhead">{m.categories[entry.category]}</li>
                   ) : null}
-                  <li>
-                    <Link
-                      href={localePath(locale, entry.page.path)}
-                      aria-current={entry.page.path === current ? "page" : undefined}
-                      className="ok-focus-ring"
-                    >
-                      {entry.label}
-                      {entry.page.status && entry.page.status !== "stable" ? (
-                        <StatusBadge locale={locale} status={entry.page.status} />
-                      ) : null}
-                    </Link>
-                  </li>
+                  <PageItem entry={entry} locale={locale} current={current} />
                 </Fragment>
               ) : (
                 <li key={entry.id}>

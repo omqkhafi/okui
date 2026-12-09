@@ -126,6 +126,7 @@ How the docs are read by answer engines and by coding agents. All of it is gener
 - A page's frontmatter `description` is its one-sentence definition. It is the meta description, the `llms.txt` line and the `TechArticle` description, and `tests/unit/aeo.test.ts` fails with the page name when it is missing or is more than one sentence.
 - `app/_lib/crawlers.ts` is the one list of crawlers `robots.txt` names. `/lab/` is disallowed.
 - `tests/support/aeo.ts` lists the library names no generated file may contain. Radix and Base UI are not in it, because the corrections page must say OKUI is not built on them.
+- A page can sit below another in the sidebar: give it `parent: /components/input` in its frontmatter (a `kind: doc` page, in a folder named like the parent, such as `content/en/components/input/text.mdx`). The sidebar always lists it under the parent, and reading order puts it right after it. Input's types and its Input Group are pages of this kind.
 - A new docs page needs no AEO work: it gets its twin, its `llms.txt` line, its JSON-LD, its hreflang links and its sitemap entry from the content.
 
 ## Pull requests
