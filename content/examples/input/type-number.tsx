@@ -1,9 +1,9 @@
-import { Input } from "@/components/okui/input";
+import { NumberInput } from "@/components/okui/number-input";
 
 export default function InputTypeNumberExample() {
   return (
     <div className="w-full max-w-xs">
-      <Input fullWidth type="number" aria-label="Quantity" placeholder="1" />
+      <NumberInput fullWidth aria-label="Quantity" placeholder="1" />
     </div>
   );
 }

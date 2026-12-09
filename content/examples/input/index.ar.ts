@@ -35,6 +35,20 @@ import ExampleGroupSuffix from "./group-suffix.ar";
 import ExampleGroupTextareaFooter from "./group-textarea-footer.ar";
 import ExampleGroupTextareaHeader from "./group-textarea-header.ar";
 import ExampleInvalid from "./invalid.ar";
+import ExampleNumberCurrency from "./number-currency.ar";
+import ExampleNumberCurrencyUsd from "./number-currency-usd.ar";
+import ExampleNumberDecimals from "./number-decimals.ar";
+import ExampleNumberGrouping from "./number-grouping.ar";
+import ExampleNumberInteger from "./number-integer.ar";
+import ExampleNumberLimits from "./number-limits.ar";
+import ExampleNumberNoClamp from "./number-no-clamp.ar";
+import ExampleNumberNoGrouping from "./number-no-grouping.ar";
+import ExampleNumberNoNegative from "./number-no-negative.ar";
+import ExampleNumberPercent from "./number-percent.ar";
+import ExampleNumberStep from "./number-step.ar";
+import ExampleNumberStepper from "./number-stepper.ar";
+import ExampleNumberUnit from "./number-unit.ar";
+import ExampleNumberValue from "./number-value.ar";
 import ExampleOnValueChange from "./on-value-change.ar";
 import ExamplePhoneCountries from "./phone-countries.ar";
 import ExamplePhoneDefaultCountry from "./phone-default-country.ar";
@@ -144,6 +158,20 @@ export const examples = {
   "group-textarea-footer": ExampleGroupTextareaFooter,
   "group-textarea-header": ExampleGroupTextareaHeader,
   invalid: ExampleInvalid,
+  "number-currency": ExampleNumberCurrency,
+  "number-currency-usd": ExampleNumberCurrencyUsd,
+  "number-decimals": ExampleNumberDecimals,
+  "number-grouping": ExampleNumberGrouping,
+  "number-integer": ExampleNumberInteger,
+  "number-limits": ExampleNumberLimits,
+  "number-no-clamp": ExampleNumberNoClamp,
+  "number-no-grouping": ExampleNumberNoGrouping,
+  "number-no-negative": ExampleNumberNoNegative,
+  "number-percent": ExampleNumberPercent,
+  "number-step": ExampleNumberStep,
+  "number-stepper": ExampleNumberStepper,
+  "number-unit": ExampleNumberUnit,
+  "number-value": ExampleNumberValue,
   "on-value-change": ExampleOnValueChange,
   "phone-countries": ExamplePhoneCountries,
   "phone-default-country": ExamplePhoneDefaultCountry,

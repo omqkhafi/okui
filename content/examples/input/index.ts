@@ -35,6 +35,20 @@ import ExampleGroupSuffix from "./group-suffix";
 import ExampleGroupTextareaFooter from "./group-textarea-footer";
 import ExampleGroupTextareaHeader from "./group-textarea-header";
 import ExampleInvalid from "./invalid";
+import ExampleNumberCurrency from "./number-currency";
+import ExampleNumberCurrencyUsd from "./number-currency-usd";
+import ExampleNumberDecimals from "./number-decimals";
+import ExampleNumberGrouping from "./number-grouping";
+import ExampleNumberInteger from "./number-integer";
+import ExampleNumberLimits from "./number-limits";
+import ExampleNumberNoClamp from "./number-no-clamp";
+import ExampleNumberNoGrouping from "./number-no-grouping";
+import ExampleNumberNoNegative from "./number-no-negative";
+import ExampleNumberPercent from "./number-percent";
+import ExampleNumberStep from "./number-step";
+import ExampleNumberStepper from "./number-stepper";
+import ExampleNumberUnit from "./number-unit";
+import ExampleNumberValue from "./number-value";
 import ExampleOnValueChange from "./on-value-change";
 import ExamplePhoneCountries from "./phone-countries";
 import ExamplePhoneDefaultCountry from "./phone-default-country";
@@ -144,6 +158,20 @@ export const examples = {
   "group-textarea-footer": ExampleGroupTextareaFooter,
   "group-textarea-header": ExampleGroupTextareaHeader,
   invalid: ExampleInvalid,
+  "number-currency": ExampleNumberCurrency,
+  "number-currency-usd": ExampleNumberCurrencyUsd,
+  "number-decimals": ExampleNumberDecimals,
+  "number-grouping": ExampleNumberGrouping,
+  "number-integer": ExampleNumberInteger,
+  "number-limits": ExampleNumberLimits,
+  "number-no-clamp": ExampleNumberNoClamp,
+  "number-no-grouping": ExampleNumberNoGrouping,
+  "number-no-negative": ExampleNumberNoNegative,
+  "number-percent": ExampleNumberPercent,
+  "number-step": ExampleNumberStep,
+  "number-stepper": ExampleNumberStepper,
+  "number-unit": ExampleNumberUnit,
+  "number-value": ExampleNumberValue,
   "on-value-change": ExampleOnValueChange,
   "phone-countries": ExamplePhoneCountries,
   "phone-default-country": ExamplePhoneDefaultCountry,
