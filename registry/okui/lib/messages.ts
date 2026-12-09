@@ -46,7 +46,8 @@ export type Messages = {
   /** The name of that button once the rest are shown. */
   avatarShowFewer: string;
   clear: string;
-  /** The name of the list of addresses an InputEmail suggests. */
+  search: string;
+  /** The name of the list of addresses an email Input suggests. */
   emailSuggestions: string;
   tooltipPlainText: string;
   controlNeedsLabel: string;
@@ -88,6 +89,7 @@ export const en: Messages = {
   avatarShowMore: "Show {n} more",
   avatarShowFewer: "Show fewer",
   clear: "Clear",
+  search: "Search",
   emailSuggestions: "Email suggestions",
   tooltipPlainText:
     "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
@@ -141,6 +143,7 @@ export const ar: Messages = {
   avatarShowMore: "عرض المزيد +{n}",
   avatarShowFewer: "عرض أقل",
   clear: "مسح",
+  search: "بحث",
   emailSuggestions: "اقتراحات البريد الإلكتروني",
   tooltipPlainText:
     "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",

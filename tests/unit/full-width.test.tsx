@@ -4,12 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { Badge } from "../../registry/okui/components/badge";
 import { Button, ButtonGroup, buttonVariants } from "../../registry/okui/components/button";
-import {
-  Input,
-  InputEmail,
-  InputGroup,
-  InputGroupInput,
-} from "../../registry/okui/components/input";
+import { Input, InputGroup, InputGroupInput } from "../../registry/okui/components/input";
 import { Textarea } from "../../registry/okui/components/textarea";
 import { Toggle, ToggleGroup, toggleVariants } from "../../registry/okui/components/toggle";
 
@@ -49,17 +44,19 @@ describe("fullWidth: things that are as wide as their content opt in", () => {
 });
 
 describe("fullWidth: fields have their natural width until fullWidth", () => {
-  test("Input, Textarea, InputEmail and InputGroup", () => {
+  test("Input, Textarea, an email Input and InputGroup", () => {
     expect(classes(renderToStaticMarkup(<Input aria-label="x" />))).not.toContain("w-full");
     expect(classes(renderToStaticMarkup(<Input aria-label="x" fullWidth />))).toContain("w-full");
     expect(classes(renderToStaticMarkup(<Textarea aria-label="x" />))).not.toContain("w-full");
     expect(classes(renderToStaticMarkup(<Textarea aria-label="x" fullWidth />))).toContain(
       "w-full",
     );
-    expect(classes(renderToStaticMarkup(<InputEmail aria-label="x" />))).not.toContain("w-full");
-    expect(classes(renderToStaticMarkup(<InputEmail aria-label="x" fullWidth />))).toContain(
+    expect(classes(renderToStaticMarkup(<Input type="email" aria-label="x" />))).not.toContain(
       "w-full",
     );
+    expect(
+      classes(renderToStaticMarkup(<Input type="email" aria-label="x" fullWidth />)),
+    ).toContain("w-full");
     const group = (fullWidth: boolean) =>
       classes(
         renderToStaticMarkup(

@@ -125,7 +125,7 @@ export function Fixtures() {
 
         <section aria-label="Digits" className="flex flex-col gap-3">
           <Input fullWidth type="tel" aria-label="Phone" data-testid="digits-tel" />
-          <Input fullWidth aria-label="Digits on" normalizeDigits data-testid="digits-on" />
+          <Input fullWidth aria-label="Digits on" numerals="latin" data-testid="digits-on" />
           <Input fullWidth aria-label="Digits off" data-testid="digits-off" />
         </section>
 

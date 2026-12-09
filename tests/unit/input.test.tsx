@@ -9,7 +9,6 @@ import { buttonVariants } from "../../registry/okui/components/button";
 import {
   EMAIL_DOMAINS,
   Input,
-  InputEmail,
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
@@ -342,14 +341,17 @@ describe("registry items", () => {
     expect(item("input").files.map((file) => file.target)).toEqual([
       "components/okui/input.tsx",
       "lib/okui/digits.ts",
+      "lib/okui/text-rules.ts",
+      "lib/okui/shortcut.ts",
     ]);
   });
 
-  test("input depends on foundation, feedback and icon, and not on button or textarea", () => {
+  test("input depends on foundation, feedback, icon and loader, and not on button or textarea", () => {
     expect(item("input").registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/feedback",
       "@okui/icon",
+      "@okui/loader",
     ]);
     expect(item("label").registryDependencies).toEqual(["@okui/foundation"]);
     expect(item("textarea").registryDependencies).toEqual(["@okui/foundation"]);
@@ -372,9 +374,9 @@ describe("registry items", () => {
   });
 });
 
-describe("InputEmail", () => {
+describe("an email Input", () => {
   test("is an email field that reads left to right and is a combobox for the list", () => {
-    const html = renderToStaticMarkup(<InputEmail aria-label="Email" />);
+    const html = renderToStaticMarkup(<Input type="email" aria-label="Email" />);
     expect(html).toContain('type="email"');
     expect(html).toContain('dir="ltr"');
     expect(html).toContain("data-ok-ltr");
@@ -384,10 +386,42 @@ describe("InputEmail", () => {
 
   test("keeps the text it is given and submits it under its name", () => {
     const html = renderToStaticMarkup(
-      <InputEmail aria-label="Email" name="email" defaultValue="ada@example.com" />,
+      <Input type="email" aria-label="Email" name="email" defaultValue="ada@example.com" />,
     );
     expect(html).toContain('value="ada@example.com"');
     expect(html).toContain('name="email"');
+  });
+
+  const isCombobox = (props: Record<string, unknown>) =>
+    renderToStaticMarkup(<Input aria-label="x" {...props} />).includes('role="combobox"');
+
+  test("is told by its type, by autoComplete, or by a name that is just the word", () => {
+    expect(isCombobox({ type: "email" })).toBe(true);
+    expect(isCombobox({ autoComplete: "email" })).toBe(true);
+    for (const name of ["Email", "E-mail", "email address", "البريد الإلكتروني", "البريد"])
+      expect(isCombobox({ "aria-label": name })).toBe(true);
+  });
+
+  test("a name that only mentions email, or another type, is a plain field", () => {
+    expect(isCombobox({ "aria-label": "Email subject" })).toBe(false);
+    expect(isCombobox({ "aria-label": "Email", type: "search" })).toBe(false);
+    expect(isCombobox({ "aria-label": "Name" })).toBe(false);
+    expect(isCombobox({})).toBe(false);
+  });
+
+  test("empty domains turns suggestions off and leaves a plain email field", () => {
+    const html = renderToStaticMarkup(<Input type="email" aria-label="Email" domains={[]} />);
+    expect(html).toContain('type="email"');
+    expect(html).not.toContain('role="combobox"');
+  });
+
+  test("looks like an Input: same size, variant and width classes", () => {
+    const html = renderToStaticMarkup(
+      <Input type="email" aria-label="Email" size="lg" variant="soft" fullWidth />,
+    );
+    expect(html).toContain("h-(--ok-control-lg)");
+    expect(html).toContain('data-variant="soft"');
+    expect(html).toContain("w-full");
   });
 
   test("offers the common providers, most common first, and the list is exported", () => {
@@ -398,5 +432,18 @@ describe("InputEmail", () => {
   test("the list is named in both languages", () => {
     expect(en.emailSuggestions.length).toBeGreaterThan(0);
     expect(ar.emailSuggestions).not.toBe(en.emailSuggestions);
+  });
+});
+
+describe("a Textarea with alwaysLeft", () => {
+  test("reads left to right, and follows what is typed without it", () => {
+    expect(renderToStaticMarkup(<Textarea aria-label="x" alwaysLeft />)).toContain('dir="ltr"');
+    expect(renderToStaticMarkup(<Textarea aria-label="x" />)).toContain('dir="auto"');
+    expect(renderToStaticMarkup(<Textarea aria-label="x" alwaysLeft dir="rtl" />)).toContain(
+      'dir="rtl"',
+    );
+    expect(renderToStaticMarkup(<Textarea aria-label="x" alwaysLeft />)).not.toContain(
+      "alwaysLeft",
+    );
   });
 });

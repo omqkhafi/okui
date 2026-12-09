@@ -221,9 +221,6 @@
               "--ok-spinner-speed": "2400ms !important"
             }
           },
-          "[dir=\"rtl\"] [data-ok-ltr]": {
-            "text-align": "right"
-          },
           "@keyframes ok-spin": {
             "to": {
               "rotate": "360deg"
@@ -556,7 +553,7 @@
         "@hugeicons/core-free-icons@4.4.0",
         "class-variance-authority@0.7.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/icon"],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/icon", "@okui/loader"],
       "files": [
         {
           "path": "registry/okui/components/input.tsx",
@@ -567,6 +564,16 @@
           "path": "registry/okui/lib/digits.ts",
           "type": "registry:lib",
           "target": "lib/okui/digits.ts"
+        },
+        {
+          "path": "registry/okui/lib/text-rules.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/text-rules.ts"
+        },
+        {
+          "path": "registry/okui/lib/shortcut.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/shortcut.ts"
         }
       ]
     },

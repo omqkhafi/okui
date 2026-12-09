@@ -79,13 +79,13 @@ describe("physical-class lint", () => {
     }
   });
 
-  // Identity text (an email, a phone number) keeps its own direction and lines up with the start
-  // edge of an RTL page. That is one physical rule, in Foundation, and the only one.
-  test("the one exemption in shipped files is the identity-text rule in foundation.css", () => {
+  // Identity text (an email, a phone number) reads left to right, so its own `start` is the left
+  // and no physical rule is needed. There are no exemptions in shipped files.
+  test("no shipped file needs an exemption", () => {
     const counts = files
       .map((file) => ({ file: rel(file), count: countExemptions(readFileSync(file, "utf8")) }))
       .filter((entry) => entry.count > 0);
-    expect(counts).toEqual([{ file: "registry/okui/styles/foundation.css", count: 1 }]);
+    expect(counts).toEqual([]);
   });
 });
 

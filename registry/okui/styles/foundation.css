@@ -203,13 +203,6 @@
     }
   }
 
-  /* Text that is not language: an address, a number, a code. It reads left to right in every page
-     and sits at the page's start edge. This is the one physical rule in OKUI; it cannot be written
-     with start and end, because the control's own direction is ltr. */
-  [dir="rtl"] [data-ok-ltr] {
-    text-align: right; /* ok-allow-physical: identity text keeps its own direction, aligned to the RTL page's start */
-  }
-
   /* Inside the layer, so the shadcn CLI keeps it here and not in the host's @theme. */
   @keyframes ok-spin {
     to {

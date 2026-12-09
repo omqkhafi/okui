@@ -25,7 +25,7 @@
 // SOFTWARE.
 "use client";
 
-import { Cancel01Icon } from "@hugeicons/core-free-icons";
+import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import {
   Autocomplete,
   AutocompleteContent,
@@ -43,11 +43,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { BARE_CONTROL, CONTROL_SURFACE, GROUP_SURFACE } from "@/lib/okui/control";
-import { normalizeDigitsRef } from "@/lib/okui/digits";
+import type { Numerals } from "@/lib/okui/digits";
 import { useFeedback } from "@/lib/okui/feedback";
+import {
+  ariaShortcut,
+  hasModifier,
+  shortcutLabel,
+  useIsMac,
+  useShortcut,
+  type Shortcut,
+} from "@/lib/okui/shortcut";
+import { useTextRules, type Characters, type Script } from "@/lib/okui/text-rules";
 import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -89,7 +99,8 @@ const HEIGHT: Record<Size, string> = {
 };
 
 // Text that is language follows what is typed. An address, a number or a code is not language:
-// it reads left to right and sits at the page's start edge (see data-ok-ltr in foundation.css).
+// it reads left to right and stays at the left, in every page. `alwaysLeft` says so for any
+// field, and `alwaysLeft={false}` lets one of these follow the language instead.
 // Dates and times stay native, and so does anything else the browser draws itself.
 const IDENTITY_TYPES = new Set(["email", "url", "tel", "number", "password"]);
 const FREE_TYPES = new Set(["text", "search"]);
@@ -99,7 +110,11 @@ function directionOf(
   type: string,
   inputMode: string | undefined,
   autoComplete: string | undefined,
+  alwaysLeft?: boolean,
 ): "auto" | "ltr" | undefined {
+  if (alwaysLeft === true) return "ltr";
+  if (alwaysLeft === false)
+    return FREE_TYPES.has(type) || IDENTITY_TYPES.has(type) ? "auto" : undefined;
   if (IDENTITY_TYPES.has(type)) return "ltr";
   if (!FREE_TYPES.has(type)) return undefined;
   if ((inputMode && IDENTITY_MODES.has(inputMode)) || autoComplete?.includes("one-time-code")) {
@@ -108,7 +123,11 @@ function directionOf(
   return "auto";
 }
 
-type InputProps = Omit<React.ComponentProps<typeof InputPrimitive>, "className" | "size"> & {
+// `prefix` is a native attribute (RDFa) that no one uses on a field, and here it is content.
+type InputProps = Omit<
+  React.ComponentProps<typeof InputPrimitive>,
+  "className" | "size" | "prefix"
+> & {
   className?: string;
   /** Height from the control tokens: 28, 32 or 36 px. */
   size?: Size;
@@ -116,11 +135,83 @@ type InputProps = Omit<React.ComponentProps<typeof InputPrimitive>, "className" 
   variant?: Variant;
   /** Shows the soft focus halo. Off by default for every variant. */
   focusRing?: boolean;
-  /** Fills the width of its container. Left out, it has its natural width, as a native input does. */
+  /** Keeps the field reading left to right and at the left, whatever the language of the page or of
+   * what is typed. It is on without being asked for `email`, `url`, `tel`, `number` and
+   * `password`, and for a code (`inputMode="numeric"` or `autoComplete="one-time-code"`), which are
+   * not language. Turn it on for any other field, such as a username; `false` lets one of those
+   * follow the language instead. An email field with suggestions is always at the left. */
+  alwaysLeft?: boolean;
+  /** Shows a button that clears the field, once it has text. Off by default. */
+  clearable?: boolean;
+  /** For an email field (`type="email"`, `autoComplete="email"`, or a name that is just "Email"):
+   * the providers offered after the @, in place of the common ones. Empty turns suggestions off. */
+  domains?: readonly string[];
+  /** Content inside the end edge, after the text: a unit, a currency, a domain. It is for display
+   * and is not part of the value. On an email field a *string* is another thing: a fixed ending,
+   * like `"@sac.com.sa"`, shown after what is typed, where only the first part is typed and the
+   * value is the whole address. An @ typed or pasted takes that ending away, for an address on
+   * another domain. */
+  suffix?: React.ReactNode;
+  /** Content inside the start edge, before the text: `+966`, `https://`, a currency sign. For
+   * display, not part of the value. Not for an email field. */
+  prefix?: React.ReactNode;
+  /** What happens when `prefix` or `suffix` meets something the field already puts at that edge:
+   * `shift` (default) keeps both, side by side, and moves the text over; `replace` lets the
+   * prefix take the place of the icon and the suffix the place of the key cap. A spinner and a
+   * clear button always stay, because they show a state and do a job. */
+  affixConflict?: "shift" | "replace";
+  /** Providers offered before the ones in `domains` (the common ones, if it is left out). */
+  addDomains?: readonly string[];
+  /** Providers left out of the list, whether they came from `domains`, `addDomains` or the
+   * common ones. */
+  excludeDomains?: readonly string[];
+  /** Fills the width of its container. Left out, it is `20rem` wide. */
   fullWidth?: boolean;
-  /** Turns typed Eastern Arabic digits into Western ones. On by default for `type="tel"`. */
-  normalizeDigits?: boolean;
+  /** Which kinds of character the field takes: `any` (default), `letters`, `digits` or
+   * `alphanumeric`. It holds typed and pasted text to it, for text, search, tel, url and password. */
+  characters?: Characters;
+  /** Symbols, punctuation and spaces: `true` takes them all, a string takes only those
+   * characters. By default `any` takes them all and the other sets take none. */
+  symbols?: boolean | string;
+  /** Limits letters to one writing system or to several. Digits and symbols are not limited. */
+  script?: Script | Script[];
+  /** Writes every digit typed or pasted in one numeral system. `latin` is the Western 0-9, and it
+   * is the default for `type="tel"`; `false` turns that off. */
+  numerals?: Numerals | false;
+  /** An icon inside the start edge, for a text field of any kind. A search field has a magnifier
+   * unless it is `false`. It reads as decoration, and as a button that searches when `onSearch`
+   * is set. Not for an email field. */
+  icon?: React.ReactNode | false;
+  /** Shows a spinner in place of the icon and marks the field busy. Set it (even to `false`) and the
+   * room for the icon is kept, so the text does not move when it starts or stops. */
+  loading?: boolean;
+  /** A key that focuses the field from anywhere on the page, like `"/"` or `"mod+k"` (`mod` is
+   * Command on a Mac and Control elsewhere). A key cap shows it while the field is empty and not
+   * focused. A key with no modifier is ignored while another field has focus. */
+  shortcut?: Shortcut;
+  /** For `type="search"`: called with the trimmed text on Enter, on a press of the icon, and, with
+   * `debounce`, after typing pauses. Clearing the field calls it with an empty string. */
+  onSearch?: (query: string) => void;
+  /** For `type="search"`: milliseconds of quiet after typing before `onSearch` is called. Left
+   * out, `onSearch` is called only on Enter and on the icon. */
+  debounce?: number;
 };
+
+export type { Characters, Numerals, Script, Shortcut };
+
+// What only an adorned field takes; the control of a group does not.
+type AdornProps =
+  | "icon"
+  | "loading"
+  | "shortcut"
+  | "onSearch"
+  | "debounce"
+  | "prefix"
+  | "suffix"
+  | "affixConflict";
+
+// The types a rule can hold. An email, a number, a date or a time is not free text.
+const RULED_TYPES = new Set(["text", "search", "tel", "url", "password"]);
 
 // The input itself, without the edge, shared by Input and the control of a group.
 function InputControl({
@@ -128,17 +219,24 @@ function InputControl({
   dir,
   inputMode,
   autoComplete,
-  normalizeDigits = type === "tel",
+  alwaysLeft,
+  enterKeyHint,
+  characters,
+  symbols,
+  script,
+  numerals = type === "tel" ? "latin" : undefined,
   ref,
   className,
   ...props
-}: Omit<InputProps, "size" | "variant" | "focusRing" | "fullWidth">) {
-  const composed = useComposedRefs(
-    ref,
-    warnWhenUnnamed,
-    normalizeDigits ? normalizeDigitsRef : null,
+}: Omit<InputProps, "size" | "variant" | "focusRing" | "fullWidth" | AdornProps>) {
+  const rules = useTextRules(
+    { characters, symbols, script, numerals: numerals || undefined },
+    RULED_TYPES.has(type),
   );
-  const direction = dir ?? directionOf(type, inputMode, autoComplete);
+  const composed = useComposedRefs(ref, warnWhenUnnamed, rules);
+  // Digits only is a number pad on a phone, and it reads left to right.
+  inputMode ??= characters === "digits" && RULED_TYPES.has(type) ? "numeric" : undefined;
+  const direction = dir ?? directionOf(type, inputMode, autoComplete, alwaysLeft);
   return (
     <InputPrimitive
       ref={composed}
@@ -147,9 +245,17 @@ function InputControl({
       data-ok-ltr={direction === "ltr" ? "" : undefined}
       inputMode={inputMode}
       autoComplete={autoComplete}
+      // A search field's Enter key reads "Search" on a phone keyboard.
+      enterKeyHint={enterKeyHint ?? (type === "search" ? "search" : undefined)}
       // Safari paints a search field with its own border and fill and ignores ours, unless the
       // native appearance is taken off.
-      className={cn(type === "search" && "appearance-none", className)}
+      // Empty, a field that follows what is typed has nothing to follow, and the browser reads that
+      // as left to right. It follows the page until there is text.
+      className={cn(
+        type === "search" && "appearance-none",
+        direction === "auto" && "not-data-filled:[direction:inherit]",
+        className,
+      )}
       {...props}
     />
   );
@@ -161,29 +267,464 @@ function InputControl({
 const TEXT = "pb-0.5 text-base placeholder:text-muted-foreground md:text-sm";
 const FILE = "file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium";
 
+// The clear button of a clearable field sits inside its end edge, so the text stops short of it.
+// A search field has its own native button in some browsers, which would double it. `room` is the
+// padding the text keeps clear of it, in spacing units.
+const CLEAR: Record<Size, { box: string; end: string; room: number }> = {
+  xs: { box: "size-5", end: "end-0.5", room: 6 },
+  sm: { box: "size-6", end: "end-1", room: 8 },
+  default: { box: "size-6", end: "end-1", room: 8 },
+  lg: { box: "size-6", end: "end-1.5", room: 9 },
+  xl: { box: "size-7", end: "end-1.5", room: 10 },
+  "2xl": { box: "size-8", end: "end-2", room: 12 },
+};
+
+// The icon sits inside the start edge, and the text keeps clear of it (`room`, `gap`: spacing
+// units, the room for the icon alone and the extra for a prefix after it).
+const ADORN: Record<
+  Size,
+  { icon: string; start: string; text: string; room: number; gap: number; base: number }
+> = {
+  xs: {
+    icon: "size-3.5",
+    start: "start-2",
+    text: "text-base md:text-xs",
+    room: 7,
+    gap: 4,
+    base: 2,
+  },
+  sm: {
+    icon: "size-4",
+    start: "start-2.5",
+    text: "text-base md:text-sm",
+    room: 8,
+    gap: 4.5,
+    base: 2.5,
+  },
+  default: {
+    icon: "size-4",
+    start: "start-2.5",
+    text: "text-base md:text-sm",
+    room: 9,
+    gap: 4.5,
+    base: 2.5,
+  },
+  lg: {
+    icon: "size-4",
+    start: "start-2.5",
+    text: "text-base md:text-sm",
+    room: 9,
+    gap: 4.5,
+    base: 2.5,
+  },
+  xl: { icon: "size-5", start: "start-3", text: "text-base", room: 11, gap: 5, base: 3 },
+  "2xl": { icon: "size-5", start: "start-3.5", text: "text-lg", room: 12, gap: 5.5, base: 3.5 },
+};
+
+// A prefix or a suffix is as wide as its content, so the room for it is measured and kept in
+// `--ok-start` and `--ok-suffix`. The padding of the text is two variables on the wrapper,
+// `--ok-ps` and `--ok-pe`.
+const space = (units: number) => `calc(var(--spacing) * ${units})`;
+// A key cap that is a combination is wider than a single key.
+const KBD_WIDE_ROOM = 16;
+// What a field puts in each affix before it is measured, so the first paint is close.
+const GUESS_START = "2.5rem";
+const GUESS_SUFFIX = "2rem";
+
+type FieldLook = Pick<InputProps, "size" | "variant" | "focusRing" | "fullWidth">;
+
+// The classes of a field with its own edge: the surface, the size, the variant, the focus and the
+// width. An Input and the email field share them, so the two look the same.
+function fieldClass({
+  size = "default",
+  variant = "outline",
+  focusRing = false,
+  fullWidth = false,
+}: FieldLook) {
+  return cn(
+    CONTROL_SURFACE,
+    "ok-focus-field min-w-0 px-2.5",
+    fullWidth ? "w-full" : "w-80",
+    TEXT,
+    FILE,
+    HEIGHT[size],
+    VARIANT[variant],
+    !focusRing && QUIET_FOCUS[variant],
+    variant === "bare" && focusRing && BARE_RING,
+    // The X some browsers draw in a search field is never shown: a clear button is asked for with
+    // `clearable`, and then there is one, ours.
+    "[&::-webkit-search-cancel-button]:appearance-none",
+  );
+}
+
+// An email field is told by its type, by `autoComplete="email"`, or by a name that is just the
+// word: "Email", "E-mail" or its Arabic. A name that only mentions it, like "Email subject", is not.
+const EMAIL_NAME = /^\s*(e-?mail( address)?|البريد( ال[إا]لكتروني)?|بريد [إا]لكتروني)\s*$/i;
+
+function isEmailField(props: {
+  type?: string;
+  autoComplete?: string;
+  "aria-label"?: string;
+}): boolean {
+  if (props.type !== undefined && props.type !== "text") return props.type === "email";
+  return (
+    props.autoComplete === "email" ||
+    (typeof props["aria-label"] === "string" && EMAIL_NAME.test(props["aria-label"]))
+  );
+}
+
+// What runs a search: the text is read when the call is made, so a rule that fixed it on the way in
+// is already in it. A pending call is dropped when another one is made, and when the field goes.
+function useSearch(
+  onSearch: ((query: string) => void) | undefined,
+  delay: number | undefined,
+  field: React.RefObject<HTMLInputElement | null>,
+) {
+  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const latest = React.useRef(onSearch);
+  React.useEffect(() => {
+    latest.current = onSearch;
+  });
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  const run = React.useCallback(
+    (text?: string) => {
+      clearTimeout(timer.current);
+      latest.current?.((text ?? field.current?.value ?? "").trim());
+    },
+    [field],
+  );
+  // Called as the text changes. An empty field is searched at once, so results reset right away.
+  const changed = React.useCallback(
+    (text: string) => {
+      if (!latest.current || !delay || delay <= 0) return;
+      clearTimeout(timer.current);
+      if (text === "") run("");
+      else timer.current = setTimeout(run, delay);
+    },
+    [delay, run],
+  );
+  return { run, changed };
+}
+
+// The width of an element, kept up to date as its content changes. Zero until it is measured.
+function useWidth(ref: React.RefObject<HTMLElement | null>, active: boolean): number {
+  const [width, setWidth] = React.useState(0);
+  React.useLayoutEffect(() => {
+    const element = ref.current;
+    if (!active || !element || typeof ResizeObserver === "undefined") return;
+    const watch = new ResizeObserver(() => setWidth(element.offsetWidth));
+    watch.observe(element);
+    return () => watch.disconnect();
+  }, [ref, active]);
+  return active ? width : 0;
+}
+
+// A field with something beside its text: a clear button, an icon, a spinner, a key cap, a prefix or
+// a suffix. They sit inside the edges of the field, in a group the buttons belong to. A field with
+// `dir="auto"` takes the direction of what is typed, and its own start and end flip with it. The
+// adornments follow: the wrapper takes the direction the field has, so they and the room kept for
+// them are always on the same side as the text.
+function AdornedField({
+  size = "default",
+  variant = "outline",
+  focusRing = false,
+  clearable = false,
+  fullWidth = false,
+  icon,
+  loading,
+  shortcut,
+  prefix,
+  suffix,
+  affixConflict = "shift",
+  onSearch,
+  debounce,
+  className,
+  ref,
+  onValueChange,
+  onKeyDown,
+  ...props
+}: Omit<InputProps, "domains" | "addDomains" | "excludeDomains">) {
+  const messages = useMessages();
+  const emit = useFeedback();
+  const mac = useIsMac();
+  const wrapper = React.useRef<HTMLDivElement>(null);
+  const field = React.useRef<HTMLInputElement>(null);
+  const startBox = React.useRef<HTMLDivElement>(null);
+  const suffixBox = React.useRef<HTMLSpanElement>(null);
+  const composed = useComposedRefs(ref, field);
+  const isSearch = props.type === "search";
+  const search = useSearch(isSearch ? onSearch : undefined, debounce, field);
+  useShortcut(field, shortcut, mac);
+
+  const follow = React.useCallback(() => {
+    const box = wrapper.current;
+    const input = field.current;
+    if (box && input) box.dir = getComputedStyle(input).direction;
+  }, []);
+  React.useLayoutEffect(follow);
+
+  const hasPrefix = hasAffix(prefix);
+  const hasSuffix = hasAffix(suffix);
+  const replace = affixConflict === "replace";
+
+  // The start edge: the icon you gave, the magnifier of a search field, or a spinner, then the
+  // prefix. With `replace` the prefix takes the icon's place, and a spinner still shows.
+  const given = icon === false ? null : (icon ?? (isSearch ? <Icon icon={Search01Icon} /> : null));
+  const shown = replace && hasPrefix ? null : given;
+  // With no icon, a spinner has no room of its own until it runs: the field is as plain as one with
+  // no `loading` at all, and when it starts the text moves over and the spinner fades in.
+  const bare = shown === null && loading !== undefined;
+  const hasSlot = shown !== null || loading !== undefined;
+  const holds = shown !== null || loading === true;
+  const hasStart = hasSlot || hasPrefix;
+  const startWidth = useWidth(startBox, hasPrefix);
+  const suffixWidth = useWidth(suffixBox, hasSuffix);
+
+  const slot = cn(
+    "flex shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-full",
+    ADORN[size].icon,
+  );
+  let lead: React.ReactNode = null;
+  if (bare) {
+    lead = (
+      <span
+        aria-hidden
+        className={cn(
+          slot,
+          "overflow-hidden transition-[max-width,opacity,margin] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+          loading ? "max-w-5 opacity-100" : "-me-1.5 max-w-0 opacity-0",
+        )}
+      >
+        <Loader aria-hidden size="sm" className="size-full [--ok-loader-size:1rem]" />
+      </span>
+    );
+  } else if (loading) {
+    // The field announces that it is busy, so the spinner stays quiet.
+    lead = <Loader aria-hidden size="sm" className={cn(slot, "[--ok-loader-size:1rem]")} />;
+  } else if (shown !== null && isSearch && onSearch) {
+    lead = (
+      <button
+        type="button"
+        // Enter already searches, so the icon does not need a stop of its own in the tab order.
+        tabIndex={-1}
+        aria-label={messages.search}
+        className={cn(slot, "ok-press ok-focus-ring ok-hover rounded-sm hover:text-foreground")}
+        onClick={(event) => {
+          emit("press", { source: event.detail === 0 ? "keyboard" : "pointer" });
+          search.run();
+          field.current?.focus();
+        }}
+      >
+        {shown}
+      </button>
+    );
+  } else if (shown !== null) {
+    lead = (
+      <span aria-hidden className={slot}>
+        {shown}
+      </span>
+    );
+  }
+
+  // The end edge: the suffix, then the clear button or the key cap. With `replace` the suffix takes
+  // the key cap's place; the clear button stays.
+  const keys = shortcut ? shortcutLabel(shortcut, mac) : [];
+  const keyCap = shortcut !== undefined && !(replace && hasSuffix);
+  const wide = keyCap && shortcut !== undefined && hasModifier(shortcut);
+  const room = wide ? KBD_WIDE_ROOM : keyCap || clearable ? CLEAR[size].room : 3;
+  const affixText = cn(
+    "ok-text pointer-events-none whitespace-nowrap text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
+    ADORN[size].text,
+  );
+
+  const padStart = hasPrefix
+    ? `calc(var(--ok-start) + ${space(ADORN[size].gap)})`
+    : space(holds ? ADORN[size].room : ADORN[size].base);
+  const padEnd = hasSuffix
+    ? `calc(var(--ok-suffix) + ${space(room)})`
+    : space(keyCap || clearable ? (wide ? KBD_WIDE_ROOM : CLEAR[size].room) : ADORN[size].base);
+  const measured = {
+    "--ok-start": startWidth > 0 ? `${startWidth}px` : GUESS_START,
+    "--ok-suffix": suffixWidth > 0 ? `${suffixWidth + 6}px` : GUESS_SUFFIX,
+    "--ok-ps": padStart,
+    "--ok-pe": padEnd,
+  } as React.CSSProperties;
+
+  return (
+    <InputGroupPrimitive
+      ref={wrapper}
+      onInput={follow}
+      style={measured}
+      className={cn("relative inline-flex max-w-full", fullWidth && "w-full")}
+    >
+      <InputControl
+        ref={composed}
+        data-variant={variant}
+        aria-busy={loading || undefined}
+        aria-keyshortcuts={shortcut ? ariaShortcut(shortcut) : undefined}
+        className={cn(
+          fieldClass({ size, variant, focusRing, fullWidth }),
+          // The key cap is under `peer` rules below: it is hidden once the field has text or focus.
+          "peer ps-(--ok-ps) pe-(--ok-pe) transition-[border-color,background-color,outline-color,padding-inline]",
+          // The spin buttons of a number field would sit under a suffix.
+          props.type === "number" &&
+            hasSuffix &&
+            "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
+          className,
+        )}
+        onValueChange={(...args) => {
+          onValueChange?.(...args);
+          search.changed(args[0]);
+        }}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          if (
+            isSearch &&
+            onSearch &&
+            event.key === "Enter" &&
+            !event.nativeEvent.isComposing &&
+            !event.defaultPrevented
+          ) {
+            search.run();
+          }
+        }}
+        {...props}
+      />
+      {hasStart ? (
+        <div
+          ref={startBox}
+          data-slot="input-start"
+          className={cn(
+            "absolute inset-y-0 flex items-center gap-1.5",
+            ADORN[size].start,
+            // The icon is a button when it searches; the rest is for the eye.
+            !(isSearch && onSearch) && "pointer-events-none",
+          )}
+        >
+          {lead}
+          {hasPrefix ? (
+            <span dir="auto" data-slot="input-prefix" className={affixText}>
+              {prefix}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+      {hasSuffix || keyCap || clearable ? (
+        <div
+          data-slot="input-end"
+          className={cn("absolute inset-y-0 flex items-center gap-1.5", CLEAR[size].end)}
+        >
+          {hasSuffix ? (
+            <span
+              ref={suffixBox}
+              dir="auto"
+              data-slot="input-suffix"
+              className={cn(affixText, !(keyCap || clearable) && "me-1.5")}
+            >
+              {suffix}
+            </span>
+          ) : null}
+          {keyCap || clearable ? (
+            // The key cap and the clear button take turns in one place, which is as wide as the
+            // wider of them, so a suffix beside them stays where it is.
+            <span className="grid items-center justify-items-center *:col-start-1 *:row-start-1">
+              {clearable ? <span aria-hidden className={CLEAR[size].box} /> : null}
+              {keyCap ? (
+                <kbd
+                  aria-hidden
+                  dir="ltr"
+                  className="pointer-events-none me-1 inline-flex h-5 items-center gap-0.5 rounded-sm border bg-muted/50 px-1.5 font-sans text-[11px] leading-none text-muted-foreground [.peer:is(:focus,[data-filled])~div_&]:invisible"
+                >
+                  {keys.join(keys.length > 2 || keys[0]!.length > 1 ? " " : "")}
+                </kbd>
+              ) : null}
+              {clearable ? <InputClear className={cn("me-0", CLEAR[size].box)} /> : null}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+    </InputGroupPrimitive>
+  );
+}
+
+const hasAffix = (node: React.ReactNode) => node !== undefined && node !== null && node !== false;
+
 function Input({
   className,
   size = "default",
   variant = "outline",
   focusRing = false,
+  clearable = false,
   fullWidth = false,
+  domains: base = EMAIL_DOMAINS,
+  addDomains,
+  excludeDomains,
+  suffix,
+  prefix,
+  affixConflict,
+  icon,
+  loading,
+  shortcut,
+  onSearch,
+  debounce,
   ...props
 }: InputProps) {
+  const domains = resolveEmailDomains(base, addDomains, excludeDomains);
+  // An email address is finished for the person: the common providers are offered after the @.
+  // `domains={[]}` turns that off and leaves a plain field.
+  if (domains.length > 0 && isEmailField(props)) {
+    // The rules for typed text do not apply to an address, which has its own, and neither do the
+    // icon, the spinner, the key cap or the search calls.
+    const { type, characters, symbols, script, numerals, alwaysLeft, ...address } = props;
+    void [type, characters, symbols, script, numerals, alwaysLeft];
+    void [icon, loading, shortcut, onSearch, debounce, clearable, prefix, affixConflict];
+    return (
+      <EmailField
+        {...(address as EmailFieldProps)}
+        domains={domains}
+        suffix={typeof suffix === "string" ? suffix : undefined}
+        look={{ size, variant, focusRing, fullWidth }}
+        data-variant={variant}
+        className={className}
+      />
+    );
+  }
+  // A field with nothing beside its text stays a plain input. A search field has a magnifier unless
+  // it is turned off, so it is adorned by default.
+  const search = props.type === "search" && icon !== false;
+  const adorned =
+    clearable ||
+    search ||
+    (icon !== undefined && icon !== false) ||
+    loading !== undefined ||
+    shortcut ||
+    hasAffix(prefix) ||
+    hasAffix(suffix);
+  if (!adorned) {
+    return (
+      <InputControl
+        data-variant={variant}
+        className={cn(fieldClass({ size, variant, focusRing, fullWidth }), className)}
+        {...props}
+      />
+    );
+  }
   return (
-    <InputControl
-      data-variant={variant}
-      className={cn(
-        CONTROL_SURFACE,
-        "ok-focus-field min-w-0 px-2.5",
-        fullWidth ? "w-full" : "w-80",
-        TEXT,
-        FILE,
-        HEIGHT[size],
-        VARIANT[variant],
-        !focusRing && QUIET_FOCUS[variant],
-        variant === "bare" && focusRing && BARE_RING,
-        className,
-      )}
+    <AdornedField
+      size={size}
+      variant={variant}
+      focusRing={focusRing}
+      clearable={clearable}
+      fullWidth={fullWidth}
+      icon={icon}
+      loading={loading}
+      shortcut={shortcut}
+      prefix={prefix}
+      suffix={suffix}
+      affixConflict={affixConflict}
+      onSearch={onSearch}
+      debounce={debounce}
+      className={className}
       {...props}
     />
   );
@@ -238,7 +779,19 @@ function InputGroup({
 function InputGroupInput({
   className,
   ...props
-}: Omit<InputProps, "size" | "variant" | "focusRing">) {
+}: Omit<
+  InputProps,
+  | "size"
+  | "variant"
+  | "focusRing"
+  | "clearable"
+  | "domains"
+  | "suffix"
+  | "addDomains"
+  | "excludeDomains"
+  | "fullWidth"
+  | AdornProps
+>) {
   return (
     <InputControl
       className={cn(
@@ -354,6 +907,21 @@ const EMAIL_DOMAINS = [
   "proton.me",
 ] as const;
 
+const cleanDomain = (domain: string) => domain.trim().replace(/^@/, "").toLowerCase();
+
+/** The providers an email field offers: `add` first, then `base` (the common ones by default),
+ * with `exclude` taken out and each provider once. */
+function resolveEmailDomains(
+  base: readonly string[] = EMAIL_DOMAINS,
+  add: readonly string[] = [],
+  exclude: readonly string[] = [],
+): string[] {
+  const out = new Set([...add, ...base].map(cleanDomain));
+  for (const domain of exclude) out.delete(cleanDomain(domain));
+  out.delete("");
+  return [...out];
+}
+
 // What is typed before the @ is kept; the domains that start with what follows it are offered.
 // Nothing is offered for an empty name, and nothing once the address is one of the suggestions.
 function emailSuggestions(text: string, domains: readonly string[]) {
@@ -366,17 +934,14 @@ function emailSuggestions(text: string, domains: readonly string[]) {
   );
 }
 
-type InputEmailProps = Omit<
+type EmailFieldProps = Omit<
   React.ComponentProps<typeof AutocompleteInput>,
-  "className" | "type" | "size" | "name" | "disabled" | "required" | "onChange"
+  "type" | "size" | "name" | "disabled" | "required" | "onChange"
 > & {
   className?: string;
-  /** Height from the control tokens: 24 to 48 px. */
-  size?: Size;
-  /** Fills the width of its container. Left out, it has its natural width, as a native input does. */
-  fullWidth?: boolean;
-  /** The providers to suggest after the @. Left out, the common ones; empty turns suggestions off. */
-  domains?: readonly string[];
+  domains: readonly string[];
+  suffix?: string;
+  look: FieldLook;
   value?: string;
   defaultValue?: string;
   /** Called with the new text, typed or picked. */
@@ -387,16 +952,31 @@ type InputEmailProps = Omit<
   required?: boolean;
 };
 
-// An email field that finishes the address: type a name and the providers are offered below it, type
-// part of a provider after the @ and the list narrows. The text stays free: anything typed is a
-// value, so an address on another domain is just typed out. It is a UI SDK Autocomplete, so the
-// keys, the focus and the announcements are the list's own. Its code is only loaded by whoever
-// imports InputEmail.
-function InputEmail({
+// A fixed ending is written with its @, however it was given.
+const cleanSuffix = (suffix?: string) => {
+  const own = suffix?.trim().replace(/^@/, "");
+  return own ? `@${own}` : undefined;
+};
+
+// What is typed beside the whole address it makes: the ending is added to a name with no @ of its
+// own, and an address that already has one is left as it is. The field shows the typed part, so an
+// address that is the name and the ending shows as the name again.
+const typedPart = (address: string, suffix?: string) =>
+  suffix && address.endsWith(suffix) && !address.slice(0, -suffix.length).includes("@")
+    ? address.slice(0, -suffix.length)
+    : address;
+const wholeAddress = (typed: string, suffix?: string) =>
+  suffix && typed && !typed.includes("@") ? typed + suffix : typed;
+
+// What an Input becomes when it is an email field: type a name and the providers are offered below
+// it, type part of a provider after the @ and the list narrows. The text stays free: anything typed
+// is a value, so an address on another domain is just typed out. It is a UI SDK Autocomplete, so
+// the keys, the focus and the announcements are the list's own.
+function EmailField({
   className,
-  size = "default",
-  fullWidth = false,
-  domains = EMAIL_DOMAINS,
+  domains,
+  suffix: given,
+  look,
   value,
   defaultValue = "",
   onValueChange,
@@ -406,63 +986,107 @@ function InputEmail({
   required,
   ref,
   ...props
-}: InputEmailProps) {
+}: EmailFieldProps) {
   const messages = useMessages();
+  const suffix = cleanSuffix(given);
   const [own, setOwn] = React.useState(defaultValue);
-  const text = value ?? own;
-  const items = React.useMemo(() => emailSuggestions(text, domains), [text, domains]);
+  // The whole address, as the form and the callback see it. The field shows the typed part.
+  const address = value ?? own;
+  const text = typedPart(address, suffix);
+  // The list is given by its content, so a new array with the same providers is not a change.
+  const key = domains.join(" ");
+  const items = React.useMemo(
+    // With an ending, the providers wait until an @ says the address is on another domain.
+    () => (suffix && !text.includes("@") ? [] : emailSuggestions(text, domains)),
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+    [text, key, suffix],
+  );
   const composed = useComposedRefs(ref, warnWhenUnnamed);
+  const hint = React.useId();
+  const showSuffix = Boolean(suffix) && text !== "" && !text.includes("@");
+  const base = look.variant === "bare" && !look.focusRing ? 0 : ADORN[look.size ?? "default"].base;
+  const field = (
+    <AutocompleteInput
+      ref={composed}
+      // With an ending the typed part is a name, not yet an address, so the browser is not asked
+      // to check it as one. The whole address goes to the form from a hidden field.
+      type={suffix ? "text" : "email"}
+      dir="ltr"
+      data-ok-ltr={suffix ? undefined : ""}
+      inputMode="email"
+      autoComplete="email"
+      autoCapitalize="none"
+      spellCheck={false}
+      className={cn(fieldClass(look), className)}
+      {...props}
+      aria-describedby={
+        suffix
+          ? [props["aria-describedby"], hint].filter(Boolean).join(" ")
+          : props["aria-describedby"]
+      }
+    />
+  );
   return (
     <Autocomplete
       value={text}
       onValueChange={(next) => {
-        setOwn(next);
-        onValueChange?.(next);
+        const whole = wholeAddress(next, suffix);
+        setOwn(whole);
+        onValueChange?.(whole);
       }}
       items={items}
       filter={false}
-      name={name}
+      name={suffix ? undefined : name}
       disabled={disabled}
       readOnly={readOnly}
       required={required}
     >
-      <AutocompleteInput
-        ref={composed}
-        type="email"
-        dir="ltr"
-        data-ok-ltr=""
-        inputMode="email"
-        autoComplete="email"
-        autoCapitalize="none"
-        spellCheck={false}
-        className={cn(
-          CONTROL_SURFACE,
-          "ok-focus-field min-w-0 px-2.5",
-          fullWidth ? "w-full" : "w-80",
-          TEXT,
-          HEIGHT[size],
-          className,
-        )}
-        {...props}
-      />
-      <AutocompleteContent
-        sideOffset={4}
-        className="ok-popup ok-text m-0 max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]"
-      >
-        <AutocompleteList aria-label={messages.emailSuggestions}>
-          {items.map((item) => (
-            <AutocompleteItem
-              key={item}
-              value={item}
+      {suffix ? (
+        <div className={cn("relative inline-flex max-w-full", look.fullWidth && "w-full")}>
+          {field}
+          {showSuffix && (
+            // The typed text again, hidden, so the ending sits right after it.
+            <div
+              aria-hidden="true"
               dir="ltr"
-              data-ok-ltr=""
-              className="flex cursor-default items-center rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
+              style={{ paddingInline: space(base) }}
+              className={cn(
+                "ok-text pointer-events-none absolute inset-0 flex items-center overflow-hidden border border-transparent text-base md:text-sm",
+                HEIGHT[look.size ?? "default"],
+              )}
             >
-              {item}
-            </AutocompleteItem>
-          ))}
-        </AutocompleteList>
-      </AutocompleteContent>
+              <span className="invisible whitespace-pre">{text}</span>
+              <span className="whitespace-pre text-muted-foreground">{suffix}</span>
+            </div>
+          )}
+          <span id={hint} className="sr-only">
+            {suffix}
+          </span>
+          {name && <input type="hidden" name={name} value={address} disabled={disabled} />}
+        </div>
+      ) : (
+        field
+      )}
+      {items.length > 0 && (
+        <AutocompleteContent
+          sideOffset={4}
+          className="ok-popup ok-text m-0 max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]"
+        >
+          <AutocompleteList aria-label={messages.emailSuggestions}>
+            {items.map((item) => (
+              <AutocompleteItem
+                key={item}
+                value={item}
+                dir="ltr"
+                data-ok-ltr=""
+                className="flex cursor-default items-center rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
+              >
+                {item}
+              </AutocompleteItem>
+            ))}
+          </AutocompleteList>
+        </AutocompleteContent>
+      )}
     </Autocomplete>
   );
 }
@@ -470,7 +1094,6 @@ function InputEmail({
 export {
   EMAIL_DOMAINS,
   Input,
-  InputEmail,
   InputClear,
   InputGroup,
   InputGroupAddon,
@@ -478,5 +1101,6 @@ export {
   InputGroupText,
   inputGroupAddonVariants,
   inputGroupVariants,
+  resolveEmailDomains,
 };
-export type { InputEmailProps, InputProps };
+export type { InputProps };
