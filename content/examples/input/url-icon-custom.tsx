@@ -1,0 +1,18 @@
+import { Globe02Icon } from "@hugeicons/core-free-icons";
+
+import { Icon } from "@/components/okui/icon";
+import { Input } from "@/components/okui/input";
+
+export default function InputUrlIconCustomExample() {
+  return (
+    <div className="w-full max-w-xs">
+      <Input
+        fullWidth
+        type="url"
+        aria-label="Website"
+        icon={<Icon icon={Globe02Icon} />}
+        placeholder="example.com"
+      />
+    </div>
+  );
+}

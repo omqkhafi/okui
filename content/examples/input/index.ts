@@ -76,6 +76,18 @@ import ExampleTypeTel from "./type-tel";
 import ExampleTypeText from "./type-text";
 import ExampleTypeTime from "./type-time";
 import ExampleTypeUrl from "./type-url";
+import ExampleUrlDatabase from "./url-database";
+import ExampleUrlIconCustom from "./url-icon-custom";
+import ExampleUrlIconOff from "./url-icon-off";
+import ExampleUrlNormalize from "./url-normalize";
+import ExampleUrlNormalizeOff from "./url-normalize-off";
+import ExampleUrlOpen from "./url-open";
+import ExampleUrlPrefix from "./url-prefix";
+import ExampleUrlProtocol from "./url-protocol";
+import ExampleUrlProtocolHttp from "./url-protocol-http";
+import ExampleUrlProtocolOff from "./url-protocol-off";
+import ExampleUrlProtocols from "./url-protocols";
+import ExampleUrlRedis from "./url-redis";
 import ExampleValid from "./valid";
 import ExampleVariantBarePlain from "./variant-bare-plain";
 import ExampleVariantBareRing from "./variant-bare-ring";
@@ -161,6 +173,18 @@ export const examples = {
   "type-text": ExampleTypeText,
   "type-time": ExampleTypeTime,
   "type-url": ExampleTypeUrl,
+  "url-database": ExampleUrlDatabase,
+  "url-icon-custom": ExampleUrlIconCustom,
+  "url-icon-off": ExampleUrlIconOff,
+  "url-normalize": ExampleUrlNormalize,
+  "url-normalize-off": ExampleUrlNormalizeOff,
+  "url-open": ExampleUrlOpen,
+  "url-prefix": ExampleUrlPrefix,
+  "url-protocol": ExampleUrlProtocol,
+  "url-protocol-http": ExampleUrlProtocolHttp,
+  "url-protocol-off": ExampleUrlProtocolOff,
+  "url-protocols": ExampleUrlProtocols,
+  "url-redis": ExampleUrlRedis,
   valid: ExampleValid,
   "variant-bare-plain": ExampleVariantBarePlain,
   "variant-bare-ring": ExampleVariantBareRing,
