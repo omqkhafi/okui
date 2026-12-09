@@ -50,6 +50,7 @@ import ExampleStateLoading from "./state-loading.ar";
 import ExampleStateSuccess from "./state-success.ar";
 import ExampleStrings from "./strings.ar";
 import ExampleTypeahead from "./typeahead.ar";
+import ExampleVariants from "./variants.ar";
 import ExampleVirtualized from "./virtualized.ar";
 
 export const examples = {
@@ -103,5 +104,6 @@ export const examples = {
   "state-success": ExampleStateSuccess,
   strings: ExampleStrings,
   typeahead: ExampleTypeahead,
+  variants: ExampleVariants,
   virtualized: ExampleVirtualized,
 } as const;

@@ -50,6 +50,7 @@ related:
 | `keepQuery`                                    | `boolean`                                            | `false`             | Combobox with `multiple`: keeps the text after a choice.                                                                                                                                                                   |
 | `maxSelected`                                  | `number`                                             | none                | Combobox with `multiple`: how many can be chosen. The others become unavailable at the limit.                                                                                                                              |
 | `collapseChips`                                | `boolean`                                            | `false`             | Combobox with `multiple`: chips that do not fit on one line collapse into a count.                                                                                                                                         |
+| `variant`                                      | `"outline" \| "soft" \| "bare"`                      | `"outline"`         | How the field looks: the edge and a light fill, a fill with no edge, or no box at all. An invalid one keeps its red edge.                                                                                                  |
 | `size`                                         | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`         | The height of the field and the size of the rows, from the control tokens.                                                                                                                                                 |
 | `fullWidth`                                    | `boolean`                                            | `false`             | Fills the width of its container. The field is `15rem` wide otherwise.                                                                                                                                                     |
 | `invalid`                                      | `boolean`                                            | `false`             | Marks the choice wrong: the edge turns red and the field shakes once. A Field sets it after a failed submission.                                                                                                           |
@@ -94,14 +95,15 @@ The popup that holds the options. With no children it shows the select's `items`
 
 <PropsTable>
 
-| Prop                                                     | Type                | Default                         | Description                                                                                                                                                                           |
-| -------------------------------------------------------- | ------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `search`                                                 | `boolean \| string` | `false`                         | A search field above the options that filters them. A string names it and is its placeholder. The options go in a scrollable list under it, and a message shows when nothing matches. |
-| `emptyLabel`                                             | `ReactNode`         | "No results"                    | What shows when the search matches nothing.                                                                                                                                           |
-| `scrollArrows`                                           | `boolean`           | `false`                         | Arrows at the top and bottom of a long list that scroll it while the pointer rests on them. Each hides while the list cannot scroll that way.                                         |
-| `side, align, sideOffset, alignOffset, collisionPadding` | position props      | below, `"start"`, `6`, `0`, `8` | Where the popup lands against the field, in the writing direction.                                                                                                                    |
-| `alignItemWithTrigger`                                   | `boolean`           | `false`                         | Puts the chosen item over the field. It falls back to normal placement when opened by touch or when there is no room.                                                                 |
-| `keepMounted, anchor, container`                         |                     | none                            | Keeps the closed content in the DOM, anchors the popup to another element, and renders it in another container.                                                                       |
+| Prop                                                     | Type                            | Default                         | Description                                                                                                                                                                           |
+| -------------------------------------------------------- | ------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search`                                                 | `boolean \| string`             | `false`                         | A search field above the options that filters them. A string names it and is its placeholder. The options go in a scrollable list under it, and a message shows when nothing matches. |
+| `emptyLabel`                                             | `ReactNode`                     | "No results"                    | What shows when the search matches nothing.                                                                                                                                           |
+| `scrollArrows`                                           | `boolean`                       | `false`                         | Arrows at the top and bottom of a long list that scroll it while the pointer rests on them. Each hides while the list cannot scroll that way.                                         |
+| `variant`                                                | `"outline" \| "soft" \| "bare"` | the select's                    | How the popup looks: with an edge, a fill with no edge, or no edge and no shadow. It follows the select's `variant` unless you set it.                                                |
+| `side, align, sideOffset, alignOffset, collisionPadding` | position props                  | below, `"start"`, `6`, `0`, `8` | Where the popup lands against the field, in the writing direction.                                                                                                                    |
+| `alignItemWithTrigger`                                   | `boolean`                       | `false`                         | Puts the chosen item over the field. It falls back to normal placement when opened by touch or when there is no room.                                                                 |
+| `keepMounted, anchor, container`                         |                                 | none                            | Keeps the closed content in the DOM, anchors the popup to another element, and renders it in another container.                                                                       |
 
 </PropsTable>
 
@@ -416,6 +418,12 @@ The same loader as for the button version: `filter={false}`, `query` and `onQuer
 
 <ComponentPreview name="select/size-2xl" group="Width" option="Natural" />
 <ComponentPreview name="select/size-2xl-full" group="Width" option="Full width" />
+
+### Looks {/* #variants */}
+
+`variant` is `outline` (the default), `soft` or `bare`. `soft` has a fill and no edge, like a soft Input, and it is what the Calendar's month and year selects use. `bare` has no box at all, for a container that draws its own. An invalid field keeps its red edge in every look. A combobox takes the same looks. The popup follows the look of the field, so a soft select opens a soft list, and `variant` on `SelectContent` sets it on its own.
+
+<ComponentPreview name="select/variants" />
 
 ### States {/* #states */}
 
