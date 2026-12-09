@@ -36,22 +36,22 @@ Bun only: `bun install`, `bun run`, `bunx`. No npm, pnpm or yarn in scripts, CI 
 
 TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 
-| Script                   | What it does                                                             | Used by                       |
-| ------------------------ | ------------------------------------------------------------------------ | ----------------------------- |
-| `bun run dev`            | Next dev server                                                          | Playwright, humans            |
-| `bun run build`          | `registry:build` then `next build`                                       | CI                            |
-| `bun run typecheck`      | `tsc --noEmit`                                                           | `verify`                      |
-| `bun run lint`           | oxlint                                                                   | `verify`                      |
-| `bun run format`         | oxfmt, writes files                                                      | humans                        |
-| `bun run format:check`   | oxfmt `--check`                                                          | `verify`                      |
-| `bun run test`           | `bun test ./tests/unit`                                                  | `verify`                      |
-| `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them   | CI job `hosts` (not required) |
-| `bun run test:e2e`       | Playwright with axe (builds and starts the production server)            | CI job `e2e` (not required)   |
-| `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)       | humans                        |
-| `bun run registry:sync`  | Copies `registry/okui/styles/*.css` into `registry.json` (CSS and theme) | humans, after editing a style |
-| `bun run examples:sync`  | Writes `content/examples/<item>/index.ts`, the list pages load from      | humans, after adding examples |
-| `bun run registry:build` | `shadcn build` into `public/r/`                                          | `verify`, `build`             |
-| `bun run verify`         | typecheck, lint, format:check, test, registry:build                      | CI                            |
+| Script                   | What it does                                                                          | Used by                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `bun run dev`            | Next dev server                                                                       | Playwright, humans                                            |
+| `bun run build`          | `registry:build` then `next build`                                                    | CI                                                            |
+| `bun run typecheck`      | `tsc --noEmit`                                                                        | `verify`                                                      |
+| `bun run lint`           | oxlint                                                                                | `verify`                                                      |
+| `bun run format`         | oxfmt, writes files                                                                   | humans                                                        |
+| `bun run format:check`   | oxfmt `--check`                                                                       | `verify`                                                      |
+| `bun run test`           | `bun test ./tests/unit`                                                               | `verify`                                                      |
+| `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them                | CI job `hosts` (not required)                                 |
+| `bun run test:e2e`       | Playwright with axe (builds and starts the production server); CI runs it in 4 shards | CI jobs `e2e-shard` (4 shards), gated by `e2e` (not required) |
+| `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)                    | humans                                                        |
+| `bun run registry:sync`  | Copies `registry/okui/styles/*.css` into `registry.json` (CSS and theme)              | humans, after editing a style                                 |
+| `bun run examples:sync`  | Writes `content/examples/<item>/index.ts`, the list pages load from                   | humans, after adding examples                                 |
+| `bun run registry:build` | `shadcn build` into `public/r/`                                                       | `verify`, `build`                                             |
+| `bun run verify`         | typecheck, lint, format:check, test, registry:build                                   | CI                                                            |
 
 Run `bun run verify` before every push. Tool scripts use `bun --bun` so they run on the Bun runtime, not Node. If a tool only works on Node, say so in the PR and propose the fallback; do not switch silently.
 
