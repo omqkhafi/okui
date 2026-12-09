@@ -1,13 +1,28 @@
 ---
 title: Time input
 description: "A time typed a part at a time, or in the browser's own field, with seconds, a 12 or 24 hour clock and limits."
-kind: doc
+kind: component
 group: components
+category: forms
 order: 10
 parent: /components/input
+item: input
+example: input/type-time
 related:
   - /components/input
 ---
+
+## Usage {/* #usage */}
+
+A time typed a part at a time is `TimeInput`. It is installed with Input, from the same file as `DateInput`.
+
+```tsx
+import { TimeInput } from "@/components/okui/date-input";
+
+<TimeInput aria-label="Start time" onValueChange={setTime} />;
+```
+
+A time is `TimeInput`, from the same file as `DateInput`. It is the hour, the minutes and, on a 12 hour clock, AM or PM in the language of the page, each a part of its own, with the same keys, sizes, states and form options as a date. The value is `"14:30"`, or `"14:30:15"` with seconds, and `null` while a part is empty. A native time field is an `Input` with `type="time"`.
 
 ## API reference {/* #api */}
 
@@ -45,10 +60,6 @@ A time typed a part at a time, from the same file. It takes the same props as `D
 
 ## Examples {/* #examples */}
 
-<ComponentPreview name="input/type-time" />
-
-A time is `TimeInput`, from the same file as `DateInput`. It is the hour, the minutes and, on a 12 hour clock, AM or PM in the language of the page, each a part of its own, with the same keys, sizes, states and form options as a date. The value is `"14:30"`, or `"14:30:15"` with seconds, and `null` while a part is empty. A native time field is an `Input` with `type="time"`.
-
 ### Native field {/* #time-field */}
 
 <ComponentPreview name="input/time-field" />
@@ -70,3 +81,23 @@ A time is `TimeInput`, from the same file as `DateInput`. It is the hour, the mi
 `min` and `max` take times such as `"09:00"`. A time outside them turns the field red.
 
 <ComponentPreview name="input/time-limits" />
+
+## Accessibility {/* #accessibility */}
+
+- Each part is its own small input, reached with Tab, and the group is named in the same ways as a date.
+- The arrow keys step a part, and AM or PM is a part of its own on a 12 hour clock.
+
+## RTL {/* #rtl */}
+
+- The field reads left to right in every language. AM and PM are written in the language of the page.
+- The value is `"14:30"` whatever the language, so it means the same time everywhere.
+
+## FAQ {/* #faq */}
+
+### What value does TimeInput give? {/* #faq-1 */}
+
+A time such as `"14:30"`, or `"14:30:15"` with seconds, and `null` while a part is empty.
+
+### How do I choose between a 12 and a 24 hour clock? {/* #faq-2 */}
+
+`hourCycle` chooses it. Without it the language of the page decides, and on a 12 hour clock AM or PM is a part of its own.

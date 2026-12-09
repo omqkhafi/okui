@@ -1,19 +1,54 @@
 ---
 title: Text input
 description: "Free text with limits on its characters, its symbols and its writing system, digits in one numeral system, and a clear button, an icon, a shortcut, a prefix and a suffix."
-kind: doc
+kind: component
 group: components
+category: forms
 order: 1
 parent: /components/input
+item: input
+example: input/type-text
 related:
   - /components/input
 ---
 
-## Examples {/* #examples */}
+## Usage {/* #usage */}
 
-<ComponentPreview name="input/type-text" />
+A text field is an `Input` with `type="text"`, which is the default. It is not a separate component: it is installed with Input. Its options limit what can be typed or pasted, and add an icon, a clear button, a shortcut, a prefix or a suffix.
+
+```tsx
+import { Input } from "@/components/okui/input";
+
+<Input aria-label="Name" characters="letters" script="arabic" clearable />;
+```
 
 The value is free. `characters`, `symbols` and `script` limit what can be typed or pasted: what the rules do not take never reaches the field, and a paste keeps only the characters they take.
+
+## API reference {/* #api */}
+
+These props come on top of the props of [Input](/components/input#api), which this field also takes.
+
+<PropsTable>
+
+| Prop            | Type                                                                     | Default                       | Description                                                                                                                                                                                                                                                                               |
+| --------------- | ------------------------------------------------------------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `clearable`     | `boolean`                                                                | `false`                       | Shows a button that clears the field once it has text.                                                                                                                                                                                                                                    |
+| `icon`          | `ReactNode \| false`                                                     | none (a magnifier for search) | An icon inside the start edge, for a text field of any kind. A search field has a magnifier unless it is `false`. Not for an email field.                                                                                                                                                 |
+| `loading`       | `boolean`                                                                | none                          | Shows a spinner in place of the icon and marks the field busy. Set it, even to `false`, and the room for the icon is kept.                                                                                                                                                                |
+| `shortcut`      | `string`                                                                 | none                          | A key that focuses the field from anywhere, like `"/"` or `"mod+k"`. A key cap shows it while the field is empty and not focused.                                                                                                                                                         |
+| `suffix`        | `ReactNode`                                                              | none                          | Content inside the end edge, after the text: a unit, a currency. For display, not part of the value. On an email field a string is a fixed ending, like `"@sac.com.sa"`: only the first part is typed and the value is the whole address, and an @ typed or pasted takes the ending away. |
+| `prefix`        | `ReactNode`                                                              | none                          | Content inside the start edge, before the text: `+966`, `https://`, a currency sign. For display, not part of the value. Not for an email field.                                                                                                                                          |
+| `affixConflict` | `"shift" \| "replace"`                                                   | `"shift"`                     | When `prefix` or `suffix` meets something the field already puts at that edge: `shift` keeps both side by side, `replace` lets the prefix take the icon's place and the suffix the key cap's. A spinner and the clear button always stay.                                                 |
+| `characters`    | `"any" \| "letters" \| "digits" \| "alphanumeric"`                       | `"any"`                       | Which kinds of character the field takes. Typed and pasted text is held to it.                                                                                                                                                                                                            |
+| `symbols`       | `boolean \| string`                                                      | by `characters`               | `true` takes every symbol, mark and space; a string takes only those characters.                                                                                                                                                                                                          |
+| `script`        | `Script \| Script[]`                                                     | none                          | Limits letters to `arabic`, `latin`, `cyrillic`, `greek`, `hebrew` or `han`.                                                                                                                                                                                                              |
+| `numerals`      | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali" \| false` | `"latin"` for `tel`           | Writes every digit typed or pasted in that numeral system.                                                                                                                                                                                                                                |
+
+</PropsTable>
+
+`characters`, `symbols`, `script` and `numerals` hold the field to what is typed or pasted. They apply to `text`, `search`, `tel`, `url` and `password`; an email, a number, a date or a time is not free text. With `characters="digits"` the field asks for a number pad and reads left to right.
+
+## Examples {/* #examples */}
 
 ### Characters {/* #text-characters */}
 
@@ -150,3 +185,25 @@ The magnifier comes first and the prefix after it, and the suffix comes before t
 The prefix takes the magnifier's place and the suffix the key cap's place, while the X stays. The shortcut still works with its key cap out of sight.
 
 <ComponentPreview name="input/affix-replace" />
+
+## Accessibility {/* #accessibility */}
+
+- A text field needs a visible Label or an `aria-label`. `icon`, `prefix` and `suffix` are decoration and never name it.
+- The clear button of `clearable` is a real button with a name in the language of the page, and Escape clears a filled field first.
+- `loading` marks the field busy for a screen reader, and `shortcut` is ignored while another field has focus, so it can still be typed there.
+
+## RTL {/* #rtl */}
+
+- A text field has `dir="auto"`: it follows the first strong letter typed, so an Arabic name and an English one both start at the correct edge.
+- `icon` and `prefix` sit at the start edge and `suffix` and the clear button at the end edge, which are the right and the left in a right-to-left page.
+- Digits are written as typed. `numerals` writes them in one system, and `alwaysLeft` keeps the field reading left to right at the left.
+
+## FAQ {/* #faq */}
+
+### How do I limit a text field to Arabic letters? {/* #faq-1 */}
+
+Set `script="arabic"` and `characters="letters"`. What the rules do not take never reaches the field, and a paste keeps only the characters they take. A list such as `["arabic", "latin"]` takes the letters of each system in it.
+
+### Does a text field keep the digits as they are typed? {/* #faq-2 */}
+
+Yes, by default. `numerals` writes every typed and pasted digit in one numeral system, `latin` for Western or `arabic` for Arabic-Indic, whichever system it came from.

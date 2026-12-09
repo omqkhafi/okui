@@ -1,13 +1,28 @@
 ---
 title: Telephone input
 description: "A telephone field with a country, grouping as it is typed, a value in national or international form, checking, and call and WhatsApp buttons."
-kind: doc
+kind: component
 group: components
+category: forms
 order: 5
 parent: /components/input
+item: input
+example: input/type-tel
 related:
   - /components/input
 ---
+
+## Usage {/* #usage */}
+
+A telephone number with its country is `PhoneInput`. It is installed with Input, and it is an `Input` with `type="tel"` that adds the options of this page.
+
+```tsx
+import { PhoneInput } from "@/components/okui/phone-input";
+
+<PhoneInput aria-label="Phone" defaultCountry="SA" valueFormat="e164" onValueChange={setPhone} />;
+```
+
+`type="tel"` on an `Input` is a plain text field with a phone keypad: it reads left to right, writes digits as Western ones, and takes every option of a text field. A number with its country is `PhoneInput`, which is an `Input` and adds the options below. The calling code is at the start. With more than one country it opens a list that is searched by the name of the country, in the language of the page, or by its code. What is typed is the national number, written in groups as it goes.
 
 ## API reference {/* #api */}
 
@@ -36,10 +51,6 @@ A telephone field with a country, from `@/components/okui/phone-input`. It is an
 </PropsTable>
 
 ## Examples {/* #examples */}
-
-<ComponentPreview name="input/type-tel" />
-
-`type="tel"` on an `Input` is a plain text field with a phone keypad: it reads left to right, writes digits as Western ones, and takes every option of a text field. A number with its country is `PhoneInput`, which is an `Input` and adds the options below. The calling code is at the start. With more than one country it opens a list that is searched by the name of the country, in the language of the page, or by its code. What is typed is the national number, written in groups as it goes.
 
 ### Country {/* #phone-country */}
 
@@ -118,3 +129,24 @@ When the person leaves the field, the digits are checked against the lengths the
 #### Both {/* #phone-open-both */}
 
 <ComponentPreview name="input/phone-open-both" />
+
+## Accessibility {/* #accessibility */}
+
+- The list of countries is searched by the name of the country, in the language of the page, or by its code, and it is reached with the keyboard.
+- A number that does not fit its country sets `aria-invalid` when the person leaves the field, and the form is told with a message. The typing is never stopped.
+- `autoComplete="tel"` lets the browser fill the number in.
+
+## RTL {/* #rtl */}
+
+- The number reads left to right and stays at the left in every page, with the calling code at the start of the field.
+- The digits are Western ones by default, and the names in the list of countries are in the language of the page.
+
+## FAQ {/* #faq */}
+
+### Which value does the form get from PhoneInput? {/* #faq-1 */}
+
+The national number, the digits the person typed. `valueFormat="e164"` makes it the whole number with its calling code, which is what a server or a messaging service needs.
+
+### Does PhoneInput check that a number exists? {/* #faq-2 */}
+
+No. It checks the digits against the lengths the country has, when the person leaves the field. A number that does not fit makes the field invalid, and it is never stopped while typing.

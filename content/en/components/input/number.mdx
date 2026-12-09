@@ -1,13 +1,35 @@
 ---
 title: Number input
 description: "A number field with steps, limits, decimals and signs, thousands grouping, currency, percent and unit formats, and a value that is a number."
-kind: doc
+kind: component
 group: components
+category: forms
 order: 6
 parent: /components/input
+item: input
+example: input/type-number
 related:
   - /components/input
 ---
+
+## Usage {/* #usage */}
+
+A number is `NumberInput`. It is installed with Input, and it is an `Input` that shows text and reads numbers.
+
+```tsx
+import { NumberInput } from "@/components/okui/number-input";
+
+<NumberInput
+  aria-label="Quantity"
+  min={1}
+  max={10}
+  stepper
+  value={quantity}
+  onValueChange={setQuantity}
+/>;
+```
+
+`type="number"` on an `Input` is the number field of the browser: it reads left to right, takes `min`, `max` and `step`, and leaves the rest to the browser, which lets `e` and `+` through, does not take the Arabic decimal point, and does not write the thousands apart. A field that reads numbers is `NumberInput`. It is an `Input` that shows text and reads it, so it can do those things, and its value is a number, or `null` while there is none. It takes the props of `Input` that apply to a text field, and adds the options below.
 
 ## API reference {/* #api */}
 
@@ -40,10 +62,6 @@ A number field, from `@/components/okui/number-input`. It is an `Input` that sho
 </PropsTable>
 
 ## Examples {/* #examples */}
-
-<ComponentPreview name="input/type-number" />
-
-`type="number"` on an `Input` is the number field of the browser: it reads left to right, takes `min`, `max` and `step`, and leaves the rest to the browser, which lets `e` and `+` through, does not take the Arabic decimal point, and does not write the thousands apart. A field that reads numbers is `NumberInput`. It is an `Input` that shows text and reads it, so it can do those things, and its value is a number, or `null` while there is none. It takes the props of `Input` that apply to a text field, and adds the options below.
 
 ### Steps {/* #number-step */}
 
@@ -126,3 +144,24 @@ Digits in any numeral system are written as Western ones. A number pasted in Ara
 `value` and `onValueChange` hold the number yourself, as a number or `null`. The form gets the number alone under `name`, with no separators or symbol, from a hidden field, so the visible field has no name. The field is a `spinbutton`: `aria-valuenow`, `aria-valuemin` and `aria-valuemax` follow the number, and `aria-valuetext` is the text as it is shown.
 
 <ComponentPreview name="input/number-value" />
+
+## Accessibility {/* #accessibility */}
+
+- The field is a `spinbutton`: `aria-valuenow`, `aria-valuemin` and `aria-valuemax` follow the number, and `aria-valuetext` is the text as it is shown.
+- The arrow keys step the number, Page Up and Page Down step it ten times as far, and `stepper` adds the same two actions as buttons.
+- A number outside `min` and `max`, with `clamp={false}`, sets `aria-invalid` and tells the form.
+
+## RTL {/* #rtl */}
+
+- The number reads left to right and stays at the left in every page. Digits in any numeral system are written as Western ones, and both decimal points are taken as `.`.
+- A currency symbol is written on the side the language of the page writes it.
+
+## FAQ {/* #faq */}
+
+### Does the value of NumberInput hold separators? {/* #faq-1 */}
+
+No. The value is a number, or `null` while there is none, and the form gets the number alone under `name`, with no separators or symbol. The thousands are only written apart on the screen.
+
+### Can the person paste digits in another numeral system? {/* #faq-2 */}
+
+Yes. A number pasted in Arabic-Indic digits, with the Arabic thousands separator and decimal point, is read as `1,234.5`. Anything that is not a digit, a point or a leading minus is dropped.

@@ -1,13 +1,28 @@
 ---
 title: Code input
 description: "A one-time code in one field or a box for each character, with its length and groups, the characters it takes, pasting, completion, masking and states."
-kind: doc
+kind: component
 group: components
+category: forms
 order: 8
 parent: /components/input
+item: input
+example: input/type-code
 related:
   - /components/input
 ---
+
+## Usage {/* #usage */}
+
+A one-time code, a PIN or a recovery code is `CodeInput`. It is installed with Input, and it is not an `Input`: it is one box for each character, over one real field.
+
+```tsx
+import { CodeInput } from "@/components/okui/code-input";
+
+<CodeInput aria-label="Verification code" length={6} onComplete={(code) => verify(code)} />;
+```
+
+A one-time code, a PIN or a recovery code is `CodeInput`, from `@/components/okui/code-input`. It is one box for each character, over one real field, so a code that is pasted or filled in by a phone fills every box at once, and the selection, undo and forms behave as they do in any field. It is built on the OTP Input of UI SDK. It reads left to right in every language, because a code is made of digits. It is not an `Input`, so it takes its own options, below. A code in a single field is an `Input` with `inputMode="numeric"` or `autoComplete="one-time-code"`, which make it left-to-right, and `maxLength`.
 
 ## API reference {/* #api */}
 
@@ -49,10 +64,6 @@ A one-time code, from `@/components/okui/code-input`: one box for each character
 </PropsTable>
 
 ## Examples {/* #examples */}
-
-<ComponentPreview name="input/type-code" />
-
-A one-time code, a PIN or a recovery code is `CodeInput`, from `@/components/okui/code-input`. It is one box for each character, over one real field, so a code that is pasted or filled in by a phone fills every box at once, and the selection, undo and forms behave as they do in any field. It is built on the OTP Input of UI SDK. It reads left to right in every language, because a code is made of digits. It is not an `Input`, so it takes its own options, below. A code in a single field is an `Input` with `inputMode="numeric"` or `autoComplete="one-time-code"`, which make it left-to-right, and `maxLength`.
 
 ### One field {/* #code-field */}
 
@@ -149,3 +160,24 @@ The box typing goes to is marked by an edge in the ring color that glides from b
 ### Forms {/* #code-form */}
 
 `name` sends the code with the form, `required` stops an empty one, and a part of a code is too short to send. `form` ties a field outside the form to it by its id, and a form reset puts the code back to `defaultValue`. The field has the name `aria-label`, or `aria-labelledby`, and "Verification code" when it has neither.
+
+## Accessibility {/* #accessibility */}
+
+- It is one real field, so a code that is pasted or filled in by a phone, the selection, undo and forms behave as in any field.
+- `error` is read out as an alert and tied to the field with `aria-errormessage`, and `aria-invalid` is set.
+- `mask` hides the characters on the screen only: a screen reader still reads them aloud.
+
+## RTL {/* #rtl */}
+
+- A code reads left to right in every language, because it is made of digits: the first box is at the left in a right-to-left page too.
+- The countdown, `Resend code in 0:30`, and the messages are in the language of the page.
+
+## FAQ {/* #faq */}
+
+### Does a code pasted from a message fill every box? {/* #faq-1 */}
+
+Yes, wherever the caret was. Spaces and dashes go, so `123-456` and `123 456` are the same code. Text that has anything else in it, like a whole message, is ignored.
+
+### How do I act when the last character is typed? {/* #faq-2 */}
+
+`onComplete` is called with the whole code when every box is full, from typing, pasting and filling in alike. `autoSubmit` also submits the form the field is in.
