@@ -19,7 +19,7 @@ import { pageToMarkdown } from "../../app/_lib/markdown";
 import { parseBody, parseFenceMeta, type TemplateOptions } from "../../app/_lib/mdx";
 import { siteMessages } from "../../app/_lib/messages";
 import { getNav, getNeighbours, getReadingOrder } from "../../app/_lib/nav";
-import { PLANNED } from "../../app/_lib/planned";
+import { PLANNED, plannedItems } from "../../app/_lib/planned";
 import { getInstallPlan } from "../../app/_lib/registry-files";
 import { buildSearchIndex } from "../../app/_lib/search-index";
 import { normalize, searchEntries } from "../../app/_lib/search-match";
@@ -259,6 +259,7 @@ describe("navigation and search", () => {
         "/components/card",
         "/components/skeleton",
         "/components/loader",
+        "/components/tooltip",
         "/themes",
         "/themes/neutral",
       ]);
@@ -268,12 +269,15 @@ describe("navigation and search", () => {
     }
   });
 
-  test("the sidebar lists the 1 planned component after the real ones, as entries without pages", () => {
+  test("the sidebar lists the planned components after the real ones, as entries without pages", () => {
     const components = getNav("en").find((group) => group.id === "components")!;
     const soon = components.entries.filter((entry) => entry.type === "soon");
     expect(soon.map((entry) => entry.label)).toEqual(PLANNED.map((item) => item.en));
-    expect(PLANNED).toHaveLength(1);
-    expect(components.entries.at(-1)?.type).toBe("soon");
+    // The list is empty while nothing waits (Tooltip was the last of the first stage): then the
+    // sidebar has only pages, and no entry without one.
+    expect(PLANNED).toHaveLength(0);
+    expect(soon).toHaveLength(0);
+    expect(components.entries.at(-1)?.type).toBe("page");
   });
 
   for (const locale of LOCALES) {
@@ -355,11 +359,23 @@ describe("install instructions", () => {
     );
   });
 
-  test("the planned components are listed with their status", () => {
+  // The list is empty now. The mechanism stays for the next stage, so it is checked with a list
+  // of its own, and the empty list is checked to render nothing at all.
+  test("a planned component has a title in each language", () => {
+    const list = [{ id: "popover", en: "Popover", ar: "النافذة المنبثقة" }];
+    expect(plannedItems("en", list)).toEqual([{ id: "popover", title: "Popover" }]);
+    expect(plannedItems("ar", list)).toEqual([{ id: "popover", title: "النافذة المنبثقة" }]);
+  });
+
+  test("with nothing planned, the list, the sidebar and the Markdown export render nothing", () => {
+    expect(PLANNED).toHaveLength(0);
     for (const locale of LOCALES) {
-      const html = renderToStaticMarkup(PlannedList({ locale }));
-      expect(html.match(/<li/g)).toHaveLength(1);
-      expect(html).toContain(siteMessages[locale].planned);
+      expect(renderToStaticMarkup(PlannedList({ locale }))).toBe("");
+      const index = getPages(locale).find((page) => page.path === "/components")!;
+      expect(pageToMarkdown(index)).not.toContain(siteMessages[locale].comingSoon);
+      expect(index.headings.map((heading) => heading.text)).not.toContain(
+        siteMessages[locale].comingSoon,
+      );
     }
   });
 });

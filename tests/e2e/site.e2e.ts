@@ -77,7 +77,7 @@ test.describe("theme", () => {
 });
 
 test.describe("layout", () => {
-  test("the sidebar marks the current page and shows planned components as disabled", async ({
+  test("the sidebar marks the current page, and has no planned entries while none are planned", async ({
     page,
   }) => {
     await open(page, "/en/components/icon");
@@ -87,11 +87,10 @@ test.describe("layout", () => {
       "aria-current",
       "page",
     );
-    // Planned components are visible but are not links.
-    const planned = nav.locator('[aria-disabled="true"]', { hasText: "Tooltip" });
-    await expect(planned).toBeVisible();
-    await expect(planned).toContainText("Soon");
-    await expect(nav.getByRole("link", { name: "Tooltip" })).toHaveCount(0);
+    // The list of planned components is empty, so nothing is marked as coming: Tooltip is a link.
+    await expect(nav.locator('[aria-disabled="true"]')).toHaveCount(0);
+    await expect(nav.getByText("Soon")).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: /^Tooltip/ })).toBeVisible();
     await expect(nav.getByRole("link", { name: /^Button/ })).toBeVisible();
   });
 
@@ -383,7 +382,9 @@ test.describe("mobile", () => {
 });
 
 test.describe("home", () => {
-  test("hero, live tiles and the planned components", async ({ page }) => {
+  test("hero and live tiles, and no coming soon section while nothing is planned", async ({
+    page,
+  }) => {
     await open(page, "/en");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Arabic-first");
     await expect(page.getByText("bunx --bun shadcn@latest add @okui/icon").first()).toBeVisible();
@@ -412,9 +413,8 @@ test.describe("home", () => {
       "true",
     );
 
-    const soon = page.getByRole("region", { name: "Coming soon" });
-    await expect(soon.getByRole("listitem")).toHaveCount(1);
-    await expect(soon.getByText("Button")).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Coming soon" })).toHaveCount(0);
+    await expect(page.getByText("Coming soon")).toHaveCount(0);
   });
 });
 
@@ -459,13 +459,15 @@ for (const locale of ["en", "ar"] as const) {
   }
 }
 
-test("the components index lists the items and the coming soon section", async ({ page }) => {
+test("the components index lists the items and has no coming soon section while nothing is planned", async ({
+  page,
+}) => {
   await open(page, "/en/components");
   const main = page.getByRole("main");
   await expect(main.locator(".cards").getByRole("link", { name: /^Icon/ })).toBeVisible();
-  await expect(main.getByRole("heading", { name: "Coming soon" })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Coming soon" })).toHaveCount(0);
   await expect(main.locator(".cards").getByRole("link", { name: /^Button/ })).toBeVisible();
-  await expect(main.getByRole("link", { name: "Tooltip" })).toHaveCount(0);
+  await expect(main.locator(".cards").getByRole("link", { name: /^Tooltip/ })).toBeVisible();
   // Separator and Badge are written now, so they are cards and not in the list of what is coming.
   await expect(main.locator(".cards").getByRole("link", { name: /^Separator/ })).toBeVisible();
   await expect(main.locator(".cards").getByRole("link", { name: /^Badge/ })).toBeVisible();

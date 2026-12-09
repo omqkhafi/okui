@@ -12,6 +12,7 @@ import { VFile } from "vfile";
 
 import type { Locale } from "./locale";
 import { siteMessages } from "./messages";
+import { PLANNED } from "./planned";
 import { textOf } from "./text";
 
 export type OutlineHeading = { depth: 2 | 3; id: string; text: string };
@@ -142,7 +143,7 @@ const remarkTemplate: Plugin<[TemplateOptions], Root> = (options) => (tree) => {
       templateHeading(m.available, "available"),
       jsx("SectionPages", { group: options.group }),
     );
-    if (options.group === "components") {
+    if (options.group === "components" && PLANNED.length > 0) {
       after.push(templateHeading(m.comingSoon, "coming-soon"), jsx("PlannedList"));
     }
   }

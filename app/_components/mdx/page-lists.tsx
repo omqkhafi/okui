@@ -46,9 +46,11 @@ export function Related({ to, locale }: { to: string; locale: Locale }) {
 /** The planned components, each marked as planned. */
 export function PlannedList({ locale }: { locale: Locale }) {
   const m = siteMessages[locale];
+  const items = plannedItems(locale);
+  if (items.length === 0) return null;
   return (
     <ul className="planned">
-      {plannedItems(locale).map((item) => (
+      {items.map((item) => (
         <li key={item.id}>
           <span>{item.title}</span>
           <span className="badge">{m.planned}</span>

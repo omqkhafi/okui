@@ -120,6 +120,10 @@
             "--ok-loader-xl": "48px",
             "--ok-loader-dots-stagger": "0.16",
             "--ok-loader-bars-stagger": "0.12",
+            "--ok-popup-scale": "0.96",
+            "--ok-popup-slide": "4px",
+            "--ok-popup-exit-ratio": "0.65",
+            "--ok-popup-fade": "100ms",
             "--ok-dir": "1",
             "--ok-radius-full": "9999px",
             "--ok-radius-control": "var(--radius-xl, 0.75rem)",
@@ -288,6 +292,31 @@
             "display": "block",
             "animation": "ok-shimmer var(--ok-skeleton-shimmer-speed) ease-in-out infinite"
           },
+          ".ok-popup": {
+            "transition-property": "opacity, scale, translate",
+            "transition-duration": "var(--ok-popup-duration, var(--ok-dur-popover))"
+          },
+          ".ok-popup:is([data-starting-style], [data-ending-style])": {
+            "scale": "var(--ok-popup-scale)"
+          },
+          ".ok-popup[data-ending-style]": {
+            "transition-duration": "calc( var(--ok-popup-duration, var(--ok-dur-popover)) * var(--ok-popup-exit-ratio) )"
+          },
+          ".ok-popup[data-side=\"top\"]:is([data-starting-style], [data-ending-style])": {
+            "translate": "0 var(--ok-popup-slide)"
+          },
+          ".ok-popup[data-side=\"bottom\"]:is([data-starting-style], [data-ending-style])": {
+            "translate": "0 calc(var(--ok-popup-slide) * -1)"
+          },
+          ".ok-popup[data-side=\"left\"]:is([data-starting-style], [data-ending-style])": {
+            "translate": "var(--ok-popup-slide) 0"
+          },
+          ".ok-popup[data-side=\"right\"]:is([data-starting-style], [data-ending-style])": {
+            "translate": "calc(var(--ok-popup-slide) * -1) 0"
+          },
+          ".ok-popup[data-instant]": {
+            "transition": "none"
+          },
           ".ok-loader-dots > span": {
             "animation-name": "ok-loader-dot"
           },
@@ -307,6 +336,18 @@
           "&:has(input:focus-visible, textarea:focus-visible)": {
             "outline": "var(--ok-ring-width) solid var(--ok-ring-color)",
             "outline-offset": "var(--ok-ring-offset)"
+          }
+        },
+        "@utility ok-popup": {
+          "transform-origin": "var(--transform-origin)",
+          "transition-property": "opacity",
+          "transition-duration": "var(--ok-popup-fade)",
+          "transition-timing-function": "var(--ok-ease-out)",
+          "&:is([data-starting-style], [data-ending-style])": {
+            "opacity": "0"
+          },
+          "&[data-instant]": {
+            "transition": "none"
           }
         },
         "@utility ok-spinner": {
@@ -742,6 +783,24 @@
           "path": "registry/okui/components/loader.tsx",
           "type": "registry:component",
           "target": "components/okui/loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "description": "A short name or hint on hover and keyboard focus: an inverted surface of plain text, opening after 200 ms by hand and at once by keyboard, with a shortcut, an opt-in arrow, a provider for an app-wide delay and a toggleable form for touch. CSS enter and exit, a fade only under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/tooltip.tsx",
+          "type": "registry:component",
+          "target": "components/okui/tooltip.tsx"
         }
       ]
     },

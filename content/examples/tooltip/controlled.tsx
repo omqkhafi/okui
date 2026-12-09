@@ -1,0 +1,22 @@
+"use client";
+
+import * as React from "react";
+
+import { Button } from "@/components/okui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
+
+// `open` and `onOpenChange` control it. Every change has a reason, and `details.cancel()` stops it.
+export default function TooltipControlledExample() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div className="flex items-center gap-3">
+      <Tooltip open={open} onOpenChange={(next) => setOpen(next)}>
+        <TooltipTrigger render={<Button variant="outline" />}>Share</TooltipTrigger>
+        <TooltipContent>Anyone with the link can view</TooltipContent>
+      </Tooltip>
+      <Button variant="ghost" aria-pressed={open} onClick={() => setOpen((on) => !on)}>
+        {open ? "Close" : "Open"}
+      </Button>
+    </div>
+  );
+}

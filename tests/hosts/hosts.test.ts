@@ -149,7 +149,7 @@ for (const def of selected(HOSTS)) {
       expect(r.items.typecheck.output).toBe("");
     });
 
-    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox, radio group, switch, toggle, separator, badge, avatar, card, skeleton and loader only add --ok-* and ok-* CSS", async () => {
+    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox, radio group, switch, toggle, separator, badge, avatar, card, skeleton, loader and tooltip only add --ok-* and ok-* CSS", async () => {
       const r = await report(def.name);
       const { added, removed } = diffCss(r.baseline.css, r.items.css);
       expect(removed.map(describeEntry)).toEqual([]);
@@ -172,6 +172,9 @@ for (const def of selected(HOSTS)) {
       expect(compiled).toMatch(/@keyframes ok-pulse/);
       expect(compiled).toMatch(/\.ok-loader/);
       expect(compiled).toMatch(/@keyframes ok-loader-dot/);
+      // Tooltip: the shared popup utility and its tokens.
+      expect(compiled).toMatch(/\.ok-popup/);
+      expect(compiled).toMatch(/--ok-popup-scale/);
     });
 
     test("field installs without Input or Textarea, never imports Button, builds, and they install after it", async () => {
@@ -385,6 +388,26 @@ for (const def of selected(HOSTS)) {
         );
         expect(entry.dependencies ?? []).toEqual([]);
       }
+      expect(r.items.typecheck.output).toBe("");
+    });
+
+    test("tooltip installs after Loader, with the two packages and its own CSS only from the foundation", async () => {
+      const r = await report(def.name);
+      const file = "components/okui/tooltip.tsx";
+      expect(Object.keys(r.field.files)).not.toContain(`${r.host.src}${file}`);
+      expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
+      const source = await Bun.file(join(r.host.dir, `${r.host.src}${file}`)).text();
+      expect(source).not.toContain("components/ui/");
+      expect(source).not.toMatch(/@radix-ui|@base-ui|@hugeicons|from "motion/);
+      expect(source).toContain(`from "${r.host.alias}lib/utils"`);
+      expect(source).toContain(`from "${r.host.alias}lib/okui/warn"`);
+      const entry = registryJson.items.find(
+        (candidate: { name: string }) => candidate.name === "tooltip",
+      );
+      expect(entry.dependencies).toEqual([
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+      ]);
       expect(r.items.typecheck.output).toBe("");
     });
 

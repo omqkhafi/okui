@@ -56,6 +56,7 @@ export const ITEMS = [
   "card",
   "skeleton",
   "loader",
+  "tooltip",
 ] as const;
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
@@ -209,6 +210,7 @@ import { Loader } from "${h.alias}components/okui/loader";
 import { Skeleton } from "${h.alias}components/okui/skeleton";
 import { Separator } from "${h.alias}components/okui/separator";
 import { Switch } from "${h.alias}components/okui/switch";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigger } from "${h.alias}components/okui/tooltip";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
@@ -320,6 +322,14 @@ function Probe() {
       <Loader />
       <Loader variant="dots" delay={200} speed={1.2} />
       <Loader variant="bars" size="sm" aria-hidden="true" />
+      <TooltipProvider delay={300}>
+        <Tooltip type="label" shortcut="mod+b">
+          <TooltipTrigger render={<Button size="icon" aria-label="Bold" />}>B</TooltipTrigger>
+          <TooltipContent arrow side="inline-end">
+            Bold <TooltipShortcut>Ctrl B</TooltipShortcut>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
       <Separator orientation="vertical" decorative={false} />
       <AvatarGroup aria-label="Team">
         <Avatar name="Ada Lovelace">
