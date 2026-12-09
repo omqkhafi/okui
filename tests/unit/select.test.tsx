@@ -207,3 +207,40 @@ describe("Select as a combobox", () => {
     }
   });
 });
+
+describe("Select looks", () => {
+  test("outline is the default and soft and bare take the box away", () => {
+    const outline = server(roles());
+    expect(outline).toContain('data-variant="outline"');
+    expect(outline).not.toContain("hover:bg-secondary/70");
+    const soft = server(roles({ variant: "soft" }));
+    expect(soft).toContain('data-variant="soft"');
+    expect(soft).toContain("border-transparent");
+    expect(soft).toContain("bg-secondary");
+    const bare = server(roles({ variant: "bare" }));
+    expect(bare).toContain('data-variant="bare"');
+    expect(bare).toContain("bg-transparent");
+    expect(bare).toContain("px-0");
+  });
+
+  test("a combobox takes the same looks", () => {
+    const html = server(
+      <Select combobox variant="soft" items={["a"]}>
+        <SelectTrigger aria-label="x" />
+        <SelectContent />
+      </Select>,
+    );
+    expect(html).toContain('data-variant="soft"');
+    expect(html).toContain("has-[input:not(:placeholder-shown)]:bg-secondary");
+  });
+});
+
+describe("Select popup looks", () => {
+  test("the popup is written with the look it follows, in the source", () => {
+    expect(source).toContain("POPUP_VARIANT");
+    expect(source).toContain("variant: own");
+    expect(source).toContain("variant: inherited");
+    expect(source).toContain("data-variant={variant}");
+    expect(source).toMatch(/soft: "border-transparent bg-secondary/);
+  });
+});

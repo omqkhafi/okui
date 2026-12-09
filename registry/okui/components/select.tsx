@@ -128,7 +128,26 @@ const COMBOBOX_PARTS = {
 
 const partsOf = (combobox: boolean) => (combobox ? COMBOBOX_PARTS : SELECT_PARTS);
 
+type SelectVariant = "outline" | "soft" | "bare";
+
+// `outline` is the edge and the light fill every field has. `soft` has no edge, only a filled
+// background, and the red edge still comes back when it is invalid. `bare` is the text and the arrow
+// with no box, for a container that draws its own.
+const FILLED = [
+  "has-[[data-slot=select-trigger]:not([data-placeholder])]",
+  "has-[input:not(:placeholder-shown)]",
+  "has-[[data-slot=combobox-chip]]",
+  "has-[[data-filled]]",
+];
+const soften = (fill: string) => FILLED.map((selector) => `${selector}:${fill}`).join(" ");
+const VARIANT: Record<SelectVariant, string> = {
+  outline: "",
+  soft: `border-transparent bg-secondary hover:border-transparent hover:bg-secondary/70 ${soften("bg-secondary")}`,
+  bare: `rounded-none border-transparent bg-transparent px-0 shadow-none hover:border-transparent hover:bg-transparent ${soften("bg-transparent")} has-[[aria-invalid=true],[data-invalid]]:text-destructive`,
+};
+
 type SelectState = {
+  variant: SelectVariant;
   /** Whether it is a combobox: a field you type in, with the same parts. */
   combobox: boolean;
   multiple: boolean;
@@ -196,6 +215,14 @@ const POPUP = [
   "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-none",
 ].join(" ");
 
+// The popup follows the look of the field, and `variant` on `SelectContent` changes it. `soft` has no
+// edge and a filled surface; `bare` has no edge and no shadow, for a list that sits in a container.
+const POPUP_VARIANT: Record<SelectVariant, string> = {
+  outline: "",
+  soft: "border-transparent bg-secondary shadow-md",
+  bare: "border-transparent shadow-none",
+};
+
 const ITEM_SIZE: Record<FieldSize, string> = {
   xs: "min-h-7 text-xs",
   sm: "min-h-8 text-sm",
@@ -224,6 +251,8 @@ type SelectProps<T = string, Multiple extends boolean | undefined = false> = Sel
   loading?: boolean;
   /** A button that empties the choice, shown while something is chosen. */
   clearable?: boolean;
+  /** How the field looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  variant?: SelectVariant;
   /**
    * A field you type in, which filters the list. The choice is still the value, not the text: closing
    * without choosing puts the chosen label back. With `multiple` the choices are chips.
@@ -253,6 +282,7 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
   success = false,
   loading = false,
   clearable = false,
+  variant = "outline",
   combobox = false,
   collapseChips = false,
   placeholder,
@@ -280,6 +310,7 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
   );
   const state = React.useMemo<SelectState>(
     () => ({
+      variant,
       combobox,
       multiple,
       collapseChips,
@@ -297,6 +328,7 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
       setShell,
     }),
     [
+      variant,
       combobox,
       multiple,
       collapseChips,
@@ -347,6 +379,7 @@ type SelectTriggerProps = Omit<
  */
 function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
   const {
+    variant,
     combobox,
     multiple,
     collapseChips,
@@ -366,7 +399,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
   const chips = combobox && multiple;
   const end = (
     <span
-      className="relative z-10 flex shrink-0 items-center gap-1 self-center"
+      className="pointer-events-none relative z-10 flex shrink-0 items-center gap-1 self-center"
       style={clearable ? endButtonsMargin(size) : undefined}
     >
       {loading ? <Loader aria-hidden size="sm" className="[--ok-loader-size:1rem]" /> : null}
@@ -382,7 +415,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
       {combobox ? (
         <ComboboxTrigger
           aria-label={messages.showOptions}
-          className="inline-flex shrink-0 items-center justify-center text-muted-foreground outline-none"
+          className="pointer-events-auto inline-flex shrink-0 items-center justify-center text-muted-foreground outline-none"
         >
           <Icon
             icon={ArrowDown01Icon}
@@ -404,7 +437,14 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
       <div
         ref={setShell}
         data-slot="select-field"
-        className={cn(SURFACE, FIELD_SIZE[size], fullWidth ? "w-full" : "w-60", className)}
+        data-variant={variant}
+        className={cn(
+          SURFACE,
+          FIELD_SIZE[size],
+          VARIANT[variant],
+          fullWidth ? "w-full" : "w-60",
+          className,
+        )}
       >
         <SelectTriggerPrimitive
           aria-invalid={invalid || undefined}
@@ -436,6 +476,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
     <div
       ref={setShell}
       data-slot="select-field"
+      data-variant={variant}
       // A press on the padding or the chips goes to the input, as on any text field.
       onPointerDown={(event) => {
         const field = event.currentTarget;
@@ -448,7 +489,8 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
         COMBO_SURFACE,
         FIELD_SIZE[size],
         chips && "h-auto min-h-(--ok-control-md) items-start py-[3px]",
-        chips && "has-[[data-slot=combobox-chip]]:bg-input/50",
+        chips && variant === "outline" && "has-[[data-slot=combobox-chip]]:bg-input/50",
+        VARIANT[variant],
         fullWidth ? "w-full" : "w-60",
         className,
       )}
@@ -577,6 +619,8 @@ type SelectContentProps = React.ComponentProps<typeof SelectContentPrimitive> & 
   emptyLabel?: React.ReactNode;
   /** Arrows at the top and bottom that scroll the list while the pointer rests on them. */
   scrollArrows?: boolean;
+  /** How the popup looks. It follows the select's `variant` unless you set it. */
+  variant?: SelectVariant;
 };
 
 /**
@@ -590,13 +634,15 @@ function SelectContent({
   search,
   emptyLabel,
   scrollArrows,
+  variant: own,
   anchor,
   sideOffset = 6,
   align = "start",
   collisionPadding = 8,
   ...props
 }: SelectContentProps) {
-  const { shell, items, combobox } = useSelectState();
+  const { shell, items, combobox, variant: inherited } = useSelectState();
+  const variant = own ?? inherited;
   const messages = useMessages();
   const P = partsOf(combobox);
   // A combobox types in its field, so the popup has no search row, and it has no scroll arrows.
@@ -618,8 +664,10 @@ function SelectContent({
       sideOffset={sideOffset}
       align={align}
       collisionPadding={collisionPadding}
+      data-variant={variant}
       className={cn(
         POPUP,
+        POPUP_VARIANT[variant],
         listed ? "flex flex-col overflow-hidden p-0" : "overflow-y-auto overscroll-contain p-1",
         className as string | undefined,
       )}
@@ -682,7 +730,7 @@ function SelectItem<T = string>({ className, children, ...props }: SelectItemPro
       className={cn(
         ROW,
         ITEM_SIZE[size],
-        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50",
+        "data-highlighted:bg-accent data-highlighted:text-accent-foreground group-data-[variant=soft]/popup:data-highlighted:bg-foreground/10 group-data-[variant=soft]/popup:data-highlighted:text-foreground data-disabled:opacity-50",
         className,
       )}
       {...(props as SelectItemProps<T>)}
@@ -957,6 +1005,7 @@ export {
 };
 export type {
   ListData,
+  SelectVariant,
   SelectContentProps,
   SelectCreateProps,
   SelectItemProps,
