@@ -67,6 +67,13 @@ export type Messages = {
   whatsappChat: string;
   /** Said by a phone field when the number is not a whole number of its country. */
   invalidPhone: string;
+  /** The names of the buttons of a number field that add one step and take one away. */
+  increase: string;
+  decrease: string;
+  /** Said by a number field when what is typed is not a number. */
+  invalidNumber: string;
+  /** Said by a number field whose value is outside its limits. `min` and `max` are written. */
+  numberRange: (min: string | undefined, max: string | undefined) => string;
   /** The name of the list of addresses an email Input suggests. */
   emailSuggestions: string;
   tooltipPlainText: string;
@@ -120,6 +127,15 @@ export const en: Messages = {
   callNumber: "Call this number",
   whatsappChat: "Open a WhatsApp chat",
   invalidPhone: "Enter a valid phone number",
+  increase: "Increase",
+  decrease: "Decrease",
+  invalidNumber: "Enter a valid number",
+  numberRange: (min, max) =>
+    min !== undefined && max !== undefined
+      ? `Enter a number from ${min} to ${max}`
+      : min !== undefined
+        ? `Enter a number of ${min} or more`
+        : `Enter a number of ${max} or less`,
   emailSuggestions: "Email suggestions",
   tooltipPlainText:
     "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
@@ -184,6 +200,15 @@ export const ar: Messages = {
   callNumber: "اتصال بهذا الرقم",
   whatsappChat: "فتح محادثة في واتساب",
   invalidPhone: "أدخل رقم هاتف صالحًا",
+  increase: "زيادة",
+  decrease: "إنقاص",
+  invalidNumber: "أدخل رقمًا صالحًا",
+  numberRange: (min, max) =>
+    min !== undefined && max !== undefined
+      ? `أدخل رقمًا من ${min} إلى ${max}`
+      : min !== undefined
+        ? `أدخل رقمًا لا يقل عن ${min}`
+        : `أدخل رقمًا لا يزيد على ${max}`,
   emailSuggestions: "اقتراحات البريد الإلكتروني",
   tooltipPlainText:
     "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",

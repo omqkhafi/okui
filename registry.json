@@ -594,6 +594,21 @@
           "path": "registry/okui/lib/phone.ts",
           "type": "registry:lib",
           "target": "lib/okui/phone.ts"
+        },
+        {
+          "path": "registry/okui/components/number-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/number-input.tsx"
+        },
+        {
+          "path": "registry/okui/lib/number.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/number.ts"
+        },
+        {
+          "path": "registry/okui/lib/inset.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/inset.ts"
         }
       ]
     },

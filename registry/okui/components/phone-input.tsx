@@ -27,6 +27,7 @@ import { Icon } from "@/components/okui/icon";
 import { Input, type InputProps } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { endButtonsMargin, squareButtonStyle, startButtonStyle } from "@/lib/okui/inset";
 import { COUNTRIES, countryName, countryOf, type Country } from "@/lib/okui/countries";
 import {
   caretAfter,
@@ -143,27 +144,6 @@ const DIVIDER = (
 const SEARCH_ROW =
   "flex h-10 shrink-0 items-center gap-2 border-b border-(--ok-edge) px-3 text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0";
 
-// The button of the code sits inside the edge of the field with the same space on every side, and
-// its corners are the corners of the field less that space, so the two curves share a center. Per
-// size: the height and radius tokens of the field, and how far from its edge the start slot is.
-const FIT: Record<
-  NonNullable<InputProps["size"]>,
-  { height: string; radius: string; start: number; end: number; gap: number }
-> = {
-  xs: { height: "--ok-control-xs", radius: "--ok-radius-control-xs", start: 8, end: 2, gap: 2 },
-  sm: { height: "--ok-control-sm", radius: "--ok-radius-control-sm", start: 10, end: 4, gap: 3 },
-  default: { height: "--ok-control-md", radius: "--ok-radius-control", start: 10, end: 4, gap: 3 },
-  lg: { height: "--ok-control-lg", radius: "--ok-radius-control-lg", start: 10, end: 6, gap: 3 },
-  xl: { height: "--ok-control-xl", radius: "--ok-radius-control-xl", start: 12, end: 6, gap: 3 },
-  "2xl": {
-    height: "--ok-control-2xl",
-    radius: "--ok-radius-control-2xl",
-    start: 14,
-    end: 8,
-    gap: 3,
-  },
-};
-
 function CountryPicker({
   country,
   list,
@@ -184,9 +164,6 @@ function CountryPicker({
   const messages = useMessages();
   const locale = useLocale();
   const trigger = React.useRef<HTMLButtonElement>(null);
-  const fit = FIT[size ?? "default"];
-  // 1px is the edge of the field.
-  const inset = 1 + fit.gap;
   const named = React.useMemo(() => {
     const names = new Map<string, string>();
     for (const one of list) names.set(one.code, countryName(one.code, locale));
@@ -262,11 +239,7 @@ function CountryPicker({
           disabled={disabled}
           aria-label={`${messages.countryCode}: ${nameOf(country)} +${country.dial}`}
           data-slot="phone-country"
-          style={{
-            height: `calc(var(${fit.height}) - ${2 * inset}px)`,
-            marginInlineStart: `${inset - fit.start}px`,
-            borderRadius: `max(2px, calc(var(${fit.radius}) - ${inset}px))`,
-          }}
+          style={startButtonStyle(size)}
           className="ok-press ok-focus-ring ok-hover pointer-events-auto inline-flex items-center gap-1 px-1.5 text-foreground disabled:pointer-events-none"
         >
           {code}
@@ -460,16 +433,12 @@ function PhoneInput({
   };
 
   const actions = actionsOf(openable);
-  const fit = FIT[props.size ?? "default"];
-  // 1px is the edge of the field.
-  const edgeGap = 1 + fit.gap;
   const buttons =
     whole && actions.length > 0 ? (
       <span
         className="pointer-events-auto flex items-center gap-0.5"
-        // The suffix keeps 6px clear of the clear button; here nothing follows, so the buttons take
-        // that back and sit the same space from the edge as the code button does at the start.
-        style={{ marginInlineEnd: `${edgeGap - fit.end - 6}px` }}
+        // Nothing follows them, so they sit the same space from the edge as the code button does.
+        style={endButtonsMargin(props.size)}
       >
         {actions.map((action) => (
           <a
@@ -477,11 +446,7 @@ function PhoneInput({
             href={action === "tel" ? telHref(country, digits) : whatsappHref(country, digits)}
             {...(action === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : null)}
             aria-label={action === "tel" ? messages.callNumber : messages.whatsappChat}
-            style={{
-              width: `calc(var(${fit.height}) - ${2 * edgeGap}px)`,
-              height: `calc(var(${fit.height}) - ${2 * edgeGap}px)`,
-              borderRadius: `max(2px, calc(var(${fit.radius}) - ${edgeGap}px))`,
-            }}
+            style={squareButtonStyle(props.size)}
             className="ok-press ok-focus-ring ok-hover inline-flex shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
           >
             <Icon icon={action === "tel" ? Call02Icon : WhatsappIcon} className="size-4" />

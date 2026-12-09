@@ -347,6 +347,9 @@ describe("registry items", () => {
       "components/okui/phone-input.tsx",
       "lib/okui/countries.ts",
       "lib/okui/phone.ts",
+      "components/okui/number-input.tsx",
+      "lib/okui/number.ts",
+      "lib/okui/inset.ts",
     ]);
   });
 
