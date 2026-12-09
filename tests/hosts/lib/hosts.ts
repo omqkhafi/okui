@@ -52,6 +52,7 @@ export const ITEMS = [
   "toggle",
   "calendar",
   "date-picker",
+  "select",
   "separator",
   "badge",
   "avatar",

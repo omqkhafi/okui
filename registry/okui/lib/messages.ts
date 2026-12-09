@@ -134,6 +134,23 @@ export type Messages = {
   presetLast30Days: string;
   presetThisMonth: string;
   presetLastMonth: string;
+  /** What a select shows while nothing is chosen. */
+  selectPlaceholder: string;
+  /** Shown in a list when nothing matches, and said when the search finds none. */
+  noResults: string;
+  /** How many results the search found; `{n}` is the count. */
+  resultsCount: string;
+  /** The row of a multiple select that chooses every item. */
+  selectAll: string;
+  /** The name of the button of a select that empties the choice. */
+  clearSelection: string;
+  /** What a multiple select writes for the choices it does not name; `{n}` is how many. */
+  selectedMore: string;
+  createOption: string;
+  removeChip: string;
+  showOptions: string;
+  /** Said when a choice is taken out of a multiple select; `{label}` is its name. */
+  selectRemoved: string;
   /** The name of the list of addresses an email Input suggests. */
   emailSuggestions: string;
   tooltipPlainText: string;
@@ -248,6 +265,16 @@ export const en: Messages = {
   presetLast30Days: "Last 30 days",
   presetThisMonth: "This month",
   presetLastMonth: "Last month",
+  selectPlaceholder: "Select an option",
+  noResults: "No results",
+  resultsCount: "{n} results",
+  selectAll: "Select all",
+  clearSelection: "Clear selection",
+  selectedMore: "{n} more",
+  createOption: "Create “{query}”",
+  removeChip: "Remove {label}",
+  showOptions: "Show options",
+  selectRemoved: "{label} removed",
   emailSuggestions: "Email suggestions",
   tooltipPlainText:
     "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
@@ -379,6 +406,16 @@ export const ar: Messages = {
   presetLast30Days: "آخر 30 يومًا",
   presetThisMonth: "هذا الشهر",
   presetLastMonth: "الشهر الماضي",
+  selectPlaceholder: "اختر خيارًا",
+  noResults: "لا توجد نتائج",
+  resultsCount: "{n} نتائج",
+  selectAll: "تحديد الكل",
+  clearSelection: "مسح الاختيار",
+  selectedMore: "{n} أخرى",
+  createOption: "إنشاء «{query}»",
+  removeChip: "إزالة {label}",
+  showOptions: "إظهار الخيارات",
+  selectRemoved: "أُزيل {label}",
   emailSuggestions: "اقتراحات البريد الإلكتروني",
   tooltipPlainText:
     "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",

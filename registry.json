@@ -981,6 +981,28 @@
       ]
     },
     {
+      "name": "select",
+      "type": "registry:component",
+      "title": "Select",
+      "description": "A field that picks one value or several from a list in a popup, in the order and language of the page, with options from data or parts, groups, icons, typeahead, a clear button, select all, a search field, async options, object values, long lists, a sheet on small touch screens, the sizes and states of a field, and form support.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input", "@okui/loader"],
+      "files": [
+        {
+          "path": "registry/okui/components/select.tsx",
+          "type": "registry:component",
+          "target": "components/okui/select.tsx"
+        }
+      ]
+    },
+    {
       "name": "theme-neutral",
       "type": "registry:theme",
       "title": "Neutral theme",
