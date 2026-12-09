@@ -1,6 +1,6 @@
 ---
 title: Separator
-description: A 1 px line between groups of content, horizontal or vertical; it is hidden from assistive technology by default, never takes focus, and has no motion.
+description: A line between groups of content, horizontal or vertical, solid, dashed or dotted, optionally with words in it; it is hidden from assistive technology by default, never takes focus, and has no motion.
 kind: component
 group: components
 order: 11
@@ -20,12 +20,16 @@ related:
 
 <PropsTable>
 
-| Prop          | Type                         | Default        | Description                                                                             |
-| ------------- | ---------------------------- | -------------- | --------------------------------------------------------------------------------------- |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Which way the line runs. A vertical one takes the height of its row.                    |
-| `decorative`  | `boolean`                    | `true`         | Hides it from assistive technology. The default is the constant `SEPARATOR_DECORATIVE`. |
-| `render`      | element or function          | none           | Renders another element in its place, such as `<li />` or `<hr />`.                     |
-| `className`   | `string`                     | none           | Merged last: it can replace the color or the thickness.                                 |
+| Prop          | Type                              | Default        | Description                                                                                                                        |
+| ------------- | --------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"`      | `"horizontal"` | Which way the line runs. A vertical one takes the height of its row.                                                               |
+| `decorative`  | `boolean`                         | `true`         | Hides it from assistive technology. The default is the constant `SEPARATOR_DECORATIVE`.                                            |
+| `variant`     | `"solid" \| "dashed" \| "dotted"` | `"solid"`      | The line: a fill, or a dashed or dotted border. In either orientation.                                                             |
+| `strong`      | `boolean`                         | `false`        | The strong border color, for a line that has to stand out.                                                                         |
+| `label`       | `ReactNode`                       | none           | Words in the line, like "or". A horizontal separator only: it becomes a row of two lines around the words, which are read as text. |
+| `labelAlign`  | `"start" \| "center" \| "end"`    | `"center"`     | Where the words sit, in the writing direction.                                                                                     |
+| `render`      | element or function               | none           | Renders another element in its place, such as `<li />` or `<hr />`.                                                                |
+| `className`   | `string`                          | none           | Merged last: it can replace the color or the thickness.                                                                            |
 
 </PropsTable>
 
@@ -72,6 +76,30 @@ The same line between links in a row. It is a line at least one em tall, so it a
 Inside a list the line sits in its own `<li aria-hidden="true">`, so the list stays a valid list and counts its items, not its lines. A decorative separator is `role="none"`, which a list does not accept as a direct child.
 
 <ComponentPreview name="separator/menu" />
+
+### Words in the line {/* #label */}
+
+`label` puts words in the line, like the "or" between two ways to sign in. The lines on each side keep following `decorative` and the words are read as text. It is for a horizontal separator; a vertical one ignores it. With `label`, `className` lands on the row that holds the lines and the words.
+
+<ComponentPreview name="separator/label" />
+
+#### Where the words sit {/* #label-align */}
+
+`labelAlign` puts the words at the `start`, the `center` (the default) or the `end` of the line, in the writing direction, so `start` is the right edge in a right-to-left page. At the start or the end the short line is a stub and the long one fills the rest.
+
+<ComponentPreview name="separator/label-align" />
+
+### Dashed and dotted {/* #variants */}
+
+`variant` is `solid` (the default), `dashed` or `dotted`, in either orientation. A dashed or dotted line is drawn as a border, so it takes the border color and `className` can still change its color or thickness.
+
+<ComponentPreview name="separator/variants" />
+
+### Stronger line {/* #strong */}
+
+`strong` uses the strong border color for a line that has to stand out on a busy surface. It falls back to the normal border color in a theme without one.
+
+<ComponentPreview name="separator/strong" />
 
 ### Decorative and semantic {/* #semantic */}
 
