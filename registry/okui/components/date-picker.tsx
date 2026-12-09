@@ -6,15 +6,15 @@ import {
   DatePicker as DatePickerPrimitive,
   DatePickerClear,
   DatePickerContent,
-  DatePickerHint,
-  DatePickerInput,
   DatePickerPreset,
   DatePickerTrigger,
   type DatePickerValue,
 } from "@ui-sdk/react/date-picker";
+import { DateInput, DateInputSegment } from "@ui-sdk/react/date-input";
 import * as React from "react";
 
 import { CalendarBody } from "@/components/okui/calendar";
+import { DATE_SEGMENT } from "@/components/okui/date-input";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
@@ -22,7 +22,6 @@ import { GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
 import {
   dateProblem,
-  datePattern,
   defaultPresets,
   formatDate,
   todayISO,
@@ -40,8 +39,9 @@ const SURFACE = [
   "has-[[data-problem]]:border-destructive has-[[data-problem]]:hover:border-destructive has-[[data-problem]]:[--ok-ring-color:var(--destructive)]",
 ].join(" ");
 
-const INPUT =
-  "ok-text m-0 min-w-0 flex-1 border-0 bg-transparent p-0 font-[inherit] text-inherit tabular-nums outline-none placeholder:text-muted-foreground focus-visible:outline-none";
+// The date is written a part at a time, like a Date input: the order, the separators and the digits
+// are the language's, and the parts keep their own reading order so a number reads as it is typed.
+const PARTS = "flex min-w-0 items-center";
 
 // The popup is a surface like the other popups: it grows out of the field over --ok-dur-popover.
 // As a sheet it is as wide as the screen with its top corners rounded.
@@ -113,8 +113,6 @@ type DatePickerProps = {
   /** Why the date is wrong, under the field, tied to it and read out as an alert. It replaces the
    * message the field writes itself. */
   error?: React.ReactNode;
-  /** What the field shows before a date is typed. A range takes `[start, end]`. */
-  placeholder?: string | [string, string];
   /** The name the date is sent under. A range sends both ends under it unless `startName` and
    * `endName` are set. */
   name?: string;
@@ -133,6 +131,20 @@ type DatePickerProps = {
   /** The name of the end field of a range. */
   endLabel?: string;
 };
+
+function Parts({
+  segments,
+}: {
+  segments: React.ComponentProps<typeof DateInputSegment>["segment"][];
+}) {
+  return (
+    <span dir="ltr" className="flex items-center">
+      {segments.map((segment) => (
+        <DateInputSegment key={segment.key} segment={segment} className={DATE_SEGMENT} />
+      ))}
+    </span>
+  );
+}
 
 function Presets({
   presets,
@@ -202,7 +214,6 @@ function DatePicker({
   success,
   loading,
   error,
-  placeholder,
   name,
   startName,
   endName,
@@ -224,14 +235,28 @@ function DatePicker({
   const range = mode === "range";
   const shown = months ?? (range ? 2 : 1);
   const written = locale ?? (language === "ar" ? "ar" : "en");
-  const pattern = datePattern(written, {
-    day: messages.dayUnit,
-    month: messages.monthUnit,
-    year: messages.yearUnit,
-  });
-  const [first, second] = Array.isArray(placeholder)
-    ? placeholder
-    : [placeholder ?? (range ? messages.startDate : pattern), messages.endDate];
+  const [inner, setInner] = React.useState<DatePickerValue>(defaultValue ?? null);
+  const current = value !== undefined ? value : inner;
+  // A range is typed one end at a time, so an end that is typed before the other is kept here until
+  // both are whole and the range can be a value.
+  const [edges, setEdges] = React.useState<[string | null, string | null]>(
+    Array.isArray(defaultValue) ? defaultValue : [null, null],
+  );
+  const pair: [string | null, string | null] = Array.isArray(current)
+    ? current
+    : edges[0] && edges[1]
+      ? [null, null]
+      : edges;
+  const push = (next: DatePickerValue) => {
+    if (value === undefined) setInner(next);
+    onValueChange?.(next);
+  };
+  const edit = (index: 0 | 1, typed: string | null) => {
+    const next: [string | null, string | null] = index === 0 ? [typed, pair[1]] : [pair[0], typed];
+    setEdges(next);
+    push(next[0] && next[1] ? [next[0], next[1]] : null);
+  };
+  const limits = { min, max, unavailable, locale: written };
   const mark = (extra?: boolean) => ({
     "data-problem": invalid || Boolean(error) || extra ? "" : undefined,
     "data-valid": success && !invalid && !error ? "" : undefined,
@@ -240,8 +265,11 @@ function DatePicker({
   return (
     <DatePickerPrimitive
       mode={mode}
-      {...(value !== undefined ? { value } : { defaultValue })}
-      onValueChange={(next) => onValueChange?.(next)}
+      value={current}
+      onValueChange={(next) => {
+        setEdges(Array.isArray(next) ? next : [null, null]);
+        push(next);
+      }}
       open={open}
       defaultOpen={defaultOpen}
       onOpenChange={(next) => onOpenChange?.(next)}
@@ -274,8 +302,7 @@ function DatePicker({
           !range && typeof state.value === "string"
             ? dateProblem(state.value, { min, max, unavailable })
             : null;
-        const wrong = state.invalid || problem !== null;
-        const limited = min !== undefined || max !== undefined || unavailable !== undefined;
+        const wrong = problem !== null;
         const auto =
           problem === "before" && min
             ? messages.dateBefore(formatDate(min, written))
@@ -283,11 +310,7 @@ function DatePicker({
               ? messages.dateAfter(formatDate(max, written))
               : problem === "unavailable"
                 ? messages.dateUnavailable
-                : state.invalid
-                  ? limited
-                    ? messages.dateNotAllowed
-                    : messages.invalidDate
-                  : null;
+                : null;
         const message = error ?? auto;
         return (
           <>
@@ -297,34 +320,60 @@ function DatePicker({
               className={cn(
                 SURFACE,
                 FIELD_SIZE[size],
-                fullWidth ? "w-full" : range ? "w-80" : "w-60",
+                fullWidth ? "w-full" : range ? "w-88" : "w-60",
               )}
             >
-              <DatePickerInput
-                aria-label={
-                  ariaLabel ??
-                  (ariaLabelledby ? undefined : range ? messages.startDate : messages.dateLabel)
-                }
-                aria-labelledby={ariaLabelledby}
-                aria-describedby={cn(ariaDescribedby, message ? errorId : undefined) || undefined}
-                placeholder={first}
-                className={INPUT}
-                {...mark(wrong)}
-              />
               {range ? (
                 <>
-                  <span aria-hidden="true" className="text-muted-foreground">
-                    –
-                  </span>
-                  <DatePickerInput
-                    end
-                    aria-label={endLabel ?? messages.endDate}
-                    placeholder={second}
-                    className={INPUT}
+                  <DateInput
+                    {...limits}
+                    value={pair[0]}
+                    onValueChange={(typed) => edit(0, typed)}
+                    disabled={disabled}
+                    readOnly={readOnly}
+                    aria-label={ariaLabel ?? (ariaLabelledby ? undefined : messages.startDate)}
+                    aria-labelledby={ariaLabelledby}
+                    aria-describedby={
+                      cn(ariaDescribedby, message ? errorId : undefined) || undefined
+                    }
+                    className={PARTS}
                     {...mark(wrong)}
+                  >
+                    {({ segments }) => <Parts segments={segments} />}
+                  </DateInput>
+                  <span
+                    aria-hidden="true"
+                    className="mx-1 h-4 w-px shrink-0 self-center bg-border"
                   />
+                  <DateInput
+                    {...limits}
+                    value={pair[1]}
+                    onValueChange={(typed) => edit(1, typed)}
+                    disabled={disabled}
+                    readOnly={readOnly}
+                    aria-label={endLabel ?? messages.endDate}
+                    className={PARTS}
+                    {...mark(wrong)}
+                  >
+                    {({ segments }) => <Parts segments={segments} />}
+                  </DateInput>
                 </>
-              ) : null}
+              ) : (
+                <DateInput
+                  {...limits}
+                  value={typeof current === "string" ? current : null}
+                  onValueChange={(typed) => push(typed)}
+                  disabled={disabled}
+                  readOnly={readOnly}
+                  aria-label={ariaLabel ?? (ariaLabelledby ? undefined : messages.dateLabel)}
+                  aria-labelledby={ariaLabelledby}
+                  aria-describedby={cn(ariaDescribedby, message ? errorId : undefined) || undefined}
+                  className={PARTS}
+                  {...mark(wrong)}
+                >
+                  {({ segments }) => <Parts segments={segments} />}
+                </DateInput>
+              )}
               <span
                 className="ms-auto flex shrink-0 items-center gap-1"
                 style={endButtonsMargin(size)}
@@ -350,7 +399,6 @@ function DatePicker({
                 </DatePickerTrigger>
               </span>
             </div>
-            <DatePickerHint className="sr-only" />
             {message ? (
               <p id={errorId} role="alert" className="text-sm text-destructive">
                 {message}

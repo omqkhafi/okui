@@ -163,11 +163,13 @@ describe("Calendar", () => {
 });
 
 describe("DatePicker", () => {
-  test("it has a named input and a trigger, and the calendar is closed", () => {
+  test("it has a named group of parts and a trigger, and the calendar is closed", () => {
     const html = renderToStaticMarkup(<DatePicker />);
     expect(html).toContain(`aria-label="${en.dateLabel}"`);
     expect(html).toContain(`aria-label="${en.chooseDate}"`);
-    expect(html).toContain("MM/DD/YYYY");
+    expect(html).toContain('data-type="month"');
+    expect(html).toContain('data-type="day"');
+    expect(html).toContain('data-type="year"');
     expect(html).not.toContain('role="dialog"');
   });
 

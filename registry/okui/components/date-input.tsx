@@ -48,8 +48,8 @@ const SURFACE = [
 
 // A part you type in is a small input of its own: as wide as its digits, with the number lined up
 // under the one above it, and a fill that shows which one has the focus.
-const SEGMENT = [
-  "m-0 min-w-0 rounded-[0.25em] border-0 bg-transparent px-[0.15em] py-0 text-center font-[inherit] tabular-nums text-inherit caret-transparent outline-none",
+export const DATE_SEGMENT = [
+  "m-0 min-w-0 rounded-[0.25em] border-0 bg-transparent px-[0.15em] py-0 text-center font-[inherit] tabular-nums text-inherit caret-transparent outline-none focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent]",
   "placeholder:text-muted-foreground selection:bg-transparent",
   "focus:bg-accent focus:text-accent-foreground",
   "data-[type=day]:w-[2em] data-[type=month]:w-[2em] data-[type=year]:w-[3.7em]",
@@ -144,7 +144,7 @@ function Segments<S extends DateInputSegmentData>({
   return (
     <span dir="ltr" className="flex items-center">
       {segments.map((segment) => (
-        <Segment key={segment.key} segment={segment} className={SEGMENT} />
+        <Segment key={segment.key} segment={segment} className={DATE_SEGMENT} />
       ))}
     </span>
   );
