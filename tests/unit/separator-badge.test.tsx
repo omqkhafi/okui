@@ -83,6 +83,61 @@ describe("Separator on the server", () => {
   });
 });
 
+describe("Separator additions", () => {
+  test("the default markup does not change", () => {
+    const html = server(<Separator />);
+    expect(html).not.toContain("separator-label");
+    expect(html).not.toContain("border-dashed");
+    expect(html).not.toContain("border-strong");
+  });
+
+  test("a dashed or dotted line is a border with no fill, in either orientation", () => {
+    const dashed = server(<Separator variant="dashed" />);
+    expect(dashed).toContain("border-dashed");
+    expect(dashed).toContain("border-t");
+    expect(dashed).toContain("bg-transparent");
+    expect(dashed).not.toContain("h-px");
+    const dotted = server(<Separator variant="dotted" orientation="vertical" />);
+    expect(dotted).toContain("border-dotted");
+    expect(dotted).toContain("border-s");
+    expect(dotted).not.toContain("border-l");
+  });
+
+  test("strong takes the strong border color with the border color as the fallback", () => {
+    const html = server(<Separator strong />);
+    expect(html).toContain("var(--border-strong,var(--border))");
+  });
+
+  test("a label makes a row of two lines around the words, which are text", () => {
+    const html = server(<Separator label="or" />);
+    expect(html).toContain('data-slot="separator-label"');
+    expect(html.match(/data-slot="separator"/g)).toHaveLength(2);
+    expect(html).toContain("<span");
+    expect(html).toContain(">or<");
+    expect(html.match(/role="none"/g)).toHaveLength(2);
+  });
+
+  test("a label can sit at the start or the end, with a short line on that side", () => {
+    const start = server(<Separator label="x" labelAlign="start" />);
+    expect(start.indexOf("w-6")).toBeGreaterThan(-1);
+    expect(start.indexOf("w-6")).toBeLessThan(start.indexOf(">x<"));
+    const end = server(<Separator label="x" labelAlign="end" />);
+    expect(end.indexOf("w-6")).toBeGreaterThan(end.indexOf(">x<"));
+  });
+
+  test("a vertical separator ignores the label, and className lands on the row", () => {
+    const vertical = server(<Separator orientation="vertical" label="x" />);
+    expect(vertical).not.toContain("separator-label");
+    const row = server(<Separator label="x" className="my-6" />);
+    expect(row.match(/my-6/g)).toHaveLength(1);
+    expect(row.indexOf("my-6")).toBeLessThan(row.indexOf('data-slot="separator"'));
+  });
+
+  test("the code keeps to logical sides", () => {
+    expect(strip(separatorSource)).not.toMatch(/border-l|border-r|\bml-|\bmr-|text-left/);
+  });
+});
+
 describe("Badge on the server", () => {
   test("is a span with the slot, the variant and the size", () => {
     const html = server(<Badge>New</Badge>);

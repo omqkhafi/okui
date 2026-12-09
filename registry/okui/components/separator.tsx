@@ -47,27 +47,72 @@ const VERTICAL = "inline-block min-h-[1em] w-px shrink-0 self-stretch align-midd
 
 type SeparatorProps = Omit<React.ComponentProps<typeof SeparatorPrimitive>, "className"> & {
   className?: string;
+  /** The line: solid (the default), dashed or dotted. */
+  variant?: "solid" | "dashed" | "dotted";
+  /** The strong border color, for a line that has to stand out. */
+  strong?: boolean;
+  /** Words in the line, like "or". A horizontal separator only; the lines run to each side of it. */
+  label?: React.ReactNode;
+  /** Where the words sit: at the start, the middle or the end of the line, in the writing direction. */
+  labelAlign?: "start" | "center" | "end";
 };
+
+// A dashed or dotted line is a border, so it has no fill of its own.
+const DRAWN = {
+  dashed: {
+    horizontal: "h-0 border-0 border-t border-dashed border-border bg-transparent",
+    vertical: "w-0 border-0 border-s border-dashed border-border bg-transparent",
+  },
+  dotted: {
+    horizontal: "h-0 border-0 border-t border-dotted border-border bg-transparent",
+    vertical: "w-0 border-0 border-s border-dotted border-border bg-transparent",
+  },
+} as const;
+const STRONG =
+  "bg-[var(--border-strong,var(--border))] border-[var(--border-strong,var(--border))]";
 
 /**
  * A line between groups of content. It is announced as a separator unless it is `decorative`,
  * which is the default (see `SEPARATOR_DECORATIVE`). It is never focusable and has no motion.
- * It does not replace the separators of ButtonGroup or Field.
+ * It does not replace the separators of ButtonGroup or Field. With `label` the words sit in the
+ * line, and the lines on each side follow `decorative` while the words are read as text.
  */
 function Separator({
   className,
   orientation = "horizontal",
   decorative = SEPARATOR_DECORATIVE,
+  variant = "solid",
+  strong = false,
+  label,
+  labelAlign = "center",
   ...props
 }: SeparatorProps) {
-  return (
+  const line = (extra?: string) => (
     <SeparatorPrimitive
       data-slot="separator"
       orientation={orientation}
       decorative={decorative}
-      className={cn(LINE, orientation === "vertical" ? VERTICAL : HORIZONTAL, className)}
-      {...props}
+      className={cn(
+        LINE,
+        orientation === "vertical" ? VERTICAL : HORIZONTAL,
+        variant !== "solid" && DRAWN[variant][orientation],
+        strong && STRONG,
+        extra,
+        extra ? undefined : className,
+      )}
+      {...(extra ? {} : props)}
     />
+  );
+  if (label === undefined || label === null || orientation === "vertical") return line();
+  return (
+    <div
+      data-slot="separator-label"
+      className={cn("flex w-full items-center gap-3 text-sm text-muted-foreground", className)}
+    >
+      {labelAlign === "start" ? line("w-6 shrink-0") : line("min-w-0 flex-1")}
+      <span className="shrink-0">{label}</span>
+      {labelAlign === "end" ? line("w-6 shrink-0") : line("min-w-0 flex-1")}
+    </div>
   );
 }
 
