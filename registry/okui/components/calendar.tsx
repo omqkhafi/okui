@@ -15,11 +15,13 @@ import {
   CalendarWeeks,
   CalendarYearSelect,
   type CalendarDayState,
+  type CalendarSelectState,
 } from "@ui-sdk/react/calendar";
 import * as React from "react";
 
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { cn } from "@/lib/utils";
 
@@ -34,32 +36,36 @@ const SIZE: Record<CalendarSize, { day: string; head: string }> = {
 };
 
 const DAY = [
-  "ok-focus-ring relative table-cell cursor-pointer select-none rounded-(--ok-radius-control) bg-transparent p-0 text-center align-middle font-normal tabular-nums text-foreground",
+  "ok-focus-ring relative table-cell cursor-pointer select-none rounded-(--ok-radius-control) border-2 border-transparent bg-transparent bg-clip-padding p-0 text-center align-middle font-normal tabular-nums text-foreground",
   "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   "hover:bg-accent hover:text-accent-foreground",
-  // Today has a dot under its number, in the color of the text, so it shows on a chosen day too.
-  "data-today:font-semibold data-today:after:absolute data-today:after:inset-x-0 data-today:after:bottom-1 data-today:after:mx-auto data-today:after:size-1 data-today:after:rounded-full data-today:after:bg-current data-today:after:content-['']",
+  // Today has a dot under its number, in the color of the text, so it shows on a chosen day too. The
+  // figures sit about a pixel right of their box's middle, so the dot moves by that to sit under them.
+  "data-today:font-semibold data-today:after:absolute data-today:after:inset-x-0 data-today:after:bottom-1 data-today:after:mx-auto data-today:after:size-1 data-today:after:rounded-full data-today:after:bg-current data-today:after:content-[''] data-today:after:translate-x-px",
   "data-outside:text-muted-foreground",
   "data-selected:bg-primary data-selected:text-primary-foreground data-selected:hover:bg-primary data-selected:hover:text-primary-foreground",
   "data-unavailable:text-muted-foreground data-unavailable:line-through",
   "data-disabled:cursor-not-allowed data-disabled:opacity-40 data-disabled:hover:bg-transparent",
   // A range is one band: its middle is the soft fill, its ends are chosen days with the corners
-  // that face outward rounded and the ones that face the band square.
+  // that face outward rounded and the ones that face the band square. Every day has a clear 2px edge
+  // so two chosen days never touch; the band drops it on the sides that face the band.
   "data-range-middle:data-selected:rounded-none data-range-middle:data-selected:bg-accent data-range-middle:data-selected:text-accent-foreground data-range-middle:data-selected:hover:bg-accent",
-  "data-range-start:rounded-e-none data-range-end:rounded-s-none data-range-start:data-range-end:rounded-(--ok-radius-control)",
+  "data-range-middle:border-x-0 data-range-start:border-e-0 data-range-end:border-s-0 data-preview:border-x-0 data-range-start:rounded-e-none data-range-end:rounded-s-none data-range-start:data-range-end:rounded-(--ok-radius-control)",
   "data-preview:bg-accent/60 data-preview:rounded-none",
 ].join(" ");
 
 const NAV = (size: CalendarSize) =>
   buttonVariants({ variant: "ghost", size: size === "lg" ? "icon" : "icon-sm" });
 
-const SELECT =
-  "ok-text ok-focus-ring h-8 rounded-(--ok-radius-control-sm) border border-[color:var(--border-strong,var(--border))] bg-background px-2 text-sm text-foreground";
+// The two selects are OKUI Selects. The month is a plain one, and the year is a combobox you can
+// type in, since its list runs to dozens. Each sits over the UI SDK's own select, which stays in the
+// page out of sight as the one that holds the state and takes the change.
+const HIDDEN = "sr-only";
 
 type BodyProps = {
   /** How many months are shown side by side. It must match `months` on the calendar. */
   months?: number;
-  /** Two selects, a month and a year, in place of the heading. */
+  /** Two selects, a month and a year, in place of the heading. On for one month, off for several. */
   selects?: boolean;
   size?: CalendarSize;
   /** What a day shows, from its state. It shows its number by default. */
@@ -67,23 +73,98 @@ type BodyProps = {
   className?: string;
 };
 
+function CalendarSelect({
+  attrs,
+  state,
+  label,
+  combobox,
+  size,
+}: {
+  attrs: React.ComponentProps<"select">;
+  state: CalendarSelectState;
+  label: string;
+  combobox?: boolean;
+  size: CalendarSize;
+}) {
+  const box = React.useRef<HTMLSpanElement | null>(null);
+  const items = React.useMemo(
+    () =>
+      state.options.map((option) => ({
+        value: String(option.value),
+        label: option.label,
+        disabled: option.disabled,
+      })),
+    [state.options],
+  );
+  return (
+    <span ref={box} className="contents">
+      <select {...attrs} className={HIDDEN} tabIndex={-1} aria-hidden="true" />
+      <Select
+        combobox={combobox}
+        variant="soft"
+        autoHighlight={combobox ? "selected" : undefined}
+        size={size === "lg" ? "sm" : "xs"}
+        items={items}
+        value={String(state.value)}
+        disabled={state.disabled}
+        onValueChange={(next: string | null) => {
+          const element = box.current?.querySelector("select");
+          if (!element || next === null) return;
+          element.value = next;
+          element.dispatchEvent(new Event("change", { bubbles: true }));
+        }}
+      >
+        <SelectTrigger aria-label={label} className={combobox ? "w-[4.5rem]" : "w-[6.5rem]"} />
+        <SelectContent className="min-w-0" />
+      </Select>
+    </span>
+  );
+}
+
 /**
  * The header, the weekdays and the weeks of a calendar, without its root. It is what `Calendar`
  * renders, and what a Date Picker shows in its popup: both give it the UI SDK parts' context.
  */
-function CalendarBody({ months = 1, selects, size = "default", renderDay, className }: BodyProps) {
+function CalendarBody({
+  months = 1,
+  selects = months === 1,
+  size = "default",
+  renderDay,
+  className,
+}: BodyProps) {
   const messages = useMessages();
   const { day, head } = SIZE[size];
   return (
     <div data-slot="calendar-body" className={cn("flex flex-col gap-3", className)}>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-2">
         <CalendarPrevious aria-label={messages.previousMonth} className={NAV(size)}>
           <Icon icon={ArrowLeft01Icon} />
         </CalendarPrevious>
         {selects ? (
-          <div className="flex flex-1 items-center justify-center gap-1.5">
-            <CalendarMonthSelect aria-label={messages.monthLabel} className={SELECT} />
-            <CalendarYearSelect aria-label={messages.yearLabel} className={SELECT} />
+          <div className="flex flex-1 items-center justify-center gap-2">
+            <CalendarMonthSelect
+              aria-label={messages.monthLabel}
+              render={(attrs, state) => (
+                <CalendarSelect
+                  attrs={attrs}
+                  state={state}
+                  label={messages.monthLabel}
+                  size={size}
+                />
+              )}
+            />
+            <CalendarYearSelect
+              aria-label={messages.yearLabel}
+              render={(attrs, state) => (
+                <CalendarSelect
+                  attrs={attrs}
+                  state={state}
+                  label={messages.yearLabel}
+                  size={size}
+                  combobox
+                />
+              )}
+            />
           </div>
         ) : (
           <CalendarHeading className="ok-text m-0 flex-1 text-center text-sm font-medium" />
