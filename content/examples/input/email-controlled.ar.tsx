@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 
-import { InputEmail } from "@/components/okui/input";
+import { Input } from "@/components/okui/input";
 
 export default function InputEmailControlledExample() {
   const [email, setEmail] = useState("");
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
-      <InputEmail
+      <Input
+        type="email"
         fullWidth
         aria-label="البريد الإلكتروني"
         placeholder="name@example.com"

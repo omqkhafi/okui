@@ -6,7 +6,7 @@ export default function InputDigitsOffExample() {
       <Input
         fullWidth
         type="tel"
-        normalizeDigits={false}
+        numerals={false}
         aria-label="الهاتف"
         placeholder="اكتب ٠١٢٣ أو 0123"
       />

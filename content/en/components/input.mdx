@@ -20,18 +20,36 @@ related:
 
 <PropsTable>
 
-| Prop              | Type                                                 | Default          | Description                                                                     |
-| ----------------- | ---------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------- |
-| `focusRing`       | `boolean`                                            | `false`          | Shows the soft focus halo. Off for every variant: whoever wants it turns it on. |
-| `fullWidth`       | `boolean`                                            | `false`          | Fills the width of its container. Left out, the width is `20rem`.               |
-| `size`            | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`      | Height from the `--ok-control-*` tokens: 24, 28, 32, 36, 40 or 48px.            |
-| `variant`         | `"outline" \| "soft" \| "bare"`                      | `"outline"`      | The look: an edge and a light fill, a fill with no edge, or no box at all.      |
-| `type`            | `string`                                             | `"text"`         | A native input type. It also sets the direction.                                |
-| `dir`             | `"ltr" \| "rtl" \| "auto"`                           | by type          | `auto` for text and search, `ltr` for identity types. Set it to override.       |
-| `normalizeDigits` | `boolean`                                            | `true` for `tel` | Turns typed Eastern Arabic digits into Western ones.                            |
-| `onValueChange`   | `(value: string) => void`                            | none             | Called with the new text. An extra: `onChange` works as in HTML.                |
+| Prop             | Type                                                                     | Default                                            | Description                                                                                                                                                                                                                                                                               |
+| ---------------- | ------------------------------------------------------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `alwaysLeft`     | `boolean`                                                                | on for email, url, tel, number, password and codes | Keeps the field reading left to right and at the left, whatever the language of the page or of what is typed. `false` lets one of the automatic ones follow the language.                                                                                                                 |
+| `clearable`      | `boolean`                                                                | `false`                                            | Shows a button that clears the field once it has text.                                                                                                                                                                                                                                    |
+| `icon`           | `ReactNode \| false`                                                     | none (a magnifier for search)                      | An icon inside the start edge, for a text field of any kind. A search field has a magnifier unless it is `false`. Not for an email field.                                                                                                                                                 |
+| `loading`        | `boolean`                                                                | none                                               | Shows a spinner in place of the icon and marks the field busy. Set it, even to `false`, and the room for the icon is kept.                                                                                                                                                                |
+| `shortcut`       | `string`                                                                 | none                                               | A key that focuses the field from anywhere, like `"/"` or `"mod+k"`. A key cap shows it while the field is empty and not focused.                                                                                                                                                         |
+| `onSearch`       | `(query: string) => void`                                                | none                                               | For `type="search"`: called with the trimmed text on Enter, on a press of the icon, and, with `debounce`, after typing pauses.                                                                                                                                                            |
+| `debounce`       | `number`                                                                 | none                                               | For `type="search"`: milliseconds of quiet after typing before `onSearch` is called.                                                                                                                                                                                                      |
+| `suffix`         | `ReactNode`                                                              | none                                               | Content inside the end edge, after the text: a unit, a currency. For display, not part of the value. On an email field a string is a fixed ending, like `"@sac.com.sa"`: only the first part is typed and the value is the whole address, and an @ typed or pasted takes the ending away. |
+| `prefix`         | `ReactNode`                                                              | none                                               | Content inside the start edge, before the text: `+966`, `https://`, a currency sign. For display, not part of the value. Not for an email field.                                                                                                                                          |
+| `affixConflict`  | `"shift" \| "replace"`                                                   | `"shift"`                                          | When `prefix` or `suffix` meets something the field already puts at that edge: `shift` keeps both side by side, `replace` lets the prefix take the icon's place and the suffix the key cap's. A spinner and the clear button always stay.                                                 |
+| `addDomains`     | `readonly string[]`                                                      | none                                               | For an email field: providers offered before the common ones.                                                                                                                                                                                                                             |
+| `excludeDomains` | `readonly string[]`                                                      | none                                               | For an email field: providers left out of the list.                                                                                                                                                                                                                                       |
+| `domains`        | `readonly string[]`                                                      | `EMAIL_DOMAINS`                                    | For an email field: the providers offered after the @, in place of the common ones. An empty list turns them off.                                                                                                                                                                         |
+| `focusRing`      | `boolean`                                                                | `false`                                            | Shows the soft focus halo. Off for every variant: whoever wants it turns it on.                                                                                                                                                                                                           |
+| `fullWidth`      | `boolean`                                                                | `false`                                            | Fills the width of its container. Left out, the width is `20rem`.                                                                                                                                                                                                                         |
+| `size`           | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`                     | `"default"`                                        | Height from the `--ok-control-*` tokens: 24, 28, 32, 36, 40 or 48px.                                                                                                                                                                                                                      |
+| `variant`        | `"outline" \| "soft" \| "bare"`                                          | `"outline"`                                        | The look: an edge and a light fill, a fill with no edge, or no box at all.                                                                                                                                                                                                                |
+| `type`           | `string`                                                                 | `"text"`                                           | A native input type. It also sets the direction.                                                                                                                                                                                                                                          |
+| `dir`            | `"ltr" \| "rtl" \| "auto"`                                               | by type                                            | `auto` for text and search, `ltr` for identity types. Set it to override.                                                                                                                                                                                                                 |
+| `characters`     | `"any" \| "letters" \| "digits" \| "alphanumeric"`                       | `"any"`                                            | Which kinds of character the field takes. Typed and pasted text is held to it.                                                                                                                                                                                                            |
+| `symbols`        | `boolean \| string`                                                      | by `characters`                                    | `true` takes every symbol, mark and space; a string takes only those characters.                                                                                                                                                                                                          |
+| `script`         | `Script \| Script[]`                                                     | none                                               | Limits letters to `arabic`, `latin`, `cyrillic`, `greek`, `hebrew` or `han`.                                                                                                                                                                                                              |
+| `numerals`       | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali" \| false` | `"latin"` for `tel`                                | Writes every digit typed or pasted in that numeral system.                                                                                                                                                                                                                                |
+| `onValueChange`  | `(value: string) => void`                                                | none                                               | Called with the new text. An extra: `onChange` works as in HTML.                                                                                                                                                                                                                          |
 
 </PropsTable>
+
+`characters`, `symbols`, `script` and `numerals` hold the field to what is typed or pasted. They apply to `text`, `search`, `tel`, `url` and `password`; an email, a number, a date or a time is not free text. With `characters="digits"` the field asks for a number pad and reads left to right.
 
 Other props of a native `input` pass through. `className` is merged last.
 
@@ -87,23 +105,6 @@ Static text, muted, for a prefix, a suffix or a counter.
 </PropsTable>
 
 A native `button`. Its children replace the default icon.
-
-### InputEmail {/* #api-input-email */}
-
-<PropsTable>
-
-| Prop            | Type                                                 | Default         | Description                                                                      |
-| --------------- | ---------------------------------------------------- | --------------- | -------------------------------------------------------------------------------- |
-| `domains`       | `readonly string[]`                                  | `EMAIL_DOMAINS` | The providers offered after the @. An empty list turns suggestions off.          |
-| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`     | Height from the `--ok-control-*` tokens, as Input.                               |
-| `fullWidth`     | `boolean`                                            | `false`         | Fills the width of its container. Left out, the width is `20rem`.                |
-| `value`         | `string`                                             | none            | The text, to control it. `defaultValue` sets it at first.                        |
-| `onValueChange` | `(value: string) => void`                            | none            | Called with the new text, typed or picked from the list.                         |
-| `name`          | `string`                                             | none            | The name the text submits under. `disabled`, `readOnly` and `required` work too. |
-
-</PropsTable>
-
-An email field that finishes the address. `EMAIL_DOMAINS` is exported: Gmail, Outlook, Hotmail, Yahoo, iCloud and Proton. Other props of an `input` pass through. It is built on UI SDK's Autocomplete.
 
 ## Usage {/* #usage */}
 
@@ -176,7 +177,7 @@ The input submits with its form and returns to its default on reset.
 
 ## Sizes {/* #sizes */}
 
-Heights come from the `--ok-control-*` tokens, so an input and a Button of the same size are the same height: 24px for `xs`, 28px for `sm`, 32px by default, 36px for `lg`, 40px for `xl` and 48px for `2xl`. The radius scales with the size, from `--ok-radius-control-xs` to `--ok-radius-control-2xl`. Text is `text-base` below the `md` breakpoint, so mobile browsers do not zoom on focus, and `text-sm` above it. An input is `20rem` wide; `fullWidth` makes it fill its container, and the second choice beside the tabs shows each size both ways. Textarea, InputGroup and InputEmail take the same prop.
+Heights come from the `--ok-control-*` tokens, so an input and a Button of the same size are the same height: 24px for `xs`, 28px for `sm`, 32px by default, 36px for `lg`, 40px for `xl` and 48px for `2xl`. The radius scales with the size, from `--ok-radius-control-xs` to `--ok-radius-control-2xl`. Text is `text-base` below the `md` breakpoint, so mobile browsers do not zoom on focus, and `text-sm` above it. An input is `20rem` wide; `fullWidth` makes it fill its container, and the second choice beside the tabs shows each size both ways. Textarea and InputGroup take the same prop.
 
 ### Tiny {/* #size-xs */}
 
@@ -236,55 +237,201 @@ A read-only input stays focusable and keeps full-contrast text, with no input ba
 
 ## Types and direction {/* #types */}
 
-Free text, which is `text` and `search`, has `dir="auto"` and follows the first strong letter typed. Identity values, which are `email`, `url`, `tel`, `number`, passwords and codes, have `dir="ltr"` and sit at the start edge of the page, so an English address in an Arabic form still starts on the right. `date` and `time` are native and follow the browser.
+Free text, which is `text` and `search`, has `dir="auto"` and follows the first strong letter typed. Identity values, which are `email`, `url`, `tel`, `number`, passwords and codes, have `dir="ltr"` and stay at the left in every page (see `alwaysLeft`), so an English address in an Arabic form still starts at the left. `date` and `time` are native and follow the browser.
 
-### Text {/* #type-text */}
+## Text input {/* #type-text */}
 
 <ComponentPreview name="input/type-text" />
 
-### Search {/* #type-search */}
+The value is free. `characters`, `symbols` and `script` limit what can be typed or pasted: what the rules do not take never reaches the field, and a paste keeps only the characters they take.
+
+### Characters {/* #text-characters */}
+
+`characters` says which kinds of character the field takes.
+
+#### Letters only {/* #text-letters */}
+
+<ComponentPreview name="input/text-letters" />
+
+#### Digits only {/* #text-digits */}
+
+<ComponentPreview name="input/text-digits" />
+
+#### Letters and digits {/* #text-alphanumeric */}
+
+<ComponentPreview name="input/text-alphanumeric" />
+
+#### Letters, digits and symbols {/* #text-symbols */}
+
+`symbols` takes every symbol, mark and space.
+
+<ComponentPreview name="input/text-symbols" />
+
+### Chosen symbols {/* #text-symbols-set */}
+
+A string takes only the characters in it. A space is a character: put one in the string to take spaces.
+
+<ComponentPreview name="input/text-symbols-set" />
+
+### Language {/* #text-language */}
+
+`script` limits letters to a writing system. Digits and symbols are decided by `characters` and `symbols`.
+
+#### One language {/* #text-script */}
+
+Here the field takes Arabic letters only.
+
+<ComponentPreview name="input/text-script" />
+
+#### Several languages {/* #text-script-many */}
+
+Give `script` a list to take the letters of each writing system in it, here Arabic and Latin. Letters of any other system are left out.
+
+<ComponentPreview name="input/text-script-many" />
+
+### Always left {/* #text-always-left */}
+
+`alwaysLeft` keeps a field reading left to right and at the left, whatever the language of the page or of what is typed. An email address, a phone number, a link, a number, a password and a code are not language, so they already have it without being asked: an English address in an Arabic form still starts at the left, and a prefix like `+966` sits before the digits. Turn it on for any other field that holds something of the same kind, such as a username. `alwaysLeft={false}` lets one of the automatic ones follow the language instead.
+
+#### Any field {/* #always-left-any */}
+
+<ComponentPreview name="input/always-left-any" />
+
+#### Automatic {/* #always-left-auto */}
+
+Email, phone and link fields need no option.
+
+<ComponentPreview name="input/always-left-auto" />
+
+#### Follow the language {/* #always-left-off */}
+
+<ComponentPreview name="input/always-left-off" />
+
+### Clearable {/* #clearable */}
+
+`clearable` adds an X button inside the end edge of a text field. It shows once the field has text, and a press, or Escape, clears the field and keeps focus in it. A search field never shows the button some browsers draw in it, so the X is there only when you ask for it.
+
+<ComponentPreview name="input/text-clearable" />
+
+### Icon {/* #text-icon */}
+
+`icon` puts an icon inside the start edge, for a text field of any kind. It is decoration: a screen reader skips it, so the field still needs its own name. It is not for an email field, which has its own layout.
+
+<ComponentPreview name="input/text-icon" />
+
+### Loading {/* #text-loading */}
+
+`loading` shows a spinner in place of the icon and marks the field busy. Set it to `false` and not just leave it out, and the room for the icon is kept, so the text does not move when the spinner comes and goes.
+
+<ComponentPreview name="input/text-loading" />
+
+### Shortcut {/* #text-shortcut */}
+
+`shortcut` focuses the field from anywhere on the page: a key such as `"/"`, or a combination such as `"mod+k"`, where `mod` is Command on a Mac and Control elsewhere. A key cap shows it while the field is empty and not focused. A key with no modifier is ignored while another field has focus, so it can still be typed there. It shares the end edge with `clearable`: the key cap shows when the field is empty, and the X when it has text.
+
+<ComponentPreview name="input/text-shortcut" />
+
+### Prefix and suffix {/* #text-affix */}
+
+`prefix` and `suffix` put content inside the edges of a text field: `+966` before a phone number, a currency after an amount. They take any content, text or an icon, and they are for display: the value is only what is typed. They work on every text field, and `type="number"` too. They do not apply to an email field, where a string `suffix` is the fixed ending of the address.
+
+Some options keep their own place at an edge: the icon of a search field and a spinner at the start, the X and the key cap at the end. When a prefix or a suffix meets one, `affixConflict` decides. `shift`, the default, keeps both side by side and moves the text over. `replace` lets the prefix take the icon's place and the suffix the key cap's place. A spinner and the X always stay, because one shows a state and the other does a job.
+
+#### Prefix {/* #affix-prefix */}
+
+<ComponentPreview name="input/affix-prefix" />
+
+#### Suffix {/* #affix-suffix */}
+
+<ComponentPreview name="input/affix-suffix" />
+
+#### Both {/* #affix-both */}
+
+<ComponentPreview name="input/affix-both" />
+
+#### Shift {/* #affix-shift */}
+
+The magnifier comes first and the prefix after it, and the suffix comes before the X. The text is moved over to clear all of them.
+
+<ComponentPreview name="input/affix-shift" />
+
+#### Replace {/* #affix-replace */}
+
+The prefix takes the magnifier's place and the suffix the key cap's place, while the X stays. The shortcut still works with its key cap out of sight.
+
+<ComponentPreview name="input/affix-replace" />
+
+## Search input {/* #type-search */}
 
 <ComponentPreview name="input/type-search" />
 
-### Email {/* #type-email */}
+A search field has a magnifier in its start edge and a Search key on a phone keyboard. `icon` hides or replaces the magnifier (see Magnifier). The X some browsers draw in a search field is never shown: `clearable` adds ours. Every option of a text field works on it, and they work together.
+
+### Magnifier {/* #search-icon */}
+
+The magnifier is `icon`, like the icon of any text field. `icon={false}` hides it and the text moves back to the edge. An icon of your own takes its place, in the same size and colour, and with `onSearch` it is the button that searches.
+
+#### Default {/* #search-icon-default */}
+
+<ComponentPreview name="input/search-icon-default" />
+
+#### Hidden {/* #search-icon-off */}
+
+<ComponentPreview name="input/search-icon-off" />
+
+#### Your own icon {/* #search-icon-custom */}
+
+<ComponentPreview name="input/search-icon-custom" />
+
+### Searching {/* #search-searching */}
+
+`onSearch` is called with the trimmed text. With it the magnifier becomes a button, named from the messages, and Enter searches too. Inside a form Enter still submits the form, as it does in any search field.
+
+#### On Enter {/* #search-on-search */}
+
+<ComponentPreview name="input/search-on-search" />
+
+#### While typing {/* #search-debounce */}
+
+`debounce` is the quiet time, in milliseconds, after typing before `onSearch` is called. A pending call is dropped when Enter searches first, and clearing the field searches an empty text at once, so results reset right away.
+
+<ComponentPreview name="input/search-debounce" />
+
+### Together {/* #search-all */}
+
+`clearable`, `shortcut`, `loading`, `debounce` and `onSearch` on one field. The X, the key cap and the magnifier each keep their own place, and the spinner takes the magnifier's.
+
+<ComponentPreview name="input/search-all" />
+
+## Email input {/* #type-email */}
 
 <ComponentPreview name="input/type-email" />
 
-### URL {/* #type-url */}
+An Input is an email field when its `type` is `email`, its `autoComplete` is `email`, or its name is just the word, like `aria-label="Email"`. A name that only mentions it, like "Email subject", does not count. `domains={[]}` turns the suggestions off and leaves a plain field.
 
-<ComponentPreview name="input/type-url" />
+Type a name in an email field and an Input offers the common providers below the field; type part of a provider after the @ and the list narrows. Arrow keys move through it, Enter fills the address in, and Escape closes it. The text stays free, so an address on any other domain is just typed out, and the field is a plain `type="email"` input to the form and the browser. It reads left to right and stays at the left, like every email field.
 
-### Telephone {/* #type-tel */}
+### Fixed ending {/* #email-suffix */}
 
-<ComponentPreview name="input/type-tel" />
+`suffix` adds an ending the person does not type, like `@sac.com.sa`: they write `ali` and the value is `ali@sac.com.sa`, to the form and to `onValueChange`. If they type or paste an @, as in `ali@` or `ali@g`, the ending goes away and the address is theirs, with the providers offered as usual.
 
-### Number {/* #type-number */}
+<ComponentPreview name="input/email-suffix" />
 
-<ComponentPreview name="input/type-number" />
+### Add domains {/* #email-domains-add */}
 
-### Password {/* #type-password */}
+`addDomains` offers more providers, before the common ones.
 
-<ComponentPreview name="input/type-password" />
+<ComponentPreview name="input/email-domains-add" />
 
-### Code {/* #type-code */}
+### Leave some out {/* #email-domains-exclude */}
 
-A one-time code is text with `inputMode="numeric"` or `autoComplete="one-time-code"`. Both make it left-to-right.
+`excludeDomains` takes providers out of the list, whether they are common ones or ones you added.
 
-<ComponentPreview name="input/type-code" />
+<ComponentPreview name="input/email-domains-exclude" />
 
-### Date {/* #type-date */}
+### Your own list {/* #email-domains */}
 
-<ComponentPreview name="input/type-date" />
-
-### Time {/* #type-time */}
-
-<ComponentPreview name="input/type-time" />
-
-## Email suggestions {/* #email */}
-
-Type a name and `InputEmail` offers the common providers below the field; type part of a provider after the @ and the list narrows. Arrow keys move through it, Enter fills the address in, and Escape closes it. The text stays free, so an address on any other domain is just typed out, and the field is a plain `type="email"` input to the form and the browser. It reads left to right and sits at the start edge, like every email field.
-
-### Your own domains {/* #email-domains */}
+`domains` replaces the common providers with a list of your own. `addDomains` and `excludeDomains` still apply to it.
 
 <ComponentPreview name="input/email-domains" />
 
@@ -292,17 +439,51 @@ Type a name and `InputEmail` offers the common providers below the field; type p
 
 <ComponentPreview name="input/email-controlled" />
 
+## URL input {/* #type-url */}
+
+<ComponentPreview name="input/type-url" />
+
+## Telephone input {/* #type-tel */}
+
+<ComponentPreview name="input/type-tel" />
+
+## Number input {/* #type-number */}
+
+<ComponentPreview name="input/type-number" />
+
+## Password input {/* #type-password */}
+
+<ComponentPreview name="input/type-password" />
+
+## Code input {/* #type-code */}
+
+A one-time code is text with `inputMode="numeric"` or `autoComplete="one-time-code"`. Both make it left-to-right.
+
+<ComponentPreview name="input/type-code" />
+
+## Date input {/* #type-date */}
+
+<ComponentPreview name="input/type-date" />
+
+## Time input {/* #type-time */}
+
+<ComponentPreview name="input/type-time" />
+
 ## Digits {/* #digits */}
 
-Digits stay Western by default, in every language. `normalizeDigits` turns typed and pasted Eastern Arabic digits into Western ones and keeps the caret where it was. It is on by default for `type="tel"`.
+Digits stay as they are typed by default. `numerals` writes every digit typed or pasted in one numeral system, whichever system it came from: `latin` is the Western 0-9, `arabic` is the Arabic-Indic set, `persian` is the Persian set, and `devanagari` and `bengali` are there too. The caret stays where it was. It is `latin` by default for `type="tel"`, and `false` turns that off.
 
 ### Telephone {/* #digits-tel */}
 
 <ComponentPreview name="input/digits-tel" />
 
-### On text {/* #digits-text */}
+### To Western digits {/* #digits-text */}
 
 <ComponentPreview name="input/digits-text" />
+
+### To Arabic digits {/* #digits-arabic */}
+
+<ComponentPreview name="input/digits-arabic" />
 
 ### Off {/* #digits-off */}
 
@@ -392,8 +573,8 @@ A counter is a line of text in the group, not a feature of the Textarea.
 ## RTL {/* #rtl */}
 
 - Padding, gaps and addons use logical properties. `inline-start` is the right in right-to-left.
-- Identity types keep their own direction but align to the start edge of the page, with one rule in Foundation, the only physical rule in the library.
-- Digits are Western by default. `normalizeDigits` is the opt-in for phone numbers.
+- Identity types read left to right and stay at the left, as `alwaysLeft` says. That needs no physical rule, because the control's own start is the left: the prefix and the icon sit before the text and the clear button after it, in a right-to-left page too.
+- Digits are written as typed. `numerals` writes them in one system, and it is `latin` for phone numbers.
 
 ## Press feedback and sound {/* #feedback */}
 
@@ -403,11 +584,11 @@ A counter is a line of text in the group, not a feature of the Textarea.
 
 ### Which direction does text typed into an Input follow? {/* #faq-direction */}
 
-Free text, which is `text` and `search`, has `dir="auto"` and follows the first strong letter typed. Identity values such as `email`, `url`, `tel`, `number`, passwords and codes have `dir="ltr"` and sit at the start edge of the page.
+Free text, which is `text` and `search`, has `dir="auto"` and follows the first strong letter typed. Identity values such as `email`, `url`, `tel`, `number`, passwords and codes have `dir="ltr"` and stay at the left in every page.
 
 ### Does an Input show Arabic digits or Western digits? {/* #faq-digits */}
 
-Western digits, by default and in every language. `normalizeDigits` turns typed and pasted Eastern Arabic digits into Western ones, and it is on by default for `type="tel"`.
+The digits the person typed. `numerals` writes every typed and pasted digit in one system, `latin` for Western or `arabic` for Arabic-Indic, and it is `latin` by default for `type="tel"`.
 
 ### Does an Input need a label? {/* #faq-label */}
 
