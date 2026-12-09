@@ -4,6 +4,7 @@ description: A short status, count or label in nine variants and two sizes; icon
 kind: component
 group: components
 order: 12
+category: display
 status: new
 item: badge
 example: badge/variants
@@ -12,6 +13,29 @@ related:
   - /components/icon
   - /components/separator
 ---
+
+## API reference {/* #api */}
+
+### Badge {/* #api-badge */}
+
+<PropsTable>
+
+| Prop         | Type                                                                                                              | Default     | Description                                                     |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------- |
+| `variant`    | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link" \| "success" \| "warning" \| "info"` | `"default"` | The look. `destructive` is the danger pair.                     |
+| `size`       | `"default" \| "lg"`                                                                                               | `"default"` | 20 or 24 px high.                                               |
+| `render`     | element or function                                                                                               | none        | Renders another element in its place, such as `<a href="…" />`. |
+| `animated`   | `boolean`                                                                                                         | `false`     | Animates a change of `contentKey`, and announces it.            |
+| `contentKey` | `React.Key`                                                                                                       | the text    | What the content is. A new key is a change of status.           |
+| `className`  | `string`                                                                                                          | none        | Merged last, so a radius or a color here wins.                  |
+
+</PropsTable>
+
+Other props of a `span` pass through. `badgeVariants` is exported for a link or a button that should look like a badge.
+
+### BadgeCount {/* #api-badge-count */}
+
+A `bdi` with `dir="ltr"` and tabular digits, for a count among other text. Badge wraps a lone count in one by itself.
 
 ## Usage {/* #usage */}
 
@@ -107,29 +131,6 @@ Arabic text gets no letter-spacing and a taller line height. The words sit in th
 - The announcement is a separate polite region, set once for each change of `contentKey` and cleared a second later. A change back to the previous status is still said, and a rerender with the same key says nothing. A static badge has no live region.
 - Under reduced motion the content is swapped in place and the width is set at once. It is still announced: reduced motion is about movement, not about what a screen reader says. The spinner slows down and keeps turning.
 - It has been tested as a live region. A test with real screen readers is still to do.
-
-## API reference {/* #api */}
-
-### Badge {/* #api-badge */}
-
-<PropsTable>
-
-| Prop         | Type                                                                                                              | Default     | Description                                                     |
-| ------------ | ----------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------- |
-| `variant`    | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link" \| "success" \| "warning" \| "info"` | `"default"` | The look. `destructive` is the danger pair.                     |
-| `size`       | `"default" \| "lg"`                                                                                               | `"default"` | 20 or 24 px high.                                               |
-| `render`     | element or function                                                                                               | none        | Renders another element in its place, such as `<a href="…" />`. |
-| `animated`   | `boolean`                                                                                                         | `false`     | Animates a change of `contentKey`, and announces it.            |
-| `contentKey` | `React.Key`                                                                                                       | the text    | What the content is. A new key is a change of status.           |
-| `className`  | `string`                                                                                                          | none        | Merged last, so a radius or a color here wins.                  |
-
-</PropsTable>
-
-Other props of a `span` pass through. `badgeVariants` is exported for a link or a button that should look like a badge.
-
-### BadgeCount {/* #api-badge-count */}
-
-A `bdi` with `dir="ltr"` and tabular digits, for a count among other text. Badge wraps a lone count in one by itself.
 
 ## Accessibility {/* #accessibility */}
 

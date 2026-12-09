@@ -4,6 +4,7 @@ description: A native button with built-in pending, opt-in result states and rip
 kind: component
 group: components
 order: 2
+category: base
 status: new
 item: button
 example: button/variant-default
@@ -11,211 +12,6 @@ related:
   - /components/icon
   - /foundation
 ---
-
-## Usage {/* #usage */}
-
-Installing Button also installs Foundation, Feedback and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
-
-```tsx
-import { Button, ButtonGroup } from "@/components/okui/button";
-
-<Button onClick={save}>Save</Button>
-
-<ButtonGroup aria-label="Range">
-  <Button variant="outline">Day</Button>
-  <Button variant="outline">Week</Button>
-</ButtonGroup>
-```
-
-Button is built on the UI SDK Button: it renders a native `button`, and `onClick`, `disabled`, `focusableWhenDisabled`, `render` and `type` pass straight through. There is no `asChild`.
-
-## Variants {/* #variants */}
-
-There are six variants. Ripple and the result states work on every one of them.
-
-### Default {/* #variant-default */}
-
-<ComponentPreview name="button/variant-default" />
-
-### Outline {/* #variant-outline */}
-
-<ComponentPreview name="button/variant-outline" />
-
-### Secondary {/* #variant-secondary */}
-
-<ComponentPreview name="button/variant-secondary" />
-
-### Ghost {/* #variant-ghost */}
-
-<ComponentPreview name="button/variant-ghost" />
-
-### Destructive {/* #variant-destructive */}
-
-<ComponentPreview name="button/variant-destructive" />
-
-### Link {/* #variant-link */}
-
-<ComponentPreview name="button/variant-link" />
-
-## Sizes {/* #sizes */}
-
-Heights come from the `--ok-control-*` tokens: 32px by default, 24px for `xs`, 28px for `sm` and 36px for `lg`. The corner radius is always `--ok-radius-control`, so the shape presets reach every size.
-
-### Default {/* #size-default */}
-
-<ComponentPreview name="button/size-default" />
-
-### Extra small {/* #size-xs */}
-
-<ComponentPreview name="button/size-xs" />
-
-### Small {/* #size-sm */}
-
-<ComponentPreview name="button/size-sm" />
-
-### Large {/* #size-lg */}
-
-<ComponentPreview name="button/size-lg" />
-
-### Icon {/* #size-icon */}
-
-<ComponentPreview name="button/size-icon" />
-
-### Icon, extra small {/* #size-icon-xs */}
-
-<ComponentPreview name="button/size-icon-xs" />
-
-### Icon, small {/* #size-icon-sm */}
-
-<ComponentPreview name="button/size-icon-sm" />
-
-### Icon, large {/* #size-icon-lg */}
-
-<ComponentPreview name="button/size-icon-lg" />
-
-## Icons {/* #icons */}
-
-Mark an icon with `data-icon="inline-start"` or `data-icon="inline-end"` and the button trims the padding on that side. The icon takes its size from the button size by one CSS rule, so an `Icon` inside needs no size.
-
-### Icon at the start {/* #icon-start */}
-
-<ComponentPreview name="button/icon-start" />
-
-### Icon at the end {/* #icon-end */}
-
-<ComponentPreview name="button/icon-end" />
-
-### Icon only {/* #icon-only */}
-
-An icon-only size needs an `aria-label`. In development, a missing one logs a warning.
-
-<ComponentPreview name="button/icon-only" />
-
-## Disabled {/* #disabled */}
-
-### Disabled {/* #disabled-basic */}
-
-A disabled button leaves the tab order and ignores presses.
-
-<ComponentPreview name="button/disabled" />
-
-### Focusable when disabled {/* #focusable-when-disabled */}
-
-`focusableWhenDisabled` keeps a disabled button in the tab order, with `aria-disabled` instead of the native attribute, so it can explain why it is unavailable. Presses still do nothing.
-
-<ComponentPreview name="button/focusable-when-disabled" />
-
-## Pending {/* #pending */}
-
-Return a Promise from `onClick` and the button stays pending until it settles. It keeps focus, ignores further presses, sets `aria-busy` and `aria-disabled`, and shows a spinner on its own. After a second it announces "Loading" in the page language.
-
-<ComponentPreview name="button/pending" />
-
-## Result states {/* #result-states */}
-
-Result states are opt-in. Give the button `state`, `loadingText`, `successText`, `errorText` or `labels` and the whole label swaps with a short rise and fade, the button width follows the new label with a spring, and a spinner, check or cross takes the icon slot.
-
-Without `successText` and `errorText`, and without a controlled `state`, a settled Promise returns silently to idle. An ordinary async button never flashes "Done".
-
-### Controlled state {/* #state-controlled */}
-
-`state` is `"idle"`, `"loading"`, `"success"` or `"error"`. When it is set it always wins. A controlled `"loading"` button ignores presses and is marked busy.
-
-<ComponentPreview name="button/state-controlled" />
-
-### Result texts from onClick {/* #state-result */}
-
-With no `state`, the button follows the Promise that `onClick` returns. A resolved Promise shows the success text for about 1.5 seconds. A rejected one shows the error text until the next press.
-
-<ComponentPreview name="button/state-result" />
-
-## Ripple {/* #ripple */}
-
-`ripple` adds one expanding circle per press, from the pointer position, or from the center for a keyboard press. It is clipped to the button's corners, drawn in the label color at a token opacity, and removed when its animation ends. Reduced motion turns it off.
-
-<ComponentPreview name="button/ripple" />
-
-## Links {/* #links */}
-
-Pass an element to `render` to make a link. It keeps its `href` and link semantics, takes the same press feedback, and, as for any link, activates on Enter only. Agents see it as a button with a press action.
-
-<ComponentPreview name="button/link" />
-
-## Destructive {/* #destructive */}
-
-### Destructive action {/* #destructive-action */}
-
-A destructive button carries `data-agent-confirm` by default. An agent that drives the page then needs a person to confirm the press.
-
-<ComponentPreview name="button/destructive" />
-
-### Without the confirm flag {/* #destructive-no-confirm */}
-
-Set `agentConfirm={false}` for a destructive look on an action that is safe to repeat or undo.
-
-<ComponentPreview name="button/destructive-no-confirm" />
-
-## Button Group {/* #button-group */}
-
-A group joins its children into one control: the first keeps its outer corners, the last keeps its outer corners, and every button after the first drops its leading border so edges meet. Children are matched by `[data-slot]`, so an input, a select trigger or a menu trigger can join later. Elements with `[popover]` are left alone. Tab moves between the buttons.
-
-A group needs `aria-label` or `aria-labelledby`. In development, a missing one logs a warning.
-
-### Horizontal {/* #group-horizontal */}
-
-<ComponentPreview name="button/group-horizontal" />
-
-### Vertical {/* #group-vertical */}
-
-<ComponentPreview name="button/group-vertical" />
-
-### Small buttons {/* #group-size-sm */}
-
-Size is a property of each button, not of the group.
-
-<ComponentPreview name="button/group-size-sm" />
-
-### Large buttons {/* #group-size-lg */}
-
-<ComponentPreview name="button/group-size-lg" />
-
-### With a separator {/* #group-separator */}
-
-<ComponentPreview name="button/group-separator" />
-
-### With text {/* #group-text */}
-
-<ComponentPreview name="button/group-text" />
-
-### Nested groups {/* #group-nested */}
-
-<ComponentPreview name="button/group-nested" />
-
-### Next to an input {/* #group-input */}
-
-The input is [Input](/components/input), a separate item. It joins the group by its `data-slot`, and both items keep their own heights, so they sit level.
-
-<ComponentPreview name="button/group-input" />
 
 ## API reference {/* #api */}
 
@@ -281,6 +77,209 @@ A `div` with `role="separator"`. It depends on no other component.
 </PropsTable>
 
 A bordered, muted box for static text inside a group.
+
+## Usage {/* #usage */}
+
+Installing Button also installs Foundation, Feedback and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+```tsx
+import { Button, ButtonGroup } from "@/components/okui/button";
+
+<Button onClick={save}>Save</Button>
+
+<ButtonGroup aria-label="Range">
+  <Button variant="outline">Day</Button>
+  <Button variant="outline">Week</Button>
+</ButtonGroup>
+```
+
+Button is built on the UI SDK Button: it renders a native `button`, and `onClick`, `disabled`, `focusableWhenDisabled`, `render` and `type` pass straight through. There is no `asChild`.
+
+## Variants {/* #variants */}
+
+There are six variants. Ripple and the result states work on every one of them.
+
+### Default {/* #variant-default */}
+
+<ComponentPreview name="button/variant-default" />
+
+### Outline {/* #variant-outline */}
+
+<ComponentPreview name="button/variant-outline" />
+
+### Secondary {/* #variant-secondary */}
+
+<ComponentPreview name="button/variant-secondary" />
+
+### Ghost {/* #variant-ghost */}
+
+<ComponentPreview name="button/variant-ghost" />
+
+### Destructive {/* #variant-destructive */}
+
+A destructive button carries `data-agent-confirm` by default. An agent that drives the page then needs a person to confirm the press.
+
+<ComponentPreview name="button/variant-destructive" />
+
+### No confirm {/* #destructive-no-confirm */}
+
+Set `agentConfirm={false}` for a destructive look on an action that is safe to repeat or undo.
+
+<ComponentPreview name="button/destructive-no-confirm" />
+
+### Link {/* #variant-link */}
+
+<ComponentPreview name="button/variant-link" />
+
+## Sizes {/* #sizes */}
+
+Heights come from the `--ok-control-*` tokens: 32px by default, 24px for `xs`, 28px for `sm` and 36px for `lg`. The corner radius is always `--ok-radius-control`, so the shape presets reach every size.
+
+### Default {/* #size-default */}
+
+<ComponentPreview name="button/size-default" />
+
+### Extra small {/* #size-xs */}
+
+<ComponentPreview name="button/size-xs" />
+
+### Small {/* #size-sm */}
+
+<ComponentPreview name="button/size-sm" />
+
+### Large {/* #size-lg */}
+
+<ComponentPreview name="button/size-lg" />
+
+## Icon sizes {/* #icon-sizes */}
+
+The icon-only sizes are squares: each one is as wide as the matching height above, so `icon` is 32px, `icon-xs` 24px, `icon-sm` 28px and `icon-lg` 36px. Give every one an `aria-label`.
+
+### Default {/* #size-icon */}
+
+<ComponentPreview name="button/size-icon" />
+
+### Extra small {/* #size-icon-xs */}
+
+<ComponentPreview name="button/size-icon-xs" />
+
+### Small {/* #size-icon-sm */}
+
+<ComponentPreview name="button/size-icon-sm" />
+
+### Large {/* #size-icon-lg */}
+
+<ComponentPreview name="button/size-icon-lg" />
+
+## Icons {/* #icons */}
+
+Mark an icon with `data-icon="inline-start"` or `data-icon="inline-end"` and the button trims the padding on that side. The icon takes its size from the button size by one CSS rule, so an `Icon` inside needs no size.
+
+### Icon at the start {/* #icon-start */}
+
+<ComponentPreview name="button/icon-start" />
+
+### Icon at the end {/* #icon-end */}
+
+<ComponentPreview name="button/icon-end" />
+
+### Icon only {/* #icon-only */}
+
+An icon-only size needs an `aria-label`. In development, a missing one logs a warning.
+
+<ComponentPreview name="button/icon-only" />
+
+## Disabled {/* #disabled */}
+
+### Disabled {/* #disabled-basic */}
+
+A disabled button leaves the tab order and ignores presses.
+
+<ComponentPreview name="button/disabled" />
+
+### Focusable when disabled {/* #focusable-when-disabled */}
+
+`focusableWhenDisabled` keeps a disabled button in the tab order, with `aria-disabled` instead of the native attribute, so it can explain why it is unavailable. Presses still do nothing.
+
+<ComponentPreview name="button/focusable-when-disabled" />
+
+## Stateful {/* #stateful */}
+
+Pending is built in and needs nothing from you. Result states are opt-in: give the button `state`, `loadingText`, `successText`, `errorText` or `labels` and the whole label swaps with a short rise and fade, the button width follows the new label with a spring, and a spinner, check or cross takes the icon slot.
+
+Without `successText` and `errorText`, and without a controlled `state`, a settled Promise returns silently to idle. An ordinary async button never flashes "Done".
+
+### Pending {/* #pending */}
+
+Return a Promise from `onClick` and the button stays pending until it settles. It keeps focus, ignores further presses, sets `aria-busy` and `aria-disabled`, and shows a spinner on its own. After a second it announces "Loading" in the page language.
+
+<ComponentPreview name="button/pending" />
+
+### Controlled state {/* #state-controlled */}
+
+`state` is `"idle"`, `"loading"`, `"success"` or `"error"`. When it is set it always wins. A controlled `"loading"` button ignores presses and is marked busy.
+
+<ComponentPreview name="button/state-controlled" />
+
+### Result texts from onClick {/* #state-result */}
+
+With no `state`, the button follows the Promise that `onClick` returns. A resolved Promise shows the success text for about 1.5 seconds. A rejected one shows the error text until the next press.
+
+<ComponentPreview name="button/state-result" />
+
+## Ripple {/* #ripple */}
+
+`ripple` adds one expanding circle per press, from the pointer position, or from the center for a keyboard press. It is clipped to the button's corners, drawn in the label color at a token opacity, and removed when its animation ends. Reduced motion turns it off.
+
+<ComponentPreview name="button/ripple" />
+
+## Button Group {/* #button-group */}
+
+A group joins its children into one control: the first keeps its outer corners, the last keeps its outer corners, and every button after the first drops its leading border so edges meet. Children are matched by `[data-slot]`, so an input, a select trigger or a menu trigger can join later. Elements with `[popover]` are left alone. Tab moves between the buttons.
+
+A group needs `aria-label` or `aria-labelledby`. In development, a missing one logs a warning.
+
+### Horizontal {/* #group-horizontal */}
+
+<ComponentPreview name="button/group-horizontal" />
+
+### Vertical {/* #group-vertical */}
+
+<ComponentPreview name="button/group-vertical" />
+
+## Group sizes {/* #group-sizes */}
+
+Size is a property of each button, not of the group, so a group takes whatever sizes its buttons have.
+
+### Small buttons {/* #group-size-sm */}
+
+<ComponentPreview name="button/group-size-sm" />
+
+### Large buttons {/* #group-size-lg */}
+
+<ComponentPreview name="button/group-size-lg" />
+
+## Inside a group {/* #group-parts */}
+
+A group holds more than buttons: a separator, text, another group or an input joins it by the same `[data-slot]` rule.
+
+### With a separator {/* #group-separator */}
+
+<ComponentPreview name="button/group-separator" />
+
+### With text {/* #group-text */}
+
+<ComponentPreview name="button/group-text" />
+
+### Nested groups {/* #group-nested */}
+
+<ComponentPreview name="button/group-nested" />
+
+### Next to an input {/* #group-input */}
+
+The input is [Input](/components/input), a separate item. It joins the group by its `data-slot`, and both items keep their own heights, so they sit level.
+
+<ComponentPreview name="button/group-input" />
 
 ## Accessibility {/* #accessibility */}
 

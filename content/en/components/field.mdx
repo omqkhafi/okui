@@ -4,6 +4,7 @@ description: A control with its label, description and errors; Field wires them 
 kind: component
 group: components
 order: 6
+category: forms
 status: new
 item: field
 example: field/basic
@@ -12,6 +13,87 @@ related:
   - /components/textarea
   - /components/label
 ---
+
+## API reference {/* #api */}
+
+### Field {/* #api-field */}
+
+<PropsTable>
+
+| Prop          | Type                                         | Default      | Description                                                                                                                                             |
+| ------------- | -------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | `string`                                     | none         | The name the control submits. Without one, no value is submitted.                                                                                       |
+| `disabled`    | `boolean`                                    | `false`      | Disables the control and dims the label and description.                                                                                                |
+| `invalid`     | `boolean \| undefined`                       | `undefined`  | `true` shows errors now, `false` hides them, and `undefined` leaves it to native validation. It is the main way to say what your own code knows.        |
+| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` | `horizontal` puts the control at the start, so write it first. `responsive` is a column that becomes a row in a wide `FieldGroup`, and needs the group. |
+
+</PropsTable>
+
+A `div`. Other props of the UI SDK Field pass through, and `className` is merged last. `fieldVariants` is exported.
+
+### FieldLabel {/* #api-field-label */}
+
+<PropsTable>
+
+| Prop       | Type      | Default | Description                                                                   |
+| ---------- | --------- | ------- | ----------------------------------------------------------------------------- |
+| `optional` | `boolean` | `false` | Adds "(optional)" after the text, in the page language. From `fieldOptional`. |
+
+</PropsTable>
+
+A `label` with the look of Label. The asterisk of a required field comes from `data-required` and needs no prop. The label turns destructive while the field is invalid.
+
+### FieldDescription {/* #api-field-description */}
+
+Help text linked to the control with `aria-describedby`. A link inside it is underlined.
+
+### FieldError {/* #api-field-error */}
+
+<PropsTable>
+
+| Prop       | Type                                                  | Default | Description                                                                                                                              |
+| ---------- | ----------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `match`    | `boolean \| ValidityKey`                              | none    | When it shows. A native validity key, such as `"valueMissing"`, shows OKUI's text for it. `true` shows it always, `false` never.         |
+| `errors`   | `readonly (string \| { message?: string } \| null)[]` | none    | Messages from a form library or a schema. Repeats are dropped. One shows as text, several as a list. Shows while the array is not empty. |
+| `children` | `ReactNode`                                           | none    | Your own content, such as a server error. It replaces the text and `errors`.                                                             |
+
+</PropsTable>
+
+Without `match`, `errors` or `children`, it shows the text of whatever problem the control has. `ValidityKey` is the name of a native validity problem: `valueMissing`, `typeMismatch`, `patternMismatch`, `tooShort`, `tooLong`, `rangeUnderflow`, `rangeOverflow`, `stepMismatch` or `badInput`. It adds no `role="alert"`.
+
+### FieldValidIndicator {/* #api-field-valid-indicator */}
+
+A `span` with an animated check, rendered only while the field is valid. It is hidden from the accessibility tree: the state is in the control. Place it in an Input Group addon.
+
+### FieldContent {/* #api-field-content */}
+
+A `div` that stacks a label and a description beside a control.
+
+### FieldTitle {/* #api-field-title */}
+
+A `div` with the look of a label and `data-slot="field-title"`. It is not a label and does not name a control.
+
+### FieldGroup {/* #api-field-group */}
+
+A `div` that stacks fields. It is also the container of the responsive orientation, with the container name `field-group`.
+
+### FieldSet {/* #api-field-set */}
+
+A native `fieldset`. `disabled` on it disables every control inside and leaves them out of the submission.
+
+### FieldLegend {/* #api-field-legend */}
+
+<PropsTable>
+
+| Prop      | Type                  | Default    | Description                                                        |
+| --------- | --------------------- | ---------- | ------------------------------------------------------------------ |
+| `variant` | `"legend" \| "label"` | `"legend"` | `legend` is a section title. `label` is the size of a field label. |
+
+</PropsTable>
+
+### FieldSeparator {/* #api-field-separator */}
+
+A `div` with `role="separator"`. Children, such as the word "or", are centered on the line.
 
 ## Usage {/* #usage */}
 
@@ -344,87 +426,6 @@ async function check(name: string) {
 
 // In the input: onValueChange={() => { latest.current += 1; setError(undefined); }}
 ```
-
-## API reference {/* #api */}
-
-### Field {/* #api-field */}
-
-<PropsTable>
-
-| Prop          | Type                                         | Default      | Description                                                                                                                                             |
-| ------------- | -------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`        | `string`                                     | none         | The name the control submits. Without one, no value is submitted.                                                                                       |
-| `disabled`    | `boolean`                                    | `false`      | Disables the control and dims the label and description.                                                                                                |
-| `invalid`     | `boolean \| undefined`                       | `undefined`  | `true` shows errors now, `false` hides them, and `undefined` leaves it to native validation. It is the main way to say what your own code knows.        |
-| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` | `horizontal` puts the control at the start, so write it first. `responsive` is a column that becomes a row in a wide `FieldGroup`, and needs the group. |
-
-</PropsTable>
-
-A `div`. Other props of the UI SDK Field pass through, and `className` is merged last. `fieldVariants` is exported.
-
-### FieldLabel {/* #api-field-label */}
-
-<PropsTable>
-
-| Prop       | Type      | Default | Description                                                                   |
-| ---------- | --------- | ------- | ----------------------------------------------------------------------------- |
-| `optional` | `boolean` | `false` | Adds "(optional)" after the text, in the page language. From `fieldOptional`. |
-
-</PropsTable>
-
-A `label` with the look of Label. The asterisk of a required field comes from `data-required` and needs no prop. The label turns destructive while the field is invalid.
-
-### FieldDescription {/* #api-field-description */}
-
-Help text linked to the control with `aria-describedby`. A link inside it is underlined.
-
-### FieldError {/* #api-field-error */}
-
-<PropsTable>
-
-| Prop       | Type                                                  | Default | Description                                                                                                                              |
-| ---------- | ----------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `match`    | `boolean \| ValidityKey`                              | none    | When it shows. A native validity key, such as `"valueMissing"`, shows OKUI's text for it. `true` shows it always, `false` never.         |
-| `errors`   | `readonly (string \| { message?: string } \| null)[]` | none    | Messages from a form library or a schema. Repeats are dropped. One shows as text, several as a list. Shows while the array is not empty. |
-| `children` | `ReactNode`                                           | none    | Your own content, such as a server error. It replaces the text and `errors`.                                                             |
-
-</PropsTable>
-
-Without `match`, `errors` or `children`, it shows the text of whatever problem the control has. `ValidityKey` is the name of a native validity problem: `valueMissing`, `typeMismatch`, `patternMismatch`, `tooShort`, `tooLong`, `rangeUnderflow`, `rangeOverflow`, `stepMismatch` or `badInput`. It adds no `role="alert"`.
-
-### FieldValidIndicator {/* #api-field-valid-indicator */}
-
-A `span` with an animated check, rendered only while the field is valid. It is hidden from the accessibility tree: the state is in the control. Place it in an Input Group addon.
-
-### FieldContent {/* #api-field-content */}
-
-A `div` that stacks a label and a description beside a control.
-
-### FieldTitle {/* #api-field-title */}
-
-A `div` with the look of a label and `data-slot="field-title"`. It is not a label and does not name a control.
-
-### FieldGroup {/* #api-field-group */}
-
-A `div` that stacks fields. It is also the container of the responsive orientation, with the container name `field-group`.
-
-### FieldSet {/* #api-field-set */}
-
-A native `fieldset`. `disabled` on it disables every control inside and leaves them out of the submission.
-
-### FieldLegend {/* #api-field-legend */}
-
-<PropsTable>
-
-| Prop      | Type                  | Default    | Description                                                        |
-| --------- | --------------------- | ---------- | ------------------------------------------------------------------ |
-| `variant` | `"legend" \| "label"` | `"legend"` | `legend` is a section title. `label` is the size of a field label. |
-
-</PropsTable>
-
-### FieldSeparator {/* #api-field-separator */}
-
-A `div` with `role="separator"`. Children, such as the word "or", are centered on the line.
 
 ## Accessibility {/* #accessibility */}
 

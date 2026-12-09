@@ -36,7 +36,7 @@ import { cn } from "@/lib/utils";
 const cardVariants = cva(
   [
     "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing)",
-    "ok-text rounded-(--ok-radius-surface) border text-sm text-card-foreground",
+    "ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground",
     // An AvatarBadge ring is in the color of what the avatar sits on.
     "[--ok-avatar-ring:var(--card)]",
     "transition-[transform,border-color,box-shadow,background-color,color] duration-200 ease-(--ok-ease-out) motion-reduce:transition-none",

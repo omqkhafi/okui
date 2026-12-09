@@ -8,6 +8,14 @@ export async function open(page: Page, url: string) {
   await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
 }
 
+/** Opens the settings side sheet in the header and returns it. */
+export async function openSettings(page: Page, label = "Preview settings") {
+  await page.getByRole("button", { name: label, exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: label, exact: true });
+  await sheet.waitFor({ state: "visible" });
+  return sheet;
+}
+
 export const CLEAR_CLIPBOARD_PERMISSIONS = ["clipboard-read", "clipboard-write"] as const;
 
 /** The box of an element in viewport pixels, with its center. */

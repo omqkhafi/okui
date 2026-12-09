@@ -78,7 +78,7 @@ test.describe("avatar: the box", () => {
       tid(page, id).evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
     expect(await radius("shape-default")).toBe("9999px");
     expect(await radius("shape-circle")).toBe("9999px");
-    expect(await radius("shape-rounded")).toBe("12px");
+    expect(await radius("shape-rounded")).toBe("8px");
     // A className radius wins over both.
     expect(await radius("shape-class")).toBe("3px");
     // A project that sets the shape of the page moves the default and the rounded one, and
@@ -96,10 +96,10 @@ test.describe("avatar: the box", () => {
       await tid(page, "state-loaded-image").evaluate((el) => getComputedStyle(el).borderRadius),
     ).toBe("0px");
     await page.evaluate(() => document.documentElement.setAttribute("data-ok-shape", "rounded"));
-    await expect(tid(page, "state-loaded-image")).toHaveCSS("border-top-left-radius", "12px");
+    await expect(tid(page, "state-loaded-image")).toHaveCSS("border-top-left-radius", "8px");
     await expect(tid(page, "state-error").locator('[data-slot="avatar-fallback"]')).toHaveCSS(
       "border-top-left-radius",
-      "12px",
+      "8px",
     );
   });
 });

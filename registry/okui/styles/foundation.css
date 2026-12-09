@@ -54,7 +54,10 @@
     --ok-ring-color: var(--ring, currentColor);
     --ok-icon-stroke: 1.5;
     --ok-hover-overlay: color-mix(in oklab, currentColor 8%, transparent);
-    --ok-ripple-opacity: 0.06;
+    --ok-ripple-opacity: 0.14;
+    /* The red text of a destructive button is already close to the 4.5:1 line on its tint, so its
+       ripple is lighter than the rest. */
+    --ok-ripple-opacity-destructive: 0.06;
     --ok-spinner-size: 1rem;
     --ok-spinner-speed: 700ms;
 
@@ -86,12 +89,22 @@
 
     --ok-dir: 1;
 
+    /* The one number that sets how round a project is. The rounded preset and the defaults derive every
+       radius from it, so changing it here (or on an element that also carries data-ok-shape) rescales
+       controls, surfaces, badges, avatars and checks together. */
+    --ok-radius: var(--radius-lg, 0.5rem);
     --ok-radius-full: 9999px;
-    --ok-radius-control: var(--radius-xl, 0.75rem);
-    --ok-radius-surface: var(--radius-xl, 0.75rem);
+    --ok-radius-control: var(--ok-radius);
+    --ok-radius-surface: var(--ok-radius);
     --ok-radius-badge: var(--ok-radius-full);
     --ok-radius-avatar: var(--ok-radius-full);
-    --ok-radius-check: var(--radius-sm, 0.25rem);
+    --ok-radius-check: calc(var(--ok-radius) / 3);
+    /* The control radius scales with the control, so a 24px control is not as round as a 36px one
+       would be at the same number, and a card is rounder than a tooltip. */
+    --ok-radius-control-xs: calc(var(--ok-radius) * 0.75);
+    --ok-radius-control-sm: calc(var(--ok-radius) * 0.875);
+    --ok-radius-control-lg: calc(var(--ok-radius) * 1.25);
+    --ok-radius-surface-lg: calc(var(--ok-radius) * 1.5);
 
     --ok-font-sans:
       "Estedad", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
@@ -119,22 +132,34 @@
     --ok-radius-badge: 0;
     --ok-radius-avatar: 0;
     --ok-radius-check: 0;
+    --ok-radius-control-xs: 0;
+    --ok-radius-control-sm: 0;
+    --ok-radius-control-lg: 0;
+    --ok-radius-surface-lg: 0;
   }
 
   [data-ok-shape="rounded"] {
-    --ok-radius-control: var(--radius-xl, 0.75rem);
-    --ok-radius-surface: var(--radius-xl, 0.75rem);
-    --ok-radius-badge: var(--radius-md, 0.375rem);
-    --ok-radius-avatar: var(--radius-xl, 0.75rem);
-    --ok-radius-check: var(--radius-sm, 0.25rem);
+    --ok-radius-control: var(--ok-radius);
+    --ok-radius-surface: var(--ok-radius);
+    --ok-radius-badge: calc(var(--ok-radius) / 2);
+    --ok-radius-avatar: var(--ok-radius);
+    --ok-radius-check: calc(var(--ok-radius) / 3);
+    --ok-radius-control-xs: calc(var(--ok-radius) * 0.75);
+    --ok-radius-control-sm: calc(var(--ok-radius) * 0.875);
+    --ok-radius-control-lg: calc(var(--ok-radius) * 1.25);
+    --ok-radius-surface-lg: calc(var(--ok-radius) * 1.5);
   }
 
   [data-ok-shape="pill"] {
     --ok-radius-control: var(--ok-radius-full);
-    --ok-radius-surface: var(--radius-3xl, 1.5rem);
+    --ok-radius-surface: calc(var(--ok-radius) * 2);
     --ok-radius-badge: var(--ok-radius-full);
     --ok-radius-avatar: var(--ok-radius-full);
-    --ok-radius-check: var(--radius-md, 0.375rem);
+    --ok-radius-check: calc(var(--ok-radius) / 2);
+    --ok-radius-control-xs: var(--ok-radius-full);
+    --ok-radius-control-sm: var(--ok-radius-full);
+    --ok-radius-control-lg: var(--ok-radius-full);
+    --ok-radius-surface-lg: calc(var(--ok-radius) * 3);
   }
 
   [data-ok-mirror] {

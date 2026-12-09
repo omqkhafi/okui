@@ -4,6 +4,7 @@ description: عنصر textarea أصلي ينمو مع نصه، ويتبع اتج
 kind: component
 group: components
 order: 5
+category: forms
 status: new
 item: textarea
 example: textarea/basic
@@ -11,6 +12,24 @@ related:
   - /components/input
   - /components/label
 ---
+
+## مرجع الواجهة {/* #api */}
+
+### منطقة النص Textarea {/* #api-textarea */}
+
+<PropsTable>
+
+| الخاصية          | النوع                      | الافتراضي | الوصف                                                    |
+| ---------------- | -------------------------- | --------- | -------------------------------------------------------- |
+| `autoResize`     | `boolean`                  | `true`    | تنمو مع النص بين رمزَي الحد الأدنى والأقصى.               |
+| `dir`            | `"ltr" \| "rtl" \| "auto"` | `"auto"`  | تتبع أول حرف قوي يُكتب. اضبطها للتجاوز.                   |
+| `onValueChange`  | `(value: string) => void`  | لا شيء    | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML. |
+| `submitShortcut` | `"enter" \| "mod+enter"`   | لا شيء    | المفاتيح التي ترسل. مع `"enter"` يضيف Shift+Enter سطرًا.  |
+| `onSubmit`       | `(value: string) => void`  | لا شيء    | يستدعيها الاختصار بالنص. وبدونها يُرسَل النموذج.           |
+
+</PropsTable>
+
+وتُمرَّر بقية خصائص `textarea` الأصلي كما هي. وتأتي الارتفاعات من `--ok-textarea-min` و`--ok-textarea-max`.
 
 ## الاستخدام {/* #usage */}
 
@@ -86,24 +105,6 @@ import { Textarea } from "@/components/okui/textarea";
 `submitShortcut` و`onSubmit` إضافتان لصناديق الرسائل. ولا يعمل الاختصار أثناء تركيب نص بطريقة إدخال، فلا يُرسِل تأكيد مرشّح في لوحة مفاتيح عربية أو صينية أو يابانية.
 
 <ComponentPreview name="textarea/submit-shortcut" />
-
-## مرجع الواجهة {/* #api */}
-
-### منطقة النص Textarea {/* #api-textarea */}
-
-<PropsTable>
-
-| الخاصية          | النوع                      | الافتراضي | الوصف                                                    |
-| ---------------- | -------------------------- | --------- | -------------------------------------------------------- |
-| `autoResize`     | `boolean`                  | `true`    | تنمو مع النص بين رمزَي الحد الأدنى والأقصى.               |
-| `dir`            | `"ltr" \| "rtl" \| "auto"` | `"auto"`  | تتبع أول حرف قوي يُكتب. اضبطها للتجاوز.                   |
-| `onValueChange`  | `(value: string) => void`  | لا شيء    | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML. |
-| `submitShortcut` | `"enter" \| "mod+enter"`   | لا شيء    | المفاتيح التي ترسل. مع `"enter"` يضيف Shift+Enter سطرًا.  |
-| `onSubmit`       | `(value: string) => void`  | لا شيء    | يستدعيها الاختصار بالنص. وبدونها يُرسَل النموذج.           |
-
-</PropsTable>
-
-وتُمرَّر بقية خصائص `textarea` الأصلي كما هي. وتأتي الارتفاعات من `--ok-textarea-min` و`--ok-textarea-max`.
 
 ## إمكانية الوصول {/* #accessibility */}
 

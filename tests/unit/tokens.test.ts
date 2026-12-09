@@ -133,16 +133,36 @@ describe("foundation tokens", () => {
 });
 
 describe("radius family and shape presets", () => {
-  const family = ["control", "surface", "badge", "avatar", "check"].map(
-    (name) => `--ok-radius-${name}`,
-  );
+  const family = [
+    "control",
+    "surface",
+    "badge",
+    "avatar",
+    "check",
+    "control-xs",
+    "control-sm",
+    "control-lg",
+    "surface-lg",
+  ].map((name) => `--ok-radius-${name}`);
 
   test("defaults define the whole family", () => {
     for (const name of family) expect(tokens[name]).toBeDefined();
-    expect(tokens["--ok-radius-control"]).toStartWith("var(--radius-xl");
-    expect(tokens["--ok-radius-surface"]).toStartWith("var(--radius-xl");
+    // One base token sets how round a project is; the family derives from it.
+    expect(tokens["--ok-radius"]).toStartWith("var(--radius-lg");
+    expect(tokens["--ok-radius-control"]).toBe("var(--ok-radius)");
+    expect(tokens["--ok-radius-surface"]).toBe("var(--ok-radius)");
     expect(tokens["--ok-radius-badge"]).toBe("var(--ok-radius-full)");
     expect(tokens["--ok-radius-avatar"]).toBe("var(--ok-radius-full)");
+  });
+
+  test("rounded and pill derive from --ok-radius, so one token rescales every component", () => {
+    for (const shape of ["rounded", "pill"]) {
+      const preset = declarations(findRule(layer, `[data-ok-shape="${shape}"]`));
+      const derived = Object.values(preset).filter((value) => value.includes("var(--ok-radius)"));
+      expect(derived.length).toBeGreaterThan(0);
+      // No fixed scale step is left to ignore the base.
+      for (const value of Object.values(preset)) expect(value).not.toContain("--radius-");
+    }
   });
 
   for (const shape of ["sharp", "rounded", "pill"]) {

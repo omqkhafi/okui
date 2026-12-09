@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 export type TabItem = { id: string; label: ReactNode; panel: ReactNode };
 
@@ -13,14 +13,31 @@ type Props = {
   /** Extra content at the end of the tab row; a function gets the id of the selected tab. */
   trailing?: ReactNode | ((active: string) => ReactNode);
   className?: string;
+  /** Tab ids that are also anchors on the page: a link to one opens its tab and scrolls to it. */
+  anchors?: boolean;
 };
 
 // Every panel is rendered on the server and only hidden here, so a tab switch never waits for
 // code and the markup is complete without scripts.
-export function Tabs({ label, items, variant = "line", trailing, className }: Props) {
+export function Tabs({ label, items, variant = "line", trailing, className, anchors }: Props) {
   const base = useId();
   const [active, setActive] = useState(items[0]?.id ?? "");
   const buttons = useRef(new Map<string, HTMLButtonElement>());
+
+  const ids = items.map((item) => item.id).join("|");
+  useEffect(() => {
+    if (!anchors) return;
+    function follow() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!ids.split("|").includes(id)) return;
+      setActive(id);
+      // The panel is shown on the next render; the anchor is scrolled to once it has a box.
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+    }
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, [anchors, ids]);
 
   function select(id: string) {
     setActive(id);

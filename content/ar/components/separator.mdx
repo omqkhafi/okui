@@ -4,6 +4,7 @@ description: خط بسمك بكسل واحد بين مجموعات المحتو�
 kind: component
 group: components
 order: 11
+category: display
 status: new
 item: separator
 example: separator/horizontal
@@ -12,6 +13,23 @@ related:
   - /components/field
   - /components/badge
 ---
+
+## مرجع الواجهة {/* #api */}
+
+### Separator {/* #api-separator */}
+
+<PropsTable>
+
+| الخاصية       | النوع                        | الافتراضي      | الوصف                                                                   |
+| ------------- | ---------------------------- | -------------- | ----------------------------------------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | اتجاه امتداد الخط. والرأسي يأخذ ارتفاع صفّه.                             |
+| `decorative`  | `boolean`                    | `true`         | يخفيه عن التقنيات المساعدة. وافتراضيه هو الثابت `SEPARATOR_DECORATIVE`. |
+| `render`      | عنصر أو دالة                 | لا شيء         | يعرض عنصرًا آخر مكانه، مثل `<li />` أو `<hr />`.                         |
+| `className`   | `string`                     | لا شيء         | يُدمَج أخيرًا: فيمكنه أن يستبدل اللون أو السُّمك.                            |
+
+</PropsTable>
+
+`div` بالسمتين `data-slot="separator"` و`data-orientation`. وتمرّ بقية خصائص Separator من UI SDK.
 
 ## الاستخدام {/* #usage */}
 
@@ -80,23 +98,6 @@ const SEPARATOR_DECORATIVE = true;
 ## الحركة {/* #motion */}
 
 لا حركة ولا صوت. ولا `motion` في هذا العنصر.
-
-## مرجع الواجهة {/* #api */}
-
-### Separator {/* #api-separator */}
-
-<PropsTable>
-
-| الخاصية       | النوع                        | الافتراضي      | الوصف                                                                   |
-| ------------- | ---------------------------- | -------------- | ----------------------------------------------------------------------- |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | اتجاه امتداد الخط. والرأسي يأخذ ارتفاع صفّه.                             |
-| `decorative`  | `boolean`                    | `true`         | يخفيه عن التقنيات المساعدة. وافتراضيه هو الثابت `SEPARATOR_DECORATIVE`. |
-| `render`      | عنصر أو دالة                 | لا شيء         | يعرض عنصرًا آخر مكانه، مثل `<li />` أو `<hr />`.                         |
-| `className`   | `string`                     | لا شيء         | يُدمَج أخيرًا: فيمكنه أن يستبدل اللون أو السُّمك.                            |
-
-</PropsTable>
-
-`div` بالسمتين `data-slot="separator"` و`data-orientation`. وتمرّ بقية خصائص Separator من UI SDK.
 
 ## إمكانية الوصول {/* #accessibility */}
 

@@ -4,6 +4,7 @@ description: عنصر label أصلي يسمّي عنصر التحكم ويمنح
 kind: component
 group: components
 order: 3
+category: base
 status: new
 item: label
 example: label/basic
@@ -11,6 +12,21 @@ related:
   - /components/input
   - /components/textarea
 ---
+
+## مرجع الواجهة {/* #api */}
+
+### التسمية Label {/* #api-label */}
+
+<PropsTable>
+
+| الخاصية    | النوع     | الافتراضي | الوصف                                                       |
+| ---------- | --------- | --------- | ----------------------------------------------------------- |
+| `required` | `boolean` | `false`   | ترسم علامة الإلزام، وتضبط `data-required`.                  |
+| `htmlFor`  | `string`  | لا شيء    | معرّف `id` لعنصر التحكم. لا حاجة إليه إن التفّت التسمية حوله. |
+
+</PropsTable>
+
+وتُمرَّر بقية خصائص `label` الأصلي كما هي.
 
 ## الاستخدام {/* #usage */}
 
@@ -54,21 +70,6 @@ import { Input } from "@/components/okui/input";
 التسمية التي تحتوي عنصر تحكمها لا تحتاج إلى `htmlFor`.
 
 <ComponentPreview name="label/wrapping" />
-
-## مرجع الواجهة {/* #api */}
-
-### التسمية Label {/* #api-label */}
-
-<PropsTable>
-
-| الخاصية    | النوع     | الافتراضي | الوصف                                                       |
-| ---------- | --------- | --------- | ----------------------------------------------------------- |
-| `required` | `boolean` | `false`   | ترسم علامة الإلزام، وتضبط `data-required`.                  |
-| `htmlFor`  | `string`  | لا شيء    | معرّف `id` لعنصر التحكم. لا حاجة إليه إن التفّت التسمية حوله. |
-
-</PropsTable>
-
-وتُمرَّر بقية خصائص `label` الأصلي كما هي.
 
 ## إمكانية الوصول {/* #accessibility */}
 

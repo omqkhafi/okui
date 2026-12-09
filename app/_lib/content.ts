@@ -13,6 +13,9 @@ import { parseBody, type OutlineHeading, type TemplateOptions } from "./mdx";
 
 export const GROUPS = ["introduction", "components", "themes", "about"] as const;
 export type Group = (typeof GROUPS)[number];
+// The sub-groups of the Components section in the sidebar, in the order they appear.
+export const CATEGORIES = ["base", "forms", "display", "feedback", "overlays"] as const;
+export type Category = (typeof CATEGORIES)[number];
 export const STATUSES = ["new", "beta", "stable"] as const;
 export type Status = (typeof STATUSES)[number];
 export const KINDS = ["home", "doc", "component", "index"] as const;
@@ -31,6 +34,8 @@ export type Page = {
   kind: PageKind;
   group: Group;
   order: number;
+  /** The sub-group of a component page in the sidebar. */
+  category?: Category;
   status?: Status;
   /** Registry item the page installs. Component pages need one. */
   item?: string;
@@ -94,6 +99,8 @@ function loadPage(locale: Locale, file: string): Page {
     kind,
     group,
     order: typeof meta.order === "number" ? meta.order : 100,
+    category:
+      meta.category === undefined ? undefined : oneOf(meta.category, CATEGORIES, file, "category"),
     status: meta.status === undefined ? undefined : oneOf(meta.status, STATUSES, file, "status"),
     item,
     example,

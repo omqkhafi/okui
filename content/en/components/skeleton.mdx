@@ -4,6 +4,7 @@ description: A placeholder block for content that is on its way; size and shape 
 kind: component
 group: components
 order: 15
+category: feedback
 status: new
 item: skeleton
 example: skeleton/basic
@@ -12,6 +13,28 @@ related:
   - /components/card
   - /components/avatar
 ---
+
+## API reference {/* #api */}
+
+### Skeleton {/* #api-skeleton */}
+
+<PropsTable>
+
+| Prop        | Type                             | Default     | Description                                                                           |
+| ----------- | -------------------------------- | ----------- | ------------------------------------------------------------------------------------- |
+| `animation` | `"shimmer" \| "pulse" \| "none"` | `"shimmer"` | How it moves. Exposed as `data-animation`. Shimmer is the pulse under reduced motion. |
+| `className` | `string`                         | none        | Size and shape. A radius here replaces `--ok-radius-control`.                         |
+
+</PropsTable>
+
+Every other prop of a `div` passes through. `aria-hidden="true"` and `data-slot="skeleton"` cannot be replaced.
+
+| Token                         | Default                                     | What it is                    |
+| ----------------------------- | ------------------------------------------- | ----------------------------- |
+| `--ok-skeleton`               | text color at 12%                           | The block.                    |
+| `--ok-skeleton-shine`         | page color at 60%; text color at 9% in dark | The band that sweeps over it. |
+| `--ok-skeleton-shimmer-speed` | `1.6s`                                      | One sweep.                    |
+| `--ok-skeleton-pulse-speed`   | `2s`                                        | One breath.                   |
 
 ## Usage {/* #usage */}
 
@@ -112,28 +135,6 @@ When the system asks to reduce motion, the shimmer is replaced by an opacity pul
 ### Visibility {/* #contrast */}
 
 A Skeleton is the text color at 12% over what it sits on (`--ok-skeleton`). That is at least 1.3:1 against the page and against a Card, in light and in dark, which is clearly more than the 1.09:1 of a muted fill on white. A unit test computes the pair from the theme tokens. The highlight is `--ok-skeleton-shine`: the page color on a light surface and the text color under `.dark`.
-
-## API reference {/* #api */}
-
-### Skeleton {/* #api-skeleton */}
-
-<PropsTable>
-
-| Prop        | Type                             | Default     | Description                                                                           |
-| ----------- | -------------------------------- | ----------- | ------------------------------------------------------------------------------------- |
-| `animation` | `"shimmer" \| "pulse" \| "none"` | `"shimmer"` | How it moves. Exposed as `data-animation`. Shimmer is the pulse under reduced motion. |
-| `className` | `string`                         | none        | Size and shape. A radius here replaces `--ok-radius-control`.                         |
-
-</PropsTable>
-
-Every other prop of a `div` passes through. `aria-hidden="true"` and `data-slot="skeleton"` cannot be replaced.
-
-| Token                         | Default                                     | What it is                    |
-| ----------------------------- | ------------------------------------------- | ----------------------------- |
-| `--ok-skeleton`               | text color at 12%                           | The block.                    |
-| `--ok-skeleton-shine`         | page color at 60%; text color at 9% in dark | The band that sweeps over it. |
-| `--ok-skeleton-shimmer-speed` | `1.6s`                                      | One sweep.                    |
-| `--ok-skeleton-pulse-speed`   | `2s`                                        | One breath.                   |
 
 ## Accessibility {/* #accessibility */}
 

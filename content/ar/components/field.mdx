@@ -4,6 +4,7 @@ description: عنصر تحكم مع تسميته ووصفه وأخطائه؛ ي�
 kind: component
 group: components
 order: 6
+category: forms
 status: new
 item: field
 example: field/basic
@@ -12,6 +13,87 @@ related:
   - /components/textarea
   - /components/label
 ---
+
+## مرجع الواجهة {/* #api */}
+
+### الحقل Field {/* #api-field */}
+
+<PropsTable>
+
+| الخاصية       | النوع                                        | الافتراضي    | الوصف                                                                                                                                |
+| ------------- | -------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`        | `string`                                     | لا شيء       | الاسم الذي يرسله عنصر التحكم. وبلا اسم لا تُرسَل قيمة.                                                                                 |
+| `disabled`    | `boolean`                                    | `false`      | يعطّل عنصر التحكم ويُعتّم التسمية والوصف.                                                                                               |
+| `invalid`     | `boolean \| undefined`                       | `undefined`  | `true` يعرض الأخطاء الآن، و`false` يخفيها، و`undefined` يترك الأمر للتحقق الأصلي. وهي الطريقة الأولى لقول ما تعرفه شيفرتك.           |
+| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` | يضع `horizontal` عنصر التحكم عند البداية، فاكتبه أولًا. ويكون `responsive` عمودًا يصير صفًّا في `FieldGroup` عريضة، ويحتاج إلى المجموعة. |
+
+</PropsTable>
+
+عنصر `div`. وتُمرَّر بقية خصائص Field من UI SDK، ويُدمَج `className` أخيرًا. ويُصدَّر `fieldVariants`.
+
+### FieldLabel {/* #api-field-label */}
+
+<PropsTable>
+
+| الخاصية    | النوع     | الافتراضي | الوصف                                                             |
+| ---------- | --------- | --------- | ----------------------------------------------------------------- |
+| `optional` | `boolean` | `false`   | يضيف «(اختياري)» بعد النص، بلغة الصفحة. ويأتي من `fieldOptional`. |
+
+</PropsTable>
+
+عنصر `label` بمظهر التسمية Label. وتأتي نجمة الحقل المطلوب من `data-required` ولا تحتاج إلى خاصية. وتصير التسمية إتلافية ما دام الحقل غير صالح.
+
+### FieldDescription {/* #api-field-description */}
+
+نص مساعدة مرتبط بعنصر التحكم عبر `aria-describedby`. والرابط داخله مسطّر.
+
+### FieldError {/* #api-field-error */}
+
+<PropsTable>
+
+| الخاصية    | النوع                                                 | الافتراضي | الوصف                                                                                                            |
+| ---------- | ----------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------- |
+| `match`    | `boolean \| ValidityKey`                              | لا شيء    | متى يظهر. مفتاح صلاحية أصلي، مثل `"valueMissing"`، يعرض نص OKUI له. و`true` يعرضه دائمًا و`false` لا يعرضه أبدًا.  |
+| `errors`   | `readonly (string \| { message?: string } \| null)[]` | لا شيء    | رسائل من مكتبة نماذج أو مخطط. تُحذف المكررات. وتظهر واحدة نصًا وعدة رسائل قائمة. ويظهر ما دامت المصفوفة غير فارغة. |
+| `children` | `ReactNode`                                           | لا شيء    | محتواك الخاص، مثل خطأ من الخادم. ويستبدل النص و`errors`.                                                         |
+
+</PropsTable>
+
+وبلا `match` ولا `errors` ولا `children` يعرض نص أي مشكلة في عنصر التحكم. و`ValidityKey` اسم مشكلة صلاحية أصلية: `valueMissing` أو `typeMismatch` أو `patternMismatch` أو `tooShort` أو `tooLong` أو `rangeUnderflow` أو `rangeOverflow` أو `stepMismatch` أو `badInput`. ولا يضيف `role="alert"`.
+
+### FieldValidIndicator {/* #api-field-valid-indicator */}
+
+عنصر `span` فيه علامة صح متحركة، لا يُعرض إلا والحقل صالح. وهو مخفي عن شجرة إمكانية الوصول: فالحالة في عنصر التحكم. ضعه في إضافة من مجموعة إدخال.
+
+### FieldContent {/* #api-field-content */}
+
+عنصر `div` يرصّ تسمية ووصفًا بجانب عنصر تحكم.
+
+### FieldTitle {/* #api-field-title */}
+
+عنصر `div` بمظهر التسمية و`data-slot="field-title"`. وهو ليس تسمية ولا يسمّي عنصر تحكم.
+
+### FieldGroup {/* #api-field-group */}
+
+عنصر `div` يرصّ الحقول. وهو أيضًا حاوية الاتجاه المتجاوب، باسم الحاوية `field-group`.
+
+### FieldSet {/* #api-field-set */}
+
+عنصر `fieldset` أصلي. و`disabled` عليه يعطّل كل عنصر تحكم بداخله ويُخرجه من الإرسال.
+
+### FieldLegend {/* #api-field-legend */}
+
+<PropsTable>
+
+| الخاصية   | النوع                 | الافتراضي  | الوصف                                          |
+| --------- | --------------------- | ---------- | ---------------------------------------------- |
+| `variant` | `"legend" \| "label"` | `"legend"` | `legend` عنوان قسم. و`label` بحجم تسمية الحقل. |
+
+</PropsTable>
+
+### FieldSeparator {/* #api-field-separator */}
+
+عنصر `div` بالدور `role="separator"`. والأبناء، مثل كلمة «أو»، يتوسطون الخط.
 
 ## الاستخدام {/* #usage */}
 
@@ -343,87 +425,6 @@ async function check(name: string) {
 
 // In the input: onValueChange={() => { latest.current += 1; setError(undefined); }}
 ```
-
-## مرجع الواجهة {/* #api */}
-
-### الحقل Field {/* #api-field */}
-
-<PropsTable>
-
-| الخاصية       | النوع                                        | الافتراضي    | الوصف                                                                                                                                |
-| ------------- | -------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `name`        | `string`                                     | لا شيء       | الاسم الذي يرسله عنصر التحكم. وبلا اسم لا تُرسَل قيمة.                                                                                 |
-| `disabled`    | `boolean`                                    | `false`      | يعطّل عنصر التحكم ويُعتّم التسمية والوصف.                                                                                               |
-| `invalid`     | `boolean \| undefined`                       | `undefined`  | `true` يعرض الأخطاء الآن، و`false` يخفيها، و`undefined` يترك الأمر للتحقق الأصلي. وهي الطريقة الأولى لقول ما تعرفه شيفرتك.           |
-| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` | يضع `horizontal` عنصر التحكم عند البداية، فاكتبه أولًا. ويكون `responsive` عمودًا يصير صفًّا في `FieldGroup` عريضة، ويحتاج إلى المجموعة. |
-
-</PropsTable>
-
-عنصر `div`. وتُمرَّر بقية خصائص Field من UI SDK، ويُدمَج `className` أخيرًا. ويُصدَّر `fieldVariants`.
-
-### FieldLabel {/* #api-field-label */}
-
-<PropsTable>
-
-| الخاصية    | النوع     | الافتراضي | الوصف                                                             |
-| ---------- | --------- | --------- | ----------------------------------------------------------------- |
-| `optional` | `boolean` | `false`   | يضيف «(اختياري)» بعد النص، بلغة الصفحة. ويأتي من `fieldOptional`. |
-
-</PropsTable>
-
-عنصر `label` بمظهر التسمية Label. وتأتي نجمة الحقل المطلوب من `data-required` ولا تحتاج إلى خاصية. وتصير التسمية إتلافية ما دام الحقل غير صالح.
-
-### FieldDescription {/* #api-field-description */}
-
-نص مساعدة مرتبط بعنصر التحكم عبر `aria-describedby`. والرابط داخله مسطّر.
-
-### FieldError {/* #api-field-error */}
-
-<PropsTable>
-
-| الخاصية    | النوع                                                 | الافتراضي | الوصف                                                                                                            |
-| ---------- | ----------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------- |
-| `match`    | `boolean \| ValidityKey`                              | لا شيء    | متى يظهر. مفتاح صلاحية أصلي، مثل `"valueMissing"`، يعرض نص OKUI له. و`true` يعرضه دائمًا و`false` لا يعرضه أبدًا.  |
-| `errors`   | `readonly (string \| { message?: string } \| null)[]` | لا شيء    | رسائل من مكتبة نماذج أو مخطط. تُحذف المكررات. وتظهر واحدة نصًا وعدة رسائل قائمة. ويظهر ما دامت المصفوفة غير فارغة. |
-| `children` | `ReactNode`                                           | لا شيء    | محتواك الخاص، مثل خطأ من الخادم. ويستبدل النص و`errors`.                                                         |
-
-</PropsTable>
-
-وبلا `match` ولا `errors` ولا `children` يعرض نص أي مشكلة في عنصر التحكم. و`ValidityKey` اسم مشكلة صلاحية أصلية: `valueMissing` أو `typeMismatch` أو `patternMismatch` أو `tooShort` أو `tooLong` أو `rangeUnderflow` أو `rangeOverflow` أو `stepMismatch` أو `badInput`. ولا يضيف `role="alert"`.
-
-### FieldValidIndicator {/* #api-field-valid-indicator */}
-
-عنصر `span` فيه علامة صح متحركة، لا يُعرض إلا والحقل صالح. وهو مخفي عن شجرة إمكانية الوصول: فالحالة في عنصر التحكم. ضعه في إضافة من مجموعة إدخال.
-
-### FieldContent {/* #api-field-content */}
-
-عنصر `div` يرصّ تسمية ووصفًا بجانب عنصر تحكم.
-
-### FieldTitle {/* #api-field-title */}
-
-عنصر `div` بمظهر التسمية و`data-slot="field-title"`. وهو ليس تسمية ولا يسمّي عنصر تحكم.
-
-### FieldGroup {/* #api-field-group */}
-
-عنصر `div` يرصّ الحقول. وهو أيضًا حاوية الاتجاه المتجاوب، باسم الحاوية `field-group`.
-
-### FieldSet {/* #api-field-set */}
-
-عنصر `fieldset` أصلي. و`disabled` عليه يعطّل كل عنصر تحكم بداخله ويُخرجه من الإرسال.
-
-### FieldLegend {/* #api-field-legend */}
-
-<PropsTable>
-
-| الخاصية   | النوع                 | الافتراضي  | الوصف                                          |
-| --------- | --------------------- | ---------- | ---------------------------------------------- |
-| `variant` | `"legend" \| "label"` | `"legend"` | `legend` عنوان قسم. و`label` بحجم تسمية الحقل. |
-
-</PropsTable>
-
-### FieldSeparator {/* #api-field-separator */}
-
-عنصر `div` بالدور `role="separator"`. والأبناء، مثل كلمة «أو»، يتوسطون الخط.
 
 ## إمكانية الوصول {/* #accessibility */}
 

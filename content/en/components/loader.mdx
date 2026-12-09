@@ -4,6 +4,7 @@ description: A loading indicator, also known as a Spinner; a spinner that matche
 kind: component
 group: components
 order: 16
+category: feedback
 status: new
 item: loader
 example: loader/variant-spinner
@@ -11,6 +12,35 @@ related:
   - /components/skeleton
   - /components/button
 ---
+
+## API reference {/* #api */}
+
+### Loader {/* #api-loader */}
+
+<PropsTable>
+
+| Prop          | Type                                | Default     | Description                                                                           |
+| ------------- | ----------------------------------- | ----------- | ------------------------------------------------------------------------------------- |
+| `variant`     | `"spinner" \| "dots" \| "bars"`     | `"spinner"` | The shape. Exposed as `data-variant`.                                                 |
+| `size`        | `"sm" \| "default" \| "lg" \| "xl"` | `"default"` | 16, 24, 32 or 48 px. For another size set `--ok-loader-size`.                         |
+| `speed`       | `number`                            | 1           | Seconds per cycle. The spinner follows Button's 0.7 until you set it.                 |
+| `delay`       | `number`                            | `0`         | Milliseconds it stays invisible. CSS only.                                            |
+| `label`       | `string`                            | "Loading"   | What a screen reader hears. The default follows the page language.                    |
+| `aria-hidden` | `boolean \| "true" \| "false"`      | none        | With `true` it has no role and no label, for use in a control that already announces. |
+| `className`   | `string`                            | none        | Merged last. Set the color with a text color class.                                   |
+
+</PropsTable>
+
+Every other prop of a `span` passes through. `role` is always `status`, except when `aria-hidden` is set.
+
+| Token                      | Default | What it is                               |
+| -------------------------- | ------- | ---------------------------------------- |
+| `--ok-loader-sm`           | `16px`  | The small size.                          |
+| `--ok-loader-md`           | `24px`  | The default size.                        |
+| `--ok-loader-lg`           | `32px`  | The large size.                          |
+| `--ok-loader-xl`           | `48px`  | The extra large size.                    |
+| `--ok-loader-dots-stagger` | `0.16`  | Each dot's lag, as a share of the cycle. |
+| `--ok-loader-bars-stagger` | `0.12`  | Each bar's lag, as a share of the cycle. |
 
 ## Usage {/* #usage */}
 
@@ -112,35 +142,6 @@ One Loader for the region: the container is `aria-busy="true"` while it loads, a
 When the system asks to reduce motion, the spinner turns at the slow speed Button's spinner uses (2.4 s a turn) whatever `speed` says, so it is never frozen. Dots and bars stop moving and become the opacity pulse, in the same order. `delay` is not motion and still applies.
 
 <ComponentPreview name="loader/reduced-motion" />
-
-## API reference {/* #api */}
-
-### Loader {/* #api-loader */}
-
-<PropsTable>
-
-| Prop          | Type                                | Default     | Description                                                                           |
-| ------------- | ----------------------------------- | ----------- | ------------------------------------------------------------------------------------- |
-| `variant`     | `"spinner" \| "dots" \| "bars"`     | `"spinner"` | The shape. Exposed as `data-variant`.                                                 |
-| `size`        | `"sm" \| "default" \| "lg" \| "xl"` | `"default"` | 16, 24, 32 or 48 px. For another size set `--ok-loader-size`.                         |
-| `speed`       | `number`                            | 1           | Seconds per cycle. The spinner follows Button's 0.7 until you set it.                 |
-| `delay`       | `number`                            | `0`         | Milliseconds it stays invisible. CSS only.                                            |
-| `label`       | `string`                            | "Loading"   | What a screen reader hears. The default follows the page language.                    |
-| `aria-hidden` | `boolean \| "true" \| "false"`      | none        | With `true` it has no role and no label, for use in a control that already announces. |
-| `className`   | `string`                            | none        | Merged last. Set the color with a text color class.                                   |
-
-</PropsTable>
-
-Every other prop of a `span` passes through. `role` is always `status`, except when `aria-hidden` is set.
-
-| Token                      | Default | What it is                               |
-| -------------------------- | ------- | ---------------------------------------- |
-| `--ok-loader-sm`           | `16px`  | The small size.                          |
-| `--ok-loader-md`           | `24px`  | The default size.                        |
-| `--ok-loader-lg`           | `32px`  | The large size.                          |
-| `--ok-loader-xl`           | `48px`  | The extra large size.                    |
-| `--ok-loader-dots-stagger` | `0.16`  | Each dot's lag, as a share of the cycle. |
-| `--ok-loader-bars-stagger` | `0.12`  | Each bar's lag, as a share of the cycle. |
 
 ## Accessibility {/* #accessibility */}
 

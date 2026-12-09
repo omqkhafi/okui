@@ -4,6 +4,7 @@ description: A surface for a group of related content, built from plain elements
 kind: component
 group: components
 order: 14
+category: display
 status: new
 item: card
 example: card/basic
@@ -12,6 +13,34 @@ related:
   - /components/field
   - /components/radio-group
 ---
+
+## API reference {/* #api */}
+
+### Card {/* #api-card */}
+
+<PropsTable>
+
+| Prop          | Type                   | Default     | Description                                                          |
+| ------------- | ---------------------- | ----------- | -------------------------------------------------------------------- |
+| `size`        | `"default" \| "sm"`    | `"default"` | Sets `--card-spacing`: 24 or 16 px.                                  |
+| `variant`     | `"default" \| "muted"` | `"default"` | A card with an edge, or a quiet fill.                                |
+| `interactive` | `boolean`              | `false`     | Hover and press feedback. The card still takes no focus.             |
+| `selected`    | `boolean \| "auto"`    | `false`     | The selected look. `"auto"` follows a `data-checked` control inside. |
+| `className`   | `string`               | none        | Merged last, so a radius or a color here wins.                       |
+
+</PropsTable>
+
+### CardTitle {/* #api-title */}
+
+<PropsTable>
+
+| Prop | Type                   | Default | Description                     |
+| ---- | ---------------------- | ------- | ------------------------------- |
+| `as` | `"h2" \| "h3" \| "h4"` | `div`   | Renders the title as a heading. |
+
+</PropsTable>
+
+The other parts take the props of a `div`. `cardTargetClass` and `cardVariants` are exported.
 
 ## Usage {/* #usage */}
 
@@ -105,34 +134,6 @@ An Avatar in a card gets the ring of its badge in the color of the card.
 ### A settings card {/* #settings */}
 
 <ComponentPreview name="card/settings" />
-
-## API reference {/* #api */}
-
-### Card {/* #api-card */}
-
-<PropsTable>
-
-| Prop          | Type                   | Default     | Description                                                          |
-| ------------- | ---------------------- | ----------- | -------------------------------------------------------------------- |
-| `size`        | `"default" \| "sm"`    | `"default"` | Sets `--card-spacing`: 24 or 16 px.                                  |
-| `variant`     | `"default" \| "muted"` | `"default"` | A card with an edge, or a quiet fill.                                |
-| `interactive` | `boolean`              | `false`     | Hover and press feedback. The card still takes no focus.             |
-| `selected`    | `boolean \| "auto"`    | `false`     | The selected look. `"auto"` follows a `data-checked` control inside. |
-| `className`   | `string`               | none        | Merged last, so a radius or a color here wins.                       |
-
-</PropsTable>
-
-### CardTitle {/* #api-title */}
-
-<PropsTable>
-
-| Prop | Type                   | Default | Description                     |
-| ---- | ---------------------- | ------- | ------------------------------- |
-| `as` | `"h2" \| "h3" \| "h4"` | `div`   | Renders the title as a heading. |
-
-</PropsTable>
-
-The other parts take the props of a `div`. `cardTargetClass` and `cardVariants` are exported.
 
 ## Accessibility {/* #accessibility */}
 

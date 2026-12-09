@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import { Children, isValidElement, type ComponentProps, type ReactNode } from "react";
 
 import type { Page } from "../../_lib/content";
 import { localePath } from "../../_lib/locale";
@@ -12,6 +12,7 @@ import { InstallBlock } from "./install-block";
 import { PlannedList, Related, SectionPages } from "./page-lists";
 import { PropsTable } from "./props-table";
 import { Steps } from "./steps";
+import { Tabs } from "../tabs";
 
 function Heading({
   as: Tag,
@@ -29,6 +30,44 @@ function Heading({
       </a>
     </Tag>
   );
+}
+
+// The plain text of a node, for reading a table's header cells.
+function textOf(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  return isValidElement<{ children?: ReactNode }>(node) ? textOf(node.props.children) : "";
+}
+
+// A props table has the four columns prop, type, default, description (in either language). It is
+// drawn as a card, with the description under the type. Any other table stays a plain table.
+function isPropsTable(children: ReactNode): boolean {
+  const head = Children.toArray(children).find(
+    (child) => isValidElement(child) && child.type === "thead",
+  );
+  if (!isValidElement<{ children?: ReactNode }>(head)) return false;
+  const row = Children.toArray(head.props.children)[0];
+  if (!isValidElement<{ children?: ReactNode }>(row)) return false;
+  const cells = Children.toArray(row.props.children).map(textOf);
+  return cells.length === 4 && (cells[0] === "Prop" || cells[0] === "الخاصية");
+}
+
+// One part of a group of examples; <ExampleTabs> reads its props and shows it as a tab.
+type ExampleTabProps = { id: string; label: string; children?: ReactNode };
+function ExampleTab(_props: ExampleTabProps) {
+  return null;
+}
+
+// A group of alternative examples as tabs. The tabs are named for the section they came from.
+function ExampleTabs({ label, children }: { label: string; children?: ReactNode }) {
+  const items = Children.toArray(children)
+    .filter((child) => isValidElement<ExampleTabProps>(child))
+    .map((child) => ({
+      id: child.props.id,
+      label: child.props.label,
+      panel: child.props.children,
+    }));
+  return <Tabs label={label} items={items} variant="pill" anchors className="example-tabs" />;
 }
 
 // The components MDX pages can use, bound to the locale of the page.
@@ -54,13 +93,18 @@ export function mdxComponents(page: Page) {
         </a>
       ),
     table: ({ children }: ComponentProps<"table">) => (
-      <div className="table-wrap" tabIndex={0}>
+      <div
+        className={isPropsTable(children) ? "table-wrap table-props" : "table-wrap"}
+        tabIndex={0}
+      >
         <table>{children}</table>
       </div>
     ),
     Callout,
     Steps,
     PropsTable,
+    ExampleTabs,
+    ExampleTab,
     CodeBlock: (props: Omit<ComponentProps<typeof CodeBlock>, "locale">) => (
       <CodeBlock {...props} locale={locale} />
     ),

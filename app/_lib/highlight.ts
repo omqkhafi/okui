@@ -1,15 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// Build-time syntax highlighting. The theme is a set of CSS variables (see globals.css), so one
-// output serves light and dark and no highlighter code reaches the browser.
-import { createCssVariablesTheme, createHighlighter, type Highlighter } from "shiki";
+// Build-time syntax highlighting with the GitHub high-contrast themes. Every token carries both
+// colors as CSS variables (--shiki-light and --shiki-dark), and globals.css picks one by the page
+// theme, so one output serves light and dark and no highlighter code reaches the browser.
+import { createHighlighter, type Highlighter } from "shiki";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 
-const THEME = createCssVariablesTheme({
-  name: "okui",
-  variablePrefix: "--code-",
-  variableDefaults: {},
-  fontStyle: true,
-});
+const THEMES = { light: "github-light-high-contrast", dark: "github-dark-high-contrast" } as const;
 
 export const LANGUAGES = ["tsx", "ts", "json", "css", "bash", "html", "text"] as const;
 const ALIASES: Record<string, (typeof LANGUAGES)[number]> = {
@@ -24,7 +20,7 @@ let highlighter: Promise<Highlighter> | undefined;
 
 function getHighlighter() {
   highlighter ??= createHighlighter({
-    themes: [THEME],
+    themes: [THEMES.light, THEMES.dark],
     langs: LANGUAGES.filter((lang) => lang !== "text"),
     engine: createJavaScriptRegexEngine(),
   });
@@ -40,7 +36,8 @@ export async function highlight(code: string, lang: string, lines: number[] = []
   const marked = new Set(lines);
   return (await getHighlighter()).codeToHtml(code.replace(/\n$/, ""), {
     lang: language === "text" ? "text" : language,
-    theme: "okui",
+    themes: THEMES,
+    defaultColor: false,
     transformers: [
       {
         pre(node) {

@@ -4,6 +4,7 @@ description: زر يبقى مضغوطًا، ومجموعة منه بمحطة ت�
 kind: component
 group: components
 order: 10
+category: forms
 status: new
 item: toggle
 example: toggle/basic
@@ -12,6 +13,50 @@ related:
   - /components/switch
   - /components/field
 ---
+
+## مرجع الواجهة {/* #api */}
+
+### Toggle {/* #api-toggle */}
+
+<PropsTable>
+
+| الخاصية           | النوع                        | الافتراضي   | الوصف                                             |
+| ----------------- | ---------------------------- | ----------- | ------------------------------------------------- |
+| `pressed`         | `boolean`                    | لا شيء      | هل هو مضغوط، حين تتحكم به أنت.                    |
+| `defaultPressed`  | `boolean`                    | `false`     | هل يبدأ مضغوطًا، حين لا تتحكم به.                  |
+| `onPressedChange` | `(pressed, details) => void` | لا شيء      | يُستدعى حين يغيّره ضغط.                             |
+| `variant`         | `"default" \| "outline"`     | `"default"` | المظهر. وفي المجموعة: مظهرها.                     |
+| `size`            | `"sm" \| "default" \| "lg"`  | `"default"` | ارتفاع 28 أو 32 أو 36 بكسل. وفي المجموعة: مقاسها. |
+| `disabled`        | `boolean`                    | `false`     | لا يمكن ضغطه.                                     |
+
+</PropsTable>
+
+`button` مع `aria-pressed`. وتمرّ بقية خصائص Toggle من UI SDK، ويُدمَج `className` أخيرًا.
+
+### ToggleGroup {/* #api-toggle-group */}
+
+<PropsTable>
+
+| الخاصية         | النوع                        | الافتراضي      | الوصف                                                     |
+| --------------- | ---------------------------- | -------------- | --------------------------------------------------------- |
+| `value`         | `string[]`                   | لا شيء         | القيم المضغوطة، حين تتحكم بها أنت.                        |
+| `defaultValue`  | `string[]`                   | `[]`           | القيم الأولى، حين لا تتحكم بها.                           |
+| `onValueChange` | `(value, details) => void`   | لا شيء         | يُستدعى حين تتغيّر القيم المضغوطة.                          |
+| `multiple`      | `boolean`                    | `false`        | يمكن ضغط عدة أزرار معًا.                                   |
+| `deselectable`  | `boolean`                    | `true`         | هل يمكن ضغط الزر المضغوط ثانية لتفريغه. لا مع `multiple`. |
+| `variant`       | `"default" \| "outline"`     | `"default"`    | مظهر كل العناصر.                                          |
+| `size`          | `"sm" \| "default" \| "lg"`  | `"default"`    | مقاس كل العناصر.                                          |
+| `spacing`       | `number`                     | `1`            | التباعد بين العناصر بخطوات 0.25rem. و`0` يضمّها.           |
+| `orientation`   | `"horizontal" \| "vertical"` | `"horizontal"` | أي الأسهم تتحرك، وجهة امتداد الشريط المضموم.              |
+| `disabled`      | `boolean`                    | `false`        | يعطّل كل العناصر. وتحتفظ بالتركيز، مع `aria-disabled`.     |
+
+</PropsTable>
+
+`div` بالدور `role="group"`. سمِّه بـ `aria-label` أو `aria-labelledby` أو عنوان FieldSet: وفي التطوير يحذّر إن لم يكن له اسم. وتمرّ بقية خصائص ToggleGroup من UI SDK.
+
+### ToggleGroupItem {/* #api-toggle-group-item */}
+
+زر تبديل للاستعمال داخل مجموعة. يحتاج `value`، ويقبل `variant` و`size` له وحده.
 
 ## الاستخدام {/* #usage */}
 
@@ -101,50 +146,6 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
 ## التغذية الراجعة {/* #feedback */}
 
 داخل `FeedbackProvider` يرسل الزر المفرد والمجموعة ذات `multiple` الحدث `toggle` مرة لكل تفعيل، و`on` فيه هو الحالة الجديدة (وفي المجموعة: هل زادت قائمة المضغوطة). والمجموعة ذات الاختيار الواحد ترسل `select` عند ضغط زر، و`toggle` مع `on: false` حين يفرّغها الضغط. أما التغييرات من شيفرتك فلا ترسل شيئًا.
-
-## مرجع الواجهة {/* #api */}
-
-### Toggle {/* #api-toggle */}
-
-<PropsTable>
-
-| الخاصية           | النوع                        | الافتراضي   | الوصف                                             |
-| ----------------- | ---------------------------- | ----------- | ------------------------------------------------- |
-| `pressed`         | `boolean`                    | لا شيء      | هل هو مضغوط، حين تتحكم به أنت.                    |
-| `defaultPressed`  | `boolean`                    | `false`     | هل يبدأ مضغوطًا، حين لا تتحكم به.                  |
-| `onPressedChange` | `(pressed, details) => void` | لا شيء      | يُستدعى حين يغيّره ضغط.                             |
-| `variant`         | `"default" \| "outline"`     | `"default"` | المظهر. وفي المجموعة: مظهرها.                     |
-| `size`            | `"sm" \| "default" \| "lg"`  | `"default"` | ارتفاع 28 أو 32 أو 36 بكسل. وفي المجموعة: مقاسها. |
-| `disabled`        | `boolean`                    | `false`     | لا يمكن ضغطه.                                     |
-
-</PropsTable>
-
-`button` مع `aria-pressed`. وتمرّ بقية خصائص Toggle من UI SDK، ويُدمَج `className` أخيرًا.
-
-### ToggleGroup {/* #api-toggle-group */}
-
-<PropsTable>
-
-| الخاصية         | النوع                        | الافتراضي      | الوصف                                                     |
-| --------------- | ---------------------------- | -------------- | --------------------------------------------------------- |
-| `value`         | `string[]`                   | لا شيء         | القيم المضغوطة، حين تتحكم بها أنت.                        |
-| `defaultValue`  | `string[]`                   | `[]`           | القيم الأولى، حين لا تتحكم بها.                           |
-| `onValueChange` | `(value, details) => void`   | لا شيء         | يُستدعى حين تتغيّر القيم المضغوطة.                          |
-| `multiple`      | `boolean`                    | `false`        | يمكن ضغط عدة أزرار معًا.                                   |
-| `deselectable`  | `boolean`                    | `true`         | هل يمكن ضغط الزر المضغوط ثانية لتفريغه. لا مع `multiple`. |
-| `variant`       | `"default" \| "outline"`     | `"default"`    | مظهر كل العناصر.                                          |
-| `size`          | `"sm" \| "default" \| "lg"`  | `"default"`    | مقاس كل العناصر.                                          |
-| `spacing`       | `number`                     | `1`            | التباعد بين العناصر بخطوات 0.25rem. و`0` يضمّها.           |
-| `orientation`   | `"horizontal" \| "vertical"` | `"horizontal"` | أي الأسهم تتحرك، وجهة امتداد الشريط المضموم.              |
-| `disabled`      | `boolean`                    | `false`        | يعطّل كل العناصر. وتحتفظ بالتركيز، مع `aria-disabled`.     |
-
-</PropsTable>
-
-`div` بالدور `role="group"`. سمِّه بـ `aria-label` أو `aria-labelledby` أو عنوان FieldSet: وفي التطوير يحذّر إن لم يكن له اسم. وتمرّ بقية خصائص ToggleGroup من UI SDK.
-
-### ToggleGroupItem {/* #api-toggle-group-item */}
-
-زر تبديل للاستعمال داخل مجموعة. يحتاج `value`، ويقبل `variant` و`size` له وحده.
 
 ## إمكانية الوصول {/* #accessibility */}
 

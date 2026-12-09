@@ -4,6 +4,7 @@ description: اختيار واحد من عدة خيارات، بمحطة تبو�
 kind: component
 group: components
 order: 8
+category: forms
 status: new
 item: radio-group
 example: radio-group/basic
@@ -12,6 +13,41 @@ related:
   - /components/field
   - /components/label
 ---
+
+## مرجع الواجهة {/* #api */}
+
+### مجموعة الاختيار RadioGroup {/* #api-radio-group */}
+
+<PropsTable>
+
+| Prop            | Type                        | Default | Description                                            |
+| --------------- | --------------------------- | ------- | ------------------------------------------------------ |
+| `value`         | `string`                    | none    | القيمة المختارة، حين تتحكم بها.                        |
+| `defaultValue`  | `string`                    | none    | القيمة الأولى، حين لا تتحكم بها.                       |
+| `onValueChange` | `(value, details) => void`  | none    | تُستدعى عند تغيّر الاختيار.                              |
+| `size`          | `"sm" \| "default" \| "lg"` | none    | مقاس كل الخيارات: 14 أو 16 أو 20 بكسل. وإن تُرك فهو 16. |
+| `name`          | `string`                    | none    | الاسم الذي تُرسل به القيمة المختارة.                    |
+| `required`      | `boolean`                   | `false` | يجب اختيار خيار ليُرسَل النموذج.                         |
+| `disabled`      | `boolean`                   | `false` | يعطّل كل الخيارات. وكذلك يفعل `FieldSet` المعطّل.        |
+| `readOnly`      | `boolean`                   | `false` | تأخذ الخيارات التركيز ولا تغيّر الاختيار.               |
+
+</PropsTable>
+
+عنصر `div` بدور `role="radiogroup"`، وهو شبكة بفجوة افتراضيًا. سمِّه بالحقل أو `aria-label` أو `aria-labelledby`. وبقية خصائص RadioGroup من UI SDK تمرّ كما هي، ويُدمج `className` أخيرًا.
+
+### خيار المجموعة RadioGroupItem {/* #api-radio-group-item */}
+
+<PropsTable>
+
+| Prop       | Type                        | Default | Description                 |
+| ---------- | --------------------------- | ------- | --------------------------- |
+| `value`    | `string`                    | none    | ما تصير إليه قيمة المجموعة. |
+| `size`     | `"sm" \| "default" \| "lg"` | group   | مقاس هذا الخيار وحده.       |
+| `disabled` | `boolean`                   | `false` | يعطّل هذا الخيار.            |
+
+</PropsTable>
+
+عنصر `button` بدور `role="radio"`. وبقية خصائص Radio من UI SDK تمرّ كما هي.
 
 ## الاستخدام {/* #usage */}
 
@@ -103,41 +139,6 @@ import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
 ## التغذية الراجعة {/* #feedback */}
 
 داخل `FeedbackProvider` يرسل الاختيار الحدث `select` مرة واحدة. وإعادة الضبط والتغيير من شيفرتك والضغطة المحجوبة لا ترسل شيئًا.
-
-## مرجع الواجهة {/* #api */}
-
-### مجموعة الاختيار RadioGroup {/* #api-radio-group */}
-
-<PropsTable>
-
-| Prop            | Type                        | Default | Description                                            |
-| --------------- | --------------------------- | ------- | ------------------------------------------------------ |
-| `value`         | `string`                    | none    | القيمة المختارة، حين تتحكم بها.                        |
-| `defaultValue`  | `string`                    | none    | القيمة الأولى، حين لا تتحكم بها.                       |
-| `onValueChange` | `(value, details) => void`  | none    | تُستدعى عند تغيّر الاختيار.                              |
-| `size`          | `"sm" \| "default" \| "lg"` | none    | مقاس كل الخيارات: 14 أو 16 أو 20 بكسل. وإن تُرك فهو 16. |
-| `name`          | `string`                    | none    | الاسم الذي تُرسل به القيمة المختارة.                    |
-| `required`      | `boolean`                   | `false` | يجب اختيار خيار ليُرسَل النموذج.                         |
-| `disabled`      | `boolean`                   | `false` | يعطّل كل الخيارات. وكذلك يفعل `FieldSet` المعطّل.        |
-| `readOnly`      | `boolean`                   | `false` | تأخذ الخيارات التركيز ولا تغيّر الاختيار.               |
-
-</PropsTable>
-
-عنصر `div` بدور `role="radiogroup"`، وهو شبكة بفجوة افتراضيًا. سمِّه بالحقل أو `aria-label` أو `aria-labelledby`. وبقية خصائص RadioGroup من UI SDK تمرّ كما هي، ويُدمج `className` أخيرًا.
-
-### خيار المجموعة RadioGroupItem {/* #api-radio-group-item */}
-
-<PropsTable>
-
-| Prop       | Type                        | Default | Description                 |
-| ---------- | --------------------------- | ------- | --------------------------- |
-| `value`    | `string`                    | none    | ما تصير إليه قيمة المجموعة. |
-| `size`     | `"sm" \| "default" \| "lg"` | group   | مقاس هذا الخيار وحده.       |
-| `disabled` | `boolean`                   | `false` | يعطّل هذا الخيار.            |
-
-</PropsTable>
-
-عنصر `button` بدور `role="radio"`. وبقية خصائص Radio من UI SDK تمرّ كما هي.
 
 ## إمكانية الوصول {/* #accessibility */}
 

@@ -4,6 +4,7 @@ description: إعداد يكون مفعّلًا أو متوقفًا ويسري �
 kind: component
 group: components
 order: 9
+category: forms
 status: new
 item: switch
 example: switch/basic
@@ -12,6 +13,32 @@ related:
   - /components/field
   - /components/toggle
 ---
+
+## مرجع الواجهة {/* #api */}
+
+### Switch {/* #api-switch */}
+
+<PropsTable>
+
+| الخاصية           | النوع                        | الافتراضي   | الوصف                                                   |
+| ----------------- | ---------------------------- | ----------- | ------------------------------------------------------- |
+| `checked`         | `boolean`                    | لا شيء      | هل هو مفعّل، حين تتحكم به أنت.                           |
+| `defaultChecked`  | `boolean`                    | `false`     | هل يبدأ مفعّلًا، حين لا تتحكم به. وتعود إليه إعادة الضبط. |
+| `onCheckedChange` | `(checked, details) => void` | لا شيء      | يُستدعى حين يغيّره شخص أو إعادة ضبط.                      |
+| `size`            | `"sm" \| "default" \| "lg"`  | `"default"` | المسار: 24×14 أو 32×18 أو 48×28 بكسل.                   |
+| `name`            | `string`                     | لا شيء      | الاسم الذي يُرسَل تحته وهو مفعّل.                          |
+| `value`           | `string`                     | `"on"`      | ما يرسله وهو مفعّل.                                      |
+| `required`        | `boolean`                    | `false`     | يجب أن يكون مفعّلًا ليُرسَل النموذج.                        |
+| `disabled`        | `boolean`                    | `false`     | لا يأخذ التركيز ولا يتغيّر ولا يُرسَل.                     |
+| `readOnly`        | `boolean`                    | `false`     | يأخذ التركيز ويُرسَل ولا يتغيّر.                           |
+
+</PropsTable>
+
+`button` بالدور `role="switch"` مع خانة أصلية مخفية للنموذج. وتمرّ بقية خصائص Switch من UI SDK، ويُدمَج `className` أخيرًا.
+
+### SwitchThumb {/* #api-switch-thumb */}
+
+يرسم `Switch` مقبضه بنفسه. مرّر `SwitchThumb` ابنًا له لتضع فيه شيئًا، كمؤشر تحميل أثناء حفظ التغيير. وهو يقبل `className` وبقية خصائص SwitchThumb من UI SDK.
 
 ## الاستخدام {/* #usage */}
 
@@ -90,32 +117,6 @@ import { Switch } from "@/components/okui/switch";
 ## التغذية الراجعة {/* #feedback */}
 
 داخل `FeedbackProvider` يرسل كل تفعيل الحدث `toggle` مرة واحدة، و`on` فيه هو الحالة الجديدة، سواء كان من المؤشر أو لوحة المفاتيح أو وكيل. أما إعادة الضبط والتغيير من شيفرتك والضغط المحجوب فلا ترسل شيئًا.
-
-## مرجع الواجهة {/* #api */}
-
-### Switch {/* #api-switch */}
-
-<PropsTable>
-
-| الخاصية           | النوع                        | الافتراضي   | الوصف                                                   |
-| ----------------- | ---------------------------- | ----------- | ------------------------------------------------------- |
-| `checked`         | `boolean`                    | لا شيء      | هل هو مفعّل، حين تتحكم به أنت.                           |
-| `defaultChecked`  | `boolean`                    | `false`     | هل يبدأ مفعّلًا، حين لا تتحكم به. وتعود إليه إعادة الضبط. |
-| `onCheckedChange` | `(checked, details) => void` | لا شيء      | يُستدعى حين يغيّره شخص أو إعادة ضبط.                      |
-| `size`            | `"sm" \| "default" \| "lg"`  | `"default"` | المسار: 24×14 أو 32×18 أو 48×28 بكسل.                   |
-| `name`            | `string`                     | لا شيء      | الاسم الذي يُرسَل تحته وهو مفعّل.                          |
-| `value`           | `string`                     | `"on"`      | ما يرسله وهو مفعّل.                                      |
-| `required`        | `boolean`                    | `false`     | يجب أن يكون مفعّلًا ليُرسَل النموذج.                        |
-| `disabled`        | `boolean`                    | `false`     | لا يأخذ التركيز ولا يتغيّر ولا يُرسَل.                     |
-| `readOnly`        | `boolean`                    | `false`     | يأخذ التركيز ويُرسَل ولا يتغيّر.                           |
-
-</PropsTable>
-
-`button` بالدور `role="switch"` مع خانة أصلية مخفية للنموذج. وتمرّ بقية خصائص Switch من UI SDK، ويُدمَج `className` أخيرًا.
-
-### SwitchThumb {/* #api-switch-thumb */}
-
-يرسم `Switch` مقبضه بنفسه. مرّر `SwitchThumb` ابنًا له لتضع فيه شيئًا، كمؤشر تحميل أثناء حفظ التغيير. وهو يقبل `className` وبقية خصائص SwitchThumb من UI SDK.
 
 ## إمكانية الوصول {/* #accessibility */}
 

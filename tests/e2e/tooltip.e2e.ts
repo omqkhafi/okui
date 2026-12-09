@@ -810,7 +810,7 @@ test.describe("tooltip: collisions", () => {
 });
 
 test.describe("tooltip: look", () => {
-  const radii = { sharp: "0px", rounded: "12px", pill: "24px" } as const;
+  const radii = { sharp: "0px", rounded: "8px", pill: "16px" } as const;
   for (const shape of ["sharp", "rounded", "pill"] as const) {
     test(`${shape}: the radius is the surface radius of the preset`, async ({ page }) => {
       await fixtures(page, { shape });

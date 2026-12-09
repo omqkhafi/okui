@@ -67,8 +67,21 @@ describe("variant and size mapping", () => {
   });
 
   test("the radius is the control token, never a literal", () => {
-    expect(buttonVariants()).toContain("rounded-(--ok-radius-control)");
-    for (const size of SIZES) expect(buttonVariants({ size })).not.toMatch(/\brounded-(?!\()/);
+    // The radius is the control token, or the one of the size when the size has its own.
+    expect(buttonVariants()).toContain("rounded-[var(--ok-radius-self,var(--ok-radius-control))]");
+    for (const size of SIZES) expect(buttonVariants({ size })).not.toMatch(/\brounded-(?![([])/);
+    for (const [size, token] of [
+      ["xs", "xs"],
+      ["sm", "sm"],
+      ["lg", "lg"],
+      ["icon-xs", "xs"],
+      ["icon-sm", "sm"],
+      ["icon-lg", "lg"],
+    ] as const) {
+      expect(buttonVariants({ size })).toContain(
+        `[--ok-radius-self:var(--ok-radius-control-${token})]`,
+      );
+    }
   });
 
   test("press, hover and focus come from the CSS utilities; the link is plain text", () => {
@@ -134,6 +147,7 @@ const PAINT: Record<(typeof VARIANTS)[number], { text: string; fill: Fill }> = {
 const TINT = 0.1;
 const HOVER = 0.08;
 const RIPPLE = Number(foundation["--ok-ripple-opacity"]);
+const RIPPLE_DESTRUCTIVE = Number(foundation["--ok-ripple-opacity-destructive"]);
 
 function paint(mode: "light" | "dark", variant: (typeof VARIANTS)[number], page: string) {
   const tokens = modes[mode];
@@ -157,7 +171,11 @@ describe("contrast, computed from the tokens", () => {
           const hovered = over(text, background, HOVER);
           expect(rgbContrast(text, hovered)).toBeGreaterThanOrEqual(4.5);
           // A ripple is the text color at its token opacity, on top of the hover state.
-          const rippled = over(text, hovered, RIPPLE);
+          const rippled = over(
+            text,
+            hovered,
+            variant === "destructive" ? RIPPLE_DESTRUCTIVE : RIPPLE,
+          );
           expect(rgbContrast(text, rippled)).toBeGreaterThanOrEqual(4.5);
         });
       }
@@ -181,6 +199,8 @@ describe("contrast, computed from the tokens", () => {
   test("the ripple token is a light touch", () => {
     expect(RIPPLE).toBeGreaterThan(0);
     expect(RIPPLE).toBeLessThanOrEqual(0.15);
+    expect(RIPPLE_DESTRUCTIVE).toBeGreaterThan(0);
+    expect(RIPPLE_DESTRUCTIVE).toBeLessThanOrEqual(RIPPLE);
   });
 });
 

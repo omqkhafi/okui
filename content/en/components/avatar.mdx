@@ -4,6 +4,7 @@ description: A person or a team as a picture, with initials or a glyph when ther
 kind: component
 group: components
 order: 13
+category: display
 status: new
 item: avatar
 example: avatar/basic
@@ -12,6 +13,60 @@ related:
   - /components/card
   - /components/icon
 ---
+
+## API reference {/* #api */}
+
+### Avatar {/* #api-avatar */}
+
+<PropsTable>
+
+| Prop                    | Type                                | Default     | Description                                                                               |
+| ----------------------- | ----------------------------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| `size`                  | `"sm" \| "default" \| "lg" \| "xl"` | `"default"` | 24, 32, 40 or 56 px.                                                                      |
+| `shape`                 | `"circle" \| "rounded"`             | preset      | `circle` is always round, `rounded` uses `--ok-radius-control`. Unset follows the preset. |
+| `name`                  | `string`                            | none        | The person's or team's name: the alt of the image, the initials and the button name.      |
+| `render`                | element or function                 | none        | Renders another element in its place, such as `<button type="button" />`.                 |
+| `onLoadingStatusChange` | `(status) => void`                  | none        | Called with `idle`, `loading`, `loaded` or `error`.                                       |
+| `className`             | `string`                            | none        | Merged last, so a radius here wins.                                                       |
+
+</PropsTable>
+
+### AvatarImage and AvatarFallback {/* #api-parts */}
+
+`AvatarImage` takes the props of an `img`. Its `alt` is `name` of the Avatar unless you give one, and an empty `alt` is kept. `AvatarFallback` takes `delay` in milliseconds. Its children win; otherwise it shows the initials of `name`, and otherwise the glyph.
+
+### AvatarBadge {/* #api-badge */}
+
+<PropsTable>
+
+| Prop    | Type     | Default | Description                                                                 |
+| ------- | -------- | ------- | --------------------------------------------------------------------------- |
+| `label` | `string` | none    | The text alternative. With it the badge is `role="img"`, without it hidden. |
+
+</PropsTable>
+
+### AvatarGroup {/* #api-group */}
+
+<PropsTable>
+
+| Prop         | Type                                | Default     | Description                                  |
+| ------------ | ----------------------------------- | ----------- | -------------------------------------------- |
+| `size`       | `"sm" \| "default" \| "lg" \| "xl"` | `"default"` | The size of every avatar in the group.       |
+| `aria-label` | `string`                            | none        | The name of the group. Required in practice. |
+
+</PropsTable>
+
+### AvatarGroupCount {/* #api-count */}
+
+<PropsTable>
+
+| Prop       | Type      | Default | Description                                                                      |
+| ---------- | --------- | ------- | -------------------------------------------------------------------------------- |
+| `count`    | `number`  | none    | How many there are. Shown as `+N` unless there are children.                     |
+| `onClick`  | function  | none    | Makes it a button, named by the messages `avatarShowMore` and `avatarShowFewer`. |
+| `expanded` | `boolean` | none    | Sets `aria-expanded` and chooses the name of the button.                         |
+
+</PropsTable>
 
 ## Usage {/* #usage */}
 
@@ -121,60 +176,6 @@ The project's `data-ok-shape` sets the radius of everything below it. Avatar and
 <ComponentPreview name="avatar/preset-rounded" />
 
 <ComponentPreview name="avatar/preset-pill" />
-
-## API reference {/* #api */}
-
-### Avatar {/* #api-avatar */}
-
-<PropsTable>
-
-| Prop                    | Type                                | Default     | Description                                                                               |
-| ----------------------- | ----------------------------------- | ----------- | ----------------------------------------------------------------------------------------- |
-| `size`                  | `"sm" \| "default" \| "lg" \| "xl"` | `"default"` | 24, 32, 40 or 56 px.                                                                      |
-| `shape`                 | `"circle" \| "rounded"`             | preset      | `circle` is always round, `rounded` uses `--ok-radius-control`. Unset follows the preset. |
-| `name`                  | `string`                            | none        | The person's or team's name: the alt of the image, the initials and the button name.      |
-| `render`                | element or function                 | none        | Renders another element in its place, such as `<button type="button" />`.                 |
-| `onLoadingStatusChange` | `(status) => void`                  | none        | Called with `idle`, `loading`, `loaded` or `error`.                                       |
-| `className`             | `string`                            | none        | Merged last, so a radius here wins.                                                       |
-
-</PropsTable>
-
-### AvatarImage and AvatarFallback {/* #api-parts */}
-
-`AvatarImage` takes the props of an `img`. Its `alt` is `name` of the Avatar unless you give one, and an empty `alt` is kept. `AvatarFallback` takes `delay` in milliseconds. Its children win; otherwise it shows the initials of `name`, and otherwise the glyph.
-
-### AvatarBadge {/* #api-badge */}
-
-<PropsTable>
-
-| Prop    | Type     | Default | Description                                                                 |
-| ------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `label` | `string` | none    | The text alternative. With it the badge is `role="img"`, without it hidden. |
-
-</PropsTable>
-
-### AvatarGroup {/* #api-group */}
-
-<PropsTable>
-
-| Prop         | Type                                | Default     | Description                                  |
-| ------------ | ----------------------------------- | ----------- | -------------------------------------------- |
-| `size`       | `"sm" \| "default" \| "lg" \| "xl"` | `"default"` | The size of every avatar in the group.       |
-| `aria-label` | `string`                            | none        | The name of the group. Required in practice. |
-
-</PropsTable>
-
-### AvatarGroupCount {/* #api-count */}
-
-<PropsTable>
-
-| Prop       | Type      | Default | Description                                                                      |
-| ---------- | --------- | ------- | -------------------------------------------------------------------------------- |
-| `count`    | `number`  | none    | How many there are. Shown as `+N` unless there are children.                     |
-| `onClick`  | function  | none    | Makes it a button, named by the messages `avatarShowMore` and `avatarShowFewer`. |
-| `expanded` | `boolean` | none    | Sets `aria-expanded` and chooses the name of the button.                         |
-
-</PropsTable>
 
 ## Accessibility {/* #accessibility */}
 

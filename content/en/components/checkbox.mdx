@@ -4,6 +4,7 @@ description: A box that is checked, unchecked or indeterminate, and a group with
 kind: component
 group: components
 order: 7
+category: forms
 status: new
 item: checkbox
 example: checkbox/basic
@@ -12,6 +13,46 @@ related:
   - /components/field
   - /components/label
 ---
+
+## API reference {/* #api */}
+
+### Checkbox {/* #api-checkbox */}
+
+<PropsTable>
+
+| Prop              | Type                         | Default | Description                                                                                 |
+| ----------------- | ---------------------------- | ------- | ------------------------------------------------------------------------------------------- |
+| `checked`         | `boolean \| "indeterminate"` | none    | The state, when you control it.                                                             |
+| `defaultChecked`  | `boolean \| "indeterminate"` | `false` | The first state, when you do not.                                                           |
+| `onCheckedChange` | `(checked, details) => void` | none    | Called when the state changes. `details.source` says whether it was a press, a key or code. |
+| `size`            | `"sm" \| "default" \| "lg"`  | group   | 14, 16 or 20 px. Left out, it is 16 px.                                                     |
+| `name`, `value`   | `string`                     | none    | What a form submits when the box is checked. `value` is `"on"` by default.                  |
+| `required`        | `boolean`                    | `false` | Must be checked for a form to submit.                                                       |
+| `disabled`        | `boolean`                    | `false` | Cannot be pressed or focused.                                                               |
+| `readOnly`        | `boolean`                    | `false` | Can be focused, cannot change.                                                              |
+| `parent`          | `boolean`                    | `false` | In a `CheckboxGroup`, stands for the whole group.                                           |
+
+</PropsTable>
+
+A `button` with a hidden native input for forms. Other props of the UI SDK Checkbox pass through, and `className` is merged last.
+
+### CheckboxGroup {/* #api-checkbox-group */}
+
+<PropsTable>
+
+| Prop            | Type                       | Default | Description                                                      |
+| --------------- | -------------------------- | ------- | ---------------------------------------------------------------- |
+| `value`         | `string[]`                 | none    | The checked values, when you control them.                       |
+| `defaultValue`  | `string[]`                 | `[]`    | The first checked values.                                        |
+| `onValueChange` | `(value, details) => void` | none    | Called when the list changes.                                    |
+| `allValues`     | `string[]`                 | none    | Every value, so a parent checkbox is right on the server.        |
+| `name`          | `string`                   | none    | The name each checked box submits under.                         |
+| `required`      | `boolean`                  | `false` | At least one box must be checked.                                |
+| `disabled`      | `boolean`                  | `false` | Disables every box. A `FieldSet` that is disabled does the same. |
+
+</PropsTable>
+
+A `div` with `role="group"`, a column by default. Name it with a Field, `aria-label` or `aria-labelledby`.
 
 ## Usage {/* #usage */}
 
@@ -89,46 +130,6 @@ A pointer press on a disabled or read-only box, or on its label, plays one small
 ## Feedback {/* #feedback */}
 
 Inside a `FeedbackProvider`, a press or key that changes a box sends `toggle` with `on: true` or `on: false`, once per activation. A reset, a controlled change from your code and a press that was blocked send nothing. In a `CheckboxGroup`, the group sends the event for its boxes and for the parent.
-
-## API reference {/* #api */}
-
-### Checkbox {/* #api-checkbox */}
-
-<PropsTable>
-
-| Prop              | Type                         | Default | Description                                                                                 |
-| ----------------- | ---------------------------- | ------- | ------------------------------------------------------------------------------------------- |
-| `checked`         | `boolean \| "indeterminate"` | none    | The state, when you control it.                                                             |
-| `defaultChecked`  | `boolean \| "indeterminate"` | `false` | The first state, when you do not.                                                           |
-| `onCheckedChange` | `(checked, details) => void` | none    | Called when the state changes. `details.source` says whether it was a press, a key or code. |
-| `size`            | `"sm" \| "default" \| "lg"`  | group   | 14, 16 or 20 px. Left out, it is 16 px.                                                     |
-| `name`, `value`   | `string`                     | none    | What a form submits when the box is checked. `value` is `"on"` by default.                  |
-| `required`        | `boolean`                    | `false` | Must be checked for a form to submit.                                                       |
-| `disabled`        | `boolean`                    | `false` | Cannot be pressed or focused.                                                               |
-| `readOnly`        | `boolean`                    | `false` | Can be focused, cannot change.                                                              |
-| `parent`          | `boolean`                    | `false` | In a `CheckboxGroup`, stands for the whole group.                                           |
-
-</PropsTable>
-
-A `button` with a hidden native input for forms. Other props of the UI SDK Checkbox pass through, and `className` is merged last.
-
-### CheckboxGroup {/* #api-checkbox-group */}
-
-<PropsTable>
-
-| Prop            | Type                       | Default | Description                                                      |
-| --------------- | -------------------------- | ------- | ---------------------------------------------------------------- |
-| `value`         | `string[]`                 | none    | The checked values, when you control them.                       |
-| `defaultValue`  | `string[]`                 | `[]`    | The first checked values.                                        |
-| `onValueChange` | `(value, details) => void` | none    | Called when the list changes.                                    |
-| `allValues`     | `string[]`                 | none    | Every value, so a parent checkbox is right on the server.        |
-| `name`          | `string`                   | none    | The name each checked box submits under.                         |
-| `required`      | `boolean`                  | `false` | At least one box must be checked.                                |
-| `disabled`      | `boolean`                  | `false` | Disables every box. A `FieldSet` that is disabled does the same. |
-
-</PropsTable>
-
-A `div` with `role="group"`, a column by default. Name it with a Field, `aria-label` or `aria-labelledby`.
 
 ## Accessibility {/* #accessibility */}
 

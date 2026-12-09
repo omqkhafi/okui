@@ -9,6 +9,7 @@ import { siteMessages } from "../../_lib/messages";
 import { REPO_URL } from "../../_lib/site";
 import { CONTROL, CONTROL_ICON } from "../control";
 import { MobileNav } from "./mobile-nav";
+import { PreviewSettingsMenu } from "./preview-settings";
 import { SearchTrigger } from "./search";
 import { SidebarNav } from "./sidebar";
 import { ThemeToggle } from "./theme-toggle";
@@ -64,6 +65,7 @@ export function SiteHeader({ locale, current }: { locale: Locale; current?: stri
           <a href={REPO_URL} className={`${CONTROL_ICON} max-sm:hidden`} aria-label={m.repository}>
             <Icon icon={GithubIcon} />
           </a>
+          <PreviewSettingsMenu locale={locale} />
         </div>
       </div>
     </header>

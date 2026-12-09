@@ -56,13 +56,17 @@ Set `data-ok-shape` on any element to change the radius of everything inside it.
 
 <PropsTable>
 
-| Preset    | Control     | Surface      | Badge       |
-| --------- | ----------- | ------------ | ----------- |
-| `sharp`   | 0           | 0            | 0           |
-| `rounded` | `radius-xl` | `radius-xl`  | `radius-md` |
-| `pill`    | full        | `radius-3xl` | full        |
+| Preset    | Control       | Surface             | Badge      |
+| --------- | ------------- | ------------------- | ---------- |
+| `sharp`   | 0             | 0                   | 0          |
+| `rounded` | `--ok-radius` | `--ok-radius`       | half of it |
+| `pill`    | full          | twice `--ok-radius` | full       |
 
 </PropsTable>
+
+Every radius derives from one token, `--ok-radius`, which defaults to `var(--radius-lg, 0.5rem)`. Set it once to choose how round the whole project is: `:root { --ok-radius: 1rem; }` rescales controls, surfaces, badges, avatars and checks together and keeps them in proportion (a check is a third of it, a badge half). To change it for one region only, set it on an element that also carries `data-ok-shape`. The settings button at the end of the site header opens a side sheet with Shape, Radius, Color mode and Direction; it applies to every live example on the site.
+
+The radius scales with the size of the thing it rounds, so one setting suits every size: `--ok-radius-control-xs`, `-sm` and `-lg` are 0.75, 0.875 and 1.25 times `--ok-radius` and are what the small and large Button, Toggle and Input use, and `--ok-radius-surface-lg` is 1.5 times it and is what a Card uses. Under `sharp` they are all 0, and under `pill` the controls are full and the large surface is three times `--ok-radius`. The site's Radius choice has four named levels (Small, Medium, Large and Extra large, from 0.375rem to 1rem), not pixel counts, for that reason.
 
 Avatar and check radii follow the same presets. Components read `--ok-radius-control`, `--ok-radius-surface`, `--ok-radius-badge`, `--ok-radius-avatar` and `--ok-radius-check`, never a fixed radius.
 

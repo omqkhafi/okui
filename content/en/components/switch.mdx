@@ -4,6 +4,7 @@ description: A setting that is on or off and takes effect at once; the thumb tra
 kind: component
 group: components
 order: 9
+category: forms
 status: new
 item: switch
 example: switch/basic
@@ -12,6 +13,32 @@ related:
   - /components/field
   - /components/toggle
 ---
+
+## API reference {/* #api */}
+
+### Switch {/* #api-switch */}
+
+<PropsTable>
+
+| Prop              | Type                         | Default     | Description                                                  |
+| ----------------- | ---------------------------- | ----------- | ------------------------------------------------------------ |
+| `checked`         | `boolean`                    | none        | Whether it is on, when you control it.                       |
+| `defaultChecked`  | `boolean`                    | `false`     | Whether it starts on, when you do not. A reset returns here. |
+| `onCheckedChange` | `(checked, details) => void` | none        | Called when a person or a reset changes it.                  |
+| `size`            | `"sm" \| "default" \| "lg"`  | `"default"` | The track: 24×14, 32×18 or 48×28 px.                         |
+| `name`            | `string`                     | none        | The name it submits under while on.                          |
+| `value`           | `string`                     | `"on"`      | What it submits while on.                                    |
+| `required`        | `boolean`                    | `false`     | It must be on for a form to submit.                          |
+| `disabled`        | `boolean`                    | `false`     | It cannot take focus or change, and is not submitted.        |
+| `readOnly`        | `boolean`                    | `false`     | It takes focus and is submitted, and cannot change.          |
+
+</PropsTable>
+
+A `button` with `role="switch"` and a hidden native checkbox for the form. Other props of the UI SDK Switch pass through, and `className` is merged last.
+
+### SwitchThumb {/* #api-switch-thumb */}
+
+`Switch` renders its own thumb. Pass a `SwitchThumb` as the child to put something in it, such as a spinner while a change is saved. It takes `className` and the other props of the UI SDK SwitchThumb.
 
 ## Usage {/* #usage */}
 
@@ -90,32 +117,6 @@ A pointer press on a disabled or read-only switch, or on its label, plays one sm
 ## Feedback {/* #feedback */}
 
 Inside a `FeedbackProvider`, each activation sends `toggle` once, with `on` set to the new state, from a pointer, the keyboard or an agent. A reset, a change from your code and a blocked press send nothing.
-
-## API reference {/* #api */}
-
-### Switch {/* #api-switch */}
-
-<PropsTable>
-
-| Prop              | Type                         | Default     | Description                                                  |
-| ----------------- | ---------------------------- | ----------- | ------------------------------------------------------------ |
-| `checked`         | `boolean`                    | none        | Whether it is on, when you control it.                       |
-| `defaultChecked`  | `boolean`                    | `false`     | Whether it starts on, when you do not. A reset returns here. |
-| `onCheckedChange` | `(checked, details) => void` | none        | Called when a person or a reset changes it.                  |
-| `size`            | `"sm" \| "default" \| "lg"`  | `"default"` | The track: 24×14, 32×18 or 48×28 px.                         |
-| `name`            | `string`                     | none        | The name it submits under while on.                          |
-| `value`           | `string`                     | `"on"`      | What it submits while on.                                    |
-| `required`        | `boolean`                    | `false`     | It must be on for a form to submit.                          |
-| `disabled`        | `boolean`                    | `false`     | It cannot take focus or change, and is not submitted.        |
-| `readOnly`        | `boolean`                    | `false`     | It takes focus and is submitted, and cannot change.          |
-
-</PropsTable>
-
-A `button` with `role="switch"` and a hidden native checkbox for the form. Other props of the UI SDK Switch pass through, and `className` is merged last.
-
-### SwitchThumb {/* #api-switch-thumb */}
-
-`Switch` renders its own thumb. Pass a `SwitchThumb` as the child to put something in it, such as a spinner while a change is saved. It takes `className` and the other props of the UI SDK SwitchThumb.
 
 ## Accessibility {/* #accessibility */}
 

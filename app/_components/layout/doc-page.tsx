@@ -11,6 +11,7 @@ import { siteMessages } from "../../_lib/messages";
 import { pageJsonLd } from "../../_lib/jsonld";
 import { getNeighbours } from "../../_lib/nav";
 import { REPO_BRANCH, REPO_URL } from "../../_lib/site";
+import { CONTROL_ICON } from "../control";
 import { CopyButton } from "../copy-button";
 import { JsonLd } from "../json-ld";
 import { PageContent } from "../mdx/page-content";
@@ -37,19 +38,42 @@ export function DocPage({ page }: { page: Page }) {
 
         <article className="docs-content">
           <header className="page-header">
-            <div className="page-title">
-              <h1 className="ok-text">{page.title}</h1>
-              {page.status ? <StatusBadge locale={locale} status={page.status} /> : null}
+            <div className="page-heading">
+              <div className="page-title">
+                <h1 className="ok-text">{page.title}</h1>
+                {page.status ? <StatusBadge locale={locale} status={page.status} /> : null}
+              </div>
+              <p className="page-lead">{page.description}</p>
+            </div>
+            <div className="page-actions">
               <CopyButton
                 text={pageToMarkdown(page)}
                 label={m.copyPage}
                 done={m.copiedPage}
                 failed={m.copyFailed}
                 variant="text"
-                className="page-copy"
               />
+              {previous ? (
+                <Link
+                  href={localePath(locale, previous.path)}
+                  className={CONTROL_ICON}
+                  aria-label={`${m.previous}: ${previous.title}`}
+                  title={previous.title}
+                >
+                  <Icon icon={ArrowLeft01Icon} className="rtl-flip" />
+                </Link>
+              ) : null}
+              {next ? (
+                <Link
+                  href={localePath(locale, next.path)}
+                  className={CONTROL_ICON}
+                  aria-label={`${m.next}: ${next.title}`}
+                  title={next.title}
+                >
+                  <Icon icon={ArrowRight01Icon} className="rtl-flip" />
+                </Link>
+              ) : null}
             </div>
-            <p className="page-lead">{page.description}</p>
           </header>
 
           <div className="prose ok-text">

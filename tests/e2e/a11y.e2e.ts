@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { getPages } from "../../app/_lib/content";
 import { LOCALES, localePath } from "../../app/_lib/locale";
-import { open } from "./helpers";
+import { open, openSettings } from "./helpers";
 
 const violations = async (page: Page) => (await new AxeBuilder({ page }).analyze()).violations;
 
@@ -34,6 +34,7 @@ for (const locale of LOCALES) {
           manual: "Manual",
           search: "Search the documentation",
           menu: "Menu",
+          settings: "Preview settings",
         }
       : {
           rtl: "من اليمين إلى اليسار",
@@ -42,6 +43,7 @@ for (const locale of LOCALES) {
           manual: "يدويًا",
           search: "البحث في التوثيق",
           menu: "القائمة",
+          settings: "إعدادات المعاينة",
         };
 
   for (const theme of ["light", "dark"] as const) {
@@ -55,19 +57,25 @@ for (const locale of LOCALES) {
     });
   }
 
-  test(`axe: ${locale} component page with the stage set to RTL and dark`, async ({ page }) => {
+  test(`axe: ${locale} component page with the settings sheet set to RTL and dark`, async ({
+    page,
+  }) => {
     await open(page, `/${locale}/components/icon`);
     const preview = page.getByTestId("preview");
-    await page.getByRole("radio", { name: t.rtl, exact: true }).check();
-    await page.getByRole("radio", { name: t.dark, exact: true }).check();
+    const sheet = await openSettings(page, t.settings);
+    await sheet.getByRole("radio", { name: t.rtl, exact: true }).check();
+    await sheet.getByRole("radio", { name: t.dark, exact: true }).check();
     await expect(preview).toHaveAttribute("dir", "rtl");
     await expect(preview).toHaveClass(/dark/);
+    // The open sheet and the page behind it are both clean.
+    expect(await violations(page)).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
     expect(await violations(page)).toEqual([]);
   });
 
-  test(`axe: ${locale} Code tab and Manual install`, async ({ page }) => {
+  test(`axe: ${locale} expanded code and Manual install`, async ({ page }) => {
     await open(page, `/${locale}/foundation`);
-    await page.getByRole("tab", { name: t.code, exact: true }).click();
     await page.getByRole("button", { name: /^(Expand code|عرض الشيفرة كاملة)$/ }).click();
     expect(await violations(page)).toEqual([]);
     await page.getByRole("tab", { name: t.manual, exact: true }).click();

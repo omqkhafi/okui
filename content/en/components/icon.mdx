@@ -4,6 +4,7 @@ description: A Hugeicons wrapper with a token stroke width, accessible naming an
 kind: component
 group: components
 order: 2
+category: base
 status: beta
 item: icon
 example: icon/basic
@@ -11,6 +12,22 @@ related:
   - /foundation
   - /themes/neutral
 ---
+
+## API reference {/* #api */}
+
+<PropsTable>
+
+| Prop          | Type                | Default            | Description                                                                                       |
+| ------------- | ------------------- | ------------------ | ------------------------------------------------------------------------------------------------- |
+| `icon`        | `IconSvgElement`    | required           | The icon from `@hugeicons/core-free-icons`.                                                       |
+| `size`        | `number`            | `20`               | Width and height in pixels.                                                                       |
+| `strokeWidth` | `number`            | `--ok-icon-stroke` | Stroke width for this icon. Without it, the token `1.5` applies.                                  |
+| `flip`        | `"auto" \| "never"` | `"auto"`           | `auto` mirrors directional icons in right-to-left. `never` keeps the icon as drawn.               |
+| `aria-label`  | `string`            | none               | Makes the icon an image with this name. Without it, the icon is hidden from assistive technology. |
+
+</PropsTable>
+
+Other props of the Hugeicons component, such as `className`, pass through.
 
 ## Usage {/* #usage */}
 
@@ -28,22 +45,6 @@ import { Icon } from "@/components/okui/icon";
 ```
 
 The second icon points the other way in right-to-left. The third stays fixed. The last one is exposed to assistive technology with the name "Search".
-
-## API reference {/* #api */}
-
-<PropsTable>
-
-| Prop          | Type                | Default            | Description                                                                                       |
-| ------------- | ------------------- | ------------------ | ------------------------------------------------------------------------------------------------- |
-| `icon`        | `IconSvgElement`    | required           | The icon from `@hugeicons/core-free-icons`.                                                       |
-| `size`        | `number`            | `20`               | Width and height in pixels.                                                                       |
-| `strokeWidth` | `number`            | `--ok-icon-stroke` | Stroke width for this icon. Without it, the token `1.5` applies.                                  |
-| `flip`        | `"auto" \| "never"` | `"auto"`           | `auto` mirrors directional icons in right-to-left. `never` keeps the icon as drawn.               |
-| `aria-label`  | `string`            | none               | Makes the icon an image with this name. Without it, the icon is hidden from assistive technology. |
-
-</PropsTable>
-
-Other props of the Hugeicons component, such as `className`, pass through.
 
 ## Accessibility {/* #accessibility */}
 

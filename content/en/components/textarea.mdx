@@ -4,6 +4,7 @@ description: A native textarea that grows with its text, follows the direction o
 kind: component
 group: components
 order: 5
+category: forms
 status: new
 item: textarea
 example: textarea/basic
@@ -11,6 +12,24 @@ related:
   - /components/input
   - /components/label
 ---
+
+## API reference {/* #api */}
+
+### Textarea {/* #api-textarea */}
+
+<PropsTable>
+
+| Prop             | Type                       | Default  | Description                                                              |
+| ---------------- | -------------------------- | -------- | ------------------------------------------------------------------------ |
+| `autoResize`     | `boolean`                  | `true`   | Grows with the text between the minimum and maximum tokens.              |
+| `dir`            | `"ltr" \| "rtl" \| "auto"` | `"auto"` | Follows the first strong letter typed. Set it to override.               |
+| `onValueChange`  | `(value: string) => void`  | none     | Called with the new text. An extra: `onChange` works as in HTML.         |
+| `submitShortcut` | `"enter" \| "mod+enter"`   | none     | Which keys submit. With `"enter"`, Shift+Enter adds a line.              |
+| `onSubmit`       | `(value: string) => void`  | none     | Called by the shortcut with the text. Without it, the form is submitted. |
+
+</PropsTable>
+
+Other props of a native `textarea` pass through. Heights come from `--ok-textarea-min` and `--ok-textarea-max`.
 
 ## Usage {/* #usage */}
 
@@ -86,24 +105,6 @@ The textarea submits with its form and returns to its default on reset.
 `submitShortcut` and `onSubmit` are extras for message boxes. The shortcut does not run while an input method is composing, so confirming a candidate in an Arabic or CJK keyboard never sends.
 
 <ComponentPreview name="textarea/submit-shortcut" />
-
-## API reference {/* #api */}
-
-### Textarea {/* #api-textarea */}
-
-<PropsTable>
-
-| Prop             | Type                       | Default  | Description                                                              |
-| ---------------- | -------------------------- | -------- | ------------------------------------------------------------------------ |
-| `autoResize`     | `boolean`                  | `true`   | Grows with the text between the minimum and maximum tokens.              |
-| `dir`            | `"ltr" \| "rtl" \| "auto"` | `"auto"` | Follows the first strong letter typed. Set it to override.               |
-| `onValueChange`  | `(value: string) => void`  | none     | Called with the new text. An extra: `onChange` works as in HTML.         |
-| `submitShortcut` | `"enter" \| "mod+enter"`   | none     | Which keys submit. With `"enter"`, Shift+Enter adds a line.              |
-| `onSubmit`       | `(value: string) => void`  | none     | Called by the shortcut with the text. Without it, the form is submitted. |
-
-</PropsTable>
-
-Other props of a native `textarea` pass through. Heights come from `--ok-textarea-min` and `--ok-textarea-max`.
 
 ## Accessibility {/* #accessibility */}
 

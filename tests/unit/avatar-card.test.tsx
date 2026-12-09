@@ -489,10 +489,10 @@ describe("Card on the server", () => {
   });
 
   test("the radius is the surface token, and a className radius replaces it", () => {
-    expect(server(<Card />)).toContain("rounded-(--ok-radius-surface)");
+    expect(server(<Card />)).toContain("rounded-(--ok-radius-surface-lg)");
     const own = server(<Card className="rounded-sm" />);
     expect(own).toContain("rounded-sm");
-    expect(own).not.toContain("rounded-(--ok-radius-surface)");
+    expect(own).not.toContain("rounded-(--ok-radius-surface-lg)");
   });
 
   test("the muted variant is a quiet fill with no edge", () => {

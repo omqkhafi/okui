@@ -4,6 +4,7 @@ description: سطح لمجموعة من المحتوى المترابط، مبن
 kind: component
 group: components
 order: 14
+category: display
 status: new
 item: card
 example: card/basic
@@ -12,6 +13,34 @@ related:
   - /components/field
   - /components/radio-group
 ---
+
+## مرجع الواجهة {/* #api */}
+
+### Card {/* #api-card */}
+
+<PropsTable>
+
+| الخاصية       | النوع                  | الافتراضي   | الوصف                                                            |
+| ------------- | ---------------------- | ----------- | ---------------------------------------------------------------- |
+| `size`        | `"default" \| "sm"`    | `"default"` | يضبط `--card-spacing`: 24 أو 16 بكسل.                            |
+| `variant`     | `"default" \| "muted"` | `"default"` | بطاقة بحافة، أو تعبئة هادئة.                                     |
+| `interactive` | `boolean`              | `false`     | استجابة للتمرير والضغط. والبطاقة لا تأخذ تركيزًا مع ذلك.          |
+| `selected`    | `boolean \| "auto"`    | `false`     | مظهر التحديد. و`"auto"` تتبع عنصرًا في الداخل فيه `data-checked`. |
+| `className`   | `string`               | لا شيء      | يُدمَج أخيرًا، فنصف قطر أو لون فيه يغلب.                            |
+
+</PropsTable>
+
+### CardTitle {/* #api-title */}
+
+<PropsTable>
+
+| الخاصية | النوع                  | الافتراضي | الوصف                 |
+| ------- | ---------------------- | --------- | --------------------- |
+| `as`    | `"h2" \| "h3" \| "h4"` | `div`     | يعرض العنوان كترويسة. |
+
+</PropsTable>
+
+وبقية الأجزاء تأخذ خصائص `div`. ويُصدَّر `cardTargetClass` و`cardVariants`.
 
 ## الاستخدام {/* #usage */}
 
@@ -104,34 +133,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/okui/card
 ### بطاقة إعدادات {/* #settings */}
 
 <ComponentPreview name="card/settings" />
-
-## مرجع الواجهة {/* #api */}
-
-### Card {/* #api-card */}
-
-<PropsTable>
-
-| الخاصية       | النوع                  | الافتراضي   | الوصف                                                            |
-| ------------- | ---------------------- | ----------- | ---------------------------------------------------------------- |
-| `size`        | `"default" \| "sm"`    | `"default"` | يضبط `--card-spacing`: 24 أو 16 بكسل.                            |
-| `variant`     | `"default" \| "muted"` | `"default"` | بطاقة بحافة، أو تعبئة هادئة.                                     |
-| `interactive` | `boolean`              | `false`     | استجابة للتمرير والضغط. والبطاقة لا تأخذ تركيزًا مع ذلك.          |
-| `selected`    | `boolean \| "auto"`    | `false`     | مظهر التحديد. و`"auto"` تتبع عنصرًا في الداخل فيه `data-checked`. |
-| `className`   | `string`               | لا شيء      | يُدمَج أخيرًا، فنصف قطر أو لون فيه يغلب.                            |
-
-</PropsTable>
-
-### CardTitle {/* #api-title */}
-
-<PropsTable>
-
-| الخاصية | النوع                  | الافتراضي | الوصف                 |
-| ------- | ---------------------- | --------- | --------------------- |
-| `as`    | `"h2" \| "h3" \| "h4"` | `div`     | يعرض العنوان كترويسة. |
-
-</PropsTable>
-
-وبقية الأجزاء تأخذ خصائص `div`. ويُصدَّر `cardTargetClass` و`cardVariants`.
 
 ## إمكانية الوصول {/* #accessibility */}
 

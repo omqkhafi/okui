@@ -4,6 +4,7 @@ description: A 1 px line between groups of content, horizontal or vertical; it i
 kind: component
 group: components
 order: 11
+category: display
 status: new
 item: separator
 example: separator/horizontal
@@ -12,6 +13,23 @@ related:
   - /components/field
   - /components/badge
 ---
+
+## API reference {/* #api */}
+
+### Separator {/* #api-separator */}
+
+<PropsTable>
+
+| Prop          | Type                         | Default        | Description                                                                             |
+| ------------- | ---------------------------- | -------------- | --------------------------------------------------------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Which way the line runs. A vertical one takes the height of its row.                    |
+| `decorative`  | `boolean`                    | `true`         | Hides it from assistive technology. The default is the constant `SEPARATOR_DECORATIVE`. |
+| `render`      | element or function          | none           | Renders another element in its place, such as `<li />` or `<hr />`.                     |
+| `className`   | `string`                     | none           | Merged last: it can replace the color or the thickness.                                 |
+
+</PropsTable>
+
+A `div` with `data-slot="separator"` and `data-orientation`. Other props of the UI SDK Separator pass through.
 
 ## Usage {/* #usage */}
 
@@ -80,23 +98,6 @@ A separator is never focusable: it has no `tabindex`, Tab passes over it, and ca
 ## Motion {/* #motion */}
 
 None, and no sound. There is no `motion` in this item.
-
-## API reference {/* #api */}
-
-### Separator {/* #api-separator */}
-
-<PropsTable>
-
-| Prop          | Type                         | Default        | Description                                                                             |
-| ------------- | ---------------------------- | -------------- | --------------------------------------------------------------------------------------- |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Which way the line runs. A vertical one takes the height of its row.                    |
-| `decorative`  | `boolean`                    | `true`         | Hides it from assistive technology. The default is the constant `SEPARATOR_DECORATIVE`. |
-| `render`      | element or function          | none           | Renders another element in its place, such as `<li />` or `<hr />`.                     |
-| `className`   | `string`                     | none           | Merged last: it can replace the color or the thickness.                                 |
-
-</PropsTable>
-
-A `div` with `data-slot="separator"` and `data-orientation`. Other props of the UI SDK Separator pass through.
 
 ## Accessibility {/* #accessibility */}
 

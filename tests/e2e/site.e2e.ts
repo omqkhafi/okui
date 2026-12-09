@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 import { registryEndpoints } from "../support/registry";
-import { CLEAR_CLIPBOARD_PERMISSIONS, open } from "./helpers";
+import { CLEAR_CLIPBOARD_PERMISSIONS, open, openSettings } from "./helpers";
 
 const header = (page: Page) => page.getByRole("banner");
 const cliPanel = (page: Page) => page.getByRole("tabpanel", { name: /^(CLI|سطر الأوامر)$/ });
@@ -287,16 +287,21 @@ test.describe("install block", () => {
 });
 
 test.describe("preview stage", () => {
-  test("controls change the stage only, and Reset puts them back", async ({ page }) => {
+  test("the settings sheet changes the stage only, and Reset puts it back", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await open(page, "/en/foundation");
     const preview = page.getByTestId("preview");
-    const reset = page.getByRole("button", { name: "Reset" });
+    // The examples carry no controls of their own any more.
+    await expect(page.locator(".stage-controls")).toHaveCount(0);
+    const sheet = await openSettings(page);
+    const reset = sheet.getByRole("button", { name: "Reset" });
     await expect(preview).toHaveAttribute("dir", "ltr");
     await expect(reset).toBeDisabled();
-    await page.getByRole("radio", { name: "RTL" }).check();
-    await page.getByRole("radio", { name: "Dark" }).check();
-    await page.getByRole("radio", { name: "Pill" }).check();
+    await sheet.getByRole("radio", { name: "RTL" }).check();
+    await sheet.getByRole("radio", { name: "Dark" }).check();
+    await sheet.getByRole("radio", { name: "Pill" }).check();
+    await sheet.getByRole("radio", { name: "Extra large", exact: true }).check();
+    await expect(preview).toHaveCSS("--ok-radius", "1rem");
     await expect(preview).toHaveAttribute("dir", "rtl");
     await expect(preview).toHaveAttribute("data-ok-shape", "pill");
     await expect(preview).toHaveClass(/dark/);
@@ -309,17 +314,54 @@ test.describe("preview stage", () => {
       page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor),
     ]);
     expect(stageBg).not.toBe(pageBg);
-    await reset.click();
-    await expect(preview).toHaveAttribute("dir", "ltr");
-    await expect(preview).toHaveAttribute("data-ok-shape", "rounded");
-    await expect(preview).not.toHaveClass(/dark/);
+    // The choice is kept for the next page.
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await open(page, "/en/components/card");
+    await expect(page.getByTestId("preview").first()).toHaveAttribute("data-ok-shape", "pill");
+    const again = await openSettings(page);
+    await again.getByRole("button", { name: "Reset" }).click();
+    await expect(page.getByTestId("preview").first()).toHaveAttribute("data-ok-shape", "rounded");
+    await expect(page.getByTestId("preview").first()).not.toHaveCSS("--ok-radius", "1rem");
+    await expect(page.getByTestId("preview").first()).not.toHaveClass(/dark/);
+  });
+
+  test("reload shows only when there is something to reset, and expand opens full screen", async ({
+    page,
+  }) => {
+    await open(page, "/en/components/switch");
+    const stage = page.locator(".stage").first();
+    const reload = stage.getByRole("button", { name: "Reload example" });
+    // A still example has nothing to reload; once it changes, the button appears and resets it.
+    await page.waitForTimeout(900);
+    await expect(reload).toHaveCount(0);
+    await stage.getByTestId("preview").getByRole("switch").first().click();
+    await expect(reload).toBeVisible();
+    await reload.click();
+    await expect(reload).toHaveCount(0);
+
+    // An endless animation is reloadable from the start.
+    await open(page, "/en/components/loader");
+    await expect(
+      page.locator(".stage").first().getByRole("button", { name: "Reload example" }),
+    ).toBeVisible();
+
+    await open(page, "/en/components/switch");
+    const first = page.locator(".stage").first();
+    await first.getByRole("button", { name: "Open example full screen" }).click();
+    const full = page.getByRole("dialog", { name: "Open example full screen" });
+    await expect(full).toBeVisible();
+    await expect(full.locator(".stage-canvas")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(full).toBeHidden();
   });
 
   test("a light stage stays light inside a dark page", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await open(page, "/en/themes/neutral");
     const preview = page.getByTestId("preview");
-    await page.getByRole("radio", { name: "Light" }).check();
+    const sheet = await openSettings(page);
+    await sheet.getByRole("radio", { name: "Light" }).check();
     await expect(preview).toHaveClass(/light/);
     const [stageBg, pageBg] = await Promise.all([
       preview.evaluate((el) => getComputedStyle(el).backgroundColor),
@@ -328,10 +370,9 @@ test.describe("preview stage", () => {
     expect(stageBg).not.toBe(pageBg);
   });
 
-  test("the Code tab shows the example file, and long code expands", async ({ page }) => {
+  test("the code panel shows the example file, and long code expands", async ({ page }) => {
     await open(page, "/en/foundation");
-    await page.getByRole("tab", { name: "Code", exact: true }).click();
-    const code = page.getByRole("tabpanel", { name: "Code" });
+    const code = page.getByRole("region", { name: "Code", exact: true });
     await expect(code).toContainText("export default function FoundationExample");
     const toggle = code.getByRole("button", { name: "Expand code" });
     await expect(toggle).toHaveAttribute("aria-expanded", "false");

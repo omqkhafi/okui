@@ -4,6 +4,7 @@ description: A native label that names a control, focuses it on click, and draws
 kind: component
 group: components
 order: 3
+category: base
 status: new
 item: label
 example: label/basic
@@ -11,6 +12,21 @@ related:
   - /components/input
   - /components/textarea
 ---
+
+## API reference {/* #api */}
+
+### Label {/* #api-label */}
+
+<PropsTable>
+
+| Prop       | Type      | Default | Description                                                  |
+| ---------- | --------- | ------- | ------------------------------------------------------------ |
+| `required` | `boolean` | `false` | Draws the required marker. It sets `data-required`.          |
+| `htmlFor`  | `string`  | none    | The `id` of the control. Not needed when the label wraps it. |
+
+</PropsTable>
+
+Other props of a native `label` pass through.
 
 ## Usage {/* #usage */}
 
@@ -54,21 +70,6 @@ A label whose control is disabled is dimmed and does nothing when clicked.
 A label that contains its control needs no `htmlFor`.
 
 <ComponentPreview name="label/wrapping" />
-
-## API reference {/* #api */}
-
-### Label {/* #api-label */}
-
-<PropsTable>
-
-| Prop       | Type      | Default | Description                                                  |
-| ---------- | --------- | ------- | ------------------------------------------------------------ |
-| `required` | `boolean` | `false` | Draws the required marker. It sets `data-required`.          |
-| `htmlFor`  | `string`  | none    | The `id` of the control. Not needed when the label wraps it. |
-
-</PropsTable>
-
-Other props of a native `label` pass through.
 
 ## Accessibility {/* #accessibility */}
 

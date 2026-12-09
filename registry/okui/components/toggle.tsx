@@ -48,7 +48,7 @@ const HIT = "pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-
 const toggleVariants = cva(
   [
     "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap",
-    "rounded-(--ok-radius-control) border border-transparent bg-clip-padding text-sm font-medium outline-transparent",
+    "rounded-[var(--ok-radius-self,var(--ok-radius-control))] border border-transparent bg-clip-padding text-sm font-medium outline-transparent",
     "[--ok-edge:var(--border-strong,var(--border))]",
     "transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -63,9 +63,9 @@ const toggleVariants = cva(
         outline: "border-(--ok-edge) bg-transparent text-foreground",
       },
       size: {
-        sm: `h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] ${HIT}`,
+        sm: `[--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] ${HIT}`,
         default: `h-(--ok-control-md) min-w-(--ok-control-md) px-2 ${HIT}`,
-        lg: `h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 ${HIT}`,
+        lg: `[--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 ${HIT}`,
       },
     },
     defaultVariants: { variant: "default", size: "default" },

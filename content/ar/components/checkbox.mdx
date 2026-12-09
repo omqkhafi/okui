@@ -4,6 +4,7 @@ description: خانة تكون محدَّدة أو غير محدَّدة أو غ
 kind: component
 group: components
 order: 7
+category: forms
 status: new
 item: checkbox
 example: checkbox/basic
@@ -12,6 +13,46 @@ related:
   - /components/field
   - /components/label
 ---
+
+## مرجع الواجهة {/* #api */}
+
+### خانة الاختيار Checkbox {/* #api-checkbox */}
+
+<PropsTable>
+
+| Prop              | Type                         | Default | Description                                                             |
+| ----------------- | ---------------------------- | ------- | ----------------------------------------------------------------------- |
+| `checked`         | `boolean \| "indeterminate"` | none    | الحالة، حين تتحكم بها.                                                  |
+| `defaultChecked`  | `boolean \| "indeterminate"` | `false` | الحالة الأولى، حين لا تتحكم بها.                                        |
+| `onCheckedChange` | `(checked, details) => void` | none    | تُستدعى عند تغيّر الحالة. و`details.source` يبيّن: ضغطة أم مفتاح أم شيفرة. |
+| `size`            | `"sm" \| "default" \| "lg"`  | group   | 14 أو 16 أو 20 بكسل. وإن تُرك فهو 16.                                    |
+| `name`, `value`   | `string`                     | none    | ما يرسله النموذج حين تكون الخانة محدَّدة. و`value` هو `"on"` افتراضيًا.    |
+| `required`        | `boolean`                    | `false` | يجب تحديدها ليُرسَل النموذج.                                              |
+| `disabled`        | `boolean`                    | `false` | لا تُضغط ولا تأخذ التركيز.                                               |
+| `readOnly`        | `boolean`                    | `false` | تأخذ التركيز ولا تتغير.                                                 |
+| `parent`          | `boolean`                    | `false` | داخل `CheckboxGroup`، تمثّل المجموعة كلها.                               |
+
+</PropsTable>
+
+عنصر `button` معه حقل أصلي مخفي للنماذج. وبقية خصائص Checkbox من UI SDK تمرّ كما هي، ويُدمج `className` أخيرًا.
+
+### مجموعة الخانات CheckboxGroup {/* #api-checkbox-group */}
+
+<PropsTable>
+
+| Prop            | Type                       | Default | Description                                    |
+| --------------- | -------------------------- | ------- | ---------------------------------------------- |
+| `value`         | `string[]`                 | none    | القيم المحدَّدة، حين تتحكم بها.                  |
+| `defaultValue`  | `string[]`                 | `[]`    | القيم المحدَّدة أولًا.                            |
+| `onValueChange` | `(value, details) => void` | none    | تُستدعى عند تغيّر القائمة.                       |
+| `allValues`     | `string[]`                 | none    | كل القيم، لتكون الخانة الأم صحيحة على الخادم.  |
+| `name`          | `string`                   | none    | الاسم الذي ترسل به كل خانة محدَّدة.              |
+| `required`      | `boolean`                  | `false` | يجب تحديد خانة واحدة على الأقل.                |
+| `disabled`      | `boolean`                  | `false` | يعطّل كل الخانات. وكذلك يفعل `FieldSet` المعطّل. |
+
+</PropsTable>
+
+عنصر `div` بدور `role="group"`، وهو عمود افتراضيًا. سمِّه بالحقل أو `aria-label` أو `aria-labelledby`.
 
 ## الاستخدام {/* #usage */}
 
@@ -89,46 +130,6 @@ import { Field, FieldLabel } from "@/components/okui/field";
 ## التغذية الراجعة {/* #feedback */}
 
 داخل `FeedbackProvider` ترسل الضغطة أو المفتاح الذي يغيّر الخانة الحدث `toggle` مع `on: true` أو `on: false`، مرة واحدة لكل تفعيل. وإعادة الضبط والتغيير من شيفرتك والضغطة المحجوبة لا ترسل شيئًا. وفي `CheckboxGroup` ترسل المجموعة الحدث عن خاناتها وعن الخانة الأم.
-
-## مرجع الواجهة {/* #api */}
-
-### خانة الاختيار Checkbox {/* #api-checkbox */}
-
-<PropsTable>
-
-| Prop              | Type                         | Default | Description                                                             |
-| ----------------- | ---------------------------- | ------- | ----------------------------------------------------------------------- |
-| `checked`         | `boolean \| "indeterminate"` | none    | الحالة، حين تتحكم بها.                                                  |
-| `defaultChecked`  | `boolean \| "indeterminate"` | `false` | الحالة الأولى، حين لا تتحكم بها.                                        |
-| `onCheckedChange` | `(checked, details) => void` | none    | تُستدعى عند تغيّر الحالة. و`details.source` يبيّن: ضغطة أم مفتاح أم شيفرة. |
-| `size`            | `"sm" \| "default" \| "lg"`  | group   | 14 أو 16 أو 20 بكسل. وإن تُرك فهو 16.                                    |
-| `name`, `value`   | `string`                     | none    | ما يرسله النموذج حين تكون الخانة محدَّدة. و`value` هو `"on"` افتراضيًا.    |
-| `required`        | `boolean`                    | `false` | يجب تحديدها ليُرسَل النموذج.                                              |
-| `disabled`        | `boolean`                    | `false` | لا تُضغط ولا تأخذ التركيز.                                               |
-| `readOnly`        | `boolean`                    | `false` | تأخذ التركيز ولا تتغير.                                                 |
-| `parent`          | `boolean`                    | `false` | داخل `CheckboxGroup`، تمثّل المجموعة كلها.                               |
-
-</PropsTable>
-
-عنصر `button` معه حقل أصلي مخفي للنماذج. وبقية خصائص Checkbox من UI SDK تمرّ كما هي، ويُدمج `className` أخيرًا.
-
-### مجموعة الخانات CheckboxGroup {/* #api-checkbox-group */}
-
-<PropsTable>
-
-| Prop            | Type                       | Default | Description                                    |
-| --------------- | -------------------------- | ------- | ---------------------------------------------- |
-| `value`         | `string[]`                 | none    | القيم المحدَّدة، حين تتحكم بها.                  |
-| `defaultValue`  | `string[]`                 | `[]`    | القيم المحدَّدة أولًا.                            |
-| `onValueChange` | `(value, details) => void` | none    | تُستدعى عند تغيّر القائمة.                       |
-| `allValues`     | `string[]`                 | none    | كل القيم، لتكون الخانة الأم صحيحة على الخادم.  |
-| `name`          | `string`                   | none    | الاسم الذي ترسل به كل خانة محدَّدة.              |
-| `required`      | `boolean`                  | `false` | يجب تحديد خانة واحدة على الأقل.                |
-| `disabled`      | `boolean`                  | `false` | يعطّل كل الخانات. وكذلك يفعل `FieldSet` المعطّل. |
-
-</PropsTable>
-
-عنصر `div` بدور `role="group"`، وهو عمود افتراضيًا. سمِّه بالحقل أو `aria-label` أو `aria-labelledby`.
 
 ## إمكانية الوصول {/* #accessibility */}
 

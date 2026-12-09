@@ -11,7 +11,7 @@ import { visit } from "unist-util-visit";
 
 import { FileList } from "../../app/_components/mdx/file-list";
 import { PlannedList } from "../../app/_components/mdx/page-lists";
-import { getPages, GROUPS, KINDS, STATUSES, type Page } from "../../app/_lib/content";
+import { getPages, CATEGORIES, GROUPS, KINDS, STATUSES, type Page } from "../../app/_lib/content";
 import { exampleFile, examplePath, EXAMPLES_ROOT } from "../../app/_lib/examples";
 import { lightScopeCss } from "../../app/_lib/light-scope";
 import { LOCALES, localePath, preferredLocale, switchLocalePath } from "../../app/_lib/locale";
@@ -126,6 +126,8 @@ describe("content", () => {
       expect(GROUPS).toContain(page.group);
       expect(KINDS).toContain(page.kind);
       if (page.status) expect(STATUSES).toContain(page.status);
+      if (page.kind === "component" && page.group === "components")
+        expect(CATEGORIES).toContain(page.category!);
       // The template renders the only h1; the body starts at h2 and never skips a level.
       const depths = page.headings.map((heading) => heading.depth);
       expect(depths.every((depth) => depth >= 2)).toBe(true);

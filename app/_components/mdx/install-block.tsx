@@ -79,6 +79,7 @@ export function InstallBlock({
   );
   return (
     <div className="install-block">
+      <p className="install-lead">{m.installLead}</p>
       <Tabs
         label={m.installMethod}
         variant="pill"

@@ -48,9 +48,9 @@ type Size = "sm" | "default" | "lg";
 
 // The heights are the control tokens, so an Input, a Button and a group sit level at every size.
 const HEIGHT: Record<Size, string> = {
-  sm: "h-(--ok-control-sm)",
+  sm: "h-(--ok-control-sm) rounded-(--ok-radius-control-sm)",
   default: "h-(--ok-control-md)",
-  lg: "h-(--ok-control-lg)",
+  lg: "h-(--ok-control-lg) rounded-(--ok-radius-control-lg)",
 };
 
 // Text that is language follows what is typed. An address, a number or a code is not language:

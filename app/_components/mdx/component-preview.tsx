@@ -13,17 +13,10 @@ export function ComponentPreview({ name, locale }: { name: string; locale: Local
   return (
     <PreviewStage
       locale={locale}
-      name={name}
+      title={exampleFile(name, locale).split("/")[1]!}
       collapsible={source.split("\n").length > COLLAPSE_AFTER}
       preview={<LazyExample name={name} locale={locale} />}
-      code={
-        <CodeBlock
-          code={source}
-          lang="tsx"
-          title={exampleFile(name, locale).split("/")[1]}
-          locale={locale}
-        />
-      }
+      code={<CodeBlock code={source} lang="tsx" locale={locale} />}
     />
   );
 }

@@ -48,7 +48,7 @@ const HIT_DENSE =
 const buttonVariants = cva(
   [
     "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap",
-    "rounded-(--ok-radius-control) border border-transparent bg-clip-padding text-sm font-medium",
+    "rounded-[var(--ok-radius-self,var(--ok-radius-control))] border border-transparent bg-clip-padding text-sm font-medium",
     "gap-(--ok-btn-gap) ok-text ok-focus-ring",
     "data-disabled:opacity-50 disabled:pointer-events-none",
     // One rule sizes every icon from the button's size token. An icon with its own size-* class wins.
@@ -66,18 +66,19 @@ const buttonVariants = cva(
         secondary: "ok-press ok-hover bg-secondary text-secondary-foreground",
         ghost:
           "ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground",
-        destructive: "ok-press ok-hover bg-destructive/10 text-destructive",
+        destructive:
+          "ok-press ok-hover bg-destructive/10 text-destructive [--ok-ripple-opacity:var(--ok-ripple-opacity-destructive)]",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
         default: `h-(--ok-control-md) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
-        xs: `h-(--ok-control-xs) px-2 text-xs has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] ${HIT_DENSE}`,
-        sm: `h-(--ok-control-sm) px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] ${HIT}`,
-        lg: `h-(--ok-control-lg) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
+        xs: `[--ok-radius-self:var(--ok-radius-control-xs)] h-(--ok-control-xs) px-2 text-xs has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] ${HIT_DENSE}`,
+        sm: `[--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] ${HIT}`,
+        lg: `[--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
         icon: `size-(--ok-control-md) [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
-        "icon-xs": `size-(--ok-control-xs) [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] ${HIT_DENSE}`,
-        "icon-sm": `size-(--ok-control-sm) [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] ${HIT}`,
-        "icon-lg": `size-(--ok-control-lg) [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
+        "icon-xs": `[--ok-radius-self:var(--ok-radius-control-xs)] size-(--ok-control-xs) [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] ${HIT_DENSE}`,
+        "icon-sm": `[--ok-radius-self:var(--ok-radius-control-sm)] size-(--ok-control-sm) [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] ${HIT}`,
+        "icon-lg": `[--ok-radius-self:var(--ok-radius-control-lg)] size-(--ok-control-lg) [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
       },
     },
     defaultVariants: {
@@ -98,6 +99,7 @@ const isThenable = (value: unknown): value is PromiseLike<unknown> =>
   typeof (value as { then?: unknown } | null)?.then === "function";
 
 const RIPPLE_EASE = `cubic-bezier(${EASE_OUT.join(",")})`;
+const RIPPLE_FADE_EASE = "cubic-bezier(0.4, 0, 1, 1)";
 
 // One element per press, removed when its animation ends. It is placed from the layer's center
 // with a transform, so it needs no left or right and is the same in both directions.
@@ -119,10 +121,18 @@ function spawnRipple(layer: HTMLElement, clientX: number | undefined, clientY: n
   const token = Number.parseFloat(raw) * (raw.endsWith("ms") ? 1 : 1000);
   const move = `translate(${x - box.width / 2}px, ${y - box.height / 2}px)`;
   const done = () => ripple.remove();
+  const duration = token || DURATION_MS.ripple;
+  // The spread decelerates, but the fade does the opposite: it holds while the circle opens and
+  // goes out at the end. With one easing for both the ripple was gone before it had spread.
+  ripple.animate([{ transform: `${move} scale(0)` }, { transform: `${move} scale(1)` }], {
+    duration,
+    easing: RIPPLE_EASE,
+    fill: "forwards",
+  });
   ripple
-    .animate([{ transform: `${move} scale(0)` }, { transform: `${move} scale(1)`, opacity: 0 }], {
-      duration: token || DURATION_MS.ripple,
-      easing: RIPPLE_EASE,
+    .animate([{ opacity: "var(--ok-ripple-opacity)" }, { opacity: 0 }], {
+      duration,
+      easing: RIPPLE_FADE_EASE,
       fill: "forwards",
     })
     .finished.then(done, done);
@@ -360,11 +370,13 @@ function Morph({
         <span data-slot="button-morph" className="inline-flex items-center">
           <AnimatePresence initial={false}>
             {icon ? (
+              // One slot for every result icon, so a change from one to another swaps the glyph in
+              // place and never changes the width. Only the first icon in and the last one out do.
               <m.span
-                key={icon}
+                key="icon"
                 data-slot="button-icon"
                 aria-hidden="true"
-                className="inline-flex shrink-0 items-center overflow-hidden pe-(--ok-btn-gap)"
+                className="inline-flex shrink-0 items-center overflow-hidden"
                 initial={{ width: 0, opacity: 0, scale: reduced ? 1 : 0.5 }}
                 animate={{ width: "auto", opacity: 1, scale: 1 }}
                 exit={{ width: 0, opacity: 0, scale: reduced ? 1 : 0.5 }}
@@ -374,18 +386,37 @@ function Morph({
                   opacity: fade(DURATION.swapIn),
                 }}
               >
-                {icon === "loading" ? (
-                  <span className="ok-spinner" />
-                ) : (
-                  <Icon icon={icon === "success" ? Tick02Icon : Cancel01Icon} />
-                )}
+                {/* The gap is padding on an inner box: on the slot itself it would keep six pixels
+                    of width while the slot is closed, and the button would jump by that much. */}
+                <span className="grid items-center pe-(--ok-btn-gap)">
+                  <AnimatePresence initial={false}>
+                    <m.span
+                      key={icon}
+                      className="col-start-1 row-start-1 inline-flex items-center"
+                      initial={{ opacity: 0, scale: reduced ? 1 : 0.5 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{
+                        opacity: 0,
+                        scale: reduced ? 1 : 0.5,
+                        transition: fade(DURATION.swapOut),
+                      }}
+                      transition={fade(DURATION.swapIn)}
+                    >
+                      {icon === "loading" ? (
+                        <span className="ok-spinner" />
+                      ) : (
+                        <Icon icon={icon === "success" ? Tick02Icon : Cancel01Icon} />
+                      )}
+                    </m.span>
+                  </AnimatePresence>
+                </span>
               </m.span>
             ) : null}
           </AnimatePresence>
           <m.span
             aria-live="polite"
             data-slot="button-label"
-            className="grid overflow-hidden py-1 -my-1"
+            className="grid overflow-hidden py-2 -my-2"
             initial={false}
             animate={{ width: width ?? "auto" }}
             transition={reduced ? { duration: 0 } : SPRING_SWAP}
@@ -403,7 +434,12 @@ function Morph({
                   filter: reduced ? "blur(0px)" : "blur(2px)",
                   transition: fade(DURATION.swapOut),
                 }}
-                transition={fade(DURATION.swapIn)}
+                // The new text waits for most of the old one to leave, so the two never show
+                // over each other as one blurred smear.
+                transition={{
+                  ...fade(DURATION.swapIn),
+                  delay: reduced ? 0 : DURATION.swapOut * 0.75,
+                }}
               >
                 {key === "idle" ? children : label}
               </m.span>
@@ -425,14 +461,14 @@ const buttonGroupVariants = cva(
       orientation: {
         horizontal: [
           "[&>[data-slot]:not([popover])]:rounded-e-none",
-          "[&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-e-(--ok-radius-control)",
+          "[&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-e-[var(--ok-radius-self,var(--ok-radius-control))]",
           "[&>[data-slot]~[data-slot]:not([popover])]:rounded-s-none",
           "[&>[data-slot]~[data-slot]:not([popover])]:border-s-0",
         ],
         vertical: [
           "flex-col",
           "[&>[data-slot]:not([popover])]:rounded-b-none",
-          "[&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-b-(--ok-radius-control)",
+          "[&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-b-[var(--ok-radius-self,var(--ok-radius-control))]",
           "[&>[data-slot]~[data-slot]:not([popover])]:rounded-t-none",
           "[&>[data-slot]~[data-slot]:not([popover])]:border-t-0",
         ],
@@ -475,7 +511,7 @@ function ButtonGroupText({
       { "data-slot": "button-group-text" },
       {
         className: cn(
-          "flex min-h-(--ok-control-md) items-center gap-2 rounded-(--ok-radius-control) border bg-muted px-2.5 text-sm font-medium ok-text",
+          "flex min-h-(--ok-control-md) items-center gap-2 rounded-(--ok-radius-control) border border-[color:var(--border-strong,var(--border))] bg-muted px-2.5 text-sm font-medium ok-text",
           "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
           className,
         ),

@@ -4,6 +4,7 @@ description: A button that stays pressed, and a group of them with one tab stop 
 kind: component
 group: components
 order: 10
+category: forms
 status: new
 item: toggle
 example: toggle/basic
@@ -12,6 +13,50 @@ related:
   - /components/switch
   - /components/field
 ---
+
+## API reference {/* #api */}
+
+### Toggle {/* #api-toggle */}
+
+<PropsTable>
+
+| Prop              | Type                         | Default     | Description                                    |
+| ----------------- | ---------------------------- | ----------- | ---------------------------------------------- |
+| `pressed`         | `boolean`                    | none        | Whether it is pressed, when you control it.    |
+| `defaultPressed`  | `boolean`                    | `false`     | Whether it starts pressed, when you do not.    |
+| `onPressedChange` | `(pressed, details) => void` | none        | Called when a press changes it.                |
+| `variant`         | `"default" \| "outline"`     | `"default"` | The look. In a group, the group's.             |
+| `size`            | `"sm" \| "default" \| "lg"`  | `"default"` | 28, 32 or 36 px high. In a group, the group's. |
+| `disabled`        | `boolean`                    | `false`     | It cannot be pressed.                          |
+
+</PropsTable>
+
+A `button` with `aria-pressed`. Other props of the UI SDK Toggle pass through, and `className` is merged last.
+
+### ToggleGroup {/* #api-toggle-group */}
+
+<PropsTable>
+
+| Prop            | Type                         | Default        | Description                                                                    |
+| --------------- | ---------------------------- | -------------- | ------------------------------------------------------------------------------ |
+| `value`         | `string[]`                   | none           | The pressed values, when you control it.                                       |
+| `defaultValue`  | `string[]`                   | `[]`           | The first values, when you do not.                                             |
+| `onValueChange` | `(value, details) => void`   | none           | Called when the pressed values change.                                         |
+| `multiple`      | `boolean`                    | `false`        | Several can be pressed at once.                                                |
+| `deselectable`  | `boolean`                    | `true`         | Whether the pressed one can be pressed again to clear it. Not with `multiple`. |
+| `variant`       | `"default" \| "outline"`     | `"default"`    | The look of every item.                                                        |
+| `size`          | `"sm" \| "default" \| "lg"`  | `"default"`    | The size of every item.                                                        |
+| `spacing`       | `number`                     | `1`            | The space between items, in steps of 0.25rem. `0` joins them.                  |
+| `orientation`   | `"horizontal" \| "vertical"` | `"horizontal"` | Which arrow keys move, and the way a joined bar runs.                          |
+| `disabled`      | `boolean`                    | `false`        | Disables every item. They keep their focus, with `aria-disabled`.              |
+
+</PropsTable>
+
+A `div` with `role="group"`. Name it with `aria-label`, `aria-labelledby` or a FieldSet legend: in development it warns when it has none. Other props of the UI SDK ToggleGroup pass through.
+
+### ToggleGroupItem {/* #api-toggle-group-item */}
+
+A Toggle for use in a group. It needs a `value`, and takes `variant` and `size` for itself alone.
 
 ## Usage {/* #usage */}
 
@@ -101,50 +146,6 @@ A pointer press on a disabled toggle plays one small nudge and changes nothing: 
 ## Feedback {/* #feedback */}
 
 Inside a `FeedbackProvider`, a Toggle and a group with `multiple` send `toggle` once per activation, with `on` set to the new state (in a group, whether the pressed list grew). A group of one at a time sends `select` when a toggle is pressed, and `toggle` with `on: false` when the press clears it. Changes from your code send nothing.
-
-## API reference {/* #api */}
-
-### Toggle {/* #api-toggle */}
-
-<PropsTable>
-
-| Prop              | Type                         | Default     | Description                                    |
-| ----------------- | ---------------------------- | ----------- | ---------------------------------------------- |
-| `pressed`         | `boolean`                    | none        | Whether it is pressed, when you control it.    |
-| `defaultPressed`  | `boolean`                    | `false`     | Whether it starts pressed, when you do not.    |
-| `onPressedChange` | `(pressed, details) => void` | none        | Called when a press changes it.                |
-| `variant`         | `"default" \| "outline"`     | `"default"` | The look. In a group, the group's.             |
-| `size`            | `"sm" \| "default" \| "lg"`  | `"default"` | 28, 32 or 36 px high. In a group, the group's. |
-| `disabled`        | `boolean`                    | `false`     | It cannot be pressed.                          |
-
-</PropsTable>
-
-A `button` with `aria-pressed`. Other props of the UI SDK Toggle pass through, and `className` is merged last.
-
-### ToggleGroup {/* #api-toggle-group */}
-
-<PropsTable>
-
-| Prop            | Type                         | Default        | Description                                                                    |
-| --------------- | ---------------------------- | -------------- | ------------------------------------------------------------------------------ |
-| `value`         | `string[]`                   | none           | The pressed values, when you control it.                                       |
-| `defaultValue`  | `string[]`                   | `[]`           | The first values, when you do not.                                             |
-| `onValueChange` | `(value, details) => void`   | none           | Called when the pressed values change.                                         |
-| `multiple`      | `boolean`                    | `false`        | Several can be pressed at once.                                                |
-| `deselectable`  | `boolean`                    | `true`         | Whether the pressed one can be pressed again to clear it. Not with `multiple`. |
-| `variant`       | `"default" \| "outline"`     | `"default"`    | The look of every item.                                                        |
-| `size`          | `"sm" \| "default" \| "lg"`  | `"default"`    | The size of every item.                                                        |
-| `spacing`       | `number`                     | `1`            | The space between items, in steps of 0.25rem. `0` joins them.                  |
-| `orientation`   | `"horizontal" \| "vertical"` | `"horizontal"` | Which arrow keys move, and the way a joined bar runs.                          |
-| `disabled`      | `boolean`                    | `false`        | Disables every item. They keep their focus, with `aria-disabled`.              |
-
-</PropsTable>
-
-A `div` with `role="group"`. Name it with `aria-label`, `aria-labelledby` or a FieldSet legend: in development it warns when it has none. Other props of the UI SDK ToggleGroup pass through.
-
-### ToggleGroupItem {/* #api-toggle-group-item */}
-
-A Toggle for use in a group. It needs a `value`, and takes `variant` and `size` for itself alone.
 
 ## Accessibility {/* #accessibility */}
 

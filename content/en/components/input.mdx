@@ -4,6 +4,7 @@ description: A native input with sizes level with Button, direction that follows
 kind: component
 group: components
 order: 4
+category: forms
 status: new
 item: input
 example: input/basic
@@ -12,6 +13,76 @@ related:
   - /components/textarea
   - /components/button
 ---
+
+## API reference {/* #api */}
+
+### Input {/* #api-input */}
+
+<PropsTable>
+
+| Prop              | Type                        | Default          | Description                                                               |
+| ----------------- | --------------------------- | ---------------- | ------------------------------------------------------------------------- |
+| `size`            | `"sm" \| "default" \| "lg"` | `"default"`      | Height from the `--ok-control-*` tokens: 28, 32 or 36px.                  |
+| `type`            | `string`                    | `"text"`         | A native input type. It also sets the direction.                          |
+| `dir`             | `"ltr" \| "rtl" \| "auto"`  | by type          | `auto` for text and search, `ltr` for identity types. Set it to override. |
+| `normalizeDigits` | `boolean`                   | `true` for `tel` | Turns typed Eastern Arabic digits into Western ones.                      |
+| `onValueChange`   | `(value: string) => void`   | none             | Called with the new text. An extra: `onChange` works as in HTML.          |
+
+</PropsTable>
+
+Other props of a native `input` pass through. `className` is merged last.
+
+### InputGroup {/* #api-input-group */}
+
+<PropsTable>
+
+| Prop   | Type                        | Default     | Description                             |
+| ------ | --------------------------- | ----------- | --------------------------------------- |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Height of the group, level with Button. |
+
+</PropsTable>
+
+A `div`. A group with a block addon or a Textarea grows with it. Name the input inside, not the group. `inputGroupVariants` is exported.
+
+### InputGroupInput {/* #api-input-group-input */}
+
+The input inside a group. It takes the props of Input except `size`, and has no edge of its own.
+
+### InputGroupAddon {/* #api-input-group-addon */}
+
+<PropsTable>
+
+| Prop    | Type                                                             | Default          | Description                              |
+| ------- | ---------------------------------------------------------------- | ---------------- | ---------------------------------------- |
+| `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Where the addon sits. Sets `data-align`. |
+
+</PropsTable>
+
+`inputGroupAddonVariants` is exported.
+
+### InputGroupText {/* #api-input-group-text */}
+
+<PropsTable>
+
+| Prop     | Type                                             | Default | Description                                |
+| -------- | ------------------------------------------------ | ------- | ------------------------------------------ |
+| `render` | `ReactElement \| (props, state) => ReactElement` | none    | Renders another element, such as a `span`. |
+
+</PropsTable>
+
+Static text, muted, for a prefix, a suffix or a counter.
+
+### InputClear {/* #api-input-clear */}
+
+<PropsTable>
+
+| Prop         | Type     | Default          | Description                              |
+| ------------ | -------- | ---------------- | ---------------------------------------- |
+| `aria-label` | `string` | `messages.clear` | The name. Defaults to the page language. |
+
+</PropsTable>
+
+A native `button`. Its children replace the default icon.
 
 ## Usage {/* #usage */}
 
@@ -242,76 +313,6 @@ A press on an addon's text or icon focuses the input. A press on a button inside
 A counter is a line of text in the group, not a feature of the Textarea.
 
 <ComponentPreview name="input/group-textarea-footer" />
-
-## API reference {/* #api */}
-
-### Input {/* #api-input */}
-
-<PropsTable>
-
-| Prop              | Type                        | Default          | Description                                                               |
-| ----------------- | --------------------------- | ---------------- | ------------------------------------------------------------------------- |
-| `size`            | `"sm" \| "default" \| "lg"` | `"default"`      | Height from the `--ok-control-*` tokens: 28, 32 or 36px.                  |
-| `type`            | `string`                    | `"text"`         | A native input type. It also sets the direction.                          |
-| `dir`             | `"ltr" \| "rtl" \| "auto"`  | by type          | `auto` for text and search, `ltr` for identity types. Set it to override. |
-| `normalizeDigits` | `boolean`                   | `true` for `tel` | Turns typed Eastern Arabic digits into Western ones.                      |
-| `onValueChange`   | `(value: string) => void`   | none             | Called with the new text. An extra: `onChange` works as in HTML.          |
-
-</PropsTable>
-
-Other props of a native `input` pass through. `className` is merged last.
-
-### InputGroup {/* #api-input-group */}
-
-<PropsTable>
-
-| Prop   | Type                        | Default     | Description                             |
-| ------ | --------------------------- | ----------- | --------------------------------------- |
-| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Height of the group, level with Button. |
-
-</PropsTable>
-
-A `div`. A group with a block addon or a Textarea grows with it. Name the input inside, not the group. `inputGroupVariants` is exported.
-
-### InputGroupInput {/* #api-input-group-input */}
-
-The input inside a group. It takes the props of Input except `size`, and has no edge of its own.
-
-### InputGroupAddon {/* #api-input-group-addon */}
-
-<PropsTable>
-
-| Prop    | Type                                                             | Default          | Description                              |
-| ------- | ---------------------------------------------------------------- | ---------------- | ---------------------------------------- |
-| `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Where the addon sits. Sets `data-align`. |
-
-</PropsTable>
-
-`inputGroupAddonVariants` is exported.
-
-### InputGroupText {/* #api-input-group-text */}
-
-<PropsTable>
-
-| Prop     | Type                                             | Default | Description                                |
-| -------- | ------------------------------------------------ | ------- | ------------------------------------------ |
-| `render` | `ReactElement \| (props, state) => ReactElement` | none    | Renders another element, such as a `span`. |
-
-</PropsTable>
-
-Static text, muted, for a prefix, a suffix or a counter.
-
-### InputClear {/* #api-input-clear */}
-
-<PropsTable>
-
-| Prop         | Type     | Default          | Description                              |
-| ------------ | -------- | ---------------- | ---------------------------------------- |
-| `aria-label` | `string` | `messages.clear` | The name. Defaults to the page language. |
-
-</PropsTable>
-
-A native `button`. Its children replace the default icon.
 
 ## Accessibility {/* #accessibility */}
 

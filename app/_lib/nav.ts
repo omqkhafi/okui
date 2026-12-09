@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 // The navigation tree: the sidebar, the mobile menu and the previous/next links all read it, so
 // they always agree on order. Home is not part of it.
-import { GROUPS, getPages, type Group, type Page } from "./content";
+import { GROUPS, getPages, type Category, type Group, type Page } from "./content";
 import type { Locale } from "./locale";
 import { siteMessages } from "./messages";
 import { plannedItems } from "./planned";
 
 export type NavEntry =
-  | { type: "page"; page: Page; label: string }
+  | { type: "page"; page: Page; label: string; category?: Category }
   | { type: "soon"; id: string; label: string };
 
 export type NavGroup = { id: Group; label: string; entries: NavEntry[] };
@@ -22,6 +22,7 @@ export function getNav(locale: Locale): NavGroup[] {
         type: "page",
         page,
         label: page.kind === "index" ? m.overview : page.title,
+        category: page.category,
       }));
     if (id === "components") {
       for (const item of plannedItems(locale))

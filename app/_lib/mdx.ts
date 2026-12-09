@@ -15,7 +15,8 @@ import { siteMessages } from "./messages";
 import { PLANNED } from "./planned";
 import { textOf } from "./text";
 
-export type OutlineHeading = { depth: 2 | 3; id: string; text: string };
+// `tab` marks an h3 that the page shows as a tab of its section, not as a heading of its own.
+export type OutlineHeading = { depth: 2 | 3; id: string; text: string; tab?: true };
 
 declare module "vfile" {
   interface DataMap {
@@ -156,14 +157,84 @@ const remarkTemplate: Plugin<[TemplateOptions], Root> = (options) => (tree) => {
   tree.children = [...before, ...tree.children, ...after];
 };
 
-/** The remark plugins every use of a page's source shares. */
-export function pagePlugins(options: TemplateOptions) {
-  return [remarkGfm, [remarkTemplate, options], remarkHeadingIds] as const;
+type TabBlock = { heading: Heading; from: number; to: number };
+type TabGroup = { from: number; to: number; label: string; blocks: TabBlock[] };
+
+const isPreview = (node: RootContent) =>
+  node.type === "mdxJsxFlowElement" && node.name === "ComponentPreview";
+
+// Smart grouping: a section whose h3 parts are each a live example is one set of alternatives, so
+// the page shows them as tabs and not as a long run of headings. Two or more parts are needed, and
+// every one must hold an example; a section with a FAQ or prose parts stays as it is.
+function tabGroups(tree: Root): TabGroup[] {
+  const kids = tree.children;
+  const groups: TabGroup[] = [];
+  let label = "";
+  let at = 0;
+  while (at < kids.length) {
+    const node = kids[at]!;
+    if (node.type === "heading" && node.depth === 2) label = textOf(node);
+    if (!(node.type === "heading" && node.depth === 3)) {
+      at++;
+      continue;
+    }
+    // From this h3 to the end of its h2 section: the parts, each ending where the next h3 starts.
+    let end = at;
+    while (end < kids.length) {
+      const next = kids[end]!;
+      if (next.type === "heading" && next.depth <= 2) break;
+      end++;
+    }
+    const blocks: TabBlock[] = [];
+    for (let index = at; index < end; index++) {
+      const child = kids[index]!;
+      if (child.type === "heading" && child.depth === 3) {
+        blocks.push({ heading: child, from: index, to: index + 1 });
+      } else blocks.at(-1)!.to = index + 1;
+    }
+    const tabs = blocks.every((block) => kids.slice(block.from, block.to).some(isPreview));
+    if (blocks.length >= 2 && tabs) groups.push({ from: at, to: end, label, blocks });
+    at = end;
+  }
+  return groups;
 }
 
-/** The same, plus the plugin that only rendering needs. */
+// Marks, in the outline, the headings that become tabs. The tree is left as it is, so the search
+// index and the Markdown export still see every heading and every example.
+const remarkTabFlags: Plugin<[], Root> = () => (tree, file) => {
+  const ids = new Set(
+    tabGroups(tree).flatMap((group) =>
+      group.blocks.map(
+        (block) => (block.heading.data?.hProperties as { id?: string } | undefined)?.id,
+      ),
+    ),
+  );
+  for (const heading of file.data.headings ?? []) if (ids.has(heading.id)) heading.tab = true;
+};
+
+// Wraps each group in <ExampleTabs>, one <ExampleTab> per part. The part keeps its h3 as its first
+// child, so its anchor still exists; the page hides it and opens the tab for a link to it.
+const remarkExampleTabs: Plugin<[], Root> = () => (tree) => {
+  for (const group of tabGroups(tree).reverse()) {
+    const tabs = jsx("ExampleTabs", { label: group.label });
+    tabs.children = group.blocks.map((block) => {
+      const { id } = block.heading.data!.hProperties as { id: string };
+      const tab = jsx("ExampleTab", { id, label: textOf(block.heading) });
+      tab.children = tree.children.slice(block.from, block.to) as never;
+      return tab;
+    }) as never;
+    tree.children.splice(group.from, group.to - group.from, tabs);
+  }
+};
+
+/** The remark plugins every use of a page's source shares. */
+export function pagePlugins(options: TemplateOptions) {
+  return [remarkGfm, [remarkTemplate, options], remarkHeadingIds, remarkTabFlags] as const;
+}
+
+/** The same, plus the plugins that only rendering needs. */
 export function renderPlugins(options: TemplateOptions) {
-  return [...pagePlugins(options), remarkCodeBlocks] as const;
+  return [...pagePlugins(options), remarkExampleTabs, remarkCodeBlocks] as const;
 }
 
 /** The syntax tree of a page, template included, and its h2 and h3 headings. */
