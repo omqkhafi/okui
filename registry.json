@@ -574,6 +574,11 @@
           "path": "registry/okui/lib/shortcut.ts",
           "type": "registry:lib",
           "target": "lib/okui/shortcut.ts"
+        },
+        {
+          "path": "registry/okui/lib/url.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/url.ts"
         }
       ]
     },

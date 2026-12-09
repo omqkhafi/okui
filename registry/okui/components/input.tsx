@@ -25,7 +25,12 @@
 // SOFTWARE.
 "use client";
 
-import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
+import {
+  Cancel01Icon,
+  Link01Icon,
+  LinkSquare02Icon,
+  Search01Icon,
+} from "@hugeicons/core-free-icons";
 import {
   Autocomplete,
   AutocompleteContent,
@@ -58,6 +63,15 @@ import {
   type Shortcut,
 } from "@/lib/okui/shortcut";
 import { useTextRules, type Characters, type Script } from "@/lib/okui/text-rules";
+import {
+  completeUrl,
+  defaultProtocol,
+  OPENABLE_PROTOCOLS,
+  protocolOf,
+  resolveProtocols,
+  urlProblem,
+  type ProtocolSet,
+} from "@/lib/okui/url";
 import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -141,6 +155,26 @@ type InputProps = Omit<
    * not language. Turn it on for any other field, such as a username; `false` lets one of those
    * follow the language instead. An email field with suggestions is always at the left. */
   alwaysLeft?: boolean;
+  /** For `type="url"`: the protocol written in front of a link that has none once the person leaves
+   * the field, so `example.com` is held as `https://example.com`. Any name, like `"redis"`. `false`
+   * writes none. Left out, it is `https` when the field accepts it, else `http`, else none, so a
+   * database field does not guess one. With a `prefix` nothing is written, because the prefix is
+   * the start of the link. */
+  protocol?: string | false;
+  /** For `type="url"`: the protocols the field accepts, `["https", "http"]` unless it is told
+   * others, or the name of a list: `"web"`, or `"database"` for postgres, mysql, mongodb, redis and
+   * the like. Anything else (`javascript:`, `ftp://`) makes the field invalid when it is left. */
+  protocols?: readonly string[] | ProtocolSet;
+  /** For `type="url"`: the protocols the button of `openable` opens, `https`, `http`, `mailto` and
+   * `tel` unless it is told others. A database link is for a client, not for a tab, so it gets
+   * no button. */
+  openProtocols?: readonly string[];
+  /** For `type="url"`: trims the link and writes its protocol and host in lower case when the
+   * field is left. On by default; `false` leaves what was typed. */
+  normalize?: boolean;
+  /** For `type="url"`: a button at the end that opens the link in a new tab, once it is a link the
+   * field accepts. Off by default. */
+  openable?: boolean;
   /** Shows a button that clears the field, once it has text. Off by default. */
   clearable?: boolean;
   /** For an email field (`type="email"`, `autoComplete="email"`, or a name that is just "Email"):
@@ -208,7 +242,12 @@ type AdornProps =
   | "debounce"
   | "prefix"
   | "suffix"
-  | "affixConflict";
+  | "affixConflict"
+  | "protocol"
+  | "protocols"
+  | "openProtocols"
+  | "normalize"
+  | "openable";
 
 // The types a rule can hold. An email, a number, a date or a time is not free text.
 const RULED_TYPES = new Set(["text", "search", "tel", "url", "password"]);
@@ -270,13 +309,13 @@ const FILE = "file:me-2 file:border-0 file:bg-transparent file:text-sm file:font
 // The clear button of a clearable field sits inside its end edge, so the text stops short of it.
 // A search field has its own native button in some browsers, which would double it. `room` is the
 // padding the text keeps clear of it, in spacing units.
-const CLEAR: Record<Size, { box: string; end: string; room: number }> = {
-  xs: { box: "size-5", end: "end-0.5", room: 6 },
-  sm: { box: "size-6", end: "end-1", room: 8 },
-  default: { box: "size-6", end: "end-1", room: 8 },
-  lg: { box: "size-6", end: "end-1.5", room: 9 },
-  xl: { box: "size-7", end: "end-1.5", room: 10 },
-  "2xl": { box: "size-8", end: "end-2", room: 12 },
+const CLEAR: Record<Size, { box: string; end: string; room: number; unit: number }> = {
+  xs: { box: "size-5", end: "end-0.5", room: 6, unit: 5 },
+  sm: { box: "size-6", end: "end-1", room: 8, unit: 6 },
+  default: { box: "size-6", end: "end-1", room: 8, unit: 6 },
+  lg: { box: "size-6", end: "end-1.5", room: 9, unit: 6 },
+  xl: { box: "size-7", end: "end-1.5", room: 10, unit: 7 },
+  "2xl": { box: "size-8", end: "end-2", room: 12, unit: 8 },
 };
 
 // The icon sits inside the start edge, and the text keeps clear of it (`room`, `gap`: spacing
@@ -438,10 +477,16 @@ function AdornedField({
   affixConflict = "shift",
   onSearch,
   debounce,
+  protocol: givenProtocol,
+  protocols: givenProtocols,
+  openProtocols = OPENABLE_PROTOCOLS,
+  normalize = true,
+  openable = false,
   className,
   ref,
   onValueChange,
   onKeyDown,
+  onBlur,
   ...props
 }: Omit<InputProps, "domains" | "addDomains" | "excludeDomains">) {
   const messages = useMessages();
@@ -467,9 +512,52 @@ function AdornedField({
   const hasSuffix = hasAffix(suffix);
   const replace = affixConflict === "replace";
 
+  // A link field: what is typed is completed and checked when the person leaves it.
+  const isUrl = props.type === "url";
+  const protocols = resolveProtocols(givenProtocols);
+  // The browser reads `type="url"` as a web link, and refuses what it does not, like a connection
+  // string with several hosts. A field for more than the web is a text field for a link.
+  const webOnly = protocols.every((one) => ["https", "http"].includes(one.toLowerCase()));
+  const protocol = givenProtocol ?? defaultProtocol(protocols);
+  const [invalid, setInvalid] = React.useState(false);
+  const [typed, setTyped] = React.useState(String(props.value ?? props.defaultValue ?? ""));
+  const current = props.value !== undefined ? String(props.value) : typed;
+  // A prefix is the start of the link, so the link is whole only with it.
+  const prefixText = typeof prefix === "string" ? prefix : "";
+  const whole = (text: string) =>
+    hasPrefix ? prefixText + text : completeUrl(text, { protocol, normalize });
+  const target = whole(current);
+  const kind = protocolOf(target);
+  const openHref =
+    isUrl &&
+    openable &&
+    urlProblem(target, protocols) === null &&
+    kind !== null &&
+    openProtocols.map((one) => one.toLowerCase()).includes(kind)
+      ? target
+      : undefined;
+  const leave = (input: HTMLInputElement) => {
+    const text = input.value;
+    const done = hasPrefix ? (normalize ? text.trim() : text) : whole(text);
+    if (done !== text) {
+      // Written as the browser would write it, so the field and whoever listens both see it.
+      const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+      set?.call(input, done);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    const problem =
+      done.trim() === "" ? null : urlProblem(hasPrefix ? prefixText + done : done, protocols);
+    setInvalid(problem !== null);
+    input.setCustomValidity(problem === null ? "" : messages.invalidUrl);
+  };
+
   // The start edge: the icon you gave, the magnifier of a search field, or a spinner, then the
   // prefix. With `replace` the prefix takes the icon's place, and a spinner still shows.
-  const given = icon === false ? null : (icon ?? (isSearch ? <Icon icon={Search01Icon} /> : null));
+  const given =
+    icon === false
+      ? null
+      : (icon ??
+        (isSearch ? <Icon icon={Search01Icon} /> : isUrl ? <Icon icon={Link01Icon} /> : null));
   const shown = replace && hasPrefix ? null : given;
   // With no icon, a spinner has no room of its own until it runs: the field is as plain as one with
   // no `loading` at all, and when it starts the text moves over and the spinner fades in.
@@ -540,9 +628,13 @@ function AdornedField({
   const padStart = hasPrefix
     ? `calc(var(--ok-start) + ${space(ADORN[size].gap)})`
     : space(holds ? ADORN[size].room : ADORN[size].base);
+  // The open button makes room for itself once there is a link to open.
+  const open = openHref !== undefined ? CLEAR[size].unit + 1.5 : 0;
   const padEnd = hasSuffix
-    ? `calc(var(--ok-suffix) + ${space(room)})`
-    : space(keyCap || clearable ? (wide ? KBD_WIDE_ROOM : CLEAR[size].room) : ADORN[size].base);
+    ? `calc(var(--ok-suffix) + ${space(room + open)})`
+    : space(
+        (keyCap || clearable ? (wide ? KBD_WIDE_ROOM : CLEAR[size].room) : ADORN[size].base) + open,
+      );
   const measured = {
     "--ok-start": startWidth > 0 ? `${startWidth}px` : GUESS_START,
     "--ok-suffix": suffixWidth > 0 ? `${suffixWidth + 6}px` : GUESS_SUFFIX,
@@ -572,9 +664,15 @@ function AdornedField({
             "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
           className,
         )}
+        aria-invalid={props["aria-invalid"] ?? (invalid ? true : undefined)}
         onValueChange={(...args) => {
           onValueChange?.(...args);
           search.changed(args[0]);
+          if (isUrl) setTyped(args[0]);
+        }}
+        onBlur={(event) => {
+          onBlur?.(event);
+          if (isUrl && !event.defaultPrevented) leave(event.currentTarget);
         }}
         onKeyDown={(event) => {
           onKeyDown?.(event);
@@ -589,6 +687,12 @@ function AdornedField({
           }
         }}
         {...props}
+        // With a prefix, what is typed is not a whole link, and with a protocol beyond the web the
+        // browser would not know it, so it is not asked to check it as one. The field is checked
+        // here, as the whole link.
+        {...(isUrl && (hasPrefix || !webOnly)
+          ? { type: "text", inputMode: "url", alwaysLeft: true }
+          : null)}
       />
       {hasStart ? (
         <div
@@ -609,7 +713,7 @@ function AdornedField({
           ) : null}
         </div>
       ) : null}
-      {hasSuffix || keyCap || clearable ? (
+      {hasSuffix || keyCap || clearable || openable ? (
         <div
           data-slot="input-end"
           className={cn("absolute inset-y-0 flex items-center gap-1.5", CLEAR[size].end)}
@@ -623,6 +727,21 @@ function AdornedField({
             >
               {suffix}
             </span>
+          ) : null}
+          {openHref !== undefined ? (
+            <a
+              href={openHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={messages.openLink}
+              className={cn(
+                "ok-press ok-focus-ring ok-hover inline-flex shrink-0 items-center justify-center rounded-(--ok-radius-control) text-muted-foreground transition-colors hover:text-foreground",
+                CLEAR[size].box,
+              )}
+              onClick={() => emit("press", { source: "pointer" })}
+            >
+              <Icon icon={LinkSquare02Icon} className="size-4" />
+            </a>
           ) : null}
           {keyCap || clearable ? (
             // The key cap and the clear button take turns in one place, which is as wide as the
@@ -667,6 +786,11 @@ function Input({
   shortcut,
   onSearch,
   debounce,
+  protocol,
+  protocols,
+  openProtocols,
+  normalize,
+  openable,
   ...props
 }: InputProps) {
   const domains = resolveEmailDomains(base, addDomains, excludeDomains);
@@ -678,6 +802,7 @@ function Input({
     const { type, characters, symbols, script, numerals, alwaysLeft, ...address } = props;
     void [type, characters, symbols, script, numerals, alwaysLeft];
     void [icon, loading, shortcut, onSearch, debounce, clearable, prefix, affixConflict];
+    void [protocol, protocols, openProtocols, normalize, openable];
     return (
       <EmailField
         {...(address as EmailFieldProps)}
@@ -699,7 +824,9 @@ function Input({
     loading !== undefined ||
     shortcut ||
     hasAffix(prefix) ||
-    hasAffix(suffix);
+    hasAffix(suffix) ||
+    // A link field is completed and checked when it is left.
+    props.type === "url";
   if (!adorned) {
     return (
       <InputControl
@@ -722,6 +849,11 @@ function Input({
       prefix={prefix}
       suffix={suffix}
       affixConflict={affixConflict}
+      protocol={protocol}
+      protocols={protocols}
+      openProtocols={openProtocols}
+      normalize={normalize}
+      openable={openable}
       onSearch={onSearch}
       debounce={debounce}
       className={className}

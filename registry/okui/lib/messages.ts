@@ -47,6 +47,10 @@ export type Messages = {
   avatarShowFewer: string;
   clear: string;
   search: string;
+  /** The name of the button of a link field that opens the link in a new tab. */
+  openLink: string;
+  /** Said by a link field when what is typed is not a link it accepts. */
+  invalidUrl: string;
   /** The name of the list of addresses an email Input suggests. */
   emailSuggestions: string;
   tooltipPlainText: string;
@@ -90,6 +94,8 @@ export const en: Messages = {
   avatarShowFewer: "Show fewer",
   clear: "Clear",
   search: "Search",
+  openLink: "Open link",
+  invalidUrl: "Enter a valid link",
   emailSuggestions: "Email suggestions",
   tooltipPlainText:
     "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
@@ -144,6 +150,8 @@ export const ar: Messages = {
   avatarShowFewer: "عرض أقل",
   clear: "مسح",
   search: "بحث",
+  openLink: "فتح الرابط",
+  invalidUrl: "أدخل رابطًا صالحًا",
   emailSuggestions: "اقتراحات البريد الإلكتروني",
   tooltipPlainText:
     "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",

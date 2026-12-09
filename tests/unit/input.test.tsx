@@ -343,6 +343,7 @@ describe("registry items", () => {
       "lib/okui/digits.ts",
       "lib/okui/text-rules.ts",
       "lib/okui/shortcut.ts",
+      "lib/okui/url.ts",
     ]);
   });
 
