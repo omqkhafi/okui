@@ -5,13 +5,16 @@ import ExampleControlled from "./controlled";
 import ExampleCustomDay from "./custom-day";
 import ExampleDisabled from "./disabled";
 import ExampleFixedWeeks from "./fixed-weeks";
+import ExampleHeading from "./heading";
 import ExampleLimits from "./limits";
 import ExampleMultiple from "./multiple";
 import ExampleRange from "./range";
 import ExampleRangeLimits from "./range-limits";
 import ExampleReadOnly from "./read-only";
 import ExampleSelects from "./selects";
-import ExampleSizes from "./sizes";
+import ExampleSizesDefault from "./sizes-default";
+import ExampleSizesLg from "./sizes-lg";
+import ExampleSizesSm from "./sizes-sm";
 import ExampleWeekStart from "./week-start";
 
 export const examples = {
@@ -20,12 +23,15 @@ export const examples = {
   "custom-day": ExampleCustomDay,
   disabled: ExampleDisabled,
   "fixed-weeks": ExampleFixedWeeks,
+  heading: ExampleHeading,
   limits: ExampleLimits,
   multiple: ExampleMultiple,
   range: ExampleRange,
   "range-limits": ExampleRangeLimits,
   "read-only": ExampleReadOnly,
   selects: ExampleSelects,
-  sizes: ExampleSizes,
+  "sizes-default": ExampleSizesDefault,
+  "sizes-lg": ExampleSizesLg,
+  "sizes-sm": ExampleSizesSm,
   "week-start": ExampleWeekStart,
 } as const;

@@ -33,7 +33,7 @@ Props of the UI SDK Calendar pass through. The ones below are the ones to know.
 | `onMonthChange`    | `(month, details) => void`                       | none                                   | Called when the month shown wants to change: the buttons, a key, a press on a day of another month, or a select.                                                                          |
 | `months`           | `number`                                         | `1`                                    | How many months are shown side by side.                                                                                                                                                   |
 | `pageBy`           | `"month" \| "page"`                              | `"month"`                              | Whether the buttons and keys turn one month or all the months shown.                                                                                                                      |
-| `selects`          | `boolean`                                        | `false`                                | A month select and a year select in place of the heading, to jump far, as for a birthday.                                                                                                 |
+| `selects`          | `boolean`                                        | `true` for one month                   | A month select and a year select in place of the heading, to jump far, as for a birthday. Off by default when `months` is more than one.                                                  |
 | `size`             | `"sm" \| "default" \| "lg"`                      | `"default"`                            | The size of a day.                                                                                                                                                                        |
 | `renderDay`        | `(state) => ReactNode`                           | the day's number                       | What a day shows, from its state: `label`, `date`, `selected`, `today`, `outside`, `disabled` and more.                                                                                   |
 | `min`              | `string`                                         | none                                   | The earliest date that can be chosen. Keys and the previous button stop there.                                                                                                            |
@@ -64,7 +64,7 @@ The header, the weekdays and the weeks without the root: what `Calendar` renders
 
 ## Usage {/* #usage */}
 
-Installing Calendar also installs Foundation, Button and Icon, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `calendar.tsx`.
+Installing Calendar also installs Foundation, Button, Icon and Select (with what Select needs), and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `calendar.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.
@@ -106,15 +106,31 @@ Choose a date, then use the buttons to change the month. The arrow keys move thr
 
 ### Month and year selects {/* #selects */}
 
-`selects` puts a month and a year select where the heading was, for a date far from today, such as a birthday. The years run from `min` to `max`, or ten either side of the year shown.
+By default a one-month calendar shows a month select and a year select where the heading would be, so a date far from today, such as a birthday, is a few keystrokes away. With several months there is one heading over them, so `selects` is off; set it yourself to change either. They are Selects: the month is a list, and the year is a combobox, so you can type `1985` to reach it instead of scrolling. They stay in step with the arrows and the keys. The years run from `min` to `max`, or ten either side of the year shown.
 
 <ComponentPreview name="calendar/selects" />
+
+#### Heading instead {/* #heading */}
+
+`selects={false}` brings back the plain heading with the month and the year.
+
+<ComponentPreview name="calendar/heading" />
 
 ### Sizes {/* #sizes */}
 
 `size` is `sm`, `default` or `lg`. It sizes the days, and the heading and the buttons follow.
 
-<ComponentPreview name="calendar/sizes" />
+#### Small {/* #size-sm */}
+
+<ComponentPreview name="calendar/sizes-sm" />
+
+#### Default {/* #size-default */}
+
+<ComponentPreview name="calendar/sizes-default" />
+
+#### Large {/* #size-lg */}
+
+<ComponentPreview name="calendar/sizes-lg" />
 
 ### Custom days {/* #custom-day */}
 
