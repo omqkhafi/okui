@@ -352,6 +352,8 @@ describe("registry items", () => {
       "lib/okui/inset.ts",
       "components/okui/password-input.tsx",
       "lib/okui/password.ts",
+      "components/okui/code-input.tsx",
+      "lib/okui/code.ts",
     ]);
   });
 

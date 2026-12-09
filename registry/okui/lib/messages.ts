@@ -100,6 +100,10 @@ export type Messages = {
   ruleSymbol: string;
   ruleMet: string;
   ruleUnmet: string;
+  /** The name of a code field when it has no other, and what it says about sending the code again. */
+  verificationCode: string;
+  resendCode: string;
+  resendIn: (time: string) => string;
   /** The name of the list of addresses an email Input suggests. */
   emailSuggestions: string;
   tooltipPlainText: string;
@@ -181,6 +185,9 @@ export const en: Messages = {
   ruleSymbol: "A symbol",
   ruleMet: "met",
   ruleUnmet: "not met",
+  verificationCode: "Verification code",
+  resendCode: "Resend code",
+  resendIn: (time) => `Resend code in ${time}`,
   emailSuggestions: "Email suggestions",
   tooltipPlainText:
     "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
@@ -279,6 +286,9 @@ export const ar: Messages = {
   ruleSymbol: "رمز",
   ruleMet: "مستوفى",
   ruleUnmet: "غير مستوفى",
+  verificationCode: "رمز التحقق",
+  resendCode: "إعادة إرسال الرمز",
+  resendIn: (time) => `إعادة إرسال الرمز بعد ${time}`,
   emailSuggestions: "اقتراحات البريد الإلكتروني",
   tooltipPlainText:
     "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",
