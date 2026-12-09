@@ -1,9 +1,9 @@
-import { Input } from "@/components/okui/input";
+import { PhoneInput } from "@/components/okui/phone-input";
 
 export default function InputTypeTelExample() {
   return (
     <div className="w-full max-w-xs">
-      <Input fullWidth type="tel" aria-label="الهاتف" placeholder="+966 5" />
+      <PhoneInput fullWidth aria-label="الهاتف" placeholder="50 000 0000" />
     </div>
   );
 }

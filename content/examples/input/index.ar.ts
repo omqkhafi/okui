@@ -36,6 +36,18 @@ import ExampleGroupTextareaFooter from "./group-textarea-footer.ar";
 import ExampleGroupTextareaHeader from "./group-textarea-header.ar";
 import ExampleInvalid from "./invalid.ar";
 import ExampleOnValueChange from "./on-value-change.ar";
+import ExamplePhoneCountries from "./phone-countries.ar";
+import ExamplePhoneDefaultCountry from "./phone-default-country.ar";
+import ExamplePhoneExclude from "./phone-exclude.ar";
+import ExamplePhoneFixed from "./phone-fixed.ar";
+import ExamplePhoneFormatOff from "./phone-format-off.ar";
+import ExamplePhoneFormatOwn from "./phone-format-own.ar";
+import ExamplePhoneOpenBoth from "./phone-open-both.ar";
+import ExamplePhoneOpenTel from "./phone-open-tel.ar";
+import ExamplePhoneOpenWhatsapp from "./phone-open-whatsapp.ar";
+import ExamplePhonePreferred from "./phone-preferred.ar";
+import ExamplePhoneValueE164 from "./phone-value-e164.ar";
+import ExamplePhoneValueNational from "./phone-value-national.ar";
 import ExampleReadOnly from "./read-only.ar";
 import ExampleSearchAll from "./search-all.ar";
 import ExampleSearchDebounce from "./search-debounce.ar";
@@ -133,6 +145,18 @@ export const examples = {
   "group-textarea-header": ExampleGroupTextareaHeader,
   invalid: ExampleInvalid,
   "on-value-change": ExampleOnValueChange,
+  "phone-countries": ExamplePhoneCountries,
+  "phone-default-country": ExamplePhoneDefaultCountry,
+  "phone-exclude": ExamplePhoneExclude,
+  "phone-fixed": ExamplePhoneFixed,
+  "phone-format-off": ExamplePhoneFormatOff,
+  "phone-format-own": ExamplePhoneFormatOwn,
+  "phone-open-both": ExamplePhoneOpenBoth,
+  "phone-open-tel": ExamplePhoneOpenTel,
+  "phone-open-whatsapp": ExamplePhoneOpenWhatsapp,
+  "phone-preferred": ExamplePhonePreferred,
+  "phone-value-e164": ExamplePhoneValueE164,
+  "phone-value-national": ExamplePhoneValueNational,
   "read-only": ExampleReadOnly,
   "search-all": ExampleSearchAll,
   "search-debounce": ExampleSearchDebounce,

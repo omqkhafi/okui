@@ -111,6 +111,30 @@ related:
 
 زر `button` أصلي. وأبناؤه يحلّون محل الأيقونة الافتراضية.
 
+### PhoneInput {/* #api-phone-input */}
+
+حقل هاتف مع دولة، من `@/components/okui/phone-input`. هو `Input` بـ`type="tel"`، فيقبل خصائص `Input` التي تنطبق على حقل نص، ويضيف ما يلي. أما `prefix` و`characters` و`symbols` و`script` و`numerals` وخيارات الروابط فهي له ولا تُقبل.
+
+<PropsTable>
+
+| الخاصية              | النوع                                                       | الافتراضي                             | الوصف                                                                                                             |
+| -------------------- | ----------------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `defaultCountry`     | `string`                                                    | أول `preferredCountries`، وإلا `"SA"` | رمز ISO للدولة قبل أن يختار الشخص دولة.                                                                           |
+| `country`            | `string`                                                    | بلا                                   | الدولة، حين تمسكها بنفسك. تُستعمل مع `onCountryChange`.                                                            |
+| `onCountryChange`    | `(country: string) => void`                                 | بلا                                   | يُستدعى برمز ISO حين تتغير الدولة: من القائمة، أو برقم لُصق بمفتاح دولة أخرى.                                       |
+| `countries`          | `string[]`                                                  | كل الدول                              | الدول التي يختار منها الشخص. دولة واحدة ثابتة: يظهر مفتاحها ولا قائمة.                                            |
+| `excludeCountries`   | `string[]`                                                  | بلا                                   | دول تُحذف من القائمة.                                                                                              |
+| `preferredCountries` | `string[]`                                                  | بلا                                   | دول تظهر أولًا في مجموعة خاصة بها وبهذا الترتيب. و`GULF_COUNTRIES` من `@/lib/okui/countries` هي دول الخليج الست.   |
+| `format`             | `string \| false`                                           | تجميع الدولة                          | كيف تُجمَّع الأرقام أثناء الكتابة: `#` رقم، وما سواه يُكتب كما هو. و`false` يكتب الأرقام كما هي.                      |
+| `valueFormat`        | `"national" \| "e164"`                                      | `"national"`                          | ما يستلمه `value` و`onValueChange` والنموذج: الأرقام المكتوبة، أو الرقم كاملًا بمفتاحه `+966501234567`.            |
+| `value`              | `string`                                                    | بلا                                   | الرقم، بالصيغة التي يقولها `valueFormat`. والرقم الذي يبدأ بـ`+` أو `00` يُقرأ لدولته.                             |
+| `defaultValue`       | `string`                                                    | بلا                                   | الرقم قبل أن يُكتب شيء.                                                                                            |
+| `onValueChange`      | `(value: string, phone: PhoneNumber) => void`               | بلا                                   | يُستدعى بالرقم وبكل ما يُعرف عنه: `country` و`dialCode` و`national` و`e164` و`valid`.                               |
+| `name`               | `string`                                                    | بلا                                   | الاسم الذي يرسل به النموذج الرقم، بالصيغة التي يقولها `valueFormat`. وليس للحقل الظاهر اسم، فلا يُرسل الرقم مرتين. |
+| `openable`           | `boolean \| "tel" \| "whatsapp" \| ("tel" \| "whatsapp")[]` | `false`                               | أزرار عند النهاية تتصل بالرقم أو تفتح محادثة واتساب معه، حين يكتمل. و`true` هي `"tel"`.                           |
+
+</PropsTable>
+
 ## الاستخدام {/* #usage */}
 
 يثبّت تثبيت حقل الإدخال معه الأساس والتغذية الراجعة والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`@hugeicons/core-free-icons` و`class-variance-authority`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. ولا يعتمد على الزر ولا على منطقة النص.
@@ -536,6 +560,86 @@ import { Label } from "@/components/okui/label";
 ## حقل هاتف {/* #type-tel */}
 
 <ComponentPreview name="input/type-tel" />
+
+`type="tel"` على `Input` حقل نص عادي بلوحة أرقام الهاتف: يُقرأ من اليسار إلى اليمين، ويكتب الأرقام غربية، ويقبل كل خيارات حقل النص. أما الرقم مع دولته فهو `PhoneInput`، وهو `Input` ويضيف الخيارات التالية. مفتاح الدولة عند البداية، ومع أكثر من دولة يفتح قائمة يُبحث فيها باسم الدولة، بلغة الصفحة، أو بمفتاحها. وما يُكتب هو الرقم المحلي، يُكتب مجمّعًا أثناء الكتابة.
+
+### الدولة {/* #phone-country */}
+
+`defaultCountry` هي الدولة قبل أن يختار الشخص، `"SA"` ما لم تبدأ `preferredCountries` بغيرها. و`country` و`onCountryChange` تمسكانها بنفسك. والدولة الواحدة ثابتة: يظهر مفتاحها ولا قائمة.
+
+#### دولة افتراضية {/* #phone-country-default */}
+
+<ComponentPreview name="input/phone-default-country" />
+
+#### دولة ثابتة {/* #phone-country-fixed */}
+
+<ComponentPreview name="input/phone-fixed" />
+
+### أي الدول {/* #phone-countries */}
+
+كل الدول في القائمة. تحصرها `countries` فيما تسمّيه، وتحذف `excludeCountries` بعضها، وتضع `preferredCountries` بعضها أولًا في مجموعة خاصة. وكلها تقبل رموز ISO.
+
+#### بعضها فقط {/* #phone-countries-only */}
+
+<ComponentPreview name="input/phone-countries" />
+
+#### حذف بعضها {/* #phone-countries-exclude */}
+
+<ComponentPreview name="input/phone-exclude" />
+
+#### الشائعة أولًا {/* #phone-countries-preferred */}
+
+`GULF_COUNTRIES` هي دول الخليج الست، من `@/lib/okui/countries`.
+
+<ComponentPreview name="input/phone-preferred" />
+
+### التجميع {/* #phone-format */}
+
+تُكتب الأرقام مجمّعة أثناء الكتابة كما تكتبها الدولة: `50 123 4567` للسعودية. والدولة التي لا تجميع لها تُكتب كما أُدخلت. و`format` يضع تجميعًا: `#` رقم، وما سواه يُكتب كما هو. و`format={false}` يوقف التجميع. ويبقى المؤشر مع رقمه.
+
+#### تجميعك {/* #phone-format-own */}
+
+<ComponentPreview name="input/phone-format-own" />
+
+#### بلا تجميع {/* #phone-format-off */}
+
+<ComponentPreview name="input/phone-format-off" />
+
+### الكتابة واللصق {/* #phone-paste */}
+
+الرقم الملصوق بمفتاح دولته، `+966 50 123 4567` أو `00966501234567`، يُقرأ لتلك الدولة: يُنزع المفتاح، وتنتقل القائمة إلى الدولة، ويُستدعى `onCountryChange`. ومفتاح ليس لأي دولة في القائمة لا يُعدّ مفتاحًا. و`0` أو `1` أمام الرقم المحلي، وهي بادئة الاتصال المحلي التي تسقط في الخارج، تُنزع حين يتبعها رقم، فـ`0501234567` هو `501234567`. وتُكتب الأرقام من أي نظام أرقامًا غربية، ويسقط ما ليس رقمًا. ويُحصر الرقم في أكثر ما تملكه الدولة من أرقام.
+
+### القيمة {/* #phone-value */}
+
+القيمة هي الرقم المحلي، الأرقام التي كتبها الشخص، وهي ما يستلمه النموذج. و`valueFormat="e164"` يجعلها الرقم كاملًا بمفتاحه، وهو ما يحتاجه الخادم أو خدمة الرسائل. ويستلم `onValueChange` الرقم وكل ما يُعرف عنه، بأي صيغة كان.
+
+#### محلي {/* #phone-value-national */}
+
+<ComponentPreview name="input/phone-value-national" />
+
+#### رقم كامل {/* #phone-value-e164 */}
+
+<ComponentPreview name="input/phone-value-e164" />
+
+### الفحص {/* #phone-validity */}
+
+حين يغادر الشخص الحقل تُفحص الأرقام على الأطوال التي تملكها الدولة: تسعة للسعودية، وثمانية أو تسعة للإمارات، وعشرة للولايات المتحدة. والرقم الذي لا يناسب يجعل الحقل غير صالح: يُضبط `aria-invalid` ويُخبَر النموذج بالرسالة «أدخل رقم هاتف صالحًا». ولا يمنع الحقل الكتابة، وما إن يصير غير صالح حتى يُفحص ثانية أثناء الكتابة. والدولة التي لا أطوال لها في الجدول تقبل أي طول يمكن أن يكون لرقم. ولا يُفحص الحقل وهو فارغ: `required` لذلك.
+
+### الاتصال وواتساب {/* #phone-open */}
+
+يضيف `openable` زرًا عند النهاية حين يكتمل الرقم. `"tel"` يتصل به، و`"whatsapp"` يفتح محادثة معه في تبويب جديد، وقائمة تُظهر الاثنين. و`true` هي `"tel"`.
+
+#### اتصال {/* #phone-open-tel */}
+
+<ComponentPreview name="input/phone-open-tel" />
+
+#### واتساب {/* #phone-open-whatsapp */}
+
+<ComponentPreview name="input/phone-open-whatsapp" />
+
+#### الاثنان {/* #phone-open-both */}
+
+<ComponentPreview name="input/phone-open-both" />
 
 ## حقل رقم {/* #type-number */}
 
