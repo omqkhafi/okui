@@ -7,9 +7,12 @@ import { Icon } from "@/components/okui/icon";
 import type { Page } from "../../_lib/content";
 import { localePath } from "../../_lib/locale";
 import { pageToMarkdown } from "../../_lib/markdown";
-import { REPO_BRANCH, REPO_URL, siteMessages } from "../../_lib/messages";
+import { siteMessages } from "../../_lib/messages";
+import { pageJsonLd } from "../../_lib/jsonld";
 import { getNeighbours } from "../../_lib/nav";
+import { REPO_BRANCH, REPO_URL } from "../../_lib/site";
 import { CopyButton } from "../copy-button";
+import { JsonLd } from "../json-ld";
 import { PageContent } from "../mdx/page-content";
 import { StatusBadge } from "../status-badge";
 import { ScrollKeeper } from "./scroll-keeper";
@@ -24,6 +27,7 @@ export function DocPage({ page }: { page: Page }) {
   const { previous, next } = getNeighbours(locale, page.path);
   return (
     <SiteFrame locale={locale} current={page.path}>
+      <JsonLd data={pageJsonLd(page)} />
       <div className="docs">
         <div className="docs-sidebar">
           <ScrollKeeper className="docs-sidebar-scroll">

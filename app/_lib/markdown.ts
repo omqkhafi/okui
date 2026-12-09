@@ -13,8 +13,7 @@ import { plannedItems } from "./planned";
 import { getInstallPlan } from "./registry-files";
 import { getReadingOrder } from "./nav";
 import { siteMessages } from "./messages";
-
-const CLI = "bunx --bun shadcn@latest add";
+import { INSTALL_COMMAND, installToken } from "./site";
 
 function attribute(node: MdxJsxFlowElement, name: string): string {
   const found = node.attributes.find(
@@ -71,7 +70,7 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
       const item = attribute(node, "item");
       const plan = getInstallPlan(item);
       return [
-        code(`${CLI} @okui/${item}`, "bash"),
+        code(`${INSTALL_COMMAND} ${installToken(item)}`, "bash"),
         text(`${m.manual}: ${m.copyFiles}.`),
         list(plan.files.map((file) => [text(`${file.target} (${file.lines} ${m.lines})`)])),
       ];
@@ -173,7 +172,20 @@ function transform(node: Nodes, page: Page): void {
   }
 }
 
+const converted = new WeakMap<Page, string>();
+
+// The twin, llms-full.txt and "Copy page" all ask for the same page; convert it once. Pages are
+// cached outside development, so the same object comes back.
 export function pageToMarkdown(page: Page): string {
+  let markdown = converted.get(page);
+  if (markdown === undefined) {
+    markdown = convert(page);
+    converted.set(page, markdown);
+  }
+  return markdown;
+}
+
+function convert(page: Page): string {
   const tree = structuredClone(page.tree) as Root;
   transform(tree, page);
   tree.children = [

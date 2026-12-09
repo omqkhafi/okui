@@ -331,3 +331,17 @@ A native `button`. Its children replace the default icon.
 ## Press feedback and sound {/* #feedback */}
 
 `InputClear` emits `press` through the feedback seam once per activation, as Button does. With no provider, it is a no-op.
+
+## FAQ {/* #faq */}
+
+### Which direction does text typed into an Input follow? {/* #faq-direction */}
+
+Free text, which is `text` and `search`, has `dir="auto"` and follows the first strong letter typed. Identity values such as `email`, `url`, `tel`, `number`, passwords and codes have `dir="ltr"` and sit at the start edge of the page.
+
+### Does an Input show Arabic digits or Western digits? {/* #faq-digits */}
+
+Western digits, by default and in every language. `normalizeDigits` turns typed and pasted Eastern Arabic digits into Western ones, and it is on by default for `type="tel"`.
+
+### Does an Input need a label? {/* #faq-label */}
+
+Yes. An Input needs a visible Label or an `aria-label`. In development, an unnamed Input outside a Field logs a warning.

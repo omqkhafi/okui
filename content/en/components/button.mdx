@@ -302,3 +302,17 @@ A bordered, muted box for static text inside a group.
 ## Press feedback and sound {/* #feedback */}
 
 Button emits `press` through the feedback seam once per activation: when a pointer press starts, or on click for the keyboard. It emits `success` and `error` only when the button shows that result. Presses made by an agent carry `source: "agent"`, so a sound handler can stay silent, and they still animate. With no provider, all of it is a no-op.
+
+## FAQ {/* #faq */}
+
+### Does Button have asChild? {/* #faq-as-child */}
+
+No. Button is built on the UI SDK Button and renders a native `button`. To render a link, pass an element to `render`: it keeps its `href` and link semantics and takes the same press feedback.
+
+### How do I stop a button from being pressed twice while it saves? {/* #faq-pending */}
+
+Return a Promise from `onClick`. The button stays pending until the Promise settles: it keeps focus, ignores further presses, sets `aria-busy` and `aria-disabled`, and shows a spinner on its own.
+
+### How can a disabled button explain why it is unavailable? {/* #faq-disabled-reason */}
+
+Set `focusableWhenDisabled`. The button stays in the tab order with `aria-disabled` instead of the native attribute, so it can be focused and described, and presses still do nothing.

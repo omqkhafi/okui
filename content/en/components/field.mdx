@@ -1,6 +1,6 @@
 ---
 title: Field
-description: A control with its label, description and errors. Field wires them together, shows errors in Arabic and English after a submit, and lays out fields, groups and sets.
+description: A control with its label, description and errors; Field wires them together, shows errors in Arabic and English after a submit, and lays out fields, groups and sets.
 kind: component
 group: components
 order: 6
@@ -489,3 +489,17 @@ The texts have no full stop at the end, no field name and no "please", so they s
 | `fieldErrors.rangeOverflow`              | Above `max`. A function of the formatted maximum.                                                                          |
 | `fieldErrors.stepMismatch`               | Not on a step. A function of the two nearest values. `stepMismatchFallback` is used when they cannot be computed.          |
 | `fieldErrors.badInput`                   | The browser cannot read the value. One text for `number` and one for the rest.                                             |
+
+## FAQ {/* #faq */}
+
+### When does a Field show its errors? {/* #faq-when-errors */}
+
+After a submit attempt. Then they update live as the value changes, and they clear when the value is fixed. This is the rule of UI SDK, and Field follows it.
+
+### Can I use Field with a form library or a schema validator? {/* #faq-form-library */}
+
+Yes. `errors` takes what a form library or a Standard Schema validator reports: objects with a `message`, or plain strings. Field does not depend on Input, so it works with any control that is built on UI SDK.
+
+### In which language are the error texts? {/* #faq-language */}
+
+In the page language, in Arabic and in English. Teams replace any text with the `messages` prop of `MessagesProvider`, which is keyed by language and may name only the entries that differ.

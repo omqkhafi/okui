@@ -16,6 +16,16 @@ const config: NextConfig = {
       "./content/**/*",
     ],
   },
+  async rewrites() {
+    // `/en/components/button.md` is the Markdown twin of `/en/components/button`; the route that
+    // serves it lives under /twin. `Accept: text/markdown` reaches the same route from proxy.ts.
+    return {
+      beforeFiles: [
+        { source: "/:locale(en|ar).md", destination: "/twin/:locale" },
+        { source: "/:locale(en|ar)/:path+.md", destination: "/twin/:locale/:path+" },
+      ],
+    };
+  },
   async headers() {
     return [
       {
