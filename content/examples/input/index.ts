@@ -50,6 +50,24 @@ import ExampleNumberStepper from "./number-stepper";
 import ExampleNumberUnit from "./number-unit";
 import ExampleNumberValue from "./number-value";
 import ExampleOnValueChange from "./on-value-change";
+import ExamplePasswordConfirm from "./password-confirm";
+import ExamplePasswordGenerate from "./password-generate";
+import ExamplePasswordGenerateOwn from "./password-generate-own";
+import ExamplePasswordHideOnBlur from "./password-hide-on-blur";
+import ExamplePasswordLength from "./password-length";
+import ExamplePasswordLogin from "./password-login";
+import ExamplePasswordMinStrength from "./password-min-strength";
+import ExamplePasswordNoPaste from "./password-no-paste";
+import ExamplePasswordPeekOff from "./password-peek-off";
+import ExamplePasswordPeekRatio from "./password-peek-ratio";
+import ExamplePasswordPlain from "./password-plain";
+import ExamplePasswordRules from "./password-rules";
+import ExamplePasswordRulesOwn from "./password-rules-own";
+import ExamplePasswordSignup from "./password-signup";
+import ExamplePasswordStrength from "./password-strength";
+import ExamplePasswordStrengthRules from "./password-strength-rules";
+import ExamplePasswordStrengthValue from "./password-strength-value";
+import ExamplePasswordTrim from "./password-trim";
 import ExamplePhoneCountries from "./phone-countries";
 import ExamplePhoneDefaultCountry from "./phone-default-country";
 import ExamplePhoneExclude from "./phone-exclude";
@@ -173,6 +191,24 @@ export const examples = {
   "number-unit": ExampleNumberUnit,
   "number-value": ExampleNumberValue,
   "on-value-change": ExampleOnValueChange,
+  "password-confirm": ExamplePasswordConfirm,
+  "password-generate": ExamplePasswordGenerate,
+  "password-generate-own": ExamplePasswordGenerateOwn,
+  "password-hide-on-blur": ExamplePasswordHideOnBlur,
+  "password-length": ExamplePasswordLength,
+  "password-login": ExamplePasswordLogin,
+  "password-min-strength": ExamplePasswordMinStrength,
+  "password-no-paste": ExamplePasswordNoPaste,
+  "password-peek-off": ExamplePasswordPeekOff,
+  "password-peek-ratio": ExamplePasswordPeekRatio,
+  "password-plain": ExamplePasswordPlain,
+  "password-rules": ExamplePasswordRules,
+  "password-rules-own": ExamplePasswordRulesOwn,
+  "password-signup": ExamplePasswordSignup,
+  "password-strength": ExamplePasswordStrength,
+  "password-strength-rules": ExamplePasswordStrengthRules,
+  "password-strength-value": ExamplePasswordStrengthValue,
+  "password-trim": ExamplePasswordTrim,
   "phone-countries": ExamplePhoneCountries,
   "phone-default-country": ExamplePhoneDefaultCountry,
   "phone-exclude": ExamplePhoneExclude,

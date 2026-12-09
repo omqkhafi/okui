@@ -1,9 +1,9 @@
-import { Input } from "@/components/okui/input";
+import { PasswordInput } from "@/components/okui/password-input";
 
 export default function InputTypePasswordExample() {
   return (
     <div className="w-full max-w-xs">
-      <Input fullWidth type="password" aria-label="Password" placeholder="Password" />
+      <PasswordInput fullWidth aria-label="Password" placeholder="Password" />
     </div>
   );
 }

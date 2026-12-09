@@ -1,0 +1,15 @@
+"use client";
+
+import { useState } from "react";
+
+import { PasswordInput } from "@/components/okui/password-input";
+
+export default function InputPasswordStrengthValueExample() {
+  const [strength, setStrength] = useState(0);
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <PasswordInput fullWidth aria-label="Password" strength onStrengthChange={setStrength} />
+      <output className="text-sm text-muted-foreground">{strength} / 4</output>
+    </div>
+  );
+}
