@@ -1,0 +1,460 @@
+---
+title: Select
+description: A field that picks one value or several from a list in a popup, with options from data or parts, groups, icons, typeahead, a clear button, select all, search, a combobox mode you type in with chips, creating options and custom values, options from a server, long lists, a sheet on small touch screens, and form support.
+kind: component
+group: components
+order: 5.1
+category: forms
+status: new
+item: select
+example: select/basic
+related:
+  - /components/field
+  - /components/input
+  - /components/date-picker
+---
+
+## API reference {/* #api */}
+
+### Select {/* #api-select */}
+
+<PropsTable>
+
+| Prop                                           | Type                                                 | Default             | Description                                                                                                                                                                                                                |
+| ---------------------------------------------- | ---------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`                                        | `ListData`                                           | none                | The options as data: strings, `{ value, label, disabled }`, `{ type: "group", label, items }` and `{ type: "separator" }`. Keeping them on the root makes the labels known before the list opens, including on the server. |
+| `emptyItems`                                   | `ListData`                                           | none                | What the list shows before anything is typed in the search, such as recent choices.                                                                                                                                        |
+| `value`                                        | `T \| null`, or `T[]` with `multiple`                | none                | The choice. Use it with `onValueChange`.                                                                                                                                                                                   |
+| `defaultValue`                                 | same as `value`                                      | none                | The choice before anything is chosen. A form reset returns to it.                                                                                                                                                          |
+| `onValueChange`                                | `(value, details) => void`                           | none                | Called with the new choice, then the details: `details.reason` is `item-press`, `list-navigation`, `clear-press`, `reset`, `restore` or `imperative`, and `details.cancel()` refuses the change.                           |
+| `multiple`                                     | `boolean`                                            | `false`             | Chooses several. The value is an array, and pressing an item toggles it and keeps the list open.                                                                                                                           |
+| `open, defaultOpen, onOpenChange`              | `boolean`, `(open, details) => void`                 | none                | Own the state of the list. `onOpenChangeComplete` runs once the exit animation ends.                                                                                                                                       |
+| `placeholder`                                  | `string`                                             | "Select an option"  | What the field shows while nothing is chosen.                                                                                                                                                                              |
+| `query, defaultQuery, onQueryChange`           | `string`                                             | none                | The text of the search field. Connect them to a loader with `filter={false}`.                                                                                                                                              |
+| `filter`                                       | `"contains" \| "startsWith" \| false \| function`    | `"contains"`        | How typing narrows the list. `false` keeps every item, for results a server already filtered.                                                                                                                              |
+| `status, onLoadMore`                           | `AsyncOptionsStatus`, `() => void`                   | none                | The state of an async loader and what loads the next page when the last result is reached.                                                                                                                                 |
+| `itemToValue, itemToLabel, isItemEqualToValue` | functions                                            | none                | For values that are objects: the string sent with a form, the text shown, and how a copy matches an item.                                                                                                                  |
+| `onHighlight`                                  | `(value, details) => void`                           | none                | Called as the highlight moves, for a virtualizer to bring the row into view.                                                                                                                                               |
+| `loop`                                         | `boolean`                                            | `true`              | Whether the arrow keys wrap at the ends.                                                                                                                                                                                   |
+| `virtualFocus`                                 | `boolean`                                            | `false`             | Keeps focus on the trigger while the list is open, as on a native select.                                                                                                                                                  |
+| `presentation`                                 | `"auto" \| "popover" \| "sheet"`                     | `"auto"`            | A popup below the field, a sheet from the bottom, or a sheet on a small touch screen and a popup elsewhere.                                                                                                                |
+| `modal`                                        | `boolean \| "pointer"`                               | `"pointer"`         | Whether the page behind is locked and inert while the list is open.                                                                                                                                                        |
+| `disabled, readOnly`                           | `boolean`                                            | `false`             | A disabled select cannot be focused or changed and is not sent. A read-only one can be focused and is sent, but cannot change.                                                                                             |
+| `required`                                     | `boolean`                                            | `false`             | Something must be chosen before the form is sent.                                                                                                                                                                          |
+| `name, form, autoComplete`                     | `string`                                             | none                | The name the choice is sent under (several values go as separate entries), the form it belongs to when outside it, and the autofill hint.                                                                                  |
+| `controller`                                   | `SelectController`                                   | none                | From `createSelectController()`, to open, read or change the select from outside.                                                                                                                                          |
+| `announcement`                                 | `(change) => string \| null`                         | the page's language | The words a screen reader hears for the number of results and for a removed choice.                                                                                                                                        |
+| `combobox`                                     | `boolean`                                            | `false`             | The field is a text input that filters the list as you type. The value is the choice, not the text. With `multiple` the choices are chips.                                                                                 |
+| `allowCustomValue`                             | `boolean`                                            | `false`             | Combobox: text that matches no option becomes the value, on Enter with nothing highlighted or when the field loses focus.                                                                                                  |
+| `autoHighlight`                                | `boolean \| "always" \| "selected"`                  | `false`             | Combobox: highlights the first match while typing. `"always"` also does it on opening, `"selected"` highlights only the chosen item.                                                                                       |
+| `keepQuery`                                    | `boolean`                                            | `false`             | Combobox with `multiple`: keeps the text after a choice.                                                                                                                                                                   |
+| `maxSelected`                                  | `number`                                             | none                | Combobox with `multiple`: how many can be chosen. The others become unavailable at the limit.                                                                                                                              |
+| `collapseChips`                                | `boolean`                                            | `false`             | Combobox with `multiple`: chips that do not fit on one line collapse into a count.                                                                                                                                         |
+| `size`                                         | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`         | The height of the field and the size of the rows, from the control tokens.                                                                                                                                                 |
+| `fullWidth`                                    | `boolean`                                            | `false`             | Fills the width of its container. The field is `15rem` wide otherwise.                                                                                                                                                     |
+| `invalid`                                      | `boolean`                                            | `false`             | Marks the choice wrong: the edge turns red and the field shakes once. A Field sets it after a failed submission.                                                                                                           |
+| `success`                                      | `boolean`                                            | `false`             | The edge takes the color of success.                                                                                                                                                                                       |
+| `loading`                                      | `boolean`                                            | `false`             | A spinner at the end, while the options or the choice are checked.                                                                                                                                                         |
+| `clearable`                                    | `boolean`                                            | `false`             | A button inside the field that empties the choice, shown while something is chosen and not in a field that is disabled or read-only.                                                                                       |
+
+</PropsTable>
+
+### SelectTrigger {/* #api-select-trigger */}
+
+The field: a box with the edge, holding the button that opens the list, the chosen value, the spinner, the clear button and the arrow. It must sit inside a `Select`.
+
+<PropsTable>
+
+| Prop             | Type        | Default                   | Description                                                                                                                      |
+| ---------------- | ----------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `className`      | `string`    | none                      | On the box of the field, so a width or a margin lands where it should.                                                           |
+| `aria-label, id` | `string`    | none                      | The name of the field when there is no `SelectLabel` or Field label, and its id. Other props of the UI SDK trigger pass through. |
+| `children`       | `ReactNode` | the chosen icon and value | What the button holds. Put your own `SelectValue` to change how a choice is summarized.                                          |
+
+</PropsTable>
+
+### SelectValue {/* #api-select-value */}
+
+The chosen item's label, or the placeholder in the muted color.
+
+<PropsTable>
+
+| Prop           | Type                   | Default  | Description                                                                         |
+| -------------- | ---------------------- | -------- | ----------------------------------------------------------------------------------- |
+| `placeholder`  | `string`               | none     | Overrides the placeholder of the select for this value.                             |
+| `maxLabels`    | `number`               | `2`      | With `multiple`, how many labels are named before the rest are summarized.          |
+| `getMoreLabel` | `(count) => string`    | "3 more" | Writes the summary of the choices that are not named.                               |
+| `children`     | `(state) => ReactNode` | none     | Writes the whole text from the state: `labels`, `label`, `placeholder` and `value`. |
+
+</PropsTable>
+
+### SelectContent {/* #api-select-content */}
+
+The popup that holds the options. With no children it shows the select's `items`.
+
+<PropsTable>
+
+| Prop                                                     | Type                | Default                         | Description                                                                                                                                                                           |
+| -------------------------------------------------------- | ------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search`                                                 | `boolean \| string` | `false`                         | A search field above the options that filters them. A string names it and is its placeholder. The options go in a scrollable list under it, and a message shows when nothing matches. |
+| `emptyLabel`                                             | `ReactNode`         | "No results"                    | What shows when the search matches nothing.                                                                                                                                           |
+| `scrollArrows`                                           | `boolean`           | `false`                         | Arrows at the top and bottom of a long list that scroll it while the pointer rests on them. Each hides while the list cannot scroll that way.                                         |
+| `side, align, sideOffset, alignOffset, collisionPadding` | position props      | below, `"start"`, `6`, `0`, `8` | Where the popup lands against the field, in the writing direction.                                                                                                                    |
+| `alignItemWithTrigger`                                   | `boolean`           | `false`                         | Puts the chosen item over the field. It falls back to normal placement when opened by touch or when there is no room.                                                                 |
+| `keepMounted, anchor, container`                         |                     | none                            | Keeps the closed content in the DOM, anchors the popup to another element, and renders it in another container.                                                                       |
+
+</PropsTable>
+
+### SelectItem {/* #api-select-item */}
+
+An option. Text is shown with what the search matched in bold, and a check marks it while it is chosen.
+
+<PropsTable>
+
+| Prop       | Type      | Default  | Description                                                                                                                              |
+| ---------- | --------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`    | `T`       | required | What choosing the item reports. A string, or any value with `itemToValue`.                                                               |
+| `label`    | `string`  | its text | What typing matches, and the text the field shows once it is chosen. Set it when the content holds more than the name, like a dial code. |
+| `disabled` | `boolean` | `false`  | It cannot be chosen, and the keyboard skips it.                                                                                          |
+| `index`    | `number`  | none     | The place in the whole list, for a virtualized list.                                                                                     |
+
+</PropsTable>
+
+### Other parts {/* #api-parts */}
+
+- `SelectLabel` is a visible label that names the trigger. Inside a Field, use the Field's label.
+- `SelectGroup` and `SelectGroupLabel` group items under a heading that screen readers announce; a group with no item showing hides itself.
+- `SelectSeparator` is a line between items or groups. It is not an option.
+- `SelectItemIcon` keeps an icon out of the item's name, the typeahead and the search, and `SelectValueIcon` shows the chosen item's icon in the field.
+- `SelectSelectAll` is a row of a `multiple` select that chooses every enabled item, or the ones in its group, with a mixed state when only some are chosen.
+- `SelectCreate` is a combobox-only option that offers the typed text as a new item while it matches no label exactly. `onCreate(text)` saves it, and a promise keeps it pending.
+- `SelectClear` is a button beside the field that empties the choice. `clearable` on `Select` puts one inside.
+- `SelectList`, `SelectInput`, `SelectEmpty` and `SelectStatus` build a layout that `search` does not cover: a search field, the scrollable list, the message for no match, and a live region for loading and counts.
+- `SelectScrollUpArrow`, `SelectScrollDownArrow` and `SelectArrow` are the scroll arrows and the arrow that points at the field.
+
+Each part has a `data-slot`, such as `select-trigger`, and states as data attributes: `data-open`, `data-placeholder` on the trigger and the value, `data-highlighted` and `data-selected` on items, and `data-disabled`.
+
+### createSelectController {/* #api-controller */}
+
+`createSelectController()` makes a controller to pass as `controller` to the select, and to a trigger that sits outside it. With `combobox` use `createComboboxController()`, which also reads and sets the text.
+
+<PropsTable>
+
+| Prop                                       | Type | Default | Description                                                                     |
+| ------------------------------------------ | ---- | ------- | ------------------------------------------------------------------------------- |
+| `open(), close(), toggle(), setOpen(open)` |      | none    | Open or close the list. `open()` returns a promise that settles when it closes. |
+| `getValue(), setValue(value), clear()`     |      | none    | Read the choice, change it, or empty it.                                        |
+| `getQuery(), setQuery(text)`               |      | none    | Read or change the text of the search.                                          |
+| `focus()`                                  |      | none    | Puts focus on the trigger.                                                      |
+
+</PropsTable>
+
+## Usage {/* #usage */}
+
+Installing Select also installs Foundation, Input, Icon and Loader, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `select.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+
+<Select placeholder="Select a role" onValueChange={(role) => console.log(role)}>
+  <SelectTrigger aria-label="Role" />
+  <SelectContent>
+    <SelectItem value="viewer">Viewer</SelectItem>
+    <SelectItem value="editor">Editor</SelectItem>
+  </SelectContent>
+</Select>;
+```
+
+Select is built on the UI SDK Select, and on its Combobox when you add `combobox`, so the behavior is the SDK's: the trigger is a combobox and the list a listbox, the arrow keys, Home, End and typing move through it, and the value is sent with a form. A `Select` holds the choice, a `SelectTrigger` is the field, and a `SelectContent` is the popup. The field needs a name, from a Field label, a `SelectLabel`, or `aria-label`. The list opens below the field, or as a sheet from the bottom of a small touch screen.
+
+## Examples {/* #examples */}
+
+### One choice {/* #basic */}
+
+Put a label, a trigger and the options in a Field. The trigger shows the placeholder until something is chosen, then the label of the choice.
+
+<ComponentPreview name="select/basic" />
+
+### A label of its own {/* #label */}
+
+Outside a Field, `SelectLabel` names the trigger, and pressing it focuses the field, as with a native select.
+
+<ComponentPreview name="select/label" />
+
+### Options as data {/* #data */}
+
+Pass `items` when the options come from data, and leave `SelectContent` empty: it renders them with the styled parts. An item is a string, which is both its value and its label, or `{ value, label, disabled }`. Groups and separators are entries of the list too.
+
+#### Groups and a separator {/* #data-groups */}
+
+<ComponentPreview name="select/data" />
+
+#### Strings {/* #data-strings */}
+
+<ComponentPreview name="select/strings" />
+
+### Groups {/* #groups */}
+
+Put related items in a `SelectGroup` and name it with a `SelectGroupLabel`, which screen readers announce. `SelectSeparator` is a line between them and is not an option.
+
+<ComponentPreview name="select/groups" />
+
+### Icons {/* #icons */}
+
+`SelectItemIcon` keeps an icon out of the item's name, the typeahead and the search, and the field shows the chosen item's icon before its label. An item that holds only an icon needs an `aria-label`.
+
+<ComponentPreview name="select/icons" />
+
+### Typing {/* #typeahead */}
+
+With the field focused and the list closed, typing selects the next option that matches without opening it. With the list open, typing moves the highlight and Enter chooses it. Set `label` on an item whose content holds more than its name: the countries match, the dial codes do not.
+
+<ComponentPreview name="select/typeahead" />
+
+### Disabled and read-only {/* #disabled */}
+
+A disabled select cannot be focused or changed and is not sent. A read-only one stays focusable and is sent, but cannot change. A disabled item cannot be chosen, and the arrow keys skip it.
+
+<ComponentPreview name="select/disabled" />
+
+### Clearing {/* #clearable */}
+
+`clearable` puts a button inside the field that empties the choice and returns focus to the field. It shows only while something is chosen, and not in a field that is disabled or read-only. A single value becomes `null`, and several become an empty array.
+
+#### Inside the field {/* #clearable-inside */}
+
+<ComponentPreview name="select/clearable" />
+
+#### Beside it {/* #clearable-beside */}
+
+A button cannot sit inside another button, so a `SelectClear` of your own goes beside the trigger, not in it.
+
+<ComponentPreview name="select/clear-beside" />
+
+### Several choices {/* #multiple */}
+
+`multiple` makes the value an array. Pressing an item toggles it and the list stays open. The field names up to two choices and says how many more; `maxLabels` and `getMoreLabel` change that, and a function in `SelectValue` writes the whole text.
+
+<ComponentPreview name="select/multiple" />
+
+### Select all {/* #select-all */}
+
+`SelectSelectAll` chooses every enabled item, or clears them. It shows a mixed state when only some are chosen, and inside a `SelectGroup` it covers that group.
+
+<ComponentPreview name="select/select-all" />
+
+### Search {/* #search */}
+
+`search` on the content puts a search field above the options. Focus stays in it while the arrow keys move the highlight, groups with no match hide, and a message shows when nothing matches. What matched is in bold, and closing the list clears the search.
+
+#### With groups {/* #search-groups */}
+
+<ComponentPreview name="select/search" />
+
+#### Options as data {/* #search-data */}
+
+<ComponentPreview name="select/search-empty" />
+
+### Options from a server {/* #async */}
+
+`filter={false}` stops the select filtering, for results a server already narrowed. Connect `query` and `onQueryChange` to your loader and pass its `items` and `status`; `onLoadMore` runs when the last result is reached. `loading` shows the spinner while a request is out.
+
+<ComponentPreview name="select/async" />
+
+### Values that are objects {/* #objects */}
+
+A value can be an object. `itemToValue` is what a form sends, `itemToLabel` what the field shows, and `isItemEqualToValue` matches a copy of an item with the item, so the choice stays selected.
+
+<ComponentPreview name="select/objects" />
+
+### A very long list {/* #virtualized */}
+
+Pass every option through `items`, render only the rows in view, and give each its place in the whole list with `index`. `onHighlight` tells you which row the keyboard reached, so you can scroll to it.
+
+<ComponentPreview name="select/virtualized" />
+
+### Over the field {/* #align-item */}
+
+`alignItemWithTrigger` puts the chosen item over the field, as a native select does. It falls back to normal placement when opened by touch or when there is no room.
+
+<ComponentPreview name="select/align-item" />
+
+### Scrolling {/* #scrollable */}
+
+Limit the height of the content and it scrolls, and the highlighted item scrolls into view with the keyboard. `scrollArrows` adds arrows that scroll while the pointer rests on them; each hides while the list cannot scroll that way, so a short list never shows them.
+
+<ComponentPreview name="select/scrollable" />
+
+### Placement {/* #position */}
+
+`side`, `align` and the offsets place the popup against the field, in the writing direction: `"start"` is the right edge in a right-to-left page.
+
+<ComponentPreview name="select/position" />
+
+### Locking the page {/* #modal */}
+
+By default a press outside closes the list without reaching what is behind it. `modal` also locks scrolling and makes the page inert, and `modal={false}` lets outside presses through.
+
+<ComponentPreview name="select/modal" />
+
+### A sheet on a phone {/* #sheet */}
+
+`presentation` is `"auto"` by default: a popup below the field, and a sheet that slides up from the bottom of a small touch screen, where a floating list is hard to reach. `"sheet"` always opens as a sheet and `"popover"` never does. The sheet makes the page inert, and rows are taller for touch.
+
+<ComponentPreview name="select/sheet" />
+
+### Holding it yourself {/* #controlled */}
+
+`value` with `onValueChange`, and `open` with `onOpenChange`, put the choice and the state of the list in your hands. Both callbacks get the new value first and the details second, and `details.cancel()` refuses the change.
+
+<ComponentPreview name="select/controlled" />
+
+### From outside {/* #controller */}
+
+`createSelectController()` opens, reads and changes the select from outside its tree, and can connect a separate trigger.
+
+<ComponentPreview name="select/controller" />
+
+### A field you type in {/* #combobox */}
+
+`combobox` turns the field into a text input that filters the list as you type, with the same parts and the same props. The value is still the choice, not the text: closing without choosing puts the chosen label back, and a form sends the value. Use it when people look an option up by name, like a country, an assignee or a set of labels. Anything below that is not about the field itself (groups, icons, items as data, sizes, states, forms, a sheet, the controller) works the same.
+
+#### One choice {/* #combobox-basic */}
+
+Typing opens the list and filters it, the arrow keys move the highlight and Enter chooses. Matching ignores case and accents, and what matched is in bold. The chevron opens the list without typing, and `clearable` empties the text and the choice together and keeps focus in the field.
+
+<ComponentPreview name="select/combobox" />
+
+#### Highlight the first match {/* #combobox-auto-highlight */}
+
+`autoHighlight` highlights the first match while you type, so Enter chooses it at once. `"always"` also highlights the chosen item (or the first) when the list opens, and `"selected"` only the chosen one.
+
+<ComponentPreview name="select/combobox-auto-highlight" />
+
+#### Suggestions while empty {/* #combobox-recent */}
+
+`emptyItems` shows suggestions while the field is empty, like recent choices, and `items` is the whole collection searched once you type.
+
+<ComponentPreview name="select/combobox-recent" />
+
+#### Several choices as chips {/* #combobox-multiple */}
+
+With `multiple` each choice is a chip with a remove button, and the input sits after them. Choosing an option toggles it, keeps the list open and clears the text. Backspace in the empty input removes the last chip, and the arrow keys move between chips.
+
+<ComponentPreview name="select/combobox-multiple" />
+
+#### Chips on one line {/* #combobox-collapse */}
+
+`collapseChips` keeps the chips on one line, hides the ones that do not fit and shows how many are hidden.
+
+<ComponentPreview name="select/combobox-collapse" />
+
+#### A limit {/* #combobox-max */}
+
+`maxSelected` limits how many can be chosen. At the limit the other options become unavailable until a chip is removed.
+
+<ComponentPreview name="select/combobox-max" />
+
+#### Keep the text {/* #combobox-keep-query */}
+
+`keepQuery` keeps what you typed after a choice, so several matches can be chosen without typing it again.
+
+<ComponentPreview name="select/combobox-keep-query" />
+
+#### Text that is not an option {/* #combobox-custom */}
+
+`allowCustomValue` makes unmatched text the value, on Enter with nothing highlighted or when the field loses focus, like a datalist. It does not add an item to the list. Use it when choosing from the list is the usual path and free text is the exception.
+
+<ComponentPreview name="select/combobox-custom" />
+
+#### Create an option {/* #combobox-create */}
+
+`SelectCreate` offers the typed text as a new option while it matches no label exactly. `onCreate` saves it; return a promise and the option shows as pending until it settles. Creating does not choose the item, so add the item and select it once it is saved.
+
+<ComponentPreview name="select/combobox-create" />
+
+#### From a server {/* #combobox-async */}
+
+The same loader as for the button version: `filter={false}`, `query` and `onQueryChange` tied to the loader, and its `items` and `status`. Typing while an input method is composing, like a Japanese conversion, keeps the list as it is until the text is final.
+
+<ComponentPreview name="select/combobox-async" />
+
+### Sizes {/* #sizes */}
+
+`size` is `xs`, `sm`, `default`, `lg`, `xl` or `2xl`: the heights of an Input and a Button, so they sit level, with the rows and the text scaled to match. The field is `15rem` wide, and `fullWidth` fills its container.
+
+#### Tiny {/* #size-xs */}
+
+<ComponentPreview name="select/size-xs" group="Width" option="Natural" />
+<ComponentPreview name="select/size-xs-full" group="Width" option="Full width" />
+
+#### Small {/* #size-sm */}
+
+<ComponentPreview name="select/size-sm" group="Width" option="Natural" />
+<ComponentPreview name="select/size-sm-full" group="Width" option="Full width" />
+
+#### Default {/* #size-default */}
+
+<ComponentPreview name="select/size-default" group="Width" option="Natural" />
+<ComponentPreview name="select/size-default-full" group="Width" option="Full width" />
+
+#### Large {/* #size-lg */}
+
+<ComponentPreview name="select/size-lg" group="Width" option="Natural" />
+<ComponentPreview name="select/size-lg-full" group="Width" option="Full width" />
+
+#### Extra large {/* #size-xl */}
+
+<ComponentPreview name="select/size-xl" group="Width" option="Natural" />
+<ComponentPreview name="select/size-xl-full" group="Width" option="Full width" />
+
+#### 2× large {/* #size-2xl */}
+
+<ComponentPreview name="select/size-2xl" group="Width" option="Natural" />
+<ComponentPreview name="select/size-2xl-full" group="Width" option="Full width" />
+
+### States {/* #states */}
+
+`invalid` marks the choice wrong: the edge turns red and the field shakes once. `success` gives the edge the color of success, and `loading` puts a spinner at the end. Inside a Field you rarely set `invalid` yourself.
+
+#### Wrong {/* #states-invalid */}
+
+<ComponentPreview name="select/state-invalid" />
+
+#### Right {/* #states-success */}
+
+<ComponentPreview name="select/state-success" />
+
+#### Checking {/* #states-loading */}
+
+<ComponentPreview name="select/state-loading" />
+
+### Inside a Field {/* #field */}
+
+In a Field, its label names the trigger, its description and errors describe it, and its `name` is what the form sends. After a failed submission the field gets `aria-invalid` and turns red. `required` blocks submission until something is chosen.
+
+<ComponentPreview name="select/invalid" />
+
+### Forms {/* #form */}
+
+`name` sends the choice with the form, and several choices are separate entries under the same name. `required` blocks an empty one, a form reset restores `defaultValue`, `autoComplete` gives the browser an autofill hint, and `form` ties a select outside the form to it by its id. The text the browser shows when it blocks a form is its own, in its language.
+
+<ComponentPreview name="select/form" />
+
+## Accessibility {/* #accessibility */}
+
+- The trigger is a combobox with `aria-haspopup="listbox"`, `aria-expanded` and `aria-controls`, and the popup is a listbox. It follows the select-only combobox pattern.
+- The field is named by a `SelectLabel`, a Field label, or `aria-label`; without one, the library warns while you develop.
+- Arrow keys move through the open list, Home and End reach its ends, Enter or Space chooses, Escape closes, and typing moves to the matching option. Disabled items are skipped. `loop={false}` stops the arrows at either end.
+- With `virtualFocus`, focus stays on the field while the list is open, as in a native select, and the field points at the highlighted option with `aria-activedescendant`.
+- Screen readers hear the number of results while searching, in the language of the page, and the name of a choice that was removed.
+- An error is tied to the field and read out as an alert, and the edge being red is never the only mark.
+- A sheet has the same parts, so the same keys and names.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The field reads from the right in a right-to-left page, the arrow and the clear button are at the left, the popup opens from the starting edge of the field, and the check is at the end of each row. The popup takes the direction of the page it sits in.

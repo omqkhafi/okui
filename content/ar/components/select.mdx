@@ -1,0 +1,460 @@
+---
+title: قائمة الاختيار
+description: حقل يختار قيمة واحدة أو عدة قيم من قائمة في نافذة، مع خيارات من بيانات أو أجزاء ومجموعات وأيقونات وكتابة سريعة وزر مسح وتحديد الكل وبحث ووضع combobox تكتب فيه مع شارات وإنشاء خيارات وقيم مخصصة وخيارات من خادم وقوائم طويلة وورقة على شاشات اللمس الصغيرة ودعم للنماذج.
+kind: component
+group: components
+order: 5.1
+category: forms
+status: new
+item: select
+example: select/basic
+related:
+  - /components/field
+  - /components/input
+  - /components/date-picker
+---
+
+## مرجع الواجهة {/* #api */}
+
+### Select {/* #api-select */}
+
+<PropsTable>
+
+| الخاصية                                        | النوع                                                | الافتراضي    | الوصف                                                                                                                                                                                           |
+| ---------------------------------------------- | ---------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`                                        | `ListData`                                           | لا شيء       | الخيارات كبيانات: نصوص أو `{ value, label, disabled }` أو `{ type: "group", label, items }` أو `{ type: "separator" }`. وإبقاؤها في الجذر يجعل العناوين معروفة قبل فتح القائمة، حتى على الخادم. |
+| `emptyItems`                                   | `ListData`                                           | لا شيء       | ما تعرضه القائمة قبل أن يُكتب شيء في البحث، كالخيارات الأخيرة.                                                                                                                                   |
+| `value`                                        | `T \| null`, or `T[]` with `multiple`                | لا شيء       | الاختيار. استعملها مع `onValueChange`.                                                                                                                                                          |
+| `defaultValue`                                 | same as `value`                                      | لا شيء       | الاختيار قبل أن يُختار شيء. وإعادة ضبط النموذج ترجع إليه.                                                                                                                                        |
+| `onValueChange`                                | `(value, details) => void`                           | لا شيء       | تُستدعى بالاختيار الجديد ثم التفاصيل: `details.reason` هو `item-press` أو `list-navigation` أو `clear-press` أو `reset` أو `restore` أو `imperative`، و`details.cancel()` ترفض التغيير.          |
+| `multiple`                                     | `boolean`                                            | `false`      | اختيار عدة قيم. القيمة مصفوفة، والضغط على عنصر يبدّله ويُبقي القائمة مفتوحة.                                                                                                                      |
+| `open, defaultOpen, onOpenChange`              | `boolean`, `(open, details) => void`                 | لا شيء       | امتلك حالة القائمة. و`onOpenChangeComplete` تعمل بعد انتهاء حركة الإغلاق.                                                                                                                       |
+| `placeholder`                                  | `string`                                             | «اختر خيارًا» | ما يعرضه الحقل ما دام لا شيء مختارًا.                                                                                                                                                            |
+| `query, defaultQuery, onQueryChange`           | `string`                                             | لا شيء       | نص حقل البحث. اربطها بمحمِّل مع `filter={false}`.                                                                                                                                                 |
+| `filter`                                       | `"contains" \| "startsWith" \| false \| function`    | `"contains"` | كيف تضيّق الكتابة القائمة. و`false` تُبقي كل العناصر، لنتائج رشّحها الخادم.                                                                                                                        |
+| `status, onLoadMore`                           | `AsyncOptionsStatus`, `() => void`                   | لا شيء       | حالة محمِّل غير متزامن، وما يحمّل الصفحة التالية عند بلوغ آخر نتيجة.                                                                                                                               |
+| `itemToValue, itemToLabel, isItemEqualToValue` | functions                                            | لا شيء       | لقيم هي كائنات: النص المُرسل مع النموذج، والنص المعروض، وكيف تطابق نسخةٌ عنصرًا.                                                                                                                   |
+| `onHighlight`                                  | `(value, details) => void`                           | لا شيء       | تُستدعى حين يتحرك التمييز، ليُظهر مُنزلِق القوائم الصف.                                                                                                                                             |
+| `loop`                                         | `boolean`                                            | `true`       | هل تلتف مفاتيح الأسهم عند الطرفين.                                                                                                                                                              |
+| `virtualFocus`                                 | `boolean`                                            | `false`      | يُبقي التركيز على الزر والقائمة مفتوحة، كما في القائمة الأصلية.                                                                                                                                  |
+| `presentation`                                 | `"auto" \| "popover" \| "sheet"`                     | `"auto"`     | نافذة تحت الحقل، أو ورقة من الأسفل، أو ورقة على شاشة لمس صغيرة ونافذة في غيرها.                                                                                                                 |
+| `modal`                                        | `boolean \| "pointer"`                               | `"pointer"`  | هل تُقفل الصفحة خلف القائمة وتُعطَّل ما دامت مفتوحة.                                                                                                                                                |
+| `disabled, readOnly`                           | `boolean`                                            | `false`      | القائمة المعطّلة لا يُركَّز عليها ولا تتغير ولا تُرسل. والقراءة فقط يُركَّز عليها وتُرسل لكن لا تتغير.                                                                                                   |
+| `required`                                     | `boolean`                                            | `false`      | يلزم اختيار شيء قبل إرسال النموذج.                                                                                                                                                              |
+| `name, form, autoComplete`                     | `string`                                             | لا شيء       | الاسم الذي يُرسل به الاختيار (والقيم المتعددة تُرسل مدخلات منفصلة)، والنموذج الذي ينتمي إليه حين يكون خارجه، وتلميح الملء التلقائي.                                                               |
+| `controller`                                   | `SelectController`                                   | لا شيء       | من `createSelectController()`، لفتح القائمة أو قراءتها أو تغييرها من الخارج.                                                                                                                    |
+| `announcement`                                 | `(change) => string \| null`                         | لغة الصفحة   | الكلمات التي يسمعها قارئ الشاشة لعدد النتائج ولاختيار أُزيل.                                                                                                                                     |
+| `combobox`                                     | `boolean`                                            | `false`      | الحقل مدخل نص يرشّح القائمة وأنت تكتب. والقيمة هي الاختيار لا النص. ومع `multiple` تكون الاختيارات شارات.                                                                                        |
+| `allowCustomValue`                             | `boolean`                                            | `false`      | Combobox: النص الذي لا يطابق خيارًا يصير القيمة، عند Enter ولا شيء مميّز أو حين يفقد الحقل التركيز.                                                                                               |
+| `autoHighlight`                                | `boolean \| "always" \| "selected"`                  | `false`      | Combobox: يميّز أول نتيجة أثناء الكتابة. و`"always"` تفعل ذلك عند الفتح أيضًا، و`"selected"` تميّز المختار فقط.                                                                                    |
+| `keepQuery`                                    | `boolean`                                            | `false`      | Combobox مع `multiple`: يُبقي النص بعد الاختيار.                                                                                                                                                 |
+| `maxSelected`                                  | `number`                                             | لا شيء       | Combobox مع `multiple`: كم يمكن اختياره. وتتعطل البقية عند الحد.                                                                                                                                |
+| `collapseChips`                                | `boolean`                                            | `false`      | Combobox مع `multiple`: الشارات التي لا تتسع في سطر واحد تتحول إلى عدد.                                                                                                                         |
+| `size`                                         | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`  | ارتفاع الحقل وحجم الصفوف، من رموز عناصر التحكم.                                                                                                                                                 |
+| `fullWidth`                                    | `boolean`                                            | `false`      | يملأ عرض حاويته. وعرض الحقل `15rem` خلاف ذلك.                                                                                                                                                   |
+| `invalid`                                      | `boolean`                                            | `false`      | يعلّم الاختيار خطأ: تحمرّ الحافة ويهتز الحقل مرة. و Field تضبطها بعد إرسال فاشل.                                                                                                                  |
+| `success`                                      | `boolean`                                            | `false`      | تأخذ الحافة لون النجاح.                                                                                                                                                                         |
+| `loading`                                      | `boolean`                                            | `false`      | دائرة تحميل في النهاية، أثناء فحص الخيارات أو الاختيار.                                                                                                                                         |
+| `clearable`                                    | `boolean`                                            | `false`      | زر داخل الحقل يفرّغ الاختيار، يظهر ما دام شيء مختارًا، وليس في حقل معطّل أو للقراءة فقط.                                                                                                           |
+
+</PropsTable>
+
+### SelectTrigger {/* #api-select-trigger */}
+
+الحقل: صندوق بحافته، يحمل الزر الذي يفتح القائمة والقيمة المختارة ودائرة التحميل وزر المسح والسهم. ويجب أن يقع داخل `Select`.
+
+<PropsTable>
+
+| الخاصية          | النوع       | الافتراضي                 | الوصف                                                                                   |
+| ---------------- | ----------- | ------------------------- | --------------------------------------------------------------------------------------- |
+| `className`      | `string`    | لا شيء                    | على صندوق الحقل، فيقع العرض أو الهامش حيث ينبغي.                                        |
+| `aria-label, id` | `string`    | لا شيء                    | اسم الحقل حين لا يوجد `SelectLabel` ولا عنوان Field، ومعرّفه. وبقية خصائص زر UI SDK تمرّ. |
+| `children`       | `ReactNode` | الأيقونة المختارة والقيمة | ما يحمله الزر. ضع `SelectValue` خاصة بك لتغيير كيفية تلخيص الاختيار.                    |
+
+</PropsTable>
+
+### SelectValue {/* #api-select-value */}
+
+عنوان العنصر المختار، أو النص التوضيحي بلون خافت.
+
+<PropsTable>
+
+| الخاصية        | النوع                  | الافتراضي | الوصف                                                               |
+| -------------- | ---------------------- | --------- | ------------------------------------------------------------------- |
+| `placeholder`  | `string`               | لا شيء    | يتجاوز نص `Select` التوضيحي لهذه القيمة.                            |
+| `maxLabels`    | `number`               | `2`       | مع `multiple`، كم عنوانًا يُسمّى قبل تلخيص الباقي.                     |
+| `getMoreLabel` | `(count) => string`    | «3 أخرى»  | يكتب ملخص الاختيارات غير المسماة.                                   |
+| `children`     | `(state) => ReactNode` | لا شيء    | يكتب النص كله من الحالة: `labels` و`label` و`placeholder` و`value`. |
+
+</PropsTable>
+
+### SelectContent {/* #api-select-content */}
+
+النافذة التي تحمل الخيارات. وبلا أبناء تعرض `items` الخاصة بـ Select.
+
+<PropsTable>
+
+| الخاصية                                                  | النوع               | الافتراضي                     | الوصف                                                                                                                                  |
+| -------------------------------------------------------- | ------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `search`                                                 | `boolean \| string` | `false`                       | حقل بحث فوق الخيارات يرشّحها. والنص يسمّيه ويكون نصه التوضيحي. وتدخل الخيارات في قائمة قابلة للتمرير تحته، وتظهر رسالة حين لا يطابق شيء. |
+| `emptyLabel`                                             | `ReactNode`         | «لا توجد نتائج»               | ما يظهر حين لا يطابق البحث شيئًا.                                                                                                       |
+| `scrollArrows`                                           | `boolean`           | `false`                       | أسهم أعلى القائمة الطويلة وأسفلها تمرّرها ما دام المؤشر عليها. وكل سهم يختفي حين لا تتمرر القائمة في اتجاهه.                            |
+| `side, align, sideOffset, alignOffset, collisionPadding` | position props      | تحت، `"start"`، `6`، `0`، `8` | أين تقع النافذة بالنسبة إلى الحقل، باتجاه الكتابة.                                                                                     |
+| `alignItemWithTrigger`                                   | `boolean`           | `false`                       | يضع العنصر المختار فوق الحقل. ويعود إلى الموضع العادي عند الفتح باللمس أو عند ضيق المكان.                                              |
+| `keepMounted, anchor, container`                         |                     | لا شيء                        | يُبقي المحتوى المغلق في DOM، ويثبّت النافذة على عنصر آخر، ويرسمها في حاوية أخرى.                                                         |
+
+</PropsTable>
+
+### SelectItem {/* #api-select-item */}
+
+خيار. يُعرض النص وما طابقه البحث بخط عريض، وتعلّمه علامة صح ما دام مختارًا.
+
+<PropsTable>
+
+| الخاصية    | النوع     | الافتراضي | الوصف                                                                                                      |
+| ---------- | --------- | --------- | ---------------------------------------------------------------------------------------------------------- |
+| `value`    | `T`       | مطلوبة    | ما يُبلَّغ به عند اختيار العنصر. نص، أو أي قيمة مع `itemToValue`.                                             |
+| `label`    | `string`  | نصه       | ما تطابقه الكتابة، والنص الذي يعرضه الحقل بعد اختياره. اضبطه حين يحمل المحتوى أكثر من الاسم، كرمز الاتصال. |
+| `disabled` | `boolean` | `false`   | لا يُختار، ومفاتيح اللوحة تتخطاه.                                                                           |
+| `index`    | `number`  | لا شيء    | المكان في القائمة كلها، لقائمة مُنزلَقة.                                                                     |
+
+</PropsTable>
+
+### أجزاء أخرى {/* #api-parts */}
+
+- `SelectLabel` عنوان ظاهر يسمّي الزر. وداخل Field استعمل عنوان Field.
+- `SelectGroup` و`SelectGroupLabel` تجمعان العناصر تحت عنوان يعلنه قارئ الشاشة؛ والمجموعة التي لا يظهر فيها عنصر تخفي نفسها.
+- `SelectSeparator` خط بين العناصر أو المجموعات. وليس خيارًا.
+- `SelectItemIcon` تُبقي الأيقونة خارج اسم العنصر والكتابة السريعة والبحث، و`SelectValueIcon` تعرض أيقونة العنصر المختار في الحقل.
+- `SelectSelectAll` صف في قائمة `multiple` يختار كل العناصر المفعّلة، أو عناصر مجموعته، مع حالة مختلطة حين يُختار بعضها.
+- `SelectCreate` خيار للـcombobox فقط يعرض النص المكتوب عنصرًا جديدًا ما دام لا يطابق عنوانًا تمامًا. و`onCreate(text)` تحفظه، والوعد يُبقيه قيد الانتظار.
+- `SelectClear` زر بجانب الحقل يفرّغ الاختيار. و`clearable` في `Select` تضع واحدًا داخله.
+- `SelectList` و`SelectInput` و`SelectEmpty` و`SelectStatus` تبني تخطيطًا لا يغطيه `search`: حقل بحث، والقائمة القابلة للتمرير، ورسالة عدم المطابقة، ومنطقة حية للتحميل والأعداد.
+- `SelectScrollUpArrow` و`SelectScrollDownArrow` و`SelectArrow` هي أسهم التمرير والسهم الذي يشير إلى الحقل.
+
+لكل جزء `data-slot` مثل `select-trigger`، وحالاته سمات بيانات: `data-open`، و`data-placeholder` على الزر والقيمة، و`data-highlighted` و`data-selected` على العناصر، و`data-disabled`.
+
+### createSelectController {/* #api-controller */}
+
+`createSelectController()` تصنع متحكمًا يُمرَّر باسم `controller` إلى القائمة، وإلى زر يقع خارجها. ومع `combobox` استعمل `createComboboxController()`، وهو يقرأ النص ويضبطه أيضًا.
+
+<PropsTable>
+
+| الخاصية                                    | النوع | الافتراضي | الوصف                                                          |
+| ------------------------------------------ | ----- | --------- | -------------------------------------------------------------- |
+| `open(), close(), toggle(), setOpen(open)` |       | لا شيء    | افتح القائمة أو أغلقها. و`open()` تعيد وعدًا يتحقق عند إغلاقها. |
+| `getValue(), setValue(value), clear()`     |       | لا شيء    | اقرأ الاختيار، أو غيّره، أو فرّغه.                               |
+| `getQuery(), setQuery(text)`               |       | لا شيء    | اقرأ نص البحث أو غيّره.                                         |
+| `focus()`                                  |       | لا شيء    | يضع التركيز على الزر.                                          |
+
+</PropsTable>
+
+## الاستخدام {/* #usage */}
+
+يثبّت تثبيت Select معه الأساس وحقل الإدخال والأيقونة والمحمِّل، ويضيف `@ui-sdk/react` و`@ui-sdk/core`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد، `select.tsx`.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+
+<Select placeholder="Select a role" onValueChange={(role) => console.log(role)}>
+  <SelectTrigger aria-label="Role" />
+  <SelectContent>
+    <SelectItem value="viewer">Viewer</SelectItem>
+    <SelectItem value="editor">Editor</SelectItem>
+  </SelectContent>
+</Select>;
+```
+
+Select مبنية على Select من UI SDK، وعلى Combobox منه حين تضيف `combobox`، فالسلوك سلوكه: الزر صندوق تحرير مركّب (combobox) والقائمة قائمة اختيار (listbox)، وتتنقل مفاتيح الأسهم و Home و End والكتابة فيها، وتُرسل القيمة مع النموذج. و`Select` تمسك الاختيار، و`SelectTrigger` هي الحقل، و`SelectContent` هي النافذة. ويلزم اسم للحقل، من عنوان Field أو `SelectLabel` أو `aria-label`. وتُفتح القائمة تحت الحقل، أو ورقة من أسفل شاشة لمس صغيرة.
+
+## أمثلة {/* #examples */}
+
+### اختيار واحد {/* #basic */}
+
+ضع عنوانًا وزرًّا والخيارات في Field. يعرض الزر النص التوضيحي حتى يُختار شيء، ثم عنوان الاختيار.
+
+<ComponentPreview name="select/basic" />
+
+### عنوان خاص {/* #label */}
+
+خارج Field تسمّي `SelectLabel` الزر، والضغط عليها يركّز الحقل، كما في القائمة الأصلية.
+
+<ComponentPreview name="select/label" />
+
+### خيارات كبيانات {/* #data */}
+
+مرّر `items` حين تأتي الخيارات من بيانات، واترك `SelectContent` فارغة: ترسمها بالأجزاء المنسّقة. والعنصر نص، وهو قيمته وعنوانه معًا، أو `{ value, label, disabled }`. والمجموعات والفواصل مدخلات في القائمة أيضًا.
+
+#### مجموعات وفاصل {/* #data-groups */}
+
+<ComponentPreview name="select/data" />
+
+#### نصوص {/* #data-strings */}
+
+<ComponentPreview name="select/strings" />
+
+### المجموعات {/* #groups */}
+
+ضع العناصر المتصلة في `SelectGroup` وسمّها بـ`SelectGroupLabel`، وهو ما يعلنه قارئ الشاشة. و`SelectSeparator` خط بينها وليس خيارًا.
+
+<ComponentPreview name="select/groups" />
+
+### الأيقونات {/* #icons */}
+
+`SelectItemIcon` تُبقي الأيقونة خارج اسم العنصر والكتابة السريعة والبحث، ويعرض الحقل أيقونة العنصر المختار قبل عنوانه. والعنصر الذي لا يحمل غير أيقونة يحتاج `aria-label`.
+
+<ComponentPreview name="select/icons" />
+
+### الكتابة {/* #typeahead */}
+
+والحقل مركَّز عليه والقائمة مغلقة، تختار الكتابة الخيار التالي المطابق دون فتحها. وإن كانت مفتوحة حرّكت الكتابة التمييز واخترته بـ Enter. اضبط `label` على عنصر يحمل محتواه أكثر من اسمه: فأسماء الدول تُطابَق ورموز الاتصال لا تُطابَق.
+
+<ComponentPreview name="select/typeahead" />
+
+### معطّل وللقراءة فقط {/* #disabled */}
+
+القائمة المعطّلة لا يُركَّز عليها ولا تتغير ولا تُرسل. والتي للقراءة فقط يبقى التركيز عليها وتُرسل لكن لا تتغير. والعنصر المعطّل لا يُختار، ومفاتيح الأسهم تتخطاه.
+
+<ComponentPreview name="select/disabled" />
+
+### المسح {/* #clearable */}
+
+`clearable` يضع زرًّا داخل الحقل يفرّغ الاختيار ويعيد التركيز إلى الحقل. ولا يظهر إلا ما دام شيء مختارًا، ولا في حقل معطّل أو للقراءة فقط. وتصير القيمة الواحدة `null`، وتصير المتعددة مصفوفة فارغة.
+
+#### داخل الحقل {/* #clearable-inside */}
+
+<ComponentPreview name="select/clearable" />
+
+#### بجانبه {/* #clearable-beside */}
+
+لا يقع زر داخل زر، فتوضع `SelectClear` خاصة بك بجانب الزر لا فيه.
+
+<ComponentPreview name="select/clear-beside" />
+
+### عدة اختيارات {/* #multiple */}
+
+`multiple` تجعل القيمة مصفوفة. والضغط على عنصر يبدّله وتبقى القائمة مفتوحة. ويسمّي الحقل حتى اختيارين ويقول كم بقي؛ و`maxLabels` و`getMoreLabel` تغيّران ذلك، ودالة في `SelectValue` تكتب النص كله.
+
+<ComponentPreview name="select/multiple" />
+
+### تحديد الكل {/* #select-all */}
+
+`SelectSelectAll` تختار كل العناصر المفعّلة أو تفرّغها. وتُظهر حالة مختلطة حين يُختار بعضها، وداخل `SelectGroup` تغطي مجموعتها.
+
+<ComponentPreview name="select/select-all" />
+
+### البحث {/* #search */}
+
+`search` على المحتوى تضع حقل بحث فوق الخيارات. يبقى التركيز فيه وتحرّك مفاتيح الأسهم التمييز، وتختفي المجموعات التي لا تطابق، وتظهر رسالة حين لا يطابق شيء. وما طابقه البحث بخط عريض، وإغلاق القائمة يمسح البحث.
+
+#### مع مجموعات {/* #search-groups */}
+
+<ComponentPreview name="select/search" />
+
+#### خيارات كبيانات {/* #search-data */}
+
+<ComponentPreview name="select/search-empty" />
+
+### خيارات من خادم {/* #async */}
+
+`filter={false}` توقف الترشيح في القائمة، لنتائج ضيّقها الخادم. اربط `query` و`onQueryChange` بمحمِّلك ومرّر `items` و`status` منه؛ و`onLoadMore` تعمل عند بلوغ آخر نتيجة. و`loading` تُظهر دائرة التحميل ما دام طلب جاريًا.
+
+<ComponentPreview name="select/async" />
+
+### قيم هي كائنات {/* #objects */}
+
+يمكن أن تكون القيمة كائنًا. `itemToValue` ما يرسله النموذج، و`itemToLabel` ما يعرضه الحقل، و`isItemEqualToValue` تطابق نسخة من عنصر بالعنصر، فيبقى الاختيار محددًا.
+
+<ComponentPreview name="select/objects" />
+
+### قائمة طويلة جدًا {/* #virtualized */}
+
+مرّر كل الخيارات عبر `items`، وارسم الصفوف الظاهرة فقط، وأعطِ كل صف مكانه في القائمة كلها بـ`index`. و`onHighlight` تخبرك أي صف بلغته لوحة المفاتيح لتمرّر إليه.
+
+<ComponentPreview name="select/virtualized" />
+
+### فوق الحقل {/* #align-item */}
+
+`alignItemWithTrigger` تضع العنصر المختار فوق الحقل كما تفعل القائمة الأصلية. وتعود إلى الموضع العادي عند الفتح باللمس أو عند ضيق المكان.
+
+<ComponentPreview name="select/align-item" />
+
+### التمرير {/* #scrollable */}
+
+حدّد ارتفاع المحتوى فيتمرر، ويتمرر العنصر المميّز إلى الظهور بلوحة المفاتيح. و`scrollArrows` تضيف أسهمًا تمرّر ما دام المؤشر عليها؛ وكل سهم يختفي حين لا تتمرر القائمة في اتجاهه، فلا تظهر في قائمة قصيرة.
+
+<ComponentPreview name="select/scrollable" />
+
+### الموضع {/* #position */}
+
+`side` و`align` والإزاحات تضع النافذة بالنسبة إلى الحقل، باتجاه الكتابة: و`"start"` هي الحافة اليمنى في صفحة من اليمين إلى اليسار.
+
+<ComponentPreview name="select/position" />
+
+### قفل الصفحة {/* #modal */}
+
+افتراضيًا يغلق الضغط خارج القائمة القائمةَ دون أن يصل إلى ما خلفها. و`modal` تقفل التمرير أيضًا وتعطّل الصفحة، و`modal={false}` تسمح بمرور الضغطات الخارجية.
+
+<ComponentPreview name="select/modal" />
+
+### ورقة على الهاتف {/* #sheet */}
+
+`presentation` هو `"auto"` افتراضيًا: نافذة تحت الحقل، وورقة تنزلق من أسفل شاشة لمس صغيرة، حيث يصعب الوصول إلى قائمة عائمة. و`"sheet"` يفتح ورقة دائمًا و`"popover"` لا يفتحها أبدًا. وتعطّل الورقة الصفحة، والصفوف أطول للمس.
+
+<ComponentPreview name="select/sheet" />
+
+### أن تمسكها بنفسك {/* #controlled */}
+
+`value` مع `onValueChange`، و`open` مع `onOpenChange`، تضعان الاختيار وحالة القائمة بين يديك. وكلا الدالتين تأخذ القيمة الجديدة أولًا والتفاصيل ثانيًا، و`details.cancel()` ترفض التغيير.
+
+<ComponentPreview name="select/controlled" />
+
+### من الخارج {/* #controller */}
+
+`createSelectController()` تفتح القائمة وتقرؤها وتغيّرها من خارج شجرتها، ويمكنها ربط زر منفصل.
+
+<ComponentPreview name="select/controller" />
+
+### حقل تكتب فيه {/* #combobox */}
+
+`combobox` تجعل الحقل مدخل نص يرشّح القائمة وأنت تكتب، بالأجزاء نفسها والخصائص نفسها. والقيمة تبقى الاختيار لا النص: الإغلاق دون اختيار يعيد عنوان المختار، والنموذج يرسل القيمة. استعملها حين يبحث الناس عن خيار باسمه، كدولة أو مسؤول أو مجموعة وسوم. وكل ما في هذه الصفحة مما لا يخص الحقل نفسه (المجموعات والأيقونات والخيارات كبيانات والأحجام والحالات والنماذج والورقة والمتحكم) يعمل بالطريقة نفسها.
+
+#### اختيار واحد {/* #combobox-basic */}
+
+الكتابة تفتح القائمة وترشّحها، ومفاتيح الأسهم تحرّك التمييز و Enter تختار. والمطابقة تتجاهل حالة الأحرف والتشكيل، وما طابق بخط عريض. والسهم يفتح القائمة دون كتابة، و`clearable` تفرّغ النص والاختيار معًا وتُبقي التركيز في الحقل.
+
+<ComponentPreview name="select/combobox" />
+
+#### ميّز أول نتيجة {/* #combobox-auto-highlight */}
+
+`autoHighlight` تميّز أول نتيجة وأنت تكتب، فتختارها Enter فورًا. و`"always"` تميّز أيضًا المختار (أو الأول) عند فتح القائمة، و`"selected"` المختار فقط.
+
+<ComponentPreview name="select/combobox-auto-highlight" />
+
+#### اقتراحات والحقل فارغ {/* #combobox-recent */}
+
+`emptyItems` تعرض اقتراحات والحقل فارغ، كالاختيارات الأخيرة، و`items` هي المجموعة كلها التي يُبحث فيها حين تكتب.
+
+<ComponentPreview name="select/combobox-recent" />
+
+#### عدة اختيارات كشارات {/* #combobox-multiple */}
+
+مع `multiple` يكون كل اختيار شارة بزر إزالة، ويقع المدخل بعدها. والضغط على خيار يبدّله ويُبقي القائمة مفتوحة ويمسح النص. و Backspace في مدخل فارغ تزيل آخر شارة، ومفاتيح الأسهم تنتقل بين الشارات.
+
+<ComponentPreview name="select/combobox-multiple" />
+
+#### الشارات في سطر واحد {/* #combobox-collapse */}
+
+`collapseChips` تُبقي الشارات في سطر واحد وتخفي ما لا يتسع وتعرض عدد المخفي.
+
+<ComponentPreview name="select/combobox-collapse" />
+
+#### حدّ أقصى {/* #combobox-max */}
+
+`maxSelected` تحدّ عدد الاختيارات. وعند الحد تتعطل الخيارات الأخرى حتى تُزال شارة.
+
+<ComponentPreview name="select/combobox-max" />
+
+#### أبقِ النص {/* #combobox-keep-query */}
+
+`keepQuery` تُبقي ما كتبتَه بعد الاختيار، فتختار عدة نتائج دون أن تكتبه مرة أخرى.
+
+<ComponentPreview name="select/combobox-keep-query" />
+
+#### نص ليس خيارًا {/* #combobox-custom */}
+
+`allowCustomValue` تجعل النص غير المطابق هو القيمة، عند Enter ولا شيء مميّز أو حين يفقد الحقل التركيز، كقائمة datalist. ولا تضيف عنصرًا إلى القائمة. استعملها حين يكون الاختيار من القائمة هو الطريق المعتاد والنص الحر استثناء.
+
+<ComponentPreview name="select/combobox-custom" />
+
+#### إنشاء خيار {/* #combobox-create */}
+
+`SelectCreate` تعرض النص المكتوب خيارًا جديدًا ما دام لا يطابق عنوانًا تمامًا. و`onCreate` تحفظه؛ أعِد وعدًا فيظهر الخيار قيد الانتظار حتى يُحسم. والإنشاء لا يختار العنصر، فأضِفه واخترْه بعد حفظه.
+
+<ComponentPreview name="select/combobox-create" />
+
+#### من خادم {/* #combobox-async */}
+
+المحمِّل نفسه كما في نسخة الزر: `filter={false}` و`query` و`onQueryChange` مربوطة بالمحمِّل، وما يعطيه من `items` و`status`. والكتابة أثناء تركيب نص بطريقة إدخال، كتحويل اليابانية، تُبقي القائمة كما هي حتى يستقر النص.
+
+<ComponentPreview name="select/combobox-async" />
+
+### الأحجام {/* #sizes */}
+
+`size` هو `xs` أو `sm` أو `default` أو `lg` أو `xl` أو `2xl`: ارتفاعات Input و Button، فتقف متساوية، وتتناسب الصفوف والنص. وعرض الحقل `15rem`، و`fullWidth` تملأ حاويته.
+
+#### صغير جدًا {/* #size-xs */}
+
+<ComponentPreview name="select/size-xs" group="Width" option="Natural" />
+<ComponentPreview name="select/size-xs-full" group="Width" option="Full width" />
+
+#### صغير {/* #size-sm */}
+
+<ComponentPreview name="select/size-sm" group="Width" option="Natural" />
+<ComponentPreview name="select/size-sm-full" group="Width" option="Full width" />
+
+#### الافتراضي {/* #size-default */}
+
+<ComponentPreview name="select/size-default" group="Width" option="Natural" />
+<ComponentPreview name="select/size-default-full" group="Width" option="Full width" />
+
+#### كبير {/* #size-lg */}
+
+<ComponentPreview name="select/size-lg" group="Width" option="Natural" />
+<ComponentPreview name="select/size-lg-full" group="Width" option="Full width" />
+
+#### كبير جدًا {/* #size-xl */}
+
+<ComponentPreview name="select/size-xl" group="Width" option="Natural" />
+<ComponentPreview name="select/size-xl-full" group="Width" option="Full width" />
+
+#### ضخم {/* #size-2xl */}
+
+<ComponentPreview name="select/size-2xl" group="Width" option="Natural" />
+<ComponentPreview name="select/size-2xl-full" group="Width" option="Full width" />
+
+### الحالات {/* #states */}
+
+`invalid` تعلّم الاختيار خطأ: تحمرّ الحافة ويهتز الحقل مرة. و`success` تعطي الحافة لون النجاح، و`loading` تضع دائرة تحميل في النهاية. وداخل Field نادرًا ما تضبط `invalid` بنفسك.
+
+#### خطأ {/* #states-invalid */}
+
+<ComponentPreview name="select/state-invalid" />
+
+#### صحيح {/* #states-success */}
+
+<ComponentPreview name="select/state-success" />
+
+#### جارٍ الفحص {/* #states-loading */}
+
+<ComponentPreview name="select/state-loading" />
+
+### داخل Field {/* #field */}
+
+في Field يسمّي عنوانُها الزر، ويصفه وصفها وأخطاؤها، و`name` هي ما يرسله النموذج. وبعد إرسال فاشل يأخذ الحقل `aria-invalid` ويحمرّ. و`required` تمنع الإرسال حتى يُختار شيء.
+
+<ComponentPreview name="select/invalid" />
+
+### النماذج {/* #form */}
+
+`name` ترسل الاختيار مع النموذج، والاختيارات المتعددة مدخلات منفصلة تحت الاسم نفسه. و`required` تمنع الفارغ، وإعادة ضبط النموذج تعيد `defaultValue`، و`autoComplete` تعطي المتصفح تلميح الملء التلقائي، و`form` تربط قائمة خارج النموذج به بمعرّفه. والنص الذي يعرضه المتصفح حين يمنع النموذج هو نصه هو، بلغته.
+
+<ComponentPreview name="select/form" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- الزر صندوق تحرير مركّب (combobox) بـ`aria-haspopup="listbox"` و`aria-expanded` و`aria-controls`، والنافذة قائمة اختيار (listbox). وهو يتبع نمط combobox للاختيار فقط.
+- يُسمّى الحقل بـ`SelectLabel` أو عنوان Field أو `aria-label`؛ وبدون واحد منها تحذّر المكتبة أثناء التطوير.
+- تتنقل مفاتيح الأسهم في القائمة المفتوحة، و Home و End تبلغان طرفيها، و Enter أو Space تختار، و Escape تغلق، والكتابة تنتقل إلى الخيار المطابق. وتُتخطى العناصر المعطّلة. و`loop={false}` توقف الأسهم عند أي طرف.
+- مع `virtualFocus` يبقى التركيز على الحقل والقائمة مفتوحة، كما في القائمة الأصلية، ويشير الحقل إلى الخيار المميّز بـ`aria-activedescendant`.
+- يسمع قارئ الشاشة عدد النتائج أثناء البحث بلغة الصفحة، واسم اختيار أُزيل.
+- الخطأ مربوط بالحقل ويُقرأ تنبيهًا، واحمرار الحافة ليس العلامة الوحيدة.
+- للورقة الأجزاء نفسها، فالمفاتيح والأسماء نفسها.
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. يُقرأ الحقل من اليمين في صفحة من اليمين إلى اليسار، والسهم وزر المسح عند اليسار، وتُفتح النافذة من حافة بداية الحقل، وعلامة الصح في نهاية كل صف. وتأخذ النافذة اتجاه الصفحة التي تقع فيها.

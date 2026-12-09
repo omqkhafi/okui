@@ -256,6 +256,7 @@ describe("navigation and search", () => {
         "/components/label",
         "/components/input",
         "/components/textarea",
+        "/components/select",
         "/components/field",
         "/components/checkbox",
         "/components/radio-group",
