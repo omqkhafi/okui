@@ -1,0 +1,52 @@
+---
+title: Search input
+description: "A search field with a magnifier, a searching state and a clear button."
+kind: doc
+group: components
+order: 2
+parent: /components/input
+related:
+  - /components/input
+---
+
+## Examples {/* #examples */}
+
+<ComponentPreview name="input/type-search" />
+
+A search field has a magnifier in its start edge and a Search key on a phone keyboard. `icon` hides or replaces the magnifier (see Magnifier). The X some browsers draw in a search field is never shown: `clearable` adds ours. Every option of a text field works on it, and they work together.
+
+### Magnifier {/* #search-icon */}
+
+The magnifier is `icon`, like the icon of any text field. `icon={false}` hides it and the text moves back to the edge. An icon of your own takes its place, in the same size and colour, and with `onSearch` it is the button that searches.
+
+#### Default {/* #search-icon-default */}
+
+<ComponentPreview name="input/search-icon-default" />
+
+#### Hidden {/* #search-icon-off */}
+
+<ComponentPreview name="input/search-icon-off" />
+
+#### Your own icon {/* #search-icon-custom */}
+
+<ComponentPreview name="input/search-icon-custom" />
+
+### Searching {/* #search-searching */}
+
+`onSearch` is called with the trimmed text. With it the magnifier becomes a button, named from the messages, and Enter searches too. Inside a form Enter still submits the form, as it does in any search field.
+
+#### On Enter {/* #search-on-search */}
+
+<ComponentPreview name="input/search-on-search" />
+
+#### While typing {/* #search-debounce */}
+
+`debounce` is the quiet time, in milliseconds, after typing before `onSearch` is called. A pending call is dropped when Enter searches first, and clearing the field searches an empty text at once, so results reset right away.
+
+<ComponentPreview name="input/search-debounce" />
+
+### Together {/* #search-all */}
+
+`clearable`, `shortcut`, `loading`, `debounce` and `onSearch` on one field. The X, the key cap and the magnifier each keep their own place, and the spinner takes the magnifier's.
+
+<ComponentPreview name="input/search-all" />

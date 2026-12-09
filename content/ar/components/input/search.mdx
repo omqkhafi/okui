@@ -1,0 +1,52 @@
+---
+title: حقل بحث
+description: "حقل بحث بعدسة مكبرة وحالة بحث وزر مسح."
+kind: doc
+group: components
+order: 2
+parent: /components/input
+related:
+  - /components/input
+---
+
+## أمثلة {/* #examples */}
+
+<ComponentPreview name="input/type-search" />
+
+لحقل البحث عدسة في حافة البداية ومفتاح «بحث» على لوحة مفاتيح الهاتف. ويخفي `icon` العدسة أو يستبدلها (انظر العدسة). والـ X الذي ترسمه بعض المتصفحات في حقل البحث لا يظهر أبدًا: تضيف `clearable` الـ X الخاص بنا. وكل خيارات حقل النص تعمل عليه، وتعمل معًا.
+
+### العدسة {/* #search-icon */}
+
+العدسة هي `icon`، كأيقونة أي حقل نص. ويُخفيها `icon={false}` فيعود النص إلى الحافة. وتحلّ محلّها أيقونة من اختيارك بالحجم واللون نفسيهما، ومع `onSearch` تكون هي الزر الذي يبحث.
+
+#### الافتراضي {/* #search-icon-default */}
+
+<ComponentPreview name="input/search-icon-default" />
+
+#### مخفية {/* #search-icon-off */}
+
+<ComponentPreview name="input/search-icon-off" />
+
+#### أيقونة خاصة {/* #search-icon-custom */}
+
+<ComponentPreview name="input/search-icon-custom" />
+
+### تنفيذ البحث {/* #search-searching */}
+
+تُستدعى `onSearch` بالنص بعد قصّ المسافات. ومعها تصير العدسة زرًا باسمه من الرسائل، ويبحث Enter أيضًا. وداخل نموذج يبقى Enter يرسل النموذج كما في أي حقل بحث.
+
+#### عند Enter {/* #search-on-search */}
+
+<ComponentPreview name="input/search-on-search" />
+
+#### أثناء الكتابة {/* #search-debounce */}
+
+`debounce` هو زمن السكون، بأجزاء من الثانية، بعد الكتابة قبل استدعاء `onSearch`. ويُلغى الاستدعاء المنتظر إن سبقه Enter، ومسح الحقل يبحث بنص فارغ فورًا، فتُصفَّر النتائج في الحال.
+
+<ComponentPreview name="input/search-debounce" />
+
+### كلها معًا {/* #search-all */}
+
+`clearable` و`shortcut` و`loading` و`debounce` و`onSearch` على حقل واحد. يحتفظ الـ X وغطاء المفتاح والعدسة بمكانه، ويأخذ مؤشر التحميل مكان العدسة.
+
+<ComponentPreview name="input/search-all" />

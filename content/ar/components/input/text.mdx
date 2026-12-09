@@ -1,0 +1,152 @@
+---
+title: حقل نص
+description: "نص حر بحدود على حروفه ورموزه ونظام كتابته، وأرقام بنظام واحد، وزر مسح وأيقونة واختصار وبادئة ولاحقة."
+kind: doc
+group: components
+order: 1
+parent: /components/input
+related:
+  - /components/input
+---
+
+## أمثلة {/* #examples */}
+
+<ComponentPreview name="input/type-text" />
+
+القيمة حرة. وتحدّ `characters` و`symbols` و`script` مما يمكن كتابته أو لصقه: ما لا تقبله القواعد لا يصل إلى الحقل، واللصق يُبقي المحارف التي تقبلها فقط.
+
+### المحارف {/* #text-characters */}
+
+تحدد `characters` أنواع المحارف التي يقبلها الحقل.
+
+#### حروف فقط {/* #text-letters */}
+
+<ComponentPreview name="input/text-letters" />
+
+#### أرقام فقط {/* #text-digits */}
+
+<ComponentPreview name="input/text-digits" />
+
+#### حروف وأرقام {/* #text-alphanumeric */}
+
+<ComponentPreview name="input/text-alphanumeric" />
+
+#### حروف وأرقام ورموز {/* #text-symbols */}
+
+تقبل `symbols` كل الرموز والعلامات والمسافات.
+
+<ComponentPreview name="input/text-symbols" />
+
+### رموز محددة {/* #text-symbols-set */}
+
+النص يقبل المحارف التي فيه فقط. والمسافة محرف: ضعها في النص لتقبل المسافات.
+
+<ComponentPreview name="input/text-symbols-set" />
+
+### اللغة {/* #text-language */}
+
+تحصر `script` الحروف في نظام كتابة. أما الأرقام والرموز فتقررها `characters` و`symbols`.
+
+#### لغة محددة {/* #text-script */}
+
+هنا يقبل الحقل الحروف العربية فقط.
+
+<ComponentPreview name="input/text-script" />
+
+#### أكثر من لغة {/* #text-script-many */}
+
+أعطِ `script` قائمة لتقبل حروف كل نظام كتابة فيها، هنا العربية واللاتينية. وحروف أي نظام آخر تُستبعد.
+
+<ComponentPreview name="input/text-script-many" />
+
+### الأرقام {/* #text-numerals */}
+
+تبقى الأرقام كما كُتبت افتراضيًا. ويكتب `numerals` كل رقم يُكتب أو يُلصق بنظام واحد من أنظمة الأرقام أيًّا كان النظام الذي جاء منه: `latin` هي 0-9 الغربية، و`arabic` هي ٠-٩، و`persian` هي ۰-۹، وكذلك `devanagari` و`bengali`. ويبقى المؤشر في مكانه. وهي `latin` افتراضيًا لـ`type="tel"`، و`false` يوقف ذلك.
+
+#### هاتف {/* #digits-tel */}
+
+<ComponentPreview name="input/digits-tel" />
+
+#### إلى أرقام غربية {/* #digits-text */}
+
+<ComponentPreview name="input/digits-text" />
+
+#### إلى أرقام عربية {/* #digits-arabic */}
+
+<ComponentPreview name="input/digits-arabic" />
+
+#### متوقف {/* #digits-off */}
+
+<ComponentPreview name="input/digits-off" />
+
+### دائمًا إلى اليسار {/* #text-always-left */}
+
+يُبقي `alwaysLeft` الحقل يُقرأ من اليسار إلى اليمين وعند اليسار، مهما كانت لغة الصفحة أو لغة ما يُكتب. وعنوان البريد ورقم الهاتف والرابط والرقم وكلمة المرور والرمز ليست لغة، فهي كذلك من تلقاء نفسها دون طلب: يبدأ عنوان إنجليزي في نموذج عربي من اليسار أيضًا، وتقع بادئة مثل `+966` قبل الأرقام. فعّله لأي حقل آخر يحمل شيئًا من النوع نفسه، مثل اسم المستخدم. و`alwaysLeft={false}` يجعل أحد الحقول التلقائية يتبع اللغة بدلًا من ذلك.
+
+#### أي حقل {/* #always-left-any */}
+
+<ComponentPreview name="input/always-left-any" />
+
+#### تلقائي {/* #always-left-auto */}
+
+حقول البريد والهاتف والرابط لا تحتاج إلى خيار.
+
+<ComponentPreview name="input/always-left-auto" />
+
+#### اتباع اللغة {/* #always-left-off */}
+
+<ComponentPreview name="input/always-left-off" />
+
+### زر المسح {/* #clearable */}
+
+تضيف `clearable` زر X داخل حافة النهاية في حقل النص. ويظهر حين يكون في الحقل نص، والضغط عليه أو Escape يمسح الحقل ويُبقي التركيز فيه. وحقل البحث لا يُظهر الزر الذي ترسمه بعض المتصفحات، فلا يظهر الـ X إلا إن طلبته.
+
+<ComponentPreview name="input/text-clearable" />
+
+### أيقونة {/* #text-icon */}
+
+تضع `icon` أيقونة داخل حافة البداية في حقل نص من أي نوع. وهي زينة: يتجاوزها قارئ الشاشة، فيبقى للحقل اسمه الخاص. وليست لحقل البريد، فله تخطيطه.
+
+<ComponentPreview name="input/text-icon" />
+
+### جارٍ التحميل {/* #text-loading */}
+
+يعرض `loading` مؤشر تحميل مكان الأيقونة ويجعل الحقل مشغولًا. وإن ضبطته على `false` ولم تتركه بلا قيمة بقيت مساحة الأيقونة، فلا يتحرك النص حين يظهر المؤشر ويختفي.
+
+<ComponentPreview name="input/text-loading" />
+
+### اختصار لوحة المفاتيح {/* #text-shortcut */}
+
+يركّز `shortcut` الحقل من أي مكان في الصفحة: مفتاح مثل `"/"`، أو تركيبة مثل `"mod+k"` حيث `mod` هو Command على ماك وControl في غيره. ويعرضه غطاء مفتاح ما دام الحقل فارغًا وغير مركّز. والمفتاح بلا مُعدِّل يُتجاهل ما دام حقل آخر مركّزًا، فيمكن كتابته فيه. ويشارك `clearable` حافة النهاية: يظهر غطاء المفتاح والحقل فارغ، والـ X حين يكون فيه نص.
+
+<ComponentPreview name="input/text-shortcut" />
+
+### بادئة ولاحقة {/* #text-affix */}
+
+تضع `prefix` و`suffix` محتوى داخل حافتي حقل النص: `+966` قبل رقم الهاتف، وعملة بعد المبلغ. وتقبلان أي محتوى، نصًا أو أيقونة، وهما للعرض: القيمة هي ما يُكتب فقط. وتعملان على كل حقل نص، وعلى `type="number"` أيضًا. ولا تنطبقان على حقل البريد، حيث `suffix` النصية هي الامتداد الثابت للعنوان.
+
+بعض الخيارات لها مكانها الخاص عند حافة: أيقونة حقل البحث ومؤشر التحميل عند البداية، والـ X وغطاء المفتاح عند النهاية. فإذا التقت بادئة أو لاحقة بأحدها حسم `affixConflict` الأمر. `shift`، وهو الافتراضي، يُبقي الاثنين جنبًا إلى جنب ويزيح النص. و`replace` يجعل البادئة تأخذ مكان الأيقونة واللاحقة مكان غطاء المفتاح. أما مؤشر التحميل والـ X فيبقيان دائمًا، لأن أحدهما يعرض حالة والآخر يؤدي عملًا.
+
+#### بادئة {/* #affix-prefix */}
+
+<ComponentPreview name="input/affix-prefix" />
+
+#### لاحقة {/* #affix-suffix */}
+
+<ComponentPreview name="input/affix-suffix" />
+
+#### الاثنتان {/* #affix-both */}
+
+<ComponentPreview name="input/affix-both" />
+
+#### إزاحة {/* #affix-shift */}
+
+تأتي العدسة أولًا ثم البادئة بعدها، وتأتي اللاحقة قبل الـ X. ويُزاح النص ليترك لها كلها مكانًا.
+
+<ComponentPreview name="input/affix-shift" />
+
+#### استبدال {/* #affix-replace */}
+
+تأخذ البادئة مكان العدسة واللاحقة مكان غطاء المفتاح، ويبقى الـ X. ويظل الاختصار يعمل وغطاؤه غير ظاهر.
+
+<ComponentPreview name="input/affix-replace" />

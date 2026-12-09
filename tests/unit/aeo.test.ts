@@ -366,7 +366,8 @@ describe("JSON-LD", () => {
       expect(crumbs.map((crumb) => crumb.position)).toEqual(crumbs.map((_, i) => i + 1));
       expect(crumbs[0]!.item).toBe(routeOf(getPage(page.locale, [])!).url);
       expect(crumbs.at(-1)).toMatchObject({ name: page.title, item: routeOf(page).url });
-      if (page.slug.length > 1) expect(crumbs.length).toBe(3);
+      // Home, then one crumb for each segment of the path, so a sub-page of a component has four.
+      expect(crumbs.length).toBe(page.slug.length + 1);
     }
   });
 

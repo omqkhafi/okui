@@ -1,0 +1,72 @@
+---
+title: حقل وقت
+description: "وقت يُكتب جزءًا جزءًا، أو في حقل المتصفح نفسه، بثوانٍ وساعة بنظام 12 أو 24 وحدود."
+kind: doc
+group: components
+order: 10
+parent: /components/input
+related:
+  - /components/input
+---
+
+## مرجع الواجهة {/* #api */}
+
+### TimeInput {/* #api-time-input */}
+
+وقت يُكتب جزءًا جزءًا، من الملف نفسه. يقبل خصائص `DateInput` نفسها عدا `unavailable`، مع وقت في `min` و`max`.
+
+<PropsTable>
+
+| الخاصية         | النوع                                                | الافتراضي       | الوصف                                                             |
+| --------------- | ---------------------------------------------------- | --------------- | ----------------------------------------------------------------- |
+| `value`         | `string \| null`                                     | لا شيء          | التاريخ، أو `null` ما دام جزء فارغًا. استعملها مع `onValueChange`. |
+| `defaultValue`  | `string \| null`                                     | لا شيء          | القيمة قبل أن يُكتب شيء. وإعادة ضبط النموذج ترجع إليها.            |
+| `onValueChange` | `(value: string \| null) => void`                    | لا شيء          | تُستدعى بكل قيمة كاملة، وبـ`null` حين يُمسح جزء.                    |
+| `granularity`   | `"hour" \| "minute" \| "second"`                     | `"minute"`      | أصغر جزء يعرضه.                                                   |
+| `hourCycle`     | `12 \| 24`                                           | حسب اللغة       | نظام 12 أو 24 ساعة.                                               |
+| `min`           | `string`                                             | لا شيء          | أبكر وقت، مثل `"09:00"`.                                          |
+| `max`           | `string`                                             | لا شيء          | آخر وقت، مثل `"17:30"`.                                           |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`     | الارتفاع، من رموز عناصر التحكم.                                   |
+| `fullWidth`     | `boolean`                                            | `false`         | يملأ عرض حاويته.                                                  |
+| `invalid`       | `boolean`                                            | مفعّل مع `error` | يعلّم القيمة خطأ: تحمرّ الحافة ويهتز الحقل مرة.                     |
+| `success`       | `boolean`                                            | `false`         | تأخذ الحافة لون النجاح.                                           |
+| `loading`       | `boolean`                                            | `false`         | دائرة تحميل في النهاية أثناء فحص القيمة.                          |
+| `error`         | `ReactNode`                                          | لا شيء          | لماذا القيمة خطأ، تحت الحقل، مربوطة به وتُقرأ تنبيهًا.              |
+| `clearable`     | `boolean`                                            | `false`         | زر في النهاية يفرّغ الأجزاء كلها.                                  |
+| `locale`        | `string`                                             | لغة الصفحة      | اللغة التي يعرض ترتيبها وفواصلها وساعتها.                         |
+| `name`          | `string`                                             | لا شيء          | الاسم الذي يرسل به النموذج القيمة، بصيغة ISO.                     |
+| `form`          | `string`                                             | لا شيء          | معرّف النموذج الذي ينتمي إليه الحقل حين يكون خارجه.                |
+| `required`      | `boolean`                                            | `false`         | يلزم قيمة قبل إرسال النموذج.                                      |
+| `disabled`      | `boolean`                                            | `false`         | لا يُركَّز عليه ولا يتغير ولا يُرسل.                                  |
+| `readOnly`      | `boolean`                                            | `false`         | لا يتغير، لكن يُركَّز عليه ويُرسل.                                    |
+| `autoFocus`     | `boolean`                                            | `false`         | يضع المؤشر في الجزء الأول حين يظهر.                               |
+
+</PropsTable>
+
+## أمثلة {/* #examples */}
+
+<ComponentPreview name="input/type-time" />
+
+الوقت هو `TimeInput`، من الملف نفسه الذي فيه `DateInput`. هو الساعة والدقائق، وعلى نظام 12 ساعة ص أو م بلغة الصفحة، كل منها جزء قائم بنفسه، بالمفاتيح والأحجام والحالات وخيارات النموذج نفسها للتاريخ. وقيمته `"14:30"`، أو `"14:30:15"` مع الثواني، و`null` ما دام جزء فارغًا. والحقل الأصلي للوقت هو `Input` مع `type="time"`.
+
+### حقل أصلي {/* #time-field */}
+
+<ComponentPreview name="input/time-field" />
+
+### الثواني {/* #time-seconds */}
+
+`granularity` هو `"hour"` أو `"minute"` (الافتراضي) أو `"second"`.
+
+<ComponentPreview name="input/time-seconds" />
+
+### الساعة {/* #time-clock */}
+
+`hourCycle` هو `12` أو `24`. ومن دونه تقرر اللغة.
+
+<ComponentPreview name="input/time-24" />
+
+### الحدود {/* #time-limits */}
+
+`min` و`max` تأخذان أوقاتًا مثل `"09:00"`. والوقت خارجهما يحمرّ به الحقل.
+
+<ComponentPreview name="input/time-limits" />

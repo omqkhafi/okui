@@ -1,0 +1,137 @@
+---
+title: Input Group
+description: "An Input Group draws one edge around an input and its addons: icons, prefixes, suffixes, a clear button, a Button, or a Textarea with a header or footer."
+kind: doc
+group: components
+order: 11
+parent: /components/input
+related:
+  - /components/input
+---
+
+## API reference {/* #api */}
+
+### InputGroup {/* #api-input-group */}
+
+<PropsTable>
+
+| Prop        | Type                                                 | Default     | Description                                                       |
+| ----------- | ---------------------------------------------------- | ----------- | ----------------------------------------------------------------- |
+| `size`      | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | Height of the group, level with Button.                           |
+| `fullWidth` | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`. |
+
+</PropsTable>
+
+A `div`. A group with a block addon or a Textarea grows with it. Name the input inside, not the group. `inputGroupVariants` is exported.
+
+### InputGroupInput {/* #api-input-group-input */}
+
+The input inside a group. It takes the props of Input except `size` and `variant`, and has no edge of its own.
+
+### InputGroupAddon {/* #api-input-group-addon */}
+
+<PropsTable>
+
+| Prop    | Type                                                             | Default          | Description                              |
+| ------- | ---------------------------------------------------------------- | ---------------- | ---------------------------------------- |
+| `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Where the addon sits. Sets `data-align`. |
+
+</PropsTable>
+
+`inputGroupAddonVariants` is exported.
+
+### InputGroupText {/* #api-input-group-text */}
+
+<PropsTable>
+
+| Prop     | Type                                             | Default | Description                                |
+| -------- | ------------------------------------------------ | ------- | ------------------------------------------ |
+| `render` | `ReactElement \| (props, state) => ReactElement` | none    | Renders another element, such as a `span`. |
+
+</PropsTable>
+
+Static text, muted, for a prefix, a suffix or a counter.
+
+### InputClear {/* #api-input-clear */}
+
+<PropsTable>
+
+| Prop         | Type     | Default          | Description                              |
+| ------------ | -------- | ---------------- | ---------------------------------------- |
+| `aria-label` | `string` | `messages.clear` | The name. Defaults to the page language. |
+
+</PropsTable>
+
+A native `button`. Its children replace the default icon.
+
+## Examples {/* #examples */}
+
+An Input Group draws one edge around an input and its addons, so an icon, a prefix, a suffix, a clear button or a Button looks like part of the field. The ring and the invalid edge are on the group, and the input inside has none.
+
+Put the control first in the markup and the addons after it. `align` places each addon, and the order of focus and of reading stays the same in both directions.
+
+```tsx
+import {
+  InputClear,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/okui/input";
+```
+
+A press on an addon's text or icon focuses the input. A press on a button inside it does not.
+
+### Icon at the start {/* #group-icon-start */}
+
+<ComponentPreview name="input/group-icon-start" />
+
+### Icon at the end {/* #group-icon-end */}
+
+<ComponentPreview name="input/group-icon-end" />
+
+### Prefix {/* #group-prefix */}
+
+<ComponentPreview name="input/group-prefix" />
+
+### Suffix {/* #group-suffix */}
+
+<ComponentPreview name="input/group-suffix" />
+
+### Clear button {/* #group-clear */}
+
+`InputClear` shows only when the field has text. A press, or Escape inside the field, clears it and returns focus. Its name comes from the messages, in the page language.
+
+<ComponentPreview name="input/group-clear" />
+
+### With a Button {/* #group-button */}
+
+<ComponentPreview name="input/group-button" />
+
+### Small {/* #group-size-sm */}
+
+`size` is a property of the group.
+
+<ComponentPreview name="input/group-size-sm" />
+
+### Large {/* #group-size-lg */}
+
+<ComponentPreview name="input/group-size-lg" />
+
+### Disabled {/* #group-disabled */}
+
+<ComponentPreview name="input/group-disabled" />
+
+### Invalid {/* #group-invalid */}
+
+<ComponentPreview name="input/group-invalid" />
+
+### Textarea with a header {/* #group-textarea-header */}
+
+<ComponentPreview name="input/group-textarea-header" />
+
+### Textarea with a footer {/* #group-textarea-footer */}
+
+A counter is a line of text in the group, not a feature of the Textarea.
+
+<ComponentPreview name="input/group-textarea-footer" />

@@ -1,0 +1,152 @@
+---
+title: Text input
+description: "Free text with limits on its characters, its symbols and its writing system, digits in one numeral system, and a clear button, an icon, a shortcut, a prefix and a suffix."
+kind: doc
+group: components
+order: 1
+parent: /components/input
+related:
+  - /components/input
+---
+
+## Examples {/* #examples */}
+
+<ComponentPreview name="input/type-text" />
+
+The value is free. `characters`, `symbols` and `script` limit what can be typed or pasted: what the rules do not take never reaches the field, and a paste keeps only the characters they take.
+
+### Characters {/* #text-characters */}
+
+`characters` says which kinds of character the field takes.
+
+#### Letters only {/* #text-letters */}
+
+<ComponentPreview name="input/text-letters" />
+
+#### Digits only {/* #text-digits */}
+
+<ComponentPreview name="input/text-digits" />
+
+#### Letters and digits {/* #text-alphanumeric */}
+
+<ComponentPreview name="input/text-alphanumeric" />
+
+#### Letters, digits and symbols {/* #text-symbols */}
+
+`symbols` takes every symbol, mark and space.
+
+<ComponentPreview name="input/text-symbols" />
+
+### Chosen symbols {/* #text-symbols-set */}
+
+A string takes only the characters in it. A space is a character: put one in the string to take spaces.
+
+<ComponentPreview name="input/text-symbols-set" />
+
+### Language {/* #text-language */}
+
+`script` limits letters to a writing system. Digits and symbols are decided by `characters` and `symbols`.
+
+#### One language {/* #text-script */}
+
+Here the field takes Arabic letters only.
+
+<ComponentPreview name="input/text-script" />
+
+#### Several languages {/* #text-script-many */}
+
+Give `script` a list to take the letters of each writing system in it, here Arabic and Latin. Letters of any other system are left out.
+
+<ComponentPreview name="input/text-script-many" />
+
+### Digits {/* #text-numerals */}
+
+Digits stay as they are typed by default. `numerals` writes every digit typed or pasted in one numeral system, whichever system it came from: `latin` is the Western 0-9, `arabic` is the Arabic-Indic set, `persian` is the Persian set, and `devanagari` and `bengali` are there too. The caret stays where it was. It is `latin` by default for `type="tel"`, and `false` turns that off.
+
+#### Telephone {/* #digits-tel */}
+
+<ComponentPreview name="input/digits-tel" />
+
+#### To Western digits {/* #digits-text */}
+
+<ComponentPreview name="input/digits-text" />
+
+#### To Arabic digits {/* #digits-arabic */}
+
+<ComponentPreview name="input/digits-arabic" />
+
+#### Off {/* #digits-off */}
+
+<ComponentPreview name="input/digits-off" />
+
+### Always left {/* #text-always-left */}
+
+`alwaysLeft` keeps a field reading left to right and at the left, whatever the language of the page or of what is typed. An email address, a phone number, a link, a number, a password and a code are not language, so they already have it without being asked: an English address in an Arabic form still starts at the left, and a prefix like `+966` sits before the digits. Turn it on for any other field that holds something of the same kind, such as a username. `alwaysLeft={false}` lets one of the automatic ones follow the language instead.
+
+#### Any field {/* #always-left-any */}
+
+<ComponentPreview name="input/always-left-any" />
+
+#### Automatic {/* #always-left-auto */}
+
+Email, phone and link fields need no option.
+
+<ComponentPreview name="input/always-left-auto" />
+
+#### Follow the language {/* #always-left-off */}
+
+<ComponentPreview name="input/always-left-off" />
+
+### Clearable {/* #clearable */}
+
+`clearable` adds an X button inside the end edge of a text field. It shows once the field has text, and a press, or Escape, clears the field and keeps focus in it. A search field never shows the button some browsers draw in it, so the X is there only when you ask for it.
+
+<ComponentPreview name="input/text-clearable" />
+
+### Icon {/* #text-icon */}
+
+`icon` puts an icon inside the start edge, for a text field of any kind. It is decoration: a screen reader skips it, so the field still needs its own name. It is not for an email field, which has its own layout.
+
+<ComponentPreview name="input/text-icon" />
+
+### Loading {/* #text-loading */}
+
+`loading` shows a spinner in place of the icon and marks the field busy. Set it to `false` and not just leave it out, and the room for the icon is kept, so the text does not move when the spinner comes and goes.
+
+<ComponentPreview name="input/text-loading" />
+
+### Shortcut {/* #text-shortcut */}
+
+`shortcut` focuses the field from anywhere on the page: a key such as `"/"`, or a combination such as `"mod+k"`, where `mod` is Command on a Mac and Control elsewhere. A key cap shows it while the field is empty and not focused. A key with no modifier is ignored while another field has focus, so it can still be typed there. It shares the end edge with `clearable`: the key cap shows when the field is empty, and the X when it has text.
+
+<ComponentPreview name="input/text-shortcut" />
+
+### Prefix and suffix {/* #text-affix */}
+
+`prefix` and `suffix` put content inside the edges of a text field: `+966` before a phone number, a currency after an amount. They take any content, text or an icon, and they are for display: the value is only what is typed. They work on every text field, and `type="number"` too. They do not apply to an email field, where a string `suffix` is the fixed ending of the address.
+
+Some options keep their own place at an edge: the icon of a search field and a spinner at the start, the X and the key cap at the end. When a prefix or a suffix meets one, `affixConflict` decides. `shift`, the default, keeps both side by side and moves the text over. `replace` lets the prefix take the icon's place and the suffix the key cap's place. A spinner and the X always stay, because one shows a state and the other does a job.
+
+#### Prefix {/* #affix-prefix */}
+
+<ComponentPreview name="input/affix-prefix" />
+
+#### Suffix {/* #affix-suffix */}
+
+<ComponentPreview name="input/affix-suffix" />
+
+#### Both {/* #affix-both */}
+
+<ComponentPreview name="input/affix-both" />
+
+#### Shift {/* #affix-shift */}
+
+The magnifier comes first and the prefix after it, and the suffix comes before the X. The text is moved over to clear all of them.
+
+<ComponentPreview name="input/affix-shift" />
+
+#### Replace {/* #affix-replace */}
+
+The prefix takes the magnifier's place and the suffix the key cap's place, while the X stays. The shortcut still works with its key cap out of sight.
+
+<ComponentPreview name="input/affix-replace" />

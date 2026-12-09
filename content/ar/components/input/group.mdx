@@ -1,0 +1,137 @@
+---
+title: مجموعة الإدخال
+description: "مجموعة الإدخال ترسم حافة واحدة حول الحقل وملحقاته: أيقونات وبادئات ولواحق وزر مسح وزر Button أو منطقة نص برأس أو تذييل."
+kind: doc
+group: components
+order: 11
+parent: /components/input
+related:
+  - /components/input
+---
+
+## مرجع الواجهة {/* #api */}
+
+### InputGroup {/* #api-input-group */}
+
+<PropsTable>
+
+| الخاصية     | النوع                                                | الافتراضي   | الوصف                                        |
+| ----------- | ---------------------------------------------------- | ----------- | -------------------------------------------- |
+| `size`      | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | ارتفاع المجموعة، يساوي ارتفاع الزر.          |
+| `fullWidth` | `boolean`                                            | `false`     | يملأ عرض حاويته. وبدونها يكون العرض `20rem`. |
+
+</PropsTable>
+
+عنصر `div`. وتنمو المجموعة التي فيها إضافة كتلية أو منطقة نص مع محتواها. سمِّ الحقل بداخلها، لا المجموعة. ويُصدَّر `inputGroupVariants`.
+
+### InputGroupInput {/* #api-input-group-input */}
+
+الحقل داخل المجموعة. يأخذ خصائص Input عدا `size` و`variant`، وليس له حافة خاصة.
+
+### InputGroupAddon {/* #api-input-group-addon */}
+
+<PropsTable>
+
+| الخاصية | النوع                                                            | الافتراضي        | الوصف                             |
+| ------- | ---------------------------------------------------------------- | ---------------- | --------------------------------- |
+| `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | مكان الإضافة. وتضبط `data-align`. |
+
+</PropsTable>
+
+ويُصدَّر `inputGroupAddonVariants`.
+
+### InputGroupText {/* #api-input-group-text */}
+
+<PropsTable>
+
+| الخاصية  | النوع                                            | الافتراضي | الوصف                       |
+| -------- | ------------------------------------------------ | --------- | --------------------------- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | لا شيء    | يعرض عنصرًا آخر، مثل `span`. |
+
+</PropsTable>
+
+نص ثابت خافت للبادئة أو اللاحقة أو العدّاد.
+
+### InputClear {/* #api-input-clear */}
+
+<PropsTable>
+
+| الخاصية      | النوع    | الافتراضي        | الوصف                             |
+| ------------ | -------- | ---------------- | --------------------------------- |
+| `aria-label` | `string` | `messages.clear` | الاسم. يأتي افتراضيًا بلغة الصفحة. |
+
+</PropsTable>
+
+زر `button` أصلي. وأبناؤه يحلّون محل الأيقونة الافتراضية.
+
+## أمثلة {/* #examples */}
+
+ترسم مجموعة الإدخال حافة واحدة حول الحقل وإضافاته، فتبدو الأيقونة أو البادئة أو اللاحقة أو زر المسح أو الزر جزءًا من الحقل. والحلقة وحافة عدم الصلاحية على المجموعة، ولا شيء منهما على الحقل بداخلها.
+
+ضع عنصر التحكم أولًا في الشيفرة والإضافات بعده. وتضع `align` كل إضافة في مكانها، ويبقى ترتيب التركيز والقراءة كما هو في الاتجاهين.
+
+```tsx
+import {
+  InputClear,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/okui/input";
+```
+
+والضغط على نص الإضافة أو أيقونتها ينقل التركيز إلى الحقل. أما الضغط على زر بداخلها فلا.
+
+### أيقونة في البداية {/* #group-icon-start */}
+
+<ComponentPreview name="input/group-icon-start" />
+
+### أيقونة في النهاية {/* #group-icon-end */}
+
+<ComponentPreview name="input/group-icon-end" />
+
+### بادئة {/* #group-prefix */}
+
+<ComponentPreview name="input/group-prefix" />
+
+### لاحقة {/* #group-suffix */}
+
+<ComponentPreview name="input/group-suffix" />
+
+### زر المسح {/* #group-clear */}
+
+يظهر `InputClear` فقط حين يكون في الحقل نص. والضغط عليه، أو Escape داخل الحقل، يمسح النص ويعيد التركيز. ويأتي اسمه من الرسائل بلغة الصفحة.
+
+<ComponentPreview name="input/group-clear" />
+
+### مع زر {/* #group-button */}
+
+<ComponentPreview name="input/group-button" />
+
+### صغيرة {/* #group-size-sm */}
+
+`size` خاصية للمجموعة.
+
+<ComponentPreview name="input/group-size-sm" />
+
+### كبيرة {/* #group-size-lg */}
+
+<ComponentPreview name="input/group-size-lg" />
+
+### معطّلة {/* #group-disabled */}
+
+<ComponentPreview name="input/group-disabled" />
+
+### غير صالحة {/* #group-invalid */}
+
+<ComponentPreview name="input/group-invalid" />
+
+### منطقة نص برأس {/* #group-textarea-header */}
+
+<ComponentPreview name="input/group-textarea-header" />
+
+### منطقة نص بتذييل {/* #group-textarea-footer */}
+
+العدّاد سطر نص في المجموعة، لا ميزة في منطقة النص.
+
+<ComponentPreview name="input/group-textarea-footer" />

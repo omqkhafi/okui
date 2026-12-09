@@ -1,0 +1,120 @@
+---
+title: Telephone input
+description: "A telephone field with a country, grouping as it is typed, a value in national or international form, checking, and call and WhatsApp buttons."
+kind: doc
+group: components
+order: 5
+parent: /components/input
+related:
+  - /components/input
+---
+
+## API reference {/* #api */}
+
+### PhoneInput {/* #api-phone-input */}
+
+A telephone field with a country, from `@/components/okui/phone-input`. It is an `Input` with `type="tel"`, so it takes the props of `Input` that apply to a text field, and adds these. `prefix`, `characters`, `symbols`, `script`, `numerals` and the options of links are its own and are not taken.
+
+<PropsTable>
+
+| Prop                 | Type                                                        | Default                                    | Description                                                                                                                               |
+| -------------------- | ----------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `defaultCountry`     | `string`                                                    | first of `preferredCountries`, else `"SA"` | The ISO code of the country before the person chooses one.                                                                                |
+| `country`            | `string`                                                    | none                                       | The country, when you hold it. Use it with `onCountryChange`.                                                                             |
+| `onCountryChange`    | `(country: string) => void`                                 | none                                       | Called with the ISO code when the country changes: by the list, or by a number pasted with another calling code.                          |
+| `countries`          | `string[]`                                                  | every country                              | The countries the person may choose from. One country is fixed: its code shows and there is no list.                                      |
+| `excludeCountries`   | `string[]`                                                  | none                                       | Countries left out of the list.                                                                                                           |
+| `preferredCountries` | `string[]`                                                  | none                                       | Countries shown first, in their own group, in this order. `GULF_COUNTRIES` from `@/lib/okui/countries` is the six of the Gulf.            |
+| `format`             | `string \| false`                                           | the grouping of the country                | How the digits are grouped as they are typed: `#` is a digit, the rest is written as it is. `false` writes the digits as they are.        |
+| `valueFormat`        | `"national" \| "e164"`                                      | `"national"`                               | What `value`, `onValueChange` and the form get: the digits typed, or the whole number with its calling code, `+966501234567`.             |
+| `value`              | `string`                                                    | none                                       | The number, in the form `valueFormat` says. A number with a `+` or `00` in front is read for its own country.                             |
+| `defaultValue`       | `string`                                                    | none                                       | The number before anything is typed.                                                                                                      |
+| `onValueChange`      | `(value: string, phone: PhoneNumber) => void`               | none                                       | Called with the number and everything known about it: `country`, `dialCode`, `national`, `e164` and `valid`.                              |
+| `name`               | `string`                                                    | none                                       | The name the form sends the number under, in the form `valueFormat` says. The visible field has no name, so the number is not sent twice. |
+| `openable`           | `boolean \| "tel" \| "whatsapp" \| ("tel" \| "whatsapp")[]` | `false`                                    | Buttons at the end that dial the number or open a WhatsApp chat with it, once it is whole. `true` is `"tel"`.                             |
+
+</PropsTable>
+
+## Examples {/* #examples */}
+
+<ComponentPreview name="input/type-tel" />
+
+`type="tel"` on an `Input` is a plain text field with a phone keypad: it reads left to right, writes digits as Western ones, and takes every option of a text field. A number with its country is `PhoneInput`, which is an `Input` and adds the options below. The calling code is at the start. With more than one country it opens a list that is searched by the name of the country, in the language of the page, or by its code. What is typed is the national number, written in groups as it goes.
+
+### Country {/* #phone-country */}
+
+`defaultCountry` is the country before the person chooses, `"SA"` unless `preferredCountries` starts with another. `country` and `onCountryChange` hold it yourself. One country is fixed: its code shows, and there is no list.
+
+#### Default country {/* #phone-country-default */}
+
+<ComponentPreview name="input/phone-default-country" />
+
+#### Fixed country {/* #phone-country-fixed */}
+
+<ComponentPreview name="input/phone-fixed" />
+
+### Which countries {/* #phone-countries */}
+
+Every country is in the list. `countries` limits it to the ones you name, `excludeCountries` takes some out, and `preferredCountries` puts some first, in a group of their own. All three take ISO codes.
+
+#### Only some {/* #phone-countries-only */}
+
+<ComponentPreview name="input/phone-countries" />
+
+#### Leave some out {/* #phone-countries-exclude */}
+
+<ComponentPreview name="input/phone-exclude" />
+
+#### Common first {/* #phone-countries-preferred */}
+
+`GULF_COUNTRIES` is the six countries of the Gulf, from `@/lib/okui/countries`.
+
+<ComponentPreview name="input/phone-preferred" />
+
+### Grouping {/* #phone-format */}
+
+The digits are written in groups as they are typed, as the country writes them: `50 123 4567` for Saudi Arabia. A country that has no grouping of its own is written as it was typed. `format` sets one: `#` is a digit and the rest is written as it is. `format={false}` turns the grouping off. The caret stays with its digit.
+
+#### Your own {/* #phone-format-own */}
+
+<ComponentPreview name="input/phone-format-own" />
+
+#### None {/* #phone-format-off */}
+
+<ComponentPreview name="input/phone-format-off" />
+
+### Typing and pasting {/* #phone-paste */}
+
+A number pasted with its calling code, `+966 50 123 4567` or `00966501234567`, is read for that country: the code is taken off, the list moves to the country, and `onCountryChange` is called. A calling code that is not one of the countries in the list is not taken for one. A `0` or a `1` in front of a national number, the trunk prefix that is dropped abroad, is taken off once a digit follows it, so `0501234567` is `501234567`. Digits in any numeral system are written as Western ones, and anything that is not a digit is dropped. The number is held to the most digits the country has.
+
+### Value {/* #phone-value */}
+
+The value is the national number, the digits the person typed, and that is what the form gets. `valueFormat="e164"` makes it the whole number with its calling code, which is what a server or a messaging service needs. `onValueChange` gets the number with everything known about it, whichever form it is in.
+
+#### National {/* #phone-value-national */}
+
+<ComponentPreview name="input/phone-value-national" />
+
+#### Whole number {/* #phone-value-e164 */}
+
+<ComponentPreview name="input/phone-value-e164" />
+
+### Checking {/* #phone-validity */}
+
+When the person leaves the field, the digits are checked against the lengths the country has: nine for Saudi Arabia, eight or nine for the Emirates, ten for the United States. A number that does not fit makes the field invalid: `aria-invalid` is set, and the form is told with the message "Enter a valid phone number". The field does not stop the typing, and once it is invalid it is checked again as the person types. A country the table has no lengths for takes any length a number can have. The field is not checked while it is empty: `required` is for that.
+
+### Call and WhatsApp {/* #phone-open */}
+
+`openable` adds a button at the end once the number is whole. `"tel"` dials it, `"whatsapp"` opens a chat with it in a new tab, and a list shows both. `true` is `"tel"`.
+
+#### Call {/* #phone-open-tel */}
+
+<ComponentPreview name="input/phone-open-tel" />
+
+#### WhatsApp {/* #phone-open-whatsapp */}
+
+<ComponentPreview name="input/phone-open-whatsapp" />
+
+#### Both {/* #phone-open-both */}
+
+<ComponentPreview name="input/phone-open-both" />

@@ -1,0 +1,46 @@
+---
+title: Email input
+description: "An email field with a fixed ending, a list of domains to suggest, and a value you control."
+kind: doc
+group: components
+order: 3
+parent: /components/input
+related:
+  - /components/input
+---
+
+## Examples {/* #examples */}
+
+<ComponentPreview name="input/type-email" />
+
+An Input is an email field when its `type` is `email`, its `autoComplete` is `email`, or its name is just the word, like `aria-label="Email"`. A name that only mentions it, like "Email subject", does not count. `domains={[]}` turns the suggestions off and leaves a plain field.
+
+Type a name in an email field and an Input offers the common providers below the field; type part of a provider after the @ and the list narrows. Arrow keys move through it, Enter fills the address in, and Escape closes it. The text stays free, so an address on any other domain is just typed out, and the field is a plain `type="email"` input to the form and the browser. It reads left to right and stays at the left, like every email field.
+
+### Fixed ending {/* #email-suffix */}
+
+`suffix` adds an ending the person does not type, like `@sac.com.sa`: they write `ali` and the value is `ali@sac.com.sa`, to the form and to `onValueChange`. If they type or paste an @, as in `ali@` or `ali@g`, the ending goes away and the address is theirs, with the providers offered as usual.
+
+<ComponentPreview name="input/email-suffix" />
+
+### Add domains {/* #email-domains-add */}
+
+`addDomains` offers more providers, before the common ones.
+
+<ComponentPreview name="input/email-domains-add" />
+
+### Leave some out {/* #email-domains-exclude */}
+
+`excludeDomains` takes providers out of the list, whether they are common ones or ones you added.
+
+<ComponentPreview name="input/email-domains-exclude" />
+
+### Your own list {/* #email-domains */}
+
+`domains` replaces the common providers with a list of your own. `addDomains` and `excludeDomains` still apply to it.
+
+<ComponentPreview name="input/email-domains" />
+
+### Controlled {/* #email-controlled */}
+
+<ComponentPreview name="input/email-controlled" />

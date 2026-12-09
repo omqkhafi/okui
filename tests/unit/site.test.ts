@@ -255,6 +255,17 @@ describe("navigation and search", () => {
         "/components/icon",
         "/components/label",
         "/components/input",
+        "/components/input/text",
+        "/components/input/search",
+        "/components/input/email",
+        "/components/input/url",
+        "/components/input/telephone",
+        "/components/input/number",
+        "/components/input/password",
+        "/components/input/code",
+        "/components/input/date",
+        "/components/input/time",
+        "/components/input/group",
         "/components/textarea",
         "/components/select",
         "/components/field",
@@ -275,11 +286,29 @@ describe("navigation and search", () => {
         "/themes/neutral",
         "/corrections",
       ]);
+      // A page is followed by the pages listed below it, and the last of them by the next page.
+      expect(getNeighbours(locale, "/components/input").next?.path).toBe("/components/input/text");
+      expect(getNeighbours(locale, "/components/input/group").next?.path).toBe(
+        "/components/textarea",
+      );
       expect(getNeighbours(locale, "/installation").previous).toBeUndefined();
       expect(getNeighbours(locale, "/foundation").next?.path).toBe("/components");
       expect(getNeighbours(locale, "/themes/neutral").next?.path).toBe("/corrections");
       expect(getNeighbours(locale, "/corrections").next).toBeUndefined();
     }
+  });
+
+  test("the sub-pages of Input are listed below it and have no entry of their own", () => {
+    const components = getNav("en").find((group) => group.id === "components")!;
+    const input = components.entries.find(
+      (entry) => entry.type === "page" && entry.page.path === "/components/input",
+    );
+    expect(input?.type === "page" && input.children.length).toBe(11);
+    expect(
+      components.entries.some(
+        (entry) => entry.type === "page" && entry.page.path === "/components/input/text",
+      ),
+    ).toBe(false);
   });
 
   test("the sidebar lists the planned components after the real ones, as entries without pages", () => {

@@ -1,0 +1,46 @@
+---
+title: حقل بريد إلكتروني
+description: "حقل بريد إلكتروني بنهاية ثابتة وقائمة نطاقات تُقترح وقيمة تتحكم فيها."
+kind: doc
+group: components
+order: 3
+parent: /components/input
+related:
+  - /components/input
+---
+
+## أمثلة {/* #examples */}
+
+<ComponentPreview name="input/type-email" />
+
+يصير `Input` حقل بريد حين يكون `type="email"` أو `autoComplete="email"` أو يكون اسمه كلمة البريد وحدها، مثل `aria-label="البريد الإلكتروني"`. أما اسم يذكر البريد فقط، مثل «موضوع البريد»، فلا يُعدّ كذلك. ويوقف `domains={[]}` الاقتراحات ويُبقي حقلًا عاديًا.
+
+اكتب اسمًا في حقل بريد فيقترح `Input` المزوّدين الشائعين تحت الحقل، واكتب جزءًا من المزوّد بعد @ فتضيق القائمة. تتنقل بين الاقتراحات بمفاتيح الأسهم، ويملأ Enter العنوان، ويغلق Escape القائمة. والنص حرّ، فيُكتب عنوان على أي نطاق آخر كما هو، والحقل بالنسبة إلى النموذج والمتصفح حقل `type="email"` عادي. ويُقرأ من اليسار إلى اليمين ويبقى عند اليسار كأي حقل بريد.
+
+### لاحقة ثابتة {/* #email-suffix */}
+
+تضيف `suffix` لاحقة لا يكتبها الشخص، مثل `@sac.com.sa`: يكتب `ali` فتكون القيمة `ali@sac.com.sa`، للنموذج ولـ`onValueChange`. وإن كتب أو لصق @ مثل `ali@` أو `ali@g` زالت اللاحقة وصار العنوان له، وتُقترح المزوّدات كالمعتاد.
+
+<ComponentPreview name="input/email-suffix" />
+
+### إضافة نطاقات {/* #email-domains-add */}
+
+يقترح `addDomains` مزوّدين آخرين قبل الشائعين.
+
+<ComponentPreview name="input/email-domains-add" />
+
+### استبعاد بعضها {/* #email-domains-exclude */}
+
+يُخرج `excludeDomains` مزوّدين من القائمة، سواء كانوا من الشائعين أو ممن أضفتهم.
+
+<ComponentPreview name="input/email-domains-exclude" />
+
+### قائمتك أنت {/* #email-domains */}
+
+تحل `domains` محل المزوّدين الشائعين بقائمتك. وتبقى `addDomains` و`excludeDomains` سارية عليها.
+
+<ComponentPreview name="input/email-domains" />
+
+### متحكَّم به {/* #email-controlled */}
+
+<ComponentPreview name="input/email-controlled" />

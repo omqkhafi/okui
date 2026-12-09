@@ -1,0 +1,128 @@
+---
+title: Number input
+description: "A number field with steps, limits, decimals and signs, thousands grouping, currency, percent and unit formats, and a value that is a number."
+kind: doc
+group: components
+order: 6
+parent: /components/input
+related:
+  - /components/input
+---
+
+## API reference {/* #api */}
+
+### NumberInput {/* #api-number-input */}
+
+A number field, from `@/components/okui/number-input`. It is an `Input` that shows text and reads numbers, so it takes the props of `Input` that apply to a text field, and adds these. `type`, `characters`, `symbols`, `script`, `numerals` and the options of links, search and addresses are its own and are not taken.
+
+<PropsTable>
+
+| Prop            | Type                                   | Default                 | Description                                                                                                                                |
+| --------------- | -------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `value`         | `number \| null`                       | none                    | The number, when you hold it. Use it with `onValueChange`.                                                                                 |
+| `defaultValue`  | `number \| null`                       | none                    | The number before anything is typed.                                                                                                       |
+| `onValueChange` | `(value: number \| null) => void`      | none                    | Called with the number as it is typed, `null` while there is none, and again if leaving the field changes it.                              |
+| `min`           | `number`                               | none                    | The lowest number. A `min` above zero takes the minus away.                                                                                |
+| `max`           | `number`                               | none                    | The highest number.                                                                                                                        |
+| `step`          | `number`                               | `1`                     | What the arrow keys and the buttons add or take away. Page Up and Page Down, and an arrow with Shift, take ten.                            |
+| `stepper`       | `boolean`                              | `false`                 | Minus and plus buttons inside the edges. Holding one repeats it, and it is off at `min` and `max`.                                         |
+| `clamp`         | `boolean`                              | `true`                  | Holds the number to `min` and `max` when the field is left. `false` leaves it and makes the field invalid.                                 |
+| `decimals`      | `number`                               | as many as a number has | The most digits after the point.                                                                                                           |
+| `integer`       | `boolean`                              | `false`                 | Whole numbers only. The same as `decimals={0}`.                                                                                            |
+| `allowNegative` | `boolean`                              | on unless `min` > 0     | Whether a minus sign is taken.                                                                                                             |
+| `grouping`      | `boolean`                              | `true`                  | Writes the thousands apart as they are typed. The value has no separators.                                                                 |
+| `format`        | `"decimal" \| "currency" \| "percent"` | `"decimal"`             | `currency` writes the symbol of `currency` on the side the language writes it, with its decimals. `percent` writes a `%` after the number. |
+| `currency`      | `string`                               | `"SAR"`                 | The ISO code of the currency for `format="currency"`.                                                                                      |
+| `unit`          | `ReactNode`                            | none                    | A unit after the number, for display.                                                                                                      |
+| `fixed`         | `boolean`                              | on for currency         | Writes every decimal place there is room for when the field is left, so `2` is `2.00`.                                                     |
+| `name`          | `string`                               | none                    | The name the form sends the number under: the number alone, from a hidden field. The visible field has no name.                            |
+
+</PropsTable>
+
+## Examples {/* #examples */}
+
+<ComponentPreview name="input/type-number" />
+
+`type="number"` on an `Input` is the number field of the browser: it reads left to right, takes `min`, `max` and `step`, and leaves the rest to the browser, which lets `e` and `+` through, does not take the Arabic decimal point, and does not write the thousands apart. A field that reads numbers is `NumberInput`. It is an `Input` that shows text and reads it, so it can do those things, and its value is a number, or `null` while there is none. It takes the props of `Input` that apply to a text field, and adds the options below.
+
+### Steps {/* #number-step */}
+
+The arrow keys add and take away one `step`, Page Up and Page Down ten, and an arrow with Shift ten as well. A field with nothing in it steps from zero. `stepper` adds buttons inside the edges, a minus at the start and a plus at the end: holding one repeats it, and it is off at `min` and `max`. The sum is kept to the digits the numbers have, so `0.1` and `0.2` make `0.3`.
+
+#### Buttons {/* #number-step-buttons */}
+
+<ComponentPreview name="input/number-stepper" />
+
+#### Step size {/* #number-step-size */}
+
+<ComponentPreview name="input/number-step" />
+
+### Limits {/* #number-limits */}
+
+`min` and `max` are the lowest and the highest number. When the person leaves the field, a number outside them is held to the nearest. `clamp={false}` leaves it as typed and makes the field invalid instead: `aria-invalid` is set, and the form is told with a message such as "Enter a number from 1 to 10". A `min` above zero takes the minus sign away.
+
+#### Held to the limits {/* #number-limits-clamp */}
+
+<ComponentPreview name="input/number-limits" />
+
+#### Left as typed {/* #number-limits-keep */}
+
+<ComponentPreview name="input/number-no-clamp" />
+
+### Decimals and signs {/* #number-decimals */}
+
+A number takes as many decimals as it holds. `decimals` sets the most, `integer` is `decimals={0}`, and `allowNegative={false}` takes the minus away. Both the point `.` and the Arabic decimal point are taken as the point, and both are written as `.`.
+
+#### Decimals {/* #number-decimals-count */}
+
+<ComponentPreview name="input/number-decimals" />
+
+#### Whole numbers {/* #number-integer */}
+
+<ComponentPreview name="input/number-integer" />
+
+#### No minus {/* #number-no-negative */}
+
+<ComponentPreview name="input/number-no-negative" />
+
+### Thousands {/* #number-grouping */}
+
+The thousands are written apart as the number is typed, `1,234,567`, and the caret stays with its digit. The value has no separators. `grouping={false}` writes the digits together.
+
+#### Grouped {/* #number-grouping-on */}
+
+<ComponentPreview name="input/number-grouping" />
+
+#### Together {/* #number-grouping-off */}
+
+<ComponentPreview name="input/number-no-grouping" />
+
+### Currency, percent and unit {/* #number-format */}
+
+`format="currency"` writes the symbol of `currency` beside the number, on the side the language of the page writes it, and takes the decimals of that currency: two for the riyal, none for the yen. The decimals are written whole when the field is left, `1,250.00`; `fixed` does the same for any number. `format="percent"` writes a `%` after the number, and 15 is 15%, not 0.15. `unit` writes a unit after it, `kg` or `km`. Both are for display and are not part of the value.
+
+#### Currency {/* #number-format-currency */}
+
+<ComponentPreview name="input/number-currency" />
+
+#### Another currency {/* #number-format-currency-usd */}
+
+<ComponentPreview name="input/number-currency-usd" />
+
+#### Percent {/* #number-format-percent */}
+
+<ComponentPreview name="input/number-percent" />
+
+#### Unit {/* #number-format-unit */}
+
+<ComponentPreview name="input/number-unit" />
+
+### Typing and pasting {/* #number-paste */}
+
+Digits in any numeral system are written as Western ones. A number pasted in Arabic-Indic digits, with the Arabic thousands separator and decimal point, is read as `1,234.5`, and anything that is not a digit, a point or a leading minus is dropped, with the currency or the unit that came with it. A `,` is a thousands separator and never a point. A number is held to fifteen digits before the point, past which it is no longer exact. When the person leaves the field, a lone `-` or `.` is cleared, and the number is rounded to `decimals` and written whole.
+
+### Value {/* #number-value */}
+
+`value` and `onValueChange` hold the number yourself, as a number or `null`. The form gets the number alone under `name`, with no separators or symbol, from a hidden field, so the visible field has no name. The field is a `spinbutton`: `aria-valuenow`, `aria-valuemin` and `aria-valuemax` follow the number, and `aria-valuetext` is the text as it is shown.
+
+<ComponentPreview name="input/number-value" />
