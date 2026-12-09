@@ -138,6 +138,13 @@ test.describe("badge: variants and statuses", () => {
   });
 });
 
+// The ink of a glyph is measured in a screenshot at 4x, and Firefox reports fractional positions
+// of the text and the box, so the same box measures a few hundredths of a pixel off Chromium's
+// value (the `caps-default` case reads 0.937 on Chromium and 0.943 on the Firefox here, and
+// 1.0003 on the one in CI). The limits are about whole pixels, so they get a margin that is small
+// next to a pixel and large next to that noise.
+const MEASURE_NOISE = 0.1;
+
 test.describe("badge: text and typography", () => {
   test.use({ deviceScaleFactor: 4 });
 
@@ -156,14 +163,16 @@ test.describe("badge: text and typography", () => {
     for (const [testId, limit] of cases) {
       const offset = await inkOffset(page, badge(page, testId));
       expect(Number.isFinite(offset), testId).toBe(true);
-      expect(Math.abs(offset), testId).toBeLessThanOrEqual(limit);
+      expect(Math.abs(offset), testId).toBeLessThanOrEqual(limit + MEASURE_NOISE);
     }
   });
 
   test("both scripts stay centered in an Arabic page", async ({ page }) => {
     await fixtures(page, "rtl", "light", "ar");
     for (const testId of ["caps-default", "size-default-ar"]) {
-      expect(Math.abs(await inkOffset(page, badge(page, testId))), testId).toBeLessThanOrEqual(1);
+      expect(Math.abs(await inkOffset(page, badge(page, testId))), testId).toBeLessThanOrEqual(
+        1 + MEASURE_NOISE,
+      );
     }
   });
 });
