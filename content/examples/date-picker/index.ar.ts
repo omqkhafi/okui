@@ -16,7 +16,12 @@ import ExampleRangeLimits from "./range-limits.ar";
 import ExampleReadonly from "./readonly.ar";
 import ExampleSelects from "./selects.ar";
 import ExampleSheet from "./sheet.ar";
-import ExampleSizes from "./sizes.ar";
+import ExampleSizes2xl from "./sizes-2xl.ar";
+import ExampleSizesDefault from "./sizes-default.ar";
+import ExampleSizesLg from "./sizes-lg.ar";
+import ExampleSizesSm from "./sizes-sm.ar";
+import ExampleSizesXl from "./sizes-xl.ar";
+import ExampleSizesXs from "./sizes-xs.ar";
 import ExampleSuccess from "./success.ar";
 import ExampleUnavailable from "./unavailable.ar";
 import ExampleValue from "./value.ar";
@@ -38,7 +43,12 @@ export const examples = {
   readonly: ExampleReadonly,
   selects: ExampleSelects,
   sheet: ExampleSheet,
-  sizes: ExampleSizes,
+  "sizes-2xl": ExampleSizes2xl,
+  "sizes-default": ExampleSizesDefault,
+  "sizes-lg": ExampleSizesLg,
+  "sizes-sm": ExampleSizesSm,
+  "sizes-xl": ExampleSizesXl,
+  "sizes-xs": ExampleSizesXs,
   success: ExampleSuccess,
   unavailable: ExampleUnavailable,
   value: ExampleValue,
