@@ -9,6 +9,22 @@ import ExampleAlwaysLeftAny from "./always-left-any";
 import ExampleAlwaysLeftAuto from "./always-left-auto";
 import ExampleAlwaysLeftOff from "./always-left-off";
 import ExampleBasic from "./basic";
+import ExampleCodeAlphanumeric from "./code-alphanumeric";
+import ExampleCodeAutoSubmit from "./code-auto-submit";
+import ExampleCodeComplete from "./code-complete";
+import ExampleCodeDisabled from "./code-disabled";
+import ExampleCodeField from "./code-field";
+import ExampleCodeFocusRing from "./code-focus-ring";
+import ExampleCodeGroups from "./code-groups";
+import ExampleCodeHex from "./code-hex";
+import ExampleCodeInvalid from "./code-invalid";
+import ExampleCodeLength from "./code-length";
+import ExampleCodeLoading from "./code-loading";
+import ExampleCodeMask from "./code-mask";
+import ExampleCodeReadonly from "./code-readonly";
+import ExampleCodeResend from "./code-resend";
+import ExampleCodeSizes from "./code-sizes";
+import ExampleCodeSuccess from "./code-success";
 import ExampleControlled from "./controlled";
 import ExampleDigitsArabic from "./digits-arabic";
 import ExampleDigitsOff from "./digits-off";
@@ -150,6 +166,22 @@ export const examples = {
   "always-left-auto": ExampleAlwaysLeftAuto,
   "always-left-off": ExampleAlwaysLeftOff,
   basic: ExampleBasic,
+  "code-alphanumeric": ExampleCodeAlphanumeric,
+  "code-auto-submit": ExampleCodeAutoSubmit,
+  "code-complete": ExampleCodeComplete,
+  "code-disabled": ExampleCodeDisabled,
+  "code-field": ExampleCodeField,
+  "code-focus-ring": ExampleCodeFocusRing,
+  "code-groups": ExampleCodeGroups,
+  "code-hex": ExampleCodeHex,
+  "code-invalid": ExampleCodeInvalid,
+  "code-length": ExampleCodeLength,
+  "code-loading": ExampleCodeLoading,
+  "code-mask": ExampleCodeMask,
+  "code-readonly": ExampleCodeReadonly,
+  "code-resend": ExampleCodeResend,
+  "code-sizes": ExampleCodeSizes,
+  "code-success": ExampleCodeSuccess,
   controlled: ExampleControlled,
   "digits-arabic": ExampleDigitsArabic,
   "digits-off": ExampleDigitsOff,

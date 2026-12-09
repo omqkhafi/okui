@@ -9,6 +9,22 @@ import ExampleAlwaysLeftAny from "./always-left-any.ar";
 import ExampleAlwaysLeftAuto from "./always-left-auto.ar";
 import ExampleAlwaysLeftOff from "./always-left-off.ar";
 import ExampleBasic from "./basic.ar";
+import ExampleCodeAlphanumeric from "./code-alphanumeric.ar";
+import ExampleCodeAutoSubmit from "./code-auto-submit.ar";
+import ExampleCodeComplete from "./code-complete.ar";
+import ExampleCodeDisabled from "./code-disabled.ar";
+import ExampleCodeField from "./code-field.ar";
+import ExampleCodeFocusRing from "./code-focus-ring.ar";
+import ExampleCodeGroups from "./code-groups.ar";
+import ExampleCodeHex from "./code-hex.ar";
+import ExampleCodeInvalid from "./code-invalid.ar";
+import ExampleCodeLength from "./code-length.ar";
+import ExampleCodeLoading from "./code-loading.ar";
+import ExampleCodeMask from "./code-mask.ar";
+import ExampleCodeReadonly from "./code-readonly.ar";
+import ExampleCodeResend from "./code-resend.ar";
+import ExampleCodeSizes from "./code-sizes.ar";
+import ExampleCodeSuccess from "./code-success.ar";
 import ExampleControlled from "./controlled.ar";
 import ExampleDigitsArabic from "./digits-arabic.ar";
 import ExampleDigitsOff from "./digits-off.ar";
@@ -150,6 +166,22 @@ export const examples = {
   "always-left-auto": ExampleAlwaysLeftAuto,
   "always-left-off": ExampleAlwaysLeftOff,
   basic: ExampleBasic,
+  "code-alphanumeric": ExampleCodeAlphanumeric,
+  "code-auto-submit": ExampleCodeAutoSubmit,
+  "code-complete": ExampleCodeComplete,
+  "code-disabled": ExampleCodeDisabled,
+  "code-field": ExampleCodeField,
+  "code-focus-ring": ExampleCodeFocusRing,
+  "code-groups": ExampleCodeGroups,
+  "code-hex": ExampleCodeHex,
+  "code-invalid": ExampleCodeInvalid,
+  "code-length": ExampleCodeLength,
+  "code-loading": ExampleCodeLoading,
+  "code-mask": ExampleCodeMask,
+  "code-readonly": ExampleCodeReadonly,
+  "code-resend": ExampleCodeResend,
+  "code-sizes": ExampleCodeSizes,
+  "code-success": ExampleCodeSuccess,
   controlled: ExampleControlled,
   "digits-arabic": ExampleDigitsArabic,
   "digits-off": ExampleDigitsOff,

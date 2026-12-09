@@ -1,6 +1,6 @@
 import { Input } from "@/components/okui/input";
 
-export default function InputTypeCodeExample() {
+export default function InputCodeFieldExample() {
   return (
     <div className="w-full max-w-xs">
       <Input
