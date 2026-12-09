@@ -4,15 +4,47 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+  # Nightly, on main: the full run, so a skipped group on a PR cannot hide a break for long.
+  schedule:
+    - cron: "23 1 * * *"
 
 permissions:
   contents: read
 
+# A new push to a PR cancels that PR's earlier run. Everything else (main, manual and nightly runs) gets a group
+# of its own, so a run on main is never cancelled or replaced by the next one.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Plans which e2e and hosts groups this change needs, from the changed files (scripts/ci/plan.ts, groups in
+  # scripts/ci/groups.ts). Skipping is allow-listed: a path no rule matches runs everything, and so do push to
+  # main, manual and nightly runs and a diff that cannot be computed. The reasoning is in the job summary.
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      e2e: ${{ steps.plan.outputs.e2e }}
+      e2e-run: ${{ steps.plan.outputs.e2e-run }}
+      hosts: ${{ steps.plan.outputs.hosts }}
+      hosts-run: ${{ steps.plan.outputs.hosts-run }}
+    steps:
+      # On a pull request this is the merge commit of the PR into its base; two commits of history give both
+      # parents, so `git diff HEAD^1 HEAD` is exactly what the PR changes. No API and no token.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # Keep in sync with "packageManager" in package.json.
+          bun-version: 1.4.4
+      - id: plan
+        run: bun scripts/ci/plan.ts
+
   verify:
     name: verify
     runs-on: ubuntu-latest
@@ -31,26 +63,19 @@ jobs:
       - run: bun run build
 
   # Not a required check: generates real Next hosts, installs the registry items into each and builds them. One
-  # group per matrix entry, each running a subset with OKUI_HOSTS_ONLY. Every host and probe of
-  # `tests/hosts/lib/hosts.ts` must be in exactly one group (tests/unit/ci-groups.test.ts checks it). No assertion
-  # compares one host with another, so any split is valid. `alias` is the three alias probes.
+  # group per matrix entry, each running a subset with OKUI_HOSTS_ONLY. The matrix comes from `changes`, which
+  # reads the groups in scripts/ci/groups.ts; this job runs only when the plan holds at least one hosts group.
+  # `tests/unit/ci-groups.test.ts` checks that every host and probe of `tests/hosts/lib/hosts.ts` is in exactly
+  # one group. No assertion compares one host with another, so any split is valid.
   hosts-group:
     name: hosts (${{ matrix.label }})
-    if: github.event_name == 'pull_request'
+    needs: changes
+    if: needs.changes.outputs.hosts-run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - label: shadcn-base, shadcn-base-src
-            only: shadcn-base,shadcn-base-src
-          - label: shadcn-ui-sdk, shadcn-ui-sdk-src
-            only: shadcn-ui-sdk,shadcn-ui-sdk-src
-          - label: shadcn-radix, fresh
-            only: shadcn-radix,fresh
-          - label: fresh-src, alias
-            only: fresh-src,alias-tilde,alias-elsewhere,alias-none
+      matrix: ${{ fromJSON(needs.changes.outputs.hosts) }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -70,54 +95,39 @@ jobs:
         env:
           OKUI_HOSTS_ONLY: ${{ matrix.only }}
 
-  # Not a required check: the stable `hosts` name for all install hosts. Passes only when every group passed;
-  # a failed, cancelled or skipped group fails it.
+  # Not a required check: the stable `hosts` name for all install hosts. Passes when every planned group passed,
+  # or when nothing was planned; a failed or cancelled group, or a failed `changes`, fails it.
   hosts:
     name: hosts
-    if: always() && github.event_name == 'pull_request'
-    needs: hosts-group
+    if: always()
+    needs: [changes, hosts-group]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: |
-          echo "hosts-group result: ${{ needs.hosts-group.result }}"
-          test "${{ needs.hosts-group.result }}" = "success"
+      - env:
+          CHANGES: ${{ needs.changes.result }}
+          PLANNED: ${{ needs.changes.outputs.hosts-run }}
+          GROUPS_RESULT: ${{ needs.hosts-group.result }}
+        run: |
+          echo "changes: $CHANGES, planned: $PLANNED, hosts-group: $GROUPS_RESULT"
+          test "$CHANGES" = "success"
+          if [ "$PLANNED" = "true" ]; then test "$GROUPS_RESULT" = "success"; else test "$GROUPS_RESULT" = "skipped"; fi
 
   # axe and browser flows against the production build, in English and Arabic. One group per matrix entry, each
-  # running `playwright test <its files>` (the config decides the browsers per file). Every tests/e2e/*.e2e.ts must
-  # be in exactly one group, or it never runs: tests/unit/ci-groups.test.ts checks it. Groups are balanced by summed
-  # test time over both browsers, from run 48237729100 (seconds in the comments). `dev: "on"` starts the dev web
-  # server (port 3100) and is required in a group that holds a spec using that port; the test checks both ways.
-  # The `e2e` job below is the one stable check name: it passes only when every group passed.
+  # running `playwright test <its files>` (the config decides the browsers per file). The matrix comes from
+  # `changes`, which reads the groups, their spec files and their `dev` flag from scripts/ci/groups.ts; this job
+  # runs only when the plan holds at least one e2e group. `dev: "on"` starts the dev web server (port 3100).
+  # `tests/unit/ci-groups.test.ts` checks that every tests/e2e/*.e2e.ts is in exactly one group, or it never
+  # runs, and that `dev` matches the specs that use that port. The `e2e` job below is the one stable check name.
   e2e-group:
     name: e2e (${{ matrix.label }})
-    if: github.event_name == 'pull_request'
+    needs: changes
+    if: needs.changes.outputs.e2e-run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          # a11y 266, field 96, separator 13, shape 8, estedad 6, aeo (request API only, no browser; not yet timed)
-          - id: a11y-field
-            label: a11y, field, aeo
-            dev: "off"
-            files: tests/e2e/a11y.e2e.ts tests/e2e/aeo.e2e.ts tests/e2e/field.e2e.ts tests/e2e/separator.e2e.ts tests/e2e/shape.e2e.ts tests/e2e/estedad.e2e.ts
-          # tooltip 251, avatar 74, badge 47, loader 35
-          - id: tooltip-avatar
-            label: tooltip, avatar
-            dev: "on"
-            files: tests/e2e/tooltip.e2e.ts tests/e2e/avatar.e2e.ts tests/e2e/badge.e2e.ts tests/e2e/loader.e2e.ts
-          # button 325, badge-animated 41, skeleton 25
-          - id: button-badge-animated
-            label: button, badge-animated
-            dev: "on"
-            files: tests/e2e/button.e2e.ts tests/e2e/badge-animated.e2e.ts tests/e2e/skeleton.e2e.ts
-          # switch-toggle 133, input 105, choice 90, card 46, site 18
-          - id: switch-toggle-input
-            label: switch-toggle, input
-            dev: "on"
-            files: tests/e2e/switch-toggle.e2e.ts tests/e2e/input.e2e.ts tests/e2e/choice.e2e.ts tests/e2e/card.e2e.ts tests/e2e/site.e2e.ts
+      matrix: ${{ fromJSON(needs.changes.outputs.e2e) }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -177,15 +187,20 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # Not a required check (yet): the stable `e2e` name for all browser specs. Passes only when every group passed;
-  # a failed, cancelled or skipped group fails it.
+  # Not a required check (yet): the stable `e2e` name for all browser specs. Passes when every planned group
+  # passed, or when nothing was planned; a failed or cancelled group, or a failed `changes`, fails it.
   e2e:
     name: e2e
-    if: always() && github.event_name == 'pull_request'
-    needs: e2e-group
+    if: always()
+    needs: [changes, e2e-group]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: |
-          echo "e2e-group result: ${{ needs.e2e-group.result }}"
-          test "${{ needs.e2e-group.result }}" = "success"
+      - env:
+          CHANGES: ${{ needs.changes.result }}
+          PLANNED: ${{ needs.changes.outputs.e2e-run }}
+          GROUPS_RESULT: ${{ needs.e2e-group.result }}
+        run: |
+          echo "changes: $CHANGES, planned: $PLANNED, e2e-group: $GROUPS_RESULT"
+          test "$CHANGES" = "success"
+          if [ "$PLANNED" = "true" ]; then test "$GROUPS_RESULT" = "success"; else test "$GROUPS_RESULT" = "skipped"; fi
