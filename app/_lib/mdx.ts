@@ -15,8 +15,8 @@ import { siteMessages } from "./messages";
 import { PLANNED } from "./planned";
 import { textOf } from "./text";
 
-// `tab` marks an h3 that the page shows as a tab of its section, not as a heading of its own.
-export type OutlineHeading = { depth: 2 | 3; id: string; text: string; tab?: true };
+// `tab` marks an h3 or h4 that the page shows as a tab of its section, not as a heading of its own.
+export type OutlineHeading = { depth: 2 | 3 | 4; id: string; text: string; tab?: true };
 
 declare module "vfile" {
   interface DataMap {
@@ -40,19 +40,19 @@ function takeHeadingId(heading: Heading): string | undefined {
   return id;
 }
 
-// Gives every h2 and h3 its id, and fails the build when one has none or two share one.
+// Gives every h2, h3 and h4 its id, and fails the build when one has none or two share one.
 const remarkHeadingIds: Plugin<[], Root> = () => (tree, file) => {
   const seen = new Set<string>();
   const headings: OutlineHeading[] = [];
   visit(tree, "heading", (node) => {
     const id = takeHeadingId(node);
     if (node.depth === 1) throw new Error(`${file.path}: the page title is the only h1`);
-    if (node.depth > 3) return;
+    if (node.depth > 4) return;
     if (!id) throw new Error(`${file.path}: heading "${textOf(node)}" needs {/* #id */}`);
     if (seen.has(id)) throw new Error(`${file.path}: duplicate heading id "${id}"`);
     seen.add(id);
     node.data = { ...node.data, hProperties: { id } };
-    headings.push({ depth: node.depth as 2 | 3, id, text: textOf(node) });
+    headings.push({ depth: node.depth as 2 | 3 | 4, id, text: textOf(node) });
   });
   file.data.headings = headings;
 };
@@ -163,41 +163,47 @@ type TabGroup = { from: number; to: number; label: string; blocks: TabBlock[] };
 const isPreview = (node: RootContent) =>
   node.type === "mdxJsxFlowElement" && node.name === "ComponentPreview";
 
-// Smart grouping: a section whose h3 parts are each a live example is one set of alternatives, so
-// the page shows them as tabs and not as a long run of headings. Two or more parts are needed, and
-// every one must hold an example; a section with a FAQ or prose parts stays as it is.
-function tabGroups(tree: Root): TabGroup[] {
+// Smart grouping: a section whose parts (h3 under an h2, or h4 under an h3) are each a live example
+// is one set of alternatives, so the page shows them as tabs and not as a long run of headings. Two
+// or more parts are needed, and every one must hold an example; a section with a FAQ or prose parts
+// stays as it is. An h3 section that has h4 parts is a heading of its own, never a tab: that is how
+// a section holds several separate groups of tabs.
+function tabGroupsAt(tree: Root, depth: 3 | 4): TabGroup[] {
   const kids = tree.children;
   const groups: TabGroup[] = [];
   let label = "";
   let at = 0;
   while (at < kids.length) {
     const node = kids[at]!;
-    if (node.type === "heading" && node.depth === 2) label = textOf(node);
-    if (!(node.type === "heading" && node.depth === 3)) {
+    if (node.type === "heading" && node.depth === depth - 1) label = textOf(node);
+    if (!(node.type === "heading" && node.depth === depth)) {
       at++;
       continue;
     }
-    // From this h3 to the end of its h2 section: the parts, each ending where the next h3 starts.
+    // From this part to the end of its section: the parts, each ending where the next one starts.
     let end = at;
     while (end < kids.length) {
       const next = kids[end]!;
-      if (next.type === "heading" && next.depth <= 2) break;
+      if (next.type === "heading" && next.depth < depth) break;
       end++;
     }
     const blocks: TabBlock[] = [];
     for (let index = at; index < end; index++) {
       const child = kids[index]!;
-      if (child.type === "heading" && child.depth === 3) {
+      if (child.type === "heading" && child.depth === depth) {
         blocks.push({ heading: child, from: index, to: index + 1 });
       } else blocks.at(-1)!.to = index + 1;
     }
     const tabs = blocks.every((block) => kids.slice(block.from, block.to).some(isPreview));
-    if (blocks.length >= 2 && tabs) groups.push({ from: at, to: end, label, blocks });
+    const nested = kids.slice(at, end).some((n) => n.type === "heading" && n.depth > depth);
+    if (blocks.length >= 2 && tabs && !nested) groups.push({ from: at, to: end, label, blocks });
     at = end;
   }
   return groups;
 }
+
+const tabGroups = (tree: Root): TabGroup[] =>
+  [...tabGroupsAt(tree, 3), ...tabGroupsAt(tree, 4)].sort((a, b) => a.from - b.from);
 
 // Marks, in the outline, the headings that become tabs. The tree is left as it is, so the search
 // index and the Markdown export still see every heading and every example.

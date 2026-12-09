@@ -577,6 +577,12 @@
   [dir="rtl"] .toc-track {
     transform: scaleX(-1);
   }
+  /* The dot rides a path drawn for a left-to-right track, inside the mirrored one. It starts at the
+     left edge of that track, which in a right-to-left page is its inline end. */
+  [dir="rtl"] .toc-dot {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
   .toc-line {
     fill: none;
     stroke: var(--border);
@@ -1110,14 +1116,14 @@
     background: var(--background);
   }
 
-  /* A group of examples as tabs. The part's own h3 stays for anchors and screen readers. */
+  /* A group of examples as tabs. The part's own h3 or h4 stays for anchors and screen readers. */
   .example-tabs {
     margin-block: 1.25rem;
   }
   .example-tabs > .tabs-bar .tabs-list {
     flex-wrap: wrap;
   }
-  .example-tabs .tabs-panel > h3:first-child {
+  .example-tabs .tabs-panel > :is(h3, h4):first-child {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -1125,10 +1131,10 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .example-tabs .tabs-panel > h3 + .stage {
+  .example-tabs .tabs-panel > :is(h3, h4) + .stage {
     margin-block-start: 0;
   }
-  .example-tabs .tabs-panel > :not(h3) + .stage {
+  .example-tabs .tabs-panel > :not(h3, h4) + .stage {
     margin-block-start: 1rem;
   }
 
@@ -1178,6 +1184,12 @@
   .install-block .tabs[data-variant="line"] .code-copy {
     inset-block-start: 0.5rem;
     inset-inline-end: 0.5rem;
+  }
+  /* The code block is always left to right, and so is the corner it puts Copy in. The pill row is
+     not: on a right-to-left page it starts at the right, and the room kept for Copy is at its end,
+     on the left. So Copy takes the direction of the page, and sits in that corner. */
+  .install-block .tabs[data-variant="line"] .code-copy:lang(ar) {
+    direction: rtl;
   }
   .install-block .tabs[data-variant="line"] .code-copy button {
     border-color: var(--border);
@@ -1461,6 +1473,11 @@
   .stage-code .code-copy {
     inset-block-start: 0.5rem;
     inset-inline-end: 0.5rem;
+  }
+  /* Same as in the install block: the bar starts at the right on a right-to-left page and keeps
+     room for Copy at its end, so Copy takes the direction of the page. */
+  .stage-code .code-copy:lang(ar) {
+    direction: rtl;
   }
   .stage-code .code-copy button {
     background: var(--muted);

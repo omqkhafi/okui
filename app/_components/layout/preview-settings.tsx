@@ -2,7 +2,7 @@
 "use client";
 
 import { Cancel01Icon, Settings02Icon } from "@hugeicons/core-free-icons";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import { Icon } from "@/components/okui/icon";
 
@@ -27,6 +27,14 @@ export function PreviewSettingsMenu({ locale }: { locale: Locale }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const settings = usePreviewSettings();
   const dir = settings.dir ?? DIRECTION[locale];
+
+  // A direction chosen on a page of one language does not follow the reader to the other: the page
+  // goes back to its own direction, and the reader can choose again.
+  useEffect(() => {
+    if (settings.dir !== null && settings.dirLocale !== locale) {
+      setPreviewSettings({ dir: null, dirLocale: null });
+    }
+  }, [settings.dir, settings.dirLocale, locale]);
 
   return (
     <>
@@ -95,7 +103,11 @@ export function PreviewSettingsMenu({ locale }: { locale: Locale }) {
           name="settings-dir"
           value={dir}
           onChange={(value) =>
-            setPreviewSettings({ dir: value === DIRECTION[locale] ? null : value })
+            setPreviewSettings(
+              value === DIRECTION[locale]
+                ? { dir: null, dirLocale: null }
+                : { dir: value, dirLocale: locale },
+            )
           }
           options={[
             { value: "ltr", label: m.ltr },

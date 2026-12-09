@@ -14,6 +14,9 @@ export const RADII = Object.keys(RADIUS_REM) as Radius[];
 /** How every live example on the site looks. `null` means "follow the page". */
 export type PreviewSettings = {
   dir: Dir | null;
+  /** The language of the page the direction was chosen on. A direction chosen there is dropped
+   * when the reader switches language, so each language starts with its own direction. */
+  dirLocale: string | null;
   theme: Theme | null;
   shape: Shape;
   radius: Radius;
@@ -22,6 +25,7 @@ export type PreviewSettings = {
 export const DEFAULT_RADIUS: Radius = "medium";
 export const DEFAULT_SETTINGS: PreviewSettings = {
   dir: null,
+  dirLocale: null,
   theme: null,
   shape: "rounded",
   radius: DEFAULT_RADIUS,
@@ -36,6 +40,7 @@ function parse(raw: string | null): PreviewSettings {
     const value = JSON.parse(raw ?? "{}") as Partial<PreviewSettings>;
     return {
       dir: value.dir === "ltr" || value.dir === "rtl" ? value.dir : null,
+      dirLocale: typeof value.dirLocale === "string" ? value.dirLocale : null,
       theme: value.theme === "light" || value.theme === "dark" ? value.theme : null,
       shape:
         value.shape === "sharp" || value.shape === "pill" || value.shape === "rounded"

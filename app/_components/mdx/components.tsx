@@ -19,7 +19,7 @@ function Heading({
   id,
   children,
 }: {
-  as: "h2" | "h3";
+  as: "h2" | "h3" | "h4";
   id?: string;
   children?: ReactNode;
 }) {
@@ -120,6 +120,11 @@ export function mdxComponents(page: Page) {
     ),
     h3: (props: ComponentProps<"h3">) => (
       <Heading as="h3" id={props.id}>
+        {props.children}
+      </Heading>
+    ),
+    h4: (props: ComponentProps<"h4">) => (
+      <Heading as="h4" id={props.id}>
         {props.children}
       </Heading>
     ),
