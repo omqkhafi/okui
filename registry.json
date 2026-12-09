@@ -609,6 +609,16 @@
           "path": "registry/okui/lib/inset.ts",
           "type": "registry:lib",
           "target": "lib/okui/inset.ts"
+        },
+        {
+          "path": "registry/okui/components/password-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/password-input.tsx"
+        },
+        {
+          "path": "registry/okui/lib/password.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/password.ts"
         }
       ]
     },

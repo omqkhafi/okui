@@ -74,6 +74,32 @@ export type Messages = {
   invalidNumber: string;
   /** Said by a number field whose value is outside its limits. `min` and `max` are written. */
   numberRange: (min: string | undefined, max: string | undefined) => string;
+  /** The name of the button of a password field that shows or hides what is typed. */
+  showPassword: string;
+  /** Said by a password field while Caps Lock is on. */
+  capsLockOn: string;
+  /** The names of the buttons that write a random password and copy the one in the field. */
+  generatePassword: string;
+  copyPassword: string;
+  copiedPassword: string;
+  /** The name of the meter of how strong a password is, and the word for each level, weakest first. */
+  passwordStrength: string;
+  strengthLevels: [string, string, string, string];
+  /** Said by a password field when it matches, or does not match, the one it is to repeat. */
+  passwordMatches: string;
+  passwordMismatch: string;
+  /** Said by a password field whose strength is below the one asked for, and one whose rules are not all met. */
+  passwordWeak: string;
+  passwordRules: string;
+  /** The name of the list of rules, the rules themselves, and how a screen reader hears each one. */
+  passwordRequirements: string;
+  ruleLength: (count: number) => string;
+  ruleLower: string;
+  ruleUpper: string;
+  ruleNumber: string;
+  ruleSymbol: string;
+  ruleMet: string;
+  ruleUnmet: string;
   /** The name of the list of addresses an email Input suggests. */
   emailSuggestions: string;
   tooltipPlainText: string;
@@ -136,6 +162,25 @@ export const en: Messages = {
       : min !== undefined
         ? `Enter a number of ${min} or more`
         : `Enter a number of ${max} or less`,
+  showPassword: "Show password",
+  capsLockOn: "Caps Lock is on",
+  generatePassword: "Generate a password",
+  copyPassword: "Copy the password",
+  copiedPassword: "Copied",
+  passwordStrength: "Password strength",
+  strengthLevels: ["Weak", "Fair", "Good", "Strong"],
+  passwordMatches: "The passwords match",
+  passwordMismatch: "The passwords do not match",
+  passwordWeak: "Choose a stronger password",
+  passwordRules: "The password does not meet the requirements",
+  passwordRequirements: "Password requirements",
+  ruleLength: (n) => `At least ${n} characters`,
+  ruleLower: "A lowercase letter",
+  ruleUpper: "An uppercase letter",
+  ruleNumber: "A number",
+  ruleSymbol: "A symbol",
+  ruleMet: "met",
+  ruleUnmet: "not met",
   emailSuggestions: "Email suggestions",
   tooltipPlainText:
     "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
@@ -209,6 +254,31 @@ export const ar: Messages = {
       : min !== undefined
         ? `أدخل رقمًا لا يقل عن ${min}`
         : `أدخل رقمًا لا يزيد على ${max}`,
+  showPassword: "إظهار كلمة المرور",
+  capsLockOn: "مفتاح الأحرف الكبيرة (Caps Lock) مفعّل",
+  generatePassword: "توليد كلمة مرور",
+  copyPassword: "نسخ كلمة المرور",
+  copiedPassword: "تم النسخ",
+  passwordStrength: "قوة كلمة المرور",
+  strengthLevels: ["ضعيفة", "مقبولة", "جيدة", "قوية"],
+  passwordMatches: "كلمتا المرور متطابقتان",
+  passwordMismatch: "كلمتا المرور غير متطابقتين",
+  passwordWeak: "اختر كلمة مرور أقوى",
+  passwordRules: "كلمة المرور لا تستوفي الشروط",
+  passwordRequirements: "شروط كلمة المرور",
+  ruleLength: (n) => {
+    const category = arCount.category(n);
+    if (category === "one") return "حرف واحد على الأقل";
+    if (category === "two") return "حرفان على الأقل";
+    if (category === "few") return `${arCount.format(n)} أحرف على الأقل`;
+    return `${arCount.format(n)} حرفًا على الأقل`;
+  },
+  ruleLower: "حرف صغير (إنجليزي)",
+  ruleUpper: "حرف كبير (إنجليزي)",
+  ruleNumber: "رقم",
+  ruleSymbol: "رمز",
+  ruleMet: "مستوفى",
+  ruleUnmet: "غير مستوفى",
   emailSuggestions: "اقتراحات البريد الإلكتروني",
   tooltipPlainText:
     "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",
