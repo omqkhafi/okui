@@ -6,7 +6,9 @@ import { notFound } from "next/navigation";
 
 import { getPage, getPages } from "../_lib/content";
 import { localePath, type Locale } from "../_lib/locale";
-import { REPO_URL, siteMessages } from "../_lib/messages";
+import { siteMessages } from "../_lib/messages";
+import { alternateLanguages, routeOf } from "../_lib/routes";
+import { REPO_URL } from "../_lib/site";
 import { HomePage } from "./home/home-page";
 import { DocPage } from "./layout/doc-page";
 import { SearchTrigger } from "./layout/search";
@@ -23,9 +25,16 @@ export async function contentMetadata(locale: Locale, { params }: RouteProps): P
   // The page itself calls notFound(); doing it here would skip the layout.
   if (!page) return {};
   // The home page is titled by the site name alone.
+  const route = routeOf(page);
   return {
     title: page.kind === "home" ? { absolute: page.title } : page.title,
     description: page.description,
+    // The page, the same page in the other language (and English as the default), and the page as Markdown.
+    alternates: {
+      canonical: route.url,
+      languages: alternateLanguages(page),
+      types: { "text/markdown": route.twinUrl },
+    },
   };
 }
 

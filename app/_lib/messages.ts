@@ -10,7 +10,12 @@ const en = {
   menu: "Menu",
   closeMenu: "Close menu",
   nav: { installation: "Installation", components: "Components", themes: "Themes" },
-  groups: { introduction: "Introduction", components: "Components", themes: "Themes" },
+  groups: {
+    introduction: "Introduction",
+    components: "Components",
+    themes: "Themes",
+    about: "About",
+  },
   overview: "Overview",
   available: "Available",
   soon: "Soon",
@@ -140,7 +145,7 @@ const ar: SiteMessages = {
   menu: "القائمة",
   closeMenu: "إغلاق القائمة",
   nav: { installation: "التثبيت", components: "المكوّنات", themes: "السمات" },
-  groups: { introduction: "مقدمة", components: "المكوّنات", themes: "السمات" },
+  groups: { introduction: "مقدمة", components: "المكوّنات", themes: "السمات", about: "حول" },
   overview: "نظرة عامة",
   available: "المتاح",
   soon: "قريبًا",
@@ -243,6 +248,3 @@ const ar: SiteMessages = {
 };
 
 export const siteMessages: Record<Locale, SiteMessages> = { en, ar };
-
-export const REPO_URL = "https://github.com/omqkhafi/okui";
-export const REPO_BRANCH = "main";

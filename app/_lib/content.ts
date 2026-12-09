@@ -7,10 +7,11 @@ import { join } from "node:path";
 import type { Root } from "mdast";
 import { parse as parseYaml } from "yaml";
 
+import { getFaq, type FaqItem } from "./faq";
 import type { Locale } from "./locale";
 import { parseBody, type OutlineHeading, type TemplateOptions } from "./mdx";
 
-export const GROUPS = ["introduction", "components", "themes"] as const;
+export const GROUPS = ["introduction", "components", "themes", "about"] as const;
 export type Group = (typeof GROUPS)[number];
 export const STATUSES = ["new", "beta", "stable"] as const;
 export type Status = (typeof STATUSES)[number];
@@ -42,6 +43,8 @@ export type Page = {
   body: string;
   tree: Root;
   headings: OutlineHeading[];
+  /** The questions of the page's `## FAQ` section; empty when it has none. */
+  faq: FaqItem[];
 };
 
 const CONTENT_ROOT = join(/* turbopackIgnore: true */ process.cwd(), "content");
@@ -99,6 +102,7 @@ function loadPage(locale: Locale, file: string): Page {
     body,
     tree,
     headings,
+    faq: getFaq(tree, file),
   };
 }
 
@@ -110,8 +114,8 @@ export function getPages(locale: Locale): Page[] {
     pages = walk(join(CONTENT_ROOT, locale))
       .map((file) => loadPage(locale, file))
       .sort((a, b) => a.order - b.order || a.path.localeCompare(b.path));
-    // Edits show up on reload in development; a production build reads each file once.
-    if (process.env.NODE_ENV === "production") cache.set(locale, pages);
+    // Edits show up on reload in development; a build and a test run read each file once.
+    if (process.env.NODE_ENV !== "development") cache.set(locale, pages);
   }
   return pages;
 }

@@ -114,6 +114,20 @@ Rules for shipped components so that agents can drive them:
 
 The agent contract test that enforces these comes in a later step.
 
+## AEO layer (docs site)
+
+How the docs are read by answer engines and by coding agents. All of it is generated at build time from `content/`; nothing is written per page.
+
+- `app/_lib/site.ts` holds the base URL (`https://ui.omqkhafi.dev`), the name, the description and `SAME_AS`. Everything below reads it. `SAME_AS` holds only what is certain; the owner adds other profiles by hand.
+- Markdown twins: `/<locale>/<path>.md` (`/en/components/button.md`, `/en.md`), and `Accept: text/markdown` on the page URL. `app/_lib/markdown.ts` is the only converter, shared with "Copy page". `next.config.ts` rewrites the suffix and `proxy.ts` rewrites by Accept, both to the static route `app/twin/`. Paths with an extension still skip the proxy. Negotiation by Accept is best effort for shared caches: Next keeps `Vary: Accept` on the Markdown response but drops it from prerendered HTML, so the `.md` URL and the `<link rel="alternate" type="text/markdown">` are the dependable channel.
+- `app/_lib/llms.ts` builds `/llms.txt`, `/<locale>/llms.txt` and the `llms-full.txt` files. A page with an `item` gets its install token and command on its line.
+- `app/_lib/jsonld.ts` builds the JSON-LD: WebSite and Organization on the home page, BreadcrumbList and TechArticle on every other page, FAQPage when the page has a FAQ.
+- A page may end with `## FAQ {/* #faq */}`: each `###` is a question and the text under it the answer, with no components. It renders as plain headings and feeds the JSON-LD (`app/_lib/faq.ts`). Do not put inline code in a question.
+- A page's frontmatter `description` is its one-sentence definition. It is the meta description, the `llms.txt` line and the `TechArticle` description, and `tests/unit/aeo.test.ts` fails with the page name when it is missing or is more than one sentence.
+- `app/_lib/crawlers.ts` is the one list of crawlers `robots.txt` names. `/lab/` is disallowed.
+- `tests/support/aeo.ts` lists the library names no generated file may contain. Radix and Base UI are not in it, because the corrections page must say OKUI is not built on them.
+- A new docs page needs no AEO work: it gets its twin, its `llms.txt` line, its JSON-LD, its hreflang links and its sitemap entry from the content.
+
 ## Pull requests
 
 - Branch from `main`; never commit on `main`.

@@ -262,10 +262,12 @@ describe("navigation and search", () => {
         "/components/tooltip",
         "/themes",
         "/themes/neutral",
+        "/corrections",
       ]);
       expect(getNeighbours(locale, "/installation").previous).toBeUndefined();
       expect(getNeighbours(locale, "/foundation").next?.path).toBe("/components");
-      expect(getNeighbours(locale, "/themes/neutral").next).toBeUndefined();
+      expect(getNeighbours(locale, "/themes/neutral").next?.path).toBe("/corrections");
+      expect(getNeighbours(locale, "/corrections").next).toBeUndefined();
     }
   });
 

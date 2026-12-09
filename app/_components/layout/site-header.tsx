@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Icon } from "@/components/okui/icon";
 
 import { localePath, otherLocale, type Locale } from "../../_lib/locale";
-import { REPO_URL, siteMessages } from "../../_lib/messages";
+import { siteMessages } from "../../_lib/messages";
+import { REPO_URL } from "../../_lib/site";
 import { CONTROL, CONTROL_ICON } from "../control";
 import { MobileNav } from "./mobile-nav";
 import { SearchTrigger } from "./search";

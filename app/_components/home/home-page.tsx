@@ -4,7 +4,9 @@ import Link from "next/link";
 import type { Page } from "../../_lib/content";
 import { localePath } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
+import { pageJsonLd } from "../../_lib/jsonld";
 import { PLANNED } from "../../_lib/planned";
+import { JsonLd } from "../json-ld";
 import { BUTTON_OUTLINE, BUTTON_PRIMARY } from "../control";
 import { SiteFrame } from "../layout/site-frame";
 import { CodeBlock } from "../mdx/code-block";
@@ -20,6 +22,7 @@ export function HomePage({ page }: { page: Page }) {
   const m = siteMessages[locale];
   return (
     <SiteFrame locale={locale} current="/">
+      <JsonLd data={pageJsonLd(page)} />
       <section className="hero" aria-labelledby="hero-title">
         <h1 id="hero-title" className="hero-title ok-text">
           {m.heroTitle}
