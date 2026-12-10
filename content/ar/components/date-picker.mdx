@@ -14,6 +14,24 @@ related:
   - /components/field
 ---
 
+## الاستخدام {/* #usage */}
+
+منتقي التاريخ حقل لتاريخ واحد أو لنطاق من تاريخين، يُكتب جزءًا جزءًا أو يُختار من تقويم يُفتح من زر. استخدمه داخل نموذج، حيث يكون التاريخ جوابًا بين أجوبة: موعد استحقاق أو تاريخ ميلاد أو حجز. ولا تستخدمه حيث ينبغي أن تعرض الصفحة نفسها الأيام، كلوحة حجز: فهناك يفضّل تقويم في الصفحة.
+
+يثبّت تثبيت منتقي التاريخ معه الأساس وحقل الإدخال والتقويم والأيقونة والمحمِّل، ويضيف `@ui-sdk/react` و`@ui-sdk/core`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد، `date-picker.tsx`.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import { DatePicker } from "@/components/okui/date-picker";
+
+<DatePicker aria-label="Due date" onValueChange={(date) => console.log(date)} />;
+```
+
+منتقي التاريخ مبني على Date Picker من UI SDK. يأخذ الحقل التاريخ كما يكتبه الناس، بترتيب لغة الصفحة، والزر بجانبه يفتح تقويمًا. وكلاهما يعطي التطبيق تاريخ ISO، `"2026-11-02"`، بلا وقت ولا منطقة زمنية. ويلزم اسم للحقل، من `aria-label` أو `aria-labelledby` أو عنوان Field حوله، وهو «التاريخ» إن لم يُعطَ. ولكتابة التاريخ جزءًا جزءًا دون تقويم استعمل [حقل التاريخ](/components/input/date)، ولعرض تقويم في الصفحة استعمل [التقويم](/components/calendar).
+
 ## مرجع الواجهة {/* #api */}
 
 ### DatePicker {/* #api-date-picker */}
@@ -61,89 +79,75 @@ related:
 
 </PropsTable>
 
-## الاستخدام {/* #usage */}
-
-يثبّت تثبيت منتقي التاريخ معه الأساس وحقل الإدخال والتقويم والأيقونة والمحمِّل، ويضيف `@ui-sdk/react` و`@ui-sdk/core`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد، `date-picker.tsx`.
-
-<Callout type="note" title="المتطلبات">
-  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
-</Callout>
-
-```tsx
-import { DatePicker } from "@/components/okui/date-picker";
-
-<DatePicker aria-label="Due date" onValueChange={(date) => console.log(date)} />;
-```
-
-منتقي التاريخ مبني على Date Picker من UI SDK. يأخذ الحقل التاريخ كما يكتبه الناس، بترتيب لغة الصفحة، والزر بجانبه يفتح تقويمًا. وكلاهما يعطي التطبيق تاريخ ISO، `"2026-11-02"`، بلا وقت ولا منطقة زمنية. ويلزم اسم للحقل، من `aria-label` أو `aria-labelledby` أو عنوان Field حوله، وهو «التاريخ» إن لم يُعطَ. ولكتابة التاريخ جزءًا جزءًا دون تقويم استعمل [حقل التاريخ](/components/input#type-date)، ولعرض تقويم في الصفحة استعمل [التقويم](/components/calendar).
-
-## أمثلة {/* #examples */}
-
-### تاريخ واحد {/* #basic */}
+## تاريخ واحد {/* #basic */}
 
 اكتب تاريخًا جزءًا جزءًا بترتيب اللغة، أو افتح التقويم واختر يومًا. ينتقل كل جزء إلى التالي حين يمتلئ، ويتغيّر بسهمي الأعلى والأسفل، ويقبل تاريخًا كاملًا إن لصقته. والتاريخ هو القيمة متى امتلأت كل الأجزاء؛ ومحو جزء يفرّغ القيمة.
 
 <ComponentPreview name="date-picker/basic" />
 
-### أن تمسكه بنفسك {/* #value */}
-
-مرّر `value` وحدّثها في `onValueChange`، وهي تُستدعى بتاريخ ISO، أو بـ`null` حين يُفرَّغ الحقل.
-
-<ComponentPreview name="date-picker/value" />
-
-### نطاق {/* #range */}
+## نطاق {/* #range */}
 
 `mode="range"` فيه حقل للبداية وآخر للنهاية، وشهران جنبًا إلى جنب. ويبقى التقويم مفتوحًا بعد اختيار البداية ويُغلق حين يُختار الطرفان. والنهاية المكتوبة قبل البداية خطأ. والقيمة `[start, end]`، وهي `null` حتى يصير الطرفان تاريخين؛ ومحو جزء يفرّغ القيمة ويترك التاريخ الآخر في حقله.
 
 <ComponentPreview name="date-picker/range" />
 
-### اختصارات {/* #presets */}
-
-`presets` تضيف عمودًا من الاختصارات إلى التقويم. و`true` تعطي المدمجة، محسوبة من اليوم: أمس واليوم وغدًا وبعد أسبوع للتاريخ، واليوم وآخر 7 أيام وآخر 30 يومًا وهذا الشهر والشهر الماضي للنطاق. والضغط على واحد يختار تاريخه ويغلق التقويم.
-
-#### تاريخ واحد {/* #presets-single */}
-
-<ComponentPreview name="date-picker/presets" />
-
-#### نطاق {/* #presets-range */}
-
-<ComponentPreview name="date-picker/presets-range" />
-
-#### اختصاراتك {/* #presets-own */}
-
-أعطِ قائمة من `{ label, value }`، حيث `value` تاريخ ISO، أو `[start, end]` للنطاق. والعناوين عناوينك، فأنت تكتبها بكل لغة.
-
-<ComponentPreview name="date-picker/presets-own" />
-
-### المسح {/* #clearable */}
-
-`clearable` يضيف زرًّا يفرّغ الحقل ويعيد المؤشر إليه. ولا يظهر إلا ما دام في الحقل شيء، ولا في حقل معطّل أو للقراءة فقط.
-
-<ComponentPreview name="date-picker/clearable" />
-
-### حدود وأيام غير متاحة {/* #limits */}
-
-`min` و`max` تحدّان ما يُختار وما يُكتب: والتاريخ خارجهما يعلّم الحقل خطأ ويُقال السبب تحته بلغة الصفحة. و`unavailable` تسمّي أيامًا لا تُختار، كالمحجوزة أو يوم من الأسبوع؛ وتُشطب في التقويم.
-
-#### حدود {/* #limits-range */}
-
-<ComponentPreview name="date-picker/limits" />
-
-#### أيام غير متاحة {/* #limits-unavailable */}
-
-<ComponentPreview name="date-picker/unavailable" />
-
-### طول النطاق {/* #range-limits */}
+## طول النطاق {/* #range-limits */}
 
 `minDays` و`maxDays` تحسبان الطرفين. والضغطة التي تكسر حدًّا تُبقي البداية، وتُعطَّل الأيام التي لا يمكن أن تنهي النطاق حتى تُختار نهايته.
 
 <ComponentPreview name="date-picker/range-limits" />
 
-### قائمتا الشهر والسنة {/* #selects */}
+## متحكَّم به {/* #value */}
+
+مرّر `value` وحدّثها في `onValueChange`، وهي تُستدعى بتاريخ ISO، أو بـ`null` حين يُفرَّغ الحقل.
+
+<ComponentPreview name="date-picker/value" />
+
+## اختصارات {/* #presets */}
+
+`presets` تضيف عمودًا من الاختصارات إلى التقويم. و`true` تعطي المدمجة، محسوبة من اليوم: أمس واليوم وغدًا وبعد أسبوع للتاريخ، واليوم وآخر 7 أيام وآخر 30 يومًا وهذا الشهر والشهر الماضي للنطاق. والضغط على واحد يختار تاريخه ويغلق التقويم.
+
+### تاريخ واحد {/* #presets-single */}
+
+<ComponentPreview name="date-picker/presets" />
+
+### نطاق {/* #presets-range */}
+
+<ComponentPreview name="date-picker/presets-range" />
+
+### اختصاراتك {/* #presets-own */}
+
+أعطِ قائمة من `{ label, value }`، حيث `value` تاريخ ISO، أو `[start, end]` للنطاق. والعناوين عناوينك، فأنت تكتبها بكل لغة.
+
+<ComponentPreview name="date-picker/presets-own" />
+
+## المسح {/* #clearable */}
+
+`clearable` يضيف زرًّا يفرّغ الحقل ويعيد المؤشر إليه. ولا يظهر إلا ما دام في الحقل شيء، ولا في حقل معطّل أو للقراءة فقط.
+
+<ComponentPreview name="date-picker/clearable" />
+
+## حدود وأيام غير متاحة {/* #limits */}
+
+`min` و`max` تحدّان ما يُختار وما يُكتب: والتاريخ خارجهما يعلّم الحقل خطأ ويُقال السبب تحته بلغة الصفحة. و`unavailable` تسمّي أيامًا لا تُختار، كالمحجوزة أو يوم من الأسبوع؛ وتُشطب في التقويم.
+
+### حدود {/* #limits-range */}
+
+<ComponentPreview name="date-picker/limits" />
+
+### أيام غير متاحة {/* #limits-unavailable */}
+
+<ComponentPreview name="date-picker/unavailable" />
+
+## قائمتا الشهر والسنة {/* #selects */}
 
 في التقويم قائمة شهر وقائمة سنة، فيسهل الوصول إلى تاريخ بعيد عن اليوم كتاريخ الميلاد. والنطاق يعرض شهرين تحت عنوان واحد فلا قائمتين له افتراضيًا؛ و`selects={false}` تُغلقهما لتاريخ واحد.
 
 <ComponentPreview name="date-picker/selects" />
+
+## الفتح والإغلاق {/* #popup */}
+
+كيف يُفتح التقويم، وكم يبقى، وأين يظهر.
 
 ### إبقاؤه مفتوحًا {/* #keep-open */}
 
@@ -151,69 +155,123 @@ import { DatePicker } from "@/components/okui/date-picker";
 
 <ComponentPreview name="date-picker/keep-open" />
 
+### الفتح من الشيفرة {/* #open */}
+
+تضع `open` و`onOpenChange` حالة التقويم في يدك، فيستطيع زر في مكان آخر أن يفتحه.
+
+<ComponentPreview name="date-picker/open" />
+
 ### ورقة على الهاتف {/* #sheet */}
 
 `presentation` هو `"auto"` افتراضيًا: نافذة تحت الحقل، وورقة تنزلق من أسفل الشاشة على شاشة لمس صغيرة، حيث يصعب الوصول إلى تقويم عائم. و`"sheet"` يفتح ورقة دائمًا، و`"popover"` لا يفتحها أبدًا.
 
 <ComponentPreview name="date-picker/sheet" />
 
-### الأحجام {/* #sizes */}
+## اللغة والأسبوع {/* #locale */}
+
+ترتيب الأجزاء والأسماء والأرقام وأول أيام الأسبوع تتبع لغة الصفحة، ويمكن ضبط كل منها على حدة.
+
+### اللغة {/* #locale-example */}
+
+تضبط `locale` لغة التاريخ الذي يكتبه الحقل ولغة التقويم: وهذا اليوم نفسه بالفرنسية وبالعربية.
+
+<ComponentPreview name="date-picker/locale" />
+
+### أول أيام الأسبوع {/* #week-start */}
+
+تضبط `weekStartsOn` أول أيام الأسبوع في التقويم، وهو 0 للأحد، فالأسبوع الذي يبدأ بالسبت هو 6.
+
+<ComponentPreview name="date-picker/week-start" />
+
+## الأحجام {/* #sizes */}
 
 `size` هو `xs` أو `sm` أو `default` أو `lg` أو `xl` أو `2xl`، وهي ارتفاعات `Input` و`Button`، فتقف متساوية.
 
-#### صغير جدًا {/* #size-xs */}
+### صغير جدًا {/* #size-xs */}
 
 <ComponentPreview name="date-picker/sizes-xs" />
 
-#### صغير {/* #size-sm */}
+### صغير {/* #size-sm */}
 
 <ComponentPreview name="date-picker/sizes-sm" />
 
-#### الافتراضي {/* #size-default */}
+### الافتراضي {/* #size-default */}
 
 <ComponentPreview name="date-picker/sizes-default" />
 
-#### كبير {/* #size-lg */}
+### كبير {/* #size-lg */}
 
 <ComponentPreview name="date-picker/sizes-lg" />
 
-#### كبير جدًا {/* #size-xl */}
+### كبير جدًا {/* #size-xl */}
 
 <ComponentPreview name="date-picker/sizes-xl" />
 
-#### ضخم {/* #size-2xl */}
+### ضخم {/* #size-2xl */}
 
 <ComponentPreview name="date-picker/sizes-2xl" />
 
-### الحالات {/* #states */}
+## الحالات {/* #states */}
 
 `error` تقول لماذا التاريخ خطأ، تحت الحقل؛ فتحمرّ الحافة ويهتز الحقل مرة، وتُربط الرسالة بالحقل وتُقرأ تنبيهًا. والتاريخ خارج الحدود أو غير المتاح له رسالة من الحقل نفسه. و`success` يعطي الحافة لون النجاح، و`loading` يضع دائرة تحميل في النهاية. و`disabled` و`readOnly` كما في أي حقل: والتاريخ المعطّل لا يُرسل.
 
-#### خطأ {/* #states-invalid */}
+### خطأ {/* #states-invalid */}
 
 <ComponentPreview name="date-picker/invalid" />
 
-#### صحيح {/* #states-success */}
+### صحيح {/* #states-success */}
 
 <ComponentPreview name="date-picker/success" />
 
-#### جارٍ الفحص {/* #states-loading */}
+### جارٍ الفحص {/* #states-loading */}
 
 <ComponentPreview name="date-picker/loading" />
 
-#### للقراءة فقط {/* #states-readonly */}
+### للقراءة فقط {/* #states-readonly */}
 
 <ComponentPreview name="date-picker/readonly" />
 
-#### معطّل {/* #states-disabled */}
+### معطّل {/* #states-disabled */}
 
 <ComponentPreview name="date-picker/disabled" />
 
-### النماذج {/* #form */}
+## النماذج {/* #form */}
 
 `name` يرسل تاريخ ISO مع النموذج، والنطاق يرسل طرفيه تحته، أو تحت `startName` و`endName`. و`required` يمنع الفارغ، والتاريخ الناقص جزءًا يوقف النموذج أيضًا. والنص الذي يعرضه المتصفح حين يوقف النموذج هو نصه هو، بلغته. وإعادة ضبط النموذج تعيد التاريخ إلى `defaultValue`، و`form` يربط حقلًا خارج النموذج به بمعرّفه.
 
+### تاريخ واحد {/* #form-single */}
+
+يُرسَل التاريخ بصيغة ISO تحت `name`.
+
 <ComponentPreview name="date-picker/form" />
+
+### نطاق {/* #form-range */}
+
+يُرسَل كل طرف من النطاق باسمه، `startName` و`endName`.
+
+<ComponentPreview name="date-picker/form-range" />
+
+## في السياق {/* #context */}
+
+منتقي التاريخ مع المكوّنات التي يُستخدم معها: بحث رحلة وحجز عيادة وتقرير.
+
+### البحث عن رحلة {/* #context-trip */}
+
+مدينة يُبحث عنها بالكتابة، وتواريخ نطاقًا لا يبدأ في الماضي ولا يعبر الليالي التي يمتلئ فيها الفندق، واختصارات خاصة بالحاجز، وعدد ضيوف.
+
+<ComponentPreview name="date-picker/context-trip" />
+
+### حجز في عيادة {/* #context-appointment */}
+
+تاريخ واحد داخل Field: مغلق الجمعة والسبت، وقبله يوم على الأقل وفي حدود ثلاثة أشهر، مع وقت يُختار من قائمة.
+
+<ComponentPreview name="date-picker/context-appointment" />
+
+### نطاق التقرير {/* #context-report */}
+
+اختصارات النطاق المدمجة وزر مسح في رأس تقرير. والأرقام تتبع النطاق، والحقل الفارغ يقول ما ينقص.
+
+<ComponentPreview name="date-picker/context-report" />
 
 ## إمكانية الوصول {/* #accessibility */}
 
@@ -227,3 +285,29 @@ import { DatePicker } from "@/components/okui/date-picker";
 ## الكتابة من اليمين إلى اليسار {/* #rtl */}
 
 لا شيء تضبطه. الحقل وزراه والتقويم تتبع الصفحة: في صفحة من اليمين إلى اليسار يبدأ الحقل من اليمين وزراه عند اليسار، ويُفتح التقويم من حافة بداية الحقل، وتُقرأ الأسابيع من اليمين وتنقلب أسهم زري الشهر. وتُقرأ الأرقام في الحقل من اليسار إلى اليمين كما يُكتب التاريخ بالعربية.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### ماذا يعطي منتقي التاريخ تطبيقي؟ {/* #faq-1 */}
+
+تاريخ ISO مثل 2026-11-02 بلا وقت ولا منطقة زمنية. ويعطي النطاق زوجًا منها، وتبقى القيمة null حتى تصير كل الأجزاء تاريخًا.
+
+### كيف أحدّ من التواريخ التي يختارها الناس؟ {/* #faq-2 */}
+
+استخدم min وmax للحدود وunavailable لأيام مفردة أو مجموعات أيام أو أيام من الأسبوع. وهي تحدّ مما يُختار وما يُكتب، والتاريخ خارجها يجعل الحقل خاطئًا ويقول السبب.
+
+### كيف أضيف اختصارات مثل آخر 7 أيام؟ {/* #faq-3 */}
+
+اضبط presets على true للمدمجة، وتُحسب من اليوم، أو مرّر قائمتك من أزواج label وvalue. وضغط أحدها يختار تاريخه ويغلق التقويم.
+
+### ماذا يحدث على الهاتف؟ {/* #faq-4 */}
+
+على شاشة لمس صغيرة يُفتح التقويم ورقةً تنزلق من الأسفل، حيث يصعب الوصول إلى تقويم عائم. اضبط presentation على popover لإبقاء النافذة، أو على sheet لاستعمال الورقة في كل مكان.
+
+### كيف أرسل التاريخ مع نموذج؟ {/* #faq-5 */}
+
+أعطه name. ويرسل النطاق طرفيه تحت startName وendName، وتمنع required الفارغ، وتعيد إعادة الضبط القيمة الافتراضية. والتاريخ المعطّل لا يُرسَل.
+
+### متى أستخدم حقل التاريخ بدلًا منه؟ {/* #faq-6 */}
+
+استخدم حقل التاريخ حين يعرف الناس التاريخ ويكتبونه فقط، بلا تقويم يُفتح. واستخدم منتقي التاريخ حين يفيد أن يروا الشهر، أو حين تحتاج نطاقًا أو اختصارات أو أيامًا غير متاحة.

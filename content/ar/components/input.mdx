@@ -14,6 +14,31 @@ related:
   - /components/button
 ---
 
+## الاستخدام {/* #usage */}
+
+حقل الإدخال سطر نص واحد. استخدمه لقيمة قصيرة يكتبها الشخص: اسم أو بريد إلكتروني أو بحث أو رمز. ولعدة أسطر استخدم [منطقة النص](/components/textarea)، ولاختيار من قائمة استخدم [قائمة الاختيار](/components/select)، ولاختيار تاريخ استخدم [منتقي التاريخ](/components/date-picker).
+
+ولا تستخدمه لتشغيل شيء أو إيقافه، ولا لاختيار واحد من بضعة خيارات معروفة: فتلك مهمة [المفتاح](/components/switch) أو [خانة الاختيار](/components/checkbox) أو [مجموعة الاختيار](/components/radio-group).
+
+يثبّت تثبيت حقل الإدخال معه الأساس والتغذية الراجعة والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`@hugeicons/core-free-icons` و`class-variance-authority`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. ولا يعتمد على الزر ولا على منطقة النص.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، وأن يلفّ التطبيق شجرته بـ`MessagesProvider` ليُسمّى
+  زر المسح بلغة الصفحة. وتبيّن صفحة التثبيت الأمرين.
+</Callout>
+
+```tsx
+import { Input } from "@/components/okui/input";
+import { Label } from "@/components/okui/label";
+
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
+```
+
+حقل الإدخال مبني على Input من UI SDK ويعرض عنصر `input` أصليًا. استخدمه كما في HTML: تعمل `value` و`defaultValue` و`onChange` و`name` و`type` و`placeholder` و`required` و`disabled` و`form`. ويحدّد `variant` شكله.
+
+يحتاج حقل الإدخال إلى تسمية ظاهرة أو `aria-label`. وفي التطوير، تُسجَّل رسالة تحذير عند غياب الاسم خارج الحقل.
+
 ## مرجع الواجهة {/* #api */}
 
 ### حقل الإدخال Input {/* #api-input */}
@@ -37,30 +62,11 @@ related:
 
 وتُمرَّر بقية خصائص `input` الأصلي كما هي. ويُدمَج `className` أخيرًا.
 
-## الاستخدام {/* #usage */}
+## أساسي {/* #basic */}
 
-يثبّت تثبيت حقل الإدخال معه الأساس والتغذية الراجعة والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`@hugeicons/core-free-icons` و`class-variance-authority`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. ولا يعتمد على الزر ولا على منطقة النص.
+حقل إدخال بسيط بتسمية، يُستخدم كما في HTML.
 
-<Callout type="note" title="المتطلبات">
-  يجب أن يكون سجل `@okui` في ملف `components.json`، وأن يلفّ التطبيق شجرته بـ`MessagesProvider` ليُسمّى
-  زر المسح بلغة الصفحة. وتبيّن صفحة التثبيت الأمرين.
-</Callout>
-
-```tsx
-import { Input } from "@/components/okui/input";
-import { Label } from "@/components/okui/label";
-
-<Label htmlFor="email">Email</Label>
-<Input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
-```
-
-حقل الإدخال مبني على Input من UI SDK ويعرض عنصر `input` أصليًا. استخدمه كما في HTML: تعمل `value` و`defaultValue` و`onChange` و`name` و`type` و`placeholder` و`required` و`disabled` و`form`. ويحدّد `variant` شكله.
-
-يحتاج حقل الإدخال إلى تسمية ظاهرة أو `aria-label`. وفي التطوير، تُسجَّل رسالة تحذير عند غياب الاسم خارج الحقل.
-
-## أمثلة {/* #examples */}
-
-### أساسي {/* #basic */}
+### فارغ {/* #basic-empty */}
 
 <ComponentPreview name="input/basic" />
 
@@ -69,22 +75,6 @@ import { Label } from "@/components/okui/label";
 لحقل الإدخال الذي فيه نص خلفية أقوى قليلًا.
 
 <ComponentPreview name="input/filled" />
-
-### داخل نموذج {/* #form */}
-
-يُرسَل الحقل مع نموذجه، ويعود إلى قيمته الافتراضية عند إعادة التعيين.
-
-<ComponentPreview name="input/form" />
-
-### مضبوط {/* #controlled */}
-
-<ComponentPreview name="input/controlled" />
-
-### مع onValueChange {/* #on-value-change */}
-
-`onValueChange` إضافة تعطي النص الجديد بدل الحدث. وتعمل `onChange` كما في HTML.
-
-<ComponentPreview name="input/on-value-change" />
 
 ## الأشكال {/* #variants */}
 
@@ -165,9 +155,31 @@ import { Label } from "@/components/okui/label";
 
 <ComponentPreview name="input/valid" />
 
+## مضبوط {/* #controlled */}
+
+مرّر `value` وحدّثها في `onChange` لتملك النص، أو استمع بـ`onValueChange` التي تعطي النص الجديد بدل الحدث.
+
+### مع value {/* #controlled-value */}
+
+<ComponentPreview name="input/controlled" />
+
+### مع onValueChange {/* #on-value-change */}
+
+`onValueChange` إضافة تعطي النص الجديد بدل الحدث. وتعمل `onChange` كما في HTML.
+
+<ComponentPreview name="input/on-value-change" />
+
+## داخل نموذج {/* #form */}
+
+يُرسَل الحقل مع نموذجه، ويعود إلى قيمته الافتراضية عند إعادة التعيين.
+
+<ComponentPreview name="input/form" />
+
 ## الأنواع والاتجاه {/* #types */}
 
 النص الحر، أي `text` و`search`، له `dir="auto"` ويتبع أول حرف قوي يُكتب. وقيم الهوية، أي `email` و`url` و`tel` و`number` وكلمات المرور والرموز، لها `dir="ltr"` وتبقى عند اليسار في كل صفحة (انظر `alwaysLeft`)، فيبدأ عنوان إنجليزي في نموذج عربي من اليسار أيضًا. أما `date` و`time` فأصليان ويتبعان المتصفح.
+
+<ComponentPreview name="input/direction" />
 
 لكل نوع صفحته، بخصائصه وأمثلته:
 
@@ -183,6 +195,32 @@ import { Label } from "@/components/okui/label";
 - [حقل وقت](/components/input/time)
 - [مجموعة الإدخال](/components/input/group): حقل بأيقونات وبادئات ولواحق وأزرار داخل حافة واحدة.
 
+## في السياق {/* #context */}
+
+ثلاثة نماذج من منتج حقيقي، مبنية من حقل الإدخال والمكوّنات حوله.
+
+### إعدادات الملف الشخصي {/* #context-profile */}
+
+اسم بزر مسح، ومعرّف خلف بادئة ثابتة، وبريد إلكتروني، ونبذة في منطقة نص، كلها في بطاقة واحدة.
+
+<ComponentPreview name="input/context-profile" />
+
+### الدفع بالبطاقة {/* #context-payment */}
+
+حقلا الأرقام فقط لرقم البطاقة والرمز يُبقيان لوحة الأرقام على الهاتف، وقيم الهوية تُقرأ في اتجاه واحد في كل صفحة.
+
+<ComponentPreview name="input/context-payment" />
+
+### تسجيل الدخول {/* #context-sign-in */}
+
+بريد إلكتروني، وكلمة مرور بزر إظهار، وخادم يرفض الخاطئة منها: يهتز الحقل مرة ويقول السبب. جرّب `okui-2026`.
+
+<ComponentPreview name="input/context-sign-in" />
+
+## تغذية الضغط والصوت {/* #feedback */}
+
+يرسل `InputClear` حدث `press` عبر مسار التغذية الراجعة مرة واحدة لكل تفعيل، كالزر. وبلا مزوّد لا يفعل شيئًا.
+
 ## إمكانية الوصول {/* #accessibility */}
 
 - اسم الحقل هو تسميته أو `aria-label`. وغير المسمّى يُسجِّل تحذيرًا في التطوير.
@@ -197,10 +235,6 @@ import { Label } from "@/components/okui/label";
 - تستخدم الحشوات والمسافات والإضافات خصائص منطقية. و`inline-start` هي اليمين في الاتجاه من اليمين إلى اليسار.
 - تُقرأ أنواع الهوية من اليسار إلى اليمين وتبقى عند اليسار، كما يقرّر `alwaysLeft`. ولا يحتاج ذلك إلى قاعدة فيزيائية لأن بداية الحقل نفسه هي اليسار: تقع البادئة والأيقونة قبل النص وزر المسح بعده، حتى في صفحة من اليمين إلى اليسار.
 - تُكتب الأرقام كما أُدخلت. ويكتبها `numerals` بنظام واحد، وهي `latin` لأرقام الهاتف.
-
-## تغذية الضغط والصوت {/* #feedback */}
-
-يرسل `InputClear` حدث `press` عبر مسار التغذية الراجعة مرة واحدة لكل تفعيل، كالزر. وبلا مزوّد لا يفعل شيئًا.
 
 ## الأسئلة الشائعة {/* #faq */}
 

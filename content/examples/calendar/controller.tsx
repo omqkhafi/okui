@@ -1,0 +1,37 @@
+"use client";
+
+import { createCalendarController } from "@ui-sdk/react/calendar";
+import { useState } from "react";
+
+import { Button } from "@/components/okui/button";
+import { Calendar } from "@/components/okui/calendar";
+
+// A controller sets the value, turns the month and moves focus from outside the calendar.
+export default function CalendarControllerExample() {
+  const [calendar] = useState(() => createCalendarController());
+  const choose = (date: string) => {
+    calendar.setValue(date);
+    calendar.focus(date);
+  };
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" size="sm" onClick={() => choose("2026-12-25")}>
+          Christmas
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => choose("2026-11-12")}>
+          Back to the 12th
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => calendar.next()}>
+          Next month
+        </Button>
+      </div>
+      <Calendar
+        className="rounded-xl border border-border p-3"
+        controller={calendar}
+        defaultMonth="2026-11"
+        defaultValue="2026-11-12"
+      />
+    </div>
+  );
+}

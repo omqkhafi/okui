@@ -15,6 +15,9 @@ import ExampleComboboxKeepQuery from "./combobox-keep-query.ar";
 import ExampleComboboxMax from "./combobox-max.ar";
 import ExampleComboboxMultiple from "./combobox-multiple.ar";
 import ExampleComboboxRecent from "./combobox-recent.ar";
+import ExampleContextCheckout from "./context-checkout.ar";
+import ExampleContextFilters from "./context-filters.ar";
+import ExampleContextInvite from "./context-invite.ar";
 import ExampleControlled from "./controlled.ar";
 import ExampleController from "./controller.ar";
 import ExampleData from "./data.ar";
@@ -26,6 +29,7 @@ import ExampleInvalid from "./invalid.ar";
 import ExampleLabel from "./label.ar";
 import ExampleModal from "./modal.ar";
 import ExampleMultiple from "./multiple.ar";
+import ExampleNoLoop from "./no-loop.ar";
 import ExampleObjects from "./objects.ar";
 import ExamplePosition from "./position.ar";
 import ExampleScrollable from "./scrollable.ar";
@@ -50,7 +54,9 @@ import ExampleStateLoading from "./state-loading.ar";
 import ExampleStateSuccess from "./state-success.ar";
 import ExampleStrings from "./strings.ar";
 import ExampleTypeahead from "./typeahead.ar";
+import ExampleValueSummary from "./value-summary.ar";
 import ExampleVariants from "./variants.ar";
+import ExampleVirtualFocus from "./virtual-focus.ar";
 import ExampleVirtualized from "./virtualized.ar";
 
 export const examples = {
@@ -69,6 +75,9 @@ export const examples = {
   "combobox-max": ExampleComboboxMax,
   "combobox-multiple": ExampleComboboxMultiple,
   "combobox-recent": ExampleComboboxRecent,
+  "context-checkout": ExampleContextCheckout,
+  "context-filters": ExampleContextFilters,
+  "context-invite": ExampleContextInvite,
   controlled: ExampleControlled,
   controller: ExampleController,
   data: ExampleData,
@@ -80,6 +89,7 @@ export const examples = {
   label: ExampleLabel,
   modal: ExampleModal,
   multiple: ExampleMultiple,
+  "no-loop": ExampleNoLoop,
   objects: ExampleObjects,
   position: ExamplePosition,
   scrollable: ExampleScrollable,
@@ -104,6 +114,8 @@ export const examples = {
   "state-success": ExampleStateSuccess,
   strings: ExampleStrings,
   typeahead: ExampleTypeahead,
+  "value-summary": ExampleValueSummary,
   variants: ExampleVariants,
+  "virtual-focus": ExampleVirtualFocus,
   virtualized: ExampleVirtualized,
 } as const;

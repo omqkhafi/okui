@@ -15,6 +15,9 @@ import ExampleComboboxKeepQuery from "./combobox-keep-query";
 import ExampleComboboxMax from "./combobox-max";
 import ExampleComboboxMultiple from "./combobox-multiple";
 import ExampleComboboxRecent from "./combobox-recent";
+import ExampleContextCheckout from "./context-checkout";
+import ExampleContextFilters from "./context-filters";
+import ExampleContextInvite from "./context-invite";
 import ExampleControlled from "./controlled";
 import ExampleController from "./controller";
 import ExampleData from "./data";
@@ -26,6 +29,7 @@ import ExampleInvalid from "./invalid";
 import ExampleLabel from "./label";
 import ExampleModal from "./modal";
 import ExampleMultiple from "./multiple";
+import ExampleNoLoop from "./no-loop";
 import ExampleObjects from "./objects";
 import ExamplePosition from "./position";
 import ExampleScrollable from "./scrollable";
@@ -50,7 +54,9 @@ import ExampleStateLoading from "./state-loading";
 import ExampleStateSuccess from "./state-success";
 import ExampleStrings from "./strings";
 import ExampleTypeahead from "./typeahead";
+import ExampleValueSummary from "./value-summary";
 import ExampleVariants from "./variants";
+import ExampleVirtualFocus from "./virtual-focus";
 import ExampleVirtualized from "./virtualized";
 
 export const examples = {
@@ -69,6 +75,9 @@ export const examples = {
   "combobox-max": ExampleComboboxMax,
   "combobox-multiple": ExampleComboboxMultiple,
   "combobox-recent": ExampleComboboxRecent,
+  "context-checkout": ExampleContextCheckout,
+  "context-filters": ExampleContextFilters,
+  "context-invite": ExampleContextInvite,
   controlled: ExampleControlled,
   controller: ExampleController,
   data: ExampleData,
@@ -80,6 +89,7 @@ export const examples = {
   label: ExampleLabel,
   modal: ExampleModal,
   multiple: ExampleMultiple,
+  "no-loop": ExampleNoLoop,
   objects: ExampleObjects,
   position: ExamplePosition,
   scrollable: ExampleScrollable,
@@ -104,6 +114,8 @@ export const examples = {
   "state-success": ExampleStateSuccess,
   strings: ExampleStrings,
   typeahead: ExampleTypeahead,
+  "value-summary": ExampleValueSummary,
   variants: ExampleVariants,
+  "virtual-focus": ExampleVirtualFocus,
   virtualized: ExampleVirtualized,
 } as const;

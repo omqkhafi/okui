@@ -1,0 +1,22 @@
+import { Calendar } from "@/components/okui/calendar";
+
+// The names, the digits and the first day of the week come from `locale`. Without it the calendar
+// reads the language of the page.
+export default function CalendarLocaleExample() {
+  return (
+    <div className="flex flex-wrap items-start gap-4">
+      <Calendar
+        className="rounded-xl border border-border p-3"
+        locale="fr-FR"
+        defaultMonth="2026-11"
+        defaultValue="2026-11-12"
+      />
+      <Calendar
+        className="rounded-xl border border-border p-3"
+        locale="ar-EG"
+        defaultMonth="2026-11"
+        defaultValue="2026-11-12"
+      />
+    </div>
+  );
+}

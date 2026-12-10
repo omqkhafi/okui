@@ -25,6 +25,9 @@ import ExampleCodeReadonly from "./code-readonly.ar";
 import ExampleCodeResend from "./code-resend.ar";
 import ExampleCodeSizes from "./code-sizes.ar";
 import ExampleCodeSuccess from "./code-success.ar";
+import ExampleContextPayment from "./context-payment.ar";
+import ExampleContextProfile from "./context-profile.ar";
+import ExampleContextSignIn from "./context-sign-in.ar";
 import ExampleControlled from "./controlled.ar";
 import ExampleDateClearable from "./date-clearable.ar";
 import ExampleDateDisabled from "./date-disabled.ar";
@@ -55,6 +58,7 @@ import ExampleDigitsArabic from "./digits-arabic.ar";
 import ExampleDigitsOff from "./digits-off.ar";
 import ExampleDigitsTel from "./digits-tel.ar";
 import ExampleDigitsText from "./digits-text.ar";
+import ExampleDirection from "./direction.ar";
 import ExampleDisabled from "./disabled.ar";
 import ExampleEmailControlled from "./email-controlled.ar";
 import ExampleEmailDomains from "./email-domains.ar";
@@ -211,6 +215,9 @@ export const examples = {
   "code-resend": ExampleCodeResend,
   "code-sizes": ExampleCodeSizes,
   "code-success": ExampleCodeSuccess,
+  "context-payment": ExampleContextPayment,
+  "context-profile": ExampleContextProfile,
+  "context-sign-in": ExampleContextSignIn,
   controlled: ExampleControlled,
   "date-clearable": ExampleDateClearable,
   "date-disabled": ExampleDateDisabled,
@@ -241,6 +248,7 @@ export const examples = {
   "digits-off": ExampleDigitsOff,
   "digits-tel": ExampleDigitsTel,
   "digits-text": ExampleDigitsText,
+  direction: ExampleDirection,
   disabled: ExampleDisabled,
   "email-controlled": ExampleEmailControlled,
   "email-domains": ExampleEmailDomains,

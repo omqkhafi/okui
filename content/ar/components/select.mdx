@@ -14,6 +14,32 @@ related:
   - /components/date-picker
 ---
 
+## الاستخدام {/* #usage */}
+
+تختار Select قيمة واحدة أو عدة قيم من قائمة في نافذة. استخدمها حين تكثر الخيارات أو تطول فلا تتسع للعرض دفعة واحدة، من نحو خمسة إلى بضع مئات: دولة أو دور أو منطقة زمنية أو مجموعة وسوم. ولخيارين إلى أربعة تتسع لها الصفحة فـ[مجموعة الاختيار](/components/radio-group) أسرع، إذ لا شيء يُفتح. ولاختيار بين تشغيل وإيقاف استخدم [المفتاح](/components/switch) أو [خانة الاختيار](/components/checkbox).
+
+وأضف `combobox` حين يبحث الناس عن خيار بالكتابة، كدولة أو مسؤول. فهو المكوّن نفسه بالأجزاء نفسها.
+
+يثبّت تثبيت Select معه الأساس وحقل الإدخال والأيقونة والمحمِّل، ويضيف `@ui-sdk/react` و`@ui-sdk/core`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد، `select.tsx`.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+
+<Select placeholder="Select a role" onValueChange={(role) => console.log(role)}>
+  <SelectTrigger aria-label="Role" />
+  <SelectContent>
+    <SelectItem value="viewer">Viewer</SelectItem>
+    <SelectItem value="editor">Editor</SelectItem>
+  </SelectContent>
+</Select>;
+```
+
+Select مبنية على Select من UI SDK، وعلى Combobox منه حين تضيف `combobox`، فالسلوك سلوكه: الزر صندوق تحرير مركّب (combobox) والقائمة قائمة اختيار (listbox)، وتتنقل مفاتيح الأسهم و Home و End والكتابة فيها، وتُرسل القيمة مع النموذج. و`Select` تمسك الاختيار، و`SelectTrigger` هي الحقل، و`SelectContent` هي النافذة. ويلزم اسم للحقل، من عنوان Field أو `SelectLabel` أو `aria-label`. وتُفتح القائمة تحت الحقل، أو ورقة من أسفل شاشة لمس صغيرة.
+
 ## مرجع الواجهة {/* #api */}
 
 ### Select {/* #api-select */}
@@ -151,29 +177,9 @@ related:
 
 </PropsTable>
 
-## الاستخدام {/* #usage */}
+## الأساسيات {/* #basics */}
 
-يثبّت تثبيت Select معه الأساس وحقل الإدخال والأيقونة والمحمِّل، ويضيف `@ui-sdk/react` و`@ui-sdk/core`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد، `select.tsx`.
-
-<Callout type="note" title="المتطلبات">
-  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
-</Callout>
-
-```tsx
-import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
-
-<Select placeholder="Select a role" onValueChange={(role) => console.log(role)}>
-  <SelectTrigger aria-label="Role" />
-  <SelectContent>
-    <SelectItem value="viewer">Viewer</SelectItem>
-    <SelectItem value="editor">Editor</SelectItem>
-  </SelectContent>
-</Select>;
-```
-
-Select مبنية على Select من UI SDK، وعلى Combobox منه حين تضيف `combobox`، فالسلوك سلوكه: الزر صندوق تحرير مركّب (combobox) والقائمة قائمة اختيار (listbox)، وتتنقل مفاتيح الأسهم و Home و End والكتابة فيها، وتُرسل القيمة مع النموذج. و`Select` تمسك الاختيار، و`SelectTrigger` هي الحقل، و`SelectContent` هي النافذة. ويلزم اسم للحقل، من عنوان Field أو `SelectLabel` أو `aria-label`. وتُفتح القائمة تحت الحقل، أو ورقة من أسفل شاشة لمس صغيرة.
-
-## أمثلة {/* #examples */}
+يحتاج Select إلى اسم وخيارات ومكان يُعرض فيه الاختيار. هذه الأمثلة نقطة البداية.
 
 ### اختيار واحد {/* #basic */}
 
@@ -187,19 +193,25 @@ Select مبنية على Select من UI SDK، وعلى Combobox منه حين ت
 
 <ComponentPreview name="select/label" />
 
-### خيارات كبيانات {/* #data */}
+### الكتابة {/* #typeahead */}
+
+والحقل مركَّز عليه والقائمة مغلقة، تختار الكتابة الخيار التالي المطابق دون فتحها. وإن كانت مفتوحة حرّكت الكتابة التمييز واخترته بـ Enter. اضبط `label` على عنصر يحمل محتواه أكثر من اسمه: فأسماء الدول تُطابَق ورموز الاتصال لا تُطابَق.
+
+<ComponentPreview name="select/typeahead" />
+
+## الخيارات والمجموعات {/* #data */}
 
 مرّر `items` حين تأتي الخيارات من بيانات، واترك `SelectContent` فارغة: ترسمها بالأجزاء المنسّقة. والعنصر نص، وهو قيمته وعنوانه معًا، أو `{ value, label, disabled }`. والمجموعات والفواصل مدخلات في القائمة أيضًا.
 
-#### مجموعات وفاصل {/* #data-groups */}
+### عناصر بمجموعات {/* #data-groups */}
 
 <ComponentPreview name="select/data" />
 
-#### نصوص {/* #data-strings */}
+### نصوص {/* #data-strings */}
 
 <ComponentPreview name="select/strings" />
 
-### المجموعات {/* #groups */}
+### أجزاء المجموعات {/* #groups */}
 
 ضع العناصر المتصلة في `SelectGroup` وسمّها بـ`SelectGroupLabel`، وهو ما يعلنه قارئ الشاشة. و`SelectSeparator` خط بينها وليس خيارًا.
 
@@ -211,11 +223,61 @@ Select مبنية على Select من UI SDK، وعلى Combobox منه حين ت
 
 <ComponentPreview name="select/icons" />
 
-### الكتابة {/* #typeahead */}
+## الأشكال {/* #variants */}
 
-والحقل مركَّز عليه والقائمة مغلقة، تختار الكتابة الخيار التالي المطابق دون فتحها. وإن كانت مفتوحة حرّكت الكتابة التمييز واخترته بـ Enter. اضبط `label` على عنصر يحمل محتواه أكثر من اسمه: فأسماء الدول تُطابَق ورموز الاتصال لا تُطابَق.
+`variant` هو `outline` (الافتراضي) أو `soft` أو `bare`. و`soft` تعبئة بلا حافة، كحقل Input ناعم، وهو ما تستعمله قائمتا الشهر والسنة في Calendar. و`bare` بلا صندوق إطلاقًا، لحاوية ترسم صندوقها بنفسها. والحقل غير الصحيح يحتفظ بحافته الحمراء في كل شكل. وكذلك يأخذ combobox الأشكال نفسها. وتتبع النافذة شكل الحقل، فالحقل `soft` يفتح قائمة `soft`، و`variant` على `SelectContent` تضبطها وحدها.
 
-<ComponentPreview name="select/typeahead" />
+<ComponentPreview name="select/variants" />
+
+## الأحجام {/* #sizes */}
+
+`size` هو `xs` أو `sm` أو `default` أو `lg` أو `xl` أو `2xl`: ارتفاعات Input و Button، فتقف متساوية، وتتناسب الصفوف والنص. وعرض الحقل `15rem`، و`fullWidth` تملأ حاويته.
+
+### صغير جدًا {/* #size-xs */}
+
+<ComponentPreview name="select/size-xs" group="Width" option="Natural" />
+<ComponentPreview name="select/size-xs-full" group="Width" option="Full width" />
+
+### صغير {/* #size-sm */}
+
+<ComponentPreview name="select/size-sm" group="Width" option="Natural" />
+<ComponentPreview name="select/size-sm-full" group="Width" option="Full width" />
+
+### الافتراضي {/* #size-default */}
+
+<ComponentPreview name="select/size-default" group="Width" option="Natural" />
+<ComponentPreview name="select/size-default-full" group="Width" option="Full width" />
+
+### كبير {/* #size-lg */}
+
+<ComponentPreview name="select/size-lg" group="Width" option="Natural" />
+<ComponentPreview name="select/size-lg-full" group="Width" option="Full width" />
+
+### كبير جدًا {/* #size-xl */}
+
+<ComponentPreview name="select/size-xl" group="Width" option="Natural" />
+<ComponentPreview name="select/size-xl-full" group="Width" option="Full width" />
+
+### ضخم {/* #size-2xl */}
+
+<ComponentPreview name="select/size-2xl" group="Width" option="Natural" />
+<ComponentPreview name="select/size-2xl-full" group="Width" option="Full width" />
+
+## الحالات {/* #states */}
+
+`invalid` تعلّم الاختيار خطأ: تحمرّ الحافة ويهتز الحقل مرة. و`success` تعطي الحافة لون النجاح، و`loading` تضع دائرة تحميل في النهاية. وداخل Field نادرًا ما تضبط `invalid` بنفسك.
+
+### خطأ {/* #states-invalid */}
+
+<ComponentPreview name="select/state-invalid" />
+
+### صحيح {/* #states-success */}
+
+<ComponentPreview name="select/state-success" />
+
+### جارٍ الفحص {/* #states-loading */}
+
+<ComponentPreview name="select/state-loading" />
 
 ### معطّل وللقراءة فقط {/* #disabled */}
 
@@ -223,19 +285,9 @@ Select مبنية على Select من UI SDK، وعلى Combobox منه حين ت
 
 <ComponentPreview name="select/disabled" />
 
-### المسح {/* #clearable */}
+## اختيار متعدد {/* #multiple-choice */}
 
-`clearable` يضع زرًّا داخل الحقل يفرّغ الاختيار ويعيد التركيز إلى الحقل. ولا يظهر إلا ما دام شيء مختارًا، ولا في حقل معطّل أو للقراءة فقط. وتصير القيمة الواحدة `null`، وتصير المتعددة مصفوفة فارغة.
-
-#### داخل الحقل {/* #clearable-inside */}
-
-<ComponentPreview name="select/clearable" />
-
-#### بجانبه {/* #clearable-beside */}
-
-لا يقع زر داخل زر، فتوضع `SelectClear` خاصة بك بجانب الزر لا فيه.
-
-<ComponentPreview name="select/clear-beside" />
+عدة اختيارات في حقل واحد: تُبدَّل الخيارات وتبقى القائمة مفتوحة.
 
 ### عدة اختيارات {/* #multiple */}
 
@@ -249,15 +301,35 @@ Select مبنية على Select من UI SDK، وعلى Combobox منه حين ت
 
 <ComponentPreview name="select/select-all" />
 
-### البحث {/* #search */}
+### تلخيص الاختيارات {/* #value-summary */}
+
+تحدد `maxLabels` كم اختيارًا يسمّيه الحقل قبل أن يلخّص الباقي، وتكتب `getMoreLabel` ذلك الملخص. ضع `SelectValue` خاصة بك في الزناد لتستعملهما.
+
+<ComponentPreview name="select/value-summary" />
+
+## المسح {/* #clearable */}
+
+`clearable` يضع زرًّا داخل الحقل يفرّغ الاختيار ويعيد التركيز إلى الحقل. ولا يظهر إلا ما دام شيء مختارًا، ولا في حقل معطّل أو للقراءة فقط. وتصير القيمة الواحدة `null`، وتصير المتعددة مصفوفة فارغة.
+
+### داخل الحقل {/* #clearable-inside */}
+
+<ComponentPreview name="select/clearable" />
+
+### بجانبه {/* #clearable-beside */}
+
+لا يقع زر داخل زر، فتوضع `SelectClear` خاصة بك بجانب الزر لا فيه.
+
+<ComponentPreview name="select/clear-beside" />
+
+## البحث والبيانات البعيدة {/* #search */}
 
 `search` على المحتوى تضع حقل بحث فوق الخيارات. يبقى التركيز فيه وتحرّك مفاتيح الأسهم التمييز، وتختفي المجموعات التي لا تطابق، وتظهر رسالة حين لا يطابق شيء. وما طابقه البحث بخط عريض، وإغلاق القائمة يمسح البحث.
 
-#### مع مجموعات {/* #search-groups */}
+### مع مجموعات {/* #search-groups */}
 
 <ComponentPreview name="select/search" />
 
-#### خيارات كبيانات {/* #search-data */}
+### خيارات كبيانات {/* #search-data */}
 
 <ComponentPreview name="select/search-empty" />
 
@@ -266,6 +338,10 @@ Select مبنية على Select من UI SDK، وعلى Combobox منه حين ت
 `filter={false}` توقف الترشيح في القائمة، لنتائج ضيّقها الخادم. اربط `query` و`onQueryChange` بمحمِّلك ومرّر `items` و`status` منه؛ و`onLoadMore` تعمل عند بلوغ آخر نتيجة. و`loading` تُظهر دائرة التحميل ما دام طلب جاريًا.
 
 <ComponentPreview name="select/async" />
+
+## القيم والقوائم الطويلة {/* #values */}
+
+قيم هي كائنات، وقوائم أطول من أن تُعرض كلها دفعة واحدة.
 
 ### قيم هي كائنات {/* #objects */}
 
@@ -278,6 +354,10 @@ Select مبنية على Select من UI SDK، وعلى Combobox منه حين ت
 مرّر كل الخيارات عبر `items`، وارسم الصفوف الظاهرة فقط، وأعطِ كل صف مكانه في القائمة كلها بـ`index`. و`onHighlight` تخبرك أي صف بلغته لوحة المفاتيح لتمرّر إليه.
 
 <ComponentPreview name="select/virtualized" />
+
+## الموضع {/* #popup */}
+
+أين تقع النافذة بالنسبة إلى الحقل، وكيف تُمرَّر قائمة طويلة.
 
 ### فوق الحقل {/* #align-item */}
 
@@ -297,6 +377,10 @@ Select مبنية على Select من UI SDK، وعلى Combobox منه حين ت
 
 <ComponentPreview name="select/position" />
 
+## الحجب والورقة {/* #presentation */}
+
+كيف تقع النافذة بالنسبة إلى الصفحة: حجب ما خلفها، أو الفتح ورقةً على الهاتف.
+
 ### قفل الصفحة {/* #modal */}
 
 افتراضيًا يغلق الضغط خارج القائمة القائمةَ دون أن يصل إلى ما خلفها. و`modal` تقفل التمرير أيضًا وتعطّل الصفحة، و`modal={false}` تسمح بمرور الضغطات الخارجية.
@@ -308,6 +392,26 @@ Select مبنية على Select من UI SDK، وعلى Combobox منه حين ت
 `presentation` هو `"auto"` افتراضيًا: نافذة تحت الحقل، وورقة تنزلق من أسفل شاشة لمس صغيرة، حيث يصعب الوصول إلى قائمة عائمة. و`"sheet"` يفتح ورقة دائمًا و`"popover"` لا يفتحها أبدًا. وتعطّل الورقة الصفحة، والصفوف أطول للمس.
 
 <ComponentPreview name="select/sheet" />
+
+## لوحة المفاتيح والتركيز {/* #keyboard */}
+
+خاصيتان تغيّران عمل المفاتيح والتركيز والقائمة مفتوحة.
+
+### الالتفاف عند الطرفين {/* #loop */}
+
+تلتف مفاتيح الأسهم من آخر خيار إلى أولها وبالعكس. و`loop={false}` توقفها عند الطرفين.
+
+<ComponentPreview name="select/no-loop" />
+
+### التركيز على الحقل {/* #virtual-focus */}
+
+يُبقي `virtualFocus` التركيز على الحقل والقائمة مفتوحة، كما في القائمة الأصلية. ويشير الحقل إلى الخيار المميّز بـ`aria-activedescendant`.
+
+<ComponentPreview name="select/virtual-focus" />
+
+## متحكَّم به {/* #controlled-section */}
+
+أمسك الاختيار وحالة القائمة بنفسك، أو شغّل القائمة من خارج شجرتها.
 
 ### أن تمسكها بنفسك {/* #controlled */}
 
@@ -321,137 +425,111 @@ Select مبنية على Select من UI SDK، وعلى Combobox منه حين ت
 
 <ComponentPreview name="select/controller" />
 
-### حقل تكتب فيه {/* #combobox */}
+## حقل تكتب فيه {/* #combobox */}
 
 `combobox` تجعل الحقل مدخل نص يرشّح القائمة وأنت تكتب، بالأجزاء نفسها والخصائص نفسها. والقيمة تبقى الاختيار لا النص: الإغلاق دون اختيار يعيد عنوان المختار، والنموذج يرسل القيمة. استعملها حين يبحث الناس عن خيار باسمه، كدولة أو مسؤول أو مجموعة وسوم. وكل ما في هذه الصفحة مما لا يخص الحقل نفسه (المجموعات والأيقونات والخيارات كبيانات والأحجام والحالات والنماذج والورقة والمتحكم) يعمل بالطريقة نفسها.
 
-#### اختيار واحد {/* #combobox-basic */}
+### اختيار واحد {/* #combobox-basic */}
 
 الكتابة تفتح القائمة وترشّحها، ومفاتيح الأسهم تحرّك التمييز و Enter تختار. والمطابقة تتجاهل حالة الأحرف والتشكيل، وما طابق بخط عريض. والسهم يفتح القائمة دون كتابة، و`clearable` تفرّغ النص والاختيار معًا وتُبقي التركيز في الحقل.
 
 <ComponentPreview name="select/combobox" />
 
-#### ميّز أول نتيجة {/* #combobox-auto-highlight */}
+### ميّز أول نتيجة {/* #combobox-auto-highlight */}
 
 `autoHighlight` تميّز أول نتيجة وأنت تكتب، فتختارها Enter فورًا. و`"always"` تميّز أيضًا المختار (أو الأول) عند فتح القائمة، و`"selected"` المختار فقط.
 
 <ComponentPreview name="select/combobox-auto-highlight" />
 
-#### اقتراحات والحقل فارغ {/* #combobox-recent */}
+### اقتراحات والحقل فارغ {/* #combobox-recent */}
 
 `emptyItems` تعرض اقتراحات والحقل فارغ، كالاختيارات الأخيرة، و`items` هي المجموعة كلها التي يُبحث فيها حين تكتب.
 
 <ComponentPreview name="select/combobox-recent" />
 
-#### عدة اختيارات كشارات {/* #combobox-multiple */}
+## شارات الحقل المركّب {/* #combobox-chips */}
+
+مع `multiple` يعرض الحقل المركّب كل اختيار شارة بزر إزالة، ويقع الإدخال بعدها.
+
+### عدة اختيارات كشارات {/* #combobox-multiple */}
 
 مع `multiple` يكون كل اختيار شارة بزر إزالة، ويقع المدخل بعدها. والضغط على خيار يبدّله ويُبقي القائمة مفتوحة ويمسح النص. و Backspace في مدخل فارغ تزيل آخر شارة، ومفاتيح الأسهم تنتقل بين الشارات.
 
 <ComponentPreview name="select/combobox-multiple" />
 
-#### الشارات في سطر واحد {/* #combobox-collapse */}
+### الشارات في سطر واحد {/* #combobox-collapse */}
 
 `collapseChips` تُبقي الشارات في سطر واحد وتخفي ما لا يتسع وتعرض عدد المخفي.
 
 <ComponentPreview name="select/combobox-collapse" />
 
-#### حدّ أقصى {/* #combobox-max */}
+### حدّ أقصى {/* #combobox-max */}
 
 `maxSelected` تحدّ عدد الاختيارات. وعند الحد تتعطل الخيارات الأخرى حتى تُزال شارة.
 
 <ComponentPreview name="select/combobox-max" />
 
-#### أبقِ النص {/* #combobox-keep-query */}
+### أبقِ النص {/* #combobox-keep-query */}
 
 `keepQuery` تُبقي ما كتبتَه بعد الاختيار، فتختار عدة نتائج دون أن تكتبه مرة أخرى.
 
 <ComponentPreview name="select/combobox-keep-query" />
 
-#### نص ليس خيارًا {/* #combobox-custom */}
+## خيارات جديدة وبعيدة {/* #combobox-new */}
+
+حين لا يكون الخيار الذي يريده الشخص في القائمة بعد، أو حين تعيش القائمة على خادم.
+
+### نص ليس خيارًا {/* #combobox-custom */}
 
 `allowCustomValue` تجعل النص غير المطابق هو القيمة، عند Enter ولا شيء مميّز أو حين يفقد الحقل التركيز، كقائمة datalist. ولا تضيف عنصرًا إلى القائمة. استعملها حين يكون الاختيار من القائمة هو الطريق المعتاد والنص الحر استثناء.
 
 <ComponentPreview name="select/combobox-custom" />
 
-#### إنشاء خيار {/* #combobox-create */}
+### إنشاء خيار {/* #combobox-create */}
 
 `SelectCreate` تعرض النص المكتوب خيارًا جديدًا ما دام لا يطابق عنوانًا تمامًا. و`onCreate` تحفظه؛ أعِد وعدًا فيظهر الخيار قيد الانتظار حتى يُحسم. والإنشاء لا يختار العنصر، فأضِفه واخترْه بعد حفظه.
 
 <ComponentPreview name="select/combobox-create" />
 
-#### من خادم {/* #combobox-async */}
+### من خادم {/* #combobox-async */}
 
 المحمِّل نفسه كما في نسخة الزر: `filter={false}` و`query` و`onQueryChange` مربوطة بالمحمِّل، وما يعطيه من `items` و`status`. والكتابة أثناء تركيب نص بطريقة إدخال، كتحويل اليابانية، تُبقي القائمة كما هي حتى يستقر النص.
 
 <ComponentPreview name="select/combobox-async" />
 
-### الأحجام {/* #sizes */}
-
-`size` هو `xs` أو `sm` أو `default` أو `lg` أو `xl` أو `2xl`: ارتفاعات Input و Button، فتقف متساوية، وتتناسب الصفوف والنص. وعرض الحقل `15rem`، و`fullWidth` تملأ حاويته.
-
-#### صغير جدًا {/* #size-xs */}
-
-<ComponentPreview name="select/size-xs" group="Width" option="Natural" />
-<ComponentPreview name="select/size-xs-full" group="Width" option="Full width" />
-
-#### صغير {/* #size-sm */}
-
-<ComponentPreview name="select/size-sm" group="Width" option="Natural" />
-<ComponentPreview name="select/size-sm-full" group="Width" option="Full width" />
-
-#### الافتراضي {/* #size-default */}
-
-<ComponentPreview name="select/size-default" group="Width" option="Natural" />
-<ComponentPreview name="select/size-default-full" group="Width" option="Full width" />
-
-#### كبير {/* #size-lg */}
-
-<ComponentPreview name="select/size-lg" group="Width" option="Natural" />
-<ComponentPreview name="select/size-lg-full" group="Width" option="Full width" />
-
-#### كبير جدًا {/* #size-xl */}
-
-<ComponentPreview name="select/size-xl" group="Width" option="Natural" />
-<ComponentPreview name="select/size-xl-full" group="Width" option="Full width" />
-
-#### ضخم {/* #size-2xl */}
-
-<ComponentPreview name="select/size-2xl" group="Width" option="Natural" />
-<ComponentPreview name="select/size-2xl-full" group="Width" option="Full width" />
-
-### الأشكال {/* #variants */}
-
-`variant` هو `outline` (الافتراضي) أو `soft` أو `bare`. و`soft` تعبئة بلا حافة، كحقل Input ناعم، وهو ما تستعمله قائمتا الشهر والسنة في Calendar. و`bare` بلا صندوق إطلاقًا، لحاوية ترسم صندوقها بنفسها. والحقل غير الصحيح يحتفظ بحافته الحمراء في كل شكل. وكذلك يأخذ combobox الأشكال نفسها. وتتبع النافذة شكل الحقل، فالحقل `soft` يفتح قائمة `soft`، و`variant` على `SelectContent` تضبطها وحدها.
-
-<ComponentPreview name="select/variants" />
-
-### الحالات {/* #states */}
-
-`invalid` تعلّم الاختيار خطأ: تحمرّ الحافة ويهتز الحقل مرة. و`success` تعطي الحافة لون النجاح، و`loading` تضع دائرة تحميل في النهاية. وداخل Field نادرًا ما تضبط `invalid` بنفسك.
-
-#### خطأ {/* #states-invalid */}
-
-<ComponentPreview name="select/state-invalid" />
-
-#### صحيح {/* #states-success */}
-
-<ComponentPreview name="select/state-success" />
-
-#### جارٍ الفحص {/* #states-loading */}
-
-<ComponentPreview name="select/state-loading" />
-
-### داخل Field {/* #field */}
+## داخل Field {/* #field */}
 
 في Field يسمّي عنوانُها الزر، ويصفه وصفها وأخطاؤها، و`name` هي ما يرسله النموذج. وبعد إرسال فاشل يأخذ الحقل `aria-invalid` ويحمرّ. و`required` تمنع الإرسال حتى يُختار شيء.
 
 <ComponentPreview name="select/invalid" />
 
-### النماذج {/* #form */}
+## النماذج {/* #form */}
 
 `name` ترسل الاختيار مع النموذج، والاختيارات المتعددة مدخلات منفصلة تحت الاسم نفسه. و`required` تمنع الفارغ، وإعادة ضبط النموذج تعيد `defaultValue`، و`autoComplete` تعطي المتصفح تلميح الملء التلقائي، و`form` تربط قائمة خارج النموذج به بمعرّفه. والنص الذي يعرضه المتصفح حين يمنع النموذج هو نصه هو، بلغته.
 
 <ComponentPreview name="select/form" />
+
+## في السياق {/* #context */}
+
+قائمة الاختيار إلى جانب المكوّنات التي تُستخدم معها في منتج حقيقي.
+
+### الشحن عند الدفع {/* #context-checkout */}
+
+دولة يُبحث عنها بالكتابة، وطريقة توصيل تحمل خياراتها ملاحظة وسعرًا، وملخص طلب يتبع الاختيار.
+
+<ComponentPreview name="select/context-checkout" />
+
+### دعوة الزملاء {/* #context-invite */}
+
+دور لكل عضو جديد عند إضافته، وقائمة اختيار ناعمة صغيرة على كل صف لتغييره لاحقًا.
+
+<ComponentPreview name="select/context-invite" />
+
+### شريط المرشحات {/* #context-filters */}
+
+بحث واختيار واحد واختيار متعدد تضيّق قائمة واحدة. ويُعلَن العدد، ونتيجة فارغة تعرض طريق العودة.
+
+<ComponentPreview name="select/context-filters" />
 
 ## إمكانية الوصول {/* #accessibility */}
 
@@ -466,3 +544,29 @@ Select مبنية على Select من UI SDK، وعلى Combobox منه حين ت
 ## الكتابة من اليمين إلى اليسار {/* #rtl */}
 
 لا شيء تضبطه. يُقرأ الحقل من اليمين في صفحة من اليمين إلى اليسار، والسهم وزر المسح عند اليسار، وتُفتح النافذة من حافة بداية الحقل، وعلامة الصح في نهاية كل صف. وتأخذ النافذة اتجاه الصفحة التي تقع فيها.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### متى أستخدم Select ومتى مجموعة الاختيار؟ {/* #faq-1 */}
+
+استخدم مجموعة الاختيار لخيارين إلى أربعة تتسع لها الصفحة، فلا شيء يُفتح. واستخدم Select حين تكثر الخيارات، أو حين تطول القائمة أو تأتي من بيانات.
+
+### كيف أدع الناس يكتبون للعثور على خيار؟ {/* #faq-2 */}
+
+أضف combobox. يصير الحقل مدخل نص يرشّح القائمة وأنت تكتب، وتبقى القيمة الاختيار لا النص. وللبحث داخل نافذة Select عادية أعطِ المحتوى حقل بحث.
+
+### هل أكتب الخيارات أجزاءً أم أمررها بيانات؟ {/* #faq-3 */}
+
+مرّر items حين تأتي الخيارات من بيانات: فتُعرف العناوين قبل فتح القائمة، حتى على الخادم. واكتب أجزاء SelectItem حين يحمل الخيار أكثر من نص، كسعر أو ملاحظة تحت الاسم.
+
+### كيف أحصل على القيمة في نموذج؟ {/* #faq-4 */}
+
+أعطِ Select اسمًا. يُرسَل الاختيار مع النموذج، وتذهب الاختيارات المتعددة مدخلات منفصلة بالاسم نفسه، وتمنع required الفارغ، وتعيد إعادة الضبط القيمة الافتراضية.
+
+### ماذا يحدث على الهاتف؟ {/* #faq-5 */}
+
+على شاشة لمس صغيرة تُفتح القائمة ورقةً تنزلق من الأسفل، بصفوف أطول وصفحة خلفها معطّلة. اضبط presentation على popover لإبقاء النافذة في كل مكان، أو على sheet لاستعمال الورقة على كل شاشة.
+
+### هل تحتاج Select إلى تسمية؟ {/* #faq-6 */}
+
+نعم. سمِّها بعنوان Field أو SelectLabel أو aria-label. ومن دونها تحذّر المكتبة أثناء التطوير، لأن قارئ الشاشة لا يجد ما يقوله عن الحقل.

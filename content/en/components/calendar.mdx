@@ -14,6 +14,24 @@ related:
   - /components/button
 ---
 
+## Usage {/* #usage */}
+
+A Calendar is a month on the page to choose a date from: one date, several dates or a range. Use it when the page itself is the picker, such as choosing the days of a stay, a time slot or a leave request, where seeing the days around the choice matters. To show a date as a field that opens a calendar, use [Date picker](/components/date-picker). To type a date a part at a time, use [Date input](/components/input/date).
+
+Installing Calendar also installs Foundation, Button, Icon and Select (with what Select needs), and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `calendar.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Calendar } from "@/components/okui/calendar";
+
+<Calendar defaultValue="2026-11-12" />;
+```
+
+Calendar is built on the UI SDK Calendar. Dates are strings such as `"2026-11-12"`, with no time and no time zone, so no date library is needed. It has no border or padding of its own: put it in a card, or give it a class. To show a date as a field, with a calendar that opens, use [Date picker](/components/date-picker).
+
 ## API reference {/* #api */}
 
 ### Calendar {/* #api-calendar */}
@@ -62,23 +80,9 @@ Props of the UI SDK Calendar pass through. The ones below are the ones to know.
 
 The header, the weekdays and the weeks without the root: what `Calendar` renders, and what a Date picker shows in its popup. It takes `months`, `selects`, `size` and `renderDay`, and it needs the parts of UI SDK around it.
 
-## Usage {/* #usage */}
+## Selection modes {/* #mode */}
 
-Installing Calendar also installs Foundation, Button, Icon and Select (with what Select needs), and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `calendar.tsx`.
-
-<Callout type="note" title="Prerequisites">
-  The `@okui` registry must be in your `components.json`, as the installation page shows.
-</Callout>
-
-```tsx
-import { Calendar } from "@/components/okui/calendar";
-
-<Calendar defaultValue="2026-11-12" />;
-```
-
-Calendar is built on the UI SDK Calendar. Dates are strings such as `"2026-11-12"`, with no time and no time zone, so no date library is needed. It has no border or padding of its own: put it in a card, or give it a class. To show a date as a field, with a calendar that opens, use [Date picker](/components/date-picker).
-
-## Examples {/* #examples */}
+`mode` sets how many dates the calendar selects: one, any number, or a range from a start to an end.
 
 ### One date {/* #basic */}
 
@@ -98,51 +102,89 @@ Choose a date, then use the buttons to change the month. The arrow keys move thr
 
 <ComponentPreview name="calendar/multiple" />
 
-### Limits and unavailable days {/* #limits */}
+### Clearing by pressing again {/* #deselectable */}
+
+In single mode, `deselectable` lets a second press on the chosen date clear it. Without it, the date stays chosen.
+
+<ComponentPreview name="calendar/deselectable" />
+
+## Limits and unavailable days {/* #limits */}
 
 `min` and `max` stop the keys and the buttons at their months, and the days outside them cannot be chosen. `unavailable` names days that cannot be chosen, such as booked ones or a day of the week. They are struck through and stay focusable, so a keyboard user hears that they are not available.
 
 <ComponentPreview name="calendar/limits" />
 
-### Month and year selects {/* #selects */}
+## Length of a range {/* #range-limits */}
+
+`minDays` and `maxDays` count both ends, so a range of three days holds its start, the day between and its end. A press that would break a limit keeps the start, and the days that cannot end the range are disabled until it is chosen.
+
+<ComponentPreview name="calendar/range-limits" />
+
+## Unavailable days in a range {/* #allow-unavailable */}
+
+A range cannot hold an unavailable day unless `allowUnavailable` is set. Set it for a stay that passes over a weekend: the ends must be available, and the days between them may not be.
+
+<ComponentPreview name="calendar/allow-unavailable" />
+
+## Month and year selects {/* #selects */}
 
 By default a one-month calendar shows a month select and a year select where the heading would be, so a date far from today, such as a birthday, is a few keystrokes away. With several months there is one heading over them, so `selects` is off; set it yourself to change either. They are Selects: the month is a list, and the year is a combobox, so you can type `1985` to reach it instead of scrolling. They stay in step with the arrows and the keys. The years run from `min` to `max`, or ten either side of the year shown.
 
 <ComponentPreview name="calendar/selects" />
 
-#### Heading instead {/* #heading */}
+## Heading instead {/* #heading */}
 
 `selects={false}` brings back the plain heading with the month and the year.
 
 <ComponentPreview name="calendar/heading" />
 
-### Sizes {/* #sizes */}
+## Sizes {/* #sizes */}
 
 `size` is `sm`, `default` or `lg`. It sizes the days, and the heading and the buttons follow.
 
-#### Small {/* #size-sm */}
+### Small {/* #size-sm */}
 
 <ComponentPreview name="calendar/sizes-sm" />
 
-#### Default {/* #size-default */}
+### Default {/* #size-default */}
 
 <ComponentPreview name="calendar/sizes-default" />
 
-#### Large {/* #size-lg */}
+### Large {/* #size-lg */}
 
 <ComponentPreview name="calendar/sizes-lg" />
 
-### Custom days {/* #custom-day */}
+## Custom days {/* #custom-day */}
 
 `renderDay` receives the state of a day and returns what it shows. This one adds a price under each number. The days of the other months have none.
 
 <ComponentPreview name="calendar/custom-day" />
 
-### Length of a range {/* #range-limits */}
+## Several months {/* #months */}
 
-`minDays` and `maxDays` count both ends, so a range of three days holds its start, the day between and its end. A press that would break a limit keeps the start, and the days that cannot end the range are disabled until it is chosen. A range cannot hold an unavailable day unless `allowUnavailable` is set.
+`months` shows more than one month side by side under one heading. `pageBy` says whether the buttons and the keys turn one month or all the months shown.
 
-<ComponentPreview name="calendar/range-limits" />
+### Side by side {/* #months-side */}
+
+Two months with one heading. The month and year selects are off, since there is one heading for both.
+
+<ComponentPreview name="calendar/months" />
+
+### Turning by page {/* #page-by */}
+
+With `pageBy="page"`, Next shows the two months after the two on screen, not one month further.
+
+<ComponentPreview name="calendar/page-by" />
+
+## Language and week {/* #locale */}
+
+The names, the digits and the first day of the week follow the language of the page. Each can be set on its own.
+
+### Language {/* #locale-example */}
+
+`locale` sets the language of the month names, the weekday names, the digits and the labels that screen readers hear. Here are the same days in French and in Arabic.
+
+<ComponentPreview name="calendar/locale" />
 
 ### First day of the week {/* #week-start */}
 
@@ -150,11 +192,21 @@ The first day follows the language. `weekStartsOn` sets it, with 0 for Sunday, s
 
 <ComponentPreview name="calendar/week-start" />
 
-### Fixed weeks and outside days {/* #fixed-weeks */}
+### Names {/* #formats */}
+
+`weekdayFormat` and `monthFormat` set how the weekdays and the months are written: narrow, short or long, and two letters for the weekdays. Screen readers still hear the full names.
+
+<ComponentPreview name="calendar/formats" />
+
+## Fixed weeks and outside days {/* #fixed-weeks */}
 
 `fixedWeeks` shows six weeks in every month, so the calendar does not change height as the month changes, and `showOutsideDays` shows the days of the neighbor months at the edges.
 
 <ComponentPreview name="calendar/fixed-weeks" />
+
+## Controlled {/* #controlled-section */}
+
+Hold the value and the month yourself, or drive the calendar from outside with a controller.
 
 ### Holding it yourself {/* #controlled */}
 
@@ -162,17 +214,45 @@ Pass `value` and `month` and update them in `onValueChange` and `onMonthChange`.
 
 <ComponentPreview name="calendar/controlled" />
 
-### Read-only and disabled {/* #states */}
+### From a controller {/* #controller */}
+
+`createCalendarController()` from `@ui-sdk/react/calendar` sets the value, turns the month and moves focus from any button. Focusing a date in another month shows that month first.
+
+<ComponentPreview name="calendar/controller" />
+
+## States {/* #states */}
 
 `readOnly` lets days take focus but not be chosen, and `disabled` takes focus away too.
 
-#### Read-only {/* #states-readonly */}
+### Read-only {/* #states-readonly */}
 
 <ComponentPreview name="calendar/read-only" />
 
-#### Disabled {/* #states-disabled */}
+### Disabled {/* #states-disabled */}
 
 <ComponentPreview name="calendar/disabled" />
+
+## In context {/* #context */}
+
+The calendar inside the screens it belongs to: a stay, an appointment and a leave request.
+
+### Choosing a stay {/* #context-booking */}
+
+A range whose days show a price, with booked days crossed out and a summary that counts the nights.
+
+<ComponentPreview name="calendar/context-booking" />
+
+### Booking an appointment {/* #context-schedule */}
+
+One day, with the weekend and the past out of reach. The chosen day opens its times, and the button names what it will confirm.
+
+<ComponentPreview name="calendar/context-schedule" />
+
+### Requesting time off {/* #context-time-off */}
+
+Separate days, each toggled on its own, counted against an allowance, with a note for the manager.
+
+<ComponentPreview name="calendar/context-time-off" />
 
 ## Accessibility {/* #accessibility */}
 
@@ -186,3 +266,29 @@ Pass `value` and `month` and update them in `onValueChange` and `onMonthChange`.
 ## RTL {/* #rtl */}
 
 Nothing to set. In a right-to-left page the weeks read from the right, the first day of the week is the language's, and the arrow keys follow the order on the screen: Right Arrow moves to the day on the right, which is the one before. The previous and next buttons swap sides and their arrows turn. The digits and the names of the months and the days are the language's.
+
+## FAQ {/* #faq */}
+
+### What is the difference between a Calendar and a Date picker? {/* #faq-1 */}
+
+A Calendar is a month on the page, always visible. A Date picker is a field you type a date into, with a calendar that opens from a button. Use a Calendar when seeing the days around the choice matters, and a Date picker inside a form.
+
+### How is a date stored? {/* #faq-2 */}
+
+As a string such as 2026-11-12, with no time and no time zone, so no date library is needed. A range is a pair of them and several dates are a sorted list.
+
+### How do I stop people choosing some days? {/* #faq-3 */}
+
+Use min and max for the limits, and unavailable for single days, runs of days, days of the week or a function. Those days are struck through and stay focusable, so a keyboard user hears that they are not available.
+
+### How do I show a price or a mark under each day? {/* #faq-4 */}
+
+Pass renderDay. It receives the state of a day, such as its date, label, selected, today, outside and disabled, and returns what the day shows.
+
+### Can the week start on Saturday, or the calendar be in another language? {/* #faq-5 */}
+
+Yes. weekStartsOn sets the first day, with 0 for Sunday and 6 for Saturday, and locale sets the language of the names and the digits. Without them both follow the language of the page.
+
+### How do I jump to a date from a button? {/* #faq-6 */}
+
+Hold value and month in your own state and set both, or pass a controller from createCalendarController and call setValue and focus. The month turns to show the date.

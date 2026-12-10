@@ -14,6 +14,32 @@ related:
   - /components/button
 ---
 
+## Usage {/* #usage */}
+
+An Input is a one-line text field. Use it for a short value that a person types: a name, an email address, a search, a code. For several lines use [Textarea](/components/textarea), to choose from a list use [Select](/components/select), and to choose a date use [Date picker](/components/date-picker).
+
+Do not use it to turn something on or off, or to pick one of a few known options: that is a [Switch](/components/switch), a [Checkbox](/components/checkbox) or a [Radio group](/components/radio-group).
+
+Installing Input also installs Foundation, Feedback and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `@hugeicons/core-free-icons` and `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. It does not depend on Button or Textarea.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, and an app wraps its tree in
+  `MessagesProvider` so the clear button is named in the page language. The installation page shows
+  both.
+</Callout>
+
+```tsx
+import { Input } from "@/components/okui/input";
+import { Label } from "@/components/okui/label";
+
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
+```
+
+Input is built on the UI SDK Input and renders a native `input`. Use it as in HTML: `value`, `defaultValue`, `onChange`, `name`, `type`, `placeholder`, `required`, `disabled` and `form` all work. `variant` sets how it looks.
+
+An Input needs a visible Label or an `aria-label`. In development, an unnamed one outside a field logs a warning.
+
 ## API reference {/* #api */}
 
 ### Input {/* #api-input */}
@@ -37,31 +63,11 @@ Props that belong to one type are on its page, with its examples: [Text input](/
 
 Other props of a native `input` pass through. `className` is merged last.
 
-## Usage {/* #usage */}
+## Basic {/* #basic */}
 
-Installing Input also installs Foundation, Feedback and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `@hugeicons/core-free-icons` and `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. It does not depend on Button or Textarea.
+A plain Input with a label, used as in HTML.
 
-<Callout type="note" title="Prerequisites">
-  The `@okui` registry must be in your `components.json`, and an app wraps its tree in
-  `MessagesProvider` so the clear button is named in the page language. The installation page shows
-  both.
-</Callout>
-
-```tsx
-import { Input } from "@/components/okui/input";
-import { Label } from "@/components/okui/label";
-
-<Label htmlFor="email">Email</Label>
-<Input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
-```
-
-Input is built on the UI SDK Input and renders a native `input`. Use it as in HTML: `value`, `defaultValue`, `onChange`, `name`, `type`, `placeholder`, `required`, `disabled` and `form` all work. `variant` sets how it looks.
-
-An Input needs a visible Label or an `aria-label`. In development, an unnamed one outside a field logs a warning.
-
-## Examples {/* #examples */}
-
-### Basic {/* #basic */}
+### Empty {/* #basic-empty */}
 
 <ComponentPreview name="input/basic" />
 
@@ -70,22 +76,6 @@ An Input needs a visible Label or an `aria-label`. In development, an unnamed on
 An input with text has a slightly stronger background.
 
 <ComponentPreview name="input/filled" />
-
-### In a form {/* #form */}
-
-The input submits with its form and returns to its default on reset.
-
-<ComponentPreview name="input/form" />
-
-### Controlled {/* #controlled */}
-
-<ComponentPreview name="input/controlled" />
-
-### With onValueChange {/* #on-value-change */}
-
-`onValueChange` is an extra that gives the new text instead of the event. `onChange` works as in HTML.
-
-<ComponentPreview name="input/on-value-change" />
 
 ## Variants {/* #variants */}
 
@@ -166,9 +156,31 @@ A read-only input stays focusable and keeps full-contrast text, with no input ba
 
 <ComponentPreview name="input/valid" />
 
+## Controlled {/* #controlled */}
+
+Pass `value` and update it in `onChange` to own the text, or listen with `onValueChange`, which gives the new text instead of the event.
+
+### With value {/* #controlled-value */}
+
+<ComponentPreview name="input/controlled" />
+
+### With onValueChange {/* #on-value-change */}
+
+`onValueChange` is an extra that gives the new text instead of the event. `onChange` works as in HTML.
+
+<ComponentPreview name="input/on-value-change" />
+
+## In a form {/* #form */}
+
+The input submits with its form and returns to its default on reset.
+
+<ComponentPreview name="input/form" />
+
 ## Types and direction {/* #types */}
 
 Free text, which is `text` and `search`, has `dir="auto"` and follows the first strong letter typed. Identity values, which are `email`, `url`, `tel`, `number`, passwords and codes, have `dir="ltr"` and stay at the left in every page (see `alwaysLeft`), so an English address in an Arabic form still starts at the left. `date` and `time` are native and follow the browser.
+
+<ComponentPreview name="input/direction" />
 
 Each type has its own page, with its props and its examples:
 
@@ -184,6 +196,32 @@ Each type has its own page, with its props and its examples:
 - [Time input](/components/input/time)
 - [Input Group](/components/input/group): an input with icons, prefixes, suffixes and buttons inside one edge.
 
+## In context {/* #context */}
+
+Three forms from a real product, built from Input and the components next to it.
+
+### Profile settings {/* #context-profile */}
+
+A name with a clear button, a handle behind a fixed prefix, an email, and a bio in a Textarea, all in one Card.
+
+<ComponentPreview name="input/context-profile" />
+
+### Card payment {/* #context-payment */}
+
+Digits-only fields for the card number and the code keep the number pad on a phone, and identity values read in one direction in every page.
+
+<ComponentPreview name="input/context-payment" />
+
+### Sign in {/* #context-sign-in */}
+
+An email, a password with a show button, and a server that refuses the wrong one: the field shakes once and says why. Try `okui-2026`.
+
+<ComponentPreview name="input/context-sign-in" />
+
+## Press feedback and sound {/* #feedback */}
+
+`InputClear` emits `press` through the feedback seam once per activation, as Button does. With no provider, it is a no-op.
+
 ## Accessibility {/* #accessibility */}
 
 - An input is named by its Label or `aria-label`. An unnamed one logs a warning in development.
@@ -198,10 +236,6 @@ Each type has its own page, with its props and its examples:
 - Padding, gaps and addons use logical properties. `inline-start` is the right in right-to-left.
 - Identity types read left to right and stay at the left, as `alwaysLeft` says. That needs no physical rule, because the control's own start is the left: the prefix and the icon sit before the text and the clear button after it, in a right-to-left page too.
 - Digits are written as typed. `numerals` writes them in one system, and it is `latin` for phone numbers.
-
-## Press feedback and sound {/* #feedback */}
-
-`InputClear` emits `press` through the feedback seam once per activation, as Button does. With no provider, it is a no-op.
 
 ## FAQ {/* #faq */}
 

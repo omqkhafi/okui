@@ -1,0 +1,21 @@
+import { Field, FieldLabel } from "@/components/okui/field";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+
+// Focus stays on the field while the list is open, as in a native select. The field points at the
+// highlighted option instead of handing focus to it.
+export default function SelectVirtualFocusExample() {
+  return (
+    <Field>
+      <FieldLabel>المنطقة الزمنية</FieldLabel>
+      <Select virtualFocus placeholder="اختر منطقة زمنية">
+        <SelectTrigger />
+        <SelectContent>
+          <SelectItem value="utc">التوقيت العالمي</SelectItem>
+          <SelectItem value="cet">توقيت وسط أوروبا</SelectItem>
+          <SelectItem value="ast">توقيت الجزيرة العربية</SelectItem>
+          <SelectItem value="jst">توقيت اليابان</SelectItem>
+        </SelectContent>
+      </Select>
+    </Field>
+  );
+}
