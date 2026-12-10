@@ -190,6 +190,7 @@ describe("registry items", () => {
     expect(byName["badge"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/badge.tsx",
       "components/okui/badge-animated.tsx",
+      "lib/okui/digits.ts",
     ]);
     expect(byName["separator"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/separator.tsx",

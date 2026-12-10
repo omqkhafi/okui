@@ -43,6 +43,9 @@ export type Messages = {
   segmentedItemNeedsLabel: string;
   badgeNeedsLabel: string;
   badgeStatusNeedsText: string;
+  /** The name of a Badge's remove button. The text of the badge is read after it. */
+  badgeRemove: string;
+  badgeRemoveInLink: string;
   avatarBadgeNeedsLabel: string;
   avatarGroupNeedsLabel: string;
   /** The name of the button that shows the avatars a group hides. `{n}` is how many. */
@@ -496,6 +499,9 @@ export const en: Messages = {
   segmentedItemNeedsLabel: "An icon-only SegmentedItem needs an aria-label.",
   badgeNeedsLabel: "An icon-only Badge needs an aria-label.",
   badgeStatusNeedsText: "A status Badge needs visible text: color and an icon alone do not say it.",
+  badgeRemove: "Remove",
+  badgeRemoveInLink:
+    "A Badge made a link with render cannot also have onRemove: a button cannot sit inside a link.",
   avatarBadgeNeedsLabel: "An AvatarBadge needs a label: color alone does not say the status.",
   avatarGroupNeedsLabel: "An AvatarGroup needs an aria-label or aria-labelledby.",
   avatarShowMore: "Show {n} more",
@@ -853,6 +859,9 @@ export const ar: Messages = {
   segmentedItemNeedsLabel: "يحتاج عنصر المقسَّم الذي يحوي أيقونة فقط إلى aria-label.",
   badgeNeedsLabel: "تحتاج الشارة التي تحوي أيقونة فقط إلى aria-label.",
   badgeStatusNeedsText: "تحتاج شارة الحالة إلى نص ظاهر: اللون والأيقونة وحدهما لا يكفيان.",
+  badgeRemove: "إزالة",
+  badgeRemoveInLink:
+    "لا يمكن أن تكون الشارة التي صارت رابطًا عبر render ذات onRemove: لا يوضع زر داخل رابط.",
   avatarBadgeNeedsLabel: "تحتاج شارة الصورة الرمزية إلى label: اللون وحده لا يقول الحالة.",
   avatarGroupNeedsLabel: "تحتاج مجموعة الصور الرمزية إلى aria-label أو aria-labelledby.",
   avatarShowMore: "عرض المزيد +{n}",

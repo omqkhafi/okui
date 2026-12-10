@@ -979,13 +979,14 @@
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",
-      "description": "A short status, count or label in nine variants and two sizes, with logical icon spacing, counts that keep their sign in right-to-left, link badges through render, and an opt-in animated status change that loads motion only when used.",
+      "description": "A short status, count or label in nine variants, four sizes and three looks, with categorical colors, a status dot that can pulse, icons and counts that follow the flow of the page, a count with a maximum and numerals, a remove button, a corner overlay, truncation, link badges through render, and an opt-in animated status change that loads motion only when used.",
       "meta": {
         "license": "Apache-2.0"
       },
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
@@ -1000,6 +1001,11 @@
           "path": "registry/okui/components/badge-animated.tsx",
           "type": "registry:component",
           "target": "components/okui/badge-animated.tsx"
+        },
+        {
+          "path": "registry/okui/lib/digits.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/digits.ts"
         }
       ]
     },
