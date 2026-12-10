@@ -234,13 +234,18 @@ function SlotPicker({
               value={entry.date}
               disabled={!dayIsOpen(entry)}
               aria-label={formats.full.format(date)}
+              suppressHydrationWarning
               className={cn(TILE, "py-3")}
             >
-              <span className="text-sm text-muted-foreground">{formats.weekday.format(date)}</span>
+              <span className="text-sm text-muted-foreground" suppressHydrationWarning>
+                {formats.weekday.format(date)}
+              </span>
               <span className="text-xl leading-none font-semibold tabular-nums">
                 {formats.number.format(date)}
               </span>
-              <span className="text-sm text-muted-foreground">{formats.month.format(date)}</span>
+              <span className="text-sm text-muted-foreground" suppressHydrationWarning>
+                {formats.month.format(date)}
+              </span>
             </Radio>
           );
         })}
@@ -248,7 +253,12 @@ function SlotPicker({
 
       {chosen ? (
         <div className="flex flex-col gap-3" data-slot="slot-picker-times">
-          <p id={timesId} aria-live="polite" className="m-0 text-sm font-semibold">
+          <p
+            id={timesId}
+            aria-live="polite"
+            className="m-0 text-sm font-semibold"
+            suppressHydrationWarning
+          >
             {messages.slotTimes(formats.full.format(asDate(chosen.date)))}
           </p>
           <RadioGroup
