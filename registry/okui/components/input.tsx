@@ -211,6 +211,10 @@ type InputProps = Omit<
   suggestionsOnFocus?: boolean;
   /** With `suggestions`: the most that are offered at once. 8 by default. */
   maxSuggestions?: number;
+  /** With `suggestions`: writes the rest of the first suggestion that starts with the text after
+   * the caret, in a muted color, as an editor does. Tab (or the arrow key that goes on in the
+   * language of the text) takes it. Off by default. */
+  predict?: boolean;
   /** Fills the width of its container. Left out, it is `20rem` wide. */
   fullWidth?: boolean;
   /** Which kinds of character the field takes: `any` (default), `letters`, `digits` or
@@ -821,6 +825,7 @@ function Input({
   suggestions,
   suggestionsOnFocus = false,
   maxSuggestions = 8,
+  predict = false,
   ...props
 }: InputProps) {
   const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
@@ -860,11 +865,12 @@ function Input({
       <SuggestField
         {...(field as Omit<
           SuggestFieldProps,
-          "suggestions" | "onFocusOpen" | "limit" | "look" | "icon"
+          "suggestions" | "onFocusOpen" | "limit" | "predict" | "look" | "icon"
         >)}
         suggestions={suggestions}
         onFocusOpen={suggestionsOnFocus}
         limit={maxSuggestions}
+        predict={predict}
         icon={icon}
         look={{ size, variant, focusRing, fullWidth }}
         data-variant={variant}
@@ -1188,6 +1194,7 @@ type SuggestFieldProps = Omit<
   suggestions: readonly string[];
   onFocusOpen: boolean;
   limit: number;
+  predict: boolean;
   look: FieldLook;
   icon?: React.ReactNode | false;
   alwaysLeft?: boolean;
@@ -1209,6 +1216,7 @@ function SuggestField({
   suggestions,
   onFocusOpen,
   limit,
+  predict,
   look,
   icon,
   alwaysLeft,
@@ -1222,6 +1230,13 @@ function SuggestField({
   type = "text",
   inputMode,
   autoComplete,
+  onKeyDown,
+  onKeyUp,
+  onSelect,
+  onInput,
+  onClick,
+  onFocus,
+  onBlur,
   ref,
   ...props
 }: SuggestFieldProps) {
@@ -1240,6 +1255,28 @@ function SuggestField({
   const size = look.size ?? "default";
   const search = type === "search" && icon !== false;
   const shown = icon === false ? null : (icon ?? (search ? <Icon icon={Search01Icon} /> : null));
+  // The prediction is the rest of the first suggestion that starts with the text, as it is written
+  // in the suggestion. It shows while the field has focus and the caret is at the end of the text.
+  const [focused, setFocused] = React.useState(false);
+  const [atEnd, setAtEnd] = React.useState(true);
+  const word = predict
+    ? items.find(
+        (item) => item.length > text.length && item.toLowerCase().startsWith(text.toLowerCase()),
+      )
+    : undefined;
+  const rest = word !== undefined && text !== "" ? word.slice(text.length) : "";
+  const ghost = rest !== "" && focused && atEnd;
+  // Where the caret is changes with the keys, the pointer and the text, so each of them reads it.
+  const track = (input: HTMLInputElement) =>
+    setAtEnd(
+      input.selectionStart === input.value.length && input.selectionEnd === input.value.length,
+    );
+  const accept = () => {
+    if (word === undefined) return;
+    setOwn(word);
+    onValueChange?.(word);
+  };
+  const base = look.variant === "bare" && !look.focusRing ? 0 : ADORN[size].base;
   const field = (
     <AutocompleteInput
       ref={composed}
@@ -1260,7 +1297,61 @@ function SuggestField({
         shown !== null ? ({ "--ok-ps": space(ADORN[size].room) } as React.CSSProperties) : undefined
       }
       {...props}
+      onFocus={(event) => {
+        onFocus?.(event);
+        setFocused(true);
+        track(event.currentTarget);
+      }}
+      onInput={(event) => {
+        onInput?.(event);
+        track(event.currentTarget);
+      }}
+      onClick={(event) => {
+        onClick?.(event);
+        track(event.currentTarget);
+      }}
+      onKeyUp={(event) => {
+        onKeyUp?.(event);
+        track(event.currentTarget);
+      }}
+      onBlur={(event) => {
+        onBlur?.(event);
+        setFocused(false);
+      }}
+      onSelect={(event) => {
+        onSelect?.(event);
+        track(event.currentTarget);
+      }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        if (!ghost || event.defaultPrevented || event.nativeEvent.isComposing) return;
+        // The arrow that goes on in the direction of the text takes the prediction too. A list item
+        // the person has moved to with the arrows is theirs: Tab then leaves it to the list.
+        const on =
+          getComputedStyle(event.currentTarget).direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+        const chosen = event.currentTarget.getAttribute("aria-activedescendant");
+        if ((event.key === "Tab" && !event.shiftKey && !chosen) || event.key === on) {
+          event.preventDefault();
+          accept();
+        }
+      }}
     />
+  );
+  const mirrored = predict && (
+    // The typed text again, hidden, so the rest of the word sits right after it.
+    <div
+      aria-hidden="true"
+      style={{ paddingInlineStart: shown !== null ? "var(--ok-ps)" : space(base) }}
+      className={cn(
+        "ok-text pointer-events-none absolute inset-0 flex items-center overflow-hidden border border-transparent pb-0.5 text-base md:text-sm",
+        !ghost && "invisible",
+      )}
+    >
+      <span dir="auto" className="whitespace-pre">
+        <span className="invisible">{text}</span>
+        <span className="text-muted-foreground/70">{rest}</span>
+      </span>
+    </div>
   );
   return (
     <Autocomplete
@@ -1277,20 +1368,23 @@ function SuggestField({
       readOnly={readOnly}
       required={required}
     >
-      {shown !== null ? (
+      {shown !== null || predict ? (
         <div className={cn("relative inline-flex max-w-full", look.fullWidth && "w-full")}>
           {field}
-          <span
-            aria-hidden
-            className={cn(
-              "pointer-events-none absolute inset-y-0 flex items-center text-muted-foreground [&_svg]:size-full",
-              ADORN[size].start,
-            )}
-          >
-            <span className={cn("flex items-center justify-center", ADORN[size].icon)}>
-              {shown}
+          {mirrored}
+          {shown !== null ? (
+            <span
+              aria-hidden
+              className={cn(
+                "pointer-events-none absolute inset-y-0 flex items-center text-muted-foreground [&_svg]:size-full",
+                ADORN[size].start,
+              )}
+            >
+              <span className={cn("flex items-center justify-center", ADORN[size].icon)}>
+                {shown}
+              </span>
             </span>
-          </span>
+          ) : null}
         </div>
       ) : (
         field

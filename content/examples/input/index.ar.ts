@@ -155,6 +155,7 @@ import ExampleSizeXsFull from "./size-xs-full.ar";
 import ExampleSuggestions from "./suggestions.ar";
 import ExampleSuggestionsControlled from "./suggestions-controlled.ar";
 import ExampleSuggestionsFocus from "./suggestions-focus.ar";
+import ExampleSuggestionsPredict from "./suggestions-predict.ar";
 import ExampleSuggestionsSearch from "./suggestions-search.ar";
 import ExampleTextAlphanumeric from "./text-alphanumeric.ar";
 import ExampleTextClearable from "./text-clearable.ar";
@@ -357,6 +358,7 @@ export const examples = {
   suggestions: ExampleSuggestions,
   "suggestions-controlled": ExampleSuggestionsControlled,
   "suggestions-focus": ExampleSuggestionsFocus,
+  "suggestions-predict": ExampleSuggestionsPredict,
   "suggestions-search": ExampleSuggestionsSearch,
   "text-alphanumeric": ExampleTextAlphanumeric,
   "text-clearable": ExampleTextClearable,

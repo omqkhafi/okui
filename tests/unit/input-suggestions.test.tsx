@@ -93,4 +93,17 @@ describe("an Input with suggestions", () => {
     );
     expect(out).toContain('role="combobox"');
   });
+
+  test("predict keeps a mirror of the text for the prediction, and without it there is none", () => {
+    const on = html({ predict: true, defaultValue: "ri" });
+    expect(on).toContain('aria-hidden="true"');
+    expect(on).toContain("whitespace-pre");
+    expect(html({ defaultValue: "ri" })).not.toContain("whitespace-pre");
+  });
+
+  test("predict without suggestions is a plain Input", () => {
+    const out = renderToStaticMarkup(<Input aria-label="x" predict />);
+    expect(out).not.toContain('role="combobox"');
+    expect(out).not.toContain("whitespace-pre");
+  });
 });

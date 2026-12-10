@@ -36,12 +36,13 @@ These props come on top of the props of [Input](/components/input#api), which th
 
 <PropsTable>
 
-| Prop                 | Type                 | Default | Description                                                                                                     |
-| -------------------- | -------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| `suggestions`        | `readonly string[]`  | none    | The words offered as the person types, for a text or search field. An empty list offers none.                   |
-| `suggestionsOnFocus` | `boolean`            | `false` | Offers the words as soon as the field has focus, before anything is typed.                                      |
-| `maxSuggestions`     | `number`             | `8`     | The most words offered at once.                                                                                 |
-| `icon`               | `ReactNode \| false` | none    | An icon at the start edge. A search field has its magnifier unless it is `false`. It is the one adornment kept. |
+| Prop                 | Type                 | Default | Description                                                                                                        |
+| -------------------- | -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
+| `suggestions`        | `readonly string[]`  | none    | The words offered as the person types, for a text or search field. An empty list offers none.                      |
+| `suggestionsOnFocus` | `boolean`            | `false` | Offers the words as soon as the field has focus, before anything is typed.                                         |
+| `predict`            | `boolean`            | `false` | Writes the rest of the first suggestion that starts with the text after the caret, in a muted color. Tab takes it. |
+| `maxSuggestions`     | `number`             | `8`     | The most words offered at once.                                                                                    |
+| `icon`               | `ReactNode \| false` | none    | An icon at the start edge. A search field has its magnifier unless it is `false`. It is the one adornment kept.    |
 
 </PropsTable>
 
@@ -59,6 +60,12 @@ An email field has its own list, `domains`. A field with suggestions takes an `i
 
 <ComponentPreview name="input/suggestions-focus" />
 
+### Prediction {/* #suggestions-predict */}
+
+`predict` writes the rest of the first suggestion that starts with the text, after the caret, in a muted color, as an editor does. Tab takes it, so `ri` becomes `Riyadh`, and so does the arrow key that goes on in the direction of the text (Right Arrow, or Left Arrow in Arabic). The prediction shows only while the field has focus and the caret is at the end of the text. If you move down the list with the arrows, Tab leaves the choice to the list. Any other key goes on typing, and the prediction follows.
+
+<ComponentPreview name="input/suggestions-predict" />
+
 ### A search field {/* #suggestions-search */}
 
 With `type="search"`, the field keeps its magnifier and offers the words as a search is typed, such as recent searches.
@@ -72,6 +79,7 @@ With `type="search"`, the field keeps its magnifier and offers the words as a se
 ## Accessibility {/* #accessibility */}
 
 - The list is named "Suggestions", reached with the arrow keys, filled in with Enter and closed with Escape. Nothing is chosen by accident, because the text stays free.
+- The prediction is for the eye. A screen reader hears the same words as the list offers, and Tab takes the prediction only while one shows, so it never traps the keyboard: once the word is whole, the next Tab moves on.
 - The input is a combobox for a screen reader, which hears how many words are offered as they change.
 - Give the field a name with `aria-label` or a Label, as with any Input.
 
@@ -90,6 +98,10 @@ Yes. The text stays free, so any word is a valid value. Use a Select when the va
 
 The list waits for the first letter, unless `suggestionsOnFocus` is set. Then the first `maxSuggestions` words are offered as soon as the field has focus.
 
-### Can the suggestions come from a server? {/* #faq-3 */}
+### Does Tab always take the prediction? {/* #faq-3 */}
+
+Only while a prediction shows, which needs `predict`, a caret at the end of the text and a suggestion that starts with it. In any other case Tab moves on as it does in any field. On a touch screen, with no Tab key, the list below the field is how to choose.
+
+### Can the suggestions come from a server? {/* #faq-4 */}
 
 Yes. Keep the words in state, fetch them as the text changes with `onValueChange`, and pass what came back to `suggestions`. The field narrows the words by the text, keeping those that contain it, so send words that contain what was typed.
