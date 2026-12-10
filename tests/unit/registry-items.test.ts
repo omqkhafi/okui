@@ -37,6 +37,7 @@ describe("registry items", () => {
         "resizable",
         "color-picker",
         "calendar",
+        "image-cropper",
         "card",
         "checkbox",
         "collapsible",
@@ -334,6 +335,24 @@ describe("registry items", () => {
   });
 
   test("the blocked-press hook ships with the foundation, for Switch and Toggle to reuse", () => {
+  test("image-cropper depends on the foundation, icon, button, loader and toggle, and installs one file", () => {
+    expect(byName["image-cropper"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+      "@okui/loader",
+      "@okui/toggle",
+    ]);
+    expect(byName["image-cropper"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["image-cropper"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/image-cropper.tsx",
+    ]);
+  });
+
     expect(byName["foundation"]?.files?.map((file) => file.target)).toContain(
       "hooks/okui/use-blocked-press.ts",
     );

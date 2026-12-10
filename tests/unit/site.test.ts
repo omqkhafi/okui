@@ -284,6 +284,7 @@ describe("navigation and search", () => {
         "/components/date-picker",
         "/components/slot-picker",
         "/components/color-picker",
+        "/components/image-cropper",
         "/components/icon",
         "/components/separator",
         "/components/badge",

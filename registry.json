@@ -1426,6 +1426,34 @@
       ]
     },
     {
+      "name": "image-cropper",
+      "type": "registry:component",
+      "title": "Image Cropper",
+      "description": "Chooses the part of a picture to keep, from a URL or a file: a box that is moved and resized by its edges, corners and arrow keys, or a frame that stays still while the picture is panned and zoomed under it, like an avatar editor, with a fixed, free or listed aspect ratio, a round crop, a grid, rotate and flip, zoom by slider, wheel and pinch, size limits, a read-only state, loading and error states, a save button that exports a file, a blob, a data URL or a canvas, and the parts to lay it out yourself.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/loader",
+        "@okui/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/image-cropper.tsx",
+          "type": "registry:component",
+          "target": "components/okui/image-cropper.tsx"
+        }
+      ]
+    },
+    {
       "name": "heat",
       "type": "registry:lib",
       "title": "Heat",

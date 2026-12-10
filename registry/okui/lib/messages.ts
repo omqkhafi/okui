@@ -188,6 +188,40 @@ export type Messages = {
   drawerPending: string;
   /** The name of a Color picker that has no label of its own. */
   colorPicker: string;
+  /** The name of an Image cropper that has no label of its own. */
+  imageCropper: string;
+  /** The name of the crop area, a slider the arrow keys move. */
+  imageCropperSelection: string;
+  /** What a screen reader hears for the size and place of the crop area, in image pixels. */
+  imageCropperSelectionValue: (crop: {
+    width: number;
+    height: number;
+    x: number;
+    y: number;
+  }) => string;
+  /** What a screen reader hears for the size of the crop on a resize handle, in image pixels. */
+  imageCropperHandleValue: (crop: { width: number; height: number }) => string;
+  /** The role a screen reader hears for the crop area and for a resize handle, after their names. */
+  imageCropperSelectionRole: string;
+  imageCropperHandleRole: string;
+  /** The name of each resize handle, by the edge or corner of the picture it sits on. */
+  imageCropperHandle: Record<"n" | "e" | "s" | "w" | "ne" | "nw" | "se" | "sw", string>;
+  imageCropperZoom: string;
+  imageCropperZoomIn: string;
+  imageCropperZoomOut: string;
+  imageCropperRotate: string;
+  imageCropperRotateBack: string;
+  imageCropperFlipHorizontal: string;
+  imageCropperFlipVertical: string;
+  imageCropperReset: string;
+  /** The text of the button that cuts the crop out of the image. */
+  imageCropperSave: string;
+  /** The name of the list of aspect ratios, and its entry for no fixed ratio. */
+  imageCropperRatios: string;
+  imageCropperRatioFree: string;
+  imageCropperError: string;
+  imageCropperChoose: string;
+  imageCropperEmpty: string;
   /** The name of a color channel, in a number input, a slider or the spoken value of the area. */
   colorChannel: Record<
     | "hue"
@@ -414,6 +448,37 @@ export const en: Messages = {
   colorPicker: "Color",
   colorChannel: {
     hue: "Hue",
+  imageCropper: "Image cropper",
+  imageCropperSelection: "Crop area",
+  imageCropperSelectionValue: ({ width, height, x, y }) =>
+    `${width} by ${height} pixels, at ${x}, ${y}`,
+  imageCropperHandleValue: ({ width, height }) => `${width} by ${height} pixels`,
+  imageCropperSelectionRole: "crop area",
+  imageCropperHandleRole: "resize handle",
+  imageCropperHandle: {
+    n: "Top edge",
+    e: "Right edge",
+    s: "Bottom edge",
+    w: "Left edge",
+    ne: "Top right corner",
+    nw: "Top left corner",
+    se: "Bottom right corner",
+    sw: "Bottom left corner",
+  },
+  imageCropperZoom: "Zoom",
+  imageCropperZoomIn: "Zoom in",
+  imageCropperZoomOut: "Zoom out",
+  imageCropperRotate: "Rotate clockwise",
+  imageCropperRotateBack: "Rotate counterclockwise",
+  imageCropperFlipHorizontal: "Flip horizontally",
+  imageCropperFlipVertical: "Flip vertically",
+  imageCropperReset: "Reset",
+  imageCropperSave: "Crop",
+  imageCropperRatios: "Aspect ratio",
+  imageCropperRatioFree: "Free",
+  imageCropperError: "The image could not be loaded.",
+  imageCropperChoose: "Choose an image",
+  imageCropperEmpty: "Choose an image to start cropping.",
     saturation: "Saturation",
     brightness: "Brightness",
     lightness: "Lightness",
@@ -639,6 +704,37 @@ export const ar: Messages = {
   colorChannel: {
     hue: "الصبغة",
     saturation: "التشبّع",
+  imageCropper: "قص الصورة",
+  imageCropperSelection: "منطقة القص",
+  imageCropperSelectionValue: ({ width, height, x, y }) =>
+    `${width} × ${height} بكسل، عند ${x}، ${y}`,
+  imageCropperHandleValue: ({ width, height }) => `${width} × ${height} بكسل`,
+  imageCropperSelectionRole: "منطقة قص",
+  imageCropperHandleRole: "مقبض تغيير الحجم",
+  imageCropperHandle: {
+    n: "الحافة العليا",
+    e: "الحافة اليمنى",
+    s: "الحافة السفلى",
+    w: "الحافة اليسرى",
+    ne: "الزاوية العليا اليمنى",
+    nw: "الزاوية العليا اليسرى",
+    se: "الزاوية السفلى اليمنى",
+    sw: "الزاوية السفلى اليسرى",
+  },
+  imageCropperZoom: "التكبير",
+  imageCropperZoomIn: "تكبير",
+  imageCropperZoomOut: "تصغير",
+  imageCropperRotate: "تدوير مع عقارب الساعة",
+  imageCropperRotateBack: "تدوير عكس عقارب الساعة",
+  imageCropperFlipHorizontal: "قلب أفقي",
+  imageCropperFlipVertical: "قلب عمودي",
+  imageCropperReset: "إعادة الضبط",
+  imageCropperSave: "قص",
+  imageCropperRatios: "نسبة العرض إلى الارتفاع",
+  imageCropperRatioFree: "حرّة",
+  imageCropperError: "تعذّر تحميل الصورة.",
+  imageCropperChoose: "اختر صورة",
+  imageCropperEmpty: "اختر صورة لتبدأ القص.",
     brightness: "السطوع",
     lightness: "الإضاءة",
     chroma: "النقاء",

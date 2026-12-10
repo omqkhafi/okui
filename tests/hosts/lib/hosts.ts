@@ -66,6 +66,7 @@ export const ITEMS = [
   "resizable",
   "color-picker",
   "select",
+  "image-cropper",
   "separator",
   "badge",
   "avatar",
@@ -245,6 +246,7 @@ import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { Textarea } from "${h.alias}components/okui/textarea";
+import { ImageCropper } from "${h.alias}components/okui/image-cropper";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
@@ -416,6 +418,12 @@ function Probe() {
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction destructive>Delete</AlertDialogAction>
         </AlertDialogContent>
+      <ImageCropper
+        aria-label="Probe photo"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48'%3E%3Crect width='64' height='48' fill='%23ccc'/%3E%3C/svg%3E"
+        ratios
+        onSave={() => {}}
+      />
       </AlertDialog>
       <Button onClick={() => toast.success("Saved", { description: "Your changes are in." })}>Save</Button>
       <Toaster position="bottom-end" closeButton />
