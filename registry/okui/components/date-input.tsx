@@ -21,6 +21,7 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import {
   dateProblem,
   formatDate,
@@ -28,7 +29,14 @@ import {
   timeProblem,
   type DateMatchers,
 } from "@/lib/okui/date";
-import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
+import {
+  DATE_FOCUS,
+  DATE_VARIANT,
+  FIELD_BUTTON,
+  FIELD_SIZE,
+  type DateFieldVariant,
+  type FieldSize,
+} from "@/lib/okui/date-field";
 import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
 import { cn } from "@/lib/utils";
 
@@ -75,6 +83,10 @@ type FieldProps = {
   error?: React.ReactNode;
   /** A button at the end that empties every part, shown while something is typed. */
   clearable?: boolean;
+  /** How the field looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  variant?: DateFieldVariant;
+  /** Shows the soft focus halo around the field while a part has the focus. Off by default, as on an `Input`. */
+  focusRing?: boolean;
   /** The language whose order, separators and clock it shows. Defaults to the page's. */
   locale?: string;
   disabled?: boolean;
@@ -245,6 +257,8 @@ function DateInput({
   max,
   unavailable,
   size = "default",
+  variant: ownVariant,
+  focusRing: ownRing,
   fullWidth,
   invalid,
   success,
@@ -264,6 +278,7 @@ function DateInput({
   "aria-labelledby": ariaLabelledby,
   "aria-describedby": ariaDescribedby,
 }: DateInputProps) {
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const language = useLocale();
   const errorId = React.useId();
@@ -309,7 +324,14 @@ function DateInput({
         aria-label={ariaLabel ?? (ariaLabelledby ? undefined : messages.dateLabel)}
         aria-labelledby={ariaLabelledby}
         aria-describedby={cn(ariaDescribedby, shown ? errorId : undefined) || undefined}
-        className={cn(SURFACE, FIELD_SIZE[size], fullWidth ? "w-full" : "w-fit", className)}
+        className={cn(
+          SURFACE,
+          FIELD_SIZE[size],
+          DATE_VARIANT[variant],
+          DATE_FOCUS[variant][focusRing ? "ring" : "quiet"],
+          fullWidth ? "w-full" : "w-fit",
+          className,
+        )}
       >
         {({ segments }) => (
           <>
@@ -348,6 +370,8 @@ function TimeInput({
   min,
   max,
   size = "default",
+  variant: ownVariant,
+  focusRing: ownRing,
   fullWidth,
   invalid,
   success,
@@ -367,6 +391,7 @@ function TimeInput({
   "aria-labelledby": ariaLabelledby,
   "aria-describedby": ariaDescribedby,
 }: TimeInputProps) {
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const errorId = React.useId();
   const [controller] = React.useState(createTimeInputController);
@@ -409,7 +434,14 @@ function TimeInput({
         aria-label={ariaLabel ?? (ariaLabelledby ? undefined : messages.timeLabel)}
         aria-labelledby={ariaLabelledby}
         aria-describedby={cn(ariaDescribedby, shown ? errorId : undefined) || undefined}
-        className={cn(SURFACE, FIELD_SIZE[size], fullWidth ? "w-full" : "w-fit", className)}
+        className={cn(
+          SURFACE,
+          FIELD_SIZE[size],
+          DATE_VARIANT[variant],
+          DATE_FOCUS[variant][focusRing ? "ring" : "quiet"],
+          fullWidth ? "w-full" : "w-fit",
+          className,
+        )}
       >
         {({ segments }) => (
           <>

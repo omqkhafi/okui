@@ -11,6 +11,7 @@ import {
 import * as React from "react";
 
 import { Loader } from "@/components/okui/loader";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { formatCountdown, groupSizes, shownCharacter } from "@/lib/okui/code";
 import { cn } from "@/lib/utils";
@@ -40,8 +41,11 @@ type CodeInputProps = {
   autoFocus?: boolean;
   size?: CodeSize;
   /** Puts a soft halo around the box typing goes to, as `focusRing` does on an `Input`. Off by
-   * default: the edge that glides from box to box is enough. */
+   * default: the edge that glides from box to box is enough. A `FieldLookProvider` can set it. */
   focusRing?: boolean;
+  /** How the boxes look: `outline` (default), `soft` with a fill and no edge, or `bare` with a line
+   * under each character. */
+  variant?: FieldVariant;
   /** Shows a dot in place of each character, and the one just typed for a moment. It hides the
    * characters on the screen only: the field still holds them, and a screen reader reads them. */
   mask?: boolean;
@@ -96,7 +100,7 @@ const RADIUS: Record<CodeSize, string> = {
 // The edge that shows where typing goes is one box that glides from slot to slot, not a border on
 // each: it is the ring color, and with `focusRing` a soft halo sits against it.
 const RING = [
-  "pointer-events-none absolute start-0 top-0 z-10 border border-(--ok-ring-color)",
+  "pointer-events-none absolute start-0 top-0 z-10 border-(--ok-ring-color)",
   "transition-[translate,width,height,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) motion-reduce:transition-none",
   "group-data-[invalid]/code:border-destructive",
 ].join(" ");
@@ -104,6 +108,20 @@ const HALO = [
   "[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
   "group-data-[invalid]/code:[outline-color:color-mix(in_oklab,var(--destructive)_25%,transparent)]",
 ].join(" ");
+
+// The same three looks as an Input, drawn on each box. `soft` is a fill with no edge, and the edge
+// comes back when the code is invalid. `bare` keeps only a line under each character.
+const SLOT_VARIANT: Record<FieldVariant, string> = {
+  outline: "",
+  soft: "border-transparent bg-muted hover:border-transparent hover:bg-muted/70 data-filled:bg-muted",
+  bare: "rounded-none border-0 border-b bg-transparent hover:bg-transparent data-filled:bg-transparent",
+};
+// The box that glides to the focused slot follows: a line under the character for `bare`.
+const RING_VARIANT: Record<FieldVariant, string> = {
+  outline: "border",
+  soft: "border",
+  bare: "rounded-none border-0 border-b-2",
+};
 
 const SLOT = [
   "group relative flex shrink-0 items-center justify-center border border-(--ok-edge) bg-input/30 tabular-nums text-foreground",
@@ -133,7 +151,8 @@ function CodeInput({
   autoSubmit = false,
   autoFocus,
   size = "default",
-  focusRing = false,
+  focusRing: ownRing,
+  variant: ownVariant,
   mask = false,
   invalid,
   success = false,
@@ -154,6 +173,7 @@ function CodeInput({
   "aria-labelledby": labelledBy,
   "aria-describedby": describedBy,
 }: CodeInputProps) {
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const root = React.useRef<HTMLDivElement>(null);
   const errorId = React.useId();
@@ -242,7 +262,11 @@ function CodeInput({
         ) : null}
         <OTPInputGroup className="flex items-center gap-2">
           {slots.map((slot) => (
-            <OTPInputSlot key={slot} index={slot} className={cn(SLOT, BOX[size], RADIUS[size])}>
+            <OTPInputSlot
+              key={slot}
+              index={slot}
+              className={cn(SLOT, BOX[size], RADIUS[size], SLOT_VARIANT[variant])}
+            >
               {text[slot] ? (
                 <span
                   key={`${slot}${text[slot]}${revealed === slot}`}
@@ -316,7 +340,7 @@ function CodeInput({
               opacity: ring.visible ? 1 : 0,
               ...(ring.snap ? { transitionDuration: "0ms" } : null),
             }}
-            className={cn(RING, RADIUS[size], focusRing && HALO)}
+            className={cn(RING, RADIUS[size], RING_VARIANT[variant], focusRing && HALO)}
           />
         </OTPInput>
         {loading ? <Loader size="sm" /> : null}

@@ -18,8 +18,16 @@ import { DATE_SEGMENT } from "@/components/okui/date-input";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { GROUP_SURFACE } from "@/lib/okui/control";
-import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
+import {
+  DATE_FOCUS,
+  DATE_VARIANT,
+  FIELD_BUTTON,
+  FIELD_SIZE,
+  type DateFieldVariant,
+  type FieldSize,
+} from "@/lib/okui/date-field";
 import {
   dateProblem,
   defaultPresets,
@@ -103,6 +111,10 @@ type DatePickerProps = {
   pageBy?: "month" | "page";
   /** Height from the control tokens, level with an Input and a Button. */
   size?: FieldSize;
+  /** How the field looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  variant?: DateFieldVariant;
+  /** Shows the soft focus halo around the field while a part has the focus. Off by default, as on an `Input`. */
+  focusRing?: boolean;
   fullWidth?: boolean;
   /** Marks the date wrong: the edge turns red and the field shakes once. */
   invalid?: boolean;
@@ -209,6 +221,8 @@ function DatePicker({
   timeZone,
   pageBy,
   size = "default",
+  variant: ownVariant,
+  focusRing: ownRing,
   fullWidth,
   invalid,
   success,
@@ -228,6 +242,7 @@ function DatePicker({
   "aria-describedby": ariaDescribedby,
   endLabel,
 }: DatePickerProps) {
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const language = useLocale();
   const errorId = React.useId();
@@ -320,6 +335,8 @@ function DatePicker({
               className={cn(
                 SURFACE,
                 FIELD_SIZE[size],
+                DATE_VARIANT[variant],
+                DATE_FOCUS[variant][focusRing ? "ring" : "quiet"],
                 fullWidth ? "w-full" : range ? "w-88" : "w-60",
               )}
             >

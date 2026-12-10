@@ -50,8 +50,9 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { BARE_CONTROL, CONTROL_SURFACE, GROUP_SURFACE } from "@/lib/okui/control";
+import { BARE_CONTROL, CONTROL_SURFACE, GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
 import { useFeedback } from "@/lib/okui/feedback";
 import {
@@ -147,7 +148,8 @@ type InputProps = Omit<
   size?: Size;
   /** How the field looks: `outline` (default), `soft` with no edge, or `bare` with no box at all. */
   variant?: Variant;
-  /** Shows the soft focus halo. Off by default for every variant. */
+  /** Shows the soft focus halo. Off by default for every variant, on every field; a
+   * `FieldLookProvider` can turn it on for a whole tree. */
   focusRing?: boolean;
   /** Keeps the field reading left to right and at the left, whatever the language of the page or of
    * what is typed. It is on without being asked for `email`, `url`, `tel`, `number` and
@@ -786,8 +788,8 @@ const hasAffix = (node: React.ReactNode) => node !== undefined && node !== null 
 function Input({
   className,
   size = "default",
-  variant = "outline",
-  focusRing = false,
+  variant: ownVariant,
+  focusRing: ownRing,
   clearable = false,
   fullWidth = false,
   domains: base = EMAIL_DOMAINS,
@@ -808,6 +810,7 @@ function Input({
   openable,
   ...props
 }: InputProps) {
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const domains = resolveEmailDomains(base, addDomains, excludeDomains);
   // An email address is finished for the person: the common providers are offered after the @.
   // `domains={[]}` turns that off and leaves a plain field.
@@ -906,17 +909,40 @@ const inputGroupVariants = cva(
   },
 );
 
+// The three looks of a field on the group that draws the edge. The invalid and success edges still
+// win over `soft`: their classes are more specific.
+const GROUP_VARIANT: Record<Variant, string> = {
+  outline: "",
+  soft: "border-transparent bg-muted hover:border-transparent hover:bg-muted/70 has-[[data-filled]]:bg-muted",
+  bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent has-[[aria-invalid=true],[data-invalid]]:text-destructive",
+};
+
 function InputGroup({
   className,
   size = "default",
   fullWidth = false,
+  variant: ownVariant,
+  focusRing: ownRing,
   ...props
 }: Omit<React.ComponentProps<typeof InputGroupPrimitive>, "className"> &
-  VariantProps<typeof inputGroupVariants> & { className?: string }) {
+  VariantProps<typeof inputGroupVariants> & {
+    className?: string;
+    /** How the group looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+    variant?: Variant;
+    /** Shows the soft focus halo while a control inside has the focus. Off by default, as on an `Input`. */
+    focusRing?: boolean;
+  }) {
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
     <InputGroupPrimitive
       data-size={size}
-      className={cn(inputGroupVariants({ size, fullWidth }), className)}
+      data-variant={variant}
+      className={cn(
+        inputGroupVariants({ size, fullWidth }),
+        GROUP_VARIANT[variant],
+        GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"],
+        className,
+      )}
       {...props}
     />
   );

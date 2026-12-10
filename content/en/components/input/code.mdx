@@ -33,34 +33,35 @@ A one-time code, from `@/components/okui/code-input`: one box for each character
 
 <PropsTable>
 
-| Prop            | Type                                                  | Default           | Description                                                                                       |
-| --------------- | ----------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------- |
-| `length`        | `number`                                              | `6`               | How many characters the code has, one box each.                                                   |
-| `groups`        | `number[]`                                            | none              | The sizes of the groups the boxes are in, with a dash between them. They must add up to `length`. |
-| `pattern`       | `"digits" \| "letters" \| "alphanumeric" \| RegExp`   | `"digits"`        | Which characters it takes. Anything else typed or pasted is ignored.                              |
-| `uppercase`     | `boolean`                                             | `false`           | Writes letters in capitals, and keeps them so in the value.                                       |
-| `value`         | `string`                                              | none              | The code, when you hold it. Use it with `onValueChange`.                                          |
-| `defaultValue`  | `string`                                              | none              | The code before anything is typed. A form reset returns to it.                                    |
-| `onValueChange` | `(value: string) => void`                             | none              | Called with the code as it is typed, pasted or filled in.                                         |
-| `onComplete`    | `(value: string) => void`                             | none              | Called with the whole code when every box is full, and again if a full code is changed.           |
-| `autoSubmit`    | `boolean`                                             | `false`           | Submits the form the field is in when the code is full.                                           |
-| `autoFocus`     | `boolean`                                             | `false`           | Puts the caret in the first box.                                                                  |
-| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`  | `"default"`       | The size of the boxes.                                                                            |
-| `focusRing`     | `boolean`                                             | `false`           | A soft halo around the edge that shows where typing goes, as on an `Input`.                       |
-| `mask`          | `boolean`                                             | `false`           | A dot in place of each character, with the one just typed shown for a moment. On the screen only. |
-| `invalid`       | `boolean`                                             | on with `error`   | Marks the code wrong: the boxes turn red and shake, and `aria-invalid` is set.                    |
-| `success`       | `boolean`                                             | `false`           | The boxes take the color of success.                                                              |
-| `loading`       | `boolean`                                             | `false`           | A spinner beside the boxes, and `aria-busy`, while the code is checked.                           |
-| `error`         | `ReactNode`                                           | none              | Why the code is wrong, under the boxes, tied to the field and read out as an alert.               |
-| `resendAfter`   | `number`                                              | none              | Seconds before the code can be sent again. A countdown shows, then a button.                      |
-| `onResend`      | `() => void`                                          | none              | Called when the button that sends the code again is pressed. The countdown starts again.          |
-| `name`          | `string`                                              | none              | The name the form sends the code under.                                                           |
-| `form`          | `string`                                              | none              | The id of the form to belong to, when the field is outside it.                                    |
-| `required`      | `boolean`                                             | `false`           | A code is needed before the form is sent. A part of a code is too short.                          |
-| `disabled`      | `boolean`                                             | `false`           | It cannot be focused or changed, and is not sent.                                                 |
-| `readOnly`      | `boolean`                                             | `false`           | It cannot be changed, but can be focused and is sent.                                             |
-| `inputMode`     | `"decimal" \| "none" \| "numeric" \| "tel" \| "text"` | by the pattern    | The keyboard a phone shows.                                                                       |
-| `autoComplete`  | `string`                                              | `"one-time-code"` | So a phone offers the code from a message, and a password manager fills it.                       |
+| Prop            | Type                                                  | Default           | Description                                                                                               |
+| --------------- | ----------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------- |
+| `length`        | `number`                                              | `6`               | How many characters the code has, one box each.                                                           |
+| `groups`        | `number[]`                                            | none              | The sizes of the groups the boxes are in, with a dash between them. They must add up to `length`.         |
+| `pattern`       | `"digits" \| "letters" \| "alphanumeric" \| RegExp`   | `"digits"`        | Which characters it takes. Anything else typed or pasted is ignored.                                      |
+| `uppercase`     | `boolean`                                             | `false`           | Writes letters in capitals, and keeps them so in the value.                                               |
+| `value`         | `string`                                              | none              | The code, when you hold it. Use it with `onValueChange`.                                                  |
+| `defaultValue`  | `string`                                              | none              | The code before anything is typed. A form reset returns to it.                                            |
+| `onValueChange` | `(value: string) => void`                             | none              | Called with the code as it is typed, pasted or filled in.                                                 |
+| `onComplete`    | `(value: string) => void`                             | none              | Called with the whole code when every box is full, and again if a full code is changed.                   |
+| `autoSubmit`    | `boolean`                                             | `false`           | Submits the form the field is in when the code is full.                                                   |
+| `autoFocus`     | `boolean`                                             | `false`           | Puts the caret in the first box.                                                                          |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`  | `"default"`       | The size of the boxes.                                                                                    |
+| `focusRing`     | `boolean`                                             | `false`           | A soft halo around the edge that shows where typing goes, as on an `Input`.                               |
+| `variant`       | `"outline" \| "soft" \| "bare"`                       | `"outline"`       | The look: an edge and a light fill, a fill with no edge, or no box at all. The same three on every field. |
+| `mask`          | `boolean`                                             | `false`           | A dot in place of each character, with the one just typed shown for a moment. On the screen only.         |
+| `invalid`       | `boolean`                                             | on with `error`   | Marks the code wrong: the boxes turn red and shake, and `aria-invalid` is set.                            |
+| `success`       | `boolean`                                             | `false`           | The boxes take the color of success.                                                                      |
+| `loading`       | `boolean`                                             | `false`           | A spinner beside the boxes, and `aria-busy`, while the code is checked.                                   |
+| `error`         | `ReactNode`                                           | none              | Why the code is wrong, under the boxes, tied to the field and read out as an alert.                       |
+| `resendAfter`   | `number`                                              | none              | Seconds before the code can be sent again. A countdown shows, then a button.                              |
+| `onResend`      | `() => void`                                          | none              | Called when the button that sends the code again is pressed. The countdown starts again.                  |
+| `name`          | `string`                                              | none              | The name the form sends the code under.                                                                   |
+| `form`          | `string`                                              | none              | The id of the form to belong to, when the field is outside it.                                            |
+| `required`      | `boolean`                                             | `false`           | A code is needed before the form is sent. A part of a code is too short.                                  |
+| `disabled`      | `boolean`                                             | `false`           | It cannot be focused or changed, and is not sent.                                                         |
+| `readOnly`      | `boolean`                                             | `false`           | It cannot be changed, but can be focused and is sent.                                                     |
+| `inputMode`     | `"decimal" \| "none" \| "numeric" \| "tel" \| "text"` | by the pattern    | The keyboard a phone shows.                                                                               |
+| `autoComplete`  | `string`                                              | `"one-time-code"` | So a phone offers the code from a message, and a password manager fills it.                               |
 
 </PropsTable>
 

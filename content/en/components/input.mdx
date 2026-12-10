@@ -81,6 +81,8 @@ An input with text has a slightly stronger background.
 
 `outline` is the field with an edge and a light fill. `soft` has no edge, only a fill; the edge comes back only when the field is invalid. `bare` is the text field alone, with no edge, fill, radius or inline padding, for a container of your own, so that container has to show the focus. Hover and focus draw no edge and no halo on `soft` or `bare`. The soft focus halo is off for all three; `focusRing` turns it on. An `outline` field without it still takes the ring color on its edge when focused. A bare field with the halo gets a rounded box and its usual inline padding, so the text does not touch it. The second choice beside the tabs below shows each one with and without it.
 
+All the fields share these two options with the same names and the same defaults: Input and its types, Textarea, Select, Date input, Time input, Date picker, Code input and Input group. To set them for a whole tree at once, wrap it in `FieldLookProvider` from `@/hooks/okui/use-field-look`: `FieldLookProvider` with `variant="soft"` and `focusRing`. A field's own `variant` and `focusRing` win over the provider's. The settings panel of this site uses it, so its Variant and Focus ring choices apply to every example.
+
 ### Outline {/* #variant-outline */}
 
 <ComponentPreview name="input/variant-outline-plain" group="Focus ring" option="Natural" />

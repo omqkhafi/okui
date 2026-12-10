@@ -46,17 +46,18 @@ A Textarea needs a visible Label or an `aria-label`. In development, an unnamed 
 
 <PropsTable>
 
-| Prop             | Type                                                 | Default     | Description                                                                                                                           |
-| ---------------- | ---------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `autoResize`     | `boolean`                                            | `true`      | Grows with the text between the minimum and maximum tokens.                                                                           |
-| `fullWidth`      | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`.                                                                     |
-| `size`           | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | The minimum height, scaled from `--ok-textarea-min`: 3, 3.5, 4, 5, 6 or 7rem. The radius and the text follow the size as on an Input. |
-| `variant`        | `"outline" \| "soft" \| "bare"`                      | `"outline"` | The look: an edge and a light fill, a fill with no edge, or no box at all.                                                            |
-| `dir`            | `"ltr" \| "rtl" \| "auto"`                           | `"auto"`    | Follows the first strong letter typed. Set it to override.                                                                            |
-| `alwaysLeft`     | `boolean`                                            | `false`     | Keeps the text reading left to right and at the left, whatever the language. An explicit `dir` wins.                                  |
-| `onValueChange`  | `(value: string) => void`                            | none        | Called with the new text. An extra: `onChange` works as in HTML.                                                                      |
-| `submitShortcut` | `"enter" \| "mod+enter"`                             | none        | Which keys submit. With `"enter"`, Shift+Enter adds a line.                                                                           |
-| `onSubmit`       | `(value: string) => void`                            | none        | Called by the shortcut with the text. Without it, the form is submitted.                                                              |
+| Prop             | Type                                                 | Default     | Description                                                                                                                                                           |
+| ---------------- | ---------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `autoResize`     | `boolean`                                            | `true`      | Grows with the text between the minimum and maximum tokens.                                                                                                           |
+| `fullWidth`      | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`.                                                                                                     |
+| `size`           | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | The minimum height, scaled from `--ok-textarea-min`: 3, 3.5, 4, 5, 6 or 7rem. The radius and the text follow the size as on an Input.                                 |
+| `variant`        | `"outline" \| "soft" \| "bare"`                      | `"outline"` | The look: an edge and a light fill, a fill with no edge, or no box at all.                                                                                            |
+| `focusRing`      | `boolean`                                            | `false`     | Shows the soft focus halo while the field has the keyboard focus. Off by default on every field, as on an `Input`; a `FieldLookProvider` can set it for a whole tree. |
+| `dir`            | `"ltr" \| "rtl" \| "auto"`                           | `"auto"`    | Follows the first strong letter typed. Set it to override.                                                                                                            |
+| `alwaysLeft`     | `boolean`                                            | `false`     | Keeps the text reading left to right and at the left, whatever the language. An explicit `dir` wins.                                                                  |
+| `onValueChange`  | `(value: string) => void`                            | none        | Called with the new text. An extra: `onChange` works as in HTML.                                                                                                      |
+| `submitShortcut` | `"enter" \| "mod+enter"`                             | none        | Which keys submit. With `"enter"`, Shift+Enter adds a line.                                                                                                           |
+| `onSubmit`       | `(value: string) => void`                            | none        | Called by the shortcut with the text. Without it, the form is submitted.                                                                                              |
 
 </PropsTable>
 
@@ -70,7 +71,7 @@ A Textarea with a name, here an `aria-label`. It starts at the minimum height an
 
 ## Variants {/* #variants */}
 
-`outline` is the field with an edge and a light fill, and it draws the soft halo on keyboard focus. `soft` has no edge, only a fill; the edge comes back only when the field is invalid. `bare` is the text alone, with no edge, fill, radius or inline padding, for a container of your own, so that container has to show the focus. Hover and focus draw no edge and no halo on `soft` or `bare`.
+`outline` is the field with an edge and a light fill. `soft` has no edge, only a fill; the edge comes back only when the field is invalid. `bare` is the text alone, with no edge, fill, radius or inline padding, for a container of your own, so that container has to show the focus. Hover and focus draw no edge on `soft` or `bare`. No variant draws the soft focus halo unless you set `focusRing`, the same as on an Input; an `outline` field still takes the ring color on its edge when focused.
 
 ### Outline {/* #variant-outline */}
 

@@ -18,3 +18,31 @@ export const FIELD_SIZE: Record<FieldSize, string> = {
 /** A quiet button inside the end edge of a field: clear, or open the calendar. */
 export const FIELD_BUTTON =
   "ok-press ok-focus-ring ok-hover pointer-events-auto inline-flex shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40";
+
+/** The three looks of a field, as on an Input: an edge and a light fill, a fill with no edge, or no box. */
+export type DateFieldVariant = "outline" | "soft" | "bare";
+
+// An invalid or successful edge still wins over `soft`: the field's own state classes are more
+// specific. A bare field has no edge to color, so an invalid one turns its text red instead.
+export const DATE_VARIANT: Record<DateFieldVariant, string> = {
+  outline: "",
+  soft: "border-transparent bg-muted hover:border-transparent hover:bg-muted/70 data-readonly:bg-transparent",
+  bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent data-[problem]:text-destructive [&:has([data-problem])]:text-destructive",
+};
+
+// The focus of a date field is its part: the fill that shows which one has it is always there. With
+// `focusRing` the box takes the ring color on its edge, with the soft halo, as an Input does.
+export const DATE_FOCUS: Record<DateFieldVariant, { quiet: string; ring: string }> = {
+  outline: {
+    quiet: "",
+    ring: "has-[[data-type]:focus-visible]:border-(--ok-ring-color) has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
+  },
+  soft: {
+    quiet: "",
+    ring: "has-[[data-type]:focus-visible]:border-(--ok-ring-color) has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
+  },
+  bare: {
+    quiet: "",
+    ring: "rounded-(--ok-radius-control) px-2.5 has-[[data-type]:focus-visible]:border-(--ok-ring-color) has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
+  },
+};

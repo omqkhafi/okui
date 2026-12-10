@@ -39,10 +39,12 @@ A press on an addon's text or icon focuses the input. A press on a button inside
 
 <PropsTable>
 
-| Prop        | Type                                                 | Default     | Description                                                       |
-| ----------- | ---------------------------------------------------- | ----------- | ----------------------------------------------------------------- |
-| `size`      | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | Height of the group, level with Button.                           |
-| `fullWidth` | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`. |
+| Prop        | Type                                                 | Default     | Description                                                                                                                                                           |
+| ----------- | ---------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`      | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | Height of the group, level with Button.                                                                                                                               |
+| `variant`   | `"outline" \| "soft" \| "bare"`                      | `"outline"` | The look: an edge and a light fill, a fill with no edge, or no box at all. The same three on every field.                                                             |
+| `focusRing` | `boolean`                                            | `false`     | Shows the soft focus halo while the field has the keyboard focus. Off by default on every field, as on an `Input`; a `FieldLookProvider` can set it for a whole tree. |
+| `fullWidth` | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`.                                                                                                     |
 
 </PropsTable>
 

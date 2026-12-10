@@ -1,0 +1,83 @@
+// SPDX-License-Identifier: Apache-2.0
+import { describe, expect, test } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+
+import { CodeInput } from "../../registry/okui/components/code-input";
+import { DateInput, TimeInput } from "../../registry/okui/components/date-input";
+import { DatePicker } from "../../registry/okui/components/date-picker";
+import { Input, InputGroup } from "../../registry/okui/components/input";
+import { Select, SelectTrigger } from "../../registry/okui/components/select";
+import { Textarea } from "../../registry/okui/components/textarea";
+import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
+
+const HALO = "outline:var(--ok-ring-width)";
+
+// Every field takes the same two options, with the same names and the same defaults: no halo, and
+// the `outline` variant. One list, so a new field cannot be added without them.
+const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElement> = {
+  Input: (p) => <Input aria-label="x" {...p} />,
+  Textarea: (p) => <Textarea aria-label="x" {...p} />,
+  InputGroup: (p) => <InputGroup {...p} />,
+  Select: (p) => (
+    <Select items={[{ value: "a", label: "A" }]} {...p}>
+      <SelectTrigger aria-label="x" />
+    </Select>
+  ),
+  DateInput: (p) => <DateInput aria-label="x" {...p} />,
+  TimeInput: (p) => <TimeInput aria-label="x" {...p} />,
+  DatePicker: (p) => <DatePicker aria-label="x" {...p} />,
+  CodeInput: (p) => <CodeInput aria-label="x" {...p} />,
+};
+
+const html = (element: React.ReactElement) => renderToStaticMarkup(element);
+
+describe("every field has the same variant and focusRing options", () => {
+  for (const [name, render] of Object.entries(FIELDS)) {
+    test(`${name}: no halo unless focusRing is set`, () => {
+      expect(html(render({}))).not.toContain(HALO);
+      expect(html(render({ variant: "soft" }))).not.toContain(HALO);
+    });
+    test(`${name}: focusRing changes it, and a variant keeps working with it`, () => {
+      expect(html(render({ focusRing: true }))).not.toBe(html(render({})));
+      // Input and Textarea take the halo from the shared `ok-focus-field` utility, the rest write
+      // it out: either way the quiet-focus class that hides it must be gone.
+      expect(html(render({ focusRing: true, variant: "soft" }))).not.toContain(
+        "focus-visible:outline-none!",
+      );
+    });
+    test(`${name}: soft and bare differ from outline`, () => {
+      const outline = html(render({ variant: "outline" }));
+      expect(html(render({ variant: "soft" }))).not.toBe(outline);
+      expect(html(render({ variant: "bare" }))).not.toBe(outline);
+    });
+  }
+});
+
+describe("FieldLookProvider", () => {
+  for (const [name, render] of Object.entries(FIELDS)) {
+    test(`${name} follows the provider, and its own props win`, () => {
+      const wrapped = (props: Record<string, unknown>, ring: boolean, variant: "soft" | "bare") =>
+        html(
+          <FieldLookProvider variant={variant} focusRing={ring}>
+            {render(props)}
+          </FieldLookProvider>,
+        );
+      expect(wrapped({}, true, "soft")).toBe(html(render({ focusRing: true, variant: "soft" })));
+      expect(wrapped({ focusRing: false }, true, "soft")).toBe(
+        html(render({ focusRing: false, variant: "soft" })),
+      );
+      expect(wrapped({ variant: "bare" }, false, "soft")).toBe(html(render({ variant: "bare" })));
+    });
+  }
+
+  test("a provider inside another changes only what it names", () => {
+    const inner = html(
+      <FieldLookProvider variant="soft" focusRing>
+        <FieldLookProvider variant="bare">
+          <Input aria-label="x" />
+        </FieldLookProvider>
+      </FieldLookProvider>,
+    );
+    expect(inner).toBe(html(<Input aria-label="x" variant="bare" focusRing />));
+  });
+});

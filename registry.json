@@ -28,6 +28,11 @@
           "target": "hooks/okui/use-messages.tsx"
         },
         {
+          "path": "registry/okui/hooks/use-field-look.tsx",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-field-look.tsx"
+        },
+        {
           "path": "registry/okui/lib/control.ts",
           "type": "registry:lib",
           "target": "lib/okui/control.ts"

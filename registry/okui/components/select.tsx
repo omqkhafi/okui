@@ -70,8 +70,9 @@ import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { GROUP_SURFACE } from "@/lib/okui/control";
+import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
 import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
 import { cn } from "@/lib/utils";
@@ -148,6 +149,8 @@ const VARIANT: Record<SelectVariant, string> = {
 
 type SelectState = {
   variant: SelectVariant;
+  /** Whether the field draws the soft focus halo. */
+  focusRing: boolean;
   /** Whether it is a combobox: a field you type in, with the same parts. */
   combobox: boolean;
   multiple: boolean;
@@ -253,6 +256,8 @@ type SelectProps<T = string, Multiple extends boolean | undefined = false> = Sel
   clearable?: boolean;
   /** How the field looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
   variant?: SelectVariant;
+  /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
+  focusRing?: boolean;
   /**
    * A field you type in, which filters the list. The choice is still the value, not the text: closing
    * without choosing puts the chosen label back. With `multiple` the choices are chips.
@@ -282,7 +287,8 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
   success = false,
   loading = false,
   clearable = false,
-  variant = "outline",
+  variant: ownVariant,
+  focusRing: ownRing,
   combobox = false,
   collapseChips = false,
   placeholder,
@@ -294,6 +300,7 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
   children,
   ...options
 }: SelectProps<T, Multiple>) {
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const [shell, setShell] = React.useState<HTMLElement | null>(null);
   const multiple = Boolean((options as { multiple?: boolean }).multiple);
@@ -311,6 +318,7 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
   const state = React.useMemo<SelectState>(
     () => ({
       variant,
+      focusRing,
       combobox,
       multiple,
       collapseChips,
@@ -329,6 +337,7 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
     }),
     [
       variant,
+      focusRing,
       combobox,
       multiple,
       collapseChips,
@@ -380,6 +389,7 @@ type SelectTriggerProps = Omit<
 function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
   const {
     variant,
+    focusRing,
     combobox,
     multiple,
     collapseChips,
@@ -442,6 +452,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
           SURFACE,
           FIELD_SIZE[size],
           VARIANT[variant],
+          GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"],
           fullWidth ? "w-full" : "w-60",
           className,
         )}
@@ -491,6 +502,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
         chips && "h-auto min-h-(--ok-control-md) items-start py-[3px]",
         chips && variant === "outline" && "has-[[data-slot=combobox-chip]]:bg-input/50",
         VARIANT[variant],
+        GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"],
         fullWidth ? "w-full" : "w-60",
         className,
       )}
