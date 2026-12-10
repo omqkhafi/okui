@@ -6,15 +6,20 @@
  * by hand and check the rules without a browser.
  */
 
-/** The faces of a Confirm Morph: at rest, asking, working, finished, and failed. */
-export type ConfirmFace = "idle" | "confirming" | "pending" | "done" | "error";
+/**
+ * The faces of a Confirm Morph: at rest, asking, counting down to the action, working, finished,
+ * and failed.
+ */
+export type ConfirmFace = "idle" | "confirming" | "counting" | "pending" | "done" | "error";
 
 export type ConfirmEvent =
   /** The first button was pressed, or `open` became true. */
   | "open"
   /** Cancel, Escape, a press outside, the focus leaving, or the timeout. */
   | "cancel"
-  /** The question was answered yes. */
+  /** The question was answered yes, and a countdown starts before the action. */
+  | "begin"
+  /** The question was answered yes, or the countdown ended or was cut short. */
   | "confirm"
   /** The action returned, or its promise resolved. */
   | "resolve"
@@ -38,6 +43,10 @@ export function nextFace(face: ConfirmFace, event: ConfirmEvent): ConfirmFace {
       return event === "open" ? "confirming" : face;
     case "confirming":
       if (event === "confirm") return "pending";
+      if (event === "begin") return "counting";
+      return event === "cancel" ? "idle" : face;
+    case "counting":
+      if (event === "confirm") return "pending";
       return event === "cancel" ? "idle" : face;
     case "pending":
       if (event === "resolve") return "done";
@@ -59,6 +68,16 @@ export const OPEN_GUARD_MS = 280;
 
 /** How long Confirm must be held, in milliseconds, when `holdToConfirm` is on and gives no time. */
 export const HOLD_DEFAULT_MS = 1000;
+
+/** Seconds a countdown counts when `countdown` is `true` and gives no number. */
+export const COUNTDOWN_DEFAULT_S = 3;
+
+/** The seconds to count down from the option: off, the default, or the number given (whole). */
+export function resolveCountdown(value: boolean | number | undefined): number {
+  if (value === undefined || value === false) return 0;
+  if (value === true) return COUNTDOWN_DEFAULT_S;
+  return Number.isFinite(value) && value >= 1 ? Math.floor(value) : 0;
+}
 
 /** How long an unanswered question, and an error, stay before the control returns to rest. */
 export const TIMEOUT_DEFAULT_MS = 6000;

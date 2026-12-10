@@ -941,6 +941,11 @@
           "path": "registry/okui/lib/confirm-morph.ts",
           "type": "registry:lib",
           "target": "lib/okui/confirm-morph.ts"
+        },
+        {
+          "path": "registry/okui/lib/digits.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/digits.ts"
         }
       ]
     },

@@ -464,7 +464,7 @@ describe("registry items", () => {
     ]);
   });
 
-  test("confirm-morph depends on the foundation, feedback, icon and button, and installs a component and a lib", () => {
+  test("confirm-morph depends on the foundation, feedback, icon and button, and installs a component and two libs", () => {
     expect(byName["confirm-morph"]?.registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/feedback",
@@ -478,6 +478,7 @@ describe("registry items", () => {
     expect(byName["confirm-morph"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/confirm-morph.tsx",
       "lib/okui/confirm-morph.ts",
+      "lib/okui/digits.ts",
     ]);
   });
 

@@ -11,6 +11,8 @@ import {
   nextFace,
   OPEN_GUARD_MS,
   PausableTimer,
+  COUNTDOWN_DEFAULT_S,
+  resolveCountdown,
   holdProgress,
   resolveHold,
   resolveTime,
@@ -72,9 +74,10 @@ function world(start = 1_000_000) {
 }
 
 describe("the faces", () => {
-  const faces: ConfirmFace[] = ["idle", "confirming", "pending", "done", "error"];
+  const faces: ConfirmFace[] = ["idle", "confirming", "counting", "pending", "done", "error"];
   const events: ConfirmEvent[] = [
     "open",
+    "begin",
     "cancel",
     "confirm",
     "resolve",
@@ -104,6 +107,26 @@ describe("the faces", () => {
     expect(nextFace("pending", "confirm")).toBe("pending");
     expect(nextFace("done", "confirm")).toBe("done");
     expect(nextFace("idle", "confirm")).toBe("idle");
+  });
+
+  test("a countdown starts from the question, can be stopped, and ends in the work", () => {
+    expect(nextFace("confirming", "begin")).toBe("counting");
+    expect(nextFace("counting", "cancel")).toBe("idle");
+    expect(nextFace("counting", "confirm")).toBe("pending");
+    expect(nextFace("counting", "begin")).toBe("counting");
+    expect(nextFace("idle", "begin")).toBe("idle");
+    expect(nextFace("pending", "begin")).toBe("pending");
+  });
+
+  test("the countdown option is off, three seconds, or a whole number of seconds", () => {
+    expect(resolveCountdown(undefined)).toBe(0);
+    expect(resolveCountdown(false)).toBe(0);
+    expect(resolveCountdown(true)).toBe(COUNTDOWN_DEFAULT_S);
+    expect(resolveCountdown(5)).toBe(5);
+    expect(resolveCountdown(2.9)).toBe(2);
+    expect(resolveCountdown(0)).toBe(0);
+    expect(resolveCountdown(-3)).toBe(0);
+    expect(resolveCountdown(Number.NaN)).toBe(0);
   });
 
   test("Cancel cannot interrupt the work, and nothing but open leaves rest", () => {
@@ -416,7 +439,7 @@ describe("ConfirmMorph on the server", () => {
     expect(slot(server(<ConfirmMorph label="x" />), "confirm-morph")).toContain("inline-flex");
   });
 
-  test("every size keeps the height of its Button on the question", () => {
+  test("every size sets the height of the surface and the size of its buttons", () => {
     const heights = {
       xs: "h-(--ok-control-xs)",
       sm: "h-(--ok-control-sm)",
@@ -427,9 +450,42 @@ describe("ConfirmMorph on the server", () => {
     } as const;
     for (const [size, height] of Object.entries(heights)) {
       const html = server(<ConfirmMorph open size={size as keyof typeof heights} label="x" />);
-      expect(slot(html, "confirm-morph-question")).toContain(height);
+      expect(slot(html, "confirm-morph-surface")).toContain(height);
       expect(slot(html, "confirm-morph")).toContain(`data-size="${size}"`);
     }
+  });
+
+  test("a state given from outside shows that face whatever the control does", () => {
+    const html = server(<ConfirmMorph state="counting" countdown={4} label="x" />);
+    expect(slot(html, "confirm-morph")).toContain('data-face="counting"');
+    expect(html).toContain('data-slot="confirm-morph-countdown"');
+    expect(html).toContain("Starting in");
+    expect(html).toContain("confirm-morph-seconds");
+    expect(slot(server(<ConfirmMorph state="done" label="x" />), "confirm-morph")).toContain(
+      'data-face="done"',
+    );
+  });
+
+  test("a countdown speaks its words and the seconds, and numerals follow the option", () => {
+    expect(en.confirmMorphCounting).toContain("{label}");
+    expect(en.confirmMorphCounting).toContain("{n}");
+    expect(ar.confirmMorphCounting).toContain("{label}");
+    expect(ar.confirmMorphCounting).toContain("{n}");
+    expect(ar.confirmMorphCountdown).toMatch(/[\u0600-\u06FF]/);
+    const html = server(
+      <MessagesProvider lang="ar">
+        <ConfirmMorph state="counting" countdown={3} label="x" />
+      </MessagesProvider>,
+    );
+    expect(html).toContain("يبدأ خلال");
+    expect(html).toContain(">3</span>");
+    const indic = server(
+      <MessagesProvider lang="ar">
+        <ConfirmMorph state="counting" countdown={3} numerals="arabic" label="x" />
+      </MessagesProvider>,
+    );
+    expect(indic).toContain(">٣</span>");
+    expect(indic).toContain("٣. اضغط");
   });
 
   test("a disabled control disables its button, and a question is not shown for it", () => {
@@ -508,7 +564,9 @@ describe("the source", () => {
       ...source.matchAll(/\brounded(?:-[a-z0-9]+)*(?:-\([^)\s"]+\)|-\[[^\]\s"]+\]|-[a-z0-9]+)?/g),
     ].map((match) => match[0]);
     for (const radius of radii)
-      expect(radius).toMatch(/^rounded-(\(--ok-radius-[a-z-]+\)|\[inherit\])$/);
+      expect(radius).toMatch(
+        /^rounded-(\(--ok-radius-[a-z-]+\)|\[inherit\]|\[var\(--ok-radius-self,var\(--ok-radius-control\)\)\]|\[max\(0px,calc\(var\(--ok-radius-self,var\(--ok-radius-control\)\)-0\.125rem\)\)\])$/,
+      );
   });
 
   test("classes are written whole, never built from a template", () => {
@@ -525,7 +583,8 @@ describe("the source", () => {
   test("it honors reduced motion, and the width is the only thing that moves", () => {
     expect(source).toContain("useReducedMotion");
     expect(source).toContain('reducedMotion="user"');
-    expect(source).toContain("SPRING_SWAP");
+    expect(source).toContain("SPRING_GROW");
+    expect(source).toContain("SPRING_SHRINK");
   });
 
   test("the exiting face cannot be reached", () => {

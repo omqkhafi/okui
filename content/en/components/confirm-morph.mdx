@@ -1,6 +1,6 @@
 ---
 title: Confirm Morph
-description: A button for a sensitive action that turns into its own question in place, with Cancel and Confirm beside a prompt instead of a dialog, an optional hold to confirm, a timeout with a progress bar, a working face, a result with Undo, an error with Retry, six sizes, and a width that can be reserved or stretched.
+description: A button for a sensitive action that turns into its own question in place, with Cancel and Confirm beside a prompt instead of a dialog, an optional hold to confirm or countdown before it runs, a timeout with a progress bar, a working face, a result with Undo, an error with Retry, six sizes, and a width that can be reserved or stretched.
 kind: component
 group: components
 order: 3.5
@@ -53,42 +53,47 @@ The root is a `div` with `data-slot="confirm-morph"`, `data-face` (`idle`, `conf
 
 <PropsTable>
 
-| Prop                  | Type                                                                | Default                 | Description                                                                                                                     |
-| --------------------- | ------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `label`               | `ReactNode`                                                         | required                | The text of the first button.                                                                                                   |
-| `icon`                | `ReactNode`                                                         | none                    | An icon before the label of the first button.                                                                                   |
-| `prompt`              | `ReactNode`                                                         | "Are you sure?"         | The question the control turns into.                                                                                            |
-| `confirmLabel`        | `string`                                                            | "Confirm"               | The name of the Confirm button.                                                                                                 |
-| `confirmIcon`         | `ReactNode`                                                         | none                    | An icon before the name of the Confirm button.                                                                                  |
-| `cancelLabel`         | `string`                                                            | "Cancel"                | The name of the Cancel button.                                                                                                  |
-| `pendingLabel`        | `string`                                                            | "Working…"              | Shown beside the spinner while `onConfirm` runs.                                                                                |
-| `doneLabel`           | `string`                                                            | "Done"                  | The result when it worked.                                                                                                      |
-| `errorLabel`          | `string`                                                            | "Couldn’t finish"       | The result when it failed.                                                                                                      |
-| `retryLabel`          | `string`                                                            | "Retry"                 | The button on the error that runs the action again.                                                                             |
-| `undoLabel`           | `string`                                                            | "Undo"                  | The button on the result. It shows only with `onUndo`.                                                                          |
-| `undoingLabel`        | `string`                                                            | "Restoring…"            | Shown beside the spinner while `onUndo` runs.                                                                                   |
-| `variant`             | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive"` | `"default"`             | The look of the first button. `destructive` also makes the answer destructive.                                                  |
-| `tone`                | `"default" \| "destructive"`                                        | from `variant`          | The color of the answer. `destructive` for an action that destroys something.                                                   |
-| `size`                | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`                | `"default"`             | The size of every face. The height never changes.                                                                               |
-| `fullWidth`           | `boolean`                                                           | `false`                 | Fills its container, and the question shares that width.                                                                        |
-| `reserve`             | `boolean`                                                           | `false`                 | Holds the width of the question, so nothing beside the control moves.                                                           |
-| `holdToConfirm`       | `boolean \| number`                                                 | `false`                 | Confirm must be held. `true` is one second; a number is that many milliseconds.                                                 |
-| `timeout`             | `number \| false`                                                   | `6000`                  | Milliseconds before an unanswered question, or an error, returns to rest. `0` or `false`: never.                                |
-| `timeoutProgress`     | `boolean`                                                           | `false`                 | A bar under the question that counts the timeout down.                                                                          |
-| `resultTimeout`       | `number \| false`                                                   | `2500`, `6000` for Undo | Milliseconds the result stays. `0` skips the result and returns to rest.                                                        |
-| `closeOnOutsidePress` | `boolean`                                                           | `true`                  | A press outside the control cancels the question.                                                                               |
-| `closeOnBlur`         | `boolean`                                                           | `true`                  | The focus leaving the control cancels the question.                                                                             |
-| `open`                | `boolean`                                                           | none                    | Controls whether the question is shown.                                                                                         |
-| `defaultOpen`         | `boolean`                                                           | `false`                 | Starts with the question shown.                                                                                                 |
-| `onOpenChange`        | `(open, { reason }) => void`                                        | none                    | Called when the question opens or closes. `reason` is `trigger`, `cancel`, `escape`, `outside`, `blur`, `timeout` or `confirm`. |
-| `onConfirm`           | `() => void \| Promise<unknown>`                                    | none                    | Runs on Confirm. A promise shows the working face; a rejection shows the error.                                                 |
-| `onUndo`              | `() => void \| Promise<unknown>`                                    | none                    | Adds Undo to the result.                                                                                                        |
-| `onCancel`            | `() => void`                                                        | none                    | Called when the question is cancelled, however it was.                                                                          |
-| `onError`             | `(error) => void`                                                   | none                    | Called with what `onConfirm` or `onUndo` threw or rejected with.                                                                |
-| `disabled`            | `boolean`                                                           | `false`                 | Disables the first button, and closes a question that is open.                                                                  |
-| `agentConfirm`        | `boolean \| string`                                                 | `true`                  | For the Confirm button of a destructive answer: `false` leaves the mark off, a string replaces its sentence.                    |
-| `announcement`        | `string`                                                            | built in                | What a screen reader hears when the question opens, in place of the built-in sentence.                                          |
-| `className`           | `string`                                                            | none                    | Merged last, on the root.                                                                                                       |
+| Prop                  | Type                                                                     | Default                 | Description                                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `label`               | `ReactNode`                                                              | required                | The text of the first button.                                                                                                   |
+| `icon`                | `ReactNode`                                                              | none                    | An icon before the label of the first button.                                                                                   |
+| `prompt`              | `ReactNode`                                                              | "Are you sure?"         | The question the control turns into.                                                                                            |
+| `confirmLabel`        | `string`                                                                 | "Confirm"               | The name of the Confirm button.                                                                                                 |
+| `confirmIcon`         | `ReactNode`                                                              | none                    | An icon before the name of the Confirm button.                                                                                  |
+| `cancelLabel`         | `string`                                                                 | "Cancel"                | The name of the Cancel button.                                                                                                  |
+| `pendingLabel`        | `string`                                                                 | "Working…"              | Shown beside the spinner while `onConfirm` runs.                                                                                |
+| `doneLabel`           | `string`                                                                 | "Done"                  | The result when it worked.                                                                                                      |
+| `errorLabel`          | `string`                                                                 | "Couldn’t finish"       | The result when it failed.                                                                                                      |
+| `retryLabel`          | `string`                                                                 | "Retry"                 | The button on the error that runs the action again.                                                                             |
+| `undoLabel`           | `string`                                                                 | "Undo"                  | The button on the result. It shows only with `onUndo`.                                                                          |
+| `undoingLabel`        | `string`                                                                 | "Restoring…"            | Shown beside the spinner while `onUndo` runs.                                                                                   |
+| `variant`             | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive"`      | `"default"`             | The look of the first button. `destructive` also makes the answer destructive.                                                  |
+| `tone`                | `"default" \| "destructive"`                                             | from `variant`          | The color of the answer. `destructive` for an action that destroys something.                                                   |
+| `size`                | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`                     | `"default"`             | The size of every face. The height never changes.                                                                               |
+| `fullWidth`           | `boolean`                                                                | `false`                 | Fills its container, and the question shares that width.                                                                        |
+| `reserve`             | `boolean`                                                                | `false`                 | Holds the width of the question, so nothing beside the control moves.                                                           |
+| `holdToConfirm`       | `boolean \| number`                                                      | `false`                 | Confirm must be held. `true` is one second; a number is that many milliseconds.                                                 |
+| `countdown`           | `boolean \| number`                                                      | `false`                 | Confirm starts a countdown, and Cancel or Escape can stop it. `true` is three seconds; a number is that many seconds.           |
+| `countdownLabel`      | `string`                                                                 | "Starting in"           | The words before the seconds of a countdown.                                                                                    |
+| `numerals`            | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali"`          | `"latin"`               | The digits of the seconds in a countdown.                                                                                       |
+| `timeout`             | `number \| false`                                                        | `6000`                  | Milliseconds before an unanswered question, or an error, returns to rest. `0` or `false`: never.                                |
+| `timeoutProgress`     | `boolean`                                                                | `false`                 | A bar under the question that counts the timeout down.                                                                          |
+| `resultTimeout`       | `number \| false`                                                        | `2500`, `6000` for Undo | Milliseconds the result stays. `0` skips the result and returns to rest.                                                        |
+| `closeOnOutsidePress` | `boolean`                                                                | `true`                  | A press outside the control cancels the question.                                                                               |
+| `closeOnBlur`         | `boolean`                                                                | `true`                  | The focus leaving the control cancels the question.                                                                             |
+| `open`                | `boolean`                                                                | none                    | Controls whether the question is shown.                                                                                         |
+| `defaultOpen`         | `boolean`                                                                | `false`                 | Starts with the question shown.                                                                                                 |
+| `onOpenChange`        | `(open, { reason }) => void`                                             | none                    | Called when the question opens or closes. `reason` is `trigger`, `cancel`, `escape`, `outside`, `blur`, `timeout` or `confirm`. |
+| `state`               | `"idle" \| "confirming" \| "counting" \| "pending" \| "done" \| "error"` | none                    | Shows this face whatever the control is doing, for a page that drives it or a screenshot.                                       |
+| `onStateChange`       | `(state) => void`                                                        | none                    | Called each time the face changes.                                                                                              |
+| `onConfirm`           | `() => void \| Promise<unknown>`                                         | none                    | Runs on Confirm. A promise shows the working face; a rejection shows the error.                                                 |
+| `onUndo`              | `() => void \| Promise<unknown>`                                         | none                    | Adds Undo to the result.                                                                                                        |
+| `onCancel`            | `() => void`                                                             | none                    | Called when the question is cancelled, however it was.                                                                          |
+| `onError`             | `(error) => void`                                                        | none                    | Called with what `onConfirm` or `onUndo` threw or rejected with.                                                                |
+| `disabled`            | `boolean`                                                                | `false`                 | Disables the first button, and closes a question that is open.                                                                  |
+| `agentConfirm`        | `boolean \| string`                                                      | `true`                  | For the Confirm button of a destructive answer: `false` leaves the mark off, a string replaces its sentence.                    |
+| `announcement`        | `string`                                                                 | built in                | What a screen reader hears when the question opens, in place of the built-in sentence.                                          |
+| `className`           | `string`                                                                 | none                    | Merged last, on the root.                                                                                                       |
 
 </PropsTable>
 
@@ -127,6 +132,16 @@ The first button takes the look of a [Button](/components/button): `default`, `o
 The fill respects reduced motion: it still shows the time, which is information, but it drains back at once instead of on a spring.
 
 <ComponentPreview name="confirm-morph/hold" />
+
+## Countdown {/* #countdown */}
+
+`countdown` makes Confirm start a count instead of running the action. The prompt becomes "Starting in 3", the seconds swap with a small rise as they change, and a bar runs down under them. Cancel or Escape stops it, and Confirm runs the action at once. At zero the action runs and the usual working face follows. `true` is three seconds, and a number is that many seconds. It suits an action that is easy to regret a moment later and not worth a hold: the person gets a last chance without having to do anything to proceed.
+
+- **Choose between hold and countdown by who acts.** A hold asks for an effort to go on; a countdown asks for an effort to stop. Use a hold when a mistake is costly, and a countdown when the usual answer is yes.
+- **The seconds are spoken once,** when the countdown starts, with how to stop it, so a screen reader is not read a number a second. `numerals` writes them in Latin digits by default, or in Arabic-Indic and others.
+- **`countdownLabel` renames** the words before the seconds, for "Sending in" or "Deleting in".
+
+<ComponentPreview name="confirm-morph/countdown" />
 
 ## Timeout {/* #timeout */}
 
@@ -184,26 +199,28 @@ The place where a Confirm Morph does best: a row with an action at its end. The 
 
 ## Keyboard {/* #keyboard */}
 
-| Key                   | What it does                                                                                   |
-| --------------------- | ---------------------------------------------------------------------------------------------- |
-| Enter or Space        | On the first button, asks. On Confirm, answers yes. On Cancel, Undo or Retry, presses it.      |
-| Enter or Space (held) | On Confirm with `holdToConfirm`, fills it while held. Letting go early cancels the hold.       |
-| Escape                | Cancels the question and returns focus to the first button, or dismisses a result or an error. |
-| Tab and Shift + Tab   | Moves between Cancel and Confirm. Moving the focus out of the control cancels the question.    |
+| Key                   | What it does                                                                                                    |
+| --------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Enter or Space        | On the first button, asks. On Confirm, answers yes. On Cancel, Undo or Retry, presses it.                       |
+| Enter or Space (held) | On Confirm with `holdToConfirm`, fills it while held. Letting go early cancels the hold.                        |
+| Escape                | Cancels the question or the countdown and returns focus to the first button, or dismisses a result or an error. |
+| Tab and Shift + Tab   | Moves between Cancel and Confirm. Moving the focus out of the control cancels the question.                     |
 
 A key that is held down and repeats never answers: the question opens under the key that opened it, and a repeat must not confirm. A press on Confirm in the first 280 milliseconds is ignored for the same reason, which also protects a double click.
 
 ## Motion {/* #motion */}
 
-Only the width of the control moves. It follows the width of the face it shows on a spring, and every face sits against the start edge at its natural width, so text is never squeezed, stretched or pushed off its baseline. The face that leaves fades and blurs a little where it stood, and the new one comes in after it. The control never changes height.
+The control is one pill that changes what it holds. Its width follows the width of the face it shows on a spring: it grows with a little life and settles back more calmly when it shrinks. The surface changes with it, from the look of the first button to a quiet panel with an edge, and each button inside draws its own corner a little smaller than the pill's, so the two stay concentric at every size. Every face sits against the start edge at its natural width, so text is never squeezed, stretched or pushed off its baseline, and the control never changes height.
 
-Under reduced motion the width changes at once, there is no blur, and faces fade into each other. The spinner is slower, and the fill of a hold and the bar of a timeout still show their time.
+The face that leaves fades where it stood, and the parts of the new one come in one after another in reading order, each clearing a small blur. The check on a result pops in and draws itself. The seconds of a countdown rise into place. The fill of a hold and the bar of a timeout or countdown run on the time itself, and wait while the timer is held.
+
+Under reduced motion the width changes at once, there is no blur or rise, and faces simply fade into each other. The spinner is slower, and the fill of a hold and the bars still show their time.
 
 ## Accessibility {/* #accessibility */}
 
 - Every face is made of real buttons, with names: the first button, Cancel, Confirm, Undo and Retry. The question is a `group` named by its prompt.
 - **Focus follows the morph.** When the question opens, Confirm takes focus so Enter answers yes. While the action works, the root holds it, with `aria-busy`. On the result it goes to Undo if there is one, on an error to Retry, and when the control returns to rest it goes back to the first button. When the question is closed by a press somewhere else, focus stays where that press put it.
-- **A polite live region says what happened.** It says the question with how to answer it ("Delete Northwind? Choose Confirm, or press Escape to cancel."), then the working text, then the result, and "Undo is available" with a result that has Undo. `announcement` replaces the first sentence.
+- **A polite live region says what happened.** It says the question with how to answer it ("Delete Northwind? Choose Confirm, or press Escape to cancel."), then the countdown once, then the working text, then the result, and "Undo is available" with a result that has Undo. `announcement` replaces the first sentence.
 - A Confirm that must be held is described as "Press and hold". `data-agent-confirm` is on the Confirm of a destructive answer, so an agent needs a person for the one press that does harm.
 - Text is at 4.5:1 or more against the face it is on, in every tone and in light and dark, including the text over the fill of a hold. A test computes them from the theme.
 - A disabled control is a disabled button, out of the tab order. A question that is open when the control becomes disabled closes.
