@@ -69,6 +69,12 @@ const NAV = (size: CalendarSize) =>
 // page out of sight as the one that holds the state and takes the change.
 const HIDDEN = "sr-only";
 
+// The month grows with its name: a long one (September, a Hijri month) is not cut, and the floor
+// keeps a short one from making the header jump. The year is an input with no width of its own, so
+// it gets four digits and a chevron at the size of the text.
+const SELECT_WIDTH = (size: CalendarSize, combobox?: boolean) =>
+  combobox ? (size === "lg" ? "w-[5.5rem]" : "w-[4.5rem]") : "w-auto min-w-[6.5rem]";
+
 type BodyProps = {
   /** How many months are shown side by side. It must match `months` on the calendar. */
   months?: number;
@@ -120,7 +126,7 @@ function CalendarSelect({
           element.dispatchEvent(new Event("change", { bubbles: true }));
         }}
       >
-        <SelectTrigger aria-label={label} className={combobox ? "w-[4.5rem]" : "w-[6.5rem]"} />
+        <SelectTrigger aria-label={label} className={SELECT_WIDTH(size, combobox)} />
         <SelectContent className="min-w-0" />
       </Select>
     </span>
