@@ -14,6 +14,21 @@ related:
   - /components/icon
 ---
 
+## الاستخدام {/* #usage */}
+
+يثبّت تثبيت الصورة الرمزية معه الأساس والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`class-variance-authority` و`@hugeicons/core-free-icons`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد هو `avatar.tsx`، وفيه `Avatar` و`AvatarImage` و`AvatarFallback` و`AvatarBadge` و`AvatarGroup` و`AvatarGroupCount` و`avatarVariants` و`getInitials`.
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/okui/avatar";
+
+<Avatar name="Ada Lovelace">
+  <AvatarImage src="/ada.png" />
+  <AvatarFallback />
+</Avatar>;
+```
+
+الصورة الرمزية مبنية على أجزاء Avatar من UI SDK، فتعمل `render` و`onLoadingStatusChange` وخاصية `delay` في `AvatarFallback` كما تعمل هناك. وإن لم تكن للصورة الرمزية عناصر فرعية رسمت بديلها بنفسها.
+
 ## مرجع الواجهة {/* #api */}
 
 ### Avatar {/* #api-avatar */}
@@ -68,44 +83,29 @@ related:
 
 </PropsTable>
 
-## الاستخدام {/* #usage */}
-
-يثبّت تثبيت الصورة الرمزية معه الأساس والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`class-variance-authority` و`@hugeicons/core-free-icons`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد هو `avatar.tsx`، وفيه `Avatar` و`AvatarImage` و`AvatarFallback` و`AvatarBadge` و`AvatarGroup` و`AvatarGroupCount` و`avatarVariants` و`getInitials`.
-
-```tsx
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/okui/avatar";
-
-<Avatar name="Ada Lovelace">
-  <AvatarImage src="/ada.png" />
-  <AvatarFallback />
-</Avatar>;
-```
-
-الصورة الرمزية مبنية على أجزاء Avatar من UI SDK، فتعمل `render` و`onLoadingStatusChange` وخاصية `delay` في `AvatarFallback` كما تعمل هناك. وإن لم تكن للصورة الرمزية عناصر فرعية رسمت بديلها بنفسها.
-
-## أمثلة {/* #examples */}
-
-### المقاسات {/* #sizes */}
+## المقاسات {/* #sizes */}
 
 مقاس `sm` هو 24 بكسل، و`default` هو 32، و`lg` هو 40، و`xl` هو 56. وهي من رموز `--ok-avatar-sm` و`--ok-avatar-md` و`--ok-avatar-lg` و`--ok-avatar-xl`، فيغيّرها المشروع في مكان واحد.
 
 <ComponentPreview name="avatar/sizes" />
 
-### الشكل {/* #shape */}
+## الشكل {/* #shape */}
 
 نصف القطر افتراضيًا هو `--ok-radius-avatar`، وهو دائرة ما لم تقل خطة أشكال المشروع غير ذلك. و`shape="circle"` مستديرة دائمًا مهما كانت الخطة. و`shape="rounded"` تستعمل `--ok-radius-control`، فتطابق الزر المجاور. ونصف قطر في `className` يغلب الاثنين.
 
+### دائرة {/* #shape-circle */}
+
 <ComponentPreview name="avatar/shape-circle" />
+
+### مستدير {/* #shape-rounded */}
 
 <ComponentPreview name="avatar/shape-rounded" />
 
-### الحروف الأولى والرمز العام {/* #initials */}
+## الحروف الأولى {/* #initials */}
 
-أعطِ الصورة الرمزية `name` فيعرض البديل حروفها الأولى، والاسم الكامل نصًا مخفيًا بصريًا. وبلا اسم وبلا عناصر فرعية يعرض رمز المستخدم المرسوم بـ `Icon`. ولا يعرض علامة استفهام أبدًا.
+أعطِ الصورة الرمزية `name` فيعرض البديل حروفها الأولى، والاسم الكامل نصًا مخفيًا بصريًا.
 
 <ComponentPreview name="avatar/initials" />
-
-<ComponentPreview name="avatar/glyph" />
 
 الدالة `getInitials(name)` مصدَّرة لمن يحتاج الحروف نفسها:
 
@@ -115,67 +115,125 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/okui/avatar";
 
 وتُرسم الحروف العربية بينها فاصل غير واصل، فيبقى الحرفان حرفين. أما `getInitials` نفسها فتعيد الحروف دون إضافة.
 
-### حالات الصورة {/* #states */}
+## الرمز العام {/* #glyph */}
+
+بلا اسم وبلا عناصر فرعية يعرض البديل رمز المستخدم المرسوم بـ `Icon`. ولا يعرض علامة استفهام أبدًا.
+
+<ComponentPreview name="avatar/glyph" />
+
+## حالات الصورة {/* #states */}
 
 يظهر البديل حتى تُحمَّل الصورة. ثم تظهر الصورة تدريجيًا في 200 ملّي ثانية، بـ CSS وحده: فالصورة المخزّنة من قبل تظهر فورًا دون وميض البديل، ولا يحدث أي تدرّج مع تقليل الحركة. وللجذر تعبئة خافتة فلا يظهر فراغ أبدًا.
 
+### محمَّلة {/* #state-loaded */}
+
+يتنحى البديل للصورة حين تُحمَّل.
+
 <ComponentPreview name="avatar/state-loaded" />
+
+### فاشلة {/* #state-error */}
 
 وإن فشلت الصورة بقي البديل. وتخبر `onLoadingStatusChange` بالحالة: `idle` أو `loading` أو `loaded` أو `error`، وتحمل الصورة القيمة نفسها في `data-loading-status`.
 
 <ComponentPreview name="avatar/state-error" />
 
+### بديل مؤجَّل {/* #state-delayed */}
+
 و`delay` في `AvatarFallback` تنتظر ذلك العدد من الملّي ثانية قبل إظهار البديل، فلا تومض الحروف أولًا حين تصل الصورة سريعًا.
 
 <ComponentPreview name="avatar/state-delayed" />
 
-### كزر {/* #interactive */}
+## كزر {/* #interactive */}
 
 `render={<button type="button" />}` تجعل الجذر زرًا، والرابط كذلك. وتأخذ اسمها المتاح من `name` منذ البداية، فهي مسمّاة أثناء تحميل الصورة وإن لم تُحمَّل أبدًا. وإن أعطيت `aria-label` أو `aria-labelledby` خاصًا بك استُعمل بدلًا منه.
 
 <ComponentPreview name="avatar/interactive" />
 
-### شارة الحالة {/* #badge */}
+## شارة الحالة {/* #badge */}
 
 `AvatarBadge` نقطة عند الزاوية السفلية في نهاية السطر، بحلقة بلون الخلفية. ويتبع حجمها حجم الصورة الرمزية. و`label` هي بديلها النصي، فاللون وحده لا يقول الحالة، وفي التطوير تحذّر مرة واحدة إن غابت. وحدّد اللون بصنف، والافتراضي `bg-success`.
 
 <ComponentPreview name="avatar/badge" />
 
-### المجموعة {/* #group */}
+## المجموعة {/* #group */}
 
 `AvatarGroup` تُراكب صورها بهوامش منطقية، فيبدأ التكديس من بداية السطر في الاتجاهين. وتُعطى `size` لكل صورة فيها. وهي `role="group"` وتحتاج `aria-label` أو `aria-labelledby`، وفي التطوير تحذّر مرة واحدة إن لم يوجد أي منهما.
 
+### متراكبة {/* #group-overlap */}
+
 <ComponentPreview name="avatar/group" />
+
+### المقاسات {/* #group-sizes */}
 
 <ComponentPreview name="avatar/group-sizes" />
 
-### العدد {/* #count */}
+## العدد {/* #count */}
 
-يعرض `AvatarGroupCount` الصيغة `+N`. وهي نص من اليسار إلى اليمين، فتبقى علامة الزائد أمام الرقم في الاتجاه من اليمين إلى اليسار. وهو وحده عنصر عادي.
+يعرض `AvatarGroupCount` الصيغة `+N`. وهي نص من اليسار إلى اليمين، فتبقى علامة الزائد أمام الرقم في الاتجاه من اليمين إلى اليسار.
+
+### عدد عادي {/* #count-plain */}
+
+وهو وحده عنصر عادي.
 
 <ComponentPreview name="avatar/group-count" />
+
+### زر التوسيع {/* #count-expand */}
 
 ومع `onClick` يصير زرًا اسمه «عرض المزيد +2» وبعد ضبط `expanded` يصير اسمه «عرض أقل». والمجموعة لا تتوسع بنفسها: التطبيق هو الذي يقرر أي الصور يعرض ويحفظ الحالة.
 
 <ComponentPreview name="avatar/group-expand" />
 
-### الانفراج عند التمرير {/* #parting */}
+## الانفراج والدخول {/* #parting */}
 
-مرّر المؤشر على صورة في مجموعة فتتنحى جاراتها، كلٌّ بعيدًا عنها، في اتجاه الصفحة. وهو بـ CSS وحده، بمحددات الأشقاء ومتغير `--ok-dir`. ولا يعمل إلا لمؤشر يستطيع التمرير، ولا يعمل أبدًا مع تقليل الحركة.
+حركتان تخصان المجموعة، وكلتاهما بـ CSS وحده.
+
+### الانفراج عند التمرير {/* #parting-hover */}
+
+مرّر المؤشر على صورة في مجموعة فتتنحى جاراتها، كلٌّ بعيدًا عنها، في اتجاه الصفحة. وهو بمحددات الأشقاء ومتغير `--ok-dir`. ولا يعمل إلا لمؤشر يستطيع التمرير، ولا يعمل أبدًا مع تقليل الحركة.
 
 <ComponentPreview name="avatar/group-parting" />
 
+### إضافة صورة {/* #parting-add */}
+
 والصورة التي تُضاف إلى مجموعة تكبر من 0.6 إلى 1 في 0.18 ثانية بـ `@starting-style`. أما الصور التي تبدأ بها المجموعة فلا تتحرك.
 
-### خطط الأشكال {/* #presets */}
+<ComponentPreview name="avatar/group-add" />
+
+## خطط الأشكال {/* #presets */}
 
 `data-ok-shape` في المشروع يحدد نصف قطر كل ما تحته. وتقرأ الصورة الرمزية والبطاقة السمة نفسها.
 
+### حاد {/* #preset-sharp */}
+
 <ComponentPreview name="avatar/preset-sharp" />
+
+### مستدير {/* #preset-rounded */}
 
 <ComponentPreview name="avatar/preset-rounded" />
 
+### حبّة {/* #preset-pill */}
+
 <ComponentPreview name="avatar/preset-pill" />
+
+## في السياق {/* #context */}
+
+### سلسلة تعليقات {/* #context-comments */}
+
+كل صورة رمزية مسمّاة باسم صاحبها وفيها شارة حالة ببديل نصي. وتُقسَّم السلسلة بفواصل، وللكاتب شارة.
+
+<ComponentPreview name="avatar/context-comments" />
+
+### مشاركة مستند {/* #context-share */}
+
+مجموعة تقول من له الوصول، وعددها زر يعرض الباقين. وتحتها حقل ومدخل لدعوة شخص جديد.
+
+<ComponentPreview name="avatar/context-share" />
+
+### ترويسة تطبيق {/* #context-header */}
+
+الصورة الرمزية زر مسمّى باسم صاحبها منذ أول عرض، بجانب زر إشعارات فيه عدد.
+
+<ComponentPreview name="avatar/context-header" />
 
 ## إمكانية الوصول {/* #accessibility */}
 
@@ -188,3 +246,29 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/okui/avatar";
 ## من اليمين إلى اليسار {/* #rtl */}
 
 الشارة عند نهاية السطر، فهي في الأسفل جهة اليسار في الاتجاه من اليمين إلى اليسار. ويتبع تراكب المجموعة واتجاه الانفراج وترتيب الصور اتجاه الصفحة. ويبقى الزائد في `+3` أمام الرقم. بدّل اتجاه الصفحة من شريط الأدوات لتراه.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### كيف أسمّي صورة رمزية؟ {/* #faq-1 */}
+
+أعطها name. فهو البديل النصي للصورة ومصدر الحروف الأولى والاسم المتاح حين تكون زرًا. وبلا اسم لا اسم لها، فسمِّ ما يحويها بدلًا من ذلك.
+
+### ماذا تعرض الصورة الرمزية حين لا توجد صورة؟ {/* #faq-2 */}
+
+الحروف الأولى من اسمها، أو رمز مستخدم حين لا اسم لها. ولا تعرض علامة استفهام أبدًا. ويبقى البديل أيضًا إن فشل تحميل الصورة.
+
+### هل يمكن أن تكون الصورة الرمزية زرًا أو رابطًا؟ {/* #faq-3 */}
+
+نعم. استعمل render لتجعل الجذر زرًا أو عنصر رابط. وتأخذ اسمها من name منذ البداية، فلها اسم والصورة ما زالت تُحمَّل.
+
+### لماذا تحتاج المجموعة إلى تسمية؟ {/* #faq-4 */}
+
+للمجموعة دور group، ويقرأ قارئ الشاشة اسمها قبل الصور التي فيها. أعطها aria-label أو aria-labelledby مثل فريق التصميم. وفي التطوير تحذّر مرة واحدة إن لم يوجد أي منهما.
+
+### كيف أعرض من لم يتسع لهم المكان؟ {/* #faq-5 */}
+
+استعمل AvatarGroupCount مع count ليعرض علامة زائد ورقمًا. وإن أعطيته onClick صار زرًا يوسّع المجموعة. والمجموعة لا تتوسع بنفسها، فصفحتك تحفظ الحالة وتقرر أي الصور تعرض.
+
+### كيف تُصنع الحروف الأولى للأسماء العربية؟ {/* #faq-6 */}
+
+حرفان لكلمتين أو أكثر، وحرف لكلمة مفردة، وتُتجاوز «ال» في أول الكلمة. وتحسم لغةُ الكلمة الأولى الأمر، وتعيد getInitials الحروف نفسها التي تراها.

@@ -14,6 +14,24 @@ related:
   - /components/separator
 ---
 
+## Usage {/* #usage */}
+
+Installing Badge also installs Foundation and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item has two files: `badge.tsx` holds `Badge`, `BadgeCount` and `badgeVariants`, and `badge-animated.tsx` holds the animated content, which `badge.tsx` loads only when a badge is `animated`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. The status
+  variants read the `success`, `warning`, `info` and `danger` color pairs, which
+  `@okui/theme-neutral` defines. With your own theme, define the four pairs.
+</Callout>
+
+```tsx
+import { Badge } from "@/components/okui/badge";
+
+<Badge variant="success">Paid</Badge>;
+```
+
+Badge is a plain `span` with `data-slot="badge"` and `data-variant`. It is built on UI SDK's `mergeProps` and `renderElement`, so `render` works. It takes no focus and answers no pointer unless it is a link.
+
 ## API reference {/* #api */}
 
 ### Badge {/* #api-badge */}
@@ -38,83 +56,73 @@ Other props of a `span` pass through. `badgeVariants` is exported for a link or 
 
 A `bdi` with `dir="ltr"` and tabular digits, for a count among other text. Badge wraps a lone count in one by itself.
 
-## Usage {/* #usage */}
-
-Installing Badge also installs Foundation and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item has two files: `badge.tsx` holds `Badge`, `BadgeCount` and `badgeVariants`, and `badge-animated.tsx` holds the animated content, which `badge.tsx` loads only when a badge is `animated`.
-
-<Callout type="note" title="Prerequisites">
-  The `@okui` registry must be in your `components.json`, as the installation page shows. The status
-  variants read the `success`, `warning`, `info` and `danger` color pairs, which
-  `@okui/theme-neutral` defines. With your own theme, define the four pairs.
-</Callout>
-
-```tsx
-import { Badge } from "@/components/okui/badge";
-
-<Badge variant="success">Paid</Badge>;
-```
-
-Badge is a plain `span` with `data-slot="badge"` and `data-variant`. It is built on UI SDK's `mergeProps` and `renderElement`, so `render` works. It takes no focus and answers no pointer unless it is a link.
-
-## Examples {/* #examples */}
-
-### Variants {/* #variants */}
+## Variants {/* #variants */}
 
 The six of shadcn: `default`, `secondary`, `destructive`, `outline`, `ghost` and `link`. `ghost` and `link` have no fill, so they are for a badge that is a link.
 
 <ComponentPreview name="badge/variants" />
 
-### Statuses {/* #statuses */}
+## Statuses {/* #statuses */}
 
 `success`, `warning` and `info` join `destructive`. Each is a fill with its own text color from the status token pairs, and `destructive` is the `danger` pair: the same two colors. A status always has text, and an icon helps: color alone is never the message.
 
 <ComponentPreview name="badge/statuses" />
 
-### Sizes {/* #sizes */}
+## Sizes {/* #sizes */}
 
 `default` is 20 px high and `lg` is 24 px. There is no `sm` yet. The text is centered in the box in Latin and in Arabic.
 
 <ComponentPreview name="badge/sizes" />
 
-### With an icon {/* #icon */}
+## Full width {/* #full-width */}
+
+`fullWidth` fills the width of the container, for a status banner at the top of a narrow panel or a list of states of the same width.
+
+<ComponentPreview name="badge/full-width" />
+
+## With an icon {/* #icon */}
 
 Mark an icon with `data-icon="inline-start"` or `"inline-end"`. The padding on that side is 6 px instead of 8, written with the flow of the page, so it is the same in both directions. Icons are 12 px (`size-3`) unless they set their own size, and they are spaced from the text by 4 px. A directional icon flips in right-to-left through `Icon`.
 
 <ComponentPreview name="badge/icon" />
 
-### As a link {/* #link */}
+## As a link {/* #link */}
 
 `render={<a href="…" />}` makes the badge another element and keeps its look. Hover and the focus ring belong to the link only: a badge that is not a link never changes under the pointer and never takes focus.
 
 <ComponentPreview name="badge/link" />
 
-### Counts {/* #count */}
+## Hover and focus {/* #hover */}
+
+Only a link badge answers the pointer: a faint overlay of the text color for the filled variants, an accent fill for `ghost`, and an underline for `link`. Text stays at 4.5:1 or more over each hover state. The focus ring is the 3 px ring of the other controls, offset by 2 px, and the badge never clips it.
+
+## Counts {/* #count */}
 
 A child that is only a count (`+3`, `12`, `99+`, `-2`, `40%`) is wrapped as left-to-right text, so the sign stays in front of the digit in right-to-left. Without it the page's direction would show `+3` as `3+`. Use `BadgeCount` for a count among other text.
 
 <ComponentPreview name="badge/count" />
 
-### Animated status change {/* #animated */}
+## Animated status change {/* #animated */}
 
 Add `animated` and give `contentKey` the status. When the key changes, the old content rolls out with a short blur and the new rolls in, the width follows on a spring, and a polite announcement says the new text once. The loading icon is `ok-spinner`, which spins with CSS only.
 
 <ComponentPreview name="badge/animated" />
 
-### Shape presets {/* #shapes */}
+## Shape presets {/* #shapes */}
 
-The radius comes from `--ok-radius-badge`, so the project's `data-ok-shape` decides: a pill by default and in `pill`, square in `sharp`, and the `radius-md` corner in `rounded`. The same attribute sets the Button and the Checkbox.
+The radius comes from `--ok-radius-badge`, so the project's `data-ok-shape` decides: a pill by default and in `pill`, square in `sharp`, and the `radius-md` corner in `rounded`. The same attribute sets the Button and the Checkbox. A project token set on the same element wins over the preset, and a `className` radius such as `rounded-sm` wins over both.
 
-<ComponentPreview name="badge/shape-sharp" />
-
-<ComponentPreview name="badge/shape-rounded" />
+### Pill {/* #shape-pill */}
 
 <ComponentPreview name="badge/shape-pill" />
 
-A project token set on the same element wins over the preset, and a `className` radius such as `rounded-sm` wins over both.
+### Rounded {/* #shape-rounded */}
 
-## Hover and focus {/* #hover */}
+<ComponentPreview name="badge/shape-rounded" />
 
-Only a link badge answers the pointer: a faint overlay of the text color for the filled variants, an accent fill for `ghost`, and an underline for `link`. Text stays at 4.5:1 or more over each hover state. The focus ring is the 3 px ring of the other controls, offset by 2 px, and the badge never clips it.
+### Sharp {/* #shape-sharp */}
+
+<ComponentPreview name="badge/shape-sharp" />
 
 ## Labels and meaning {/* #labels */}
 
@@ -123,6 +131,32 @@ Meaning is never carried by color alone. A status badge always has visible text,
 ## Arabic {/* #arabic */}
 
 Arabic text gets no letter-spacing and a taller line height. The words sit in the middle of the 20 and 24 px boxes in Estedad, the font of this site and the first name in `--ok-font-sans`. A font with a very tall ascent can put them a little low; set `className` padding on that badge, or load Estedad.
+
+## In context {/* #context */}
+
+### Order statuses {/* #context-orders */}
+
+A status in each row of a list. Every badge has a word and an icon, so a person who cannot tell the colors apart still reads the state.
+
+<ComponentPreview name="badge/context-orders" />
+
+### Counts in navigation {/* #context-nav */}
+
+A count at the end of a row, pushed to the inline-end with `ms-auto`. Each is a different variant to show how a count can be quiet or loud.
+
+<ComponentPreview name="badge/context-nav" />
+
+### A label on a plan {/* #context-plan */}
+
+One badge names the plan, and another carries the saving, next to a price that stays left-to-right.
+
+<ComponentPreview name="badge/context-plan" />
+
+### Roles in a team {/* #context-team */}
+
+A role is a short label at the end of a row, and an invitation that is still open is a warning.
+
+<ComponentPreview name="badge/context-team" />
 
 ## The animated badge {/* #motion */}
 
@@ -143,3 +177,29 @@ Arabic text gets no letter-spacing and a taller line height. The words sit in th
 ## RTL {/* #rtl */}
 
 Padding for an icon at an edge, and the order of icon and text, follow the flow of the page. A count keeps its sign in front of the digit. Switch the page direction in the toolbar to see it.
+
+## FAQ {/* #faq */}
+
+### Can a badge be clicked? {/* #faq-1 */}
+
+Only as a link. Render it as an anchor and it gets hover and a focus ring. A plain badge never takes focus and never answers the pointer, so use a Button when the action is more than a link.
+
+### How do I show a status without relying on color? {/* #faq-2 */}
+
+Give every status badge visible text, and an icon if it helps. The text carries the meaning and the color only supports it. In development a status badge with no text prints a warning.
+
+### How do I name an icon-only badge? {/* #faq-3 */}
+
+Give it an aria-label. A badge with only an icon and a label becomes an image role, since a plain span cannot be named. Icons themselves are hidden from assistive technology.
+
+### Why does a count keep its sign in front of the digit in Arabic? {/* #faq-4 */}
+
+A child that is only a count is wrapped as left-to-right text. Without that, a right-to-left page would show a plus sign after the digit. For a count among other words, use BadgeCount.
+
+### Does the animated badge cost anything when I do not use it? {/* #faq-5 */}
+
+No. The animated content is a second file that loads the first time a badge has animated set. A page of static badges downloads none of it.
+
+### How do I change the corner shape? {/* #faq-6 */}
+
+Set the shape preset on the project, with data-ok-shape on an element, and every badge below it follows. For one badge, pass a radius class in className, which wins over the preset.

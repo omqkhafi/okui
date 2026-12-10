@@ -14,6 +14,23 @@ related:
   - /components/radio-group
 ---
 
+## Usage {/* #usage */}
+
+Installing Card also installs Foundation and adds `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `card.tsx`, with `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` and `cardTargetClass`. It has no behavior library: every part is a plain `div`.
+
+```tsx
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/okui/card";
+
+<Card>
+  <CardHeader>
+    <CardTitle>Project update</CardTitle>
+  </CardHeader>
+  <CardContent>Three tasks were finished.</CardContent>
+</Card>;
+```
+
+Every part is optional and they can be used in any order. The parts are spaced by `--card-spacing`, which the size sets, and the radius comes from `--ok-radius-surface`.
+
 ## API reference {/* #api */}
 
 ### Card {/* #api-card */}
@@ -42,58 +59,55 @@ related:
 
 The other parts take the props of a `div`. `cardTargetClass` and `cardVariants` are exported.
 
-## Usage {/* #usage */}
+## Anatomy {/* #anatomy */}
 
-Installing Card also installs Foundation and adds `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `card.tsx`, with `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`, `cardVariants` and `cardTargetClass`. It has no behavior library: every part is a plain `div`.
-
-```tsx
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/okui/card";
-
-<Card>
-  <CardHeader>
-    <CardTitle>Project update</CardTitle>
-  </CardHeader>
-  <CardContent>Three tasks were finished.</CardContent>
-</Card>;
-```
-
-Every part is optional and they can be used in any order. The parts are spaced by `--card-spacing`, which the size sets, and the radius comes from `--ok-radius-surface`.
-
-## Examples {/* #examples */}
-
-### Anatomy {/* #anatomy */}
+A Card is a header, a content area and a footer, each optional. The header holds a title, a description and an action.
 
 <ComponentPreview name="card/basic" />
 
-### Sizes {/* #sizes */}
+## Sizes {/* #sizes */}
 
 `default` spaces the parts by 24 px and `sm` by 16 px. Both are the same `--card-spacing` with a different value, so a part you write yourself can use `p-(--card-spacing)` and follow the size.
 
+### Default {/* #size-default */}
+
 <ComponentPreview name="card/size-default" />
+
+### Small {/* #size-sm */}
 
 <ComponentPreview name="card/size-sm" />
 
-### Muted {/* #muted */}
+## Variants {/* #variants */}
 
-`variant="muted"` is a quiet fill with no edge, for a card on a busy surface.
+`variant` is a card with an edge, or a quiet fill with no edge for a card on a busy surface.
+
+### Default {/* #variant-default */}
+
+<ComponentPreview name="card/variant-default" />
+
+### Muted {/* #variant-muted */}
 
 <ComponentPreview name="card/variant-muted" />
 
-### Header action {/* #action */}
+## Header action {/* #action */}
 
-`CardAction` inside `CardHeader` is placed in its own column at the inline end, spanning the title and the description. It follows the direction of the page, so it is on the left in right-to-left. The footer is a row in the same direction.
+`CardAction` inside `CardHeader` is placed in its own column at the inline end, spanning the title and the description. It follows the direction of the page, so it is on the left in right-to-left.
 
 <ComponentPreview name="card/header-action" />
 
+## Footer {/* #footer */}
+
+The footer is a row in the same direction as the page, for the actions that finish the card.
+
 <ComponentPreview name="card/footer" />
 
-### Title as a heading {/* #heading */}
+## Title as a heading {/* #heading */}
 
 `CardTitle` is a `div` by default, since a card does not know where it sits in the outline of the page. `as` makes it an `h2`, `h3` or `h4`.
 
 <ComponentPreview name="card/heading" />
 
-### Interactive {/* #interactive */}
+## Interactive {/* #interactive */}
 
 `interactive` is for a card that answers to the pointer as a whole: the border and the shadow change on hover, the card is pressed in a little (`--ok-press-scale-surface`, through `ok-press`) and color changes take 200 ms. Under reduced motion there is no scale.
 
@@ -109,23 +123,29 @@ The card itself never takes focus and is not a tab stop. The control inside it i
   `container-type`: it would become the box the control stretches over.
 </Callout>
 
-### Selected {/* #selected */}
+## Selected {/* #selected */}
 
 `selected` is a look and nothing else: a primary edge and a ring. The control inside the card owns the state, so the card sets no ARIA and announces nothing. `selected` takes `true`, `false` or `"auto"`, which follows a control inside that has `data-checked`.
 
 <ComponentPreview name="card/selected" />
 
-### Choice card {/* #choice */}
+## Choice card {/* #choice */}
 
 A choice card is a Field around a Checkbox or a Radio Group item, in a card that is `interactive` with `selected="auto"`. The control is named by its Field, stretched over the card with `cardTargetClass`, and announces its own state once.
 
+### With a checkbox {/* #choice-checkbox */}
+
 <ComponentPreview name="card/choice-checkbox" />
+
+### With a radio group {/* #choice-radio */}
 
 With a Radio Group, each card follows its own radio and the arrow keys move between the cards: the group is a single tab stop.
 
 <ComponentPreview name="card/choice-radio" />
 
-### With an avatar {/* #profile */}
+## In context {/* #context */}
+
+### A profile {/* #profile */}
 
 An Avatar in a card gets the ring of its badge in the color of the card.
 
@@ -133,7 +153,21 @@ An Avatar in a card gets the ring of its badge in the color of the card.
 
 ### A settings card {/* #settings */}
 
+A form in a card: a Switch for each setting, named by its Field, and one Button to save.
+
 <ComponentPreview name="card/settings" />
+
+### An order summary {/* #context-checkout */}
+
+A Card, Separators between the groups of lines, a Badge for the discount and a Button to finish. The amounts stay left-to-right in either direction.
+
+<ComponentPreview name="card/context-checkout" />
+
+### An empty state {/* #context-empty */}
+
+A muted card with one sentence that says what is missing and one action to fix it.
+
+<ComponentPreview name="card/context-empty" />
 
 ## Accessibility {/* #accessibility */}
 
@@ -146,3 +180,25 @@ An Avatar in a card gets the ring of its badge in the color of the card.
 ## RTL {/* #rtl */}
 
 The header action and the order of the footer follow the direction of the page, with no code of their own. The spacing is symmetric. Switch the page direction in the toolbar to see it.
+
+## FAQ {/* #faq */}
+
+### Why is a card not focusable? {/* #faq-1 */}
+
+A card is a surface, not a control. Making it a tab stop would add a stop that does nothing on its own. Put the link or the button inside, and stretch it over the card with cardTargetClass, so the whole card is clickable and the one control takes the focus.
+
+### How do I make a whole card a link? {/* #faq-2 */}
+
+Set interactive on the Card, then put an anchor in the title with cardTargetClass. The anchor is the only tab stop and is what a screen reader meets, and the card shows a focus ring when it has focus.
+
+### Does a card announce that it is selected? {/* #faq-3 */}
+
+No. Selected changes the look only. The checkbox or radio inside owns the state and announces it once, so set selected to auto and let the card follow it.
+
+### What level should the card title be? {/* #faq-4 */}
+
+It is a plain div until you decide, because a card does not know where it sits in the outline of the page. Use the as prop to make it an h2, h3 or h4 that fits the headings around it.
+
+### How do I change the spacing? {/* #faq-5 */}
+
+Use the size prop, which sets the card spacing to 24 px for default or 16 px for sm. A part you write yourself can use the same variable and follow the size.

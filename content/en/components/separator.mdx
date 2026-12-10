@@ -14,6 +14,22 @@ related:
   - /components/badge
 ---
 
+## Usage {/* #usage */}
+
+Installing Separator also installs Foundation, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Separator } from "@/components/okui/separator";
+
+<Separator />;
+```
+
+Separator is built on the UI SDK Separator. `orientation`, `decorative` and `render` pass through, and `className` is merged last, so a class such as `h-0.5` replaces the thickness. It is one line from the border color token. It is not a replacement for the separators that belong to other components: `ButtonGroupSeparator` and `FieldSeparator` stay where they are, and installing Button or Field never installs Separator.
+
 ## API reference {/* #api */}
 
 ### Separator {/* #api-separator */}
@@ -35,23 +51,9 @@ related:
 
 A `div` with `data-slot="separator"` and `data-orientation`. Other props of the UI SDK Separator pass through.
 
-## Usage {/* #usage */}
+## Orientation {/* #orientation */}
 
-Installing Separator also installs Foundation, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
-
-<Callout type="note" title="Prerequisites">
-  The `@okui` registry must be in your `components.json`, as the installation page shows.
-</Callout>
-
-```tsx
-import { Separator } from "@/components/okui/separator";
-
-<Separator />;
-```
-
-Separator is built on the UI SDK Separator. `orientation`, `decorative` and `render` pass through, and `className` is merged last, so a class such as `h-0.5` replaces the thickness. It is one line from the border color token. It is not a replacement for the separators that belong to other components: `ButtonGroupSeparator` and `FieldSeparator` stay where they are, and installing Button or Field never installs Separator.
-
-## Examples {/* #examples */}
+`orientation` is `horizontal` (the default) or `vertical`.
 
 ### Horizontal {/* #horizontal */}
 
@@ -71,43 +73,47 @@ The same line between links in a row. It is a line at least one em tall, so it a
 
 <ComponentPreview name="separator/links" />
 
-### In a menu-like list {/* #menu */}
+## In a list {/* #menu */}
 
-Inside a list the line sits in its own `<li aria-hidden="true">`, so the list stays a valid list and counts its items, not its lines. A decorative separator is `role="none"`, which a list does not accept as a direct child.
+`render` renders another element in its place. Inside a list the line sits in its own `<li aria-hidden="true">`, so the list stays a valid list and counts its items, not its lines. A decorative separator is `role="none"`, which a list does not accept as a direct child.
 
 <ComponentPreview name="separator/menu" />
 
-### Words in the line {/* #label */}
+## Words in the line {/* #label */}
 
 `label` puts words in the line, like the "or" between two ways to sign in. The lines on each side keep following `decorative` and the words are read as text. It is for a horizontal separator; a vertical one ignores it. With `label`, `className` lands on the row that holds the lines and the words.
 
 <ComponentPreview name="separator/label" />
 
-#### Where the words sit {/* #label-align */}
+## Where the words sit {/* #label-align */}
 
 `labelAlign` puts the words at the `start`, the `center` (the default) or the `end` of the line, in the writing direction, so `start` is the right edge in a right-to-left page. At the start or the end the short line is a stub and the long one fills the rest.
 
 <ComponentPreview name="separator/label-align" />
 
-### Dashed and dotted {/* #variants */}
+## Dashed and dotted {/* #variants */}
 
 `variant` is `solid` (the default), `dashed` or `dotted`, in either orientation. A dashed or dotted line is drawn as a border, so it takes the border color and `className` can still change its color or thickness.
 
 <ComponentPreview name="separator/variants" />
 
-### Stronger line {/* #strong */}
+## Stronger line {/* #strong */}
 
 `strong` uses the strong border color for a line that has to stand out on a busy surface. It falls back to the normal border color in a theme without one.
 
 <ComponentPreview name="separator/strong" />
 
-### Decorative and semantic {/* #semantic */}
+## Thickness and color {/* #thickness */}
+
+`className` is merged last, so a class replaces the thickness or the color: `h-0.5` for a horizontal line and `w-0.5` for a vertical one, and a background class for the color.
+
+<ComponentPreview name="separator/thickness" />
+
+## Decorative or semantic {/* #decorative */}
 
 The "or" between two sign-in methods says the methods are separate in words, so its lines are decorative. The line between the plan and the seats says there is a boundary, so it is announced.
 
 <ComponentPreview name="separator/semantic" />
-
-## Decorative or semantic {/* #decorative */}
 
 A **decorative** separator has `role="none"` and no `aria-orientation`: a screen reader skips it. A **semantic** separator has `role="separator"` and `aria-orientation`, and is announced. Both are built and tested, and the default is **decorative** for now.
 
@@ -118,6 +124,26 @@ const SEPARATOR_DECORATIVE = true;
 ```
 
 Set it to `false` to make every Separator in the project semantic unless it passes `decorative`. A prop on one Separator always wins over the constant. Which default is better for screen reader users is still to be confirmed with a real screen reader.
+
+## In context {/* #context */}
+
+### A sign-in card {/* #context-signin */}
+
+Words in the line divide a passkey from the email form, and a plain line separates the form from the link to create an account.
+
+<ComponentPreview name="separator/context-signin" />
+
+### An invoice {/* #context-invoice */}
+
+A strong line under the heading and before the total, a dashed line between the work lines, and a plain one before the tax. Each weight says how much the line divides.
+
+<ComponentPreview name="separator/context-invoice" />
+
+### A profile with figures {/* #context-profile */}
+
+Vertical lines divide the figures of one row and take its height, and a horizontal one divides the row from the details.
+
+<ComponentPreview name="separator/context-profile" />
 
 ## Keyboard {/* #keyboard */}
 
@@ -137,3 +163,25 @@ None, and no sound. There is no `motion` in this item.
 ## RTL {/* #rtl */}
 
 Nothing to set. The line is symmetric, and the margins you give it with `mx-*` are the same on both sides. In right-to-left a row reads from the right, so the order of what the line divides follows the page.
+
+## FAQ {/* #faq */}
+
+### Should a separator be announced by a screen reader? {/* #faq-1 */}
+
+By default it is not: it is decorative and the content around it carries the meaning. Pass decorative as false when the line marks a real boundary that a person should hear, such as the line between a plan and its seats.
+
+### How do I put words in the line? {/* #faq-2 */}
+
+Use the label prop, for example the word or between two ways to sign in. The lines on each side follow the decorative setting and the words are read as text. It works for a horizontal separator only.
+
+### Why is my vertical separator not visible? {/* #faq-3 */}
+
+A vertical separator takes the height of its row, so the row must be a flex container with a height from its content or its own height. Put it in a flex row next to the items it divides.
+
+### Can I use a separator inside a list? {/* #faq-4 */}
+
+Yes. Render it as a list item with aria-hidden, so the list stays valid and still counts its items and not its lines. A decorative separator has the none role, which a list does not accept as a direct child.
+
+### Does a separator take focus? {/* #faq-5 */}
+
+Never. It has no tabindex and Tab passes over it. A line that resizes panels is a splitter, which needs a value and is a different component.
