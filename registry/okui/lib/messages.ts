@@ -154,6 +154,8 @@ export type Messages = {
   /** What a Slider warns when a `variant` is asked of what it cannot draw: an upright inline or ruler, a range ruler, or children. */
   sliderLookFallback: string;
   meterNeedsName: string;
+  /** The name of the button a Popover shows in its corner with `showClose`. */
+  popoverClose: string;
   /** The name of a Color picker that has no label of its own. */
   colorPicker: string;
   /** The name of a color channel, in a number input, a slider or the spoken value of the area. */
@@ -359,6 +361,7 @@ export const en: Messages = {
   meterNeedsName: "A Meter needs a label or an aria-label to be read by a screen reader.",
   colorPicker: "Color",
   colorChannel: {
+  popoverClose: "Close",
     hue: "Hue",
     saturation: "Saturation",
     brightness: "Brightness",
@@ -563,6 +566,7 @@ export const ar: Messages = {
   colorPicker: "اللون",
   colorChannel: {
     hue: "الصبغة",
+  popoverClose: "إغلاق",
     saturation: "التشبّع",
     brightness: "السطوع",
     lightness: "الإضاءة",

@@ -1076,6 +1076,28 @@
       ]
     },
     {
+      "name": "popover",
+      "type": "registry:component",
+      "title": "Popover",
+      "description": "Rich content in a panel beside its trigger, for a small task that belongs to the thing it opens from: a title and a description that name the dialog, a form, a list or a short menu of buttons. Opens by press, shortcut or hover, on any of the four sides and three alignments (start and end follow the page direction), with offsets, collision padding, an opt-in arrow, an anchor other than the trigger, modal, trap-focus or non-modal behavior, focus control, a dismissal that can be refused, a corner close button, a controller with a payload for one panel serving a whole list, a bottom sheet on touch screens, and an enter and exit that is a fade only under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/popover.tsx",
+          "type": "registry:component",
+          "target": "components/okui/popover.tsx"
+        }
+      ]
+    },
+    {
       "name": "calendar",
       "type": "registry:component",
       "title": "Calendar",

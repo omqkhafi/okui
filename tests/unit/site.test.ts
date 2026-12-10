@@ -297,6 +297,7 @@ describe("navigation and search", () => {
         "/components/skeleton",
         "/components/loader",
         "/components/tooltip",
+        "/components/popover",
         "/components/float",
         "/themes",
         "/themes/generator",

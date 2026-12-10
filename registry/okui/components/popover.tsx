@@ -1,0 +1,283 @@
+// SPDX-License-Identifier: Apache-2.0
+"use client";
+
+import { Cancel01Icon } from "@hugeicons/core-free-icons";
+import {
+  createPopoverController,
+  Popover as PopoverPrimitive,
+  PopoverArrow as PopoverArrowPrimitive,
+  PopoverClose as PopoverClosePrimitive,
+  PopoverContent as PopoverContentPrimitive,
+  PopoverDescription as PopoverDescriptionPrimitive,
+  PopoverShortcut as PopoverShortcutPrimitive,
+  PopoverTitle as PopoverTitlePrimitive,
+  PopoverTrigger as PopoverTriggerPrimitive,
+  type PopoverContentState,
+} from "@ui-sdk/react/popover";
+import * as React from "react";
+
+import { buttonVariants } from "@/components/okui/button";
+import { Icon } from "@/components/okui/icon";
+import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
+import { useMessages } from "@/hooks/okui/use-messages";
+import { cn } from "@/lib/utils";
+
+// PopoverAnchor lets an element other than the trigger be what the content lines up with. The
+// Popover holds the element, and the content reads it unless it was given an `anchor` of its own.
+type AnchorContextValue = {
+  anchor: HTMLElement | null;
+  setAnchor: (node: HTMLElement | null) => void;
+};
+
+const AnchorContext = React.createContext<AnchorContextValue | null>(null);
+
+type PopoverProps = React.ComponentProps<typeof PopoverPrimitive>;
+
+/**
+ * Rich content in a panel beside its trigger, opened by a press, by a keyboard shortcut or, with
+ * `openOnHover`, by resting the pointer. Closed by Escape, a press outside, focus leaving or a
+ * Close part. `modal` makes the page inert (`true`), only traps Tab (`"trap-focus"`) or leaves the
+ * page alone (`false`, the default). `presentation="auto"` turns it into a sheet on a small touch
+ * screen, and `"sheet"` always does.
+ */
+function Popover(props: PopoverProps) {
+  const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
+  const value = React.useMemo(() => ({ anchor, setAnchor }), [anchor]);
+  return (
+    <AnchorContext.Provider value={value}>
+      <PopoverPrimitive {...props} />
+    </AnchorContext.Provider>
+  );
+}
+
+type PopoverTriggerProps = React.ComponentProps<typeof PopoverTriggerPrimitive>;
+
+/** The button that opens the popover. `render` takes the element to use, usually a Button. */
+function PopoverTrigger(props: PopoverTriggerProps) {
+  return <PopoverTriggerPrimitive {...props} />;
+}
+
+/**
+ * An element the popover lines up with in place of its trigger, such as a field a small button
+ * beside it opens a panel for. The element it renders must have a box of its own.
+ */
+function PopoverAnchor({ ref, ...props }: React.ComponentProps<"div">) {
+  const context = React.useContext(AnchorContext);
+  const composed = useComposedRefs<HTMLDivElement>(context?.setAnchor, ref);
+  return <div data-slot="popover-anchor" ref={composed} {...props} />;
+}
+
+// The panel: a raised surface with the edge of a card, as wide as a small form. A sheet fills the
+// width and loses its lower corners and its shadow, and gets a handle to swipe by. The enter and
+// exit are Foundation's `ok-popup`, so reduced motion keeps only a fade. `flex` is set only while the
+// panel is shown: a `display` of its own would replace the browser's `display: none` for a closed one.
+const POPUP = [
+  "group/popup ok-popup ok-text pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-3 [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-4 text-sm whitespace-normal text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]",
+  "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(1rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none",
+  "data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge)",
+].join(" ");
+
+// A panel with an arrow cannot clip, or the arrow's tip would be cut: scrolling goes on an inner
+// element there. Without one the panel scrolls itself when it does not fit.
+const CLIP = "overflow-auto";
+const NO_CLIP = "overflow-visible data-[presentation=sheet]:overflow-auto";
+
+type PopoverContentProps<Payload = unknown> = Omit<
+  React.ComponentProps<typeof PopoverContentPrimitive<Payload>>,
+  "className" | "children"
+> & {
+  className?: string;
+  /** What is in the panel. A function receives its state, whose `payload` is the one of the trigger that opened it. */
+  children?: React.ReactNode | ((state: PopoverContentState<Payload>) => React.ReactNode);
+  /** A pointer toward the trigger, on the side the panel landed on. Off by default. */
+  arrow?: boolean;
+  /** A close button in the corner of the panel, named from the page's language. Off by default. */
+  showClose?: boolean;
+};
+
+/**
+ * The panel. `side` is `bottom` by default and takes `inline-start` and `inline-end`, which follow
+ * the page direction; `align` `start` and `end` do too. It flips to the other side, or shifts along
+ * it, when there is no room. Give it a `PopoverTitle` and a `PopoverDescription`, or an
+ * `aria-label`, so the dialog has a name.
+ */
+function PopoverContent<Payload = unknown>({
+  className,
+  children,
+  arrow = false,
+  showClose = false,
+  side = "bottom",
+  align = "center",
+  // The arrow's tip reaches about 7px past the edge, so it needs a wider gap than the bare panel.
+  sideOffset = arrow ? 12 : 8,
+  collisionPadding = 8,
+  arrowPadding = 12,
+  anchor,
+  ...props
+}: PopoverContentProps<Payload>) {
+  const context = React.useContext(AnchorContext);
+  const messages = useMessages();
+
+  const extras = (
+    <>
+      {showClose ? (
+        <PopoverClosePrimitive
+          aria-label={messages.popoverClose}
+          data-slot="popover-close-button"
+          className={cn(
+            buttonVariants({ variant: "ghost", size: "icon-sm" }),
+            "absolute end-2 top-2",
+          )}
+        >
+          <Icon icon={Cancel01Icon} />
+        </PopoverClosePrimitive>
+      ) : null}
+      {arrow ? <PopoverArrow /> : null}
+    </>
+  );
+
+  return (
+    <PopoverContentPrimitive<Payload>
+      {...props}
+      side={side}
+      align={align}
+      sideOffset={sideOffset}
+      collisionPadding={collisionPadding}
+      arrowPadding={arrowPadding}
+      anchor={anchor ?? context?.anchor ?? undefined}
+      className={cn(
+        POPUP,
+        arrow ? NO_CLIP : CLIP,
+        // The title leaves room for the close button, which sits over the corner.
+        showClose && "[--ok-popover-title-end:1.75rem]",
+        className,
+      )}
+    >
+      {typeof children === "function" ? (
+        (state: PopoverContentState<Payload>) => (
+          <>
+            {children(state)}
+            {extras}
+          </>
+        )
+      ) : (
+        <>
+          {children}
+          {extras}
+        </>
+      )}
+    </PopoverContentPrimitive>
+  );
+}
+
+// The arrow is a square turned 45 degrees, the color of the panel, with the panel's edge on the two
+// sides that show. UI SDK puts --arrow-offset on the content: how far along the edge the trigger's
+// center is. The arrow's own direction is pinned to ltr, so its logical offsets are the edge
+// offsets whatever the page direction is. The square is 0.625rem and the panel's edge 1px, so the
+// start is half the square and the edge before the measured offset. A sheet has no trigger to point
+// at, so it has no arrow.
+const ARROW = [
+  "pointer-events-none absolute size-2.5 rotate-45 rounded-[1px] border-(--ok-edge) bg-popover [--arrow-from:calc(var(--arrow-offset)-0.3125rem-1px)] [direction:ltr]",
+  "group-data-[presentation=sheet]/popup:hidden",
+  "data-[side=top]:-bottom-1.5 data-[side=top]:start-(--arrow-from) data-[side=top]:border-e data-[side=top]:border-b",
+  "data-[side=bottom]:-top-1.5 data-[side=bottom]:start-(--arrow-from) data-[side=bottom]:border-s data-[side=bottom]:border-t",
+  "data-[side=left]:-end-1.5 data-[side=left]:top-(--arrow-from) data-[side=left]:border-e data-[side=left]:border-t",
+  "data-[side=right]:-start-1.5 data-[side=right]:top-(--arrow-from) data-[side=right]:border-s data-[side=right]:border-b",
+].join(" ");
+
+/**
+ * The arrow, for a panel that lays it out itself. `arrow` on `PopoverContent` adds this one, so use
+ * it only to move the arrow or restyle it.
+ */
+function PopoverArrow({ className, ...props }: React.ComponentProps<typeof PopoverArrowPrimitive>) {
+  return <PopoverArrowPrimitive {...props} className={cn(ARROW, className)} />;
+}
+
+/** The popover's name: a level 2 heading, the one the dialog is named by. */
+function PopoverTitle({ className, ...props }: React.ComponentProps<typeof PopoverTitlePrimitive>) {
+  return (
+    <PopoverTitlePrimitive
+      {...props}
+      className={cn(
+        "m-0 text-base leading-snug font-semibold pe-(--ok-popover-title-end,0)",
+        className,
+      )}
+    />
+  );
+}
+
+/** What the popover is for, in a sentence or two. It describes the dialog to a screen reader. */
+function PopoverDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof PopoverDescriptionPrimitive>) {
+  return (
+    <PopoverDescriptionPrimitive
+      {...props}
+      className={cn("m-0 text-sm text-muted-foreground", className)}
+    />
+  );
+}
+
+/** The title and the description together, a little closer than the other children of the panel. */
+function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div data-slot="popover-header" className={cn("flex flex-col gap-1", className)} {...props} />
+  );
+}
+
+/** A row for the buttons that end the task, at the end of the line. */
+function PopoverFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="popover-footer"
+      className={cn("flex flex-wrap items-center justify-end gap-2", className)}
+      {...props}
+    />
+  );
+}
+
+/**
+ * A button that closes the popover. It is unstyled; `render` takes the element to use, usually a
+ * Button: `<PopoverClose render={<Button variant="outline" />}>Cancel</PopoverClose>`.
+ */
+function PopoverClose(props: React.ComponentProps<typeof PopoverClosePrimitive>) {
+  return <PopoverClosePrimitive {...props} />;
+}
+
+/**
+ * The keys of the trigger's `shortcut`, such as `⌘I` or `Ctrl+I`, inside the trigger. Keys read left
+ * to right and use Western digits in every language, so it keeps its own direction. It is hidden
+ * from assistive technology: the trigger carries `aria-keyshortcuts` instead.
+ */
+function PopoverShortcut({
+  className,
+  ...props
+}: React.ComponentProps<typeof PopoverShortcutPrimitive>) {
+  return (
+    <PopoverShortcutPrimitive
+      dir="ltr"
+      {...props}
+      className={cn(
+        "ms-2 inline-block whitespace-nowrap text-xs tabular-nums opacity-70 [unicode-bidi:isolate]",
+        className,
+      )}
+    />
+  );
+}
+
+export {
+  createPopoverController,
+  Popover,
+  PopoverAnchor,
+  PopoverArrow,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverFooter,
+  PopoverHeader,
+  PopoverShortcut,
+  PopoverTitle,
+  PopoverTrigger,
+};
+export type { PopoverContentProps, PopoverProps, PopoverTriggerProps };

@@ -72,6 +72,7 @@ export const ITEMS = [
   "skeleton",
   "loader",
   "tooltip",
+  "popover",
 ] as const;
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
@@ -230,6 +231,7 @@ import { Skeleton } from "${h.alias}components/okui/skeleton";
 import { Separator } from "${h.alias}components/okui/separator";
 import { Switch } from "${h.alias}components/okui/switch";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigger } from "${h.alias}components/okui/tooltip";
+import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "${h.alias}components/okui/popover";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
@@ -352,6 +354,14 @@ function Probe() {
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
+      <Popover>
+        <PopoverTrigger render={<Button />}>Share</PopoverTrigger>
+        <PopoverContent arrow showClose>
+          <PopoverTitle>Share</PopoverTitle>
+          <PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+          <PopoverClose render={<Button size="sm" />}>Done</PopoverClose>
+        </PopoverContent>
+      </Popover>
       <Separator orientation="vertical" decorative={false} />
       <AvatarGroup aria-label="Team">
         <Avatar name="Ada Lovelace">

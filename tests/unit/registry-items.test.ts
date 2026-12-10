@@ -59,6 +59,7 @@ describe("registry items", () => {
         "textarea",
         "toggle",
         "tooltip",
+        "popover",
         ...themeItems().map((item) => item.name),
       ].sort(),
     );
@@ -217,6 +218,22 @@ describe("registry items", () => {
     ]);
     expect(byName["tooltip"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/tooltip.tsx",
+    ]);
+  });
+
+  test("popover depends on the foundation, icon and button, and installs one file", () => {
+    expect(byName["popover"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+    ]);
+    expect(byName["popover"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["popover"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/popover.tsx",
     ]);
   });
 
