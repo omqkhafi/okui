@@ -535,6 +535,46 @@
       ]
     },
     {
+      "name": "float-button",
+      "type": "registry:component",
+      "title": "Float Button",
+      "description": "A Button kept in one place on the screen, and a speed dial that grows out of one float button. Built on Float and Button.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/float"],
+      "files": [
+        {
+          "path": "registry/okui/components/float-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/float-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "float",
+      "type": "registry:component",
+      "title": "Float",
+      "description": "Keeps anything in one of nine places on the screen or in a container: a button, a notice, a toolbar, a status chip. With a stack, show and hide motion, layers, and a hook for floats that appear after a scroll.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/float.tsx",
+          "type": "registry:component",
+          "target": "components/okui/float.tsx"
+        },
+        {
+          "path": "registry/okui/hooks/use-float-scroll.ts",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-float-scroll.ts"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:component",
       "title": "Label",

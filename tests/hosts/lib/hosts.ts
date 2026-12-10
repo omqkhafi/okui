@@ -42,6 +42,8 @@ export const ITEMS = [
   "icon",
   "feedback",
   "button",
+  "float",
+  "float-button",
   "label",
   "field",
   "input",
@@ -208,6 +210,8 @@ import { Label } from "${h.alias}components/okui/label";
 import { RadioGroup, RadioGroupItem } from "${h.alias}components/okui/radio-group";
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "${h.alias}components/okui/avatar";
 import { Badge } from "${h.alias}components/okui/badge";
+import { Float } from "${h.alias}components/okui/float";
+import { FloatButton } from "${h.alias}components/okui/float-button";
 import { Card, CardContent, CardHeader, CardTitle, cardTargetClass } from "${h.alias}components/okui/card";
 import { Loader } from "${h.alias}components/okui/loader";
 import { Skeleton } from "${h.alias}components/okui/skeleton";
@@ -313,6 +317,9 @@ function Probe() {
         </FieldGroup>
       </form>
       <Toggle variant="outline" size="sm" aria-label="Pin" />
+      <Float anchor="container" aria-label="Float">
+        <FloatButton aria-label="Add" />
+      </Float>
       <ToggleGroup aria-label="Formatting" multiple spacing={0} variant="outline">
         <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
         <ToggleGroupItem value="italic" disabled>

@@ -35,6 +35,7 @@ export type Messages = {
   confirmByPerson: string;
   iconButtonNeedsLabel: string;
   groupNeedsLabel: string;
+  floatGroupNeedsLabel: string;
   toggleNeedsLabel: string;
   toggleGroupNeedsLabel: string;
   badgeNeedsLabel: string;
@@ -184,6 +185,7 @@ export const en: Messages = {
   confirmByPerson: "A person must confirm this action",
   iconButtonNeedsLabel: "An icon-only Button needs an aria-label.",
   groupNeedsLabel: "A ButtonGroup needs an aria-label or aria-labelledby.",
+  floatGroupNeedsLabel: "A FloatGroup needs an aria-label or aria-labelledby.",
   toggleNeedsLabel: "An icon-only Toggle needs an aria-label.",
   toggleGroupNeedsLabel: "A ToggleGroup needs an aria-label or aria-labelledby.",
   badgeNeedsLabel: "An icon-only Badge needs an aria-label.",
@@ -319,6 +321,7 @@ export const ar: Messages = {
   confirmByPerson: "يجب أن يؤكد شخص هذا الإجراء",
   iconButtonNeedsLabel: "يحتاج الزر الذي يحوي أيقونة فقط إلى aria-label.",
   groupNeedsLabel: "تحتاج مجموعة الأزرار إلى aria-label أو aria-labelledby.",
+  floatGroupNeedsLabel: "تحتاج المجموعة العائمة إلى aria-label أو aria-labelledby.",
   toggleNeedsLabel: "يحتاج زر التبديل الذي يحوي أيقونة فقط إلى aria-label.",
   toggleGroupNeedsLabel: "تحتاج مجموعة أزرار التبديل إلى aria-label أو aria-labelledby.",
   badgeNeedsLabel: "تحتاج الشارة التي تحوي أيقونة فقط إلى aria-label.",
