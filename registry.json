@@ -1231,6 +1231,28 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:component",
+      "title": "Color Picker",
+      "description": "Chooses a color by dragging across an area and along sliders, typing any CSS color, picking a preset, saving colors, or taking one from the screen: in HSV, HSL, RGB or OKLCH with a gamut, an opacity slider, number fields per channel, a format button, a contrast readout against a background, a popover that opens from a swatch, a form value, and the parts to lay it out yourself.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/input"],
+      "files": [
+        {
+          "path": "registry/okui/components/color-picker.tsx",
+          "type": "registry:component",
+          "target": "components/okui/color-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "heat",
       "type": "registry:lib",
       "title": "Heat",

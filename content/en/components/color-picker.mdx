@@ -1,0 +1,269 @@
+---
+title: Color picker
+description: A Color picker chooses a color by dragging across an area and along sliders, typing any CSS color or picking a preset, in HSV, HSL, RGB or OKLCH, with opacity, number fields, saved colors, a format button, a contrast readout and a popover that opens from a swatch.
+kind: component
+group: components
+order: 13.8
+category: forms
+status: new
+item: color-picker
+example: color-picker/overview
+related:
+  - /components/slider
+  - /components/input
+  - /components/date-picker
+---
+
+## Usage {/* #usage */}
+
+A Color picker chooses a color for a brand, a theme, a label. Every part edits the same value, a CSS color string: an area for two channels at once, a slider per channel, a text field that reads any CSS color, number fields, presets and a button that takes a color from the screen. A person can reach the same color by dragging, by typing or by keys.
+
+Installing Color picker also installs Foundation, Icon, Button and Input, and adds `@ui-sdk/react`, `@ui-sdk/core` and the Hugeicons free pack. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `color-picker.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { ColorPicker } from "@/components/okui/color-picker";
+
+<ColorPicker label="Brand color" defaultValue="#0ea5e9" />;
+```
+
+A picker always has a value, so it never needs a "none" state. Without `defaultValue` it starts at black. `label` names it for a screen reader and, in a popover picker, is written beside the swatch; name an inline one that has no `label` with `aria-label`.
+
+To lay it out yourself, pass the parts as children. The picker is then only the root, and the area, the sliders, the swatch, the fields and the presets go where you put them.
+
+```tsx
+import {
+  ColorPicker,
+  ColorPickerArea,
+  ColorPickerInput,
+  ColorPickerSlider,
+  ColorPickerSwatch,
+} from "@/components/okui/color-picker";
+
+<ColorPicker label="Background" defaultValue="#22c55e">
+  <ColorPickerSwatch />
+  <ColorPickerArea />
+  <ColorPickerSlider channel="hue" />
+  <ColorPickerInput />
+</ColorPicker>;
+```
+
+## API reference {/* #api */}
+
+### ColorPicker {/* #api-color-picker */}
+
+The props of ColorPicker. It also takes the options of the UI SDK color picker.
+
+<PropsTable>
+
+| Prop                  | Type                                                                    | Default               | Description                                                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`               | `string`                                                                | none                  | The value, as any CSS color. Pass it with `onValueChange` to control the picker.                                                                      |
+| `defaultValue`        | `string`                                                                | `"#000000"`           | The value at first. A form reset returns to it.                                                                                                       |
+| `onValueChange`       | `(value, details) => void`                                              | none                  | Runs on every step of a drag or a key. `details.color` is the color, `details.reason` why it changed, and `details.cancel()` keeps the current value. |
+| `onValueCommit`       | `(value, details) => void`                                              | none                  | Runs once when the drag, the key press or the typed color ends. Save on this one.                                                                     |
+| `space`               | `"hsv" \| "hsl" \| "srgb" \| "oklch"`                                   | `"hsv"`               | The space the parts edit in, which decides their channels and what the value is written in.                                                           |
+| `format`              | `"hex" \| "srgb" \| "hsl" \| "oklch"`                                   | by the space          | How the value is written. HSV writes hex, and the other spaces their own CSS syntax.                                                                  |
+| `formatSwitch`        | `boolean`                                                               | `false`               | Adds a button that goes through hex, RGB, HSL and OKLCH, and writes the value in the one it shows.                                                    |
+| `gamut`               | `"srgb" \| "p3" \| false`                                               | `"srgb"`              | The colors the value can hold. A drag may pass the edge, and the value is the closest color inside it. `false` allows any color.                      |
+| `alpha`               | `boolean`                                                               | `false`               | Adds an opacity slider on a checkerboard, and a number field for it with `channels`.                                                                  |
+| `channels`            | `boolean`                                                               | `false`               | Adds a number field per channel of the space.                                                                                                         |
+| `input`               | `boolean`                                                               | `true`                | The text field that reads any CSS color on Enter or when it is left. Text that is not a color goes back to the value.                                 |
+| `eyeDropper`          | `boolean`                                                               | `true`                | The button that picks a color from the screen. It is hidden where the browser cannot.                                                                 |
+| `swatches`            | `string[]`                                                              | none                  | Preset colors, as any CSS colors.                                                                                                                     |
+| `saveable`            | `boolean`                                                               | `false`               | Lets a person save the color and shows the saved ones. It is also on when `savedColors` or `defaultSavedColors` is set.                               |
+| `savedColors`         | `string[]`                                                              | none                  | The saved colors, to control them with `onSavedColorsChange`.                                                                                         |
+| `defaultSavedColors`  | `string[]`                                                              | `[]`                  | The saved colors at first.                                                                                                                            |
+| `onSavedColorsChange` | `(colors: string[]) => void`                                            | none                  | Runs when a color is saved or removed.                                                                                                                |
+| `maxSaved`            | `number`                                                                | `7`                   | The most colors that can be saved. Past it the oldest goes.                                                                                           |
+| `contrast`            | `string`                                                                | none                  | The background the color will sit on, as any CSS color. Adds the contrast readout against it.                                                         |
+| `label`               | `string`                                                                | `"Color"`             | The name of the picker, written beside the swatch of a popover one.                                                                                   |
+| `popover`             | `boolean`                                                               | `false`               | Opens from a swatch instead of sitting in the page. On a small touch screen it opens as a sheet.                                                      |
+| `open`, `defaultOpen` | `boolean`                                                               | none                  | Whether a popover picker is open, to control it with `onOpenChange`.                                                                                  |
+| `side`, `align`       | `"top" \| "bottom" \| "start" \| "end"`, `"start" \| "center" \| "end"` | `"bottom"`, `"start"` | Where a popover picker opens. `start` and `end` follow the reading direction.                                                                         |
+| `size`                | `"sm" \| "default" \| "lg"`                                             | `"default"`           | How wide the picker is and how tall its area: 14, 18 or 22 rem.                                                                                       |
+| `variant`             | `"outline" \| "soft" \| "bare"`                                         | `"outline"`           | The look of the text field and the number fields, like every field.                                                                                   |
+| `focusRing`           | `boolean`                                                               | `false`               | Whether those fields draw a soft halo while they have the keyboard focus.                                                                             |
+| `name`, `form`        | `string`                                                                | none                  | The name the value submits under, and the id of a form it belongs to.                                                                                 |
+| `disabled`            | `boolean`                                                               | `false`               | The parts can be neither focused nor changed, and the value is not submitted.                                                                         |
+| `readOnly`            | `boolean`                                                               | `false`               | The parts stay focusable and the value is submitted, but nothing changes it.                                                                          |
+| `controller`          | `ColorPickerController`                                                 | none                  | Sets the value from anywhere with `setValue()`. Create one with `createColorPickerController()`.                                                      |
+| `children`            | `ReactNode`                                                             | the picker            | Your own layout, from the parts below.                                                                                                                |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part                      | Takes                                 | What it is                                                                                         |
+| ------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ColorPickerArea`         | `x`, `y`, `canvas`, `className`       | Two channels at once, with its thumb. `canvas` paints it pixel by pixel, and is on in OKLCH.       |
+| `ColorPickerSlider`       | `channel`, `orientation`, `className` | One channel along a track, with its thumb. The alpha channel is drawn on a checkerboard.           |
+| `ColorPickerSwatch`       | `className`                           | The color itself, named for a screen reader.                                                       |
+| `ColorPickerInput`        | `variant`, `focusRing`, `className`   | The text field that reads any CSS color.                                                           |
+| `ColorPickerChannelInput` | `channel`, `variant`, `focusRing`     | A number field for one channel, in the units people read it in.                                    |
+| `ColorPickerEyeDropper`   | `className`                           | The button that picks a color from the screen. It has `data-unsupported` where the browser cannot. |
+| `ColorPickerSwatches`     | `className`                           | A list of presets: one tab stop, and the arrow keys move between them.                             |
+| `ColorPickerSwatchItem`   | `value`                               | One preset, with `data-selected` while the picker holds its color, however either is written.      |
+
+</PropsTable>
+
+Every part also takes the props of the UI SDK part it is built on, such as `render` and a `className` or `children` that is a function of the part's state: `value`, `color`, `space`, `outOfGamut`, and the `channelValue` of a slider's thumb.
+
+### Styling {/* #api-styling */}
+
+The root sets `--ok-cp-width` and `--ok-cp-area`, the width of the picker and the height of its area; change either with a class on the root, `className="[--ok-cp-area:14rem]"`. The UI SDK writes `--color-picker-color` on every part, the color itself, for anything of your own that should show it. The area, the sliders, the thumbs, the swatches and the fields take the radius of a control, so the shape setting of the theme reaches them.
+
+## Overview {/* #overview */}
+
+An area for saturation and brightness, a slider for hue, a text field and presets. Drag, type, or use the keys.
+
+<ComponentPreview name="color-picker/overview" />
+
+## Popover {/* #popover */}
+
+`popover` shows a swatch with the name and the value beside it, and opens the picker from it. The popup grows out of the swatch and closes with Escape or a press outside, and on a small touch screen it opens as a sheet from the bottom. The swatch always shows the color being edited.
+
+<ComponentPreview name="color-picker/popover" />
+
+## Spaces {/* #spaces */}
+
+`space` decides what the area, the sliders and the number fields edit, and what the value is written in. `format` writes it another way, such as `format="hex"` in any space.
+
+### HSV {/* #spaces-hsv */}
+
+<ComponentPreview name="color-picker/spaces-hsv" />
+
+### HSL {/* #spaces-hsl */}
+
+<ComponentPreview name="color-picker/spaces-hsl" />
+
+### RGB {/* #spaces-srgb */}
+
+<ComponentPreview name="color-picker/spaces-srgb" />
+
+### OKLCH {/* #spaces-oklch */}
+
+<ComponentPreview name="color-picker/spaces-oklch" />
+
+## Opacity {/* #alpha */}
+
+`alpha` adds a slider for opacity, and with `channels` a number field for it. The value then holds its transparency, such as `#0ea5e9a6`, and the swatch and the slider show it over a checkerboard.
+
+<ComponentPreview name="color-picker/alpha" />
+
+## Presets {/* #swatches */}
+
+`swatches` is a list of colors to choose from. It is one tab stop with the arrow keys between the colors, and Enter picks one. The preset that looks the same as the value is marked, so `#0000ff` marks `rgb(0 0 255)`.
+
+<ComponentPreview name="color-picker/swatches" />
+
+## Saved colors {/* #saved */}
+
+`saveable` lets a person keep colors. The button beside the list saves the color being edited, and turns into a cross while that color is saved, which takes it out. Delete or Backspace on a saved color removes it too. Hold the list with `savedColors` and `onSavedColorsChange` to keep it between visits.
+
+<ComponentPreview name="color-picker/saved" />
+
+## Channels and formats {/* #channels */}
+
+### Channels {/* #channels-channels */}
+
+`channels` adds a number field per channel, in the units people read it in. Enter, leaving the field or its arrows set it.
+
+<ComponentPreview name="color-picker/channels" />
+
+### Format {/* #channels-format */}
+
+`formatSwitch` adds a button that goes through hex, RGB, HSL and OKLCH. The value, and what `onValueChange` receives, is written in the format the button shows.
+
+<ComponentPreview name="color-picker/format" />
+
+## Contrast {/* #contrast */}
+
+Pass the color the picker will sit on as `contrast`, and a readout shows the WCAG 2 contrast ratio of the color against it, a sample of the text on the background, and the grade: AAA from 7, AA from 4.5, AA large from 3. A translucent color is laid over the background first. A screen reader hears the ratio and the grade.
+
+<ComponentPreview name="color-picker/contrast" />
+
+## Gamut {/* #gamut */}
+
+A color stays inside sRGB unless `gamut` says otherwise. While a drag holds a color past the edge, the value is already the closest color inside and every part has `data-out-of-gamut`; once the drag ends the thumb moves there. `gamut="p3"` allows the wider range of most phones and laptops, and `false` any color.
+
+<ComponentPreview name="color-picker/gamut" />
+
+## Sizes {/* #sizes */}
+
+`size` sets how wide the picker is and how tall its area: `sm`, `default` or `lg`.
+
+<ComponentPreview name="color-picker/sizes" />
+
+## Look of the fields {/* #looks */}
+
+The text field and the number fields take `variant` and `focusRing`, like every text field, and a `FieldLookProvider` above them sets both for a whole form.
+
+### Outline {/* #looks-outline */}
+
+<ComponentPreview name="color-picker/looks-outline" />
+
+### Soft {/* #looks-soft */}
+
+<ComponentPreview name="color-picker/looks-soft" />
+
+### Bare {/* #looks-bare */}
+
+<ComponentPreview name="color-picker/looks-bare" />
+
+## Controlled {/* #controlled */}
+
+Pass `value` and update it in `onValueChange`, which runs on every step of a drag. `onValueCommit` runs once when the drag, the key press or the typed color ends, so it is the one to save on. A controller from `createColorPickerController()` sets the color from anywhere, as a person would.
+
+<ComponentPreview name="color-picker/controlled" />
+
+## Form {/* #form */}
+
+With a `name`, the picker submits its value in the format it is written in, such as `#f97316`. A form reset returns it to `defaultValue`, and a disabled picker submits nothing. A picker always has a value, so `required` only adds `data-required`.
+
+<ComponentPreview name="color-picker/form" />
+
+## Disabled and read-only {/* #states */}
+
+<ComponentPreview name="color-picker/states" />
+
+## Your own layout {/* #parts */}
+
+Give `ColorPicker` children and it is only the root. Put the parts where you want them, in any number: two sliders, a vertical slider beside a tall area, a swatch with no area at all.
+
+<ComponentPreview name="color-picker/parts" />
+
+## Accessibility {/* #accessibility */}
+
+- The picker is a group with a name. The thumb of the area and the thumb of each slider follow the WAI-ARIA slider pattern, and the area's thumb is named by both channels and where they stand, such as "Saturation 76%, Brightness 96%".
+- The presets follow the listbox pattern, and are named by their color. Each part is named in the language of the page.
+- Arrow keys move a thumb one step and Shift with an arrow ten; Page Up and Page Down move a tenth of the range, Home and End the ends. On the area, Left and Right move across and Up and Down move up and down. Each key press commits.
+- Enter reads the text field, and Escape puts its text back to the value. The contrast ratio and its grade are read, not only drawn.
+- The eye dropper is hidden where the browser cannot take a color from the screen.
+
+## RTL {/* #rtl */}
+
+The area and the sliders keep their direction in every page: a color runs from one corner to the other the same way for everyone, and a thumb sits on the side its gradient is drawn from. Everything around them follows the page: the swatch, the fields and the saved colors start at the right, the popover opens from the right edge of its swatch, and the text field keeps its color left to right, since a color value is code.
+
+## FAQ {/* #faq */}
+
+### Which format does the value come in? {/* #faq-1 */}
+
+By default hex in HSV, and the space's own CSS syntax in the others, such as `hsl(220 60% 50%)`. Set `format`, or use `formatSwitch` to let a person choose.
+
+### How do I keep the color in my own state? {/* #faq-2 */}
+
+Pass `value` and update it in `onValueChange`. Use `onValueCommit` to save, since `onValueChange` runs on every step of a drag.
+
+### How do I check that a color has enough contrast? {/* #faq-3 */}
+
+Pass the background it will sit on as `contrast`. The readout gives the WCAG 2 ratio and its grade as the color changes.
+
+### Can it hold a transparent color? {/* #faq-4 */}
+
+Yes. Add `alpha`, and the value keeps its opacity, such as `#0ea5e9a6`.

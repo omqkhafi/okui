@@ -1597,6 +1597,7 @@ function EmailField({
 
 export {
   EMAIL_DOMAINS,
+  fieldClass,
   Input,
   InputClear,
   InputGroup,

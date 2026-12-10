@@ -154,6 +154,42 @@ export type Messages = {
   /** What a Slider warns when a `variant` is asked of what it cannot draw: an upright inline or ruler, a range ruler, or children. */
   sliderLookFallback: string;
   meterNeedsName: string;
+  /** The name of a Color picker that has no label of its own. */
+  colorPicker: string;
+  /** The name of a color channel, in a number input, a slider or the spoken value of the area. */
+  colorChannel: Record<
+    | "hue"
+    | "saturation"
+    | "brightness"
+    | "lightness"
+    | "chroma"
+    | "red"
+    | "green"
+    | "blue"
+    | "alpha",
+    string
+  >;
+  /** The name of the area that edits two channels at once. */
+  colorArea: string;
+  /** The spoken value of the area's thumb: its two channels and where each stands. */
+  colorAreaValue: (x: string, y: string) => string;
+  /** The name of the text field that reads any CSS color. */
+  colorInput: string;
+  /** The name of the button that picks a color from the screen. */
+  colorEyeDropper: string;
+  /** The name of the list of preset colors. */
+  colorPresets: string;
+  /** The name of the list of colors a person saved. */
+  colorSaved: string;
+  /** The names of the button that saves the color, and of the one that takes it back out. */
+  colorSave: string;
+  colorUnsave: string;
+  /** The name of the button that changes the format the color is written in, and where it stands. */
+  colorFormat: (format: string) => string;
+  /** What a contrast readout says: the ratio, the grade it earns, and what it was measured against. */
+  colorContrast: (ratio: string, grade: string) => string;
+  colorContrastAgainst: string;
+  colorGrade: Record<"aaa" | "aa" | "aaLarge" | "fail", string>;
   /** What a Heatmap says for a cell that has no value. */
   heatmapNoData: string;
   /** The low end of a Heatmap's legend. */
@@ -321,6 +357,30 @@ export const en: Messages = {
   sliderLookFallback:
     "The inline look is horizontal and the ruler look is one thumb on a horizontal track; a Slider with children keeps its default look.",
   meterNeedsName: "A Meter needs a label or an aria-label to be read by a screen reader.",
+  colorPicker: "Color",
+  colorChannel: {
+    hue: "Hue",
+    saturation: "Saturation",
+    brightness: "Brightness",
+    lightness: "Lightness",
+    chroma: "Chroma",
+    red: "Red",
+    green: "Green",
+    blue: "Blue",
+    alpha: "Opacity",
+  },
+  colorArea: "Color area",
+  colorAreaValue: (x, y) => `${x}, ${y}`,
+  colorInput: "Color value",
+  colorEyeDropper: "Pick a color from the screen",
+  colorPresets: "Preset colors",
+  colorSaved: "Saved colors",
+  colorSave: "Save this color",
+  colorUnsave: "Remove this color from the saved ones",
+  colorFormat: (format) => `Written as ${format}. Change the format`,
+  colorContrast: (ratio, grade) => `Contrast ${ratio} to 1, ${grade}`,
+  colorContrastAgainst: "against background",
+  colorGrade: { aaa: "AAA", aa: "AA", aaLarge: "AA large", fail: "Fails" },
   heatmapNoData: "No data",
   heatmapLess: "Less",
   heatmapMore: "More",
@@ -500,6 +560,30 @@ export const ar: Messages = {
   sliderLookFallback:
     "الشكل المضمَّن أفقي، والمسطرة مقبض واحد على مسار أفقي، والشريط الذي له أبناء يبقى على شكله الافتراضي.",
   meterNeedsName: "يحتاج المقياس (Meter) إلى label أو aria-label ليقرأه قارئ الشاشة.",
+  colorPicker: "اللون",
+  colorChannel: {
+    hue: "الصبغة",
+    saturation: "التشبّع",
+    brightness: "السطوع",
+    lightness: "الإضاءة",
+    chroma: "النقاء",
+    red: "الأحمر",
+    green: "الأخضر",
+    blue: "الأزرق",
+    alpha: "التعتيم",
+  },
+  colorArea: "مساحة اللون",
+  colorAreaValue: (x, y) => `${x}، ${y}`,
+  colorInput: "قيمة اللون",
+  colorEyeDropper: "التقاط لون من الشاشة",
+  colorPresets: "ألوان جاهزة",
+  colorSaved: "الألوان المحفوظة",
+  colorSave: "حفظ هذا اللون",
+  colorUnsave: "إزالة هذا اللون من المحفوظة",
+  colorFormat: (format) => `مكتوب بصيغة ${format}. غيّر الصيغة`,
+  colorContrast: (ratio, grade) => `التباين ${ratio} إلى 1، ${grade}`,
+  colorContrastAgainst: "مقابل الخلفية",
+  colorGrade: { aaa: "AAA", aa: "AA", aaLarge: "AA للنص الكبير", fail: "لا يجتاز" },
   heatmapNoData: "لا بيانات",
   heatmapLess: "أقل",
   heatmapMore: "أكثر",

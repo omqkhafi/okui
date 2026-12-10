@@ -282,6 +282,7 @@ describe("navigation and search", () => {
         "/components/calendar",
         "/components/date-picker",
         "/components/slot-picker",
+        "/components/color-picker",
         "/components/icon",
         "/components/separator",
         "/components/badge",

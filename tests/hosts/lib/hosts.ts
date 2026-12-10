@@ -61,6 +61,7 @@ export const ITEMS = [
   "carousel",
   "slider",
   "meter",
+  "color-picker",
   "select",
   "separator",
   "badge",

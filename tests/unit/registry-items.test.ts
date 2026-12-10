@@ -32,6 +32,7 @@ describe("registry items", () => {
         "carousel",
         "slider",
         "meter",
+        "color-picker",
         "calendar",
         "card",
         "checkbox",

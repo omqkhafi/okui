@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { CodeInput } from "../../registry/okui/components/code-input";
+import { ColorPicker } from "../../registry/okui/components/color-picker";
 import { DateInput, TimeInput } from "../../registry/okui/components/date-input";
 import { DatePicker } from "../../registry/okui/components/date-picker";
 import { Input, InputGroup } from "../../registry/okui/components/input";
@@ -28,6 +29,7 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   TimeInput: (p) => <TimeInput aria-label="x" {...p} />,
   DatePicker: (p) => <DatePicker aria-label="x" {...p} />,
   CodeInput: (p) => <CodeInput aria-label="x" {...p} />,
+  ColorPicker: (p) => <ColorPicker label="x" channels {...p} />,
 };
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
