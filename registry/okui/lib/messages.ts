@@ -135,6 +135,18 @@ export type Messages = {
   /** How many places a time has left. */
   slotsAvailable: (n: number) => string;
   slotFull: string;
+  /** What a screen reader hears for a Carousel: what it is, what a slide is, and where a slide is. */
+  carouselRole: string;
+  carouselSlideRole: string;
+  carouselSlide: (n: number, total: number) => string;
+  carouselPrevious: string;
+  carouselNext: string;
+  /** The play toggle, named by what pressing it does. */
+  carouselPlay: string;
+  carouselPause: string;
+  /** The name of the indicators, and of one of them. */
+  carouselIndicators: string;
+  carouselGoTo: (n: number) => string;
   /** What a Heatmap says for a cell that has no value. */
   heatmapNoData: string;
   /** The low end of a Heatmap's legend. */
@@ -287,6 +299,15 @@ export const en: Messages = {
   slotNoDays: "There are no days to choose from.",
   slotsAvailable: (n) => `${enCount.format(n)} available`,
   slotFull: "Full",
+  carouselRole: "carousel",
+  carouselSlideRole: "slide",
+  carouselSlide: (n, total) => `${enCount.format(n)} of ${enCount.format(total)}`,
+  carouselPrevious: "Previous slide",
+  carouselNext: "Next slide",
+  carouselPlay: "Start the slideshow",
+  carouselPause: "Pause the slideshow",
+  carouselIndicators: "Choose a slide",
+  carouselGoTo: (n) => `Go to slide ${enCount.format(n)}`,
   heatmapNoData: "No data",
   heatmapLess: "Less",
   heatmapMore: "More",
@@ -451,6 +472,15 @@ export const ar: Messages = {
     return `${arCount.format(n)} مكانًا متاحًا`;
   },
   slotFull: "مكتمل",
+  carouselRole: "عرض شرائح",
+  carouselSlideRole: "شريحة",
+  carouselSlide: (n, total) => `${arCount.format(n)} من ${arCount.format(total)}`,
+  carouselPrevious: "الشريحة السابقة",
+  carouselNext: "الشريحة التالية",
+  carouselPlay: "تشغيل العرض",
+  carouselPause: "إيقاف العرض مؤقتًا",
+  carouselIndicators: "اختر شريحة",
+  carouselGoTo: (n) => `الانتقال إلى الشريحة ${arCount.format(n)}`,
   heatmapNoData: "لا بيانات",
   heatmapLess: "أقل",
   heatmapMore: "أكثر",

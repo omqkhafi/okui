@@ -411,6 +411,16 @@
     --ok-slide-sign: 1;
   }
 
+  /* ok-timer: the fill of the shown slide's indicator while a carousel rotates. It takes the time of
+     the interval, and stops while the carousel is paused (hovered, hidden, held). */
+  .ok-timer {
+    animation: ok-bar-grow var(--carousel-interval, 5000ms) linear both;
+  }
+
+  [data-paused] .ok-timer {
+    animation-play-state: paused;
+  }
+
   .ok-grow[data-enter] {
     animation: ok-bar-grow var(--ok-dur-draw) var(--ok-ease-out) backwards;
     animation-delay: calc(var(--ok-i, 0) * 30ms + 120ms);

@@ -374,6 +374,12 @@
           ".ok-slide[data-flow=\"earlier\"]:dir(rtl)": {
             "--ok-slide-sign": "1"
           },
+          ".ok-timer": {
+            "animation": "ok-bar-grow var(--carousel-interval, 5000ms) linear both"
+          },
+          "[data-paused] .ok-timer": {
+            "animation-play-state": "paused"
+          },
           ".ok-grow[data-enter]": {
             "animation": "ok-bar-grow var(--ok-dur-draw) var(--ok-ease-out) backwards",
             "animation-delay": "calc(var(--ok-i, 0) * 30ms + 120ms)"
@@ -1149,6 +1155,28 @@
           "path": "registry/okui/components/slot-picker.tsx",
           "type": "registry:component",
           "target": "components/okui/slot-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:component",
+      "title": "Carousel",
+      "description": "Slides that page with native scrolling, swipes, drags and arrow keys: Previous and Next, indicators that fill in the time left while it rotates, a progress bar and a play toggle, loop, centered slides with their neighbors peeking in, several slides to a page, a vertical one, fade and scale effects, thumbnails, a controller that pages it from anywhere, and a mode that turns it off.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/icon", "@okui/feedback"],
+      "files": [
+        {
+          "path": "registry/okui/components/carousel.tsx",
+          "type": "registry:component",
+          "target": "components/okui/carousel.tsx"
         }
       ]
     },

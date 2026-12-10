@@ -290,6 +290,7 @@ describe("navigation and search", () => {
         "/components/accordion",
         "/components/heatmap",
         "/components/matrix",
+        "/components/carousel",
         "/components/skeleton",
         "/components/loader",
         "/components/tooltip",

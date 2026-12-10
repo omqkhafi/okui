@@ -29,6 +29,7 @@ describe("registry items", () => {
         "avatar",
         "badge",
         "button",
+        "carousel",
         "calendar",
         "card",
         "checkbox",
