@@ -1,6 +1,6 @@
 ---
 title: Radio Group
-description: One choice out of several, with one tab stop and arrow keys; the dot glides from one option to the next, and a group works in a Field and in a form.
+description: "One choice out of several, with one tab stop and arrow keys; the dot glides from one option to the next, and a group works in a Field and in a form."
 kind: component
 group: components
 order: 10
@@ -13,6 +13,43 @@ related:
   - /components/field
   - /components/label
 ---
+
+## Usage {/* #usage */}
+
+Installing Radio Group also installs Foundation and Feedback, and adds `@ui-sdk/react`, `@ui-sdk/core` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The file holds `RadioGroup` and `RadioGroupItem`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. For the
+  error text of a required group, wrap the app in `MessagesProvider`.
+</Callout>
+
+```tsx
+import { Field, FieldLabel } from "@/components/okui/field";
+import { Label } from "@/components/okui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+
+<Field name="plan">
+  <FieldLabel>Plan</FieldLabel>
+  <RadioGroup defaultValue="pro">
+    <Label>
+      <RadioGroupItem value="free" />
+      Free
+    </Label>
+    <Label>
+      <RadioGroupItem value="pro" />
+      Pro
+    </Label>
+  </RadioGroup>
+</Field>;
+```
+
+Radio Group is built on the UI SDK Radio. It has no `label` or `description` props: compose them with Field, or wrap each item in a `Label`. The dot glides between options with `motion`, which loads after the first paint, so a page with a group ships it as a separate chunk. Until then the dot is simply where it is.
+
+The code above renders:
+
+<ComponentPreview name="radio-group/basic" />
+
+Use a Radio Group for one choice out of a few, where seeing every option helps the decision: a plan, a delivery method, a range. For many options, use a Select. For a yes or no answer, use a [Checkbox](/components/checkbox) or a [Switch](/components/switch). For several answers at once, use a Checkbox Group.
 
 ## API reference {/* #api */}
 
@@ -49,84 +86,79 @@ A `div` with `role="radiogroup"`, a grid with a gap by default. Name it with a F
 
 A `button` with `role="radio"`. Other props of the UI SDK Radio pass through.
 
-## Usage {/* #usage */}
-
-Installing Radio Group also installs Foundation and Feedback, and adds `@ui-sdk/react`, `@ui-sdk/core` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The file holds `RadioGroup` and `RadioGroupItem`.
-
-<Callout type="note" title="Prerequisites">
-  The `@okui` registry must be in your `components.json`, as the installation page shows. For the
-  error text of a required group, wrap the app in `MessagesProvider`.
-</Callout>
-
-```tsx
-import { Field, FieldLabel } from "@/components/okui/field";
-import { Label } from "@/components/okui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
-
-<Field name="plan">
-  <FieldLabel>Plan</FieldLabel>
-  <RadioGroup defaultValue="pro">
-    <Label>
-      <RadioGroupItem value="free" />
-      Free
-    </Label>
-    <Label>
-      <RadioGroupItem value="pro" />
-      Pro
-    </Label>
-  </RadioGroup>
-</Field>;
-```
-
-Radio Group is built on the UI SDK Radio. It has no `label` or `description` props: compose them with Field, or wrap each item in a `Label`. The dot glides between options with `motion`, which loads after the first paint, so a page with a group ships it as a separate chunk. Until then the dot is simply where it is.
-
-## Examples {/* #examples */}
-
-### Basic {/* #basic */}
-
-<ComponentPreview name="radio-group/basic" />
-
-### Sizes {/* #sizes */}
+## Sizes {/* #sizes */}
 
 `size` on the group sets every item, and an item may set its own. The sizes are 14, 16 and 20 px, with a press target of at least 24 px, and 44 px on a touch screen.
 
 <ComponentPreview name="radio-group/sizes" />
 
-### States {/* #states */}
+## States {/* #states */}
 
 Disabled, read only and invalid. A read-only group can take focus and cannot change, and keeps its full contrast.
 
 <ComponentPreview name="radio-group/states" />
 
-### Row {/* #row */}
+## Row {/* #row */}
 
 A group is a vertical grid. A class makes it a row: there is no `orientation` prop.
 
 <ComponentPreview name="radio-group/row" />
 
-### Required {/* #required */}
+## Controlled {/* #controlled */}
+
+Pass `value` and `onValueChange` to own the choice, for example to reset it from a button or to keep it in a store. Without them the group keeps its own choice, which `defaultValue` starts.
+
+<ComponentPreview name="radio-group/controlled" />
+
+## Form values {/* #form-values */}
+
+`name` sets what a form submits: the value of the chosen item, under that name. With nothing chosen the group submits nothing. Each item keeps a hidden native radio for this, so a plain form and `FormData` work, and a reset returns the choice to `defaultValue`.
+
+<ComponentPreview name="radio-group/form-values" />
+
+## Required {/* #required */}
 
 On a submit with nothing chosen, the error shows in the page language and focus moves to the group.
 
 <ComponentPreview name="radio-group/required" />
 
-### In a Field {/* #field */}
+## In a Field {/* #field */}
 
 Each option is a horizontal Field, with its control at the inline-start.
 
 <ComponentPreview name="radio-group/field" />
 
-### Choice cards {/* #cards */}
+## Choice cards {/* #cards */}
 
 The Field is the card. The label stretches over it, so the whole card is the target, and `has-data-checked` gives the chosen card its border.
 
 <ComponentPreview name="radio-group/cards" />
 
-### Disabled {/* #disabled */}
+## Disabled {/* #disabled */}
 
 Say why in a `FieldDescription`, so that the reason is read with the group.
 
 <ComponentPreview name="radio-group/disabled" />
+
+## In context {/* #context */}
+
+### Delivery method {/* #context-shipping */}
+
+Three delivery cards in a checkout, each with its time and its price. The order summary under them follows the choice.
+
+<ComponentPreview name="radio-group/context-shipping" />
+
+### Choose a plan {/* #context-plan */}
+
+Two groups that work together: the billing cycle as a row, and the plan as cards. The prices change when the cycle does, and the button says what will happen.
+
+<ComponentPreview name="radio-group/context-plan" />
+
+### Feedback form {/* #context-feedback */}
+
+A required rating in a row, an optional comment, and a thank-you in place of the form once it is sent. Press Send without a rating to see the error and the focus.
+
+<ComponentPreview name="radio-group/context-feedback" />
 
 ## Keyboard {/* #keyboard */}
 
@@ -150,3 +182,29 @@ Inside a `FeedbackProvider`, a choice sends `select` once. A reset, a change fro
 ## RTL {/* #rtl */}
 
 The dot glides to the real position of the next item, in either direction. Nothing inside the control mirrors. Arrow keys swap in right-to-left, by UI SDK.
+
+## FAQ {/* #faq */}
+
+### When should I use a Radio Group and when a Select? {/* #faq-1 */}
+
+Use a Radio Group when there are a few options and seeing all of them helps the choice. Use a Select when there are many, or when the space is tight.
+
+### How do I lay the options out in a row? {/* #faq-2 */}
+
+There is no orientation prop. Give the group a class such as flex with a gap, and the options sit in a row. Arrow keys still move the choice, and they follow the page direction.
+
+### How do I make the whole card the target? {/* #faq-3 */}
+
+Make each option a Field, put the Field Label over the Field with an absolutely placed after layer, and style the chosen card with has-data-checked. The Choice cards section shows the full class list.
+
+### Can nothing be chosen at first? {/* #faq-4 */}
+
+Yes. Leave out defaultValue and no item is chosen. Add required if the form must not be sent that way, and a Field Error with match valueMissing for the message.
+
+### Why do the arrow keys choose an item? {/* #faq-5 */}
+
+A radio group follows the native pattern: it is one tab stop, and the arrow keys move the choice and wrap at the ends. In right-to-left the left and right arrows swap, so they follow what the person sees.
+
+### What does the group submit with a form? {/* #faq-6 */}
+
+The value of the chosen item, under the name you set on the group. If nothing is chosen, it submits nothing.
