@@ -2,6 +2,7 @@
 "use client";
 
 import { Search01Icon } from "@hugeicons/core-free-icons";
+import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
@@ -10,7 +11,7 @@ import { Icon } from "@/components/okui/icon";
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
 import { searchEntries, type SearchEntry } from "../../_lib/search-match";
-import { OPEN_EVENT } from "./search";
+import { OPEN_EVENT, SEARCH_SHORTCUT } from "./search";
 
 type Load = { state: "idle" | "loading" | "failed" } | { state: "ready"; entries: SearchEntry[] };
 
@@ -56,20 +57,15 @@ export function SearchDialog({
 
   useEffect(() => {
     const run = () => open.current();
-    function onKey(event: globalThis.KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        run();
-      }
-    }
     window.addEventListener(OPEN_EVENT, run);
-    window.addEventListener("keydown", onKey);
     if (openOnMount) run();
-    return () => {
-      window.removeEventListener(OPEN_EVENT, run);
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => window.removeEventListener(OPEN_EVENT, run);
   }, [openOnMount]);
+  // The keys open it from the page. A modal pauses the page's shortcuts, so while it is open the
+  // same keys belong to it, which only keeps the browser from taking them (Ctrl+K focuses the
+  // address bar in some browsers).
+  useShortcut(SEARCH_SHORTCUT, () => open.current());
+  useShortcut(SEARCH_SHORTCUT, () => open.current(), { layer: dialog });
 
   function go(entry: SearchEntry | undefined) {
     if (!entry) return;

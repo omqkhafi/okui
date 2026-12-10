@@ -371,7 +371,6 @@ describe("registry items", () => {
       "components/okui/input.tsx",
       "lib/okui/digits.ts",
       "lib/okui/text-rules.ts",
-      "lib/okui/shortcut.ts",
       "lib/okui/url.ts",
       "components/okui/phone-input.tsx",
       "lib/okui/countries.ts",

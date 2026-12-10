@@ -153,7 +153,7 @@ Email, phone and link fields need no option.
 
 ### Shortcut {/* #text-shortcut */}
 
-`shortcut` focuses the field from anywhere on the page: a key such as `"/"`, or a combination such as `"mod+k"`, where `mod` is Command on a Mac and Control elsewhere. A key cap shows it while the field is empty and not focused. A key with no modifier is ignored while another field has focus, so it can still be typed there. It shares the end edge with `clearable`: the key cap shows when the field is empty, and the X when it has text.
+`shortcut` focuses the field from anywhere on the page: a key such as `"/"`, or a combination such as `"mod+k"`, where `mod` is Command on a Mac and Control elsewhere. A key cap shows it while the field is empty and not focused. A key with no modifier is ignored while another field has focus, so it can still be typed there, and every shortcut waits while a modal dialog is open. A letter or a digit is told by its key, so `"mod+k"` works on an Arabic keyboard too; a symbol such as `"/"` is told by what it types, so on a layout where that key types another character use a combination instead. It shares the end edge with `clearable`: the key cap shows when the field is empty, and the X when it has text.
 
 <ComponentPreview name="input/text-shortcut" />
 

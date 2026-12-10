@@ -38,6 +38,7 @@ import {
   AutocompleteItem,
   AutocompleteList,
 } from "@ui-sdk/react/autocomplete";
+import { useShortcut, useShortcutHint } from "@ui-sdk/react/shortcuts";
 import {
   Input as InputPrimitive,
   InputClear as InputClearPrimitive,
@@ -55,14 +56,6 @@ import { useMessages } from "@/hooks/okui/use-messages";
 import { BARE_CONTROL, CONTROL_SURFACE, GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
 import { useFeedback } from "@/lib/okui/feedback";
-import {
-  ariaShortcut,
-  hasModifier,
-  shortcutLabel,
-  useIsMac,
-  useShortcut,
-  type Shortcut,
-} from "@/lib/okui/shortcut";
 import { useTextRules, type Characters, type Script } from "@/lib/okui/text-rules";
 import {
   completeUrl,
@@ -238,7 +231,7 @@ type InputProps = Omit<
   /** A key that focuses the field from anywhere on the page, like `"/"` or `"mod+k"` (`mod` is
    * Command on a Mac and Control elsewhere). A key cap shows it while the field is empty and not
    * focused. A key with no modifier is ignored while another field has focus. */
-  shortcut?: Shortcut;
+  shortcut?: string;
   /** For `type="search"`: called with the trimmed text on Enter, on a press of the icon, and, with
    * `debounce`, after typing pauses. Clearing the field calls it with an empty string. */
   onSearch?: (query: string) => void;
@@ -247,7 +240,7 @@ type InputProps = Omit<
   debounce?: number;
 };
 
-export type { Characters, Numerals, Script, Shortcut };
+export type { Characters, Numerals, Script };
 
 // What only an adorned field takes; the control of a group does not.
 type AdornProps =
@@ -382,6 +375,8 @@ const ADORN: Record<
 const space = (units: number) => `calc(var(--spacing) * ${units})`;
 // A key cap that is a combination is wider than a single key.
 const KBD_WIDE_ROOM = 16;
+// A shortcut with a modifier shows a longer key cap, like ⌘K or Ctrl+K.
+const HAS_MODIFIER = /(^|\s)(mod|cmd|command|meta|ctrl|control|alt|option)\+/i;
 // What a field puts in each affix before it is measured, so the first paint is close.
 // A field that knows its prefix better (a phone field, whose code button has a known width) sets
 // `--ok-start-guess` on an element above it.
@@ -541,7 +536,6 @@ function AdornedField({
 }: Omit<InputProps, "domains" | "addDomains" | "excludeDomains">) {
   const messages = useMessages();
   const emit = useFeedback();
-  const mac = useIsMac();
   const wrapper = React.useRef<HTMLDivElement>(null);
   const field = React.useRef<HTMLInputElement>(null);
   const startBox = React.useRef<HTMLDivElement>(null);
@@ -549,7 +543,17 @@ function AdornedField({
   const composed = useComposedRefs(ref, field);
   const isSearch = props.type === "search";
   const search = useSearch(isSearch ? onSearch : undefined, debounce, field);
-  useShortcut(field, shortcut, mac);
+  // The keys are the UI SDK's: it pauses them while a modal is open, matches a letter by its key on
+  // a keyboard that types another script, and formats the key cap for the platform and the page.
+  useShortcut(
+    shortcut ?? null,
+    () => {
+      field.current?.focus();
+      field.current?.select();
+    },
+    { description: typeof props["aria-label"] === "string" ? props["aria-label"] : undefined },
+  );
+  const hint = useShortcutHint(shortcut ?? "");
 
   const follow = React.useCallback(() => {
     const box = wrapper.current;
@@ -673,9 +677,8 @@ function AdornedField({
 
   // The end edge: the suffix, then the clear button or the key cap. With `replace` the suffix takes
   // the key cap's place; the clear button stays.
-  const keys = shortcut ? shortcutLabel(shortcut, mac) : [];
   const keyCap = shortcut !== undefined && !(replace && hasSuffix);
-  const wide = keyCap && shortcut !== undefined && hasModifier(shortcut);
+  const wide = keyCap && shortcut !== undefined && HAS_MODIFIER.test(shortcut);
   const room = wide ? KBD_WIDE_ROOM : keyCap || clearable ? CLEAR[size].room : 3;
   const affixText = cn(
     "ok-text pointer-events-none whitespace-nowrap text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
@@ -710,7 +713,7 @@ function AdornedField({
         ref={composed}
         data-variant={variant}
         aria-busy={loading || undefined}
-        aria-keyshortcuts={shortcut ? ariaShortcut(shortcut) : undefined}
+        aria-keyshortcuts={shortcut ? hint.ariaKeyshortcuts : undefined}
         className={cn(
           fieldClass({ size, variant, focusRing, fullWidth }),
           // The key cap is under `peer` rules below: it is hidden once the field has text or focus.
@@ -814,7 +817,7 @@ function AdornedField({
                   dir="ltr"
                   className="pointer-events-none me-1 inline-flex h-5 items-center gap-0.5 rounded-sm border bg-muted/50 px-1.5 font-sans text-[11px] leading-none text-muted-foreground [.peer:is(:focus,[data-filled])~div_&]:invisible"
                 >
-                  {keys.join(keys.length > 2 || keys[0]!.length > 1 ? " " : "")}
+                  {hint.text}
                 </kbd>
               ) : null}
               {clearable ? <InputClear className={cn("me-0", CLEAR[size].box)} /> : null}

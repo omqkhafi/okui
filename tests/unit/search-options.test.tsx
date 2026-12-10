@@ -1,21 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { Input, InputGroup, InputGroupInput } from "../../registry/okui/components/input";
-import {
-  ariaShortcut,
-  hasModifier,
-  matchesShortcut,
-  parseShortcut,
-  shortcutLabel,
-} from "../../registry/okui/lib/shortcut";
 
 const html = (props: Record<string, unknown>) =>
   renderToStaticMarkup(<Input aria-label="Search" {...props} />);
-
-const key = (init: Partial<KeyboardEvent> & { key: string }) =>
-  ({ metaKey: false, ctrlKey: false, altKey: false, shiftKey: false, ...init }) as KeyboardEvent;
 
 describe("search field", () => {
   test("has a magnifier by default, in the start slot, with room for it", () => {
@@ -134,52 +125,27 @@ describe("shortcut", () => {
     expect(html({ type: "email", shortcut: "/" })).not.toContain("<kbd");
   });
 
-  test("parses keys and modifiers, in any case and order", () => {
-    expect(parseShortcut("Mod+K")).toMatchObject({ key: "k", mod: true });
-    expect(parseShortcut("shift+ctrl+f")).toMatchObject({ key: "f", ctrl: true, shift: true });
-    expect(parseShortcut("/")).toMatchObject({ key: "/", mod: false });
-    expect(parseShortcut("ctrl++")).toMatchObject({ key: "+", ctrl: true });
-    expect(hasModifier("/")).toBe(false);
-    expect(hasModifier("mod+k")).toBe(true);
+  test("the key cap and aria-keyshortcuts come from the UI SDK, and the key cap is isolated from the page direction", () => {
+    // On the server the platform is not a Mac, so Mod is Control. The SDK wraps the text in a
+    // left-to-right isolate so "Ctrl+K" keeps its order on a right-to-left page.
+    const combo = html({ shortcut: "mod+k" });
+    expect(combo).toContain("\u2066Ctrl+K\u2069");
+    expect(combo).toContain('aria-keyshortcuts="Control+K"');
+    const single = html({ shortcut: "/" });
+    expect(single).toContain("\u2066/\u2069");
+    expect(single).toContain('aria-keyshortcuts="/"');
   });
 
-  test("mod is Command on a Mac and Control elsewhere", () => {
-    const mod = parseShortcut("mod+k");
-    expect(matchesShortcut(key({ key: "k", metaKey: true }), mod, true)).toBe(true);
-    expect(matchesShortcut(key({ key: "k", ctrlKey: true }), mod, true)).toBe(false);
-    expect(matchesShortcut(key({ key: "k", ctrlKey: true }), mod, false)).toBe(true);
-    expect(matchesShortcut(key({ key: "k", metaKey: true }), mod, false)).toBe(false);
+  test("a field without a shortcut has no key cap and no aria-keyshortcuts", () => {
+    const out = html({ type: "text" });
+    expect(out).not.toContain("<kbd");
+    expect(out).not.toContain("aria-keyshortcuts");
   });
 
-  test("a letter is told by its physical key, so another layout or the Option key still works", () => {
-    const mod = parseShortcut("mod+k");
-    expect(matchesShortcut(key({ key: "ن", code: "KeyK", ctrlKey: true }), mod, false)).toBe(true);
-    expect(matchesShortcut(key({ key: "ن", code: "KeyL", ctrlKey: true }), mod, false)).toBe(false);
-    expect(
-      matchesShortcut(key({ key: "ß", code: "KeyS", altKey: true }), parseShortcut("alt+s"), true),
-    ).toBe(true);
-    expect(matchesShortcut(key({ key: ".", code: "Slash" }), parseShortcut("/"), false)).toBe(true);
-  });
-
-  test("an extra modifier is not a match", () => {
-    const slash = parseShortcut("/");
-    expect(matchesShortcut(key({ key: "/" }), slash, false)).toBe(true);
-    expect(matchesShortcut(key({ key: "/", ctrlKey: true }), slash, false)).toBe(false);
-    expect(
-      matchesShortcut(
-        key({ key: "k", ctrlKey: true, altKey: true }),
-        parseShortcut("mod+k"),
-        false,
-      ),
-    ).toBe(false);
-  });
-
-  test("labels for the key cap and for aria-keyshortcuts", () => {
-    expect(shortcutLabel("mod+k", true)).toEqual(["⌘", "K"]);
-    expect(shortcutLabel("mod+k", false)).toEqual(["Ctrl", "K"]);
-    expect(shortcutLabel("/", false)).toEqual(["/"]);
-    expect(ariaShortcut("/")).toBe("/");
-    expect(ariaShortcut("mod+k")).toBe("Control+K Meta+K");
+  test("the field keeps no key handling of its own", () => {
+    const source = readFileSync("registry/okui/components/input.tsx", "utf8");
+    expect(source).not.toContain("@/lib/okui/shortcut");
+    expect(source).toContain('from "@ui-sdk/react/shortcuts"');
   });
 });
 

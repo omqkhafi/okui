@@ -2,7 +2,8 @@
 "use client";
 
 import { Search01Icon } from "@hugeicons/core-free-icons";
-import { useEffect, useState, useSyncExternalStore, type ComponentType } from "react";
+import { useShortcut, useShortcutHint } from "@ui-sdk/react/shortcuts";
+import { useCallback, useEffect, useState, type ComponentType } from "react";
 
 import { Icon } from "@/components/okui/icon";
 
@@ -15,8 +16,8 @@ function openSearch() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
 
-const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
-const subscribeNothing = () => () => {};
+// The keys that open the palette from anywhere on the page.
+export const SEARCH_SHORTCUT = "mod+k";
 
 export function SearchTrigger({
   label,
@@ -28,12 +29,8 @@ export function SearchTrigger({
   compact?: boolean;
   className?: string;
 }) {
-  // "Ctrl" on the server and before hydration, "⌘" on Apple platforms after it.
-  const mod = useSyncExternalStore(
-    subscribeNothing,
-    () => (isMac() ? "⌘" : "Ctrl"),
-    () => "Ctrl",
-  );
+  // "Ctrl+K" on the server and before hydration, "⌘K" on Apple platforms after it.
+  const hint = useShortcutHint(SEARCH_SHORTCUT);
   if (compact) {
     return (
       <button
@@ -50,13 +47,13 @@ export function SearchTrigger({
     <button
       type="button"
       className={`${CONTROL} min-w-48 justify-start text-muted-foreground ${className ?? ""}`}
-      aria-keyshortcuts="Control+K Meta+K"
+      aria-keyshortcuts={hint.ariaKeyshortcuts}
       onClick={openSearch}
     >
       <Icon icon={Search01Icon} />
       <span className="flex-1 text-start">{label}</span>
       <kbd dir="ltr" className="kbd" aria-hidden="true">
-        {mod} K
+        {hint.text}
       </kbd>
     </button>
   );
@@ -69,23 +66,15 @@ export function SearchHost({ locale }: { locale: Locale }) {
     locale: Locale;
     openOnMount: boolean;
   }> | null>(null);
+  const load = useCallback(() => {
+    import("./search-dialog").then((module) => setDialog(() => module.SearchDialog));
+  }, []);
   useEffect(() => {
     if (Dialog) return;
-    function load() {
-      import("./search-dialog").then((module) => setDialog(() => module.SearchDialog));
-    }
-    function onKey(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        load();
-      }
-    }
     window.addEventListener(OPEN_EVENT, load);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener(OPEN_EVENT, load);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [Dialog]);
+    return () => window.removeEventListener(OPEN_EVENT, load);
+  }, [Dialog, load]);
+  // Once the dialog is loaded it registers the keys itself, so this stops.
+  useShortcut(Dialog ? null : SEARCH_SHORTCUT, load);
   return Dialog ? <Dialog locale={locale} openOnMount /> : null;
 }
