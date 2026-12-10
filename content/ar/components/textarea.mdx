@@ -13,6 +13,33 @@ related:
   - /components/label
 ---
 
+## الاستخدام {/* #usage */}
+
+منطقة النص حقل لنص من أكثر من سطر: رسالة أو تعليق أو نبذة أو ملاحظات توصيل أو مراجعة. تنمو مع ما يُكتب فيها، فلا يتمرّر الشخص في صندوق صغير، وتتبع اتجاه اللغة التي يكتب بها.
+
+اختر بحسب طول النص:
+
+- **منطقة النص** لنص حر قد يمتد إلى عدة أسطر.
+- **[حقل الإدخال](/components/input)** لسطر واحد: اسم أو بريد أو رمز.
+- **محرر النص المنسّق** للتنسيق. ومنطقة النص تحمل نصًا عاديًا فقط.
+
+يثبّت تثبيت منطقة النص معها الأساس، ويضيف `@ui-sdk/react` و`@ui-sdk/core`. وتستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، وأن يلفّ التطبيق الذي يعرض الرسائل شجرته
+  بـ`MessagesProvider`. وتبيّن صفحة التثبيت الأمرين.
+</Callout>
+
+```tsx
+import { Textarea } from "@/components/okui/textarea";
+
+<Textarea aria-label="Notes" value={value} onChange={(event) => setValue(event.target.value)} />;
+```
+
+منطقة النص مبنية على Textarea من UI SDK وتعرض عنصر `textarea` أصليًا. استخدمها كما تستخدمه: تعمل `value` و`defaultValue` و`onChange` و`name` و`rows` و`maxLength` و`form` كما في HTML. وليس فيها عدّاد: العدّاد سطر نص، ومكانه مجموعة الإدخال.
+
+تحتاج منطقة النص إلى تسمية ظاهرة أو `aria-label`. وفي التطوير، تُسجَّل رسالة تحذير عند غياب الاسم خارج الحقل.
+
 ## مرجع الواجهة {/* #api */}
 
 ### منطقة النص Textarea {/* #api-textarea */}
@@ -35,46 +62,11 @@ related:
 
 وتُمرَّر بقية خصائص `textarea` الأصلي كما هي. وتأتي الارتفاعات من `--ok-textarea-min` و`--ok-textarea-max`.
 
-## الاستخدام {/* #usage */}
+## أساسي {/* #basic */}
 
-يثبّت تثبيت منطقة النص معها الأساس، ويضيف `@ui-sdk/react` و`@ui-sdk/core`. وتستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون.
-
-<Callout type="note" title="المتطلبات">
-  يجب أن يكون سجل `@okui` في ملف `components.json`، وأن يلفّ التطبيق الذي يعرض الرسائل شجرته
-  بـ`MessagesProvider`. وتبيّن صفحة التثبيت الأمرين.
-</Callout>
-
-```tsx
-import { Textarea } from "@/components/okui/textarea";
-
-<Textarea aria-label="Notes" value={value} onChange={(event) => setValue(event.target.value)} />;
-```
-
-منطقة النص مبنية على Textarea من UI SDK وتعرض عنصر `textarea` أصليًا. استخدمها كما تستخدمه: تعمل `value` و`defaultValue` و`onChange` و`name` و`rows` و`maxLength` و`form` كما في HTML. وليس فيها عدّاد: العدّاد سطر نص، ومكانه مجموعة الإدخال.
-
-تحتاج منطقة النص إلى تسمية ظاهرة أو `aria-label`. وفي التطوير، تُسجَّل رسالة تحذير عند غياب الاسم خارج الحقل.
-
-## أمثلة {/* #examples */}
-
-### أساسي {/* #basic */}
+منطقة نص لها اسم، هنا `aria-label`. تبدأ من الحد الأدنى للارتفاع وتنمو مع نموّ النص.
 
 <ComponentPreview name="textarea/basic" />
-
-### معبّأ {/* #filled */}
-
-لمنطقة النص التي فيها نص خلفية أقوى قليلًا.
-
-<ComponentPreview name="textarea/filled" />
-
-### مضبوطة {/* #controlled */}
-
-<ComponentPreview name="textarea/controlled" />
-
-### داخل نموذج {/* #form */}
-
-تُرسَل منطقة النص مع نموذجها، وتعود إلى قيمتها الافتراضية عند إعادة التعيين.
-
-<ComponentPreview name="textarea/form" />
 
 ## الأشكال {/* #variants */}
 
@@ -94,7 +86,7 @@ import { Textarea } from "@/components/okui/textarea";
 
 ## الأحجام {/* #sizes */}
 
-لمنطقة النص حدّ أدنى للارتفاع وتنمو مع نصها، فيقيس كل حجم الحد الأدنى من `--ok-textarea-min`: 3rem لـ`xs` و3.5rem لـ`sm` و4rem افتراضيًا و5rem لـ`lg` و6rem لـ`xl` و7rem لـ`2xl`. ويبقى الأقصى `--ok-textarea-max`. ويكبر نصف القطر مع الحجم، من `--ok-radius-control-xs` إلى `--ok-radius-control-2xl`، والنص `text-base` دون نقطة التوقف `md` فلا تكبّر متصفحات الجوال عند التركيز.
+لمنطقة النص حدّ أدنى للارتفاع وتنمو مع نصها، فيقيس كل حجم الحد الأدنى من `--ok-textarea-min`: 3rem لـ`xs` و3.5rem لـ`sm` و4rem افتراضيًا و5rem لـ`lg` و6rem لـ`xl` و7rem لـ`2xl`. ويبقى الأقصى `--ok-textarea-max`. ويكبر نصف القطر مع الحجم، من `--ok-radius-control-xs` إلى `--ok-radius-control-2xl`، والنص `text-base` دون نقطة التوقف `md` فلا تكبّر متصفحات الجوال عند التركيز. هنا الأحجام الثلاثة الأولى، وفي القسم التالي الأكبر منها.
 
 ### صغير جدًا {/* #size-xs */}
 
@@ -107,6 +99,10 @@ import { Textarea } from "@/components/okui/textarea";
 ### افتراضي {/* #size-default */}
 
 <ComponentPreview name="textarea/size-default" />
+
+## الأحجام الأكبر {/* #sizes-large */}
+
+تعطي الأحجام الأكبر مساحة أوسع للإجابات الطويلة: `lg` لنموذج واسع التباعد، و`xl` و`2xl` لصفحة تكون فيها منطقة النص هي الأساس، كصندوق كتابة أو مراجعة.
 
 ### كبير {/* #size-lg */}
 
@@ -138,6 +134,12 @@ import { Textarea } from "@/components/okui/textarea";
 
 ## الحالات {/* #states */}
 
+### معبّأة {/* #filled */}
+
+لمنطقة النص التي فيها نص خلفية أقوى قليلًا.
+
+<ComponentPreview name="textarea/filled" />
+
 ### معطّلة {/* #disabled */}
 
 <ComponentPreview name="textarea/disabled" />
@@ -154,11 +156,29 @@ import { Textarea } from "@/components/okui/textarea";
 
 <ComponentPreview name="textarea/invalid" />
 
+## المضبوطة {/* #controlled */}
+
+مرّر `value` وحدّثها في `onChange`، أو في `onValueChange` التي تعطيك النص الجديد لا الحدث. استعملها لعدّاد أو معاينة حية أو مسودة تحفظها في مخزن.
+
+<ComponentPreview name="textarea/controlled" />
+
+## داخل نموذج {/* #form */}
+
+تُرسَل منطقة النص مع نموذجها باسمها `name`، وتعود إلى قيمتها الافتراضية عند إعادة التعيين.
+
+<ComponentPreview name="textarea/form" />
+
 ## اختصار الإرسال {/* #submit-shortcut */}
 
 `submitShortcut` و`onSubmit` إضافتان لصناديق الرسائل. ولا يعمل الاختصار أثناء تركيب نص بطريقة إدخال، فلا يُرسِل تأكيد مرشّح في لوحة مفاتيح عربية أو صينية أو يابانية.
 
 <ComponentPreview name="textarea/submit-shortcut" />
+
+## الاتجاه {/* #direction */}
+
+`dir` هي `auto` افتراضيًا: تتبع منطقة النص أول حرف قوي يُكتب، فيجري النص العربي من اليمين إلى اليسار والإنجليزي من اليسار إلى اليمين، أيًّا كان اتجاه الصفحة. وما دامت فارغة فهي تتبع الصفحة. اضبط `dir` على `ltr` أو `rtl` لتثبيته.
+
+<ComponentPreview name="textarea/direction" />
 
 ## دائمًا إلى اليسار {/* #always-left */}
 
@@ -166,14 +186,58 @@ import { Textarea } from "@/components/okui/textarea";
 
 <ComponentPreview name="textarea/always-left" />
 
+## في السياق {/* #context */}
+
+### التواصل مع الدعم {/* #context-support */}
+
+نموذج طلب في بطاقة. يسمّي Field منطقة النص ويربط بها سطر المساعدة والخطأ، ويقرّر `required` و`minLength` الأصليان متى تطول الرسالة بما يكفي لإرسالها.
+
+<ComponentPreview name="textarea/context-support" />
+
+### سلسلة تعليقات {/* #context-comment */}
+
+صندوق للردود: تقع منطقة النص في مجموعة إدخال، والعدّاد وزر الإرسال إضافتان، ويرسل Ctrl أو Command مع Enter. ويُقرأ التعليق بالعربية أو الإنجليزية باتجاهه.
+
+<ComponentPreview name="textarea/context-comment" />
+
+### ملاحظات اجتماع {/* #context-notes */}
+
+الشكل `bare` بلا صندوق، فتكون البطاقة حوله هي الصندوق وهي التي ترسم التركيز. وعدد الكلمات نص عادي في التذييل.
+
+<ComponentPreview name="textarea/context-notes" />
+
 ## إمكانية الوصول {/* #accessibility */}
 
 - اسم منطقة النص هو تسميتها أو `aria-label`.
 - منطقة النص للقراءة فقط قابلة للتركيز والقراءة، والمعطّلة ليست كذلك.
 - حلقة التركيز والنص والنص البديل والحافة تستوفي التباين في كل حالة وفي الوضعين.
 - النص `text-base` دون نقطة التوقف `md` حتى لا تكبّر متصفحات الجوال الصفحة عند التركيز، و`text-sm` فوقها.
+- داخل Field يُربط الوصف والخطأ بـ`aria-describedby`، ويضبط Field الخاصية `aria-invalid`.
+- اختصار الإرسال إضافة: النموذج الذي فيه زر إرسال ظاهر يعمل للجميع، فأبقِ الزر.
 
 ## الكتابة من اليمين إلى اليسار {/* #rtl */}
 
 - الاتجاه `auto`: منطقة النص التي فيها نص عربي تجري من اليمين إلى اليسار، والتي فيها نص إنجليزي من اليسار إلى اليمين، أيًّا كان اتجاه الصفحة.
 - تستخدم الحشوات خصائص منطقية.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### ما ارتفاع منطقة النص، وهل تنمو؟ {/* #faq-1 */}
+
+تبدأ من حد أدنى للارتفاع يحدده حجمها، وتنمو مع النص حتى حد أقصى ثم تتمرّر. أوقف النمو بضبط autoResize على false، فيستطيع الشخص سحب الزاوية لتغيير حجمها.
+
+### كيف أضيف عدّاد أحرف؟ {/* #faq-2 */}
+
+ليس في منطقة النص عدّاد، لأن العدّاد سطر نص. ضع منطقة النص في مجموعة إدخال واعرض العدد في إضافة، كما تفعل سلسلة التعليقات.
+
+### لماذا يتغير اتجاه النص وأنا أكتب؟ {/* #faq-3 */}
+
+يتبع الاتجاه أول حرف قوي، فيجري النص العربي من اليمين إلى اليسار والإنجليزي من اليسار إلى اليمين في الحقل نفسه. اضبط dir لتثبيته، أو alwaysLeft للشيفرة والروابط.
+
+### كيف أرسل بلوحة المفاتيح؟ {/* #faq-4 */}
+
+استخدم submitShortcut مع enter أو mod+enter، وonSubmit لاستلام النص. ومع enter يضيف Shift مع Enter سطرًا جديدًا. وتأكيد مرشّح في طريقة إدخال لا يرسل أبدًا.
+
+### هل تحتاج منطقة النص إلى تسمية؟ {/* #faq-5 */}
+
+نعم. أعطها Label ظاهرة، أو تسمية Field، أو aria-label. وفي التطوير تُسجَّل رسالة تحذير لمنطقة نص بلا اسم خارج Field.

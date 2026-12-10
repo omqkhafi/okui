@@ -13,24 +13,17 @@ related:
   - /components/textarea
 ---
 
-## API reference {/* #api */}
-
-### Label {/* #api-label */}
-
-<PropsTable>
-
-| Prop       | Type      | Default | Description                                                  |
-| ---------- | --------- | ------- | ------------------------------------------------------------ |
-| `required` | `boolean` | `false` | Draws the required marker. It sets `data-required`.          |
-| `htmlFor`  | `string`  | none    | The `id` of the control. Not needed when the label wraps it. |
-
-</PropsTable>
-
-Other props of a native `label` pass through.
-
 ## Usage {/* #usage */}
 
-Installing Label also installs Foundation and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+A Label is the visible name of a control. Use it for a text control, a checkbox, a switch or a radio that sits on its own, where a person needs to read what the control is for and to click that text to reach it.
+
+Choose by where the control lives:
+
+- **A Label** names a control that stands alone: one input, or one checkbox or switch with its line of text.
+- **A [Field](/components/field)** also wires a description and an error to the control. Inside a Field, use its `FieldLabel`, which has the same look and links itself to the control, so you write no `htmlFor`.
+- **An `aria-label`** is for a control that has no visible text, such as an icon-only button. A control with a visible name should use a Label, so that a click on the text reaches it.
+
+Installing Label also installs Foundation and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The file holds `Label` and `labelClassName`, the class string that `FieldLabel` shares.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows. Components
@@ -47,23 +40,30 @@ import { Input } from "@/components/okui/input";
 
 Label is built on the UI SDK Label and renders a native `label`. Clicking it focuses its control. It has no strings of its own: the text is yours.
 
-## Examples {/* #examples */}
+## API reference {/* #api */}
 
-### Basic {/* #basic */}
+### Label {/* #api-label */}
+
+<PropsTable>
+
+| Prop       | Type      | Default | Description                                                  |
+| ---------- | --------- | ------- | ------------------------------------------------------------ |
+| `required` | `boolean` | `false` | Draws the required marker. It sets `data-required`.          |
+| `htmlFor`  | `string`  | none    | The `id` of the control. Not needed when the label wraps it. |
+
+</PropsTable>
+
+Other props of a native `label` pass through.
+
+## Linking a control {/* #linking */}
+
+A label names a control in one of two ways: it points at the control with `htmlFor`, or it wraps it. Both give the same name and the same click.
+
+### With htmlFor {/* #basic */}
+
+Give the control an `id` and point the label at it with `htmlFor`. The label and the control can then sit anywhere in the layout, and the label can share a row with other elements.
 
 <ComponentPreview name="label/basic" />
-
-### Required {/* #required */}
-
-`required` draws a marker after the text. The marker is generated content with an empty alternative, so a screen reader hears "required" from the control once, not a star as well. Put `required` on the control too.
-
-<ComponentPreview name="label/required" />
-
-### Disabled {/* #disabled */}
-
-A label whose control is disabled is dimmed and does nothing when clicked.
-
-<ComponentPreview name="label/disabled" />
 
 ### Wrapping a control {/* #wrapping */}
 
@@ -71,12 +71,73 @@ A label that contains its control needs no `htmlFor`.
 
 <ComponentPreview name="label/wrapping" />
 
+### Checkboxes and switches {/* #choices */}
+
+A checkbox or a switch has its text beside it, so the label wraps both. The whole line becomes the target, which is easier to hit than the control alone.
+
+<ComponentPreview name="label/choices" />
+
+## Required {/* #required */}
+
+`required` draws a marker after the text. The marker is generated content with an empty alternative, so a screen reader hears "required" from the control once, not a star as well. Put `required` on the control too.
+
+<ComponentPreview name="label/required" />
+
+## Disabled {/* #disabled */}
+
+A label whose control is disabled is dimmed and does nothing when clicked.
+
+<ComponentPreview name="label/disabled" />
+
+## In context {/* #context */}
+
+### Delivery address {/* #context-checkout */}
+
+A checkout form. Each text control has a label of its own, linked by `htmlFor`, and the required ones carry the marker. The checkbox at the end is wrapped by its label, so its whole line is the target.
+
+<ComponentPreview name="label/context-checkout" />
+
+### Sign in {/* #context-sign-in */}
+
+The password label shares a row with a link. The label stays the name of the password control, and the link is a control of its own, so it is not placed inside the label.
+
+<ComponentPreview name="label/context-sign-in" />
+
+### Notification settings {/* #context-preferences */}
+
+One label around one switch per row, with the text at the start and the switch at the end. A click anywhere on the row turns the setting on or off.
+
+<ComponentPreview name="label/context-preferences" />
+
 ## Accessibility {/* #accessibility */}
 
 - The label is the accessible name of its control. A click on it focuses the control and, for a checkbox, toggles it.
 - The required marker is not announced. The control's own `required` is.
 - The line height comes from the page and the Arabic line-height token, not `leading-none`, which would cut the marks above and below Arabic letters.
+- Put a link or a button next to a label, not inside it. Anything inside a label becomes part of the control's name.
 
 ## RTL {/* #rtl */}
 
 The marker sits after the text, so on the left in right-to-left. Its gap uses a logical margin.
+
+## FAQ {/* #faq */}
+
+### When should I use Label and when FieldLabel? {/* #faq-1 */}
+
+Use a Label for a control that stands alone. Inside a Field, use FieldLabel: it looks the same, and the Field links it to the control, so you write no id and no htmlFor.
+
+### Do I need htmlFor? {/* #faq-2 */}
+
+Only when the label does not contain its control. A label that wraps its control is linked by nesting, and a label with htmlFor points at the id of a control anywhere on the page.
+
+### Why does the required marker not read as a star? {/* #faq-3 */}
+
+The marker is drawn in CSS as generated content with an empty alternative text. The control's own required state is what a screen reader announces, so the requirement is heard once.
+
+### Can a label hold more than text? {/* #faq-4 */}
+
+It can wrap a checkbox, a switch or a radio together with their text. Do not put a link or a button inside it, because everything inside becomes part of the control's name.
+
+### Does a disabled control dim its label? {/* #faq-5 */}
+
+A label dims through its disabled data attribute, which a Field sets for you. On its own, set the attribute on the label as the example shows.

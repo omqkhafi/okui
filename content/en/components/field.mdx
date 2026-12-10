@@ -14,6 +14,42 @@ related:
   - /components/label
 ---
 
+## Usage {/* #usage */}
+
+A Field is a control with everything a person needs around it: a label, a hint, and an error that appears at the right time. Use it for every control in a form, so that the label, the description and the error are linked to the control without you writing an id or an `aria-describedby`.
+
+Choose by what the control needs:
+
+- **A Field** when a control has a label and may have a description or an error. Almost every form control.
+- **A [Label](/components/label)** alone for a single control with only a name, such as a checkbox with its line of text, outside a form.
+- **A FieldSet** when several controls answer one question, such as a payment method or a group of preferences.
+
+Installing Field also installs Foundation, Label and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `@hugeicons/core-free-icons`, `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. It does not depend on Input, Textarea or Button: a Field works with any control that is built on UI SDK.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, and an app wraps its tree in
+  `MessagesProvider` so the optional marker and the error texts come in the page language. The
+  installation page shows both.
+</Callout>
+
+```tsx
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/okui/field";
+import { Input } from "@/components/okui/input";
+
+<Field name="email">
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" required />
+  <FieldDescription>We only use it to sign you in.</FieldDescription>
+  <FieldError />
+</Field>;
+```
+
+Field is built on the UI SDK Field parts. The wiring comes from UI SDK: the label points at the control, the description and the error are linked with `aria-describedby`, and the field sets `aria-invalid`, `data-invalid`, `data-valid`, `data-required` and `data-disabled`. An app never writes `aria-invalid` or `data-invalid` by hand.
+
+The parts are `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldContent`, `FieldTitle`, `FieldValidIndicator`, `FieldGroup`, `FieldSet`, `FieldLegend` and `FieldSeparator`.
+
+There is no Form component. A form is a native `form`: its `onSubmit` or `action` is yours, and the browser submits the `name` of each field.
+
 ## API reference {/* #api */}
 
 ### Field {/* #api-field */}
@@ -95,53 +131,17 @@ A native `fieldset`. `disabled` on it disables every control inside and leaves t
 
 A `div` with `role="separator"`. Children, such as the word "or", are centered on the line.
 
-## Usage {/* #usage */}
-
-Installing Field also installs Foundation, Label and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `@hugeicons/core-free-icons`, `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. It does not depend on Input, Textarea or Button: a Field works with any control that is built on UI SDK.
-
-<Callout type="note" title="Prerequisites">
-  The `@okui` registry must be in your `components.json`, and an app wraps its tree in
-  `MessagesProvider` so the optional marker and the error texts come in the page language. The
-  installation page shows both.
-</Callout>
-
-```tsx
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/okui/field";
-import { Input } from "@/components/okui/input";
-
-<Field name="email">
-  <FieldLabel>Email</FieldLabel>
-  <Input type="email" required />
-  <FieldDescription>We only use it to sign you in.</FieldDescription>
-  <FieldError />
-</Field>;
-```
-
-Field is built on the UI SDK Field parts. The wiring comes from UI SDK: the label points at the control, the description and the error are linked with `aria-describedby`, and the field sets `aria-invalid`, `data-invalid`, `data-valid`, `data-required` and `data-disabled`. An app never writes `aria-invalid` or `data-invalid` by hand.
-
-The parts are `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldContent`, `FieldTitle`, `FieldValidIndicator`, `FieldGroup`, `FieldSet`, `FieldLegend` and `FieldSeparator`.
-
-There is no Form component. A form is a native `form`: its `onSubmit` or `action` is yours, and the browser submits the `name` of each field.
-
-## Examples {/* #examples */}
-
-### Basic {/* #basic */}
+## Basic {/* #basic */}
 
 A label, a control and a description. `name` is what the form submits.
 
 <ComponentPreview name="field/basic" />
 
-### Login form {/* #login-form */}
+## Native validation {/* #native-validation */}
 
 Native `required`, `type="email"` and `minLength` decide what is valid. After a submit attempt, a bare `FieldError` shows the text of whatever problem the control has at that moment, and it follows the value as it changes.
 
 <ComponentPreview name="field/login-form" />
-
-### Sign-up form {/* #signup-form */}
-
-A `FieldSet` with a `FieldLegend` and a `FieldDescription` names a section. A `FieldGroup` stacks the fields in it, and a `FieldSeparator` divides them.
-
-<ComponentPreview name="field/signup-form" />
 
 ## Orientation {/* #orientation */}
 
@@ -193,7 +193,7 @@ An error that appears or leaves eases in height, opacity and a light blur on a s
 
 A `FieldError` adds no `role="alert"`. UI SDK speaks a new or changed error through its own shared announcer. How this sounds with real screen readers has not been tested yet, so treat it as unconfirmed.
 
-There are three ways to say what the error is. They look the same.
+There are four ways to decide and say what the error is. They look the same.
 
 ### Native problems {/* #error-match */}
 
@@ -213,6 +213,16 @@ There are three ways to say what the error is. They look the same.
 
 <ComponentPreview name="field/error-children" />
 
+### From your code {/* #error-invalid */}
+
+`invalid` on the Field is what your own code knows, and it is the main way to say it. `true` shows the error now, `false` hides it, and `undefined` gives the field back to the browser's own validation, which is the default. Pair `true` with a `FieldError` that has your own text.
+
+<ComponentPreview name="field/invalid" />
+
+## Server errors {/* #server-errors */}
+
+Some answers only a server knows, such as a name that is taken. The page sets `invalid` to `true` and shows the server's message, and takes it back when the person edits the value.
+
 ### From the server, after a check {/* #server-error */}
 
 When the server says no, set `invalid` to `true` on the Field and show its message. When the person edits the value, clear the message and return `invalid` to `undefined`, which gives the field back to native validation.
@@ -227,7 +237,7 @@ A React 19 form action returns the errors, and the client form reads them throug
 
 <ComponentPreview name="field/server-action" />
 
-### Valid indicator {/* #valid-indicator */}
+## Valid indicator {/* #valid-indicator */}
 
 `FieldValidIndicator` draws a check over about 350 ms when the value passes. It is rendered only when the field is valid: validation has been shown, and the value now passes. It never shows while `invalid` is passed from code, and it takes no space until then. Under reduced motion the check is simply there.
 
@@ -236,6 +246,8 @@ Place it yourself, in an `inline-end` addon of an Input Group. Field does not de
 <ComponentPreview name="field/valid-indicator" />
 
 ## Groups and sets {/* #groups */}
+
+A `FieldSet` names a section, a `FieldGroup` stacks the fields in it, and a `FieldSeparator` divides them.
 
 ### Legend variants {/* #legend-variants */}
 
@@ -249,17 +261,72 @@ Place it yourself, in an `inline-end` addon of an Input Group. Field does not de
 
 <ComponentPreview name="field/separator" />
 
-### Disabled {/* #disabled */}
+### Sign-up form {/* #signup-form */}
+
+A `FieldSet` with a `FieldLegend` and a `FieldDescription` names a section. A `FieldGroup` stacks the fields in it, and a `FieldSeparator` divides them.
+
+<ComponentPreview name="field/signup-form" />
+
+## Disabled {/* #disabled */}
+
+`disabled` stops a control and dims its text. Put it on one Field, or on a `FieldSet` to stop every control inside it.
+
+### One field {/* #disabled-field */}
 
 `disabled` on a Field disables its control, dims its label and description, and leaves the control out of the submission.
 
 <ComponentPreview name="field/disabled" />
 
-### Disabled set {/* #fieldset-disabled */}
+### A set {/* #fieldset-disabled */}
 
 `FieldSet` is a native `fieldset`. When it is disabled, every control inside is disabled and left out of the submission.
 
 <ComponentPreview name="field/fieldset-disabled" />
+
+## Messages {/* #messages */}
+
+Field reads its texts from the OKUI messages, in the page language. Teams replace any of them with the `messages` prop of `MessagesProvider`. It is keyed by language, and it may name only the entries that differ. Memoize the object, or keep it in a constant, so the table does not change identity on every render.
+
+```tsx
+// A constant outside the component keeps one identity.
+const messages = {
+  en: {
+    fieldOptional: "(not required)",
+    fieldErrors: {
+      valueMissing: { text: "Tell us your email" },
+      tooShort: (n: number) => `Use ${n} characters or more`,
+    },
+  },
+};
+
+<MessagesProvider lang="en" messages={messages}>
+  {children}
+</MessagesProvider>;
+```
+
+<ComponentPreview name="field/messages" />
+
+The texts have no full stop at the end, no field name and no "please", so they sit under any field. Numbers are Western digits in both languages.
+
+| Key                                      | When it shows                                                                                                              |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `fieldOptional`                          | After the text of a label with `optional`.                                                                                 |
+| `fieldErrors.valueMissing.text`          | A text control or a textarea is empty. Native checkbox, radio, select and file controls map to their own variants by type. |
+| `fieldErrors.valueMissing.checkbox`      | A Checkbox, or a native checkbox, is required and not checked.                                                             |
+| `fieldErrors.valueMissing.radioGroup`    | A RadioGroup, or a native radio group, is required and none is chosen.                                                     |
+| `fieldErrors.valueMissing.checkboxGroup` | A CheckboxGroup is required and nothing in it is checked.                                                                  |
+| `fieldErrors.valueMissing.select`        | A native select is required and empty.                                                                                     |
+| `fieldErrors.valueMissing.file`          | A file input is required and empty.                                                                                        |
+| `fieldErrors.typeMismatch.email`         | The value is not an email address.                                                                                         |
+| `fieldErrors.typeMismatch.url`           | The value is not a URL.                                                                                                    |
+| `fieldErrors.typeMismatch.other`         | A type mismatch on any other type.                                                                                         |
+| `fieldErrors.patternMismatch`            | Does not match `pattern`. A function of the control's `title`, which it appends after a colon.                             |
+| `fieldErrors.tooShort`                   | Shorter than `minLength`. A function of the count, with the Arabic plural forms.                                           |
+| `fieldErrors.tooLong`                    | Longer than `maxLength`. A function of the count.                                                                          |
+| `fieldErrors.rangeUnderflow`             | Below `min`. A function of the formatted minimum.                                                                          |
+| `fieldErrors.rangeOverflow`              | Above `max`. A function of the formatted maximum.                                                                          |
+| `fieldErrors.stepMismatch`               | Not on a step. A function of the two nearest values. `stepMismatchFallback` is used when they cannot be computed.          |
+| `fieldErrors.badInput`                   | The browser cannot read the value. One text for `number` and one for the rest.                                             |
 
 ## Guides {/* #guides */}
 
@@ -427,6 +494,32 @@ async function check(name: string) {
 // In the input: onValueChange={() => { latest.current += 1; setError(undefined); }}
 ```
 
+## In context {/* #context */}
+
+### Checkout payment {/* #context-checkout */}
+
+A payment step. The method is a group of horizontal Fields, and each one is a card that stretches its label over itself. The card fields are on the page only for a card, and each one answers to the native rules of its control.
+
+<ComponentPreview name="field/context-checkout" />
+
+### Profile settings {/* #context-profile */}
+
+A profile page. The username is an Input Group with a fixed prefix, the bio is optional, and the public switch is a horizontal Field whose control comes first, so it sits at the start.
+
+<ComponentPreview name="field/context-profile" />
+
+### Invite a teammate {/* #context-invite */}
+
+The browser checks that the address is an email, and the server decides whether the person is already on the team. Its answer comes through `invalid` and clears when the address changes.
+
+<ComponentPreview name="field/context-invite" />
+
+### Notification settings {/* #context-notifications */}
+
+Two sets with a legend each, a disabled field that says why, and a responsive field that becomes a row when the form is wide enough.
+
+<ComponentPreview name="field/context-notifications" />
+
 ## Accessibility {/* #accessibility */}
 
 - UI SDK links the label, the description and the error to the control. A label's click focuses the control, and the description and the error are read with it through `aria-describedby`.
@@ -445,51 +538,6 @@ async function check(name: string) {
 - A list of several errors is indented from the start edge.
 - The texts of the errors and the optional marker are written in Arabic as well, and follow the page language.
 - Numbers in the error texts, such as a character count, are Western digits in both languages.
-
-## Messages {/* #messages */}
-
-Field reads its texts from the OKUI messages, in the page language. Teams replace any of them with the `messages` prop of `MessagesProvider`. It is keyed by language, and it may name only the entries that differ. Memoize the object, or keep it in a constant, so the table does not change identity on every render.
-
-```tsx
-// A constant outside the component keeps one identity.
-const messages = {
-  en: {
-    fieldOptional: "(not required)",
-    fieldErrors: {
-      valueMissing: { text: "Tell us your email" },
-      tooShort: (n: number) => `Use ${n} characters or more`,
-    },
-  },
-};
-
-<MessagesProvider lang="en" messages={messages}>
-  {children}
-</MessagesProvider>;
-```
-
-<ComponentPreview name="field/messages" />
-
-The texts have no full stop at the end, no field name and no "please", so they sit under any field. Numbers are Western digits in both languages.
-
-| Key                                      | When it shows                                                                                                              |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `fieldOptional`                          | After the text of a label with `optional`.                                                                                 |
-| `fieldErrors.valueMissing.text`          | A text control or a textarea is empty. Native checkbox, radio, select and file controls map to their own variants by type. |
-| `fieldErrors.valueMissing.checkbox`      | A Checkbox, or a native checkbox, is required and not checked.                                                             |
-| `fieldErrors.valueMissing.radioGroup`    | A RadioGroup, or a native radio group, is required and none is chosen.                                                     |
-| `fieldErrors.valueMissing.checkboxGroup` | A CheckboxGroup is required and nothing in it is checked.                                                                  |
-| `fieldErrors.valueMissing.select`        | A native select is required and empty.                                                                                     |
-| `fieldErrors.valueMissing.file`          | A file input is required and empty.                                                                                        |
-| `fieldErrors.typeMismatch.email`         | The value is not an email address.                                                                                         |
-| `fieldErrors.typeMismatch.url`           | The value is not a URL.                                                                                                    |
-| `fieldErrors.typeMismatch.other`         | A type mismatch on any other type.                                                                                         |
-| `fieldErrors.patternMismatch`            | Does not match `pattern`. A function of the control's `title`, which it appends after a colon.                             |
-| `fieldErrors.tooShort`                   | Shorter than `minLength`. A function of the count, with the Arabic plural forms.                                           |
-| `fieldErrors.tooLong`                    | Longer than `maxLength`. A function of the count.                                                                          |
-| `fieldErrors.rangeUnderflow`             | Below `min`. A function of the formatted minimum.                                                                          |
-| `fieldErrors.rangeOverflow`              | Above `max`. A function of the formatted maximum.                                                                          |
-| `fieldErrors.stepMismatch`               | Not on a step. A function of the two nearest values. `stepMismatchFallback` is used when they cannot be computed.          |
-| `fieldErrors.badInput`                   | The browser cannot read the value. One text for `number` and one for the rest.                                             |
 
 ## FAQ {/* #faq */}
 

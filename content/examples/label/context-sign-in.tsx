@@ -1,0 +1,67 @@
+"use client";
+
+import { useState } from "react";
+
+import { Button } from "@/components/okui/button";
+import { Checkbox } from "@/components/okui/checkbox";
+import { Input } from "@/components/okui/input";
+import { Label } from "@/components/okui/label";
+
+// The password label shares a row with a link. The label stays the name of the control, and the
+// link is its own control, so it is not placed inside the label.
+export default function LabelContextSignInExample() {
+  const [email, setEmail] = useState<string>();
+
+  return (
+    <form
+      className="flex w-full max-w-xs flex-col gap-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        setEmail(String(new FormData(event.currentTarget).get("email")));
+      }}
+    >
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="label-sign-in-email" required>
+          Email
+        </Label>
+        <Input
+          fullWidth
+          id="label-sign-in-email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="name@example.com"
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <Label htmlFor="label-sign-in-password" required>
+            Password
+          </Label>
+          <Button variant="link" size="xs" render={<a href="#forgot" />}>
+            Forgot password?
+          </Button>
+        </div>
+        <Input
+          fullWidth
+          id="label-sign-in-password"
+          name="password"
+          type="password"
+          required
+          autoComplete="current-password"
+        />
+      </div>
+      <Label>
+        <Checkbox name="remember" />
+        Keep me signed in on this device
+      </Label>
+      <Button type="submit">Sign in</Button>
+      {email ? (
+        <p className="text-sm text-muted-foreground">
+          Signed in as <bdi>{email}</bdi>
+        </p>
+      ) : null}
+    </form>
+  );
+}

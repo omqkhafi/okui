@@ -13,6 +13,33 @@ related:
   - /components/label
 ---
 
+## Usage {/* #usage */}
+
+A Textarea is a field for text of more than one line: a message, a comment, a bio, delivery notes, a review. It grows with what is typed, so the person never scrolls a small box, and it follows the direction of the language they write in.
+
+Choose by the length of the text:
+
+- **A Textarea** is for free text that may run to several lines.
+- **An [Input](/components/input)** is for one line: a name, an email, a code.
+- **A rich text editor** is for formatting. A Textarea holds plain text only.
+
+Installing Textarea also installs Foundation and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, and an app that shows messages wraps its
+  tree in `MessagesProvider`. The installation page shows both.
+</Callout>
+
+```tsx
+import { Textarea } from "@/components/okui/textarea";
+
+<Textarea aria-label="Notes" value={value} onChange={(event) => setValue(event.target.value)} />;
+```
+
+Textarea is built on the UI SDK Textarea and renders a native `textarea`. Use it like one: `value`, `defaultValue`, `onChange`, `name`, `rows`, `maxLength` and `form` all work as they do in HTML. There is no counter: a counter is a line of text, and it belongs in an Input Group.
+
+A Textarea needs a visible Label or an `aria-label`. In development, an unnamed one outside a field logs a warning.
+
 ## API reference {/* #api */}
 
 ### Textarea {/* #api-textarea */}
@@ -35,46 +62,11 @@ related:
 
 Other props of a native `textarea` pass through. Heights come from `--ok-textarea-min` and `--ok-textarea-max`.
 
-## Usage {/* #usage */}
+## Basic {/* #basic */}
 
-Installing Textarea also installs Foundation and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
-
-<Callout type="note" title="Prerequisites">
-  The `@okui` registry must be in your `components.json`, and an app that shows messages wraps its
-  tree in `MessagesProvider`. The installation page shows both.
-</Callout>
-
-```tsx
-import { Textarea } from "@/components/okui/textarea";
-
-<Textarea aria-label="Notes" value={value} onChange={(event) => setValue(event.target.value)} />;
-```
-
-Textarea is built on the UI SDK Textarea and renders a native `textarea`. Use it like one: `value`, `defaultValue`, `onChange`, `name`, `rows`, `maxLength` and `form` all work as they do in HTML. There is no counter: a counter is a line of text, and it belongs in an Input Group.
-
-A Textarea needs a visible Label or an `aria-label`. In development, an unnamed one outside a field logs a warning.
-
-## Examples {/* #examples */}
-
-### Basic {/* #basic */}
+A Textarea with a name, here an `aria-label`. It starts at the minimum height and grows as the text grows.
 
 <ComponentPreview name="textarea/basic" />
-
-### Filled {/* #filled */}
-
-A textarea with text has a slightly stronger background.
-
-<ComponentPreview name="textarea/filled" />
-
-### Controlled {/* #controlled */}
-
-<ComponentPreview name="textarea/controlled" />
-
-### In a form {/* #form */}
-
-The textarea submits with its form and returns to its default on reset.
-
-<ComponentPreview name="textarea/form" />
 
 ## Variants {/* #variants */}
 
@@ -94,7 +86,7 @@ The textarea submits with its form and returns to its default on reset.
 
 ## Sizes {/* #sizes */}
 
-A textarea has a minimum height and grows with its text, so each size scales the minimum from `--ok-textarea-min`: 3rem for `xs`, 3.5rem for `sm`, 4rem by default, 5rem for `lg`, 6rem for `xl` and 7rem for `2xl`. The maximum stays `--ok-textarea-max`. The radius scales with the size, from `--ok-radius-control-xs` to `--ok-radius-control-2xl`, and the text is `text-base` below the `md` breakpoint, so mobile browsers do not zoom on focus.
+A textarea has a minimum height and grows with its text, so each size scales the minimum from `--ok-textarea-min`: 3rem for `xs`, 3.5rem for `sm`, 4rem by default, 5rem for `lg`, 6rem for `xl` and 7rem for `2xl`. The maximum stays `--ok-textarea-max`. The radius scales with the size, from `--ok-radius-control-xs` to `--ok-radius-control-2xl`, and the text is `text-base` below the `md` breakpoint, so mobile browsers do not zoom on focus. The first three sizes are here, and the larger ones are in the next section.
 
 ### Tiny {/* #size-xs */}
 
@@ -107,6 +99,10 @@ A textarea has a minimum height and grows with its text, so each size scales the
 ### Default {/* #size-default */}
 
 <ComponentPreview name="textarea/size-default" />
+
+## Larger sizes {/* #sizes-large */}
+
+The larger sizes give more room for long answers: `lg` for a form with generous spacing, and `xl` and `2xl` for a page where the text area is the main thing, such as a composer or a review.
 
 ### Large {/* #size-lg */}
 
@@ -138,6 +134,12 @@ It grows with its text, from `--ok-textarea-min` (4rem) to `--ok-textarea-max` (
 
 ## States {/* #states */}
 
+### Filled {/* #filled */}
+
+A textarea with text has a slightly stronger background.
+
+<ComponentPreview name="textarea/filled" />
+
 ### Disabled {/* #disabled */}
 
 <ComponentPreview name="textarea/disabled" />
@@ -154,11 +156,29 @@ A read-only textarea stays focusable and keeps full-contrast text, with no input
 
 <ComponentPreview name="textarea/invalid" />
 
+## Controlled {/* #controlled */}
+
+Pass `value` and update it in `onChange`, or in `onValueChange`, which hands you the new text and not the event. Use it for a counter, a live preview or a draft that you keep in a store.
+
+<ComponentPreview name="textarea/controlled" />
+
+## In a form {/* #form */}
+
+The textarea submits with its form under its `name`, and returns to its default on reset.
+
+<ComponentPreview name="textarea/form" />
+
 ## Submit shortcut {/* #submit-shortcut */}
 
 `submitShortcut` and `onSubmit` are extras for message boxes. The shortcut does not run while an input method is composing, so confirming a candidate in an Arabic or CJK keyboard never sends.
 
 <ComponentPreview name="textarea/submit-shortcut" />
+
+## Direction {/* #direction */}
+
+`dir` is `auto` by default: the textarea follows the first strong letter that is typed, so Arabic text runs right-to-left and English text left-to-right, whatever the page direction. While it is empty it follows the page. Set `dir` to `ltr` or `rtl` to fix it.
+
+<ComponentPreview name="textarea/direction" />
 
 ## Always left {/* #always-left */}
 
@@ -166,14 +186,58 @@ A read-only textarea stays focusable and keeps full-contrast text, with no input
 
 <ComponentPreview name="textarea/always-left" />
 
+## In context {/* #context */}
+
+### Contact support {/* #context-support */}
+
+A request form in a Card. A Field names the textarea, links its help line and its error, and the native `required` and `minLength` decide when the message is long enough to send.
+
+<ComponentPreview name="textarea/context-support" />
+
+### Comment thread {/* #context-comment */}
+
+A composer for replies: the Textarea sits in an Input Group, the counter and the Send button are addons, and Ctrl or Command with Enter sends. A comment in Arabic or English reads in its own direction.
+
+<ComponentPreview name="textarea/context-comment" />
+
+### Meeting notes {/* #context-notes */}
+
+The bare variant has no box, so a Card around it is the box and draws the focus. The word count is plain text in the footer.
+
+<ComponentPreview name="textarea/context-notes" />
+
 ## Accessibility {/* #accessibility */}
 
 - The textarea is named by its Label or `aria-label`.
 - A read-only textarea can be focused and read. A disabled one cannot.
 - The focus ring, the text, the placeholder and the edge meet contrast in every state and in both modes.
 - Text is `text-base` below the `md` breakpoint, so mobile browsers do not zoom on focus, and `text-sm` above it.
+- Inside a Field, the description and the error are linked with `aria-describedby`, and the Field sets `aria-invalid`.
+- The submit shortcut is an addition: a form with a visible submit button works for everyone, so keep the button.
 
 ## RTL {/* #rtl */}
 
 - Direction is `auto`: a textarea with Arabic text runs right-to-left and with English text left-to-right, whatever the page direction. `alwaysLeft` fixes it left to right for code and the like.
 - Padding uses logical properties.
+
+## FAQ {/* #faq */}
+
+### How tall is a Textarea, and can it grow? {/* #faq-1 */}
+
+It starts at a minimum height set by its size and grows with the text up to a maximum, then scrolls. Turn growth off with autoResize set to false, and the person can drag the corner to resize it.
+
+### How do I add a character counter? {/* #faq-2 */}
+
+A Textarea has no counter, because a counter is a line of text. Put the Textarea in an Input Group and show the count in an addon, as the comment thread does.
+
+### Why does the text direction change as I type? {/* #faq-3 */}
+
+The direction follows the first strong letter, so Arabic text runs right-to-left and English left-to-right in the same field. Set dir to fix it, or alwaysLeft for code and links.
+
+### How do I send with the keyboard? {/* #faq-4 */}
+
+Use submitShortcut with enter or with mod+enter, and onSubmit to receive the text. With enter, Shift and Enter add a new line. Confirming a candidate on an input method never sends.
+
+### Does a Textarea need a label? {/* #faq-5 */}
+
+Yes. Give it a visible Label, or a Field label, or an aria-label. In development an unnamed textarea outside a Field logs a warning.
