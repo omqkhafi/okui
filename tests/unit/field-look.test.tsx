@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { CodeInput } from "../../registry/okui/components/code-input";
 import { ColorPicker } from "../../registry/okui/components/color-picker";
 import { DateInput, TimeInput } from "../../registry/okui/components/date-input";
+import { Command, CommandInput } from "../../registry/okui/components/command";
 import { DatePicker } from "../../registry/okui/components/date-picker";
 import { Input, InputGroup } from "../../registry/okui/components/input";
 import {
@@ -26,6 +27,11 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   Input: (p) => <Input aria-label="x" {...p} />,
   Textarea: (p) => <Textarea aria-label="x" {...p} />,
   InputGroup: (p) => <InputGroup {...p} />,
+  Command: (p) => (
+    <Command {...p}>
+      <CommandInput aria-label="x" />
+    </Command>
+  ),
   Select: (p) => (
     <Select items={[{ value: "a", label: "A" }]} {...p}>
       <SelectTrigger aria-label="x" />

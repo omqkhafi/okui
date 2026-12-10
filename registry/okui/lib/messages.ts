@@ -224,6 +224,18 @@ export type Messages = {
   toastPending: string;
   /** The name of a Resizable handle that was not given one of its own. */
   resizableHandle: string;
+  /** The name of the search field of a Command that has no `aria-label` of its own. */
+  commandSearch: string;
+  /** The placeholder of a Command's search field, unless it is given one. */
+  commandPlaceholder: string;
+  /** The name of the dialog a CommandDialog shows, read by screen readers and not drawn. */
+  commandPalette: string;
+  /** What screen readers hear once a command's action has been running for a second. */
+  commandPending: string;
+  /** What a Command's status line says when the results could not be loaded. */
+  commandError: string;
+  /** The name of the row that lists the pages a Command has open. */
+  commandPages: string;
   /** The name of the button a Drawer shows in its corner with `showClose`. */
   drawerClose: string;
   /** The name of the handle a Drawer shows with `handle="button"`, which steps through its snap points. */
@@ -525,6 +537,12 @@ export const en: Messages = {
   imageCropperSelectionValue: ({ width, height, x, y }) =>
     `${width} by ${height} pixels, at ${x}, ${y}`,
   imageCropperHandleValue: ({ width, height }) => `${width} by ${height} pixels`,
+  commandSearch: "Search commands",
+  commandPlaceholder: "Type a command or search",
+  commandPalette: "Command palette",
+  commandPending: "Still working",
+  commandError: "The results could not be loaded",
+  commandPages: "Open pages",
   imageCropperSelectionRole: "crop area",
   imageCropperHandleRole: "resize handle",
   imageCropperHandle: {
@@ -834,6 +852,12 @@ export const ar: Messages = {
     n: "الحافة العليا",
     e: "الحافة اليمنى",
     s: "الحافة السفلى",
+  commandSearch: "البحث في الأوامر",
+  commandPlaceholder: "اكتب أمرًا أو ابحث",
+  commandPalette: "لوحة الأوامر",
+  commandPending: "ما زال العمل جاريًا",
+  commandError: "تعذّر تحميل النتائج",
+  commandPages: "الصفحات المفتوحة",
     w: "الحافة اليسرى",
     ne: "الزاوية العليا اليمنى",
     nw: "الزاوية العليا اليسرى",

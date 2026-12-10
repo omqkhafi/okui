@@ -85,6 +85,7 @@ export const ITEMS = [
   "menu",
   "dialog",
   "toast",
+  "command",
   "drawer",
 ] as const;
 
@@ -249,6 +250,7 @@ import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle
 import { Menu, MenuCheckboxItem, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger, Menubar } from "${h.alias}components/okui/menu";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
+import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "${h.alias}components/okui/command";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { ImageCropper } from "${h.alias}components/okui/image-cropper";
@@ -423,6 +425,14 @@ function Probe() {
       </Dialog>
       <Drawer side="end">
         <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
+      <Command className="max-w-sm">
+        <CommandInput />
+        <CommandEmpty />
+        <CommandList>
+          <CommandItem value="new" shortcut="mod+n">New file</CommandItem>
+          <CommandItem value="open">Open</CommandItem>
+        </CommandList>
+      </Command>
         <DrawerContent showClose>
           <DrawerHeader>
             <DrawerTitle>Filters</DrawerTitle>

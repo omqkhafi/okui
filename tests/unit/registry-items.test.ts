@@ -72,6 +72,7 @@ describe("registry items", () => {
         "menu",
         "dialog",
         "toast",
+        "command",
         "drawer",
         ...themeItems().map((item) => item.name),
       ].sort(),
@@ -264,6 +265,25 @@ describe("registry items", () => {
   });
 
   test("popover depends on the foundation, icon and button, and installs one file", () => {
+  test("command, with its CommandDialog, depends on the foundation, icon, loader and dialog, and installs one file", () => {
+    expect(byName["command"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/loader",
+      "@okui/dialog",
+    ]);
+    expect(byName["command"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["command"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/command.tsx",
+    ]);
+    // The palette is a part of Command, not an item of its own.
+    expect(byName["command-dialog"]).toBeUndefined();
+  });
+
     expect(byName["popover"]?.registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/icon",
