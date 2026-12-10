@@ -212,11 +212,11 @@ describe("Select looks", () => {
   test("outline is the default and soft and bare take the box away", () => {
     const outline = server(roles());
     expect(outline).toContain('data-variant="outline"');
-    expect(outline).not.toContain("hover:bg-secondary/70");
+    expect(outline).not.toContain("hover:bg-foreground/12");
     const soft = server(roles({ variant: "soft" }));
     expect(soft).toContain('data-variant="soft"');
     expect(soft).toContain("border-transparent");
-    expect(soft).toContain("bg-secondary");
+    expect(soft).toContain("bg-foreground/8");
     const bare = server(roles({ variant: "bare" }));
     expect(bare).toContain('data-variant="bare"');
     expect(bare).toContain("bg-transparent");
@@ -231,7 +231,7 @@ describe("Select looks", () => {
       </Select>,
     );
     expect(html).toContain('data-variant="soft"');
-    expect(html).toContain("has-[input:not(:placeholder-shown)]:bg-secondary");
+    expect(html).toContain("has-[input:not(:placeholder-shown)]:bg-foreground/8");
   });
 });
 

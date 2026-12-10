@@ -46,6 +46,13 @@ describe("every field has the same variant and focusRing options", () => {
         "focus-visible:outline-none!",
       );
     });
+    // A soft field is a tint of the text color, so it shows on a page, a card or a popup alike: a
+    // fixed token (`muted`, `secondary`) is the same as the surface it sits on in some themes.
+    test(`${name}: soft is a tint of the foreground, not a fixed surface token`, () => {
+      const soft = html(render({ variant: "soft" }));
+      expect(soft).toContain("bg-foreground/8");
+      expect(soft).not.toMatch(/(?<![:-])bg-(muted|secondary)(?![\w/-])/);
+    });
     test(`${name}: soft and bare differ from outline`, () => {
       const outline = html(render({ variant: "outline" }));
       expect(html(render({ variant: "soft" }))).not.toBe(outline);
