@@ -55,6 +55,7 @@ import {
   SlidersHorizontalIcon,
   StarIcon,
   Tag01Icon,
+  SignatureIcon,
   TextAlignLeftIcon,
   TextSquareIcon,
   TimelineListIcon,
@@ -100,6 +101,8 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/components/command": CommandIcon,
   "/components/pagination": MoreHorizontalIcon,
   "/components/tree": FolderTreeIcon,
+  "/components/file-dropzone": FileUploadIcon,
+  "/components/signature-pad": SignatureIcon,
   // Layout
   "/components/separator": SeparatorHorizontalIcon,
   "/components/scroll-area": ScrollVerticalIcon,

@@ -1502,6 +1502,34 @@
       },
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
+    {
+      "name": "expanding-search",
+      "type": "registry:component",
+      "title": "Expanding Search",
+      "description": "A search button that opens into a field in the place it stands, with grouped results below it that mark what matched: it opens on a press, on the button getting focus or on a shortcut in the syntax of the UI SDK such as mod+k or /, grows toward the end of the line (flipped in right-to-left) from the start, the middle or the end of its place, and takes the focus on opening and gives it back to the button on Escape. It folds on Escape or when the focus leaves with no text, and can stay open while it has text. Controlled and uncontrolled open state and text, a clear button, a busy state, Enter or a debounced pause calls onSearch, results ranked by a filter that folds Arabic diacritics and the spellings of alef, ya and ta marbuta, with groups, icons, a second line, keywords, recent searches before anything is typed, results that arrive late with a loading and an error state, a count that is said politely, a width that springs and is instant under reduced motion, an overlay that never moves its neighbors or a width that fills a flexible cell, a closed button as wide as you like, six sizes, the three looks and the focus halo of every field, and text at 4.5:1 and the edge at 3:1 in light and dark.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/loader"],
+      "files": [
+        {
+          "path": "registry/okui/components/expanding-search.tsx",
+          "type": "registry:component",
+          "target": "components/okui/expanding-search.tsx"
+        },
+        {
+          "path": "registry/okui/lib/search.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/search.ts"
+        }
+      ]
+    },
         "@ui-sdk/core@0.1.0-beta.24",
         "@hugeicons/core-free-icons@4.4.0"
       ],
@@ -2016,6 +2044,66 @@
           "chart-5": "oklch(0.269 0 0)",
           "sidebar": "oklch(0.205 0 0)",
           "sidebar-foreground": "oklch(0.985 0 0)",
+    {
+      "name": "file-dropzone",
+      "type": "registry:component",
+      "title": "File Dropzone",
+      "description": "A place to drop files, paste them or choose them, with the list of what was chosen, built on the UI SDK File Input: one real button stretched over the whole zone that opens the picker with a press, Enter or Space, a drag state that changes the edge, the fill, the icon and the words (accepted, refused) rather than a color alone, accept lists of types and extensions where an extension that disagrees with the reported type is refused and a program is never let in by its type, multiple, maxFiles, minSize, maxSize, a total size and duplicates, each refused file listed with every reason in Arabic or English, a list with a kind icon, a readable size, a thumbnail for pictures that is released when the row goes, and a remove button named for the file. Uploads run through onUpload with an AbortSignal and progress, at most so many at once, with pending, uploading, done and error states, Retry, cancel by removing the row, a helper that sends with XMLHttpRequest, and polite spoken results. A full or a compact zone, three looks and the focus halo of every field, three sizes, a folded bar once the list is long, the list below or inside, folders, paste on the zone or the page, a page-wide drop overlay, controlled and uncontrolled files, form support with name, required and a Field, earlier uploads as rows, an imperative handle, and text at 4.5:1 and edges at 3:1 in light and dark.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/file-dropzone.tsx",
+          "type": "registry:component",
+          "target": "components/okui/file-dropzone.tsx"
+        },
+        {
+          "path": "registry/okui/lib/file-dropzone.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/file-dropzone.ts"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:component",
+      "title": "Signature Pad",
+      "description": "A pad to sign on with a mouse, a finger or a pen: a line that thickens where the hand slows and thins where it speeds up, or follows a pen's pressure, drawn as SVG that scales without distortion, with Undo, Redo and Clear as buttons and keys, ink colors and nib widths from the theme, a baseline with its hint and a signer's name, a value of strokes, a saved picture or a typed name that can be controlled, a typed-name fallback for a person who cannot draw, export as strokes, SVG or PNG in print inks with trimming and scale, a form value that can be required, a controller, and a status line that announces each change.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/input",
+        "@okui/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/signature-pad.tsx",
+          "type": "registry:component",
+          "target": "components/okui/signature-pad.tsx"
+        },
+        {
+          "path": "registry/okui/lib/signature.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/signature.ts"
+        }
+      ]
+    },
           "sidebar-primary": "oklch(0.922 0 0)",
           "sidebar-primary-foreground": "oklch(0.205 0 0)",
           "sidebar-accent": "oklch(0.269 0 0)",

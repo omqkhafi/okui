@@ -316,6 +316,36 @@ export type Messages = {
   emptyStateNoDataDescription: string;
   emptyStateErrorTitle: string;
   emptyStateErrorDescription: string;
+  /** The Signature Pad: its name, its two states, the hint on the baseline and the buttons. */
+  signatureLabel: string;
+  signatureNone: string;
+  signatureSigned: string;
+  signatureHint: string;
+  signatureUndo: string;
+  signatureRedo: string;
+  signatureClear: string;
+  signatureInkGroup: string;
+  signatureInkInk: string;
+  signatureInkBlue: string;
+  signatureInkViolet: string;
+  signatureInkRed: string;
+  signatureWidthGroup: string;
+  signatureWidthFine: string;
+  signatureWidthMedium: string;
+  signatureWidthBold: string;
+  signatureSavePng: string;
+  signatureSaveSvg: string;
+  /** The keys of the pad, read out when it is focused. */
+  signatureKeys: string;
+  signatureAdded: string;
+  signatureCleared: string;
+  signatureUndone: string;
+  signatureRedone: string;
+  signatureRequired: string;
+  signatureTypeInstead: string;
+  signatureDrawInstead: string;
+  signatureTypeLabel: string;
+  signatureTypePlaceholder: string;
   emptyStateOfflineTitle: string;
   emptyStateOfflineDescription: string;
   emptyStateNoAccessTitle: string;
@@ -700,6 +730,14 @@ export const en: Messages = {
   emptyStateNoResultsTitle: "No results found",
   emptyStateNoResultsDescription: "Try a shorter search, or clear the filters.",
   emptyStateNoDataTitle: "Nothing here yet",
+  /** The heading over the recent searches an Expanding Search offers before anything is typed. */
+  expandingSearchRecent: string;
+  /** The name of the list of results of an Expanding Search. */
+  expandingSearchResults: string;
+  /** The tip under "No results" in an Expanding Search. */
+  expandingSearchEmptyHint: string;
+  /** Shown in the list of an Expanding Search whose results failed to load. */
+  expandingSearchError: string;
   emptyStateNoDataDescription: "When there is something to show, it will appear here.",
   emptyStateErrorTitle: "Something went wrong",
   emptyStateErrorDescription: "This could not be loaded. Try again in a moment.",
@@ -953,6 +991,35 @@ export const ar: Messages = {
   ruleNumber: "رقم",
   ruleSymbol: "رمز",
   ruleMet: "مستوفى",
+  signatureLabel: "Signature",
+  signatureNone: "No signature",
+  signatureSigned: "Signed",
+  signatureHint: "Sign here",
+  signatureUndo: "Undo",
+  signatureRedo: "Redo",
+  signatureClear: "Clear",
+  signatureInkGroup: "Ink color",
+  signatureInkInk: "Black ink",
+  signatureInkBlue: "Blue ink",
+  signatureInkViolet: "Violet ink",
+  signatureInkRed: "Red ink",
+  signatureWidthGroup: "Pen width",
+  signatureWidthFine: "Fine",
+  signatureWidthMedium: "Medium",
+  signatureWidthBold: "Bold",
+  signatureSavePng: "Save PNG",
+  signatureSaveSvg: "Save SVG",
+  signatureKeys:
+    "Draw with a mouse, a finger or a pen. Press Control or Command Z to undo, add Shift to redo, and Delete to clear.",
+  signatureAdded: "Signature added",
+  signatureCleared: "Signature cleared",
+  signatureUndone: "Undone",
+  signatureRedone: "Redone",
+  signatureRequired: "Please sign before you continue.",
+  signatureTypeInstead: "Can't draw? Type your name instead",
+  signatureDrawInstead: "Draw instead",
+  signatureTypeLabel: "Type your name",
+  signatureTypePlaceholder: "Full name",
   ruleUnmet: "غير مستوفى",
   verificationCode: "رمز التحقق",
   resendCode: "إعادة إرسال الرمز",
@@ -1292,6 +1359,10 @@ export const ar: Messages = {
     badInput: { number: "أدخل رقمًا صحيحًا", other: "أدخل قيمة صالحة" },
   },
 };
+  expandingSearchRecent: "Recent",
+  expandingSearchResults: "Search results",
+  expandingSearchEmptyHint: "Try a shorter word or check the spelling.",
+  expandingSearchError: "The search failed. Try again.",
 
 export type Locale = "ar" | "en";
 
@@ -1341,3 +1412,36 @@ function merge(base: Record<string, unknown>, changes: Record<string, unknown>) 
   confirmMorphHold: "اضغط مطوّلًا",
   confirmMorphHoldShort: "أطل الضغط للتأكيد",
   confirmMorphUndoAvailable: "التراجع متاح",
+  expandingSearchRecent: "الأخيرة",
+  expandingSearchResults: "نتائج البحث",
+  expandingSearchEmptyHint: "جرّب كلمة أقصر أو راجع الإملاء.",
+  expandingSearchError: "تعذّر البحث. حاول مرة أخرى.",
+  signatureLabel: "التوقيع",
+  signatureNone: "لا يوجد توقيع",
+  signatureSigned: "تم التوقيع",
+  signatureHint: "وقّع هنا",
+  signatureUndo: "تراجع",
+  signatureRedo: "إعادة",
+  signatureClear: "مسح",
+  signatureInkGroup: "لون الحبر",
+  signatureInkInk: "حبر أسود",
+  signatureInkBlue: "حبر أزرق",
+  signatureInkViolet: "حبر بنفسجي",
+  signatureInkRed: "حبر أحمر",
+  signatureWidthGroup: "سماكة القلم",
+  signatureWidthFine: "رفيع",
+  signatureWidthMedium: "متوسط",
+  signatureWidthBold: "عريض",
+  signatureSavePng: "حفظ PNG",
+  signatureSaveSvg: "حفظ SVG",
+  signatureKeys:
+    "ارسم بالفأرة أو بإصبعك أو بالقلم. اضغط Ctrl أو ⌘ مع Z للتراجع، وأضف Shift للإعادة، واضغط Delete للمسح.",
+  signatureAdded: "أُضيف التوقيع",
+  signatureCleared: "تم مسح التوقيع",
+  signatureUndone: "تم التراجع",
+  signatureRedone: "تمت الإعادة",
+  signatureRequired: "وقّع قبل المتابعة.",
+  signatureTypeInstead: "لا تستطيع الرسم؟ اكتب اسمك بدلًا من ذلك",
+  signatureDrawInstead: "ارسم بدلًا من ذلك",
+  signatureTypeLabel: "اكتب اسمك",
+  signatureTypePlaceholder: "الاسم الكامل",

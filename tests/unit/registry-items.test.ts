@@ -44,6 +44,8 @@ describe("registry items", () => {
         "image-cropper",
         "calendar",
         "card",
+        "file-dropzone",
+        "signature-pad",
         "checkbox",
         "collapsible",
         "date-picker",
@@ -84,6 +86,7 @@ describe("registry items", () => {
         "announcement-bar",
         "drawer",
         ...themeItems().map((item) => item.name),
+        "expanding-search",
       ].sort(),
     );
   });
@@ -317,6 +320,25 @@ describe("registry items", () => {
     expect(byName["trigger-menu"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
+  test("expanding-search depends on the foundation, icon, button and loader, and shares the search file with command", () => {
+    expect(byName["expanding-search"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+      "@okui/loader",
+    ]);
+    expect(byName["expanding-search"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+      "motion@15.0.1",
+    ]);
+    expect(byName["expanding-search"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/expanding-search.tsx",
+      "lib/okui/search.ts",
+    ]);
+  });
+
     ]);
     expect(byName["trigger-menu"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/trigger-menu.tsx",
@@ -598,3 +620,39 @@ describe("registry.json is in sync with registry/okui/styles", () => {
     expect(Object.keys(byName["foundation"]?.css as object)[0]).toBe("@layer ui-sdk, ok");
   });
 });
+  test("file-dropzone depends on the foundation, icon and button, and installs the zone with its logic", () => {
+    expect(byName["file-dropzone"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+    ]);
+    expect(byName["file-dropzone"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["file-dropzone"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/file-dropzone.tsx",
+      "lib/okui/file-dropzone.ts",
+    ]);
+  });
+
+  test("signature-pad depends on the foundation, icon, button, input and toggle, and installs the pad with its math", () => {
+    expect(byName["signature-pad"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+      "@okui/input",
+      "@okui/toggle",
+    ]);
+    expect(byName["signature-pad"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["signature-pad"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/signature-pad.tsx",
+      "lib/okui/signature.ts",
+    ]);
+  });
+

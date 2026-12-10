@@ -273,6 +273,7 @@ describe("navigation and search", () => {
         "/components/input",
         "/components/input/text",
         "/components/input/search",
+        "/components/input/expanding-search",
         "/components/input/email",
         "/components/input/suggestions",
         "/components/input/url",
@@ -300,6 +301,8 @@ describe("navigation and search", () => {
         "/components/menu",
         "/components/command",
         "/components/pagination",
+        "/components/file-dropzone",
+        "/components/signature-pad",
         "/components/tree",
         "/components/separator",
         "/components/scroll-area",
@@ -352,7 +355,7 @@ describe("navigation and search", () => {
     const input = components.entries.find(
       (entry) => entry.type === "page" && entry.page.path === "/components/input",
     );
-    expect(input?.type === "page" && input.children.length).toBe(12);
+    expect(input?.type === "page" && input.children.length).toBe(13);
     expect(
       components.entries.some(
         (entry) => entry.type === "page" && entry.page.path === "/components/input/text",
@@ -684,6 +687,7 @@ describe("sidebar names of the pages below another page", () => {
       "Date",
       "Time",
       "Group",
+      "Expanding",
     ]);
   });
 

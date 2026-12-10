@@ -75,6 +75,8 @@ export const ITEMS = [
   "image-cropper",
   "select",
   "separator",
+  "file-dropzone",
+  "signature-pad",
   "badge",
   "avatar",
   "card",
@@ -97,6 +99,7 @@ export const ITEMS = [
   "announcement-bar",
   "drawer",
 ] as const;
+  "expanding-search",
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
 // installed after it.
@@ -270,6 +273,7 @@ import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components
 import { ImageCropper } from "${h.alias}components/okui/image-cropper";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
+import { ExpandingSearch } from "${h.alias}components/okui/expanding-search";
 import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "${h.alias}components/okui/toolbar";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
@@ -283,6 +287,8 @@ function Probe() {
   return (
     <div data-ease={EASE_OUT.join(",")}>
       <button
+import { FileDropzone } from "${h.alias}components/okui/file-dropzone";
+import { SignaturePad } from "${h.alias}components/okui/signature-pad";
         type="button"
 import { ConfirmMorph } from "${h.alias}components/okui/confirm-morph";
         className="ok-press ok-focus-ring ok-hover ok-text"
@@ -479,6 +485,7 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
       <Dialog alert>
         <DialogTrigger render={<Button variant="destructive" />}>Delete</DialogTrigger>
         <DialogContent>
+      <ExpandingSearch label="Search docs" items={[{ id: "a", title: "Alpha", group: "Docs" }]} />
           <DialogTitle>Delete this?</DialogTitle>
           <DialogDescription>It cannot be undone.</DialogDescription>
           <DialogCancel>Cancel</DialogCancel>
@@ -535,6 +542,8 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
       <Collapsible variant="outline">
         <CollapsibleTrigger>Details</CollapsibleTrigger>
         <CollapsiblePanel keepMounted>More</CollapsiblePanel>
+      <FileDropzone aria-label="Probe files" accept={["image/*", ".pdf"]} maxFiles={3} onUpload={async () => {}} name="probe-files" />
+      <SignaturePad aria-label="Probe signature" size="sm" penControls typedFallback />
       </Collapsible>
       <Accordion variant="cards" motion="bouncy" defaultValue={["one"]}>
         <AccordionItem value="one">
