@@ -963,6 +963,24 @@
       ]
     },
     {
+      "name": "expanding-button-group",
+      "type": "registry:component",
+      "title": "Expanding Button Group",
+      "description": "A compact row of icon buttons where one shows its label: the one you point at or reach with the keyboard opens while the others slide aside, and the group returns to the action open at rest when you leave. Built on the Toolbar, so it has one tab stop, the arrow keys (swapped for right-to-left), Home and End, and each action is a Button in three looks and three sizes. An action can confirm in place with a check and a past-tense word that is announced politely, keep busy while a promise settles and fail without confirming, be a link, be disabled and still focusable, or be a danger action carrying data-agent-confirm. Horizontal or vertical, with a width that springs and never changes when a confirmation appears, a hover that follows real movement only, a first tap that opens and a second that runs on touch, and a quick fade under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@hugeicons/core-free-icons@4.4.0", "motion@15.0.1"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/toolbar"],
+      "files": [
+        {
+          "path": "registry/okui/components/expanding-button-group.tsx",
+          "type": "registry:component",
+          "target": "components/okui/expanding-button-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "segmented",
       "type": "registry:component",
       "title": "Segmented",

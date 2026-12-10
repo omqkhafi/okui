@@ -55,6 +55,7 @@ export const ITEMS = [
   "confirm-morph",
   "segmented",
   "toolbar",
+  "expanding-button-group",
   "calendar",
   "date-picker",
   "slot-picker",
@@ -286,6 +287,7 @@ function Probe() {
 import { ConfirmMorph } from "${h.alias}components/okui/confirm-morph";
         className="ok-press ok-focus-ring ok-hover ok-text"
         onClick={() => emit("press", { source: "pointer" })}
+import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button-group";
       >
         <Icon icon={ArrowLeft01Icon} aria-label={messages.done} />
       </button>
@@ -400,6 +402,13 @@ import { ConfirmMorph } from "${h.alias}components/okui/confirm-morph";
         <Tooltip type="label" shortcut="mod+b">
           <TooltipTrigger render={<Button size="icon" aria-label="Bold" />}>B</TooltipTrigger>
           <TooltipContent arrow side="inline-end">
+      <ExpandingButtonGroup
+        aria-label="Actions"
+        items={[
+          { id: "reply", label: "Reply", icon: <span aria-hidden>R</span> },
+          { id: "archive", label: "Archive", doneLabel: "Archived", icon: <span aria-hidden>A</span> },
+        ]}
+      />
             Bold <TooltipShortcut>Ctrl B</TooltipShortcut>
           </TooltipContent>
         </Tooltip>

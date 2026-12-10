@@ -77,6 +77,7 @@ describe("registry items", () => {
         "command",
         "trigger-menu",
         "alert",
+        "expanding-button-group",
         "empty-state",
         "kbd",
         "toast",
@@ -427,6 +428,22 @@ describe("registry items", () => {
       "@hugeicons/core-free-icons@4.4.0",
       "class-variance-authority@0.7.1",
       "motion@15.0.1",
+  test("expanding-button-group depends on the toolbar and button, and installs one file", () => {
+    expect(byName["expanding-button-group"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+      "@okui/toolbar",
+    ]);
+    expect(byName["expanding-button-group"]?.dependencies).toEqual([
+      "@hugeicons/core-free-icons@4.4.0",
+      "motion@15.0.1",
+    ]);
+    expect(byName["expanding-button-group"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/expanding-button-group.tsx",
+    ]);
+  });
+
     ]);
     expect(byName["empty-state"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/empty-state.tsx",

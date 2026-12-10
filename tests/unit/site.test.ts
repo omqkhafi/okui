@@ -264,6 +264,7 @@ describe("navigation and search", () => {
         "/components/button/stateful",
         "/components/button/group",
         "/components/button/float",
+        "/components/button/expanding",
         "/components/toggle",
         "/components/toolbar",
         "/components/confirm-morph",
@@ -380,6 +381,7 @@ describe("navigation and search", () => {
     expect(searchEntries(index, "icon")[0]?.url).toBe("/en/components/icon");
     expect(searchEntries(index, "button")[0]?.url).toBe("/en/components/button");
   });
+      "/components/button/expanding",
 
   test("the sidebar lists the planned components after the real ones, as entries without pages", () => {
     const components = getNav("en").find((group) => group.id === "components")!;
@@ -657,9 +659,15 @@ describe("sidebar names of the pages below another page", () => {
     return getNav(locale).flatMap((group) => find(group.entries) ?? []);
   };
 
-  test("Button lists Icon, Stateful, Group and Float, in that order", () => {
-    expect(labels("en", "/components/button")).toEqual(["Icon", "Stateful", "Group", "Float"]);
-    expect(labels("ar", "/components/button")).toHaveLength(4);
+  test("Button lists Icon, Stateful, Group, Float and Expanding, in that order", () => {
+    expect(labels("en", "/components/button")).toEqual([
+      "Icon",
+      "Stateful",
+      "Group",
+      "Float",
+      "Expanding",
+    ]);
+    expect(labels("ar", "/components/button")).toHaveLength(5);
   });
 
   test("Input lists its types without repeating the word input", () => {
