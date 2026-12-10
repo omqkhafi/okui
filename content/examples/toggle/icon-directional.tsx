@@ -3,16 +3,15 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/okui/icon";
 import { Toggle } from "@/components/okui/toggle";
 
-// Icon flips a directional icon in RTL on its own: the arrow points the way the page
-// reads. Icons that picture a thing, like a bookmark, stay as they are.
-export default function ToggleIconExample() {
+// Icon flips a directional icon in RTL on its own, so the arrow points the way the page reads.
+export default function ToggleIconDirectionalExample() {
   return (
-    <div className="flex items-center gap-3">
-      <Toggle variant="outline" aria-label="التالي">
+    <div className="flex flex-wrap items-center gap-3">
+      <Toggle variant="outline" aria-label="Next">
         <Icon icon={ArrowRight01Icon} />
       </Toggle>
       <Toggle variant="outline">
-        التالي
+        Next
         <Icon icon={ArrowRight01Icon} />
       </Toggle>
     </div>

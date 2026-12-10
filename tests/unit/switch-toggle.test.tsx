@@ -138,6 +138,20 @@ describe("Toggle on the server", () => {
     expect(html).toContain('data-size="lg"');
   });
 
+  test("soft has a fill at rest, and solid fills with the primary color when pressed", () => {
+    const html = server(
+      <>
+        <Toggle aria-label="a" variant="soft" />
+        <Toggle aria-label="b" variant="solid" />
+      </>,
+    );
+    expect(html).toContain('data-variant="soft"');
+    expect(html).toContain("bg-muted");
+    expect(html).toContain('data-variant="solid"');
+    expect(html).toContain("data-pressed:bg-primary");
+    expect(html).toContain("data-pressed:text-primary-foreground");
+  });
+
   test("styles the pressed state from data-pressed, and not from a state attribute of shadcn", () => {
     expect(toggleCode).toContain("data-pressed:bg-accent");
     expect(toggleCode).not.toContain("data-[state=on]");

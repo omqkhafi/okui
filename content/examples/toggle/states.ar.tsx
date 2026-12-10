@@ -3,11 +3,15 @@ import { Toggle } from "@/components/okui/toggle";
 export default function ToggleStatesExample() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Toggle>متوقف</Toggle>
-      <Toggle defaultPressed>مضغوط</Toggle>
-      <Toggle disabled>معطّل</Toggle>
-      <Toggle disabled defaultPressed>
-        معطّل، مضغوط
+      <Toggle variant="outline">متوقف</Toggle>
+      <Toggle variant="outline" defaultPressed>
+        مضغوط
+      </Toggle>
+      <Toggle variant="outline" disabled>
+        معطّل
+      </Toggle>
+      <Toggle variant="outline" disabled defaultPressed>
+        معطّل ومضغوط
       </Toggle>
     </div>
   );

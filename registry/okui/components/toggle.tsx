@@ -41,7 +41,7 @@ import { cn } from "@/lib/utils";
 // The touch target of a size: the hit minimum, laid over the button as an invisible layer.
 const HIT = "pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)";
 
-// UI SDK marks a pressed toggle with `data-pressed`. The pressed fill is the accent, and the edge
+// UI SDK marks a pressed toggle with `data-pressed`. The pressed fill is the accent (the primary color for solid), and the edge
 // that comes with it is the strong border token, which keeps it above 3:1 against the page: a
 // tint alone would not show the state to everyone. The edge is an inset ring, so it takes no
 // space and a joined group draws it the same in both directions.
@@ -61,6 +61,11 @@ const toggleVariants = cva(
       variant: {
         default: "bg-transparent text-foreground",
         outline: "border-(--ok-edge) bg-transparent text-foreground",
+        // A soft fill at rest, so the control reads as a button before it is pressed.
+        soft: "bg-muted text-foreground",
+        // Pressed is the strongest fill, the primary one, for a state that must not be missed.
+        solid:
+          "bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground data-pressed:[--ok-edge:var(--primary)]",
       },
       size: {
         sm: `[--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] ${HIT}`,

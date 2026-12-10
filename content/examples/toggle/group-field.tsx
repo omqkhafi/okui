@@ -2,17 +2,17 @@ import { FieldDescription, FieldLegend, FieldSet } from "@/components/okui/field
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
 
 // The FieldSet is named by its legend, which also names the group inside it.
-export default function ToggleFieldExample() {
+export default function ToggleGroupFieldExample() {
   return (
     <FieldSet className="max-w-sm gap-3">
       <FieldLegend variant="label" className="mb-0">
-        نمط النص
+        Text style
       </FieldLegend>
       <ToggleGroup multiple variant="outline" defaultValue={["bold"]}>
-        <ToggleGroupItem value="bold">غامق</ToggleGroupItem>
-        <ToggleGroupItem value="italic">مائل</ToggleGroupItem>
+        <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+        <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
       </ToggleGroup>
-      <FieldDescription>يُطبَّق على النص المحدد.</FieldDescription>
+      <FieldDescription>Applies to the selected text.</FieldDescription>
     </FieldSet>
   );
 }
