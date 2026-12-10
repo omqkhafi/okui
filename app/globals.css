@@ -1655,10 +1655,11 @@
   /* A Field, a set or a form is w-full by design, but what it holds is often narrower (a select, a
      checkbox and its label, a short list of options). It shrinks to that, so the controls and their
      text, not the empty space beside them, are what sit in the middle. A textarea fills its Field,
-     so those keep the readable width above. */
+     and a description sits in a column that has no width of its own (it only grows into the room
+     there is), so shrinking would wrap it word by word: those keep the readable width above. */
   .stage-canvas
     > :is([data-slot="field"], [data-slot="field-group"], fieldset, form):not(
-      :has(textarea:not([aria-hidden="true"]))
+      :has(textarea:not([aria-hidden="true"]), [data-slot="field-description"])
     ) {
     inline-size: fit-content !important;
   }
