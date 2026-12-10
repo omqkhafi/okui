@@ -36,7 +36,14 @@ import ExampleDateForm from "./date-form.ar";
 import ExampleDateInvalid from "./date-invalid.ar";
 import ExampleDateLimits from "./date-limits.ar";
 import ExampleDateLoading from "./date-loading.ar";
-import ExampleDateLocale from "./date-locale.ar";
+import ExampleDateLocaleAr from "./date-locale-ar.ar";
+import ExampleDateLocaleDe from "./date-locale-de.ar";
+import ExampleDateLocaleEnGb from "./date-locale-en-gb.ar";
+import ExampleDateLocaleEnUs from "./date-locale-en-us.ar";
+import ExampleDateLocaleFr from "./date-locale-fr.ar";
+import ExampleDateLocaleJa from "./date-locale-ja.ar";
+import ExampleDateLocaleKo from "./date-locale-ko.ar";
+import ExampleDateLocaleTr from "./date-locale-tr.ar";
 import ExampleDateReadonly from "./date-readonly.ar";
 import ExampleDateSize2xl from "./date-size-2xl";
 import ExampleDateSize2xlFull from "./date-size-2xl-full";
@@ -226,7 +233,14 @@ export const examples = {
   "date-invalid": ExampleDateInvalid,
   "date-limits": ExampleDateLimits,
   "date-loading": ExampleDateLoading,
-  "date-locale": ExampleDateLocale,
+  "date-locale-ar": ExampleDateLocaleAr,
+  "date-locale-de": ExampleDateLocaleDe,
+  "date-locale-en-gb": ExampleDateLocaleEnGb,
+  "date-locale-en-us": ExampleDateLocaleEnUs,
+  "date-locale-fr": ExampleDateLocaleFr,
+  "date-locale-ja": ExampleDateLocaleJa,
+  "date-locale-ko": ExampleDateLocaleKo,
+  "date-locale-tr": ExampleDateLocaleTr,
   "date-readonly": ExampleDateReadonly,
   "date-size-2xl": ExampleDateSize2xl,
   "date-size-2xl-full": ExampleDateSize2xlFull,
