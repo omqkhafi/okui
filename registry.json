@@ -1403,6 +1403,29 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:component",
+      "title": "Rating",
+      "description": "A score picked from a row of stars, whole or half, as a radio group with one tab stop and arrow keys that follow the page direction, with a preview as the pointer moves and a callback for it, a score that can be cleared, a read-only form that shows any average such as 3.7 as a partly filled star filled from the start side, a maximum, three sizes, four tones, any Hugeicons icon or an icon for each star or a drawing of your own, the score and the number of ratings written beside it, spoken names with the right plural in Arabic and English, a short pop on a pick that reduced motion turns off, a controller, and form submission with required and invalid.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "files": [
+        {
+          "path": "registry/okui/components/rating.tsx",
+          "type": "registry:component",
+          "target": "components/okui/rating.tsx"
+        }
+      ]
+    },
+    {
       "name": "timeline",
       "type": "registry:component",
       "title": "Timeline",

@@ -33,6 +33,7 @@ describe("registry items", () => {
         "carousel",
         "slider",
         "meter",
+        "rating",
         "timeline",
         "scroll-area",
         "resizable",
@@ -346,6 +347,13 @@ describe("registry items", () => {
     ]);
     expect(byName["resizable"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/resizable.tsx",
+    ]);
+  });
+
+  test("rating depends on the foundation and icon, and installs one file", () => {
+    expect(byName["rating"]?.registryDependencies).toEqual(["@okui/foundation", "@okui/icon"]);
+    expect(byName["rating"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/rating.tsx",
     ]);
   });
 

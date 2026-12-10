@@ -156,6 +156,15 @@ export type Messages = {
   /** What a Slider warns when a `variant` is asked of what it cannot draw: an upright inline or ruler, a range ruler, or children. */
   sliderLookFallback: string;
   meterNeedsName: string;
+  /** The name of one score of a Rating, for its radios: "4 of 5 stars". */
+  ratingStars: (value: number, max: number) => string;
+  /** The name of a read-only Rating, which shows a score as one image: "Rated 4.5 out of 5". */
+  ratingReadOnly: (value: number, max: number) => string;
+  /** The score written beside the stars, with the maximum: "4.5 of 5". */
+  ratingOutOf: (value: number, max: number) => string;
+  /** The number of ratings an average comes from: "1,284 ratings". */
+  ratingCount: (n: number) => string;
+  ratingNeedsName: string;
   timelineNeedsName: string;
   /** What a screen reader hears after the title of a Timeline event that has a status, in parentheses. */
   timelineStatus: (status: "complete" | "current" | "upcoming") => string;
@@ -437,6 +446,13 @@ export const en: Messages = {
   sliderLookFallback:
     "The inline look is horizontal and the ruler look is one thumb on a horizontal track; a Slider with children keeps its default look.",
   meterNeedsName: "A Meter needs a label or an aria-label to be read by a screen reader.",
+  ratingStars: (value, max) =>
+    `${enCount.format(value)} of ${enCount.format(max)} ${max === 1 ? "star" : "stars"}`,
+  ratingReadOnly: (value, max) => `Rated ${enCount.format(value)} out of ${enCount.format(max)}`,
+  ratingOutOf: (value, max) => `${enCount.format(value)} of ${enCount.format(max)}`,
+  ratingCount: (n) => `${enCount.format(n)} ${n === 1 ? "rating" : "ratings"}`,
+  ratingNeedsName:
+    "A Rating needs an aria-label, an aria-labelledby, or a Field label to be named.",
   timelineNeedsName: "A Timeline needs an aria-label or an aria-labelledby to be a named list.",
   timelineStatus: (status) =>
     ({ complete: "completed", current: "in progress", upcoming: "upcoming" })[status],
@@ -698,6 +714,30 @@ export const ar: Messages = {
   sliderLookFallback:
     "الشكل المضمَّن أفقي، والمسطرة مقبض واحد على مسار أفقي، والشريط الذي له أبناء يبقى على شكله الافتراضي.",
   meterNeedsName: "يحتاج المقياس (Meter) إلى label أو aria-label ليقرأه قارئ الشاشة.",
+  // The noun follows the count it comes after: one and two have a word of their own, three to ten
+  // take the plural, and from eleven on it is singular again.
+  ratingStars: (value, max) => {
+    const category = arCount.category(max);
+    const noun =
+      category === "one"
+        ? "نجمة"
+        : category === "two"
+          ? "نجمتين"
+          : category === "few"
+            ? "نجوم"
+            : "نجمة";
+    return `${arCount.format(value)} من ${arCount.format(max)} ${noun}`;
+  },
+  ratingReadOnly: (value, max) => `التقييم ${arCount.format(value)} من ${arCount.format(max)}`,
+  ratingOutOf: (value, max) => `${arCount.format(value)} من ${arCount.format(max)}`,
+  ratingCount: (n) => {
+    const category = arCount.category(n);
+    if (category === "one") return "تقييم واحد";
+    if (category === "two") return "تقييمان";
+    if (category === "few") return `${arCount.format(n)} تقييمات`;
+    return `${arCount.format(n)} تقييمًا`;
+  },
+  ratingNeedsName:
   timelineNeedsName:
     "يحتاج الخط الزمني (Timeline) إلى aria-label أو aria-labelledby ليكون قائمة لها اسم.",
   timelineStatus: (status) => ({ complete: "مكتمل", current: "جارٍ", upcoming: "قادم" })[status],

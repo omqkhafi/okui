@@ -62,6 +62,7 @@ export const ITEMS = [
   "carousel",
   "slider",
   "meter",
+  "rating",
   "timeline",
   "scroll-area",
   "resizable",

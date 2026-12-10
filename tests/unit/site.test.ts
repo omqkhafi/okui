@@ -280,6 +280,7 @@ describe("navigation and search", () => {
         "/components/switch",
         "/components/segmented",
         "/components/slider",
+        "/components/rating",
         "/components/calendar",
         "/components/date-picker",
         "/components/slot-picker",
