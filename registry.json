@@ -1240,6 +1240,28 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:component",
+      "title": "Alert",
+      "description": "A message that stays in the page until something changes, with five tones (neutral, info, success, warning and destructive), each with its own icon, and three looks (soft, outline and solid), three sizes, a title, a description that can hold paragraphs, links and lists, actions made of Buttons below the text or beside it, in a row or a column, an icon of your own, none, or one centered on the whole alert, a close button that collapses the alert so the content below closes the gap, open, defaultOpen and onOpenChange, a role of alert for destructive and status for the rest that live can change, the tone said to a screen reader before the text, text at 4.5:1 and the icon and edge at 3:1 in light and dark, and a close that is only a fade under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@hugeicons/core-free-icons@4.4.0",
+        "class-variance-authority@0.7.1",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/alert.tsx",
+          "type": "registry:component",
+          "target": "components/okui/alert.tsx"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:component",
       "title": "Toast",

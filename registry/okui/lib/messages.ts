@@ -250,6 +250,13 @@ export type Messages = {
   toastClose: string;
   /** What screen readers hear once a toast's button has been working for a second. */
   toastPending: string;
+  /** The name of the button that closes an alert and has no text of its own. */
+  alertClose: string;
+  /** Said before an alert's text so its tone is not carried by color alone. Neutral has none. */
+  alertInfo: string;
+  alertSuccess: string;
+  alertWarning: string;
+  alertDestructive: string;
   /** The name of a Resizable handle that was not given one of its own. */
   resizableHandle: string;
   /** The name of the button a Drawer shows in its corner with `showClose`. */
@@ -558,6 +565,11 @@ export const en: Messages = {
   toastRegion: "Notifications",
   toastClose: "Close",
   toastPending: "Still working",
+  alertClose: "Dismiss alert",
+  alertInfo: "Information",
+  alertSuccess: "Success",
+  alertWarning: "Warning",
+  alertDestructive: "Error",
   resizableHandle: "Resize panels",
   drawerClose: "Close",
   drawerHandle: "Resize the drawer",
@@ -876,6 +888,11 @@ export const ar: Messages = {
   toastRegion: "الإشعارات",
   toastClose: "إغلاق",
   toastPending: "ما زال العمل جاريًا",
+  alertClose: "إغلاق التنبيه",
+  alertInfo: "معلومة",
+  alertSuccess: "نجاح",
+  alertWarning: "تحذير",
+  alertDestructive: "خطأ",
   resizableHandle: "تغيير حجم اللوحات",
   drawerClose: "إغلاق",
   drawerHandle: "تغيير حجم الدرج",

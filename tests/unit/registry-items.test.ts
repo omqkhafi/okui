@@ -74,6 +74,7 @@ describe("registry items", () => {
         "dialog",
         "command",
         "trigger-menu",
+        "alert",
         "toast",
         "drawer",
         ...themeItems().map((item) => item.name),
@@ -333,6 +334,22 @@ describe("registry items", () => {
     ]);
     expect(byName["dialog"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/dialog.tsx",
+    ]);
+  });
+
+  test("alert depends on the foundation, icon and button, and installs one file", () => {
+    expect(byName["alert"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+    ]);
+    expect(byName["alert"]?.dependencies).toEqual([
+      "@hugeicons/core-free-icons@4.4.0",
+      "class-variance-authority@0.7.1",
+      "motion@15.0.1",
+    ]);
+    expect(byName["alert"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/alert.tsx",
     ]);
   });
 

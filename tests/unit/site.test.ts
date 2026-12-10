@@ -314,6 +314,7 @@ describe("navigation and search", () => {
         "/components/timeline",
         "/components/heatmap",
         "/components/matrix",
+        "/components/alert",
         "/components/skeleton",
         "/components/loader",
         "/components/toast",

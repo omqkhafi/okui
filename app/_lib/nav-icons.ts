@@ -4,6 +4,7 @@
 // component's icon, group or float page) read as part of it. `tests/unit/site.test.ts` fails when
 // a page has no icon or an entry names a page that is gone, so a new page gets one with its file.
 import {
+  Alert02Icon,
   BadgeCheckIcon,
   Bookmark01Icon,
   BrowserIcon,
@@ -111,6 +112,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/components/heatmap": Grid02Icon,
   "/components/matrix": MatrixIcon,
   // Feedback
+  "/components/alert": Alert02Icon,
   "/components/skeleton": LayoutListIcon,
   "/components/loader": Loading03Icon,
   "/components/toast": Notification03Icon,
