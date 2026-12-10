@@ -1,0 +1,254 @@
+---
+title: Toolbar
+description: A Toolbar groups buttons, toggles, links, menus, selects and fields into one tab stop with arrow-key navigation, horizontal or vertical, with separators and groups, sizes and looks the controls inside share, a bar that wraps or scrolls on a narrow screen, and arrow keys that swap in right-to-left pages.
+kind: component
+group: components
+order: 3.5
+category: actions
+status: new
+item: toolbar
+example: toolbar/overview
+related:
+  - /components/toggle
+  - /components/button
+  - /components/menu
+---
+
+## Usage {/* #usage */}
+
+A Toolbar puts the controls of an editor, a canvas or a table in one place and makes them one stop for the keyboard. Tab enters the bar once, the arrow keys move between its buttons, toggles, menus and fields, and the next Tab leaves it. A person who does not need the bar passes it with one key instead of crossing twenty buttons.
+
+Choose by what the controls do:
+
+- **A Toolbar** holds controls that act on something else, such as the text in an editor. They are related, there are several of them, and they are used again and again.
+- **A [Button group](/components/button/group)** joins a few buttons that belong to one action, and each of them stays a tab stop.
+- **A [Menubar](/components/menu)** is a row of menus, like the one of a desktop application.
+- **A [Toggle Group](/components/toggle)** is one choice or several in one control. Put it in a Toolbar to share the bar's tab stop.
+
+Installing Toolbar also installs Foundation, Button, Input and Toggle, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `toolbar.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarSeparator,
+  ToolbarToggleGroup,
+  ToolbarToggleItem,
+} from "@/components/okui/toolbar";
+
+<Toolbar aria-label="Text formatting">
+  <ToolbarButton icon aria-label="Undo">
+    <Icon icon={UndoIcon} />
+  </ToolbarButton>
+  <ToolbarSeparator />
+  <ToolbarToggleGroup multiple aria-label="Text style">
+    <ToolbarToggleItem value="bold" aria-label="Bold">
+      <Icon icon={TextBoldIcon} />
+    </ToolbarToggleItem>
+  </ToolbarToggleGroup>
+</Toolbar>;
+```
+
+Toolbar is built on the UI SDK Toolbar, which owns the keys, the roving focus and the ARIA. The controls inside are OKUI's own, so a `ToolbarButton` is a [Button](/components/button), a `ToolbarToggleGroup` a [Toggle Group](/components/toggle), a `ToolbarInput` an [Input](/components/input/text) and a `ToolbarLink` a Button that renders a link. They take the bar's `size` and `variant`, and their corners fit inside the bar: each is the bar's corner minus its padding and edge, so the two curves share one center, in every shape preset.
+
+Name the bar with `aria-label`: it has no text to be named by, and a bar with no name warns in development. Give every icon-only control its own name too.
+
+## API reference {/* #api */}
+
+### Toolbar {/* #api-toolbar */}
+
+The props of Toolbar. It also takes the options of the UI SDK toolbar and the props of a `div`.
+
+<PropsTable>
+
+| Prop          | Type                                  | Default        | Description                                                                                                                              |
+| ------------- | ------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"`          | `"horizontal"` | Which arrow keys move between controls: Left and Right (swapped in RTL), or Up and Down. Sets `aria-orientation`.                        |
+| `loop`        | `boolean`                             | `true`         | Whether the arrow keys wrap from the last control to the first. Home and End jump to the ends either way.                                |
+| `disabled`    | `boolean`                             | `false`        | Disables every control, which say so with `aria-disabled`.                                                                               |
+| `controller`  | `ToolbarController`                   | none           | Moves focus to the bar from anywhere. Create one with `createToolbarController()`.                                                       |
+| `variant`     | `"ghost" \| "outline" \| "secondary"` | `"ghost"`      | The look of the controls inside: flat, with an edge, or with a light fill. Buttons, links, toggles and fields follow it.                 |
+| `size`        | `"sm" \| "default" \| "lg"`           | `"default"`    | The size of the controls inside. An `icon` button is the square of the same size.                                                        |
+| `surface`     | `"outline" \| "soft" \| "bare"`       | `"outline"`    | The bar's own box: an edge, a light fill, or none (for a bar that sits in a card's header). It follows `FieldLookProvider` when not set. |
+| `overflow`    | `"wrap" \| "scroll" \| "visible"`     | `"wrap"`       | What happens when the controls do not fit: they fall onto the next line, they scroll along the bar, or they carry on past its end.       |
+| `spacing`     | `number`                              | `1`            | The space between controls, in steps of 0.25rem.                                                                                         |
+| `fullWidth`   | `boolean`                             | `false`        | Fills the width of its container.                                                                                                        |
+| `className`   | `string`                              | none           | Added to the bar. Push controls to the end with `ms-auto` on the first of them.                                                          |
+
+</PropsTable>
+
+### ToolbarButton {/* #api-button */}
+
+A Button that is one control of the bar. It takes the props of Button and the options of the UI SDK toolbar button.
+
+<PropsTable>
+
+| Prop                    | Type               | Default             | Description                                                                                                                    |
+| ----------------------- | ------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `variant`               | Button's `variant` | the bar's `variant` | The look of this button. `destructive` and `default` are available for the one that must stand out.                            |
+| `size`                  | Button's `size`    | the bar's `size`    | The size of this button.                                                                                                       |
+| `icon`                  | `boolean`          | `false`             | Makes it the square of the bar's size, for an icon with no text. Give it an `aria-label`.                                      |
+| `disabled`              | `boolean`          | `false`             | Stops presses. It stays focusable with `aria-disabled` so arrow keys reach it and a tooltip can say why.                       |
+| `focusableWhenDisabled` | `boolean`          | `true`              | `false` skips a disabled button with the arrow keys instead.                                                                   |
+| `render`                | `ReactElement`     | none                | A component to render as, such as a `MenuTrigger`. It gets the look of a Button.                                               |
+| `plain`                 | `boolean`          | `false`             | Keeps the element in `render` as it is, with no Button look: a `SelectTrigger`, a `Toggle`. `className` goes to the part then. |
+
+</PropsTable>
+
+### ToolbarLink {/* #api-link */}
+
+A link that is one control of the bar, drawn as a Button. It takes `variant` and `size` like ToolbarButton (`variant="link"` is plain underlined text), the props of an `a`, and `render` for a router link, such as the `Link` of Next.js.
+
+### ToolbarInput {/* #api-input */}
+
+A text field that is one control of the bar: an [Input](/components/input/text) with the bar's `size`, `variant="soft"` for a flat or filled bar and `outline` for an outlined one. The arrow keys move its caret and leave it only from the edge they point to, with no text selected; Home and End stay with the caret. Pass `variant` to choose another look, and a width in `className` (it is `w-48` by default).
+
+To use another field, such as a `NumberInputControl`, pass it to `render`. It is used as it is, with its own look.
+
+### ToolbarGroup {/* #api-group */}
+
+Related controls, named by `aria-label`, with `role="group"`.
+
+<PropsTable>
+
+| Prop       | Type      | Default   | Description                                                                                                             |
+| ---------- | --------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `disabled` | `boolean` | `false`   | Disables every control in it. They stay focusable with `aria-disabled`.                                                 |
+| `spacing`  | `number`  | the bar's | The space between its controls. `0` joins them into one segment that shares one edge and rounds only the outer corners. |
+
+</PropsTable>
+
+### ToolbarSeparator {/* #api-separator */}
+
+A line between sets of controls. It has `role="separator"` and runs across the bar: vertical in a row, horizontal in a column.
+
+### Toggles {/* #api-toggles */}
+
+`ToolbarToggleGroup`, `ToolbarToggle` and `ToolbarToggleItem` are [Toggle Group](/components/toggle) and Toggle with the bar's `variant` and `size`. Plain `ToggleGroup` and `Toggle` join the bar's keys as well, since UI SDK joins them on its own; use the Toolbar ones to take the look. A group takes no tab stop of its own: the arrow keys go through it and on to the next control. Moving focus never presses a toggle; Space and Enter do.
+
+### Controller {/* #api-controller */}
+
+`createToolbarController()` is exported from the same file. Its `focus()` moves focus to the control that holds the bar's tab stop: the one focused last, or the first. Create one per bar.
+
+### useToolbarLook {/* #api-look */}
+
+`useToolbarLook()` returns `{ variant, size }` of the bar around, or `null` outside one, for a control of your own that should follow them.
+
+## Overview {/* #overview */}
+
+A text editor's bar: undo and redo, three toggle groups and a link, with separators between the sets. Tab once, then use the arrow keys.
+
+<ComponentPreview name="toolbar/overview" />
+
+## Vertical {/* #vertical */}
+
+`orientation="vertical"` moves with Up and Down, like a canvas tool palette, and turns the separators to run across the bar. Give the toggle group the same orientation.
+
+<ComponentPreview name="toolbar/vertical" />
+
+## Menus, selects, fields and links {/* #controls */}
+
+A menu or a select joins the bar through `ToolbarButton`: pass its trigger to `render`. A `MenuTrigger` gets the look of a Button; a `SelectTrigger` keeps its own with `plain`. Down opens either while Left and Right keep moving. A field takes the bar's keys at its edges, and a link follows its `href` with Enter.
+
+<ComponentPreview name="toolbar/controls" />
+
+## Variants {/* #variants */}
+
+`variant` is the look of the controls, and `surface` the look of the bar itself.
+
+<ComponentPreview name="toolbar/variants" />
+
+## Sizes {/* #sizes */}
+
+`size` sets the height of every control inside, the field too.
+
+<ComponentPreview name="toolbar/sizes" />
+
+## Groups and spacing {/* #groups */}
+
+`ToolbarGroup` names related controls and can disable them together. `spacing={0}` joins them into one segment.
+
+<ComponentPreview name="toolbar/joined" />
+
+## Disabled {/* #disabled */}
+
+A disabled control stays reachable so it can be found and explained, and ignores presses. `focusableWhenDisabled={false}` skips it instead. `disabled` on a group, or on the bar, disables everything under it.
+
+<ComponentPreview name="toolbar/disabled" />
+
+## Looping {/* #loop */}
+
+The arrow keys wrap from the last control to the first. `loop={false}` stops at the ends.
+
+<ComponentPreview name="toolbar/loop" />
+
+## Full width {/* #full-width */}
+
+`fullWidth` fills the container. `ms-auto` on a control pushes it and what follows to the end of the bar: the right in English and the left in Arabic.
+
+<ComponentPreview name="toolbar/full-width" />
+
+## On a narrow screen {/* #narrow */}
+
+When the controls do not fit, `overflow="wrap"` (the default) lets them fall onto the next line, and `overflow="scroll"` keeps one line that scrolls along the bar. Focus moves in the same order either way, and the browser scrolls the focused control into view. For a long bar, put the least used actions in a [Menu](/components/menu) at the end.
+
+<ComponentPreview name="toolbar/narrow" />
+
+## Controller {/* #controller */}
+
+A controller moves focus to the bar from anywhere, to the control focused last. Wire it to Alt+F10, as editors do, or to a button.
+
+<ComponentPreview name="toolbar/controller" />
+
+## In context {/* #context */}
+
+### Above a card {/* #context-card */}
+
+A bar with no box of its own (`surface="bare"`) in a card's header, filling its width, with its last control at the end.
+
+<ComponentPreview name="toolbar/card" />
+
+## Accessibility {/* #accessibility */}
+
+- The bar has `role="toolbar"` and `aria-orientation`, named by `aria-label` or `aria-labelledby`. A bar with no name warns in development.
+- It has one tab stop, a roving focus: Tab enters on the first enabled control, then returns to the one focused last, and the next Tab leaves.
+- Left and Right move along a horizontal bar, and Up and Down along a vertical one. Home and End jump to the first and last control, except in a field. Enter and Space press a button or a toggle, or open its popup.
+- Controls keep the keys they use: Down opens a menu or a select, Up and Down step a number field, and a text field keeps Home, End and the arrows for its caret until it is at the edge the arrow points to.
+- Moving focus never presses a toggle.
+- A disabled control stays focusable with `aria-disabled`, so people can find it; `focusableWhenDisabled={false}` removes it from the order.
+- Separators have the `separator` role, and a group has `role="group"` and a name.
+- Every icon-only control needs an `aria-label`. The press target of each control is at least 24 px, and 44 px on a touch screen.
+- The focus ring of each control is drawn outside it, with room in the bar's padding, also when the bar scrolls.
+
+## RTL {/* #rtl */}
+
+- The arrow keys swap, by UI SDK: in a page that reads from the right, Left moves forward along a row.
+- The space between controls, the corners of a joined group and the edge of a separator follow the flow, with no left or right in the code. `ms-auto` pushes to the end in both directions.
+- Directional icons, such as undo and redo or a list with bullets, flip through `Icon`.
+- A scrolling bar starts at the start of the line, the right in Arabic.
+
+## FAQ {/* #faq */}
+
+### What is the difference between a Toolbar and a Button Group? {/* #faq-1 */}
+
+A Button Group joins a few buttons into one look and each stays a tab stop. A Toolbar makes a whole bar of controls one tab stop with arrow keys between them, and can hold groups, toggles, menus and fields. A group inside a toolbar is the way to have both.
+
+### Why does Tab skip the buttons after the first one? {/* #faq-2 */}
+
+That is the roving focus of a toolbar: one tab stop for the whole bar, so a person who does not need it passes it with one key. The arrow keys move between the controls, and Tab comes back to the one focused last.
+
+### How do I put a menu or a select in a Toolbar? {/* #faq-3 */}
+
+Pass its trigger to `ToolbarButton` with `render`. The trigger gets the look of a Button. For a select, add `plain` and put the `SelectTrigger` in `render`.
+
+### Why does my disabled button still take focus? {/* #faq-4 */}
+
+On purpose: a disabled control that can be reached can be found, and a tooltip can say why it is off. Set `focusableWhenDisabled={false}` to skip it.
+
+### Can I make a bar that has a "More" menu when it is too narrow? {/* #faq-5 */}
+
+Put the less used actions in a Menu at the end of the bar. The Toolbar does not measure and move controls for you; `overflow="scroll"` and `overflow="wrap"` keep every control reachable instead.

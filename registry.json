@@ -893,6 +893,24 @@
       ]
     },
     {
+      "name": "toolbar",
+      "type": "registry:component",
+      "title": "Toolbar",
+      "description": "A bar of buttons, icon buttons, toggles and toggle groups, links, menu and select triggers and fields with one tab stop and the arrow keys between them (swapped for right-to-left), Home and End, optional looping, horizontal or vertical, with separators and groups that can be disabled or joined. Its size and look pass to the controls inside, whose corners fit the bar, in three looks, three sizes and three surfaces, full width with items pushed to the end, wrapping or scrolling when it is narrow, a controller that moves focus to it, and a warning in development when it has no name.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/input", "@okui/toggle"],
+      "files": [
+        {
+          "path": "registry/okui/components/toolbar.tsx",
+          "type": "registry:component",
+          "target": "components/okui/toolbar.tsx"
+        }
+      ]
+    },
+    {
       "name": "segmented",
       "type": "registry:component",
       "title": "Segmented",

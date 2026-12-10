@@ -67,6 +67,7 @@ describe("registry items", () => {
         "toggle",
         "segmented",
         "tooltip",
+        "toolbar",
         "popover",
         "menu",
         "dialog",

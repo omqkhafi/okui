@@ -53,6 +53,7 @@ export const ITEMS = [
   "switch",
   "toggle",
   "segmented",
+  "toolbar",
   "calendar",
   "date-picker",
   "slot-picker",
@@ -257,6 +258,7 @@ import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
 import { EASE_OUT } from "${h.alias}lib/okui/motion";
 
+import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "${h.alias}components/okui/toolbar";
 const handlers = {};
 
 function Probe() {
@@ -363,6 +365,13 @@ function Probe() {
       <Skeleton className="h-4 w-24" />
       <Skeleton animation="pulse" className="size-8 rounded-full" />
       <Loader />
+      <Toolbar aria-label="Editor">
+        <ToolbarButton>Undo</ToolbarButton>
+        <ToolbarSeparator />
+        <ToolbarToggleGroup aria-label="Style" multiple>
+          <ToolbarToggleItem value="bold">Bold</ToolbarToggleItem>
+        </ToolbarToggleGroup>
+      </Toolbar>
       <Loader variant="dots" delay={200} speed={1.2} />
       <Loader variant="bars" size="sm" aria-hidden="true" />
       <TooltipProvider delay={300}>

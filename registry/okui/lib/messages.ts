@@ -38,6 +38,7 @@ export type Messages = {
   floatGroupNeedsLabel: string;
   toggleNeedsLabel: string;
   toggleGroupNeedsLabel: string;
+  toolbarNeedsLabel: string;
   segmentedNeedsName: string;
   segmentedItemNeedsLabel: string;
   badgeNeedsLabel: string;
@@ -401,6 +402,7 @@ export const en: Messages = {
   callNumber: "Call this number",
   whatsappChat: "Open a WhatsApp chat",
   invalidPhone: "Enter a valid phone number",
+  toolbarNeedsLabel: "A Toolbar needs an aria-label or aria-labelledby.",
   increase: "Increase",
   decrease: "Decrease",
   invalidNumber: "Enter a valid number",
@@ -683,6 +685,7 @@ export const ar: Messages = {
         : `أدخل رقمًا لا يزيد على ${max}`,
   showPassword: "إظهار كلمة المرور",
   capsLockOn: "مفتاح الأحرف الكبيرة (Caps Lock) مفعّل",
+  toolbarNeedsLabel: "يحتاج شريط الأدوات إلى aria-label أو aria-labelledby.",
   generatePassword: "توليد كلمة مرور",
   copyPassword: "نسخ كلمة المرور",
   copiedPassword: "تم النسخ",

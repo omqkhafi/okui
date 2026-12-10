@@ -258,6 +258,7 @@ describe("navigation and search", () => {
         "/components/button/float",
         "/components/toggle",
         "/components/toggle/group",
+        "/components/toolbar",
         "/components/label",
         "/components/field",
         "/components/input",
