@@ -1484,6 +1484,22 @@
     background-size: 20px 20px;
     color: var(--foreground);
   }
+  /* A Field, a group of them or a form is full width by design. In the preview it takes a readable
+     width and sits in the middle, like the examples that set their own max width. */
+  .stage-canvas > :is([data-slot="field"], [data-slot="field-group"], fieldset, form) {
+    inline-size: 100%;
+    max-inline-size: 24rem;
+  }
+  /* A Field, a set or a form is w-full by design, but what it holds is often narrower (a select, a
+     checkbox and its label, a short list of options). It shrinks to that, so the controls and their
+     text, not the empty space beside them, are what sit in the middle. A textarea fills its Field,
+     so those keep the readable width above. */
+  .stage-canvas
+    > :is([data-slot="field"], [data-slot="field-group"], fieldset, form):not(
+      :has(textarea:not([aria-hidden="true"]))
+    ) {
+    inline-size: fit-content !important;
+  }
   .stage-code {
     position: relative;
     border-radius: var(--ok-radius-surface);
