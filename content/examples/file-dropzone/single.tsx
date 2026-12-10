@@ -1,0 +1,18 @@
+"use client";
+
+import { FileDropzone } from "@/components/okui/file-dropzone";
+
+// Without `multiple` a new file replaces the one there, and a file that is refused leaves it alone.
+export default function FileDropzoneSingleExample() {
+  return (
+    <div className="w-lg max-w-full">
+      <FileDropzone
+        aria-label="Resume"
+        multiple={false}
+        accept=".pdf"
+        maxSize={10 * 1024 * 1024}
+        description="A PDF of up to 10 MB. Choosing another replaces it."
+      />
+    </div>
+  );
+}

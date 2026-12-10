@@ -28,6 +28,68 @@ export type FieldErrors = {
   badInput: { number: string; other: string };
 };
 
+/** The text of a File Dropzone: its prompts, the reasons a file is refused, and what it says aloud. */
+export type FileDropzoneMessages = {
+  /** The prompt of a zone that takes several files, and of one that takes one. */
+  title: string;
+  titleOne: string;
+  /** The prompt while files that would be accepted are over the zone, and while they would not be. */
+  titleActive: string;
+  titleReject: string;
+  chooseFiles: string;
+  chooseFile: string;
+  replaceFile: string;
+  addMore: string;
+  /** Beside the button of a compact zone that holds no file. */
+  noFile: string;
+  /** The page-wide overlay. */
+  dropAnywhere: string;
+  /** A list of words in the language: "images, PDF and video". */
+  join: (items: string[]) => string;
+  /** The line about the types a zone takes, with the words already joined. */
+  accepted: (types: string) => string;
+  maxSize: (size: string) => string;
+  minSize: (size: string) => string;
+  maxFiles: (max: number) => string;
+  maxTotal: (size: string) => string;
+  /** What `accept` ranges such as `image/*` are called. */
+  kinds: { image: string; video: string; audio: string; text: string };
+  /** The names of the units of a size: bytes, then each step of 1024. */
+  units: { b: string; kb: string; mb: string; gb: string; tb: string };
+  /** Why a file was refused. A reason from your own `validate` is shown as you wrote it. */
+  reasons: {
+    type: string;
+    tooLarge: (max: string) => string;
+    tooSmall: (min: string) => string;
+    tooMany: (max: number) => string;
+    duplicate: string;
+    total: (max: string) => string;
+  };
+  listLabel: string;
+  rejectedLabel: string;
+  dismiss: string;
+  remove: (name: string) => string;
+  cancelUpload: (name: string) => string;
+  retry: string;
+  retryFile: (name: string) => string;
+  progressLabel: (name: string) => string;
+  status: { pending: string; uploading: string; done: string; failed: string };
+  failedWith: (reason: string) => string;
+  /** The reason shown when an upload failed without saying why. */
+  uploadFailed: string;
+  /** What a screen reader hears. */
+  announce: {
+    added: (count: number, names: string) => string;
+    rejected: (count: number) => string;
+    removed: (name: string) => string;
+    uploaded: (name: string) => string;
+    failed: (name: string, reason: string) => string;
+    allUploaded: (count: number) => string;
+    someFailed: (done: number, failed: number) => string;
+    more: (count: number) => string;
+  };
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -689,6 +751,7 @@ export type Messages = {
   controlNeedsLabel: string;
   /** The marker after the label of an optional field, with its brackets. */
   fieldOptional: string;
+  fileDropzone: FileDropzoneMessages;
   fieldErrors: FieldErrors;
 };
 
@@ -709,6 +772,16 @@ const count = (locale: "ar" | "en") => {
 const arCount = count("ar");
 const enCount = count("en");
 
+// "1 file", "3 files". The Arabic noun has a form for one, for two, for three to ten, and for
+// eleven and more.
+const enFiles = (n: number) => `${enCount.format(n)} ${n === 1 ? "file" : "files"}`;
+const arFiles = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "ملف واحد";
+  if (category === "two") return "ملفان";
+  if (category === "few") return `${arCount.format(n)} ملفات`;
+  return `${arCount.format(n)} ملفًا`;
+};
 // "1 item", "3 items", and the Arabic forms of the noun, which has one for each of one, two, three to
 // ten, and eleven and more. The same forms serve after a verb and after "restored".
 const enItems = (n: number) => `${enCount.format(n)} ${n === 1 ? "item" : "items"}`;
@@ -746,6 +819,13 @@ const arSeconds = (n: number) => {
   if (category === "few") return `${arCount.format(n)} ثوانٍ`;
   return `${arCount.format(n)} ثانية`;
 };
+const enList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
+// Arabic joins with a comma and a conjunction that attaches to the last word. Intl.ListFormat adds
+// invisible direction marks around each item, which a plain string comparison would trip over.
+const arList = (items: string[]) =>
+  items.length < 2
+    ? items.join("")
+    : `${items.slice(0, -1).join("، ")} و${items[items.length - 1]}`;
 
 export const en: Messages = {
   loading: "Loading",
@@ -1161,6 +1241,55 @@ export const en: Messages = {
     "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
   controlNeedsLabel: "An Input or Textarea needs a visible label or an aria-label.",
   fieldOptional: "(optional)",
+  fileDropzone: {
+    title: "Drag files here, or click to browse",
+    titleOne: "Drag a file here, or click to browse",
+    titleActive: "Release to add",
+    titleReject: "These files can't be added",
+    chooseFiles: "Choose files",
+    chooseFile: "Choose a file",
+    replaceFile: "Replace file",
+    addMore: "Add more files",
+    noFile: "No file chosen",
+    dropAnywhere: "Drop files anywhere to add them",
+    join: (items) => enList.format(items),
+    accepted: (types) => `Accepts ${types}`,
+    maxSize: (size) => `Up to ${size} each`,
+    minSize: (size) => `At least ${size} each`,
+    maxFiles: (max) => `Up to ${enFiles(max)}`,
+    maxTotal: (size) => `${size} in total`,
+    kinds: { image: "images", video: "video", audio: "audio", text: "text" },
+    units: { b: "B", kb: "KB", mb: "MB", gb: "GB", tb: "TB" },
+    reasons: {
+      type: "This type of file isn't allowed",
+      tooLarge: (max) => `Larger than ${max}`,
+      tooSmall: (min) => `Smaller than ${min}`,
+      tooMany: (max) => `Only ${enFiles(max)} allowed`,
+      duplicate: "Already added",
+      total: (max) => `The total would go over ${max}`,
+    },
+    listLabel: "Selected files",
+    rejectedLabel: "Files that were not added",
+    dismiss: "Dismiss",
+    remove: (name) => `Remove ${name}`,
+    cancelUpload: (name) => `Cancel the upload of ${name}`,
+    retry: "Retry",
+    retryFile: (name) => `Retry the upload of ${name}`,
+    progressLabel: (name) => `Uploading ${name}`,
+    status: { pending: "Waiting", uploading: "Uploading", done: "Uploaded", failed: "Failed" },
+    failedWith: (reason) => `Failed: ${reason}`,
+    uploadFailed: "The upload failed",
+    announce: {
+      added: (count, names) => `${enFiles(count)} added: ${names}.`,
+      rejected: (count) => `${enFiles(count)} not added.`,
+      removed: (name) => `${name} removed.`,
+      uploaded: (name) => `${name} uploaded.`,
+      failed: (name, reason) => `${name} failed to upload: ${reason}.`,
+      allUploaded: (count) => (count === 1 ? "File uploaded." : `All ${enFiles(count)} uploaded.`),
+      someFailed: (done, failed) => `${enFiles(done)} uploaded, ${failed} failed.`,
+      more: (count) => `and ${enCount.format(count)} more`,
+    },
+  },
   fieldErrors: {
     valueMissing: {
       text: "This field is required",
@@ -1741,6 +1870,66 @@ export const ar: Messages = {
     "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",
   controlNeedsLabel: "يحتاج حقل الإدخال أو منطقة النص إلى تسمية ظاهرة أو aria-label.",
   fieldOptional: "(اختياري)",
+  fileDropzone: {
+    title: "اسحب الملفات إلى هنا، أو انقر للاختيار",
+    titleOne: "اسحب ملفًا إلى هنا، أو انقر لاختياره",
+    titleActive: "أفلت للإضافة",
+    titleReject: "لا يمكن إضافة هذه الملفات",
+    chooseFiles: "اختر الملفات",
+    chooseFile: "اختر ملفًا",
+    replaceFile: "استبدال الملف",
+    addMore: "إضافة ملفات أخرى",
+    noFile: "لم يُختر ملف",
+    dropAnywhere: "أفلت الملفات في أي مكان لإضافتها",
+    join: (items) => arList(items),
+    accepted: (types) => `المقبول: ${types}`,
+    maxSize: (size) => `حتى ${size} للملف`,
+    minSize: (size) => `لا يقل عن ${size} للملف`,
+    maxFiles: (max) => `حتى ${arFiles(max)}`,
+    maxTotal: (size) => `${size} في المجموع`,
+    kinds: { image: "صور", video: "فيديو", audio: "صوت", text: "نصوص" },
+    units: { b: "بايت", kb: "كيلوبايت", mb: "ميغابايت", gb: "غيغابايت", tb: "تيرابايت" },
+    reasons: {
+      type: "نوع الملف غير مسموح",
+      tooLarge: (max) => `أكبر من ${max}`,
+      tooSmall: (min) => `أصغر من ${min}`,
+      tooMany: (max) => {
+        const category = arCount.category(max);
+        if (category === "one") return "يُسمح بملف واحد فقط";
+        if (category === "two") return "يُسمح بملفين فقط";
+        if (category === "few") return `يُسمح بـ ${arCount.format(max)} ملفات فقط`;
+        return `يُسمح بـ ${arCount.format(max)} ملفًا فقط`;
+      },
+      duplicate: "أُضيف من قبل",
+      total: (max) => `سيتجاوز المجموع ${max}`,
+    },
+    listLabel: "الملفات المختارة",
+    rejectedLabel: "ملفات لم تُضَف",
+    dismiss: "إخفاء",
+    remove: (name) => `إزالة ${name}`,
+    cancelUpload: (name) => `إلغاء رفع ${name}`,
+    retry: "إعادة المحاولة",
+    retryFile: (name) => `إعادة المحاولة لرفع ${name}`,
+    progressLabel: (name) => `جارٍ رفع ${name}`,
+    status: {
+      pending: "بانتظار الرفع",
+      uploading: "جارٍ الرفع",
+      done: "تم الرفع",
+      failed: "فشل الرفع",
+    },
+    failedWith: (reason) => `فشل الرفع: ${reason}`,
+    uploadFailed: "تعذّر الرفع",
+    announce: {
+      added: (count, names) => `أُضيف ${arFiles(count)}: ${names}.`,
+      rejected: (count) => `لم يُضَف ${arFiles(count)}.`,
+      removed: (name) => `أُزيل ${name}.`,
+      uploaded: (name) => `تم رفع ${name}.`,
+      failed: (name, reason) => `فشل رفع ${name}: ${reason}.`,
+      allUploaded: (count) => (count === 1 ? "تم رفع الملف." : `تم رفع ${arFiles(count)}.`),
+      someFailed: (done, failed) => `تم رفع ${arFiles(done)} وفشل رفع ${arFiles(failed)}.`,
+      more: (count) => `و${arCount.format(count)} أخرى`,
+    },
+  },
   fieldErrors: {
     valueMissing: {
       text: "هذا الحقل مطلوب",

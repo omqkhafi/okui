@@ -8,6 +8,7 @@ import { ColorPicker } from "../../registry/okui/components/color-picker";
 import { DateInput, TimeInput } from "../../registry/okui/components/date-input";
 import { Command, CommandInput } from "../../registry/okui/components/command";
 import { DatePicker } from "../../registry/okui/components/date-picker";
+import { FileDropzone } from "../../registry/okui/components/file-dropzone";
 import { ExpandingSearch } from "../../registry/okui/components/expanding-search";
 import { Input, InputGroup } from "../../registry/okui/components/input";
 import {
@@ -73,6 +74,7 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   TimeInput: (p) => <TimeInput aria-label="x" {...p} />,
   DatePicker: (p) => <DatePicker aria-label="x" {...p} />,
   CodeInput: (p) => <CodeInput aria-label="x" {...p} />,
+  FileDropzone: (p) => <FileDropzone aria-label="x" {...p} />,
   ColorPicker: (p) => <ColorPicker label="x" channels {...p} />,
   Segmented: (p) => (
     <Segmented aria-label="x" defaultValue="a" {...p}>
