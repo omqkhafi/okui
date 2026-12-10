@@ -78,6 +78,7 @@ export const ITEMS = [
   "signature-pad",
   "select",
   "morph-select",
+  "tag-input",
   "inline-edit",
   "separator",
   "file-dropzone",
@@ -279,6 +280,7 @@ import { UndoToaster, undoToast } from "${h.alias}components/okui/undo-toast";
 import { EmptyState } from "${h.alias}components/okui/empty-state";
 import { InlineEdit } from "${h.alias}components/okui/inline-edit";
 import { MorphSelect } from "${h.alias}components/okui/morph-select";
+import { TagInput } from "${h.alias}components/okui/tag-input";
 import { ScrubInput } from "${h.alias}components/okui/scrub-input";
 import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
 import { InlineEdit } from "${h.alias}components/okui/inline-edit";
@@ -521,6 +523,7 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
       <InlineEdit label="Name" defaultValue="Atlas" onSave={() => {}} />
       <ScrubInput label="W" aria-label="Width" defaultValue={24} min={0} max={100} unit="px" name="width" />
       <MorphSelect label="Status" items={[{ value: "todo", label: "Todo" }, { value: "done", label: "Done" }]} defaultValue="todo" name="status" />
+      <TagInput aria-label="Tags" defaultValue={["a", "b"]} suggestions={["alpha", "beta"]} name="tags" />
       <AnnouncementBar
         tone="info"
         messages={[

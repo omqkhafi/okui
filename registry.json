@@ -2209,6 +2209,29 @@
       ]
     },
     {
+      "name": "tag-input",
+      "type": "registry:component",
+      "title": "Tag Input",
+      "description": "A field that turns typed text into removable tags, in the order and language of the page: Enter, a comma, an Arabic comma or an Arabic semicolon ends a tag (the characters are yours to set), a paste with several tags adds each, leaving the field adds what is typed, Backspace selects the last tag and again removes it, the arrow keys move between tags and flip in right-to-left text, tags as strings or as value and label objects, a controlled or uncontrolled list, duplicates refused with a nudge, a limit on how many and how long, a pattern or a function that marks an invalid tag in red or refuses it, suggestions from an array or from a server through the UI SDK async options with text that is not listed added as a tag or not, a clear button, a count, the first few tags with a +N while the field is not focused, a start and an end slot, digits in the numerals you choose, the three looks, six sizes and the states of a field, a status that says every add, removal and refusal in English and Arabic, and form support with one entry per tag or one joined entry.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input", "@okui/loader"],
+      "files": [
+        {
+          "path": "registry/okui/components/tag-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/tag-input.tsx"
+        }
+      ]
+    },
+    {
       "name": "inline-edit",
       "type": "registry:component",
       "title": "Inline Edit",

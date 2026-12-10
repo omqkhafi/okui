@@ -22,6 +22,7 @@ import { Select, SelectTrigger } from "../../registry/okui/components/select";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
 import { RichTextEditor } from "../../registry/okui/components/rich-text-editor";
 import { MentionInput } from "../../registry/okui/components/mention-input";
+import { TagInput } from "../../registry/okui/components/tag-input";
 import { TriggerMenu, TriggerMenuInput } from "../../registry/okui/components/trigger-menu";
 import { Textarea } from "../../registry/okui/components/textarea";
 import { InlineEdit } from "../../registry/okui/components/inline-edit";
@@ -54,6 +55,7 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
       <SelectTrigger aria-label="x" />
     </Select>
   ),
+  TagInput: (p) => <TagInput aria-label="x" defaultValue={["a"]} {...p} />,
   PaginationGoto: (p) => (
     <Pagination pageCount={9}>
   TagInput: (p) => <TagInput aria-label="x" defaultValue={["a"]} {...p} />,

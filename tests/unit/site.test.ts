@@ -291,6 +291,7 @@ describe("navigation and search", () => {
         "/components/textarea/mention-input",
         "/components/select",
         "/components/select/morph-select",
+        "/components/tag-input",
         "/components/inline-edit",
         "/components/checkbox",
         "/components/rich-text-editor",

@@ -747,6 +747,32 @@ export type Messages = {
   emailSuggestions: string;
   /** The name of the list of words a text Input suggests. */
   inputSuggestions: string;
+  /** The name of a Tag Input when it has no label of its own. */
+  tagInputLabel: string;
+  /** Said when a tag is added; `{label}` is its text. */
+  tagAdded: string;
+  /** Said when several tags are added at once, from a paste; `{n}` is how many. */
+  tagsAdded: string;
+  /** Said when a tag is removed; `{label}` is its text. */
+  tagRemoved: string;
+  /** Said when every tag is removed with the clear button. */
+  tagsCleared: string;
+  /** Said when a tag is refused because it is already there; `{label}` is its text. */
+  tagDuplicate: string;
+  /** Said when a tag is refused or marked because it is not valid; `{label}` is its text. */
+  tagInvalid: string;
+  /** Said when a tag is refused because it is not one of the suggestions; `{label}` is its text. */
+  tagNotListed: string;
+  /** Said when no more tags can be added; `{max}` is the limit. */
+  tagLimitReached: string;
+  /** The name of the button that shows the tags a collapsed Tag Input hides; `{n}` is how many. */
+  tagsHiddenMore: string;
+  /** What a Tag Input shows for the option that adds the typed text; `{label}` is the text. */
+  tagCreate: string;
+  /** The placeholder of a Tag Input. */
+  tagInputPlaceholder: string;
+  /** The hint a screen reader gets after the name of a Tag Input. */
+  tagInputHint: string;
   tooltipPlainText: string;
   controlNeedsLabel: string;
   /** The marker after the label of an optional field, with its brackets. */
@@ -1237,6 +1263,20 @@ export const en: Messages = {
   selectRemoved: "{label} removed",
   emailSuggestions: "Email suggestions",
   inputSuggestions: "Suggestions",
+  tagInputLabel: "Tags",
+  tagAdded: "Added tag {label}",
+  tagsAdded: "Added {n} tags",
+  tagRemoved: "Removed tag {label}",
+  tagsCleared: "All tags removed",
+  tagDuplicate: "{label} is already added",
+  tagInvalid: "{label} is not valid",
+  tagNotListed: "{label} is not in the list",
+  tagLimitReached: "You reached the limit of {max} tags",
+  tagsHiddenMore: "Show {n} more tags",
+  tagCreate: "Add “{label}”",
+  tagInputPlaceholder: "Add a tag",
+  tagInputHint:
+    "Press Enter to add a tag. Press Backspace to select the last tag, and again to remove it.",
   tooltipPlainText:
     "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
   controlNeedsLabel: "An Input or Textarea needs a visible label or an aria-label.",
@@ -1866,6 +1906,19 @@ export const ar: Messages = {
   selectRemoved: "أُزيل {label}",
   emailSuggestions: "اقتراحات البريد الإلكتروني",
   inputSuggestions: "اقتراحات",
+  tagInputLabel: "الوسوم",
+  tagAdded: "أُضيف الوسم {label}",
+  tagsAdded: "أُضيفت {n} وسوم",
+  tagRemoved: "حُذف الوسم {label}",
+  tagsCleared: "حُذفت كل الوسوم",
+  tagDuplicate: "الوسم {label} مضاف من قبل",
+  tagInvalid: "الوسم {label} غير صالح",
+  tagNotListed: "الوسم {label} ليس في القائمة",
+  tagLimitReached: "بلغت الحد الأقصى وهو {max} وسوم",
+  tagsHiddenMore: "إظهار {n} وسوم أخرى",
+  tagCreate: "إضافة «{label}»",
+  tagInputPlaceholder: "أضف وسمًا",
+  tagInputHint: "اضغط Enter لإضافة وسم. اضغط Backspace لتحديد آخر وسم، ثم مرة أخرى لحذفه.",
   tooltipPlainText:
     "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",
   controlNeedsLabel: "يحتاج حقل الإدخال أو منطقة النص إلى تسمية ظاهرة أو aria-label.",

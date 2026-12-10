@@ -67,6 +67,7 @@ describe("registry items", () => {
         "radio-group",
         "select",
         "morph-select",
+        "tag-input",
         "inline-edit",
         "rich-text-editor",
         "separator",
@@ -513,6 +514,24 @@ describe("registry items", () => {
     ]);
     expect(byName["empty-state"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/empty-state.tsx",
+    ]);
+  });
+
+  test("tag-input depends on the foundation, icon, input and loader, and installs one file", () => {
+    expect(byName["tag-input"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/input",
+      "@okui/loader",
+    ]);
+    expect(byName["tag-input"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+      "motion@15.0.1",
+    ]);
+    expect(byName["tag-input"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/tag-input.tsx",
     ]);
   });
 
