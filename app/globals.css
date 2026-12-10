@@ -819,20 +819,20 @@
   .prose .anchor:focus-visible::after {
     opacity: 1;
   }
-  .prose a:not(.anchor, .card) {
+  .prose a:not(.anchor, .card, .related-card) {
     text-decoration: underline;
     text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
     text-underline-offset: 3px;
     font-weight: 500;
   }
-  .prose a:not(.anchor, .card):hover {
+  .prose a:not(.anchor, .card, .related-card):hover {
     text-decoration-color: currentColor;
   }
-  .prose ul:not(.cards, .planned),
+  .prose ul:not(.cards, .related-cards, .planned),
   .prose ol {
     padding-inline-start: 1.5rem;
   }
-  .prose ul:not(.cards, .planned) {
+  .prose ul:not(.cards, .related-cards, .planned) {
     list-style: disc;
   }
   .prose ol {
@@ -1968,6 +1968,80 @@
     font-size: 0.875rem;
     line-height: 1.6;
     color: var(--muted-foreground);
+  }
+  /* Six columns, so the cards can share the width in any way a row needs: one card takes the whole
+     row, two or three share it equally, four make two rows of two, and from five on there are
+     three in a row, with the last row's one card filling it and its two cards halving it. */
+  .related-cards {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .related-cards > li {
+    grid-column: span 6;
+  }
+  @media (min-width: 40rem) {
+    .related-cards > li {
+      grid-column: span 2;
+    }
+    .related-cards[data-count="1"] > li {
+      grid-column: span 6;
+    }
+    .related-cards[data-count="2"] > li,
+    .related-cards[data-count="4"] > li {
+      grid-column: span 3;
+    }
+    .related-cards:not([data-count="1"], [data-count="4"]) > li:last-child:nth-child(3n + 1) {
+      grid-column: span 6;
+    }
+    .related-cards > li:nth-last-child(2):nth-child(3n + 1),
+    .related-cards > li:last-child:nth-child(3n + 2) {
+      grid-column: span 3;
+    }
+  }
+  .prose .related-cards > li {
+    margin: 0;
+  }
+  /* A card with its title on top and its words in a panel set into it, which takes the page's own
+     background. The radius of the panel is three quarters of the card's, so the corners
+     follow the theme's shape: sharp, rounded or pill. */
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 10rem;
+    padding: 0.5rem;
+    border-radius: var(--ok-radius-surface);
+    background: var(--card);
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  .related-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .related-card-text {
+    flex: 1;
+    padding: 0.875rem 1rem;
+    border-radius: calc(var(--ok-radius-surface) * 0.75);
+    background: var(--background);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+    transition: background-color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .related-card-text > span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .related-card:hover .related-card-text {
+    background: color-mix(in oklab, var(--background) 80%, transparent);
   }
   .planned {
     display: grid;

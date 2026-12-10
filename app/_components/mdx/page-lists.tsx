@@ -8,7 +8,34 @@ import { getReadingOrder } from "../../_lib/nav";
 import { plannedItems } from "../../_lib/planned";
 import { StatusBadge } from "../status-badge";
 
-function PageCards({ pages, locale }: { pages: Page[]; locale: Locale }) {
+function PageCards({
+  pages,
+  locale,
+  related = false,
+}: {
+  pages: Page[];
+  locale: Locale;
+  related?: boolean;
+}) {
+  if (related) {
+    return (
+      <ul className="related-cards" data-count={pages.length}>
+        {pages.map((page) => (
+          <li key={page.path}>
+            <Link href={localePath(locale, page.path)} className="related-card ok-focus-ring">
+              <span className="related-card-title">
+                {page.title}
+                {page.status ? <StatusBadge locale={locale} status={page.status} /> : null}
+              </span>
+              <span className="related-card-text">
+                <span>{page.description}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <ul className="cards">
       {pages.map((page) => (
@@ -40,7 +67,7 @@ export function Related({ to, locale }: { to: string; locale: Locale }) {
     .split(",")
     .map((path) => getPageByPath(locale, path))
     .filter((page): page is Page => page !== undefined);
-  return <PageCards pages={pages} locale={locale} />;
+  return <PageCards pages={pages} locale={locale} related />;
 }
 
 /** The planned components, each marked as planned. */
