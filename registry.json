@@ -1262,6 +1262,28 @@
       ]
     },
     {
+      "name": "kbd",
+      "type": "registry:component",
+      "title": "Kbd",
+      "description": "A key cap for a keyboard shortcut, drawn as a real kbd: one key as free text, or keys=\"mod+shift+k\" in the syntax of the UI SDK drawn as a cap for each key for the platform of the reader (⌘ ⇧ ⌥ ⌃ ↵ ⌫ on Apple, Ctrl, Shift, Alt and Enter elsewhere) with no mismatch on hydration, a sequence such as \"g then i\", a Kbd Group with no separator, a plus or the word then, three sizes and one that follows the text around it, four looks (outline, soft, solid and one that inherits the color of its container), a pressed state that closes the ledge under the cap, a name said by a screen reader for each key or one of your own, hidden for a cap inside a control that already names the shortcut, an order that is always the order of the keys whatever the direction of the page, and text at 4.5:1 and the edge at 3:1 in light and dark.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/kbd.tsx",
+          "type": "registry:component",
+          "target": "components/okui/kbd.tsx"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:component",
       "title": "Toast",

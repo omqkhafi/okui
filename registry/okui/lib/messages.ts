@@ -257,6 +257,33 @@ export type Messages = {
   alertSuccess: string;
   alertWarning: string;
   alertDestructive: string;
+  /** What a screen reader says for each key of a Kbd, by the canonical key name. */
+  kbdKeys: {
+    command: string;
+    windows: string;
+    control: string;
+    option: string;
+    alt: string;
+    shift: string;
+    enter: string;
+    escape: string;
+    tab: string;
+    space: string;
+    backspace: string;
+    delete: string;
+    arrowUp: string;
+    arrowDown: string;
+    arrowLeft: string;
+    arrowRight: string;
+    pageUp: string;
+    pageDown: string;
+    home: string;
+    end: string;
+    capsLock: string;
+    plus: string;
+  };
+  /** The word between the steps of a key sequence, as in "G then I". */
+  kbdThen: string;
   /** The name of an announcement bar's region, which several bars on a page can each replace. */
   announcementRegion: string;
   /** The name of the button that closes an announcement bar. */
@@ -584,6 +611,31 @@ export const en: Messages = {
   alertSuccess: "Success",
   alertWarning: "Warning",
   alertDestructive: "Error",
+  kbdKeys: {
+    command: "Command",
+    windows: "Windows",
+    control: "Control",
+    option: "Option",
+    alt: "Alt",
+    shift: "Shift",
+    enter: "Enter",
+    escape: "Escape",
+    tab: "Tab",
+    space: "Space",
+    backspace: "Backspace",
+    delete: "Delete",
+    arrowUp: "Up arrow",
+    arrowDown: "Down arrow",
+    arrowLeft: "Left arrow",
+    arrowRight: "Right arrow",
+    pageUp: "Page up",
+    pageDown: "Page down",
+    home: "Home",
+    end: "End",
+    capsLock: "Caps lock",
+    plus: "Plus",
+  },
+  kbdThen: "then",
   announcementRegion: "Announcements",
   announcementClose: "Dismiss announcement",
   announcementPrevious: "Previous announcement",
@@ -917,6 +969,31 @@ export const ar: Messages = {
   alertSuccess: "نجاح",
   alertWarning: "تحذير",
   alertDestructive: "خطأ",
+  kbdKeys: {
+    command: "كوماند",
+    windows: "ويندوز",
+    control: "كنترول",
+    option: "أوبشن",
+    alt: "ألت",
+    shift: "شفت",
+    enter: "إدخال",
+    escape: "هروب",
+    tab: "تاب",
+    space: "مسافة",
+    backspace: "مسح للخلف",
+    delete: "حذف",
+    arrowUp: "السهم الأعلى",
+    arrowDown: "السهم الأسفل",
+    arrowLeft: "السهم الأيسر",
+    arrowRight: "السهم الأيمن",
+    pageUp: "الصفحة السابقة",
+    pageDown: "الصفحة التالية",
+    home: "البداية",
+    end: "النهاية",
+    capsLock: "قفل الحروف الكبيرة",
+    plus: "زائد",
+  },
+  kbdThen: "ثم",
   announcementRegion: "الإعلانات",
   announcementClose: "إغلاق الإعلان",
   announcementPrevious: "الإعلان السابق",

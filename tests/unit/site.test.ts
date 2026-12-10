@@ -309,6 +309,7 @@ describe("navigation and search", () => {
         "/components/waterfall",
         "/components/icon",
         "/components/badge",
+        "/components/kbd",
         "/components/avatar",
         "/components/meter",
         "/components/timeline",

@@ -75,6 +75,7 @@ describe("registry items", () => {
         "command",
         "trigger-menu",
         "alert",
+        "kbd",
         "toast",
         "drawer",
         ...themeItems().map((item) => item.name),
@@ -351,6 +352,32 @@ describe("registry items", () => {
     ]);
     expect(byName["alert"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/alert.tsx",
+    ]);
+  });
+
+  test("kbd depends on the foundation and the UI SDK, and installs one file", () => {
+    expect(byName["kbd"]?.registryDependencies).toEqual(["@okui/foundation"]);
+    expect(byName["kbd"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "class-variance-authority@0.7.1",
+    ]);
+    expect(byName["kbd"]?.files?.map((file) => file.target)).toEqual(["components/okui/kbd.tsx"]);
+  });
+
+  test("empty-state depends on the foundation, icon and button, and installs one file", () => {
+    expect(byName["empty-state"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+    ]);
+    expect(byName["empty-state"]?.dependencies).toEqual([
+      "@hugeicons/core-free-icons@4.4.0",
+      "class-variance-authority@0.7.1",
+      "motion@15.0.1",
+    ]);
+    expect(byName["empty-state"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/empty-state.tsx",
     ]);
   });
 

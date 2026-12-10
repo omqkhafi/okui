@@ -88,6 +88,7 @@ export const ITEMS = [
   "command",
   "trigger-menu",
   "alert",
+  "kbd",
   "toast",
   "drawer",
 ] as const;
