@@ -278,6 +278,7 @@ describe("navigation and search", () => {
         "/components/checkbox",
         "/components/radio-group",
         "/components/switch",
+        "/components/slider",
         "/components/calendar",
         "/components/date-picker",
         "/components/slot-picker",
