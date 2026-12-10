@@ -1,0 +1,20 @@
+import { Button } from "@/components/okui/button";
+
+export default function ButtonStatefulStatesExample() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <Button state="idle" variant="outline">
+        حفظ
+      </Button>
+      <Button state="loading" variant="outline">
+        حفظ
+      </Button>
+      <Button state="success" variant="outline">
+        حفظ
+      </Button>
+      <Button state="error" variant="outline">
+        حفظ
+      </Button>
+    </div>
+  );
+}

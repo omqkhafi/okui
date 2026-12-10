@@ -1,0 +1,44 @@
+import { Add01Icon, Image01Icon, Mic01Icon, Note01Icon } from "@hugeicons/core-free-icons";
+
+import {
+  FloatButtonMenu,
+  FloatButtonMenuContent,
+  FloatButtonMenuItem,
+  FloatButtonMenuTrigger,
+} from "@/components/okui/button";
+import { Icon } from "@/components/okui/icon";
+
+export default function ButtonFloatMenuDirectionExample() {
+  return (
+    <div className="relative h-72 w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
+      <div className="flex flex-col gap-3 p-4">
+        <div className="h-3 w-1/3 rounded-full bg-muted" />
+        <div className="h-2 w-full rounded-full bg-muted" />
+        <div className="h-2 w-5/6 rounded-full bg-muted" />
+        <div className="h-2 w-2/3 rounded-full bg-muted" />
+      </div>
+      <FloatButtonMenu
+        anchor="container"
+        position="bottom-start"
+        direction="end"
+        defaultOpen
+        aria-label="إنشاء"
+      >
+        <FloatButtonMenuTrigger aria-label="إنشاء">
+          <Icon icon={Add01Icon} />
+        </FloatButtonMenuTrigger>
+        <FloatButtonMenuContent>
+          <FloatButtonMenuItem aria-label="ملاحظة">
+            <Icon icon={Note01Icon} />
+          </FloatButtonMenuItem>
+          <FloatButtonMenuItem aria-label="صورة">
+            <Icon icon={Image01Icon} />
+          </FloatButtonMenuItem>
+          <FloatButtonMenuItem aria-label="تسجيل صوتي">
+            <Icon icon={Mic01Icon} />
+          </FloatButtonMenuItem>
+        </FloatButtonMenuContent>
+      </FloatButtonMenu>
+    </div>
+  );
+}

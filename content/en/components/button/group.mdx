@@ -1,0 +1,193 @@
+---
+title: Button Group
+nav: Group
+description: "A Button Group joins buttons, text, separators, other groups and inputs into one control with shared edges."
+kind: component
+group: components
+category: base
+order: 3
+parent: /components/button
+item: button
+example: button/group-overview
+related:
+  - /components/button
+---
+
+## Usage {/* #usage */}
+
+A Button Group joins its children into one control. It is installed with Button, and its parts come from the same file.
+
+Use a group when buttons belong together and read as one thing:
+
+- **Choices of one kind**, such as a range (day, week, month) or a page picker.
+- **An action and its options**, such as Save with a menu of other ways to save: a split button.
+- **A control with a neighbour**, such as a field and its Search button, or a label and a value.
+
+A group joins its children: the first keeps its outer corners, the last keeps its outer corners, and every button after the first drops its leading border so edges meet. Children are matched by `[data-slot]`, so an input, a select trigger or a menu trigger can join later. Elements with `[popover]` are left alone. Tab moves between the buttons.
+
+A group needs `aria-label` or `aria-labelledby`. In development, a missing one logs a warning.
+
+```tsx
+import {
+  Button,
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+} from "@/components/okui/button";
+
+<ButtonGroup aria-label="Range">
+  <Button variant="outline">Day</Button>
+  <Button variant="outline">Week</Button>
+  <Button variant="outline">Month</Button>
+</ButtonGroup>;
+```
+
+## API reference {/* #api */}
+
+### ButtonGroup {/* #api-button-group */}
+
+<PropsTable>
+
+| Prop              | Type                         | Default        | Description                                                                |
+| ----------------- | ---------------------------- | -------------- | -------------------------------------------------------------------------- |
+| `orientation`     | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the group. Sets `data-orientation`.                           |
+| `fullWidth`       | `boolean`                    | `false`        | Fills the width of its container, and in a row its parts share it equally. |
+| `aria-label`      | `string`                     | none           | Names the group. It needs this or `aria-labelledby`.                       |
+| `aria-labelledby` | `string`                     | none           | Names the group from another element.                                      |
+
+</PropsTable>
+
+A `div` with `role="group"`. `buttonGroupVariants` is exported.
+
+### ButtonGroupSeparator {/* #api-button-group-separator */}
+
+<PropsTable>
+
+| Prop          | Type                         | Default      | Description                           |
+| ------------- | ---------------------------- | ------------ | ------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | Sets `aria-orientation` and the line. |
+
+</PropsTable>
+
+A `div` with `role="separator"`. It depends on no other component.
+
+### ButtonGroupText {/* #api-button-group-text */}
+
+<PropsTable>
+
+| Prop     | Type                                             | Default | Description                                 |
+| -------- | ------------------------------------------------ | ------- | ------------------------------------------- |
+| `render` | `ReactElement \| (props, state) => ReactElement` | none    | Renders another element, such as a `label`. |
+
+</PropsTable>
+
+A bordered, muted box for static text inside a group.
+
+## Direction {/* #direction */}
+
+A group runs along the line by default. `orientation="vertical"` stacks it.
+
+### Horizontal {/* #group-horizontal */}
+
+<ComponentPreview name="button/group-horizontal" />
+
+### Vertical {/* #group-vertical */}
+
+Icon buttons stack well, as in a zoom control. Each one still needs its own `aria-label`.
+
+<ComponentPreview name="button/group-vertical" />
+
+## Patterns {/* #patterns */}
+
+### Split button {/* #group-split */}
+
+The main action, and a second button for the other ways to do it. A separator marks the seam between two buttons of the same fill.
+
+<ComponentPreview name="button/group-split" />
+
+### Quantity stepper {/* #group-stepper */}
+
+Two icon buttons around a value. The value is a `ButtonGroupText`, which is a live region here, so a screen reader hears each change. A button at its limit is disabled.
+
+<ComponentPreview name="button/group-stepper" />
+
+### Pagination {/* #group-pagination */}
+
+Page numbers and arrows in one control. The current page is marked with `aria-current="page"` and a different fill, not with the fill alone.
+
+<ComponentPreview name="button/group-pagination" />
+
+### Search field {/* #group-input */}
+
+The input is [Input](/components/input), a separate item. It joins the group by its `data-slot`, and both items keep their own heights, so they sit level.
+
+<ComponentPreview name="button/group-input" />
+
+## Sizes {/* #sizes */}
+
+Size is a property of each button, not of the group, so a group takes whatever sizes its buttons have.
+
+### Small buttons {/* #group-size-sm */}
+
+<ComponentPreview name="button/group-size-sm" group="Width" option="Natural" />
+<ComponentPreview name="button/group-size-sm-full" group="Width" option="Full width" />
+
+### Large buttons {/* #group-size-lg */}
+
+<ComponentPreview name="button/group-size-lg" group="Width" option="Natural" />
+<ComponentPreview name="button/group-size-lg-full" group="Width" option="Full width" />
+
+## Parts {/* #parts */}
+
+A group holds more than buttons: a separator, text, another group or an input joins it by the same `[data-slot]` rule.
+
+### Separator {/* #group-separator */}
+
+`ButtonGroupSeparator` draws a line between two buttons. Use it where two buttons share a fill and would blur into one.
+
+<ComponentPreview name="button/group-separator" />
+
+### Text {/* #group-text */}
+
+`ButtonGroupText` is a bordered, muted box for static text, such as the label of the control beside it. Its `render` prop turns it into a `label`.
+
+<ComponentPreview name="button/group-text" />
+
+### Nested groups {/* #group-nested */}
+
+A group inside a group keeps its own edges and its own name, and the outer group spaces them.
+
+<ComponentPreview name="button/group-nested" />
+
+## Accessibility {/* #accessibility */}
+
+- A group is a `div` with `role="group"`, so it needs `aria-label` or `aria-labelledby`. A missing one logs a warning in development.
+- Name the group by what it holds, such as "Range" or "Pagination", so a screen reader announces the context when focus enters it.
+- Tab moves between the buttons in the group, in the order of the markup.
+- A separator is a `div` with `role="separator"` and `aria-orientation`.
+- Every button inside keeps its own name, state and focus ring. An icon-only button in a group still needs `aria-label`.
+- Do not mark the current choice by fill alone. Add `aria-current` or `aria-pressed`.
+
+## RTL {/* #rtl */}
+
+- In a group, the first button's rounded corners and the joined borders are logical, so the whole group mirrors with no extra code.
+- A horizontal group reads in the page direction: its first button is at the right in right-to-left.
+- Directional icons, such as the arrows of a pager, mirror on their own, so "Previous" still points back.
+
+## FAQ {/* #faq */}
+
+### Can an input sit inside a Button Group? {/* #faq-1 */}
+
+Yes. A group matches its children by `[data-slot]`, so an Input, a select trigger or a menu trigger joins it, and both keep their own heights, so they sit level.
+
+### How do I name a Button Group? {/* #faq-2 */}
+
+Give it `aria-label`, or `aria-labelledby` to name it from another element. A group needs one of them, and a missing name logs a warning in development.
+
+### How do I make a split button? {/* #faq-3 */}
+
+Put the main Button first, then a `ButtonGroupSeparator`, then an icon-only Button for the other options. Give the second one an `aria-label` such as "More save options".
+
+### Should I use a Button Group or a Toggle Group for choices? {/* #faq-4 */}
+
+A Button Group is for actions that sit together. For a choice that stays selected, use a Toggle Group, which keeps the pressed state for you.

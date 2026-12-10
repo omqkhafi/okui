@@ -1,14 +1,15 @@
-import { Add01Icon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 
 import { Button, ButtonGroup, ButtonGroupText } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 
 export default function ButtonGroupTextExample() {
   return (
-    <ButtonGroup aria-label="Quantity">
-      <ButtonGroupText>Quantity</ButtonGroupText>
-      <Button variant="outline" size="icon" aria-label="Increase">
-        <Icon icon={Add01Icon} />
+    <ButtonGroup aria-label="Sort">
+      <ButtonGroupText>Sort by</ButtonGroupText>
+      <Button variant="outline">
+        Newest
+        <Icon icon={ArrowDown01Icon} data-icon="inline-end" />
       </Button>
     </ButtonGroup>
   );

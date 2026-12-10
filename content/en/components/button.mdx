@@ -25,11 +25,6 @@ related:
 | `size`                  | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "xl" \| "2xl" \| "icon-xl" \| "icon-2xl"` | `"default"` | Height from the `--ok-control-*` tokens. The icon sizes are square and need `aria-label`.                   |
 | `fullWidth`             | `boolean`                                                                                                                        | `false`     | Fills the width of its container.                                                                           |
 | `ripple`                | `boolean`                                                                                                                        | `false`     | Adds a ripple on press.                                                                                     |
-| `state`                 | `"idle" \| "loading" \| "success" \| "error"`                                                                                    | none        | Controls the result state. When set, it always wins.                                                        |
-| `loadingText`           | `string`                                                                                                                         | none        | Replaces the label while loading.                                                                           |
-| `successText`           | `string`                                                                                                                         | none        | Shown for about 1.5 seconds after the returned Promise resolves.                                            |
-| `errorText`             | `string`                                                                                                                         | none        | Shown after the returned Promise rejects, until the next press.                                             |
-| `labels`                | `{ loading?: string; success?: string; error?: string }`                                                                         | none        | Overrides the default texts for this button. Defaults come from the messages.                               |
 | `agentConfirm`          | `boolean \| string`                                                                                                              | `true`      | For `variant="destructive"`, sets `data-agent-confirm`. `false` removes it; a string replaces the sentence. |
 | `onClick`               | `(event, { source }) => unknown`                                                                                                 | none        | Return a Promise to make the button pending. `source` says how it was pressed.                              |
 | `disabled`              | `boolean`                                                                                                                        | `false`     | Stops presses and removes the button from the tab order.                                                    |
@@ -41,44 +36,7 @@ related:
 
 Other props of a native `button` pass through. `buttonVariants` is exported for other components that need the same classes.
 
-### ButtonGroup {/* #api-button-group */}
-
-<PropsTable>
-
-| Prop              | Type                         | Default        | Description                                                                |
-| ----------------- | ---------------------------- | -------------- | -------------------------------------------------------------------------- |
-| `orientation`     | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the group. Sets `data-orientation`.                           |
-| `fullWidth`       | `boolean`                    | `false`        | Fills the width of its container, and in a row its parts share it equally. |
-| `aria-label`      | `string`                     | none           | Names the group. It needs this or `aria-labelledby`.                       |
-| `aria-labelledby` | `string`                     | none           | Names the group from another element.                                      |
-
-</PropsTable>
-
-A `div` with `role="group"`. `buttonGroupVariants` is exported.
-
-### ButtonGroupSeparator {/* #api-button-group-separator */}
-
-<PropsTable>
-
-| Prop          | Type                         | Default      | Description                           |
-| ------------- | ---------------------------- | ------------ | ------------------------------------- |
-| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | Sets `aria-orientation` and the line. |
-
-</PropsTable>
-
-A `div` with `role="separator"`. It depends on no other component.
-
-### ButtonGroupText {/* #api-button-group-text */}
-
-<PropsTable>
-
-| Prop     | Type                                             | Default | Description                                 |
-| -------- | ------------------------------------------------ | ------- | ------------------------------------------- |
-| `render` | `ReactElement \| (props, state) => ReactElement` | none    | Renders another element, such as a `label`. |
-
-</PropsTable>
-
-A bordered, muted box for static text inside a group.
+Props that belong to one feature are on its page, with its examples: [Icon button](/components/button/icon) for the square `icon` sizes; [Stateful button](/components/button/stateful) for `state`, `loadingText`, `successText`, `errorText` and `labels`; [Button Group](/components/button/group) for `ButtonGroup`, `ButtonGroupSeparator` and `ButtonGroupText`.
 
 ## Usage {/* #usage */}
 
@@ -99,7 +57,7 @@ Button is built on the UI SDK Button: it renders a native `button`, and `onClick
 
 ## Variants {/* #variants */}
 
-There are six variants. Ripple and the result states work on every one of them.
+There are six variants. [Ripple](#ripple) and the [result states](/components/button/stateful) work on every one of them.
 
 ### Default {/* #variant-default */}
 
@@ -135,7 +93,7 @@ Set `agentConfirm={false}` for a destructive look on an action that is safe to r
 
 ## Sizes {/* #sizes */}
 
-Heights come from the `--ok-control-*` tokens: 32px by default, 24px for `xs`, 28px for `sm`, 36px for `lg`, 40px for `xl` and 48px for `2xl`. The corner radius scales with the size, from `--ok-radius-control-xs` to `--ok-radius-control-2xl`, so the shape presets reach every size. A Button is as wide as its content; `fullWidth` makes it fill its container, and the second choice beside the tabs shows each size both ways. The same prop exists on ButtonGroup, Toggle, ToggleGroup and Badge.
+Heights come from the `--ok-control-*` tokens: 32px by default, 24px for `xs`, 28px for `sm`, 36px for `lg`, 40px for `xl` and 48px for `2xl`. The corner radius scales with the size, from `--ok-radius-control-xs` to `--ok-radius-control-2xl`, so the shape presets reach every size. A Button is as wide as its content; `fullWidth` makes it fill its container, and the second choice beside the tabs shows each size both ways. The same prop exists on ButtonGroup, Toggle, ToggleGroup and Badge. The square icon-only sizes are on the [Icon button](/components/button/icon) page.
 
 ### Default {/* #size-default */}
 
@@ -167,52 +125,6 @@ Heights come from the `--ok-control-*` tokens: 32px by default, 24px for `xs`, 2
 <ComponentPreview name="button/size-2xl" group="Width" option="Natural" />
 <ComponentPreview name="button/size-2xl-full" group="Width" option="Full width" />
 
-## Icon sizes {/* #icon-sizes */}
-
-The icon-only sizes are squares: each one is as wide as the matching height above, so `icon` is 32px, `icon-xs` 24px, `icon-sm` 28px, `icon-lg` 36px, `icon-xl` 40px and `icon-2xl` 48px. Give every one an `aria-label`.
-
-### Default {/* #size-icon */}
-
-<ComponentPreview name="button/size-icon" />
-
-### Tiny {/* #size-icon-xs */}
-
-<ComponentPreview name="button/size-icon-xs" />
-
-### Small {/* #size-icon-sm */}
-
-<ComponentPreview name="button/size-icon-sm" />
-
-### Large {/* #size-icon-lg */}
-
-<ComponentPreview name="button/size-icon-lg" />
-
-### Extra large {/* #size-icon-xl */}
-
-<ComponentPreview name="button/size-icon-xl" />
-
-### 2× large {/* #size-icon-2xl */}
-
-<ComponentPreview name="button/size-icon-2xl" />
-
-## Icons {/* #icons */}
-
-Mark an icon with `data-icon="inline-start"` or `data-icon="inline-end"` and the button trims the padding on that side. The icon takes its size from the button size by one CSS rule, so an `Icon` inside needs no size.
-
-### Icon at the start {/* #icon-start */}
-
-<ComponentPreview name="button/icon-start" />
-
-### Icon at the end {/* #icon-end */}
-
-<ComponentPreview name="button/icon-end" />
-
-### Icon only {/* #icon-only */}
-
-An icon-only size needs an `aria-label`. In development, a missing one logs a warning.
-
-<ComponentPreview name="button/icon-only" />
-
 ## Disabled {/* #disabled */}
 
 ### Disabled {/* #disabled-basic */}
@@ -227,102 +139,34 @@ A disabled button leaves the tab order and ignores presses.
 
 <ComponentPreview name="button/focusable-when-disabled" />
 
-## Stateful {/* #stateful */}
-
-Pending is built in and needs nothing from you. Result states are opt-in: give the button `state`, `loadingText`, `successText`, `errorText` or `labels` and the whole label swaps with a short rise and fade, the button width follows the new label with a spring, and a spinner, check or cross takes the icon slot.
-
-Without `successText` and `errorText`, and without a controlled `state`, a settled Promise returns silently to idle. An ordinary async button never flashes "Done".
-
-### Pending {/* #pending */}
-
-Return a Promise from `onClick` and the button stays pending until it settles. It keeps focus, ignores further presses, sets `aria-busy` and `aria-disabled`, and shows a spinner on its own. After a second it announces "Loading" in the page language.
-
-<ComponentPreview name="button/pending" />
-
-### Controlled state {/* #state-controlled */}
-
-`state` is `"idle"`, `"loading"`, `"success"` or `"error"`. When it is set it always wins. A controlled `"loading"` button ignores presses and is marked busy.
-
-<ComponentPreview name="button/state-controlled" />
-
-### Result texts from onClick {/* #state-result */}
-
-With no `state`, the button follows the Promise that `onClick` returns. A resolved Promise shows the success text for about 1.5 seconds. A rejected one shows the error text until the next press.
-
-<ComponentPreview name="button/state-result" />
-
 ## Ripple {/* #ripple */}
 
 `ripple` adds one expanding circle per press, from the pointer position, or from the center for a keyboard press. It is clipped to the button's corners, drawn in the label color at a token opacity, and removed when its animation ends. Reduced motion turns it off.
 
 <ComponentPreview name="button/ripple" />
 
-## Button Group {/* #button-group */}
+## More Button pages {/* #more */}
 
-A group joins its children into one control: the first keeps its outer corners, the last keeps its outer corners, and every button after the first drops its leading border so edges meet. Children are matched by `[data-slot]`, so an input, a select trigger or a menu trigger can join later. Elements with `[popover]` are left alone. Tab moves between the buttons.
+A Button does more than press. Each feature has its own page, with its props and its examples:
 
-A group needs `aria-label` or `aria-labelledby`. In development, a missing one logs a warning.
-
-### Horizontal {/* #group-horizontal */}
-
-<ComponentPreview name="button/group-horizontal" />
-
-### Vertical {/* #group-vertical */}
-
-<ComponentPreview name="button/group-vertical" />
-
-## Group sizes {/* #group-sizes */}
-
-Size is a property of each button, not of the group, so a group takes whatever sizes its buttons have.
-
-### Small buttons {/* #group-size-sm */}
-
-<ComponentPreview name="button/group-size-sm" group="Width" option="Natural" />
-<ComponentPreview name="button/group-size-sm-full" group="Width" option="Full width" />
-
-### Large buttons {/* #group-size-lg */}
-
-<ComponentPreview name="button/group-size-lg" group="Width" option="Natural" />
-<ComponentPreview name="button/group-size-lg-full" group="Width" option="Full width" />
-
-## Inside a group {/* #group-parts */}
-
-A group holds more than buttons: a separator, text, another group or an input joins it by the same `[data-slot]` rule.
-
-### With a separator {/* #group-separator */}
-
-<ComponentPreview name="button/group-separator" />
-
-### With text {/* #group-text */}
-
-<ComponentPreview name="button/group-text" />
-
-### Nested groups {/* #group-nested */}
-
-<ComponentPreview name="button/group-nested" />
-
-### Next to an input {/* #group-input */}
-
-The input is [Input](/components/input), a separate item. It joins the group by its `data-slot`, and both items keep their own heights, so they sit level.
-
-<ComponentPreview name="button/group-input" />
+- [Icon button](/components/button/icon): an icon at either end of a label, or an icon alone in a square.
+- [Stateful button](/components/button/stateful): pending while a Promise runs, and loading, success and error texts.
+- [Button Group](/components/button/group): buttons, text, separators and inputs joined into one control.
+- [Float button](/components/button/float): a round button that floats in a corner for the main action of a screen.
 
 ## Accessibility {/* #accessibility */}
 
 - Enter and Space press a button. A link rendered through `render` activates on Enter only.
 - A disabled button is skipped by Tab. With `focusableWhenDisabled` it is focusable and inert, and says it is disabled.
-- A pending button sets `aria-busy` and `aria-disabled` and keeps focus. After a second it announces "Loading" politely, in the page language. With `loadingText`, the label announces itself and the extra announcement is switched off, so nothing is said twice.
-- The label of a result-state button is a polite live region. Each text is announced once.
-- Icon-only sizes need `aria-label`. A group needs `aria-label` or `aria-labelledby`. Both log a warning in development.
 - The hit area grows to 44px under `pointer: coarse` without changing the visible size. The extra-small sizes keep at least 24px.
+- Reduced motion turns the ripple off.
 - Contrast of every variant and state is checked in both modes, and so is the focus ring.
+- A button that is only an icon needs `aria-label` (see [Icon button](/components/button/icon)), and a pending one keeps focus (see [Stateful button](/components/button/stateful)).
 
 ## RTL {/* #rtl */}
 
 - Padding and gaps use logical properties. An icon marked `inline-start` sits on the right in right-to-left.
 - Directional icons such as arrows mirror on their own.
-- In a group, the first button's rounded corners and the joined borders are logical, so the whole group mirrors with no extra code.
-- The width change of a result-state button grows from the inline-start edge, which is the right edge in right-to-left.
 
 ## Press feedback and sound {/* #feedback */}
 
@@ -333,10 +177,6 @@ Button emits `press` through the feedback seam once per activation: when a point
 ### Does Button have asChild? {/* #faq-as-child */}
 
 No. Button is built on the UI SDK Button and renders a native `button`. To render a link, pass an element to `render`: it keeps its `href` and link semantics and takes the same press feedback.
-
-### How do I stop a button from being pressed twice while it saves? {/* #faq-pending */}
-
-Return a Promise from `onClick`. The button stays pending until the Promise settles: it keeps focus, ignores further presses, sets `aria-busy` and `aria-disabled`, and shows a spinner on its own.
 
 ### How can a disabled button explain why it is unavailable? {/* #faq-disabled-reason */}
 

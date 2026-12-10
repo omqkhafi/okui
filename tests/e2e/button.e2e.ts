@@ -612,11 +612,13 @@ test.describe("accessibility and rendering", () => {
 
   for (const locale of ["en", "ar"] as const) {
     for (const theme of ["light", "dark"] as const) {
-      test(`axe: the Button page in ${locale}, ${theme}`, async ({ page }) => {
-        await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
-        await open(page, `/${locale}/components/button`);
-        expect(await violations(page)).toEqual([]);
-      });
+      for (const sub of ["", "/icon", "/stateful", "/group", "/float"]) {
+        test(`axe: the Button page${sub} in ${locale}, ${theme}`, async ({ page }) => {
+          await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
+          await open(page, `/${locale}/components/button${sub}`);
+          expect(await violations(page)).toEqual([]);
+        });
+      }
     }
   }
 

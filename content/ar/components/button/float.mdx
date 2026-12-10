@@ -1,0 +1,231 @@
+---
+title: زر عائم
+nav: عائم
+description: "زر يطفو فوق الصفحة في ركن من الشاشة أو من حاوية، مع قائمة إجراءات أخرى تنمو منه."
+kind: component
+group: components
+category: base
+order: 4
+parent: /components/button
+item: button
+example: button/float-overview
+related:
+  - /components/button
+---
+
+## الاستخدام {/* #usage */}
+
+يُبقي الزر العائم إجراءً واحدًا في المتناول بينما تتحرك الصفحة تحته، مثل «ملاحظة جديدة» أو «مزامنة». وهو زر بظل ومكان ثابت، فيُثبَّت مع الزر، ويأخذ كل خصائص الزر: أنماطه وأحجامه و`loadingText` و`ripple` وغيرها.
+
+تتبع زواياه نصف قطر التحكم لنمط الشكل الحالي، كأي زر آخر. وأضف `round` لدائرة كاملة أو حبّة.
+
+هناك ثلاثة أجزاء، من الأصغر إلى الأكبر:
+
+- **FloatButton** زر واحد في مكان واحد. استخدمه لـ**الإجراء الرئيسي** في الشاشة.
+- **FloatButtonGroup** يرصّ بعضها في مكان واحد.
+- **FloatButtonMenu** زر واحد يفتح غيره: تنمو العناصر منه وتُغلق من جديد. وهو القائمة العائمة.
+
+الزر العائم مثبّت بالشاشة افتراضيًا (`anchor="viewport"`). واضبط `anchor="container"` لوضعه داخل أقرب أب له موضع، وهكذا تُبقيه الأمثلة في هذه الصفحة داخل أطرها.
+
+```tsx
+import {
+  FloatButton,
+  FloatButtonMenu,
+  FloatButtonMenuContent,
+  FloatButtonMenuItem,
+  FloatButtonMenuTrigger,
+} from "@/components/okui/button";
+import { Icon } from "@/components/okui/icon";
+
+<FloatButton aria-label="New note">
+  <Icon icon={Add01Icon} />
+</FloatButton>;
+
+<FloatButtonMenu aria-label="Create">
+  <FloatButtonMenuTrigger aria-label="Create">
+    <Icon icon={Add01Icon} />
+  </FloatButtonMenuTrigger>
+  <FloatButtonMenuContent>
+    <FloatButtonMenuItem size="lg">
+      <Icon icon={Note01Icon} data-icon="inline-start" />
+      Note
+    </FloatButtonMenuItem>
+  </FloatButtonMenuContent>
+</FloatButtonMenu>;
+```
+
+## مرجع الواجهة {/* #api */}
+
+### FloatButton {/* #api-float-button */}
+
+تأتي هذه الخصائص فوق خصائص [الزر](/components/button#api) التي يأخذها الزر العائم أيضًا.
+
+<PropsTable>
+
+| الخاصية     | النوع                                                                                           | الافتراضي      | الوصف                                                                |
+| ----------- | ----------------------------------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------- |
+| `position`  | `"bottom-end" \| "bottom-start" \| "bottom-center" \| "top-end" \| "top-start" \| "top-center"` | `"bottom-end"` | مكانه. ويتبع `start` و`end` اتجاه الصفحة.                            |
+| `anchor`    | `"viewport" \| "container"`                                                                     | `"viewport"`   | `viewport` مثبّت بالشاشة. و`container` يوضع في أقرب أب له موضع.       |
+| `offset`    | `number \| string`                                                                              | `"1rem"`       | البعد عن الحافة، بالبكسل أو بطول CSS. وتضبط `--ok-float-offset`.     |
+| `visible`   | `boolean`                                                                                       | `true`         | تُخفيه `false` بتلاشٍ وتُخرجه من ترتيب التبويب ومن شجرة إمكانية الوصول. |
+| `round`     | `boolean`                                                                                       | `false`        | دائرة كاملة أو حبّة. وبدونها تتبع الزوايا نصف قطر التحكم لنمط الشكل.  |
+| `elevation` | `"none" \| "sm" \| "md" \| "lg"`                                                                | `"lg"`         | الظل تحته.                                                           |
+| `size`      | أحجام الزر                                                                                      | `"icon-2xl"`   | مربع بعرض 48 بكسل. واستخدم حجمًا نصيًا، مثل `xl`، مع تسمية لزر ممتد.   |
+| `variant`   | أنماط الزر                                                                                      | `"default"`    | مظهر الزر.                                                           |
+
+</PropsTable>
+
+وتبقى المواضع السفلية بعيدة عن المنطقة الآمنة في الهاتف.
+
+### FloatButtonGroup {/* #api-float-button-group */}
+
+<PropsTable>
+
+| الخاصية           | النوع                                                                                           | الافتراضي       | الوصف                                                                             |
+| ----------------- | ----------------------------------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------------------- |
+| `position`        | `"bottom-end" \| "bottom-start" \| "bottom-center" \| "top-end" \| "top-start" \| "top-center"` | `"bottom-end"`  | مكان الرصّة، كما في FloatButton.                                                   |
+| `anchor`          | `"viewport" \| "container"`                                                                     | `"viewport"`    | كما في FloatButton.                                                               |
+| `offset`          | `number \| string`                                                                              | `"1rem"`        | كما في FloatButton.                                                               |
+| `visible`         | `boolean`                                                                                       | `true`          | كما في FloatButton.                                                               |
+| `direction`       | `"up" \| "down" \| "start" \| "end"`                                                            | بعيدًا عن الحافة | حيث تنمو الرصّة من ابنها الأول: إلى الأعلى من موضع سفلي، وإلى الأسفل من موضع علوي. |
+| `aria-label`      | `string`                                                                                        | لا شيء          | تسمّي المجموعة. وتحتاج إليها أو إلى `aria-labelledby`.                             |
+| `aria-labelledby` | `string`                                                                                        | لا شيء          | تسمّي المجموعة من عنصر آخر.                                                        |
+
+</PropsTable>
+
+عنصر `div` بدور `group`. يقع الابن الأول في الركن وتتبعه البقية في `direction`. والزر العائم بداخله تضعه المجموعة ولا يأخذ موضعًا خاصًا به.
+
+### FloatButtonMenu {/* #api-float-button-menu */}
+
+الجذر. ويأخذ خصائص FloatButtonGroup، وهذه:
+
+<PropsTable>
+
+| الخاصية         | النوع                     | الافتراضي | الوصف                                                        |
+| --------------- | ------------------------- | --------- | ------------------------------------------------------------ |
+| `open`          | `boolean`                 | لا شيء    | تتحكم في ظهور العناصر.                                       |
+| `defaultOpen`   | `boolean`                 | `false`   | هل تظهر العناصر في البداية، حين لا تُضبط `open`.              |
+| `onOpenChange`  | `(open: boolean) => void` | لا شيء    | تُستدعى حين يطلب ضغط أو Escape أو ضغط خارجي الفتح أو الإغلاق. |
+| `closeOnSelect` | `boolean`                 | `true`    | تغلق القائمة بعد ضغط عنصر.                                   |
+
+</PropsTable>
+
+هي إفصاح لا قائمة: فللمشغّل `aria-expanded`، والعناصر أزرار عادية في ترتيب التبويب.
+
+### FloatButtonMenuTrigger {/* #api-float-button-menu-trigger */}
+
+الزر الذي يفتح القائمة ويغلقها. يأخذ خصائص FloatButton عدا خصائص الموضع، ويضبط `aria-expanded` و`aria-controls` بنفسه. وتدور أيقونته ربع دورة ما دامت القائمة مفتوحة، فتصير علامة الجمع علامة ضرب. وللتغيير استخدم صنفًا مثل `data-open:[&_svg]:rotate-0`.
+
+### FloatButtonMenuContent {/* #api-float-button-menu-content */}
+
+يضم العناصر. ويُركَّب فقط ما دامت القائمة مفتوحة، وتنمو عناصره من المشغّل واحدًا بعد آخر، الأقرب أولًا.
+
+### FloatButtonMenuItem {/* #api-float-button-menu-item */}
+
+إجراء واحد. يأخذ خصائص FloatButton عدا خصائص الموضع، وافتراضياته `variant="secondary"` و`size="icon-lg"` و`elevation="md"`، ويغلق القائمة بعد الضغط. وأعطِ العنصر الذي هو أيقونة فقط `aria-label`، أو استخدم حجمًا نصيًا وتسمية.
+
+## الزر العائم {/* #float-button */}
+
+### أساسي {/* #float-basic */}
+
+الزر العائم الذي هو أيقونة فقط يحتاج إلى `aria-label`. وهذا يضيف ملاحظة عند كل ضغطة.
+
+<ComponentPreview name="button/float-basic" />
+
+### ممتد {/* #float-extended */}
+
+تسمية بجانب الأيقونة تقول ما الإجراء. استخدم حجمًا نصيًا، مثل `xl`، بدل حجم الأيقونة. ويأخذ الحالات نفسها كأي زر، مثل `loadingText` و`successText`.
+
+<ComponentPreview name="button/float-extended" />
+
+### العودة إلى الأعلى {/* #float-back-to-top */}
+
+تُظهر `visible` الزر وتخفيه بتلاشٍ قصير، ويخرج الزر المخفي من ترتيب التبويب. هنا يظهر بعد تمرير القائمة، ويعيدها إلى الأعلى.
+
+<ComponentPreview name="button/float-back-to-top" />
+
+## القائمة {/* #menu */}
+
+### قائمة عائمة {/* #float-menu */}
+
+زر واحد يفتح الإجراءات المتصلة. والعناصر أزرار ممتدة، لكلٍّ أيقونة وتسمية. اضغط المشغّل، أو اضغط عنصرًا، أو اضغط خارجًا، أو اضغط Escape.
+
+<ComponentPreview name="button/float-overview" />
+
+### الاتجاه {/* #float-menu-direction */}
+
+تحدد `direction` حيث تنمو العناصر من المشغّل. هنا تمتد على طول السطر من ركن أسفل البداية، أزرار أيقونة فقط ولها أسماء.
+
+<ComponentPreview name="button/float-menu-direction" />
+
+### مع ستار {/* #float-menu-scrim */}
+
+تحكّم في `open` لتفعل شيئًا آخر حين تُفتح القائمة. هنا يغطي ستار الصفحة فتبرز العناصر.
+
+<ComponentPreview name="button/float-menu-scrim" />
+
+## المظهر {/* #look */}
+
+### الشكل والظل والإزاحة {/* #float-options */}
+
+أعلى البداية: الافتراضي، ويتبع نصف قطر التحكم. أعلى المنتصف: `round`. أعلى النهاية: زر محدَّد بلا ظل. وأسفل النهاية: زر أصغر وأنعم مع `offset={32}`.
+
+<ComponentPreview name="button/float-options" />
+
+## المواضع {/* #positions */}
+
+ستة أماكن، ثلاثة على الأعلى وثلاثة على الأسفل. و`start` و`end` حافتا السطر، فتتبدلان عند الكتابة من اليمين إلى اليسار، و`center` واحد في الاتجاهين.
+
+### ستة مواضع {/* #float-positions */}
+
+<ComponentPreview name="button/float-positions" />
+
+## المجموعة {/* #group */}
+
+تضم FloatButtonGroup عدة أزرار عائمة في مكان واحد، والأول في الركن. سمِّ المجموعة، وسمِّ كل زر فيها.
+
+### رصّة إجراءات {/* #float-group */}
+
+<ComponentPreview name="button/float-group" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- الزر العائم الذي هو أيقونة فقط لا نص فيه، فيحتاج إلى `aria-label`. وغيابها يسجّل تحذيرًا في التطوير.
+- تحتاج المجموعة أو القائمة إلى `aria-label` أو `aria-labelledby`، ويحتاج كل زر فيها إلى اسم.
+- يضبط مشغّل القائمة `aria-expanded` و`aria-controls`. ويغلق Escape القائمة ويعيد التركيز إلى المشغّل، وكذلك ضغط عنصر.
+- يقع الزر العائم حيث كُتب في الشيفرة. ضعه بعد محتوى الصفحة ليصل إليه Tab بعد المحتوى لا قبله.
+- قد يغطي الزر المثبّت المحتوى تحته. اترك مساحة في آخر الصفحة، بحجم الزر وبعده تقريبًا، ليخرج السطر الأخير من تحته عند التمرير.
+- الزر العائم المخفي (`visible={false}`) خارج ترتيب التبويب وشجرة إمكانية الوصول أيضًا.
+- تكبر منطقة الإصابة إلى 44 بكسل مع `pointer: coarse` دون تغيير الحجم المرئي، وتُرسم حلقة التركيز على الزر. ويُبقي تقليل الحركة القائمة بلا النمو والتتابع.
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+- `start` و`end` منطقيان: فـ `bottom-end` في أسفل اليمين عند الكتابة من اليمين إلى اليسار، وفي أسفل اليسار عند الكتابة من اليسار إلى اليمين. و`center` في المنتصف في الاتجاهين.
+- يستخدم البعد إزاحات منطقية، وتتبع القائمة التي تنمو على طول السطر (`direction="end"`) اتجاه الصفحة أيضًا.
+- تتبع الأيقونة في بداية العنصر اتجاه الصفحة، وتنعكس الأيقونات الاتجاهية من تلقاء نفسها.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### ما الفرق بين viewport وcontainer؟ {/* #faq-1 */}
+
+يثبّت `viewport` الزر بالشاشة فيبقى حين تتحرك الصفحة. ويضعه `container` داخل أقرب أب له موضع، مثل بطاقة أو لوحة، ويتحرك مع ذلك الأب.
+
+### كيف أمنع الزر العائم من تغطية المحتوى؟ {/* #faq-2 */}
+
+اترك مساحة في آخر الصفحة بقدر ارتفاع الزر وبعده. فتخرج السطور الأخيرة من فوقه عند التمرير. والبعد نفسه هو الخاصية `--ok-float-offset` التي تضبطها `offset`.
+
+### هل يمكن أن يكون للزر العائم تسمية؟ {/* #faq-3 */}
+
+نعم. استخدم حجمًا نصيًا مثل `xl` وضع فيه أيقونة ونصًا. وتأخذ الأيقونة `data-icon="inline-start"` كما في أي زر آخر.
+
+### كيف أصنع قائمة عائمة؟ {/* #faq-4 */}
+
+استخدم FloatButtonMenu مع مشغّل وجزء محتوى يضم العناصر. وتنمو العناصر من المشغّل عند الفتح، وتُغلق القائمة بعد الضغط وعند Escape وعند الضغط خارجها.
+
+### هل يمكن إبقاء القائمة مفتوحة أو فتحها من الشيفرة؟ {/* #faq-5 */}
+
+نعم. اضبط `open` و`onOpenChange` للتحكم بها، أو `defaultOpen` لتبدأ مفتوحة. ومع `closeOnSelect={false}` يتركها ضغط العنصر مفتوحة.
+
+### كم زرًا عائمًا تحمل الشاشة؟ {/* #faq-6 */}
+
+إجراء رئيسي واحد، أو قائمة عائمة واحدة. ولعدة إجراءات متصلة استخدم FloatButtonMenu أو FloatButtonGroup بدل عدة أزرار متفرقة.

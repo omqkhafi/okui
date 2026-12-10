@@ -25,11 +25,6 @@ related:
 | `size`                  | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "xl" \| "2xl" \| "icon-xl" \| "icon-2xl"` | `"default"` | الارتفاع من رموز `--ok-control-*`. أحجام الأيقونة مربعة وتحتاج `aria-label`.                   |
 | `fullWidth`             | `boolean`                                                                                                                        | `false`     | يملأ عرض حاويته.                                                                               |
 | `ripple`                | `boolean`                                                                                                                        | `false`     | تضيف تموّجًا عند الضغط.                                                                          |
-| `state`                 | `"idle" \| "loading" \| "success" \| "error"`                                                                                    | لا شيء      | تتحكم في حالة النتيجة. وعند ضبطها تكون الغالبة دائمًا.                                          |
-| `loadingText`           | `string`                                                                                                                         | لا شيء      | تحل محل التسمية أثناء التحميل.                                                                 |
-| `successText`           | `string`                                                                                                                         | لا شيء      | تظهر نحو ثانية ونصف بعد إنجاز الوعد المعاد.                                                    |
-| `errorText`             | `string`                                                                                                                         | لا شيء      | تظهر بعد رفض الوعد المعاد، حتى الضغطة التالية.                                                 |
-| `labels`                | `{ loading?: string; success?: string; error?: string }`                                                                         | لا شيء      | تستبدل النصوص الافتراضية لهذا الزر. وتأتي الافتراضيات من الرسائل.                              |
 | `agentConfirm`          | `boolean \| string`                                                                                                              | `true`      | مع `variant="destructive"` تضبط `data-agent-confirm`. وتزيلها `false`، وتستبدل السلسلة الجملة. |
 | `onClick`               | `(event, { source }) => unknown`                                                                                                 | لا شيء      | أعد وعدًا ليدخل الزر حالة الانتظار. وتخبرك `source` كيف ضُغط الزر.                               |
 | `disabled`              | `boolean`                                                                                                                        | `false`     | توقف الضغطات وتُخرج الزر من ترتيب التبويب.                                                      |
@@ -41,44 +36,7 @@ related:
 
 تُمرَّر خصائص `button` الأصلي الأخرى. وتُصدَّر `buttonVariants` للمكوّنات الأخرى التي تحتاج الأصناف نفسها.
 
-### ButtonGroup {/* #api-button-group */}
-
-<PropsTable>
-
-| الخاصية           | النوع                        | الافتراضي      | الوصف                                                 |
-| ----------------- | ---------------------------- | -------------- | ----------------------------------------------------- |
-| `orientation`     | `"horizontal" \| "vertical"` | `"horizontal"` | اتجاه المجموعة. وتضبط `data-orientation`.             |
-| `fullWidth`       | `boolean`                    | `false`        | يملأ عرض حاويته، وفي الصف تتقاسمه أجزاؤه بالتساوي.    |
-| `aria-label`      | `string`                     | لا شيء         | تسمّي المجموعة. وتحتاج إليها أو إلى `aria-labelledby`. |
-| `aria-labelledby` | `string`                     | لا شيء         | تسمّي المجموعة من عنصر آخر.                            |
-
-</PropsTable>
-
-عنصر `div` بدور `group`. وتُصدَّر `buttonGroupVariants`.
-
-### ButtonGroupSeparator {/* #api-button-group-separator */}
-
-<PropsTable>
-
-| الخاصية       | النوع                        | الافتراضي    | الوصف                          |
-| ------------- | ---------------------------- | ------------ | ------------------------------ |
-| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | تضبط `aria-orientation` والخط. |
-
-</PropsTable>
-
-عنصر `div` بدور `separator`. ولا يعتمد على أي مكوّن آخر.
-
-### ButtonGroupText {/* #api-button-group-text */}
-
-<PropsTable>
-
-| الخاصية  | النوع                                            | الافتراضي | الوصف                        |
-| -------- | ------------------------------------------------ | --------- | ---------------------------- |
-| `render` | `ReactElement \| (props, state) => ReactElement` | لا شيء    | تعرض عنصرًا آخر، مثل `label`. |
-
-</PropsTable>
-
-صندوق محدَّد خافت لنص ثابت داخل المجموعة.
+الخصائص التي تخص ميزة واحدة في صفحتها مع أمثلتها: [زر أيقونة](/components/button/icon) لأحجام `icon` المربعة؛ و[زر ذو حالات](/components/button/stateful) لـ`state` و`loadingText` و`successText` و`errorText` و`labels`؛ و[مجموعة الأزرار](/components/button/group) لـ`ButtonGroup` و`ButtonGroupSeparator` و`ButtonGroupText`.
 
 ## الاستخدام {/* #usage */}
 
@@ -99,7 +57,7 @@ import { Button, ButtonGroup } from "@/components/okui/button";
 
 ## الأنماط {/* #variants */}
 
-للزر ستة أنماط. ويعمل التموّج وحالات النتيجة مع كل منها.
+للزر ستة أنماط. ويعمل [التموّج](#ripple) و[حالات النتيجة](/components/button/stateful) مع كل منها.
 
 ### الافتراضي {/* #variant-default */}
 
@@ -135,7 +93,7 @@ import { Button, ButtonGroup } from "@/components/okui/button";
 
 ## الأحجام {/* #sizes */}
 
-تأتي الارتفاعات من رموز `--ok-control-*`: ‏32 بكسل افتراضيًا، و24 لـ `xs`، و28 لـ `sm`، و36 لـ `lg`، و40 لـ `xl`، و48 لـ `2xl`. ويتدرج نصف قطر الزوايا مع الحجم من `--ok-radius-control-xs` إلى `--ok-radius-control-2xl`، فتصل أنماط الشكل إلى كل حجم. والزر بعرض محتواه، و`fullWidth` يجعله يملأ حاويته، والخيار الثاني بجانب التبويبات يعرض كل حجم بالطريقتين. والخاصية نفسها موجودة في مجموعة الأزرار والتبديل ومجموعة التبديل والشارة.
+تأتي الارتفاعات من رموز `--ok-control-*`: ‏32 بكسل افتراضيًا، و24 لـ `xs`، و28 لـ `sm`، و36 لـ `lg`، و40 لـ `xl`، و48 لـ `2xl`. ويتدرج نصف قطر الزوايا مع الحجم من `--ok-radius-control-xs` إلى `--ok-radius-control-2xl`، فتصل أنماط الشكل إلى كل حجم. والزر بعرض محتواه، و`fullWidth` يجعله يملأ حاويته، والخيار الثاني بجانب التبويبات يعرض كل حجم بالطريقتين. والخاصية نفسها موجودة في مجموعة الأزرار والتبديل ومجموعة التبديل والشارة. وأحجام الأيقونة المربعة في صفحة [زر أيقونة](/components/button/icon).
 
 ### الافتراضي {/* #size-default */}
 
@@ -167,52 +125,6 @@ import { Button, ButtonGroup } from "@/components/okui/button";
 <ComponentPreview name="button/size-2xl" group="العرض" option="طبيعي" />
 <ComponentPreview name="button/size-2xl-full" group="العرض" option="عرض كامل" />
 
-## أحجام الأيقونة {/* #icon-sizes */}
-
-أحجام الأيقونة وحدها مربعة: عرض كل منها كارتفاع الحجم المقابل أعلاه، فـ `icon` بعرض 32 بكسل، و`icon-xs` 24، و`icon-sm` 28، و`icon-lg` 36، و`icon-xl` 40، و`icon-2xl` 48. وأعطِ كلًا منها `aria-label`.
-
-### الافتراضي {/* #size-icon */}
-
-<ComponentPreview name="button/size-icon" />
-
-### صغير جدًا {/* #size-icon-xs */}
-
-<ComponentPreview name="button/size-icon-xs" />
-
-### صغير {/* #size-icon-sm */}
-
-<ComponentPreview name="button/size-icon-sm" />
-
-### كبير {/* #size-icon-lg */}
-
-<ComponentPreview name="button/size-icon-lg" />
-
-### كبير جدًا {/* #size-icon-xl */}
-
-<ComponentPreview name="button/size-icon-xl" />
-
-### ضخم {/* #size-icon-2xl */}
-
-<ComponentPreview name="button/size-icon-2xl" />
-
-## الأيقونات {/* #icons */}
-
-علِّم الأيقونة بـ `data-icon="inline-start"` أو `data-icon="inline-end"` فيقلّص الزر الحشو في تلك الجهة. وتأخذ الأيقونة حجمها من حجم الزر بقاعدة CSS واحدة، فلا تحتاج `Icon` بداخله إلى حجم.
-
-### أيقونة في البداية {/* #icon-start */}
-
-<ComponentPreview name="button/icon-start" />
-
-### أيقونة في النهاية {/* #icon-end */}
-
-<ComponentPreview name="button/icon-end" />
-
-### أيقونة فقط {/* #icon-only */}
-
-يحتاج حجم الأيقونة فقط إلى `aria-label`. وفي التطوير، يسجّل غيابه تحذيرًا.
-
-<ComponentPreview name="button/icon-only" />
-
 ## التعطيل {/* #disabled */}
 
 ### معطَّل {/* #disabled-basic */}
@@ -227,102 +139,34 @@ import { Button, ButtonGroup } from "@/components/okui/button";
 
 <ComponentPreview name="button/focusable-when-disabled" />
 
-## الحالات {/* #stateful */}
-
-الانتظار مدمج ولا يحتاج منك شيئًا. أما حالات النتيجة فاختيارية. أعطِ الزر `state` أو `loadingText` أو `successText` أو `errorText` أو `labels` فتتبدّل التسمية كاملة بارتفاع قصير وتلاشٍ، ويتبع عرض الزر التسمية الجديدة بنابض، ويأخذ مؤشر الدوران أو علامة الصح أو علامة الخطأ خانة الأيقونة.
-
-بلا `successText` و`errorText`، وبلا `state` متحكَّم به، يعود الوعد المستقر بصمت إلى الخمول. فلا يومض زر غير متزامن عادي بكلمة "تم".
-
-### الانتظار {/* #pending */}
-
-أعد وعدًا من `onClick` فيبقى الزر في حالة انتظار حتى يستقر. يحتفظ بالتركيز، ويتجاهل الضغطات التالية، ويضبط `aria-busy` و`aria-disabled`، ويعرض مؤشر دوران من تلقاء نفسه. وبعد ثانية يعلن "جارٍ التحميل" بلغة الصفحة.
-
-<ComponentPreview name="button/pending" />
-
-### حالة متحكَّم بها {/* #state-controlled */}
-
-قيم `state` هي `"idle"` و`"loading"` و`"success"` و`"error"`. وعند ضبطها فهي الغالبة دائمًا. والزر ذو الحالة `"loading"` المتحكَّم بها يتجاهل الضغطات ويُعلَّم بأنه مشغول.
-
-<ComponentPreview name="button/state-controlled" />
-
-### نصوص النتيجة من onClick {/* #state-result */}
-
-بلا `state`، يتبع الزر الوعد الذي تعيده `onClick`. فالوعد المنجَز يعرض نص النجاح نحو ثانية ونصف، والمرفوض يعرض نص الخطأ حتى الضغطة التالية.
-
-<ComponentPreview name="button/state-result" />
-
 ## التموّج {/* #ripple */}
 
 تضيف `ripple` دائرة متوسعة لكل ضغطة، من موضع المؤشر، أو من المنتصف عند الضغط بلوحة المفاتيح. وهي مقصوصة بزوايا الزر، مرسومة بلون التسمية بشفافية من رمز، وتُزال عند انتهاء حركتها. ويوقفها تقليل الحركة.
 
 <ComponentPreview name="button/ripple" />
 
-## مجموعة الأزرار {/* #button-group */}
+## المزيد عن الزر {/* #more */}
 
-تضم المجموعة أبناءها في عنصر واحد: يحتفظ الأول بزواياه الخارجية، ويحتفظ الأخير بزواياه الخارجية، ويُسقط كل زر بعد الأول حدّه الأول لتلتقي الحواف. وتُطابَق الأبناء بـ `[data-slot]`، فيمكن أن ينضم إليها حقل أو زر قائمة اختيار أو زر قائمة لاحقًا. وتُترك العناصر ذات `[popover]` كما هي. وينتقل Tab بين الأزرار.
+الزر يفعل أكثر من الضغط. ولكل ميزة صفحتها مع خصائصها وأمثلتها:
 
-تحتاج المجموعة إلى `aria-label` أو `aria-labelledby`. وفي التطوير يسجّل غيابهما تحذيرًا.
-
-### أفقية {/* #group-horizontal */}
-
-<ComponentPreview name="button/group-horizontal" />
-
-### عمودية {/* #group-vertical */}
-
-<ComponentPreview name="button/group-vertical" />
-
-## أحجام المجموعة {/* #group-sizes */}
-
-الحجم خاصية لكل زر، لا للمجموعة، فتأخذ المجموعة الأحجام التي لأزرارها.
-
-### أزرار صغيرة {/* #group-size-sm */}
-
-<ComponentPreview name="button/group-size-sm" group="العرض" option="طبيعي" />
-<ComponentPreview name="button/group-size-sm-full" group="العرض" option="عرض كامل" />
-
-### أزرار كبيرة {/* #group-size-lg */}
-
-<ComponentPreview name="button/group-size-lg" group="العرض" option="طبيعي" />
-<ComponentPreview name="button/group-size-lg-full" group="العرض" option="عرض كامل" />
-
-## داخل المجموعة {/* #group-parts */}
-
-تضم المجموعة أكثر من الأزرار: فاصل أو نص أو مجموعة أخرى أو حقل إدخال، وكلها تنضم بقاعدة `[data-slot]` نفسها.
-
-### مع فاصل {/* #group-separator */}
-
-<ComponentPreview name="button/group-separator" />
-
-### مع نص {/* #group-text */}
-
-<ComponentPreview name="button/group-text" />
-
-### مجموعات متداخلة {/* #group-nested */}
-
-<ComponentPreview name="button/group-nested" />
-
-### بجانب حقل إدخال {/* #group-input */}
-
-حقل الإدخال هنا هو [حقل الإدخال](/components/input)، وهو عنصر مستقل. وينضم إلى المجموعة عبر `data-slot`، ويحتفظ كلٌّ من العنصرين بارتفاعه، فيصطفّان على مستوى واحد.
-
-<ComponentPreview name="button/group-input" />
+- [زر أيقونة](/components/button/icon): أيقونة في أي طرف من التسمية، أو أيقونة وحدها في مربع.
+- [زر ذو حالات](/components/button/stateful): الانتظار ما دام الوعد يعمل، ونصوص التحميل والنجاح والخطأ.
+- [مجموعة الأزرار](/components/button/group): أزرار ونصوص وفواصل وحقول إدخال مضمومة في عنصر واحد.
+- [زر عائم](/components/button/float): زر مستدير يطفو في ركن للإجراء الرئيسي في الشاشة.
 
 ## إمكانية الوصول {/* #accessibility */}
 
 - يضغط Enter وSpace الزر. أما الرابط المعروض عبر `render` فيُفعَّل بمفتاح Enter فقط.
 - يتخطى Tab الزر المعطَّل. ومع `focusableWhenDisabled` يقبل التركيز ولا يستجيب، ويعلن أنه معطَّل.
-- يضبط زر الانتظار `aria-busy` و`aria-disabled` ويحتفظ بالتركيز. وبعد ثانية يعلن "جارٍ التحميل" بهدوء بلغة الصفحة. ومع `loadingText` تعلن التسمية عن نفسها ويُوقَف الإعلان الإضافي، فلا يُقال شيء مرتين.
-- تسمية زر حالات النتيجة منطقة حيّة مهذّبة. ويُعلَن كل نص مرة واحدة.
-- تحتاج أحجام الأيقونة فقط إلى `aria-label`. وتحتاج المجموعة إلى `aria-label` أو `aria-labelledby`. وكلاهما يسجّل تحذيرًا في التطوير.
 - تكبر منطقة الإصابة إلى 44 بكسل مع `pointer: coarse` دون تغيير الحجم المرئي. وتحتفظ الأحجام الصغيرة جدًا بـ 24 بكسل على الأقل.
+- يوقف تقليل الحركة التموّج.
 - يُفحص تباين كل نمط وحالة في الوضعين، وكذلك حلقة التركيز.
+- الزر الذي هو أيقونة فقط يحتاج إلى `aria-label` (انظر [زر أيقونة](/components/button/icon))، وزر الانتظار يحتفظ بالتركيز (انظر [زر ذو حالات](/components/button/stateful)).
 
 ## الكتابة من اليمين إلى اليسار {/* #rtl */}
 
 - يستخدم الحشو والفراغات خصائص منطقية. فالأيقونة المعلَّمة `inline-start` تقع على اليمين عند الكتابة من اليمين إلى اليسار.
 - تنعكس الأيقونات الاتجاهية، مثل الأسهم، من تلقاء نفسها.
-- في المجموعة، زوايا الزر الأول المستديرة والحدود المتصلة منطقية، فتنعكس المجموعة كلها بلا شيفرة إضافية.
-- يتمدد عرض زر حالات النتيجة من حافة بداية السطر، وهي الحافة اليمنى عند الكتابة من اليمين إلى اليسار.
 
 ## تغذية الضغط والصوت {/* #feedback */}
 
@@ -333,10 +177,6 @@ import { Button, ButtonGroup } from "@/components/okui/button";
 ### هل في Button الخاصية asChild؟ {/* #faq-as-child */}
 
 لا. Button مبني على Button من UI SDK ويعرض عنصر `button` أصليًا. ولعرض رابط مرِّر عنصرًا إلى `render`: يحتفظ بـ `href` ودلالات الرابط ويأخذ تغذية الضغط نفسها.
-
-### كيف أمنع ضغط الزر مرتين أثناء الحفظ؟ {/* #faq-pending */}
-
-أعد وعدًا من `onClick`. يبقى الزر في حالة انتظار حتى يستقر الوعد: يحتفظ بالتركيز، ويتجاهل الضغطات التالية، ويضبط `aria-busy` و`aria-disabled`، ويعرض مؤشر دوران من تلقاء نفسه.
 
 ### كيف يشرح الزر المعطَّل سبب عدم توفره؟ {/* #faq-disabled-reason */}
 
