@@ -226,7 +226,7 @@ Put related items in a `SelectGroup` and name it with a `SelectGroupLabel`, whic
 
 ## Looks {/* #variants */}
 
-`variant` is `outline` (the default), `soft` or `bare`. `soft` has a fill and no edge, like a soft Input, and it is what the Calendar's month and year selects use. `bare` has no box at all, for a container that draws its own. An invalid field keeps its red edge in every look. `focusRing` adds the soft halo around the field while it has the keyboard focus; it is off by default, as on every field. A combobox takes the same looks. The popup follows the look of the field, so a soft select opens a soft list, and `variant` on `SelectContent` sets it on its own.
+`variant` is `outline` (the default), `soft` or `bare`. `soft` has a fill and no edge, like a soft Input, The Calendar's month and year selects follow the field look like any other select, so a `FieldLookProvider` or the settings panel changes them too. `bare` has no box at all, for a container that draws its own. An invalid field keeps its red edge in every look. `focusRing` adds the soft halo around the field while it has the keyboard focus; it is off by default, as on every field. A combobox takes the same looks. The popup follows the look of the field, so a soft select opens a soft list, and `variant` on `SelectContent` sets it on its own.
 
 <ComponentPreview name="select/variants" />
 

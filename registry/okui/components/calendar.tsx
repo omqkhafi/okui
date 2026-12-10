@@ -101,7 +101,6 @@ function CalendarSelect({
       <select {...attrs} className={HIDDEN} tabIndex={-1} aria-hidden="true" />
       <Select
         combobox={combobox}
-        variant="soft"
         autoHighlight={combobox ? "selected" : undefined}
         size={size === "lg" ? "sm" : "xs"}
         items={items}
