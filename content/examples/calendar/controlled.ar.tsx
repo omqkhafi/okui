@@ -15,7 +15,7 @@ export default function CalendarControlledExample() {
   useEffect(() => outcome(value, "value"), [value, outcome]); // @outcome
   useEffect(() => outcome(month, "month"), [month, outcome]); // @outcome
   return (
-    <div className="flex flex-col items-start gap-3">
+    <div className="flex w-full max-w-sm flex-col gap-3">
       <div className="flex gap-2">
         <button
           type="button"

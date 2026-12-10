@@ -37,6 +37,8 @@ type CalendarSystemProps = {
   disabled?: boolean;
   readOnly?: boolean;
   size?: CalendarSize;
+  /** Fills the width it is given: the days share it equally and keep their height. On by default. */
+  fullWidth?: boolean;
   /** `"en"` writes names and digits in English; any other keeps the system's own language. */
   locale?: string;
   dir?: "ltr" | "rtl";
@@ -89,11 +91,12 @@ const DAY = [
 const DAY_BUTTON =
   "ok-focus-ring size-full cursor-pointer rounded-[inherit] border-0 bg-transparent p-0 font-[inherit] text-inherit disabled:cursor-not-allowed";
 
-function classNamesFor(size: CalendarSize, selects: boolean, months: number) {
+function classNamesFor(size: CalendarSize, selects: boolean, months: number, fullWidth: boolean) {
+  const { day, head } = SIZE[size];
   return {
-    root: cn("ok-text w-fit text-foreground"),
-    months: "relative flex flex-wrap gap-4",
-    month: "flex flex-col gap-2",
+    root: cn("ok-text text-foreground", fullWidth ? "w-full" : "w-fit"),
+    months: cn("relative flex gap-4", fullWidth ? "flex-nowrap" : "flex-wrap"),
+    month: cn("flex flex-col gap-2", fullWidth && "min-w-0 flex-1"),
     month_caption: "flex h-9 items-center justify-center",
     caption_label: cn(
       "text-sm font-medium",
@@ -112,12 +115,12 @@ function classNamesFor(size: CalendarSize, selects: boolean, months: number) {
       "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--ok-ring-color)",
     ),
     dropdown: "absolute inset-0 size-full cursor-pointer opacity-0",
-    month_grid: "ok-text border-separate border-spacing-0",
+    month_grid: cn("ok-text border-separate border-spacing-0", fullWidth && "w-full table-fixed"),
     weekdays: "",
-    weekday: cn("h-8 p-0 text-xs font-normal text-muted-foreground", SIZE[size].head),
+    weekday: cn("h-8 p-0 text-xs font-normal text-muted-foreground", !fullWidth && head),
     weeks: "",
     week: "",
-    day: cn(DAY, SIZE[size].day),
+    day: cn(DAY, fullWidth ? day.replace(/^size-/, "h-") : day),
     day_button: DAY_BUTTON,
     range_start: "rounded-e-none border-e-0 data-selected:rounded-e-none data-selected:bg-primary",
     range_end: "rounded-s-none border-s-0 data-selected:rounded-s-none data-selected:bg-primary",
@@ -190,6 +193,7 @@ function CalendarSystem({
   disabled = false,
   readOnly = false,
   size = "default",
+  fullWidth = true,
   locale = "en",
   dir,
   weekStartsOn,
@@ -273,7 +277,7 @@ function CalendarSystem({
     today: todayDate,
     timeZone,
     dir: dir ?? (RTL_LANGUAGES.includes(language) ? "rtl" : "ltr"),
-    classNames: classNamesFor(size, selects, months),
+    classNames: classNamesFor(size, selects, months, fullWidth),
     animate: false,
     // The two buttons are named in the language of the page, as on `Calendar`.
     labels: { labelPrevious: () => messages.previousMonth, labelNext: () => messages.nextMonth },
@@ -286,7 +290,7 @@ function CalendarSystem({
       role={ariaLabel || ariaLabelledby ? "group" : undefined}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledby}
-      className={cn("w-fit", className)}
+      className={cn(fullWidth ? "w-full" : "w-fit", className)}
     >
       <Picker {...(props as unknown as DayPickerProps)} english={english} />
     </div>

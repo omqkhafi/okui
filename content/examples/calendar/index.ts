@@ -10,8 +10,10 @@ import ExampleController from "./controller";
 import ExampleCustomDay from "./custom-day";
 import ExampleDeselectable from "./deselectable";
 import ExampleDisabled from "./disabled";
+import ExampleFitWidth from "./fit-width";
 import ExampleFixedWeeks from "./fixed-weeks";
 import ExampleFormats from "./formats";
+import ExampleFullWidth from "./full-width";
 import ExampleHeading from "./heading";
 import ExampleLimits from "./limits";
 import ExampleLocale from "./locale";
@@ -48,8 +50,10 @@ export const examples = {
   "custom-day": ExampleCustomDay,
   deselectable: ExampleDeselectable,
   disabled: ExampleDisabled,
+  "fit-width": ExampleFitWidth,
   "fixed-weeks": ExampleFixedWeeks,
   formats: ExampleFormats,
+  "full-width": ExampleFullWidth,
   heading: ExampleHeading,
   limits: ExampleLimits,
   locale: ExampleLocale,

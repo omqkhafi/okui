@@ -42,3 +42,25 @@ describe("Calendar systems", () => {
     expect(calendar).toMatch(/React\.lazy\(\(\) => import\("@\/lib\/okui\/calendar-system"\)\)/);
   });
 });
+
+describe("Calendar fullWidth", () => {
+  test("fills its box by default, and is as wide as its days with fullWidth off", () => {
+    const fit = renderToString(<Calendar fullWidth={false} defaultValue="2026-11-12" />);
+    expect(fit).toContain("w-fit");
+    expect(fit).not.toContain("table-fixed");
+    const full = renderToString(<Calendar defaultValue="2026-11-12" />);
+    expect(full).toContain("w-full");
+    expect(full).not.toContain("w-fit");
+    // The seven columns are equal, and a day keeps its height only.
+    expect(full).toContain("table-fixed");
+    expect(full).toMatch(/class="[^"]*\bh-9\b/);
+    expect(full).not.toContain("size-9");
+  });
+
+  test("a calendar of another system takes it too, in its source", () => {
+    const source = readFileSync("registry/okui/lib/calendar-system.tsx", "utf8");
+    expect(source).toContain("fullWidth");
+    expect(source).toMatch(/fullWidth \? "w-full" : "w-fit"/);
+    expect(source).toContain("table-fixed");
+  });
+});

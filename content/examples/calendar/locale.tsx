@@ -6,7 +6,7 @@ import { Calendar } from "@/components/okui/calendar";
 export default function CalendarLocaleExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <div className="flex flex-wrap items-start gap-4">
+    <div className="grid w-full max-w-2xl items-start gap-4 sm:grid-cols-2">
       <Calendar
         onValueChange={outcome} // @outcome
         className="rounded-xl border border-border p-3"

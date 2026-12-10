@@ -53,6 +53,7 @@ import { Calendar } from "@/components/okui/calendar";
 | `pageBy`           | `"month" \| "page"`                                                           | `"month"`                    | هل يقلّب الزران والمفاتيح شهرًا واحدًا أم الأشهر المعروضة كلها.                                                                                                                           |
 | `selects`          | `boolean`                                                                     | `true` لشهر واحد             | قائمة شهر وقائمة سنة بدل العنوان، للقفز بعيدًا كما في تاريخ الميلاد.                                                                                                                    |
 | `size`             | `"sm" \| "default" \| "lg"`                                                   | `"default"`                  | حجم اليوم.                                                                                                                                                                             |
+| `fullWidth`        | `boolean`                                                                     | `true`                       | يملأ العرض المتاح له: تتقاسمه الأيام بالتساوي ويبقى ارتفاعها. و`false` يجعله بعرض أيامه.                                                                                               |
 | `renderDay`        | `(state) => ReactNode`                                                        | رقم اليوم                    | ما يعرضه اليوم، من حالته: `label` و`date` و`selected` و`today` و`outside` و`disabled` وغيرها.                                                                                          |
 | `min`              | `string`                                                                      | لا شيء                       | أبكر تاريخ يمكن اختياره. وتقف المفاتيح وزر السابق عنده.                                                                                                                                |
 | `max`              | `string`                                                                      | لا شيء                       | آخر تاريخ يمكن اختياره.                                                                                                                                                                |
@@ -79,7 +80,7 @@ import { Calendar } from "@/components/okui/calendar";
 
 ### CalendarBody {/* #api-calendar-body */}
 
-الرأس وأيام الأسبوع والأسابيع دون الجذر: ما يعرضه `Calendar`، وما يعرضه منتقي التاريخ في نافذته. يأخذ `months` و`selects` و`size` و`renderDay`، ويحتاج أجزاء UI SDK حوله.
+الرأس وأيام الأسبوع والأسابيع دون الجذر: ما يعرضه `Calendar`، وما يعرضه منتقي التاريخ في نافذته. يأخذ `months` و`selects` و`size` و`fullWidth` و`renderDay`، ويحتاج أجزاء UI SDK حوله.
 
 ## أنماط الاختيار {/* #mode */}
 
@@ -155,6 +156,18 @@ import { Calendar } from "@/components/okui/calendar";
 
 <ComponentPreview name="calendar/sizes-lg" />
 
+## العرض {/* #width */}
+
+التقويم يملأ الصندوق الذي يوجد فيه: تتقاسم الأيام السبعة العرض ويبقى ارتفاعها، فيناسب بطاقة أو عمودًا في نموذج، و`className` يحدد عرضًا خاصًا. و`fullWidth={false}` يجعله بعرض أيامه.
+
+### يملأ صندوقه {/* #width-full */}
+
+<ComponentPreview name="calendar/full-width" />
+
+### بعرض أيامه {/* #width-fit */}
+
+<ComponentPreview name="calendar/fit-width" />
+
 ## أيام مخصصة {/* #custom-day */}
 
 `renderDay` تستقبل حالة اليوم وتعيد ما يعرضه. وهنا سعر تحت كل رقم. وأيام الشهور الأخرى بلا سعر.
@@ -203,7 +216,7 @@ import { Calendar } from "@/components/okui/calendar";
 
 تحدد `calendar` النظام الذي تُعدّ به الأيام: `"gregorian"` (الافتراضي، ويرسمه UI SDK) أو `"hijri"` أو `"persian"` أو `"buddhist"` أو `"ethiopic"` أو `"hebrew"`. وتُرسم الخمسة الأخرى بـ[DayPicker](https://daypicker.dev) الذي يُحمَّل أول مرة يظهر فيها نظام، فلا تحمل صفحة تبقى ميلادية شيئًا منه. وتبقى القيمة تاريخ ISO بالتقويم الميلادي مهما رُسم: الضغط على يوم يعطي التاريخ الميلادي الذي يقع فيه، مثل `"2026-11-12"`.
 
-وتتبع الأسماء والأرقام لغة الصفحة: أسماء إنجليزية وأرقام غربية في صفحة إنجليزية، ولغة النظام نفسه وأرقامه في أي لغة أخرى، باتجاه تلك اللغة. و`locale="en"` تفرض الإنجليزية. ويدعم النظام `mode` و`value` و`defaultValue` و`onValueChange` و`month` و`defaultMonth` و`onMonthChange` و`months` و`selects` و`min` و`max` و`disabled` و`readOnly` و`size` و`locale` و`weekStartsOn` و`fixedWeeks` و`showOutsideDays` و`today` و`timeZone`. أما `unavailable` و`deselectable` و`renderDay` و`controller` وحدود النطاق فتبقى للتقويم الميلادي.
+وتتبع الأسماء والأرقام لغة الصفحة: أسماء إنجليزية وأرقام غربية في صفحة إنجليزية، ولغة النظام نفسه وأرقامه في أي لغة أخرى، باتجاه تلك اللغة. و`locale="en"` تفرض الإنجليزية. ويدعم النظام `mode` و`value` و`defaultValue` و`onValueChange` و`month` و`defaultMonth` و`onMonthChange` و`months` و`selects` و`min` و`max` و`disabled` و`readOnly` و`size` و`fullWidth` و`locale` و`weekStartsOn` و`fixedWeeks` و`showOutsideDays` و`today` و`timeZone`. أما `unavailable` و`deselectable` و`renderDay` و`controller` وحدود النطاق فتبقى للتقويم الميلادي.
 
 ### الهجري {/* #system-hijri */}
 

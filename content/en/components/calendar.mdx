@@ -53,6 +53,7 @@ Props of the UI SDK Calendar pass through. The ones below are the ones to know.
 | `pageBy`           | `"month" \| "page"`                                                           | `"month"`                              | Whether the buttons and keys turn one month or all the months shown.                                                                                                                      |
 | `selects`          | `boolean`                                                                     | `true` for one month                   | A month select and a year select in place of the heading, to jump far, as for a birthday. Off by default when `months` is more than one.                                                  |
 | `size`             | `"sm" \| "default" \| "lg"`                                                   | `"default"`                            | The size of a day.                                                                                                                                                                        |
+| `fullWidth`        | `boolean`                                                                     | `true`                                 | Fills the width it is given: the days share it equally and keep their height. `false` makes it as wide as its days.                                                                       |
 | `renderDay`        | `(state) => ReactNode`                                                        | the day's number                       | What a day shows, from its state: `label`, `date`, `selected`, `today`, `outside`, `disabled` and more.                                                                                   |
 | `min`              | `string`                                                                      | none                                   | The earliest date that can be chosen. Keys and the previous button stop there.                                                                                                            |
 | `max`              | `string`                                                                      | none                                   | The latest date that can be chosen.                                                                                                                                                       |
@@ -79,7 +80,7 @@ Props of the UI SDK Calendar pass through. The ones below are the ones to know.
 
 ### CalendarBody {/* #api-calendar-body */}
 
-The header, the weekdays and the weeks without the root: what `Calendar` renders, and what a Date picker shows in its popup. It takes `months`, `selects`, `size` and `renderDay`, and it needs the parts of UI SDK around it.
+The header, the weekdays and the weeks without the root: what `Calendar` renders, and what a Date picker shows in its popup. It takes `months`, `selects`, `size`, `fullWidth` and `renderDay`, and it needs the parts of UI SDK around it.
 
 ## Selection modes {/* #mode */}
 
@@ -155,6 +156,18 @@ By default a one-month calendar shows a month select and a year select where the
 
 <ComponentPreview name="calendar/sizes-lg" />
 
+## Width {/* #width */}
+
+A calendar fills the box it sits in: the seven days share the width and keep their height, so it fits a card or a column of a form, and `className` sets a width of its own. `fullWidth={false}` makes it as wide as its days.
+
+### Filling its box {/* #width-full */}
+
+<ComponentPreview name="calendar/full-width" />
+
+### As wide as its days {/* #width-fit */}
+
+<ComponentPreview name="calendar/fit-width" />
+
 ## Custom days {/* #custom-day */}
 
 `renderDay` receives the state of a day and returns what it shows. This one adds a price under each number. The days of the other months have none.
@@ -203,7 +216,7 @@ The first day follows the language. `weekStartsOn` sets it, with 0 for Sunday, s
 
 `calendar` sets the system the days are counted in: `"gregorian"` (the default, drawn by UI SDK) or `"hijri"`, `"persian"`, `"buddhist"`, `"ethiopic"` or `"hebrew"`. The other five are drawn by [DayPicker](https://daypicker.dev), which loads the first time a system is shown, so a page that stays Gregorian carries none of it. The value stays an ISO date in the Gregorian calendar, whatever is drawn: pressing a day gives the Gregorian date it falls on, like `"2026-11-12"`.
 
-The names and digits follow the language of the page: English names and Western digits on an English page, and the system's own language and digits on any other, with the direction of that language. `locale="en"` forces English. A system supports `mode`, `value`, `defaultValue`, `onValueChange`, `month`, `defaultMonth`, `onMonthChange`, `months`, `selects`, `min`, `max`, `disabled`, `readOnly`, `size`, `locale`, `weekStartsOn`, `fixedWeeks`, `showOutsideDays`, `today` and `timeZone`. `unavailable`, `deselectable`, `renderDay`, `controller` and the range limits stay with the Gregorian calendar.
+The names and digits follow the language of the page: English names and Western digits on an English page, and the system's own language and digits on any other, with the direction of that language. `locale="en"` forces English. A system supports `mode`, `value`, `defaultValue`, `onValueChange`, `month`, `defaultMonth`, `onMonthChange`, `months`, `selects`, `min`, `max`, `disabled`, `readOnly`, `size`, `fullWidth`, `locale`, `weekStartsOn`, `fixedWeeks`, `showOutsideDays`, `today` and `timeZone`. `unavailable`, `deselectable`, `renderDay`, `controller` and the range limits stay with the Gregorian calendar.
 
 ### Hijri {/* #system-hijri */}
 

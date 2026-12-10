@@ -81,6 +81,11 @@ type BodyProps = {
   /** Two selects, a month and a year, in place of the heading. On for one month, off for several. */
   selects?: boolean;
   size?: CalendarSize;
+  /**
+   * Fills the width it is given: the days share it equally and keep their height. On by default
+   * on `Calendar`; `false` makes it as wide as its days.
+   */
+  fullWidth?: boolean;
   /** What a day shows, from its state. It shows its number by default. */
   renderDay?: (state: CalendarDayState) => React.ReactNode;
   className?: string;
@@ -141,11 +146,16 @@ function CalendarBody({
   months = 1,
   selects = months === 1,
   size = "default",
+  fullWidth = false,
   renderDay,
   className,
 }: BodyProps) {
   const messages = useMessages();
-  const { day, head } = SIZE[size];
+  // Full width drops the width of a day and of a weekday: the table is fixed, so its seven columns
+  // are equal, and only the height stays.
+  const { day, head } = fullWidth
+    ? { day: SIZE[size].day.replace(/^size-/, "h-"), head: "" }
+    : SIZE[size];
   return (
     <div data-slot="calendar-body" className={cn("flex flex-col gap-3", className)}>
       <div className="flex items-center gap-2">
@@ -185,12 +195,15 @@ function CalendarBody({
           <Icon icon={ArrowRight01Icon} />
         </CalendarNext>
       </div>
-      <div className="flex items-start gap-4">
+      <div className={cn("flex items-start gap-4", fullWidth && "w-full")}>
         {Array.from({ length: months }, (_, offset) => (
           <CalendarGrid
             key={offset}
             offset={offset}
-            className="ok-text border-separate border-spacing-0 [&_td]:p-0 [&_th]:p-0"
+            className={cn(
+              "ok-text border-separate border-spacing-0 [&_td]:p-0 [&_th]:p-0",
+              fullWidth && "w-full min-w-0 flex-1 table-fixed",
+            )}
           >
             <CalendarWeekdays>
               {(index) => (
@@ -223,7 +236,7 @@ type CalendarProps = Omit<
   React.ComponentProps<typeof CalendarPrimitive>,
   "className" | "children" | "render" | "months"
 > &
-  Pick<BodyProps, "selects" | "size" | "renderDay"> & {
+  Pick<BodyProps, "selects" | "size" | "fullWidth" | "renderDay"> & {
     /** How many months are shown side by side. */
     months?: number;
     /**
@@ -248,6 +261,7 @@ function Calendar({
   months = 1,
   selects,
   size,
+  fullWidth = true,
   renderDay,
   calendar = "gregorian",
   className,
@@ -258,13 +272,16 @@ function Calendar({
     // Names, digits and direction follow `locale`, or the language of the page.
     const own = props as Record<string, unknown>;
     return (
-      <React.Suspense fallback={<div className={cn("min-h-72 w-64", className)} />}>
+      <React.Suspense
+        fallback={<div className={cn("min-h-72", fullWidth ? "w-full" : "w-64", className)} />}
+      >
         <CalendarSystem
           {...own}
           system={calendar}
           months={months}
           selects={selects}
           size={size}
+          fullWidth={fullWidth}
           locale={typeof own.locale === "string" ? own.locale : language}
           className={className}
         />
@@ -274,10 +291,16 @@ function Calendar({
   return (
     <CalendarPrimitive
       months={months}
-      className={cn("ok-text w-fit text-foreground", className)}
+      className={cn("ok-text text-foreground", fullWidth ? "w-full" : "w-fit", className)}
       {...props}
     >
-      <CalendarBody months={months} selects={selects} size={size} renderDay={renderDay} />
+      <CalendarBody
+        months={months}
+        selects={selects}
+        size={size}
+        fullWidth={fullWidth}
+        renderDay={renderDay}
+      />
     </CalendarPrimitive>
   );
 }
