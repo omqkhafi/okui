@@ -182,8 +182,11 @@ function CalendarBody({
           >
             <CalendarWeekdays>
               {(index) => (
+                // The names come from the Intl data of the runtime, and a server and a browser
+                // can hold different data ("سبت" or "السبت"), so the text may differ at hydration.
                 <CalendarWeekday
                   index={index}
+                  suppressHydrationWarning
                   className={cn(head, "h-8 text-xs font-normal text-muted-foreground")}
                 />
               )}
