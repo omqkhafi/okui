@@ -78,6 +78,7 @@ export const ITEMS = [
   "collapsible",
   "accordion",
   "tree",
+  "waterfall",
   "skeleton",
   "loader",
   "tooltip",
@@ -241,6 +242,7 @@ import { Card, CardContent, CardHeader, CardTitle, cardTargetClass } from "${h.a
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "${h.alias}components/okui/accordion";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "${h.alias}components/okui/collapsible";
 import { Tree } from "${h.alias}components/okui/tree";
+import { Waterfall } from "${h.alias}components/okui/waterfall";
 import { Loader } from "${h.alias}components/okui/loader";
 import { Skeleton } from "${h.alias}components/okui/skeleton";
 import { Separator } from "${h.alias}components/okui/separator";
@@ -508,6 +510,13 @@ function Probe() {
         defaultExpanded={["src"]}
         icons
         checkable
+      />
+      <Waterfall
+        aria-label="Probe trace"
+        items={[
+          { value: "a", label: "a", start: 0, duration: 100, children: [{ value: "b", label: "b", start: 10, duration: 40 }] },
+        ]}
+        defaultExpanded={["a"]}
       />
       <Badge variant="success">Ready</Badge>
       <Badge animated contentKey="draft" variant="warning">

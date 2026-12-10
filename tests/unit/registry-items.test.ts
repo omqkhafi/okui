@@ -27,6 +27,7 @@ describe("registry items", () => {
       [
         "accordion",
         "tree",
+        "waterfall",
         "avatar",
         "badge",
         "button",
@@ -343,6 +344,24 @@ describe("registry items", () => {
     ]);
     expect(byName["segmented"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/segmented.tsx",
+    ]);
+  });
+
+  test("waterfall depends on the foundation, icon, skeleton and feedback, and installs one file", () => {
+    expect(byName["waterfall"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/skeleton",
+      "@okui/feedback",
+    ]);
+    expect(byName["waterfall"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+      "motion@15.0.1",
+    ]);
+    expect(byName["waterfall"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/waterfall.tsx",
     ]);
   });
 

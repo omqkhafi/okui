@@ -1082,6 +1082,34 @@
       ]
     },
     {
+      "name": "waterfall",
+      "type": "registry:component",
+      "title": "Waterfall",
+      "description": "A trace, or a page's requests, as bars on a shared time axis, with spans that expand to show what they started: a treegrid with one tab stop and the arrow keys (swapped in a right-to-left page), rows drawn from items or built from parts, extra columns, an axis of round times and marks across every row, a zoomed range, bars that tell a screen reader when a span starts and how long it lasts, single selection, open spans and values that are uncontrolled, controlled or driven by a controller, rows virtualized for traces of thousands of spans, loading and empty states, three sizes, colors for the bars, and bars that grow in and stand still under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/skeleton",
+        "@okui/feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/waterfall.tsx",
+          "type": "registry:component",
+          "target": "components/okui/waterfall.tsx"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",

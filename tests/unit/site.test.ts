@@ -302,6 +302,7 @@ describe("navigation and search", () => {
         "/components/meter",
         "/components/resizable",
         "/components/tree",
+        "/components/waterfall",
         "/components/timeline",
         "/components/skeleton",
         "/components/loader",

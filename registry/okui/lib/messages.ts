@@ -192,6 +192,15 @@ export type Messages = {
   /** The number of ratings an average comes from: "1,284 ratings". */
   ratingCount: (n: number) => string;
   ratingNeedsName: string;
+  waterfallNeedsName: string;
+  /** The header of the column that names each span in a Waterfall. */
+  waterfallName: string;
+  /** What a screen reader hears as the name of a Waterfall's time column. */
+  waterfallTimeline: string;
+  /** What a Waterfall without spans says. */
+  waterfallEmpty: string;
+  /** What a screen reader hears for a span's bar. `start` and `duration` are already formatted. */
+  waterfallBarLabel: (start: string, duration: string) => string;
   timelineNeedsName: string;
   /** What a screen reader hears after the title of a Timeline event that has a status, in parentheses. */
   timelineStatus: (status: "complete" | "current" | "upcoming") => string;
@@ -510,6 +519,11 @@ export const en: Messages = {
   ratingCount: (n) => `${enCount.format(n)} ${n === 1 ? "rating" : "ratings"}`,
   ratingNeedsName:
     "A Rating needs an aria-label, an aria-labelledby, or a Field label to be named.",
+  waterfallNeedsName: "A Waterfall needs an aria-label or an aria-labelledby to be named.",
+  waterfallName: "Name",
+  waterfallTimeline: "Timeline",
+  waterfallEmpty: "There are no spans to show.",
+  waterfallBarLabel: (start, duration) => `Starts at ${start}, lasts ${duration}`,
   timelineNeedsName: "A Timeline needs an aria-label or an aria-labelledby to be a named list.",
   timelineStatus: (status) =>
     ({ complete: "completed", current: "in progress", upcoming: "upcoming" })[status],
@@ -819,6 +833,12 @@ export const ar: Messages = {
     return `${arCount.format(n)} تقييمًا`;
   },
   ratingNeedsName:
+    "يحتاج التقييم (Rating) إلى aria-label أو aria-labelledby أو تسمية Field ليكون له اسم.",
+  waterfallNeedsName: "يحتاج الشلال (Waterfall) إلى aria-label أو aria-labelledby ليُسمّى.",
+  waterfallName: "الاسم",
+  waterfallTimeline: "المحور الزمني",
+  waterfallEmpty: "لا توجد مقاطع لعرضها.",
+  waterfallBarLabel: (start, duration) => `يبدأ عند ${start} ويستمر ${duration}`,
   timelineNeedsName:
     "يحتاج الخط الزمني (Timeline) إلى aria-label أو aria-labelledby ليكون قائمة لها اسم.",
   timelineStatus: (status) => ({ complete: "مكتمل", current: "جارٍ", upcoming: "قادم" })[status],
