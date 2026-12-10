@@ -53,6 +53,14 @@ export function DocPage({ page }: { page: Page }) {
                 failed={m.copyFailed}
                 variant="text"
               />
+              <a
+                className={CONTROL_ICON}
+                href={`${REPO_URL}/edit/${REPO_BRANCH}/${page.file}`}
+                aria-label={m.editOnGithub}
+                title={m.editOnGithub}
+              >
+                <Icon icon={Edit02Icon} />
+              </a>
               {previous ? (
                 <Link
                   href={localePath(locale, previous.path)}
@@ -81,13 +89,6 @@ export function DocPage({ page }: { page: Page }) {
           </div>
 
           <footer className="page-footer">
-            <a
-              className="link-quiet ok-focus-ring inline-flex items-center gap-2"
-              href={`${REPO_URL}/edit/${REPO_BRANCH}/${page.file}`}
-            >
-              <Icon icon={Edit02Icon} size={16} />
-              {m.editOnGithub}
-            </a>
             <nav aria-label={m.pagination} className="pager">
               {previous ? (
                 <Link
