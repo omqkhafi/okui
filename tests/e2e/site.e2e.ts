@@ -358,7 +358,7 @@ test.describe("preview stage", () => {
 
   test("a light stage stays light inside a dark page", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await open(page, "/en/themes/neutral");
+    await open(page, "/en/components/button");
     const preview = page.getByTestId("preview");
     const sheet = await openSettings(page);
     await sheet.getByRole("radio", { name: "Light" }).check();

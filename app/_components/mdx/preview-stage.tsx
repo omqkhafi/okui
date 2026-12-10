@@ -6,12 +6,18 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNo
 import { flushSync } from "react-dom";
 
 import { Icon } from "@/components/okui/icon";
+import { FieldLookProvider } from "@/hooks/okui/use-field-look";
 
 import { DURATION_MS, EASE_DRAWER } from "@/lib/okui/motion";
 
 import { DIRECTION, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
-import { DEFAULT_RADIUS, RADIUS_REM, usePreviewSettings } from "../../_lib/preview-settings";
+import {
+  DEFAULT_RADIUS,
+  RADIUS_REM,
+  hasCustomColors,
+  usePreviewSettings,
+} from "../../_lib/preview-settings";
 
 const FULL_EASE = `cubic-bezier(${EASE_DRAWER.join(",")})`;
 const FULL_MS = Math.round(DURATION_MS.modal * 1.4);
@@ -53,7 +59,8 @@ export function PreviewStage({
   collapsible: boolean;
 }) {
   const m = siteMessages[locale];
-  const { dir: storedDir, theme, shape, radius } = usePreviewSettings();
+  const settings = usePreviewSettings();
+  const { dir: storedDir, theme, shape, radius } = settings;
   const dir = storedDir ?? DIRECTION[locale];
   const [expanded, setExpanded] = useState(false);
   // Reload remounts the example, so its own state starts again.
@@ -128,6 +135,7 @@ export function PreviewStage({
   const canvas = {
     dir,
     "data-ok-shape": shape,
+    "data-ok-colors": hasCustomColors(settings) ? "" : undefined,
     style:
       radius === DEFAULT_RADIUS
         ? undefined
@@ -139,7 +147,11 @@ export function PreviewStage({
     <div className="stage">
       <div className="stage-frame">
         <div ref={canvasRef} data-testid="preview" {...canvas}>
-          <Fragment key={run}>{preview}</Fragment>
+          <Fragment key={run}>
+            <FieldLookProvider variant={settings.variant} focusRing={settings.ring}>
+              {preview}
+            </FieldLookProvider>
+          </Fragment>
         </div>
         <div className="stage-tools">
           {replayable ? (
@@ -185,7 +197,11 @@ export function PreviewStage({
       >
         {full ? (
           <div {...canvas} className={`${canvas.className} stage-canvas-full`}>
-            <Fragment key={fullRun}>{preview}</Fragment>
+            <Fragment key={fullRun}>
+              <FieldLookProvider variant={settings.variant} focusRing={settings.ring}>
+                {preview}
+              </FieldLookProvider>
+            </Fragment>
           </div>
         ) : null}
         <div className="stage-tools">

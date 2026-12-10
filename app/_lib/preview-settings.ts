@@ -1,7 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useSyncExternalStore } from "react";
 
+import {
+  PREVIEW_ACCENTS,
+  PREVIEW_BASES,
+  type PreviewAccent,
+  type PreviewBase,
+} from "./preview-colors";
 import type { Theme } from "./theme";
+
+export type FieldVariant = "outline" | "soft" | "bare";
+export const FIELD_VARIANTS: readonly FieldVariant[] = ["outline", "soft", "bare"];
 
 export type Dir = "ltr" | "rtl";
 export type Shape = "sharp" | "rounded" | "pill";
@@ -9,6 +18,7 @@ export type Shape = "sharp" | "rounded" | "pill";
 // radius derives from. The component radii scale from it by size, so no level is a pixel count.
 export const RADIUS_REM = { small: 0.375, medium: 0.5, large: 0.75, xlarge: 1 } as const;
 export type Radius = keyof typeof RADIUS_REM;
+export type { PreviewAccent, PreviewBase };
 export const RADII = Object.keys(RADIUS_REM) as Radius[];
 
 /** How every live example on the site looks. `null` means "follow the page". */
@@ -20,6 +30,14 @@ export type PreviewSettings = {
   theme: Theme | null;
   shape: Shape;
   radius: Radius;
+  /** The grays of the live examples: a Tailwind base. `neutral` is the site's own theme. */
+  base: PreviewBase;
+  /** The accent of the live examples, or `null` to take the base's own. */
+  accent: PreviewAccent | null;
+  /** The variant fields take unless they set their own. */
+  variant: FieldVariant;
+  /** Whether fields draw the soft focus halo unless they set their own. */
+  ring: boolean;
 };
 
 export const DEFAULT_RADIUS: Radius = "medium";
@@ -29,25 +47,43 @@ export const DEFAULT_SETTINGS: PreviewSettings = {
   theme: null,
   shape: "rounded",
   radius: DEFAULT_RADIUS,
+  base: "neutral",
+  accent: null,
+  variant: "outline",
+  ring: false,
 };
 
 const KEY = "ok-preview-settings";
 const listeners = new Set<() => void>();
 let state: PreviewSettings | undefined;
 
+/** Any stored or imported object as settings: each field kept if valid, else its default. */
+export function sanitizeSettings(value: Partial<PreviewSettings>): PreviewSettings {
+  return {
+    dir: value.dir === "ltr" || value.dir === "rtl" ? value.dir : null,
+    dirLocale: typeof value.dirLocale === "string" ? value.dirLocale : null,
+    theme: value.theme === "light" || value.theme === "dark" ? value.theme : null,
+    shape:
+      value.shape === "sharp" || value.shape === "pill" || value.shape === "rounded"
+        ? value.shape
+        : DEFAULT_SETTINGS.shape,
+    radius: RADII.includes(value.radius as Radius) ? (value.radius as Radius) : DEFAULT_RADIUS,
+    base: PREVIEW_BASES.includes(value.base as PreviewBase)
+      ? (value.base as PreviewBase)
+      : DEFAULT_SETTINGS.base,
+    accent: PREVIEW_ACCENTS.includes(value.accent as PreviewAccent)
+      ? (value.accent as PreviewAccent)
+      : null,
+    variant: FIELD_VARIANTS.includes(value.variant as FieldVariant)
+      ? (value.variant as FieldVariant)
+      : DEFAULT_SETTINGS.variant,
+    ring: value.ring === true,
+  };
+}
+
 function parse(raw: string | null): PreviewSettings {
   try {
-    const value = JSON.parse(raw ?? "{}") as Partial<PreviewSettings>;
-    return {
-      dir: value.dir === "ltr" || value.dir === "rtl" ? value.dir : null,
-      dirLocale: typeof value.dirLocale === "string" ? value.dirLocale : null,
-      theme: value.theme === "light" || value.theme === "dark" ? value.theme : null,
-      shape:
-        value.shape === "sharp" || value.shape === "pill" || value.shape === "rounded"
-          ? value.shape
-          : DEFAULT_SETTINGS.shape,
-      radius: RADII.includes(value.radius as Radius) ? (value.radius as Radius) : DEFAULT_RADIUS,
-    };
+    return sanitizeSettings(JSON.parse(raw ?? "{}") as Partial<PreviewSettings>);
   } catch {
     return DEFAULT_SETTINGS;
   }
@@ -108,6 +144,14 @@ export function isDefaultSettings(settings: PreviewSettings): boolean {
     settings.dir === null &&
     settings.theme === null &&
     settings.shape === DEFAULT_SETTINGS.shape &&
-    settings.radius === DEFAULT_RADIUS
+    settings.radius === DEFAULT_RADIUS &&
+    settings.variant === DEFAULT_SETTINGS.variant &&
+    settings.ring === DEFAULT_SETTINGS.ring &&
+    !hasCustomColors(settings)
   );
+}
+
+/** Whether the live examples wear a theme other than the site's own. */
+export function hasCustomColors(settings: Pick<PreviewSettings, "base" | "accent">): boolean {
+  return settings.base !== DEFAULT_SETTINGS.base || settings.accent !== null;
 }
