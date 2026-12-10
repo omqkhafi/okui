@@ -33,10 +33,41 @@ import { CONTROL_SURFACE } from "@/lib/okui/control";
 import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
+type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
+type Variant = "outline" | "soft" | "bare";
+
+// The same three looks as Input. `outline` is the edge and the light fill, with the soft halo on
+// focus. `soft` has only a fill, and the edge comes back when the field is invalid. `bare` is the
+// text alone, for a container that draws its own edge and shows the focus. Soft and bare draw no
+// halo and no edge on focus.
+const VARIANT: Record<Variant, string> = {
+  outline: "",
+  soft: "border-transparent bg-muted hover:border-transparent hover:bg-muted/70 data-filled:bg-muted focus-visible:outline-none! [&:not([aria-invalid=true],[data-invalid])]:focus-visible:border-transparent!",
+  bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent data-filled:bg-transparent focus-visible:outline-none! [&:is([aria-invalid=true],[data-invalid])]:text-destructive",
+};
+
+// A textarea has a minimum height, not a fixed one, so each size scales the minimum from
+// `--ok-textarea-min`. The radius and the text follow the size as they do on an Input, and the
+// maximum stays the token.
+const SIZE: Record<Size, string> = {
+  xs: "min-h-[calc(var(--ok-textarea-min)*0.75)] rounded-(--ok-radius-control-xs) px-2 py-1 md:text-xs",
+  sm: "min-h-[calc(var(--ok-textarea-min)*0.875)] rounded-(--ok-radius-control-sm)",
+  default: "min-h-(--ok-textarea-min)",
+  lg: "min-h-[calc(var(--ok-textarea-min)*1.25)] rounded-(--ok-radius-control-lg)",
+  xl: "min-h-[calc(var(--ok-textarea-min)*1.5)] rounded-(--ok-radius-control-xl) px-3 md:text-base",
+  "2xl":
+    "min-h-[calc(var(--ok-textarea-min)*1.75)] rounded-(--ok-radius-control-2xl) px-3.5 text-lg md:text-lg",
+};
+
 type TextareaProps = Omit<React.ComponentProps<typeof TextareaPrimitive>, "className"> & {
   className?: string;
   /** Fills the width of its container. Left out, it is `20rem` wide. */
   fullWidth?: boolean;
+  /** The height: the minimum grows with the size, from `xs` to `2xl`. Default `"default"`. */
+  size?: Size;
+  /** The look: an edge and a light fill, a fill with no edge, or no box at all. Default
+   * `"outline"`. */
+  variant?: Variant;
   /** Keeps the text reading left to right and at the left, whatever the language of the page or of
    * what is typed. For code, JSON or a list of links. Off by default: the direction follows what is
    * typed. An explicit `dir` wins. */
@@ -50,6 +81,8 @@ function Textarea({
   className,
   autoResize = true,
   fullWidth = false,
+  size = "default",
+  variant = "outline",
   alwaysLeft = false,
   dir = alwaysLeft ? "ltr" : "auto",
   ref,
@@ -60,12 +93,15 @@ function Textarea({
     <TextareaPrimitive
       ref={composed}
       dir={dir}
+      data-variant={variant}
       autoResize={autoResize}
       className={cn(
         CONTROL_SURFACE,
-        "ok-focus-field block min-h-(--ok-textarea-min) min-w-0 overflow-y-auto px-2.5 py-1.5",
+        "ok-focus-field block min-w-0 overflow-y-auto px-2.5 py-1.5",
         fullWidth ? "w-full" : "w-80",
         "text-base placeholder:text-muted-foreground md:text-sm",
+        SIZE[size],
+        VARIANT[variant],
         autoResize ? "max-h-(--ok-textarea-max) resize-none" : "resize-y",
         // Empty, a field that follows what is typed has nothing to follow, and the browser reads
         // that as left to right. It follows the page until there is text.

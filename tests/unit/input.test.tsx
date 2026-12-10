@@ -276,6 +276,35 @@ describe("motion", () => {
   });
 });
 
+describe("Textarea looks", () => {
+  const html = (props: React.ComponentProps<typeof Textarea>) =>
+    renderToStaticMarkup(<Textarea aria-label="Notes" {...props} />);
+
+  test("outline and the default size are what it was before", () => {
+    const area = html({});
+    expect(area).toContain('data-variant="outline"');
+    expect(area).toContain("min-h-(--ok-textarea-min)");
+    expect(area).toContain("max-h-(--ok-textarea-max)");
+  });
+
+  test("soft has a fill and no edge, and bare has no box at all", () => {
+    expect(html({ variant: "soft" })).toContain("border-transparent");
+    const bare = html({ variant: "bare" });
+    expect(bare).toContain("border-0");
+    expect(bare).toContain("rounded-none");
+    expect(bare).toContain('data-variant="bare"');
+  });
+
+  test("the size scales the minimum height, the radius and the text, and never the maximum", () => {
+    expect(html({ size: "xs" })).toContain("calc(var(--ok-textarea-min)*0.75)");
+    expect(html({ size: "xs" })).toContain("rounded-(--ok-radius-control-xs)");
+    const large = html({ size: "2xl" });
+    expect(large).toContain("calc(var(--ok-textarea-min)*1.75)");
+    expect(large).toContain("text-lg");
+    expect(large).toContain("max-h-(--ok-textarea-max)");
+  });
+});
+
 describe("source rules", () => {
   for (const [name, source] of Object.entries(sources)) {
     test(`${name}: SPDX header, logical CSS, no asChild or Radix`, () => {
