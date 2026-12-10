@@ -291,7 +291,9 @@ describe("navigation and search", () => {
         "/components/tooltip",
         "/components/float",
         "/themes",
-        "/themes/neutral",
+        "/themes/generator",
+        "/themes/colors",
+        "/themes/tokens",
         "/corrections",
       ]);
       // A page is followed by the pages listed below it, and the last of them by the next page.
@@ -301,7 +303,7 @@ describe("navigation and search", () => {
       );
       expect(getNeighbours(locale, "/installation").previous).toBeUndefined();
       expect(getNeighbours(locale, "/foundation").next?.path).toBe("/components");
-      expect(getNeighbours(locale, "/themes/neutral").next?.path).toBe("/corrections");
+      expect(getNeighbours(locale, "/themes/tokens").next?.path).toBe("/corrections");
       expect(getNeighbours(locale, "/corrections").next).toBeUndefined();
     }
   });

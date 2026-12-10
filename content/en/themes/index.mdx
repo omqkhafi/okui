@@ -1,11 +1,54 @@
 ---
 title: Themes
-description: Optional color themes you install on top of the components.
+description: Color themes you install on top of the components, made of a base color and an accent, with a generator for your own.
 kind: index
 group: themes
 order: 1
 ---
 
-A theme is a set of color tokens. Components read the tokens and never carry fixed colors, so a theme changes the look without touching a component.
+A theme is a set of color tokens. Components read the tokens and never carry fixed colors, so a theme changes the look of everything without touching a component.
 
-There is one theme for now. The list will grow as more themes are written.
+A theme has two parts. The **base** is the grays: every surface, border and text. The **accent** is the color of the main action, the focus ring and the charts. Pick them separately, so any accent works on any base.
+
+## Pick a theme {/* #pick */}
+
+There are nine bases and seventeen accents. The names are Tailwind's, and so are the colors, read from Tailwind itself.
+
+| Part   | Choices                                                                                                              | Registry item         |
+| ------ | -------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Base   | Neutral, and eight grays with a tint: Stone, Zinc, Slate, Gray, Mauve, Olive, Mist, Taupe                            | `theme-<name>`        |
+| Accent | Red, Orange, Amber, Yellow, Lime, Green, Emerald, Teal, Cyan, Sky, Blue, Indigo, Violet, Purple, Fuchsia, Pink, Rose | `theme-accent-<name>` |
+
+The [generator](/themes/generator) previews any pair in light and dark and writes the command for you. It also takes a tint of your own and an accent of your own. The [colors](/themes/colors) page lists every Tailwind color in the format you need.
+
+## Install {/* #install */}
+
+Install a base first. It writes every color token to your global CSS, for light and dark.
+
+<InstallBlock item="theme-zinc" manual={false} />
+
+Then add an accent if you want one. It changes only the primary color, the focus ring, the chart colors and the sidebar's primary.
+
+<InstallBlock item="theme-accent-blue" manual={false} />
+
+<Callout type="warning" title="Install the accent after the base">
+  A base writes every token, the primary included. Installing a base after an accent puts the base's
+  own primary back. A base replaces the color tokens you have; an accent changes eleven of them.
+</Callout>
+
+Dark mode applies when a `dark` class is on an ancestor, normally `html`.
+
+```tsx
+<html lang="ar" dir="rtl" className="dark">
+```
+
+The page you are reading uses the neutral theme, and the toggle in the header adds and removes the `dark` class.
+
+## What every theme keeps {/* #promise */}
+
+- Every text pair has at least 4.5:1 contrast, in light and in dark.
+- The focus ring and `border-strong` have at least 3:1 against the surfaces they sit on.
+- The status colors, `success`, `warning`, `info` and `danger`, do not change with the base or the accent. A red that means danger stays that red.
+- Tokens are the shadcn names, plus `border-strong` and the status colors, so a project that already uses shadcn tokens keeps working. See [Tokens](/themes/tokens).
+
+The theme generator holds a color of your own to the same numbers: if your accent cannot pass, it moves a little, and the page tells you.

@@ -14,6 +14,10 @@ import { getInstallPlan } from "./registry-files";
 import { getReadingOrder } from "./nav";
 import { siteMessages } from "./messages";
 import { INSTALL_COMMAND, installToken } from "./site";
+import { PALETTE_GROUPS, TAILWIND_STEPS, paletteScale, type PaletteGroup } from "./palettes";
+import { toOklchString } from "./color";
+import { DEFAULT_CHOICE, generateTheme } from "./theme-gen";
+import { TOKEN_GROUPS } from "./theme-token-groups";
 
 function attribute(node: MdxJsxFlowElement, name: string): string {
   const found = node.attributes.find(
@@ -39,6 +43,17 @@ const list = (items: Block[][]): RootContent => ({
   ordered: false,
   spread: false,
   children: items.map((children) => ({ type: "listItem", spread: false, children })),
+});
+const table = (rows: string[][]): RootContent => ({
+  type: "table",
+  align: rows[0]!.map(() => null),
+  children: rows.map((cells) => ({
+    type: "tableRow",
+    children: cells.map((value) => ({
+      type: "tableCell",
+      children: [{ type: "text", value }],
+    })),
+  })),
 });
 const link = (label: string, url: string, tail = ""): Block[] => [
   {
@@ -110,6 +125,39 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
     case "Steps":
     case "PropsTable":
       return node.children as RootContent[];
+    // Interactive: the page's own text says what it does, and the data is in the tables below it.
+    case "ThemeGenerator":
+    case "ColorFormat":
+      return [];
+    case "ColorPalettes": {
+      const group = attribute(node, "group") as PaletteGroup;
+      const names = PALETTE_GROUPS.find((entry) => entry.group === group)?.names ?? [];
+      return [
+        table([
+          ["", ...TAILWIND_STEPS.map(String)],
+          ...names.map((name) => [
+            name,
+            ...TAILWIND_STEPS.map((step) => toOklchString(paletteScale(name)[step])),
+          ]),
+        ]),
+      ];
+    }
+    case "ThemeTokens": {
+      const group = attribute(node, "group") as keyof typeof TOKEN_GROUPS;
+      const theme = generateTheme(DEFAULT_CHOICE);
+      const uses = m.themes.tokens.uses as Record<string, string>;
+      return [
+        table([
+          [m.themes.tokens.token, m.themes.tokens.light, m.themes.tokens.dark, m.themes.tokens.use],
+          ...TOKEN_GROUPS[group].map((name) => [
+            name,
+            theme.light[name] ?? "",
+            theme.dark[name] ?? "",
+            uses[name] ?? "",
+          ]),
+        ]),
+      ];
+    }
     case "SectionPages":
       return [
         list(

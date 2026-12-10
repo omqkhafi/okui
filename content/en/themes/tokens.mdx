@@ -1,0 +1,80 @@
+---
+title: Tokens
+description: Every color token a theme defines, with its light and dark value, what it is for, and the contrast it keeps.
+kind: doc
+group: themes
+order: 4
+related:
+  - /themes
+  - /themes/generator
+---
+
+A theme is these tokens. The values below are the neutral theme's. Another base keeps the same lightness and adds its tint, and an accent replaces the primary, the ring, the charts and the sidebar's primary.
+
+## Surfaces {/* #surfaces */}
+
+The page, cards and menus, and the text on them.
+
+<ThemeTokens group="surfaces" />
+
+## Actions {/* #actions */}
+
+<ThemeTokens group="actions" />
+
+## Lines and focus {/* #lines */}
+
+`border-strong` is the edge of a control, such as a button or a field, with at least 3:1 contrast. `border` is the hairline that separates areas and does not need to be seen on its own.
+
+<ThemeTokens group="lines" />
+
+## Status {/* #status */}
+
+Status colors are never the only signal: pair each with text or an icon. They do not follow the base or the accent. `destructive` is the same color as `danger`.
+
+<ThemeTokens group="status" />
+
+## Charts {/* #charts */}
+
+<ThemeTokens group="charts" />
+
+## Sidebar {/* #sidebar */}
+
+The sidebar tokens from shadcn are defined too: `sidebar`, `sidebar-foreground`, `sidebar-primary`, `sidebar-primary-foreground`, `sidebar-accent`, `sidebar-accent-foreground`, `sidebar-border` and `sidebar-ring`.
+
+<ThemeTokens group="sidebar" />
+
+## Using a token {/* #use */}
+
+Tailwind classes read the tokens: `bg-primary`, `text-muted-foreground`, `border-border-strong`, `bg-success`. In CSS, read them as variables:
+
+```css
+.panel {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+}
+```
+
+## Accessibility {/* #accessibility */}
+
+- Every text pair in a theme has at least 4.5:1 contrast, in light and in dark, with every base and every accent.
+- The focus ring and `border-strong` have at least 3:1 contrast against the surfaces they sit on.
+- Status colors are never the only signal.
+
+## RTL {/* #rtl */}
+
+Colors do not depend on direction, so a theme works the same in right-to-left and left-to-right.
+
+## FAQ {/* #faq */}
+
+### What is border-strong for? {/* #faq-1 */}
+
+It is the border of a control. shadcn's border is a hairline that is hard to see, and a field or a button needs an edge you can see, so this one keeps 3:1 against the page.
+
+### Why do the status colors not follow my accent? {/* #faq-2 */}
+
+A status color has a meaning. Red means danger and green means done whatever the brand color is, so they stay fixed, and they keep their contrast on every base.
+
+### Can I change a token by hand after installing? {/* #faq-3 */}
+
+Yes. A theme is only CSS variables in your stylesheet, so you can edit any of them. Keep the contrast pairs above in mind when you do.

@@ -1383,89 +1383,218 @@
       translate: calc(100% * var(--ok-dir)) 0;
     }
   }
-  .sheet-bar {
-    position: sticky;
-    inset-block-start: 0;
+  .sheet.settings-sheet {
+    padding: 0;
+    overflow: hidden;
+  }
+  .sheet.settings-sheet[open] {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-content: stretch;
+    gap: 0;
+  }
+  .settings-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-block: 0.75rem;
-    background: var(--popover);
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-block-end: 1px solid var(--border);
   }
   .settings-title {
     font-size: 0.875rem;
     font-weight: 600;
   }
   .settings-note {
-    margin-block-start: -0.75rem;
     font-size: 0.75rem;
     color: var(--muted-foreground);
   }
-  .sheet .stage-reset {
-    justify-self: start;
-    margin-inline-start: -0.625rem;
+  .settings-body {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    padding: 1rem 1.25rem 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
-  .choice {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+  .settings-foot {
+    display: grid;
+    gap: 0.625rem;
+    padding: 0.75rem 1.25rem 1rem;
+    border-block-start: 1px solid var(--border);
+    background: var(--popover);
+  }
+  .settings-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .setting {
+    display: grid;
     gap: 0.5rem;
     min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
-  .choice legend {
-    float: inline-start;
-    margin-inline-end: 0.5rem;
+  .setting legend {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-block-end: 0.5rem;
+    padding: 0;
     font-size: 0.75rem;
+    font-weight: 500;
     color: var(--muted-foreground);
   }
-  .choice-options {
+  .setting-row {
     display: flex;
-    padding: 2px;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-control);
-    background: var(--background);
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
-  .choice label {
+  .setting-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--foreground);
+  }
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+  .opt {
     position: relative;
     cursor: pointer;
   }
-  .choice input {
+  .opt input {
     position: absolute;
     inset: 0;
     opacity: 0;
     margin: 0;
     cursor: pointer;
   }
-  .choice span {
-    display: block;
-    padding: 0.2rem 0.625rem;
-    border-radius: calc(var(--ok-radius-control) - 2px);
+  .opt-face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    block-size: 100%;
+    padding: 0.75rem 0.25rem 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: var(--ok-radius-control);
     font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
     color: var(--muted-foreground);
-    white-space: nowrap;
+    transition:
+      border-color var(--ok-dur-hover) var(--ok-ease-out),
+      background-color var(--ok-dur-hover) var(--ok-ease-out),
+      color var(--ok-dur-hover) var(--ok-ease-out);
   }
-  .choice input:checked + span {
+  .opt:hover .opt-face {
+    border-color: var(--border-strong, var(--border));
+    color: var(--foreground);
+  }
+  .opt input:checked + .opt-face {
+    border-color: var(--foreground);
     background: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--foreground);
     color: var(--foreground);
     font-weight: 600;
   }
-  .choice input:focus-visible + span {
+  .opt input:focus-visible + .opt-face {
     outline: var(--ok-ring-width) solid var(--ok-ring-color);
+    outline-offset: 2px;
+  }
+  .glyph-shape {
+    display: block;
+    inline-size: 1.75rem;
+    block-size: 1.25rem;
+    border: 2px solid currentColor;
+  }
+  .glyph-shape[data-shape="sharp"] {
+    border-radius: 0;
+  }
+  .glyph-shape[data-shape="rounded"] {
+    border-radius: 0.375rem;
+  }
+  .glyph-shape[data-shape="pill"] {
+    border-radius: 9999px;
+  }
+  .glyph-field {
+    display: block;
+    inline-size: 1.75rem;
+    block-size: 1.125rem;
+    border: 2px solid currentColor;
+    border-radius: 0.3125rem;
+  }
+  .glyph-field[data-variant="soft"] {
+    border-color: transparent;
+    background: color-mix(in oklab, currentColor 22%, transparent);
+  }
+  .glyph-field[data-variant="bare"] {
+    border-color: transparent;
+    border-block-end-color: currentColor;
+    border-radius: 0;
+  }
+  .glyph-field[data-ring] {
+    outline: 2px solid color-mix(in oklab, currentColor 30%, transparent);
     outline-offset: 1px;
   }
-  .stage-reset {
+  .glyph-corner {
+    display: block;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-block-start: 2px solid currentColor;
+    border-inline-start: 2px solid currentColor;
+    border-start-start-radius: var(--r);
+  }
+  .preset-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .preset {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
     border-radius: var(--ok-radius-control);
-    padding: 0.25rem 0.625rem;
     font-size: 0.75rem;
+  }
+  .preset-apply,
+  .preset-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-block-size: 1.75rem;
+    color: var(--foreground);
+    cursor: pointer;
+  }
+  .preset-apply {
+    padding-inline: 0.5rem 0.375rem;
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+  }
+  .preset-delete {
+    padding-inline: 0.375rem;
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
     color: var(--muted-foreground);
   }
-  .stage-reset:not(:disabled):hover {
-    color: var(--foreground);
-    text-decoration: underline;
+  .preset-apply:hover,
+  .preset-delete:hover {
+    background: var(--accent);
   }
-  .stage-reset:disabled {
-    opacity: 0.5;
+  .preset-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.375rem;
   }
   .stage-canvas {
     position: relative;

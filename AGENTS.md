@@ -36,22 +36,23 @@ Bun only: `bun install`, `bun run`, `bunx`. No npm, pnpm or yarn in scripts, CI 
 
 TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 
-| Script                   | What it does                                                                                               | Used by                                                    |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `bun run dev`            | Next dev server                                                                                            | Playwright, humans                                         |
-| `bun run build`          | `registry:build` then `next build`                                                                         | CI                                                         |
-| `bun run typecheck`      | `tsc --noEmit`                                                                                             | `verify`                                                   |
-| `bun run lint`           | oxlint                                                                                                     | `verify`                                                   |
-| `bun run format`         | oxfmt, writes files                                                                                        | humans                                                     |
-| `bun run format:check`   | oxfmt `--check`                                                                                            | `verify`                                                   |
-| `bun run test`           | `bun test ./tests/unit`                                                                                    | `verify`                                                   |
-| `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them; CI runs one group of hosts per job | CI jobs `hosts (<hosts>)`, gated by `hosts` (not required) |
-| `bun run test:e2e`       | Playwright with axe (builds and starts the production server); CI runs one group of spec files per job     | CI jobs `e2e (<files>)`, gated by `e2e` (not required)     |
-| `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)                                         | humans                                                     |
-| `bun run registry:sync`  | Copies `registry/okui/styles/*.css` into `registry.json` (CSS and theme)                                   | humans, after editing a style                              |
-| `bun run examples:sync`  | Writes `content/examples/<item>/index.ts`, the list pages load from                                        | humans, after adding examples                              |
-| `bun run registry:build` | `shadcn build` into `public/r/`                                                                            | `verify`, `build`                                          |
-| `bun run verify`         | typecheck, lint, format:check, test, registry:build                                                        | CI                                                         |
+| Script                   | What it does                                                                                                          | Used by                                                    |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `bun run dev`            | Next dev server                                                                                                       | Playwright, humans                                         |
+| `bun run build`          | `registry:build` then `next build`                                                                                    | CI                                                         |
+| `bun run typecheck`      | `tsc --noEmit`                                                                                                        | `verify`                                                   |
+| `bun run lint`           | oxlint                                                                                                                | `verify`                                                   |
+| `bun run format`         | oxfmt, writes files                                                                                                   | humans                                                     |
+| `bun run format:check`   | oxfmt `--check`                                                                                                       | `verify`                                                   |
+| `bun run test`           | `bun test ./tests/unit`                                                                                               | `verify`                                                   |
+| `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them; CI runs one group of hosts per job            | CI jobs `hosts (<hosts>)`, gated by `hosts` (not required) |
+| `bun run test:e2e`       | Playwright with axe (builds and starts the production server); CI runs one group of spec files per job                | CI jobs `e2e (<files>)`, gated by `e2e` (not required)     |
+| `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)                                                    | humans                                                     |
+| `bun run registry:sync`  | Copies the foundation CSS into `registry.json` and writes every theme item and `theme-neutral.css` from the generator | humans, after editing a style or the generator             |
+| `bun run colors:sync`    | Writes `app/_lib/tailwind-colors.ts` from Tailwind's `theme.css`                                                      | humans, after a Tailwind upgrade                           |
+| `bun run examples:sync`  | Writes `content/examples/<item>/index.ts`, the list pages load from                                                   | humans, after adding examples                              |
+| `bun run registry:build` | `shadcn build` into `public/r/`                                                                                       | `verify`, `build`                                          |
+| `bun run verify`         | typecheck, lint, format:check, test, registry:build                                                                   | CI                                                         |
 
 CI splits `e2e` and `hosts` into groups, one job per group, named by content (`e2e (button, badge-animated)`, `hosts (shadcn-radix, fresh)`). The groups are inline matrices in `.github/workflows/ci.yml`; the jobs named exactly `e2e` and `hosts` are the gates that pass only when every group passed. A new `tests/e2e/*.e2e.ts` spec or a new host in `tests/hosts/lib/hosts.ts` must be added to a group: `tests/unit/ci-groups.test.ts` (part of `verify`) fails when one is in no group or in two. A group that holds a spec using the dev server (port 3100) sets `dev: "on"`; the others set it `"off"`, which sets `OKUI_E2E_DEV_SERVER=off` so Playwright does not start it (default: started).
 
@@ -74,6 +75,7 @@ English only in code, docs and commits. Arabic appears only inside product strin
 - Strings come from `lib/okui/messages.ts` (`ar`, `en`), never inline English.
 - Icons: Hugeicons free pack only.
 - UI SDK is pinned to an exact version.
+- Every text field (Input and its types, Textarea, Select, date and time inputs, Date picker, Code input, Input group) takes `variant` (`outline`, `soft`, `bare`) and `focusRing` (off by default) with the same names, resolved through `useFieldLook` in `hooks/okui/use-field-look.tsx`. `tests/unit/field-look.test.tsx` lists them; a new field goes in that list.
 - No registry file path or target may contain `components/ui/` (enforced by `tests/unit/registry.test.ts`).
 
 ## Agent skills
@@ -102,6 +104,10 @@ OKUI rules win over the `shadcn` skill wherever they differ:
 `bun run test:hosts` builds the registry, serves `public/r` from the test process, generates Next hosts (fresh, default base, UI SDK base, Radix, each with and without `src/`, plus alias probes) into `tests/hosts/.work/` (git-ignored), runs `bunx --bun shadcn@latest add <local url>` per item, and builds each host with `bun --bun run build`. It needs network access for npm and the shadcn registry, and takes minutes. A host must declare `"@okui": "<registry>/{name}.json"` under `registries` in `components.json`, because `icon` depends on `@okui/foundation`; the harness does the same.
 
 Helpers: `lib/registry.ts` serves, `lib/hosts.ts` generates and installs, `lib/inspect.ts` snapshots and diffs files and CSS, `hosts.test.ts` holds every assertion. Env: `OKUI_HOSTS_ONLY=fresh,shadcn-base` runs a subset, `OKUI_HOSTS_CONCURRENCY` sets parallel hosts, `OKUI_HOSTS_SHADCN` and `OKUI_HOSTS_CREATE_NEXT_APP` pin tool versions (default `latest`).
+
+## Themes
+
+Themes are generated, not hand-written. `app/_lib/theme-gen.ts` builds a theme from a base (Tailwind's neutral and its tinted grays, or a tint of your own) and an accent (a Tailwind color or your own): each role keeps the lightness it has in the neutral theme, takes chroma and hue from the base, and is nudged until text has 4.5:1 and the ring and `border-strong` 3:1. The registry holds nine base items (`theme-<name>`, the full token set) and seventeen accent items (`theme-accent-<name>`, only the eleven tokens an accent owns, so a base then an accent equals what the generator shows). `registry/okui/styles/theme-neutral.css` is the generator's neutral output, which `app/globals.css` imports; `tests/unit/theme-gen.test.ts` checks the file, every base with every accent, and colors of your own. A choice that is not a preset is served by the route `app/r/theme/route.ts` from a query. Change a role in the generator, then run `bun run registry:sync`; never edit a theme item or `theme-neutral.css` by hand.
 
 ## Agent operability
 

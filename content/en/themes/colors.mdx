@@ -1,0 +1,62 @@
+---
+title: Colors
+description: Tailwind's complete color palette in OKLCH, hex, RGB and HSL, as CSS variables and as classes, ready to copy.
+kind: doc
+group: themes
+order: 3
+related:
+  - /themes/generator
+  - /themes/tokens
+---
+
+Every color of Tailwind, read from Tailwind itself. Choose a format once, hover or focus a color to read it, and press it to copy. Each palette can be copied whole.
+
+<ColorFormat />
+
+## Neutral {/* #neutral */}
+
+Gray with no tint. This is the base of the neutral theme.
+
+<ColorPalettes group="neutral" />
+
+## Neutral with a tint {/* #tinted */}
+
+Grays with a hue: Stone and Taupe lean warm, Zinc, Slate and Gray lean cool, and Mauve, Olive and Mist lean purple, green and blue. Each is a base for a theme.
+
+<ColorPalettes group="tinted" />
+
+## Colors {/* #colors */}
+
+The chromatic palettes. Each is an accent for a theme.
+
+<ColorPalettes group="color" />
+
+## Use them {/* #use */}
+
+Tailwind turns each color into a variable, so any step is a class and a variable:
+
+```css
+.card {
+  background: var(--color-zinc-50);
+}
+```
+
+```tsx
+<div className="bg-blue-600 text-white" />
+```
+
+To turn a palette into a theme, use the [generator](/themes/generator). It builds the light and dark tokens from a base and an accent.
+
+## FAQ {/* #faq */}
+
+### Where do these colors come from? {/* #faq-1 */}
+
+They are read from the Tailwind package this site is built with, so they are Tailwind's numbers, not a copy typed by hand. A test fails when they drift.
+
+### Why OKLCH first? {/* #faq-2 */}
+
+Tailwind defines its palette in OKLCH and OKLCH steps in lightness evenly, which is why a theme can keep the lightness of each role and change only the hue.
+
+### Are the hex values exact? {/* #faq-3 */}
+
+They are the OKLCH colors converted to sRGB and rounded to whole channels, so they match the original to within one step per channel.

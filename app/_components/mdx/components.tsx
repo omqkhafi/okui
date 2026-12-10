@@ -4,12 +4,16 @@ import { Children, isValidElement, type ComponentProps, type ReactNode } from "r
 
 import type { Page } from "../../_lib/content";
 import { localePath } from "../../_lib/locale";
+import { siteMessages } from "../../_lib/messages";
 import { Callout } from "./callout";
 import { CodeBlock } from "./code-block";
 import { ComponentPreview } from "./component-preview";
 import { FileList } from "./file-list";
 import { InstallBlock } from "./install-block";
+import { ColorFormat, ColorPalettes } from "./color-palettes";
 import { PlannedList, Related, SectionPages } from "./page-lists";
+import { ThemeGenerator } from "./theme-generator";
+import { ThemeTokens } from "./theme-tokens";
 import { PropsTable } from "./props-table";
 import { Steps } from "./steps";
 import { Tabs } from "../tabs";
@@ -164,5 +168,22 @@ export function mdxComponents(page: Page) {
     ),
     Related: (props: { to: string }) => <Related {...props} locale={locale} />,
     PlannedList: () => <PlannedList locale={locale} />,
+    ThemeGenerator: () => (
+      <ThemeGenerator
+        m={siteMessages[locale].themes.generator}
+        labels={{
+          copy: siteMessages[locale].copy,
+          copied: siteMessages[locale].copied,
+          failed: siteMessages[locale].copyFailed,
+        }}
+      />
+    ),
+    ColorFormat: () => <ColorFormat m={siteMessages[locale].themes.colors} />,
+    ColorPalettes: (props: { group: ComponentProps<typeof ColorPalettes>["group"] }) => (
+      <ColorPalettes {...props} m={siteMessages[locale].themes.colors} />
+    ),
+    ThemeTokens: (props: { group: ComponentProps<typeof ThemeTokens>["group"] }) => (
+      <ThemeTokens {...props} m={siteMessages[locale].themes.tokens} />
+    ),
   };
 }

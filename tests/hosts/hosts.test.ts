@@ -447,7 +447,7 @@ for (const def of selected(HOSTS)) {
       }
     });
 
-    test("theme-neutral is the only item that touches color tokens, and only in the CSS entry", async () => {
+    test("a theme item is the only kind that touches color tokens, and only in the CSS entry", async () => {
       const r = await report(def.name);
       const { added, changed, removed } = diffSnapshots(r.items.files, r.theme.files);
       expect(added).toEqual([]);

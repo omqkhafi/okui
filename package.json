@@ -18,6 +18,7 @@
     "registry:build": "bun --bun shadcn build",
     "registry:sync": "bun scripts/registry-sync.ts",
     "examples:sync": "bun scripts/examples-sync.ts",
+    "colors:sync": "bun scripts/colors-sync.ts",
     "test:hosts": "bun test --timeout 1800000 ./tests/hosts",
     "verify": "bun run typecheck && bun run lint && bun run format:check && bun run test && bun run registry:build"
   },

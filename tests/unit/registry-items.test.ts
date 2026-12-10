@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { themeItems } from "../../app/_lib/theme-gen";
 import { syncRegistry } from "../../scripts/registry-sync";
 import { root } from "./helpers/files";
 
@@ -21,36 +22,38 @@ const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json
 const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
 
 describe("registry items", () => {
-  test("the items are foundation, icon, feedback, button, float-button, float, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge, avatar, card, collapsible, accordion, skeleton, loader, tooltip, calendar, date-picker, select and the theme", () => {
-    expect(registry.items.map((item) => item.name).sort()).toEqual([
-      "accordion",
-      "avatar",
-      "badge",
-      "button",
-      "calendar",
-      "card",
-      "checkbox",
-      "collapsible",
-      "date-picker",
-      "feedback",
-      "field",
-      "float",
-      "float-button",
-      "foundation",
-      "icon",
-      "input",
-      "label",
-      "loader",
-      "radio-group",
-      "select",
-      "separator",
-      "skeleton",
-      "switch",
-      "textarea",
-      "theme-neutral",
-      "toggle",
-      "tooltip",
-    ]);
+  test("the items are foundation, icon, feedback, button, float-button, float, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge, avatar, card, collapsible, accordion, skeleton, loader, tooltip, calendar, date-picker, select and the themes", () => {
+    expect(registry.items.map((item) => item.name).sort()).toEqual(
+      [
+        "accordion",
+        "avatar",
+        "badge",
+        "button",
+        "calendar",
+        "card",
+        "checkbox",
+        "collapsible",
+        "date-picker",
+        "feedback",
+        "field",
+        "float",
+        "float-button",
+        "foundation",
+        "icon",
+        "input",
+        "label",
+        "loader",
+        "radio-group",
+        "select",
+        "separator",
+        "skeleton",
+        "switch",
+        "textarea",
+        "toggle",
+        "tooltip",
+        ...themeItems().map((item) => item.name),
+      ].sort(),
+    );
   });
 
   test("every item is Apache-2.0", () => {
@@ -234,10 +237,12 @@ describe("registry items", () => {
     );
   });
 
-  test("the theme is a registry:theme with cssVars only", () => {
-    const theme = byName["theme-neutral"];
-    expect(theme?.type).toBe("registry:theme");
-    expect(theme?.files).toBeUndefined();
+  test("every theme is a registry:theme with cssVars only", () => {
+    for (const { name } of themeItems()) {
+      expect(byName[name]?.type).toBe("registry:theme");
+      expect(byName[name]?.files).toBeUndefined();
+      expect(byName[name]?.cssVars).toBeDefined();
+    }
   });
 });
 
