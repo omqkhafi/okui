@@ -19,6 +19,21 @@ import ExampleMenubarController from "./menubar-controller.ar";
 import ExampleMenubarOptions from "./menubar-options.ar";
 import ExampleMenubarVariants from "./menubar-variants.ar";
 import ExampleMenubarVertical from "./menubar-vertical.ar";
+import ExampleNavClickOnly from "./nav-click-only.ar";
+import ExampleNavCloseOnSelect from "./nav-close-on-select.ar";
+import ExampleNavControlled from "./nav-controlled.ar";
+import ExampleNavController from "./nav-controller.ar";
+import ExampleNavDelay from "./nav-delay.ar";
+import ExampleNavIndicator from "./nav-indicator.ar";
+import ExampleNavKeepMounted from "./nav-keep-mounted.ar";
+import ExampleNavLinkAndPanel from "./nav-link-and-panel.ar";
+import ExampleNavLinkComponent from "./nav-link-component.ar";
+import ExampleNavNested from "./nav-nested.ar";
+import ExampleNavNoViewport from "./nav-no-viewport.ar";
+import ExampleNavVariants from "./nav-variants.ar";
+import ExampleNavVertical from "./nav-vertical.ar";
+import ExampleNavViewportPlacement from "./nav-viewport-placement.ar";
+import ExampleNavigationMenu from "./navigation-menu.ar";
 import ExampleOffsets from "./offsets.ar";
 import ExamplePending from "./pending.ar";
 import ExamplePresets from "./presets.ar";
@@ -52,6 +67,21 @@ export const examples = {
   "menubar-options": ExampleMenubarOptions,
   "menubar-variants": ExampleMenubarVariants,
   "menubar-vertical": ExampleMenubarVertical,
+  "nav-click-only": ExampleNavClickOnly,
+  "nav-close-on-select": ExampleNavCloseOnSelect,
+  "nav-controlled": ExampleNavControlled,
+  "nav-controller": ExampleNavController,
+  "nav-delay": ExampleNavDelay,
+  "nav-indicator": ExampleNavIndicator,
+  "nav-keep-mounted": ExampleNavKeepMounted,
+  "nav-link-and-panel": ExampleNavLinkAndPanel,
+  "nav-link-component": ExampleNavLinkComponent,
+  "nav-nested": ExampleNavNested,
+  "nav-no-viewport": ExampleNavNoViewport,
+  "nav-variants": ExampleNavVariants,
+  "nav-vertical": ExampleNavVertical,
+  "nav-viewport-placement": ExampleNavViewportPlacement,
+  "navigation-menu": ExampleNavigationMenu,
   offsets: ExampleOffsets,
   pending: ExamplePending,
   presets: ExamplePresets,

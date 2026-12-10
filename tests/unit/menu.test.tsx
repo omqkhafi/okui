@@ -8,6 +8,7 @@ import { renderToString } from "react-dom/server";
 import {
   createMenubarController,
   createMenuController,
+  createNavigationMenuController,
   Menu,
   MenuCheckboxItem,
   MenuContent,
@@ -25,6 +26,13 @@ import {
   MenuSubTrigger,
   MenuTrigger,
   Menubar,
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuLinkIcon,
+  NavigationMenuList,
+  NavigationMenuTrigger,
   type MenuData,
 } from "../../registry/okui/components/menu";
 import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
@@ -474,6 +482,176 @@ describe("Menubar on the server (the real UI SDK)", () => {
   });
 });
 
+describe("NavigationMenu on the server (the real UI SDK)", () => {
+  const nav = (props: object = {}, content: object = {}) => (
+    <NavigationMenu {...props}>
+      <NavigationMenuList>
+        <NavigationMenuItem value="guides">
+          <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
+          <NavigationMenuContent {...content}>
+            <ul>
+              <li>
+                <NavigationMenuLink href="/docs" current>
+                  Introduction
+                </NavigationMenuLink>
+              </li>
+            </ul>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink href="/docs/components">Components</NavigationMenuLink>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  );
+
+  test("it is a named nav landmark with a list, a disclosure button and links, not a menu", () => {
+    const html = server(nav({ "aria-label": "Site" }));
+    const root = tag(html, "navigation-menu");
+    expect(root).toContain("<nav");
+    expect(root).toContain('aria-label="Site"');
+    expect(html).toContain("<ul");
+    const trigger = tag(html, "navigation-menu-trigger");
+    expect(trigger).toContain("<button");
+    expect(trigger).toContain('aria-expanded="false"');
+    expect(html).not.toContain('role="menu"');
+    expect(html).toContain('href="/docs/components"');
+  });
+
+  test("a bar with no name is named in the language of the page", () => {
+    const html = server(nav());
+    expect(attr(tag(html, "navigation-menu"), "aria-label")).toBe(en.navigationMenu);
+    const arabic = server(<MessagesProvider lang="ar">{nav()}</MessagesProvider>);
+    expect(attr(tag(arabic, "navigation-menu"), "aria-label")).toBe(ar.navigationMenu);
+  });
+
+  test("the list goes along the bar, and a vertical menu goes down it", () => {
+    expect(tag(server(nav()), "navigation-menu-list")).toContain('data-orientation="horizontal"');
+    const vertical = server(nav({ orientation: "vertical" }));
+    expect(tag(vertical, "navigation-menu-list")).toContain('data-orientation="vertical"');
+    expect(tag(vertical, "navigation-menu")).toContain('data-orientation="vertical"');
+  });
+
+  test("a trigger is a flat button with an arrow that follows the orientation", () => {
+    const classes = classesOf(tag(server(nav()), "navigation-menu-trigger"));
+    expect(classes).toContain("hover:bg-accent");
+    expect(classes).toContain("data-open:bg-accent");
+    expect(classes).toContain("ok-focus-ring");
+    expect(server(nav())).toContain("data-ok-icon");
+    const bare = server(
+      <NavigationMenu aria-label="x">
+        <NavigationMenuList>
+          <NavigationMenuItem value="a">
+            <NavigationMenuTrigger chevron={false}>Plain</NavigationMenuTrigger>
+            <NavigationMenuContent>Panel</NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>,
+    );
+    expect(bare).not.toContain("data-ok-icon");
+  });
+
+  test("a link at the top of the bar is an item, and the current page's link says so", () => {
+    const open = server(nav({ defaultValue: "guides", viewport: false }));
+    const html = server(nav());
+    const top = html.match(/<a[^>]*href="\/docs\/components"[^>]*>/)![0];
+    expect(top).toContain("hover:bg-accent");
+    expect(top).not.toContain("aria-current");
+    const current = open.match(/<a[^>]*href="\/docs"[^>]*>/)![0];
+    expect(current).toContain('aria-current="page"');
+    expect(current).toContain("data-current");
+  });
+
+  test("an open panel renders its links, in the viewport by default", () => {
+    const html = server(nav({ defaultValue: "guides" }));
+    expect(html).toContain('data-slot="navigation-menu-viewport"');
+    expect(html).toContain("Introduction");
+    const viewport = tag(html, "navigation-menu-viewport");
+    expect(viewport).toContain('data-open=""');
+    const classes = classesOf(viewport);
+    expect(classes).toContain("w-(--viewport-width)");
+    expect(classes).toContain("h-(--viewport-height)");
+    expect(classes).toContain("overflow-hidden");
+  });
+
+  test("viewport={false} gives each panel a popup of its own, and the look follows the variant", () => {
+    const html = server(nav({ defaultValue: "guides", viewport: false, variant: "soft" }));
+    expect(html).not.toContain('data-slot="navigation-menu-viewport"');
+    const content = tag(html, "navigation-menu-content");
+    const classes = classesOf(content);
+    expect(classes).toContain("ok-popup");
+    expect(classes).toContain("bg-secondary");
+    expect(attr(content, "data-variant")).toBe("soft");
+  });
+
+  test("a menu inside a panel is nested: no second landmark, no viewport, and the look is inherited", () => {
+    const html = server(
+      <FieldLookProvider variant="bare">
+        <NavigationMenu aria-label="Main" defaultValue="outer">
+          <NavigationMenuList>
+            <NavigationMenuItem value="outer">
+              <NavigationMenuTrigger>Outer</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenu orientation="vertical" aria-label="ignored">
+                  <NavigationMenuList>
+                    <NavigationMenuItem value="inner">
+                      <NavigationMenuTrigger>Inner</NavigationMenuTrigger>
+                      <NavigationMenuContent>Deep</NavigationMenuContent>
+                    </NavigationMenuItem>
+                  </NavigationMenuList>
+                </NavigationMenu>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+      </FieldLookProvider>,
+    );
+    expect(html.match(/<nav/g)).toHaveLength(1);
+    expect(html.match(/data-slot="navigation-menu-viewport"/g)).toHaveLength(1);
+    expect(html).toContain("data-nested");
+    const inner = html.match(/<[a-z]+[^>]*data-slot="navigation-menu-trigger"[^>]*>Inner/)![0];
+    expect(inner).toContain("flex-1");
+  });
+
+  test("an icon in a link is skipped by screen readers", () => {
+    const html = server(
+      <NavigationMenu aria-label="x" defaultValue="a" viewport={false}>
+        <NavigationMenuList>
+          <NavigationMenuItem value="a">
+            <NavigationMenuTrigger>A</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="/a">
+                <NavigationMenuLinkIcon mirror>*</NavigationMenuLinkIcon>
+                Alpha
+              </NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>,
+    );
+    const icon = tag(html, "navigation-menu-link-icon");
+    expect(icon).toContain('aria-hidden="true"');
+    expect(icon).toContain("data-mirror");
+  });
+
+  test("the indicator is drawn only when asked for, and it uses the side the page reads from", () => {
+    expect(server(nav())).not.toContain('data-slot="navigation-menu-indicator"');
+    const html = server(nav({ indicator: { followHover: true } }));
+    const classes = classesOf(tag(html, "navigation-menu-indicator"));
+    expect(classes).toContain("ltr:start-(--active-item-left)");
+    expect(classes).toContain("rtl:start-(--active-item-right)");
+  });
+
+  test("the controller is the UI SDK's", () => {
+    const controller = createNavigationMenuController();
+    expect(typeof controller.setValue).toBe("function");
+    expect(typeof controller.close).toBe("function");
+    expect(typeof controller.focus).toBe("function");
+    expect(typeof controller.isOpen).toBe("function");
+    expect(typeof controller.getValue).toBe("function");
+  });
+});
+
 describe("shipped source", () => {
   test("no part forces a direction: the SDK flips its own submenus and arrow keys", () => {
     expect(source).not.toMatch(/dir=["']ltr["']/);
@@ -491,6 +669,8 @@ describe("shipped source", () => {
   test("it has no text of its own: the names come from the messages", () => {
     expect(source).toContain("messages.menubar");
     expect(source).toContain("messages.menuPending");
+    expect(source).toContain("messages.navigationMenu");
+    expect(ar.navigationMenu).toMatch(/[؀-ۿ]/);
     expect(source).toContain("messages.confirmByPerson");
     expect(en.menubar).toBeTruthy();
     expect(ar.menubar).toMatch(/[؀-ۿ]/);
@@ -510,5 +690,19 @@ describe("shipped source", () => {
     const menu = registry.items.find((item) => item.name === "menu")!;
     expect(menu.files?.map((file) => file.path)).toEqual(["registry/okui/components/menu.tsx"]);
     expect(source).toContain("function Menubar(");
+  });
+
+  test("the NavigationMenu is a part of this item too, and has no item of its own", () => {
+    const registry = JSON.parse(readFileSync(join(root, "registry.json"), "utf8")) as {
+      items: { name: string }[];
+    };
+    expect(registry.items.find((item) => item.name === "navigation-menu")).toBeUndefined();
+    expect(source).toContain("function NavigationMenu<");
+    expect(source).toContain("@ui-sdk/react/navigation-menu");
+  });
+
+  test("the indicator and the slide use logical properties and the page direction", () => {
+    expect(source).toContain("--ok-dir");
+    expect(source).not.toMatch(/translate-x-\[calc\(3rem\)\]/);
   });
 });

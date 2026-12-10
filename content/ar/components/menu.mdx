@@ -1,6 +1,6 @@
 ---
 title: القائمة
-description: قائمة بإجراءات وإعدادات تُفتح من زر أو بنقرة يمنى، فيها مربعات اختيار وخيارات راديو ومجموعات وتلميحات اختصارات وقوائم فرعية بأي عمق وبحث بالكتابة، ومعها شريط القوائم، صف من هذه القوائم يتنقّل بينها بالأسهم؛ وتُفتح ورقة سفلية على شاشات اللمس، وحركتها تكبير وظهور تدريجي لا يبقى منها تحت تقليل الحركة إلا الظهور.
+description: قائمة بإجراءات وإعدادات تُفتح من زر أو بنقرة يمنى، فيها مربعات اختيار وخيارات راديو ومجموعات وتلميحات اختصارات وقوائم فرعية بأي عمق وبحث بالكتابة، ومعها شريط القوائم، صف من هذه القوائم يتنقّل بينها بالأسهم، وقائمة التنقل، روابط الموقع الرئيسية في لوحات تُفتح من صف مُشغِّلات؛ وتُفتح ورقة سفلية على شاشات اللمس، وحركتها تكبير وظهور تدريجي لا يبقى منها تحت تقليل الحركة إلا الظهور.
 kind: component
 group: components
 order: 21.55
@@ -21,9 +21,10 @@ related:
 
 - **هي للأوامر لا لاختيار قيمة.** لاختيار قيمة في نموذج استخدم [الاختيار](/components/select) الذي له حالة اختيار وقيمة نموذج وتسمية. القائمة تنفّذ إجراءً ثم تختفي، وعناصر المربعات والراديو فيها إعدادات تعمل فورًا.
 - **فيها عناصر لا عناصر تحكم.** حقل نصي أو شريط تمرير أو نموذج مكانه [النافذة المنبثقة](/components/popover): داخل القائمة يحرّك المؤشر التركيز من عنصر إلى عنصر، فلن يبقى فيها حقل.
+- **لروابط الصفحات استخدم [قائمة التنقل](#navigation-menu).** القائمة تحمل إجراءات؛ أما التنقل الرئيسي لموقع بلوحات روابط إلى أماكن فنمط آخر بأجزائه الخاصة، أدناه.
 - **هي مكوّن واحد بثلاث صور.** الأجزاء نفسها تصنع قائمة تُفتح من زر، وقائمة سياق تُفتح عند المؤشر، وتصنع داخل `Menubar` قائمة واحدة من صف قوائم. وكل ما يلي يعمل في الثلاث.
 
-يثبّت تثبيت القائمة معها الأساس والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` وحزمة Hugeicons المجانية. ولا يضيف مكتبة حركة: الدخول والخروج بـ CSS. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد هو `menu.tsx`، وفيه شريط القوائم أيضًا.
+يثبّت تثبيت القائمة معها الأساس والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` وحزمة Hugeicons المجانية. ولا يضيف مكتبة حركة: الدخول والخروج بـ CSS. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد هو `menu.tsx`، وفيه شريط القوائم وقائمة التنقل أيضًا.
 
 <Callout type="note" title="المتطلبات">
   يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
@@ -42,7 +43,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu
 </Menu>;
 ```
 
-القائمة مبنية على قائمة UI SDK وشريط قوائمه. والمُشغِّل أي عنصر تمرره إلى `render`، وغالبًا [الزر](/components/button)، ولا يوجد `asChild`. التصديرات هي `Menu` و`MenuTrigger` و`MenuContextTrigger` و`MenuContent` و`MenuItem` و`MenuCheckboxItem` و`MenuRadioGroup` و`MenuRadioItem` و`MenuItemIcon` و`MenuItemIndicator` و`MenuGroup` و`MenuGroupLabel` (ويُصدَّر أيضًا باسم `MenuLabel`) و`MenuSeparator` و`MenuSub` و`MenuSubTrigger` و`MenuSubContent` و`MenuItems` و`Menubar` و`createMenuController` و`createMenubarController`.
+القائمة مبنية على قائمة UI SDK وشريط قوائمه. والمُشغِّل أي عنصر تمرره إلى `render`، وغالبًا [الزر](/components/button)، ولا يوجد `asChild`. التصديرات هي `Menu` و`MenuTrigger` و`MenuContextTrigger` و`MenuContent` و`MenuItem` و`MenuCheckboxItem` و`MenuRadioGroup` و`MenuRadioItem` و`MenuItemIcon` و`MenuItemIndicator` و`MenuGroup` و`MenuGroupLabel` (ويُصدَّر أيضًا باسم `MenuLabel`) و`MenuSeparator` و`MenuSub` و`MenuSubTrigger` و`MenuSubContent` و`MenuItems` و`Menubar` و`NavigationMenu` مع أجزائها (انظر [قائمة التنقل](#navigation-menu)) و`createMenuController` و`createMenubarController`.
 
 ## مرجع الواجهة {/* #api */}
 
@@ -362,6 +363,167 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu
 
 <ComponentPreview name="menu/menubar-controller" />
 
+## قائمة التنقل {/* #navigation-menu */}
+
+`NavigationMenu` هي التنقل الرئيسي لموقع: صف من المُشغِّلات يفتح كل منها لوحة روابط، كما في ترويسة الصفحة. هي في هذا الملف لأنها من عائلة القائمة نفسها بالسطح المنبثق والنصف قطر المتداخل والمظاهر نفسها، لكنها شيء آخر: لوحاتها تحمل **روابط إلى أماكن** لا إجراءات، فهي `<nav>` من أزرار إفصاح لا `role="menu"`.
+
+- **القائمة للإجراءات وقائمة التنقل للأماكن.** إعادة التسمية والحذف قائمة؛ والأدلة والمكوّنات قائمة تنقل. ولوحاتها قوائم روابط عادية، فيمرّ Tab فيها كما في أي روابط في صفحة، والأسهم تضيف إلى ذلك فقط.
+- **تتبع نمط التنقل بالإفصاح.** معلم فيه لائحة أزرار تُظهر مجموعات روابط وتخفيها. سمِّها بـ`aria-label`؛ ولها «التنقل الرئيسي» بلغة الصفحة حين لا تعطيها اسمًا.
+- **إطار عرض واحد افتراضيًا.** كل اللوحات تُفتح في سطح منبثق واحد يتغيّر حجمه إلى اللوحة المفتوحة ويتحرك إلى مُشغِّلها، وتنزلق اللوحات بعضها بجانب بعض. و`viewport={false}` يعطي كل لوحة سطحها المنبثق.
+
+التصديرات هي `NavigationMenu` و`NavigationMenuList` و`NavigationMenuItem` و`NavigationMenuTrigger` و`NavigationMenuContent` و`NavigationMenuLink` و`NavigationMenuLinkIcon` و`createNavigationMenuController`. وإطار العرض والمؤشر يرسمهما `NavigationMenu` نفسه من خاصيتي `viewport` و`indicator`.
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/okui/menu";
+
+<NavigationMenu aria-label="Main">
+  <NavigationMenuList>
+    <NavigationMenuItem value="guides">
+      <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="/docs">Introduction</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/docs/components">Components</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>;
+```
+
+<ComponentPreview name="menu/navigation-menu" />
+
+للرابط عنوان وتحته تلميح في عنصر `data-slot="hint"`. واللوحة أي مَعلَمات: قائمة، أو شبكة بالأصناف التي تعطيها، أو قائمة متداخلة. أعطِ كل لوحة عرضها الخاص مثل `w-[22rem]` لأن إطار العرض يأخذ حجم اللوحة المفتوحة.
+
+### خصائص NavigationMenu {/* #nav-api */}
+
+<PropsTable>
+
+| الخاصية                | النوع                           | الافتراضي        | الوصف                                                                                                                                                                                        |
+| ---------------------- | ------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `aria-label`           | `string`                        | «التنقل الرئيسي» | يسمّي المعلم. والقائمة المتداخلة لا ترسم معلمًا.                                                                                                                                               |
+| `value`                | `string \| null`                | لا شيء           | `value` العنصر المفتوح، أو `null` حين تُغلق كل اللوحات. يتحكّم بها.                                                                                                                            |
+| `defaultValue`         | `string \| null`                | `null`           | العنصر المفتوح في البداية.                                                                                                                                                                   |
+| `onValueChange`        | `(value, details) => void`      | لا شيء           | `details.reason` يقول السبب (`trigger-hover` و`trigger-press` و`link-press` و`outside-press` و`escape-key`...)، و`details.cancel()` يوقفه.                                                   |
+| `onOpenChangeComplete` | `(open) => void`                | لا شيء           | يعمل بعد أن تنتهي من الفتح أو الإغلاق، بعد الحركة. والتبديل بين العناصر لا يُحسب.                                                                                                             |
+| `delay`                | `number`                        | `50`             | ميلي ثانية يستقر فيها المؤشر على مُشغِّل قبل أن تُفتح لوحته. والانتقال إلى مُشغِّل آخر وإحداها مفتوحة يبدّل فورًا.                                                                                    |
+| `closeDelay`           | `number`                        | `50`             | ميلي ثانية قبل أن تُغلق اللوحة المفتوحة بعد أن يغادر المؤشر المُشغِّل واللوحة.                                                                                                                   |
+| `openOnHover`          | `boolean`                       | `true`           | `false` يجعلها بالنقر فقط. والضغط ولوحة المفاتيح واللمس تفتح دائمًا.                                                                                                                          |
+| `closeOnSelect`        | `boolean`                       | `true`           | هل يغلق الضغط على رابط القائمة. و`closeOnSelect` الخاص بالرابط له الغلبة.                                                                                                                    |
+| `orientation`          | `"horizontal" \| "vertical"`    | `"horizontal"`   | أي الأسهم تنتقل بين العناصر، والجهة التي تُفتح عليها اللوحات: أسفل شريط، أو بجانب شريط جانبي.                                                                                                 |
+| `variant`              | `"outline" \| "soft" \| "bare"` | `"outline"`      | مظهر اللوحات، كما للسطح المنبثق في القائمة.                                                                                                                                                  |
+| `viewport`             | `boolean \| placement`          | `true`           | إطار عرض واحد لكل اللوحات. و`false` يعطي كلًّا سطحها المنبثق. وكائن يضبط `side` و`align` و`sideOffset` و`alignOffset` و`collisionPadding` و`anchor`. والقائمة المتداخلة بلا إطار عرض افتراضيًا. |
+| `indicator`            | `boolean \| { followHover }`    | `false`          | خط تحت المُشغِّل المفتوح أو الرابط الحالي. و`followHover` يتبع المؤشر أيضًا.                                                                                                                     |
+| `controller`           | `NavigationMenuController`      | لا شيء           | يفتح القائمة ويغلقها ويركّز عليها من أي مكان.                                                                                                                                                 |
+| `container`            | `Element`                       | في مكانها        | يرسم اللوحات في مكان آخر، لإطار iframe أو shadow root.                                                                                                                                       |
+
+</PropsTable>
+
+بقية الأجزاء:
+
+- **NavigationMenuList** صف العناصر، و`data-orientation` يقول اتجاهه. و**NavigationMenuItem** يحمل مُشغِّلًا ولوحته أو رابطًا؛ و`value` يسمّيه، ويُنشأ واحد إن تركته.
+- **NavigationMenuTrigger** يفتح لوحة عنصره: بالتأشير أو الضغط أو Enter أو Space أو السهم لأسفل الذي ينتقل إليها أيضًا. ويرسم سهمًا في نهايته، لأسفل في الشريط ونحو اللوحة في الشريط الجانبي، يدور ما دامت اللوحة مفتوحة؛ و`chevron={false}` يزيله. و`disabled` يمنعه من الفتح.
+- **NavigationMenuContent** هي اللوحة. تقبل `side` و`align` و`sideOffset` و`alignOffset` و`collisionPadding` و`anchor` حين لا يوجد إطار عرض، و`keepMounted` و`hiddenUntilFound` لإبقاء روابطها في الصفحة، و`container`.
+- **NavigationMenuLink** رابط. `current` يعلّم الصفحة التي أنت فيها بـ`aria-current="page"`، و`closeOnSelect` يتجاوز ما للقائمة، و`render` يقبل رابط الموجِّه عندك. وهو في اللوحة صف، وفي أعلى الشريط عنصر مثل المُشغِّل.
+- **NavigationMenuLinkIcon** يحمل أيقونة قبل النص. يتخطاه قارئ الشاشة، و`mirror` يقلبه في النص من اليمين إلى اليسار، واللوحة التي في بعض روابطها أيقونة تحاذي الباقي معها.
+
+### الروابط والصفحة الحالية {/* #nav-link-component */}
+
+ارسم رابط الموجِّه عندك بـ`render`، وعلّم الصفحة بـ`current`. الموجِّه يستدعي `preventDefault()` على النقرة ليتنقل دون تحميل صفحة؛ والقائمة تستمع على الرابط نفسه، فتُغلق حتى بعد تغيير مسار من جهة العميل. والضغط مع مفتاح معدِّل، أو بالزر الأوسط، يفتح الرابط في مكان آخر ويبقي القائمة مفتوحة.
+
+<ComponentPreview name="menu/nav-link-component" />
+
+### رابط يفتح لوحة {/* #nav-link-and-panel */}
+
+يمكن لعنصر في الأعلى أن يذهب إلى صفحته ويفتح لوحة أيضًا. ضع الرابط ومُشغِّلًا صغيرًا جنبًا إلى جنب في العنصر: الرابط يذهب إلى الصفحة، والمُشغِّل يفتح اللوحة بالتأشير أو لوحة المفاتيح أو اللمس. يصل Tab والأسهم إلى كليهما، ويحتاج المُشغِّل اسمًا خاصًا به لأنه لا يُظهر إلا سهمًا.
+
+<ComponentPreview name="menu/nav-link-and-panel" />
+
+### عمودية {/* #nav-vertical */}
+
+`orientation="vertical"` للشريط الجانبي: السهمان لأعلى ولأسفل ينتقلان بين العناصر، وتُفتح اللوحات بجانب القائمة عند نهاية السطر، وهي اليسار بالعربية.
+
+<ComponentPreview name="menu/nav-vertical" />
+
+### بالنقر فقط {/* #nav-click-only */}
+
+مع `openOnHover={false}` لا يفتح استقرار المؤشر شيئًا، والضغط يفتح اللوحة ويغلقها. ولوحة المفاتيح واللمس يعملان كما هما في الحالين.
+
+<ComponentPreview name="menu/nav-click-only" />
+
+### التأخير {/* #nav-delay */}
+
+`delay` هو الاستقرار قبل أن تُفتح اللوحة، و`closeDelay` المدة التي تبقاها بعد أن يغادر المؤشر. يستطيع المؤشر عبور الفجوة بين المُشغِّل ولوحته دون أن تُغلق، وما إن تُفتح لوحة حتى يبدّل الانتقال إلى مُشغِّل آخر فورًا.
+
+<ComponentPreview name="menu/nav-delay" />
+
+### متداخلة {/* #nav-nested */}
+
+`NavigationMenu` داخل لوحة قائمة فرعية. لا ترسم معلمًا ثانيًا ولا إطار عرض، وتُفتح لوحاتها بجانب مُشغِّلاتها، وEscape يغلق اللوحة الداخلية أولًا، والضغط على رابط يغلق كل القوائم. أعطها `orientation="vertical"` لتُقرأ كلائحة.
+
+<ComponentPreview name="menu/nav-nested" />
+
+### التموضع {/* #nav-placement */}
+
+يُفتح إطار العرض أسفل المُشغِّل المفتوح محاذيًا لبدايته، ويقلب وينزاح ليبقى على الشاشة. و`viewport` يقبل تموضعه؛ و`anchor` قد يكون عنصرًا أو محدِّدًا أو نقطة أو أي شيء له `getBoundingClientRect()`، وتثبيته على الشريط كله يعطي قائمة منسدلة واحدة تبقى مكانها بينما يتبدّل محتواها.
+
+<ComponentPreview name="menu/nav-viewport-placement" />
+
+### بلا إطار عرض {/* #nav-no-viewport */}
+
+`viewport={false}` يجعل كل لوحة سطحًا منبثقًا عند مُشغِّلها، بخصائص التموضع في `NavigationMenuContent`. وتتبدّل اللوحات دون تغيير حجم.
+
+<ComponentPreview name="menu/nav-no-viewport" />
+
+### المؤشر {/* #nav-indicator */}
+
+`indicator` خط تحت المُشغِّل المفتوح، أو تحت الرابط الذي عليه `current` ما دامت كل اللوحات مغلقة. ومع `followHover` يتبع المؤشر على امتداد الشريط ويعود حين يغادر القائمة.
+
+<ComponentPreview name="menu/nav-indicator" />
+
+### بالتحكم {/* #nav-controlled */}
+
+`value` مع `onValueChange` يتحكمان في العنصر المفتوح. كل تغيير يحمل سببًا، و`details.cancel()` يرفضه.
+
+<ComponentPreview name="menu/nav-controlled" />
+
+### الفتح من الكود {/* #nav-controller */}
+
+`createNavigationMenuController()` يعطي متحكِّمًا تمرّره في `controller`: `setValue(value)` يفتح عنصرًا، و`close()` يغلق اللوحة المفتوحة، و`focus(value?)` ينقل التركيز إلى مُشغِّل، و`getValue()` و`isOpen()` يقرآن الحالة. وكل كتابة تقبل `{ reason, event }` وتعيد `false` إن رفضها `onValueChange`.
+
+<ComponentPreview name="menu/nav-controller" />
+
+### إبقاء الروابط في الصفحة {/* #nav-keep-mounted */}
+
+اللوحة المغلقة تغادر الصفحة افتراضيًا. `keepMounted` يبقيها فيها مخفية، فيجد HTML الخادم والزواحف كل رابط، و`hiddenUntilFound` يتيح للبحث في الصفحة الوصول إليها: يفتح التطابقُ عنصرها بسبب `find-in-page`.
+
+<ComponentPreview name="menu/nav-keep-mounted" />
+
+### الإغلاق عند الاختيار {/* #nav-close-on-select */}
+
+الضغط على رابط يغلق القائمة. و`closeOnSelect={false}` على القائمة يبقيها مفتوحة، و`closeOnSelect` الخاص بالرابط له الغلبة.
+
+<ComponentPreview name="menu/nav-close-on-select" />
+
+### المظاهر {/* #nav-variants */}
+
+تتبع اللوحات `variant` كما يفعل السطح المنبثق في القائمة.
+
+<ComponentPreview name="menu/nav-variants" />
+
+### كيف تتحرك وماذا تقرأ {/* #nav-motion */}
+
+ينمو إطار العرض من مُشغِّله بتكبير السطح المنبثق وظهوره التدريجي خلال `--ok-dur-menu`، ويُحرّك عرضه وارتفاعه ومكانه وهو يتبع العنصر المفتوح. واللوحة التي تفسح لأخرى تنزلق خارجة بالطريقة التي تدخل بها الأخرى، ٣rem على امتداد السطر، و`--ok-dir` يعكس ذلك في الصفحات من اليمين إلى اليسار. وتحت تقليل الحركة يصير `--ok-dur-menu` ميلي ثانية واحدة، فتتبدّل اللوحات وتُغلق فورًا.
+
+يتنقل Tab بين المُشغِّلات والروابط بالترتيب. و Enter أو Space على مُشغِّل يفتح لوحته ويترك التركيز عليه، وTab من مُشغِّل مفتوح ينتقل إلى اللوحة أينما رُسمت. وEscape يغلق اللوحة ويعيد التركيز إلى مُشغِّلها، وخروج التركيز من التنقل يغلقها. وعلى امتداد الشريط تنتقل الأسهم بين العناصر (لأعلى ولأسفل في القائمة العمودية)، وتنعكس في النص من اليمين إلى اليسار؛ وHome وEnd يذهبان إلى الأول والأخير، والسهم لأسفل يفتح لوحة المُشغِّل وينتقل إليها. وفي اللوحة تنتقل الأسهم بين الروابط. وشاشات اللمس بلا تأشير: نقرة تفتح لوحة ونقرة أخرى تغلقها.
+
 ## الحركة {/* #motion */}
 
 يخرج السطح المنبثق من مُشغِّله: يكبر من ٠٫٩٦ إلى ١، وينزلق ٤px من الجهة التي هبط عليها، ويظهر تدريجيًا، خلال `--ok-dur-menu` (٢٠٠ ميلي ثانية). ويخرج أسرع، في ٦٥٪ من ذلك الوقت. وهذه هي أداة `ok-popup` من الأساس، التي تستخدمها النافذة المنبثقة وبقية المنبثقات أيضًا؛ وللورقة السفلية حركتها الخاصة.
@@ -377,6 +539,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu
 - **الاختصارات** تُعلَن عبر `aria-keyshortcuts` ويقرؤها قارئ الشاشة؛ والمفاتيح المعروضة مخفية عنه حتى لا تُقرأ مرتين.
 - **العناصر قيد التنفيذ** `aria-busy` و`aria-disabled`، مع رسالة منطوقة بعد ثانية.
 - المُشغِّل الذي أيقونته فقط يحتاج `aria-label`، وكذلك العنصر الذي أيقونته فقط.
+- قائمة التنقل معلم `<nav>` فيه أزرار تُفصح عن لوائح روابط، لا دور `menu`؛ انظر [مفاتيحها](#nav-motion).
 - السطح المنبثق `text-popover-foreground` على `bg-popover` بحافة border-strong، وهو الزوج نفسه الذي تستخدمه البطاقات، في الفاتح والداكن.
 
 ## RTL {/* #rtl */}
@@ -412,3 +575,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu
 ### أي جهة أستخدم لتعمل بالعربية؟ {/* #faq-7 */}
 
 استخدم القيمتين المنطقيتين inline-start وinline-end للجهة، وstart وend للمحاذاة. يحلّها UI SDK من اتجاه الصفحة، فتصلح قيمة واحدة بالإنجليزية والعربية، والقوائم الفرعية ومفاتيح الأسهم تتبعه أصلًا.
+
+### ما الفرق بين القائمة وقائمة التنقل؟ {/* #faq-8 */}
+
+القائمة تنفّذ إجراءات مثل إعادة التسمية أو الحذف وتُغلق بعد واحد منها. وقائمة التنقل هي التنقل الرئيسي لموقع: صف مُشغِّلات تفتح لوحات روابط إلى صفحات، وهي `<nav>` من أزرار إفصاح تتنقّل فيها بـ Tab كأي روابط. استخدم القائمة للأوامر وقائمة التنقل للأماكن.

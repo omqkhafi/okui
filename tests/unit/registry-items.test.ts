@@ -257,6 +257,7 @@ describe("registry items", () => {
     expect(byName["menu"]?.files?.map((file) => file.target)).toEqual(["components/okui/menu.tsx"]);
     // The Menubar is a part of Menu, not an item of its own.
     expect(byName["menubar"]).toBeUndefined();
+    expect(byName["navigation-menu"]).toBeUndefined();
   });
 
   test("popover depends on the foundation, icon and button, and installs one file", () => {

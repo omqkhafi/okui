@@ -19,6 +19,21 @@ import ExampleMenubarController from "./menubar-controller";
 import ExampleMenubarOptions from "./menubar-options";
 import ExampleMenubarVariants from "./menubar-variants";
 import ExampleMenubarVertical from "./menubar-vertical";
+import ExampleNavClickOnly from "./nav-click-only";
+import ExampleNavCloseOnSelect from "./nav-close-on-select";
+import ExampleNavControlled from "./nav-controlled";
+import ExampleNavController from "./nav-controller";
+import ExampleNavDelay from "./nav-delay";
+import ExampleNavIndicator from "./nav-indicator";
+import ExampleNavKeepMounted from "./nav-keep-mounted";
+import ExampleNavLinkAndPanel from "./nav-link-and-panel";
+import ExampleNavLinkComponent from "./nav-link-component";
+import ExampleNavNested from "./nav-nested";
+import ExampleNavNoViewport from "./nav-no-viewport";
+import ExampleNavVariants from "./nav-variants";
+import ExampleNavVertical from "./nav-vertical";
+import ExampleNavViewportPlacement from "./nav-viewport-placement";
+import ExampleNavigationMenu from "./navigation-menu";
 import ExampleOffsets from "./offsets";
 import ExamplePending from "./pending";
 import ExamplePresets from "./presets";
@@ -52,6 +67,21 @@ export const examples = {
   "menubar-options": ExampleMenubarOptions,
   "menubar-variants": ExampleMenubarVariants,
   "menubar-vertical": ExampleMenubarVertical,
+  "nav-click-only": ExampleNavClickOnly,
+  "nav-close-on-select": ExampleNavCloseOnSelect,
+  "nav-controlled": ExampleNavControlled,
+  "nav-controller": ExampleNavController,
+  "nav-delay": ExampleNavDelay,
+  "nav-indicator": ExampleNavIndicator,
+  "nav-keep-mounted": ExampleNavKeepMounted,
+  "nav-link-and-panel": ExampleNavLinkAndPanel,
+  "nav-link-component": ExampleNavLinkComponent,
+  "nav-nested": ExampleNavNested,
+  "nav-no-viewport": ExampleNavNoViewport,
+  "nav-variants": ExampleNavVariants,
+  "nav-vertical": ExampleNavVertical,
+  "nav-viewport-placement": ExampleNavViewportPlacement,
+  "navigation-menu": ExampleNavigationMenu,
   offsets: ExampleOffsets,
   pending: ExamplePending,
   presets: ExamplePresets,

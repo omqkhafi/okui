@@ -202,6 +202,7 @@ export type Messages = {
   imageCropperSelectionValue: (crop: {
     width: number;
     height: number;
+  navigationMenu: string;
     x: number;
     y: number;
   }) => string;
@@ -502,6 +503,7 @@ export const en: Messages = {
     alpha: "Opacity",
   },
   colorArea: "Color area",
+  navigationMenu: "Main navigation",
   colorAreaValue: (x, y) => `${x}, ${y}`,
   colorInput: "Color value",
   colorEyeDropper: "Pick a color from the screen",
@@ -785,6 +787,7 @@ export const ar: Messages = {
   timeAfter: (time) => `اختر وقتًا في ${time} أو قبله.`,
   datePresets: "اختصارات",
   presetToday: "اليوم",
+  navigationMenu: "التنقل الرئيسي",
   presetTomorrow: "غدًا",
   presetYesterday: "أمس",
   presetNextWeek: "بعد أسبوع",

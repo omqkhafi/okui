@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowRight01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, ArrowRight01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import {
   createMenuController,
   Menu as MenuPrimitive,
@@ -25,6 +25,22 @@ import {
   type MenuProps as MenuPrimitiveProps,
 } from "@ui-sdk/react/menu";
 import { createMenubarController, Menubar as MenubarPrimitive } from "@ui-sdk/react/menubar";
+import {
+  createNavigationMenuController,
+  NavigationMenu as NavigationMenuPrimitive,
+  NavigationMenuContent as NavigationMenuContentPrimitive,
+  NavigationMenuIndicator as NavigationMenuIndicatorPrimitive,
+  NavigationMenuItem as NavigationMenuItemPrimitive,
+  NavigationMenuLink as NavigationMenuLinkPrimitive,
+  NavigationMenuLinkIcon as NavigationMenuLinkIconPrimitive,
+  NavigationMenuList as NavigationMenuListPrimitive,
+  NavigationMenuTrigger as NavigationMenuTriggerPrimitive,
+  NavigationMenuViewport as NavigationMenuViewportPrimitive,
+  type NavigationMenuContentState,
+  type NavigationMenuProps as NavigationMenuPrimitiveProps,
+  type NavigationMenuState,
+  type NavigationMenuViewportProps,
+} from "@ui-sdk/react/navigation-menu";
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
@@ -609,8 +625,343 @@ function Menubar({
   );
 }
 
+// A NavigationMenu is the other kind of menu: the main links of a site, grouped into panels that open
+// from a row of triggers. Its panels hold ordinary links, not actions, so it is a <nav> with
+// disclosure buttons, not a `role="menu"`. It lives in this file because it shares the popup's look,
+// the nested radius and the field variants with the Menu, and is the same family: pick a Menu for
+// actions, a NavigationMenu for places.
+type NavContextValue = {
+  variant: FieldVariant;
+  orientation: "horizontal" | "vertical";
+  viewport: boolean;
+};
+
+const NavContext = React.createContext<NavContextValue | null>(null);
+// True inside a panel, where a link is a row of it; outside, a link is an item of the bar.
+const PanelContext = React.createContext(false);
+
+// One viewport holds whichever panel is open, takes its size and moves to its trigger. Its box
+// is the popup's, and the width and height follow --viewport-width and --viewport-height, clipped so a
+// panel sliding in or out stays inside. The enter and exit are the popup's (a scale and a fade) over
+// --ok-dur-menu, which is 1ms under reduced motion.
+const NAV_VIEWPORT = [
+  "group/viewport ok-text pointer-events-auto m-0 box-border h-(--viewport-height) w-(--viewport-width) max-w-[calc(100vw-1rem)] origin-(--transform-origin) overflow-hidden rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover text-sm text-popover-foreground shadow-md outline-none",
+  "[--ok-edge:var(--border-strong,var(--border))] [--panel-height:var(--available-height)]",
+  "transition-[width,height,inset,opacity,scale] duration-(--ok-dur-menu) ease-out data-starting-style:scale-(--ok-popup-scale) data-starting-style:opacity-0 data-ending-style:scale-(--ok-popup-scale) data-ending-style:opacity-0",
+].join(" ");
+
+// A panel in the viewport sits at its corner with its own width, so the viewport can take its size;
+// the padding is the panel's, not the viewport's. A panel that gives way to another slides out the
+// way the other comes in, 3rem along the line: --ok-dir turns that around in RTL pages.
+const NAV_PANEL_IN_VIEWPORT = [
+  "absolute top-0 start-0 w-max min-w-48 max-w-[calc(100vw-1rem)] max-h-(--panel-height) overflow-y-auto overscroll-contain p-(--ok-menu-pad) outline-none",
+  "transition-[translate,opacity] duration-(--ok-dur-menu) ease-out data-starting-style:opacity-0 data-ending-style:opacity-0",
+  "data-[motion=from-end]:data-starting-style:translate-x-[calc(3rem*var(--ok-dir))] data-[motion=to-end]:data-ending-style:translate-x-[calc(3rem*var(--ok-dir))]",
+  "data-[motion=from-start]:data-starting-style:translate-x-[calc(-3rem*var(--ok-dir))] data-[motion=to-start]:data-ending-style:translate-x-[calc(-3rem*var(--ok-dir))]",
+].join(" ");
+
+// A panel with no viewport is a popup like a Menu's.
+const NAV_PANEL_POPUP = "overflow-y-auto";
+
+// The lists of links in a panel are plain: the page's own list styles (a marker, a margin, a space
+// between items) stay out.
+const NAV_PAD =
+  "[--ok-menu-inset:2.125rem] [--ok-menu-pad:0.375rem] [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_li]:m-0";
+
+// What a trigger or a top-level link looks like: a flat button of the bar that fills while hovered
+// or open. Inside a panel (a nested menu) it is a row of that panel instead.
+const NAV_ITEM = [
+  "ok-text group/trigger inline-flex shrink-0 items-center gap-1.5 text-sm font-medium whitespace-nowrap text-foreground no-underline outline-none select-none ok-focus-ring",
+  "hover:bg-accent hover:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground data-current:bg-accent data-current:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
+  "[&_svg]:size-4 [&_svg]:shrink-0",
+].join(" ");
+
+const NAV_ITEM_BAR =
+  "h-9 rounded-(--ok-radius-control) px-3 group-data-[orientation=vertical]/list:flex-1 group-data-[orientation=vertical]/list:justify-between";
+
+const NAV_ITEM_ROW =
+  "min-h-8 flex-1 justify-between rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-1.5";
+
+// A link in a panel: a row with a title and, under it, a hint. A link with an icon puts it first.
+const NAV_LINK = [
+  "ok-text flex items-center gap-2 rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-2 text-sm leading-snug font-medium text-popover-foreground no-underline outline-none select-none ok-focus-ring",
+  "hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground data-current:bg-accent data-current:text-accent-foreground",
+  "[&:has([data-slot=hint])]:flex-col [&:has([data-slot=hint])]:items-start [&:has([data-slot=hint])]:gap-0.5",
+  "group-data-has-icons/panel:[&:not([data-has-icon])]:ps-(--ok-menu-inset)",
+  "[&_svg]:size-4 [&_svg]:shrink-0",
+  "[&_[data-slot=hint]]:line-clamp-2 [&_[data-slot=hint]]:text-xs [&_[data-slot=hint]]:font-normal [&_[data-slot=hint]]:text-muted-foreground",
+].join(" ");
+
+type NavViewportOptions = Pick<
+  NavigationMenuViewportProps,
+  | "side"
+  | "align"
+  | "sideOffset"
+  | "alignOffset"
+  | "collisionPadding"
+  | "arrowPadding"
+  | "anchor"
+  | "container"
+>;
+
+type NavigationMenuProps<T extends string = string> = Omit<
+  NavigationMenuPrimitiveProps<T>,
+  "className" | "children"
+> & {
+  className?: string;
+  children?: Children<NavigationMenuState<T>>;
+  /** How the panels look: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  variant?: FieldVariant;
+  /**
+   * `true` (the default, except in a nested menu) opens every panel in one viewport that resizes and
+   * moves to the open trigger; `false` gives each panel its own popup against its trigger. An object
+   * is the viewport's placement: `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding`
+   * and `anchor`, where an anchor of the whole bar keeps the dropdown in one place.
+   */
+  viewport?: boolean | NavViewportOptions;
+  /** A line under the open trigger, or under the current page's link while every panel is closed. `{ followHover: true }` also follows the pointer. */
+  indicator?: boolean | { followHover?: boolean };
+};
+
+/**
+ * The main links of a site, grouped into panels that open from a row of triggers, as in a header.
+ * Pointing at a trigger opens its panel (`openOnHover={false}` makes it click only), and a press, Enter,
+ * Space or the arrow key down opens it too. It follows the disclosure navigation pattern, a `<nav>`
+ * of buttons that show lists of links, so Tab moves through everything in order and the arrow keys
+ * add to it; the ones along the bar are reversed in RTL pages. Name it with `aria-label`; it has
+ * "Main navigation" in the page's language when it has none. Use a `Menu` for actions instead.
+ */
+function NavigationMenu<T extends string = string>({
+  className,
+  variant: own,
+  viewport,
+  indicator = false,
+  orientation,
+  children,
+  "aria-label": ariaLabel,
+  "aria-labelledby": labelledBy,
+  ...props
+}: NavigationMenuProps<T>) {
+  const parent = React.useContext(NavContext);
+  const messages = useMessages();
+  const { variant } = useFieldLook({ variant: own ?? parent?.variant });
+  const nested = parent !== null;
+  const withViewport = viewport === undefined ? !nested : viewport !== false;
+  const placement = typeof viewport === "object" ? viewport : undefined;
+  const vertical = orientation === "vertical";
+  const value = React.useMemo<NavContextValue>(
+    () => ({ variant, orientation: vertical ? "vertical" : "horizontal", viewport: withViewport }),
+    [variant, vertical, withViewport],
+  );
+  const extras = (
+    <>
+      {indicator ? (
+        <NavigationMenuIndicatorPrimitive
+          followHover={typeof indicator === "object" ? indicator.followHover : undefined}
+          className="pointer-events-none absolute bottom-(--active-item-bottom) h-0.5 w-(--active-item-width) rounded-full bg-foreground opacity-0 transition-[inset-inline-start,width,opacity] duration-(--ok-dur-menu) ease-out data-visible:opacity-100 data-[orientation=vertical]:hidden ltr:start-(--active-item-left) rtl:start-(--active-item-right)"
+        />
+      ) : null}
+      {withViewport ? (
+        <NavigationMenuViewportPrimitive
+          sideOffset={6}
+          collisionPadding={8}
+          {...placement}
+          data-variant={variant}
+          className={cn(NAV_VIEWPORT, NAV_PAD, POPUP_VARIANT[variant])}
+        />
+      ) : null}
+    </>
+  );
+  return (
+    <NavContext.Provider value={value}>
+      <NavigationMenuPrimitive<T>
+        orientation={orientation}
+        data-variant={variant}
+        aria-label={
+          nested ? ariaLabel : (ariaLabel ?? (labelledBy ? undefined : messages.navigationMenu))
+        }
+        aria-labelledby={labelledBy}
+        {...props}
+        className={cn("relative", nested ? "flex w-full" : "inline-flex max-w-full", className)}
+      >
+        {around(children, undefined, extras)}
+      </NavigationMenuPrimitive>
+    </NavContext.Provider>
+  );
+}
+
+/** The row of top-level items, a list. It takes no props of its own. */
+function NavigationMenuList({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof NavigationMenuListPrimitive>, "className"> & {
+  className?: string;
+}) {
+  return (
+    <NavigationMenuListPrimitive
+      {...props}
+      className={cn(
+        "group/list m-0 flex w-full list-none items-center gap-1 p-0 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+        className,
+      )}
+    />
+  );
+}
+
+/**
+ * One item of the list: a link, or a trigger with the content it opens. `value` names it for the
+ * controlled `value` and the controller; one is made when it is left out. A link and a small
+ * trigger side by side in one item is a link that also opens a panel.
+ */
+function NavigationMenuItem({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof NavigationMenuItemPrimitive>, "className"> & {
+  className?: string;
+}) {
+  return (
+    <NavigationMenuItemPrimitive
+      {...props}
+      className={cn("relative flex items-center", className)}
+    />
+  );
+}
+
+type NavigationMenuTriggerProps = Omit<
+  React.ComponentProps<typeof NavigationMenuTriggerPrimitive>,
+  "className"
+> & {
+  className?: string;
+  /** The arrow at the end that turns while the panel is open: it points down in a bar and toward the panel in a vertical menu. On by default. */
+  chevron?: boolean;
+};
+
+/**
+ * The button that opens its item's panel. Pointing at it opens the panel, and so do a press, Enter,
+ * Space and the arrow key down, which also moves into it. `disabled` stops it opening. A trigger
+ * with only an arrow needs an `aria-label`.
+ */
+function NavigationMenuTrigger({
+  className,
+  chevron = true,
+  children,
+  ...props
+}: NavigationMenuTriggerProps) {
+  const nav = React.useContext(NavContext);
+  const inPanel = React.useContext(PanelContext);
+  const vertical = nav?.orientation === "vertical";
+  const arrow = chevron ? (
+    <Icon
+      icon={vertical ? ArrowRight01Icon : ArrowDown01Icon}
+      size={16}
+      className={cn(
+        "text-muted-foreground transition-transform duration-(--ok-dur-hover)",
+        !vertical && "group-data-open/trigger:rotate-180",
+      )}
+    />
+  ) : undefined;
+  return (
+    <NavigationMenuTriggerPrimitive
+      {...props}
+      className={cn(NAV_ITEM, inPanel ? NAV_ITEM_ROW : NAV_ITEM_BAR, className)}
+    >
+      {around(children, undefined, arrow)}
+    </NavigationMenuTriggerPrimitive>
+  );
+}
+
+type NavigationMenuContentProps = Omit<
+  React.ComponentProps<typeof NavigationMenuContentPrimitive>,
+  "className" | "children"
+> & {
+  className?: string;
+  children?: Children<NavigationMenuContentState>;
+};
+
+/**
+ * The panel of an item, with its links. In the viewport it keeps the width and padding of its own,
+ * so the viewport takes its size, and it slides in the way the other panel gave way. Without a
+ * viewport it is a popup against its trigger and takes `side`, `align`, `sideOffset`,
+ * `alignOffset`, `collisionPadding` and `anchor`. `keepMounted` keeps it in the page while closed
+ * so crawlers have the links, and `hiddenUntilFound` lets find in page open it. Put the lists of
+ * links in it; a nested `NavigationMenu` is a submenu.
+ */
+function NavigationMenuContent({ className, children, ...props }: NavigationMenuContentProps) {
+  const nav = React.useContext(NavContext);
+  const variant = nav?.variant ?? "outline";
+  const inViewport = nav?.viewport ?? true;
+  const wrap = (node: React.ReactNode) => (
+    <PanelContext.Provider value={true}>{node}</PanelContext.Provider>
+  );
+  return (
+    <NavigationMenuContentPrimitive
+      {...(inViewport ? {} : { sideOffset: 6, collisionPadding: 8 })}
+      {...props}
+      data-variant={variant}
+      className={cn(
+        "group/panel",
+        NAV_PAD,
+        inViewport
+          ? NAV_PANEL_IN_VIEWPORT
+          : [POPUP, POPUP_VARIANT[variant], NAV_PANEL_POPUP].join(" "),
+        className,
+      )}
+    >
+      {typeof children === "function"
+        ? (state: NavigationMenuContentState) => wrap(children(state))
+        : wrap(children)}
+    </NavigationMenuContentPrimitive>
+  );
+}
+
+type NavigationMenuLinkProps = Omit<
+  React.ComponentProps<typeof NavigationMenuLinkPrimitive>,
+  "className"
+> & { className?: string };
+
+/**
+ * A link. In a panel it is a row with a title and, in a `data-slot="hint"` element, a hint under
+ * it; at the top of the bar it is an item like a trigger. `current` marks the page you are on with
+ * `aria-current="page"`. Pressing it closes the menu, like after a route change, unless
+ * `closeOnSelect={false}`. Pass your router's link to `render`.
+ */
+function NavigationMenuLink({ className, ...props }: NavigationMenuLinkProps) {
+  const nav = React.useContext(NavContext);
+  const inPanel = React.useContext(PanelContext);
+  return (
+    <NavigationMenuLinkPrimitive
+      {...props}
+      className={cn(
+        inPanel ? NAV_LINK : cn(NAV_ITEM, NAV_ITEM_BAR),
+        nav?.orientation === "vertical" && !inPanel && "flex-1",
+        className,
+      )}
+    />
+  );
+}
+
+/**
+ * An icon in a link, before its text. Screen readers skip it, and `mirror` flips it in RTL
+ * text, for icons that point a way. A panel with an icon in some links lines the others up.
+ */
+function NavigationMenuLinkIcon({
+  className,
+  ...props
+}: React.ComponentProps<typeof NavigationMenuLinkIconPrimitive>) {
+  return (
+    <NavigationMenuLinkIconPrimitive
+      {...props}
+      className={cn(
+        "inline-flex shrink-0 text-muted-foreground [&_svg]:size-4",
+        className as string,
+      )}
+    />
+  );
+}
+
 export {
   createMenubarController,
+  createNavigationMenuController,
   createMenuController,
   Menu,
   Menubar,
@@ -631,6 +982,13 @@ export {
   MenuSubContent,
   MenuSubTrigger,
   MenuTrigger,
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuLinkIcon,
+  NavigationMenuList,
+  NavigationMenuTrigger,
 };
 export type {
   MenuContentProps,
@@ -639,4 +997,8 @@ export type {
   MenuProps,
   MenubarProps,
   MenuTriggerProps,
+  NavigationMenuContentProps,
+  NavigationMenuLinkProps,
+  NavigationMenuProps,
+  NavigationMenuTriggerProps,
 };
