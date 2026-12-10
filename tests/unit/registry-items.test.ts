@@ -73,6 +73,7 @@ describe("registry items", () => {
         "menu",
         "dialog",
         "command",
+        "trigger-menu",
         "toast",
         "drawer",
         ...themeItems().map((item) => item.name),
@@ -279,9 +280,27 @@ describe("registry items", () => {
     ]);
     expect(byName["command"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/command.tsx",
+      "lib/okui/search.ts",
     ]);
     // The palette is a part of Command, not an item of its own.
     expect(byName["command-dialog"]).toBeUndefined();
+  });
+
+  test("trigger-menu depends on the foundation, icon, input and textarea, and shares the search file with command", () => {
+    expect(byName["trigger-menu"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/input",
+      "@okui/textarea",
+    ]);
+    expect(byName["trigger-menu"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+    ]);
+    expect(byName["trigger-menu"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/trigger-menu.tsx",
+      "lib/okui/search.ts",
+    ]);
   });
 
   test("popover depends on the foundation, icon and button, and installs one file", () => {

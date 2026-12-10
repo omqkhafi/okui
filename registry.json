@@ -1285,6 +1285,34 @@
           "path": "registry/okui/components/command.tsx",
           "type": "registry:component",
           "target": "components/okui/command.tsx"
+        },
+        {
+          "path": "registry/okui/lib/search.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/search.ts"
+        }
+      ]
+    },
+    {
+      "name": "trigger-menu",
+      "type": "registry:component",
+      "title": "Trigger Menu",
+      "description": "Suggestions that open at the caret when someone types a trigger such as @, / or # in a Textarea or an Input, and narrow as they type, with the field's three looks and sizes: triggers as data with items as strings, objects, groups or a loader that is aborted when a newer query comes, a filter that folds Arabic diacritics and every form of alef and hamza, rows with icons, hints, keywords and disabled choices, groups and separators, an empty and a loading line, commands that ask for arguments in order with ghost text for the one still to type, items that submit the form, a custom insertion, a trigger that spans words, a pattern or a length, a list placed by side, align, offsets or an anchor, a controlled open state with a shortcut to reopen a dismissed match, a controller to open it, insert at the caret and read the match, an adapter for any editor, a status line that screen readers hear, and a list that moves with a fade and scale that is only a fade under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input", "@okui/textarea"],
+      "files": [
+        {
+          "path": "registry/okui/components/trigger-menu.tsx",
+          "type": "registry:component",
+          "target": "components/okui/trigger-menu.tsx"
+        },
+        {
+          "path": "registry/okui/lib/search.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/search.ts"
         }
       ]
     },

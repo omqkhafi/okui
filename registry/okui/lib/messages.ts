@@ -236,6 +236,12 @@ export type Messages = {
   commandError: string;
   /** The name of the row that lists the pages a Command has open. */
   commandPages: string;
+  /** What screen readers hear once a TriggerMenu choice has been running for a second. */
+  triggerMenuPending: string;
+  /** What a TriggerMenu's status line says when the suggestions could not be loaded. */
+  triggerMenuError: string;
+  /** What a TriggerMenu's status line says beside the number of suggestions: how to choose one. */
+  triggerMenuKeys: string;
   /** The name of the button a Dialog shows in its corner with `showClose`. */
   dialogClose: string;
   /** The name of the region that holds the toasts, a landmark while there are any. */
@@ -543,6 +549,9 @@ export const en: Messages = {
   commandPending: "Still working",
   commandError: "The results could not be loaded",
   commandPages: "Open pages",
+  triggerMenuPending: "Still working",
+  triggerMenuError: "The suggestions could not be loaded",
+  triggerMenuKeys: "Use the up and down arrows to move, and Enter to choose",
   popoverHoverPreview:
     'A Popover with trigger="hover" is a preview of a link: it has no Close part, close button or shortcut. Use a press Popover for those.',
   dialogClose: "Close",
@@ -858,6 +867,9 @@ export const ar: Messages = {
   commandPending: "ما زال العمل جاريًا",
   commandError: "تعذّر تحميل النتائج",
   commandPages: "الصفحات المفتوحة",
+  triggerMenuPending: "ما زال العمل جاريًا",
+  triggerMenuError: "تعذّر تحميل الاقتراحات",
+  triggerMenuKeys: "استخدم السهمين لأعلى ولأسفل للتنقل، وEnter للاختيار",
   popoverHoverPreview:
     'النافذة المنبثقة ذات trigger="hover" معاينة لرابط: ليس فيها جزء إغلاق ولا زر إغلاق ولا اختصار. استخدم النافذة المنبثقة بالنقر لهذه.',
   dialogClose: "إغلاق",

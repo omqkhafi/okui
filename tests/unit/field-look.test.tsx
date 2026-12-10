@@ -16,6 +16,7 @@ import {
 } from "../../registry/okui/components/pagination";
 import { Select, SelectTrigger } from "../../registry/okui/components/select";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
+import { TriggerMenu, TriggerMenuInput } from "../../registry/okui/components/trigger-menu";
 import { Textarea } from "../../registry/okui/components/textarea";
 import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 
@@ -31,6 +32,11 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
     <Command {...p}>
       <CommandInput aria-label="x" />
     </Command>
+  ),
+  TriggerMenu: (p) => (
+    <TriggerMenu triggers={[{ char: "@", items: ["a"] }]} {...p}>
+      <TriggerMenuInput aria-label="x" />
+    </TriggerMenu>
   ),
   Select: (p) => (
     <Select items={[{ value: "a", label: "A" }]} {...p}>

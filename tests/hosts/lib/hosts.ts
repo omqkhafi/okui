@@ -86,6 +86,7 @@ export const ITEMS = [
   "menu",
   "dialog",
   "command",
+  "trigger-menu",
   "toast",
   "drawer",
 ] as const;
@@ -251,6 +252,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigg
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "${h.alias}components/okui/popover";
 import { Menu, MenuCheckboxItem, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger, Menubar } from "${h.alias}components/okui/menu";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "${h.alias}components/okui/command";
+import { TriggerMenu, TriggerMenuInput } from "${h.alias}components/okui/trigger-menu";
 import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
@@ -433,6 +435,9 @@ function Probe() {
           <CommandItem value="open">Open</CommandItem>
         </CommandList>
       </Command>
+      <TriggerMenu triggers={[{ char: "@", items: ["Aisha", "Omar"] }]}>
+        <TriggerMenuInput aria-label="Message" />
+      </TriggerMenu>
       <Drawer side="end">
         <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
         <DrawerContent showClose>

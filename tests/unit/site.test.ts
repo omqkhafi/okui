@@ -282,6 +282,7 @@ describe("navigation and search", () => {
         "/components/input/time",
         "/components/input/group",
         "/components/textarea",
+        "/components/textarea/trigger-menu",
         "/components/select",
         "/components/checkbox",
         "/components/radio-group",
