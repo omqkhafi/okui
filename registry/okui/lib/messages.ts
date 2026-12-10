@@ -147,6 +147,12 @@ export type Messages = {
   /** The name of the indicators, and of one of them. */
   carouselIndicators: string;
   carouselGoTo: (n: number) => string;
+  /** What a screen reader hears for the thumbs of a range Slider. */
+  sliderMinimum: string;
+  sliderMaximum: string;
+  sliderThumb: (n: number, total: number) => string;
+  /** What a Slider warns when a `variant` is asked of what it cannot draw: an upright inline or ruler, a range ruler, or children. */
+  sliderLookFallback: string;
   /** What a Heatmap says for a cell that has no value. */
   heatmapNoData: string;
   /** The low end of a Heatmap's legend. */
@@ -308,6 +314,11 @@ export const en: Messages = {
   carouselPause: "Pause the slideshow",
   carouselIndicators: "Choose a slide",
   carouselGoTo: (n) => `Go to slide ${enCount.format(n)}`,
+  sliderMinimum: "Minimum",
+  sliderMaximum: "Maximum",
+  sliderThumb: (n, total) => `${enCount.format(n)} of ${enCount.format(total)}`,
+  sliderLookFallback:
+    "The inline look is horizontal and the ruler look is one thumb on a horizontal track; a Slider with children keeps its default look.",
   heatmapNoData: "No data",
   heatmapLess: "Less",
   heatmapMore: "More",
@@ -481,6 +492,11 @@ export const ar: Messages = {
   carouselPause: "إيقاف العرض مؤقتًا",
   carouselIndicators: "اختر شريحة",
   carouselGoTo: (n) => `الانتقال إلى الشريحة ${arCount.format(n)}`,
+  sliderMinimum: "الحد الأدنى",
+  sliderMaximum: "الحد الأقصى",
+  sliderThumb: (n, total) => `${arCount.format(n)} من ${arCount.format(total)}`,
+  sliderLookFallback:
+    "الشكل المضمَّن أفقي، والمسطرة مقبض واحد على مسار أفقي، والشريط الذي له أبناء يبقى على شكله الافتراضي.",
   heatmapNoData: "لا بيانات",
   heatmapLess: "أقل",
   heatmapMore: "أكثر",

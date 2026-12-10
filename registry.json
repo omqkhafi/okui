@@ -1181,6 +1181,33 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:component",
+      "title": "Slider",
+      "description": "A number or a range picked by dragging a thumb along a rail, in a default look and six more (inline, stepped, fluid, wave, bubble and ruler), with a press on the rail, arrow keys, Page Up and Down, Home and End: any number of thumbs that never pass each other, a vertical one, a value bubble, ticks and labels, step, large step and a minimum distance between thumbs, a thumb kept inside the rail, number formats in the language of the page, a commit callback, a controller, form submission and read-only and disabled states.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/slider.tsx",
+          "type": "registry:component",
+          "target": "components/okui/slider.tsx"
+        },
+        {
+          "path": "registry/okui/components/slider-styles.tsx",
+          "type": "registry:component",
+          "target": "components/okui/slider-styles.tsx"
+        }
+      ]
+    },
+    {
       "name": "heat",
       "type": "registry:lib",
       "title": "Heat",
