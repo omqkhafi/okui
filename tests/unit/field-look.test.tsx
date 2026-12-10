@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { CodeInput } from "../../registry/okui/components/code-input";
@@ -79,5 +80,18 @@ describe("FieldLookProvider", () => {
       </FieldLookProvider>,
     );
     expect(inner).toBe(html(<Input aria-label="x" variant="bare" focusRing />));
+  });
+});
+
+describe("the popup of a field follows its variant", () => {
+  // The list of countries only exists while open, so its source is what is checked: it must read
+  // the look of the field and draw each variant, as the popup of a Select does.
+  test("PhoneInput's country list takes the variant of the field", () => {
+    const source = readFileSync("registry/okui/components/phone-input.tsx", "utf8");
+    expect(source).toMatch(/useFieldLook\(\{ variant: props\.variant \}\)/);
+    expect(source).toMatch(/data-variant=\{variant\}/);
+    for (const variant of ["outline", "soft", "bare"]) {
+      expect(source).toMatch(new RegExp(`${variant}: "border-`));
+    }
   });
 });

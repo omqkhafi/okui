@@ -26,6 +26,7 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Input, type InputProps } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { endButtonsMargin, squareButtonStyle, startButtonStyle } from "@/lib/okui/inset";
 import { COUNTRIES, countryName, countryOf, type Country } from "@/lib/okui/countries";
@@ -141,8 +142,16 @@ const DIVIDER = (
   />
 );
 
+// The list follows the look of the field as the popup of a Select does: `outline` has an edge and a
+// shadow, `soft` has no edge and a filled surface, and `bare` has neither edge nor shadow.
+const POPUP_LOOK: Record<NonNullable<InputProps["variant"]>, string> = {
+  outline: "border-(--ok-edge) bg-popover shadow-md",
+  soft: "border-transparent bg-secondary shadow-md",
+  bare: "border-transparent bg-popover shadow-none",
+};
+
 const SEARCH_ROW =
-  "flex h-10 shrink-0 items-center gap-2 border-b border-(--ok-edge) px-3 text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0";
+  "flex h-10 shrink-0 items-center gap-2 border-b border-border px-3 text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0";
 
 function CountryPicker({
   country,
@@ -152,6 +161,7 @@ function CountryPicker({
   disabled,
   fixed,
   size = "default",
+  variant,
 }: {
   country: Country;
   list: readonly Country[];
@@ -160,6 +170,8 @@ function CountryPicker({
   disabled?: boolean;
   fixed: boolean;
   size?: InputProps["size"];
+  /** The look of the field, which the list takes as the popup of a Select does. */
+  variant: NonNullable<InputProps["variant"]>;
 }) {
   const messages = useMessages();
   const locale = useLocale();
@@ -250,7 +262,8 @@ function CountryPicker({
           anchor={anchor}
           sideOffset={6}
           align="start"
-          className="ok-popup ok-text pointer-events-auto m-0 flex max-h-(--available-height) w-(--anchor-width) min-w-64 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-0 text-popover-foreground shadow-md whitespace-normal [--ok-edge:var(--border-strong,var(--border))]"
+          data-variant={variant}
+          className={`ok-popup ok-text pointer-events-auto m-0 flex max-h-(--available-height) w-(--anchor-width) min-w-64 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-(--ok-radius-surface) border p-0 text-popover-foreground whitespace-normal [--ok-edge:var(--border-strong,var(--border))] ${POPUP_LOOK[variant]}`}
         >
           <div className={SEARCH_ROW}>
             <Icon icon={Search01Icon} />
@@ -335,6 +348,7 @@ function PhoneInput({
   ...props
 }: PhoneInputProps) {
   const messages = useMessages();
+  const { variant } = useFieldLook({ variant: props.variant });
   const list = useCountries(countries, excludeCountries);
   const pick = React.useCallback(
     (code: string | undefined) => list.find((one) => one.code === code?.toUpperCase()) ?? list[0]!,
@@ -493,6 +507,7 @@ function PhoneInput({
               disabled={disabled}
               fixed={list.length === 1}
               size={props.size}
+              variant={variant}
             />
           }
           suffix={end}
