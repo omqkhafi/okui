@@ -307,6 +307,7 @@ describe("navigation and search", () => {
         "/components/pagination",
         "/components/file-dropzone",
         "/components/signature-pad",
+        "/components/breadcrumb",
         "/components/tree",
         "/components/separator",
         "/components/scroll-area",

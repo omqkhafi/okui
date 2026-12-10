@@ -1741,6 +1741,32 @@
       ]
     },
     {
+      "name": "breadcrumb",
+      "type": "registry:component",
+      "title": "Breadcrumb",
+      "description": "Shows where a page sits in a hierarchy: a named navigation landmark with an ordered list of steps whose last one is the current page and never a link, from a short list of items or from parts of your own. Steps can carry icons, be links through your router or buttons, and a long path folds into a gap that opens the hidden steps as a menu, or scrolls, or wraps, with long labels cut and shown in a tooltip. Chevron, slash, dot or custom separators, three sizes, plain, soft and outlined looks, rounded or pill, muted or primary tone. Everything follows the page direction, arrows included.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/menu",
+        "@okui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/breadcrumb.tsx",
+          "type": "registry:component",
+          "target": "components/okui/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
       "name": "slider",
       "type": "registry:component",
       "title": "Slider",

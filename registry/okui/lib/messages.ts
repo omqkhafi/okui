@@ -211,6 +211,12 @@ export type Messages = {
   paginationGotoSubmit: string;
   /** The name of an ellipsis that jumps. `n` is the page it goes to. */
   paginationJump: (n: string) => string;
+  /** The name of a Breadcrumb that has no `aria-label` of its own. */
+  breadcrumbLabel: string;
+  /** The name of the button that opens the hidden part of a collapsed path. */
+  breadcrumbShowHidden: string;
+  /** What a screen reader hears for a gap that cannot be opened. */
+  breadcrumbMore: string;
   /** What a screen reader hears for the thumbs of a range Slider. */
   sliderMinimum: string;
   sliderMaximum: string;
@@ -787,6 +793,9 @@ export const en: Messages = {
   paginationGoto: "Go to page",
   paginationGotoSubmit: "Go",
   paginationJump: (n) => `Jump to page ${n}`,
+  breadcrumbLabel: "Breadcrumb",
+  breadcrumbShowHidden: "Show hidden path",
+  breadcrumbMore: "More",
   sliderMinimum: "Minimum",
   sliderMaximum: "Maximum",
   sliderThumb: (n, total) => `${enCount.format(n)} of ${enCount.format(total)}`,
@@ -1271,6 +1280,9 @@ export const ar: Messages = {
   paginationGoto: "اذهب إلى صفحة",
   paginationGotoSubmit: "انتقال",
   paginationJump: (n) => `القفز إلى الصفحة ${n}`,
+  breadcrumbLabel: "مسار التنقل",
+  breadcrumbShowHidden: "عرض المسار المخفي",
+  breadcrumbMore: "المزيد",
   sliderMinimum: "الحد الأدنى",
   sliderMaximum: "الحد الأقصى",
   sliderThumb: (n, total) => `${arCount.format(n)} من ${arCount.format(total)}`,

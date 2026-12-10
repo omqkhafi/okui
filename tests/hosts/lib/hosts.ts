@@ -64,6 +64,7 @@ export const ITEMS = [
   "matrix",
   "carousel",
   "pagination",
+  "breadcrumb",
   "slider",
   "scrub-input",
   "meter",

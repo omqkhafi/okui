@@ -856,23 +856,23 @@
   .prose .anchor:focus-visible::after {
     opacity: 1;
   }
-  .prose a:not(.anchor, .card, .related-card) {
+  .prose a:not(.anchor, .card, .related-card, [data-slot]) {
     text-decoration: underline;
     text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
     text-underline-offset: 3px;
     font-weight: 500;
   }
-  .prose a:not(.anchor, .card, .related-card):hover {
+  .prose a:not(.anchor, .card, .related-card, [data-slot]):hover {
     text-decoration-color: currentColor;
   }
   .prose ul:not(.cards, .related-cards, .planned, [data-slot]),
-  .prose ol {
+  .prose ol:not([data-slot]) {
     padding-inline-start: 1.5rem;
   }
   .prose ul:not(.cards, .related-cards, .planned, [data-slot]) {
     list-style: disc;
   }
-  .prose ol {
+  .prose ol:not([data-slot]) {
     list-style: decimal;
   }
   .prose li:not([data-slot]) + li:not([data-slot]) {
