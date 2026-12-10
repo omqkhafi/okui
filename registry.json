@@ -941,6 +941,28 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:component",
+      "title": "Accordion",
+      "description": "Sections opened from their headings: one at a time or several, with always-one-open, three looks (lines, outline, cards), three sizes, icons and descriptions in the trigger, an items shorthand, keep-mounted and find-in-page panels, and a controller. The height travels on a soft or bouncy spring written as a CSS curve.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
+      "files": [
+        {
+          "path": "registry/okui/components/accordion.tsx",
+          "type": "registry:component",
+          "target": "components/okui/accordion.tsx"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",

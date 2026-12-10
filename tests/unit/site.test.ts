@@ -285,6 +285,7 @@ describe("navigation and search", () => {
         "/components/avatar",
         "/components/card",
         "/components/collapsible",
+        "/components/accordion",
         "/components/skeleton",
         "/components/loader",
         "/components/tooltip",

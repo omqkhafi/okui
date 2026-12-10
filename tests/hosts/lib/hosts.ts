@@ -60,6 +60,7 @@ export const ITEMS = [
   "avatar",
   "card",
   "collapsible",
+  "accordion",
   "skeleton",
   "loader",
   "tooltip",
@@ -214,6 +215,7 @@ import { Badge } from "${h.alias}components/okui/badge";
 import { Float } from "${h.alias}components/okui/float";
 import { FloatButton } from "${h.alias}components/okui/float-button";
 import { Card, CardContent, CardHeader, CardTitle, cardTargetClass } from "${h.alias}components/okui/card";
+import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "${h.alias}components/okui/accordion";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "${h.alias}components/okui/collapsible";
 import { Loader } from "${h.alias}components/okui/loader";
 import { Skeleton } from "${h.alias}components/okui/skeleton";
@@ -366,6 +368,14 @@ function Probe() {
         <CollapsibleTrigger>Details</CollapsibleTrigger>
         <CollapsiblePanel keepMounted>More</CollapsiblePanel>
       </Collapsible>
+      <Accordion variant="cards" motion="bouncy" defaultValue={["one"]}>
+        <AccordionItem value="one">
+          <AccordionHeader>
+            <AccordionTrigger>One</AccordionTrigger>
+          </AccordionHeader>
+          <AccordionPanel>First</AccordionPanel>
+        </AccordionItem>
+      </Accordion>
       <Badge variant="success">Ready</Badge>
       <Badge animated contentKey="draft" variant="warning">
         Draft
