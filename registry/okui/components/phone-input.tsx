@@ -102,8 +102,13 @@ type PhoneInputProps = Omit<
    * Left out, it is the grouping of the country if it has one; `false` writes the digits as they
    * are. */
   format?: string | false;
-  /** What `value`, `onValueChange` and the form get: `national` (default) is the digits the person
-   * typed, `e164` is the whole number with its calling code, `+966512345678`. */
+  /** The value comes with the calling code of the country, `+966512345678`, which is what a
+   * server or a messaging service needs. Without it the value is the digits the person typed. It
+   * is the short way to say `valueFormat="e164"`; `valueFormat`, when set, decides. */
+  withCountryCode?: boolean;
+  /** What `value`, `onValueChange` and the form get: `national` is the digits the person typed,
+   * `e164` is the whole number with its calling code. It is `national` unless `withCountryCode`
+   * is set, and it wins over `withCountryCode` when both are. */
   valueFormat?: "national" | "e164";
   /** Buttons at the end that dial the number or open a WhatsApp chat with it, once it is whole.
    * `true` is `"tel"`; a list shows both. Off by default. */
@@ -324,7 +329,7 @@ const actionsOf = (openable: PhoneInputProps["openable"]): readonly PhoneAction[
  * country it opens a list to search; what is typed is the national number, written in groups as it
  * goes. A number pasted with its `+966` or `00966` is read for its country, and a `0` in front of a
  * national number is dropped. The value is the national digits, or the whole number with
- * `valueFormat="e164"`.
+ * `withCountryCode`.
  */
 function PhoneInput({
   value,
@@ -337,7 +342,8 @@ function PhoneInput({
   excludeCountries,
   preferredCountries,
   format,
-  valueFormat = "national",
+  withCountryCode = false,
+  valueFormat: ownValueFormat,
   openable,
   name,
   suffix,
@@ -374,6 +380,7 @@ function PhoneInput({
   const shown = pending || formatNational(digits, template);
   const problem = phoneProblem(country, digits, pending);
   const whole = digits !== "" && problem === null;
+  const valueFormat = ownValueFormat ?? (withCountryCode ? "e164" : "national");
   const outgoing = valueFormat === "e164" ? toE164(country, digits) : digits;
 
   const report = (next: Country, nextDigits: string) => {

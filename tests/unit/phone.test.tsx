@@ -208,6 +208,16 @@ describe("PhoneInput markup", () => {
     expect(national).toContain('<input type="hidden" name="phone" value="501234567"/>');
     expect(national.match(/name="phone"/g)).toHaveLength(1);
     const whole = html({ name: "phone", defaultValue: "501234567", valueFormat: "e164" });
+    // `withCountryCode` is the short way to say the same, and `valueFormat` wins when both are set.
+    expect(html({ name: "phone", defaultValue: "501234567", withCountryCode: true })).toBe(whole);
+    expect(
+      html({
+        name: "phone",
+        defaultValue: "501234567",
+        withCountryCode: true,
+        valueFormat: "national",
+      }),
+    ).toBe(html({ name: "phone", defaultValue: "501234567" }));
     expect(whole).toContain('name="phone" value="+966501234567"');
     expect(html({ defaultValue: "501234567" })).not.toContain('type="hidden"');
   });

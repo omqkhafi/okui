@@ -20,7 +20,7 @@ related:
 ```tsx
 import { PhoneInput } from "@/components/okui/phone-input";
 
-<PhoneInput aria-label="Phone" defaultCountry="SA" valueFormat="e164" onValueChange={setPhone} />;
+<PhoneInput aria-label="Phone" defaultCountry="SA" withCountryCode onValueChange={setPhone} />;
 ```
 
 `type="tel"` على `Input` حقل نص عادي بلوحة أرقام الهاتف: يُقرأ من اليسار إلى اليمين، ويكتب الأرقام غربية، ويقبل كل خيارات حقل النص. أما الرقم مع دولته فهو `PhoneInput`، وهو `Input` ويضيف الخيارات التالية. مفتاح الدولة عند البداية، ومع أكثر من دولة يفتح قائمة يُبحث فيها باسم الدولة، بلغة الصفحة، أو بمفتاحها. وما يُكتب هو الرقم المحلي، يُكتب مجمّعًا أثناء الكتابة.
@@ -42,7 +42,8 @@ import { PhoneInput } from "@/components/okui/phone-input";
 | `excludeCountries`   | `string[]`                                                  | بلا                                   | دول تُحذف من القائمة.                                                                                              |
 | `preferredCountries` | `string[]`                                                  | بلا                                   | دول تظهر أولًا في مجموعة خاصة بها وبهذا الترتيب. و`GULF_COUNTRIES` من `@/lib/okui/countries` هي دول الخليج الست.   |
 | `format`             | `string \| false`                                           | تجميع الدولة                          | كيف تُجمَّع الأرقام أثناء الكتابة: `#` رقم، وما سواه يُكتب كما هو. و`false` يكتب الأرقام كما هي.                      |
-| `valueFormat`        | `"national" \| "e164"`                                      | `"national"`                          | ما يستلمه `value` و`onValueChange` والنموذج: الأرقام المكتوبة، أو الرقم كاملًا بمفتاحه `+966501234567`.            |
+| `withCountryCode`    | `boolean`                                                   | `false`                               | تأتي القيمة بمفتاح الدولة `+966501234567`، وهو ما يحتاجه الخادم أو خدمة الرسائل. وبدونه تكون الأرقام المكتوبة.    |
+| `valueFormat`        | `"national" \| "e164"`                                      | `"national"`                          | الخيار نفسه بقيمتيه `"national"` و`"e164"`، لحين تضبطه من متغير. وهو الأقوى إن اجتمع مع `withCountryCode`.        |
 | `value`              | `string`                                                    | بلا                                   | الرقم، بالصيغة التي يقولها `valueFormat`. والرقم الذي يبدأ بـ`+` أو `00` يُقرأ لدولته.                             |
 | `defaultValue`       | `string`                                                    | بلا                                   | الرقم قبل أن يُكتب شيء.                                                                                            |
 | `onValueChange`      | `(value: string, phone: PhoneNumber) => void`               | بلا                                   | يُستدعى بالرقم وبكل ما يُعرف عنه: `country` و`dialCode` و`national` و`e164` و`valid`.                               |
@@ -101,15 +102,19 @@ import { PhoneInput } from "@/components/okui/phone-input";
 
 ### القيمة {/* #phone-value */}
 
-القيمة هي الرقم المحلي، الأرقام التي كتبها الشخص، وهي ما يستلمه النموذج. و`valueFormat="e164"` يجعلها الرقم كاملًا بمفتاحه، وهو ما يحتاجه الخادم أو خدمة الرسائل. ويستلم `onValueChange` الرقم وكل ما يُعرف عنه، بأي صيغة كان.
+القيمة هي الرقم المحلي، الأرقام التي كتبها الشخص، وهي ما يستلمه النموذج. و`withCountryCode` يجعلها الرقم كاملًا بمفتاحه، وهو ما يحتاجه الخادم أو خدمة الرسائل. و`valueFormat` يسمّي الاختيار نفسه، `"national"` أو `"e164"`، حين يأتي من متغير، وهو الأقوى إن اجتمعا. ويستلم `onValueChange` الرقم وكل ما يُعرف عنه، بأي صيغة كان.
 
 #### محلي {/* #phone-value-national */}
 
 <ComponentPreview name="input/phone-value-national" />
 
-#### رقم كامل {/* #phone-value-e164 */}
+#### مفتاح الدولة {/* #phone-value-country-code */}
 
-<ComponentPreview name="input/phone-value-e164" />
+<ComponentPreview name="input/phone-value-country-code" />
+
+#### صيغة القيمة {/* #phone-value-format */}
+
+<ComponentPreview name="input/phone-value-format" />
 
 ### الفحص {/* #phone-validity */}
 
@@ -146,7 +151,7 @@ import { PhoneInput } from "@/components/okui/phone-input";
 
 ### أي قيمة يعطيها PhoneInput للنموذج؟ {/* #faq-1 */}
 
-الرقم المحلي، أي الأرقام التي كتبها الشخص. ويجعله `valueFormat="e164"` الرقم كاملًا برمز الاتصال، وهو ما يحتاجه الخادم أو خدمة المراسلة.
+الرقم المحلي، أي الأرقام التي كتبها الشخص. ويجعله `withCountryCode` الرقم كاملًا برمز الاتصال، وهو ما يحتاجه الخادم أو خدمة المراسلة.
 
 ### هل يتحقق PhoneInput أن الرقم موجود؟ {/* #faq-2 */}
 

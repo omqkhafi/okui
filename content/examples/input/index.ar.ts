@@ -130,7 +130,8 @@ import ExamplePhoneOpenBoth from "./phone-open-both.ar";
 import ExamplePhoneOpenTel from "./phone-open-tel.ar";
 import ExamplePhoneOpenWhatsapp from "./phone-open-whatsapp.ar";
 import ExamplePhonePreferred from "./phone-preferred.ar";
-import ExamplePhoneValueE164 from "./phone-value-e164.ar";
+import ExamplePhoneValueCountryCode from "./phone-value-country-code.ar";
+import ExamplePhoneValueFormat from "./phone-value-format.ar";
 import ExamplePhoneValueNational from "./phone-value-national.ar";
 import ExampleReadOnly from "./read-only.ar";
 import ExampleSearchAll from "./search-all.ar";
@@ -327,7 +328,8 @@ export const examples = {
   "phone-open-tel": ExamplePhoneOpenTel,
   "phone-open-whatsapp": ExamplePhoneOpenWhatsapp,
   "phone-preferred": ExamplePhonePreferred,
-  "phone-value-e164": ExamplePhoneValueE164,
+  "phone-value-country-code": ExamplePhoneValueCountryCode,
+  "phone-value-format": ExamplePhoneValueFormat,
   "phone-value-national": ExamplePhoneValueNational,
   "read-only": ExampleReadOnly,
   "search-all": ExampleSearchAll,

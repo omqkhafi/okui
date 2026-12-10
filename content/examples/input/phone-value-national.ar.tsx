@@ -1,23 +1,16 @@
-"use client";
-
-import { useState } from "react";
-
 import { PhoneInput } from "@/components/okui/phone-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputPhoneValueNationalExample() {
-  const [value, setValue] = useState("");
+  const outcome = useOutcome(); // @outcome
   return (
-    <div className="flex w-full max-w-xs flex-col gap-2">
+    <div className="w-full max-w-xs">
       <PhoneInput
+        onValueChange={outcome} // @outcome
         fullWidth
         aria-label="الهاتف"
-
-        onValueChange={setValue}
         placeholder="50 000 0000"
       />
-      <output dir="ltr" className="text-sm text-muted-foreground">
-        {value || "…"}
-      </output>
     </div>
   );
 }
