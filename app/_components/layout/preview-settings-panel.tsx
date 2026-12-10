@@ -186,8 +186,6 @@ export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
   return (
     <>
       <div className="settings-body">
-        <p className="settings-note">{m.previewControlsNote}</p>
-
         {presets.length > 0 ? (
           <fieldset className="setting">
             <legend>

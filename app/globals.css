@@ -1384,6 +1384,7 @@
     }
   }
   .sheet.settings-sheet {
+    inline-size: min(27rem, 94vw);
     padding: 0;
     overflow: hidden;
   }
@@ -1398,6 +1399,17 @@
     gap: 0.5rem;
     padding: 0.75rem 1.25rem;
     border-block-end: 1px solid var(--border);
+  }
+  /* With a description under the title the icon sits at the top, level with the title; a title
+     alone is centered with the icon. */
+  .settings-head:has(.settings-note) > svg:first-child {
+    align-self: start;
+    margin-block-start: 0.125rem;
+  }
+  .settings-heading {
+    display: grid;
+    gap: 0.125rem;
+    min-inline-size: 0;
   }
   .settings-title {
     font-size: 0.875rem;

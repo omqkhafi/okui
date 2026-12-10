@@ -68,7 +68,10 @@ export function PreviewSettingsMenu({ locale }: { locale: Locale }) {
       >
         <div className="settings-head">
           <Icon icon={PaintBoardIcon} className="size-5" />
-          <p className="settings-title">{m.previewControls}</p>
+          <div className="settings-heading">
+            <p className="settings-title">{m.previewControls}</p>
+            <p className="settings-note">{m.previewControlsNote}</p>
+          </div>
           <button
             type="button"
             className={`${CONTROL_ICON} ms-auto`}
