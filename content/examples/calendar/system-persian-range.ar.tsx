@@ -9,7 +9,6 @@ export default function CalendarSystemPersianRangeExample() {
       calendar="persian"
       aria-label="التقويم الفارسي"
       mode="range"
-      className="rounded-xl border border-border p-3"
       defaultValue={["2026-11-12", "2026-11-18"]}
     />
   );

@@ -6,7 +6,6 @@ export default function CalendarReadOnlyExample() {
   return (
     <Calendar
       onValueChange={outcome} // @outcome
-      className="rounded-xl border border-border p-3"
       readOnly
       defaultValue="2026-11-12"
     />

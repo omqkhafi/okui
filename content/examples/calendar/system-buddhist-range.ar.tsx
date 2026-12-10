@@ -9,7 +9,6 @@ export default function CalendarSystemBuddhistRangeExample() {
       calendar="buddhist"
       aria-label="التقويم البوذي"
       mode="range"
-      className="rounded-xl border border-border p-3"
       defaultValue={["2026-11-12", "2026-11-18"]}
     />
   );

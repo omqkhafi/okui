@@ -8,7 +8,6 @@ export default function CalendarSystemEthiopicExample() {
       onValueChange={outcome} // @outcome
       calendar="ethiopic"
       aria-label="التقويم الإثيوبي"
-      className="rounded-xl border border-border p-3"
       defaultValue="2026-11-12"
     />
   );

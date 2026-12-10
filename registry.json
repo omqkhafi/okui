@@ -1105,6 +1105,11 @@
           "path": "registry/okui/lib/calendar-system.tsx",
           "type": "registry:lib",
           "target": "lib/okui/calendar-system.tsx"
+        },
+        {
+          "path": "registry/okui/lib/calendar-look.tsx",
+          "type": "registry:lib",
+          "target": "lib/okui/calendar-look.tsx"
         }
       ]
     },

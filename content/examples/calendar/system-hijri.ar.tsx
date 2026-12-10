@@ -8,7 +8,6 @@ export default function CalendarSystemHijriExample() {
       onValueChange={outcome} // @outcome
       calendar="hijri"
       aria-label="التقويم الهجري"
-      className="rounded-xl border border-border p-3"
       defaultValue="2026-11-12"
     />
   );

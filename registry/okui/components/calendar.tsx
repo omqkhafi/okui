@@ -4,6 +4,7 @@
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import {
   Calendar as CalendarPrimitive,
+  createCalendarController,
   CalendarDay,
   CalendarGrid,
   CalendarHeading,
@@ -19,47 +20,37 @@ import {
 } from "@ui-sdk/react/calendar";
 import * as React from "react";
 
-import { buttonVariants } from "@/components/okui/button";
+import { Button, buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import type { CalendarSystemName } from "@/lib/okui/calendar-system";
+import { SIZE, SelectionGlide, dayMarks, type CalendarSize } from "@/lib/okui/calendar-look";
 import { cn } from "@/lib/utils";
 
 // The calendars of other systems are drawn by DayPicker, from a file and a package that load only
 // when `calendar` names one, so a Gregorian calendar carries none of it.
 const CalendarSystem = React.lazy(() => import("@/lib/okui/calendar-system"));
 
-type CalendarSize = "sm" | "default" | "lg";
-
-// The side of a day and of a weekday column. A day is a square, so a stretch of days in a range
-// meets at the edges with no gap.
-const SIZE: Record<CalendarSize, { day: string; head: string }> = {
-  sm: { day: "size-8 text-[0.8rem]", head: "w-8" },
-  default: { day: "size-9 text-sm", head: "w-9" },
-  lg: { day: "size-11 text-base", head: "w-11" },
-};
-
-const DAY = [
-  "ok-focus-ring relative table-cell cursor-pointer select-none rounded-(--ok-radius-control) border-2 border-transparent bg-transparent bg-clip-padding p-0 text-center align-middle font-normal tabular-nums text-foreground",
-  "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "hover:bg-accent hover:text-accent-foreground",
-  // Today has a dot under its number, in the color of the text, so it shows on a chosen day too. The
-  // figures sit about a pixel right of their box's middle, so the dot moves by that to sit under them.
-  "data-today:font-semibold data-today:after:absolute data-today:after:inset-x-0 data-today:after:bottom-1 data-today:after:mx-auto data-today:after:size-1 data-today:after:rounded-full data-today:after:bg-current data-today:after:content-[''] data-today:after:translate-x-px",
-  "data-outside:text-muted-foreground",
-  "data-selected:bg-primary data-selected:text-primary-foreground data-selected:hover:bg-primary data-selected:hover:text-primary-foreground",
-  "data-unavailable:text-muted-foreground data-unavailable:line-through",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-40 data-disabled:hover:bg-transparent",
-  // A range is one band: its middle is the soft fill, its ends are chosen days with the corners
-  // that face outward rounded and the ones that face the band square. Every day has a clear 2px edge
-  // so two chosen days never touch; the band drops it on the sides that face the band.
-  "data-range-middle:data-selected:rounded-none data-range-middle:data-selected:bg-accent data-range-middle:data-selected:text-accent-foreground data-range-middle:data-selected:hover:bg-accent",
-  "data-range-middle:border-x-0 data-range-start:border-e-0 data-range-end:border-s-0 data-preview:not-data-range-start:not-data-range-end:border-x-0 data-range-start:rounded-e-none data-range-end:rounded-s-none data-range-start:data-range-end:rounded-(--ok-radius-control)",
-  // The days a range would cover as the pointer moves are the band only: the two ends keep what a chosen
-  // end has, the fill and the rounded outer corners, as the radius setting gives them.
-  "data-preview:not-data-range-start:not-data-range-end:bg-accent/60 data-preview:not-data-range-start:not-data-range-end:rounded-none",
-].join(" ");
+const DAY = (glide: boolean) =>
+  cn(
+    "ok-focus-ring relative table-cell cursor-pointer select-none rounded-(--ok-radius-control-lg) border-2 border-transparent bg-transparent bg-clip-padding p-0 text-center align-middle font-normal tabular-nums text-foreground",
+    "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+    "hover:bg-accent hover:text-accent-foreground",
+    // The figures sit about a pixel right of their box's middle, so the dot of today moves by that to
+    // sit under them.
+    "data-today:after:translate-x-px",
+    dayMarks(glide),
+    "data-unavailable:text-muted-foreground data-unavailable:line-through",
+    // A range is one band: its middle is the soft fill, its ends are chosen days with the corners
+    // that face outward rounded and the ones that face the band square. Every day has a clear 2px edge
+    // so two chosen days never touch; the band drops it on the sides that face the band.
+    "data-range-middle:data-selected:rounded-none data-range-middle:data-selected:bg-accent data-range-middle:data-selected:text-accent-foreground data-range-middle:data-selected:hover:bg-accent",
+    "data-range-middle:border-x-0 data-range-start:border-e-0 data-range-end:border-s-0 data-preview:not-data-range-start:not-data-range-end:border-x-0 data-range-start:rounded-e-none data-range-end:rounded-s-none data-range-start:data-range-end:rounded-(--ok-radius-control-lg)",
+    // The days a range would cover as the pointer moves are the band only: the two ends keep what a chosen
+    // end has, the fill and the rounded outer corners, as the radius setting gives them.
+    "data-preview:not-data-range-start:not-data-range-end:bg-accent/60 data-preview:not-data-range-start:not-data-range-end:rounded-none",
+  );
 
 const NAV = (size: CalendarSize) =>
   buttonVariants({ variant: "ghost", size: size === "lg" ? "icon" : "icon-sm" });
@@ -88,6 +79,13 @@ type BodyProps = {
   fullWidth?: boolean;
   /** What a day shows, from its state. It shows its number by default. */
   renderDay?: (state: CalendarDayState) => React.ReactNode;
+  /**
+   * One circle under the chosen day that glides to the next one. For a single date only: a range
+   * and a list of dates fill their days. Off by default here, on in `Calendar` when it chooses one.
+   */
+  glide?: boolean;
+  /** A button that brings the month of today into view, written "Today". Left out when absent. */
+  onToday?: () => void;
   className?: string;
 };
 
@@ -148,22 +146,19 @@ function CalendarBody({
   size = "default",
   fullWidth = false,
   renderDay,
+  glide = false,
+  onToday,
   className,
 }: BodyProps) {
   const messages = useMessages();
   // Full width drops the width of a day and of a weekday: the table is fixed, so its seven columns
   // are equal, and only the height stays.
-  const { day, head } = fullWidth
-    ? { day: SIZE[size].day.replace(/^size-/, "h-"), head: "" }
-    : SIZE[size];
+  const { day, head } = fullWidth ? { day: SIZE[size].row, head: "" } : SIZE[size];
   return (
-    <div data-slot="calendar-body" className={cn("flex flex-col gap-3", className)}>
-      <div className="flex items-center gap-2">
-        <CalendarPrevious aria-label={messages.previousMonth} className={NAV(size)}>
-          <Icon icon={ArrowLeft01Icon} />
-        </CalendarPrevious>
+    <div data-slot="calendar-body" className={cn("flex flex-col gap-4", className)}>
+      <div className="flex items-center gap-1">
         {selects ? (
-          <div className="flex flex-1 items-center justify-center gap-2">
+          <div className="flex flex-1 items-center justify-start gap-2">
             <CalendarMonthSelect
               aria-label={messages.monthLabel}
               render={(attrs, state) => (
@@ -189,13 +184,29 @@ function CalendarBody({
             />
           </div>
         ) : (
-          <CalendarHeading className="ok-text m-0 flex-1 text-center text-sm font-medium" />
+          <CalendarHeading className="ok-text m-0 flex-1 text-start text-base font-medium" />
         )}
+        {onToday ? (
+          <Button
+            variant="ghost"
+            size={size === "lg" ? "default" : "sm"}
+            className="text-muted-foreground"
+            onClick={onToday}
+          >
+            {messages.presetToday}
+          </Button>
+        ) : null}
+        <CalendarPrevious aria-label={messages.previousMonth} className={NAV(size)}>
+          <Icon icon={ArrowLeft01Icon} />
+        </CalendarPrevious>
         <CalendarNext aria-label={messages.nextMonth} className={NAV(size)}>
           <Icon icon={ArrowRight01Icon} />
         </CalendarNext>
       </div>
-      <div className={cn("flex items-start gap-4", fullWidth && "w-full")}>
+      <SelectionGlide
+        enabled={glide}
+        className={cn("flex items-start gap-4", fullWidth && "w-full")}
+      >
         {Array.from({ length: months }, (_, offset) => (
           <CalendarGrid
             key={offset}
@@ -212,7 +223,7 @@ function CalendarBody({
                 <CalendarWeekday
                   index={index}
                   suppressHydrationWarning
-                  className={cn(head, "h-8 text-xs font-normal text-muted-foreground")}
+                  className={cn(head, "h-9 text-xs font-normal text-muted-foreground")}
                 />
               )}
             </CalendarWeekdays>
@@ -220,16 +231,30 @@ function CalendarBody({
               {(cell) => (
                 // The label of a day is written by Intl too, and Node and a browser can place the
                 // comma differently ("٣١ أكتوبر، ٢٠٢٦" or "٣١ أكتوبر ٢٠٢٦"), so it may differ at hydration.
-                <CalendarDay value={cell.date} className={cn(DAY, day)} suppressHydrationWarning>
+                <CalendarDay
+                  value={cell.date}
+                  className={cn(DAY(glide), day)}
+                  suppressHydrationWarning
+                >
                   {renderDay}
                 </CalendarDay>
               )}
             </CalendarWeeks>
           </CalendarGrid>
         ))}
-      </div>
+      </SelectionGlide>
     </div>
   );
+}
+
+// The card the calendar sits on: as round as a surface, with room around the header and the days.
+const SURFACE =
+  "rounded-(--ok-radius-surface-lg) border border-border bg-card p-4 text-card-foreground";
+
+// Today as an ISO date, in the time zone the calendar counts by.
+function todayIso(today?: string, timeZone?: string) {
+  if (today) return today;
+  return new Intl.DateTimeFormat("sv-SE", { timeZone }).format(new Date());
 }
 
 type CalendarProps = Omit<
@@ -248,6 +273,8 @@ type CalendarProps = Omit<
      * `timeZone`.
      */
     calendar?: "gregorian" | CalendarSystemName;
+    /** Drops the card: its border, fill and padding, for a calendar that sits in one of your own. */
+    bare?: boolean;
     className?: string;
   };
 
@@ -259,39 +286,57 @@ type CalendarProps = Omit<
  */
 function Calendar({
   months = 1,
-  selects,
+  selects = false,
   size,
   fullWidth = true,
   renderDay,
   calendar = "gregorian",
+  fixedWeeks = true,
+  bare = false,
   className,
   ...props
 }: CalendarProps) {
   const language = useLocale();
+  const [own] = React.useState(() => createCalendarController());
+  const surface = bare ? undefined : SURFACE;
   if (calendar !== "gregorian") {
     // Names, digits and direction follow `locale`, or the language of the page.
-    const own = props as Record<string, unknown>;
+    const rest = props as Record<string, unknown>;
     return (
       <React.Suspense
-        fallback={<div className={cn("min-h-72", fullWidth ? "w-full" : "w-64", className)} />}
+        fallback={
+          <div
+            className={cn("min-h-72", fullWidth ? "w-full min-w-80" : "w-64", surface, className)}
+          />
+        }
       >
         <CalendarSystem
-          {...own}
+          {...rest}
           system={calendar}
           months={months}
           selects={selects}
           size={size}
           fullWidth={fullWidth}
-          locale={typeof own.locale === "string" ? own.locale : language}
-          className={className}
+          fixedWeeks={fixedWeeks}
+          locale={typeof rest.locale === "string" ? rest.locale : language}
+          className={cn(surface, className)}
         />
       </React.Suspense>
     );
   }
+  const controller = props.controller ?? own;
+  const choosesOne = props.mode === undefined || props.mode === "single";
   return (
     <CalendarPrimitive
       months={months}
-      className={cn("ok-text text-foreground", fullWidth ? "w-full" : "w-fit", className)}
+      fixedWeeks={fixedWeeks}
+      controller={controller}
+      className={cn(
+        "ok-text text-foreground",
+        fullWidth ? "w-full min-w-80" : "w-fit",
+        surface,
+        className,
+      )}
       {...props}
     >
       <CalendarBody
@@ -300,6 +345,8 @@ function Calendar({
         size={size}
         fullWidth={fullWidth}
         renderDay={renderDay}
+        glide={choosesOne}
+        onToday={() => controller.focus(todayIso(props.today, props.timeZone))}
       />
     </CalendarPrimitive>
   );

@@ -431,7 +431,7 @@ function DatePicker({
             >
               <div className="flex gap-3 group-data-[presentation=sheet]/popup:justify-center">
                 {presets ? <Presets presets={presets} mode={mode} today={today} /> : null}
-                <CalendarBody months={shown} selects={selects} />
+                <CalendarBody months={shown} selects={selects} glide={!range} />
               </div>
             </DatePickerContent>
           </>

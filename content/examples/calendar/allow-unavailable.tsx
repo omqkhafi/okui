@@ -8,7 +8,6 @@ export default function CalendarAllowUnavailableExample() {
   return (
     <Calendar
       onValueChange={outcome} // @outcome
-      className="rounded-xl border border-border p-3"
       mode="range"
       allowUnavailable
       defaultMonth="2026-11"

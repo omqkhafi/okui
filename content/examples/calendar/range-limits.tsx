@@ -6,7 +6,6 @@ export default function CalendarRangeLimitsExample() {
   return (
     <Calendar
       onValueChange={outcome} // @outcome
-      className="rounded-xl border border-border p-3"
       mode="range"
       minDays={2}
       maxDays={5}

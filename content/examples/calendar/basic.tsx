@@ -6,7 +6,6 @@ export default function CalendarBasicExample() {
   return (
     <Calendar
       onValueChange={outcome} // @outcome
-      className="rounded-xl border border-border p-3"
       defaultValue="2026-11-12"
     />
   );

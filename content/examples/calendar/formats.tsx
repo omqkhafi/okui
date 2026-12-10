@@ -8,9 +8,7 @@ export default function CalendarFormatsExample() {
   return (
     <Calendar
       onValueChange={outcome} // @outcome
-      className="rounded-xl border border-border p-3"
       size="sm"
-      selects={false}
       weekdayFormat="two-letter"
       monthFormat="short"
       defaultMonth="2026-11"

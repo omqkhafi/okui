@@ -35,13 +35,7 @@ export default function CalendarControlledExample() {
           Clear
         </button>
       </div>
-      <Calendar
-        className="rounded-xl border border-border p-3"
-        value={value}
-        onValueChange={setValue}
-        month={month}
-        onMonthChange={setMonth}
-      />
+      <Calendar value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} />
     </div>
   );
 }

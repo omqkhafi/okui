@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import type { DayPickerProps } from "@daypicker/react";
+import { Nav as DayPickerNav, useDayPicker, type DayPickerProps } from "@daypicker/react";
 import * as React from "react";
 
-import { buttonVariants } from "@/components/okui/button";
+import { Button, buttonVariants } from "@/components/okui/button";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { SIZE, SelectionGlide, dayMarks } from "@/lib/okui/calendar-look";
 import { cn } from "@/lib/utils";
 
 // The calendars of other systems, drawn by DayPicker (https://daypicker.dev), which the UI SDK
@@ -70,39 +71,39 @@ const fromMonth = (value: string) => fromIso(value.length <= 7 ? `${value}-01` :
 
 // ---- The look ---------------------------------------------------------------------------------
 
-const SIZE: Record<CalendarSize, { day: string; head: string }> = {
-  sm: { day: "size-8 text-[0.8rem]", head: "w-8" },
-  default: { day: "size-9 text-sm", head: "w-9" },
-  lg: { day: "size-11 text-base", head: "w-11" },
-};
-
 // The cell carries the look and the button inside fills it, so a range is one band: the cell reads
 // its state from the `data-*` marks DayPicker puts on it, and the range ends from their classes.
-const DAY = [
-  "group/day relative p-0 text-center align-middle tabular-nums",
-  "rounded-(--ok-radius-control) border-2 border-transparent bg-clip-padding transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "hover:bg-accent hover:text-accent-foreground",
-  "data-today:font-semibold data-today:after:absolute data-today:after:inset-x-0 data-today:after:bottom-1 data-today:after:mx-auto data-today:after:size-1 data-today:after:rounded-full data-today:after:bg-current data-today:after:content-['']",
-  "data-outside:text-muted-foreground",
-  "data-selected:bg-primary data-selected:text-primary-foreground data-selected:hover:bg-primary data-selected:hover:text-primary-foreground",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-40 data-disabled:hover:bg-transparent",
-].join(" ");
+const DAY = (glide: boolean) =>
+  cn(
+    "group/day relative p-0 text-center align-middle tabular-nums",
+    "rounded-(--ok-radius-control-lg) border-2 border-transparent bg-clip-padding transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+    "hover:bg-accent hover:text-accent-foreground",
+    dayMarks(glide),
+  );
 
 const DAY_BUTTON =
   "ok-focus-ring size-full cursor-pointer rounded-[inherit] border-0 bg-transparent p-0 font-[inherit] text-inherit disabled:cursor-not-allowed";
 
-function classNamesFor(size: CalendarSize, selects: boolean, months: number, fullWidth: boolean) {
-  const { day, head } = SIZE[size];
+function classNamesFor(
+  size: CalendarSize,
+  selects: boolean,
+  months: number,
+  fullWidth: boolean,
+  glide: boolean,
+) {
+  const { day, row, head } = SIZE[size];
   return {
     root: cn("ok-text text-foreground", fullWidth ? "w-full" : "w-fit"),
     months: cn("relative flex gap-4", fullWidth ? "flex-nowrap" : "flex-wrap"),
-    month: cn("flex flex-col gap-2", fullWidth && "min-w-0 flex-1"),
-    month_caption: "flex h-9 items-center justify-center",
+    month: cn("flex flex-col gap-4", fullWidth && "min-w-0 flex-1"),
+    month_caption: "flex h-9 items-center justify-start",
     caption_label: cn(
-      "text-sm font-medium",
+      "text-base font-medium",
       selects && "flex items-center gap-1 text-xs [&_svg]:size-3.5",
     ),
-    nav: "absolute inset-x-0 top-0 z-10 flex h-9 items-center justify-between",
+    // The nav is the Today button and the two arrows, at the end of the header; it is out of the
+    // flow, so a caption of several months keeps its place.
+    nav: "",
     button_previous: buttonVariants({
       variant: "ghost",
       size: size === "lg" ? "icon" : "icon-sm",
@@ -117,17 +118,16 @@ function classNamesFor(size: CalendarSize, selects: boolean, months: number, ful
     dropdown: "absolute inset-0 size-full cursor-pointer opacity-0",
     month_grid: cn("ok-text border-separate border-spacing-0", fullWidth && "w-full table-fixed"),
     weekdays: "",
-    weekday: cn("h-8 p-0 text-xs font-normal text-muted-foreground", !fullWidth && head),
+    weekday: cn("h-9 p-0 text-xs font-normal text-muted-foreground", !fullWidth && head),
     weeks: "",
     week: "",
-    day: cn(DAY, fullWidth ? day.replace(/^size-/, "h-") : day),
+    day: cn(DAY(glide), fullWidth ? row : day),
     day_button: DAY_BUTTON,
     range_start: "rounded-e-none border-e-0 data-selected:rounded-e-none data-selected:bg-primary",
     range_end: "rounded-s-none border-s-0 data-selected:rounded-s-none data-selected:bg-primary",
     range_middle:
       "rounded-none border-x-0 data-selected:bg-accent data-selected:text-accent-foreground data-selected:hover:bg-accent",
     hidden: "invisible",
-    ...(months > 1 ? { month_caption: "flex h-9 items-center justify-center" } : null),
   };
 }
 
@@ -177,6 +177,30 @@ function useControlled<T>(value: T | undefined, defaultValue: T) {
   return [value !== undefined ? value : own, setOwn] as const;
 }
 
+// The Today button, and the way to it: the month of today, in the system being drawn.
+const TodayContext = React.createContext<{ date: Date; label: string } | null>(null);
+
+function SystemNav(props: React.ComponentProps<typeof DayPickerNav>) {
+  const { goToMonth } = useDayPicker();
+  const today = React.useContext(TodayContext);
+  const { className: _className, ...rest } = props;
+  return (
+    <div className="absolute end-0 top-0 z-10 flex h-9 items-center gap-1">
+      {today ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="text-muted-foreground"
+          onClick={() => goToMonth(today.date)}
+        >
+          {today.label}
+        </Button>
+      ) : null}
+      <DayPickerNav {...rest} className="flex items-center gap-1" />
+    </div>
+  );
+}
+
 function CalendarSystem({
   system: name,
   mode = "single",
@@ -187,7 +211,7 @@ function CalendarSystem({
   defaultMonth,
   onMonthChange,
   months = 1,
-  selects = months === 1,
+  selects = false,
   min,
   max,
   disabled = false,
@@ -197,7 +221,7 @@ function CalendarSystem({
   locale = "en",
   dir,
   weekStartsOn,
-  fixedWeeks,
+  fixedWeeks = true,
   showOutsideDays,
   today,
   timeZone,
@@ -206,7 +230,8 @@ function CalendarSystem({
   "aria-labelledby": ariaLabelledby,
 }: CalendarSystemProps) {
   const messages = useMessages();
-  const [thisYear] = React.useState(() => new Date().getFullYear());
+  const [now] = React.useState(() => new Date());
+  const thisYear = now.getFullYear();
   const Picker = PICKERS[name];
   const english = locale.toLowerCase().startsWith("en");
   const language = locale.toLowerCase().split("-")[0] ?? "en";
@@ -252,6 +277,7 @@ function CalendarSystem({
   }
 
   const todayDate = today ? fromIso(today) : undefined;
+  const glide = mode === "single";
   const year = todayDate?.getFullYear() ?? thisYear;
   const props: Record<string, unknown> = {
     mode,
@@ -277,7 +303,8 @@ function CalendarSystem({
     today: todayDate,
     timeZone,
     dir: dir ?? (RTL_LANGUAGES.includes(language) ? "rtl" : "ltr"),
-    classNames: classNamesFor(size, selects, months, fullWidth),
+    classNames: classNamesFor(size, selects, months, fullWidth, glide),
+    components: { Nav: SystemNav },
     animate: false,
     // The two buttons are named in the language of the page, as on `Calendar`.
     labels: { labelPrevious: () => messages.previousMonth, labelNext: () => messages.nextMonth },
@@ -290,9 +317,13 @@ function CalendarSystem({
       role={ariaLabel || ariaLabelledby ? "group" : undefined}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledby}
-      className={cn(fullWidth ? "w-full" : "w-fit", className)}
+      className={cn(fullWidth ? "w-full min-w-80" : "w-fit", className)}
     >
-      <Picker {...(props as unknown as DayPickerProps)} english={english} />
+      <TodayContext value={{ date: todayDate ?? now, label: messages.presetToday }}>
+        <SelectionGlide enabled={glide}>
+          <Picker {...(props as unknown as DayPickerProps)} english={english} />
+        </SelectionGlide>
+      </TodayContext>
     </div>
   );
 }

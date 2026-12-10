@@ -5,7 +5,7 @@ import { useOutcome } from "@/docs/outcome"; // @outcome
 export default function CalendarFullWidthExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <div className="w-full max-w-lg rounded-xl border border-border p-3">
+    <div className="w-full max-w-lg">
       <Calendar
         onValueChange={outcome} // @outcome
         defaultValue="2026-11-12"

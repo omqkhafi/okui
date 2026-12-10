@@ -8,7 +8,6 @@ export default function CalendarPageByExample() {
   return (
     <Calendar
       onValueChange={outcome} // @outcome
-      className="rounded-xl border border-border p-3"
       months={2}
       pageBy="page"
       monthFormat="short"

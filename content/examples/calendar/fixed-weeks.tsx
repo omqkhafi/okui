@@ -6,7 +6,6 @@ export default function CalendarFixedWeeksExample() {
   return (
     <Calendar
       onValueChange={outcome} // @outcome
-      className="rounded-xl border border-border p-3"
       fixedWeeks
       showOutsideDays
       defaultMonth="2026-11"

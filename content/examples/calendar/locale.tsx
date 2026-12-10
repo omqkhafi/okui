@@ -9,17 +9,11 @@ export default function CalendarLocaleExample() {
     <div className="grid w-full max-w-2xl items-start gap-4 sm:grid-cols-2">
       <Calendar
         onValueChange={outcome} // @outcome
-        className="rounded-xl border border-border p-3"
         locale="fr-FR"
         defaultMonth="2026-11"
         defaultValue="2026-11-12"
       />
-      <Calendar
-        className="rounded-xl border border-border p-3"
-        locale="ar-EG"
-        defaultMonth="2026-11"
-        defaultValue="2026-11-12"
-      />
+      <Calendar locale="ar-EG" defaultMonth="2026-11" defaultValue="2026-11-12" />
     </div>
   );
 }

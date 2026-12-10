@@ -30,7 +30,6 @@ export default function CalendarControllerExample() {
       </div>
       <Calendar
         onValueChange={outcome} // @outcome
-        className="rounded-xl border border-border p-3"
         controller={calendar}
         defaultMonth="2026-11"
         defaultValue="2026-11-12"

@@ -7,7 +7,6 @@ export default function CalendarSizeSmExample() {
     <Calendar
       onValueChange={outcome} // @outcome
       size="sm"
-      className="rounded-xl border border-border p-3"
       defaultValue="2026-11-12"
     />
   );

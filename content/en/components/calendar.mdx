@@ -51,9 +51,10 @@ Props of the UI SDK Calendar pass through. The ones below are the ones to know.
 | `onMonthChange`    | `(month, details) => void`                                                    | none                                   | Called when the month shown wants to change: the buttons, a key, a press on a day of another month, or a select.                                                                          |
 | `months`           | `number`                                                                      | `1`                                    | How many months are shown side by side.                                                                                                                                                   |
 | `pageBy`           | `"month" \| "page"`                                                           | `"month"`                              | Whether the buttons and keys turn one month or all the months shown.                                                                                                                      |
-| `selects`          | `boolean`                                                                     | `true` for one month                   | A month select and a year select in place of the heading, to jump far, as for a birthday. Off by default when `months` is more than one.                                                  |
+| `selects`          | `boolean`                                                                     | `false`                                | A month select and a year select in place of the heading, to jump far, as for a birthday.                                                                                                 |
 | `size`             | `"sm" \| "default" \| "lg"`                                                   | `"default"`                            | The size of a day.                                                                                                                                                                        |
 | `fullWidth`        | `boolean`                                                                     | `true`                                 | Fills the width it is given: the days share it equally and keep their height. `false` makes it as wide as its days.                                                                       |
+| `bare`             | `boolean`                                                                     | `false`                                | Drops the card the calendar sits on: its border, fill and padding, for one that sits in a container of your own.                                                                          |
 | `renderDay`        | `(state) => ReactNode`                                                        | the day's number                       | What a day shows, from its state: `label`, `date`, `selected`, `today`, `outside`, `disabled` and more.                                                                                   |
 | `min`              | `string`                                                                      | none                                   | The earliest date that can be chosen. Keys and the previous button stop there.                                                                                                            |
 | `max`              | `string`                                                                      | none                                   | The latest date that can be chosen.                                                                                                                                                       |
@@ -69,7 +70,7 @@ Props of the UI SDK Calendar pass through. The ones below are the ones to know.
 | `weekStartsOn`     | `number`                                                                      | by the language                        | The first day of the week, 0 for Sunday.                                                                                                                                                  |
 | `weekdayFormat`    | `"narrow" \| "short" \| "long" \| "two-letter"`                               | none                                   | How the weekdays are written in the header.                                                                                                                                               |
 | `monthFormat`      | `"narrow" \| "short" \| "long"`                                               | none                                   | How month names are written.                                                                                                                                                              |
-| `fixedWeeks`       | `boolean`                                                                     | `false`                                | Every month shows six weeks, so the height does not change.                                                                                                                               |
+| `fixedWeeks`       | `boolean`                                                                     | `true`                                 | Every month shows six weeks, so the height does not change. `false` shows only the weeks a month needs.                                                                                   |
 | `showOutsideDays`  | `boolean`                                                                     | `false`                                | The days of the months before and after show at the edges.                                                                                                                                |
 | `today`            | `string`                                                                      | today                                  | The date counted as today, for the dot, the starting month and the tests.                                                                                                                 |
 | `timeZone`         | `string`                                                                      | the browser's                          | The time zone that says what day today is.                                                                                                                                                |
@@ -130,13 +131,13 @@ A range cannot hold an unavailable day unless `allowUnavailable` is set. Set it 
 
 ## Month and year selects {/* #selects */}
 
-By default a one-month calendar shows a month select and a year select where the heading would be, so a date far from today, such as a birthday, is a few keystrokes away. With several months there is one heading over them, so `selects` is off; set it yourself to change either. They are Selects: the month is a list, and the year is a combobox, so you can type `1985` to reach it instead of scrolling. They stay in step with the arrows and the keys. The years run from `min` to `max`, or ten either side of the year shown.
+`selects` puts a month select and a year select where the heading would be, so a date far from today, such as a birthday, is a few keystrokes away. They are Selects: the month is a list, and the year is a combobox, so you can type `1985` to reach it instead of scrolling. They stay in step with the arrows and the keys. The years run from `min` to `max`, or ten either side of the year shown.
 
 <ComponentPreview name="calendar/selects" />
 
-## Heading instead {/* #heading */}
+## Heading and Today {/* #heading */}
 
-`selects={false}` brings back the plain heading with the month and the year.
+The header is the month and the year at the start, then a Today button and the two arrows at the end. Today brings the month of today into view and moves focus to the day. The days sit on a card, and in a calendar that chooses one date a single circle under the chosen day glides to the next one when you choose it; a range or a list of dates fills each of its days instead. Days of the neighboring months are dim and days that cannot be chosen dimmer. `bare` drops the card, and the shape setting rounds the card, the days and the circle.
 
 <ComponentPreview name="calendar/heading" />
 
@@ -180,7 +181,7 @@ A calendar fills the box it sits in: the seven days share the width and keep the
 
 ### Side by side {/* #months-side */}
 
-Two months with one heading. The month and year selects are off, since there is one heading for both.
+Two months with one heading.
 
 <ComponentPreview name="calendar/months" />
 
@@ -245,7 +246,7 @@ The names and digits follow the language of the page: English names and Western 
 
 ## Fixed weeks and outside days {/* #fixed-weeks */}
 
-`fixedWeeks` shows six weeks in every month, so the calendar does not change height as the month changes, and `showOutsideDays` shows the days of the neighbor months at the edges.
+The calendar shows six weeks in every month, so it does not change height as the month changes; `fixedWeeks={false}` shows only the weeks a month needs. `showOutsideDays` shows the days of the neighbor months at the edges.
 
 <ComponentPreview name="calendar/fixed-weeks" />
 

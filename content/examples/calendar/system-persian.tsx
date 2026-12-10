@@ -8,7 +8,6 @@ export default function CalendarSystemPersianExample() {
       onValueChange={outcome} // @outcome
       calendar="persian"
       aria-label="Persian calendar"
-      className="rounded-xl border border-border p-3"
       defaultValue="2026-11-12"
     />
   );
