@@ -1656,6 +1656,44 @@
       "type": "registry:component",
       "title": "Timeline",
       "description": "Events in order, such as an activity feed, a changelog or the progress of an order, with one tab stop and arrow keys between them: vertical or horizontal, with the events after the line, before it or alternating, three marker sizes, a complete, current or upcoming status for each event that a screen reader also hears, icons in the markers, a feed that loads more as people scroll, details that open, an entrance that brings the events in one after another, and a controller that focuses an event from anywhere.",
+    {
+      "name": "countdown",
+      "type": "registry:component",
+      "title": "Countdown",
+      "description": "A countdown to a moment or for a length of time, shown as boxed digits, a clock line or words, with the units you choose (the largest takes the time above it, leading zeros can be hidden), names and plural forms in Arabic and English, Western or other numerals, three sizes and the variants of a Badge, a separator, digits that slide or flip and respect reduced motion, a message at zero or overtime that counts the time since, an urgent look, a useCountdown hook with start, pause, resume, reset and restart, a clock that follows your server, a time zone for text with no offset, a fixed render on the server that hydrates cleanly, and a screen reader that hears the time left only at a few moments.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/countdown.tsx",
+          "type": "registry:component",
+          "target": "components/okui/countdown.tsx"
+        },
+        {
+          "path": "registry/okui/components/countdown-animated.tsx",
+          "type": "registry:component",
+          "target": "components/okui/countdown-animated.tsx"
+        },
+        {
+          "path": "registry/okui/hooks/use-countdown.ts",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-countdown.ts"
+        },
+        {
+          "path": "registry/okui/lib/countdown.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/countdown.ts"
+        },
+        {
+          "path": "registry/okui/lib/digits.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/digits.ts"
+        }
+      ]
+    },
       "meta": {
         "license": "Apache-2.0"
       },

@@ -57,6 +57,7 @@ import {
   TextSquareIcon,
   TimelineListIcon,
   ToggleOnIcon,
+  Timer02Icon,
   ToolboxIcon,
   UnfoldMoreIcon,
   UserCircleIcon,
@@ -112,6 +113,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/components/avatar": UserCircleIcon,
   "/components/meter": DashboardSpeed01Icon,
   "/components/timeline": TimelineListIcon,
+  "/components/countdown": Timer02Icon,
   "/components/heatmap": Grid02Icon,
   "/components/matrix": MatrixIcon,
   // Feedback

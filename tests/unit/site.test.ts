@@ -312,6 +312,7 @@ describe("navigation and search", () => {
         "/components/kbd",
         "/components/avatar",
         "/components/meter",
+        "/components/countdown",
         "/components/timeline",
         "/components/heatmap",
         "/components/matrix",

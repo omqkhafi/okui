@@ -64,6 +64,7 @@ export const ITEMS = [
   "pagination",
   "slider",
   "meter",
+  "countdown",
   "rating",
   "timeline",
   "scroll-area",

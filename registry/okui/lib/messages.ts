@@ -186,6 +186,27 @@ export type Messages = {
   /** The name of one score of a Rating, for its radios: "4 of 5 stars". */
   ratingStars: (value: number, max: number) => string;
   /** The name of a read-only Rating, which shows a score as one image: "Rated 4.5 out of 5". */
+  /** The name of a Countdown that has no `label` of its own. */
+  countdownLabel: string;
+  /** Shown in place of the digits at zero, and said once when the countdown ends. */
+  countdownComplete: string;
+  /** Written before the digits of a countdown that has passed zero and counts up. */
+  countdownOvertime: string;
+  /** What a Countdown warns when it has neither a `to` nor a `duration`. */
+  countdownNeedsTarget: string;
+  /** The title of a unit's column: "Days", or "d" in the short style. */
+  countdownUnit: (
+    unit: "days" | "hours" | "minutes" | "seconds",
+    style: "long" | "short",
+  ) => string;
+  /** A count of one unit as words: "3 hours", with the noun in its right form for the number. */
+  countdownCount: (unit: "days" | "hours" | "minutes" | "seconds", n: number) => string;
+  /** Joins counts into one phrase: "3 hours and 4 minutes". */
+  countdownJoin: (items: string[]) => string;
+  /** What is read for a time that is left: "3 hours and 4 minutes remaining". */
+  countdownRemaining: (text: string) => string;
+  /** What is read for a time that is past: "Overdue by 2 minutes". */
+  countdownOverdue: (text: string) => string;
   ratingReadOnly: (value: number, max: number) => string;
   /** The score written beside the stars, with the maximum: "4.5 of 5". */
   ratingOutOf: (value: number, max: number) => string;
@@ -585,6 +606,24 @@ export const en: Messages = {
   treeLoading: (label) => `Loading ${label}`,
   treeLoadFailed: (label) => `${label} did not load. Try again.`,
   treeExpanded: "Expanded",
+  countdownLabel: "Time remaining",
+  countdownComplete: "Time's up",
+  countdownOvertime: "Overdue",
+  countdownNeedsTarget: "A Countdown needs a `to` or a `duration`, or a controller that has one.",
+  countdownUnit: (unit, style) =>
+    style === "short"
+      ? { days: "d", hours: "h", minutes: "m", seconds: "s" }[unit]
+      : { days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds" }[unit],
+  countdownCount: (unit, n) => {
+    const noun = { days: "day", hours: "hour", minutes: "minute", seconds: "second" }[unit];
+    return `${enCount.format(n)} ${noun}${n === 1 ? "" : "s"}`;
+  },
+  countdownJoin: (items) =>
+    items.length < 2
+      ? (items[0] ?? "")
+      : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`,
+  countdownRemaining: (text) => `${text} remaining`,
+  countdownOverdue: (text) => `Overdue by ${text}`,
   treeCollapsed: "Collapsed",
   scrollAreaToEnd: "Scroll to the end",
   popoverClose: "Close",
@@ -941,6 +980,34 @@ export const ar: Messages = {
   timelineStatus: (status) => ({ complete: "مكتمل", current: "جارٍ", upcoming: "قادم" })[status],
   treeNeedsName: "تحتاج الشجرة (Tree) إلى aria-label أو aria-labelledby لتُسمّى.",
   treeLoading: (label) => `جارٍ تحميل ${label}`,
+  countdownLabel: "الوقت المتبقي",
+  countdownComplete: "انتهى الوقت",
+  countdownOvertime: "متأخر",
+  countdownNeedsTarget:
+    "يحتاج العدّ التنازلي (Countdown) إلى to أو duration، أو إلى controller فيه أحدهما.",
+  countdownUnit: (unit, style) =>
+    style === "short"
+      ? { days: "ي", hours: "س", minutes: "د", seconds: "ث" }[unit]
+      : { days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثوانٍ" }[unit],
+  // one and two have a word of their own, three to ten take the plural of the noun, and from
+  // eleven on the noun is singular again, after the number.
+  countdownCount: (unit, n) => {
+    const nouns = {
+      days: ["يوم واحد", "يومان", "أيام", "يومًا"],
+      hours: ["ساعة واحدة", "ساعتان", "ساعات", "ساعة"],
+      minutes: ["دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة"],
+      seconds: ["ثانية واحدة", "ثانيتان", "ثوانٍ", "ثانية"],
+    }[unit];
+    const category = arCount.category(n);
+    if (category === "one") return nouns[0]!;
+    if (category === "two") return nouns[1]!;
+    if (category === "few") return `${arCount.format(n)} ${nouns[2]}`;
+    return `${arCount.format(n)} ${nouns[3]}`;
+  },
+  // The conjunction is written against the word it introduces.
+  countdownJoin: (items) => items.join(" و"),
+  countdownRemaining: (text) => `المتبقي ${text}`,
+  countdownOverdue: (text) => `التأخير ${text}`,
   treeLoadFailed: (label) => `تعذّر تحميل ${label}. حاول مرة أخرى.`,
   treeExpanded: "مفتوح",
   treeCollapsed: "مغلق",

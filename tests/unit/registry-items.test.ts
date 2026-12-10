@@ -35,6 +35,7 @@ describe("registry items", () => {
         "pagination",
         "slider",
         "meter",
+        "countdown",
         "rating",
         "timeline",
         "scroll-area",
@@ -173,6 +174,18 @@ describe("registry items", () => {
   });
 
   test("badge ships its animated content as a second file next to it", () => {
+  test("countdown installs the clock, the hook and the digits, and needs no UI SDK", () => {
+    expect(byName["countdown"]?.registryDependencies).toEqual(["@okui/foundation"]);
+    expect(byName["countdown"]?.dependencies).toEqual(["motion@15.0.1"]);
+    expect(byName["countdown"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/countdown.tsx",
+      "components/okui/countdown-animated.tsx",
+      "hooks/okui/use-countdown.ts",
+      "lib/okui/countdown.ts",
+      "lib/okui/digits.ts",
+    ]);
+  });
+
     expect(byName["badge"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/badge.tsx",
       "components/okui/badge-animated.tsx",
