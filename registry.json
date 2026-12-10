@@ -1708,6 +1708,33 @@
       ]
     },
     {
+      "name": "scrub-input",
+      "type": "registry:component",
+      "title": "Scrub Input",
+      "description": "A number you change by dragging, as in the inspector of a design tool: drag the label, or the whole field, along the line and the value moves a step for every few pixels, with Shift for large steps and Alt for fine ones that you can switch to in the middle of a drag, a quick drag that can go further than a slow one, and a drag that carries on past the edge of the screen by locking the mouse and drawing a stand-in cursor. The direction follows the language: a drag toward the end adds in left-to-right and right-to-left pages alike. Escape puts the value back where the drag began, Alt and Shift and the wheel work on the keys too, and the field itself stays a spin button, so the arrow keys, Page Up and Page Down, typing and screen readers never need a drag, and a polite announcement is made once a drag ends. Built on the UI SDK number input: a controlled or uncontrolled number with onValueChange on every step and onValueCommit once on release, limits that stop the value or wrap it round, a precision, Intl number formats, Western or Eastern digits, a prefix and a unit, a fill that shows the place between the limits, the three looks and the optional focus halo of every field, six sizes, read-only, disabled, invalid, a form name that submits the bare number, touch that scrubs sideways and still scrolls the page, and text at 4.5:1 and the ring at 3:1 in light and dark.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input"],
+      "files": [
+        {
+          "path": "registry/okui/components/scrub-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/scrub-input.tsx"
+        },
+        {
+          "path": "registry/okui/lib/scrub.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/scrub.ts"
+        }
+      ]
+    },
+    {
       "name": "meter",
       "type": "registry:component",
       "title": "Meter",

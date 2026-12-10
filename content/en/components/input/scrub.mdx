@@ -1,0 +1,220 @@
+---
+title: Scrub input
+nav: Scrub
+description: "A Scrub Input is a number you change by dragging its label along the line, with fine and large steps on Shift and Alt, limits that stop or wrap the value, and a field that is still a spin button for the keyboard and screen readers."
+kind: component
+group: components
+category: forms
+order: 6.5
+parent: /components/input
+item: scrub-input
+example: scrub-input/overview
+related:
+  - /components/input/number
+  - /components/slider
+  - /components/input
+---
+
+## Usage {/* #usage */}
+
+A Scrub Input is the number field of a design tool. The label before the number is a handle: drag it sideways and the value moves a step for every few pixels, so a width, an angle or an opacity is tuned by feel. A click on the handle focuses the field, and the field takes typing and the arrow keys like any number field.
+
+Use it for fields in an inspector or a settings panel, where people change a value many times and need both a quick drag and an exact number. For a number in an ordinary form, with a visible label above it and plus and minus buttons, use [Number input](/components/input/number). For a value where the range and the place in it matter more than the digits, use a [Slider](/components/slider).
+
+It is built on the number input of the UI SDK, which holds the value, the format, the step grid and the form value. The drag, its direction, the stand-in cursor, the wrap and the escape are OKUI's. Installing it also installs Input and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core` and `@hugeicons/core-free-icons`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item has two files: `scrub-input.tsx`, with `ScrubInput`, and `lib/okui/scrub.ts`, with the arithmetic of a drag.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { ScrubInput } from "@/components/okui/scrub-input";
+
+<ScrubInput
+  label="W"
+  aria-label="Width"
+  value={width}
+  onValueChange={setWidth}
+  onValueCommit={save}
+  min={0}
+  unit="px"
+/>;
+```
+
+The label names the field, since it is a real `label` for it. A label that is an icon has no text, so give the field an `aria-label`. A field with neither warns once in development.
+
+## API reference {/* #api */}
+
+### ScrubInput {/* #api-scrub-input */}
+
+The props of ScrubInput. `value`, `defaultValue` and the two callbacks take `number | null`, and `details.source` of a callback says what changed the number: `"scrub"`, `"key"`, `"type"`, `"wheel"` or `"reset"`.
+
+<PropsTable>
+
+| Prop            | Type                                                            | Default          | Description                                                                                                                 |
+| --------------- | --------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `label`         | `ReactNode`                                                     | none             | The handle, written before the number. Dragging it changes the value, and a click focuses the field.                        |
+| `scrubArea`     | `"label" \| "field"`                                            | `"label"`        | Where a drag starts: on the label, or anywhere on the field.                                                                |
+| `value`         | `number \| null`                                                | none             | The number, when you hold it. Use it with `onValueChange`.                                                                  |
+| `defaultValue`  | `number \| null`                                                | none             | The number at first. A form reset returns to it.                                                                            |
+| `onValueChange` | `(value, details) => void`                                      | none             | Runs on every change, each step of a drag included.                                                                         |
+| `onValueCommit` | `(value, details) => void`                                      | none             | Runs once a change settles: the pointer is let go, a key comes up, or typing is committed. Save here.                       |
+| `min`           | `number`                                                        | none             | The lowest value.                                                                                                           |
+| `max`           | `number`                                                        | none             | The highest value.                                                                                                          |
+| `step`          | `number`                                                        | `1`              | One step: an arrow key, and one step of a drag.                                                                             |
+| `smallStep`     | `number`                                                        | `step / 10`      | The step while Alt (Option) is held.                                                                                        |
+| `largeStep`     | `number`                                                        | `step * 10`      | The step while Shift is held, and for Page Up and Page Down.                                                                |
+| `wrap`          | `boolean`                                                       | `false`          | Takes the value from the highest to the lowest, and back, instead of stopping. Needs `min` and `max`.                       |
+| `precision`     | `number`                                                        | from the step    | The digits after the point a drag keeps. The most `step` and `smallStep` have by default.                                   |
+| `pixelsPerStep` | `number`                                                        | `2`              | How far the pointer goes for one step, in pixels.                                                                           |
+| `accelerate`    | `boolean`                                                       | `false`          | Lets a quick drag go further than a slow one, up to six times.                                                              |
+| `pointerLock`   | `boolean`                                                       | `true`           | Locks the mouse during a drag so it can pass the edge of the screen. Mouse only, where the browser allows it.               |
+| `wheel`         | `boolean`                                                       | `false`          | Lets the mouse wheel step the value while the field has the focus.                                                          |
+| `format`        | `Intl.NumberFormatOptions`                                      | from `precision` | How the number is written: `{ style: "percent" }`. A percent is a fraction: 0.5 is 50%.                                     |
+| `locale`        | `string`                                                        | the page's       | The locale the number is written and read in.                                                                               |
+| `numerals`      | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali"` | `"latin"`        | The digits the number is written in. Typing takes any of them.                                                              |
+| `prefix`        | `ReactNode`                                                     | none             | Text before the number.                                                                                                     |
+| `unit`          | `ReactNode`                                                     | none             | Text after the number: `px`, `°`. It is for the eyes and is not part of the value. A text unit is part of `aria-valuetext`. |
+| `track`         | `boolean`                                                       | `false`          | Draws where the value sits between `min` and `max` as a quiet fill. Needs both.                                             |
+| `variant`       | `"outline" \| "soft" \| "bare"`                                 | `"outline"`      | The look, from the nearest `FieldLookProvider` when left out.                                                               |
+| `focusRing`     | `boolean`                                                       | `false`          | Draws the soft halo while the field has the keyboard focus.                                                                 |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`            | `"default"`      | The height, from the control tokens.                                                                                        |
+| `fullWidth`     | `boolean`                                                       | `false`          | Fills the container. Left out, the field is 10rem wide.                                                                     |
+| `disabled`      | `boolean`                                                       | `false`          | Disables the field. It cannot be focused or changed, and is not submitted.                                                  |
+| `readOnly`      | `boolean`                                                       | `false`          | Keeps it focusable and submitted, but a drag, a key and typing leave it as it is.                                           |
+| `required`      | `boolean`                                                       | `false`          | Blocks form submission while it is empty.                                                                                   |
+| `invalid`       | `boolean`                                                       | `false`          | Marks it invalid with the destructive edge and `aria-invalid`.                                                              |
+| `name`          | `string`                                                        | none             | The name the form sends the number under: the bare number, with no separators or unit.                                      |
+| `ref`           | `Ref`                                                           | none             | The text field.                                                                                                             |
+
+</PropsTable>
+
+It also takes `form`, `id`, `placeholder`, `aria-label`, `aria-labelledby`, `aria-describedby` and `className`, which goes on the box.
+
+### Behavior {/* #api-behavior */}
+
+How a drag works, in the order things happen:
+
+- A press that moves less than three pixels is a click. It focuses the field and selects the number.
+- A drag moves the value one `step` for every `pixelsPerStep` pixels, counted from where the drag began, so going back over the same distance returns to the same number. Past a limit the value stops, or goes round with `wrap`.
+- Shift switches to `largeStep` and Alt to `smallStep`, and the switch can be made in the middle of a drag: the count starts again from the value at that moment.
+- The direction follows the language. A drag toward the end adds: to the right in a left-to-right page and to the left in a right-to-left one, as the thumb of a Slider does.
+- With a mouse, the pointer is locked after the first few pixels, so the drag never runs out of screen, and a round stand-in cursor is drawn that comes back at the other edge of the window. When the drag ends the pointer is where it began. `pointerLock={false}` leaves the pointer free.
+- Escape, or the browser letting go of the pointer, cancels the drag and puts the value back where the drag began, with no commit.
+- Letting go calls `onValueCommit` once, if the value changed.
+- A screen reader hears a short polite note once the drag ends, "Set to 42", and not a word during it.
+
+### Styling {/* #api-styling */}
+
+The root keeps the SDK's `data-slot="number-input"` and adds `data-variant`, `data-size`, `data-scrub-area` and, while a drag is in progress, `data-scrubbing`. The number is the SDK's `number-input-control`, the handle is `scrub-input-handle`, and the unit, the prefix and the fill are `scrub-input-unit`, `scrub-input-prefix` and `scrub-input-track`. The box is the one of an Input Group, so the radius and the heights come from the control tokens and the colors from the theme.
+
+## Overview {/* #overview */}
+
+A width with a unit. Drag the W, or focus the field and use the arrow keys, Page Up and Page Down, and type a number.
+
+<ComponentPreview name="scrub-input/overview" />
+
+## Where a drag starts {/* #area */}
+
+The label is the handle by default. `scrubArea="field"` takes a drag from anywhere on the field, which suits a field with a short label or none. A click without a drag still puts the caret in the number.
+
+<ComponentPreview name="scrub-input/area" />
+
+## Steps and keys {/* #steps */}
+
+`step`, `largeStep` and `smallStep` are the three sizes. Shift and Alt choose the large and the fine one while dragging, and with the arrow keys; Page Up and Page Down take a large step. A typed number is held to the limits and snapped to the nearest `step` when it is committed, as in the UI SDK number input, while a drag with Alt can leave that grid. So give `step` the finest increment people should type, and `largeStep` the one the keys should take.
+
+<ComponentPreview name="scrub-input/steps" />
+
+## Limits and wrap {/* #wrap */}
+
+`min` and `max` stop the value. With `wrap`, one step past the highest is the lowest and one step below the lowest is the highest, for a drag and for the arrow keys alike. Use it for an angle or an hour.
+
+<ComponentPreview name="scrub-input/wrap" />
+
+## Sensitivity {/* #sensitivity */}
+
+`pixelsPerStep` is how far the pointer goes for one step. `accelerate` counts a quick stroke for more, up to six times, and leaves a slow one exact.
+
+<ComponentPreview name="scrub-input/sensitivity" />
+
+## Pointer lock {/* #pointer-lock */}
+
+A mouse drag locks the pointer so it can go on past the edge of the screen. The browser asks for no permission, and the lock is let go when the pointer is released or Escape is pressed. Touch and pen never lock; they scrub through pointer capture. `pointerLock={false}` turns the lock off.
+
+<ComponentPreview name="scrub-input/pointer-lock" />
+
+## Format and digits {/* #format */}
+
+`format` takes the options of `Intl.NumberFormat`, so a percent, a currency or a unit is written and read in the locale. `numerals` chooses the digits. The value is always a plain number.
+
+<ComponentPreview name="scrub-input/format" />
+
+<ComponentPreview name="scrub-input/numerals" />
+
+## Looks and sizes {/* #looks */}
+
+Like every field, it takes `variant` and `focusRing` and follows `FieldLookProvider`. The six sizes match the heights of a Button.
+
+<ComponentPreview name="scrub-input/looks" />
+
+<ComponentPreview name="scrub-input/sizes" />
+
+## Track {/* #track */}
+
+`track` draws the place of the value between the limits as a quiet fill, from the side the language starts on.
+
+<ComponentPreview name="scrub-input/track" />
+
+## Icon handle {/* #icon */}
+
+A label can be an icon. Name the field with `aria-label`.
+
+<ComponentPreview name="scrub-input/icon" />
+
+## States {/* #states */}
+
+<ComponentPreview name="scrub-input/states" />
+
+## Change and commit {/* #commit */}
+
+Save in `onValueCommit`, which runs once per drag, and use `onValueChange` for what changes on the screen as the value moves.
+
+<ComponentPreview name="scrub-input/commit" />
+
+## In a form {/* #form */}
+
+<ComponentPreview name="scrub-input/form" />
+
+## An inspector {/* #inspector */}
+
+<ComponentPreview name="scrub-input/inspector" />
+
+## Accessibility {/* #accessibility */}
+
+- The field is a `spinbutton`: `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` follow the number, and the text includes a text unit. A drag is an addition for the mouse and touch; every change it makes can be made with the keyboard.
+- The arrow keys step the number, Shift or Page Up and Page Down take a large step, Alt takes a fine one, and Home and End go to the limits.
+- The label is a real `label` for the field. A click on it focuses the field.
+- A drag announces nothing while it moves. When it ends, a polite status says "Set to 42", or "Back to 40" after Escape.
+- The cursor is `ew-resize` over the handle only when it can drag. The only motion is the glide of the fill, and `prefers-reduced-motion` turns it off; the stand-in cursor is the pointer itself and is never animated.
+- On a touch screen the handle takes `touch-action: pan-y`: a sideways drag scrubs and a vertical one still scrolls the page.
+- Text is at 4.5:1 and the edge and the ring at 3:1, in light and dark.
+
+## RTL {/* #rtl */}
+
+- A drag toward the end adds, so in a right-to-left page it adds to the left. The label sits at the start and the unit at the end, and the fill grows from the start.
+- The number is written with the digits you choose, and a minus sign stays before the digits.
+
+## FAQ {/* #faq */}
+
+### When should I use a Scrub Input instead of a Number input? {/* #faq-1 */}
+
+Use a Scrub Input for a value that is tuned by feel in a dense panel, such as a position, an angle or an opacity. Use a Number input in an ordinary form, where a label above the field and plus and minus buttons are clearer, and a Slider when the range matters more than the exact number.
+
+### Can someone who cannot drag still use it? {/* #faq-2 */}
+
+Yes. The field is a spin button, so the arrow keys, Page Up and Page Down, Home and End, typing and the mouse wheel change the value, and a screen reader adjusts it with its own gestures. The drag is only a faster way for people with a pointer.
+
+### Does a drag change the value on every step? {/* #faq-3 */}
+
+It calls the change callback on every step, and the commit callback once when the pointer is released. Save in the commit callback.

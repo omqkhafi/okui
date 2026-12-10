@@ -34,6 +34,7 @@ describe("registry items", () => {
         "carousel",
         "pagination",
         "slider",
+        "scrub-input",
         "meter",
         "countdown",
         "rating",

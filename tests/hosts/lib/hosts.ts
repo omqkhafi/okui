@@ -65,6 +65,7 @@ export const ITEMS = [
   "carousel",
   "pagination",
   "slider",
+  "scrub-input",
   "meter",
   "countdown",
   "rating",
@@ -268,6 +269,7 @@ import { TriggerMenu, TriggerMenuInput } from "${h.alias}components/okui/trigger
 import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { EmptyState } from "${h.alias}components/okui/empty-state";
+import { ScrubInput } from "${h.alias}components/okui/scrub-input";
 import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
@@ -497,6 +499,7 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
       <Button onClick={() => toast.success("Saved", { description: "Your changes are in." })}>Save</Button>
       <Toaster position="bottom-end" closeButton />
       <EmptyState preset="no-results" size="sm" variant="dashed" />
+      <ScrubInput label="W" aria-label="Width" defaultValue={24} min={0} max={100} unit="px" name="width" />
       <AnnouncementBar
         tone="info"
         messages={[

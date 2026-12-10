@@ -279,6 +279,7 @@ describe("navigation and search", () => {
         "/components/input/url",
         "/components/input/telephone",
         "/components/input/number",
+        "/components/input/scrub",
         "/components/input/password",
         "/components/input/code",
         "/components/input/date",
@@ -356,7 +357,7 @@ describe("navigation and search", () => {
     const input = components.entries.find(
       (entry) => entry.type === "page" && entry.page.path === "/components/input",
     );
-    expect(input?.type === "page" && input.children.length).toBe(13);
+    expect(input?.type === "page" && input.children.length).toBe(14);
     expect(
       components.entries.some(
         (entry) => entry.type === "page" && entry.page.path === "/components/input/text",
@@ -678,17 +679,18 @@ describe("sidebar names of the pages below another page", () => {
     expect(labels("en", "/components/input")).toEqual([
       "Text",
       "Search",
+      "Expanding",
       "Email",
       "Suggestions",
       "URL",
       "Phone",
       "Number",
+      "Scrub",
       "Password",
       "Code",
       "Date",
       "Time",
       "Group",
-      "Expanding",
     ]);
   });
 

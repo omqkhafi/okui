@@ -81,6 +81,10 @@ export type Messages = {
   invalidNumber: string;
   /** Said by a number field whose value is outside its limits. `min` and `max` are written. */
   numberRange: (min: string | undefined, max: string | undefined) => string;
+  /** Said politely when a drag on a scrub input ends: "Set to 42". `text` is the written value. */
+  scrubSet: (text: string) => string;
+  /** Said politely when Escape cancels a drag on a scrub input: "Back to 42". */
+  scrubCanceled: (text: string) => string;
   /** The name of the button of a password field that shows or hides what is typed. */
   showPassword: string;
   /** Said by a password field while Caps Lock is on. */
@@ -615,6 +619,8 @@ export const en: Messages = {
       : min !== undefined
         ? `Enter a number of ${min} or more`
         : `Enter a number of ${max} or less`,
+  scrubSet: (text) => `Set to ${text}`,
+  scrubCanceled: (text) => `Back to ${text}`,
   showPassword: "Show password",
   capsLockOn: "Caps Lock is on",
   generatePassword: "Generate a password",
@@ -1026,6 +1032,8 @@ export const ar: Messages = {
       : min !== undefined
         ? `أدخل رقمًا لا يقل عن ${min}`
         : `أدخل رقمًا لا يزيد على ${max}`,
+  scrubSet: (text) => `تم الضبط على ${text}`,
+  scrubCanceled: (text) => `عودة إلى ${text}`,
   showPassword: "إظهار كلمة المرور",
   capsLockOn: "مفتاح الأحرف الكبيرة (Caps Lock) مفعّل",
   generatePassword: "توليد كلمة مرور",
