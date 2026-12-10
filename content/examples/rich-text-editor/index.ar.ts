@@ -3,9 +3,11 @@
 import ExampleBasic from "./basic.ar";
 import ExampleController from "./controller.ar";
 import ExampleDirection from "./direction.ar";
+import ExampleFloating from "./floating.ar";
 import ExampleForm from "./form.ar";
 import ExampleFormats from "./formats.ar";
 import ExampleHeight from "./height.ar";
+import ExampleHistory from "./history.ar";
 import ExampleLimit from "./limit.ar";
 import ExampleLooks from "./looks.ar";
 import ExampleMedia from "./media.ar";
@@ -16,9 +18,11 @@ export const examples = {
   basic: ExampleBasic,
   controller: ExampleController,
   direction: ExampleDirection,
+  floating: ExampleFloating,
   form: ExampleForm,
   formats: ExampleFormats,
   height: ExampleHeight,
+  history: ExampleHistory,
   limit: ExampleLimit,
   looks: ExampleLooks,
   media: ExampleMedia,

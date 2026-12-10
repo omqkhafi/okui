@@ -567,6 +567,7 @@ describe("registry items", () => {
       "@okui/toggle",
       "@okui/toolbar",
       "@okui/tooltip",
+      "@okui/trigger-menu",
     ]);
     const dependencies = byName["rich-text-editor"]?.dependencies ?? [];
     const tiptap = dependencies.filter((one) => one.startsWith("@tiptap/"));

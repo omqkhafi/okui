@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { Button } from "@/components/okui/button";
 import { RichTextEditor, type RichTextValue } from "@/components/okui/rich-text-editor";
 import { Segmented, SegmentedItem } from "@/components/okui/segmented";
 
@@ -22,15 +23,25 @@ export default function RichTextEditorFormatsExample() {
   return (
     <div className="flex w-full max-w-2xl flex-col gap-3">
       <RichTextEditor aria-label="Document" defaultValue={START} onValueChange={setValue} />
-      <Segmented
-        aria-label="Format"
-        value={format}
-        onValueChange={(next) => setFormat(next as Format)}
-      >
-        <SegmentedItem value="markdown">Markdown</SegmentedItem>
-        <SegmentedItem value="html">HTML</SegmentedItem>
-        <SegmentedItem value="json">JSON</SegmentedItem>
-      </Segmented>
+      <div className="flex items-center justify-between gap-2">
+        <Segmented
+          aria-label="Format"
+          value={format}
+          onValueChange={(next) => setFormat(next as Format)}
+        >
+          <SegmentedItem value="markdown">Markdown</SegmentedItem>
+          <SegmentedItem value="html">HTML</SegmentedItem>
+          <SegmentedItem value="json">JSON</SegmentedItem>
+        </Segmented>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!value}
+          onClick={() => void navigator.clipboard.writeText(shown)}
+        >
+          Copy
+        </Button>
+      </div>
       <pre
         dir="ltr"
         className="max-h-48 overflow-auto rounded-(--ok-radius-control) bg-foreground/8 p-3 text-start text-xs"

@@ -680,6 +680,12 @@ export type Messages = {
     /** The counter of a editor with a limit: the count and the most it takes. */
     limit: (count: number, max: number) => string;
     limitReached: string;
+    /** The hint on an empty line while the caret is in it, which says how to open the block menu. */
+    blockHint: string;
+    /** The block menu that opens on `/`: its name, and what it says when nothing matches. */
+    slash: { label: string; empty: string };
+    /** The name of the toolbar that floats over a selection. */
+    selectionToolbar: string;
   };
   /** The high end of a Heatmap's legend. */
   heatmapMore: string;
@@ -1297,6 +1303,9 @@ export const en: Messages = {
     characters: (count) => `${enCount.format(count)} ${count === 1 ? "character" : "characters"}`,
     limit: (count, max) => `${enCount.format(count)} / ${enCount.format(max)}`,
     limitReached: "Character limit reached",
+    blockHint: "Type / for blocks",
+    slash: { label: "Blocks", empty: "No block matches" },
+    selectionToolbar: "Format the selection",
   },
   heatmapMore: "More",
   heatmapQuarter: (n) => `Q${enCount.format(n)}`,
@@ -1945,6 +1954,9 @@ export const ar: Messages = {
     },
     limit: (count, max) => `${arCount.format(count)} / ${arCount.format(max)}`,
     limitReached: "بلغتَ الحد الأقصى من الأحرف",
+    blockHint: "اكتب / لإدراج كتلة",
+    slash: { label: "الكتل", empty: "لا توجد كتلة مطابقة" },
+    selectionToolbar: "تنسيق التحديد",
   },
   heatmapMore: "أكثر",
   heatmapQuarter: (n) => `الربع ${arCount.format(n)}`,

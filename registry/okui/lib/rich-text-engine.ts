@@ -16,7 +16,7 @@ import { Subscript } from "@tiptap/extension-subscript";
 import { Superscript } from "@tiptap/extension-superscript";
 import { TableKit } from "@tiptap/extension-table";
 import { CharacterCount, Placeholder } from "@tiptap/extensions";
-import { Plugin, PluginKey } from "@tiptap/pm/state";
+import { Plugin, PluginKey, type Transaction } from "@tiptap/pm/state";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
 import { StarterKit } from "@tiptap/starter-kit";
 
@@ -166,6 +166,8 @@ export type EngineOptions = {
   editable: boolean;
   /** Read on each draw, so a new placeholder shows without making a new editor. */
   placeholder: () => string;
+  /** What an empty line says while the caret is in it, or an empty string for nothing. Read on each draw. */
+  hint?: () => string;
   /** The attributes of the editing surface, read on each update for the same reason. */
   attributes: () => Record<string, string>;
   /** `true` lets each block follow the first strong letter of its text. */
@@ -222,7 +224,15 @@ export function createEngine(options: EngineOptions): Editor {
     }),
     CharacterCount.configure({ limit: options.maxLength ?? null, mode: "textSize" }),
     Placeholder.configure({
-      placeholder: () => options.placeholder(),
+      // The placeholder of an empty document, and the hint on the empty paragraph the caret is in.
+      placeholder: ({ editor, node, hasAnchor }) => {
+        if (editor.isEmpty) return options.placeholder();
+        if (!hasAnchor || !editor.isFocused || !editor.isEditable) return "";
+        return node.type.name === "paragraph" ? (options.hint?.() ?? "") : "";
+      },
+      showOnlyCurrent: false,
+      includeChildren: false,
+      emptyNodeClass: "is-empty",
       emptyEditorClass: "is-editor-empty",
     }),
   ];
@@ -362,9 +372,12 @@ export function setDocument(
   editor: Editor,
   content: { html: string } | { json: RichTextJSON },
 ): void {
-  editor.commands.setContent("html" in content ? content.html : content.json, {
-    emitUpdate: false,
-  });
+  // Marked as made by the program, so a Trigger Menu never opens on text that was set, not typed.
+  editor
+    .chain()
+    .setMeta("okuiProgrammatic", true)
+    .setContent("html" in content ? content.html : content.json, { emitUpdate: false })
+    .run();
 }
 
 /** The value of the document now. Markdown is worked out when it is first read. */
@@ -405,6 +418,8 @@ export type EngineState = {
   canIndent: boolean;
   canOutdent: boolean;
   empty: boolean;
+  /** Whether a range of text is selected, rather than only a caret. */
+  hasSelection: boolean;
 };
 
 const TOGGLES: [RichTextTool, string][] = [
@@ -452,6 +467,7 @@ export function readState(editor: Editor): EngineState {
     canOutdent:
       inList && (inTask ? can.liftListItem?.("taskItem") : can.liftListItem?.("listItem")) === true,
     empty: editor.isEmpty,
+    hasSelection: !state.selection.empty,
   };
 }
 
@@ -635,4 +651,105 @@ export function runTool(editor: Editor, tool: RichTextTool, arg?: string): boole
       // These open a panel or a menu; the component runs them.
       return false;
   }
+}
+
+// ---------------------------------------------------------------------------------------------
+// The editor, as a UI SDK Trigger Menu reads it.
+// ---------------------------------------------------------------------------------------------
+
+type Change =
+  | { type: "input"; inserted: string; range: { start: number; end: number }; user: boolean }
+  | { type: "selection" | "compositionstart" | "compositionend" };
+
+/** The adapter a UI SDK Trigger Menu needs, over ProseMirror. An offset is a position in the document. */
+export function createAdapter(editor: Editor) {
+  const view = () => editor.view;
+  return {
+    get element(): HTMLElement | undefined {
+      return editor.isDestroyed ? undefined : editor.view.dom;
+    },
+    // One character for each position, so an index in the text is an offset from the start: the
+    // letters as they are, a leaf as U+FFFC and the edge of a block as a line break, which is what
+    // makes the start of a line a place a trigger may begin.
+    textBefore(length: number) {
+      if (editor.isDestroyed) return null;
+      const { selection, doc } = editor.state;
+      const end = selection.from;
+      const start = Math.max(0, end - length);
+      const chars: string[] = Array.from({ length: end - start }, () => "\n");
+      doc.nodesBetween(start, end, (node, pos) => {
+        if (node.isText && node.text) {
+          for (let at = Math.max(pos, start); at < Math.min(pos + node.nodeSize, end); at++) {
+            chars[at - start] = node.text[at - pos] ?? "\n";
+          }
+        } else if (node.isLeaf && pos >= start && pos < end) {
+          chars[pos - start] = "\uFFFC";
+        }
+        return true;
+      });
+      return { text: chars.join(""), offset: start };
+    },
+    selection() {
+      if (editor.isDestroyed || !editor.isFocused) return null;
+      const { from, to } = editor.state.selection;
+      return { start: from, end: to };
+    },
+    rectAt(offset: number) {
+      if (editor.isDestroyed) return null;
+      try {
+        const at = Math.min(Math.max(offset, 0), editor.state.doc.content.size);
+        const rect = view().coordsAtPos(at);
+        return { x: rect.left, y: rect.top, width: 0, height: rect.bottom - rect.top };
+      } catch {
+        return null;
+      }
+    },
+    replace(range: { start: number; end: number }, content: unknown) {
+      if (editor.isDestroyed || typeof content !== "string") return;
+      editor.chain().focus().insertContentAt({ from: range.start, to: range.end }, content).run();
+    },
+    subscribe(listener: (change: Change) => void) {
+      const onTransaction = ({ transaction }: { transaction: Transaction }) => {
+        if (transaction.docChanged) {
+          const step = transaction.steps[0] as
+            | {
+                from?: number;
+                to?: number;
+                slice?: {
+                  content: {
+                    size: number;
+                    textBetween: (from: number, to: number, separator: string) => string;
+                  };
+                };
+              }
+            | undefined;
+          const from = step?.from ?? transaction.selection.from;
+          const to = step?.to ?? from;
+          const inserted = step?.slice?.content.textBetween(0, step.slice.content.size, "\n") ?? "";
+          listener({
+            type: "input",
+            inserted,
+            range: { start: from, end: to },
+            user:
+              transaction.getMeta("okuiProgrammatic") !== true &&
+              transaction.getMeta("preventUpdate") !== true,
+          });
+        } else if (transaction.selectionSet) {
+          listener({ type: "selection" });
+        }
+      };
+      const dom = editor.view.dom;
+      const start = () => listener({ type: "compositionstart" });
+      const end = () => listener({ type: "compositionend" });
+      editor.on("transaction", onTransaction);
+      dom.addEventListener("compositionstart", start);
+      dom.addEventListener("compositionend", end);
+      return () => {
+        editor.off("transaction", onTransaction);
+        dom.removeEventListener("compositionstart", start);
+        dom.removeEventListener("compositionend", end);
+      };
+    },
+    composing: () => !editor.isDestroyed && editor.view.composing,
+  };
 }

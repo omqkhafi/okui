@@ -191,6 +191,64 @@ export function resolveToolbar(
   return out;
 }
 
+/** The tools of the toolbar that floats over a selection when `floatingToolbar` is on. */
+export const DEFAULT_FLOATING_TOOLBAR: readonly RichTextToolbarItem[] = [
+  "block",
+  "|",
+  "bold",
+  "italic",
+  "underline",
+  "strike",
+  "code",
+  "|",
+  "link",
+  "blockquote",
+];
+
+/** A block the menu that opens on `/` can make. */
+export type SlashBlock =
+  | "paragraph"
+  | "heading1"
+  | "heading2"
+  | "heading3"
+  | "bulletList"
+  | "orderedList"
+  | "taskList"
+  | "blockquote"
+  | "codeBlock"
+  | "horizontalRule"
+  | "table";
+
+/** What to type for each block instead of opening the menu: the Markdown shortcut. */
+export const SLASH_MARKS: Record<SlashBlock, string> = {
+  paragraph: "",
+  heading1: "#",
+  heading2: "##",
+  heading3: "###",
+  bulletList: "-",
+  orderedList: "1.",
+  taskList: "[ ]",
+  blockquote: ">",
+  codeBlock: "```",
+  horizontalRule: "---",
+  table: "",
+};
+
+/** The blocks the menu lists for these features, in the order it lists them. */
+export function slashBlocks(features: readonly RichTextFeature[]): SlashBlock[] {
+  const on = (feature: RichTextFeature) => features.includes(feature);
+  const out: SlashBlock[] = ["paragraph"];
+  if (on("heading")) out.push("heading1", "heading2", "heading3");
+  if (on("bulletList")) out.push("bulletList");
+  if (on("orderedList")) out.push("orderedList");
+  if (on("taskList")) out.push("taskList");
+  if (on("blockquote")) out.push("blockquote");
+  if (on("codeBlock")) out.push("codeBlock");
+  if (on("horizontalRule")) out.push("horizontalRule");
+  if (on("table")) out.push("table");
+  return out;
+}
+
 /** The keys of each tool, in UI SDK's notation: `mod` is Command on Apple platforms. */
 export const TOOL_KEYS: Partial<Record<RichTextTool, string>> = {
   undo: "mod+z",

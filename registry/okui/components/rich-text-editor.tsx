@@ -5,6 +5,9 @@ import {
   ArrowDown01Icon,
   CheckListIcon,
   CodeSquareIcon,
+  Heading01Icon,
+  Heading02Icon,
+  Heading03Icon,
   Image01Icon,
   LeftToRightBlockQuoteIcon,
   LeftToRightListBulletIcon,
@@ -51,6 +54,11 @@ import {
 } from "@/components/okui/menu";
 import { Popover, PopoverContent, PopoverTitle } from "@/components/okui/popover";
 import {
+  TriggerMenu,
+  TriggerMenuContent,
+  type TriggerMenuData,
+} from "@/components/okui/trigger-menu";
+import {
   Toolbar,
   ToolbarButton,
   ToolbarSeparator,
@@ -69,12 +77,15 @@ import { CONTROL_SURFACE } from "@/lib/okui/control";
 import type { EngineState, Editor, TableAction } from "@/lib/okui/rich-text-engine";
 import {
   DEFAULT_FEATURES,
+  DEFAULT_FLOATING_TOOLBAR,
   LINK_PROTOCOLS,
+  SLASH_MARKS,
   TOOLBAR_KEYS,
   TOOL_KEYS,
   resolveHref,
   resolveToolbar,
   serializeValue,
+  slashBlocks,
   toolEnabled,
   type RichTextAlign,
   type RichTextBlockStyle,
@@ -85,11 +96,14 @@ import {
   type RichTextTool,
   type RichTextToolbarItem,
   type RichTextValue,
+  type SlashBlock,
 } from "@/lib/okui/rich-text";
 import { cn } from "@/lib/utils";
 
 type Size = "sm" | "default" | "lg";
 type Engine = typeof import("@/lib/okui/rich-text-engine");
+/** Which toolbar a panel belongs to, so only one of the two draws it. */
+type Host = "fixed" | "floating";
 
 // ---------------------------------------------------------------------------------------------
 // Looks.
@@ -150,7 +164,7 @@ const CONTENT = [
   "[&_hr]:my-4 [&_hr]:border-0 [&_hr]:border-t [&_hr]:border-(--ok-edge)",
   "[&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-(--ok-radius-control)",
   "[&_table]:w-full [&_table]:table-fixed [&_table]:border-collapse [&_th]:border [&_td]:border [&_th]:border-(--ok-edge) [&_td]:border-(--ok-edge) [&_th]:bg-foreground/8 [&_th]:p-2 [&_td]:p-2 [&_th]:text-start [&_td]:align-top [&_th]:font-semibold [&_td>p]:my-0 [&_th>p]:my-0 [&_.selectedCell]:bg-foreground/12",
-  "[&_.is-editor-empty:first-child]:before:pointer-events-none [&_.is-editor-empty:first-child]:before:float-start [&_.is-editor-empty:first-child]:before:h-0 [&_.is-editor-empty:first-child]:before:text-muted-foreground [&_.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]",
+  "[&_.is-empty]:before:pointer-events-none [&_.is-empty]:before:float-start [&_.is-empty]:before:h-0 [&_.is-empty]:before:text-muted-foreground [&_.is-empty]:before:content-[attr(data-placeholder)]",
   "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-solid [&_.ProseMirror-selectednode]:outline-(--ok-ring-color)",
   "[&_.ProseMirror-gapcursor:after]:border-foreground",
   "[&_.ProseMirror_sub]:text-[0.75em] [&_.ProseMirror_sup]:text-[0.75em]",
@@ -233,6 +247,13 @@ type RichTextEditorHandle = {
   clear: () => void;
   /** The value now, or `null` while the editor is still loading. */
   getValue: () => RichTextValue | null;
+  /** The document as HTML, Markdown or plain text, with one block to a line. */
+  getHTML: () => string;
+  getMarkdown: () => string;
+  getText: () => string;
+  /** Replaces the document from HTML or Markdown, as one undo step. */
+  setHTML: (html: string) => void;
+  setMarkdown: (markdown: string) => void;
   /** Replaces the document, as one undo step. */
   setValue: (value: string | RichTextJSON, format?: RichTextFormat) => void;
   insertText: (text: string) => void;
@@ -258,6 +279,17 @@ type RichTextEditorProps = {
   features?: readonly RichTextFeature[];
   /** The controls and their order, with `"|"` for a separator; `false` for no toolbar. */
   toolbar?: readonly RichTextToolbarItem[] | false;
+  /**
+   * A toolbar that floats over the selected text. `true` gives the usual marks, a link and a
+   * quote; an array names the tools. It can stand alone (`toolbar={false}`) or beside the fixed one.
+   */
+  floatingToolbar?: boolean | readonly RichTextToolbarItem[];
+  /** The menu of blocks that opens on `/` at the start of a line or after a space. On by default. */
+  slashMenu?: boolean;
+  /** What an empty line says while the caret is in it. Default "Type / for blocks". */
+  blockHint?: string;
+  /** Called when undo or redo becomes available or unavailable, for buttons of your own. */
+  onHistoryChange?: (state: { canUndo: boolean; canRedo: boolean }) => void;
   placeholder?: string;
   /** The most characters the document takes; typing and pasting stop at it. */
   maxLength?: number;
@@ -314,6 +346,10 @@ function RichTextEditor({
   onValueChange,
   features = DEFAULT_FEATURES,
   toolbar,
+  floatingToolbar = false,
+  slashMenu = true,
+  blockHint,
+  onHistoryChange,
   placeholder,
   maxLength,
   showCount = false,
@@ -355,7 +391,20 @@ function RichTextEditor({
     [toolbar, stableFeatures],
   );
 
+  const floatingItems = React.useMemo(
+    () =>
+      floatingToolbar === false
+        ? []
+        : resolveToolbar(
+            floatingToolbar === true ? DEFAULT_FLOATING_TOOLBAR : floatingToolbar,
+            stableFeatures,
+          ),
+    [floatingToolbar, stableFeatures],
+  );
+  const slashItems = React.useMemo(() => slashBlocks(stableFeatures), [stableFeatures]);
+
   const rootRef = React.useRef<HTMLDivElement>(null);
+  const floatingRef = React.useRef<HTMLDivElement>(null);
   const mountRef = React.useRef<HTMLDivElement>(null);
   const engineRef = React.useRef<Engine | null>(null);
   const [editor, setEditor] = React.useState<Editor | null>(null);
@@ -367,9 +416,10 @@ function RichTextEditor({
     typeof (value ?? defaultValue) === "string" ? String(value ?? defaultValue) : "",
   );
   const [status, setStatus] = React.useState("");
-  const [panel, setPanel] = React.useState<"link" | "image" | null>(null);
+  const [panel, setPanel] = React.useState<{ tool: "link" | "image"; host: Host } | null>(null);
   const [focused, setFocused] = React.useState(false);
   const controller = React.useMemo(() => createToolbarController(), []);
+  const floatingController = React.useMemo(() => createToolbarController(), []);
 
   // The latest of everything the editor calls back, so a new function never makes a new editor.
   const latest = React.useRef({
@@ -389,6 +439,8 @@ function RichTextEditor({
     },
     onUpload,
     text,
+    hint: "",
+    onHistoryChange,
   });
   const fieldProps = field?.props({}) as Record<string, unknown> | undefined;
   // The Field's props are a new object each render: what the editor reads from them is a string.
@@ -404,6 +456,8 @@ function RichTextEditor({
     labels: { ariaLabel, ariaLabelledBy, ariaDescribedBy, ariaInvalid, id, dir, fieldProps },
     onUpload,
     text,
+    hint: slashMenu && editable && slashItems.length > 0 ? (blockHint ?? text.blockHint) : "",
+    onHistoryChange,
   };
   React.useInsertionEffect(() => {
     latest.current = snapshot;
@@ -438,9 +492,14 @@ function RichTextEditor({
     [announce],
   );
 
+  const history = React.useRef({ canUndo: false, canRedo: false });
   const sync = React.useCallback((instance: Editor, engine: Engine) => {
     const next = engine.readState(instance);
     setState((current) => (current && same(current, next) ? current : next));
+    if (next.canUndo !== history.current.canUndo || next.canRedo !== history.current.canRedo) {
+      history.current = { canUndo: next.canUndo, canRedo: next.canRedo };
+      latest.current.onHistoryChange?.(history.current);
+    }
   }, []);
 
   // The editor loads when the component first mounts, or when what the schema is built from changes.
@@ -465,6 +524,7 @@ function RichTextEditor({
           maxLength,
           editable: latest.current.editable,
           placeholder: () => latest.current.placeholder,
+          hint: () => latest.current.hint,
           autoDirection: dir === "auto",
           attributes: () => {
             const now = latest.current.labels;
@@ -572,12 +632,22 @@ function RichTextEditor({
     fieldKey,
   ]);
 
+  // Where a panel opens: on the floating toolbar while it is over a selection, else on the fixed one.
+  const shown = items.length > 0 && !readOnly;
+  const host: Host =
+    floatingItems.length > 0 && (state?.hasSelection === true || !shown) ? "floating" : "fixed";
+  const floatingShown =
+    editable &&
+    editor !== null &&
+    floatingItems.length > 0 &&
+    ((state?.hasSelection === true && focused) || panel?.host === "floating");
+
   const act = React.useCallback(
     (tool: RichTextTool, argument?: string) => {
       const engine = engineRef.current;
       if (!editor || !engine || !latest.current.editable) return;
       if (tool === "link" || tool === "image") {
-        setPanel(tool);
+        setPanel({ tool, host });
         return;
       }
       engine.runTool(editor, tool, argument);
@@ -590,7 +660,7 @@ function RichTextEditor({
       else if (tool === "direction") announce(words.directions[now.dir]);
       else announce(words.tools[tool]);
     },
-    [editor, announce],
+    [editor, announce, host],
   );
 
   const handle = React.useMemo<RichTextEditorHandle>(
@@ -599,6 +669,29 @@ function RichTextEditor({
       blur: () => void editor?.commands.blur(),
       clear: () => void editor?.commands.clearContent(true),
       getValue: () => (editor && engineRef.current ? engineRef.current.readValue(editor) : null),
+      getHTML: () => editor?.getHTML() ?? "",
+      getMarkdown: () =>
+        editor && engineRef.current ? (engineRef.current.readValue(editor).markdown ?? "") : "",
+      getText: () =>
+        editor && engineRef.current ? (engineRef.current.readValue(editor).text ?? "") : "",
+      setHTML: (html) => {
+        const engine = engineRef.current;
+        if (editor && engine) {
+          engine.setDocument(
+            editor,
+            engine.contentFor(html, "html", stableFeatures, stableProtocols),
+          );
+        }
+      },
+      setMarkdown: (markdown) => {
+        const engine = engineRef.current;
+        if (editor && engine) {
+          engine.setDocument(
+            editor,
+            engine.contentFor(markdown, "markdown", stableFeatures, stableProtocols),
+          );
+        }
+      },
       setValue: (next, as = latest.current.format) => {
         const engine = engineRef.current;
         if (editor && engine) {
@@ -616,7 +709,6 @@ function RichTextEditor({
   );
   React.useImperativeHandle(ref, () => handle, [handle]);
 
-  const shown = items.length > 0 && !readOnly;
   const invalid = ariaInvalid === true || ariaInvalid === "true";
   const showFooter = showCount || maxLength !== undefined;
 
@@ -627,6 +719,21 @@ function RichTextEditor({
       setScope(false);
       setFocused(false);
     }
+  };
+
+  const common: ToolbarCommon = {
+    state,
+    ready: editor !== null && editable,
+    act,
+    panel,
+    setPanel,
+    editor,
+    engine: loadedEngine,
+    hasUpload: onUpload !== undefined,
+    uploadImage: (file) =>
+      editor && loadedEngine ? insertFiles([file], editor, loadedEngine) : Promise.resolve(),
+    announce,
+    stableProtocols,
   };
 
   const enabledTools = (Object.keys(TOOL_KEYS) as RichTextTool[]).filter((tool) =>
@@ -675,10 +782,8 @@ function RichTextEditor({
               event.preventDefault();
             }
           }}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && !event.defaultPrevented && editor) {
-              editor.commands.focus();
-            }
+          onKeyDownCapture={(event) => {
+            if (editor && escapesToText(event)) editor.commands.focus();
           }}
         >
           <Toolbar
@@ -690,31 +795,7 @@ function RichTextEditor({
             spacing={0.5}
             className="w-full max-w-full p-1"
           >
-            {items.map((item, index) =>
-              item === "|" ? (
-                <ToolbarSeparator key={`s${index}`} />
-              ) : (
-                <ToolView
-                  key={item}
-                  tool={item}
-                  state={state}
-                  ready={editor !== null && editable}
-                  act={act}
-                  panelOpen={panel === item}
-                  onPanel={(open) => setPanel(open ? (item as "link" | "image") : null)}
-                  editor={editor}
-                  engine={loadedEngine}
-                  hasUpload={onUpload !== undefined}
-                  uploadImage={(file) =>
-                    editor && loadedEngine
-                      ? insertFiles([file], editor, loadedEngine)
-                      : Promise.resolve()
-                  }
-                  announce={announce}
-                  stableProtocols={stableProtocols}
-                />
-              ),
-            )}
+            <ToolbarItems items={items} host="fixed" {...common} />
           </Toolbar>
         </div>
       ) : null}
@@ -781,6 +862,34 @@ function RichTextEditor({
           className="pointer-events-none absolute size-px overflow-hidden border-0 p-0 opacity-0"
         />
       ) : null}
+      {floatingItems.length > 0 ? (
+        <FloatingLayer
+          open={floatingShown}
+          editor={editor}
+          layerRef={floatingRef}
+          anchorKey={`${state?.hasSelection}:${counts.characters}:${panel?.tool ?? ""}`}
+          onEscape={() => editor?.commands.focus()}
+        >
+          <Toolbar
+            aria-label={text.selectionToolbar}
+            controller={floatingController}
+            surface="bare"
+            size={size}
+            spacing={0.5}
+            className="p-1"
+          >
+            <ToolbarItems items={floatingItems} host="floating" {...common} />
+          </Toolbar>
+        </FloatingLayer>
+      ) : null}
+      {editor && loadedEngine && editable && slashMenu && slashItems.length > 0 ? (
+        <SlashMenu
+          editor={editor}
+          engine={loadedEngine}
+          blocks={slashItems}
+          label={text.slash.label}
+        />
+      ) : null}
       <span role="status" aria-live="polite" className="sr-only">
         {status}
       </span>
@@ -797,8 +906,8 @@ function RichTextEditor({
           ))}
           <ToolbarShortcut
             scope={scope}
-            active={() => shown && panel === null}
-            focus={() => controller.focus()}
+            active={() => (shown || floatingShown) && panel === null}
+            focus={() => (floatingShown ? floatingController.focus() : controller.focus())}
           />
         </>
       ) : null}
@@ -870,6 +979,225 @@ type ToolViewProps = {
   announce: (message: string) => void;
   stableProtocols: readonly string[];
 };
+
+// Escape on a tool returns to the text, unless something it opened, a menu or a panel, is open: that
+// one is closed first, by the key it already handles. A tooltip that is showing does not count.
+function escapesToText(event: React.KeyboardEvent<HTMLElement>): boolean {
+  if (event.key !== "Escape") return false;
+  const target = event.target as HTMLElement;
+  if (target.closest("[role=menu], [role=dialog], [role=listbox]")) return false;
+  return !event.currentTarget.querySelector("[aria-expanded=true]");
+}
+
+type ToolbarCommon = Omit<ToolViewProps, "tool" | "panelOpen" | "onPanel"> & {
+  panel: { tool: "link" | "image"; host: Host } | null;
+  setPanel: (panel: { tool: "link" | "image"; host: Host } | null) => void;
+};
+
+// The tools of one toolbar, the fixed one or the one over the selection.
+function ToolbarItems({
+  items,
+  host,
+  panel,
+  setPanel,
+  ...rest
+}: ToolbarCommon & { items: readonly RichTextToolbarItem[]; host: Host }) {
+  return (
+    <>
+      {items.map((item, index) =>
+        item === "|" ? (
+          <ToolbarSeparator key={`s${index}`} />
+        ) : (
+          <ToolView
+            key={item}
+            tool={item}
+            panelOpen={panel?.tool === item && panel.host === host}
+            onPanel={(open) => setPanel(open ? { tool: item as "link" | "image", host } : null)}
+            {...rest}
+          />
+        ),
+      )}
+    </>
+  );
+}
+
+// The surface of the toolbar over a selection. It is a popover of the page's top layer, so it is
+// never cut by the edge of the editor or by a dialog, and it sits above the selection, or below it
+// where there is no room, kept inside the editor's width. It is drawn where the text is, so a press
+// on a tool keeps the selection.
+function FloatingLayer({
+  open,
+  editor,
+  layerRef,
+  anchorKey,
+  onEscape,
+  children,
+}: {
+  open: boolean;
+  editor: Editor | null;
+  layerRef: React.RefObject<HTMLDivElement | null>;
+  anchorKey: string;
+  onEscape: () => void;
+  children: React.ReactNode;
+}) {
+  const place = React.useCallback(() => {
+    const layer = layerRef.current;
+    if (!layer || !editor || editor.isDestroyed) return;
+    const { from, to, empty } = editor.state.selection;
+    const range = !empty ? window.getSelection()?.getRangeAt(0)?.getBoundingClientRect() : null;
+    const start = editor.view.coordsAtPos(from);
+    const end = editor.view.coordsAtPos(to);
+    const box =
+      range && (range.width > 0 || range.height > 0)
+        ? { start: range.left, end: range.right, top: range.top, bottom: range.bottom }
+        : {
+            start: Math.min(start.left, end.left),
+            end: Math.max(start.right, end.right),
+            top: Math.min(start.top, end.top),
+            bottom: Math.max(start.bottom, end.bottom),
+          };
+    const frame = (
+      editor.view.dom.closest("[data-slot=rich-text-editor]") ?? editor.view.dom
+    ).getBoundingClientRect();
+    const width = layer.offsetWidth;
+    const height = layer.offsetHeight;
+    const gap = 8;
+    const above = box.top - height - gap;
+    const below = above < 4;
+    const top = below ? box.bottom + gap : above;
+    const room = document.documentElement.clientWidth;
+    const least = Math.max(frame.left, 4);
+    const most = Math.max(least, Math.min(frame.right, room - 4) - width);
+    const centre = (box.start + box.end) / 2 - width / 2;
+    const across = Math.min(Math.max(centre, least), most);
+    // The layer sits at the corner the page's direction starts from, then is moved to its place.
+    const base = getComputedStyle(layer).direction === "rtl" ? room - width : 0;
+    layer.style.transform = `translate(${across - base}px, ${top}px)`;
+    layer.dataset.side = below ? "bottom" : "top";
+  }, [editor, layerRef]);
+
+  React.useLayoutEffect(() => {
+    const layer = layerRef.current;
+    if (!layer) return;
+    const showing = layer.matches(":popover-open");
+    if (open && !showing) layer.showPopover();
+    else if (!open && showing) layer.hidePopover();
+    if (open) place();
+  }, [open, anchorKey, place, layerRef]);
+
+  React.useEffect(() => {
+    if (!open) return;
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", place);
+    return () => {
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", place);
+    };
+  }, [open, place]);
+
+  return (
+    <div
+      ref={layerRef}
+      popover="manual"
+      data-slot="rich-text-editor-floating"
+      className={cn(
+        "ok-popup ok-text inset-auto start-0 top-0 m-0 w-max max-w-[calc(100vw-1rem)] overflow-visible rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-0 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]",
+        "opacity-0 transition-opacity duration-(--ok-dur-hover) [&:popover-open]:opacity-100 starting:[&:popover-open]:opacity-0",
+      )}
+      // A press on a tool must not take the focus from the text, or the selection would blur.
+      onMouseDownCapture={(event) => {
+        if ((event.target as HTMLElement).closest("button, [role=menuitem], [role=button]")) {
+          event.preventDefault();
+        }
+      }}
+      onKeyDownCapture={(event) => {
+        if (escapesToText(event)) onEscape();
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+const SLASH_ICONS: Record<SlashBlock, IconSvgElement> = {
+  paragraph: ParagraphIcon,
+  heading1: Heading01Icon,
+  heading2: Heading02Icon,
+  heading3: Heading03Icon,
+  bulletList: LeftToRightListBulletIcon,
+  orderedList: LeftToRightListNumberIcon,
+  taskList: CheckListIcon,
+  blockquote: LeftToRightBlockQuoteIcon,
+  codeBlock: CodeSquareIcon,
+  horizontalRule: MinusSignIcon,
+  table: Table01Icon,
+};
+
+// The menu that opens on `/` at the start of a line or after a space. It is the UI SDK Trigger Menu
+// reading the editor through an adapter, so the keys, the listbox and what a screen reader hears
+// are its own: type to narrow, arrows to move, Enter or Tab to choose, Escape to close.
+function SlashMenu({
+  editor,
+  engine,
+  blocks,
+  label,
+}: {
+  editor: Editor;
+  engine: Engine;
+  blocks: readonly SlashBlock[];
+  label: string;
+}) {
+  const text = useMessages().richText;
+  const adapter = React.useMemo(() => engine.createAdapter(editor), [engine, editor]);
+  const names: Record<SlashBlock, string> = {
+    paragraph: text.blocks.paragraph,
+    heading1: text.blocks.heading1,
+    heading2: text.blocks.heading2,
+    heading3: text.blocks.heading3,
+    bulletList: text.tools.bulletList,
+    orderedList: text.tools.orderedList,
+    taskList: text.tools.taskList,
+    blockquote: text.tools.blockquote,
+    codeBlock: text.tools.codeBlock,
+    horizontalRule: text.tools.horizontalRule,
+    table: text.tools.table,
+  };
+  const items: TriggerMenuData<string> = blocks.map((block) => ({
+    value: block,
+    label: names[block],
+    icon: SLASH_ICONS[block],
+    mirror: block === "bulletList" || block === "orderedList" || block === "blockquote",
+    ...(SLASH_MARKS[block] ? { hint: SLASH_MARKS[block] } : {}),
+  }));
+  return (
+    <TriggerMenu
+      editor={adapter}
+      triggers={[{ char: "/", boundary: "word", items }]}
+      onSelect={(value, details) => {
+        // The trigger and what was typed after it are removed, then the block is made in its place.
+        details.preventDefault();
+        editor
+          .chain()
+          .focus()
+          .deleteRange({ from: details.match.start, to: details.match.end })
+          .run();
+        const block = value as SlashBlock;
+        if (block === "table") engine.runTable(editor, "insert");
+        else if (
+          block === "paragraph" ||
+          block === "heading1" ||
+          block === "heading2" ||
+          block === "heading3"
+        ) {
+          engine.runTool(editor, "block", block);
+        } else engine.runTool(editor, block);
+      }}
+    >
+      <></>
+      <TriggerMenuContent aria-label={label} />
+    </TriggerMenu>
+  );
+}
 
 function Tip({
   tool,

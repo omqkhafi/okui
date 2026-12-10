@@ -1617,7 +1617,8 @@
         "@okui/popover",
         "@okui/toggle",
         "@okui/toolbar",
-        "@okui/tooltip"
+        "@okui/tooltip",
+        "@okui/trigger-menu"
       ],
       "files": [
         {

@@ -2,6 +2,9 @@
 import { describe, expect, test } from "bun:test";
 
 import {
+  DEFAULT_FLOATING_TOOLBAR,
+  SLASH_MARKS,
+  slashBlocks,
   ALL_FEATURES,
   DEFAULT_FEATURES,
   DEFAULT_TOOLBAR,
@@ -369,5 +372,36 @@ describe("serializeValue", () => {
     expect(serializeValue(value, "html")).toBe("<p>a</p>");
     expect(serializeValue(value, "markdown")).toBe("a");
     expect(JSON.parse(serializeValue(value, "json"))).toEqual(value.json);
+  });
+});
+
+describe("the block menu and the floating toolbar", () => {
+  test("the menu lists the blocks of the features that are on, and always the paragraph", () => {
+    expect(slashBlocks(["bold"])).toEqual(["paragraph"]);
+    expect(slashBlocks(["heading", "bulletList", "codeBlock"])).toEqual([
+      "paragraph",
+      "heading1",
+      "heading2",
+      "heading3",
+      "bulletList",
+      "codeBlock",
+    ]);
+    expect(slashBlocks(ALL_FEATURES)).toContain("table");
+    expect(slashBlocks(DEFAULT_FEATURES)).not.toContain("table");
+  });
+
+  test("every block has a Markdown mark to show, or none", () => {
+    expect(SLASH_MARKS.heading2).toBe("##");
+    expect(SLASH_MARKS.paragraph).toBe("");
+    for (const block of slashBlocks(ALL_FEATURES)) expect(block in SLASH_MARKS).toBe(true);
+  });
+
+  test("the floating toolbar keeps only what the features allow", () => {
+    expect(resolveToolbar(DEFAULT_FLOATING_TOOLBAR, ["bold", "link"])).toEqual([
+      "bold",
+      "|",
+      "link",
+    ]);
+    expect(resolveToolbar(DEFAULT_FLOATING_TOOLBAR, ["heading"])).toEqual(["block"]);
   });
 });
