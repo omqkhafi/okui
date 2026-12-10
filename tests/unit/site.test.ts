@@ -264,6 +264,7 @@ describe("navigation and search", () => {
         "/components/input/text",
         "/components/input/search",
         "/components/input/email",
+        "/components/input/suggestions",
         "/components/input/url",
         "/components/input/telephone",
         "/components/input/number",
@@ -316,7 +317,7 @@ describe("navigation and search", () => {
     const input = components.entries.find(
       (entry) => entry.type === "page" && entry.page.path === "/components/input",
     );
-    expect(input?.type === "page" && input.children.length).toBe(11);
+    expect(input?.type === "page" && input.children.length).toBe(12);
     expect(
       components.entries.some(
         (entry) => entry.type === "page" && entry.page.path === "/components/input/text",
@@ -637,6 +638,7 @@ describe("sidebar names of the pages below another page", () => {
       "Text",
       "Search",
       "Email",
+      "Suggestions",
       "URL",
       "Phone",
       "Number",

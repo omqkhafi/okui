@@ -1,0 +1,95 @@
+---
+title: Input suggestions
+nav: Suggestions
+description: "A text or search field that offers words below it as the person types, while anything typed stays a valid value."
+kind: component
+group: components
+category: forms
+order: 3.5
+parent: /components/input
+item: input
+example: input/suggestions
+related:
+  - /components/input
+  - /components/select
+---
+
+## Usage {/* #usage */}
+
+An `Input` offers suggestions when you give it a list of words in `suggestions`. It is installed with Input, and works for a text field and a search field.
+
+```tsx
+import { Input } from "@/components/okui/input";
+
+const cities = ["Riyadh", "Jeddah", "Mecca", "Medina"];
+
+<Input aria-label="City" suggestions={cities} onValueChange={setCity} />;
+```
+
+As the person types, the words that contain the text are offered below the field, those that start with it first. Arrow keys move through the list, Enter fills the field in, and Escape closes it. The text stays free: anything typed is the value, so a word that is not in the list is just typed out. To make the person choose from a list, use a [Select](/components/select).
+
+Words are compared without case, without the marks above and below Arabic letters, and with the forms of alef and ya taken as one, so a plain alef finds the same letter with a hamza. A word that is already the text is not offered again.
+
+## API reference {/* #api */}
+
+These props come on top of the props of [Input](/components/input#api), which this field also takes.
+
+<PropsTable>
+
+| Prop                 | Type                 | Default | Description                                                                                                     |
+| -------------------- | -------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
+| `suggestions`        | `readonly string[]`  | none    | The words offered as the person types, for a text or search field. An empty list offers none.                   |
+| `suggestionsOnFocus` | `boolean`            | `false` | Offers the words as soon as the field has focus, before anything is typed.                                      |
+| `maxSuggestions`     | `number`             | `8`     | The most words offered at once.                                                                                 |
+| `icon`               | `ReactNode \| false` | none    | An icon at the start edge. A search field has its magnifier unless it is `false`. It is the one adornment kept. |
+
+</PropsTable>
+
+An email field has its own list, `domains`. A field with suggestions takes an `icon`, but not the other adornments (`prefix`, `suffix`, `clearable`, `loading`, `shortcut`), nor the rules for typed text (`characters`, `symbols`, `script`, `numerals`).
+
+## Examples {/* #examples */}
+
+### Words to choose from {/* #suggestions */}
+
+<ComponentPreview name="input/suggestions" />
+
+### Before anything is typed {/* #suggestions-focus */}
+
+`suggestionsOnFocus` offers the words as soon as the field has focus, which suits a short list the person is likely to pick from. `maxSuggestions` keeps the list short.
+
+<ComponentPreview name="input/suggestions-focus" />
+
+### A search field {/* #suggestions-search */}
+
+With `type="search"`, the field keeps its magnifier and offers the words as a search is typed, such as recent searches.
+
+<ComponentPreview name="input/suggestions-search" />
+
+### Controlled {/* #suggestions-controlled */}
+
+<ComponentPreview name="input/suggestions-controlled" />
+
+## Accessibility {/* #accessibility */}
+
+- The list is named "Suggestions", reached with the arrow keys, filled in with Enter and closed with Escape. Nothing is chosen by accident, because the text stays free.
+- The input is a combobox for a screen reader, which hears how many words are offered as they change.
+- Give the field a name with `aria-label` or a Label, as with any Input.
+
+## RTL {/* #rtl */}
+
+- The field follows what is typed, so Arabic words read right to left and English ones left to right, in any page.
+- The list opens below the field at its width, and each word follows its own direction.
+
+## FAQ {/* #faq */}
+
+### Can the person type a word that is not in the list? {/* #faq-1 */}
+
+Yes. The text stays free, so any word is a valid value. Use a Select when the value must come from a list.
+
+### Why is nothing offered when the field is empty? {/* #faq-2 */}
+
+The list waits for the first letter, unless `suggestionsOnFocus` is set. Then the first `maxSuggestions` words are offered as soon as the field has focus.
+
+### Can the suggestions come from a server? {/* #faq-3 */}
+
+Yes. Keep the words in state, fetch them as the text changes with `onValueChange`, and pass what came back to `suggestions`. The field narrows the words by the text, keeping those that contain it, so send words that contain what was typed.

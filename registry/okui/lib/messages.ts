@@ -177,6 +177,8 @@ export type Messages = {
   selectRemoved: string;
   /** The name of the list of addresses an email Input suggests. */
   emailSuggestions: string;
+  /** The name of the list of words a text Input suggests. */
+  inputSuggestions: string;
   tooltipPlainText: string;
   controlNeedsLabel: string;
   /** The marker after the label of an optional field, with its brackets. */
@@ -314,6 +316,7 @@ export const en: Messages = {
   showOptions: "Show options",
   selectRemoved: "{label} removed",
   emailSuggestions: "Email suggestions",
+  inputSuggestions: "Suggestions",
   tooltipPlainText:
     "A TooltipContent holds plain text only. A link or a button inside it cannot be reached with the keyboard: use a Popover.",
   controlNeedsLabel: "An Input or Textarea needs a visible label or an aria-label.",
@@ -477,6 +480,7 @@ export const ar: Messages = {
   showOptions: "إظهار الخيارات",
   selectRemoved: "أُزيل {label}",
   emailSuggestions: "اقتراحات البريد الإلكتروني",
+  inputSuggestions: "اقتراحات",
   tooltipPlainText:
     "يحوي محتوى التلميح نصًا فقط. لا يمكن الوصول بلوحة المفاتيح إلى رابط أو زر داخله: استخدم النافذة المنبثقة.",
   controlNeedsLabel: "يحتاج حقل الإدخال أو منطقة النص إلى تسمية ظاهرة أو aria-label.",

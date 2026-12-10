@@ -201,6 +201,16 @@ type InputProps = Omit<
   /** Providers left out of the list, whether they came from `domains`, `addDomains` or the
    * common ones. */
   excludeDomains?: readonly string[];
+  /** For a text or search field: words offered below it as the person types, narrowed to those that
+   * contain what was typed, the ones that start with it first. Choosing one fills the field, and
+   * anything else typed is still the value. An email field has its own, `domains`. It takes an
+   * `icon` (a search field has its magnifier) and none of the other adornments. */
+  suggestions?: readonly string[];
+  /** With `suggestions`: offers them as soon as the field has focus, before anything is typed. Off
+   * by default, so the list waits for the first letter. */
+  suggestionsOnFocus?: boolean;
+  /** With `suggestions`: the most that are offered at once. 8 by default. */
+  maxSuggestions?: number;
   /** Fills the width of its container. Left out, it is `20rem` wide. */
   fullWidth?: boolean;
   /** Which kinds of character the field takes: `any` (default), `letters`, `digits` or
@@ -808,6 +818,9 @@ function Input({
   openProtocols,
   normalize,
   openable,
+  suggestions,
+  suggestionsOnFocus = false,
+  maxSuggestions = 8,
   ...props
 }: InputProps) {
   const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
@@ -826,6 +839,33 @@ function Input({
         {...(address as EmailFieldProps)}
         domains={domains}
         suffix={typeof suffix === "string" ? suffix : undefined}
+        look={{ size, variant, focusRing, fullWidth }}
+        data-variant={variant}
+        className={className}
+      />
+    );
+  }
+  // A text or search field with words to suggest: they are offered as the person types.
+  if (
+    suggestions &&
+    suggestions.length > 0 &&
+    (props.type === undefined || props.type === "text" || props.type === "search")
+  ) {
+    // The rules for typed text and the other adornments do not apply: the field is a list's input.
+    const { characters, symbols, script, numerals, ...field } = props;
+    void [characters, symbols, script, numerals];
+    void [loading, shortcut, onSearch, debounce, clearable, prefix, suffix, affixConflict];
+    void [protocol, protocols, openProtocols, normalize, openable];
+    return (
+      <SuggestField
+        {...(field as Omit<
+          SuggestFieldProps,
+          "suggestions" | "onFocusOpen" | "limit" | "look" | "icon"
+        >)}
+        suggestions={suggestions}
+        onFocusOpen={suggestionsOnFocus}
+        limit={maxSuggestions}
+        icon={icon}
         look={{ size, variant, focusRing, fullWidth }}
         data-variant={variant}
         className={className}
@@ -1107,6 +1147,177 @@ function emailSuggestions(text: string, domains: readonly string[]) {
   );
 }
 
+// A word is compared without case, without the marks above and below Arabic letters, and with the
+// forms of alef and ya that are written for each other treated as one.
+const fold = (text: string) =>
+  text
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .toLowerCase();
+
+// The suggestions that hold what is typed, those that start with it first, in the order given. The
+// one that is already the text is left out, and an empty text offers none unless `all` is set.
+function matchSuggestions(
+  text: string,
+  list: readonly string[],
+  limit: number,
+  all: boolean,
+): string[] {
+  const query = fold(text.trim());
+  const unique = [...new Set(list)];
+  if (!query) return all ? unique.slice(0, limit) : [];
+  const starts: string[] = [];
+  const holds: string[] = [];
+  for (const item of unique) {
+    const folded = fold(item);
+    if (folded === query) continue;
+    if (folded.startsWith(query)) starts.push(item);
+    else if (folded.includes(query)) holds.push(item);
+  }
+  return [...starts, ...holds].slice(0, limit);
+}
+
+type SuggestFieldProps = Omit<
+  React.ComponentProps<typeof AutocompleteInput>,
+  "size" | "name" | "disabled" | "required" | "onChange" | "className"
+> & {
+  className?: string;
+  suggestions: readonly string[];
+  onFocusOpen: boolean;
+  limit: number;
+  look: FieldLook;
+  icon?: React.ReactNode | false;
+  alwaysLeft?: boolean;
+  value?: string;
+  defaultValue?: string;
+  /** Called with the new text, typed or picked. */
+  onValueChange?: (value: string) => void;
+  name?: string;
+  disabled?: boolean;
+  readOnly?: boolean;
+  required?: boolean;
+};
+
+// What an Input becomes when it has `suggestions`: the words that hold what is typed are offered
+// below it. The text stays free, so anything typed is a value. It is a UI SDK Autocomplete, so the
+// keys, the focus and the announcements are the list's own.
+function SuggestField({
+  className,
+  suggestions,
+  onFocusOpen,
+  limit,
+  look,
+  icon,
+  alwaysLeft,
+  value,
+  defaultValue = "",
+  onValueChange,
+  name,
+  disabled,
+  readOnly,
+  required,
+  type = "text",
+  inputMode,
+  autoComplete,
+  ref,
+  ...props
+}: SuggestFieldProps) {
+  const messages = useMessages();
+  const [own, setOwn] = React.useState(defaultValue);
+  const text = value ?? own;
+  // The list is given by its content, so a new array with the same words is not a change.
+  const key = suggestions.join("\n");
+  const items = React.useMemo(
+    () => matchSuggestions(text, suggestions, limit, onFocusOpen),
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+    [text, key, limit, onFocusOpen],
+  );
+  const composed = useComposedRefs(ref, warnWhenUnnamed);
+  const direction = directionOf(type, inputMode, autoComplete, alwaysLeft);
+  const size = look.size ?? "default";
+  const search = type === "search" && icon !== false;
+  const shown = icon === false ? null : (icon ?? (search ? <Icon icon={Search01Icon} /> : null));
+  const field = (
+    <AutocompleteInput
+      ref={composed}
+      type={type}
+      dir={direction}
+      data-ok-ltr={direction === "ltr" ? "" : undefined}
+      inputMode={inputMode}
+      autoComplete={autoComplete ?? "off"}
+      enterKeyHint={type === "search" ? "search" : undefined}
+      className={cn(
+        fieldClass(look),
+        type === "search" && "appearance-none",
+        direction === "auto" && "not-data-filled:[direction:inherit]",
+        shown !== null && cn("ps-(--ok-ps)"),
+        className,
+      )}
+      style={
+        shown !== null ? ({ "--ok-ps": space(ADORN[size].room) } as React.CSSProperties) : undefined
+      }
+      {...props}
+    />
+  );
+  return (
+    <Autocomplete
+      value={text}
+      onValueChange={(next) => {
+        setOwn(next);
+        onValueChange?.(next);
+      }}
+      items={items}
+      filter={false}
+      openOnFocus={onFocusOpen}
+      name={name}
+      disabled={disabled}
+      readOnly={readOnly}
+      required={required}
+    >
+      {shown !== null ? (
+        <div className={cn("relative inline-flex max-w-full", look.fullWidth && "w-full")}>
+          {field}
+          <span
+            aria-hidden
+            className={cn(
+              "pointer-events-none absolute inset-y-0 flex items-center text-muted-foreground [&_svg]:size-full",
+              ADORN[size].start,
+            )}
+          >
+            <span className={cn("flex items-center justify-center", ADORN[size].icon)}>
+              {shown}
+            </span>
+          </span>
+        </div>
+      ) : (
+        field
+      )}
+      {items.length > 0 && (
+        <AutocompleteContent
+          sideOffset={4}
+          className="ok-popup ok-text m-0 max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]"
+        >
+          <AutocompleteList aria-label={messages.inputSuggestions}>
+            {items.map((item) => (
+              <AutocompleteItem
+                key={item}
+                value={item}
+                dir="auto"
+                className="flex cursor-default items-center rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
+              >
+                {item}
+              </AutocompleteItem>
+            ))}
+          </AutocompleteList>
+        </AutocompleteContent>
+      )}
+    </Autocomplete>
+  );
+}
+
 type EmailFieldProps = Omit<
   React.ComponentProps<typeof AutocompleteInput>,
   "type" | "size" | "name" | "disabled" | "required" | "onChange"
@@ -1274,6 +1485,7 @@ export {
   InputGroupText,
   inputGroupAddonVariants,
   inputGroupVariants,
+  matchSuggestions,
   resolveEmailDomains,
 };
 export type { InputProps };

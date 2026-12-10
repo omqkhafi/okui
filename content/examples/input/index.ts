@@ -152,6 +152,10 @@ import ExampleSizeXl from "./size-xl";
 import ExampleSizeXlFull from "./size-xl-full";
 import ExampleSizeXs from "./size-xs";
 import ExampleSizeXsFull from "./size-xs-full";
+import ExampleSuggestions from "./suggestions";
+import ExampleSuggestionsControlled from "./suggestions-controlled";
+import ExampleSuggestionsFocus from "./suggestions-focus";
+import ExampleSuggestionsSearch from "./suggestions-search";
 import ExampleTextAlphanumeric from "./text-alphanumeric";
 import ExampleTextClearable from "./text-clearable";
 import ExampleTextDigits from "./text-digits";
@@ -350,6 +354,10 @@ export const examples = {
   "size-xl-full": ExampleSizeXlFull,
   "size-xs": ExampleSizeXs,
   "size-xs-full": ExampleSizeXsFull,
+  suggestions: ExampleSuggestions,
+  "suggestions-controlled": ExampleSuggestionsControlled,
+  "suggestions-focus": ExampleSuggestionsFocus,
+  "suggestions-search": ExampleSuggestionsSearch,
   "text-alphanumeric": ExampleTextAlphanumeric,
   "text-clearable": ExampleTextClearable,
   "text-digits": ExampleTextDigits,
