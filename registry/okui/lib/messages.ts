@@ -174,6 +174,10 @@ export type Messages = {
   popoverClose: string;
   /** What a Popover warns when a part of a press popover is used in a `trigger="hover"` one. */
   popoverHoverPreview: string;
+  /** The name of a Menubar that has no `aria-label` of its own. */
+  menubar: string;
+  /** What screen readers hear once a Menu item's action has been running for a second. */
+  menuPending: string;
   /** The name of the button a Dialog shows in its corner with `showClose`. */
   dialogClose: string;
   /** The name of the region that holds the toasts, a landmark while there are any. */
@@ -442,6 +446,8 @@ export const en: Messages = {
   treeCollapsed: "Collapsed",
   scrollAreaToEnd: "Scroll to the end",
   popoverClose: "Close",
+  menubar: "Menu bar",
+  menuPending: "Still working",
   popoverHoverPreview:
     'A Popover with trigger="hover" is a preview of a link: it has no Close part, close button or shortcut. Use a press Popover for those.',
   dialogClose: "Close",
@@ -700,6 +706,8 @@ export const ar: Messages = {
   treeCollapsed: "مغلق",
   scrollAreaToEnd: "الانتقال إلى النهاية",
   popoverClose: "إغلاق",
+  menubar: "شريط القوائم",
+  menuPending: "ما زال العمل جاريًا",
   popoverHoverPreview:
     'النافذة المنبثقة ذات trigger="hover" معاينة لرابط: ليس فيها جزء إغلاق ولا زر إغلاق ولا اختصار. استخدم النافذة المنبثقة بالنقر لهذه.',
   dialogClose: "إغلاق",

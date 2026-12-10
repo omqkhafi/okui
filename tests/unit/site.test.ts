@@ -304,6 +304,7 @@ describe("navigation and search", () => {
         "/components/loader",
         "/components/tooltip",
         "/components/popover",
+        "/components/menu",
         "/components/dialog",
         "/components/toast",
         "/components/drawer",

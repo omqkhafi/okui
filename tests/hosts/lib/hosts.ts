@@ -79,6 +79,7 @@ export const ITEMS = [
   "loader",
   "tooltip",
   "popover",
+  "menu",
   "dialog",
   "toast",
   "drawer",
@@ -242,6 +243,7 @@ import { Separator } from "${h.alias}components/okui/separator";
 import { Switch } from "${h.alias}components/okui/switch";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigger } from "${h.alias}components/okui/tooltip";
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "${h.alias}components/okui/popover";
+import { Menu, MenuCheckboxItem, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger, Menubar } from "${h.alias}components/okui/menu";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
@@ -377,6 +379,29 @@ function Probe() {
           <PopoverClose render={<Button size="sm" />}>Done</PopoverClose>
         </PopoverContent>
       </Popover>
+      <Menu>
+        <MenuTrigger render={<Button />}>Actions</MenuTrigger>
+        <MenuContent arrow>
+          <MenuItem value="rename" shortcut="mod+r">Rename</MenuItem>
+          <MenuCheckboxItem value="pin">Pin</MenuCheckboxItem>
+          <MenuSeparator />
+          <MenuSub>
+            <MenuSubTrigger>Move to</MenuSubTrigger>
+            <MenuSubContent>
+              <MenuItem value="inbox">Inbox</MenuItem>
+            </MenuSubContent>
+          </MenuSub>
+          <MenuItem value="delete" destructive>Delete</MenuItem>
+        </MenuContent>
+      </Menu>
+      <Menubar aria-label="Probe bar">
+        <Menu>
+          <MenuTrigger>File</MenuTrigger>
+          <MenuContent>
+            <MenuItem value="new">New</MenuItem>
+          </MenuContent>
+        </Menu>
+      </Menubar>
       <Dialog>
         <DialogTrigger render={<Button />}>Edit</DialogTrigger>
         <DialogContent showClose>

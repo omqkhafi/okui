@@ -66,6 +66,7 @@ describe("registry items", () => {
         "segmented",
         "tooltip",
         "popover",
+        "menu",
         "dialog",
         "toast",
         "drawer",
@@ -244,6 +245,18 @@ describe("registry items", () => {
     expect(byName["drawer"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/drawer.tsx",
     ]);
+  });
+
+  test("menu, with its Menubar, depends on the foundation and icon, and installs one file", () => {
+    expect(byName["menu"]?.registryDependencies).toEqual(["@okui/foundation", "@okui/icon"]);
+    expect(byName["menu"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["menu"]?.files?.map((file) => file.target)).toEqual(["components/okui/menu.tsx"]);
+    // The Menubar is a part of Menu, not an item of its own.
+    expect(byName["menubar"]).toBeUndefined();
   });
 
   test("popover depends on the foundation, icon and button, and installs one file", () => {
