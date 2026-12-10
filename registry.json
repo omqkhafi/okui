@@ -1213,6 +1213,24 @@
       ]
     },
     {
+      "name": "meter",
+      "type": "registry:component",
+      "title": "Meter",
+      "description": "A reading within a known range, such as storage used or a quota, drawn as a track that fills to the value, in three sizes and four tones (or a tone that follows the reading), optionally cut into segments, with min and max, number formats in the language of the page, a spoken value of its own, the parts to lay it out yourself, and the same value read by a screen reader.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/meter.tsx",
+          "type": "registry:component",
+          "target": "components/okui/meter.tsx"
+        }
+      ]
+    },
+    {
       "name": "heat",
       "type": "registry:lib",
       "title": "Heat",

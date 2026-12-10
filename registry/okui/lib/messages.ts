@@ -153,6 +153,7 @@ export type Messages = {
   sliderThumb: (n: number, total: number) => string;
   /** What a Slider warns when a `variant` is asked of what it cannot draw: an upright inline or ruler, a range ruler, or children. */
   sliderLookFallback: string;
+  meterNeedsName: string;
   /** What a Heatmap says for a cell that has no value. */
   heatmapNoData: string;
   /** The low end of a Heatmap's legend. */
@@ -319,6 +320,7 @@ export const en: Messages = {
   sliderThumb: (n, total) => `${enCount.format(n)} of ${enCount.format(total)}`,
   sliderLookFallback:
     "The inline look is horizontal and the ruler look is one thumb on a horizontal track; a Slider with children keeps its default look.",
+  meterNeedsName: "A Meter needs a label or an aria-label to be read by a screen reader.",
   heatmapNoData: "No data",
   heatmapLess: "Less",
   heatmapMore: "More",
@@ -497,6 +499,7 @@ export const ar: Messages = {
   sliderThumb: (n, total) => `${arCount.format(n)} من ${arCount.format(total)}`,
   sliderLookFallback:
     "الشكل المضمَّن أفقي، والمسطرة مقبض واحد على مسار أفقي، والشريط الذي له أبناء يبقى على شكله الافتراضي.",
+  meterNeedsName: "يحتاج المقياس (Meter) إلى label أو aria-label ليقرأه قارئ الشاشة.",
   heatmapNoData: "لا بيانات",
   heatmapLess: "أقل",
   heatmapMore: "أكثر",

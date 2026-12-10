@@ -1,0 +1,206 @@
+---
+title: Meter
+description: A Meter shows a reading within a known range, such as storage used or an account quota, as a track that fills to the value, with min and max, number formats in the language of the page, three sizes, four tones or a tone that follows the reading, optional segments, a spoken value of its own and the parts to lay it out yourself.
+kind: component
+group: components
+order: 18.95
+category: display
+status: new
+item: meter
+example: meter/overview
+related:
+  - /components/card
+  - /components/badge
+  - /components/slider
+---
+
+## Usage {/* #usage */}
+
+A Meter shows a reading against a known range: storage used, a battery level, a quota. It fills a track to the value, and a screen reader hears the same value from the `meter` role. It has no busy state and no callbacks, since it only shows what you pass it; for a task working toward its end, such as an upload, a progress bar is the right one.
+
+Installing Meter also installs Foundation and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `meter.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Meter } from "@/components/okui/meter";
+
+<Meter value={68} label="Storage used" showValue />;
+```
+
+Give it a `value` and a `label`, and it draws the label with the value at its end, and the track under them. Without a `label`, name it with `aria-label`: a meter nobody can name is not read.
+
+To lay it out yourself, pass the parts as children instead.
+
+```tsx
+import { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from "@/components/okui/meter";
+
+<Meter value={68}>
+  <MeterLabel>Storage used</MeterLabel>
+  <MeterValue />
+  <MeterTrack>
+    <MeterIndicator />
+  </MeterTrack>
+</Meter>;
+```
+
+## API reference {/* #api */}
+
+### Meter {/* #api-meter */}
+
+The props of Meter. It also takes the options of the UI SDK meter.
+
+<PropsTable>
+
+| Prop            | Type                                                         | Default                 | Description                                                                                                                                           |
+| --------------- | ------------------------------------------------------------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`         | `number`                                                     | none                    | The reading. Outside `min` and `max` the fill and `aria-valuenow` are clamped, while the number keeps what you passed. A meter always has a value.    |
+| `min`           | `number`                                                     | `0`                     | The lowest value.                                                                                                                                     |
+| `max`           | `number`                                                     | `100`                   | The highest value.                                                                                                                                    |
+| `format`        | `Intl.NumberFormatOptions \| (value) => string`              | percent                 | How the value reads, for the eyes and for a screen reader. A percent style is the place between `min` and `max`; any other style is the value itself. |
+| `locale`        | `string`                                                     | the page's              | The locale of the digits and the separators. Numbers are written with Western digits in both languages unless you set it.                             |
+| `getValueLabel` | `(value, details) => string`                                 | none                    | What a screen reader announces in place of the formatted value, such as "3 of 12 files". `details` holds `formatted`, `percent`, `min` and `max`.     |
+| `label`         | `ReactNode`                                                  | none                    | The visible name, above the track. Without it, name the meter with `aria-label`.                                                                      |
+| `showValue`     | `boolean`                                                    | `false`                 | Writes the formatted value at the end of the label line.                                                                                              |
+| `size`          | `"sm" \| "default" \| "lg"`                                  | `"default"`             | How thick the track is: 4, 8 or 12 px.                                                                                                                |
+| `tone`          | `"default" \| "success" \| "warning" \| "destructive" \| fn` | `"default"`             | The color of the fill. A function of `{ value, percent }` picks one, so the color follows the reading.                                                |
+| `segments`      | `number`                                                     | none                    | Cuts the track into that many parts. The fill reaches into the one the value is in.                                                                   |
+| `className`     | `string`                                                     | none                    | Added to the root. The root sets `--ok-meter-track` and `--ok-meter-fill`.                                                                            |
+| `children`      | `ReactNode`                                                  | the label and the track | Your own layout, from the parts below.                                                                                                                |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part             | Takes       | What it is                                                                                     |
+| ---------------- | ----------- | ---------------------------------------------------------------------------------------------- |
+| `MeterLabel`     | `className` | The visible name. It names the root, so a screen reader reads it with the value.               |
+| `MeterValue`     | `className` | The formatted value as text. It is hidden from a screen reader, which hears the value already. |
+| `MeterTrack`     | `className` | The bar. It is as round as a control, and the root's segments cut it.                          |
+| `MeterIndicator` | `className` | The fill. It is as wide as the value reaches along the track.                                  |
+
+</PropsTable>
+
+Every part also takes the props of the UI SDK part it is built on, and a `children` that is a function of the part's state, `{ value, percent }`.
+
+### Styling {/* #api-styling */}
+
+The root sets `--ok-meter-track`, the thickness of the track, and `--ok-meter-fill`, the color of the fill; set either with a class on the root, `className="[--ok-meter-track:1rem]"`. The UI SDK also writes `--meter-value` on the root, the place of the value from 0% to 100%, for anything that should follow it. The track and the fill take the radius of a control, so the shape setting of the theme reaches them.
+
+## Overview {/* #overview */}
+
+A reading and its name. `showValue` writes the value at the end of the label line, and the fill is as wide as the value reaches between `min` and `max`.
+
+<ComponentPreview name="meter/overview" />
+
+## Min and max {/* #min-max */}
+
+`min` and `max` set the range, 0 and 100 by default. A value outside it is clamped for the fill and for what a screen reader hears, so a score of 720 between 300 and 850 sits about three quarters along, and the number still reads 720.
+
+<ComponentPreview name="meter/min-max" />
+
+## Format and locale {/* #format */}
+
+`format` takes `Intl.NumberFormat` options or a function of the value, and sets what the value shows and what a screen reader hears. A `percent` style is the place between `min` and `max`; any other style, such as a unit or a currency, is the value itself.
+
+### Format {/* #format-formats */}
+
+<ComponentPreview name="meter/format" />
+
+### Locale {/* #format-locale */}
+
+`locale` sets the digits and the separators. Numbers are written with Western digits in both languages; pass a locale to change that.
+
+<ComponentPreview name="meter/locale" />
+
+## Spoken value {/* #value-label */}
+
+`getValueLabel` is what a screen reader announces in place of the formatted value, when the number alone says too little, such as "750 of 1000 requests". It receives the value and `{ formatted, percent, min, max }`. The value the eyes read stays short.
+
+<ComponentPreview name="meter/value-label" />
+
+## Sizes {/* #sizes */}
+
+`size` sets the thickness of the track: `sm`, `default` or `lg`.
+
+<ComponentPreview name="meter/sizes" />
+
+## Tone {/* #tone */}
+
+`tone` is the color of the fill: `default`, the primary color, `success`, `warning` or `destructive`. Color is never the only sign, so name what the tone means in the label or the value.
+
+### Fixed {/* #tone-fixed */}
+
+<ComponentPreview name="meter/tone" />
+
+### From the reading {/* #tone-reading */}
+
+Pass a function of `{ value, percent }` and the color follows the reading: green while there is room, amber from 70 and red from 90. The fill changes color on the same ease it grows.
+
+<ComponentPreview name="meter/tone-reading" />
+
+## Segments {/* #segments */}
+
+`segments` cuts the track into that many parts, for a signal, a battery or a level. The fill reaches into the segment the value is in.
+
+<ComponentPreview name="meter/segments" />
+
+## Changing the value {/* #changing */}
+
+A meter follows the value you pass, on an ease, and has no `onValueChange`. Under reduced motion the fill moves at once.
+
+<ComponentPreview name="meter/changing" />
+
+## Out of range {/* #out-of-range */}
+
+A value above `max` fills the track and reads as `max`; one below `min` reads as `min`. The number shown keeps what you passed.
+
+<ComponentPreview name="meter/out-of-range" />
+
+## Your own layout {/* #compose */}
+
+Give `Meter` children and put the parts together yourself: the value large above the track, a note under it, a thicker track.
+
+<ComponentPreview name="meter/compose" />
+
+## In context {/* #context */}
+
+### A plan's usage {/* #context-usage */}
+
+Several meters of one account, each with its own unit and limit, the tone turning as one nears it.
+
+<ComponentPreview name="meter/context-usage" />
+
+## Accessibility {/* #accessibility */}
+
+- It has the `meter` role, with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext` set from the value and `format`, and it is named by its label.
+- Name it with `label`, a `MeterLabel`, or `aria-label`. A meter with none warns once in development.
+- The visible value is hidden from a screen reader, which already hears the value from the meter; `getValueLabel` replaces the spoken text when it needs more.
+- Color is never the only sign: the label and the value carry the meaning, and the fill is the primary color or a status color against the secondary track.
+- In forced colors the track gets an outline and the fill uses the highlight color.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the fill grows from the right, the value sits at the left end of the label line, and the segments are cut the same way. Numbers stay in Western digits unless you set `locale`.
+
+## FAQ {/* #faq */}
+
+### What is the difference between Meter and a progress bar? {/* #faq-1 */}
+
+A Meter shows a reading within a range, such as storage used, and has no busy state: it is a value, not a task. A progress bar shows a task working toward its end, such as an upload, and can be indeterminate.
+
+### How do I show a different color when the value is high? {/* #faq-2 */}
+
+Pass a function to `tone`, such as `({ percent }) => (percent >= 90 ? "destructive" : "default")`. It runs on every value, so the color follows the reading.
+
+### How do I show a value like "3 of 12 files"? {/* #faq-3 */}
+
+Pass a `format` function that returns that text for the value. It sets the visible value and what a screen reader hears. Use `getValueLabel` when the spoken text should differ from the visible one.
+
+### Can the value change while it is on the page? {/* #faq-4 */}
+
+Yes. Pass the new `value` and the fill follows, on an ease, or at once under reduced motion.
