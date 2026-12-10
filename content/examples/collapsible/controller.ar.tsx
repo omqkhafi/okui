@@ -1,0 +1,44 @@
+"use client";
+
+import { useState } from "react";
+
+import { Button } from "@/components/okui/button";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+  createCollapsibleController,
+} from "@/components/okui/collapsible";
+
+// A controller opens, closes and toggles it from anywhere, and can move focus to the trigger.
+// Create one controller for each mounted collapsible.
+export default function CollapsibleControllerExample() {
+  const [controller] = useState(createCollapsibleController);
+
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-3">
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="outline" onClick={() => controller.open()}>
+          فتح
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => controller.close()}>
+          إغلاق
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => controller.toggle()}>
+          تبديل
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => controller.focus()}>
+          ركّز على الزناد
+        </Button>
+      </div>
+      <Collapsible variant="outline" controller={controller}>
+        <CollapsibleTrigger>ملاحظات الإصدار</CollapsibleTrigger>
+        <CollapsiblePanel>
+          <Button size="sm" onClick={() => controller.close()}>
+            تم
+          </Button>
+        </CollapsiblePanel>
+      </Collapsible>
+    </div>
+  );
+}

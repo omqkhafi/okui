@@ -1,0 +1,312 @@
+---
+title: Collapsible
+description: "A Collapsible shows and hides one panel of content with a button, animating its height, in three looks and three sizes, with a title, a turning indicator, kept-mounted and find-in-page panels, and a controller."
+kind: component
+group: components
+order: 18.5
+category: display
+status: new
+item: collapsible
+example: collapsible/overview
+related:
+  - /components/card
+  - /components/field
+  - /components/switch
+---
+
+## Usage {/* #usage */}
+
+A Collapsible puts one panel of content behind one button. Press the button, or focus it and press Enter or Space, and the panel opens by animating its height; press again and it closes. What is around it, such as a heading or a summary that always shows, stays where it is.
+
+Use it for content that most people do not need at once: the advanced options of a form, the detail of an order, the rest of a long text. For a set of panels where opening one closes another, use an accordion instead.
+
+Do not use it to hide what a person must read to continue, or for a menu or a popup that floats over the page. It is a disclosure that opens in the flow of the page and pushes what is below it down.
+
+It is built from the UI SDK `collapsible` primitive, so its behavior is the one that is tested there: the disclosure pattern, `aria-expanded` and `aria-controls` on the trigger, a closed panel out of the tab order, and focus moved back to the trigger if a panel closes with focus inside it.
+
+Installing Collapsible also installs Foundation, Icon and Feedback, and adds `@ui-sdk/react`, `@ui-sdk/core` and the Hugeicons pack. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `collapsible.tsx`, with `Collapsible`, `CollapsibleTrigger`, `CollapsiblePanel`, `CollapsibleIndicator`, `CollapsibleTitle`, `CollapsibleDescription`, `useCollapsible` and `createCollapsibleController`.
+
+```tsx
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/okui/collapsible";
+
+<Collapsible variant="outline">
+  <CollapsibleTrigger>Order details</CollapsibleTrigger>
+  <CollapsiblePanel>2 × Linen shirt</CollapsiblePanel>
+</Collapsible>;
+```
+
+The parts go in this order. Other content may sit around them or between them: a panel can even come before its trigger, as in the "Show more" example.
+
+```text
+Collapsible
+├── CollapsibleTrigger
+│   ├── CollapsibleTitle        (optional)
+│   └── CollapsibleDescription  (optional)
+└── CollapsiblePanel
+```
+
+## API reference {/* #api */}
+
+### Collapsible {/* #api-collapsible */}
+
+<PropsTable>
+
+| Prop                   | Type                               | Default     | Description                                                                                             |
+| ---------------------- | ---------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------- |
+| `variant`              | `"default" \| "outline" \| "soft"` | `"default"` | No surface, an edge, or a quiet fill.                                                                   |
+| `size`                 | `"sm" \| "default" \| "lg"`        | `"default"` | The text size and the padding of the trigger and the panel.                                             |
+| `open`                 | `boolean`                          | none        | Controls whether the panel is open.                                                                     |
+| `defaultOpen`          | `boolean`                          | `false`     | Whether it is open at first, when `open` is not set.                                                    |
+| `onOpenChange`         | `(open, details) => void`          | none        | Runs when the panel wants to open or close. `details.reason` says why, and `details.cancel()` stops it. |
+| `onOpenChangeComplete` | `(open) => void`                   | none        | Runs once it has finished opening or closing, after the animation.                                      |
+| `disabled`             | `boolean`                          | `false`     | Stops the trigger from opening or closing it. The trigger stays focusable.                              |
+| `controller`           | `CollapsibleController`            | none        | Opens and closes it from anywhere. Create one with `createCollapsibleController()`.                     |
+| `debug`                | `boolean`                          | `false`     | Logs every state change and its reason in development.                                                  |
+| `className`            | `string`                           | none        | Merged last, so a radius or a color here wins.                                                          |
+
+</PropsTable>
+
+A `div`. Other `div` props pass through. The root carries `data-open` or `data-closed`, `data-disabled`, `data-variant`, `data-size` and `data-motion`.
+
+### CollapsibleTrigger {/* #api-trigger */}
+
+<PropsTable>
+
+| Prop                | Type                                | Default | Description                                                                                                                                                                                    |
+| ------------------- | ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `indicator`         | `boolean \| ReactNode`              | `true`  | `true` is a chevron that turns when the panel opens, `false` has none, and a node replaces it. A node of your own is not turned: answer the state with `group-data-open/collapsible-trigger:`. |
+| `indicatorPosition` | `"start" \| "end"`                  | `"end"` | Which side of the text the indicator sits on. `start` and `end` follow the page direction.                                                                                                     |
+| `children`          | `ReactNode \| (state) => ReactNode` | none    | The text. A function receives `{ open, disabled }`, so the text can follow the state.                                                                                                          |
+| `className`         | `string`                            | none    | Merged last.                                                                                                                                                                                   |
+
+</PropsTable>
+
+A native `button` of type `button`. Its text is its name: an icon-only trigger needs `aria-label`. Its state attributes are `data-open`, `data-closed` and `data-disabled`.
+
+### CollapsibleIndicator {/* #api-indicator */}
+
+The chevron, as a part of its own. A trigger shows one by itself; with `indicator={false}`, place one yourself where you like, such as inside a `Button` you render the trigger as. It takes the props of an `Icon` except `icon`, and turns half a turn with the state of the collapsible around it.
+
+### CollapsibleTitle and CollapsibleDescription {/* #api-title */}
+
+Two `span`s for the trigger: a title, and a line of muted text under it that says what is inside before it opens. They take the props of a `span`.
+
+### CollapsiblePanel {/* #api-panel */}
+
+<PropsTable>
+
+| Prop               | Type      | Default | Description                                                                                                                 |
+| ------------------ | --------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `keepMounted`      | `boolean` | `false` | Keeps the closed panel in the page, hidden, so a field keeps what was typed in it.                                          |
+| `hiddenUntilFound` | `boolean` | `false` | Keeps the closed panel in the page as `hidden="until-found"`, so the browser's find in page can match its text and open it. |
+| `className`        | `string`  | none    | Styles the content inside the panel, which carries the padding.                                                             |
+
+</PropsTable>
+
+The panel itself only animates its height, so padding sits on the content inside it. It exposes `--collapsible-panel-height`, `data-starting-style` and `data-ending-style` for your own animation.
+
+### useCollapsible {/* #api-use-collapsible */}
+
+`useCollapsible()` returns the state of the collapsible around the part that calls it, and how to change it. Use it in a part inside the collapsible: a trigger whose text follows `open`, or a button in the panel that closes it. It throws outside a Collapsible, and it works whether the collapsible is controlled, uncontrolled or driven by a controller.
+
+<PropsTable>
+
+| Field      | Type                      | Description                                                |
+| ---------- | ------------------------- | ---------------------------------------------------------- |
+| `open`     | `boolean`                 | Whether the panel is open.                                 |
+| `disabled` | `boolean`                 | Whether the trigger ignores presses.                       |
+| `setOpen`  | `(open: boolean) => void` | Opens or closes it.                                        |
+| `toggle`   | `() => void`              | Opens it when it is closed, and closes it when it is open. |
+
+</PropsTable>
+
+### createCollapsibleController {/* #api-controller */}
+
+Returns a controller to pass as `controller`. Create one for each mounted collapsible.
+
+<PropsTable>
+
+| Method                                                  | Description                                                                      |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `isOpen()`                                              | Whether the panel is open.                                                       |
+| `open(options?)`, `close(options?)`, `toggle(options?)` | Change it. Each returns `false` when the change was canceled or changed nothing. |
+| `setOpen(open, options?)`                               | Opens or closes it.                                                              |
+| `focus()`                                               | Moves focus to the trigger.                                                      |
+
+</PropsTable>
+
+```tsx
+import { Collapsible, createCollapsibleController } from "@/components/okui/collapsible";
+
+const [controller] = useState(createCollapsibleController);
+
+<button onClick={() => controller.toggle()}>Toggle</button>;
+<Collapsible controller={controller}>…</Collapsible>;
+```
+
+## Looks {/* #looks */}
+
+### Default {/* #variant-default */}
+
+No surface. The trigger and the panel sit in the flow of the page, flush with the text around them. Use it inside a Card or a form that already has a surface.
+
+<ComponentPreview name="collapsible/variant-default" />
+
+### Outline {/* #variant-outline */}
+
+An edge around the trigger and the panel, with the radius of a surface. It stands on its own on any page.
+
+<ComponentPreview name="collapsible/variant-outline" />
+
+### Soft {/* #variant-soft */}
+
+A quiet fill with no edge, for a page of its own color.
+
+<ComponentPreview name="collapsible/variant-soft" />
+
+### Sizes {/* #sizes */}
+
+`size` sets the text and the padding of the trigger and the panel together: `sm`, `default` and `lg`.
+
+<ComponentPreview name="collapsible/sizes" />
+
+## Trigger {/* #trigger */}
+
+### Title and description {/* #title */}
+
+`CollapsibleTitle` and `CollapsibleDescription` stack in the trigger. The line under the title says what is inside before the panel opens.
+
+<ComponentPreview name="collapsible/overview" />
+
+### Indicator {/* #indicator */}
+
+The chevron turns half a turn when the panel opens. `indicatorPosition` moves it to the start, `indicator={false}` removes it, and a node of your own replaces it.
+
+<ComponentPreview name="collapsible/indicator" />
+
+### Text that follows the state {/* #state */}
+
+The trigger takes a function that receives the state, so its text can change with it: "Show more" and "Show less".
+
+<ComponentPreview name="collapsible/state" />
+
+### With useCollapsible {/* #use-collapsible */}
+
+`useCollapsible` reads the state from any part inside. Here the trigger is a `Button` through `render`, its text follows `open`, the chevron is a `CollapsibleIndicator` placed inside it, and a button in the panel closes the collapsible with `setOpen(false)`.
+
+<ComponentPreview name="collapsible/use-collapsible" />
+
+## Open state {/* #open-state */}
+
+### Open at first {/* #default-open */}
+
+`defaultOpen` starts it open and leaves it uncontrolled. A panel that is open on its first paint does not animate.
+
+<ComponentPreview name="collapsible/default-open" />
+
+### Controlled {/* #controlled */}
+
+Pass `open` and update it in `onOpenChange`. `details.reason` is `trigger-press` for a press, `find-in-page` for the browser's find, and `imperative` for a controller. Call `details.cancel()` to stop a change.
+
+<ComponentPreview name="collapsible/controlled" />
+
+### From anywhere {/* #controller */}
+
+A controller opens, closes and toggles it from a button elsewhere, and can move focus to the trigger. A change from a controller is not a press, so it makes no feedback sound.
+
+<ComponentPreview name="collapsible/controller" />
+
+### Disabled {/* #disabled */}
+
+`disabled` stops the trigger from opening or closing the panel. The trigger stays in the tab order and says `aria-disabled`, so a person can still find it. A disabled `fieldset` around it disables it too.
+
+<ComponentPreview name="collapsible/disabled" />
+
+## Panel {/* #panel */}
+
+### Keep mounted {/* #keep-mounted */}
+
+A panel leaves the page when it closes, so Tab skips its contents. `keepMounted` keeps it in the page, hidden, so a field keeps what was typed in it. Type a note, close the panel and open it again.
+
+<ComponentPreview name="collapsible/keep-mounted" />
+
+### Find in page {/* #find-in-page */}
+
+`hiddenUntilFound` keeps the closed panel in the page, so the browser's Find, and a link to text inside it, open it. It opens without an animation so the match is visible at once. Leave it closed and search this page for "cardamom".
+
+<ComponentPreview name="collapsible/find-in-page" />
+
+### Motion {/* #motion */}
+
+`motion` sets how the height travels. `spring` (the default) is a soft spring that overshoots by about 4% and settles in half a second. `ease` is the standard ease-out over the menu duration, and `none` shows and hides at once. A closing panel always uses the quick ease-out, since a spring has nothing to overshoot on the way to zero.
+
+<ComponentPreview name="collapsible/motion" />
+
+### Animation {/* #animation */}
+
+The height animates between zero and the measured height of the content. The spring is written as a CSS `linear()` curve, so it is a plain transition: the panel is removed when it ends, and nothing waits on script. `onOpenChangeComplete` runs after it finishes, for a follow-up that needs the final size. Under reduced motion it opens and closes at once.
+
+<ComponentPreview name="collapsible/animation" />
+
+## In context {/* #context */}
+
+### In a card {/* #settings */}
+
+The common options show, and the rest wait in a plain collapsible inside a Card.
+
+<ComponentPreview name="collapsible/settings" />
+
+### Nested {/* #nested */}
+
+A collapsible inside the panel of another. Each has its own trigger and its own state.
+
+<ComponentPreview name="collapsible/nested" />
+
+### Show more {/* #show-more */}
+
+The text that always shows stays outside, and the rest folds away. The panel can come before its trigger.
+
+<ComponentPreview name="collapsible/show-more" />
+
+## Accessibility {/* #accessibility */}
+
+- It follows the WAI-ARIA disclosure pattern. The trigger is a `button` with `aria-expanded`, and `aria-controls` points at the panel while it is in the page. These are tested in UI SDK, in React, Vue and web components.
+- Enter and Space open and close it, and focus stays on the trigger. Tab moves from the trigger into an open panel, and skips a closed one.
+- Closing a panel while focus is inside it moves focus to the trigger, so focus is never lost.
+- A disabled collapsible keeps its trigger in the tab order with `aria-disabled="true"`. It is not removed, so a screen reader still finds it.
+- The text of the trigger is its name. Give an icon-only trigger an `aria-label`. The default chevron is `aria-hidden`.
+- A closed panel is out of the page, so a screen reader does not read it. `keepMounted` keeps it in the page but hidden, and `hiddenUntilFound` keeps it findable.
+- Press and open make sounds through the feedback seam, `open` and `close`, only for a person's press. A controller, a restored state or a canceled change makes none.
+- Reduced motion opens and closes the panel at once, whatever `motion` is, and the chevron turns at once.
+
+## RTL {/* #rtl */}
+
+- The trigger text is `text-start`, and the indicator sits on the end side. `indicatorPosition="start"` puts it at the start, which is the right side in right-to-left.
+- The chevron points down and turns half a turn, so it has no direction to mirror.
+- The padding is `px` and `pb`, which is the same on both sides, and the panel content follows the page direction.
+
+## FAQ {/* #faq */}
+
+### What is the difference between a Collapsible and an accordion? {/* #faq-1 */}
+
+A Collapsible is one panel behind one button. An accordion is a set of them where opening one can close another. Use a Collapsible for a single reveal, and an accordion for a list of questions or sections.
+
+### Does the closed panel stay in the page? {/* #faq-2 */}
+
+No, by default it is removed once the closing animation ends, so its contents are out of the tab order and out of the page. Use `keepMounted` to keep it hidden in the page, and `hiddenUntilFound` to keep it findable with the browser's Find.
+
+### How do I open it from a button elsewhere? {/* #faq-3 */}
+
+Either control it with `open` and `onOpenChange`, or create a controller with `createCollapsibleController` and pass it as `controller`, then call `open()`, `close()` or `toggle()`.
+
+### How do I stop it from closing? {/* #faq-4 */}
+
+Call `details.cancel()` in `onOpenChange`. The change does not happen, and `details.reason` tells you what asked for it.
+
+### Can I change the spring? {/* #faq-5 */}
+
+Choose `motion="ease"` or `"none"` for a calmer or no travel. For your own curve, set `--ok-co-ease` and `--ok-co-dur` on the root, or animate the panel yourself: it exposes `--collapsible-panel-height`, `data-starting-style` and `data-ending-style`.
+
+### How do I make the trigger a Button? {/* #faq-6 */}
+
+Pass a Button element as `render`, and set `indicator={false}` if you want to place a `CollapsibleIndicator` inside it. The element then lays its own children out, as in the `useCollapsible` example above.

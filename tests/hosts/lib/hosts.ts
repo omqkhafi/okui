@@ -59,6 +59,7 @@ export const ITEMS = [
   "badge",
   "avatar",
   "card",
+  "collapsible",
   "skeleton",
   "loader",
   "tooltip",
@@ -213,6 +214,7 @@ import { Badge } from "${h.alias}components/okui/badge";
 import { Float } from "${h.alias}components/okui/float";
 import { FloatButton } from "${h.alias}components/okui/float-button";
 import { Card, CardContent, CardHeader, CardTitle, cardTargetClass } from "${h.alias}components/okui/card";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "${h.alias}components/okui/collapsible";
 import { Loader } from "${h.alias}components/okui/loader";
 import { Skeleton } from "${h.alias}components/okui/skeleton";
 import { Separator } from "${h.alias}components/okui/separator";
@@ -360,6 +362,10 @@ function Probe() {
         </CardHeader>
         <CardContent>Content</CardContent>
       </Card>
+      <Collapsible variant="outline">
+        <CollapsibleTrigger>Details</CollapsibleTrigger>
+        <CollapsiblePanel keepMounted>More</CollapsiblePanel>
+      </Collapsible>
       <Badge variant="success">Ready</Badge>
       <Badge animated contentKey="draft" variant="warning">
         Draft

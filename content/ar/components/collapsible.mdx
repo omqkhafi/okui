@@ -1,0 +1,312 @@
+---
+title: قابل للطي
+description: "يُظهر القابل للطي لوحة محتوى واحدة ويخفيها بزر، ويحرّك ارتفاعها، بثلاثة مظاهر وثلاثة أحجام، مع عنوان ومؤشر يدور ولوحات تبقى مركّبة أو قابلة للعثور بالبحث ومتحكم."
+kind: component
+group: components
+order: 18.5
+category: display
+status: new
+item: collapsible
+example: collapsible/overview
+related:
+  - /components/card
+  - /components/field
+  - /components/switch
+---
+
+## الاستخدام {/* #usage */}
+
+يضع القابل للطي لوحة محتوى واحدة خلف زر واحد. اضغط الزر، أو ركّز عليه واضغط Enter أو Space، فتُفتح اللوحة بتحريك ارتفاعها؛ واضغط مرة أخرى فتُغلق. وما حولها، كعنوان أو ملخص يظهر دائمًا، يبقى مكانه.
+
+استخدمه لمحتوى لا يحتاج إليه أكثر الناس دفعة واحدة: الخيارات المتقدمة في نموذج، أو تفاصيل طلب، أو بقية نص طويل. ولمجموعة لوحات يغلق فتح إحداها غيرها، استخدم الأكورديون بدلًا منه.
+
+ولا تستخدمه لإخفاء ما يجب أن يقرأه الشخص ليتابع، ولا لقائمة أو نافذة تطفو فوق الصفحة. هو إفصاح يُفتح في مجرى الصفحة ويدفع ما تحته إلى الأسفل.
+
+مبني على المكوّن الأولي `collapsible` من UI SDK، فسلوكه هو المختبر هناك: نمط الإفصاح، و`aria-expanded` و`aria-controls` على الزناد، ولوحة مغلقة خارج ترتيب التبويب، وإعادة التركيز إلى الزناد إن أُغلقت اللوحة والتركيز داخلها.
+
+يثبّت تثبيت القابل للطي معه Foundation وIcon وFeedback، ويضيف `@ui-sdk/react` و`@ui-sdk/core` وحزمة Hugeicons. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. والعنصر ملف واحد هو `collapsible.tsx`، فيه `Collapsible` و`CollapsibleTrigger` و`CollapsiblePanel` و`CollapsibleIndicator` و`CollapsibleTitle` و`CollapsibleDescription` و`useCollapsible` و`createCollapsibleController`.
+
+```tsx
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/okui/collapsible";
+
+<Collapsible variant="outline">
+  <CollapsibleTrigger>Order details</CollapsibleTrigger>
+  <CollapsiblePanel>2 × Linen shirt</CollapsiblePanel>
+</Collapsible>;
+```
+
+تُوضع الأجزاء بهذا الترتيب. ويجوز أن يقع محتوى آخر حولها أو بينها: بل يمكن أن تسبق اللوحة زنادها، كما في مثال «عرض المزيد».
+
+```text
+Collapsible
+├── CollapsibleTrigger
+│   ├── CollapsibleTitle        (optional)
+│   └── CollapsibleDescription  (optional)
+└── CollapsiblePanel
+```
+
+## مرجع الواجهة {/* #api */}
+
+### Collapsible {/* #api-collapsible */}
+
+<PropsTable>
+
+| الخاصية                | النوع                              | الافتراضي   | الوصف                                                                                                 |
+| ---------------------- | ---------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `variant`              | `"default" \| "outline" \| "soft"` | `"default"` | بلا سطح، أو حد، أو تعبئة هادئة.                                                                       |
+| `size`                 | `"sm" \| "default" \| "lg"`        | `"default"` | حجم النص والحشو للزناد واللوحة.                                                                       |
+| `open`                 | `boolean`                          | لا شيء      | تتحكم في فتح اللوحة.                                                                                  |
+| `defaultOpen`          | `boolean`                          | `false`     | هل هي مفتوحة في البداية، حين لا تُضبط `open`.                                                          |
+| `onOpenChange`         | `(open, details) => void`          | لا شيء      | تعمل حين تريد اللوحة أن تُفتح أو تُغلق. وتقول `details.reason` السبب، وتوقف `details.cancel()` التغيير. |
+| `onOpenChangeComplete` | `(open) => void`                   | لا شيء      | تعمل بعد أن ينتهي الفتح أو الإغلاق، أي بعد الحركة.                                                    |
+| `disabled`             | `boolean`                          | `false`     | تمنع الزناد من فتحها أو إغلاقها. ويبقى الزناد قابلًا للتركيز.                                          |
+| `controller`           | `CollapsibleController`            | لا شيء      | يفتحها ويغلقها من أي مكان. أنشئ واحدًا بـ`createCollapsibleController()`.                              |
+| `debug`                | `boolean`                          | `false`     | تسجّل كل تغيير في الحالة وسببه أثناء التطوير.                                                          |
+| `className`            | `string`                           | لا شيء      | تُدمج أخيرًا، فيغلب نصف القطر أو اللون هنا.                                                             |
+
+</PropsTable>
+
+عنصر `div`. وتمر بقية خصائص `div`. ويحمل الجذر `data-open` أو `data-closed` و`data-disabled` و`data-variant` و`data-size` و`data-motion`.
+
+### CollapsibleTrigger {/* #api-trigger */}
+
+<PropsTable>
+
+| الخاصية             | النوع                               | الافتراضي | الوصف                                                                                                                                                   |
+| ------------------- | ----------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `indicator`         | `boolean \| ReactNode`              | `true`    | `true` سهم يدور حين تُفتح اللوحة، و`false` بلا مؤشر، وعقدة تحل محله. والعقدة التي تضعها لا تدور: أجب عن الحالة بـ`group-data-open/collapsible-trigger:`. |
+| `indicatorPosition` | `"start" \| "end"`                  | `"end"`   | في أي جهة من النص يقع المؤشر. ويتبع `start` و`end` اتجاه الصفحة.                                                                                        |
+| `children`          | `ReactNode \| (state) => ReactNode` | لا شيء    | النص. والدالة تستقبل `{ open, disabled }` فيتبع النص الحالة.                                                                                            |
+| `className`         | `string`                            | لا شيء    | تُدمج أخيرًا.                                                                                                                                             |
+
+</PropsTable>
+
+زر `button` أصلي من النوع `button`. ونصه هو اسمه: فالزناد الذي هو أيقونة فقط يحتاج إلى `aria-label`. وسمات حالته `data-open` و`data-closed` و`data-disabled`.
+
+### CollapsibleIndicator {/* #api-indicator */}
+
+السهم، جزءًا مستقلًا. يعرض الزناد واحدًا بنفسه؛ ومع `indicator={false}` ضع واحدًا بنفسك حيث تشاء، مثل داخل `Button` تجعل الزناد عليه. ويأخذ خصائص `Icon` عدا `icon`، ويدور نصف دورة مع حالة القابل للطي حوله.
+
+### CollapsibleTitle وCollapsibleDescription {/* #api-title */}
+
+عنصرا `span` للزناد: عنوان، وسطر نص باهت تحته يقول ما بالداخل قبل أن يُفتح. ويأخذان خصائص `span`.
+
+### CollapsiblePanel {/* #api-panel */}
+
+<PropsTable>
+
+| الخاصية            | النوع     | الافتراضي | الوصف                                                                                    |
+| ------------------ | --------- | --------- | ---------------------------------------------------------------------------------------- |
+| `keepMounted`      | `boolean` | `false`   | تُبقي اللوحة المغلقة في الصفحة مخفية، فيحتفظ الحقل بما كُتب فيه.                           |
+| `hiddenUntilFound` | `boolean` | `false`   | تُبقي اللوحة المغلقة في الصفحة بـ`hidden="until-found"`، فيطابق بحث المتصفح نصها ويفتحها. |
+| `className`        | `string`  | لا شيء    | تنسّق المحتوى داخل اللوحة، وهو الذي يحمل الحشو.                                           |
+
+</PropsTable>
+
+اللوحة نفسها تحرّك ارتفاعها فقط، فالحشو على المحتوى داخلها. وتعرض `--collapsible-panel-height` و`data-starting-style` و`data-ending-style` لحركتك الخاصة.
+
+### useCollapsible {/* #api-use-collapsible */}
+
+تعيد `useCollapsible()` حالة القابل للطي حول الجزء الذي يستدعيها، وكيف تغيّرها. استخدمها في جزء داخل القابل للطي: زناد يتبع نصه `open`، أو زر في اللوحة يغلقها. وترمي خطأ خارج Collapsible، وتعمل سواء كان متحكَّمًا به أو غير متحكَّم أو يقوده متحكم.
+
+<PropsTable>
+
+| الحقل      | النوع                     | الوصف                                         |
+| ---------- | ------------------------- | --------------------------------------------- |
+| `open`     | `boolean`                 | هل اللوحة مفتوحة.                             |
+| `disabled` | `boolean`                 | هل يتجاهل الزناد الضغط.                       |
+| `setOpen`  | `(open: boolean) => void` | تفتحها أو تغلقها.                             |
+| `toggle`   | `() => void`              | تفتحها إن كانت مغلقة، وتغلقها إن كانت مفتوحة. |
+
+</PropsTable>
+
+### createCollapsibleController {/* #api-controller */}
+
+تعيد متحكمًا تمرّره في `controller`. أنشئ واحدًا لكل قابل للطي مركّب.
+
+<PropsTable>
+
+| الدالة                                                  | الوصف                                                               |
+| ------------------------------------------------------- | ------------------------------------------------------------------- |
+| `isOpen()`                                              | هل اللوحة مفتوحة.                                                   |
+| `open(options?)` و`close(options?)` و`toggle(options?)` | تغيّر الحالة. وتعيد كل منها `false` إن أُلغي التغيير أو لم يغيّر شيئًا. |
+| `setOpen(open, options?)`                               | تفتحها أو تغلقها.                                                   |
+| `focus()`                                               | تنقل التركيز إلى الزناد.                                            |
+
+</PropsTable>
+
+```tsx
+import { Collapsible, createCollapsibleController } from "@/components/okui/collapsible";
+
+const [controller] = useState(createCollapsibleController);
+
+<button onClick={() => controller.toggle()}>Toggle</button>;
+<Collapsible controller={controller}>…</Collapsible>;
+```
+
+## المظاهر {/* #looks */}
+
+### الافتراضي {/* #variant-default */}
+
+بلا سطح. يقع الزناد واللوحة في مجرى الصفحة محاذيين للنص حولهما. استخدمه داخل بطاقة أو نموذج له سطح أصلًا.
+
+<ComponentPreview name="collapsible/variant-default" />
+
+### محدّد {/* #variant-outline */}
+
+حدّ حول الزناد واللوحة، بنصف قطر السطح. يقف وحده في أي صفحة.
+
+<ComponentPreview name="collapsible/variant-outline" />
+
+### ناعم {/* #variant-soft */}
+
+تعبئة هادئة بلا حد، لصفحة لها لونها.
+
+<ComponentPreview name="collapsible/variant-soft" />
+
+### الأحجام {/* #sizes */}
+
+يحدد `size` حجم النص والحشو للزناد واللوحة معًا: `sm` و`default` و`lg`.
+
+<ComponentPreview name="collapsible/sizes" />
+
+## الزناد {/* #trigger */}
+
+### العنوان والوصف {/* #title */}
+
+يترصّ `CollapsibleTitle` و`CollapsibleDescription` في الزناد. والسطر تحت العنوان يقول ما بالداخل قبل أن تُفتح اللوحة.
+
+<ComponentPreview name="collapsible/overview" />
+
+### المؤشر {/* #indicator */}
+
+يدور السهم نصف دورة حين تُفتح اللوحة. وينقله `indicatorPosition` إلى البداية، ويزيله `indicator={false}`، وتحل محله عقدة من عندك.
+
+<ComponentPreview name="collapsible/indicator" />
+
+### نص يتبع الحالة {/* #state */}
+
+يأخذ الزناد دالة تستقبل الحالة، فيتغير نصه معها: «عرض المزيد» و«عرض أقل».
+
+<ComponentPreview name="collapsible/state" />
+
+### مع useCollapsible {/* #use-collapsible */}
+
+تقرأ `useCollapsible` الحالة من أي جزء بالداخل. هنا الزناد `Button` عبر `render`، ونصه يتبع `open`، والسهم `CollapsibleIndicator` موضوع بداخله، وزر في اللوحة يغلق القابل للطي بـ`setOpen(false)`.
+
+<ComponentPreview name="collapsible/use-collapsible" />
+
+## حالة الفتح {/* #open-state */}
+
+### مفتوح في البداية {/* #default-open */}
+
+يبدأها `defaultOpen` مفتوحة ويتركها غير متحكَّم بها. واللوحة المفتوحة عند أول رسم لا تتحرك.
+
+<ComponentPreview name="collapsible/default-open" />
+
+### متحكَّم به {/* #controlled */}
+
+مرّر `open` وحدّثها في `onOpenChange`. و`details.reason` هو `trigger-press` للضغط، و`find-in-page` لبحث المتصفح، و`imperative` للمتحكم. واستدعِ `details.cancel()` لإيقاف تغيير.
+
+<ComponentPreview name="collapsible/controlled" />
+
+### من أي مكان {/* #controller */}
+
+يفتحها المتحكم ويغلقها ويبدّلها من زر في مكان آخر، ويستطيع نقل التركيز إلى الزناد. والتغيير من متحكم ليس ضغطة، فلا يصدر صوت تغذية راجعة.
+
+<ComponentPreview name="collapsible/controller" />
+
+### معطَّل {/* #disabled */}
+
+يمنع `disabled` الزناد من فتح اللوحة أو إغلاقها. ويبقى الزناد في ترتيب التبويب ويقول `aria-disabled`، فيستطيع الشخص أن يجده. وكذلك يعطّله `fieldset` معطَّل حوله.
+
+<ComponentPreview name="collapsible/disabled" />
+
+## اللوحة {/* #panel */}
+
+### إبقاؤها مركّبة {/* #keep-mounted */}
+
+تغادر اللوحة الصفحة حين تُغلق، فيتخطى Tab محتواها. ويُبقيها `keepMounted` في الصفحة مخفية، فيحتفظ الحقل بما كُتب فيه. اكتب ملاحظة، ثم أغلق اللوحة وافتحها من جديد.
+
+<ComponentPreview name="collapsible/keep-mounted" />
+
+### البحث في الصفحة {/* #find-in-page */}
+
+يُبقي `hiddenUntilFound` اللوحة المغلقة في الصفحة، فيفتحها بحث المتصفح، ورابط إلى نص داخلها. وتُفتح بلا حركة ليظهر المطابَق في الحال. اتركها مغلقة وابحث في هذه الصفحة عن «الهيل».
+
+<ComponentPreview name="collapsible/find-in-page" />
+
+### الحركة {/* #motion */}
+
+تحدد `motion` كيف يتحرك الارتفاع. `spring` (الافتراضي) نابض ناعم يتجاوز بنحو 4% ويستقر في نصف ثانية. و`ease` تسارع الخروج المعتاد بمدة القائمة، و`none` يُظهر ويخفي في الحال. واللوحة التي تُغلق تستخدم دائمًا تسارع الخروج السريع، إذ ليس للنابض ما يتجاوزه في طريقه إلى الصفر.
+
+<ComponentPreview name="collapsible/motion" />
+
+### التحريك {/* #animation */}
+
+يتحرك الارتفاع بين الصفر وارتفاع المحتوى المقيس. والنابض مكتوب منحنى CSS من `linear()`، فهو انتقال عادي: تُزال اللوحة حين ينتهي، ولا شيء ينتظر شيفرة. وتعمل `onOpenChangeComplete` بعد انتهائه، لمتابعة تحتاج إلى الحجم النهائي. ومع تقليل الحركة تُفتح وتُغلق في الحال.
+
+<ComponentPreview name="collapsible/animation" />
+
+## في السياق {/* #context */}
+
+### في بطاقة {/* #settings */}
+
+تظهر الخيارات الشائعة، وتنتظر البقية في قابل للطي عادي داخل بطاقة.
+
+<ComponentPreview name="collapsible/settings" />
+
+### متداخل {/* #nested */}
+
+قابل للطي داخل لوحة قابل آخر. لكلٍّ زناده وحالته.
+
+<ComponentPreview name="collapsible/nested" />
+
+### عرض المزيد {/* #show-more */}
+
+يبقى النص الذي يظهر دائمًا خارجه، ويُطوى الباقي. ويجوز أن تسبق اللوحة زنادها.
+
+<ComponentPreview name="collapsible/show-more" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- يتبع نمط الإفصاح في WAI-ARIA. الزناد `button` بـ`aria-expanded`، وتشير `aria-controls` إلى اللوحة ما دامت في الصفحة. وهذا مختبر في UI SDK، في React وVue وweb components.
+- يفتحه Enter وSpace ويغلقانه، ويبقى التركيز على الزناد. وينقل Tab من الزناد إلى لوحة مفتوحة، ويتخطى المغلقة.
+- إغلاق لوحة والتركيز داخلها ينقل التركيز إلى الزناد، فلا يضيع التركيز أبدًا.
+- يبقي القابل للطي المعطَّل زناده في ترتيب التبويب بـ`aria-disabled="true"`. ولا يُزال، فيجده قارئ الشاشة.
+- نص الزناد هو اسمه. أعطِ الزناد الذي هو أيقونة فقط `aria-label`. والسهم الافتراضي `aria-hidden`.
+- اللوحة المغلقة خارج الصفحة فلا يقرأها قارئ الشاشة. ويُبقيها `keepMounted` في الصفحة مخفية، ويُبقيها `hiddenUntilFound` قابلة للعثور.
+- يصدر الفتح والإغلاق صوتًا عبر قناة التغذية الراجعة، `open` و`close`، لضغطة شخص فقط. أما المتحكم أو حالة مستعادة أو تغيير أُلغي فلا تصدر شيئًا.
+- يفتح تقليل الحركة اللوحة ويغلقها في الحال مهما كانت `motion`، ويدور السهم في الحال.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+- نص الزناد `text-start`، ويقع المؤشر في جهة النهاية. ويضعه `indicatorPosition="start"` في البداية، وهي اليمين عند الكتابة من اليمين إلى اليسار.
+- يشير السهم إلى الأسفل ويدور نصف دورة، فليس له اتجاه ينعكس.
+- الحشو `px` و`pb`، وهو واحد في الجهتين، ويتبع محتوى اللوحة اتجاه الصفحة.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### ما الفرق بين القابل للطي والأكورديون؟ {/* #faq-1 */}
+
+القابل للطي لوحة واحدة خلف زر واحد. والأكورديون مجموعة منها قد يغلق فتح إحداها غيرها. استخدم القابل للطي لكشف واحد، والأكورديون لقائمة أسئلة أو أقسام.
+
+### هل تبقى اللوحة المغلقة في الصفحة؟ {/* #faq-2 */}
+
+لا، افتراضيًا تُزال بعد انتهاء حركة الإغلاق، فيخرج محتواها من ترتيب التبويب ومن الصفحة. استخدم `keepMounted` لإبقائها مخفية في الصفحة، و`hiddenUntilFound` لإبقائها قابلة للعثور ببحث المتصفح.
+
+### كيف أفتحه من زر في مكان آخر؟ {/* #faq-3 */}
+
+إما أن تتحكم فيه بـ`open` و`onOpenChange`، أو تنشئ متحكمًا بـ`createCollapsibleController` وتمرره في `controller`، ثم تستدعي `open()` أو `close()` أو `toggle()`.
+
+### كيف أمنعه من الإغلاق؟ {/* #faq-4 */}
+
+استدعِ `details.cancel()` في `onOpenChange`. فلا يحدث التغيير، وتقول لك `details.reason` ما الذي طلبه.
+
+### هل أستطيع تغيير النابض؟ {/* #faq-5 */}
+
+اختر `motion="ease"` أو `"none"` لحركة أهدأ أو بلا حركة. ولمنحناك الخاص اضبط `--ok-co-ease` و`--ok-co-dur` على الجذر، أو حرّك اللوحة بنفسك: فهي تعرض `--collapsible-panel-height` و`data-starting-style` و`data-ending-style`.
+
+### كيف أجعل الزناد Button؟ {/* #faq-6 */}
+
+مرّر عنصر Button في `render`، واضبط `indicator={false}` إن أردت وضع `CollapsibleIndicator` بداخله. فيرتّب العنصر أبناءه بنفسه، كما في مثال `useCollapsible` أعلاه.

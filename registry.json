@@ -919,6 +919,28 @@
       ]
     },
     {
+      "name": "collapsible",
+      "type": "registry:component",
+      "title": "Collapsible",
+      "description": "A panel that one button shows and hides, with its height animated. Three looks (plain, outline, soft), three sizes, a title and description for the trigger, a turning or custom indicator, keep-mounted and find-in-page panels, and a controller to drive it from anywhere.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
+      "files": [
+        {
+          "path": "registry/okui/components/collapsible.tsx",
+          "type": "registry:component",
+          "target": "components/okui/collapsible.tsx"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",
