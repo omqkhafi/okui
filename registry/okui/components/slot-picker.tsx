@@ -122,6 +122,17 @@ function SlotPicker({
     if (at !== null) setPage(at);
   }
   const current = Math.min(page, pages - 1);
+  // Which way the strip moved, so the days come in from that side. It is set only by a change of
+  // page, so the first paint and a change of day alone keep still. `moved` is set once the person
+  // has chosen a day: until then the times do not animate in, and a day set from outside never does.
+  const [flow, setFlow] = React.useState<"earlier" | "later" | undefined>(undefined);
+  const [shownPage, setShownPage] = React.useState(current);
+  if (shownPage !== current) {
+    setShownPage(current);
+    setFlow(current > shownPage ? "later" : "earlier");
+  }
+  const [moved, setMoved] = React.useState(false);
+  const enter = moved ? "" : undefined;
   const visible = days.slice(current * size, current * size + size);
 
   const formats = React.useMemo(() => {
@@ -148,6 +159,7 @@ function SlotPicker({
 
   function chooseDay(next: string | null, details: Details) {
     if (next === null) return;
+    setMoved(true);
     setOwnDay(next);
     onDayChange?.(next);
     if (valueDate && valueDate !== next) {
@@ -224,9 +236,11 @@ function SlotPicker({
         value={day}
         onValueChange={chooseDay}
         disabled={disabled}
+        // A new page is a new row, so its days play their entrance again.
+        key={current}
         className="grid auto-cols-fr grid-flow-col gap-2"
       >
-        {visible.map((entry) => {
+        {visible.map((entry, index) => {
           const date = asDate(entry.date);
           return (
             <Radio
@@ -235,7 +249,9 @@ function SlotPicker({
               disabled={!dayIsOpen(entry)}
               aria-label={formats.full.format(date)}
               suppressHydrationWarning
-              className={cn(TILE, "py-3")}
+              data-flow={flow}
+              style={{ "--ok-i": index } as React.CSSProperties}
+              className={cn(TILE, "ok-slide py-3")}
             >
               <span className="text-sm text-muted-foreground" suppressHydrationWarning>
                 {formats.weekday.format(date)}
@@ -252,11 +268,17 @@ function SlotPicker({
       </RadioGroup>
 
       {chosen ? (
-        <div className="flex flex-col gap-3" data-slot="slot-picker-times">
+        <div
+          // Another day is another list: it is made again, and its times rise in one after the other.
+          key={chosen.date}
+          className="flex flex-col gap-3"
+          data-slot="slot-picker-times"
+        >
           <p
             id={timesId}
             aria-live="polite"
-            className="m-0 text-sm font-semibold"
+            data-enter={enter}
+            className="ok-rise m-0 text-sm font-semibold"
             suppressHydrationWarning
           >
             {messages.slotTimes(formats.full.format(asDate(chosen.date)))}
@@ -268,12 +290,19 @@ function SlotPicker({
             disabled={disabled}
             className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2"
           >
-            {chosen.slots.map((slot) => {
+            {chosen.slots.map((slot, index) => {
               const ratio = slot.capacity
                 ? Math.min(1, Math.max(0, slot.available / slot.capacity))
                 : undefined;
               return (
-                <Radio key={slot.time} value={slot.time} disabled={!isOpen(slot)} className={TILE}>
+                <Radio
+                  key={slot.time}
+                  value={slot.time}
+                  disabled={!isOpen(slot)}
+                  data-enter={enter}
+                  style={{ "--ok-i": index + 1 } as React.CSSProperties}
+                  className={cn(TILE, "ok-rise")}
+                >
                   <span className="text-base font-semibold tabular-nums">{time(slot.time)}</span>
                   {ratio === undefined ? null : (
                     <span
@@ -282,7 +311,8 @@ function SlotPicker({
                     >
                       <span
                         data-low={ratio <= 1 / 3 ? "" : undefined}
-                        className="block h-full rounded-full bg-foreground data-low:bg-destructive"
+                        data-enter={enter}
+                        className="ok-grow block h-full rounded-full bg-foreground transition-[inline-size] duration-(--ok-dur-draw) ease-(--ok-ease-out) data-low:bg-destructive"
                         style={{ inlineSize: `${Math.round(ratio * 100)}%` }}
                       />
                     </span>

@@ -142,4 +142,26 @@ describe("the source of a Slot picker", () => {
     expect(source).toContain("messages.slotDays");
     expect(source).toContain("messages.earlierDays");
   });
+
+  test("nothing is set to play on the first paint, so the picker is still until it is used", () => {
+    const out = html({ defaultValue: "2026-12-16T10:00" });
+    expect(out).not.toContain("data-enter");
+    expect(out).not.toContain("data-flow");
+    // The classes are there for the first move, and the rules need the attributes to play.
+    expect(out).toContain("ok-rise");
+    expect(out).toContain("ok-slide");
+    expect(out).toContain("ok-grow");
+  });
+
+  test("the entrances are in the foundation, once, only when motion is allowed", () => {
+    const css = readFileSync("registry/okui/styles/foundation.css", "utf8");
+    const media = css.slice(css.indexOf("@media (prefers-reduced-motion: no-preference)"));
+    for (const rule of [".ok-rise[data-enter]", ".ok-slide[data-flow]", ".ok-grow[data-enter]"])
+      expect(media).toContain(rule);
+    for (const frames of ["ok-rise-in", "ok-slide-in", "ok-bar-grow"])
+      expect(css).toContain(`@keyframes ${frames}`);
+    expect(css.match(/@media \(prefers-reduced-motion: no-preference\)/g)).toHaveLength(1);
+    // A keyframe with only a `from` ends at the element's own style, so a dimmed time stays dimmed.
+    expect(css).not.toMatch(/@keyframes ok-rise-in\s*\{[^}]*\bto\b/);
+  });
 });

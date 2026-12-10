@@ -313,6 +313,31 @@
       translate: 0 0;
     }
   }
+
+  /* A thing that comes into place: it rises a little as it fades in. It has only a `from`, so it ends
+     at whatever the element is (a disabled one stays dimmed). */
+  @keyframes ok-rise-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+
+  /* The same from the side it came from: --ok-slide-sign is 1 when it comes from the end of a
+     left to right line and -1 when it comes from the start, flipped again in right to left. */
+  @keyframes ok-slide-in {
+    from {
+      opacity: 0;
+      translate: calc(1rem * var(--ok-slide-sign, 1)) 0;
+    }
+  }
+
+  /* A bar that fills from empty to its width, along the line. */
+  @keyframes ok-bar-grow {
+    from {
+      inline-size: 0;
+    }
+  }
 }
 
 @utility ok-press {
@@ -358,6 +383,37 @@
 
   .ok-roll {
     animation: ok-roll-in var(--ok-dur-swap-in) var(--ok-ease-out) both;
+  }
+
+  /* ok-rise, ok-slide and ok-grow play when the element has data-enter or data-flow, which a
+     component sets once the person has moved it, so nothing moves on the first paint. --ok-i is the
+     place in a row: each one starts a little after the one before. */
+  .ok-rise[data-enter] {
+    animation: ok-rise-in var(--ok-dur-swap-in) var(--ok-ease-out) backwards;
+    animation-delay: calc(var(--ok-i, 0) * 30ms);
+  }
+
+  .ok-slide[data-flow] {
+    --ok-slide-sign: 1;
+    animation: ok-slide-in var(--ok-dur-swap-in) var(--ok-ease-out) backwards;
+    animation-delay: calc(var(--ok-i, 0) * 25ms);
+  }
+
+  .ok-slide[data-flow="earlier"] {
+    --ok-slide-sign: -1;
+  }
+
+  .ok-slide[data-flow="later"]:dir(rtl) {
+    --ok-slide-sign: -1;
+  }
+
+  .ok-slide[data-flow="earlier"]:dir(rtl) {
+    --ok-slide-sign: 1;
+  }
+
+  .ok-grow[data-enter] {
+    animation: ok-bar-grow var(--ok-dur-draw) var(--ok-ease-out) backwards;
+    animation-delay: calc(var(--ok-i, 0) * 30ms + 120ms);
   }
 
   /* Without motion a shimmer is the pulse (the base rule of ok-skeleton); with motion the element
