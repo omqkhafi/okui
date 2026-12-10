@@ -222,6 +222,7 @@ describe("registry items", () => {
       "components/okui/skeleton.tsx",
     ]);
     expect(byName["loader"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/skeleton-region.tsx",
       "components/okui/loader.tsx",
     ]);
   });

@@ -147,6 +147,7 @@ describe("shipped-file hygiene", () => {
       "ok-popup",
       "ok-press",
       "ok-skeleton",
+      "ok-skeleton-region",
       "ok-spinner",
       "ok-text",
     ]);

@@ -121,6 +121,7 @@
             "--ok-skeleton-shine": "color-mix(in srgb, var(--background) 60%, transparent)",
             "--ok-skeleton-shimmer-speed": "1.6s",
             "--ok-skeleton-pulse-speed": "2s",
+            "--ok-skeleton-swap": "240ms",
             "--ok-pulse-min": "0.5",
             "--ok-loader-sm": "16px",
             "--ok-loader-md": "24px",
@@ -253,6 +254,12 @@
           "@keyframes ok-pulse": {
             "50%": {
               "opacity": "var(--ok-pulse-min)"
+            }
+          },
+          "@keyframes ok-skeleton-rise": {
+            "from": {
+              "opacity": "0",
+              "transform": "translateY(4px)"
             }
           },
           "@keyframes ok-reveal": {
@@ -389,7 +396,16 @@
           },
           ".ok-skeleton[data-animation=\"shimmer\"]::after": {
             "display": "block",
-            "animation": "ok-shimmer var(--ok-skeleton-shimmer-speed) ease-in-out infinite"
+            "animation": "ok-shimmer var(--ok-skeleton-shimmer-speed) ease-in-out infinite",
+            "animation-delay": "calc(var(--ok-i, 0) * var(--ok-skeleton-stagger, 0ms))",
+            "animation-fill-mode": "backwards"
+          },
+          ".ok-skeleton-region[data-resizing]": {
+            "overflow": "clip",
+            "transition": "block-size var(--ok-dur-modal) var(--ok-ease-out)"
+          },
+          ".ok-skeleton-region > [data-slot=\"skeleton-region-content\"][data-entering]": {
+            "animation-name": "ok-skeleton-rise"
           },
           ".ok-popup": {
             "transition-property": "opacity, scale, translate",
@@ -473,7 +489,9 @@
           "overflow": "hidden",
           "background-color": "var(--ok-skeleton)",
           "&[data-animation=\"shimmer\"], &[data-animation=\"pulse\"]": {
-            "animation": "ok-pulse var(--ok-skeleton-pulse-speed) ease-in-out infinite"
+            "animation": "ok-pulse var(--ok-skeleton-pulse-speed) ease-in-out infinite",
+            "animation-delay": "calc(var(--ok-i, 0) * var(--ok-skeleton-stagger, 0ms))",
+            "animation-fill-mode": "backwards"
           },
           "&::after": {
             "content": "\"\"",
@@ -481,6 +499,22 @@
             "inset": "0",
             "display": "none",
             "background-image": "linear-gradient( 90deg, transparent 15%, var(--ok-skeleton-shine) 50%, transparent 85% )"
+          }
+        },
+        "@utility ok-skeleton-region": {
+          "position": "relative",
+          "& > [data-slot=\"skeleton-region-leaving\"]": {
+            "position": "absolute",
+            "inset-inline": "0",
+            "inset-block-start": "0",
+            "pointer-events": "none",
+            "animation": "ok-reveal var(--ok-skeleton-swap) ease-out reverse both"
+          },
+          "& > [data-slot=\"skeleton-region-content\"][data-entering]": {
+            "animation": "ok-reveal var(--ok-skeleton-swap) ease-out both"
+          },
+          "& > [data-slot=\"skeleton-region-placeholder\"][data-delayed]": {
+            "animation": "ok-reveal 1ms linear var(--ok-skeleton-delay) both"
           }
         },
         "@utility ok-loader": {
@@ -1108,7 +1142,7 @@
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",
-      "description": "A placeholder block for content that is on its way: a shimmer along the reading direction, a pulse, or no motion, in the control radius so the shape presets apply. CSS only, hidden from assistive technology, and an opacity pulse under reduced motion.",
+      "description": "A placeholder for content that is on its way: blocks in a shimmer along the reading direction, a pulse or no motion, with avatar shapes and sizes, a speed, a text of lines with a shorter last one that moves as a wave, and a region that swaps the placeholder for the content with a fade and an eased height, a Loading and Done status in Arabic and English, and an opacity pulse under reduced motion.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -1118,6 +1152,11 @@
           "path": "registry/okui/components/skeleton.tsx",
           "type": "registry:component",
           "target": "components/okui/skeleton.tsx"
+        },
+        {
+          "path": "registry/okui/components/skeleton-region.tsx",
+          "type": "registry:component",
+          "target": "components/okui/skeleton-region.tsx"
         }
       ]
     },

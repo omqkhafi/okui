@@ -3,11 +3,15 @@
 import ExampleAnimationNone from "./animation-none";
 import ExampleAnimationPulse from "./animation-pulse";
 import ExampleAnimationShimmer from "./animation-shimmer";
+import ExampleAvatar from "./avatar";
 import ExampleBasic from "./basic";
 import ExampleCard from "./card";
 import ExampleContextComments from "./context-comments.ar";
 import ExampleContextOrder from "./context-order.ar";
 import ExampleContextProfile from "./context-profile.ar";
+import ExampleCustom from "./custom.ar";
+import ExampleDelay from "./delay.ar";
+import ExampleList from "./list.ar";
 import ExamplePresetPill from "./preset-pill";
 import ExamplePresetRounded from "./preset-rounded";
 import ExamplePresetSharp from "./preset-sharp";
@@ -15,17 +19,24 @@ import ExampleProfile from "./profile";
 import ExampleReducedMotion from "./reduced-motion.ar";
 import ExampleRegion from "./region.ar";
 import ExampleShapes from "./shapes";
+import ExampleSpeed from "./speed";
+import ExampleSwap from "./swap.ar";
 import ExampleTableRow from "./table-row";
+import ExampleText from "./text";
 
 export const examples = {
   "animation-none": ExampleAnimationNone,
   "animation-pulse": ExampleAnimationPulse,
   "animation-shimmer": ExampleAnimationShimmer,
+  avatar: ExampleAvatar,
   basic: ExampleBasic,
   card: ExampleCard,
   "context-comments": ExampleContextComments,
   "context-order": ExampleContextOrder,
   "context-profile": ExampleContextProfile,
+  custom: ExampleCustom,
+  delay: ExampleDelay,
+  list: ExampleList,
   "preset-pill": ExamplePresetPill,
   "preset-rounded": ExamplePresetRounded,
   "preset-sharp": ExamplePresetSharp,
@@ -33,5 +44,8 @@ export const examples = {
   "reduced-motion": ExampleReducedMotion,
   region: ExampleRegion,
   shapes: ExampleShapes,
+  speed: ExampleSpeed,
+  swap: ExampleSwap,
   "table-row": ExampleTableRow,
+  text: ExampleText,
 } as const;

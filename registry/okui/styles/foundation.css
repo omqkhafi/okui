@@ -70,6 +70,9 @@
     --ok-skeleton-shine: color-mix(in srgb, var(--background) 60%, transparent);
     --ok-skeleton-shimmer-speed: 1.6s;
     --ok-skeleton-pulse-speed: 2s;
+    /* How long a SkeletonRegion's swap fades. Not a --ok-dur-* token: under reduced motion it stays,
+       because a short fade is what reduced motion shows instead of the rise and the height. */
+    --ok-skeleton-swap: 240ms;
     --ok-pulse-min: 0.5;
 
     --ok-loader-sm: 16px;
@@ -240,6 +243,14 @@
   @keyframes ok-pulse {
     50% {
       opacity: var(--ok-pulse-min);
+    }
+  }
+
+  /* The content of a SkeletonRegion rises a little as it fades in (the fade alone is outside motion). */
+  @keyframes ok-skeleton-rise {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
     }
   }
 
@@ -435,6 +446,19 @@
   .ok-skeleton[data-animation="shimmer"]::after {
     display: block;
     animation: ok-shimmer var(--ok-skeleton-shimmer-speed) ease-in-out infinite;
+    animation-delay: calc(var(--ok-i, 0) * var(--ok-skeleton-stagger, 0ms));
+    animation-fill-mode: backwards;
+  }
+
+  /* A SkeletonRegion's height eases from the placeholder's to the content's. The component sets
+     block-size and data-resizing; without motion it never does, so the height changes at once. */
+  .ok-skeleton-region[data-resizing] {
+    overflow: clip;
+    transition: block-size var(--ok-dur-modal) var(--ok-ease-out);
+  }
+
+  .ok-skeleton-region > [data-slot="skeleton-region-content"][data-entering] {
+    animation-name: ok-skeleton-rise;
   }
 
   /* Popups: scale, slide and fade over --ok-dur-popover, the exit --ok-popup-exit-ratio of that. A
@@ -565,6 +589,10 @@
   &[data-animation="shimmer"],
   &[data-animation="pulse"] {
     animation: ok-pulse var(--ok-skeleton-pulse-speed) ease-in-out infinite;
+    /* --ok-i is the place of a line in a SkeletonText and --ok-skeleton-stagger the beat between
+       lines (0 unless set), so the motion travels down the lines as a wave. */
+    animation-delay: calc(var(--ok-i, 0) * var(--ok-skeleton-stagger, 0ms));
+    animation-fill-mode: backwards;
   }
 
   &::after {
@@ -578,6 +606,29 @@
       var(--ok-skeleton-shine) 50%,
       transparent 85%
     );
+  }
+}
+
+/* The region of a SkeletonRegion. The placeholder that has been replaced stays over the content,
+   out of the flow, for the length of the fade; the content fades in under it. --ok-skeleton-delay
+   (set with data-delayed) keeps the placeholder invisible for that long. */
+@utility ok-skeleton-region {
+  position: relative;
+
+  & > [data-slot="skeleton-region-leaving"] {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    pointer-events: none;
+    animation: ok-reveal var(--ok-skeleton-swap) ease-out reverse both;
+  }
+
+  & > [data-slot="skeleton-region-content"][data-entering] {
+    animation: ok-reveal var(--ok-skeleton-swap) ease-out both;
+  }
+
+  & > [data-slot="skeleton-region-placeholder"][data-delayed] {
+    animation: ok-reveal 1ms linear var(--ok-skeleton-delay) both;
   }
 }
 

@@ -1,6 +1,6 @@
 ---
 title: Skeleton
-description: A placeholder block for content that is on its way; size and shape come from the class, it shimmers along the reading direction, and it is hidden from assistive technology; CSS only.
+description: A placeholder for content that is on its way, in blocks, lines of text and avatars that shimmer along the reading direction, and a region that fades into the real content without a jump; hidden from assistive technology.
 kind: component
 group: components
 order: 40
@@ -23,19 +23,20 @@ A Skeleton is a placeholder block for content that is on its way. Use it for an 
 - **Never mix a Skeleton and a Loader in one region.** The region either shows the shape of what is coming or shows that something is working. Pick one. For a region with a layout to mirror, use Skeleton; for a region with no layout yet, such as a page that is still choosing what to show, use [Loader](/components/loader).
 - **Say it once.** The blocks are hidden from assistive technology, so the loading region carries the message: see [the loading region](#region).
 
-Installing Skeleton also installs Foundation, which carries its colors, keyframes and the `ok-skeleton` utility. It adds no package: there is no behavior library and no motion. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `skeleton.tsx`, with one export, `Skeleton`.
+Installing Skeleton also installs Foundation, which carries its colors, keyframes and the `ok-skeleton` and `ok-skeleton-region` utilities. It adds no package: there is no behavior library and no motion library. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is two files. `skeleton.tsx` is CSS only and exports `Skeleton` and `SkeletonText`. `skeleton-region.tsx` exports `SkeletonRegion`, the one piece with state, which reads Loading and Done from the messages.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.
 </Callout>
 
 ```tsx
-import { Skeleton } from "@/components/okui/skeleton";
+import { Skeleton, SkeletonText } from "@/components/okui/skeleton";
+import { SkeletonRegion } from "@/components/okui/skeleton-region";
 
 <Skeleton className="h-4 w-48" />;
 ```
 
-A Skeleton is a `div` with `data-slot="skeleton"` and `aria-hidden="true"`. It has no size of its own: you give it the size of the thing it stands in for. There is no `SkeletonText` or `SkeletonAvatar`, because a wrapper cannot know the size of your text or your avatar. Compose blocks instead, as the examples below do.
+A Skeleton is a `div` with `data-slot="skeleton"` and `aria-hidden="true"`. It has no size of its own: you give it the size of the thing it stands in for, or a `size` from the Avatar tokens. There is no `SkeletonCard`, because a wrapper cannot know the layout of your card. `SkeletonText` covers the one shape whose size does not depend on you, a paragraph of lines, and `SkeletonRegion` swaps a placeholder for the real content. Compose blocks for the rest, as the examples below do.
 
 ## API reference {/* #api */}
 
@@ -43,14 +44,57 @@ A Skeleton is a `div` with `data-slot="skeleton"` and `aria-hidden="true"`. It h
 
 <PropsTable>
 
-| Prop        | Type                             | Default     | Description                                                                           |
-| ----------- | -------------------------------- | ----------- | ------------------------------------------------------------------------------------- |
-| `animation` | `"shimmer" \| "pulse" \| "none"` | `"shimmer"` | How it moves. Exposed as `data-animation`. Shimmer is the pulse under reduced motion. |
-| `className` | `string`                         | none        | Size and shape. A radius here replaces `--ok-radius-control`.                         |
+| Prop        | Type                                | Default     | Description                                                                                     |
+| ----------- | ----------------------------------- | ----------- | ----------------------------------------------------------------------------------------------- |
+| `animation` | `"shimmer" \| "pulse" \| "none"`    | `"shimmer"` | How it moves. Exposed as `data-animation`. Shimmer is the pulse under reduced motion.           |
+| `shape`     | `"control" \| "avatar" \| "circle"` | `"control"` | The radius: a field's, an Avatar's (it follows the shape presets), or always round.             |
+| `size`      | `"sm" \| "md" \| "lg" \| "xl"`      | none        | A square of 24, 32, 40 or 56 px, the Avatar tokens. Without it the size comes from `className`. |
+| `speed`     | `number`                            | none        | Seconds per cycle, for the shimmer and for the pulse. Without it the tokens below apply.        |
+| `className` | `string`                            | none        | Size and shape. A radius here replaces the one from `shape`, and a size replaces `size`.        |
 
 </PropsTable>
 
 Every other prop of a `div` passes through. `aria-hidden="true"` and `data-slot="skeleton"` cannot be replaced.
+
+### SkeletonText {/* #api-skeleton-text */}
+
+<PropsTable>
+
+| Prop            | Type                             | Default     | Description                                                                      |
+| --------------- | -------------------------------- | ----------- | -------------------------------------------------------------------------------- |
+| `lines`         | `number`                         | `3`         | How many lines, from 1 to 10.                                                    |
+| `size`          | `"sm" \| "default" \| "lg"`      | `"default"` | The height of a line and the gap between lines: 12, 16 or 20 px.                 |
+| `lastLineWidth` | `string`                         | `"60%"`     | The width of the last line of several, a CSS length. One line is the full width. |
+| `stagger`       | `number`                         | `120`       | Milliseconds each line starts after the one above it. `0` moves them together.   |
+| `animation`     | `"shimmer" \| "pulse" \| "none"` | `"shimmer"` | As on Skeleton, for every line.                                                  |
+| `speed`         | `number`                         | none        | As on Skeleton, for every line.                                                  |
+
+</PropsTable>
+
+It is a `div` with `data-slot="skeleton-text"` and `aria-hidden="true"`, and the lines inside it are Skeletons. Every other prop of a `div` passes through.
+
+### SkeletonRegion {/* #api-skeleton-region */}
+
+<PropsTable>
+
+| Prop         | Type                             | Default     | Description                                                                                    |
+| ------------ | -------------------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
+| `loading`    | `boolean`                        | `true`      | Shows the placeholder while true. When it turns false the placeholder gives way to `children`. |
+| `label`      | `string`                         | Loading     | What a screen reader hears while it loads, in the page's language.                             |
+| `doneLabel`  | `string`                         | Done        | What it hears when the content arrives. Said only after a Loading was said.                    |
+| `fallback`   | `ReactNode`                      | none        | A placeholder of your own, built from Skeletons. Replaces the lines and the avatar.            |
+| `avatar`     | `boolean`                        | `false`     | Adds a round avatar beside the lines. Ignored with `fallback`.                                 |
+| `avatarSize` | `"sm" \| "md" \| "lg" \| "xl"`   | `"lg"`      | The size of that avatar.                                                                       |
+| `lines`      | `number`                         | `3`         | Lines of text, from 1 to 10. Ignored with `fallback`.                                          |
+| `count`      | `number`                         | `1`         | How many times the placeholder repeats, from 1 to 20, for a list.                              |
+| `delay`      | `number`                         | `0`         | Milliseconds the placeholder stays invisible, so a quick load never flashes it.                |
+| `animation`  | `"shimmer" \| "pulse" \| "none"` | `"shimmer"` | For the lines and the avatar it builds.                                                        |
+| `speed`      | `number`                         | none        | Seconds per cycle, for the same.                                                               |
+| `stagger`    | `number`                         | `120`       | Milliseconds between lines, for the same.                                                      |
+
+</PropsTable>
+
+It is a `div` with `data-slot="skeleton-region"`, `data-state` (`loading` or `loaded`) and `aria-busy`. Every other prop of a `div` passes through, except `role`.
 
 | Token                         | Default                                     | What it is                    |
 | ----------------------------- | ------------------------------------------- | ----------------------------- |
@@ -58,6 +102,8 @@ Every other prop of a `div` passes through. `aria-hidden="true"` and `data-slot=
 | `--ok-skeleton-shine`         | page color at 60%; text color at 9% in dark | The band that sweeps over it. |
 | `--ok-skeleton-shimmer-speed` | `1.6s`                                      | One sweep.                    |
 | `--ok-skeleton-pulse-speed`   | `2s`                                        | One breath.                   |
+| `--ok-skeleton-stagger`       | `0ms`; SkeletonText sets it to 120          | The beat between lines.       |
+| `--ok-skeleton-swap`          | `240ms`                                     | The fade of a region's swap.  |
 
 ## Anatomy {/* #anatomy */}
 
@@ -87,11 +133,29 @@ An avatar and two lines of text, each a Skeleton with the size of what it replac
 
 <ComponentPreview name="skeleton/animation-none" />
 
+## Speed {/* #speed */}
+
+`speed` is the seconds one cycle takes, for the shimmer and for the pulse. The defaults are 1.6 and 2. To change them for a whole page, set `--ok-skeleton-shimmer-speed` and `--ok-skeleton-pulse-speed` instead.
+
+<ComponentPreview name="skeleton/speed" />
+
+## Text {/* #text */}
+
+`SkeletonText` is a paragraph of lines. The last of several is shorter, and each line starts a beat after the one above it, so the motion travels down as a wave. `lines` is 1 to 10, `size` is the height of a line, `lastLineWidth` is the width of the last one, and `stagger` is the beat in milliseconds. Set `stagger` to `0` for lines that move together.
+
+<ComponentPreview name="skeleton/text" />
+
 ## Shapes {/* #shapes */}
 
-The default radius is `--ok-radius-control`, the radius of a field or a button, so a Skeleton in place of one has its shape. Any radius in `className` replaces it: `rounded-full` for a round avatar, or `rounded-(--ok-radius-avatar)` to follow the shape presets the way an Avatar does.
+The default radius is `--ok-radius-control`, the radius of a field or a button, so a Skeleton in place of one has its shape. `shape="avatar"` follows the shape presets the way an Avatar does, and `shape="circle"` is always round. Any radius in `className` replaces them.
 
 <ComponentPreview name="skeleton/shapes" />
+
+### Avatars and sizes {/* #avatar */}
+
+`size` is a square of an Avatar token, 24, 32, 40 or 56 px, so a block in place of an Avatar has its side exactly.
+
+<ComponentPreview name="skeleton/avatar" />
 
 ## Shape presets {/* #presets */}
 
@@ -131,9 +195,35 @@ The columns are the same as in the real rows, so the grid does not jump when the
 
 <ComponentPreview name="skeleton/table-row" />
 
-## The loading region {/* #region */}
+## The region {/* #swap */}
 
-A region that is loading says so once. The container is `aria-busy="true"`, the Skeletons inside are hidden, and one status element holds the message: a visually hidden `role="status"` with text that changes with the state. When the content arrives, `aria-busy` goes back to `false` and the status says it is done.
+`SkeletonRegion` is the container that does the swap. While `loading` it shows a placeholder: `lines` of text and an optional `avatar`, or a `fallback` of your own. When `loading` turns false the placeholder fades out, the content fades in and rises 4 px, and the height eases from the one to the other. It is `aria-busy`, and one status element says Loading and then Done. Going back to loading keeps the height the content had, so what is below does not move.
+
+### Lines and an avatar {/* #swap-basic */}
+
+<ComponentPreview name="skeleton/swap" />
+
+### A list {/* #swap-list */}
+
+`count` repeats the placeholder, one row for each item you expect.
+
+<ComponentPreview name="skeleton/list" />
+
+### A placeholder of your own {/* #swap-custom */}
+
+`fallback` replaces the lines and the avatar with any layout you build from Skeletons.
+
+<ComponentPreview name="skeleton/custom" />
+
+### Not flashing on a quick load {/* #swap-delay */}
+
+`delay` keeps the placeholder invisible for that many milliseconds. A load that ends sooner never shows a block, and a longer one does. The status is in the page from the start, so a screen reader still hears it.
+
+<ComponentPreview name="skeleton/delay" />
+
+## The loading region by hand {/* #region */}
+
+`SkeletonRegion` does what this section describes. Build it yourself when the region is not a swap, for example a Card that keeps its own parts. A region that is loading says so once. The container is `aria-busy="true"`, the Skeletons inside are hidden, and one status element holds the message: a visually hidden `role="status"` with text that changes with the state. When the content arrives, `aria-busy` goes back to `false` and the status says it is done.
 
 <ComponentPreview name="skeleton/region" />
 
@@ -170,7 +260,7 @@ Comments with an avatar, a name and a time, the text, and a Reply button, separa
 
 ## Reduced motion {/* #reduced-motion */}
 
-When the system asks to reduce motion, the shimmer is replaced by an opacity pulse. It is never a frozen block: a block that does not move looks like a block that is stuck. `pulse` is unchanged, since it only changes opacity, and `none` stays still.
+When the system asks to reduce motion, the shimmer is replaced by an opacity pulse. It is never a frozen block: a block that does not move looks like a block that is stuck. `pulse` is unchanged, since it only changes opacity, and `none` stays still. A SkeletonRegion's swap becomes a short fade: the content does not rise and the height changes at once. The lines of a SkeletonText still start one after the other, since that is only a delay.
 
 <ComponentPreview name="skeleton/reduced-motion" />
 
@@ -178,6 +268,7 @@ When the system asks to reduce motion, the shimmer is replaced by an opacity pul
 
 - A Skeleton is `aria-hidden="true"`: it has no role and no text, and a screen reader skips it.
 - The region around it is what carries the message: `aria-busy="true"` while it loads, and one status element (or one [Loader](/components/loader)) that announces it once. A Skeleton does not announce anything by itself.
+- A SkeletonText is hidden the same way, and a SkeletonRegion is `aria-busy` while it loads. Its status element is in the page from the start, says Loading and then Done, and is empty when it was never loading, so nothing is announced on the first paint.
 - Under reduced motion nothing sweeps. The block pulses in opacity only.
 - A Skeleton is never focusable and never a target of a press.
 
@@ -191,9 +282,9 @@ The sweep runs along `--ok-dir`, which is `1` in left-to-right and `-1` in right
 
 Use a Skeleton when the region has a layout you can mirror, such as a card or a table. Use a Loader when there is nothing to mirror yet, or inside a button. Never put both in one region, because that is two indicators for one load.
 
-### Why is there no SkeletonText or SkeletonAvatar? {/* #faq-2 */}
+### Why is there no SkeletonCard or SkeletonAvatar? {/* #faq-2 */}
 
-A wrapper cannot know the size of your text, your avatar or your button, and a block of the wrong size makes the page jump when the content arrives. You give each Skeleton the size of what it stands in for.
+A wrapper cannot know the layout of your card or the size of your button, and a block of the wrong size makes the page jump when the content arrives. You give each Skeleton the size of what it stands in for. An avatar needs no wrapper, because a Skeleton takes the Avatar sizes, and a paragraph has SkeletonText because the height of a line does not depend on your layout.
 
 ### Does a screen reader announce a Skeleton? {/* #faq-3 */}
 
@@ -206,3 +297,11 @@ Set animation to none for a quiet region. When a person asks their system to red
 ### How long should a load take before I show a Skeleton? {/* #faq-5 */}
 
 Use it for areas that load for more than about a second. For a shorter load, show nothing or keep what was on screen, because a block that flashes for a moment is noise.
+
+### How do I stop a quick load from flashing a placeholder? {/* #faq-6 */}
+
+Give the region a delay in milliseconds. The placeholder stays invisible for that long, so a load that ends sooner never shows a block, while the status element is already in the page for screen readers.
+
+### Does the page jump when the content arrives? {/* #faq-7 */}
+
+Not with a region. It records the height of the placeholder, shows the content in its place, and eases the height to the content's while the two fade, and when it goes back to loading it keeps the height the content had.

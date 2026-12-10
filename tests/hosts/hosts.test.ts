@@ -367,14 +367,22 @@ for (const def of selected(HOSTS)) {
 
     test("skeleton and loader install after Card, with no package of their own and no behavior library", async () => {
       const r = await report(def.name);
-      for (const file of ["components/okui/skeleton.tsx", "components/okui/loader.tsx"]) {
+      for (const file of [
+        "components/okui/skeleton.tsx",
+        "components/okui/skeleton-region.tsx",
+        "components/okui/loader.tsx",
+      ]) {
         expect(Object.keys(r.field.files)).not.toContain(`${r.host.src}${file}`);
         expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
       }
       const read = (file: string) =>
         Bun.file(join(r.host.dir, `${r.host.src}components/okui/${file}`)).text();
-      const [skeleton, loader] = [await read("skeleton.tsx"), await read("loader.tsx")];
-      for (const source of [skeleton, loader]) {
+      const [skeleton, region, loader] = [
+        await read("skeleton.tsx"),
+        await read("skeleton-region.tsx"),
+        await read("loader.tsx"),
+      ];
+      for (const source of [skeleton, region, loader]) {
         expect(source).not.toContain("components/ui/");
         expect(source).not.toMatch(/@radix-ui|@base-ui|@ui-sdk|@hugeicons|from "motion/);
         expect(source).toContain(`from "${r.host.alias}lib/utils"`);
@@ -382,6 +390,9 @@ for (const def of selected(HOSTS)) {
       // Loader reads its label from the messages the foundation installed; Skeleton imports nothing of OKUI.
       expect(loader).toContain(`from "${r.host.alias}hooks/okui/use-messages"`);
       expect(skeleton).not.toMatch(/@\/(hooks|components|lib)\/okui/);
+      // SkeletonRegion reads Loading and Done from the same messages, and builds on Skeleton.
+      expect(region).toContain(`from "${r.host.alias}hooks/okui/use-messages"`);
+      expect(region).toContain(`from "${r.host.alias}components/okui/skeleton"`);
       for (const item of ["skeleton", "loader"]) {
         const entry = registryJson.items.find(
           (candidate: { name: string }) => candidate.name === item,

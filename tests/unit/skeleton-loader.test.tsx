@@ -6,7 +6,8 @@ import { renderToString } from "react-dom/server";
 
 import { declarations, findRule } from "../../scripts/css";
 import { Loader } from "../../registry/okui/components/loader";
-import { Skeleton } from "../../registry/okui/components/skeleton";
+import { Skeleton, SkeletonText } from "../../registry/okui/components/skeleton";
+import { SkeletonRegion } from "../../registry/okui/components/skeleton-region";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { ar, en } from "../../registry/okui/lib/messages";
 import { over, rgbContrast, toRgb } from "./helpers/color";
@@ -54,11 +55,233 @@ describe("Skeleton", () => {
     expect(attr(server(<Skeleton />), "class")).toBe("ok-skeleton rounded-(--ok-radius-control)");
   });
 
-  test("it is CSS only and has no client code, wrapper or shorthand component", () => {
+  test("the block and the text are CSS only: no client code, no package, no icon", () => {
     const source = read("registry/okui/components/skeleton.tsx");
     expect(source).not.toMatch(/"use client"|from "motion|@ui-sdk|@hugeicons|useEffect|useState/);
-    expect(source).not.toMatch(/SkeletonText|SkeletonAvatar|SkeletonCard/);
+    expect(source).not.toMatch(/SkeletonAvatar|SkeletonCard/);
     expect(source).not.toMatch(/animate-pulse|animate-spin/);
+    expect(source).not.toMatch(/@\/(hooks|components)\/okui/);
+  });
+
+  test("shape: control by default, avatar follows the presets, circle is always round", () => {
+    expect(attr(server(<Skeleton shape="avatar" />), "class")).toBe(
+      "ok-skeleton rounded-(--ok-radius-avatar)",
+    );
+    expect(attr(server(<Skeleton shape="circle" />), "class")).toBe(
+      "ok-skeleton rounded-(--ok-radius-full)",
+    );
+    // A className radius still wins over a shape.
+    expect(attr(server(<Skeleton shape="circle" className="rounded-none" />), "class")).toBe(
+      "ok-skeleton rounded-none",
+    );
+  });
+
+  test("size is a square of an avatar token, and a class after it replaces it", () => {
+    for (const [size, token] of [
+      ["sm", "24"],
+      ["md", "32"],
+      ["lg", "40"],
+      ["xl", "56"],
+    ] as const) {
+      expect(attr(server(<Skeleton size={size} />), "class")).toContain(
+        `size-(--ok-avatar-${size}) shrink-0`,
+      );
+      expect(css).toContain(`--ok-avatar-${size}: ${token}px`);
+    }
+    expect(attr(server(<Skeleton size="lg" className="size-20" />), "class")).toContain("size-20");
+    expect(attr(server(<Skeleton size="lg" className="size-20" />), "class")).not.toContain(
+      "--ok-avatar-lg",
+    );
+  });
+
+  test("speed is seconds per cycle for both motions, only when positive, and style passes", () => {
+    const html = server(<Skeleton speed={0.8} style={{ color: "red" }} />);
+    expect(attr(html, "style")).toContain("--ok-skeleton-shimmer-speed:0.8s");
+    expect(attr(html, "style")).toContain("--ok-skeleton-pulse-speed:0.8s");
+    expect(attr(html, "style")).toContain("color:red");
+    expect(attr(server(<Skeleton />), "style")).toBeUndefined();
+    expect(attr(server(<Skeleton speed={0} />), "style")).toBeUndefined();
+  });
+});
+
+describe("SkeletonText", () => {
+  const lines = (html: string) => html.match(/data-slot="skeleton"/g)?.length ?? 0;
+
+  test("it is a hidden group of three lines of 16 px, the last one 60% wide", () => {
+    const html = server(<SkeletonText />);
+    expect(attr(html, "data-slot")).toBe("skeleton-text");
+    expect(attr(html, "aria-hidden")).toBe("true");
+    expect(html).not.toContain("role=");
+    expect(lines(html)).toBe(3);
+    expect(html).toContain("h-4 w-full");
+    expect(html.match(/inline-size:60%/g)).toHaveLength(1);
+    expect(html.lastIndexOf("inline-size:60%")).toBeGreaterThan(html.indexOf("--ok-i:1"));
+  });
+
+  test("lines are clamped to 1..10, and one line is the full width", () => {
+    expect(lines(server(<SkeletonText lines={0} />))).toBe(1);
+    expect(lines(server(<SkeletonText lines={4} />))).toBe(4);
+    expect(lines(server(<SkeletonText lines={99} />))).toBe(10);
+    expect(lines(server(<SkeletonText lines={Number.NaN} />))).toBe(3);
+    expect(server(<SkeletonText lines={1} />)).not.toContain("inline-size");
+  });
+
+  test("lastLineWidth, size and stagger are applied; each line has its place in --ok-i", () => {
+    const html = server(<SkeletonText lines={3} lastLineWidth="25%" size="lg" stagger={80} />);
+    expect(html).toContain("inline-size:25%");
+    expect(html).toContain("h-5 w-full");
+    expect(html).toContain("gap-2.5");
+    expect(html).toContain("--ok-skeleton-stagger:80ms");
+    expect([...html.matchAll(/--ok-i:(\d)/g)].map((m) => m[1])).toEqual(["0", "1", "2"]);
+    expect(server(<SkeletonText size="sm" />)).toContain("h-3 w-full");
+  });
+
+  test("animation and speed reach every line", () => {
+    const html = server(<SkeletonText lines={2} animation="pulse" speed={3} />);
+    expect(html.match(/data-animation="pulse"/g)).toHaveLength(2);
+    expect(html.match(/--ok-skeleton-pulse-speed:3s/g)).toHaveLength(2);
+  });
+});
+
+describe("SkeletonRegion", () => {
+  const region = (element: React.ReactElement) => server(element);
+
+  test("while loading it is busy, hides the placeholder and has one status that says Loading", () => {
+    const html = region(
+      <SkeletonRegion avatar lines={2}>
+        Loaded text
+      </SkeletonRegion>,
+    );
+    expect(attr(html, "aria-busy")).toBe("true");
+    expect(attr(html, "data-slot")).toBe("skeleton-region");
+    expect(attr(html, "data-state")).toBe("loading");
+    expect(html.match(/role="status"/g)).toHaveLength(1);
+    expect(html).toMatch(/role="status"[^>]*>Loading<\/span>/);
+    expect(html).toMatch(/<div aria-hidden="true" data-slot="skeleton-region-placeholder"/);
+    expect(html).not.toContain("Loaded text");
+    // An avatar, and two lines of text.
+    expect(html).toContain("size-(--ok-avatar-lg)");
+    expect(html.match(/data-slot="skeleton"/g)).toHaveLength(3);
+  });
+
+  test("once loaded it is not busy, shows the children and says Done", () => {
+    const html = region(
+      <SkeletonRegion loading={false} className="x">
+        Loaded text
+      </SkeletonRegion>,
+    );
+    expect(attr(html, "aria-busy")).toBe("false");
+    expect(attr(html, "data-state")).toBe("loaded");
+    expect(html).toContain("Loaded text");
+    expect(html).not.toContain('data-slot="skeleton"');
+    expect(html).not.toContain("skeleton-region-placeholder");
+    // It was never loading, so there is nothing to say Done about.
+    expect(html).toMatch(/role="status"[^>]*><\/span>/);
+    expect(attr(html, "class")).toBe("ok-skeleton-region x");
+  });
+
+  test("the status is in Arabic and English from the messages, and label and doneLabel replace it", () => {
+    const arabic = region(
+      <MessagesProvider lang="ar">
+        <SkeletonRegion />
+      </MessagesProvider>,
+    );
+    expect(arabic).toContain(`>${ar.loading}</span>`);
+    expect(ar.loading).toBe("جارٍ التحميل");
+    expect(region(<SkeletonRegion />)).toContain(`>${en.loading}</span>`);
+    expect(region(<SkeletonRegion loading={false} doneLabel="Ready" />)).not.toContain("Ready");
+    expect(region(<SkeletonRegion label="Fetching orders" />)).toContain(">Fetching orders</span>");
+  });
+
+  test("count repeats the placeholder, lines are clamped, and a fallback replaces both", () => {
+    expect(
+      region(<SkeletonRegion count={3} lines={2} />).match(/data-slot="skeleton"/g),
+    ).toHaveLength(6);
+    expect(
+      region(<SkeletonRegion count={99} lines={1} />).match(/data-slot="skeleton"/g),
+    ).toHaveLength(20);
+    const custom = region(
+      <SkeletonRegion
+        count={2}
+        avatar
+        fallback={<Skeleton className="h-8 w-8" data-testid="mine" />}
+      />,
+    );
+    expect(custom.match(/data-testid="mine"/g)).toHaveLength(2);
+    expect(custom).not.toContain("size-(--ok-avatar-lg)");
+  });
+
+  test("delay is CSS only: the placeholder and the status are in the markup from the start", () => {
+    const html = region(<SkeletonRegion delay={300} />);
+    expect(html).toContain("data-delayed");
+    expect(html).toContain("--ok-skeleton-delay:300ms");
+    expect(html).toContain('role="status"');
+    expect(region(<SkeletonRegion />)).not.toContain("data-delayed");
+  });
+
+  test("props pass to the container, and role cannot be replaced", () => {
+    const html = region(<SkeletonRegion id="r" data-testid="t" aria-label="Orders" />);
+    expect(attr(html, "id")).toBe("r");
+    expect(attr(html, "data-testid")).toBe("t");
+    expect(attr(html, "aria-label")).toBe("Orders");
+  });
+
+  test("it is a client component on Skeleton and the messages, with no package", () => {
+    const source = read("registry/okui/components/skeleton-region.tsx");
+    expect(source).toMatch(/^\/\/ SPDX-License-Identifier: Apache-2\.0\n"use client";/);
+    expect(source).toContain('from "@/hooks/okui/use-messages"');
+    expect(source).toContain('from "@/components/okui/skeleton"');
+    expect(source).not.toMatch(/from "motion|@ui-sdk|@hugeicons/);
+    // The swap checks reduced motion before it eases the height.
+    expect(source).toContain("prefers-reduced-motion: reduce");
+  });
+});
+
+describe("SkeletonRegion motion, in the stylesheet", () => {
+  const motion = /@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}\n/.exec(
+    css,
+  )![1]!;
+  const utility = /@utility ok-skeleton-region \{([\s\S]*?)\n\}\n/.exec(css)![1]!;
+
+  test("the swap is a fade outside motion: the placeholder leaves and the content enters over it", () => {
+    expect(utility).toMatch(
+      /skeleton-region-leaving[\s\S]*?animation:\s*ok-reveal[^;]*reverse both/,
+    );
+    expect(utility).toMatch(
+      /skeleton-region-content"\]\[data-entering\][\s\S]*?animation:\s*ok-reveal/,
+    );
+    expect(utility).toMatch(/inset-inline:\s*0/);
+    expect(utility).not.toMatch(/translate|transform|block-size|transition/);
+  });
+
+  test("the rise and the height are only inside the no-preference block", () => {
+    expect(motion).toMatch(
+      /\.ok-skeleton-region\[data-resizing\]\s*\{[^}]*transition:\s*block-size/,
+    );
+    expect(motion).toMatch(/data-entering\]\s*\{\s*animation-name:\s*ok-skeleton-rise/);
+    const rise = /@keyframes ok-skeleton-rise \{([\s\S]*?)\n  \}\n/.exec(css)![1]!;
+    expect(rise).toMatch(/translateY\(4px\)/);
+  });
+
+  test("the fade length is a token that reduced motion leaves alone", async () => {
+    const nodes = await readStyle("foundation.css");
+    const layer = findRule(nodes, "@layer ok");
+    const tokens = declarations(findRule(layer, ":where(:root)"));
+    expect(tokens["--ok-skeleton-swap"]).toBe("240ms");
+    const reduced = declarations(
+      findRule(findRule(layer, "@media (prefers-reduced-motion: reduce)"), ":where(:root)"),
+    );
+    expect(reduced["--ok-skeleton-swap"]).toBeUndefined();
+  });
+
+  test("lines start after the one above through --ok-i, and the stagger is 0 unless set", () => {
+    const base = /@utility ok-skeleton \{([\s\S]*?)\n\}\n/.exec(css)![1]!;
+    expect(base).toMatch(
+      /animation-delay:\s*calc\(var\(--ok-i, 0\) \* var\(--ok-skeleton-stagger, 0ms\)\)/,
+    );
+    expect(motion).toMatch(
+      /::after\s*\{[^}]*animation-delay:\s*calc\(var\(--ok-i, 0\) \* var\(--ok-skeleton-stagger, 0ms\)\)/,
+    );
   });
 });
 

@@ -245,7 +245,8 @@ import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "${h.alias}com
 import { Tree } from "${h.alias}components/okui/tree";
 import { Waterfall } from "${h.alias}components/okui/waterfall";
 import { Loader } from "${h.alias}components/okui/loader";
-import { Skeleton } from "${h.alias}components/okui/skeleton";
+import { Skeleton, SkeletonText } from "${h.alias}components/okui/skeleton";
+import { SkeletonRegion } from "${h.alias}components/okui/skeleton-region";
 import { Separator } from "${h.alias}components/okui/separator";
 import { Switch } from "${h.alias}components/okui/switch";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigger } from "${h.alias}components/okui/tooltip";
@@ -380,6 +381,11 @@ function Probe() {
       <Loader />
       <Loader variant="dots" delay={200} speed={1.2} />
       <Loader variant="bars" size="sm" aria-hidden="true" />
+      <Skeleton shape="circle" size="lg" speed={1.2} />
+      <SkeletonText lines={2} />
+      <SkeletonRegion avatar lines={2} loading={false}>
+        Loaded
+      </SkeletonRegion>
       <TooltipProvider delay={300}>
         <Tooltip type="label" shortcut="mod+b">
           <TooltipTrigger render={<Button size="icon" aria-label="Bold" />}>B</TooltipTrigger>
