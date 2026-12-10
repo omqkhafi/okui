@@ -74,7 +74,7 @@ const TRACK = [
 // A press widens it toward where it is going: it stays flush on its own side and grows into the
 // auto margin. Read-only and disabled switches do not squish, since they will not change.
 const THUMB = [
-  "pointer-events-none block h-(--ok-switch-thumb) w-(--ok-switch-thumb) shrink-0 rounded-(--ok-radius-full)",
+  "pointer-events-none flex items-center justify-center h-(--ok-switch-thumb) w-(--ok-switch-thumb) shrink-0 rounded-(--ok-radius-full)",
   "data-unchecked:me-auto data-unchecked:bg-muted-foreground data-checked:ms-auto data-checked:bg-primary-foreground",
   "[transition:width_var(--ok-dur-press)_var(--ok-ease-out),background-color_var(--ok-dur-switch)_var(--ok-ease-out)]",
   "group-not-data-readonly/switch:group-not-data-disabled/switch:group-active/switch:w-[calc(var(--ok-switch-thumb)*var(--ok-switch-squish))]",

@@ -82,6 +82,9 @@ describe("Switch on the server", () => {
     );
     expect(html.match(/data-slot="switch-thumb"/g)).toHaveLength(1);
     expect(html).toContain('data-testid="spinner"');
+    // The thumb centers what it holds on both axes. As a block it left a spinner on the baseline,
+    // below the middle of the thumb.
+    expect(html).toMatch(/class="[^"]*\bflex items-center justify-center\b/);
   });
 
   test("has no label or description of its own: they come from Field", () => {
