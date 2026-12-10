@@ -116,7 +116,7 @@ const ITEM = [
   "data-disabled:pointer-events-none",
   // A disabled control dims as a whole; an item that is disabled by itself dims alone.
   "[[data-slot=segmented-control]:not([data-disabled])>&]:data-disabled:opacity-50",
-  "data-[icon-only]:px-0 in-data-[orientation=vertical]:justify-start",
+  "data-[icon-only]:px-0 group-data-[orientation=vertical]/segmented:justify-start",
 ].join(" ");
 
 const warnWhenUnnamed = (control: HTMLDivElement | null) => {

@@ -193,6 +193,15 @@ describe("Segmented", () => {
     expect(out).toContain("[--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))]");
   });
 
+  test("items are centered, and only the control's own orientation moves them to the start", () => {
+    // A Field around the control has its own `data-orientation="vertical"`, which an ancestor
+    // variant such as `in-data-[orientation=vertical]` would read as the control's.
+    const out = html();
+    expect(out).toContain("justify-center");
+    expect(out).toContain("group-data-[orientation=vertical]/segmented:justify-start");
+    expect(out).not.toContain("in-data-[orientation");
+  });
+
   test("the checked item reads a color of the look, not a fixed one", () => {
     expect(html()).toContain("data-checked:text-(--ok-seg-on)");
     expect(html()).toContain("forced-colors:data-checked:text-[HighlightText]");
