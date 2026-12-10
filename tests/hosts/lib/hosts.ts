@@ -77,6 +77,7 @@ export const ITEMS = [
   "loader",
   "tooltip",
   "popover",
+  "dialog",
   "toast",
 ] as const;
 
@@ -238,6 +239,7 @@ import { Separator } from "${h.alias}components/okui/separator";
 import { Switch } from "${h.alias}components/okui/switch";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigger } from "${h.alias}components/okui/tooltip";
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "${h.alias}components/okui/popover";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { Textarea } from "${h.alias}components/okui/textarea";
@@ -370,6 +372,36 @@ function Probe() {
           <PopoverClose render={<Button size="sm" />}>Done</PopoverClose>
         </PopoverContent>
       </Popover>
+      <Dialog>
+        <DialogTrigger render={<Button />}>Edit</DialogTrigger>
+        <DialogContent showClose>
+          <DialogTitle>Edit</DialogTitle>
+          <DialogDescription>Make changes here.</DialogDescription>
+          <DialogClose render={<Button size="sm" />}>Done</DialogClose>
+        </DialogContent>
+      </Dialog>
+      <Drawer side="end">
+        <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
+        <DrawerContent showClose>
+          <DrawerHeader>
+            <DrawerTitle>Filters</DrawerTitle>
+            <DrawerDescription>Narrow down the results.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody>Choose what to show.</DrawerBody>
+          <DrawerFooter>
+            <DrawerClose render={<Button size="sm" />}>Done</DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+      <AlertDialog>
+        <AlertDialogTrigger render={<Button variant="destructive" />}>Delete</AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogTitle>Delete this?</AlertDialogTitle>
+          <AlertDialogDescription>It cannot be undone.</AlertDialogDescription>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction destructive>Delete</AlertDialogAction>
+        </AlertDialogContent>
+      </AlertDialog>
       <Button onClick={() => toast.success("Saved", { description: "Your changes are in." })}>Save</Button>
       <Toaster position="bottom-end" closeButton />
       <div style={{ height: 80 }}>

@@ -64,6 +64,7 @@ describe("registry items", () => {
         "segmented-control",
         "tooltip",
         "popover",
+        "dialog",
         "toast",
         ...themeItems().map((item) => item.name),
       ].sort(),
@@ -239,6 +240,22 @@ describe("registry items", () => {
     ]);
     expect(byName["popover"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/popover.tsx",
+    ]);
+  });
+
+  test("dialog depends on the foundation, icon and button, and installs one file", () => {
+    expect(byName["dialog"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+    ]);
+    expect(byName["dialog"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["dialog"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/dialog.tsx",
     ]);
   });
 

@@ -1160,6 +1160,28 @@
       ]
     },
     {
+      "name": "dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "description": "A task in its own space over the page: a title and a description that name it, a header, a body that scrolls between the header and the footer, and a footer whose buttons follow the page direction. Four sizes up to the whole screen, modal, trap-focus or non-modal behavior with a dim only where the page is inert, a press outside or Escape that can be refused while there is unsaved work, a corner close button, focus control, a controller with a payload for one dialog serving a whole list or opened from code with a promise, a keyboard shortcut, nested dialogs, a form that closes it with a return value, a Close action that keeps it open while a promise runs, a bottom sheet on touch screens, an alert dialog for questions that must be answered, with a destructive action that carries data-agent-confirm and a confirm helper, and an enter and exit that is a fade only under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/okui/dialog.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:component",
       "title": "Resizable",

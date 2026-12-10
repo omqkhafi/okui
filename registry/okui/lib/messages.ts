@@ -170,6 +170,8 @@ export type Messages = {
   timelineStatus: (status: "complete" | "current" | "upcoming") => string;
   /** The name of the button a Popover shows in its corner with `showClose`. */
   popoverClose: string;
+  /** The name of the button a Dialog shows in its corner with `showClose`. */
+  dialogClose: string;
   /** The name of the region that holds the toasts, a landmark while there are any. */
   toastRegion: string;
   /** The name of the button that closes a toast and has no text of its own. */
@@ -395,6 +397,7 @@ export const en: Messages = {
   timelineStatus: (status) =>
     ({ complete: "completed", current: "in progress", upcoming: "upcoming" })[status],
   popoverClose: "Close",
+  dialogClose: "Close",
   toastRegion: "Notifications",
   toastClose: "Close",
   toastPending: "Still working",
@@ -615,6 +618,7 @@ export const ar: Messages = {
     "يحتاج الخط الزمني (Timeline) إلى aria-label أو aria-labelledby ليكون قائمة لها اسم.",
   timelineStatus: (status) => ({ complete: "مكتمل", current: "جارٍ", upcoming: "قادم" })[status],
   popoverClose: "إغلاق",
+  dialogClose: "إغلاق",
   toastRegion: "الإشعارات",
   toastClose: "إغلاق",
   toastPending: "ما زال العمل جاريًا",
