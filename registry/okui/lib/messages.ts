@@ -149,6 +149,32 @@ export type Messages = {
   /** The name of the indicators, and of one of them. */
   carouselIndicators: string;
   carouselGoTo: (n: number) => string;
+  /** The name of a Pagination that has no `aria-label` of its own. */
+  paginationLabel: string;
+  /** The names of the four steps, which a screen reader hears whether or not the step shows text. */
+  paginationPrevious: string;
+  paginationNext: string;
+  paginationFirst: string;
+  paginationLast: string;
+  /** The text a step shows when it is asked to show text. */
+  paginationPreviousText: string;
+  paginationNextText: string;
+  paginationFirstText: string;
+  paginationLastText: string;
+  /** The name of a page link. `n` is the page, already written in the digits of the page. */
+  paginationPage: (n: string) => string;
+  /** "Page 3 of 10": the compact form, and what a screen reader is told after the page changes. */
+  paginationStatus: (page: string, count: string) => string;
+  /** "Showing 21–30 of 245". The three numbers are already written. */
+  paginationSummary: (from: string, to: string, total: string) => string;
+  paginationNoItems: string;
+  /** The label of the field that sets how many items a page holds. */
+  paginationPageSize: string;
+  /** The label of the field that goes to a page, and the name of its button. */
+  paginationGoto: string;
+  paginationGotoSubmit: string;
+  /** The name of an ellipsis that jumps. `n` is the page it goes to. */
+  paginationJump: (n: string) => string;
   /** What a screen reader hears for the thumbs of a range Slider. */
   sliderMinimum: string;
   sliderMaximum: string;
@@ -440,6 +466,23 @@ export const en: Messages = {
   carouselPause: "Pause the slideshow",
   carouselIndicators: "Choose a slide",
   carouselGoTo: (n) => `Go to slide ${enCount.format(n)}`,
+  paginationLabel: "Pagination",
+  paginationPrevious: "Previous page",
+  paginationNext: "Next page",
+  paginationFirst: "First page",
+  paginationLast: "Last page",
+  paginationPreviousText: "Previous",
+  paginationNextText: "Next",
+  paginationFirstText: "First",
+  paginationLastText: "Last",
+  paginationPage: (n) => `Page ${n}`,
+  paginationStatus: (page, count) => `Page ${page} of ${count}`,
+  paginationSummary: (from, to, total) => `Showing ${from}–${to} of ${total}`,
+  paginationNoItems: "No items",
+  paginationPageSize: "Items per page",
+  paginationGoto: "Go to page",
+  paginationGotoSubmit: "Go",
+  paginationJump: (n) => `Jump to page ${n}`,
   sliderMinimum: "Minimum",
   sliderMaximum: "Maximum",
   sliderThumb: (n, total) => `${enCount.format(n)} of ${enCount.format(total)}`,
@@ -708,6 +751,23 @@ export const ar: Messages = {
   carouselPause: "إيقاف العرض مؤقتًا",
   carouselIndicators: "اختر شريحة",
   carouselGoTo: (n) => `الانتقال إلى الشريحة ${arCount.format(n)}`,
+  paginationLabel: "ترقيم الصفحات",
+  paginationPrevious: "الصفحة السابقة",
+  paginationNext: "الصفحة التالية",
+  paginationFirst: "الصفحة الأولى",
+  paginationLast: "الصفحة الأخيرة",
+  paginationPreviousText: "السابق",
+  paginationNextText: "التالي",
+  paginationFirstText: "الأولى",
+  paginationLastText: "الأخيرة",
+  paginationPage: (n) => `الصفحة ${n}`,
+  paginationStatus: (page, count) => `الصفحة ${page} من ${count}`,
+  paginationSummary: (from, to, total) => `عرض ${from}–${to} من ${total}`,
+  paginationNoItems: "لا توجد عناصر",
+  paginationPageSize: "عدد العناصر في الصفحة",
+  paginationGoto: "اذهب إلى صفحة",
+  paginationGotoSubmit: "انتقال",
+  paginationJump: (n) => `القفز إلى الصفحة ${n}`,
   sliderMinimum: "الحد الأدنى",
   sliderMaximum: "الحد الأقصى",
   sliderThumb: (n, total) => `${arCount.format(n)} من ${arCount.format(total)}`,

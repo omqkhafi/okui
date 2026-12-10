@@ -8,6 +8,11 @@ import { ColorPicker } from "../../registry/okui/components/color-picker";
 import { DateInput, TimeInput } from "../../registry/okui/components/date-input";
 import { DatePicker } from "../../registry/okui/components/date-picker";
 import { Input, InputGroup } from "../../registry/okui/components/input";
+import {
+  Pagination,
+  PaginationGoto,
+  PaginationPageSize,
+} from "../../registry/okui/components/pagination";
 import { Select, SelectTrigger } from "../../registry/okui/components/select";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
 import { Textarea } from "../../registry/okui/components/textarea";
@@ -25,6 +30,16 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
     <Select items={[{ value: "a", label: "A" }]} {...p}>
       <SelectTrigger aria-label="x" />
     </Select>
+  ),
+  PaginationGoto: (p) => (
+    <Pagination pageCount={9}>
+      <PaginationGoto {...p} />
+    </Pagination>
+  ),
+  PaginationPageSize: (p) => (
+    <Pagination total={99}>
+      <PaginationPageSize {...p} />
+    </Pagination>
   ),
   DateInput: (p) => <DateInput aria-label="x" {...p} />,
   TimeInput: (p) => <TimeInput aria-label="x" {...p} />,

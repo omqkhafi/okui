@@ -849,17 +849,17 @@
   .prose a:not(.anchor, .card, .related-card):hover {
     text-decoration-color: currentColor;
   }
-  .prose ul:not(.cards, .related-cards, .planned),
+  .prose ul:not(.cards, .related-cards, .planned, [data-slot]),
   .prose ol {
     padding-inline-start: 1.5rem;
   }
-  .prose ul:not(.cards, .related-cards, .planned) {
+  .prose ul:not(.cards, .related-cards, .planned, [data-slot]) {
     list-style: disc;
   }
   .prose ol {
     list-style: decimal;
   }
-  .prose li + li {
+  .prose li:not([data-slot]) + li:not([data-slot]) {
     margin-block-start: 0.375rem;
   }
   .prose li::marker {

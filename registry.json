@@ -1358,6 +1358,34 @@
       ]
     },
     {
+      "name": "pagination",
+      "type": "registry:component",
+      "title": "Pagination",
+      "description": "Moves between pages of results: Previous and Next, the first and last page, the pages around the current one and a gap that can be pressed to jump, counted from a page count or from a total and a page size. Every page can be a real link, with four looks of a Button, five sizes, rounded, pill and joined shapes, a compact Page 3 of 10 for narrow screens, a summary like Showing 21 to 30 of 245, a page size select, a field to go to a page, a controller that pages it from anywhere, changes that can be refused, and a polite announcement of the page it arrived on. Everything follows the page direction and its digits.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/select"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/pagination.tsx",
+          "type": "registry:component",
+          "target": "components/okui/pagination.tsx"
+        }
+      ]
+    },
+    {
       "name": "slider",
       "type": "registry:component",
       "title": "Slider",

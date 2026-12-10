@@ -297,6 +297,7 @@ describe("navigation and search", () => {
         "/components/heatmap",
         "/components/matrix",
         "/components/carousel",
+        "/components/pagination",
         "/components/meter",
         "/components/resizable",
         "/components/tree",

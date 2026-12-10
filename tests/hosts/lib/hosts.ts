@@ -60,6 +60,7 @@ export const ITEMS = [
   "heatmap",
   "matrix",
   "carousel",
+  "pagination",
   "slider",
   "meter",
   "rating",

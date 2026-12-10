@@ -31,6 +31,7 @@ describe("registry items", () => {
         "badge",
         "button",
         "carousel",
+        "pagination",
         "slider",
         "meter",
         "rating",
