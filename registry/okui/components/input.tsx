@@ -390,6 +390,35 @@ const GUESS_SUFFIX = "2rem";
 
 type FieldLook = Pick<InputProps, "size" | "variant" | "focusRing" | "fullWidth">;
 
+// The list follows the look of its field, as the list of a Select does: `soft` has no edge and a
+// filled surface, `bare` has no edge and no shadow, and the rows take the height and text of the size.
+const SUGGEST_POPUP =
+  "group/popup ok-popup ok-text m-0 max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]";
+const SUGGEST_VARIANT = {
+  outline: "",
+  soft: "border-transparent bg-secondary shadow-md",
+  bare: "border-transparent shadow-none",
+} as const;
+const SUGGEST_ROW: Record<NonNullable<FieldLook["size"]>, string> = {
+  xs: "min-h-7 text-xs",
+  sm: "min-h-8 text-sm",
+  default: "min-h-8 text-sm",
+  lg: "min-h-9 text-sm",
+  xl: "min-h-10 text-base",
+  "2xl": "min-h-12 text-lg",
+};
+
+function suggestPopup(look: FieldLook) {
+  return cn(SUGGEST_POPUP, SUGGEST_VARIANT[look.variant ?? "outline"]);
+}
+
+function suggestItem(look: FieldLook) {
+  return cn(
+    "flex cursor-default items-center rounded-(--ok-radius-control-sm) px-2.5 py-1.5 select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground group-data-[variant=soft]/popup:data-highlighted:bg-foreground/10 group-data-[variant=soft]/popup:data-highlighted:text-foreground",
+    SUGGEST_ROW[look.size ?? "default"],
+  );
+}
+
 // The classes of a field with its own edge: the surface, the size, the variant, the focus and the
 // width. An Input and the email field share them, so the two look the same.
 function fieldClass({
@@ -1392,16 +1421,12 @@ function SuggestField({
       {items.length > 0 && (
         <AutocompleteContent
           sideOffset={4}
-          className="ok-popup ok-text m-0 max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]"
+          className={suggestPopup(look)}
+          data-variant={look.variant ?? "outline"}
         >
           <AutocompleteList aria-label={messages.inputSuggestions}>
             {items.map((item) => (
-              <AutocompleteItem
-                key={item}
-                value={item}
-                dir="auto"
-                className="flex cursor-default items-center rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
-              >
+              <AutocompleteItem key={item} value={item} dir="auto" className={suggestItem(look)}>
                 {item}
               </AutocompleteItem>
             ))}
@@ -1548,7 +1573,8 @@ function EmailField({
       {items.length > 0 && (
         <AutocompleteContent
           sideOffset={4}
-          className="ok-popup ok-text m-0 max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]"
+          className={suggestPopup(look)}
+          data-variant={look.variant ?? "outline"}
         >
           <AutocompleteList aria-label={messages.emailSuggestions}>
             {items.map((item) => (
@@ -1557,7 +1583,7 @@ function EmailField({
                 value={item}
                 dir="ltr"
                 data-ok-ltr=""
-                className="flex cursor-default items-center rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
+                className={suggestItem(look)}
               >
                 {item}
               </AutocompleteItem>
