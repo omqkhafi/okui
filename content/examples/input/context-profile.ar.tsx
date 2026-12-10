@@ -27,9 +27,11 @@ import {
   InputGroupText,
 } from "@/components/okui/input";
 import { Textarea } from "@/components/okui/textarea";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A profile form: a plain field, a handle with a fixed prefix, an email and a short bio.
 export default function InputContextProfileExample() {
+  const outcome = useOutcome(); // @outcome
   const [saved, setSaved] = useState(false);
   return (
     <Card className="w-full max-w-md">
@@ -51,13 +53,25 @@ export default function InputContextProfileExample() {
           <FieldGroup>
             <Field name="name">
               <FieldLabel>الاسم المعروض</FieldLabel>
-              <Input fullWidth clearable required defaultValue="نورة الحداد" autoComplete="name" />
+              <Input
+                onValueChange={(value) => outcome(value, "input")} // @outcome
+                fullWidth
+                clearable
+                required
+                defaultValue="نورة الحداد"
+                autoComplete="name"
+              />
               <FieldError />
             </Field>
             <Field name="handle">
               <FieldLabel>المعرّف</FieldLabel>
               <InputGroup fullWidth>
-                <InputGroupInput required pattern="[a-z0-9\-]+" defaultValue="nora" />
+                <InputGroupInput
+                  onValueChange={(value) => outcome(value, "inputGroupInput")} // @outcome
+                  required
+                  pattern="[a-z0-9\-]+"
+                  defaultValue="nora"
+                />
                 <InputGroupAddon>
                   <InputGroupText>okui.dev/</InputGroupText>
                 </InputGroupAddon>
@@ -68,6 +82,7 @@ export default function InputContextProfileExample() {
             <Field name="email">
               <FieldLabel>البريد الإلكتروني</FieldLabel>
               <Input
+                onValueChange={(value) => outcome(value, "input 2")} // @outcome
                 fullWidth
                 type="email"
                 required
@@ -78,7 +93,12 @@ export default function InputContextProfileExample() {
             </Field>
             <Field name="bio">
               <FieldLabel optional>نبذة</FieldLabel>
-              <Textarea fullWidth maxLength={160} placeholder="سطر عن عملك" />
+              <Textarea
+                onValueChange={(value) => outcome(value, "textarea")} // @outcome
+                fullWidth
+                maxLength={160}
+                placeholder="سطر عن عملك"
+              />
               <FieldDescription>حتى 160 حرفًا.</FieldDescription>
             </Field>
           </FieldGroup>

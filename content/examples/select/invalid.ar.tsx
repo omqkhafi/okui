@@ -4,8 +4,10 @@ import { useState } from "react";
 
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function SelectInvalidExample() {
+  const outcome = useOutcome(); // @outcome
   const [sent, setSent] = useState("");
   return (
     <form
@@ -17,7 +19,11 @@ export default function SelectInvalidExample() {
     >
       <Field name="shipping">
         <FieldLabel>طريقة الشحن</FieldLabel>
-        <Select required placeholder="اختر طريقة الشحن">
+        <Select
+          onValueChange={outcome} // @outcome
+          required
+          placeholder="اختر طريقة الشحن"
+        >
           <SelectTrigger />
           <SelectContent>
             <SelectItem value="standard">عادي</SelectItem>

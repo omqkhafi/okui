@@ -12,10 +12,12 @@ import {
   FieldSeparator,
 } from "@/components/okui/field";
 import { Switch } from "@/components/okui/switch";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // Turning the public profile off turns the two settings that depend on it off and disables them.
 // The reason is in their descriptions, so it is read with them.
 export default function SwitchContextPrivacyExample() {
+  const outcome = useOutcome(); // @outcome
   const [visible, setVisible] = useState(true);
 
   return (
@@ -35,7 +37,11 @@ export default function SwitchContextPrivacyExample() {
           </Field>
           <FieldSeparator />
           <Field orientation="horizontal" disabled={!visible}>
-            <Switch name="email" defaultChecked />
+            <Switch
+              onCheckedChange={(value) => outcome(value, "email")} // @outcome
+              name="email"
+              defaultChecked
+            />
             <FieldContent>
               <FieldLabel>إظهار بريدي الإلكتروني</FieldLabel>
               <FieldDescription>
@@ -44,7 +50,10 @@ export default function SwitchContextPrivacyExample() {
             </FieldContent>
           </Field>
           <Field orientation="horizontal" disabled={!visible}>
-            <Switch name="activity" />
+            <Switch
+              onCheckedChange={(value) => outcome(value, "activity")} // @outcome
+              name="activity"
+            />
             <FieldContent>
               <FieldLabel>إظهار نشاطي الأخير</FieldLabel>
               <FieldDescription>

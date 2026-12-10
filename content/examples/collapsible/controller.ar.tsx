@@ -9,10 +9,12 @@ import {
   CollapsibleTrigger,
   createCollapsibleController,
 } from "@/components/okui/collapsible";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A controller opens, closes and toggles it from anywhere, and can move focus to the trigger.
 // Create one controller for each mounted collapsible.
 export default function CollapsibleControllerExample() {
+  const outcome = useOutcome(); // @outcome
   const [controller] = useState(createCollapsibleController);
 
   return (
@@ -31,7 +33,11 @@ export default function CollapsibleControllerExample() {
           ركّز على الزناد
         </Button>
       </div>
-      <Collapsible variant="outline" controller={controller}>
+      <Collapsible
+        onOpenChange={outcome} // @outcome
+        variant="outline"
+        controller={controller}
+      >
         <CollapsibleTrigger>ملاحظات الإصدار</CollapsibleTrigger>
         <CollapsiblePanel>
           <Button size="sm" onClick={() => controller.close()}>

@@ -16,6 +16,7 @@ import {
   TooltipShortcut,
   TooltipTrigger,
 } from "@/components/okui/tooltip";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 type Format = "bold" | "italic" | "link";
 
@@ -29,6 +30,7 @@ const tools = [
 // and show the keys, which `registerShortcut` binds. Publish is disabled until there is a title,
 // stays focusable, and its tooltip says what is missing; once there is a title the tooltip is off.
 export default function TooltipContextEditorExample() {
+  const outcome = useOutcome(); // @outcome
   const [title, setTitle] = React.useState("");
   const [active, setActive] = React.useState<Format[]>([]);
 
@@ -77,7 +79,12 @@ export default function TooltipContextEditorExample() {
             </Tooltip>
           ))}
         </ButtonGroup>
-        <Textarea fullWidth aria-label="نص المنشور" placeholder="اكتب شيئًا" />
+        <Textarea
+          onValueChange={outcome} // @outcome
+          fullWidth
+          aria-label="نص المنشور"
+          placeholder="اكتب شيئًا"
+        />
       </CardContent>
       <CardFooter className="justify-between">
         <Badge variant="secondary">مسودة</Badge>

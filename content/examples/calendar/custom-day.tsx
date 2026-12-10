@@ -1,10 +1,13 @@
+import { useOutcome } from "@/docs/outcome"; // @outcome
 import { Calendar } from "@/components/okui/calendar";
 
 const priceOf = (date: string) => 80 + ((Number(date.slice(8)) * 7) % 5) * 10;
 
 export default function CalendarCustomDayExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Calendar
+      onValueChange={outcome} // @outcome
       className="rounded-xl border border-border p-3"
       size="lg"
       defaultValue="2026-11-12"

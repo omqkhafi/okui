@@ -12,6 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Icon } from "@/components/okui/icon";
 import { Label } from "@/components/okui/label";
 import { Switch } from "@/components/okui/switch";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const rows = [
   { icon: UserIcon, title: "الملف الشخصي", description: "الاسم والصورة والنبذة", badge: "" },
@@ -28,6 +29,7 @@ const rows = [
 // The chevron at the end is directional, so `Icon` mirrors it in an Arabic page and it still
 // points toward the next screen.
 export default function IconContextSettingsExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
@@ -53,7 +55,10 @@ export default function IconContextSettingsExample() {
           </Button>
         ))}
         <Label className="px-2.5 pt-3">
-          <Switch defaultChecked />
+          <Switch
+            onCheckedChange={outcome} // @outcome
+            defaultChecked
+          />
           <Icon icon={Notification01Icon} className="text-muted-foreground" />
           إشعارات البريد الإلكتروني
         </Label>

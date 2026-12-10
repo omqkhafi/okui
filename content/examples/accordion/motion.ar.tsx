@@ -10,12 +10,14 @@ import {
   AccordionTrigger,
 } from "@/components/okui/accordion";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 type Motion = "spring" | "bouncy" | "ease" | "none";
 
 // motion sets how the height travels, and with it every item below the one that opens.
 // A closing panel always uses the quick ease-out, and reduced motion removes the travel.
 export default function AccordionMotionExample() {
+  const outcome = useOutcome(); // @outcome
   const [motion, setMotion] = useState<Motion>("spring");
 
   return (
@@ -33,7 +35,11 @@ export default function AccordionMotionExample() {
         <ToggleGroupItem value="ease">تسارع</ToggleGroupItem>
         <ToggleGroupItem value="none">بلا</ToggleGroupItem>
       </ToggleGroup>
-      <Accordion variant="cards" motion={motion}>
+      <Accordion
+        onValueChange={outcome} // @outcome
+        variant="cards"
+        motion={motion}
+      >
         {[1, 2, 3].map((n) => (
           <AccordionItem key={n} value={String(n)}>
             <AccordionHeader>

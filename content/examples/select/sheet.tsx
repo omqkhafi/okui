@@ -1,11 +1,17 @@
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function SelectSheetExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>Status</FieldLabel>
-      <Select defaultValue="todo" presentation="sheet">
+      <Select
+        onValueChange={outcome} // @outcome
+        defaultValue="todo"
+        presentation="sheet"
+      >
         <SelectTrigger />
         <SelectContent>
           <SelectItem value="backlog">Backlog</SelectItem>

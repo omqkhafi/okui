@@ -1,5 +1,14 @@
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputTextClearableExample() {
-  return <Input clearable aria-label="الاسم" placeholder="اسمك" />;
+  const outcome = useOutcome(); // @outcome
+  return (
+    <Input
+      onValueChange={outcome} // @outcome
+      clearable
+      aria-label="الاسم"
+      placeholder="اسمك"
+    />
+  );
 }

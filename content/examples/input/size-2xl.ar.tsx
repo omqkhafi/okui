@@ -1,5 +1,14 @@
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputSize2xlExample() {
-  return <Input size="2xl" aria-label="الاسم" placeholder="ضخم" />;
+  const outcome = useOutcome(); // @outcome
+  return (
+    <Input
+      onValueChange={outcome} // @outcome
+      size="2xl"
+      aria-label="الاسم"
+      placeholder="ضخم"
+    />
+  );
 }

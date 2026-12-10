@@ -1,9 +1,16 @@
 import { NumberInput } from "@/components/okui/number-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputTypeNumberExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <NumberInput fullWidth aria-label="الكمية" placeholder="1" />
+      <NumberInput
+        onValueChange={outcome} // @outcome
+        fullWidth
+        aria-label="الكمية"
+        placeholder="1"
+      />
     </div>
   );
 }

@@ -5,12 +5,19 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "@/components/okui/accordion";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // hiddenUntilFound keeps closed panels in the page as hidden="until-found", so the browser's find in
 // page, and a link to text inside one, open it. A match opens without an animation.
 export default function AccordionFindInPageExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Accordion hiddenUntilFound variant="outline" className="w-full max-w-md">
+    <Accordion
+      onValueChange={outcome} // @outcome
+      hiddenUntilFound
+      variant="outline"
+      className="w-full max-w-md"
+    >
       <AccordionItem value="fruit">
         <AccordionHeader>
           <AccordionTrigger>Which fruit do you stock?</AccordionTrigger>

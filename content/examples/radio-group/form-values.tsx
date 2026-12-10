@@ -6,9 +6,11 @@ import { Button } from "@/components/okui/button";
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The chosen item submits its value under the group's name. Nothing chosen, nothing submitted.
 export default function RadioGroupFormValuesExample() {
+  const outcome = useOutcome(); // @outcome
   const [sent, setSent] = useState("");
 
   return (
@@ -22,7 +24,11 @@ export default function RadioGroupFormValuesExample() {
     >
       <Field name="size">
         <FieldLabel>T-shirt size</FieldLabel>
-        <RadioGroup name="size" className="flex gap-6">
+        <RadioGroup
+          onValueChange={outcome} // @outcome
+          name="size"
+          className="flex gap-6"
+        >
           <Label>
             <RadioGroupItem value="s" />
             Small

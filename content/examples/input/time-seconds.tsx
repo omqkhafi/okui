@@ -1,5 +1,14 @@
 import { TimeInput } from "@/components/okui/date-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputTimeSecondsExample() {
-  return <TimeInput aria-label="Time" granularity="second" defaultValue="09:30:15" />;
+  const outcome = useOutcome(); // @outcome
+  return (
+    <TimeInput
+      onValueChange={outcome} // @outcome
+      aria-label="Time"
+      granularity="second"
+      defaultValue="09:30:15"
+    />
+  );
 }

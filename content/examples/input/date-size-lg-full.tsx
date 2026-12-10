@@ -1,9 +1,17 @@
 import { DateInput } from "@/components/okui/date-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputDateSizeLgFullExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full">
-      <DateInput fullWidth size="lg" aria-label="Date" defaultValue="2026-11-02" />
+      <DateInput
+        onValueChange={outcome} // @outcome
+        fullWidth
+        size="lg"
+        aria-label="Date"
+        defaultValue="2026-11-02"
+      />
     </div>
   );
 }

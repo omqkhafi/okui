@@ -9,13 +9,19 @@ import {
   SelectItem,
   SelectTrigger,
 } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A button cannot sit inside the field's button, so SelectClear goes beside it.
 export default function SelectClearBesideExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>المسؤول</FieldLabel>
-      <Select defaultValue="ines" placeholder="غير مُسند">
+      <Select
+        onValueChange={outcome} // @outcome
+        defaultValue="ines"
+        placeholder="غير مُسند"
+      >
         <div className="flex items-center gap-1">
           <SelectTrigger />
           <SelectClear>

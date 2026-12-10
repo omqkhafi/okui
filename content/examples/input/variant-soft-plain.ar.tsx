@@ -1,9 +1,17 @@
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputVariantSoftPlainExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <Input fullWidth variant="soft" aria-label="الاسم" placeholder="ناعم" />
+      <Input
+        onValueChange={outcome} // @outcome
+        fullWidth
+        variant="soft"
+        aria-label="الاسم"
+        placeholder="ناعم"
+      />
     </div>
   );
 }

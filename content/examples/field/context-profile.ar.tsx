@@ -31,10 +31,12 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Switch } from "@/components/okui/switch";
 import { Textarea } from "@/components/okui/textarea";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A profile page. The username is an Input Group with a fixed prefix, the bio is optional, and
 // the switch is a horizontal Field: its control comes first, so it sits at the start.
 export default function FieldContextProfileExample() {
+  const outcome = useOutcome(); // @outcome
   const [saved, setSaved] = useState(false);
 
   return (
@@ -55,7 +57,13 @@ export default function FieldContextProfileExample() {
           <FieldGroup>
             <Field name="name">
               <FieldLabel>الاسم المعروض</FieldLabel>
-              <Input fullWidth required autoComplete="name" defaultValue="سارة العلي" />
+              <Input
+                onValueChange={(value) => outcome(value, "input")} // @outcome
+                fullWidth
+                required
+                autoComplete="name"
+                defaultValue="سارة العلي"
+              />
               <FieldError />
             </Field>
             <Field name="username">
@@ -65,6 +73,7 @@ export default function FieldContextProfileExample() {
                   <InputGroupText>okui.dev/</InputGroupText>
                 </InputGroupAddon>
                 <InputGroupInput
+                  onValueChange={(value) => outcome(value, "inputGroupInput")} // @outcome
                   required
                   minLength={3}
                   pattern="[a-z0-9_]+"
@@ -79,6 +88,7 @@ export default function FieldContextProfileExample() {
             <Field name="bio">
               <FieldLabel optional>النبذة</FieldLabel>
               <Textarea
+                onValueChange={(value) => outcome(value, "textarea")} // @outcome
                 fullWidth
                 maxLength={160}
                 defaultValue="مصممة واجهات، أحب الخطوط وقراءة كل ما يتعلق بها."
@@ -88,7 +98,10 @@ export default function FieldContextProfileExample() {
             </Field>
             <Field name="language">
               <FieldLabel>اللغة</FieldLabel>
-              <Select defaultValue="en">
+              <Select
+                onValueChange={(value) => outcome(value, "select")} // @outcome
+                defaultValue="en"
+              >
                 <SelectTrigger />
                 <SelectContent>
                   <SelectItem value="en">الإنجليزية</SelectItem>
@@ -98,7 +111,11 @@ export default function FieldContextProfileExample() {
             </Field>
             <FieldSeparator />
             <Field orientation="horizontal">
-              <Switch name="public" defaultChecked />
+              <Switch
+                onCheckedChange={(value) => outcome(value, "public")} // @outcome
+                name="public"
+                defaultChecked
+              />
               <FieldContent>
                 <FieldLabel>ملف عام</FieldLabel>
                 <FieldDescription>يستطيع كل من لديه الرابط رؤية مشاريعك.</FieldDescription>

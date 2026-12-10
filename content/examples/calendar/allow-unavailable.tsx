@@ -1,10 +1,13 @@
+import { useOutcome } from "@/docs/outcome"; // @outcome
 import { Calendar } from "@/components/okui/calendar";
 
 // A range may hold unavailable days between its ends when `allowUnavailable` is set, such as a
 // weekend a stay passes over. Without it, the days past the first unavailable one cannot end it.
 export default function CalendarAllowUnavailableExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Calendar
+      onValueChange={outcome} // @outcome
       className="rounded-xl border border-border p-3"
       mode="range"
       allowUnavailable

@@ -7,13 +7,16 @@ import {
 
 import { Accordion } from "@/components/okui/accordion";
 import { Icon } from "@/components/okui/icon";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The weighted, bouncy list: one section open at a time, a card for each, the open one filled, and a
 // heavy spring that rocks the sections below it as the height travels. It is `variant="cards"` with
 // `motion="bouncy"`, and `items` writes it as data.
 export default function AccordionBouncyExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Accordion
+      onValueChange={outcome} // @outcome
       variant="cards"
       motion="bouncy"
       defaultValue={["calendar"]}

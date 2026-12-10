@@ -19,10 +19,12 @@ import {
   FieldLabel,
 } from "@/components/okui/field";
 import { Switch } from "@/components/okui/switch";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The necessary cookies are on and cannot change: the reason is in the description. The two
 // buttons write the same state the switches show.
 export default function SwitchContextCookiesExample() {
+  const outcome = useOutcome(); // @outcome
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -42,7 +44,10 @@ export default function SwitchContextCookiesExample() {
         <CardContent className="py-(--card-spacing)">
           <FieldGroup>
             <Field orientation="horizontal" disabled>
-              <Switch defaultChecked />
+              <Switch
+                onCheckedChange={outcome} // @outcome
+                defaultChecked
+              />
               <FieldContent>
                 <FieldLabel>الضرورية</FieldLabel>
                 <FieldDescription>مفعّلة دائمًا: يحتاج الموقع إليها ليعمل.</FieldDescription>

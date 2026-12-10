@@ -7,9 +7,11 @@ import {
 } from "@/components/okui/collapsible";
 import { Label } from "@/components/okui/label";
 import { Switch } from "@/components/okui/switch";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // In a Card: the common options show, and the rest wait in a plain collapsible.
 export default function CollapsibleSettingsExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
@@ -18,25 +20,37 @@ export default function CollapsibleSettingsExample() {
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <Label>
-          <Switch defaultChecked />
+          <Switch
+            onCheckedChange={(value) => outcome(value, "switch")} // @outcome
+            defaultChecked
+          />
           البريد
         </Label>
         <Label>
-          <Switch />
+          <Switch
+            onCheckedChange={(value) => outcome(value, "switch 2")} // @outcome
+          />
           الإشعارات الفورية
         </Label>
-        <Collapsible>
+        <Collapsible
+          onOpenChange={(value) => outcome(value, "collapsible")} // @outcome
+        >
           <CollapsibleTrigger>
             <CollapsibleTitle>متقدم</CollapsibleTitle>
           </CollapsibleTrigger>
           <CollapsiblePanel>
             <div className="flex flex-col gap-3">
               <Label>
-                <Switch />
+                <Switch
+                  onCheckedChange={(value) => outcome(value, "switch 3")} // @outcome
+                />
                 الملخص الأسبوعي
               </Label>
               <Label>
-                <Switch defaultChecked />
+                <Switch
+                  onCheckedChange={(value) => outcome(value, "switch 4")} // @outcome
+                  defaultChecked
+                />
                 تنبيهات الأمان
               </Label>
             </div>

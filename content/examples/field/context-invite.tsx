@@ -21,11 +21,13 @@ import {
 import { Input } from "@/components/okui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Textarea } from "@/components/okui/textarea";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // Inviting a teammate. The browser checks that the address is an email. Whether the person is
 // already on the team is the server's to say, so it comes back through `invalid` and a message,
 // and it is cleared as soon as the address changes.
 export default function FieldContextInviteExample() {
+  const outcome = useOutcome(); // @outcome
   const [taken, setTaken] = useState<string>();
   const [sent, setSent] = useState<string>();
 
@@ -74,7 +76,10 @@ export default function FieldContextInviteExample() {
             </Field>
             <Field name="role">
               <FieldLabel>Role</FieldLabel>
-              <Select defaultValue="editor">
+              <Select
+                onValueChange={(value) => outcome(value, "select")} // @outcome
+                defaultValue="editor"
+              >
                 <SelectTrigger />
                 <SelectContent>
                   <SelectItem value="viewer">Viewer</SelectItem>
@@ -88,7 +93,12 @@ export default function FieldContextInviteExample() {
             </Field>
             <Field name="note">
               <FieldLabel optional>Personal note</FieldLabel>
-              <Textarea fullWidth maxLength={240} placeholder="Say why you are inviting them" />
+              <Textarea
+                onValueChange={(value) => outcome(value, "textarea")} // @outcome
+                fullWidth
+                maxLength={240}
+                placeholder="Say why you are inviting them"
+              />
             </Field>
           </FieldGroup>
         </CardContent>

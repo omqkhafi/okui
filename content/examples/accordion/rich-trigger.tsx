@@ -10,12 +10,19 @@ import {
   AccordionTrigger,
 } from "@/components/okui/accordion";
 import { Icon } from "@/components/okui/icon";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A trigger can carry an icon before its text, and a title with a line under it. The icon is
 // decoration (aria-hidden): the title is the name. indicatorPosition moves the chevron.
 export default function AccordionRichTriggerExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Accordion variant="outline" className="w-full max-w-md" defaultValue={["profile"]}>
+    <Accordion
+      onValueChange={outcome} // @outcome
+      variant="outline"
+      className="w-full max-w-md"
+      defaultValue={["profile"]}
+    >
       <AccordionItem value="profile">
         <AccordionHeader>
           <AccordionTrigger icon={<Icon icon={UserCircleIcon} />}>

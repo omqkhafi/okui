@@ -8,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const regions = [
   { value: "us-east", label: "US East" },
@@ -18,10 +19,16 @@ const regions = [
 ];
 
 export default function SelectSelectAllExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>Regions</FieldLabel>
-      <Select multiple defaultValue={["us-east", "europe", "asia"]} placeholder="Select regions">
+      <Select
+        onValueChange={outcome} // @outcome
+        multiple
+        defaultValue={["us-east", "europe", "asia"]}
+        placeholder="Select regions"
+      >
         <SelectTrigger>
           <SelectValue maxLabels={1} />
         </SelectTrigger>

@@ -5,11 +5,18 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "@/components/okui/accordion";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // cards gives each item a card of its own, and the open one takes a fill.
 export default function AccordionVariantCardsExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Accordion variant="cards" defaultValue={["shipping"]} className="w-full max-w-md">
+    <Accordion
+      onValueChange={outcome} // @outcome
+      variant="cards"
+      defaultValue={["shipping"]}
+      className="w-full max-w-md"
+    >
       <AccordionItem value="shipping">
         <AccordionHeader>
           <AccordionTrigger>ما خيارات الشحن لديكم؟</AccordionTrigger>

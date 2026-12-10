@@ -1,11 +1,17 @@
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function SelectModalExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>الأولوية</FieldLabel>
-      <Select modal defaultValue="medium">
+      <Select
+        onValueChange={outcome} // @outcome
+        modal
+        defaultValue="medium"
+      >
         <SelectTrigger />
         <SelectContent>
           <SelectItem value="high">عالية</SelectItem>

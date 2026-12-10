@@ -5,11 +5,18 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "@/components/okui/accordion";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // collapsible={false} keeps one item always open until another replaces it; its trigger cannot be pressed.
 export default function AccordionAlwaysOpenExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Accordion collapsible={false} defaultValue={["shipping"]} className="w-full max-w-md">
+    <Accordion
+      onValueChange={outcome} // @outcome
+      collapsible={false}
+      defaultValue={["shipping"]}
+      className="w-full max-w-md"
+    >
       <AccordionItem value="shipping">
         <AccordionHeader>
           <AccordionTrigger>ما خيارات الشحن لديكم؟</AccordionTrigger>

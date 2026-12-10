@@ -1,9 +1,16 @@
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputTimeFieldExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <Input fullWidth type="time" aria-label="الوقت" />
+      <Input
+        onValueChange={outcome} // @outcome
+        fullWidth
+        type="time"
+        aria-label="الوقت"
+      />
     </div>
   );
 }

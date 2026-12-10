@@ -1,12 +1,18 @@
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function SelectDisabledExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="flex flex-col gap-4">
       <Field>
         <FieldLabel>دولة الفوترة</FieldLabel>
-        <Select disabled defaultValue="sa">
+        <Select
+          onValueChange={(value) => outcome(value, "select")} // @outcome
+          disabled
+          defaultValue="sa"
+        >
           <SelectTrigger />
           <SelectContent>
             <SelectItem value="sa">السعودية</SelectItem>
@@ -16,7 +22,11 @@ export default function SelectDisabledExample() {
       </Field>
       <Field>
         <FieldLabel>الشحن من</FieldLabel>
-        <Select readOnly defaultValue="sa">
+        <Select
+          onValueChange={(value) => outcome(value, "select 2")} // @outcome
+          readOnly
+          defaultValue="sa"
+        >
           <SelectTrigger />
           <SelectContent>
             <SelectItem value="sa">السعودية</SelectItem>
@@ -26,7 +36,10 @@ export default function SelectDisabledExample() {
       </Field>
       <Field>
         <FieldLabel>الشحن إلى</FieldLabel>
-        <Select placeholder="اختر دولة">
+        <Select
+          onValueChange={(value) => outcome(value, "select 3")} // @outcome
+          placeholder="اختر دولة"
+        >
           <SelectTrigger />
           <SelectContent>
             <SelectItem value="sa">السعودية</SelectItem>

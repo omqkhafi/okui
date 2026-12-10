@@ -10,10 +10,12 @@ import { Input } from "@/components/okui/input";
 import { Label } from "@/components/okui/label";
 import { Skeleton } from "@/components/okui/skeleton";
 import { Switch } from "@/components/okui/switch";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A settings form that waits for the saved profile. Each label is a 16 px block, each field has the
 // control height, and the avatar has the avatar token, so the form keeps its shape when it fills.
 export default function SkeletonContextProfileExample() {
+  const outcome = useOutcome(); // @outcome
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
@@ -60,15 +62,27 @@ export default function SkeletonContextProfileExample() {
               <Avatar size="xl" name="Layla Hassan" />
               <Field name="name">
                 <FieldLabel>Display name</FieldLabel>
-                <Input fullWidth defaultValue="Layla Hassan" />
+                <Input
+                  onValueChange={(value) => outcome(value, "input")} // @outcome
+                  fullWidth
+                  defaultValue="Layla Hassan"
+                />
               </Field>
               <Field name="email">
                 <FieldLabel>Email</FieldLabel>
-                <Input fullWidth type="email" defaultValue="layla@example.com" />
+                <Input
+                  onValueChange={(value) => outcome(value, "input 2")} // @outcome
+                  fullWidth
+                  type="email"
+                  defaultValue="layla@example.com"
+                />
                 <FieldDescription>Only you can see this.</FieldDescription>
               </Field>
               <Label>
-                <Switch defaultChecked />
+                <Switch
+                  onCheckedChange={(value) => outcome(value, "switch")} // @outcome
+                  defaultChecked
+                />
                 Public profile
               </Label>
             </FieldGroup>

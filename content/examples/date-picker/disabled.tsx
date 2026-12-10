@@ -1,5 +1,14 @@
 import { DatePicker } from "@/components/okui/date-picker";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function DatePickerDisabledExample() {
-  return <DatePicker disabled defaultValue="2026-11-02" aria-label="Date" />;
+  const outcome = useOutcome(); // @outcome
+  return (
+    <DatePicker
+      onValueChange={outcome} // @outcome
+      disabled
+      defaultValue="2026-11-02"
+      aria-label="Date"
+    />
+  );
 }

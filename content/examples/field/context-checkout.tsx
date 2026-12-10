@@ -25,6 +25,7 @@ import {
 } from "@/components/okui/field";
 import { Input } from "@/components/okui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const methods = [
   { value: "card", title: "Card", text: "Charged today." },
@@ -34,6 +35,7 @@ const methods = [
 // Payment at checkout. The method is a group of horizontal Fields, each one a card. The card
 // fields are on the page only for a card, and each answers to the native rules of its control.
 export default function FieldContextCheckoutExample() {
+  const outcome = useOutcome(); // @outcome
   const [method, setMethod] = useState("card");
   const [paid, setPaid] = useState(false);
 
@@ -77,12 +79,19 @@ export default function FieldContextCheckoutExample() {
               <FieldGroup>
                 <Field name="holder">
                   <FieldLabel>Name on card</FieldLabel>
-                  <Input fullWidth required autoComplete="cc-name" defaultValue="Sara Johnson" />
+                  <Input
+                    onValueChange={(value) => outcome(value, "input")} // @outcome
+                    fullWidth
+                    required
+                    autoComplete="cc-name"
+                    defaultValue="Sara Johnson"
+                  />
                   <FieldError />
                 </Field>
                 <Field name="number">
                   <FieldLabel>Card number</FieldLabel>
                   <Input
+                    onValueChange={(value) => outcome(value, "input 2")} // @outcome
                     fullWidth
                     required
                     inputMode="numeric"
@@ -97,6 +106,7 @@ export default function FieldContextCheckoutExample() {
                   <Field name="expiry">
                     <FieldLabel>Expiry</FieldLabel>
                     <Input
+                      onValueChange={(value) => outcome(value, "input 3")} // @outcome
                       fullWidth
                       required
                       inputMode="numeric"
@@ -108,6 +118,7 @@ export default function FieldContextCheckoutExample() {
                   <Field name="cvc">
                     <FieldLabel>Security code</FieldLabel>
                     <Input
+                      onValueChange={(value) => outcome(value, "input 4")} // @outcome
                       fullWidth
                       required
                       inputMode="numeric"
@@ -126,7 +137,11 @@ export default function FieldContextCheckoutExample() {
             )}
             <FieldSeparator />
             <Field orientation="horizontal">
-              <Checkbox name="billing" defaultChecked />
+              <Checkbox
+                onCheckedChange={(value) => outcome(value, "billing")} // @outcome
+                name="billing"
+                defaultChecked
+              />
               <FieldContent>
                 <FieldLabel>Billing address is the same as delivery</FieldLabel>
               </FieldContent>

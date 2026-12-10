@@ -1,8 +1,14 @@
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function SelectStateSuccessExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Select success defaultValue="b">
+    <Select
+      onValueChange={outcome} // @outcome
+      success
+      defaultValue="b"
+    >
       <SelectTrigger aria-label="الدور" />
       <SelectContent>
         <SelectItem value="a">مشاهد</SelectItem>

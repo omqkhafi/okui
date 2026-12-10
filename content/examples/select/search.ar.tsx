@@ -7,6 +7,7 @@ import {
   SelectItem,
   SelectTrigger,
 } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const regions = [
   {
@@ -36,10 +37,14 @@ const regions = [
 ];
 
 export default function SelectSearchExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>الدولة</FieldLabel>
-      <Select placeholder="اختر دولة">
+      <Select
+        onValueChange={outcome} // @outcome
+        placeholder="اختر دولة"
+      >
         <SelectTrigger />
         <SelectContent search="ابحث عن دولة">
           {regions.map((group) => (

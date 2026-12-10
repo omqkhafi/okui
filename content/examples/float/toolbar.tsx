@@ -5,9 +5,11 @@ import { Float } from "@/components/okui/float";
 import { Icon } from "@/components/okui/icon";
 import { Separator } from "@/components/okui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A floating toolbar: one place for the tools that act on the page under it.
 export default function FloatToolbarExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="relative h-72 w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <div className="flex flex-col gap-3 p-4">
@@ -18,7 +20,13 @@ export default function FloatToolbarExample() {
       </div>
       <Float anchor="container" position="bottom-center" role="toolbar" aria-label="Format">
         <div className="flex items-center gap-2 rounded-(--ok-radius-surface) border border-border bg-card p-1.5 shadow-lg">
-          <ToggleGroup multiple spacing={0} size="sm" aria-label="Text formatting">
+          <ToggleGroup
+            onValueChange={outcome} // @outcome
+            multiple
+            spacing={0}
+            size="sm"
+            aria-label="Text formatting"
+          >
             <ToggleGroupItem value="bold" aria-label="Bold">
               <Icon icon={TextBoldIcon} />
             </ToggleGroupItem>

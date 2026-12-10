@@ -5,11 +5,17 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "@/components/okui/accordion";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The default is a line between items and no surface: it sits in the flow of the page.
 export default function AccordionVariantDefaultExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Accordion defaultValue={["shipping"]} className="w-full max-w-md">
+    <Accordion
+      onValueChange={outcome} // @outcome
+      defaultValue={["shipping"]}
+      className="w-full max-w-md"
+    >
       <AccordionItem value="shipping">
         <AccordionHeader>
           <AccordionTrigger>ما خيارات الشحن لديكم؟</AccordionTrigger>

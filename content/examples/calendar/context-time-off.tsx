@@ -15,6 +15,7 @@ import {
 } from "@/components/okui/card";
 import { Field, FieldDescription, FieldLabel } from "@/components/okui/field";
 import { Textarea } from "@/components/okui/textarea";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const TODAY = "2026-11-02";
 const ALLOWANCE = 5;
@@ -27,6 +28,7 @@ const short = (date: string) =>
 // A leave request: any number of separate days, each toggled on its own, a counter against the
 // allowance, and a note for the manager.
 export default function CalendarContextTimeOffExample() {
+  const outcome = useOutcome(); // @outcome
   const [days, setDays] = useState<string[]>(["2026-11-12", "2026-11-13"]);
   const [sent, setSent] = useState(false);
   const over = days.length > ALLOWANCE;
@@ -72,7 +74,11 @@ export default function CalendarContextTimeOffExample() {
           </div>
           <Field name="note" className="w-full">
             <FieldLabel optional>Note for your manager</FieldLabel>
-            <Textarea fullWidth maxLength={200} />
+            <Textarea
+              onValueChange={outcome} // @outcome
+              fullWidth
+              maxLength={200}
+            />
             <FieldDescription>Who covers for you, or where to reach you.</FieldDescription>
           </Field>
         </CardContent>

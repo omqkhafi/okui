@@ -8,6 +8,7 @@ import {
   CollapsibleTrigger,
   useCollapsible,
 } from "@/components/okui/collapsible";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // useCollapsible reads the state of the collapsible around it and changes it, from any part inside:
 // here the trigger text follows `open`, and a button in the panel closes it. `render` makes the
@@ -35,8 +36,13 @@ function Details() {
 }
 
 export default function CollapsibleUseCollapsibleExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Collapsible variant="outline" className="w-full max-w-sm">
+    <Collapsible
+      onOpenChange={outcome} // @outcome
+      variant="outline"
+      className="w-full max-w-sm"
+    >
       <Details />
     </Collapsible>
   );

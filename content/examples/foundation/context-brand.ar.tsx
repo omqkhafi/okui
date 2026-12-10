@@ -4,6 +4,7 @@ import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A brand is a few tokens: how round it is, and how large its controls are. Nothing in a component
 // changes; the same card is a different product.
@@ -14,6 +15,7 @@ const brands = [
 ] as const;
 
 export default function FoundationContextBrandExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="grid w-full gap-4 md:grid-cols-3">
       {brands.map((brand) => (
@@ -27,7 +29,12 @@ export default function FoundationContextBrandExample() {
               <CardDescription>انضم إلى قائمة الانتظار.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
-              <Input fullWidth aria-label="البريد الإلكتروني" placeholder="البريد الإلكتروني" />
+              <Input
+                onValueChange={outcome} // @outcome
+                fullWidth
+                aria-label="البريد الإلكتروني"
+                placeholder="البريد الإلكتروني"
+              />
               <Button size="sm">انضم</Button>
             </CardContent>
           </Card>

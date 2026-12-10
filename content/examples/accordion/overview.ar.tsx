@@ -5,11 +5,17 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "@/components/okui/accordion";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // One section is open at a time, and the open one can be closed again. The value is always an array.
 export default function AccordionOverviewExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Accordion defaultValue={["shipping"]} className="w-full max-w-md">
+    <Accordion
+      onValueChange={outcome} // @outcome
+      defaultValue={["shipping"]}
+      className="w-full max-w-md"
+    >
       <AccordionItem value="shipping">
         <AccordionHeader>
           <AccordionTrigger>ما خيارات الشحن لديكم؟</AccordionTrigger>

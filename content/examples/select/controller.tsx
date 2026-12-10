@@ -8,16 +8,22 @@ import {
   SelectTrigger,
   createSelectController,
 } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const controller = createSelectController();
 
 // The controller opens, reads and changes the select from outside its tree.
 export default function SelectControllerExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="flex flex-col gap-3">
       <Field>
         <FieldLabel>Role</FieldLabel>
-        <Select controller={controller} defaultValue="editor">
+        <Select
+          onValueChange={outcome} // @outcome
+          controller={controller}
+          defaultValue="editor"
+        >
           <SelectTrigger />
           <SelectContent>
             <SelectItem value="viewer">Viewer</SelectItem>

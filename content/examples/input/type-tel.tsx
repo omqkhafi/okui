@@ -1,9 +1,16 @@
 import { PhoneInput } from "@/components/okui/phone-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputTypeTelExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <PhoneInput fullWidth aria-label="Phone" placeholder="50 000 0000" />
+      <PhoneInput
+        onValueChange={outcome} // @outcome
+        fullWidth
+        aria-label="Phone"
+        placeholder="50 000 0000"
+      />
     </div>
   );
 }

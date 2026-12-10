@@ -7,12 +7,19 @@ import {
 } from "@/components/okui/accordion";
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Textarea } from "@/components/okui/textarea";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // keepMounted keeps a closed panel in the page, hidden, so a field keeps what was typed into it.
 // On the accordion it applies to every panel; on one panel, to that panel.
 export default function AccordionKeepMountedExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Accordion variant="outline" className="w-full max-w-md" defaultValue={["reply"]}>
+    <Accordion
+      onValueChange={(value) => outcome(value, "accordion")} // @outcome
+      variant="outline"
+      className="w-full max-w-md"
+      defaultValue={["reply"]}
+    >
       <AccordionItem value="reply">
         <AccordionHeader>
           <AccordionTrigger>الرد على هذا النقاش</AccordionTrigger>
@@ -20,7 +27,11 @@ export default function AccordionKeepMountedExample() {
         <AccordionPanel keepMounted>
           <Field>
             <FieldLabel>الرسالة</FieldLabel>
-            <Textarea fullWidth placeholder="اكتب ردًا…" />
+            <Textarea
+              onValueChange={(value) => outcome(value, "textarea")} // @outcome
+              fullWidth
+              placeholder="اكتب ردًا…"
+            />
           </Field>
         </AccordionPanel>
       </AccordionItem>

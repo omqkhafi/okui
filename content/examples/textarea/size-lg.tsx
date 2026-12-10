@@ -1,9 +1,17 @@
 import { Textarea } from "@/components/okui/textarea";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function TextareaSizeLgExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-sm">
-      <Textarea fullWidth size="lg" aria-label="Notes" placeholder="Large" />
+      <Textarea
+        onValueChange={outcome} // @outcome
+        fullWidth
+        size="lg"
+        aria-label="Notes"
+        placeholder="Large"
+      />
     </div>
   );
 }

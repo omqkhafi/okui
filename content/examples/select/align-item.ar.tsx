@@ -6,8 +6,10 @@ import { Field, FieldLabel } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Switch } from "@/components/okui/switch";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function SelectAlignItemExample() {
+  const outcome = useOutcome(); // @outcome
   const [aligned, setAligned] = useState(true);
   return (
     <div className="flex flex-col gap-4">
@@ -17,7 +19,10 @@ export default function SelectAlignItemExample() {
       </Label>
       <Field>
         <FieldLabel>الأولوية</FieldLabel>
-        <Select defaultValue="medium">
+        <Select
+          onValueChange={outcome} // @outcome
+          defaultValue="medium"
+        >
           <SelectTrigger />
           <SelectContent alignItemWithTrigger={aligned}>
             <SelectItem value="urgent">عاجلة</SelectItem>

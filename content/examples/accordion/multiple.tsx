@@ -5,11 +5,18 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "@/components/okui/accordion";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // multiple lets several stay open: opening one leaves the others as they are.
 export default function AccordionMultipleExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Accordion multiple defaultValue={["shipping", "returns"]} className="w-full max-w-md">
+    <Accordion
+      onValueChange={outcome} // @outcome
+      multiple
+      defaultValue={["shipping", "returns"]}
+      className="w-full max-w-md"
+    >
       <AccordionItem value="shipping">
         <AccordionHeader>
           <AccordionTrigger>What are your shipping options?</AccordionTrigger>

@@ -1,5 +1,6 @@
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/okui/field";
 import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const plans = [
   { value: "free", title: "Free", text: "For trying it out." },
@@ -10,8 +11,14 @@ const plans = [
 // The Field is the card. The label stretches over it, so the whole card is the target, and the
 // card takes its border from the radio inside it through `has-data-checked`.
 export default function RadioGroupCardsExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <RadioGroup aria-label="Plan" defaultValue="pro" className="w-full max-w-xl sm:grid-cols-3">
+    <RadioGroup
+      onValueChange={outcome} // @outcome
+      aria-label="Plan"
+      defaultValue="pro"
+      className="w-full max-w-xl sm:grid-cols-3"
+    >
       {plans.map((plan) => (
         <Field
           key={plan.value}

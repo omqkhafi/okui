@@ -1,9 +1,17 @@
 import { Textarea } from "@/components/okui/textarea";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function TextareaVariantBareExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-sm">
-      <Textarea fullWidth variant="bare" aria-label="Notes" placeholder="Bare" />
+      <Textarea
+        onValueChange={outcome} // @outcome
+        fullWidth
+        variant="bare"
+        aria-label="Notes"
+        placeholder="Bare"
+      />
     </div>
   );
 }

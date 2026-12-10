@@ -1,5 +1,6 @@
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // `label` is what typing matches; the dial code beside it is not.
 const countries = [
@@ -12,10 +13,14 @@ const countries = [
 ];
 
 export default function SelectTypeaheadExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>الدولة</FieldLabel>
-      <Select placeholder="اختر دولة">
+      <Select
+        onValueChange={outcome} // @outcome
+        placeholder="اختر دولة"
+      >
         <SelectTrigger />
         <SelectContent>
           {countries.map((country) => (

@@ -11,10 +11,12 @@ import {
   createAccordionController,
 } from "@/components/okui/accordion";
 import { Button } from "@/components/okui/button";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A controller opens and closes items from anywhere: one item, all of them (with multiple), or none,
 // and moves focus to a trigger. Create one controller for each mounted accordion.
 export default function AccordionControllerExample() {
+  const outcome = useOutcome(); // @outcome
   const [controller] = useState(createAccordionController);
 
   return (
@@ -30,7 +32,12 @@ export default function AccordionControllerExample() {
           افتح الفواتير
         </Button>
       </div>
-      <Accordion multiple variant="outline" controller={controller}>
+      <Accordion
+        onValueChange={outcome} // @outcome
+        multiple
+        variant="outline"
+        controller={controller}
+      >
         <AccordionItem value="notifications">
           <AccordionHeader>
             <AccordionTrigger>الإشعارات</AccordionTrigger>

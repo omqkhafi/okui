@@ -24,10 +24,12 @@ import {
 } from "@/components/okui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Switch } from "@/components/okui/switch";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // Notification settings. Two sets with a legend each, a disabled field that says why, and a
 // responsive field that becomes a row when the form is wide enough.
 export default function FieldContextNotificationsExample() {
+  const outcome = useOutcome(); // @outcome
   const [saved, setSaved] = useState(false);
 
   return (
@@ -49,21 +51,32 @@ export default function FieldContextNotificationsExample() {
               <FieldLegend>القنوات</FieldLegend>
               <FieldGroup className="gap-5">
                 <Field orientation="horizontal">
-                  <Switch name="push" defaultChecked />
+                  <Switch
+                    onCheckedChange={(value) => outcome(value, "push")} // @outcome
+                    name="push"
+                    defaultChecked
+                  />
                   <FieldContent>
                     <FieldLabel>الإشعارات الفورية</FieldLabel>
                     <FieldDescription>على هذا الجهاز، لحظة حدوث الأمر.</FieldDescription>
                   </FieldContent>
                 </Field>
                 <Field orientation="horizontal">
-                  <Switch name="email" defaultChecked />
+                  <Switch
+                    onCheckedChange={(value) => outcome(value, "email")} // @outcome
+                    name="email"
+                    defaultChecked
+                  />
                   <FieldContent>
                     <FieldLabel>البريد الإلكتروني</FieldLabel>
                     <FieldDescription>رسالة لكل ما يحتاج إلى ردّ.</FieldDescription>
                   </FieldContent>
                 </Field>
                 <Field orientation="horizontal" disabled>
-                  <Switch name="sms" />
+                  <Switch
+                    onCheckedChange={(value) => outcome(value, "sms")} // @outcome
+                    name="sms"
+                  />
                   <FieldContent>
                     <FieldLabel>الرسائل النصية</FieldLabel>
                     <FieldDescription>أضف رقم هاتف إلى ملفك لتفعيلها.</FieldDescription>
@@ -76,15 +89,26 @@ export default function FieldContextNotificationsExample() {
               <FieldLegend variant="label">أخبرني عن</FieldLegend>
               <FieldGroup className="gap-3">
                 <Field orientation="horizontal">
-                  <Checkbox name="mentions" defaultChecked />
+                  <Checkbox
+                    onCheckedChange={(value) => outcome(value, "mentions")} // @outcome
+                    name="mentions"
+                    defaultChecked
+                  />
                   <FieldLabel>الإشارات والردود</FieldLabel>
                 </Field>
                 <Field orientation="horizontal">
-                  <Checkbox name="assigned" defaultChecked />
+                  <Checkbox
+                    onCheckedChange={(value) => outcome(value, "assigned")} // @outcome
+                    name="assigned"
+                    defaultChecked
+                  />
                   <FieldLabel>المهام المسندة إليّ</FieldLabel>
                 </Field>
                 <Field orientation="horizontal">
-                  <Checkbox name="news" />
+                  <Checkbox
+                    onCheckedChange={(value) => outcome(value, "news")} // @outcome
+                    name="news"
+                  />
                   <FieldLabel>أخبار المنتج</FieldLabel>
                 </Field>
               </FieldGroup>
@@ -95,7 +119,10 @@ export default function FieldContextNotificationsExample() {
                 <FieldLabel>الملخص</FieldLabel>
                 <FieldDescription>اجمع ما ليس عاجلًا في رسالة واحدة.</FieldDescription>
               </FieldContent>
-              <Select defaultValue="daily">
+              <Select
+                onValueChange={(value) => outcome(value, "select")} // @outcome
+                defaultValue="daily"
+              >
                 <SelectTrigger />
                 <SelectContent>
                   <SelectItem value="never">أبدًا</SelectItem>

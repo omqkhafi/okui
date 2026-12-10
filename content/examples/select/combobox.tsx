@@ -1,5 +1,6 @@
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const countries = [
   { value: "ar", label: "Argentina" },
@@ -18,10 +19,17 @@ const countries = [
 ];
 
 export default function SelectComboboxExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>Country</FieldLabel>
-      <Select combobox items={countries} placeholder="Search countries" clearable>
+      <Select
+        onValueChange={outcome} // @outcome
+        combobox
+        items={countries}
+        placeholder="Search countries"
+        clearable
+      >
         <SelectTrigger />
         <SelectContent />
       </Select>

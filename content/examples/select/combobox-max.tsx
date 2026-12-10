@@ -1,5 +1,6 @@
 import { Field, FieldLabel, FieldDescription } from "@/components/okui/field";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const countries = [
   { value: "ar", label: "Argentina" },
@@ -18,10 +19,12 @@ const countries = [
 ];
 
 export default function SelectComboboxMaxExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>Country</FieldLabel>
       <Select
+        onValueChange={outcome} // @outcome
         combobox
         items={countries}
         multiple

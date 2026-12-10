@@ -20,9 +20,11 @@ import {
   FieldLabel,
 } from "@/components/okui/field";
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The billing address only asks for what is new: with the first box checked it is not shown.
 export default function CheckboxContextCheckoutExample() {
+  const outcome = useOutcome(); // @outcome
   const [same, setSame] = useState(true);
 
   return (
@@ -36,15 +38,27 @@ export default function CheckboxContextCheckoutExample() {
           <FieldGroup>
             <Field name="name">
               <FieldLabel>Full name</FieldLabel>
-              <Input fullWidth autoComplete="name" />
+              <Input
+                onValueChange={(value) => outcome(value, "input")} // @outcome
+                fullWidth
+                autoComplete="name"
+              />
             </Field>
             <Field name="street">
               <FieldLabel>Street address</FieldLabel>
-              <Input fullWidth autoComplete="street-address" />
+              <Input
+                onValueChange={(value) => outcome(value, "input 2")} // @outcome
+                fullWidth
+                autoComplete="street-address"
+              />
             </Field>
             <Field name="city">
               <FieldLabel>City</FieldLabel>
-              <Input fullWidth autoComplete="address-level2" />
+              <Input
+                onValueChange={(value) => outcome(value, "input 3")} // @outcome
+                fullWidth
+                autoComplete="address-level2"
+              />
             </Field>
             <Field name="same" orientation="horizontal">
               <Checkbox checked={same} onCheckedChange={(next) => setSame(next === true)} />
@@ -56,11 +70,18 @@ export default function CheckboxContextCheckoutExample() {
             {same ? null : (
               <Field name="billing">
                 <FieldLabel>Billing address</FieldLabel>
-                <Input fullWidth autoComplete="billing street-address" />
+                <Input
+                  onValueChange={(value) => outcome(value, "input 4")} // @outcome
+                  fullWidth
+                  autoComplete="billing street-address"
+                />
               </Field>
             )}
             <Field name="save" orientation="horizontal">
-              <Checkbox defaultChecked />
+              <Checkbox
+                onCheckedChange={(value) => outcome(value, "checkbox")} // @outcome
+                defaultChecked
+              />
               <FieldLabel>Save this address for next time</FieldLabel>
             </Field>
           </FieldGroup>

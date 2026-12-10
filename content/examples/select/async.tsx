@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const countryList = [
   { value: "ar", label: "Argentina" },
@@ -52,12 +53,14 @@ function searchCountries(query: string, { signal, page }: { signal: AbortSignal;
 }
 
 export default function SelectAsyncExample() {
+  const outcome = useOutcome(); // @outcome
   const [query, setQuery] = useState("");
   const results = useAsyncOptions(searchCountries, { immediate: true });
   return (
     <Field>
       <FieldLabel>Country</FieldLabel>
       <Select
+        onValueChange={outcome} // @outcome
         items={results.items}
         filter={false}
         status={results.status}

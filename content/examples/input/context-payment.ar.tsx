@@ -15,10 +15,12 @@ import {
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/okui/field";
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A card form. Digits-only fields keep the number pad on a phone, and the three small fields share
 // one row. The card number and the code are identity values, so they read in one direction.
 export default function InputContextPaymentExample() {
+  const outcome = useOutcome(); // @outcome
   const [paid, setPaid] = useState(false);
   return (
     <Card className="w-full max-w-md">
@@ -37,12 +39,18 @@ export default function InputContextPaymentExample() {
           <FieldGroup>
             <Field name="holder">
               <FieldLabel>الاسم على البطاقة</FieldLabel>
-              <Input fullWidth required autoComplete="cc-name" />
+              <Input
+                onValueChange={(value) => outcome(value, "input")} // @outcome
+                fullWidth
+                required
+                autoComplete="cc-name"
+              />
               <FieldError />
             </Field>
             <Field name="number">
               <FieldLabel>رقم البطاقة</FieldLabel>
               <Input
+                onValueChange={(value) => outcome(value, "input 2")} // @outcome
                 fullWidth
                 required
                 characters="digits"
@@ -58,6 +66,7 @@ export default function InputContextPaymentExample() {
               <Field name="expiry">
                 <FieldLabel>تاريخ الانتهاء</FieldLabel>
                 <Input
+                  onValueChange={(value) => outcome(value, "input 3")} // @outcome
                   fullWidth
                   required
                   autoComplete="cc-exp"
@@ -69,6 +78,7 @@ export default function InputContextPaymentExample() {
               <Field name="cvc">
                 <FieldLabel>رمز الأمان</FieldLabel>
                 <Input
+                  onValueChange={(value) => outcome(value, "input 4")} // @outcome
                   fullWidth
                   required
                   characters="digits"

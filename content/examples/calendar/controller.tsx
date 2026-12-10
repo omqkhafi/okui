@@ -4,10 +4,12 @@ import { createCalendarController } from "@ui-sdk/react/calendar";
 import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 import { Calendar } from "@/components/okui/calendar";
 
 // A controller sets the value, turns the month and moves focus from outside the calendar.
 export default function CalendarControllerExample() {
+  const outcome = useOutcome(); // @outcome
   const [calendar] = useState(() => createCalendarController());
   const choose = (date: string) => {
     calendar.setValue(date);
@@ -27,6 +29,7 @@ export default function CalendarControllerExample() {
         </Button>
       </div>
       <Calendar
+        onValueChange={outcome} // @outcome
         className="rounded-xl border border-border p-3"
         controller={calendar}
         defaultMonth="2026-11"

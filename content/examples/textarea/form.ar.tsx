@@ -5,8 +5,10 @@ import { useState } from "react";
 import { Button } from "@/components/okui/button";
 import { Label } from "@/components/okui/label";
 import { Textarea } from "@/components/okui/textarea";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function TextareaFormExample() {
+  const outcome = useOutcome(); // @outcome
   const [sent, setSent] = useState<string>();
   return (
     <form
@@ -21,7 +23,13 @@ export default function TextareaFormExample() {
         <Label htmlFor="textarea-form-message" required>
           الرسالة
         </Label>
-        <Textarea fullWidth id="textarea-form-message" name="message" required />
+        <Textarea
+          onValueChange={outcome} // @outcome
+          fullWidth
+          id="textarea-form-message"
+          name="message"
+          required
+        />
       </div>
       <div className="flex items-center gap-2">
         <Button type="submit">إرسال</Button>

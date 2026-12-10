@@ -1,5 +1,13 @@
 import { CodeInput } from "@/components/okui/code-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputCodeGroupsExample() {
-  return <CodeInput aria-label="رمز التحقق" groups={[3, 3]} />;
+  const outcome = useOutcome(); // @outcome
+  return (
+    <CodeInput
+      onValueChange={outcome} // @outcome
+      aria-label="رمز التحقق"
+      groups={[3, 3]}
+    />
+  );
 }

@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputSearchAllExample() {
+  const outcome = useOutcome(); // @outcome
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -12,6 +14,7 @@ export default function InputSearchAllExample() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
       <Input
+        onValueChange={outcome} // @outcome
         type="search"
         fullWidth
         clearable

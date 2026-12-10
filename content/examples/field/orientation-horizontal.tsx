@@ -1,11 +1,14 @@
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/okui/field";
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function FieldOrientationHorizontalExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-sm">
       <Field name="quantity" orientation="horizontal">
         <Input
+          onValueChange={outcome} // @outcome
           fullWidth
           type="number"
           min={1}

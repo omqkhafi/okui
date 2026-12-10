@@ -4,9 +4,11 @@ import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
 import { DatePicker } from "@/components/okui/date-picker";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A range sends its two ends under their own names, here `from` and `to`.
 export default function DatePickerFormRangeExample() {
+  const outcome = useOutcome(); // @outcome
   const [sent, setSent] = useState("");
   return (
     <form
@@ -18,6 +20,7 @@ export default function DatePickerFormRangeExample() {
       }}
     >
       <DatePicker
+        onValueChange={outcome} // @outcome
         mode="range"
         startName="from"
         endName="to"

@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const movies = [
   { value: "1", label: "العراب" },
@@ -32,12 +33,14 @@ function searchMovies(query: string, { signal }: { signal: AbortSignal }) {
 }
 
 export default function SelectComboboxAsyncExample() {
+  const outcome = useOutcome(); // @outcome
   const [query, setQuery] = useState("");
   const results = useAsyncOptions(searchMovies, { immediate: true });
   return (
     <Field>
       <FieldLabel>الفيلم</FieldLabel>
       <Select
+        onValueChange={outcome} // @outcome
         combobox
         items={results.items}
         filter={false}

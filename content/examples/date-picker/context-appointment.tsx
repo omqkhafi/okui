@@ -21,6 +21,7 @@ import {
 } from "@/components/okui/field";
 import { Input } from "@/components/okui/input";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const TODAY = "2026-11-02";
 
@@ -32,6 +33,7 @@ const times = ["09:00", "09:30", "10:00", "11:30", "13:00", "15:30"].map((time) 
 // A clinic booking: the clinic is closed on Friday and Saturday, and a visit is booked at least a
 // day ahead and within three months. A date that breaks a rule gets a message of its own.
 export default function DatePickerContextAppointmentExample() {
+  const outcome = useOutcome(); // @outcome
   const [booked, setBooked] = useState<string>();
   return (
     <Card className="w-full max-w-md">
@@ -51,12 +53,18 @@ export default function DatePickerContextAppointmentExample() {
           <FieldGroup>
             <Field name="patient">
               <FieldLabel>Patient name</FieldLabel>
-              <Input fullWidth required autoComplete="name" />
+              <Input
+                onValueChange={(value) => outcome(value, "input")} // @outcome
+                fullWidth
+                required
+                autoComplete="name"
+              />
               <FieldError />
             </Field>
             <Field>
               <FieldLabel>Date</FieldLabel>
               <DatePicker
+                onValueChange={(value) => outcome(value, "date")} // @outcome
                 name="date"
                 required
                 today={TODAY}
@@ -68,7 +76,13 @@ export default function DatePickerContextAppointmentExample() {
             </Field>
             <Field name="time">
               <FieldLabel>Time</FieldLabel>
-              <Select required fullWidth items={times} placeholder="Choose a time">
+              <Select
+                onValueChange={(value) => outcome(value, "select")} // @outcome
+                required
+                fullWidth
+                items={times}
+                placeholder="Choose a time"
+              >
                 <SelectTrigger />
                 <SelectContent />
               </Select>

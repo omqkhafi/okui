@@ -1,9 +1,17 @@
 import { NumberInput } from "@/components/okui/number-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputNumberNoGroupingExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <NumberInput fullWidth aria-label="Number" grouping={false} defaultValue={1234567} />
+      <NumberInput
+        onValueChange={outcome} // @outcome
+        fullWidth
+        aria-label="Number"
+        grouping={false}
+        defaultValue={1234567}
+      />
     </div>
   );
 }

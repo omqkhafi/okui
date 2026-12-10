@@ -11,8 +11,10 @@ import {
   FieldLabel,
 } from "@/components/okui/field";
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function FieldLoginFormExample() {
+  const outcome = useOutcome(); // @outcome
   const [signedIn, setSignedIn] = useState<string>();
   return (
     <form
@@ -26,6 +28,7 @@ export default function FieldLoginFormExample() {
         <Field name="email">
           <FieldLabel>Email</FieldLabel>
           <Input
+            onValueChange={(value) => outcome(value, "input")} // @outcome
             fullWidth
             type="email"
             required
@@ -36,7 +39,14 @@ export default function FieldLoginFormExample() {
         </Field>
         <Field name="password">
           <FieldLabel>Password</FieldLabel>
-          <Input fullWidth type="password" required minLength={8} autoComplete="current-password" />
+          <Input
+            onValueChange={(value) => outcome(value, "input 2")} // @outcome
+            fullWidth
+            type="password"
+            required
+            minLength={8}
+            autoComplete="current-password"
+          />
           <FieldDescription>At least 8 characters.</FieldDescription>
           <FieldError />
         </Field>

@@ -14,6 +14,7 @@ import {
 import { Input } from "@/components/okui/input";
 import { Loader } from "@/components/okui/loader";
 import { Separator } from "@/components/okui/separator";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -21,6 +22,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 // sits in that row and takes `delay`: a fast answer never flashes it. Placing the order is the
 // Button's own pending state, so there is no second Loader for it.
 export default function LoaderContextCheckoutExample() {
+  const outcome = useOutcome(); // @outcome
   const [applying, setApplying] = React.useState(false);
   const [applied, setApplied] = React.useState(false);
 
@@ -40,6 +42,7 @@ export default function LoaderContextCheckoutExample() {
       <CardContent className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <Input
+            onValueChange={outcome} // @outcome
             fullWidth
             aria-label="Promo code"
             placeholder="Promo code"

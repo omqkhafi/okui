@@ -6,10 +6,12 @@ import { Button } from "@/components/okui/button";
 import { Checkbox, CheckboxGroup } from "@/components/okui/checkbox";
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A checked box submits `name=value`, and an unchecked one submits nothing. A group submits one
 // pair for each checked box.
 export default function CheckboxFormValuesExample() {
+  const outcome = useOutcome(); // @outcome
   const [sent, setSent] = useState("");
 
   return (
@@ -24,7 +26,11 @@ export default function CheckboxFormValuesExample() {
     >
       <Field name="interests">
         <FieldLabel>Interests</FieldLabel>
-        <CheckboxGroup name="interests" defaultValue={["design"]}>
+        <CheckboxGroup
+          onValueChange={outcome} // @outcome
+          name="interests"
+          defaultValue={["design"]}
+        >
           <Label>
             <Checkbox value="design" />
             Design

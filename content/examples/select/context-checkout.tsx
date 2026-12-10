@@ -15,6 +15,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/okui/fie
 import { Input } from "@/components/okui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Separator } from "@/components/okui/separator";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const countries = [
   { value: "sa", label: "Saudi Arabia" },
@@ -38,6 +39,7 @@ const SUBTOTAL = 180;
 // A shipping step: a type-ahead country, a delivery method that changes the total, and the order
 // summary beside the button that places it.
 export default function SelectContextCheckoutExample() {
+  const outcome = useOutcome(); // @outcome
   const [method, setMethod] = useState<string | null>("standard");
   const [placed, setPlaced] = useState(false);
   const shipping = methods.find((item) => item.value === method)?.price ?? 0;
@@ -58,12 +60,18 @@ export default function SelectContextCheckoutExample() {
           <FieldGroup>
             <Field name="name">
               <FieldLabel>Full name</FieldLabel>
-              <Input fullWidth required autoComplete="name" />
+              <Input
+                onValueChange={(value) => outcome(value, "input")} // @outcome
+                fullWidth
+                required
+                autoComplete="name"
+              />
               <FieldError />
             </Field>
             <Field name="country">
               <FieldLabel>Country</FieldLabel>
               <Select
+                onValueChange={(value) => outcome(value, "select")} // @outcome
                 combobox
                 required
                 fullWidth

@@ -1,5 +1,14 @@
 import { DateInput } from "@/components/okui/date-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputDateLoadingExample() {
-  return <DateInput loading aria-label="التاريخ" defaultValue="2026-11-02" />;
+  const outcome = useOutcome(); // @outcome
+  return (
+    <DateInput
+      onValueChange={outcome} // @outcome
+      loading
+      aria-label="التاريخ"
+      defaultValue="2026-11-02"
+    />
+  );
 }

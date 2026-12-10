@@ -2,11 +2,18 @@ import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core
 
 import { Icon } from "@/components/okui/icon";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // One tab stop. Left and Right move focus without pressing, and swap in RTL.
 export default function ToggleGroupOverviewExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <ToggleGroup multiple aria-label="Text formatting" defaultValue={["bold"]}>
+    <ToggleGroup
+      onValueChange={outcome} // @outcome
+      multiple
+      aria-label="Text formatting"
+      defaultValue={["bold"]}
+    >
       <ToggleGroupItem value="bold" aria-label="Bold">
         <Icon icon={TextBoldIcon} />
       </ToggleGroupItem>

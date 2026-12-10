@@ -1,9 +1,16 @@
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function SelectSizeSmFullExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full">
-      <Select size="sm" fullWidth defaultValue="b">
+      <Select
+        onValueChange={outcome} // @outcome
+        size="sm"
+        fullWidth
+        defaultValue="b"
+      >
         <SelectTrigger aria-label="الدور" />
         <SelectContent>
           <SelectItem value="a">مشاهد</SelectItem>

@@ -1,9 +1,18 @@
 import { NumberInput } from "@/components/okui/number-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputNumberLimitsExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <NumberInput fullWidth aria-label="Rating" placeholder="1 – 10" min={1} max={10} />
+      <NumberInput
+        onValueChange={outcome} // @outcome
+        fullWidth
+        aria-label="Rating"
+        placeholder="1 – 10"
+        min={1}
+        max={10}
+      />
     </div>
   );
 }

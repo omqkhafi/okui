@@ -8,12 +8,20 @@ import {
 import { Icon } from "@/components/okui/icon";
 import { Separator } from "@/components/okui/separator";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A group and a lone toggle side by side. Each group is its own tab stop.
 export default function ToggleGroupEditorExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="flex items-center gap-2" role="toolbar" aria-label="Editor">
-      <ToggleGroup multiple spacing={0} variant="outline" aria-label="Text formatting">
+      <ToggleGroup
+        onValueChange={(value) => outcome(value, "Text formatting")} // @outcome
+        multiple
+        spacing={0}
+        variant="outline"
+        aria-label="Text formatting"
+      >
         <ToggleGroupItem value="bold" aria-label="Bold">
           <Icon icon={TextBoldIcon} />
         </ToggleGroupItem>
@@ -25,7 +33,11 @@ export default function ToggleGroupEditorExample() {
         </ToggleGroupItem>
       </ToggleGroup>
       <Separator orientation="vertical" className="h-6" />
-      <Toggle variant="outline" aria-label="Link">
+      <Toggle
+        onPressedChange={(value) => outcome(value, "Link")} // @outcome
+        variant="outline"
+        aria-label="Link"
+      >
         <Icon icon={Link01Icon} />
       </Toggle>
     </div>

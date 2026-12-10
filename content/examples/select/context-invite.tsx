@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const roles = [
   { value: "viewer", label: "Viewer" },
@@ -21,6 +22,7 @@ type Invite = { email: string; role: string | null };
 // An invite panel: a new person gets a role as they are added, and each row keeps a small Select
 // for changing it later.
 export default function SelectContextInviteExample() {
+  const outcome = useOutcome(); // @outcome
   const [role, setRole] = useState<string | null>("viewer");
   const [invites, setInvites] = useState<Invite[]>([
     { email: "hollis@example.com", role: "admin" },
@@ -44,6 +46,7 @@ export default function SelectContextInviteExample() {
           }}
         >
           <Input
+            onValueChange={outcome} // @outcome
             type="email"
             name="email"
             required

@@ -1,8 +1,11 @@
+import { useOutcome } from "@/docs/outcome"; // @outcome
 import { Calendar } from "@/components/okui/calendar";
 
 export default function CalendarSystemBuddhistRangeExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Calendar
+      onValueChange={outcome} // @outcome
       calendar="buddhist"
       aria-label="Buddhist calendar"
       mode="range"

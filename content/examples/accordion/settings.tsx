@@ -8,9 +8,11 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Label } from "@/components/okui/label";
 import { Switch } from "@/components/okui/switch";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // In a Card, with the default look: the lines between items are all the accordion adds.
 export default function AccordionSettingsExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
@@ -18,7 +20,11 @@ export default function AccordionSettingsExample() {
         <CardDescription>Open a group to change it.</CardDescription>
       </CardHeader>
       <CardContent>
-        <Accordion multiple defaultValue={["email"]}>
+        <Accordion
+          onValueChange={(value) => outcome(value, "accordion")} // @outcome
+          multiple
+          defaultValue={["email"]}
+        >
           <AccordionItem value="email">
             <AccordionHeader>
               <AccordionTrigger>Email</AccordionTrigger>
@@ -26,11 +32,16 @@ export default function AccordionSettingsExample() {
             <AccordionPanel>
               <div className="flex flex-col gap-3">
                 <Label>
-                  <Switch defaultChecked />
+                  <Switch
+                    onCheckedChange={(value) => outcome(value, "switch")} // @outcome
+                    defaultChecked
+                  />
                   Product updates
                 </Label>
                 <Label>
-                  <Switch />
+                  <Switch
+                    onCheckedChange={(value) => outcome(value, "switch 2")} // @outcome
+                  />
                   Weekly digest
                 </Label>
               </div>
@@ -42,7 +53,9 @@ export default function AccordionSettingsExample() {
             </AccordionHeader>
             <AccordionPanel>
               <Label>
-                <Switch />
+                <Switch
+                  onCheckedChange={(value) => outcome(value, "switch 3")} // @outcome
+                />
                 Mentions
               </Label>
             </AccordionPanel>

@@ -3,8 +3,10 @@
 import { useState } from "react";
 
 import { CodeInput } from "@/components/okui/code-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputCodeAutoSubmitExample() {
+  const outcome = useOutcome(); // @outcome
   const [sent, setSent] = useState("");
   return (
     <form
@@ -14,7 +16,13 @@ export default function InputCodeAutoSubmitExample() {
         setSent(String(new FormData(event.currentTarget).get("code")));
       }}
     >
-      <CodeInput aria-label="Verification code" name="code" required autoSubmit />
+      <CodeInput
+        onValueChange={outcome} // @outcome
+        aria-label="Verification code"
+        name="code"
+        required
+        autoSubmit
+      />
       <output dir="ltr" className="text-sm text-muted-foreground">
         {sent ? `Sent: ${sent}` : "…"}
       </output>

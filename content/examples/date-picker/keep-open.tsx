@@ -1,5 +1,13 @@
 import { DatePicker } from "@/components/okui/date-picker";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function DatePickerKeepOpenExample() {
-  return <DatePicker closeOnSelect={false} aria-label="Date" />;
+  const outcome = useOutcome(); // @outcome
+  return (
+    <DatePicker
+      onValueChange={outcome} // @outcome
+      closeOnSelect={false}
+      aria-label="Date"
+    />
+  );
 }

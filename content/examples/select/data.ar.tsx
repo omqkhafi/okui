@@ -1,5 +1,6 @@
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectTrigger, type ListData } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const plans: ListData = [
   { value: "free", label: "مجانية" },
@@ -17,10 +18,15 @@ const plans: ListData = [
 ];
 
 export default function SelectDataExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>الخطة</FieldLabel>
-      <Select items={plans} defaultValue="pro">
+      <Select
+        onValueChange={outcome} // @outcome
+        items={plans}
+        defaultValue="pro"
+      >
         <SelectTrigger />
         <SelectContent />
       </Select>

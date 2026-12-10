@@ -1,10 +1,17 @@
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/okui/field";
 import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // Each option is a horizontal Field in the group, with its control at the inline-start.
 export default function RadioGroupFieldExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <RadioGroup aria-label="الدفع" defaultValue="card" className="max-w-sm">
+    <RadioGroup
+      onValueChange={outcome} // @outcome
+      aria-label="الدفع"
+      defaultValue="card"
+      className="max-w-sm"
+    >
       <Field orientation="horizontal">
         <RadioGroupItem value="card" />
         <FieldContent>

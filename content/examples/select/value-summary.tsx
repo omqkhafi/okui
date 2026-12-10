@@ -6,6 +6,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const languages = [
   { value: "en", label: "English" },
@@ -17,10 +18,16 @@ const languages = [
 
 // `maxLabels` names one choice and `getMoreLabel` writes the summary of the rest.
 export default function SelectValueSummaryExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>Languages</FieldLabel>
-      <Select multiple defaultValue={["en", "fr", "ja"]} placeholder="Select languages">
+      <Select
+        onValueChange={outcome} // @outcome
+        multiple
+        defaultValue={["en", "fr", "ja"]}
+        placeholder="Select languages"
+      >
         <SelectTrigger>
           <SelectValue maxLabels={1} getMoreLabel={(count) => `and ${count} more`} />
         </SelectTrigger>

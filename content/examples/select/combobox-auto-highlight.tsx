@@ -1,5 +1,6 @@
 import { Field, FieldLabel, FieldDescription } from "@/components/okui/field";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const countries = [
   { value: "ar", label: "Argentina" },
@@ -18,10 +19,17 @@ const countries = [
 ];
 
 export default function SelectComboboxAutoHighlightExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>Country</FieldLabel>
-      <Select combobox items={countries} autoHighlight placeholder="Search countries">
+      <Select
+        onValueChange={outcome} // @outcome
+        combobox
+        items={countries}
+        autoHighlight
+        placeholder="Search countries"
+      >
         <SelectTrigger />
         <SelectContent />
       </Select>

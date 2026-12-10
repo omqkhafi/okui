@@ -22,10 +22,12 @@ import {
 import { Label } from "@/components/okui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Textarea } from "@/components/okui/textarea";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A support request. The Field names the textarea, links its help and its error, and the native
 // `required` and `minLength` decide what is valid.
 export default function TextareaContextSupportExample() {
+  const outcome = useOutcome(); // @outcome
   const [sent, setSent] = useState(false);
 
   return (
@@ -45,7 +47,11 @@ export default function TextareaContextSupportExample() {
           <FieldGroup>
             <Field name="topic">
               <FieldLabel>Topic</FieldLabel>
-              <Select placeholder="Select a topic" defaultValue="billing">
+              <Select
+                onValueChange={(value) => outcome(value, "select")} // @outcome
+                placeholder="Select a topic"
+                defaultValue="billing"
+              >
                 <SelectTrigger />
                 <SelectContent>
                   <SelectItem value="billing">Billing</SelectItem>
@@ -57,6 +63,7 @@ export default function TextareaContextSupportExample() {
             <Field name="message">
               <FieldLabel>What happened?</FieldLabel>
               <Textarea
+                onValueChange={(value) => outcome(value, "textarea")} // @outcome
                 fullWidth
                 size="lg"
                 required
@@ -67,7 +74,11 @@ export default function TextareaContextSupportExample() {
               <FieldError />
             </Field>
             <Label>
-              <Checkbox name="diagnostics" defaultChecked />
+              <Checkbox
+                onCheckedChange={(value) => outcome(value, "diagnostics")} // @outcome
+                name="diagnostics"
+                defaultChecked
+              />
               Attach diagnostic information
             </Label>
           </FieldGroup>

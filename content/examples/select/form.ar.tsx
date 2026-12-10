@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const countries = [
   { value: "sa", label: "السعودية" },
@@ -14,6 +15,7 @@ const countries = [
 const topics = ["التصميم", "الهندسة", "التسويق", "البحث"];
 
 export default function SelectFormExample() {
+  const outcome = useOutcome(); // @outcome
   const [sent, setSent] = useState("");
   return (
     <div className="flex flex-col gap-3">
@@ -31,7 +33,13 @@ export default function SelectFormExample() {
       >
         <Field>
           <FieldLabel>الدولة</FieldLabel>
-          <Select name="country" autoComplete="country" required placeholder="اختر دولة">
+          <Select
+            onValueChange={(value) => outcome(value, "country")} // @outcome
+            name="country"
+            autoComplete="country"
+            required
+            placeholder="اختر دولة"
+          >
             <SelectTrigger />
             <SelectContent>
               {countries.map((country) => (
@@ -44,7 +52,12 @@ export default function SelectFormExample() {
         </Field>
         <Field>
           <FieldLabel>المواضيع</FieldLabel>
-          <Select name="topics" multiple defaultValue={[topics[0]!]}>
+          <Select
+            onValueChange={(value) => outcome(value, "topics")} // @outcome
+            name="topics"
+            multiple
+            defaultValue={[topics[0]!]}
+          >
             <SelectTrigger />
             <SelectContent>
               {topics.map((topic) => (
@@ -58,7 +71,12 @@ export default function SelectFormExample() {
       </form>
       <Field>
         <FieldLabel>التكرار</FieldLabel>
-        <Select name="frequency" form="select-newsletter" defaultValue="weekly">
+        <Select
+          onValueChange={(value) => outcome(value, "frequency")} // @outcome
+          name="frequency"
+          form="select-newsletter"
+          defaultValue="weekly"
+        >
           <SelectTrigger />
           <SelectContent>
             <SelectItem value="daily">يوميًا</SelectItem>

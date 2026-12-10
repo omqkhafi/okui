@@ -1,5 +1,6 @@
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const languages = [
   { value: "en", label: "English" },
@@ -10,10 +11,17 @@ const languages = [
 ];
 
 export default function SelectMultipleExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>Languages</FieldLabel>
-      <Select multiple clearable defaultValue={["en", "ja"]} placeholder="Select languages">
+      <Select
+        onValueChange={outcome} // @outcome
+        multiple
+        clearable
+        defaultValue={["en", "ja"]}
+        placeholder="Select languages"
+      >
         <SelectTrigger />
         <SelectContent>
           {languages.map((language) => (

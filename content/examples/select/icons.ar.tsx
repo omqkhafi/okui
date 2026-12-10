@@ -9,12 +9,17 @@ import {
   SelectItemIcon,
   SelectTrigger,
 } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function SelectIconsExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>المظهر</FieldLabel>
-      <Select defaultValue="system">
+      <Select
+        onValueChange={outcome} // @outcome
+        defaultValue="system"
+      >
         <SelectTrigger />
         <SelectContent>
           <SelectItem value="light" label="فاتح">

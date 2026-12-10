@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/okui/card";
 import { Checkbox, CheckboxGroup } from "@/components/okui/checkbox";
 import { Label } from "@/components/okui/label";
 import { Separator } from "@/components/okui/separator";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const messages = [
   { id: "m1", from: "ليلى حسن", subject: "ملاحظات مراجعة التصميم", time: "09:12" },
@@ -18,6 +19,7 @@ const messages = [
 
 // The parent box selects every message. The actions stay off until something is selected.
 export default function CheckboxContextBulkExample() {
+  const outcome = useOutcome(); // @outcome
   const [selected, setSelected] = useState<string[]>(["m2"]);
   const [archived, setArchived] = useState<string[]>([]);
   const rows = messages.filter((message) => !archived.includes(message.id));
@@ -34,7 +36,10 @@ export default function CheckboxContextBulkExample() {
         >
           <div className="flex items-center gap-3 pb-1">
             <Label>
-              <Checkbox parent />
+              <Checkbox
+                onCheckedChange={outcome} // @outcome
+                parent
+              />
               تحديد الكل
             </Label>
             {chosen.length > 0 ? <Badge variant="secondary">{chosen.length} محدَّد</Badge> : null}

@@ -8,12 +8,17 @@ import {
   SelectSeparator,
   SelectTrigger,
 } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function SelectGroupsExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>Font</FieldLabel>
-      <Select placeholder="Choose a font">
+      <Select
+        onValueChange={outcome} // @outcome
+        placeholder="Choose a font"
+      >
         <SelectTrigger />
         <SelectContent>
           <SelectGroup>

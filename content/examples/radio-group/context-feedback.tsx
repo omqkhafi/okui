@@ -14,9 +14,11 @@ import {
 import { Label } from "@/components/okui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
 import { Textarea } from "@/components/okui/textarea";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The rating is required: press Send without one and focus moves to the group.
 export default function RadioGroupContextFeedbackExample() {
+  const outcome = useOutcome(); // @outcome
   const [sent, setSent] = useState(false);
 
   if (sent) {
@@ -51,7 +53,11 @@ export default function RadioGroupContextFeedbackExample() {
           <FieldGroup>
             <Field name="rating">
               <FieldLabel>Your rating</FieldLabel>
-              <RadioGroup required className="flex flex-wrap gap-x-5 gap-y-2">
+              <RadioGroup
+                onValueChange={(value) => outcome(value, "radioGroup")} // @outcome
+                required
+                className="flex flex-wrap gap-x-5 gap-y-2"
+              >
                 <Label>
                   <RadioGroupItem value="poor" />
                   Poor
@@ -73,7 +79,10 @@ export default function RadioGroupContextFeedbackExample() {
             </Field>
             <Field name="comment">
               <FieldLabel>Anything we should know?</FieldLabel>
-              <Textarea fullWidth />
+              <Textarea
+                onValueChange={(value) => outcome(value, "textarea")} // @outcome
+                fullWidth
+              />
               <FieldDescription>Optional.</FieldDescription>
             </Field>
             <Button type="submit" className="w-fit">

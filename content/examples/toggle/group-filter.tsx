@@ -2,11 +2,14 @@ import { Image01Icon, Link01Icon, Video01Icon } from "@hugeicons/core-free-icons
 
 import { Icon } from "@/components/okui/icon";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A row of filters: small, outlined, several at once.
 export default function ToggleGroupFilterExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <ToggleGroup
+      onValueChange={outcome} // @outcome
       multiple
       size="sm"
       variant="outline"

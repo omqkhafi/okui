@@ -1,10 +1,17 @@
 import { InputClear, InputGroup, InputGroupInput } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputGroupClearExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
       <InputGroup fullWidth>
-        <InputGroupInput aria-label="بحث عن أشخاص" type="search" defaultValue="عمر" />
+        <InputGroupInput
+          onValueChange={outcome} // @outcome
+          aria-label="بحث عن أشخاص"
+          type="search"
+          defaultValue="عمر"
+        />
         <InputClear />
       </InputGroup>
     </div>

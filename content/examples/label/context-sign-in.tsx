@@ -6,10 +6,12 @@ import { Button } from "@/components/okui/button";
 import { Checkbox } from "@/components/okui/checkbox";
 import { Input } from "@/components/okui/input";
 import { Label } from "@/components/okui/label";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The password label shares a row with a link. The label stays the name of the control, and the
 // link is its own control, so it is not placed inside the label.
 export default function LabelContextSignInExample() {
+  const outcome = useOutcome(); // @outcome
   const [email, setEmail] = useState<string>();
 
   return (
@@ -25,6 +27,7 @@ export default function LabelContextSignInExample() {
           Email
         </Label>
         <Input
+          onValueChange={(value) => outcome(value, "email")} // @outcome
           fullWidth
           id="label-sign-in-email"
           name="email"
@@ -44,6 +47,7 @@ export default function LabelContextSignInExample() {
           </Button>
         </div>
         <Input
+          onValueChange={(value) => outcome(value, "password")} // @outcome
           fullWidth
           id="label-sign-in-password"
           name="password"
@@ -53,7 +57,10 @@ export default function LabelContextSignInExample() {
         />
       </div>
       <Label>
-        <Checkbox name="remember" />
+        <Checkbox
+          onCheckedChange={(value) => outcome(value, "remember")} // @outcome
+          name="remember"
+        />
         Keep me signed in on this device
       </Label>
       <Button type="submit">Sign in</Button>

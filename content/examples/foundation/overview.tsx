@@ -4,10 +4,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Checkbox } from "@/components/okui/checkbox";
 import { Input } from "@/components/okui/input";
 import { Label } from "@/components/okui/label";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A card from the library as it comes: the radius, the focus ring, the press and the Arabic text
 // all come from Foundation. The Shape presets below change every radius with one attribute.
 export default function FoundationOverviewExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-sm">
       <Card>
@@ -20,6 +22,7 @@ export default function FoundationOverviewExample() {
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Input
+            onValueChange={(value) => outcome(value, "Email")} // @outcome
             fullWidth
             type="email"
             autoComplete="email"
@@ -27,7 +30,10 @@ export default function FoundationOverviewExample() {
             placeholder="Email"
           />
           <Label>
-            <Checkbox defaultChecked />
+            <Checkbox
+              onCheckedChange={(value) => outcome(value, "checkbox")} // @outcome
+              defaultChecked
+            />
             Tell me about new features
           </Label>
           <Button>Join</Button>

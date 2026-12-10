@@ -7,6 +7,7 @@ import {
   SelectItem,
   SelectTrigger,
 } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const zones = [
   {
@@ -39,10 +40,14 @@ const zones = [
 ];
 
 export default function SelectScrollableExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>Time zone</FieldLabel>
-      <Select placeholder="Select a time zone">
+      <Select
+        onValueChange={outcome} // @outcome
+        placeholder="Select a time zone"
+      >
         <SelectTrigger />
         <SelectContent scrollArrows className="max-h-64">
           {zones.map((group) => (

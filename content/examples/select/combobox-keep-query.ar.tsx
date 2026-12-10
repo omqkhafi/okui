@@ -1,5 +1,6 @@
 import { Field, FieldLabel, FieldDescription } from "@/components/okui/field";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const countries = [
   { value: "ar", label: "الأرجنتين" },
@@ -18,10 +19,19 @@ const countries = [
 ];
 
 export default function SelectComboboxKeepQueryExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>الدولة</FieldLabel>
-      <Select combobox items={countries} multiple keepQuery placeholder="ابحث عن دولة" fullWidth>
+      <Select
+        onValueChange={outcome} // @outcome
+        combobox
+        items={countries}
+        multiple
+        keepQuery
+        placeholder="ابحث عن دولة"
+        fullWidth
+      >
         <SelectTrigger />
         <SelectContent />
       </Select>

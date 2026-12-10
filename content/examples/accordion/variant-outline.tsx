@@ -5,11 +5,18 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "@/components/okui/accordion";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // outline puts one edge around the whole set, with a line between items.
 export default function AccordionVariantOutlineExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Accordion variant="outline" defaultValue={["shipping"]} className="w-full max-w-md">
+    <Accordion
+      onValueChange={outcome} // @outcome
+      variant="outline"
+      defaultValue={["shipping"]}
+      className="w-full max-w-md"
+    >
       <AccordionItem value="shipping">
         <AccordionHeader>
           <AccordionTrigger>What are your shipping options?</AccordionTrigger>

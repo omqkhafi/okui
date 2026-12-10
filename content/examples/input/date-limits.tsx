@@ -1,7 +1,15 @@
 import { DateInput } from "@/components/okui/date-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputDateLimitsExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <DateInput aria-label="Check-in" min="2026-01-01" max="2026-12-31" defaultValue="2027-03-15" />
+    <DateInput
+      onValueChange={outcome} // @outcome
+      aria-label="Check-in"
+      min="2026-01-01"
+      max="2026-12-31"
+      defaultValue="2027-03-15"
+    />
   );
 }

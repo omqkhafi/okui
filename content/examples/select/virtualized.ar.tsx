@@ -10,6 +10,7 @@ import {
   SelectList,
   SelectTrigger,
 } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const manyItems = Array.from({ length: 10_000 }, (_, index) => ({
   value: `item-${index + 1}`,
@@ -23,12 +24,14 @@ const height = 288;
 // the keys and the screen reader's count are right, and `onHighlight` scrolls to the row the
 // keyboard reaches.
 export default function SelectVirtualizedExample() {
+  const outcome = useOutcome(); // @outcome
   const scroller = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(0);
   return (
     <Field>
       <FieldLabel>العنصر</FieldLabel>
       <Select
+        onValueChange={outcome} // @outcome
         items={manyItems}
         placeholder="اختر عنصرًا"
         onHighlight={(_, { index }) => {

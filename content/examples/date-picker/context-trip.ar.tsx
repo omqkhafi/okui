@@ -14,6 +14,7 @@ import {
 import { DatePicker } from "@/components/okui/date-picker";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const TODAY = "2026-11-02";
 
@@ -40,6 +41,7 @@ const presets = [
 // A trip search: a city that is typed for, dates as a range that cannot start in the past or cross
 // the nights the hotel is full, and a guest count.
 export default function DatePickerContextTripExample() {
+  const outcome = useOutcome(); // @outcome
   const [result, setResult] = useState("");
   return (
     <Card className="w-full max-w-md">
@@ -60,7 +62,14 @@ export default function DatePickerContextTripExample() {
           <FieldGroup>
             <Field name="city">
               <FieldLabel>إلى أين؟</FieldLabel>
-              <Select combobox required fullWidth items={cities} placeholder="ابحث عن مدينة">
+              <Select
+                onValueChange={(value) => outcome(value, "select")} // @outcome
+                combobox
+                required
+                fullWidth
+                items={cities}
+                placeholder="ابحث عن مدينة"
+              >
                 <SelectTrigger />
                 <SelectContent />
               </Select>
@@ -68,6 +77,7 @@ export default function DatePickerContextTripExample() {
             <Field>
               <FieldLabel>التواريخ</FieldLabel>
               <DatePicker
+                onValueChange={(value) => outcome(value, "الوصول")} // @outcome
                 mode="range"
                 startName="from"
                 endName="to"
@@ -86,7 +96,12 @@ export default function DatePickerContextTripExample() {
             </Field>
             <Field name="guests">
               <FieldLabel>الضيوف</FieldLabel>
-              <Select fullWidth items={guests} defaultValue="2">
+              <Select
+                onValueChange={(value) => outcome(value, "select 2")} // @outcome
+                fullWidth
+                items={guests}
+                defaultValue="2"
+              >
                 <SelectTrigger />
                 <SelectContent />
               </Select>

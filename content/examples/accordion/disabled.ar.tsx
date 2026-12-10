@@ -5,12 +5,18 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "@/components/okui/accordion";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // disabled on an item stops it from opening or closing. Its trigger stays in the tab order and says
 // aria-disabled, so a person can still find it. On the accordion it disables every item.
 export default function AccordionDisabledExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <Accordion variant="outline" className="w-full max-w-md">
+    <Accordion
+      onValueChange={outcome} // @outcome
+      variant="outline"
+      className="w-full max-w-md"
+    >
       <AccordionItem value="history">
         <AccordionHeader>
           <AccordionTrigger>هل أستطيع رؤية سجل حسابي؟</AccordionTrigger>

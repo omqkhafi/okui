@@ -7,13 +7,18 @@ import {
   FieldLabel,
 } from "@/components/okui/field";
 import { Switch } from "@/components/okui/switch";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // Press Continue with the switch off: the error appears in the page language and focus moves to it.
 export default function SwitchRequiredExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <form className="flex w-full max-w-sm flex-col gap-4">
       <Field name="two-factor" orientation="horizontal">
-        <Switch required />
+        <Switch
+          onCheckedChange={outcome} // @outcome
+          required
+        />
         <FieldContent>
           <FieldLabel>المصادقة الثنائية</FieldLabel>
           <FieldDescription>مطلوبة لمسؤولي مساحة العمل هذه.</FieldDescription>

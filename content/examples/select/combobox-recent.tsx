@@ -1,5 +1,6 @@
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const countries = [
   { value: "ar", label: "Argentina" },
@@ -20,10 +21,12 @@ const recent = [countries[5]!, countries[8]!, countries[12]!];
 
 // `emptyItems` shows suggestions while the text is empty, and `items` is the whole collection.
 export default function SelectComboboxRecentExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <Field>
       <FieldLabel>Country</FieldLabel>
       <Select
+        onValueChange={outcome} // @outcome
         combobox
         items={countries}
         emptyItems={recent}

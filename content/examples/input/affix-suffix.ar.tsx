@@ -1,5 +1,15 @@
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputAffixSuffixExample() {
-  return <Input type="number" suffix="ر.س" aria-label="المبلغ" placeholder="0.00" />;
+  const outcome = useOutcome(); // @outcome
+  return (
+    <Input
+      onValueChange={outcome} // @outcome
+      type="number"
+      suffix="ر.س"
+      aria-label="المبلغ"
+      placeholder="0.00"
+    />
+  );
 }

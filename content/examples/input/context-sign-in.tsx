@@ -14,12 +14,14 @@ import {
 } from "@/components/okui/field";
 import { Input } from "@/components/okui/input";
 import { PasswordInput } from "@/components/okui/password-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // A sign-in form that answers like a server: any password but "okui-2026" is refused, and the
 // field shakes and says so. Editing the field takes the error away.
 export default function InputContextSignInExample() {
+  const outcome = useOutcome(); // @outcome
   const [refused, setRefused] = useState(false);
   const [email, setEmail] = useState<string>();
   return (
@@ -42,6 +44,7 @@ export default function InputContextSignInExample() {
         <Field name="email">
           <FieldLabel>Email</FieldLabel>
           <Input
+            onValueChange={(value) => outcome(value, "input")} // @outcome
             fullWidth
             type="email"
             required
@@ -63,7 +66,9 @@ export default function InputContextSignInExample() {
           {refused ? <FieldError match>That password does not match.</FieldError> : null}
         </Field>
         <Field name="remember" orientation="horizontal">
-          <Checkbox />
+          <Checkbox
+            onCheckedChange={(value) => outcome(value, "checkbox")} // @outcome
+          />
           <FieldContent>
             <FieldLabel>Keep me signed in</FieldLabel>
           </FieldContent>
