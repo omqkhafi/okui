@@ -29,6 +29,7 @@ import {
   FolderTreeIcon,
   Grid02Icon,
   ImageCropIcon,
+  InboxIcon,
   KeyboardIcon,
   Layers01Icon,
   Layout3ColumnIcon,
@@ -119,6 +120,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   // Feedback
   "/components/alert": Alert02Icon,
   "/components/skeleton": LayoutListIcon,
+  "/components/empty-state": InboxIcon,
   "/components/loader": Loading03Icon,
   "/components/toast": Notification03Icon,
   // Overlays

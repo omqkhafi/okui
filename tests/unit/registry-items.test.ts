@@ -76,6 +76,7 @@ describe("registry items", () => {
         "command",
         "trigger-menu",
         "alert",
+        "empty-state",
         "kbd",
         "toast",
         "drawer",
@@ -376,6 +377,22 @@ describe("registry items", () => {
       "class-variance-authority@0.7.1",
     ]);
     expect(byName["kbd"]?.files?.map((file) => file.target)).toEqual(["components/okui/kbd.tsx"]);
+  });
+
+  test("empty-state depends on the foundation, icon and button, and installs one file", () => {
+    expect(byName["empty-state"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+    ]);
+    expect(byName["empty-state"]?.dependencies).toEqual([
+      "@hugeicons/core-free-icons@4.4.0",
+      "class-variance-authority@0.7.1",
+      "motion@15.0.1",
+    ]);
+    expect(byName["empty-state"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/empty-state.tsx",
+    ]);
   });
 
   test("empty-state depends on the foundation, icon and button, and installs one file", () => {

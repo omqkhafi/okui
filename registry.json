@@ -1284,6 +1284,28 @@
       ]
     },
     {
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty State",
+      "description": "What a list, a table or a screen shows when there is nothing to show: six ready-made states in English and Arabic (no results, no data, a failed load, offline, no access and a first visit) that any part can replace, four looks (bare, outline, dashed and soft), three sizes, a vertical or horizontal layout, a media box that takes an icon, an image or an illustration, actions made of Buttons, a fill mode that centers it in a container of any height, a role of status for the states that report a result and none for the rest, a heading level you set, text at 4.5:1 and the edge at 3:1 in light and dark, and an entrance that is only a fade under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@hugeicons/core-free-icons@4.4.0",
+        "class-variance-authority@0.7.1",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/okui/empty-state.tsx"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:component",
       "title": "Toast",

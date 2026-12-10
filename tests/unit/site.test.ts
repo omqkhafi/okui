@@ -318,6 +318,7 @@ describe("navigation and search", () => {
         "/components/matrix",
         "/components/alert",
         "/components/skeleton",
+        "/components/empty-state",
         "/components/loader",
         "/components/toast",
         "/components/tooltip",

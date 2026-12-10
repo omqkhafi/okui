@@ -89,6 +89,7 @@ export const ITEMS = [
   "command",
   "trigger-menu",
   "alert",
+  "empty-state",
   "kbd",
   "toast",
   "drawer",
@@ -260,6 +261,7 @@ import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "$
 import { TriggerMenu, TriggerMenuInput } from "${h.alias}components/okui/trigger-menu";
 import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
+import { EmptyState } from "${h.alias}components/okui/empty-state";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
@@ -473,6 +475,7 @@ function Probe() {
       </Dialog>
       <Button onClick={() => toast.success("Saved", { description: "Your changes are in." })}>Save</Button>
       <Toaster position="bottom-end" closeButton />
+      <EmptyState preset="no-results" size="sm" variant="dashed" />
       <div style={{ height: 80 }}>
         <Resizable>
       <AnnouncementBar

@@ -278,6 +278,19 @@ export type Messages = {
   alertSuccess: string;
   alertWarning: string;
   alertDestructive: string;
+  /** The wording of each ready-made Empty State: the headline and the one-sentence reason. */
+  emptyStateNoResultsTitle: string;
+  emptyStateNoResultsDescription: string;
+  emptyStateNoDataTitle: string;
+  emptyStateNoDataDescription: string;
+  emptyStateErrorTitle: string;
+  emptyStateErrorDescription: string;
+  emptyStateOfflineTitle: string;
+  emptyStateOfflineDescription: string;
+  emptyStateNoAccessTitle: string;
+  emptyStateNoAccessDescription: string;
+  emptyStateFirstUseTitle: string;
+  emptyStateFirstUseDescription: string;
   /** What a screen reader says for each key of a Kbd, by the canonical key name. */
   kbdKeys: {
     command: string;
@@ -650,6 +663,19 @@ export const en: Messages = {
   alertSuccess: "Success",
   alertWarning: "Warning",
   alertDestructive: "Error",
+  emptyStateNoResultsTitle: "No results found",
+  emptyStateNoResultsDescription: "Try a shorter search, or clear the filters.",
+  emptyStateNoDataTitle: "Nothing here yet",
+  emptyStateNoDataDescription: "When there is something to show, it will appear here.",
+  emptyStateErrorTitle: "Something went wrong",
+  emptyStateErrorDescription: "This could not be loaded. Try again in a moment.",
+  emptyStateOfflineTitle: "You are offline",
+  emptyStateOfflineDescription:
+    "Check your connection. This will load again when you are back online.",
+  emptyStateNoAccessTitle: "You do not have access",
+  emptyStateNoAccessDescription: "Ask the owner to give you permission to see this.",
+  emptyStateFirstUseTitle: "Get started",
+  emptyStateFirstUseDescription: "Create your first item to see it here.",
   kbdKeys: {
     command: "Command",
     windows: "Windows",
@@ -1036,6 +1062,18 @@ export const ar: Messages = {
   alertSuccess: "نجاح",
   alertWarning: "تحذير",
   alertDestructive: "خطأ",
+  emptyStateNoResultsTitle: "لا توجد نتائج",
+  emptyStateNoResultsDescription: "جرّب بحثًا أقصر أو امسح عوامل التصفية.",
+  emptyStateNoDataTitle: "لا يوجد شيء هنا بعد",
+  emptyStateNoDataDescription: "عندما يتوفر ما يُعرض سيظهر هنا.",
+  emptyStateErrorTitle: "حدث خطأ ما",
+  emptyStateErrorDescription: "تعذّر التحميل. حاول مرة أخرى بعد قليل.",
+  emptyStateOfflineTitle: "أنت غير متصل",
+  emptyStateOfflineDescription: "تحقق من اتصالك. سيُحمَّل هذا من جديد عند عودة الاتصال.",
+  emptyStateNoAccessTitle: "ليست لديك صلاحية",
+  emptyStateNoAccessDescription: "اطلب من المالك أن يمنحك إذنًا لعرض هذا.",
+  emptyStateFirstUseTitle: "ابدأ من هنا",
+  emptyStateFirstUseDescription: "أنشئ أول عنصر لك ليظهر هنا.",
   kbdKeys: {
     command: "كوماند",
     windows: "ويندوز",
