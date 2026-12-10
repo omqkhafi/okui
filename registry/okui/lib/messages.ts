@@ -257,6 +257,20 @@ export type Messages = {
   alertSuccess: string;
   alertWarning: string;
   alertDestructive: string;
+  /** The name of an announcement bar's region, which several bars on a page can each replace. */
+  announcementRegion: string;
+  /** The name of the button that closes an announcement bar. */
+  announcementClose: string;
+  announcementPrevious: string;
+  announcementNext: string;
+  /** What pressing the toggle does: it stops the announcements from rotating, or starts them again. */
+  announcementPause: string;
+  announcementPlay: string;
+  /** Said before the text of a bar that is not neutral, so its tone is not carried by color alone. */
+  announcementInfo: string;
+  announcementSuccess: string;
+  announcementWarning: string;
+  announcementDestructive: string;
   /** The name of a Resizable handle that was not given one of its own. */
   resizableHandle: string;
   /** The name of the button a Drawer shows in its corner with `showClose`. */
@@ -570,6 +584,16 @@ export const en: Messages = {
   alertSuccess: "Success",
   alertWarning: "Warning",
   alertDestructive: "Error",
+  announcementRegion: "Announcements",
+  announcementClose: "Dismiss announcement",
+  announcementPrevious: "Previous announcement",
+  announcementNext: "Next announcement",
+  announcementPause: "Pause the announcements",
+  announcementPlay: "Rotate the announcements",
+  announcementInfo: "Information",
+  announcementSuccess: "Good news",
+  announcementWarning: "Warning",
+  announcementDestructive: "Important",
   resizableHandle: "Resize panels",
   drawerClose: "Close",
   drawerHandle: "Resize the drawer",
@@ -893,6 +917,16 @@ export const ar: Messages = {
   alertSuccess: "نجاح",
   alertWarning: "تحذير",
   alertDestructive: "خطأ",
+  announcementRegion: "الإعلانات",
+  announcementClose: "إغلاق الإعلان",
+  announcementPrevious: "الإعلان السابق",
+  announcementNext: "الإعلان التالي",
+  announcementPause: "إيقاف تدوير الإعلانات",
+  announcementPlay: "تدوير الإعلانات",
+  announcementInfo: "معلومة",
+  announcementSuccess: "خبر سار",
+  announcementWarning: "تحذير",
+  announcementDestructive: "مهم",
   resizableHandle: "تغيير حجم اللوحات",
   drawerClose: "إغلاق",
   drawerHandle: "تغيير حجم الدرج",

@@ -91,6 +91,7 @@ export const ITEMS = [
   "toast",
   "drawer",
 ] as const;
+  "announcement-bar",
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
 // installed after it.
@@ -259,6 +260,7 @@ import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogD
 import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
+import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
 import { ImageCropper } from "${h.alias}components/okui/image-cropper";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
@@ -471,6 +473,15 @@ function Probe() {
       <Toaster position="bottom-end" closeButton />
       <div style={{ height: 80 }}>
         <Resizable>
+      <AnnouncementBar
+        tone="info"
+        messages={[
+          { id: "a", message: "Version 2 is out.", action: { label: "Read more", href: "#" } },
+          { id: "b", message: "Maintenance on Friday." },
+        ]}
+        controls
+        storageKey="host-probe"
+      />
           <ResizablePanel defaultSize={30} minSize={20} collapsible>
             Files
           </ResizablePanel>

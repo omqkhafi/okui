@@ -37,6 +37,7 @@ import {
   MagicWand01Icon,
   MatrixIcon,
   Menu01Icon,
+  Megaphone01Icon,
   Message01Icon,
   MoreHorizontalIcon,
   Notification03Icon,
@@ -120,6 +121,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/components/tooltip": Comment01Icon,
   "/components/popover": Message01Icon,
   "/components/dialog": BrowserIcon,
+  "/components/announcement-bar": Megaphone01Icon,
   "/components/drawer": PanelBottomIcon,
   "/components/float": PinIcon,
 

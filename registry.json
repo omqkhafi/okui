@@ -1306,6 +1306,30 @@
       ]
     },
     {
+      "name": "announcement-bar",
+      "type": "registry:component",
+      "title": "Announcement Bar",
+      "description": "A slim bar for the whole site, above the header, that says one short thing with at most one action: five tones and three looks that match Alert (a neutral solid bar is the inverted one), three sizes, an icon of the tone or your own, an optional badge, a call to action that is a link or a button made by Button, a countdown that ticks on the second and a close button that collapses the bar so the page below closes the gap. It stays in the page, sticks to the edge of its scroll container or is fixed to the window with the space it leaves kept, on the top or the bottom, edge to edge or as an inset card. A dismissal is remembered in localStorage under a key, for good or for a time, and a new version brings the bar back, with a script that hides a dismissed bar before the first paint. Several announcements rotate on the UI SDK carousel, which stops for the pointer and for focus and never starts for reduced motion, with Previous, Next, a pause toggle and a line that shows the time left. It is a named region that screen readers hear politely only while it is not rotating, text at 4.5:1 and the icon and edge at 3:1 in light and dark, controlled and uncontrolled open and index, and a close that is only a fade under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "class-variance-authority@0.7.1",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/badge"],
+      "files": [
+        {
+          "path": "registry/okui/components/announcement-bar.tsx",
+          "type": "registry:component",
+          "target": "components/okui/announcement-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:component",
       "title": "Dialog",

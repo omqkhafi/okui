@@ -320,6 +320,7 @@ describe("navigation and search", () => {
         "/components/toast",
         "/components/tooltip",
         "/components/popover",
+        "/components/announcement-bar",
         "/components/dialog",
         "/components/drawer",
         "/components/float",

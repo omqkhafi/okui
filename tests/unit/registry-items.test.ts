@@ -78,6 +78,7 @@ describe("registry items", () => {
         "toast",
         "drawer",
         ...themeItems().map((item) => item.name),
+        "announcement-bar",
       ].sort(),
     );
   });
@@ -367,6 +368,35 @@ describe("registry items", () => {
     expect(byName["toast"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/toast.tsx",
     ]);
+  test("announcement-bar depends on the foundation, icon, button and badge, and installs one file", () => {
+    expect(byName["announcement-bar"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+      "@okui/badge",
+    ]);
+    expect(byName["announcement-bar"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+      "class-variance-authority@0.7.1",
+      "motion@15.0.1",
+    ]);
+    expect(byName["announcement-bar"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/announcement-bar.tsx",
+    ]);
+  });
+
+  test("kbd depends on the foundation and the UI SDK, and installs one file", () => {
+    expect(byName["kbd"]?.registryDependencies).toEqual(["@okui/foundation"]);
+    expect(byName["kbd"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "class-variance-authority@0.7.1",
+    ]);
+    expect(byName["kbd"]?.files?.map((file) => file.target)).toEqual(["components/okui/kbd.tsx"]);
+  });
+
   });
 
   test("segmented depends on the foundation, icon and feedback, and installs one file", () => {
