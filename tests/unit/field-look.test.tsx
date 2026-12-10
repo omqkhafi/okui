@@ -15,6 +15,7 @@ import {
   PaginationGoto,
   PaginationPageSize,
 } from "../../registry/okui/components/pagination";
+import { MorphSelect } from "../../registry/okui/components/morph-select";
 import { ScrubInput } from "../../registry/okui/components/scrub-input";
 import { Select, SelectTrigger } from "../../registry/okui/components/select";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
@@ -63,6 +64,7 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   ),
   ExpandingSearch: (p) => <ExpandingSearch label="x" {...p} />,
   ScrubInput: (p) => <ScrubInput aria-label="x" label="x" {...p} />,
+  MorphSelect: (p) => <MorphSelect label="x" items={[{ value: "a", label: "A" }]} {...p} />,
   DateInput: (p) => <DateInput aria-label="x" {...p} />,
   TimeInput: (p) => <TimeInput aria-label="x" {...p} />,
   DatePicker: (p) => <DatePicker aria-label="x" {...p} />,

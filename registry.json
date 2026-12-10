@@ -2129,6 +2129,34 @@
       ]
     },
     {
+      "name": "morph-select",
+      "type": "registry:component",
+      "title": "Morph Select",
+      "description": "A Select whose trigger grows into its own list: the surface opens from the trigger's rectangle to the list's instead of appearing beside it, the trigger's text stays put as the header, and it folds back into the trigger with the chosen label rolling up or down by its place in the list. It grows toward the side with room and keeps the trigger's start or end edge, flipped in right-to-left, with a corner radius that morphs with it, options as data with icons, a second line, a trailing detail, keywords, groups, separators and unavailable rows, a search that replaces the trigger's text (on by itself above eight options) and an Arabic-aware filter, one highlight that glides between rows, the arrow keys, Home, End, Page Up and Page Down, Alt and the up arrow to choose, type-ahead, a letter typed on the closed trigger that starts the search, focus that stays on the trigger and an active-descendant pointer, a bottom sheet on small touch screens, a controlled value and open state, form support, the three looks, six sizes and the states of a field, a polite line that says the choice in English and Arabic, and a plain jump with a short fade under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/loader", "@okui/select"],
+      "files": [
+        {
+          "path": "registry/okui/components/morph-select.tsx",
+          "type": "registry:component",
+          "target": "components/okui/morph-select.tsx"
+        },
+        {
+          "path": "registry/okui/lib/search.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/search.ts"
+        }
+      ]
+    },
+    {
       "name": "inline-edit",
       "type": "registry:component",
       "title": "Inline Edit",

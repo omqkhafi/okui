@@ -721,6 +721,8 @@ export const en: Messages = {
   scrubSet: (text) => `Set to ${text}`,
   scrubCanceled: (text) => `Back to ${text}`,
   showPassword: "Show password",
+  /** Said when a Morph Select takes a choice; `{label}` is its name. */
+  morphSelectChosen: string;
   capsLockOn: "Caps Lock is on",
   generatePassword: "Generate a password",
   copyPassword: "Copy the password",
@@ -1320,6 +1322,7 @@ export const ar: Messages = {
   // The noun follows the count it comes after: one and two have a word of their own, three to ten
   // take the plural, and from eleven on it is singular again.
   ratingStars: (value, max) => {
+  morphSelectChosen: "{label} selected",
     const category = arCount.category(max);
     const noun =
       category === "one"
@@ -1702,3 +1705,4 @@ function merge(base: Record<string, unknown>, changes: Record<string, unknown>) 
   signatureDrawInstead: "ارسم بدلًا من ذلك",
   signatureTypeLabel: "اكتب اسمك",
   signatureTypePlaceholder: "الاسم الكامل",
+  morphSelectChosen: "تم اختيار {label}",

@@ -66,6 +66,7 @@ describe("registry items", () => {
         "loader",
         "radio-group",
         "select",
+        "morph-select",
         "inline-edit",
         "separator",
         "skeleton",
@@ -460,6 +461,25 @@ describe("registry items", () => {
     expect(byName["confirm-morph"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/confirm-morph.tsx",
       "lib/okui/confirm-morph.ts",
+    ]);
+  });
+
+  test("morph-select builds on select, and ships the search helper it shares with command", () => {
+    expect(byName["morph-select"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/loader",
+      "@okui/select",
+    ]);
+    expect(byName["morph-select"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+      "motion@15.0.1",
+    ]);
+    expect(byName["morph-select"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/morph-select.tsx",
+      "lib/okui/search.ts",
     ]);
   });
 

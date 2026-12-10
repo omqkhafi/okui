@@ -1,0 +1,73 @@
+"use client";
+
+import { Clock01Icon, UserIcon } from "@hugeicons/core-free-icons";
+
+import { Icon } from "@/components/okui/icon";
+import { MorphSelect } from "@/components/okui/morph-select";
+
+const status = [
+  { value: "todo", label: "Todo", icon: <Icon icon={Clock01Icon} /> },
+  { value: "progress", label: "In progress", icon: <Icon icon={Clock01Icon} /> },
+  { value: "done", label: "Done", icon: <Icon icon={Clock01Icon} /> },
+];
+const people = [
+  { value: "emma", label: "Emma Collins", icon: <Icon icon={UserIcon} /> },
+  { value: "marcus", label: "Marcus Johnson", icon: <Icon icon={UserIcon} /> },
+];
+const priority = [
+  { value: "high", label: "High" },
+  { value: "medium", label: "Medium" },
+  { value: "low", label: "Low" },
+];
+
+const Row = ({ name, children }: { name: string; children: React.ReactNode }) => (
+  <div className="flex items-center justify-between gap-4 border-t border-border py-2 first:border-t-0">
+    <span className="text-sm">{name}</span>
+    {children}
+  </div>
+);
+
+// A property panel: each value is a pill that opens into its list, and the ones at the end of the
+// row grow toward the start.
+export default function MorphSelectPanelExample() {
+  return (
+    <div className="w-full max-w-sm rounded-(--ok-radius-surface) border border-border px-4 py-2">
+      <Row name="Status">
+        <MorphSelect
+          label="Status"
+          hideLabel
+          fit
+          align="end"
+          size="sm"
+          variant="soft"
+          items={status}
+          defaultValue="progress"
+        />
+      </Row>
+      <Row name="Assignee">
+        <MorphSelect
+          label="Assignee"
+          hideLabel
+          fit
+          align="end"
+          size="sm"
+          variant="soft"
+          items={people}
+          defaultValue="marcus"
+        />
+      </Row>
+      <Row name="Priority">
+        <MorphSelect
+          label="Priority"
+          hideLabel
+          fit
+          align="end"
+          size="sm"
+          variant="soft"
+          items={priority}
+          defaultValue="high"
+        />
+      </Row>
+    </div>
+  );
+}

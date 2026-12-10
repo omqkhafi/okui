@@ -1,0 +1,250 @@
+---
+title: Morph Select
+description: "A Morph Select is a Select whose trigger grows into the list, so the choice opens from the field itself instead of beside it."
+kind: component
+group: components
+category: forms
+order: 9
+parent: /components/select
+item: morph-select
+example: morph-select/basic
+related:
+  - /components/select
+  - /components/segmented
+  - /components/field
+  - /foundation
+---
+
+## Usage {/* #usage */}
+
+A Morph Select picks one value from a list, like a [Select](/components/select), but the list does not appear beside the field. The field itself grows into it: the surface opens from the trigger's rectangle to the list's, the trigger's text stays where it was as the header, and when a choice is made the surface folds back while the chosen label rolls into place. It is the same control with a different way of arriving, so the keys, the form support and the screen reader's view are the Select's.
+
+Use it for a property that is set in place and read at a glance: the status, the assignee or the priority of a record in a side panel, a time zone in a settings row, a field of a form where the list should feel like part of the field.
+
+- **Morph Select or Select.** Use a [Select](/components/select) when the list is long and remote, when several values can be chosen, when you need a combobox you type free text in, or when the field sits in a place that cannot spare room over it. A Morph Select is for one value from a known list of up to a few hundred options.
+- **Morph Select or Segmented.** When there are two to four choices that fit on the page, a [Segmented](/components/segmented) control shows them all at once and needs no opening. A Morph Select is for more choices than fit.
+- **It is not a Menu.** A [Menu](/components/menu) holds actions, and nothing chosen from it is stored. A Morph Select stores a value.
+
+Installing Morph Select also installs Foundation, Icon, Loader and Select, adds `@ui-sdk/react`, `@ui-sdk/core` and `motion`, and ships the search helper `lib/okui/search.ts` that [Command](/components/command) uses as well. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one component file, `morph-select.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, and an app that shows messages wraps its
+  tree in `MessagesProvider`. The installation page shows both.
+</Callout>
+
+```tsx
+import { MorphSelect } from "@/components/okui/morph-select";
+
+<MorphSelect
+  label="Status"
+  items={[
+    { value: "todo", label: "Todo" },
+    { value: "progress", label: "In progress" },
+    { value: "done", label: "Done" },
+  ]}
+  defaultValue="todo"
+  onValueChange={(value, option) => save(value)}
+/>;
+```
+
+Morph Select is built on the Select of OKUI, which is built on the UI SDK Select, so the trigger is a combobox and the list a listbox. It has one export, `MorphSelect`, and takes the options as data. For a layout the data cannot describe, use a Select.
+
+## API reference {/* #api */}
+
+### MorphSelect {/* #api-morph-select */}
+
+<PropsTable>
+
+| Prop                | Type                                                 | Default     | Description                                                                                                                            |
+| ------------------- | ---------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`             | `string`                                             | required    | The visible label, and the name of the trigger and of the list.                                                                        |
+| `hideLabel`         | `boolean`                                            | `false`     | Keeps the label for assistive technology only.                                                                                         |
+| `items`             | `MorphSelectItem[]`                                  | required    | The options in display order: an option, a group `{ label, options }` or a separator `{ type: "separator" }`. See [Items](#api-items). |
+| `value`             | `string \| null`                                     | none        | The chosen value. Pass it to control the select.                                                                                       |
+| `defaultValue`      | `string \| null`                                     | `null`      | The value chosen at first, when uncontrolled. A form reset returns to it.                                                              |
+| `onValueChange`     | `(value, option) => void`                            | none        | Runs when a value is chosen, with the value and its option.                                                                            |
+| `open`              | `boolean`                                            | none        | Controls whether the list is open. `defaultOpen` starts it open, and `onOpenChange(open)` hears every change.                          |
+| `placeholder`       | `string`                                             | built in    | What the trigger shows while nothing is chosen. "Select an option" in the page's language.                                             |
+| `searchable`        | `boolean \| "auto"`                                  | `"auto"`    | Puts a search field in the header, in place of the trigger's text. `"auto"` turns it on above eight options.                           |
+| `searchPlaceholder` | `string`                                             | see text    | The search field's placeholder and name. The localized "Search" when you do not set it.                                                |
+| `panelWidth`        | `number`                                             | `272`       | The width of the open surface in pixels. It is never narrower than the trigger and never wider than the page.                          |
+| `maxListHeight`     | `number`                                             | `296`       | The tallest the list gets, in pixels, before it scrolls. It is also held to the room the page has.                                     |
+| `align`             | `"start" \| "end"`                                   | `"start"`   | Which edge of the trigger stays where it is while the surface grows. It follows the reading direction.                                 |
+| `name`              | `string`                                             | none        | The name the value is submitted under in a form. Without one nothing is submitted.                                                     |
+| `required`          | `boolean`                                            | `false`     | Blocks the form from being submitted until a value is chosen.                                                                          |
+| `disabled`          | `boolean`                                            | `false`     | The select cannot be focused or changed, and its value is not submitted.                                                               |
+| `readOnly`          | `boolean`                                            | `false`     | The select keeps the focus and its value, but opens no list.                                                                           |
+| `invalid`           | `boolean`                                            | `false`     | Marks the choice wrong: the edge turns red and the field shakes once.                                                                  |
+| `loading`           | `boolean`                                            | `false`     | A spinner at the end of the trigger, and of the header while open.                                                                     |
+| `size`              | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | The height of the trigger, and the size of the rows and the text.                                                                      |
+| `variant`           | `"outline" \| "soft" \| "bare"`                      | `"outline"` | The look of the trigger and of the surface, the same three as every field. A `FieldLookProvider` sets it for a whole tree.             |
+| `focusRing`         | `boolean`                                            | `false`     | Draws the soft halo while the trigger has the keyboard focus. A `FieldLookProvider` sets it too.                                       |
+| `fullWidth`         | `boolean`                                            | `false`     | The trigger fills the width of its container. It is `15rem` wide otherwise.                                                            |
+| `fit`               | `boolean`                                            | `false`     | The trigger is as wide as its label, up to `20rem` or the page, like a pill.                                                           |
+| `emptyLabel`        | `ReactNode`                                          | built in    | What the list says when the search finds nothing.                                                                                      |
+| `className`         | `string`                                             | none        | On the trigger's box, so a width or a margin lands where it should.                                                                    |
+
+</PropsTable>
+
+### Items {/* #api-items */}
+
+<PropsTable>
+
+| Prop          | Type        | Default  | Description                                                                                    |
+| ------------- | ----------- | -------- | ---------------------------------------------------------------------------------------------- |
+| `value`       | `string`    | required | What the value becomes when the option is chosen.                                              |
+| `label`       | `string`    | required | The text in the list and in the trigger, which typing and the search match.                    |
+| `icon`        | `ReactNode` | none     | Before the label, in the list and in the trigger once chosen. Use an [Icon](/components/icon). |
+| `meta`        | `string`    | none     | A short detail at the end of the row, such as a count or an offset. The search matches it.     |
+| `description` | `string`    | none     | A second, quieter line under the label.                                                        |
+| `keywords`    | `string`    | none     | More words the search matches, separated by spaces, such as `"switzerland"` for Zurich.        |
+| `disabled`    | `boolean`   | `false`  | Keeps the option from being chosen. The keyboard and the pointer skip it.                      |
+
+</PropsTable>
+
+A group is `{ label, options }` and hides while none of its options show. A separator is `{ type: "separator" }`, a line that screen readers skip.
+
+### Styling {/* #api-styling */}
+
+The surface reads these tokens from Foundation. Set them on a container to change every Morph Select in it.
+
+| Token                   | Default | What it does                                                                                                    |
+| ----------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
+| `--ok-dur-modal`        | `300ms` | How long the surface takes to grow. It folds back in the exit ratio of a popup. It is 1ms under reduced motion. |
+| `--ok-popup-exit-ratio` | `0.65`  | How much of that the fold takes.                                                                                |
+| `--ok-radius-surface`   | theme   | The radius the surface ends at. It starts at the radius of the trigger and changes smoothly between them.       |
+
+## Anatomy {/* #anatomy */}
+
+A status field with two groups. Open it with a press, Enter, Space or an arrow key: the surface grows out of the trigger over the page, and the row of the chosen status is highlighted. Move with the arrow keys, press Enter, and it folds back into the trigger with the new status rolling in. Escape closes it without choosing and gives the focus back to the trigger.
+
+<ComponentPreview name="morph-select/basic" />
+
+The trigger keeps its place in the page the whole time, so nothing around it moves. The surface is drawn over it, in the top layer, so no container clips it.
+
+## Options {/* #options */}
+
+### Groups, details and keywords {/* #groups */}
+
+Give `items` as groups and separators, and each option a `meta` for a trailing detail and `keywords` for words the search should also match. The search narrows the rows and hides the groups that are left empty.
+
+<ComponentPreview name="morph-select/groups" />
+
+### Icons, descriptions and unavailable rows {/* #people */}
+
+An option can have an `icon`, a `description` for a second line and `disabled`. The icon of the chosen option also shows in the trigger. A disabled option is skipped by the keys and the pointer.
+
+<ComponentPreview name="morph-select/people" />
+
+## Search {/* #search */}
+
+With a search, the header turns into a field: the surface grows around a text field where the trigger's text was, and typing narrows the list. The arrow keys still move the highlight while focus stays in the field, and closing the list clears the text. With `"auto"`, the default, it turns on above eight options. Without it, typing a letter jumps to the next option that starts with it. On a closed trigger with a search, a letter opens the list and starts the search with it.
+
+The search ignores case, accents and Arabic diacritics, treats every form of alef and hamza as one letter, and looks at the label, the `meta` and the `keywords`. It sorts the best matches first.
+
+<ComponentPreview name="morph-select/search" />
+
+## Placement {/* #placement */}
+
+The surface grows down from the trigger, and up when there is no room below, with the header staying over the trigger either way. `align` is the edge that stays put: `"start"` grows toward the end of the line and `"end"` toward the start. Both follow the reading direction, so in Arabic `"start"` grows toward the left. Use `"end"` for a trigger at the end of a row, so the surface stays inside the page.
+
+`fit` sizes the trigger to its label, like a pill. The open surface is as wide as `panelWidth`, never narrower than the trigger and never wider than the page.
+
+<ComponentPreview name="morph-select/align" />
+
+### A property panel {/* #panel */}
+
+Several pills in one panel, each opening into its own list.
+
+<ComponentPreview name="morph-select/panel" />
+
+## Controlling it {/* #controlled */}
+
+Pass `value` and `onValueChange` to hold the choice yourself, and `open` and `onOpenChange` to open and close it from outside. `onValueChange` receives the value and its option.
+
+<ComponentPreview name="morph-select/controlled" />
+
+### Forms {/* #form */}
+
+Give it a `name` and its value is submitted with the form. `required` blocks the submit until something is chosen, with the browser's own message, and a form reset goes back to `defaultValue`.
+
+<ComponentPreview name="morph-select/form" />
+
+## Looks {/* #looks */}
+
+### Variants and the focus ring {/* #variants */}
+
+The three looks every field has: `outline`, with an edge and a light fill, `soft`, with a fill and no edge, and `bare`, with no box, where the text slides in as the surface opens. The surface grows from the look the trigger has. The focus halo is off unless `focusRing` asks for it.
+
+<ComponentPreview name="morph-select/looks" />
+
+### Sizes {/* #sizes */}
+
+`size` sets the height of the trigger from the control tokens, so it sits level with an Input and a Button, and the size of the rows and the text. The header has the trigger's height exactly, so the text does not move when the list opens.
+
+<ComponentPreview name="morph-select/sizes" />
+
+### States {/* #states */}
+
+A disabled select cannot be focused. A read-only one keeps its focus and its value but opens no list. `loading` shows a spinner in the trigger and in the header, and `invalid` turns the edge red and shakes the field once.
+
+<ComponentPreview name="morph-select/states" />
+
+## Accessibility {/* #accessibility */}
+
+- The trigger is a `combobox` with `aria-haspopup="listbox"` and `aria-expanded`, and the list is a `listbox` of `option`s with `aria-selected`, named by the label. Groups are named by their headings.
+- Focus stays on the trigger while the list is open, and the trigger points at the highlighted option with `aria-activedescendant`. With a search, focus moves to the search field, which then holds the highlight the same way.
+- Escape closes the list and returns the focus to the trigger. Tab closes it and moves on without choosing.
+- The header is a picture of the trigger, which is still there under it, so it is hidden from screen readers. When there is a search, the field in it is a real control and has a name.
+- A polite line says the choice after it is made, "Zurich selected", in English or Arabic. The search says how many results there are, or that there are none.
+- The animation never takes anything away: the list is in the page, readable and reachable, from the first frame. Under reduced motion the surface jumps to its size and the label does not roll; only a short fade is left.
+- Text meets 4.5:1 and the edge and the focus ring meet 3:1, in light and dark, in every look.
+- On a small touch screen it opens as a bottom sheet, as a Select does, because a list that grows over a thumb is hard to reach. The sheet has the list, and the search when there is one.
+
+### Keyboard {/* #keyboard */}
+
+| Key                                                         | Does                                                                                             |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| <kbd>Enter</kbd> <kbd>Space</kbd> <kbd>↓</kbd> <kbd>↑</kbd> | Open the list on the chosen option. When it is open, Enter and Space choose the one highlighted. |
+| <kbd>↓</kbd> <kbd>↑</kbd>                                   | Move the highlight, skipping options that are disabled.                                          |
+| <kbd>Page Down</kbd> <kbd>Page Up</kbd>                     | Move eight options at a time.                                                                    |
+| <kbd>Home</kbd> <kbd>End</kbd>                              | Move to the first or the last option. On a closed trigger they open the list on it.              |
+| <kbd>Alt</kbd> + <kbd>↑</kbd>                               | Choose the highlighted option and close.                                                         |
+| Letters                                                     | Jump to the next option that starts with them, or start the search when there is one.            |
+| <kbd>Esc</kbd>                                              | Closes the list without choosing, and returns the focus to the trigger.                          |
+| <kbd>Tab</kbd>                                              | Closes the list and moves the focus on.                                                          |
+
+## Motion {/* #motion */}
+
+The surface is drawn under a header and a list that are already at their final size, and clipped to it, so nothing in them is laid out again while it grows. It grows by moving its four edges from the trigger's to the popup's and its corner radius from the trigger's to the surface's, over `--ok-dur-modal` with an ease-out curve, and it folds back in the exit ratio of that while it fades. One highlight glides between the rows. The chosen label in the header rolls up when the new option is later in the list and down when it is earlier.
+
+Under reduced motion the durations are 1ms, so the surface jumps to its size, the highlight jumps between rows and the label changes with a short fade.
+
+## RTL {/* #rtl */}
+
+- The surface keeps the trigger's start edge, or its end edge with `align="end"`, in either direction, and grows toward the other one.
+- The clip that holds the surface swaps its inline edges in a right-to-left page, so the growth always starts at the trigger.
+- Row padding, the icon column and the detail at the end use logical properties, and the arrow keys behave as the list is laid out.
+- Labels, details and the search work in Arabic: a name typed without the hamza finds the name written with it.
+
+## FAQ {/* #faq */}
+
+### What is the difference between Morph Select and Select? {/* #faq-1 */}
+
+Only how the list arrives. A Select opens its list beside the field. A Morph Select grows the field into the list and folds it back, and it keeps to one value from a known list. The keys, the form support and the accessibility are the same.
+
+### Can it choose several values? {/* #faq-2 */}
+
+No. Use a Select with multiple, or a combobox with chips, when more than one value can be chosen.
+
+### Why does the list not open as a dropdown on a phone? {/* #faq-3 */}
+
+On a small touch screen it opens as a bottom sheet, as a Select does, so the options are within reach of a thumb. The morph is for a pointer and a keyboard.
+
+### Does it work when the trigger is near the edge of the page? {/* #faq-4 */}
+
+Yes. Set align to end for a trigger at the end of a row, and the surface grows toward the start. When there is no room below, it grows upward and keeps the header over the trigger.
+
+### How do I turn the search off? {/* #faq-5 */}
+
+Set searchable to false. With the default of auto, the search appears only when there are more than eight options.
