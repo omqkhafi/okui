@@ -19,15 +19,17 @@ related:
 
 <PropsTable>
 
-| Prop             | Type                       | Default  | Description                                                                                          |
-| ---------------- | -------------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
-| `autoResize`     | `boolean`                  | `true`   | Grows with the text between the minimum and maximum tokens.                                          |
-| `fullWidth`      | `boolean`                  | `false`  | Fills the width of its container. Left out, the width is `20rem`.                                    |
-| `dir`            | `"ltr" \| "rtl" \| "auto"` | `"auto"` | Follows the first strong letter typed. Set it to override.                                           |
-| `alwaysLeft`     | `boolean`                  | `false`  | Keeps the text reading left to right and at the left, whatever the language. An explicit `dir` wins. |
-| `onValueChange`  | `(value: string) => void`  | none     | Called with the new text. An extra: `onChange` works as in HTML.                                     |
-| `submitShortcut` | `"enter" \| "mod+enter"`   | none     | Which keys submit. With `"enter"`, Shift+Enter adds a line.                                          |
-| `onSubmit`       | `(value: string) => void`  | none     | Called by the shortcut with the text. Without it, the form is submitted.                             |
+| Prop             | Type                                                 | Default     | Description                                                                                                                           |
+| ---------------- | ---------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `autoResize`     | `boolean`                                            | `true`      | Grows with the text between the minimum and maximum tokens.                                                                           |
+| `fullWidth`      | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`.                                                                     |
+| `size`           | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | The minimum height, scaled from `--ok-textarea-min`: 3, 3.5, 4, 5, 6 or 7rem. The radius and the text follow the size as on an Input. |
+| `variant`        | `"outline" \| "soft" \| "bare"`                      | `"outline"` | The look: an edge and a light fill, a fill with no edge, or no box at all.                                                            |
+| `dir`            | `"ltr" \| "rtl" \| "auto"`                           | `"auto"`    | Follows the first strong letter typed. Set it to override.                                                                            |
+| `alwaysLeft`     | `boolean`                                            | `false`     | Keeps the text reading left to right and at the left, whatever the language. An explicit `dir` wins.                                  |
+| `onValueChange`  | `(value: string) => void`                            | none        | Called with the new text. An extra: `onChange` works as in HTML.                                                                      |
+| `submitShortcut` | `"enter" \| "mod+enter"`                             | none        | Which keys submit. With `"enter"`, Shift+Enter adds a line.                                                                           |
+| `onSubmit`       | `(value: string) => void`                            | none        | Called by the shortcut with the text. Without it, the form is submitted.                                                              |
 
 </PropsTable>
 
@@ -64,6 +66,64 @@ A textarea with text has a slightly stronger background.
 
 <ComponentPreview name="textarea/filled" />
 
+### Controlled {/* #controlled */}
+
+<ComponentPreview name="textarea/controlled" />
+
+### In a form {/* #form */}
+
+The textarea submits with its form and returns to its default on reset.
+
+<ComponentPreview name="textarea/form" />
+
+## Variants {/* #variants */}
+
+`outline` is the field with an edge and a light fill, and it draws the soft halo on keyboard focus. `soft` has no edge, only a fill; the edge comes back only when the field is invalid. `bare` is the text alone, with no edge, fill, radius or inline padding, for a container of your own, so that container has to show the focus. Hover and focus draw no edge and no halo on `soft` or `bare`.
+
+### Outline {/* #variant-outline */}
+
+<ComponentPreview name="textarea/variant-outline" />
+
+### Soft {/* #variant-soft */}
+
+<ComponentPreview name="textarea/variant-soft" />
+
+### Bare {/* #variant-bare */}
+
+<ComponentPreview name="textarea/variant-bare" />
+
+## Sizes {/* #sizes */}
+
+A textarea has a minimum height and grows with its text, so each size scales the minimum from `--ok-textarea-min`: 3rem for `xs`, 3.5rem for `sm`, 4rem by default, 5rem for `lg`, 6rem for `xl` and 7rem for `2xl`. The maximum stays `--ok-textarea-max`. The radius scales with the size, from `--ok-radius-control-xs` to `--ok-radius-control-2xl`, and the text is `text-base` below the `md` breakpoint, so mobile browsers do not zoom on focus.
+
+### Tiny {/* #size-xs */}
+
+<ComponentPreview name="textarea/size-xs" />
+
+### Small {/* #size-sm */}
+
+<ComponentPreview name="textarea/size-sm" />
+
+### Default {/* #size-default */}
+
+<ComponentPreview name="textarea/size-default" />
+
+### Large {/* #size-lg */}
+
+<ComponentPreview name="textarea/size-lg" />
+
+### Extra large {/* #size-xl */}
+
+<ComponentPreview name="textarea/size-xl" />
+
+### 2× large {/* #size-2xl */}
+
+<ComponentPreview name="textarea/size-2xl" />
+
+## Height {/* #height */}
+
+A textarea grows with its text, or keeps one height.
+
 ### Growing {/* #grow */}
 
 It grows with its text, from `--ok-textarea-min` (4rem) to `--ok-textarea-max` (16rem), and then scrolls. Growth follows typing, paste, a form reset and a change of width.
@@ -75,6 +135,8 @@ It grows with its text, from `--ok-textarea-min` (4rem) to `--ok-textarea-max` (
 `autoResize={false}` turns growth off. The textarea then keeps its height and the user can resize it.
 
 <ComponentPreview name="textarea/fixed" />
+
+## States {/* #states */}
 
 ### Disabled {/* #disabled */}
 
@@ -92,23 +154,13 @@ A read-only textarea stays focusable and keeps full-contrast text, with no input
 
 <ComponentPreview name="textarea/invalid" />
 
-### Controlled {/* #controlled */}
-
-<ComponentPreview name="textarea/controlled" />
-
-### In a form {/* #form */}
-
-The textarea submits with its form and returns to its default on reset.
-
-<ComponentPreview name="textarea/form" />
-
-### Submit shortcut {/* #submit-shortcut */}
+## Submit shortcut {/* #submit-shortcut */}
 
 `submitShortcut` and `onSubmit` are extras for message boxes. The shortcut does not run while an input method is composing, so confirming a candidate in an Arabic or CJK keyboard never sends.
 
 <ComponentPreview name="textarea/submit-shortcut" />
 
-### Always left {/* #always-left */}
+## Always left {/* #always-left */}
 
 `alwaysLeft` keeps the text reading left to right and at the left, whatever the language of the page or of what is typed. Use it for code, JSON or a list of links, which are not language. It works like `alwaysLeft` on an Input, where email, phone, link, number and password fields have it without being asked. An explicit `dir` wins.
 

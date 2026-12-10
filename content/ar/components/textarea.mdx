@@ -19,15 +19,17 @@ related:
 
 <PropsTable>
 
-| الخاصية          | النوع                      | الافتراضي | الوصف                                                                                      |
-| ---------------- | -------------------------- | --------- | ------------------------------------------------------------------------------------------ |
-| `autoResize`     | `boolean`                  | `true`    | تنمو مع النص بين رمزَي الحد الأدنى والأقصى.                                                 |
-| `fullWidth`      | `boolean`                  | `false`   | يملأ عرض حاويته. وبدونها يكون العرض `20rem`.                                               |
-| `dir`            | `"ltr" \| "rtl" \| "auto"` | `"auto"`  | تتبع أول حرف قوي يُكتب. اضبطها للتجاوز.                                                     |
-| `alwaysLeft`     | `boolean`                  | `false`   | يُبقي النص يُقرأ من اليسار إلى اليمين وعند اليسار مهما كانت اللغة. وإن حُدّد `dir` فهو الأولى. |
-| `onValueChange`  | `(value: string) => void`  | لا شيء    | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML.                                   |
-| `submitShortcut` | `"enter" \| "mod+enter"`   | لا شيء    | المفاتيح التي ترسل. مع `"enter"` يضيف Shift+Enter سطرًا.                                    |
-| `onSubmit`       | `(value: string) => void`  | لا شيء    | يستدعيها الاختصار بالنص. وبدونها يُرسَل النموذج.                                             |
+| الخاصية          | النوع                                                | الافتراضي   | الوصف                                                                                                                                |
+| ---------------- | ---------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `autoResize`     | `boolean`                                            | `true`      | تنمو مع النص بين رمزَي الحد الأدنى والأقصى.                                                                                           |
+| `fullWidth`      | `boolean`                                            | `false`     | يملأ عرض حاويته. وبدونها يكون العرض `20rem`.                                                                                         |
+| `size`           | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | الحد الأدنى للارتفاع، مقيسًا من `--ok-textarea-min`: 3 أو 3.5 أو 4 أو 5 أو 6 أو 7rem. ويتبع نصف القطر والنص الحجم كما في حقل الإدخال. |
+| `variant`        | `"outline" \| "soft" \| "bare"`                      | `"outline"` | الشكل: حافة وتعبئة خفيفة، أو تعبئة بلا حافة، أو بلا صندوق إطلاقًا.                                                                    |
+| `dir`            | `"ltr" \| "rtl" \| "auto"`                           | `"auto"`    | تتبع أول حرف قوي يُكتب. اضبطها للتجاوز.                                                                                               |
+| `alwaysLeft`     | `boolean`                                            | `false`     | يُبقي النص يُقرأ من اليسار إلى اليمين وعند اليسار مهما كانت اللغة. وإن حُدّد `dir` فهو الأولى.                                           |
+| `onValueChange`  | `(value: string) => void`                            | لا شيء      | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML.                                                                             |
+| `submitShortcut` | `"enter" \| "mod+enter"`                             | لا شيء      | المفاتيح التي ترسل. مع `"enter"` يضيف Shift+Enter سطرًا.                                                                              |
+| `onSubmit`       | `(value: string) => void`                            | لا شيء      | يستدعيها الاختصار بالنص. وبدونها يُرسَل النموذج.                                                                                       |
 
 </PropsTable>
 
@@ -64,6 +66,64 @@ import { Textarea } from "@/components/okui/textarea";
 
 <ComponentPreview name="textarea/filled" />
 
+### مضبوطة {/* #controlled */}
+
+<ComponentPreview name="textarea/controlled" />
+
+### داخل نموذج {/* #form */}
+
+تُرسَل منطقة النص مع نموذجها، وتعود إلى قيمتها الافتراضية عند إعادة التعيين.
+
+<ComponentPreview name="textarea/form" />
+
+## الأشكال {/* #variants */}
+
+`outline` حقل بحافة وتعبئة خفيفة، ويرسم هالة التركيز الناعمة عند التركيز بلوحة المفاتيح. و`soft` بلا حافة، تعبئة فقط، وتعود الحافة إذا كان الحقل غير صالح. و`bare` النص وحده بلا حافة ولا تعبئة ولا استدارة ولا حشوة أفقية، لحاوية خاصة بك، فعلى تلك الحاوية أن تُظهر التركيز. ولا يرسم التمرير ولا التركيز حافة أو هالة على `soft` أو `bare`.
+
+### محدّد {/* #variant-outline */}
+
+<ComponentPreview name="textarea/variant-outline" />
+
+### ناعم {/* #variant-soft */}
+
+<ComponentPreview name="textarea/variant-soft" />
+
+### مجرّد {/* #variant-bare */}
+
+<ComponentPreview name="textarea/variant-bare" />
+
+## الأحجام {/* #sizes */}
+
+لمنطقة النص حدّ أدنى للارتفاع وتنمو مع نصها، فيقيس كل حجم الحد الأدنى من `--ok-textarea-min`: 3rem لـ`xs` و3.5rem لـ`sm` و4rem افتراضيًا و5rem لـ`lg` و6rem لـ`xl` و7rem لـ`2xl`. ويبقى الأقصى `--ok-textarea-max`. ويكبر نصف القطر مع الحجم، من `--ok-radius-control-xs` إلى `--ok-radius-control-2xl`، والنص `text-base` دون نقطة التوقف `md` فلا تكبّر متصفحات الجوال عند التركيز.
+
+### صغير جدًا {/* #size-xs */}
+
+<ComponentPreview name="textarea/size-xs" />
+
+### صغير {/* #size-sm */}
+
+<ComponentPreview name="textarea/size-sm" />
+
+### افتراضي {/* #size-default */}
+
+<ComponentPreview name="textarea/size-default" />
+
+### كبير {/* #size-lg */}
+
+<ComponentPreview name="textarea/size-lg" />
+
+### كبير جدًا {/* #size-xl */}
+
+<ComponentPreview name="textarea/size-xl" />
+
+### ضخم {/* #size-2xl */}
+
+<ComponentPreview name="textarea/size-2xl" />
+
+## الارتفاع {/* #height */}
+
+تنمو منطقة النص مع نصها، أو تُبقي ارتفاعًا واحدًا.
+
 ### نامية {/* #grow */}
 
 تنمو مع نصها من `--ok-textarea-min` (‏4rem) إلى `--ok-textarea-max` (‏16rem)، ثم تتمرّر. ويتبع النمو الكتابة واللصق وإعادة تعيين النموذج وتغيّر العرض.
@@ -75,6 +135,8 @@ import { Textarea } from "@/components/okui/textarea";
 يوقف `autoResize={false}` النمو. فتحتفظ منطقة النص بارتفاعها، ويستطيع المستخدم تغيير حجمها.
 
 <ComponentPreview name="textarea/fixed" />
+
+## الحالات {/* #states */}
 
 ### معطّلة {/* #disabled */}
 
@@ -92,23 +154,13 @@ import { Textarea } from "@/components/okui/textarea";
 
 <ComponentPreview name="textarea/invalid" />
 
-### مضبوطة {/* #controlled */}
-
-<ComponentPreview name="textarea/controlled" />
-
-### داخل نموذج {/* #form */}
-
-تُرسَل منطقة النص مع نموذجها، وتعود إلى قيمتها الافتراضية عند إعادة التعيين.
-
-<ComponentPreview name="textarea/form" />
-
-### اختصار الإرسال {/* #submit-shortcut */}
+## اختصار الإرسال {/* #submit-shortcut */}
 
 `submitShortcut` و`onSubmit` إضافتان لصناديق الرسائل. ولا يعمل الاختصار أثناء تركيب نص بطريقة إدخال، فلا يُرسِل تأكيد مرشّح في لوحة مفاتيح عربية أو صينية أو يابانية.
 
 <ComponentPreview name="textarea/submit-shortcut" />
 
-### دائمًا إلى اليسار {/* #always-left */}
+## دائمًا إلى اليسار {/* #always-left */}
 
 يُبقي `alwaysLeft` النص يُقرأ من اليسار إلى اليمين وعند اليسار، مهما كانت لغة الصفحة أو لغة ما يُكتب. استعمله للشيفرة أو JSON أو قائمة روابط، فهي ليست لغة. ويعمل مثل `alwaysLeft` في حقل الإدخال Input، حيث تكون له حقول البريد والهاتف والرابط والرقم وكلمة المرور دون طلب. وإن حُدّد `dir` صراحةً فهو الأولى.
 

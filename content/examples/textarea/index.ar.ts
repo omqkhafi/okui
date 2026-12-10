@@ -10,7 +10,16 @@ import ExampleForm from "./form.ar";
 import ExampleGrow from "./grow.ar";
 import ExampleInvalid from "./invalid.ar";
 import ExampleReadOnly from "./read-only.ar";
+import ExampleSize2xl from "./size-2xl.ar";
+import ExampleSizeDefault from "./size-default.ar";
+import ExampleSizeLg from "./size-lg.ar";
+import ExampleSizeSm from "./size-sm.ar";
+import ExampleSizeXl from "./size-xl.ar";
+import ExampleSizeXs from "./size-xs.ar";
 import ExampleSubmitShortcut from "./submit-shortcut.ar";
+import ExampleVariantBare from "./variant-bare.ar";
+import ExampleVariantOutline from "./variant-outline.ar";
+import ExampleVariantSoft from "./variant-soft.ar";
 
 export const examples = {
   "always-left": ExampleAlwaysLeft,
@@ -23,5 +32,14 @@ export const examples = {
   grow: ExampleGrow,
   invalid: ExampleInvalid,
   "read-only": ExampleReadOnly,
+  "size-2xl": ExampleSize2xl,
+  "size-default": ExampleSizeDefault,
+  "size-lg": ExampleSizeLg,
+  "size-sm": ExampleSizeSm,
+  "size-xl": ExampleSizeXl,
+  "size-xs": ExampleSizeXs,
   "submit-shortcut": ExampleSubmitShortcut,
+  "variant-bare": ExampleVariantBare,
+  "variant-outline": ExampleVariantOutline,
+  "variant-soft": ExampleVariantSoft,
 } as const;
