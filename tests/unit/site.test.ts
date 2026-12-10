@@ -300,6 +300,7 @@ describe("navigation and search", () => {
         "/components/loader",
         "/components/tooltip",
         "/components/popover",
+        "/components/toast",
         "/components/float",
         "/themes",
         "/themes/generator",

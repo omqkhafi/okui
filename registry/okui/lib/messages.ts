@@ -158,6 +158,12 @@ export type Messages = {
   meterNeedsName: string;
   /** The name of the button a Popover shows in its corner with `showClose`. */
   popoverClose: string;
+  /** The name of the region that holds the toasts, a landmark while there are any. */
+  toastRegion: string;
+  /** The name of the button that closes a toast and has no text of its own. */
+  toastClose: string;
+  /** What screen readers hear once a toast's button has been working for a second. */
+  toastPending: string;
   /** The name of a Resizable handle that was not given one of its own. */
   resizableHandle: string;
   /** The name of a Color picker that has no label of its own. */
@@ -369,6 +375,9 @@ export const en: Messages = {
     "The inline look is horizontal and the ruler look is one thumb on a horizontal track; a Slider with children keeps its default look.",
   meterNeedsName: "A Meter needs a label or an aria-label to be read by a screen reader.",
   popoverClose: "Close",
+  toastRegion: "Notifications",
+  toastClose: "Close",
+  toastPending: "Still working",
   resizableHandle: "Resize panels",
   colorPicker: "Color",
   colorChannel: {
@@ -578,6 +587,9 @@ export const ar: Messages = {
     "الشكل المضمَّن أفقي، والمسطرة مقبض واحد على مسار أفقي، والشريط الذي له أبناء يبقى على شكله الافتراضي.",
   meterNeedsName: "يحتاج المقياس (Meter) إلى label أو aria-label ليقرأه قارئ الشاشة.",
   popoverClose: "إغلاق",
+  toastRegion: "الإشعارات",
+  toastClose: "إغلاق",
+  toastPending: "ما زال العمل جاريًا",
   resizableHandle: "تغيير حجم اللوحات",
   colorPicker: "اللون",
   colorChannel: {

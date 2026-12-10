@@ -75,6 +75,7 @@ export const ITEMS = [
   "loader",
   "tooltip",
   "popover",
+  "toast",
 ] as const;
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
@@ -234,6 +235,7 @@ import { Separator } from "${h.alias}components/okui/separator";
 import { Switch } from "${h.alias}components/okui/switch";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigger } from "${h.alias}components/okui/tooltip";
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "${h.alias}components/okui/popover";
+import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
@@ -365,6 +367,8 @@ function Probe() {
           <PopoverClose render={<Button size="sm" />}>Done</PopoverClose>
         </PopoverContent>
       </Popover>
+      <Button onClick={() => toast.success("Saved", { description: "Your changes are in." })}>Save</Button>
+      <Toaster position="bottom-end" closeButton />
       <div style={{ height: 80 }}>
         <Resizable>
           <ResizablePanel defaultSize={30} minSize={20} collapsible>

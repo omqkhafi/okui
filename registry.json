@@ -1116,6 +1116,28 @@
       ]
     },
     {
+      "name": "toast",
+      "type": "registry:component",
+      "title": "Toast",
+      "description": "A short message that something happened, shown in a stack on the edge of the page and gone by itself: a title, a description, an action such as Undo with a pending state, a cancel button and a close button, made from anywhere with toast(), toast.success, error, warning, info and loading, toast.promise, update and dismiss, with an id, a duration per toast or per toaster, a toast that stays until dismissed, six positions (start and end follow the page direction), a stack that opens on hover and focus with a limit on how many show, swipe to dismiss toward the edge it sits on, timers that pause on hover, focus and a hidden page, announcements by a screen reader (assertive for errors), an F6 shortcut into the stack, a second toaster with toasts of its own, and an enter, exit and stack motion that is a fade only under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/toast.tsx",
+          "type": "registry:component",
+          "target": "components/okui/toast.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:component",
       "title": "Resizable",
