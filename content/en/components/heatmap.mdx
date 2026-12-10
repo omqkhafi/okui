@@ -1,0 +1,284 @@
+---
+title: Heatmap
+description: A Heatmap shows values as colors, a year of days drawn as weeks like a contribution graph, with each day shaded by the size of its value, a scale that tells above zero from below it, shapes, patterns, a legend and days that can be chosen with the arrow keys.
+kind: component
+group: components
+order: 18.7
+category: display
+status: new
+item: heatmap
+example: heatmap/overview
+related:
+  - /components/card
+  - /components/badge
+  - /components/calendar
+  - /components/matrix
+---
+
+## Usage {/* #usage */}
+
+A Heatmap shows a value for each day as a color, so patterns show before any number is read. It draws a year of days as a grid of weeks, the way a contribution graph does: activity, orders, visits, workouts. Use it when the shape of the data matters more than each figure. For a grid of rows and columns, such as months across years, use a [Matrix](/components/matrix). To show one figure, use a [Badge](/components/badge) or text. To choose a date, use [Calendar](/components/calendar).
+
+Installing Heatmap also installs Foundation, Feedback and Heat, a small `lib/okui/heat.ts` that works out the colors, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `heatmap.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Heatmap } from "@/components/okui/heatmap";
+
+const data = { "2026-03-14": 4, "2026-03-15": 9 };
+
+<Heatmap data={data} year={2026} aria-label="Contributions" />;
+```
+
+`data` is an object by date, `"2026-03-14"`, or a list of `{ date, value }`. The days shown are the whole `year`, or the range from `from` to `to`, or the span of the data. A day with no value is an empty cell.
+
+Cells are shaded from the background of the page toward a mid tone of the color, so the colors follow the theme and read in light and dark. With the `diverging` scale, a value above zero takes the tone, teal by default, and one below it takes `negativeTone`, rose by default: a quieter pair than green and red, which sit better in a calm theme.
+
+## API reference {/* #api */}
+
+### Heatmap {/* #api-heatmap */}
+
+The props of Heatmap.
+
+<PropsTable>
+
+| Prop              | Type                                                   | Default                             | Description                                                                                                                                                                       |
+| ----------------- | ------------------------------------------------------ | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scale`           | `"sequential" \| "diverging"`                          | `"sequential"`                      | `sequential` shades by size alone. `diverging` colors above zero with `tone` and below it with `negativeTone`.                                                                    |
+| `tone`            | `HeatTone`                                             | `"accent"`, `"teal"` when diverging | The color of the shades: `accent`, `teal`, `rose`, `success`, `info`, `warning`, `destructive` or `neutral`. `accent` is the accent of your theme.                                |
+| `negativeTone`    | `HeatTone`                                             | `"rose"`                            | With `diverging`, the color below zero.                                                                                                                                           |
+| `shape`           | `"square" \| "rounded" \| "circle"`                    | `"rounded"`                         | The shape of a cell: sharp corners, the theme's own small radius, or fully round.                                                                                                 |
+| `gap`             | `number`                                               | `3`                                 | The space between cells, in pixels.                                                                                                                                               |
+| `max`             | `number`                                               | the largest                         | The size that takes the darkest shade. Set it to compare two heatmaps on one scale.                                                                                               |
+| `showValues`      | `boolean \| number`                                    | `false`                             | Writes the value in its day: every day with `true`, or those at or above the size you give. The days must be large enough, so set `cellSize`.                                     |
+| `format`          | `(value) => string`                                    | a number                            | How a value is written in a cell's name and in the label.                                                                                                                         |
+| `formatCell`      | `(value) => string`                                    | `format`                            | How a value is written inside a cell.                                                                                                                                             |
+| `tooltip`         | `boolean`, or a function                               | `true`                              | A label above the day under the pointer or focus. It takes a function to write what it says.                                                                                      |
+| `activeScale`     | `number`                                               | `1.2`                               | How much the cell under the pointer grows, 1 for not at all.                                                                                                                      |
+| `inactiveOpacity` | `number`                                               | `1`                                 | How faint the other cells go while one is under the pointer or focus.                                                                                                             |
+| `loading`         | `boolean`                                              | `false`                             | Shows a pulsing placeholder in place of the data and marks the heatmap busy.                                                                                                      |
+| `loadingLabel`    | `ReactNode \| false`                                   | Loading                             | What the placeholder says over the grid, and `false` for nothing.                                                                                                                 |
+| `selectable`      | `boolean`                                              | `false`                             | Makes the cells buttons, one of which can be chosen.                                                                                                                              |
+| `locale`          | `string`                                               | the page's                          | The language of the names, the dates and the numbers.                                                                                                                             |
+| `aria-label`      | `string`                                               | none                                | Names the heatmap. Give it, or `aria-labelledby`, so a screen reader knows what it shows.                                                                                         |
+| `className`       | `string`                                               | none                                | Classes for the root.                                                                                                                                                             |
+| `data`            | `{ date, value }[] \| Record`                          | none                                | A value for each day that has one.                                                                                                                                                |
+| `year`            | `number`                                               | none                                | Shows that whole year.                                                                                                                                                            |
+| `from`, `to`      | `string`                                               | the data                            | The first and last day shown, `"2026-01-01"`. They win over `year`.                                                                                                               |
+| `weekStartsOn`    | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6`                      | the language                        | The day a week starts on, 0 for Sunday.                                                                                                                                           |
+| `levels`          | `number`                                               | `5`                                 | How many shades there are, the empty one included, from 2 to 9.                                                                                                                   |
+| `colors`          | `string[]`                                             | none                                | Your own color for each shade after the empty one, any CSS color, light to dark. It replaces `tone` and sets `levels` by its length.                                              |
+| `cellSize`        | `number`                                               | fluid                               | A fixed size for a cell, in pixels. The calendar keeps it and scrolls sideways when it is too wide.                                                                               |
+| `separators`      | `"none" \| "month" \| "quarter"`                       | `"none"`                            | Where the weeks are split.                                                                                                                                                        |
+| `separator`       | `"gap" \| "solid" \| "dashed"`                         | `"gap"`                             | What shows at a split: more space only, or a line.                                                                                                                                |
+| `separatorFade`   | `boolean`                                              | `false`                             | The line at a split fades out at its ends.                                                                                                                                        |
+| `weekdays`        | `"all" \| "alternate" \| "none"`                       | `"alternate"`                       | The day names down the side: all seven, Monday, Wednesday and Friday, or none.                                                                                                    |
+| `monthLabels`     | `boolean`                                              | `true`                              | The month names across the top.                                                                                                                                                   |
+| `legend`          | `false \| "steps" \| "gradient"`                       | `"steps"`                           | The Less-to-More key. Pointing at a step keeps only the days with that shade clear.                                                                                               |
+| `legendLabels`    | `[ReactNode, ReactNode]`                               | Less, More                          | The words at the two ends of the key.                                                                                                                                             |
+| `pattern`         | `"none" \| "dots" \| "stripes" \| "dither"`, or a list | `"none"`                            | Marks each shade with a pattern as well as a color: one kind for all, or a list with one for each shade after the empty one. `dither` draws the shades as flat dots of one color. |
+| `rowOpacity`      | `(weekday) => number`                                  | none                                | How strong the cells of a weekday are, 0 to 1, given the weekday with 0 for Sunday.                                                                                               |
+| `value`           | `string \| null`                                       | none                                | The chosen day, `"2026-03-14"`. Use it with `onValueChange`.                                                                                                                      |
+| `defaultValue`    | `string \| null`                                       | `null`                              | The day chosen at the start.                                                                                                                                                      |
+| `onValueChange`   | `(value) => void`                                      | none                                | Called with the chosen day, or `null` when it is pressed again.                                                                                                                   |
+
+</PropsTable>
+
+## A contribution graph {/* #overview */}
+
+Round cells, a block for each quarter, all seven weekday names, the label under the pointer and the Less-to-More key.
+
+<ComponentPreview name="heatmap/overview" />
+
+## A year {/* #year */}
+
+With nothing set, the weeks run on without a break, Monday, Wednesday and Friday are named, and the cells are rounded squares that share the width.
+
+<ComponentPreview name="heatmap/year" />
+
+## Shapes {/* #shapes */}
+
+`shape` is `square`, with sharp corners, `rounded`, or `circle`, fully round. `gap` sets the space between cells.
+
+### Square {/* #shape-square */}
+
+<ComponentPreview name="heatmap/shape-square" />
+
+### Rounded {/* #shape-rounded */}
+
+<ComponentPreview name="heatmap/shape-rounded" />
+
+### Circle {/* #shape-circle */}
+
+<ComponentPreview name="heatmap/shape-circle" />
+
+## Splitting the weeks {/* #separators */}
+
+`separators` splits the weeks at each month or each quarter, and a quarter gets its name above it. `separator` says what shows at a split: more space, a solid line or a dashed one, and `separatorFade` fades a line out at its ends.
+
+### Space {/* #separator-gap */}
+
+<ComponentPreview name="heatmap/separator-gap" />
+
+### Solid line {/* #separator-solid */}
+
+<ComponentPreview name="heatmap/separator-solid" />
+
+### Dashed line {/* #separator-dashed */}
+
+<ComponentPreview name="heatmap/separator-dashed" />
+
+### Fading line {/* #separator-fade */}
+
+<ComponentPreview name="heatmap/separator-fade" />
+
+## Above and below zero {/* #diverging */}
+
+`scale="diverging"` colors a day above zero with `tone`, teal, and a day below it with `negativeTone`, rose, as strong as its size from zero. Use it for a figure that can go either way, such as profit and loss. It has no key unless you ask for one with `legend`.
+
+<ComponentPreview name="heatmap/diverging" />
+
+## Values in the days {/* #values */}
+
+`showValues` writes the value in its day: `true` for every day, or a number to write only those at or above it. Give the cells room with `cellSize`, so the numbers fit. `formatCell` writes them differently from the label.
+
+<ComponentPreview name="heatmap/values" />
+
+## Colors and shades {/* #tones */}
+
+`tone` is the color of the shades and `levels` how many there are. The default, `accent`, is the accent of your theme, so the heatmap changes with it, and with the base color and the light or dark mode: the shades run from the background of the page toward the accent. The other tones are fixed hues, `neutral` is gray. The corners follow the theme too: `rounded` is the theme's own small radius, and it goes square in a sharp theme.
+
+<ComponentPreview name="heatmap/tones" />
+
+## Your own colors {/* #colors */}
+
+`colors` is a scale of your own, light to dark, so it can run through several hues, and the gradient key follows it. `legendLabels` renames the two ends of the key.
+
+<ComponentPreview name="heatmap/colors" />
+
+## First day of the week {/* #week-start */}
+
+The week starts on the day of the language. `weekStartsOn` sets it, and the rows and the names follow.
+
+<ComponentPreview name="heatmap/week-start" />
+
+## Fading a weekday {/* #weekend */}
+
+`rowOpacity` is given each weekday, 0 for Sunday, and returns how strong its cells are. Use it to fade the weekend.
+
+<ComponentPreview name="heatmap/weekend" />
+
+## Focus {/* #focus */}
+
+`activeScale` sets how much the cell under the pointer grows, and `inactiveOpacity` how faint the others go.
+
+<ComponentPreview name="heatmap/focus" />
+
+## The label {/* #tooltip */}
+
+`tooltip` is on by default. Give it a function to write what the label says, or `false` to remove it.
+
+<ComponentPreview name="heatmap/tooltip" />
+
+## The key {/* #legend */}
+
+`legend="steps"` is a row of the shades. Point at a step and only the days with that shade stay clear. `legend="gradient"` is one bar, and `legend={false}` removes it.
+
+<ComponentPreview name="heatmap/legend" />
+
+## Patterns {/* #pattern */}
+
+`pattern` marks each shade with dots, stripes or a dither as well as its color, so the shades can be told apart without color. Dots and stripes get finer as the shade gets darker. A dither draws the shades as flat dots of one color. A list gives each shade its own pattern.
+
+### Dots {/* #pattern-dots */}
+
+<ComponentPreview name="heatmap/pattern-dots" />
+
+### Stripes {/* #pattern-stripes */}
+
+<ComponentPreview name="heatmap/pattern-stripes" />
+
+### Dither {/* #pattern-dither */}
+
+<ComponentPreview name="heatmap/pattern-dither" />
+
+### One for each shade {/* #pattern-levels */}
+
+<ComponentPreview name="heatmap/pattern-levels" />
+
+## Scrolling {/* #scroll */}
+
+`cellSize` keeps each cell at a size. A calendar wider than its box scrolls sideways: the weekday names stay in view, the month names go with their weeks, and the sides fade where there is more to see.
+
+<ComponentPreview name="heatmap/scroll" />
+
+## Loading {/* #loading */}
+
+While the data is on the way, `loading` shows the same grid as a pulsing placeholder with a word over it, `loadingLabel`, and marks the calendar busy for a screen reader.
+
+<ComponentPreview name="heatmap/loading" />
+
+## Choosing a day {/* #selectable */}
+
+`selectable` makes the days buttons. One can be chosen, and pressing it again clears the choice. The calendar is one Tab stop: Up and Down move a day, Left and Right a week, Home and End to the first and last day.
+
+<ComponentPreview name="heatmap/selectable" />
+
+## In context {/* #context */}
+
+In a card: the total and a switch of years above, and the chosen day written out below. With no tone set, it takes the accent of the theme.
+
+<ComponentPreview name="heatmap/context" />
+
+## Accessibility {/* #accessibility */}
+
+- Each day is named by its date and its value, "March 14, 2026: 9", or "No data". Color is never the only mark, and `pattern` adds another.
+- The names are read day by day in order, so a long range is long to listen to. Name the calendar with `aria-label` so a person knows what it counts.
+- When `selectable`, each day is a toggle button with `aria-pressed`, and the arrow keys move between them. The month, weekday and quarter labels are decoration and are hidden.
+- The label above a cell is a visual aid: the day's name carries the same. Growing under the pointer and the pulsing of the loading state do not animate for people who ask for less motion.
+- `loading` sets `aria-busy` on the calendar.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the weeks run from the right, the weekday names sit at the right edge, and the Left and Right arrows follow the screen: Right moves to the week before. The names of months, weekdays and quarters, the dates and the digits are the language's, and the week starts on the language's own day.
+
+## FAQ {/* #faq */}
+
+### How do I show the last twelve months instead of a calendar year? {/* #faq-1 */}
+
+Pass from and to, one a year apart, such as the day after today a year ago and today. They win over year.
+
+### How are the shades chosen? {/* #faq-2 */}
+
+A value is divided by max, the largest in the range unless you set it, into the number of levels. A day with no value, or zero, takes the empty shade. The shades are worked out from the page's background, so they follow light and dark.
+
+### Can I split the weeks by month or quarter? {/* #faq-3 */}
+
+Yes. Pass separators with month or quarter, and separator with gap, solid or dashed to say what shows at the split. A quarter is named above its block.
+
+### How do I make the shades readable without color? {/* #faq-4 */}
+
+Pass pattern with dots or stripes. Each shade gets a finer pattern as it gets darker, in addition to its color.
+
+### Does it work with more than a year of days? {/* #faq-5 */}
+
+It draws up to ten years of days. Past a year it is wide, so use cellSize and let it scroll, or split it by quarter.
+
+### What is a Heatmap for? {/* #faq-6 */}
+
+For showing patterns in a grid of values, such as returns by month and year, activity by hour and weekday, or scores by team and week, where the color tells the shape of the data before any number is read.
+
+### How are the colors chosen? {/* #faq-7 */}
+
+Above zero a cell takes teal and below it rose, mixed into the page by how large its value is compared with max, so they follow light and dark. Pass tone and negativeTone to use other colors, such as success and destructive, which come from your theme. With the sequential scale every cell takes the accent of your theme.
+
+### How do I show the value inside a cell? {/* #faq-8 */}
+
+Pass showValues. True writes every cell, and a number writes only the cells at or above it. formatCell changes how the value is written.
+
+### How do I let people pick a day? {/* #faq-9 */}
+
+Pass selectable. The days become buttons, one is chosen at a time, and onValueChange receives the date.

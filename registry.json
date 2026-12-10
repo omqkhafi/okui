@@ -1114,6 +1114,40 @@
       ]
     },
     {
+      "name": "heat",
+      "type": "registry:lib",
+      "title": "Heat",
+      "description": "The colors of a heatmap: a ramp of shades that mixes the page background toward a tone of your theme, and the level a value takes on it.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "files": [
+        {
+          "path": "registry/okui/lib/heat.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/heat.ts"
+        }
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:component",
+      "title": "Heatmap",
+      "description": "A year of days as a grid of weeks, like a contribution graph. Each day takes its color from the size of its value, with a scale that tells above zero from below it, shapes, patterns, a Less-to-More legend, splits by month or quarter, a loading state and days that can be chosen with the arrow keys.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/heat"],
+      "files": [
+        {
+          "path": "registry/okui/components/heatmap.tsx",
+          "type": "registry:component",
+          "target": "components/okui/heatmap.tsx"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:component",
       "title": "Select",

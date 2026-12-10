@@ -55,6 +55,8 @@ export const ITEMS = [
   "calendar",
   "date-picker",
   "slot-picker",
+  "heat",
+  "heatmap",
   "select",
   "separator",
   "badge",

@@ -135,6 +135,16 @@ export type Messages = {
   /** How many places a time has left. */
   slotsAvailable: (n: number) => string;
   slotFull: string;
+  /** What a Heatmap says for a cell that has no value. */
+  heatmapNoData: string;
+  /** The low end of a Heatmap's legend. */
+  heatmapLess: string;
+  /** The high end of a Heatmap's legend. */
+  heatmapMore: string;
+  /** The name of a quarter above its block, `n` from 1 to 4. */
+  heatmapQuarter: (n: number) => string;
+  /** What a Heatmap says while its data is on the way. */
+  heatmapLoading: string;
   dateBefore: (date: string) => string;
   dateAfter: (date: string) => string;
   timeBefore: (time: string) => string;
@@ -275,6 +285,11 @@ export const en: Messages = {
   slotNoDays: "There are no days to choose from.",
   slotsAvailable: (n) => `${enCount.format(n)} available`,
   slotFull: "Full",
+  heatmapNoData: "No data",
+  heatmapLess: "Less",
+  heatmapMore: "More",
+  heatmapQuarter: (n) => `Q${enCount.format(n)}`,
+  heatmapLoading: "Loading",
   dateBefore: (date) => `Choose a date on or after ${date}.`,
   dateAfter: (date) => `Choose a date on or before ${date}.`,
   timeBefore: (time) => `Choose a time at or after ${time}.`,
@@ -433,6 +448,11 @@ export const ar: Messages = {
     return `${arCount.format(n)} مكانًا متاحًا`;
   },
   slotFull: "مكتمل",
+  heatmapNoData: "لا بيانات",
+  heatmapLess: "أقل",
+  heatmapMore: "أكثر",
+  heatmapQuarter: (n) => `الربع ${arCount.format(n)}`,
+  heatmapLoading: "جارٍ التحميل",
   dateBefore: (date) => `اختر تاريخًا في ${date} أو بعده.`,
   dateAfter: (date) => `اختر تاريخًا في ${date} أو قبله.`,
   timeBefore: (time) => `اختر وقتًا في ${time} أو بعده.`,

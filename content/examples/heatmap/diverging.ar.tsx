@@ -1,0 +1,25 @@
+import { Heatmap } from "@/components/okui/heatmap";
+
+// الربح والخسارة اليومي في النصف الأول من السنة. ضع بياناتك هنا.
+const profit: Record<string, number> = {};
+for (let day = 0; day < 181; day += 1) {
+  const date = new Date(Date.UTC(2026, 0, 1 + day));
+  if (date.getUTCDay() === 0 || date.getUTCDay() === 6) continue;
+  const noise = Math.sin(day * 12.9898) * 43758.5453;
+  profit[date.toISOString().slice(0, 10)] = Math.round((noise % 1) * 240);
+}
+
+// `scale="diverging"` يلوّن اليوم فوق الصفر باللون المختار وتحته بالأحمر.
+export default function HeatmapDivergingExample() {
+  return (
+    <Heatmap
+      data={profit}
+      from="2026-01-01"
+      to="2026-06-30"
+      scale="diverging"
+      cellSize={18}
+      format={(value) => `${value > 0 ? "+" : ""}${value} دولار`}
+      aria-label="الربح والخسارة اليومي"
+    />
+  );
+}

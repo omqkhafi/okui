@@ -1663,6 +1663,9 @@
   .stage-canvas > [data-slot="slot-picker"] {
     max-inline-size: 40rem;
   }
+  .stage-canvas > [data-slot="heatmap"] {
+    max-inline-size: 52rem;
+  }
   /* A Field, a set or a form is w-full by design, but what it holds is often narrower (a select, a
      checkbox and its label, a short list of options). It shrinks to that, so the controls and their
      text, not the empty space beside them, are what sit in the middle. A textarea fills its Field,
