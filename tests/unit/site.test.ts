@@ -287,6 +287,7 @@ describe("navigation and search", () => {
         "/components/input/group",
         "/components/textarea",
         "/components/textarea/trigger-menu",
+        "/components/textarea/mention-input",
         "/components/select",
         "/components/inline-edit",
         "/components/checkbox",

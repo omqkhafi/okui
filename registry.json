@@ -1503,39 +1503,6 @@
       ]
     },
     {
-      "name": "trigger-menu",
-      "type": "registry:component",
-      "title": "Trigger Menu",
-      "description": "Suggestions that open at the caret when someone types a trigger such as @, / or # in a Textarea or an Input, and narrow as they type, with the field's three looks and sizes: triggers as data with items as strings, objects, groups or a loader that is aborted when a newer query comes, a filter that folds Arabic diacritics and every form of alef and hamza, rows with icons, hints, keywords and disabled choices, groups and separators, an empty and a loading line, commands that ask for arguments in order with ghost text for the one still to type, items that submit the form, a custom insertion, a trigger that spans words, a pattern or a length, a list placed by side, align, offsets or an anchor, a controlled open state with a shortcut to reopen a dismissed match, a controller to open it, insert at the caret and read the match, an adapter for any editor, a status line that screen readers hear, and a list that moves with a fade and scale that is only a fade under reduced motion.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input", "@okui/textarea"],
-      "files": [
-        {
-          "path": "registry/okui/components/trigger-menu.tsx",
-          "type": "registry:component",
-          "target": "components/okui/trigger-menu.tsx"
-        },
-        {
-          "path": "registry/okui/lib/search.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/search.ts"
-        }
-      ]
-    },
-    {
-      "name": "resizable",
-      "type": "registry:component",
-      "title": "Resizable",
-      "description": "A row or a column of panels with a handle between each two, which people drag, or focus and move with the arrow keys, to share the room differently: horizontal, vertical or both nested, sizes in percent, px or rem with a default, a minimum and a maximum, panels that fold down to a rail by a drag, Enter, a double click or a controller, a layout that is controlled, saved on complete or kept in local storage, session storage or a cookie, a controller to collapse, expand and resize from anywhere, step sizes for the keys, a handle that is a line or has a grip, disabled handles, and a separator with the values a screen reader needs. Everything follows the page direction.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-    {
       "name": "expanding-search",
       "type": "registry:component",
       "title": "Expanding Search",
@@ -1563,6 +1530,66 @@
         }
       ]
     },
+    {
+      "name": "trigger-menu",
+      "type": "registry:component",
+      "title": "Trigger Menu",
+      "description": "Suggestions that open at the caret when someone types a trigger such as @, / or # in a Textarea or an Input, and narrow as they type, with the field's three looks and sizes: triggers as data with items as strings, objects, groups or a loader that is aborted when a newer query comes, a filter that folds Arabic diacritics and every form of alef and hamza, rows with icons, hints, keywords and disabled choices, groups and separators, an empty and a loading line, commands that ask for arguments in order with ghost text for the one still to type, items that submit the form, a custom insertion, a trigger that spans words, a pattern or a length, a list placed by side, align, offsets or an anchor, a controlled open state with a shortcut to reopen a dismissed match, a controller to open it, insert at the caret and read the match, an adapter for any editor, a status line that screen readers hear, and a list that moves with a fade and scale that is only a fade under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input", "@okui/textarea"],
+      "files": [
+        {
+          "path": "registry/okui/components/trigger-menu.tsx",
+          "type": "registry:component",
+          "target": "components/okui/trigger-menu.tsx"
+        },
+        {
+          "path": "registry/okui/lib/search.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/search.ts"
+        }
+      ]
+    },
+    {
+      "name": "mention-input",
+      "type": "registry:component",
+      "title": "Mention Input",
+      "description": "A text field where typing a trigger such as @ or # suggests people or things at the caret, and choosing one puts it in the text as a single mention that moves, deletes and copies as one piece, on the UI SDK Token Input with a Trigger Menu in it: several triggers with their own type and tone, suggestions as data or from a loader that is aborted when a newer query comes, rows with an avatar or an icon, a name and a second line, the Arabic search of Trigger Menu, a value that is the text and its mentions with ids and offsets, a controlled or uncontrolled value, text to store from serializeMentions, form support with a name and a codec, a limit on mentions and no duplicates unless allowed, a remove button, Backspace that removes, selects or reverts a mention, one line or several that grow, Enter or Command and Enter to submit, controllers that insert, clear and open a list from a button, the three looks and six sizes of a field, disabled, read-only and invalid states, a direction that follows the text with each mention isolated, and a status that screen readers hear.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/avatar",
+        "@okui/trigger-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/mention-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/mention-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:component",
+      "title": "Resizable",
+      "description": "A row or a column of panels with a handle between each two, which people drag, or focus and move with the arrow keys, to share the room differently: horizontal, vertical or both nested, sizes in percent, px or rem with a default, a minimum and a maximum, panels that fold down to a rail by a drag, Enter, a double click or a controller, a layout that is controlled, saved on complete or kept in local storage, session storage or a cookie, a controller to collapse, expand and resize from anywhere, step sizes for the keys, a handle that is a line or has a grip, disabled handles, and a separator with the values a screen reader needs. Everything follows the page direction.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
         "@hugeicons/core-free-icons@4.4.0"
       ],
@@ -1942,6 +1969,33 @@
       ]
     },
     {
+      "name": "file-dropzone",
+      "type": "registry:component",
+      "title": "File Dropzone",
+      "description": "A place to drop files, paste them or choose them, with the list of what was chosen, built on the UI SDK File Input: one real button stretched over the whole zone that opens the picker with a press, Enter or Space, a drag state that changes the edge, the fill, the icon and the words (accepted, refused) rather than a color alone, accept lists of types and extensions where an extension that disagrees with the reported type is refused and a program is never let in by its type, multiple, maxFiles, minSize, maxSize, a total size and duplicates, each refused file listed with every reason in Arabic or English, a list with a kind icon, a readable size, a thumbnail for pictures that is released when the row goes, and a remove button named for the file. Uploads run through onUpload with an AbortSignal and progress, at most so many at once, with pending, uploading, done and error states, Retry, cancel by removing the row, a helper that sends with XMLHttpRequest, and polite spoken results. A full or a compact zone, three looks and the focus halo of every field, three sizes, a folded bar once the list is long, the list below or inside, folders, paste on the zone or the page, a page-wide drop overlay, controlled and uncontrolled files, form support with name, required and a Field, earlier uploads as rows, an imperative handle, and text at 4.5:1 and edges at 3:1 in light and dark.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/file-dropzone.tsx",
+          "type": "registry:component",
+          "target": "components/okui/file-dropzone.tsx"
+        },
+        {
+          "path": "registry/okui/lib/file-dropzone.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/file-dropzone.ts"
+        }
+      ]
+    },
+    {
       "name": "signature-pad",
       "type": "registry:component",
       "title": "Signature Pad",
@@ -2172,66 +2226,6 @@
           "chart-5": "oklch(0.269 0 0)",
           "sidebar": "oklch(0.205 0 0)",
           "sidebar-foreground": "oklch(0.985 0 0)",
-    {
-      "name": "file-dropzone",
-      "type": "registry:component",
-      "title": "File Dropzone",
-      "description": "A place to drop files, paste them or choose them, with the list of what was chosen, built on the UI SDK File Input: one real button stretched over the whole zone that opens the picker with a press, Enter or Space, a drag state that changes the edge, the fill, the icon and the words (accepted, refused) rather than a color alone, accept lists of types and extensions where an extension that disagrees with the reported type is refused and a program is never let in by its type, multiple, maxFiles, minSize, maxSize, a total size and duplicates, each refused file listed with every reason in Arabic or English, a list with a kind icon, a readable size, a thumbnail for pictures that is released when the row goes, and a remove button named for the file. Uploads run through onUpload with an AbortSignal and progress, at most so many at once, with pending, uploading, done and error states, Retry, cancel by removing the row, a helper that sends with XMLHttpRequest, and polite spoken results. A full or a compact zone, three looks and the focus halo of every field, three sizes, a folded bar once the list is long, the list below or inside, folders, paste on the zone or the page, a page-wide drop overlay, controlled and uncontrolled files, form support with name, required and a Field, earlier uploads as rows, an imperative handle, and text at 4.5:1 and edges at 3:1 in light and dark.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
-      "files": [
-        {
-          "path": "registry/okui/components/file-dropzone.tsx",
-          "type": "registry:component",
-          "target": "components/okui/file-dropzone.tsx"
-        },
-        {
-          "path": "registry/okui/lib/file-dropzone.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/file-dropzone.ts"
-        }
-      ]
-    },
-    {
-      "name": "signature-pad",
-      "type": "registry:component",
-      "title": "Signature Pad",
-      "description": "A pad to sign on with a mouse, a finger or a pen: a line that thickens where the hand slows and thins where it speeds up, or follows a pen's pressure, drawn as SVG that scales without distortion, with Undo, Redo and Clear as buttons and keys, ink colors and nib widths from the theme, a baseline with its hint and a signer's name, a value of strokes, a saved picture or a typed name that can be controlled, a typed-name fallback for a person who cannot draw, export as strokes, SVG or PNG in print inks with trimming and scale, a form value that can be required, a controller, and a status line that announces each change.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
-      "registryDependencies": [
-        "@okui/foundation",
-        "@okui/icon",
-        "@okui/button",
-        "@okui/input",
-        "@okui/toggle"
-      ],
-      "files": [
-        {
-          "path": "registry/okui/components/signature-pad.tsx",
-          "type": "registry:component",
-          "target": "components/okui/signature-pad.tsx"
-        },
-        {
-          "path": "registry/okui/lib/signature.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/signature.ts"
-        }
-      ]
-    },
           "sidebar-primary": "oklch(0.922 0 0)",
           "sidebar-primary-foreground": "oklch(0.205 0 0)",
           "sidebar-accent": "oklch(0.269 0 0)",

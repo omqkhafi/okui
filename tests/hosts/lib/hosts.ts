@@ -95,6 +95,7 @@ export const ITEMS = [
   "dialog",
   "command",
   "trigger-menu",
+  "mention-input",
   "alert",
   "empty-state",
   "kbd",
@@ -268,6 +269,7 @@ import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle
 import { Menu, MenuCheckboxItem, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger, Menubar } from "${h.alias}components/okui/menu";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "${h.alias}components/okui/command";
 import { TriggerMenu, TriggerMenuInput } from "${h.alias}components/okui/trigger-menu";
+import { MentionInput } from "${h.alias}components/okui/mention-input";
 import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { UndoToaster, undoToast } from "${h.alias}components/okui/undo-toast";
@@ -477,6 +479,7 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
       <TriggerMenu triggers={[{ char: "@", items: ["Aisha", "Omar"] }]}>
         <TriggerMenuInput aria-label="Message" />
       </TriggerMenu>
+      <MentionInput aria-label="Comment" name="comment" triggers={[{ char: "@", type: "person", items: [{ value: "a", label: "Aisha" }] }]} />
       <Drawer side="end">
         <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
         <DrawerContent showClose>

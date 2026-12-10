@@ -1,0 +1,297 @@
+---
+title: Mention Input
+description: "A Mention Input is a text field where typing a trigger such as @ or # suggests people or things, and choosing one puts it in the text as a single mention that is stored with its id."
+kind: component
+group: components
+category: forms
+order: 10
+parent: /components/textarea
+item: mention-input
+example: mention-input/basic
+related:
+  - /components/textarea/trigger-menu
+  - /components/textarea
+  - /components/tag-input
+  - /components/avatar
+  - /foundation
+---
+
+## Usage {/* #usage */}
+
+A Mention Input is a text field for writing about people and things. Someone types `@` for a person or `#` for a channel, a list opens at the caret and narrows as they type, and choosing one turns it into a mention: a single piece in the text that is colored, moves with the caret as one character, is removed with one Backspace and is copied as one unit. The value is the text as it reads plus the list of mentions in it, each with the id of who was meant, so a person who is renamed later still resolves.
+
+Use it for comment and reply boxes where people are tagged and should be notified by id, for chat and task composers that link channels or projects inline, and for any text whose stored value needs references next to the words.
+
+- **It is not a Trigger Menu.** A [Trigger Menu](/components/textarea/trigger-menu) inserts plain text at the caret in a Textarea or an Input, and the result is only characters. Use it for slash commands, for a name that is just typed text, or when you build the editor yourself. A Mention Input is the choice when what is inserted must stay one thing with an id.
+- **It is not a Tag Input.** A [Tag Input](/components/tag-input) is a list of tags that sits beside the typing, not inside a sentence.
+- **It is not a rich text editor.** It holds text and mentions only: no headings, lists or links.
+- **It is not a Textarea.** For plain notes with no references, use a [Textarea](/components/textarea).
+
+Installing Mention Input also installs Foundation, Icon, Avatar and [Trigger Menu](/components/textarea/trigger-menu) with the Input and Textarea it draws, and adds `@ui-sdk/react` and `@ui-sdk/core`. It adds no motion library. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one component file, `mention-input.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, and an app that shows messages wraps its
+  tree in `MessagesProvider`. The installation page shows both.
+</Callout>
+
+```tsx
+import { MentionInput } from "@/components/okui/mention-input";
+
+<MentionInput
+  aria-label="Comment"
+  placeholder="Write a comment, @ to mention"
+  triggers={[{ char: "@", type: "person", items: people }]}
+  onValueChange={(value) => save(value)}
+/>;
+```
+
+Mention Input is the UI SDK Token Input with a Trigger Menu in it, drawn as a Textarea, or as an Input with `multiline={false}`. The exports are `MentionInput`, `createMentionController`, `createMentionMenuController`, `serializeMentions`, `parseMentions`, `toMentionValue`, `fromMentionValue` and `mentionLabel`.
+
+## API reference {/* #api */}
+
+### MentionInput {/* #api-input */}
+
+<PropsTable>
+
+| Prop                  | Type                                                 | Default                     | Description                                                                                                                                                  |
+| --------------------- | ---------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `triggers`            | `MentionTrigger[]`                                   | required                    | The characters that open a list, and what each one lists. See [Triggers](#api-triggers).                                                                     |
+| `value`               | `MentionValue`                                       | none                        | The text and its mentions. Pass it to control the field.                                                                                                     |
+| `defaultValue`        | `MentionValue`                                       | empty                       | The text and mentions at first, when the field holds its own. A form reset returns to it.                                                                    |
+| `onValueChange`       | `(value, details) => void`                           | none                        | Runs on every change with the text and its mentions. `details.reason` says why, `details.removed` lists the mentions that went, `details.cancel()` stops it. |
+| `onMentionAdd`        | `(mention) => void`                                  | none                        | Runs once a suggestion has been chosen and is in the text.                                                                                                   |
+| `onSubmit`            | `(value) => void`                                    | none                        | Runs on Enter, or on Command or Control and Enter with `submitShortcut="mod+enter"`. It does not run while a list is open: Enter chooses.                    |
+| `submitShortcut`      | `"enter" \| "mod+enter"`                             | `"enter"`                   | Which keys submit. With `"mod+enter"`, Enter adds a line.                                                                                                    |
+| `multiline`           | `boolean`                                            | `true`                      | Several lines that grow with the text. `false` is one line, as an Input is: it never adds a line, and Enter submits.                                         |
+| `minRows`, `maxRows`  | `number`                                             | none                        | The lines a multi-line field starts with and grows to before it scrolls.                                                                                     |
+| `maxMentions`         | `number`                                             | none                        | The most mentions the text may hold. Past it the suggestions are disabled and a paste is refused.                                                            |
+| `allowDuplicates`     | `boolean`                                            | `false`                     | Lets the same one be mentioned again. Otherwise a mentioned suggestion stays in the list, disabled.                                                          |
+| `removable`           | `boolean`                                            | `false`                     | Draws a small remove button in each mention. Backspace removes them either way.                                                                              |
+| `tokenDeletion`       | `"whole" \| "select" \| "revert"`                    | `"whole"`                   | What Backspace and Delete do next to a mention: remove it, select it first, or turn it back into the text that opens the list again.                         |
+| `copy`                | `"codec" \| "label"`                                 | `"codec"`                   | What copying writes as text: the codec text that pastes back as mentions anywhere, or what people read.                                                      |
+| `codec`               | `TokenCodec`                                         | built in                    | How mentions become text and back, for the clipboard and for `name`. The default writes `[@label](type:id)`.                                                 |
+| `name`                | `string`                                             | none                        | Submits the codec text under this name in a form. `form` names a form elsewhere on the page, and `required` blocks an empty field.                           |
+| `controller`          | `MentionController`                                  | none                        | Reads, inserts, clears and focuses the field from anywhere. See [Controllers](#controller).                                                                  |
+| `menuController`      | `MentionMenuController`                              | none                        | Opens a trigger's list from anywhere, for a button.                                                                                                          |
+| `variant`             | `"outline" \| "soft" \| "bare"`                      | `"outline"`                 | The look of the field and of its list, the same three as every field. A `FieldLookProvider` sets it for a whole tree.                                        |
+| `focusRing`           | `boolean`                                            | `false`                     | Draws the soft halo while the field has the keyboard focus.                                                                                                  |
+| `size`                | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`                 | The height of the field, and of the rows of the list with their text.                                                                                        |
+| `fullWidth`           | `boolean`                                            | `false`                     | Fills the width of its container. Left out, it is `20rem` wide.                                                                                              |
+| `placeholder`         | `string`                                             | none                        | The text shown while the field is empty.                                                                                                                     |
+| `disabled`            | `boolean`                                            | `false`                     | The field cannot be focused or changed, and is not submitted.                                                                                                |
+| `readOnly`            | `boolean`                                            | `false`                     | The field can be focused and copied from, but not changed.                                                                                                   |
+| `getTokenDescription` | `(token) => string`                                  | the trigger's `description` | What a screen reader says after the label of a mention.                                                                                                      |
+
+</PropsTable>
+
+### Triggers {/* #api-triggers */}
+
+Each entry of `triggers` is a `MentionTrigger`.
+
+<PropsTable>
+
+| Prop          | Type                                                        | Default           | Description                                                                                                                       |
+| ------------- | ----------------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `char`        | `string`                                                    | required          | The character that opens the list: `"@"`, `"#"`. It may be several characters.                                                    |
+| `type`        | `string`                                                    | required          | The kind of mention it makes, kept in each mention. It is unique among the triggers: it is how a mention finds its trigger again. |
+| `items`       | `MentionOption[] \| loader`                                 | required          | The suggestions as data, or a function given the query and `{ signal }`. Loaded items are not filtered.                           |
+| `tone`        | `"neutral" \| "info" \| "success" \| "warning" \| "danger"` | `"info"`          | The color of its mentions in the text.                                                                                            |
+| `avatars`     | `boolean`                                                   | `false`           | Draws a round avatar before each suggestion: the photo, else the initials.                                                        |
+| `description` | `string`                                                    | "mention"         | What screen readers say after the label of its mentions, such as "person".                                                        |
+| `boundary`    | `"start" \| "line" \| "word" \| "anywhere"`                 | `"word"`          | Where a match may start. A trigger in the middle of a word does not open.                                                         |
+| `filter`      | `"contains" \| "startsWith" \| false \| function`           | the search filter | How typing narrows data items. The default ignores case, accents and Arabic marks and folds every form of alef and hamza.         |
+| `spaces`      | `number \| boolean`                                         | `false`           | Whether the query may contain spaces, or up to how many words, so a full name can be typed.                                       |
+| `pattern`     | `RegExp`                                                    | none              | The characters a query may hold, tested one at a time.                                                                            |
+| `maxLength`   | `number`                                                    | none              | The longest query before the match ends.                                                                                          |
+
+</PropsTable>
+
+A `MentionOption` has a `value` (the id), a `label` (what reads in the text and the list, and what typing matches), and optionally `description` (a second line), `avatar` (a photo URL), `icon` (an icon in front of the row, instead of an avatar), `keywords` (more words that match) and `disabled`.
+
+### The value {/* #api-value */}
+
+<PropsTable>
+
+| Type           | Fields                                                                                                                                         |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MentionValue` | `text`, the text as it reads with each mention written as its trigger and label (`@Maya Chen`), and `mentions`, the list of mentions in order. |
+| `Mention`      | `type` (the trigger's), `id` (the option's `value`), `label`, and `start` and `end`, the offsets of the mention in `text`, trigger included.   |
+
+</PropsTable>
+
+`serializeMentions(value, { format, codec })` writes the value as text to store: each mention as `[@label](type:id)` unless a `format` function says otherwise. `parseMentions(text, charOf, codec)` reads that text back into a value, `toMentionValue(segments, charOf)` and `fromMentionValue(value)` convert to and from the segments the field edits, and `mentionLabel(segments)` is the text people read.
+
+### Styling {/* #api-styling */}
+
+The field is the box and has `data-variant`, `data-empty` while it holds nothing, `data-readonly` and `data-disabled`. A mention has `data-slot="token-input-token"`, `data-token-type` (its trigger's `type`), `data-trigger`, `data-selected`, `data-pending` and `data-unresolved`. The color comes from `--ok-chip-tone`, set by the trigger's `tone`. A mention is rounded with `--ok-radius-badge`, and the list follows [Trigger Menu](/components/textarea/trigger-menu#api-styling).
+
+## Anatomy {/* #anatomy */}
+
+A field and the people that `@` lists. Type `@` and part of a name, move with the arrow keys, and press Enter or Tab: the trigger and what followed it become a mention and a space, and the caret stays after it. Escape closes the list and keeps the text. One Backspace removes the whole mention, and the arrow keys step over it.
+
+<ComponentPreview name="mention-input/basic" />
+
+## Triggers {/* #triggers */}
+
+A trigger is a character, a `type` and its suggestions. One field can have several: people after `@` and channels after `#`. The `type` is what a mention remembers, so a person and a channel are told apart in the value, and `tone` colors each kind. A trigger in the middle of a word does not open, and neither does one followed by a space.
+
+<ComponentPreview name="mention-input/triggers" />
+
+## Suggestions {/* #suggestions */}
+
+### Suggestion rows {/* #rows */}
+
+An option has a label and, optionally, a second line, a photo or an icon. A trigger with `avatars` draws a round avatar before each row: the photo when the option has `avatar`, else the initials of its name, in Latin or Arabic. An `icon` takes its place for things that are not people.
+
+### Searching Arabic {/* #filter */}
+
+A trigger narrows its options the way a [Command](/components/command#arabic) does. It ignores case, accents, diacritics and tatweel, treats every alef and hamza as one letter, ta marbuta as heh and alef maqsura as yeh, so a name typed without the hamza finds the name written with it. `"contains"`, `"startsWith"` and a function of your own are choices on the trigger.
+
+<ComponentPreview name="mention-input/filter" />
+
+### Loading {/* #async */}
+
+Give a trigger a function as its `items`. It is called with the query once typing pauses, and a `signal` that a newer query aborts, so the request that is no longer wanted can be cancelled. The list is `aria-busy` and fades while it loads, the last results stay until the next ones land, and a screen reader hears the count. Loaded options are not filtered again: the server decides what matches.
+
+<ComponentPreview name="mention-input/async" />
+
+## The value {/* #value */}
+
+### Controlled {/* #controlled */}
+
+`value` and `onValueChange` hold the text and the mentions. Store the mentions, or the text from `serializeMentions`, not only `value.text`: a person who is renamed still resolves by id. A value that is echoed back as it was reported keeps the caret and the mentions as they are.
+
+<ComponentPreview name="mention-input/value" />
+
+### Submitting {/* #submit */}
+
+Enter submits and Shift+Enter adds a line, unless a list is open, where Enter chooses. `onSubmit` receives the value; with `submitShortcut="mod+enter"` Enter adds a line and Command or Control and Enter submits. A controller reads the field from a button and clears it after posting.
+
+<ComponentPreview name="mention-input/submit" />
+
+### In a form {/* #form */}
+
+With a `name` the field submits its text under it, and `required` blocks an empty field. Each mention is written as `[@label](type:id)`, so the server receives the ids, and pasting that text into a Mention Input brings the mentions back. A `codec` changes the format for the form and the clipboard, and `defaultValue` is what a form reset returns to.
+
+<ComponentPreview name="mention-input/form" />
+
+## Mentions {/* #mentions */}
+
+### Limit {/* #limit */}
+
+`maxMentions` caps the mentions in the text. At the limit every suggestion is disabled and says so, a paste that would go past it is refused, and a screen reader is told why.
+
+<ComponentPreview name="mention-input/limit" />
+
+### Duplicates {/* #duplicates */}
+
+By default someone is mentioned once: a chosen suggestion stays in the list, disabled, and says it is already in the text. `allowDuplicates` lets the same one be mentioned again.
+
+<ComponentPreview name="mention-input/duplicates" />
+
+### Removing {/* #removable */}
+
+`removable` draws a small button in each mention for a pointer. Backspace and Delete remove a mention next to the caret either way, and `tokenDeletion` chooses how: `"whole"` removes it at once, `"select"` selects it first so a second press removes it, and `"revert"` turns it back into the text that opens the list again. `defaultValue` starts the field with text and mentions in it.
+
+<ComponentPreview name="mention-input/removable" />
+
+## Lines {/* #lines */}
+
+### One line {/* #single-line */}
+
+`multiline={false}` makes the field one line, the height of an Input. It never adds a line, so Enter submits, and Enter chooses a suggestion only once an arrow key has highlighted one. A long text scrolls.
+
+<ComponentPreview name="mention-input/single-line" />
+
+### Height {/* #height */}
+
+A multi-line field starts at `minRows` lines, grows with its text to `maxRows`, then scrolls.
+
+<ComponentPreview name="mention-input/rows" />
+
+## Looks {/* #looks */}
+
+### Variants and the focus ring {/* #variants */}
+
+`variant` and `focusRing` are the same on every field: `outline` is an edge and a light fill, `soft` a fill with no edge, and `bare` the text alone, for a container of your own. The list that opens follows the look. A `FieldLookProvider` sets them for a whole tree.
+
+<ComponentPreview name="mention-input/variants" />
+
+### Sizes {/* #sizes */}
+
+`size` gives the field its height and the rows of the list theirs, with their text, from `xs` to `2xl`. One line is the height of an Input of the same size.
+
+<ComponentPreview name="mention-input/sizes" />
+
+### States {/* #states */}
+
+A disabled field cannot be focused or changed and is not submitted. A read-only field can be focused and copied from. `aria-invalid`, or a Field that fails, draws the error edge.
+
+<ComponentPreview name="mention-input/states" />
+
+## Controllers {/* #controller */}
+
+`createMentionController()` returns an object you pass as `controller`. `insert()` puts text or a mention at the caret, the end or a range as one undoable step, `getValue()`, `getText()` and `getLabel()` read the field, `updateToken()` and `removeToken()` change one mention, `undo()`, `redo()`, `clear()` and `focus()` do what they say. `createMentionMenuController()` is passed as `menuController`: `open({ trigger: "@" })` types the trigger at the caret and opens its list. A button that drives either must not take the field's focus: stop its `mousedown`.
+
+<ComponentPreview name="mention-input/controller" />
+
+## Accessibility {/* #accessibility */}
+
+- The field is a multi-line text box that offers a list: it has `aria-autocomplete="list"` and `aria-haspopup="listbox"` from the start, points at the list with `aria-controls`, and moves `aria-activedescendant` as the arrow keys move the highlight. Focus never leaves the field.
+- Each mention reads as its label and its kind, such as "Maya Chen person", and inserting or removing one is announced. A trigger's `description` is the kind.
+- The list is a `listbox` of `option`s, and a status line that screen readers hear once typing pauses says how many suggestions there are and which keys choose one, that they are loading, or that they could not be loaded. A refused mention, past the limit or a repeat, is said through a polite line of its own.
+- Give the field a visible label, a Field label, or an `aria-label`. A Label's `for` cannot reach it: use a [Field](/components/field), or `aria-labelledby`.
+- A mention is more than color: it is a shaped chip with the trigger in front, and the text, the selected state and the edge meet contrast in both modes. A pending mention is dimmed, and an unresolved one has a dashed edge.
+- Typing keeps the browser's spelling, autocorrect and input method support, and Enter does not submit while a composition is open.
+
+### Keyboard {/* #keyboard */}
+
+| Key                                    | Does                                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Typing a trigger                       | Opens the list at the caret, and narrows it as the query is typed.                                |
+| <kbd>↓</kbd> <kbd>↑</kbd>              | Move the highlight while the list is open. The caret stays in the field.                          |
+| <kbd>Enter</kbd> or <kbd>Tab</kbd>     | Turn the highlighted suggestion into a mention. With no list open, Enter submits, or adds a line. |
+| <kbd>Esc</kbd>                         | Closes the list and keeps the text.                                                               |
+| <kbd>Ctrl</kbd> + <kbd>Space</kbd>     | Reopens a dismissed match with the caret in it.                                                   |
+| <kbd>←</kbd> <kbd>→</kbd>              | Step over a mention in one press. The caret never stops inside one.                               |
+| <kbd>Backspace</kbd> <kbd>Delete</kbd> | Remove the mention before or after the caret, as `tokenDeletion` says.                            |
+| <kbd>Shift</kbd> + <kbd>Enter</kbd>    | Adds a line.                                                                                      |
+| <kbd>Ctrl</kbd> + <kbd>Z</kbd>         | Undoes the last step. Typing is grouped, and a mention is a step of its own.                      |
+
+## Motion {/* #motion */}
+
+The list moves as a [Trigger Menu](/components/textarea/trigger-menu#motion) does: a scale and a slide that is only a fade under reduced motion. A mention's color changes over `--ok-dur-hover`. There is no motion library.
+
+## RTL {/* #rtl */}
+
+- The field follows what is typed, as a Textarea does, and the list opens at the caret in either direction. Empty, it follows the page.
+- A mention is an isolated run of text: an Arabic name inside English text, or a Latin one inside Arabic, keeps its own letter order and does not pull the words around it.
+- The padding, the list and the remove button use logical properties. Searching Arabic ignores the marks and the forms of alef described above.
+
+<ComponentPreview name="mention-input/direction" />
+
+## FAQ {/* #faq */}
+
+### When do I use a Mention Input and when a Trigger Menu? {/* #faq-1 */}
+
+Use a Mention Input when what is chosen must stay one thing in the text with an id, such as a person who is notified. Use a Trigger Menu when the choice is only inserted as text, such as a slash command or a name that nobody needs to resolve later.
+
+### What does the value look like? {/* #faq-2 */}
+
+It is an object with the text as it reads and a list of mentions. Each mention has its type, its id, its label and where it starts and ends in the text. Store the mentions so a renamed person still resolves by id.
+
+### How do I send the mentions to a server? {/* #faq-3 */}
+
+Give the field a name and it submits the text with each mention written as a label and an id. Or call serializeMentions on the value, or send the mentions list itself.
+
+### Can the same person be mentioned twice? {/* #faq-4 */}
+
+Not by default: a person who is already in the text is disabled in the list. Turn on allowDuplicates to allow it.
+
+### Does it find Arabic names typed without the hamza? {/* #faq-5 */}
+
+Yes, by default. The search ignores diacritics and tatweel and treats every form of alef and hamza as one letter, so a plain alef finds a name written with a hamza.
+
+### Can I load people from a server? {/* #faq-6 */}
+
+Yes. Give the trigger a function as its items. It receives the query and an abort signal once typing pauses, and a newer query cancels the older request.

@@ -81,6 +81,7 @@ describe("registry items", () => {
         "dialog",
         "command",
         "trigger-menu",
+        "mention-input",
         "alert",
         "expanding-button-group",
         "empty-state",
@@ -347,6 +348,23 @@ describe("registry items", () => {
     expect(byName["trigger-menu"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/trigger-menu.tsx",
       "lib/okui/search.ts",
+    ]);
+  });
+
+  test("mention-input builds on the trigger menu and the avatar, and installs one file", () => {
+    expect(byName["mention-input"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/avatar",
+      "@okui/trigger-menu",
+    ]);
+    expect(byName["mention-input"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["mention-input"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/mention-input.tsx",
     ]);
   });
 

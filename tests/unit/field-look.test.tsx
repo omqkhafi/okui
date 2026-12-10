@@ -18,6 +18,7 @@ import {
 import { ScrubInput } from "../../registry/okui/components/scrub-input";
 import { Select, SelectTrigger } from "../../registry/okui/components/select";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
+import { MentionInput } from "../../registry/okui/components/mention-input";
 import { TriggerMenu, TriggerMenuInput } from "../../registry/okui/components/trigger-menu";
 import { Textarea } from "../../registry/okui/components/textarea";
 import { InlineEdit } from "../../registry/okui/components/inline-edit";
@@ -41,6 +42,9 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
     <TriggerMenu triggers={[{ char: "@", items: ["a"] }]} {...p}>
       <TriggerMenuInput aria-label="x" />
     </TriggerMenu>
+  ),
+  MentionInput: (p) => (
+    <MentionInput aria-label="x" triggers={[{ char: "@", type: "person", items: [] }]} {...p} />
   ),
   Select: (p) => (
     <Select items={[{ value: "a", label: "A" }]} {...p}>

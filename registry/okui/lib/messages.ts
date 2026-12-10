@@ -328,6 +328,16 @@ export type Messages = {
   triggerMenuError: string;
   /** What a TriggerMenu's status line says beside the number of suggestions: how to choose one. */
   triggerMenuKeys: string;
+  /** What screen readers hear when a mention is refused because the text holds the most it may. `{n}` is the limit. */
+  mentionLimit: string;
+  /** What screen readers hear when someone is mentioned twice and the second one is refused. `{name}` is the label. */
+  mentionDuplicate: string;
+  /** What a screen reader says after the label of a mention, unless its trigger says what kind it is. */
+  mentionKind: string;
+  /** The line at the end of a suggestion that is already in the text. */
+  mentionAdded: string;
+  /** The line at the end of a suggestion that cannot be chosen because the text holds the most mentions it may. */
+  mentionFull: string;
   /** The name of the button a Dialog shows in its corner with `showClose`. */
   dialogClose: string;
   /** The name of the region that holds the toasts, a landmark while there are any. */
@@ -864,6 +874,11 @@ export const en: Messages = {
   triggerMenuPending: "Still working",
   triggerMenuError: "The suggestions could not be loaded",
   triggerMenuKeys: "Use the up and down arrows to move, and Enter to choose",
+  mentionLimit: "You can mention up to {n}",
+  mentionDuplicate: "{name} is already mentioned",
+  mentionKind: "mention",
+  mentionAdded: "Mentioned",
+  mentionFull: "Limit reached",
   popoverHoverPreview:
     'A Popover with trigger="hover" is a preview of a link: it has no Close part, close button or shortcut. Use a press Popover for those.',
   dialogClose: "Close",
@@ -1371,6 +1386,11 @@ export const ar: Messages = {
   triggerMenuPending: "ما زال العمل جاريًا",
   triggerMenuError: "تعذّر تحميل الاقتراحات",
   triggerMenuKeys: "استخدم السهمين لأعلى ولأسفل للتنقل، وEnter للاختيار",
+  mentionLimit: "يمكنك الإشارة إلى {n} كحد أقصى",
+  mentionDuplicate: "{name} مذكور بالفعل",
+  mentionKind: "إشارة",
+  mentionAdded: "مذكور",
+  mentionFull: "بلغتَ الحد",
   popoverHoverPreview:
     'النافذة المنبثقة ذات trigger="hover" معاينة لرابط: ليس فيها جزء إغلاق ولا زر إغلاق ولا اختصار. استخدم النافذة المنبثقة بالنقر لهذه.',
   dialogClose: "إغلاق",
