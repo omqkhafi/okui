@@ -38,8 +38,8 @@ export type Messages = {
   floatGroupNeedsLabel: string;
   toggleNeedsLabel: string;
   toggleGroupNeedsLabel: string;
-  segmentedControlNeedsName: string;
-  segmentedControlItemNeedsLabel: string;
+  segmentedNeedsName: string;
+  segmentedItemNeedsLabel: string;
   badgeNeedsLabel: string;
   badgeStatusNeedsText: string;
   avatarBadgeNeedsLabel: string;
@@ -296,9 +296,9 @@ export const en: Messages = {
   floatGroupNeedsLabel: "A FloatGroup needs an aria-label or aria-labelledby.",
   toggleNeedsLabel: "An icon-only Toggle needs an aria-label.",
   toggleGroupNeedsLabel: "A ToggleGroup needs an aria-label or aria-labelledby.",
-  segmentedControlNeedsName:
-    "A SegmentedControl needs an aria-label, an aria-labelledby, or a Field label to be named.",
-  segmentedControlItemNeedsLabel: "An icon-only SegmentedControlItem needs an aria-label.",
+  segmentedNeedsName:
+    "Segmented needs an aria-label, an aria-labelledby, or a Field label to be named.",
+  segmentedItemNeedsLabel: "An icon-only SegmentedItem needs an aria-label.",
   badgeNeedsLabel: "An icon-only Badge needs an aria-label.",
   badgeStatusNeedsText: "A status Badge needs visible text: color and an icon alone do not say it.",
   avatarBadgeNeedsLabel: "An AvatarBadge needs a label: color alone does not say the status.",
@@ -503,9 +503,9 @@ export const ar: Messages = {
   floatGroupNeedsLabel: "تحتاج المجموعة العائمة إلى aria-label أو aria-labelledby.",
   toggleNeedsLabel: "يحتاج زر التبديل الذي يحوي أيقونة فقط إلى aria-label.",
   toggleGroupNeedsLabel: "تحتاج مجموعة أزرار التبديل إلى aria-label أو aria-labelledby.",
-  segmentedControlNeedsName:
-    "يحتاج التحكم المقسَّم (SegmentedControl) إلى aria-label أو aria-labelledby أو تسمية Field ليُعرف اسمه.",
-  segmentedControlItemNeedsLabel: "يحتاج عنصر التحكم المقسَّم الذي يحوي أيقونة فقط إلى aria-label.",
+  segmentedNeedsName:
+    "يحتاج المقسَّم (Segmented) إلى aria-label أو aria-labelledby أو تسمية Field ليُعرف اسمه.",
+  segmentedItemNeedsLabel: "يحتاج عنصر المقسَّم الذي يحوي أيقونة فقط إلى aria-label.",
   badgeNeedsLabel: "تحتاج الشارة التي تحوي أيقونة فقط إلى aria-label.",
   badgeStatusNeedsText: "تحتاج شارة الحالة إلى نص ظاهر: اللون والأيقونة وحدهما لا يكفيان.",
   avatarBadgeNeedsLabel: "تحتاج شارة الصورة الرمزية إلى label: اللون وحده لا يقول الحالة.",

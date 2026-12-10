@@ -1,0 +1,13 @@
+import { Segmented } from "@/components/okui/segmented";
+
+// Items as data: a value, a label, and optionally an icon and disabled.
+const PLANS = [
+  { value: "free", label: "Free" },
+  { value: "pro", label: "Pro" },
+  { value: "team", label: "Team" },
+  { value: "enterprise", label: "Enterprise", disabled: true },
+];
+
+export default function SegmentedOptionsExample() {
+  return <Segmented aria-label="Plan" defaultValue="pro" options={PLANS} />;
+}

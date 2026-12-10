@@ -1,0 +1,241 @@
+---
+title: المقسَّم
+nav: المقسَّم
+description: يختار المقسَّم (Segmented) خيارًا واحدًا من بضعة خيارات في صف من الأزرار، مع سطح ينزلق إلى المحدَّد بتخفيف يوقفه تقليل الحركة، بأربعة أشكال تتبع الحقول من حوله وثلاثة أحجام، أفقيًا أو عموديًا، بنص أو أيقونات أو بهما، وعناصره بيانات أو ترميزًا، معطَّلًا أو للقراءة فقط كله أو عنصرًا عنصرًا، بنقطة تبويب واحدة وأسهم تتبع اتجاه الصفحة، ومتحكِّم وإرسال مع النموذج.
+kind: component
+group: components
+order: 11.3
+category: forms
+status: new
+item: segmented
+example: segmented/overview
+related:
+  - /components/radio-group
+  - /components/toggle/group
+  - /components/field
+---
+
+## الاستخدام {/* #usage */}
+
+يبدّل المقسَّم بين بضعة عروض أو إعدادات كلها ظاهرة معًا، مثل قائمة وشبكة، أو شهريًا وسنويًا. وهو مجموعة اختيار (radio group) مرسومة أزرارًا: يحمل قيمة واحدة، وله نقطة تبويب واحدة، وينزلق سطح إلى العنصر المحدَّد. وللخيارات التي تزيد على خمسة أو ستة، أو التي يحتاج كل منها إلى جملة، استعمل [مجموعة الاختيار](/components/radio-group) أو [القائمة المنسدلة](/components/select).
+
+يثبّت تثبيت المقسَّم معه Foundation وIcon وFeedback ويضيف `@ui-sdk/react` و`@ui-sdk/core`. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. والعنصر ملف واحد هو `segmented.tsx`، فيه التحكم وعناصره والمؤشر.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import { Field, FieldLabel } from "@/components/okui/field";
+import { Segmented, SegmentedItem } from "@/components/okui/segmented";
+
+<Field>
+  <FieldLabel>View</FieldLabel>
+  <Segmented defaultValue="list">
+    <SegmentedItem value="list">List</SegmentedItem>
+    <SegmentedItem value="grid">Grid</SegmentedItem>
+    <SegmentedItem value="board">Board</SegmentedItem>
+  </Segmented>
+</Field>;
+```
+
+أعطِ كل عنصر `value`. وقيمة التحكم هي قيمة العنصر المحدَّد، والسطح خلف ذلك العنصر. ويرسم التحكم السطح المنزلق بنفسه. سمِّه بتسمية Field أو `aria-label` أو `aria-labelledby`: تحكم لا يمكن تسميته لا يُقرأ.
+
+ولتحكم لا يحتاج إلى ترميز خاص، مرّر العناصر بيانات.
+
+```tsx
+import { Segmented } from "@/components/okui/segmented";
+
+<Segmented
+  aria-label="Plan"
+  defaultValue="pro"
+  options={[
+    { value: "free", label: "Free" },
+    { value: "pro", label: "Pro" },
+  ]}
+/>;
+```
+
+## مرجع الواجهة {/* #api */}
+
+### Segmented {/* #api-segmented */}
+
+خصائص Segmented. ويأخذ أيضًا خيارات التحكم المقسَّم (segmented control) في UI SDK.
+
+<PropsTable>
+
+| Prop            | Type                                                 | Default              | Description                                                                                                                                                                                                   |
+| --------------- | ---------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`         | `string \| null`                                     | none                 | قيمة العنصر المحدَّد. مرّرها مع `onValueChange` لتتحكم في المقسَّم. و`null` لا تحدّد شيئًا.                                                                                                                          |
+| `defaultValue`  | `string \| null`                                     | none                 | العنصر المحدَّد أولًا. وإعادة ضبط النموذج تعود إليه. وبدونها لا يبدأ شيء محدَّدًا ويدخل Tab على أول عنصر مفعَّل.                                                                                                      |
+| `onValueChange` | `(value, details) => void`                           | none                 | تعمل حين يغيّر شخص القيمة أو تعيدها إعادة ضبط النموذج. و`details.reason` تقول السبب، و`details.cancel()` تُبقي القيمة الحالية.                                                                                  |
+| `options`       | `{ value, label?, icon?, disabled?, aria-label? }[]` | none                 | العناصر بيانات. أعطِ أبناءً بدلها لترميز خاص بك.                                                                                                                                                                |
+| `orientation`   | `"horizontal" \| "vertical"`                         | `"horizontal"`       | اتجاه جريان العناصر. وتتنقل الأسهم على المحورين بينها في الحالتين.                                                                                                                                            |
+| `variant`       | `"outline" \| "soft" \| "bare" \| "solid"`           | شكل الحقول في الصفحة | الشكل. بدونه يتبع `FieldLookProvider` كما يفعل Input، و`outline` إن لم يوجد. `outline` حدّ مع لون التمييز، و`soft` مسار مظلَّل وسطح مرفوع، و`bare` بلا صندوق، و`solid` اللون الأساسي تحت الاختيار ولا يُورَّث أبدًا. |
+| `focusRing`     | `boolean`                                            | `false`              | يرسم هالة الحقل الناعمة حول التحكم ما دام لعنصر فيه تركيز لوحة المفاتيح، بدل الحلقة على العنصر.                                                                                                               |
+| `size`          | `"sm" \| "default" \| "lg"`                          | `"default"`          | ارتفاع التحكم: حجم عناصر التحكم 28 أو 32 أو 36 بكسل، مع استدارته.                                                                                                                                             |
+| `fullWidth`     | `boolean`                                            | `false`              | يملأ عرض حاويته، وتتقاسمه العناصر بالتساوي.                                                                                                                                                                   |
+| `followHover`   | `boolean`                                            | `false`              | يتبع السطح العنصر تحت المؤشر، ويعود إلى المحدَّد حين يغادر المؤشر. ويتجاوز العناصر المعطَّلة.                                                                                                                     |
+| `indicator`     | `boolean`                                            | `true`               | يرسم السطح المنزلق. أوقفه لتضع `SegmentedIndicator` بنفسك.                                                                                                                                                    |
+| `disabled`      | `boolean`                                            | `false`              | يعطّل كل العناصر ولا يرسل شيئًا. وكذلك يفعل fieldset.                                                                                                                                                           |
+| `readOnly`      | `boolean`                                            | `false`              | يُبقي القيمة والتركيز ويمنع التغيير. وتبقى القيمة تُرسل.                                                                                                                                                        |
+| `required`      | `boolean`                                            | `false`              | يمنع إرسال النموذج حتى يُحدَّد عنصر، برسالة المتصفح نفسه.                                                                                                                                                        |
+| `name`          | `string`                                             | none                 | الاسم الذي تُرسل القيمة تحته. بدونه، أو بلا عنصر محدَّد، لا يُرسل شيء.                                                                                                                                            |
+| `form`          | `string`                                             | none                 | معرّف نموذج ينتمي إليه التحكم إن لم يكن بداخله.                                                                                                                                                                |
+| `loop`          | `boolean`                                            | `true`               | هل تلتف الأسهم من آخر عنصر إلى الأول.                                                                                                                                                                         |
+| `controller`    | `SegmentedController`                                | none                 | يحدّد العناصر من أي مكان. أنشئ واحدًا بـ `createSegmentedController()` لكل تحكم مركَّب.                                                                                                                           |
+| `className`     | `string`                                             | none                 | يُضاف إلى الجذر.                                                                                                                                                                                               |
+
+</PropsTable>
+
+### SegmentedItem {/* #api-item */}
+
+<PropsTable>
+
+| Prop        | Type             | Default | Description                                                                          |
+| ----------- | ---------------- | ------- | ------------------------------------------------------------------------------------ |
+| `value`     | `string`         | none    | ما تصيره قيمة التحكم حين يُحدَّد هذا العنصر.                                            |
+| `icon`      | `IconSvgElement` | none    | أيقونة Hugeicons قبل النص. وبلا نص يكون العنصر أيقونة وحدها ويحتاج إلى `aria-label`. |
+| `disabled`  | `boolean`        | `false` | يتجاوز العنصر: لا يُركَّز عليه ولا يُحدَّد، والأسهم تمرّ عنه.                               |
+| `className` | `string`         | none    | يُضاف إلى العنصر.                                                                     |
+
+</PropsTable>
+
+### SegmentedIndicator {/* #api-indicator */}
+
+السطح الذي ينزلق إلى العنصر المحدَّد. يرسم التحكم واحدًا بنفسه؛ فلا تستعمل هذا الجزء إلا مع `indicator={false}`.
+
+<PropsTable>
+
+| Prop          | Type      | Default | Description                        |
+| ------------- | --------- | ------- | ---------------------------------- |
+| `followHover` | `boolean` | `false` | يتبع العنصر تحت المؤشر بدل المحدَّد. |
+| `className`   | `string`  | none    | يُضاف إلى المؤشر.                   |
+
+</PropsTable>
+
+### التنسيق {/* #api-styling */}
+
+لكل جزء `data-slot` (`segmented-control` و`segmented-control-item` و`segmented-control-indicator`) وسمات الحالة في UI SDK: `data-checked` و`data-unchecked` على العناصر، و`data-disabled` و`data-readonly` و`data-required` على الاثنين، و`data-orientation` على التحكم والمؤشر. ويُضبط الشكل بأربعة رموز على الجذر هي `--ok-seg-fill` و`--ok-seg-line` و`--ok-seg-on` و`--ok-seg-lift`، والحجم بـ `--ok-seg-h`؛ اضبط أحدها بصنف على الجذر. ويأخذ المسار والعناصر والسطح استدارة عنصر التحكم، فيصلها إعداد الشكل في الثيم.
+
+## نظرة عامة {/* #overview */}
+
+ثلاثة خيارات أحدها محدَّد. اختر واحدًا ثم استعمل الأسهم: كل سهم يحدّد العنصر التالي ويتبعه السطح.
+
+<ComponentPreview name="segmented/overview" />
+
+## بتحكم خارجي {/* #controlled */}
+
+مرّر `value` وحدّثها في `onValueChange`. وتقول `details.reason` سبب التغيير، وتُبقي `details.cancel()` القيمة الحالية. ويحدّد المتحكِّم من `createSegmentedController()` عنصرًا من أي مكان، كالزر أدناه؛ ويتجاهل العناصر المعطَّلة والتحكم للقراءة فقط.
+
+<ComponentPreview name="segmented/controlled" />
+
+## الاتجاه {/* #orientation */}
+
+`orientation="vertical"` يكدّس العناصر، وينزلق السطح على طول العمود. وتبقى الأسهم على المحورين تتنقل بين العناصر، كما في أي مجموعة اختيار.
+
+<ComponentPreview name="segmented/vertical" />
+
+## الأحجام {/* #sizes */}
+
+`size` هو ارتفاع التحكم: `sm` أو `default` أو `lg`.
+
+<ComponentPreview name="segmented/sizes" />
+
+## الأشكال {/* #variants */}
+
+`variant` هو الشكل. وبدونه يتبع التحكم الحقول من حوله: داخل `FieldLookProvider`، أو في هذا الموقع بالشكل المختار في نافذة الإعدادات، يكون `outline` أو `soft` أو `bare` مثل Input بجانبه، و`outline` بدون ذلك. اطلب شكلًا لتثبّته. و`solid` يضع اللون الأساسي تحت الاختيار ولا يُورَّث أبدًا. وفي كل شكل يكون العنصر المحدَّد هو صاحب النص الأقوى.
+
+<ComponentPreview name="segmented/variants" />
+
+## العرض الكامل {/* #full-width */}
+
+يملأ `fullWidth` عرض الحاوية، وتتقاسمه العناصر بالتساوي. وبدونه يكون التحكم بعرض أعرض عنصر فيه مضروبًا في عدد العناصر.
+
+<ComponentPreview name="segmented/full-width" />
+
+## الأيقونات {/* #icons */}
+
+يأخذ العنصر `icon` من Hugeicons قبل نصه. والعنصر الذي له أيقونة بلا نص هو أيقونة وحدها، ويحتاج إلى `aria-label`: هو الاسم الوحيد عند قارئ الشاشة، ويحذّر مرة واحدة أثناء التطوير إن غاب.
+
+<ComponentPreview name="segmented/icons" />
+
+## عناصر من بيانات {/* #options */}
+
+يأخذ `options` قائمة عناصر، لكل منها `value` و`label` واختياريًا `icon` و`disabled`. وهو الطريق المختصر لقائمة تأتي من بيانات.
+
+<ComponentPreview name="segmented/options" />
+
+## معطَّل {/* #disabled */}
+
+`disabled` على التحكم يوقفه كله. وعلى عنصر يمنع التركيز عليه وتحديده وتتجاوزه الأسهم. والتحكم المعطَّل لا يرسل شيئًا.
+
+<ComponentPreview name="segmented/disabled" />
+
+## للقراءة فقط {/* #read-only */}
+
+يُبقي `readOnly` القيمة ويتيح التركيز على العناصر. وتحرّك الأسهم التركيز دون تحديد شيء، وتشغّل الضغطة هزّة خفيفة تقول إن شيئًا لن يتغير، وتبقى القيمة تُرسل مع النموذج.
+
+<ComponentPreview name="segmented/read-only" />
+
+## تتبع المؤشر {/* #hover */}
+
+ينقل `followHover` السطح إلى العنصر تحت المؤشر ويعيده إلى المحدَّد حين يغادر المؤشر. هو تلميح بمكان وقوع الضغطة، ولا يحدّد شيئًا بنفسه.
+
+<ComponentPreview name="segmented/hover" />
+
+## الالتفاف {/* #loop */}
+
+تلتف الأسهم من آخر عنصر إلى الأول. و`loop={false}` يوقفها عند الطرفين.
+
+<ComponentPreview name="segmented/loop" />
+
+## في نموذج {/* #form */}
+
+يحمل كل عنصر زر راديو أصليًا مخفيًا، فيشارك التحكم في النماذج. اضبط `name` لإرسال القيمة المحدَّدة؛ ولا يُرسل شيء بلا اسم أو بلا عنصر محدَّد. و`required` يمنع الإرسال حتى يُختار شيء، و`form` يضمّه إلى نموذج بمعرّفه من مكان آخر في الصفحة، وإعادة الضبط تعود إلى `defaultValue`.
+
+<ComponentPreview name="segmented/form" />
+
+## في سياق {/* #context */}
+
+### سعر بحسب دورة الفوترة {/* #context-pricing */}
+
+يختار التحكم ما تعرضه البطاقة.
+
+<ComponentPreview name="segmented/context-pricing" />
+
+### إعداد بأيقونات {/* #context-theme */}
+
+أيقونات مع نص، في حقل له وصف.
+
+<ComponentPreview name="segmented/context-theme" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- يتبع [نمط مجموعة الاختيار في WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/radio/): كل عنصر زر بالدور `radio`، وزر راديو أصلي مخفٍ يشارك في النماذج. والسطح للزينة فيتجاوزه قارئ الشاشة.
+- سمِّه بتسمية Field أو `aria-label` أو `aria-labelledby`. والتحكم بلا شيء من ذلك يحذّر مرة واحدة أثناء التطوير، وكذلك العنصر الذي له أيقونة فقط بلا `aria-label`.
+- ينقل Tab إلى التحكم، على العنصر المحدَّد أو أول عنصر مفعَّل، وTab التالي يغادره. وتحدّد الأسهم العنصر التالي أو السابق وتتجاوز المعطَّلة، ويذهب Home وEnd إلى الطرفين، ويحدّد Space العنصر المركَّز عليه، ويرسل Enter نموذجه.
+- يظهر العنصر المحدَّد بالسطح وبنص أقوى، لا باللون وحده، وتُرسم حلقة التركيز على العنصر، أو حول التحكم مع `focusRing`. وفي الألوان القسرية يأخذ السطح لون التمييز.
+- الضغط على عنصر معطَّل أو للقراءة فقط يشغّل هزّة خفيفة ولا يغيّر شيئًا. ومع تقليل الحركة ينتقل السطح فورًا ولا تُشغَّل الهزّة.
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. في صفحة من اليمين إلى اليسار يقع العنصر الأول عند اليمين، وينزلق السطح إلى اليسار كلما تقدمت، وتنقلب الأسهم: السهم الأيسر يحدّد العنصر التالي.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### هل يتبع المقسَّم شكل حقولي؟ {/* #faq-1 */}
+
+نعم. يأخذ `variant` و`focusRing` بالاسمين والقيمتين الافتراضيتين نفسيهما كما في Input، من `FieldLookProvider`، فالصفحة التي تضبطهما مرة واحدة تحصل على تحكم يطابق مدخلاتها وقوائمها. و`solid` شكل خاص به ولا يُورَّث أبدًا.
+
+### ما الفرق بين المقسَّم ومجموعة التبديل؟ {/* #faq-2 */}
+
+يحمل المقسَّم قيمة واحدة دائمًا، وتحدّد الأسهم العنصر الذي تنتقل إليه، كما في مجموعة الاختيار. أما مجموعة التبديل فقد لا تحمل شيئًا أو تحمل عدة عناصر، وكل عنصر فيها يُضغط وحده. استعمل مجموعة التبديل حين يكون كل عنصر إعدادًا تشغّله وتطفئه.
+
+### هل يمكن ألا يُحدَّد شيء؟ {/* #faq-3 */}
+
+نعم في البداية: اترك `defaultValue`. ومن اختار لا يستطيع تفريغه، كما في أزرار الراديو. ومرّر `value={null}` في تحكم خارجي لتفرّغه من شيفرتك.
+
+### كيف أضع التحكم في نموذج؟ {/* #faq-4 */}
+
+أعطه `name`. تُرسل القيمة المحدَّدة تحته، و`required` يمنع النموذج حتى يُختار شيء، وإعادة الضبط تعود إلى `defaultValue`.

@@ -9,10 +9,7 @@ import { DateInput, TimeInput } from "../../registry/okui/components/date-input"
 import { DatePicker } from "../../registry/okui/components/date-picker";
 import { Input, InputGroup } from "../../registry/okui/components/input";
 import { Select, SelectTrigger } from "../../registry/okui/components/select";
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "../../registry/okui/components/segmented-control";
+import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
 import { Textarea } from "../../registry/okui/components/textarea";
 import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 
@@ -34,6 +31,12 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   DatePicker: (p) => <DatePicker aria-label="x" {...p} />,
   CodeInput: (p) => <CodeInput aria-label="x" {...p} />,
   ColorPicker: (p) => <ColorPicker label="x" channels {...p} />,
+  Segmented: (p) => (
+    <Segmented aria-label="x" defaultValue="a" {...p}>
+      <SegmentedItem value="a">A</SegmentedItem>
+      <SegmentedItem value="b">B</SegmentedItem>
+    </Segmented>
+  ),
 };
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
@@ -94,35 +97,6 @@ describe("FieldLookProvider", () => {
     );
     expect(inner).toBe(html(<Input aria-label="x" variant="bare" focusRing />));
   });
-});
-
-// A choice among a few buttons is not a field: it has looks of its own and no halo option, so it
-// takes nothing from the provider. A control that is added here must render the same inside one.
-const NOT_FIELDS: Record<string, () => React.ReactElement> = {
-  SegmentedControl: () => (
-    <SegmentedControl aria-label="x" defaultValue="a">
-      <SegmentedControlItem value="a">A</SegmentedControlItem>
-      <SegmentedControlItem value="b">B</SegmentedControlItem>
-    </SegmentedControl>
-  ),
-};
-
-describe("controls that are not fields ignore FieldLookProvider", () => {
-  for (const [name, render] of Object.entries(NOT_FIELDS)) {
-    test(`${name} renders the same inside a provider`, () => {
-      for (const variant of ["outline", "soft", "bare"] as const) {
-        for (const focusRing of [true, false]) {
-          expect(
-            html(
-              <FieldLookProvider variant={variant} focusRing={focusRing}>
-                {render()}
-              </FieldLookProvider>,
-            ),
-          ).toBe(html(render()));
-        }
-      }
-    });
-  }
 });
 
 describe("the popup of a field follows its variant", () => {
