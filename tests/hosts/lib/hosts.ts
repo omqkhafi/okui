@@ -72,6 +72,7 @@ export const ITEMS = [
   "card",
   "collapsible",
   "accordion",
+  "tree",
   "skeleton",
   "loader",
   "tooltip",
@@ -230,6 +231,7 @@ import { FloatButton } from "${h.alias}components/okui/float-button";
 import { Card, CardContent, CardHeader, CardTitle, cardTargetClass } from "${h.alias}components/okui/card";
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "${h.alias}components/okui/accordion";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "${h.alias}components/okui/collapsible";
+import { Tree } from "${h.alias}components/okui/tree";
 import { Loader } from "${h.alias}components/okui/loader";
 import { Skeleton } from "${h.alias}components/okui/skeleton";
 import { Separator } from "${h.alias}components/okui/separator";
@@ -411,6 +413,13 @@ function Probe() {
           <AccordionPanel>First</AccordionPanel>
         </AccordionItem>
       </Accordion>
+      <Tree
+        aria-label="Probe files"
+        items={[{ value: "src", label: "src", children: [{ value: "src/a.ts", label: "a.ts" }] }]}
+        defaultExpanded={["src"]}
+        icons
+        checkable
+      />
       <Badge variant="success">Ready</Badge>
       <Badge animated contentKey="draft" variant="warning">
         Draft

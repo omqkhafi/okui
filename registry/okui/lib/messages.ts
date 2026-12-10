@@ -156,6 +156,15 @@ export type Messages = {
   /** What a Slider warns when a `variant` is asked of what it cannot draw: an upright inline or ruler, a range ruler, or children. */
   sliderLookFallback: string;
   meterNeedsName: string;
+  treeNeedsName: string;
+  /** What a Tree says when a branch starts loading its children. `label` is the branch's text. */
+  treeLoading: (label: string) => string;
+  /** What a Tree says when a branch's children did not load. */
+  treeLoadFailed: (label: string) => string;
+  /** What a Tree says, on Apple platforms, when a branch opens. */
+  treeExpanded: string;
+  /** What a Tree says, on Apple platforms, when a branch closes. */
+  treeCollapsed: string;
   timelineNeedsName: string;
   /** What a screen reader hears after the title of a Timeline event that has a status, in parentheses. */
   timelineStatus: (status: "complete" | "current" | "upcoming") => string;
@@ -377,6 +386,11 @@ export const en: Messages = {
   sliderLookFallback:
     "The inline look is horizontal and the ruler look is one thumb on a horizontal track; a Slider with children keeps its default look.",
   meterNeedsName: "A Meter needs a label or an aria-label to be read by a screen reader.",
+  treeNeedsName: "A Tree needs an aria-label or an aria-labelledby to be named.",
+  treeLoading: (label) => `Loading ${label}`,
+  treeLoadFailed: (label) => `${label} did not load. Try again.`,
+  treeExpanded: "Expanded",
+  treeCollapsed: "Collapsed",
   timelineNeedsName: "A Timeline needs an aria-label or an aria-labelledby to be a named list.",
   timelineStatus: (status) =>
     ({ complete: "completed", current: "in progress", upcoming: "upcoming" })[status],
@@ -592,6 +606,11 @@ export const ar: Messages = {
   sliderLookFallback:
     "الشكل المضمَّن أفقي، والمسطرة مقبض واحد على مسار أفقي، والشريط الذي له أبناء يبقى على شكله الافتراضي.",
   meterNeedsName: "يحتاج المقياس (Meter) إلى label أو aria-label ليقرأه قارئ الشاشة.",
+  treeNeedsName: "تحتاج الشجرة (Tree) إلى aria-label أو aria-labelledby لتُسمّى.",
+  treeLoading: (label) => `جارٍ تحميل ${label}`,
+  treeLoadFailed: (label) => `تعذّر تحميل ${label}. حاول مرة أخرى.`,
+  treeExpanded: "مفتوح",
+  treeCollapsed: "مغلق",
   timelineNeedsName:
     "يحتاج الخط الزمني (Timeline) إلى aria-label أو aria-labelledby ليكون قائمة لها اسم.",
   timelineStatus: (status) => ({ complete: "مكتمل", current: "جارٍ", upcoming: "قادم" })[status],

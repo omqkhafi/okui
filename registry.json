@@ -1042,6 +1042,28 @@
       ]
     },
     {
+      "name": "tree",
+      "type": "registry:component",
+      "title": "Tree",
+      "description": "A hierarchy of files, pages or choices with branches that open and close: rows drawn from items or file paths, or built from parts, with one tab stop, the full WAI-ARIA keyboard (arrows, Home and End, star, typing to find, and the arrows swapped in a right-to-left page), single, multiple or no selection, checkboxes with a mixed state and four check strategies, open branches and values that are uncontrolled, controlled or driven by a controller, children loaded when a branch first opens, links with a current page, disabled rows, find in page, rows virtualized by the page, three sizes, indent guides, and an open and close that animates the height of a group and stands still under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
+      "files": [
+        {
+          "path": "registry/okui/components/tree.tsx",
+          "type": "registry:component",
+          "target": "components/okui/tree.tsx"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",

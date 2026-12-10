@@ -26,6 +26,7 @@ describe("registry items", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual(
       [
         "accordion",
+        "tree",
         "avatar",
         "badge",
         "button",
@@ -270,6 +271,20 @@ describe("registry items", () => {
     expect(byName["segmented-control"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/segmented-control.tsx",
     ]);
+  });
+
+  test("tree depends on the foundation, icon and feedback, and installs one file", () => {
+    expect(byName["tree"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/feedback",
+    ]);
+    expect(byName["tree"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["tree"]?.files?.map((file) => file.target)).toEqual(["components/okui/tree.tsx"]);
   });
 
   test("resizable depends on the foundation and icon, and installs one file", () => {
