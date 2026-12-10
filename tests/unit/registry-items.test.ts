@@ -22,7 +22,7 @@ const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json
 const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
 
 describe("registry items", () => {
-  test("the items are foundation, icon, feedback, button, float-button, float, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge, avatar, card, collapsible, accordion, skeleton, loader, tooltip, calendar, date-picker, select and the themes", () => {
+  test("the items are foundation, icon, feedback, button, float-button, float, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge, avatar, card, collapsible, accordion, skeleton, loader, tooltip, calendar, date-picker, slot-picker, select and the themes", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual(
       [
         "accordion",
@@ -47,6 +47,7 @@ describe("registry items", () => {
         "select",
         "separator",
         "skeleton",
+        "slot-picker",
         "switch",
         "textarea",
         "toggle",

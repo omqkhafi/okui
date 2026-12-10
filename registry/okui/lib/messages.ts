@@ -122,6 +122,19 @@ export type Messages = {
   invalidDate: string;
   dateUnavailable: string;
   dateNotAllowed: string;
+  /** The names of the two groups of a Slot picker, and of its buttons that page through the days. */
+  slotDays: string;
+  /** `date` arrives written out, "Wednesday 16 December 2026". */
+  slotTimes: (date: string) => string;
+  earlierDays: string;
+  laterDays: string;
+  /** What shows in place of the times while no day is chosen. */
+  slotChooseDay: string;
+  /** What shows when there is no day to choose from. */
+  slotNoDays: string;
+  /** How many places a time has left. */
+  slotsAvailable: (n: number) => string;
+  slotFull: string;
   dateBefore: (date: string) => string;
   dateAfter: (date: string) => string;
   timeBefore: (time: string) => string;
@@ -254,6 +267,14 @@ export const en: Messages = {
   invalidDate: "Enter a valid date.",
   dateUnavailable: "This date isn't available.",
   dateNotAllowed: "Enter a date that can be chosen.",
+  slotDays: "Choose a day",
+  slotTimes: (date) => `Choose a time on ${date}`,
+  earlierDays: "Earlier days",
+  laterDays: "Later days",
+  slotChooseDay: "Choose a day to see its times.",
+  slotNoDays: "There are no days to choose from.",
+  slotsAvailable: (n) => `${enCount.format(n)} available`,
+  slotFull: "Full",
   dateBefore: (date) => `Choose a date on or after ${date}.`,
   dateAfter: (date) => `Choose a date on or before ${date}.`,
   timeBefore: (time) => `Choose a time at or after ${time}.`,
@@ -396,6 +417,22 @@ export const ar: Messages = {
   invalidDate: "أدخل تاريخًا صحيحًا.",
   dateUnavailable: "هذا التاريخ غير متاح.",
   dateNotAllowed: "أدخل تاريخًا يمكن اختياره.",
+  slotDays: "اختر يومًا",
+  slotTimes: (date) => `اختر وقتًا في ${date}`,
+  earlierDays: "الأيام السابقة",
+  laterDays: "الأيام التالية",
+  slotChooseDay: "اختر يومًا لتظهر أوقاته.",
+  slotNoDays: "لا توجد أيام للاختيار منها.",
+  // one and two have a word of their own; three to ten take the plural of the noun, and from
+  // eleven on the noun is singular again, after the number.
+  slotsAvailable: (n) => {
+    const category = arCount.category(n);
+    if (category === "one") return "مكان واحد متاح";
+    if (category === "two") return "مكانان متاحان";
+    if (category === "few") return `${arCount.format(n)} أماكن متاحة`;
+    return `${arCount.format(n)} مكانًا متاحًا`;
+  },
+  slotFull: "مكتمل",
   dateBefore: (date) => `اختر تاريخًا في ${date} أو بعده.`,
   dateAfter: (date) => `اختر تاريخًا في ${date} أو قبله.`,
   timeBefore: (time) => `اختر وقتًا في ${time} أو بعده.`,

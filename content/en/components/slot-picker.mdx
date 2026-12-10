@@ -1,0 +1,165 @@
+---
+title: Slot picker
+description: A Slot picker is a strip of days and, under it, the times of the chosen day with the places each has left, paged by arrows, with the day and the time chosen in two steps and sent with a form as one value.
+kind: component
+group: components
+order: 13.5
+category: date
+status: new
+item: slot-picker
+example: slot-picker/overview
+related:
+  - /components/calendar
+  - /components/date-picker
+  - /components/radio-group
+---
+
+## Usage {/* #usage */}
+
+A Slot picker is for booking something at a time: a visit, a call, a table, an appointment. It shows the next few days as a strip, and when one is chosen the times of that day appear under it, each with how many places are left. Use it when the choice is among a short list of ready times. To choose any date on a month grid, use [Calendar](/components/calendar). To type a date in a form, use [Date picker](/components/date-picker).
+
+Installing Slot picker also installs Foundation, Button, Icon and Feedback, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `slot-picker.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { SlotPicker } from "@/components/okui/slot-picker";
+
+const days = [
+  {
+    date: "2026-12-16",
+    slots: [
+      { time: "10:00", available: 3, capacity: 5 },
+      { time: "11:00", available: 1, capacity: 5 },
+    ],
+  },
+];
+
+<SlotPicker days={days} onValueChange={(value) => console.log(value)} />;
+```
+
+You give it the days and their times. The value is the day and the time together, a string such as `"2026-12-16T10:00"`, with no time zone: say which zone the times are in near the picker. Both steps are radio groups, so each is one Tab stop and the arrow keys move between its choices.
+
+## API reference {/* #api */}
+
+### SlotPicker {/* #api-slot-picker */}
+
+<PropsTable>
+
+| Prop            | Type              | Default     | Description                                                                                               |
+| --------------- | ----------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
+| `days`          | `SlotPickerDay[]` | none        | The days to choose from, in order, each with its times.                                                   |
+| `value`         | `string \| null`  | none        | The chosen time as the day and the time together, `"2026-12-16T10:00"`. Use it with `onValueChange`.      |
+| `defaultValue`  | `string \| null`  | `null`      | The time chosen at the start.                                                                             |
+| `onValueChange` | `(value) => void` | none        | Called with the new value. It is `null` when a different day is chosen, since its time is not chosen yet. |
+| `day`           | `string \| null`  | the value's | The day whose times are shown. It follows the value when there is one.                                    |
+| `defaultDay`    | `string \| null`  | none        | The day shown at the start.                                                                               |
+| `onDayChange`   | `(day) => void`   | none        | Called when a day is chosen.                                                                              |
+| `pageSize`      | `number`          | `7`         | How many days one page of the strip holds. The arrows page through the rest.                              |
+| `name`          | `string`          | none        | Sends the chosen time with a form, as the day and the time together.                                      |
+| `disabled`      | `boolean`         | `false`     | Stops every choice and both arrows.                                                                       |
+| `locale`        | `string`          | the page's  | The language of the names of the days and the months.                                                     |
+| `aria-label`    | `string`          | none        | Names the whole picker. Use it, or `aria-labelledby`, when the page has no label for it.                  |
+| `className`     | `string`          | none        | Classes for the root.                                                                                     |
+
+</PropsTable>
+
+### SlotPickerDay and SlotPickerSlot {/* #api-types */}
+
+<PropsTable>
+
+| Prop        | Type               | Default | Description                                                                                        |
+| ----------- | ------------------ | ------- | -------------------------------------------------------------------------------------------------- |
+| `date`      | `string`           | none    | A day, as an ISO date: `"2026-12-16"`.                                                             |
+| `slots`     | `SlotPickerSlot[]` | none    | The times of the day. A day with no time that can be chosen cannot be chosen itself.               |
+| `time`      | `string`           | none    | A time of day, `"10:00"`.                                                                          |
+| `available` | `number`           | none    | How many places are left. With none the time says it is full and cannot be chosen.                 |
+| `capacity`  | `number`           | none    | How many places it had. With it the time draws a bar of what is left, red when a third or less is. |
+| `disabled`  | `boolean`          | `false` | Stops this time from being chosen.                                                                 |
+
+</PropsTable>
+
+## Days and times {/* #overview */}
+
+Choose a day and the times of that day appear under the strip. Choose a time and the value is the day and the time together. Choosing another day clears the time, since it belongs to the day before.
+
+<ComponentPreview name="slot-picker/overview" />
+
+## Places left {/* #capacity */}
+
+Give a time `available` and `capacity` and it draws a bar of the places left, in red when a third or less is. A time with no place left says it is full and cannot be chosen. The count is written in words as well, so the bar is never the only mark.
+
+<ComponentPreview name="slot-picker/capacity" />
+
+## Unavailable days {/* #unavailable */}
+
+A day whose times are all full or disabled cannot be chosen. It stays in the strip, dimmed, so the row of days keeps its shape.
+
+<ComponentPreview name="slot-picker/unavailable" />
+
+## Paging {/* #paging */}
+
+`pageSize` is how many days the strip shows, and the two arrows page through the rest. The heading names the months the page covers.
+
+<ComponentPreview name="slot-picker/paging" />
+
+## Controlled {/* #controlled */}
+
+Hold the value in your own state with `value` and `onValueChange`. Setting it to a time on another day moves the strip to that day.
+
+<ComponentPreview name="slot-picker/controlled" />
+
+## In a form {/* #form */}
+
+`name` sends the chosen time with the form, as the day and the time together. Nothing is sent until a time is chosen.
+
+<ComponentPreview name="slot-picker/form" />
+
+## Disabled {/* #disabled */}
+
+`disabled` stops every choice and both arrows. The chosen time stays marked.
+
+<ComponentPreview name="slot-picker/disabled" />
+
+## In context {/* #context */}
+
+A visit booking in a card: the button waits for a time, and a line says what was booked.
+
+<ComponentPreview name="slot-picker/context-visit" />
+
+## Accessibility {/* #accessibility */}
+
+- The days and the times are two radio groups. Each is one Tab stop, and the arrow keys move between its choices and choose as they go.
+- Each day is named by its full date, "Wednesday, 16 December 2026", and each time by its time and the places left, so a screen reader hears what the card shows.
+- The two groups are named in the language of the page, and the line over the times names the day they belong to. It is read out when the day changes.
+- The heading of the months is read out when a page of days changes.
+- The arrows are buttons named "Earlier days" and "Later days", and they are disabled at the ends.
+- Color is never the only mark: a chosen card has a fill and a ring, a full time says it is full, and the bar of places left comes with the count in words.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the days read from the right, the earlier and later arrows swap sides and turn, and the names of the days and the months, and the digits, are the language's. The arrow keys follow the order on the screen.
+
+## FAQ {/* #faq */}
+
+### What is the difference between a Slot picker and a Calendar? {/* #faq-1 */}
+
+A Calendar is a month grid to choose any date, with no times. A Slot picker is a short strip of days that each have ready times, with the places left in each, and the choice is a day and a time together.
+
+### How is the value stored? {/* #faq-2 */}
+
+As a string such as 2026-12-16T10:00, the day and the time with no time zone. Say which zone the times are in near the picker, and read the string back into your own date handling.
+
+### How do I stop people choosing a time that is full? {/* #faq-3 */}
+
+Give it available as 0, or disabled. It stays in the list, says it is full, and cannot be chosen or focused. A day whose times are all full cannot be chosen either.
+
+### Can it hold more than a week of days? {/* #faq-4 */}
+
+Yes. pageSize sets how many days the strip shows, and the arrows page through the rest. A chosen time on another page keeps its day marked when you page back.
+
+### How do I send the choice with a form? {/* #faq-5 */}
+
+Pass name. The chosen time is sent under that name as the day and the time together, and nothing is sent until a time is chosen.

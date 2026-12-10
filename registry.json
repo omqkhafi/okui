@@ -1092,6 +1092,28 @@
       ]
     },
     {
+      "name": "slot-picker",
+      "type": "registry:component",
+      "title": "Slot picker",
+      "description": "A strip of days paged by arrows and, under it, the times of the chosen day with the places each has left and a bar of what is left. The two steps are radio groups with one tab stop each, the value is the day and the time together, and it takes part in a form.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/icon", "@okui/feedback"],
+      "files": [
+        {
+          "path": "registry/okui/components/slot-picker.tsx",
+          "type": "registry:component",
+          "target": "components/okui/slot-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:component",
       "title": "Select",
