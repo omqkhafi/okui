@@ -5,7 +5,13 @@ import ExampleChoices from "./choices.ar";
 import ExampleContextCheckout from "./context-checkout.ar";
 import ExampleContextPreferences from "./context-preferences.ar";
 import ExampleContextSignIn from "./context-sign-in.ar";
+import ExampleControlsDate from "./controls-date.ar";
+import ExampleControlsSelect from "./controls-select.ar";
+import ExampleControlsText from "./controls-text.ar";
+import ExampleControlsTextarea from "./controls-textarea.ar";
 import ExampleDisabled from "./disabled.ar";
+import ExampleOverview from "./overview.ar";
+import ExampleRadio from "./radio.ar";
 import ExampleRequired from "./required.ar";
 import ExampleWrapping from "./wrapping.ar";
 
@@ -15,7 +21,13 @@ export const examples = {
   "context-checkout": ExampleContextCheckout,
   "context-preferences": ExampleContextPreferences,
   "context-sign-in": ExampleContextSignIn,
+  "controls-date": ExampleControlsDate,
+  "controls-select": ExampleControlsSelect,
+  "controls-text": ExampleControlsText,
+  "controls-textarea": ExampleControlsTextarea,
   disabled: ExampleDisabled,
+  overview: ExampleOverview,
+  radio: ExampleRadio,
   required: ExampleRequired,
   wrapping: ExampleWrapping,
 } as const;

@@ -7,7 +7,7 @@ order: 4
 category: forms
 status: new
 item: label
-example: label/basic
+example: label/overview
 related:
   - /components/input
   - /components/textarea
@@ -76,6 +76,40 @@ import { Input } from "@/components/okui/input";
 لمربع الاختيار أو المفتاح نصه بجانبه، فتلتف التسمية حولهما معًا. فيصير السطر كله هدفًا، وهو أسهل إصابة من العنصر وحده.
 
 <ComponentPreview name="label/choices" />
+
+### أزرار الراديو {/* #radio */}
+
+يلتف كل خيار راديو بتسميته الخاصة، فيصير السطر كله هدفًا. أما السؤال فوقها فتسمّيه المجموعة بـ`aria-label` أو `FieldLegend`.
+
+<ComponentPreview name="label/radio" />
+
+## مع كل نوع من عناصر التحكم {/* #controls */}
+
+لا تتغير التسمية بتغير عنصر التحكم: يأخذ العنصر `id`، وتشير إليه التسمية، ويركّز النقر على التسمية العنصر. هذه أكثر العناصر التي تُستخدم معها.
+
+### حقول النص {/* #controls-text */}
+
+تُسمّى حقول النص والبريد وكلمة المرور والجوال والرقم والرابط بالطريقة نفسها. ويحتفظ كل حقل بسلوكه: لوحة المفاتيح التي يفتحها رقم الجوال، وزر إظهار كلمة المرور، وخطوات الرقم.
+
+<ComponentPreview name="label/controls-text" />
+
+### منطقة النص {/* #controls-textarea */}
+
+تسمية فوق منطقة نص، والنقر على التسمية يضع المؤشر فيها.
+
+<ComponentPreview name="label/controls-textarea" />
+
+### القائمة المنسدلة {/* #controls-select */}
+
+زناد Select زر، فيأخذ `id`، والنقر على التسمية يضغطه ويفتح القائمة. ولـSelect أيضًا `SelectLabel` خاصة به لتسمية داخله.
+
+<ComponentPreview name="label/controls-select" />
+
+### التاريخ {/* #controls-date */}
+
+يأخذ حقل التاريخ `id` كأي حقل إدخال. ومنتقي التاريخ مجموعة أجزاء، فيها حقل وزر تقويم، فيُسمّى بـ`aria-labelledby`: أعطِ التسمية `id` واجعل المنتقي يشير إليه. والنقر على هذه التسمية لا ينقل التركيز، لأنه ليس للتسمية عنصر تحكم واحد تشير إليه.
+
+<ComponentPreview name="label/controls-date" />
 
 ## مطلوب {/* #required */}
 

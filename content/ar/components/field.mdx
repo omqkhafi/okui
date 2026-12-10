@@ -331,6 +331,256 @@ const messages = {
 
 هذه الأدلة شيفرة مكتوبة لا أمثلة حية: فهي تحتاج إلى حزم لا تعتمد عليها OKUI.
 
+### React وإجراءات الخادم {/* #guide-react */}
+
+يتولى React 19 النماذج بنفسه، ولا يحتاج الحقل إلى محوّل لذلك. تقبل `action` في النموذج دالة، على العميل أو إجراء خادم، ويشغّلها React كانتقال: النموذج معلّق ما دامت تعمل، وتعود حقوله غير المتحكَّم بها إلى قيمها الأولى حين تنتهي. ويحفظ `useActionState` آخر جواب للإجراء، ويخبر `useFormStatus` زرًّا داخل النموذج بأنه معلّق، ويعرض `useOptimistic` نتيجة قبل أن يجيب الخادم.
+
+```tsx
+"use client";
+
+import { useFormStatus } from "react-dom";
+
+import { Button } from "@/components/okui/button";
+
+export function SubmitButton({ children }: { children: React.ReactNode }) {
+  // It reads the form it is rendered in, so it takes no props and must be inside the form.
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" state={pending ? "loading" : "idle"} loadingText="Sending">
+      {children}
+    </Button>
+  );
+}
+```
+
+يقرأ `useFormStatus` النموذج الذي يُعرض داخله، فلا يأخذ الزر خصائص، ويجب أن يُعرض داخل `form`. وتعرض `state="loading"` النص `loadingText` ما دام الإجراء يعمل.
+
+يفحص إجراء الخادم ما لا يستطيعه المتصفح، مثل اسم محجوز، ويعيد الأخطاء. ويعمل الإجراء على الخادم ويعيد بيانات بسيطة:
+
+```tsx
+"use server";
+
+export type SubscribeState = {
+  email: string;
+  errors?: { email?: string };
+  subscribed?: boolean;
+};
+
+export async function subscribe(
+  _previous: SubscribeState,
+  formData: FormData,
+): Promise<SubscribeState> {
+  const email = String(formData.get("email") ?? "");
+  if (await isSubscribed(email)) {
+    return { email, errors: { email: "This address is already subscribed" } };
+  }
+  await save(email);
+  return { email, subscribed: true };
+}
+```
+
+ويمرّر نموذج العميل الإجراء إلى `useActionState` وإلى النموذج:
+
+```tsx
+"use client";
+
+import { useActionState, useState } from "react";
+
+import { Button } from "@/components/okui/button";
+import { Field, FieldError, FieldLabel } from "@/components/okui/field";
+import { Input } from "@/components/okui/input";
+
+import { subscribe } from "./actions";
+
+export function SubscribeForm() {
+  const [state, action, pending] = useActionState(subscribe, { email: "" });
+  // The answer belongs to the value the server saw. Once the value is different, it is stale.
+  // The form is reset when the action ends, so the input starts again from `state.email`.
+  const [value, setValue] = useState("");
+  const message = value === state.email ? state.errors?.email : undefined;
+
+  return (
+    <form action={action}>
+      <Field name="email" invalid={message ? true : undefined}>
+        <FieldLabel>Email</FieldLabel>
+        <Input type="email" required defaultValue={state.email} onValueChange={setValue} />
+        <FieldError match="valueMissing" />
+        <FieldError match="typeMismatch" />
+        {message ? <FieldError match>{message}</FieldError> : null}
+      </Field>
+      <Button type="submit" disabled={pending}>
+        Subscribe
+      </Button>
+    </form>
+  );
+}
+```
+
+يعرض `invalid={message ? true : undefined}` خطأ الخادم ما دام موجودًا، ويعيد `undefined` الحقل إلى التحقق الأصلي، فتجيب `required` و`type="email"` قبل إرسال النموذج. ويعرض `FieldError` مع `match` وأبناء نصك ما دام الحقل غير صالح.
+
+ولعرض نتيجة قبل أن يجيب الخادم، احفظ القائمة في `useOptimistic` وأضف العنصر الجديد داخل الإجراء. يُسقط React العنصر المتفائل حين ينتهي الإجراء، وتحل القائمة الحقيقية محله:
+
+```tsx
+"use client";
+
+import { useOptimistic } from "react";
+
+import { Field, FieldLabel } from "@/components/okui/field";
+import { Input } from "@/components/okui/input";
+
+import { SubmitButton } from "./submit-button";
+
+type Comment = { id: string; text: string; sending?: boolean };
+
+export function Comments({
+  comments,
+  send,
+}: {
+  comments: Comment[];
+  send: (text: string) => Promise<void>;
+}) {
+  const [shown, addOptimistic] = useOptimistic(comments, (current, text: string) => [
+    ...current,
+    { id: `pending-${current.length}`, text, sending: true },
+  ]);
+
+  async function action(formData: FormData) {
+    const text = String(formData.get("text") ?? "");
+    addOptimistic(text);
+    await send(text);
+  }
+
+  return (
+    <>
+      <ul>
+        {shown.map((comment) => (
+          <li key={comment.id} aria-busy={comment.sending}>
+            {comment.text}
+          </li>
+        ))}
+      </ul>
+      <form action={action}>
+        <Field name="text">
+          <FieldLabel>Comment</FieldLabel>
+          <Input required />
+        </Field>
+        <SubmitButton>Send</SubmitButton>
+      </form>
+    </>
+  );
+}
+```
+
+وحين يأتي الجواب من `await` خاص بك لا من إجراء، فاحرس من النتيجة القديمة. احتفظ بعدّاد في ref، وزِده عند كل تغيير وكل إرسال، وارجع بعد `await` إن تحرّك:
+
+```tsx
+const latest = useRef(0);
+
+async function check(name: string) {
+  const turn = (latest.current += 1);
+  const taken = await isTaken(name);
+  if (turn !== latest.current) return; // a newer change or submit came first
+  setError(taken ? "That name is taken" : undefined);
+}
+
+// In the input: onValueChange={() => { latest.current += 1; setError(undefined); }}
+```
+
+### TanStack Form {/* #guide-tanstack-form */}
+
+يحفظ TanStack Form الحالة، ويعرضها الحقل. اعرض كل عنصر تحكم في `form.Field`، وأعطِ الحقل `invalid` يأتي من بيانات الحقل، ومرّر `field.state.meta.errors` إلى `FieldError`. ويدخل مدقق Standard Schema، وهو Zod هنا، في `validators`، فيكون النموذج `noValidate` ولا يسأل المتصفح مرة ثانية.
+
+```tsx
+"use client";
+
+import { useForm } from "@tanstack/react-form";
+import { z } from "zod";
+
+import { Button } from "@/components/okui/button";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/okui/field";
+import { Input } from "@/components/okui/input";
+
+const schema = z.object({
+  name: z.string().min(2, "Use at least 2 characters"),
+  email: z.string().email("Enter a valid email address"),
+});
+
+type Values = z.infer<typeof schema>;
+
+export function ProfileForm({ save }: { save: (values: Values) => Promise<void> }) {
+  const form = useForm({
+    defaultValues: { name: "", email: "" } satisfies Values,
+    validators: { onChange: schema },
+    onSubmit: ({ value }) => save(value),
+  });
+
+  return (
+    <form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        void form.handleSubmit();
+      }}
+    >
+      <FieldGroup>
+        <form.Field name="name">
+          {(field) => (
+            <Field
+              name={field.name}
+              invalid={field.state.meta.isTouched && !field.state.meta.isValid}
+            >
+              <FieldLabel>Name</FieldLabel>
+              <Input
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onValueChange={field.handleChange}
+                autoComplete="name"
+              />
+              <FieldError errors={field.state.meta.errors} />
+            </Field>
+          )}
+        </form.Field>
+        <form.Field name="email">
+          {(field) => (
+            <Field
+              name={field.name}
+              invalid={field.state.meta.isTouched && !field.state.meta.isValid}
+            >
+              <FieldLabel>Email</FieldLabel>
+              <Input
+                type="email"
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onValueChange={field.handleChange}
+                autoComplete="email"
+              />
+              <FieldDescription>We only use it to sign you in.</FieldDescription>
+              <FieldError errors={field.state.meta.errors} />
+            </Field>
+          )}
+        </form.Field>
+        <form.Subscribe selector={(state) => state.isSubmitting}>
+          {(submitting) => (
+            <Button type="submit" disabled={submitting}>
+              Save
+            </Button>
+          )}
+        </form.Subscribe>
+      </FieldGroup>
+    </form>
+  );
+}
+```
+
+لمشكلات المخطط `message`، فتدخل `field.state.meta.errors` كما هي، وكذلك النص الذي تعيده دالة تدقيق عادية. ويُبقي `isTouched` الخطأ محجوبًا حتى يغادر الشخص الحقل، ويلمس الإرسال كل حقل، فتظهر أخطاء الحقول التي لم تُزَر عندها.
+
 ### React Hook Form {/* #guide-react-hook-form */}
 
 تحمل React Hook Form الحالة، ويعرضها الحقل. لفّ كل عنصر تحكم في `Controller`، وأعطِ الحقل `invalid={fieldState.invalid}`، ومرّر الخطأ إلى `FieldError` بوصفه `errors`. ويملك المحلّل، هنا Zod، القواعد، فيكون النموذج `noValidate` ولا يسأل المتصفح مرة ثانية.
@@ -413,84 +663,108 @@ const issues = result.issues ?? [];
 </Field>;
 ```
 
-### إجراءات الخادم {/* #guide-server-actions */}
+### Conform {/* #guide-conform */}
 
-يفحص إجراء الخادم ما لا يستطيعه المتصفح، مثل اسم محجوز، ويعيد الأخطاء. ويعمل الإجراء على الخادم ويعيد بيانات بسيطة:
-
-```tsx
-"use server";
-
-export type SubscribeState = {
-  email: string;
-  errors?: { email?: string };
-  subscribed?: boolean;
-};
-
-export async function subscribe(
-  _previous: SubscribeState,
-  formData: FormData,
-): Promise<SubscribeState> {
-  const email = String(formData.get("email") ?? "");
-  if (await isSubscribed(email)) {
-    return { email, errors: { email: "This address is already subscribed" } };
-  }
-  await save(email);
-  return { email, subscribed: true };
-}
-```
-
-ويمرّر نموذج العميل الإجراء إلى `useActionState` وإلى النموذج:
+يحفظ Conform الحالة في النموذج نفسه: يقرأ `FormData`، فتبقى الحقول غير متحكَّم بها. يعطي `getFormProps` النموذج معرّفه ومعالج إرساله و`noValidate`. سمِّ كل Field باسم الحقل `name`، وأعطِ الحقل `key` و`defaultValue`، ومرّر `errors` الحقل إلى `FieldError`. ويشغّل `parseWithZod` المخطط على `FormData`.
 
 ```tsx
 "use client";
 
-import { useActionState, useState } from "react";
+import { getFormProps, useForm } from "@conform-to/react";
+import { parseWithZod } from "@conform-to/zod";
+import { z } from "zod";
 
 import { Button } from "@/components/okui/button";
-import { Field, FieldError, FieldLabel } from "@/components/okui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/okui/field";
 import { Input } from "@/components/okui/input";
 
-import { subscribe } from "./actions";
+const schema = z.object({
+  name: z.string().min(2, "Use at least 2 characters"),
+  email: z.string().email("Enter a valid email address"),
+});
 
-export function SubscribeForm() {
-  const [state, action, pending] = useActionState(subscribe, { email: "" });
-  // The answer belongs to the value the server saw. Once the value is different, it is stale.
-  // The form is reset when the action ends, so the input starts again from `state.email`.
-  const [value, setValue] = useState("");
-  const message = value === state.email ? state.errors?.email : undefined;
+type Values = z.infer<typeof schema>;
+
+export function ProfileForm({ save }: { save: (values: Values) => Promise<void> }) {
+  const [form, fields] = useForm({
+    onValidate({ formData }) {
+      return parseWithZod(formData, { schema });
+    },
+    shouldValidate: "onBlur",
+    shouldRevalidate: "onInput",
+    onSubmit(event, { submission }) {
+      event.preventDefault();
+      if (submission?.status === "success") void save(submission.value);
+    },
+  });
 
   return (
-    <form action={action}>
-      <Field name="email" invalid={message ? true : undefined}>
-        <FieldLabel>Email</FieldLabel>
-        <Input type="email" required defaultValue={state.email} onValueChange={setValue} />
-        <FieldError match="valueMissing" />
-        <FieldError match="typeMismatch" />
-        {message ? <FieldError match>{message}</FieldError> : null}
-      </Field>
-      <Button type="submit" disabled={pending}>
-        Subscribe
-      </Button>
+    <form {...getFormProps(form)}>
+      <FieldGroup>
+        <Field name={fields.name.name} invalid={!fields.name.valid}>
+          <FieldLabel>Name</FieldLabel>
+          <Input
+            key={fields.name.key}
+            defaultValue={fields.name.initialValue}
+            autoComplete="name"
+          />
+          <FieldError errors={fields.name.errors} />
+        </Field>
+        <Field name={fields.email.name} invalid={!fields.email.valid}>
+          <FieldLabel>Email</FieldLabel>
+          <Input
+            key={fields.email.key}
+            type="email"
+            defaultValue={fields.email.initialValue}
+            autoComplete="email"
+          />
+          <FieldDescription>We only use it to sign you in.</FieldDescription>
+          <FieldError errors={fields.email.errors} />
+        </Field>
+        <Button type="submit">Save</Button>
+      </FieldGroup>
     </form>
   );
 }
 ```
 
-يعرض `invalid={message ? true : undefined}` خطأ الخادم ما دام موجودًا، ويعيد `undefined` الحقل إلى التحقق الأصلي، فتجيب `required` و`type="email"` قبل إرسال النموذج. ويعرض `FieldError` مع `match` وأبناء نصك ما دام الحقل غير صالح.
+`fields.name.errors` قائمة نصوص، و`valid` خطأ ما دامت فيها أخطاء، فيعرض الحقل ما يقرره Conform بالضبط. ويفحص `shouldValidate: "onBlur"` الحقل حين يُغادَر، ويواصل `shouldRevalidate: "onInput"` الفحص أثناء إصلاحه.
 
-وحين يأتي الجواب من `await` خاص بك لا من إجراء، فاحرس من النتيجة القديمة. احتفظ بعدّاد في ref، وزِده عند كل تغيير وكل إرسال، وارجع بعد `await` إن تحرّك:
+ويعمل `parseWithZod` نفسه في إجراء خادم، فتُكتب القواعد مرة واحدة. يعيد الإجراء `submission.reply()`، ويأخذه نموذج العميل `lastResult`:
 
 ```tsx
-const latest = useRef(0);
+"use server";
 
-async function check(name: string) {
-  const turn = (latest.current += 1);
-  const taken = await isTaken(name);
-  if (turn !== latest.current) return; // a newer change or submit came first
-  setError(taken ? "That name is taken" : undefined);
+import { parseWithZod } from "@conform-to/zod";
+
+import { schema } from "./schema";
+
+export async function saveProfile(_previous: unknown, formData: FormData) {
+  const submission = parseWithZod(formData, { schema });
+  if (submission.status !== "success") return submission.reply();
+  await save(submission.value);
+  return submission.reply({ resetForm: true });
 }
+```
 
-// In the input: onValueChange={() => { latest.current += 1; setError(undefined); }}
+```tsx
+const [lastResult, action] = useActionState(saveProfile, undefined);
+const [form, fields] = useForm({
+  lastResult,
+  onValidate({ formData }) {
+    return parseWithZod(formData, { schema });
+  },
+});
+
+<form {...getFormProps(form)} action={action}>
+  …
+</form>;
 ```
 
 ## في السياق {/* #context */}

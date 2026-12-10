@@ -7,7 +7,7 @@ order: 4
 category: forms
 status: new
 item: label
-example: label/basic
+example: label/overview
 related:
   - /components/input
   - /components/textarea
@@ -76,6 +76,40 @@ A label that contains its control needs no `htmlFor`.
 A checkbox or a switch has its text beside it, so the label wraps both. The whole line becomes the target, which is easier to hit than the control alone.
 
 <ComponentPreview name="label/choices" />
+
+### Radio buttons {/* #radio */}
+
+Each radio option is wrapped by its own label, so the whole line is the target. The question above them is named by the group, with `aria-label` or a `FieldLegend`.
+
+<ComponentPreview name="label/radio" />
+
+## With each kind of control {/* #controls */}
+
+A label does not change with the control: the control takes an `id`, the label points at it, and a click on the label focuses the control. These are the controls it is used with most.
+
+### Text fields {/* #controls-text */}
+
+Text, email, password, phone, number and URL fields are named the same way. Each field keeps its own behavior: the keyboard a phone number opens, the show button of a password, the steps of a number.
+
+<ComponentPreview name="label/controls-text" />
+
+### Text area {/* #controls-textarea */}
+
+A label above a text area, and a click on the label puts the cursor in it.
+
+<ComponentPreview name="label/controls-textarea" />
+
+### Select {/* #controls-select */}
+
+The trigger of a Select is a button, so it takes the `id`, and a click on the label presses it and opens the list. A Select also has its own `SelectLabel` for a label inside it.
+
+<ComponentPreview name="label/controls-select" />
+
+### Date {/* #controls-date */}
+
+A date field takes the `id` like any input. A date picker is a group of parts, with a field and a calendar button, so it is named with `aria-labelledby`: give the label an `id` and point the picker at it. A click on that label does not move focus, because the label has no single control to point at.
+
+<ComponentPreview name="label/controls-date" />
 
 ## Required {/* #required */}
 
