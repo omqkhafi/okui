@@ -14,7 +14,16 @@ import { parseBody, type OutlineHeading, type TemplateOptions } from "./mdx";
 export const GROUPS = ["introduction", "components", "themes", "about"] as const;
 export type Group = (typeof GROUPS)[number];
 // The sub-groups of the Components section in the sidebar, in the order they appear.
-export const CATEGORIES = ["actions", "forms", "date", "display", "feedback", "overlays"] as const;
+export const CATEGORIES = [
+  "actions",
+  "forms",
+  "date",
+  "navigation",
+  "layout",
+  "display",
+  "feedback",
+  "overlays",
+] as const;
 export type Category = (typeof CATEGORIES)[number];
 export const STATUSES = ["new", "beta", "stable"] as const;
 export type Status = (typeof STATUSES)[number];

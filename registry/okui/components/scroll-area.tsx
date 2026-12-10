@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 // The size is one token on the root: how thick the scrollbar is, with its padding. Class names are
 // written out in full, since Tailwind finds classes by reading the source.
 const SIZE = {
-  sm: "[--ok-scrollbar:0.5rem]",
+  sm: "[--ok-scrollbar:0.625rem]",
   default: "[--ok-scrollbar:0.75rem]",
   lg: "[--ok-scrollbar:1rem]",
 } as const;
@@ -59,7 +59,7 @@ const FADE = {
 
 // A shadow is a gradient laid over an edge, as tall (or wide) as the content reaches past it, up to
 // the fade size, so it grows in as the view leaves the edge. The color is one token on the root.
-const SHADOW = "pointer-events-none absolute z-[1] [--ok-fade:0.75rem]";
+const SHADOW = "pointer-events-none absolute z-[1]";
 const SHADOW_COLOR = "[--ok-edge:color-mix(in_oklab,var(--foreground)_16%,transparent)]";
 
 const ROOT = "group/scroll-area relative min-h-0 min-w-0 overflow-hidden [--ok-scrollbar:0.75rem]";
@@ -67,7 +67,7 @@ const ROOT = "group/scroll-area relative min-h-0 min-w-0 overflow-hidden [--ok-s
 // The viewport is the real scroller. It fills the root and takes the root's corners, and a keyboard
 // user who lands on it gets a ring drawn inside its edge, where the root's clip cannot cut it.
 const VIEWPORT = [
-  "size-full rounded-[inherit]",
+  "size-full max-h-[inherit] rounded-[inherit]",
   "ok-focus-ring focus-visible:[outline-offset:calc(var(--ok-ring-width)*-1)]",
 ].join(" ");
 
@@ -75,19 +75,23 @@ const VIEWPORT = [
 // pointer: the SDK hides it from a screen reader, which scrolls the viewport itself. It fades with
 // the scroll area's `type` and lets presses through while it is hidden.
 const SCROLLBAR = [
-  "z-10 touch-none select-none p-0.5",
+  "group/bar flex z-10 touch-none select-none p-0.5",
+  "data-[orientation=vertical]:justify-end data-[orientation=horizontal]:items-end",
   "opacity-0 transition-opacity duration-200 ease-(--ok-ease-out) motion-reduce:transition-none",
   "data-visible:opacity-100",
   "data-[orientation=vertical]:w-(--ok-scrollbar) data-[orientation=horizontal]:h-(--ok-scrollbar)",
 ].join(" ");
 
-// The thumb takes its length and place from the SDK. It follows the shape of the theme, rests on
-// the strong border color and darkens under the pointer and while it is dragged.
+// The thumb takes its length and place from the SDK. It follows the shape of the theme and rests on
+// the strong border color. It is slim until the pointer is over its scrollbar (or it is dragged),
+// then fills the gutter and darkens. A touch screen has no hover, so it stays slim there.
 const THUMB = [
-  "rounded-(--ok-radius-control) bg-[color:var(--border-strong,var(--border))]",
-  "transition-colors duration-150 motion-reduce:transition-none",
-  "hover:bg-muted-foreground data-dragging:bg-muted-foreground",
-  "data-[orientation=vertical]:w-full data-[orientation=horizontal]:h-full",
+  "shrink-0 rounded-(--ok-radius-control) bg-[color:var(--border-strong,var(--border))]",
+  "transition-[background-color,width,height] duration-150 motion-reduce:transition-none",
+  "hover:bg-muted-foreground group-hover/bar:bg-muted-foreground data-dragging:bg-muted-foreground",
+  "data-[orientation=vertical]:w-3/5 data-[orientation=horizontal]:h-3/5",
+  "group-hover/bar:data-[orientation=vertical]:w-full group-hover/bar:data-[orientation=horizontal]:h-full",
+  "data-dragging:data-[orientation=vertical]:w-full data-dragging:data-[orientation=horizontal]:h-full",
   "forced-colors:bg-[CanvasText]",
 ].join(" ");
 
@@ -175,6 +179,9 @@ function ScrollAreaScrollToEnd({ className, children, ...props }: ScrollAreaScro
   );
 }
 
+/** Which edges the content continues past: `true` where there is more to scroll to. */
+type ScrollAreaEdges = { top: boolean; bottom: boolean; start: boolean; end: boolean };
+
 type ScrollAreaProps = Omit<ScrollAreaRootProps, "children" | "onScroll"> & {
   children?: React.ReactNode;
   /**
@@ -191,8 +198,28 @@ type ScrollAreaProps = Omit<ScrollAreaRootProps, "children" | "onScroll"> & {
    * are gone at the end. `none` is the default.
    */
   edges?: Edges;
+  /**
+   * How far a fade or a shade reaches from the edge: a number is pixels, a string is any CSS length.
+   * It is 2rem for `fade` and 0.75rem for `shadow`.
+   */
+  edgeSize?: number | string;
   /** Draws a border and the corners of a surface around the area. */
   bordered?: boolean;
+  /**
+   * The tallest the area grows before it scrolls: a number is pixels, a string is any CSS length.
+   * Without a height, an area that grows with its content needs this (or `max-h-*`) to scroll.
+   */
+  maxHeight?: number | string;
+  /**
+   * Snaps the scroll to the children that set a `scroll-snap-align`, such as `"x mandatory"` for
+   * a strip of cards. Snapping pauses while a thumb is dragged.
+   */
+  snap?: React.CSSProperties["scrollSnapType"];
+  /**
+   * Turns the vertical wheel into horizontal scrolling over a horizontal area, so a mouse wheel
+   * moves a row. It lets go at either end so the page keeps scrolling. On by default.
+   */
+  wheelToHorizontal?: boolean;
   /**
    * Keeps the browser's own scrollbars instead of drawing them. The state, the edge indicators,
    * sticking to the end and the controller all still work.
@@ -206,6 +233,12 @@ type ScrollAreaProps = Omit<ScrollAreaRootProps, "children" | "onScroll"> & {
   scrollToEndButton?: boolean;
   /** Called when the viewport scrolls, by the user or by the controller. */
   onScroll?: React.UIEventHandler<HTMLDivElement>;
+  /**
+   * Called when the content starts or stops continuing past an edge, and once on mount, with
+   * `{ top, bottom, start, end }`. Use it for a "more below" hint. `start` and `end` follow the
+   * direction of the page.
+   */
+  onEdgeChange?: (edges: ScrollAreaEdges) => void;
   /** Called once when the view reaches the start (the top, or the inline start). */
   onReachStart?: () => void;
   /** Called once when the view reaches the end (the bottom, or the inline end): load more here. */
@@ -231,7 +264,12 @@ function ScrollArea({
   orientation = "vertical",
   size = "default",
   edges = "none",
+  edgeSize,
   bordered,
+  maxHeight,
+  snap,
+  wheelToHorizontal = true,
+  onEdgeChange,
   native,
   label,
   labelledBy,
@@ -250,8 +288,68 @@ function ScrollArea({
 }: ScrollAreaProps) {
   const [own] = React.useState(createScrollAreaController);
   const controller: ScrollAreaController = given ?? own;
-  const ref = useComposedRefs(viewportRef, viewportProps?.ref as React.Ref<HTMLDivElement>);
+  const viewport = React.useRef<HTMLDivElement>(null);
+  const ref = useComposedRefs(
+    viewport,
+    viewportRef,
+    viewportProps?.ref as React.Ref<HTMLDivElement>,
+  );
   const reached = React.useRef({ start: true, end: false });
+
+  // A vertical wheel moves a horizontal row, toward the inline end when it turns down. It lets go
+  // at either end, so the page scrolls on, and leaves a trackpad's sideways swipe alone.
+  const wheel = orientation === "horizontal" && wheelToHorizontal;
+  React.useEffect(() => {
+    const element = viewport.current;
+    if (!element || !wheel) return;
+    const onWheel = (event: WheelEvent) => {
+      if (event.defaultPrevented || event.ctrlKey) return;
+      if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element.clientWidth : 1;
+      const delta = event.deltaY * unit;
+      const position = Math.abs(element.scrollLeft);
+      const room = element.scrollWidth - element.clientWidth;
+      if ((delta > 0 && position >= room - 1) || (delta < 0 && position <= 0)) return;
+      event.preventDefault();
+      const sign = getComputedStyle(element).direction === "rtl" ? -1 : 1;
+      element.scrollBy({ left: delta * sign });
+    };
+    element.addEventListener("wheel", onWheel, { passive: false });
+    return () => element.removeEventListener("wheel", onWheel);
+  }, [wheel]);
+
+  const listener = React.useRef(onEdgeChange);
+  React.useEffect(() => {
+    listener.current = onEdgeChange;
+  });
+  const watching = Boolean(onEdgeChange);
+  React.useEffect(() => {
+    const element = viewport.current;
+    if (!element || !watching) return;
+    let last = "";
+    const measure = () => {
+      const position = Math.abs(element.scrollLeft);
+      const edgesNow: ScrollAreaEdges = {
+        top: element.scrollTop > 1,
+        bottom: element.scrollTop + element.clientHeight < element.scrollHeight - 1,
+        start: position > 1,
+        end: position + element.clientWidth < element.scrollWidth - 1,
+      };
+      const key = `${+edgesNow.top}${+edgesNow.bottom}${+edgesNow.start}${+edgesNow.end}`;
+      if (key === last) return;
+      last = key;
+      listener.current?.(edgesNow);
+    };
+    measure();
+    element.addEventListener("scroll", measure, { passive: true });
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    if (element.firstElementChild) observer.observe(element.firstElementChild);
+    return () => {
+      element.removeEventListener("scroll", measure);
+      observer.disconnect();
+    };
+  }, [watching]);
 
   const handleScroll = (event: React.UIEvent<HTMLDivElement>) => {
     viewportProps?.onScroll?.(event);
@@ -273,18 +371,30 @@ function ScrollArea({
       controller={controller}
       className={cn(
         SIZE[size],
-        edges !== "none" && "[--ok-fade:2rem]",
+        edges === "fade" && "[--ok-fade:2rem]",
+        edges === "shadow" && "[--ok-fade:0.75rem]",
         edges === "shadow" && SHADOW_COLOR,
         bordered && "rounded-(--ok-radius-surface) border border-border",
         className,
       )}
       {...props}
+      style={{
+        ...(maxHeight === undefined ? null : { maxHeight }),
+        ...(edgeSize === undefined
+          ? null
+          : { "--ok-fade": typeof edgeSize === "number" ? `${edgeSize}px` : edgeSize }),
+        ...(props.style as React.CSSProperties | undefined),
+      }}
     >
       <ScrollAreaViewport
         role={named ? "region" : undefined}
         aria-label={label}
         aria-labelledby={labelledBy}
         {...viewportProps}
+        style={{
+          ...(snap ? { scrollSnapType: snap } : null),
+          ...(viewportProps?.style as React.CSSProperties | undefined),
+        }}
         ref={ref}
         onScroll={handleScroll}
         className={cn(
@@ -352,6 +462,7 @@ export {
 };
 export type {
   ScrollAreaController,
+  ScrollAreaEdges,
   ScrollAreaProps,
   ScrollAreaRootProps,
   ScrollAreaScrollbarProps,

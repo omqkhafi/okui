@@ -4,7 +4,7 @@ const sizes = ["sm", "default", "lg"] as const;
 
 const tags = Array.from({ length: 20 }, (_, index) => `الإصدار ${50 - index}`);
 
-// `size` sets how thick the scrollbar is: 8, 12 or 16 px with its padding.
+// `size` sets how thick the scrollbar is: 10, 12 or 16 px with its padding.
 export default function ScrollAreaSizesExample() {
   return (
     <div className="grid w-full max-w-md grid-cols-3 gap-4">

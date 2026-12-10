@@ -1,9 +1,9 @@
 ---
 title: الحوار
-description: مهمة في مساحة خاصة بها فوق الصفحة، بعنوان ووصف وجسم يتمرر وتذييل، بأربعة أحجام، نمطي أو حابس للتركيز أو غير نمطي، مع زر إغلاق في الزاوية ومتحكِّم وحمولة لفتحه من أي مكان، وحوار تنبيه للأسئلة التي لا بد من الإجابة عنها، وورقة سفلية على شاشات اللمس، وحركة تكبير وظهور تدريجي لا يبقى منها تحت تقليل الحركة إلا الظهور.
+description: مهمة في مساحة خاصة بها فوق الصفحة، بعنوان ووصف وجسم يتمرر وتذييل، بأربعة أحجام، نمطي أو حابس للتركيز أو غير نمطي، مع زر إغلاق في الزاوية ومتحكِّم وحمولة لفتحه من أي مكان، وصيغة تنبيه للأسئلة التي لا بد من الإجابة عنها، وورقة سفلية على شاشات اللمس، وحركة تكبير وظهور تدريجي لا يبقى منها تحت تقليل الحركة إلا الظهور.
 kind: component
 group: components
-order: 21.6
+order: 45
 category: overlays
 status: new
 item: dialog
@@ -19,7 +19,7 @@ related:
 
 الحوار يمنح المهمة مساحة خاصة بها: تعديل سجل، أو مشاركة رابط، أو جمع بضع بيانات، أو طرح سؤال. وهو يتولى التركيز وEscape والنقر خارجه وتعتيم الصفحة وتمريرها: ينقل التركيز إلى داخله حين يُفتح، ويُبقي Tab في داخله، ويُغلق بـ Escape أو بنقرة خارجه أو من جزء إغلاق، ويعيد التركيز إلى المُشغِّل.
 
-- **هو لمهمة تحتاج انتباه الشخص كله.** للمهمة الصغيرة التي تخص ما تُفتح منه استخدم [النافذة المنبثقة](/components/popover). وللسؤال الذي لا بد من الإجابة عنه قبل أي شيء استخدم [حوار التنبيه](#alert).
+- **هو لمهمة تحتاج انتباه الشخص كله.** للمهمة الصغيرة التي تخص ما تُفتح منه استخدم [النافذة المنبثقة](/components/popover). وللسؤال الذي لا بد من الإجابة عنه قبل أي شيء استخدم [صيغة التنبيه](#alert).
 - **سمِّه.** `DialogTitle` يسمّي الحوار و`DialogDescription` يصفه. وبلا عنوان أعطِ المحتوى `aria-label`.
 - **أبقِ المخرج في المتناول.** ضع الأزرار التي تُنهي المهمة في `DialogFooter`، والجزء الذي قد يطول في `DialogBody`، وهو يتمرر بينما يبقى العنوان والتذييل في مكانهما.
 
@@ -56,7 +56,7 @@ import {
 </Dialog>;
 ```
 
-الحوار مبني على حوار UI SDK وحوار التنبيه فيه. والمُشغِّل أي عنصر تمرره إلى `render`، وغالبًا [الزر](/components/button)، ولا يوجد `asChild`. ولا يوجد جزء بوابة ولا جزء غطاء: المحتوى يُفتح في الطبقة العليا للمتصفح، و`DialogContent` يضع التعتيم خلفه. التصديرات هي `Dialog` و`DialogTrigger` و`DialogContent` و`DialogTitle` و`DialogDescription` و`DialogClose` و`DialogHeader` و`DialogBody` و`DialogFooter` و`DialogShortcut` و`createDialogController`، ولحوار التنبيه `AlertDialog` و`AlertDialogTrigger` و`AlertDialogContent` و`AlertDialogTitle` و`AlertDialogDescription` و`AlertDialogHeader` و`AlertDialogFooter` و`AlertDialogCancel` و`AlertDialogAction` و`AlertDialogClose` و`AlertDialogShortcut` و`createAlertDialogController` و`createConfirm`.
+الحوار مبني على حوار UI SDK، وصيغة `alert` فيه على حوار التنبيه في UI SDK؛ ولا يوجد مكوّن مستقل لها. والمُشغِّل أي عنصر تمرره إلى `render`، وغالبًا [الزر](/components/button)، ولا يوجد `asChild`. ولا يوجد جزء بوابة ولا جزء غطاء: المحتوى يُفتح في الطبقة العليا للمتصفح، و`DialogContent` يضع التعتيم خلفه. التصديرات هي `Dialog` و`DialogTrigger` و`DialogContent` و`DialogTitle` و`DialogDescription` و`DialogClose` و`DialogHeader` و`DialogBody` و`DialogFooter` و`DialogShortcut` و`DialogCancel` و`DialogAction` و`createDialogController` و`createAlertDialogController` و`createConfirm`.
 
 ## مرجع الواجهة {/* #api */}
 
@@ -78,6 +78,7 @@ import {
 | `persistentElements`   | `(string \| Element)[] \| () => Element[]` | لا شيء        | عناصر تبقى قابلة للاستخدام بينما يجعل الحوار النمطي الصفحة غير قابلة للتفاعل، كزر محادثة عائم.                          |
 | `pendingAnnouncement`  | `string`                                   | «جارٍ التحميل» | ما يسمعه قارئ الشاشة بعد أن يعمل `action` جزء إغلاق ثانية. وهو بلغة الصفحة.                                             |
 | `onPayloadChange`      | `(payload, details) => void`               | لا شيء        | يعمل حين يستولي مُشغِّل بحمولة أخرى على حوار مفتوح.                                                                        |
+| `alert`                | `boolean`                                  | `false`       | يجعله حوار تنبيه: سؤالًا لا بد من الإجابة عنه. انظر [حوار التنبيه](#alert).                                              |
 | `controller`           | `DialogController`                         | لا شيء        | يفتحه ويغلقه ويفحصه من أي مكان، ويربط المُشغِّلات الخارجة عنه.                                                             |
 | `container`            | `Element \| DocumentFragment \| null`      | في مكانه      | يعرضه داخل هذا العنصر بدلًا من مكانه، كجذر ظل.                                                                           |
 
@@ -129,14 +130,14 @@ import {
 - **DialogShortcut** يعرض مفاتيح `shortcut` المُشغِّل داخله. وفيه `dir="ltr"` و`aria-hidden`.
 - **createDialogController** هو دالة UI SDK نفسها، يُعاد تصديرها.
 
-### AlertDialog {/* #api-alert */}
+### صيغة التنبيه {/* #api-alert */}
 
-يقبل `AlertDialog` خيارات الحوار ما عدا `modal` و`closeOnOutsidePress` و`presentation`: هو نمطي دائمًا، وله الدور `alertdialog`، ويتجاهل النقر خارجه، ويبدأ عند أول إجابة فيه. و`AlertDialogContent` بحجم `size="sm"` ما لم يُقل غير ذلك، وليس له زر في الزاوية؛ ويقبل بقية خصائص `DialogContent`.
+`alert` يجعل الحوار حوار تنبيه. يقبل خيارات الحوار ما عدا `modal` و`closeOnOutsidePress` و`presentation`، وهي لا تعمل معه: هو نمطي دائمًا، وله الدور `alertdialog`، ويتجاهل النقر خارجه، ولا يصير ورقة سفلية أبدًا، ويبدأ عند أول إجابة فيه. و`DialogContent` فيه بحجم `size="sm"` ما لم يُقل غير ذلك، وليس له زر في الزاوية؛ ويقبل بقية خصائص `DialogContent`. وكل جزء، من `DialogTrigger` إلى `DialogShortcut`، هو الجزء نفسه في الصيغتين.
 
-- **AlertDialogCancel** زر محدّد يغلقه. ضعه أولًا.
-- **AlertDialogAction** زر يغلقه بـ `value="confirm"`، وهي القيمة التي يقرؤها `createConfirm` موافقة. و`destructive` يجعله زرًا مدمّرًا يحمل `data-agent-confirm`، فيسأل الوكيل شخصًا قبل أن يضغطه. وقد يُعيد `action` فيه وعدًا.
-- **AlertDialogClose** جزء الإغلاق بلا تنسيق، لإجابة من عندك.
-- **createConfirm** يصنع دالة تسأل عبر حوار تنبيه مربوط بـ `confirm.controller` وتُرجع `true` عند `"confirm"`.
+- **DialogCancel** زر محدّد يغلقه. ضعه أولًا ليبدأ التركيز عند الإجابة الآمنة.
+- **DialogAction** زر يغلقه بـ `value="confirm"`، وهي القيمة التي يقرؤها `createConfirm` موافقة. و`destructive` يجعله زرًا مدمّرًا يحمل `data-agent-confirm`، فيسأل الوكيل شخصًا قبل أن يضغطه. وقد يُعيد `action` فيه وعدًا. والجزآن يعملان في الحوار العادي أيضًا.
+- **DialogClose** جزء الإغلاق بلا تنسيق، لإجابة من عندك.
+- **createConfirm** يصنع دالة تسأل عبر حوار تنبيه مربوط بـ `confirm.controller` وتُرجع `true` عند `"confirm"`. و**createAlertDialogController** هو المتحكِّم العادي لحوار التنبيه.
 
 | الرمز                    | الافتراضي           | ما هو                                                            |
 | ------------------------ | ------------------- | ---------------------------------------------------------------- |
@@ -255,13 +256,13 @@ import {
 
 ## حوار التنبيه {/* #alert */}
 
-حوار التنبيه سؤال لا بد من الإجابة عنه قبل أن تمضي الصفحة، مثل «حذف هذا المشروع؟». هو نمطي دائمًا، وله الدور `alertdialog`، ويتجاهل النقر خارجه، ويبدأ عند أول إجابة فيه، ولهذا تأتي الإجابة الآمنة أولًا. والإجراء المدمّر يحمل `data-agent-confirm`: استخدم `AlertDialogAction` مع `destructive`، أو زرًا من النوع `destructive`.
+الحوار مع `alert` سؤال لا بد من الإجابة عنه قبل أن تمضي الصفحة، مثل «حذف هذا المشروع؟». هو نمطي دائمًا، وله الدور `alertdialog`، ويتجاهل النقر خارجه، ويبدأ عند أول إجابة فيه، ولهذا تأتي الإجابة الآمنة أولًا. والإجراء المدمّر يحمل `data-agent-confirm`: استخدم `DialogAction` مع `destructive`، أو زرًا من النوع `destructive`.
 
 <ComponentPreview name="dialog/alert" />
 
 ### اسأل من الشيفرة {/* #alert-confirm */}
 
-`createConfirm` يصنع دالة تسأل وتُرجع `true` حين يغلق الحوارَ الإجراءُ ذو `value="confirm"`؛ أما الإلغاء وEscape وأي إجابة أخرى فتُرجع `false`. وحوار تنبيه واحد، مربوط عبر `confirm.controller`، يخدم كل الصفوف، ويقرأ السؤال الصف من الحمولة. وحين تزيل الإجابة الزر الذي فتح الحوار وجّه التركيز إلى مكان ما زال موجودًا.
+`createConfirm` يصنع دالة تسأل وتُرجع `true` حين يغلق الحوارَ الإجراءُ ذو `value="confirm"`؛ أما الإلغاء وEscape وأي إجابة أخرى فتُرجع `false`. وحوار واحد، مربوط عبر `confirm.controller`، يخدم كل الصفوف، ويقرأ السؤال الصف من الحمولة. وحين تزيل الإجابة الزر الذي فتح الحوار وجّه التركيز إلى مكان ما زال موجودًا.
 
 <ComponentPreview name="dialog/alert-confirm" />
 

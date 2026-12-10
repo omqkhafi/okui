@@ -3,20 +3,20 @@ import * as React from "react";
 import { Button } from "@/components/okui/button";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
   createConfirm,
+  Dialog,
+  DialogAction,
+  DialogCancel,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from "@/components/okui/dialog";
 
 const initial = ["أكمي", "غلوبكس", "إنيتك"];
 
-// `createConfirm` makes a function that asks and resolves `true` for the action with `value="confirm"`. One alert dialog, connected through its controller, serves every row.
+// `createConfirm` makes a function that asks and resolves `true` for the action with `value="confirm"`. One dialog with `alert`, connected through its controller, serves every row.
 export default function DialogAlertConfirmExample() {
   const outcome = useOutcome(); // @outcome
   const [confirm] = React.useState(() => createConfirm<{ name: string }>());
@@ -58,24 +58,22 @@ export default function DialogAlertConfirmExample() {
       <Button ref={reset} variant="outline" onClick={() => setProjects(initial)}>
         إعادة القائمة
       </Button>
-      <AlertDialog controller={confirm.controller}>
-        <AlertDialogContent<{ name: string }>>
+      <Dialog alert controller={confirm.controller}>
+        <DialogContent<{ name: string }>>
           {(state) => (
             <>
-              <AlertDialogHeader>
-                <AlertDialogTitle>حذف {state.payload?.name}?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  يُحذف المشروع وملفاته لكل من في فريقك.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>إلغاء</AlertDialogCancel>
-                <AlertDialogAction destructive>حذف</AlertDialogAction>
-              </AlertDialogFooter>
+              <DialogHeader>
+                <DialogTitle>حذف {state.payload?.name}?</DialogTitle>
+                <DialogDescription>يُحذف المشروع وملفاته لكل من في فريقك.</DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogCancel>إلغاء</DialogCancel>
+                <DialogAction destructive>حذف</DialogAction>
+              </DialogFooter>
             </>
           )}
-        </AlertDialogContent>
-      </AlertDialog>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

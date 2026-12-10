@@ -2,8 +2,11 @@
 import Link from "next/link";
 import { Fragment } from "react";
 
+import { Icon } from "@/components/okui/icon";
+
 import { localePath, type Locale } from "../../_lib/locale";
 import { getNav, type NavEntry } from "../../_lib/nav";
+import { NAV_ICONS } from "../../_lib/nav-icons";
 import { siteMessages } from "../../_lib/messages";
 import { StatusBadge } from "../status-badge";
 
@@ -31,7 +34,12 @@ function PageItem({
         aria-current={entry.page.path === current ? "page" : undefined}
         className="ok-focus-ring"
       >
-        {entry.label}
+        <span className="sidebar-label">
+          {NAV_ICONS[entry.page.path] ? (
+            <Icon icon={NAV_ICONS[entry.page.path]!} size={16} className="sidebar-icon" />
+          ) : null}
+          {entry.label}
+        </span>
         {entry.page.status && entry.page.status !== "stable" ? (
           <StatusBadge locale={locale} status={entry.page.status} />
         ) : null}

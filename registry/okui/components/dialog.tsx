@@ -34,50 +34,114 @@ import { useMessages } from "@/hooks/okui/use-messages";
 import { cn } from "@/lib/utils";
 
 // Whether the page is dimmed behind the dialog: only a modal one (`true`) dims it, because one
-// that leaves the page usable cannot have a cover over it. DialogContent reads it from here.
+// that leaves the page usable cannot have a cover over it. `alert` says which UI SDK parts the
+// dialog is made of: an alert dialog is a different primitive, with its own role, focus and
+// dismissal, so every part below reads it from here and picks its own.
 type Modal = boolean | "trap-focus";
 
-const ModalContext = React.createContext<Modal>(true);
+type Mode = { modal: Modal; alert: boolean };
 
-type DialogProps = React.ComponentProps<typeof DialogPrimitive>;
+const DIALOG_MODE: Mode = { modal: true, alert: false };
+const ALERT_MODE: Mode = { modal: true, alert: true };
+
+const ModeContext = React.createContext<Mode>(DIALOG_MODE);
+
+type Parts = {
+  Trigger: typeof DialogTriggerPrimitive;
+  Backdrop: typeof DialogBackdropPrimitive;
+  Content: typeof DialogContentPrimitive;
+  Title: typeof DialogTitlePrimitive;
+  Description: typeof DialogDescriptionPrimitive;
+  Close: typeof DialogClosePrimitive;
+  Shortcut: typeof DialogShortcutPrimitive;
+};
+
+// The two sets have the same parts and the same props, so one type describes both.
+const DIALOG_PARTS: Parts = {
+  Trigger: DialogTriggerPrimitive,
+  Backdrop: DialogBackdropPrimitive,
+  Content: DialogContentPrimitive,
+  Title: DialogTitlePrimitive,
+  Description: DialogDescriptionPrimitive,
+  Close: DialogClosePrimitive,
+  Shortcut: DialogShortcutPrimitive,
+};
+
+const ALERT_PARTS = {
+  Trigger: AlertDialogTriggerPrimitive,
+  Backdrop: AlertDialogBackdropPrimitive,
+  Content: AlertDialogContentPrimitive,
+  Title: AlertDialogTitlePrimitive,
+  Description: AlertDialogDescriptionPrimitive,
+  Close: AlertDialogClosePrimitive,
+  Shortcut: AlertDialogShortcutPrimitive,
+} as unknown as Parts;
+
+function useParts(): Parts {
+  return React.useContext(ModeContext).alert ? ALERT_PARTS : DIALOG_PARTS;
+}
+
+type DialogOptions = React.ComponentProps<typeof DialogPrimitive>;
+type AlertOptions = React.ComponentProps<typeof AlertDialogPrimitive>;
+
+type DialogProps = Omit<DialogOptions, "controller"> & {
+  /**
+   * Makes it an alert dialog, a question that must be answered before the page goes on, such as
+   * "Delete this project?". It has the `alertdialog` role, is always modal, ignores a press outside,
+   * never becomes a sheet and starts on its first Close part, the safe answer, so put it first.
+   * `modal`, `closeOnOutsidePress` and `presentation` do not apply to it, and its content is
+   * `size="sm"` unless told otherwise. Off by default.
+   */
+  alert?: boolean;
+  /** Opens, closes and inspects it from anywhere. `createDialogController()`, or for an alert dialog `createConfirm()` or `createAlertDialogController()`. */
+  controller?: DialogOptions["controller"] | AlertOptions["controller"];
+};
 
 /**
  * A task in its own space over the page. Put a `DialogTrigger` and a `DialogContent` in it.
  * `modal` makes the page inert and locks scrolling (`true`, the default), only traps Tab
  * (`"trap-focus"`) or leaves the page alone (`false`). Escape and a press outside close it unless
  * `dismissible` or `closeOnOutsidePress` says otherwise. `presentation="auto"` turns it into a
- * sheet on a small touch screen, and `"sheet"` always does.
+ * sheet on a small touch screen, and `"sheet"` always does. `alert` turns it into an alert dialog.
  */
-function Dialog({ modal = true, pendingAnnouncement, ...props }: DialogProps) {
+function Dialog(props: DialogProps) {
   const messages = useMessages();
-  return (
-    <ModalContext.Provider value={modal}>
-      <DialogPrimitive
-        modal={modal}
-        // What a screen reader hears when a Close part's action takes a while, in the page's language.
-        pendingAnnouncement={pendingAnnouncement ?? messages.loading}
-        {...props}
-      />
-    </ModalContext.Provider>
+  const alert = props.alert ?? false;
+  const modal = alert ? true : (props.modal ?? true);
+  const mode = React.useMemo<Mode>(
+    () => (alert ? ALERT_MODE : modal === true ? DIALOG_MODE : { modal, alert: false }),
+    [alert, modal],
   );
-}
 
-type AlertDialogProps = React.ComponentProps<typeof AlertDialogPrimitive>;
+  // What a screen reader hears when a Close part's action takes a while, in the page's language.
+  const announcement = props.pendingAnnouncement ?? messages.loading;
 
-/**
- * A question that must be answered before the page goes on, such as "Delete this project?". It is
- * always modal, has the `alertdialog` role, starts on its first Close part (the safe answer, put
- * first) and ignores a press outside. Give the Close part that agrees `value="confirm"`.
- */
-function AlertDialog({ pendingAnnouncement, ...props }: AlertDialogProps) {
-  const messages = useMessages();
+  if (alert) {
+    // An alert dialog does not take these: UI SDK decides them.
+    const {
+      alert: _alert,
+      modal: _modal,
+      closeOnOutsidePress: _outside,
+      presentation: _presentation,
+      pendingAnnouncement: _pending,
+      ...rest
+    } = props;
+    return (
+      <ModeContext.Provider value={mode}>
+        <AlertDialogPrimitive {...(rest as AlertOptions)} pendingAnnouncement={announcement} />
+      </ModeContext.Provider>
+    );
+  }
+
+  const { alert: _alert, modal: _modal, pendingAnnouncement: _pending, ...rest } = props;
   return (
-    <ModalContext.Provider value>
-      <AlertDialogPrimitive
-        pendingAnnouncement={pendingAnnouncement ?? messages.loading}
-        {...props}
+    <ModeContext.Provider value={mode}>
+      <DialogPrimitive
+        {...(rest as DialogOptions)}
+        modal={modal}
+        pendingAnnouncement={announcement}
       />
-    </ModalContext.Provider>
+    </ModeContext.Provider>
   );
 }
 
@@ -85,12 +149,8 @@ type DialogTriggerProps = React.ComponentProps<typeof DialogTriggerPrimitive>;
 
 /** The button that opens the dialog. `render` takes the element to use, usually a Button. */
 function DialogTrigger(props: DialogTriggerProps) {
-  return <DialogTriggerPrimitive {...props} />;
-}
-
-/** The button that opens the alert dialog. `render` takes the element to use, usually a Button. */
-function AlertDialogTrigger(props: React.ComponentProps<typeof AlertDialogTriggerPrimitive>) {
-  return <AlertDialogTriggerPrimitive {...props} />;
+  const { Trigger } = useParts();
+  return <Trigger {...props} />;
 }
 
 type Size = "sm" | "default" | "lg" | "full";
@@ -136,88 +196,76 @@ const BACKDROP = [
   "motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
 ].join(" ");
 
-type ContentExtras = {
-  /** How wide it may be: `sm`, `default`, `lg`, or `full` for the whole screen. */
+type DialogContentProps<Payload = unknown> = Omit<
+  React.ComponentProps<typeof DialogContentPrimitive<Payload>>,
+  "className" | "children"
+> & {
+  /** How wide it may be: `sm`, `default`, `lg`, or `full` for the whole screen. `sm` for an alert dialog. */
   size?: Size;
   /** The dim over the page. On by default for a modal dialog, off for one that leaves the page usable. */
   overlay?: boolean;
   className?: string;
+  /** What is in the panel. A function receives its state, whose `payload` is the one of the trigger that opened it. */
+  children?: React.ReactNode | ((state: DialogContentState<Payload>) => React.ReactNode);
+  /**
+   * A close button in the corner of the panel, named from the page's language. Off by default. An
+   * alert dialog has none: the answer is one of its Close parts.
+   */
+  showClose?: boolean;
 };
 
-type DialogContentProps<Payload = unknown> = Omit<
-  React.ComponentProps<typeof DialogContentPrimitive<Payload>>,
-  "className" | "children"
-> &
-  ContentExtras & {
-    /** What is in the panel. A function receives its state, whose `payload` is the one of the trigger that opened it. */
-    children?: React.ReactNode | ((state: DialogContentState<Payload>) => React.ReactNode);
-    /** A close button in the corner of the panel, named from the page's language. Off by default. */
-    showClose?: boolean;
-  };
-
-type AlertDialogContentProps<Payload = unknown> = Omit<
-  React.ComponentProps<typeof AlertDialogContentPrimitive<Payload>>,
-  "className" | "children"
-> &
-  ContentExtras & {
-    children?: React.ReactNode | ((state: DialogContentState<Payload>) => React.ReactNode);
-  };
-
-type SurfaceProps = {
-  Backdrop: typeof DialogBackdropPrimitive;
-  Content: typeof DialogContentPrimitive;
-  size: Size;
-  overlay?: boolean;
-  showClose?: boolean;
-  className?: string;
-  children?: React.ReactNode | ((state: DialogContentState<unknown>) => React.ReactNode);
-} & Record<string, unknown>;
-
-// What the dialog and the alert dialog share: the cover, the panel, its motion and, for a dialog,
-// the corner button.
-function Surface({
-  Backdrop,
-  Content,
+/**
+ * The panel, with the cover behind it. Give it a `DialogTitle` and a `DialogDescription`, or an
+ * `aria-label`, so the dialog has a name. A `DialogBody` between the header and the footer scrolls
+ * when the panel does not fit the screen, with the header and the footer in view.
+ */
+function DialogContent<Payload = unknown>({
   size,
   overlay,
   showClose = false,
   className,
   children,
   ...props
-}: SurfaceProps) {
-  const modal = React.useContext(ModalContext);
+}: DialogContentProps<Payload>) {
+  const { modal, alert } = React.useContext(ModeContext);
+  const { Backdrop, Content, Close } = useParts();
   const messages = useMessages();
   const dim = overlay ?? modal === true;
+  const width = size ?? (alert ? "sm" : "default");
 
-  const close = showClose ? (
-    <DialogClosePrimitive
-      aria-label={messages.dialogClose}
-      data-slot="dialog-close-button"
-      className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "absolute end-3 top-3")}
-    >
-      <Icon icon={Cancel01Icon} />
-    </DialogClosePrimitive>
-  ) : null;
+  const close =
+    showClose && !alert ? (
+      <Close
+        aria-label={messages.dialogClose}
+        data-slot="dialog-close-button"
+        className={cn(
+          buttonVariants({ variant: "ghost", size: "icon-sm" }),
+          "absolute end-3 top-3",
+        )}
+      >
+        <Icon icon={Cancel01Icon} />
+      </Close>
+    ) : null;
 
   return (
     <>
       {dim ? <Backdrop className={BACKDROP} /> : null}
       <Content
-        {...props}
-        data-size={size}
+        {...(props as Record<string, unknown>)}
+        data-size={width}
         className={cn(
           PANEL,
           MOTION,
-          SIZES[size],
+          SIZES[width],
           // The title leaves room for the close button, which sits over the corner.
-          showClose && "[--ok-dialog-title-end:2rem]",
+          close && "[--ok-dialog-title-end:2rem]",
           className,
         )}
       >
         {typeof children === "function" ? (
           (state: DialogContentState<unknown>) => (
             <>
-              {children(state)}
+              {(children as (state: DialogContentState<unknown>) => React.ReactNode)(state)}
               {close}
             </>
           )
@@ -232,49 +280,13 @@ function Surface({
   );
 }
 
-/**
- * The panel, with the cover behind it. Give it a `DialogTitle` and a `DialogDescription`, or an
- * `aria-label`, so the dialog has a name. A `DialogBody` between the header and the footer scrolls
- * when the panel does not fit the screen, with the header and the footer in view.
- */
-function DialogContent<Payload = unknown>({
-  size = "default",
-  ...props
-}: DialogContentProps<Payload>) {
-  return (
-    <Surface
-      {...(props as Record<string, unknown>)}
-      size={size}
-      Backdrop={DialogBackdropPrimitive}
-      Content={DialogContentPrimitive as unknown as typeof DialogContentPrimitive}
-    />
-  );
-}
-
-/**
- * The panel of an alert dialog, with the cover behind it. It has no corner button: the answer is
- * one of its Close parts.
- */
-function AlertDialogContent<Payload = unknown>({
-  size = "sm",
-  ...props
-}: AlertDialogContentProps<Payload>) {
-  return (
-    <Surface
-      {...(props as Record<string, unknown>)}
-      size={size}
-      Backdrop={AlertDialogBackdropPrimitive as unknown as typeof DialogBackdropPrimitive}
-      Content={AlertDialogContentPrimitive as unknown as typeof DialogContentPrimitive}
-    />
-  );
-}
-
 const TITLE = "m-0 text-lg leading-snug font-semibold pe-(--ok-dialog-title-end,0)";
 const DESCRIPTION = "m-0 text-sm text-muted-foreground";
 
-/** The dialog's name: a level 2 heading, the one the dialog is named by. */
+/** The dialog's name: a level 2 heading, the one the dialog is named by. For an alert dialog, its question. */
 function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogTitlePrimitive>) {
-  return <DialogTitlePrimitive {...props} className={cn(TITLE, className)} />;
+  const { Title } = useParts();
+  return <Title {...props} className={cn(TITLE, className)} />;
 }
 
 /** What the dialog is for, in a sentence or two. It describes the dialog to a screen reader. */
@@ -282,23 +294,8 @@ function DialogDescription({
   className,
   ...props
 }: React.ComponentProps<typeof DialogDescriptionPrimitive>) {
-  return <DialogDescriptionPrimitive {...props} className={cn(DESCRIPTION, className)} />;
-}
-
-/** The alert dialog's question, a level 2 heading. */
-function AlertDialogTitle({
-  className,
-  ...props
-}: React.ComponentProps<typeof AlertDialogTitlePrimitive>) {
-  return <AlertDialogTitlePrimitive {...props} className={cn(TITLE, className)} />;
-}
-
-/** What answering does, in a sentence or two. It describes the alert dialog to a screen reader. */
-function AlertDialogDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof AlertDialogDescriptionPrimitive>) {
-  return <AlertDialogDescriptionPrimitive {...props} className={cn(DESCRIPTION, className)} />;
+  const { Description } = useParts();
+  return <Description {...props} className={cn(DESCRIPTION, className)} />;
 }
 
 /** The title and the description together, a little closer than the other children of the panel. */
@@ -354,20 +351,17 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
  * what `onOpenChange` and a controller report as the `returnValue`.
  */
 function DialogClose(props: React.ComponentProps<typeof DialogClosePrimitive>) {
-  return <DialogClosePrimitive {...props} />;
+  const { Close } = useParts();
+  return <Close {...props} />;
 }
 
-/** A button that closes the alert dialog. It is unstyled; see `AlertDialogCancel` and `AlertDialogAction`. */
-function AlertDialogClose(props: React.ComponentProps<typeof AlertDialogClosePrimitive>) {
-  return <AlertDialogClosePrimitive {...props} />;
+/** The answer that backs out: an outline Button that closes the dialog. Put it first. */
+function DialogCancel(props: React.ComponentProps<typeof DialogClosePrimitive>) {
+  const { Close } = useParts();
+  return <Close render={<Button variant="outline" />} {...props} />;
 }
 
-/** The answer that backs out: an outline Button that closes the alert dialog. Put it first. */
-function AlertDialogCancel(props: React.ComponentProps<typeof AlertDialogClosePrimitive>) {
-  return <AlertDialogClosePrimitive render={<Button variant="outline" />} {...props} />;
-}
-
-type AlertDialogActionProps = React.ComponentProps<typeof AlertDialogClosePrimitive> & {
+type DialogActionProps = React.ComponentProps<typeof DialogClosePrimitive> & {
   /**
    * The action cannot be undone, such as a deletion. The button is a destructive one, and it carries
    * `data-agent-confirm`, so an agent asks a person before it presses it.
@@ -376,13 +370,14 @@ type AlertDialogActionProps = React.ComponentProps<typeof AlertDialogClosePrimit
 };
 
 /**
- * The answer that goes on: a Button that closes the alert dialog with `value="confirm"`, the value
+ * The answer that goes on: a Button that closes the dialog with `value="confirm"`, the value
  * `createConfirm` reads as a yes. Its `action` may return a Promise to keep the dialog open, with
  * the button busy, until the work is done.
  */
-function AlertDialogAction({ destructive = false, ...props }: AlertDialogActionProps) {
+function DialogAction({ destructive = false, ...props }: DialogActionProps) {
+  const { Close } = useParts();
   return (
-    <AlertDialogClosePrimitive
+    <Close
       value="confirm"
       render={<Button variant={destructive ? "destructive" : "default"} />}
       {...props}
@@ -399,25 +394,9 @@ function DialogShortcut({
   className,
   ...props
 }: React.ComponentProps<typeof DialogShortcutPrimitive>) {
+  const { Shortcut } = useParts();
   return (
-    <DialogShortcutPrimitive
-      dir="ltr"
-      {...props}
-      className={cn(
-        "ms-2 inline-block whitespace-nowrap text-xs tabular-nums opacity-70 [unicode-bidi:isolate]",
-        className,
-      )}
-    />
-  );
-}
-
-/** The same keys for an alert dialog's trigger. */
-function AlertDialogShortcut({
-  className,
-  ...props
-}: React.ComponentProps<typeof AlertDialogShortcutPrimitive>) {
-  return (
-    <AlertDialogShortcutPrimitive
+    <Shortcut
       dir="ltr"
       {...props}
       className={cn(
@@ -429,22 +408,13 @@ function AlertDialogShortcut({
 }
 
 export {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  DialogFooter as AlertDialogFooter,
-  DialogHeader as AlertDialogHeader,
-  AlertDialogShortcut,
-  AlertDialogTitle,
-  AlertDialogTrigger,
   createAlertDialogController,
   createConfirm,
   createDialogController,
   Dialog,
+  DialogAction,
   DialogBody,
+  DialogCancel,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -454,11 +424,4 @@ export {
   DialogTitle,
   DialogTrigger,
 };
-export type {
-  AlertDialogActionProps,
-  AlertDialogContentProps,
-  AlertDialogProps,
-  DialogContentProps,
-  DialogProps,
-  DialogTriggerProps,
-};
+export type { DialogActionProps, DialogContentProps, DialogProps, DialogTriggerProps };

@@ -80,7 +80,7 @@ describe("ScrollArea", () => {
 
   test("the size is one token on the root", () => {
     expect(html()).toContain("[--ok-scrollbar:0.75rem]");
-    expect(html({ size: "sm" })).toContain("[--ok-scrollbar:0.5rem]");
+    expect(html({ size: "sm" })).toContain("[--ok-scrollbar:0.625rem]");
     expect(html({ size: "lg" })).toContain("[--ok-scrollbar:1rem]");
   });
 
@@ -108,6 +108,30 @@ describe("ScrollArea", () => {
       "rtl:[--ok-fade-x:linear-gradient(to_left",
     );
     expect(html({ edges: "shadow", orientation: "horizontal" })).toContain("rtl:bg-linear-to-l");
+  });
+
+  test("maxHeight and edgeSize are inline on the root, and the viewport follows the root's maximum", () => {
+    const out = html({ maxHeight: "14rem", edgeSize: 24, edges: "fade" });
+    expect(out).toContain("max-height:14rem");
+    expect(out).toContain("--ok-fade:24px");
+    expect(out).toContain("max-h-[inherit]");
+    expect(html({ edgeSize: "3rem" })).toContain("--ok-fade:3rem");
+    expect(html()).not.toContain("max-height:");
+  });
+
+  test("snap sets the scroll-snap-type of the viewport", () => {
+    expect(html({ snap: "x mandatory", orientation: "horizontal" })).toContain(
+      "scroll-snap-type:x mandatory",
+    );
+    expect(html()).not.toContain("scroll-snap-type");
+  });
+
+  test("the thumb is slim until its scrollbar is hovered or it is dragged", () => {
+    const out = html();
+    expect(out).toContain("group/bar");
+    expect(out).toContain("data-[orientation=vertical]:w-3/5");
+    expect(out).toContain("group-hover/bar:data-[orientation=vertical]:w-full");
+    expect(out).toContain("data-dragging:data-[orientation=vertical]:w-full");
   });
 
   test("bordered draws the frame of a surface", () => {
@@ -145,8 +169,8 @@ describe("ScrollArea", () => {
       viewportClassName: "px-2",
       contentClassName: "py-9",
     });
-    expect(/class="[^"]*h-72 w-56[^"]*" data-slot="scroll-area"/.test(out)).toBe(true);
-    expect(/class="[^"]*px-2[^"]*" data-slot="scroll-area-viewport"/.test(out)).toBe(true);
+    expect(/class="[^"]*h-72 w-56[^"]*"[^>]*data-slot="scroll-area"/.test(out)).toBe(true);
+    expect(/class="[^"]*px-2[^"]*"[^>]*data-slot="scroll-area-viewport"/.test(out)).toBe(true);
     expect(/class="[^"]*py-9[^"]*" data-slot="scroll-area-content"/.test(out)).toBe(true);
   });
 });

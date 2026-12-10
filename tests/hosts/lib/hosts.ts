@@ -85,8 +85,8 @@ export const ITEMS = [
   "popover",
   "menu",
   "dialog",
-  "toast",
   "command",
+  "toast",
   "drawer",
 ] as const;
 
@@ -250,19 +250,19 @@ import { Switch } from "${h.alias}components/okui/switch";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigger } from "${h.alias}components/okui/tooltip";
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "${h.alias}components/okui/popover";
 import { Menu, MenuCheckboxItem, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger, Menubar } from "${h.alias}components/okui/menu";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
-import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "${h.alias}components/okui/command";
+import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
+import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { ImageCropper } from "${h.alias}components/okui/image-cropper";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
+import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "${h.alias}components/okui/toolbar";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
 import { EASE_OUT } from "${h.alias}lib/okui/motion";
 
-import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "${h.alias}components/okui/toolbar";
 const handlers = {};
 
 function Probe() {
@@ -365,10 +365,6 @@ function Probe() {
           Italic
         </ToggleGroupItem>
       </ToggleGroup>
-      <Separator />
-      <Skeleton className="h-4 w-24" />
-      <Skeleton animation="pulse" className="size-8 rounded-full" />
-      <Loader />
       <Toolbar aria-label="Editor">
         <ToolbarButton>Undo</ToolbarButton>
         <ToolbarSeparator />
@@ -376,6 +372,10 @@ function Probe() {
           <ToolbarToggleItem value="bold">Bold</ToolbarToggleItem>
         </ToolbarToggleGroup>
       </Toolbar>
+      <Separator />
+      <Skeleton className="h-4 w-24" />
+      <Skeleton animation="pulse" className="size-8 rounded-full" />
+      <Loader />
       <Loader variant="dots" delay={200} speed={1.2} />
       <Loader variant="bars" size="sm" aria-hidden="true" />
       <TooltipProvider delay={300}>
@@ -425,8 +425,6 @@ function Probe() {
           <DialogClose render={<Button size="sm" />}>Done</DialogClose>
         </DialogContent>
       </Dialog>
-      <Drawer side="end">
-        <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
       <Command className="max-w-sm">
         <CommandInput />
         <CommandEmpty />
@@ -435,6 +433,8 @@ function Probe() {
           <CommandItem value="open">Open</CommandItem>
         </CommandList>
       </Command>
+      <Drawer side="end">
+        <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
         <DrawerContent showClose>
           <DrawerHeader>
             <DrawerTitle>Filters</DrawerTitle>
@@ -446,15 +446,15 @@ function Probe() {
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
-      <AlertDialog>
-        <AlertDialogTrigger render={<Button variant="destructive" />}>Delete</AlertDialogTrigger>
-        <AlertDialogContent>
-          <AlertDialogTitle>Delete this?</AlertDialogTitle>
-          <AlertDialogDescription>It cannot be undone.</AlertDialogDescription>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction destructive>Delete</AlertDialogAction>
-        </AlertDialogContent>
-      </AlertDialog>
+      <Dialog alert>
+        <DialogTrigger render={<Button variant="destructive" />}>Delete</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Delete this?</DialogTitle>
+          <DialogDescription>It cannot be undone.</DialogDescription>
+          <DialogCancel>Cancel</DialogCancel>
+          <DialogAction destructive>Delete</DialogAction>
+        </DialogContent>
+      </Dialog>
       <Button onClick={() => toast.success("Saved", { description: "Your changes are in." })}>Save</Button>
       <Toaster position="bottom-end" closeButton />
       <div style={{ height: 80 }}>

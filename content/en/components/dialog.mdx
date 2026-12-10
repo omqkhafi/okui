@@ -1,9 +1,9 @@
 ---
 title: Dialog
-description: A task in its own space over the page, with a title, a description, a scrolling body and a footer, in four sizes, modal, trap-focus or non-modal, with a corner close button, a controller and payload to open it from anywhere, an alert dialog for questions that must be answered, a bottom sheet on touch screens and a fade-and-scale motion that is only a fade under reduced motion.
+description: A task in its own space over the page, with a title, a description, a scrolling body and a footer, in four sizes, modal, trap-focus or non-modal, with a corner close button, a controller and payload to open it from anywhere, an alert form for questions that must be answered, a bottom sheet on touch screens and a fade-and-scale motion that is only a fade under reduced motion.
 kind: component
 group: components
-order: 21.6
+order: 45
 category: overlays
 status: new
 item: dialog
@@ -19,7 +19,7 @@ related:
 
 A Dialog gives a task its own space: edit a record, share a link, collect a few details, or ask a question. It takes care of focus, Escape, a press outside, the dim over the page and the page's scrolling: it moves focus in when it opens, keeps Tab inside, closes on Escape, on a press outside or from a Close part, and hands focus back to the trigger.
 
-- **It is for a task that needs the whole of someone's attention.** For a small task that belongs next to the thing it opens from, use a [Popover](/components/popover). For a question that must be answered before anything else, use an [alert dialog](#alert).
+- **It is for a task that needs the whole of someone's attention.** For a small task that belongs next to the thing it opens from, use a [Popover](/components/popover). For a question that must be answered before anything else, use the [alert form](#alert).
 - **Give it a name.** A `DialogTitle` names the dialog and a `DialogDescription` describes it. Without a title, give the content an `aria-label`.
 - **Keep the way out in view.** Put the buttons that end the task in a `DialogFooter`, and the part that may be long in a `DialogBody`, which scrolls while the title and the footer stay put.
 
@@ -56,7 +56,7 @@ import {
 </Dialog>;
 ```
 
-Dialog is built on the UI SDK Dialog and Alert Dialog. The trigger is any element you give to `render`, usually a [Button](/components/button); there is no `asChild`. There is no portal and no overlay part either: the content opens in the browser's top layer, and `DialogContent` puts the dim behind it. The exports are `Dialog`, `DialogTrigger`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogClose`, `DialogHeader`, `DialogBody`, `DialogFooter`, `DialogShortcut` and `createDialogController`, and for the alert dialog `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogCancel`, `AlertDialogAction`, `AlertDialogClose`, `AlertDialogShortcut`, `createAlertDialogController` and `createConfirm`.
+Dialog is built on the UI SDK Dialog, and its `alert` form on the UI SDK Alert Dialog; there is no separate component for it. The trigger is any element you give to `render`, usually a [Button](/components/button); there is no `asChild`. There is no portal and no overlay part either: the content opens in the browser's top layer, and `DialogContent` puts the dim behind it. The exports are `Dialog`, `DialogTrigger`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogClose`, `DialogHeader`, `DialogBody`, `DialogFooter`, `DialogShortcut`, `DialogCancel`, `DialogAction`, `createDialogController`, `createAlertDialogController` and `createConfirm`.
 
 ## API reference {/* #api */}
 
@@ -78,6 +78,7 @@ Dialog is built on the UI SDK Dialog and Alert Dialog. The trigger is any elemen
 | `persistentElements`   | `(string \| Element)[] \| () => Element[]` | none       | Elements that stay usable while a modal dialog makes the page inert, such as a chat launcher.                           |
 | `pendingAnnouncement`  | `string`                                   | "Loading"  | What a screen reader hears once a Close part's action has run for a second. It is in the page's language.               |
 | `onPayloadChange`      | `(payload, details) => void`               | none       | Runs when a trigger with another payload takes over an open dialog.                                                     |
+| `alert`                | `boolean`                                  | `false`    | Makes it an alert dialog: a question that must be answered. See [Alert dialog](#alert).                                 |
 | `controller`           | `DialogController`                         | none       | Opens, closes and inspects it from anywhere, and connects triggers outside it.                                          |
 | `container`            | `Element \| DocumentFragment \| null`      | in place   | Renders it into this element instead, such as a shadow root.                                                            |
 
@@ -129,14 +130,14 @@ The trigger has `data-open` while its dialog is open from it, and `aria-expanded
 - **DialogShortcut** shows the keys of the trigger's `shortcut` inside the trigger. It has `dir="ltr"` and `aria-hidden`.
 - **createDialogController** is the UI SDK's, re-exported.
 
-### AlertDialog {/* #api-alert */}
+### The alert form {/* #api-alert */}
 
-An `AlertDialog` takes the options of a Dialog except `modal`, `closeOnOutsidePress` and `presentation`: it is always modal, has the `alertdialog` role, ignores a press outside and starts on its first answer. `AlertDialogContent` is `size="sm"` unless told otherwise and has no corner button; it takes the other props of `DialogContent`.
+`alert` makes a Dialog an alert dialog. It takes the options of a Dialog except `modal`, `closeOnOutsidePress` and `presentation`, which it ignores: it is always modal, has the `alertdialog` role, ignores a press outside, never becomes a sheet and starts on its first answer. Its `DialogContent` is `size="sm"` unless told otherwise and has no corner button; it takes the other props of `DialogContent`. Every part, `DialogTrigger` to `DialogShortcut`, is the same part in both forms.
 
-- **AlertDialogCancel** is an outline Button that closes it. Put it first.
-- **AlertDialogAction** is a Button that closes it with `value="confirm"`, the value `createConfirm` reads as a yes. `destructive` makes it a destructive Button, which carries `data-agent-confirm`, so an agent asks a person before it presses it. Its `action` may return a Promise.
-- **AlertDialogClose** is the unstyled Close part, for an answer of your own.
-- **createConfirm** makes a function that asks through an alert dialog connected to `confirm.controller` and resolves `true` for `"confirm"`.
+- **DialogCancel** is an outline Button that closes it. Put it first, so focus starts on the safe answer.
+- **DialogAction** is a Button that closes it with `value="confirm"`, the value `createConfirm` reads as a yes. `destructive` makes it a destructive Button, which carries `data-agent-confirm`, so an agent asks a person before it presses it. Its `action` may return a Promise. Both parts also work in a plain dialog.
+- **DialogClose** is the unstyled Close part, for an answer of your own.
+- **createConfirm** makes a function that asks through an alert dialog connected to `confirm.controller` and resolves `true` for `"confirm"`. **createAlertDialogController** is the plain controller of an alert dialog.
 
 | Token                    | Default             | What it is                                                                       |
 | ------------------------ | ------------------- | -------------------------------------------------------------------------------- |
@@ -255,13 +256,13 @@ A closed panel leaves the page after its exit animation. `keepMounted` leaves it
 
 ## Alert dialog {/* #alert */}
 
-An alert dialog is a question that must be answered before the page goes on, such as "Delete this project?". It is always modal, has the `alertdialog` role, ignores a press outside and starts on its first answer, which is why the safe one goes first. A destructive action carries `data-agent-confirm`: use `AlertDialogAction` with `destructive`, or a Button of the `destructive` variant.
+A Dialog with `alert` is a question that must be answered before the page goes on, such as "Delete this project?". It is always modal, has the `alertdialog` role, ignores a press outside and starts on its first answer, which is why the safe one goes first. A destructive action carries `data-agent-confirm`: use `DialogAction` with `destructive`, or a Button of the `destructive` variant.
 
 <ComponentPreview name="dialog/alert" />
 
 ### Ask from code {/* #alert-confirm */}
 
-`createConfirm` makes a function that asks and resolves `true` when the action with `value="confirm"` closes the dialog; Cancel, Escape and any other answer resolve `false`. One alert dialog, connected through `confirm.controller`, serves every row, and the question can read the row from the payload. When the answer removes the button that opened the dialog, send focus somewhere that is still there.
+`createConfirm` makes a function that asks and resolves `true` when the action with `value="confirm"` closes the dialog; Cancel, Escape and any other answer resolve `false`. One dialog, connected through `confirm.controller`, serves every row, and the question can read the row from the payload. When the answer removes the button that opened the dialog, send focus somewhere that is still there.
 
 <ComponentPreview name="dialog/alert-confirm" />
 

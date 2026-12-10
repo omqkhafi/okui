@@ -221,18 +221,9 @@ export type Messages = {
   popoverHoverPreview: string;
   /** The name of a Menubar that has no `aria-label` of its own. */
   menubar: string;
+  navigationMenu: string;
   /** What screen readers hear once a Menu item's action has been running for a second. */
   menuPending: string;
-  /** The name of the button a Dialog shows in its corner with `showClose`. */
-  dialogClose: string;
-  /** The name of the region that holds the toasts, a landmark while there are any. */
-  toastRegion: string;
-  /** The name of the button that closes a toast and has no text of its own. */
-  toastClose: string;
-  /** What screen readers hear once a toast's button has been working for a second. */
-  toastPending: string;
-  /** The name of a Resizable handle that was not given one of its own. */
-  resizableHandle: string;
   /** The name of the search field of a Command that has no `aria-label` of its own. */
   commandSearch: string;
   /** The placeholder of a Command's search field, unless it is given one. */
@@ -245,6 +236,16 @@ export type Messages = {
   commandError: string;
   /** The name of the row that lists the pages a Command has open. */
   commandPages: string;
+  /** The name of the button a Dialog shows in its corner with `showClose`. */
+  dialogClose: string;
+  /** The name of the region that holds the toasts, a landmark while there are any. */
+  toastRegion: string;
+  /** The name of the button that closes a toast and has no text of its own. */
+  toastClose: string;
+  /** What screen readers hear once a toast's button has been working for a second. */
+  toastPending: string;
+  /** The name of a Resizable handle that was not given one of its own. */
+  resizableHandle: string;
   /** The name of the button a Drawer shows in its corner with `showClose`. */
   drawerClose: string;
   /** The name of the handle a Drawer shows with `handle="button"`, which steps through its snap points. */
@@ -259,7 +260,6 @@ export type Messages = {
   imageCropperSelectionValue: (crop: {
     width: number;
     height: number;
-  navigationMenu: string;
     x: number;
     y: number;
   }) => string;
@@ -402,6 +402,7 @@ export const en: Messages = {
   floatGroupNeedsLabel: "A FloatGroup needs an aria-label or aria-labelledby.",
   toggleNeedsLabel: "An icon-only Toggle needs an aria-label.",
   toggleGroupNeedsLabel: "A ToggleGroup needs an aria-label or aria-labelledby.",
+  toolbarNeedsLabel: "A Toolbar needs an aria-label or aria-labelledby.",
   segmentedNeedsName:
     "Segmented needs an aria-label, an aria-labelledby, or a Field label to be named.",
   segmentedItemNeedsLabel: "An icon-only SegmentedItem needs an aria-label.",
@@ -423,7 +424,6 @@ export const en: Messages = {
   callNumber: "Call this number",
   whatsappChat: "Open a WhatsApp chat",
   invalidPhone: "Enter a valid phone number",
-  toolbarNeedsLabel: "A Toolbar needs an aria-label or aria-labelledby.",
   increase: "Increase",
   decrease: "Decrease",
   invalidNumber: "Enter a valid number",
@@ -535,7 +535,14 @@ export const en: Messages = {
   scrollAreaToEnd: "Scroll to the end",
   popoverClose: "Close",
   menubar: "Menu bar",
+  navigationMenu: "Main navigation",
   menuPending: "Still working",
+  commandSearch: "Search commands",
+  commandPlaceholder: "Type a command or search",
+  commandPalette: "Command palette",
+  commandPending: "Still working",
+  commandError: "The results could not be loaded",
+  commandPages: "Open pages",
   popoverHoverPreview:
     'A Popover with trigger="hover" is a preview of a link: it has no Close part, close button or shortcut. Use a press Popover for those.',
   dialogClose: "Close",
@@ -551,12 +558,6 @@ export const en: Messages = {
   imageCropperSelectionValue: ({ width, height, x, y }) =>
     `${width} by ${height} pixels, at ${x}, ${y}`,
   imageCropperHandleValue: ({ width, height }) => `${width} by ${height} pixels`,
-  commandSearch: "Search commands",
-  commandPlaceholder: "Type a command or search",
-  commandPalette: "Command palette",
-  commandPending: "Still working",
-  commandError: "The results could not be loaded",
-  commandPages: "Open pages",
   imageCropperSelectionRole: "crop area",
   imageCropperHandleRole: "resize handle",
   imageCropperHandle: {
@@ -596,7 +597,6 @@ export const en: Messages = {
     alpha: "Opacity",
   },
   colorArea: "Color area",
-  navigationMenu: "Main navigation",
   colorAreaValue: (x, y) => `${x}, ${y}`,
   colorInput: "Color value",
   colorEyeDropper: "Pick a color from the screen",
@@ -685,6 +685,7 @@ export const ar: Messages = {
   floatGroupNeedsLabel: "تحتاج المجموعة العائمة إلى aria-label أو aria-labelledby.",
   toggleNeedsLabel: "يحتاج زر التبديل الذي يحوي أيقونة فقط إلى aria-label.",
   toggleGroupNeedsLabel: "تحتاج مجموعة أزرار التبديل إلى aria-label أو aria-labelledby.",
+  toolbarNeedsLabel: "يحتاج شريط الأدوات إلى aria-label أو aria-labelledby.",
   segmentedNeedsName:
     "يحتاج المقسَّم (Segmented) إلى aria-label أو aria-labelledby أو تسمية Field ليُعرف اسمه.",
   segmentedItemNeedsLabel: "يحتاج عنصر المقسَّم الذي يحوي أيقونة فقط إلى aria-label.",
@@ -717,7 +718,6 @@ export const ar: Messages = {
         : `أدخل رقمًا لا يزيد على ${max}`,
   showPassword: "إظهار كلمة المرور",
   capsLockOn: "مفتاح الأحرف الكبيرة (Caps Lock) مفعّل",
-  toolbarNeedsLabel: "يحتاج شريط الأدوات إلى aria-label أو aria-labelledby.",
   generatePassword: "توليد كلمة مرور",
   copyPassword: "نسخ كلمة المرور",
   copiedPassword: "تم النسخ",
@@ -850,7 +850,14 @@ export const ar: Messages = {
   scrollAreaToEnd: "الانتقال إلى النهاية",
   popoverClose: "إغلاق",
   menubar: "شريط القوائم",
+  navigationMenu: "التنقل الرئيسي",
   menuPending: "ما زال العمل جاريًا",
+  commandSearch: "البحث في الأوامر",
+  commandPlaceholder: "اكتب أمرًا أو ابحث",
+  commandPalette: "لوحة الأوامر",
+  commandPending: "ما زال العمل جاريًا",
+  commandError: "تعذّر تحميل النتائج",
+  commandPages: "الصفحات المفتوحة",
   popoverHoverPreview:
     'النافذة المنبثقة ذات trigger="hover" معاينة لرابط: ليس فيها جزء إغلاق ولا زر إغلاق ولا اختصار. استخدم النافذة المنبثقة بالنقر لهذه.',
   dialogClose: "إغلاق",
@@ -872,12 +879,6 @@ export const ar: Messages = {
     n: "الحافة العليا",
     e: "الحافة اليمنى",
     s: "الحافة السفلى",
-  commandSearch: "البحث في الأوامر",
-  commandPlaceholder: "اكتب أمرًا أو ابحث",
-  commandPalette: "لوحة الأوامر",
-  commandPending: "ما زال العمل جاريًا",
-  commandError: "تعذّر تحميل النتائج",
-  commandPages: "الصفحات المفتوحة",
     w: "الحافة اليسرى",
     ne: "الزاوية العليا اليمنى",
     nw: "الزاوية العليا اليسرى",
@@ -934,7 +935,6 @@ export const ar: Messages = {
   timeAfter: (time) => `اختر وقتًا في ${time} أو قبله.`,
   datePresets: "اختصارات",
   presetToday: "اليوم",
-  navigationMenu: "التنقل الرئيسي",
   presetTomorrow: "غدًا",
   presetYesterday: "أمس",
   presetNextWeek: "بعد أسبوع",

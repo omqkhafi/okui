@@ -12,7 +12,8 @@ const swatches = [
 ];
 
 // `orientation="horizontal"` scrolls the inline axis, so the row starts at the start of the page:
-// the left in English and the right in Arabic. `type="auto"` keeps the scrollbar in view.
+// the left in English and the right in Arabic. `type="auto"` keeps the scrollbar in view, and the
+// vertical wheel moves the row (`wheelToHorizontal`).
 export default function ScrollAreaHorizontalExample() {
   return (
     <ScrollArea orientation="horizontal" type="auto" label="Palette" className="w-96 max-w-full">

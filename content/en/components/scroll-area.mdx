@@ -3,8 +3,8 @@ title: Scroll Area
 description: A Scroll Area puts content in a region of its own that scrolls natively, with scrollbars that follow the theme on one axis or both, shown on hover, on scroll, when the content overflows or always, a fade or a shade on the edges the content continues past, a follow-the-end mode with a button back to it for a chat or a log, a controller, callbacks at the start and the end, and a start and a scrollbar that follow the direction of the page.
 kind: component
 group: components
-order: 15.5
-category: display
+order: 26
+category: layout
 status: new
 item: scroll-area
 example: scroll-area/overview
@@ -77,8 +77,12 @@ The props of ScrollArea. It also takes the options of the UI SDK scroll area and
 | `orientation`       | `"vertical" \| "horizontal" \| "both"`      | `"vertical"` | The axes that scroll, and the scrollbars drawn. `both` also draws the corner.                                                                     |
 | `type`              | `"hover" \| "scroll" \| "auto" \| "always"` | `"hover"`    | When a scrollbar shows: while the pointer is over the area or it scrolls, only while it scrolls, whenever the content overflows, or always.       |
 | `scrollHideDelay`   | `number`                                    | `600`        | How long a scrollbar stays after scrolling stops or the pointer leaves, in ms, with `hover` and `scroll`.                                         |
-| `size`              | `"sm" \| "default" \| "lg"`                 | `"default"`  | How thick the scrollbars are: 8, 12 or 16 px with their padding.                                                                                  |
+| `size`              | `"sm" \| "default" \| "lg"`                 | `"default"`  | How thick the scrollbars are: 10, 12 or 16 px with their padding. The thumb is slim until the pointer is over its scrollbar.                      |
 | `edges`             | `"none" \| "fade" \| "shadow"`              | `"none"`     | What marks an edge the content continues past: a fade of the content, or a shade over it. Both grow in as the view leaves the edge.               |
+| `edgeSize`          | `number \| string`                          | none         | How far a fade or a shade reaches: a number is pixels, a string any CSS length. 2rem for `fade`, 0.75rem for `shadow`.                            |
+| `maxHeight`         | `number \| string`                          | none         | The tallest the area grows before it scrolls. For an area with no height of its own.                                                              |
+| `snap`              | `CSSProperties["scrollSnapType"]`           | none         | The scroll-snap-type of the viewport, such as `"x mandatory"`. The children set their own `snap-start`.                                           |
+| `wheelToHorizontal` | `boolean`                                   | `true`       | Turns the vertical wheel into horizontal scrolling over a horizontal area. It lets go at either end so the page scrolls on.                       |
 | `bordered`          | `boolean`                                   | `false`      | Draws a border and the corners of a surface around the area.                                                                                      |
 | `native`            | `boolean`                                   | `false`      | Keeps the browser's own scrollbars. The state, the edges, sticking to the end and the controller still work.                                      |
 | `label`             | `string`                                    | none         | Names the viewport and makes it a landmark (`role="region"`).                                                                                     |
@@ -87,6 +91,7 @@ The props of ScrollArea. It also takes the options of the UI SDK scroll area and
 | `scrollToEndButton` | `boolean`                                   | `false`      | Draws a button that scrolls back to the end while the view is away from it.                                                                       |
 | `controller`        | `ScrollAreaController`                      | none         | Scrolls the area from anywhere and reads where it is. Create one with `createScrollAreaController()`.                                             |
 | `onScroll`          | `(event) => void`                           | none         | Called when the viewport scrolls, whether the user or the controller did it.                                                                      |
+| `onEdgeChange`      | `(edges) => void`                           | none         | Called on mount and whenever the content starts or stops continuing past an edge, with `{ top, bottom, start, end }`.                             |
 | `onReachStart`      | `() => void`                                | none         | Called once as the view arrives at the start (the top, or the inline start).                                                                      |
 | `onReachEnd`        | `() => void`                                | none         | Called once as the view arrives at the end (the bottom, or the inline end). Load the next page here.                                              |
 | `viewportRef`       | `ref`                                       | none         | The ref of the viewport, the element that scrolls.                                                                                                |
@@ -143,7 +148,7 @@ A list in a region of its own. The scrollbar shows while the pointer is over the
 
 ## Horizontal {/* #horizontal */}
 
-`orientation="horizontal"` scrolls the inline axis, and the content grows as wide as it needs instead of wrapping: give it `w-max`. The row starts at the start of the page, which is the right in Arabic. Shift and the wheel scroll it.
+`orientation="horizontal"` scrolls the inline axis, and the content grows as wide as it needs instead of wrapping: give it `w-max`. The row starts at the start of the page, which is the right in Arabic. The vertical wheel moves it too (`wheelToHorizontal`), and lets go at either end so the page keeps scrolling.
 
 <ComponentPreview name="scroll-area/horizontal" />
 
@@ -165,6 +170,12 @@ With `hover` and `scroll`, `scrollHideDelay` keeps a scrollbar for a while after
 
 <ComponentPreview name="scroll-area/hide-delay" />
 
+## Max height {/* #max-height */}
+
+An area with no height of its own grows with its content. `maxHeight` stops it at a height and scrolls from there, so a short list stays short and a long one is capped. A `max-h-*` class on the root does the same.
+
+<ComponentPreview name="scroll-area/max-height" />
+
 ## Sizes {/* #sizes */}
 
 `size` sets how thick the scrollbars are: `sm`, `default` or `lg`.
@@ -183,6 +194,12 @@ On the inline axis the edges follow the direction of the page.
 
 <ComponentPreview name="scroll-area/edges-horizontal" />
 
+## Snap {/* #snap */}
+
+`snap` sets the scroll-snap-type of the viewport, such as `"x mandatory"`, and each child sets its own `snap-start`, so a strip of cards comes to rest with one at the start. Snapping pauses while a thumb is dragged.
+
+<ComponentPreview name="scroll-area/snap" />
+
 ## Native scrollbars {/* #native */}
 
 `native` keeps the browser's own scrollbars, with everything else: the edges, the state, sticking to the end and the controller.
@@ -200,6 +217,12 @@ A controller, from `createScrollAreaController()`, scrolls the area from anywher
 `onScroll` runs on every scroll of the viewport. `onReachStart` and `onReachEnd` run once as the view arrives at an edge, and again the next time it arrives after leaving: the end is where the next page loads.
 
 <ComponentPreview name="scroll-area/events" />
+
+### Edge signals {/* #edge-change */}
+
+`onEdgeChange` runs on mount and whenever the content starts or stops continuing past an edge, with `{ top, bottom, start, end }`. `start` and `end` follow the direction of the page. It is the signal for a "more below" hint.
+
+<ComponentPreview name="scroll-area/edge-change" />
 
 ## Stick to the end {/* #stick-to-end */}
 

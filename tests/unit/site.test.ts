@@ -11,6 +11,7 @@ import { visit } from "unist-util-visit";
 
 import { FileList } from "../../app/_components/mdx/file-list";
 import { PlannedList } from "../../app/_components/mdx/page-lists";
+import { NAV_ICONS } from "../../app/_lib/nav-icons";
 import { getPages, CATEGORIES, GROUPS, KINDS, STATUSES, type Page } from "../../app/_lib/content";
 import { exampleFile, examplePath, EXAMPLES_ROOT } from "../../app/_lib/examples";
 import { lightScopeCss } from "../../app/_lib/light-scope";
@@ -244,6 +245,13 @@ describe("Markdown export", () => {
 });
 
 describe("navigation and search", () => {
+  test("every page that is not below another has a sidebar icon, and every icon has a page", () => {
+    const pages = getPages("en").filter((page) => page.kind !== "home" && !page.parent);
+    const paths = pages.map((page) => page.path);
+    expect(paths.filter((path) => !(path in NAV_ICONS))).toEqual([]);
+    expect(Object.keys(NAV_ICONS).filter((path) => !paths.includes(path))).toEqual([]);
+  });
+
   test("reading order follows the sidebar and has no gaps", () => {
     for (const locale of LOCALES) {
       const order = getReadingOrder(locale);
@@ -257,7 +265,6 @@ describe("navigation and search", () => {
         "/components/button/group",
         "/components/button/float",
         "/components/toggle",
-        "/components/toggle/group",
         "/components/toolbar",
         "/components/label",
         "/components/field",
@@ -282,36 +289,36 @@ describe("navigation and search", () => {
         "/components/segmented",
         "/components/slider",
         "/components/rating",
+        "/components/color-picker",
+        "/components/image-cropper",
         "/components/calendar",
         "/components/date-picker",
         "/components/slot-picker",
-        "/components/color-picker",
-        "/components/image-cropper",
-        "/components/icon",
+        "/components/menu",
+        "/components/command",
+        "/components/pagination",
+        "/components/tree",
         "/components/separator",
         "/components/scroll-area",
-        "/components/badge",
-        "/components/avatar",
-        "/components/card",
+        "/components/resizable",
         "/components/collapsible",
         "/components/accordion",
+        "/components/card",
+        "/components/carousel",
+        "/components/waterfall",
+        "/components/icon",
+        "/components/badge",
+        "/components/avatar",
+        "/components/meter",
+        "/components/timeline",
         "/components/heatmap",
         "/components/matrix",
-        "/components/carousel",
-        "/components/pagination",
-        "/components/meter",
-        "/components/resizable",
-        "/components/tree",
-        "/components/waterfall",
-        "/components/timeline",
         "/components/skeleton",
         "/components/loader",
+        "/components/toast",
         "/components/tooltip",
         "/components/popover",
-        "/components/menu",
         "/components/dialog",
-        "/components/command",
-        "/components/toast",
         "/components/drawer",
         "/components/float",
         "/themes",
@@ -646,11 +653,6 @@ describe("sidebar names of the pages below another page", () => {
   test("Button lists Icon, Stateful, Group and Float, in that order", () => {
     expect(labels("en", "/components/button")).toEqual(["Icon", "Stateful", "Group", "Float"]);
     expect(labels("ar", "/components/button")).toHaveLength(4);
-  });
-
-  test("Toggle lists its group", () => {
-    expect(labels("en", "/components/toggle")).toEqual(["Group"]);
-    expect(labels("ar", "/components/toggle")).toEqual(["مجموعة"]);
   });
 
   test("Input lists its types without repeating the word input", () => {

@@ -67,13 +67,13 @@ describe("registry items", () => {
         "textarea",
         "toggle",
         "segmented",
-        "tooltip",
         "toolbar",
+        "tooltip",
         "popover",
         "menu",
         "dialog",
-        "toast",
         "command",
+        "toast",
         "drawer",
         ...themeItems().map((item) => item.name),
       ].sort(),
@@ -265,7 +265,6 @@ describe("registry items", () => {
     expect(byName["navigation-menu"]).toBeUndefined();
   });
 
-  test("popover depends on the foundation, icon and button, and installs one file", () => {
   test("command, with its CommandDialog, depends on the foundation, icon, loader and dialog, and installs one file", () => {
     expect(byName["command"]?.registryDependencies).toEqual([
       "@okui/foundation",
@@ -285,6 +284,7 @@ describe("registry items", () => {
     expect(byName["command-dialog"]).toBeUndefined();
   });
 
+  test("popover depends on the foundation, icon and button, and installs one file", () => {
     expect(byName["popover"]?.registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/icon",

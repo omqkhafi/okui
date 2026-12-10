@@ -579,6 +579,22 @@
   .sidebar-group li > a {
     transition: color var(--ok-dur-hover) var(--ok-ease-out);
   }
+  /* The icon sits before the name and takes its color, so it dims and brightens with it. The
+     pages listed below a page have no icon. */
+  .sidebar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-inline-size: 0;
+  }
+  .sidebar-icon {
+    flex: none;
+    opacity: 0.8;
+  }
+  .sidebar-group li > a[aria-current="page"] .sidebar-icon,
+  .sidebar-group li > a:hover .sidebar-icon {
+    opacity: 1;
+  }
   .sidebar-group li > a:hover {
     color: var(--foreground);
     border-inline-start-color: var(--border-strong);

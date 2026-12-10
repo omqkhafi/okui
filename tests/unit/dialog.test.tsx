@@ -8,21 +8,13 @@ import { renderToString } from "react-dom/server";
 import * as realAlert from "@ui-sdk/react/alert-dialog";
 import * as realSdk from "@ui-sdk/react/dialog";
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
   createAlertDialogController,
   createConfirm,
   createDialogController,
   Dialog,
+  DialogAction,
   DialogBody,
+  DialogCancel,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -315,46 +307,46 @@ describe("Dialog on the server (the real UI SDK)", () => {
   });
 });
 
-describe("AlertDialog on the server (the real UI SDK)", () => {
+describe("Dialog alert on the server (the real UI SDK)", () => {
   const alert = (action: React.ReactNode) => (
-    <AlertDialog defaultOpen>
-      <AlertDialogTrigger>Delete</AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Delete this?</AlertDialogTitle>
-          <AlertDialogDescription>It cannot be undone.</AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+    <Dialog alert defaultOpen>
+      <DialogTrigger>Delete</DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Delete this?</DialogTitle>
+          <DialogDescription>It cannot be undone.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogCancel>Cancel</DialogCancel>
           {action}
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 
   test("it has the alertdialog role and is modal, with a dim", () => {
-    const html = server(alert(<AlertDialogAction>Delete</AlertDialogAction>));
+    const html = server(alert(<DialogAction>Delete</DialogAction>));
     const panel = /<div[^>]*role="alertdialog"[^>]*>/.exec(html)![0];
     expect(panel).toContain('aria-modal="true"');
     expect(html).toContain("bg-black/50");
   });
 
   test("it is a small panel by default and takes every other size", () => {
-    const html = server(alert(<AlertDialogAction>Delete</AlertDialogAction>));
+    const html = server(alert(<DialogAction>Delete</DialogAction>));
     const panel = /<div[^>]*role="alertdialog"[^>]*>/.exec(html)![0];
     expect(attr(panel, "data-size")).toBe("sm");
     expect(classesOf(panel)).toContain("max-w-sm");
     expect(
       server(
-        <AlertDialog defaultOpen>
-          <AlertDialogContent size="lg">Hi</AlertDialogContent>
-        </AlertDialog>,
+        <Dialog alert defaultOpen>
+          <DialogContent size="lg">Hi</DialogContent>
+        </Dialog>,
       ),
     ).toContain("max-w-3xl");
   });
 
   test("a destructive action is a destructive Button that asks a person first", () => {
-    const html = server(alert(<AlertDialogAction destructive>Delete</AlertDialogAction>));
+    const html = server(alert(<DialogAction destructive>Delete</DialogAction>));
     const button = /<button[^>]*><span[^>]*>Delete<\/span><\/button>/.exec(html)![0];
     expect(attr(button, "data-variant")).toBe("destructive");
     expect(attr(button, "data-agent-confirm")).toBe(en.confirmByPerson);
@@ -363,7 +355,7 @@ describe("AlertDialog on the server (the real UI SDK)", () => {
         /<button[^>]*data-variant="destructive"[^>]*>/.exec(
           server(
             <MessagesProvider lang="ar">
-              {alert(<AlertDialogAction destructive>حذف</AlertDialogAction>)}
+              {alert(<DialogAction destructive>حذف</DialogAction>)}
             </MessagesProvider>,
           ),
         )![0],
@@ -373,20 +365,20 @@ describe("AlertDialog on the server (the real UI SDK)", () => {
   });
 
   test("an action that is not destructive carries no confirmation request", () => {
-    const html = server(alert(<AlertDialogAction>Archive</AlertDialogAction>));
+    const html = server(alert(<DialogAction>Archive</DialogAction>));
     const button = /<button[^>]*><span[^>]*>Archive<\/span><\/button>/.exec(html)![0];
     expect(attr(button, "data-variant")).toBe("default");
     expect(button).not.toContain("data-agent-confirm");
   });
 
   test("the cancel is an outline Button, so the safe answer is the quiet one", () => {
-    const html = server(alert(<AlertDialogAction>Delete</AlertDialogAction>));
+    const html = server(alert(<DialogAction>Delete</DialogAction>));
     const button = /<button[^>]*><span[^>]*>Cancel<\/span><\/button>/.exec(html)![0];
     expect(attr(button, "data-variant")).toBe("outline");
   });
 
   test("an alert dialog has no corner button and shares the header and the footer", () => {
-    const html = server(alert(<AlertDialogAction>Delete</AlertDialogAction>));
+    const html = server(alert(<DialogAction>Delete</DialogAction>));
     expect(html).not.toContain(`aria-label="${en.dialogClose}"`);
     expect(html).toContain('data-slot="dialog-header"');
     expect(html).toContain('data-slot="dialog-footer"');
@@ -395,7 +387,6 @@ describe("AlertDialog on the server (the real UI SDK)", () => {
   test("the controller and confirm helpers are the UI SDK's", () => {
     expect(createAlertDialogController).toBe(realAlertParts.createAlertDialogController);
     expect(createConfirm).toBe(realAlertParts.createConfirm);
-    expect(AlertDialogClose).toBeDefined();
   });
 });
 
@@ -466,20 +457,22 @@ describe("with a recording UI SDK", () => {
     expect(seen.dialog[0]?.pendingAnnouncement).toBe("");
   });
 
-  test("the alert dialog says it too, and passes its options on", () => {
+  test("an alert dialog says it too, and passes its options on", () => {
     const onDismissAttempt = () => {};
     render(
-      <AlertDialog onDismissAttempt={onDismissAttempt} dismissible={false}>
+      <Dialog alert onDismissAttempt={onDismissAttempt} dismissible={false}>
         x
-      </AlertDialog>,
+      </Dialog>,
     );
     expect(seen.alert[0]).toMatchObject({
       pendingAnnouncement: en.loading,
       onDismissAttempt,
       dismissible: false,
     });
-    // An alert dialog is never given a `modal`: UI SDK makes it modal itself.
+    // An alert dialog is never given what it does not take: UI SDK makes it modal itself.
     expect(seen.alert[0]).not.toHaveProperty("modal");
+    expect(seen.alert[0]).not.toHaveProperty("alert");
+    expect(seen.dialog).toHaveLength(0);
   });
 });
 

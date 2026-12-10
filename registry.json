@@ -1272,6 +1272,28 @@
       ]
     },
     {
+      "name": "command",
+      "type": "registry:component",
+      "title": "Command",
+      "description": "A search field over an always-open list of commands, and the command palette that shows it in a dialog. Typing narrows the list and highlights the best match with a default filter that also folds Arabic diacritics, every form of alef and hamza, ta marbuta and heh, alef maqsura and yeh, and Arabic and Western digits, and marks what matched; the filter can be fuzzy, contains, starts with, your own score function or off for results a server already filtered, with a loading line and a busy list. Groups with labels, separators, icons, disabled commands the arrow keys skip, destructive commands that carry data-agent-confirm, shortcut keys shown for the platform that run a command even while the search hides it, commands as data with icons and recent suggestions while the search is empty, pages with a breadcrumb and Backspace or Escape to go back, a controlled highlight, search text and page stack, a controller to search, open pages and run a command from code, commands that wait on a promise, links, long lists, three looks that follow the fields with an opt-in focus halo, and a CommandDialog opened by a global shortcut such as mod+k or from code that closes when a command runs and is a bottom sheet on touch screens.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/loader", "@okui/dialog"],
+      "files": [
+        {
+          "path": "registry/okui/components/command.tsx",
+          "type": "registry:component",
+          "target": "components/okui/command.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:component",
       "title": "Resizable",
@@ -1299,28 +1321,6 @@
       "title": "Calendar",
       "description": "A month grid to choose one date, several dates or a range, with the names and the first day of the week of the page's language, limits and unavailable days, month and year selects, custom days and keys that move through the days.",
       "meta": {
-    {
-      "name": "command",
-      "type": "registry:component",
-      "title": "Command",
-      "description": "A search field over an always-open list of commands, and the command palette that shows it in a dialog. Typing narrows the list and highlights the best match with a default filter that also folds Arabic diacritics, every form of alef and hamza, ta marbuta and heh, alef maqsura and yeh, and Arabic and Western digits, and marks what matched; the filter can be fuzzy, contains, starts with, your own score function or off for results a server already filtered, with a loading line and a busy list. Groups with labels, separators, icons, disabled commands the arrow keys skip, destructive commands that carry data-agent-confirm, shortcut keys shown for the platform that run a command even while the search hides it, commands as data with icons and recent suggestions while the search is empty, pages with a breadcrumb and Backspace or Escape to go back, a controlled highlight, search text and page stack, a controller to search, open pages and run a command from code, commands that wait on a promise, links, long lists, three looks that follow the fields with an opt-in focus halo, and a CommandDialog opened by a global shortcut such as mod+k or from code that closes when a command runs and is a bottom sheet on touch screens.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/loader", "@okui/dialog"],
-      "files": [
-        {
-          "path": "registry/okui/components/command.tsx",
-          "type": "registry:component",
-          "target": "components/okui/command.tsx"
-        }
-      ]
-    },
         "license": "Apache-2.0"
       },
       "dependencies": [

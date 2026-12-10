@@ -1,15 +1,15 @@
 import { Button } from "@/components/okui/button";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
+  Dialog,
+  DialogAction,
+  DialogCancel,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
 } from "@/components/okui/dialog";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -18,27 +18,27 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export default function DialogAsyncActionExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="outline" />}>أرشفة المشروع</AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>أرشفة هذا المشروع؟</AlertDialogTitle>
-          <AlertDialogDescription>
+    <Dialog alert>
+      <DialogTrigger render={<Button variant="outline" />}>أرشفة المشروع</DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>أرشفة هذا المشروع؟</DialogTitle>
+          <DialogDescription>
             يغادر قائمتك ويبقى قابلًا للقراءة. تستغرق الأرشفة لحظة.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>إلغاء</AlertDialogCancel>
-          <AlertDialogAction
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogCancel>إلغاء</DialogCancel>
+          <DialogAction
             action={async () => {
               await wait(1500);
               outcome("archived"); // @outcome
             }}
           >
             أرشفة
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+          </DialogAction>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

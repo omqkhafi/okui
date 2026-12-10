@@ -4,14 +4,17 @@ import ExampleBothAxes from "./both-axes.ar";
 import ExampleCompose from "./compose.ar";
 import ExampleContextNotifications from "./context-notifications.ar";
 import ExampleController from "./controller.ar";
+import ExampleEdgeChange from "./edge-change.ar";
 import ExampleEdges from "./edges.ar";
 import ExampleEdgesHorizontal from "./edges-horizontal.ar";
 import ExampleEvents from "./events.ar";
 import ExampleHideDelay from "./hide-delay.ar";
 import ExampleHorizontal from "./horizontal.ar";
+import ExampleMaxHeight from "./max-height.ar";
 import ExampleNative from "./native.ar";
 import ExampleOverview from "./overview.ar";
 import ExampleSizes from "./sizes.ar";
+import ExampleSnap from "./snap.ar";
 import ExampleStickToEnd from "./stick-to-end.ar";
 import ExampleType from "./type.ar";
 
@@ -20,14 +23,17 @@ export const examples = {
   compose: ExampleCompose,
   "context-notifications": ExampleContextNotifications,
   controller: ExampleController,
+  "edge-change": ExampleEdgeChange,
   edges: ExampleEdges,
   "edges-horizontal": ExampleEdgesHorizontal,
   events: ExampleEvents,
   "hide-delay": ExampleHideDelay,
   horizontal: ExampleHorizontal,
+  "max-height": ExampleMaxHeight,
   native: ExampleNative,
   overview: ExampleOverview,
   sizes: ExampleSizes,
+  snap: ExampleSnap,
   "stick-to-end": ExampleStickToEnd,
   type: ExampleType,
 } as const;
