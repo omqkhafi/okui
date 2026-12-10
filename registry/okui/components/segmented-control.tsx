@@ -1,0 +1,265 @@
+// SPDX-License-Identifier: Apache-2.0
+"use client";
+
+import type { IconSvgElement } from "@hugeicons/react";
+import {
+  SegmentedControl as SegmentedControlPrimitive,
+  SegmentedControlIndicator as SegmentedControlIndicatorPrimitive,
+  SegmentedControlItem as SegmentedControlItemPrimitive,
+} from "@ui-sdk/react/segmented-control";
+import * as React from "react";
+
+import { Icon } from "@/components/okui/icon";
+import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
+import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
+import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
+import { warnOnce } from "@/lib/okui/warn";
+import { cn } from "@/lib/utils";
+
+// A segmented control is a choice among a few buttons, like a Radio Group or a Toggle Group, not a
+// text field: it takes no `variant` or `focusRing` from `FieldLookProvider`. It has a look of its
+// own, three of them, that name what the track and the indicator are.
+//
+// Every look sets the same four tokens on the root and the parts read them: the fill of the
+// indicator, the line around it, the color of the checked text, and the edge of the track.
+// Class names are written out in full, since Tailwind finds classes by reading the source.
+const VARIANT = {
+  // A tinted track with a raised surface under the choice. The tint is of the text color, so it
+  // shows on a page, a card or a popup alike.
+  soft: [
+    "bg-foreground/8 [--ok-seg-fill:var(--background)] [--ok-seg-line:var(--ok-edge)]",
+    "[--ok-seg-on:var(--foreground)] [--ok-seg-lift:0_1px_2px_0_rgb(0_0_0/0.08)]",
+  ].join(" "),
+  // An edge around an empty track, and the accent under the choice, which has its own edge: the
+  // fill alone would not carry the state to everyone.
+  outline: [
+    "ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)]",
+    "[--ok-seg-on:var(--accent-foreground)] [--ok-seg-lift:none]",
+  ].join(" "),
+  // A tinted track and the primary color under the choice, for a state that must not be missed.
+  solid: [
+    "bg-foreground/8 [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)]",
+    "[--ok-seg-on:var(--primary-foreground)] [--ok-seg-lift:none]",
+  ].join(" "),
+} as const;
+
+// The size is the height of the whole control, one of the control tokens, and the radius that goes
+// with it. The items are as tall as what the padding leaves, and round by that much less.
+const SIZE = {
+  sm: "[--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
+  default: "[--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
+  lg: "[--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
+} as const;
+
+type Variant = keyof typeof VARIANT;
+type Size = keyof typeof SIZE;
+
+// The items run along the flow: a row of equal columns, or a stack. A row follows the direction of
+// the page, so the first item is at the start of the line and the arrow keys swap in RTL.
+const ROOT = [
+  "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-fr gap-0.5",
+  "p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))]",
+  "[--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))]",
+  "rounded-(--ok-seg-radius) font-medium",
+  "data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto",
+  "data-disabled:opacity-50",
+  "aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)]",
+].join(" ");
+
+// The indicator is a box the SDK places: it writes where the checked item is into six variables,
+// measured from the control, and this draws a surface there. A row reads from the left in one
+// direction and the right in the other, so each direction takes its own distance. It slides on an
+// ease, never on the first placement (the SDK says `none` then), and not at all under reduced
+// motion. Until it has a position it is not drawn: on a page rendered by the server it has none.
+const INDICATOR = [
+  "pointer-events-none absolute -z-10",
+  "top-(--segmented-control-indicator-top) ltr:start-(--segmented-control-indicator-left) rtl:start-(--segmented-control-indicator-right)",
+  "h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width)",
+  "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-(--ok-seg-fill) shadow-(--ok-seg-lift)",
+  "border border-(--ok-seg-line)",
+  "transition-[top,inset-inline-start,width,height,background-color] duration-(--ok-dur-menu) ease-(--ok-ease-out)",
+  "motion-reduce:transition-none data-[activation-direction=none]:transition-none",
+  "not-data-visible:opacity-0",
+  "forced-colors:border-[Highlight] forced-colors:bg-[Highlight]",
+].join(" ");
+
+// An item is a button on the track. The checked one takes the color the look names, and the others
+// the muted text color until they are pointed at. A blocked item (disabled or read-only) does not
+// answer to the pointer, and a press on it plays the nudge.
+const ITEM = [
+  "ok-press ok-nudge ok-focus-ring relative inline-flex h-(--ok-seg-item) min-w-(--ok-seg-item) select-none items-center justify-center gap-1.5",
+  "whitespace-nowrap rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] px-3 text-muted-foreground outline-transparent",
+  "[--ok-press-scale:var(--ok-press-scale-surface)]",
+  "transition-[color,background-color,transform] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+  "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "data-checked:text-(--ok-seg-on) forced-colors:data-checked:text-[HighlightText]",
+  "not-data-checked:not-data-disabled:not-data-readonly:hover:bg-foreground/5",
+  "not-data-checked:not-data-disabled:not-data-readonly:hover:text-foreground",
+  "data-readonly:active:transform-none! data-readonly:cursor-default",
+  "data-disabled:pointer-events-none",
+  // A disabled control dims as a whole; an item that is disabled by itself dims alone.
+  "[[data-slot=segmented-control]:not([data-disabled])>&]:data-disabled:opacity-50",
+  "data-[icon-only]:px-0 in-data-[orientation=vertical]:justify-start",
+].join(" ");
+
+const warnWhenUnnamed = (control: HTMLDivElement | null) => {
+  if (!control) return;
+  const named =
+    control.hasAttribute("aria-label") ||
+    control.hasAttribute("aria-labelledby") ||
+    Boolean(control.closest("fieldset")?.querySelector(":scope > legend"));
+  if (!named) warnOnce("segmentedControlNeedsName");
+};
+
+const warnWhenItemUnnamed = (item: HTMLButtonElement | null) => {
+  if (!item) return;
+  const named =
+    item.hasAttribute("aria-label") ||
+    item.hasAttribute("aria-labelledby") ||
+    Boolean(item.textContent?.trim());
+  if (!named) warnOnce("segmentedControlItemNeedsLabel");
+};
+
+type SegmentedControlIndicatorProps = Omit<
+  React.ComponentProps<typeof SegmentedControlIndicatorPrimitive>,
+  "className" | "render"
+> & { className?: string };
+
+/**
+ * The surface that slides to the checked item. `SegmentedControl` draws one itself; use this only
+ * with `indicator={false}`, to place it among your own children.
+ */
+function SegmentedControlIndicator({ className, ...props }: SegmentedControlIndicatorProps) {
+  return <SegmentedControlIndicatorPrimitive className={cn(INDICATOR, className)} {...props} />;
+}
+
+type SegmentedControlItemProps = Omit<
+  React.ComponentProps<typeof SegmentedControlItemPrimitive>,
+  "className" | "render" | "children"
+> & {
+  className?: string;
+  children?: React.ReactNode;
+  /** A Hugeicons icon, drawn before the text. With no text, give the item an `aria-label`. */
+  icon?: IconSvgElement;
+};
+
+/** One choice. Its `value` is what the control holds when it is checked. */
+function SegmentedControlItem({
+  className,
+  icon,
+  children,
+  ref,
+  ...props
+}: SegmentedControlItemProps) {
+  const blocked = useBlockedPress();
+  const composed = useComposedRefs(ref, blocked, warnWhenItemUnnamed);
+  const iconOnly = Boolean(icon) && (children === undefined || children === null);
+  return (
+    <SegmentedControlItemPrimitive
+      ref={composed}
+      data-icon-only={iconOnly ? "" : undefined}
+      className={cn(ITEM, className)}
+      {...props}
+    >
+      {icon ? <Icon icon={icon} size={16} /> : null}
+      {children}
+    </SegmentedControlItemPrimitive>
+  );
+}
+
+/** What `options` takes for one item, for a control that needs no markup of its own. */
+type SegmentedControlOption<T extends string = string> = {
+  value: T;
+  /** The text of the item. */
+  label?: React.ReactNode;
+  icon?: IconSvgElement;
+  disabled?: boolean;
+  /** The name of an item that has an icon and no `label`. */
+  "aria-label"?: string;
+};
+
+type SegmentedControlProps<T extends string = string> = Omit<
+  React.ComponentProps<typeof SegmentedControlPrimitive<T>>,
+  "className" | "render" | "children"
+> & {
+  className?: string;
+  children?: React.ReactNode;
+  /** `soft` (a tinted track, a raised surface), `outline` (an edge, the accent) or `solid` (the primary color). */
+  variant?: Variant;
+  /** The height of the control: `sm`, `default` or `lg`. */
+  size?: Size;
+  /** Fills the width of its container, and its items share it equally. */
+  fullWidth?: boolean;
+  /** Draws the indicator. Turn it off to place `SegmentedControlIndicator` yourself. */
+  indicator?: boolean;
+  /** The indicator follows the item under the pointer, and goes back to the checked one on leaving. */
+  followHover?: boolean;
+  /** The items, as data. Give children instead for markup of your own. */
+  options?: readonly SegmentedControlOption<T>[];
+};
+
+/**
+ * One choice out of a few, as a row of buttons with a surface that slides to the checked one. It is
+ * a radio group: one value, one tab stop, and arrow keys that check the next item (swapped in
+ * RTL), Home and End. Name it with a Field label, an `aria-label` or `aria-labelledby`. Give it
+ * `name` to submit the value with a form. It is built on the Segmented Control of UI SDK.
+ */
+function SegmentedControl<T extends string = string>({
+  className,
+  variant = "soft",
+  size = "default",
+  fullWidth = false,
+  indicator = true,
+  followHover,
+  options,
+  orientation,
+  onValueChange,
+  children,
+  ref,
+  ...props
+}: SegmentedControlProps<T>) {
+  const emit = useFeedback();
+  const composed = useComposedRefs(ref, warnWhenUnnamed);
+
+  const handleChange: NonNullable<SegmentedControlProps<T>["onValueChange"]> = (value, details) => {
+    onValueChange?.(value, details);
+    // One event per choice. A reset, a restored value or a controller is not a choice, and neither
+    // is a change the page canceled.
+    const source = feedbackSource(details.source);
+    if (!source || details.canceled || value === null) return;
+    emit("select", { source });
+  };
+
+  return (
+    <SegmentedControlPrimitive<T>
+      ref={composed}
+      orientation={orientation}
+      data-variant={variant}
+      data-size={size}
+      data-full-width={fullWidth ? "" : undefined}
+      className={cn(ROOT, VARIANT[variant], SIZE[size], fullWidth && "w-full", className)}
+      onValueChange={handleChange}
+      {...props}
+    >
+      {indicator ? <SegmentedControlIndicator followHover={followHover} /> : null}
+      {options
+        ? options.map((option) => (
+            <SegmentedControlItem
+              key={option.value}
+              value={option.value}
+              icon={option.icon}
+              disabled={option.disabled}
+              aria-label={option["aria-label"]}
+            >
+              {option.label}
+            </SegmentedControlItem>
+          ))
+        : null}
+      {children}
+    </SegmentedControlPrimitive>
+  );
+}
+
+export { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem };
+export { createSegmentedControlController } from "@ui-sdk/react/segmented-control";
+export type { SegmentedControlItemProps, SegmentedControlOption, SegmentedControlProps };

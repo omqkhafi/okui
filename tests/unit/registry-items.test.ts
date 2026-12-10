@@ -58,6 +58,7 @@ describe("registry items", () => {
         "switch",
         "textarea",
         "toggle",
+        "segmented-control",
         "tooltip",
         "popover",
         ...themeItems().map((item) => item.name),
@@ -234,6 +235,21 @@ describe("registry items", () => {
     ]);
     expect(byName["popover"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/popover.tsx",
+    ]);
+  });
+
+  test("segmented control depends on the foundation, icon and feedback, and installs one file", () => {
+    expect(byName["segmented-control"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/feedback",
+    ]);
+    expect(byName["segmented-control"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+    ]);
+    expect(byName["segmented-control"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/segmented-control.tsx",
     ]);
   });
 

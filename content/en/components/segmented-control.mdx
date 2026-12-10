@@ -1,0 +1,239 @@
+---
+title: Segmented Control
+description: A Segmented Control picks one of a few options from a row of buttons, with a surface that slides to the checked one on an ease that reduced motion turns off, in three looks and three sizes, horizontal or vertical, with text, icons or both, items as data or as markup, disabled or read-only as a whole or per item, one tab stop with arrow keys that follow the page direction, a controller, and form submission.
+kind: component
+group: components
+order: 11.3
+category: forms
+status: new
+item: segmented-control
+example: segmented-control/overview
+related:
+  - /components/radio-group
+  - /components/toggle/group
+  - /components/field
+---
+
+## Usage {/* #usage */}
+
+A Segmented Control switches between a few views or settings that are all on show at once, such as List and Grid, or Monthly and Yearly. It is a radio group drawn as buttons: it holds one value, it has a single tab stop, and a surface slides to the checked item. For more than five or six options, or options that need a sentence each, use a [Radio Group](/components/radio-group) or a [Select](/components/select).
+
+Installing Segmented Control also installs Foundation, Icon and Feedback, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `segmented-control.tsx`, with the control, its items and the indicator.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Field, FieldLabel } from "@/components/okui/field";
+import { SegmentedControl, SegmentedControlItem } from "@/components/okui/segmented-control";
+
+<Field>
+  <FieldLabel>View</FieldLabel>
+  <SegmentedControl defaultValue="list">
+    <SegmentedControlItem value="list">List</SegmentedControlItem>
+    <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+    <SegmentedControlItem value="board">Board</SegmentedControlItem>
+  </SegmentedControl>
+</Field>;
+```
+
+Give each item a `value`. The control's value is the checked item's value, and the surface sits behind that item. The control draws the sliding surface itself. Name it with a Field label, an `aria-label` or an `aria-labelledby`: a control nobody can name is not read.
+
+For a control that needs no markup of its own, pass the items as data.
+
+```tsx
+import { SegmentedControl } from "@/components/okui/segmented-control";
+
+<SegmentedControl
+  aria-label="Plan"
+  defaultValue="pro"
+  options={[
+    { value: "free", label: "Free" },
+    { value: "pro", label: "Pro" },
+  ]}
+/>;
+```
+
+## API reference {/* #api */}
+
+### SegmentedControl {/* #api-segmented-control */}
+
+The props of SegmentedControl. It also takes the options of the UI SDK segmented control.
+
+<PropsTable>
+
+| Prop            | Type                                                 | Default        | Description                                                                                                                              |
+| --------------- | ---------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`         | `string \| null`                                     | none           | The checked item's value. Pass it, with `onValueChange`, to control the segmented control. `null` checks nothing.                        |
+| `defaultValue`  | `string \| null`                                     | none           | The item checked at first. A form reset returns to it. Without it nothing starts checked and Tab enters on the first enabled item.       |
+| `onValueChange` | `(value, details) => void`                           | none           | Runs when a person or a form reset changes the value. `details.reason` says why, and `details.cancel()` keeps the current value.         |
+| `options`       | `{ value, label?, icon?, disabled?, aria-label? }[]` | none           | The items, as data. Give children instead for markup of your own.                                                                        |
+| `orientation`   | `"horizontal" \| "vertical"`                         | `"horizontal"` | Which way the items run. Arrow keys on both axes move between them either way.                                                           |
+| `variant`       | `"soft" \| "outline" \| "solid"`                     | `"soft"`       | `soft` is a tinted track with a raised surface, `outline` an edge with the accent, `solid` the primary color under the choice.           |
+| `size`          | `"sm" \| "default" \| "lg"`                          | `"default"`    | The height of the control: the 28, 32 or 36 px control size, with its radius.                                                            |
+| `fullWidth`     | `boolean`                                            | `false`        | Fills the width of its container, and the items share it equally.                                                                        |
+| `followHover`   | `boolean`                                            | `false`        | The surface follows the item under the pointer, and goes back to the checked one when the pointer leaves. It passes over disabled items. |
+| `indicator`     | `boolean`                                            | `true`         | Draws the sliding surface. Turn it off to place `SegmentedControlIndicator` yourself.                                                    |
+| `disabled`      | `boolean`                                            | `false`        | Disables every item and submits nothing. A fieldset does the same.                                                                       |
+| `readOnly`      | `boolean`                                            | `false`        | Keeps the value and the focus, and stops changes. The value still submits.                                                               |
+| `required`      | `boolean`                                            | `false`        | Blocks form submission until an item is checked, with the browser's own message.                                                         |
+| `name`          | `string`                                             | none           | The name the value submits under. Without one, or with nothing checked, nothing submits.                                                 |
+| `form`          | `string`                                             | none           | The id of a form to belong to, when the control is not inside it.                                                                        |
+| `loop`          | `boolean`                                            | `true`         | Whether arrow keys wrap from the last item to the first.                                                                                 |
+| `controller`    | `SegmentedControlController`                         | none           | Checks items from anywhere. Create one with `createSegmentedControlController()` for each mounted control.                               |
+| `className`     | `string`                                             | none           | Added to the root.                                                                                                                       |
+
+</PropsTable>
+
+### SegmentedControlItem {/* #api-item */}
+
+<PropsTable>
+
+| Prop        | Type             | Default | Description                                                                                                 |
+| ----------- | ---------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
+| `value`     | `string`         | none    | What the control's value becomes when this item is checked.                                                 |
+| `icon`      | `IconSvgElement` | none    | A Hugeicons icon, drawn before the text. With no text, the item is an icon alone and needs an `aria-label`. |
+| `disabled`  | `boolean`        | `false` | Skips the item: it cannot be focused or checked, and arrow keys pass it.                                    |
+| `className` | `string`         | none    | Added to the item.                                                                                          |
+
+</PropsTable>
+
+### SegmentedControlIndicator {/* #api-indicator */}
+
+The surface that slides to the checked item. The control draws one itself; use this part only with `indicator={false}`.
+
+<PropsTable>
+
+| Prop          | Type      | Default | Description                                                    |
+| ------------- | --------- | ------- | -------------------------------------------------------------- |
+| `followHover` | `boolean` | `false` | Follows the item under the pointer instead of the checked one. |
+| `className`   | `string`  | none    | Added to the indicator.                                        |
+
+</PropsTable>
+
+### Styling {/* #api-styling */}
+
+Every part has a `data-slot` (`segmented-control`, `segmented-control-item`, `segmented-control-indicator`) and the state attributes of the UI SDK: `data-checked` and `data-unchecked` on items, `data-disabled`, `data-readonly` and `data-required` on both, `data-orientation` on the control and the indicator. The look is set by four tokens on the root, `--ok-seg-fill`, `--ok-seg-line`, `--ok-seg-on` and `--ok-seg-lift`, and the size by `--ok-seg-h`; set one with a class on the root. The track, the items and the surface take the radius of a control, so the shape setting of the theme reaches them.
+
+## Overview {/* #overview */}
+
+Three options, one checked. Choose one, then use the arrow keys: each key checks the next item and the surface follows.
+
+<ComponentPreview name="segmented-control/overview" />
+
+## Controlled {/* #controlled */}
+
+Pass `value` and update it in `onValueChange`. `details.reason` says why it changed, and `details.cancel()` keeps the current value. A controller from `createSegmentedControlController()` checks an item from anywhere, like the button below; it ignores disabled items and a read-only control.
+
+<ComponentPreview name="segmented-control/controlled" />
+
+## Orientation {/* #orientation */}
+
+`orientation="vertical"` stacks the items, and the surface slides along the column. The arrow keys on both axes still move between the items, as in any radio group.
+
+<ComponentPreview name="segmented-control/vertical" />
+
+## Sizes {/* #sizes */}
+
+`size` is the height of the control: `sm`, `default` or `lg`.
+
+<ComponentPreview name="segmented-control/sizes" />
+
+## Variants {/* #variants */}
+
+`variant` is the look: `soft`, `outline` or `solid`. An outline or solid choice has an edge or a fill that stands out from the track, and the checked item is always the one with the stronger text.
+
+<ComponentPreview name="segmented-control/variants" />
+
+## Full width {/* #full-width */}
+
+`fullWidth` fills the width of the container, and the items share it equally. Without it the control is as wide as its widest item times the number of items.
+
+<ComponentPreview name="segmented-control/full-width" />
+
+## Icons {/* #icons */}
+
+An item takes an `icon` from Hugeicons, before its text. An item with an icon and no text is an icon alone, and needs an `aria-label`: it is the only name a screen reader has, and it warns once in development when it is missing.
+
+<ComponentPreview name="segmented-control/icons" />
+
+## Items as data {/* #options */}
+
+`options` takes a list of items, each with a `value`, a `label`, and optionally an `icon` and `disabled`. It is the short way for a list that comes from data.
+
+<ComponentPreview name="segmented-control/options" />
+
+## Disabled {/* #disabled */}
+
+`disabled` on the control stops all of it. On an item, that item cannot be focused or checked and the arrow keys skip it. A disabled control submits nothing.
+
+<ComponentPreview name="segmented-control/disabled" />
+
+## Read-only {/* #read-only */}
+
+`readOnly` keeps the value and lets people focus the items. The arrow keys move focus without checking anything, a press plays a small nudge to say nothing will change, and the value still submits with a form.
+
+<ComponentPreview name="segmented-control/read-only" />
+
+## Following the pointer {/* #hover */}
+
+`followHover` moves the surface to the item under the pointer and back to the checked one when the pointer leaves. It is a hint of where a press will land, and it never checks anything by itself.
+
+<ComponentPreview name="segmented-control/hover" />
+
+## Loop {/* #loop */}
+
+The arrow keys wrap from the last item to the first. `loop={false}` stops at the ends.
+
+<ComponentPreview name="segmented-control/loop" />
+
+## In a form {/* #form */}
+
+Each item holds a hidden native radio, so the control takes part in forms. Set `name` to submit the checked value; nothing submits without a name or a checked item. `required` blocks submission until there is a choice, `form` joins a form by its id from elsewhere on the page, and a reset returns to `defaultValue`.
+
+<ComponentPreview name="segmented-control/form" />
+
+## In context {/* #context */}
+
+### A price by billing period {/* #context-pricing */}
+
+The control picks what a card shows.
+
+<ComponentPreview name="segmented-control/context-pricing" />
+
+### A setting with icons {/* #context-theme */}
+
+Icons with text, in a field with a description.
+
+<ComponentPreview name="segmented-control/context-theme" />
+
+## Accessibility {/* #accessibility */}
+
+- It follows the [WAI-ARIA radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/): each item is a button with the `radio` role, and a hidden native radio takes part in forms. The surface is presentational, so screen readers skip it.
+- Name it with a Field label, an `aria-label` or an `aria-labelledby`. A control with none warns once in development, and so does an icon-only item with no `aria-label`.
+- Tab moves into the control, onto the checked item or the first enabled one, and the next Tab leaves. The arrow keys check the next or previous item and skip disabled ones, Home and End go to the ends, Space checks the focused item, and Enter submits its form.
+- The checked item is shown by the surface and by stronger text, not by color alone, and the focus ring is drawn on the item. In forced colors the surface takes the highlight color.
+- A press on a disabled or read-only item plays a small nudge and changes nothing. Under reduced motion the surface moves at once and the nudge is not played.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the first item is at the right, the surface slides to the left as you move on, and the arrow keys swap: the left arrow checks the next item.
+
+## FAQ {/* #faq */}
+
+### Is a Segmented Control a field like Input? {/* #faq-1 */}
+
+No. It is a choice among a few buttons, like a Radio Group or a Toggle Group, so it has no `focusRing` option and does not read `FieldLookProvider`. It has its own three looks, `soft`, `outline` and `solid`, and sits in a Field like any control.
+
+### What is the difference between a Segmented Control and a Toggle Group? {/* #faq-2 */}
+
+A Segmented Control always holds one value, and the arrow keys check the item they move to, as in a radio group. A Toggle Group can hold none or several, and its items are pressed on their own. Use a Toggle Group when each item is a setting you turn on and off.
+
+### Can nothing be checked? {/* #faq-3 */}
+
+Yes, at first: leave out `defaultValue`. A person who has chosen cannot clear it, as with radios. Pass `value={null}` in a controlled control to clear it from your code.
+
+### How do I put the control in a form? {/* #faq-4 */}
+
+Give it a `name`. The checked value submits under it, `required` blocks the form until there is a choice, and a reset returns to `defaultValue`.
