@@ -3,6 +3,9 @@
 import ExampleBesideButton from "./beside-button.ar";
 import ExampleButton from "./button.ar";
 import ExampleColor from "./color.ar";
+import ExampleContextCheckout from "./context-checkout.ar";
+import ExampleContextImport from "./context-import.ar";
+import ExampleContextSearch from "./context-search.ar";
 import ExampleDelay from "./delay.ar";
 import ExampleLabel from "./label.ar";
 import ExampleReducedMotion from "./reduced-motion.ar";
@@ -19,6 +22,9 @@ export const examples = {
   "beside-button": ExampleBesideButton,
   button: ExampleButton,
   color: ExampleColor,
+  "context-checkout": ExampleContextCheckout,
+  "context-import": ExampleContextImport,
+  "context-search": ExampleContextSearch,
   delay: ExampleDelay,
   label: ExampleLabel,
   "reduced-motion": ExampleReducedMotion,

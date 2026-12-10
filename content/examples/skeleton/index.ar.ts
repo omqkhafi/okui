@@ -5,6 +5,9 @@ import ExampleAnimationPulse from "./animation-pulse";
 import ExampleAnimationShimmer from "./animation-shimmer";
 import ExampleBasic from "./basic";
 import ExampleCard from "./card";
+import ExampleContextComments from "./context-comments.ar";
+import ExampleContextOrder from "./context-order.ar";
+import ExampleContextProfile from "./context-profile.ar";
 import ExamplePresetPill from "./preset-pill";
 import ExamplePresetRounded from "./preset-rounded";
 import ExamplePresetSharp from "./preset-sharp";
@@ -20,6 +23,9 @@ export const examples = {
   "animation-shimmer": ExampleAnimationShimmer,
   basic: ExampleBasic,
   card: ExampleCard,
+  "context-comments": ExampleContextComments,
+  "context-order": ExampleContextOrder,
+  "context-profile": ExampleContextProfile,
   "preset-pill": ExamplePresetPill,
   "preset-rounded": ExamplePresetRounded,
   "preset-sharp": ExamplePresetSharp,

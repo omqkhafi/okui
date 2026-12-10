@@ -13,25 +13,11 @@ related:
   - /themes/neutral
 ---
 
-## API reference {/* #api */}
-
-<PropsTable>
-
-| Prop          | Type                | Default            | Description                                                                                       |
-| ------------- | ------------------- | ------------------ | ------------------------------------------------------------------------------------------------- |
-| `icon`        | `IconSvgElement`    | required           | The icon from `@hugeicons/core-free-icons`.                                                       |
-| `size`        | `number`            | `20`               | Width and height in pixels.                                                                       |
-| `strokeWidth` | `number`            | `--ok-icon-stroke` | Stroke width for this icon. Without it, the token `1.5` applies.                                  |
-| `flip`        | `"auto" \| "never"` | `"auto"`           | `auto` mirrors directional icons in right-to-left. `never` keeps the icon as drawn.               |
-| `aria-label`  | `string`            | none               | Makes the icon an image with this name. Without it, the icon is hidden from assistive technology. |
-
-</PropsTable>
-
-Other props of the Hugeicons component, such as `className`, pass through.
-
 ## Usage {/* #usage */}
 
-Installing Icon also installs Foundation and adds the two Hugeicons packages, `@hugeicons/react` and `@hugeicons/core-free-icons`.
+Icon draws an icon from Hugeicons. Use it for every icon in your interface, in a [Button](/components/button), a menu row, a badge or a line of text. It gives every icon the same stroke width, hides decorative icons from assistive technology, names the ones that carry meaning, and mirrors the directional ones in right-to-left. For a control that is only an icon, the control needs the name: see [Labelled or decorative](#labelled).
+
+Installing Icon also installs Foundation and adds the two Hugeicons packages, `@hugeicons/react` and `@hugeicons/core-free-icons`. Only the free pack is used. The item is one file, `icon.tsx`, with `Icon` and `isDirectionalIcon`.
 
 ```tsx
 import { ArrowRight01Icon, Search01Icon } from "@hugeicons/core-free-icons";
@@ -46,14 +32,127 @@ import { Icon } from "@/components/okui/icon";
 
 The second icon points the other way in right-to-left. The third stays fixed. The last one is exposed to assistive technology with the name "Search".
 
+## API reference {/* #api */}
+
+### Icon {/* #api-icon */}
+
+<PropsTable>
+
+| Prop          | Type                | Default            | Description                                                                                       |
+| ------------- | ------------------- | ------------------ | ------------------------------------------------------------------------------------------------- |
+| `icon`        | `IconSvgElement`    | required           | The icon from `@hugeicons/core-free-icons`.                                                       |
+| `size`        | `number`            | `20`               | Width and height in pixels.                                                                       |
+| `strokeWidth` | `number`            | `--ok-icon-stroke` | Stroke width for this icon. Without it, the token `1.5` applies.                                  |
+| `flip`        | `"auto" \| "never"` | `"auto"`           | `auto` mirrors directional icons in right-to-left. `never` keeps the icon as drawn.               |
+| `aria-label`  | `string`            | none               | Makes the icon an image with this name. Without it, the icon is hidden from assistive technology. |
+
+</PropsTable>
+
+Other props of the Hugeicons component, such as `className`, pass through. The icon draws with `currentColor`, and it carries `data-ok-icon`, and `data-ok-mirror` when it is mirrored.
+
+### isDirectionalIcon {/* #api-directional */}
+
+`isDirectionalIcon(icon)` returns whether an icon is in the set that mirrors: the arrow and chevron families, undo and redo, and send and reply. Use it when you draw an icon by another means and want the same rule.
+
+## Anatomy {/* #anatomy */}
+
+Each icon with the prop that makes it behave as it does: one that mirrors, one that stays as drawn, one that is not directional, and one with a name.
+
+<ComponentPreview name="icon/basic" />
+
+## Sizes {/* #sizes */}
+
+`size` is the width and height in pixels. The default is 20. Inside a Button the icon takes the Button's own icon size, so leave `size` out there.
+
+<ComponentPreview name="icon/sizes" />
+
+## Stroke width {/* #stroke */}
+
+Every icon takes the same stroke, 1.5, from the token `--ok-icon-stroke`, so a screen of icons looks like one set. `strokeWidth` changes it for one icon, and setting the token on a parent changes it for everything inside.
+
+<ComponentPreview name="icon/stroke" />
+
+## Color {/* #color */}
+
+An icon draws with `currentColor`, so it takes the color of the text around it. Set a text color class on the icon or on a parent, and it follows hover and disabled states of the parent too.
+
+<ComponentPreview name="icon/color" />
+
+## Directional icons {/* #direction */}
+
+`flip` is `auto` by default: an arrow, a chevron, undo and redo, and a send or reply icon mirror in right-to-left, so "next" still points forward. Icons that picture a thing, a check, a magnifier, a clock or a media control, never mirror. `flip="never"` keeps a directional icon as drawn, for something with a fixed direction. Switch the page direction in the toolbar to see it.
+
+<ComponentPreview name="icon/direction" />
+
+## Labelled or decorative {/* #labelled */}
+
+An icon is decorative by default: it is `aria-hidden` and not focusable, which is right beside text that already says it. An icon that stands alone carries meaning, so give it an `aria-label`. It then has the role `img` and that name.
+
+<ComponentPreview name="icon/labelled" />
+
+## In a button {/* #in-button */}
+
+An icon goes before or after the text of a Button, with `data-icon` to tell the Button which side, so its padding follows the page direction. An icon-only Button is named on the Button, with `aria-label`, and not on the icon.
+
+<ComponentPreview name="icon/in-button" />
+
+## A custom icon {/* #custom */}
+
+`icon` takes any icon in the Hugeicons data format, so a drawing of your own works the same way: draw with `currentColor`, and it follows the stroke token, the size and the color rules above. It does not mirror unless it is one of the directional set.
+
+<ComponentPreview name="icon/custom" />
+
+## In context {/* #context */}
+
+### A settings menu {/* #context-settings */}
+
+Rows with a start icon in a tile, a title and a line, a Badge, and a chevron at the end, and a Switch row below. The start icons are decoration. The chevron is directional, so it mirrors with the page.
+
+<ComponentPreview name="icon/context-settings" />
+
+### An activity feed {/* #context-activity */}
+
+The status is only an icon here, so each icon has an `aria-label` that says it, and the color is never the only sign. A Badge holds the time.
+
+<ComponentPreview name="icon/context-activity" />
+
+### Pagination {/* #context-pagination */}
+
+Previous and next buttons with a pair of arrows. In an Arabic page both mirror, so the previous arrow still points back toward where the reader came from.
+
+<ComponentPreview name="icon/context-pagination" />
+
 ## Accessibility {/* #accessibility */}
 
 - An icon is decorative by default: `aria-hidden` is set and it is not focusable.
 - Add `aria-label` when the icon carries meaning on its own. It then has the role `img`.
 - For an icon-only button, name the button, not the icon.
+- Do not use color as the only sign: pair an icon with text, or give it a name that says the same.
 
 ## RTL {/* #rtl */}
 
 - Directional icons mirror by themselves. These are the arrows, chevrons, undo and redo, and send and reply families. `isDirectionalIcon(icon)` tells you whether an icon is in that set.
 - Checks, search, clocks and media controls never mirror, even with `flip="auto"`.
 - Mirroring is done by Foundation's `data-ok-mirror` rule from the `dir` attribute, so set `dir` on `html` or on the container.
+
+## FAQ {/* #faq */}
+
+### Which icons does OKUI use? {/* #faq-1 */}
+
+Only the free Hugeicons pack, `@hugeicons/core-free-icons`, drawn through the Icon component. Import the icon you need by name and pass it to icon.
+
+### Why does an icon not mirror in Arabic? {/* #faq-2 */}
+
+Only directional icons mirror: arrows, chevrons, undo and redo, and send and reply. A check, a magnifier or a clock pictures a thing and stays as drawn. If a directional icon is not mirroring, check that flip is not set to never and that the page or container has a dir attribute.
+
+### How do I name an icon? {/* #faq-3 */}
+
+Pass aria-label. The icon then becomes an image with that name. Leave it out when the text beside the icon already says the same thing, so a screen reader does not read it twice.
+
+### How do I change the size or color? {/* #faq-4 */}
+
+Use the size prop for the width and height in pixels. The color is the current text color, so a text color class on the icon or its parent changes it. In a Button, leave the size out and the Button sets it.
+
+### Can I use my own SVG? {/* #faq-5 */}
+
+Yes, if it is written in the Hugeicons data format, a list of tag and attribute pairs that draw with the current color. It then follows the stroke token and the size. Other SVG files are not supported.

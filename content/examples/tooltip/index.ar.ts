@@ -6,6 +6,10 @@ import ExampleAlignStart from "./align-start.ar";
 import ExampleArrow from "./arrow.ar";
 import ExampleBasic from "./basic.ar";
 import ExampleCloseDelay from "./close-delay.ar";
+import ExampleCloseOnPress from "./close-on-press.ar";
+import ExampleContextEditor from "./context-editor.ar";
+import ExampleContextMembers from "./context-members.ar";
+import ExampleContextSidebar from "./context-sidebar.ar";
 import ExampleControlled from "./controlled.ar";
 import ExampleDefaultOpen from "./default-open.ar";
 import ExampleDelay from "./delay.ar";
@@ -14,6 +18,8 @@ import ExampleDisabled from "./disabled.ar";
 import ExampleDisabledButton from "./disabled-button.ar";
 import ExampleIconButton from "./icon-button.ar";
 import ExampleLongText from "./long-text.ar";
+import ExampleOffset from "./offset.ar";
+import ExamplePresets from "./presets.ar";
 import ExampleProvider from "./provider.ar";
 import ExampleShortcut from "./shortcut.ar";
 import ExampleSideBottom from "./side-bottom.ar";
@@ -30,6 +36,10 @@ export const examples = {
   arrow: ExampleArrow,
   basic: ExampleBasic,
   "close-delay": ExampleCloseDelay,
+  "close-on-press": ExampleCloseOnPress,
+  "context-editor": ExampleContextEditor,
+  "context-members": ExampleContextMembers,
+  "context-sidebar": ExampleContextSidebar,
   controlled: ExampleControlled,
   "default-open": ExampleDefaultOpen,
   delay: ExampleDelay,
@@ -38,6 +48,8 @@ export const examples = {
   "disabled-button": ExampleDisabledButton,
   "icon-button": ExampleIconButton,
   "long-text": ExampleLongText,
+  offset: ExampleOffset,
+  presets: ExamplePresets,
   provider: ExampleProvider,
   shortcut: ExampleShortcut,
   "side-bottom": ExampleSideBottom,
