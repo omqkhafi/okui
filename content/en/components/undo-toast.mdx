@@ -1,0 +1,225 @@
+---
+title: Undo Toast
+description: A toast for a removal that can be taken back, where the real action waits until the time is up so Undo drops it instead of reversing it, with a countdown ring or bar that follows the page direction and holds while the pointer or focus is on it, removals that join one toast, an async undo, a Ctrl or Command Z shortcut, and the pending action committed when the toast closes or the page is left.
+kind: component
+group: components
+order: 42.5
+category: feedback
+status: new
+item: undo-toast
+example: undo-toast/basic
+related:
+  - /components/toast
+  - /components/kbd
+  - /components/dialog
+  - /components/button
+---
+
+## Usage {/* #usage */}
+
+An Undo Toast follows a removal that is cheap to take back: a delete, an archive, a move. The row leaves the list at once, a toast says what happened and counts down, and Undo puts the row back where it was. If nobody presses Undo, the real action runs when the time is up.
+
+- **It defers the action; it does not reverse it.** Removing a row only hides it. Your `onCommit` runs when the window closes, so Undo has nothing to undo: the row was never deleted, and nothing has to be restored on the server.
+- **Use it instead of a confirmation for a routine, reversible removal.** Asking "Are you sure?" before every delete slows people down and teaches them to say yes without reading. A few seconds to change their mind costs nothing.
+- **Use an [Alert Dialog](/components/dialog) when it cannot be taken back.** Deleting a project, revoking a key or sending an email is not something a timer should decide. The consequence must be stated first, before anything happens.
+- **Use a plain [Toast](/components/toast) for news.** A saved change or a sent message has nothing to undo.
+
+Installing Undo Toast also installs Toast, Kbd, Button, Icon and Foundation, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It adds no motion library. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is two files: `undo-toast.tsx`, and `lib/okui/undo-toast.ts`, the batch, the timer and the rules, with no React in it.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. The
+  wording comes from the messages table of OKUI, in the language of the page.
+</Callout>
+
+```tsx
+import { UndoToaster, useUndoToast } from "@/components/okui/undo-toast";
+
+function Files({ files, deleteFiles }) {
+  const undo = useUndoToast({
+    // Runs when the time is up, the toast is closed, or the page is left.
+    onCommit: (entries) => deleteFiles(entries.map((entry) => entry.key)),
+  });
+  const visible = files.filter((file) => !undo.isPending(file.id));
+
+  return (
+    <>
+      {visible.map((file) => (
+        <Row key={file.id} onDelete={() => undo.push({ key: file.id, item: file })} />
+      ))}
+      <UndoToaster controller={undo} />
+    </>
+  );
+}
+```
+
+Undo Toast is built on [Toast](/components/toast): `UndoToaster` is a `ToastRegion` of its own with the layout of an undo, so it follows the same positions, stacking rules, swipe and motion. The queue is a controller made with `useUndoToast`, or with `createUndoToast` outside React. The shared `undoToast` is one made for you, for removals that happen away from a component.
+
+## API reference {/* #api */}
+
+### useUndoToast() {/* #api-hook */}
+
+`useUndoToast(options)` makes a controller and keeps it. It re-renders its component only when the set of hidden rows changes, never on the countdown, and it commits what is waiting when the component goes away, so a route change never loses a removal. The options are read on every render, so the latest `onCommit` and `onUndo` always run. `createUndoToast(options)` is the same without React.
+
+<PropsTable>
+
+| Option          | Type                       | Default   | Description                                                                                                       |
+| --------------- | -------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------- |
+| `duration`      | `number`                   | `6000`    | How long a removal can be undone, in ms. `Infinity` never runs out. `0` commits at once, with no toast.           |
+| `policy`        | `"batch" \| "replace"`     | `"batch"` | What a new removal does when another waits: join it, or commit it at once and start a toast of its own.           |
+| `onCommit`      | `(entries) => unknown`     | none      | Runs for the whole batch when the time is up. A rejection brings the rows back and the toast says so.             |
+| `onUndo`        | `(entries) => unknown`     | none      | Runs for the whole batch on Undo. It can return a Promise. A rejection keeps the rows removed and the toast open. |
+| `onRemove`      | `(entries) => void`        | none      | Runs as each removal is made, for an optimistic update. Pair it with `onUndo`.                                    |
+| `onCommitError` | `(error, entries) => void` | none      | Runs after a commit that failed.                                                                                  |
+| `onUndoError`   | `(error, entries) => void` | none      | Runs after an undo that failed.                                                                                   |
+| `flushOnLeave`  | `boolean`                  | `true`    | Whether the batch is committed on `pagehide`, when the page is left.                                              |
+
+</PropsTable>
+
+### The controller {/* #api-controller */}
+
+<PropsTable>
+
+| Member                             | Description                                                                                                                                                                                                             |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `push(entry \| entries)`           | Hides one or more rows and starts, or refills, the window. An entry is `{ key, item, kind?, index?, onCommit?, onUndo? }`; `kind` is `"delete"` unless it says `"archive"`, `"move"`, `"remove"` or a word of your own. |
+| `isPending(key)`                   | Whether a row is hidden: waiting in the window, or committed and not yet settled. Filter your list with it.                                                                                                             |
+| `pendingKeys()`                    | The keys of the rows that are hidden now.                                                                                                                                                                               |
+| `undo()`                           | Runs the undo handlers and shows the rows. Resolves to whether it worked.                                                                                                                                               |
+| `commit()`                         | Keeps the removal now. Resolves when the handlers settle.                                                                                                                                                               |
+| `pause(reason)` / `resume(reason)` | Holds the countdown for a reason of your own, and lets it go on with what was left once every reason has let go.                                                                                                        |
+| `retry()` / `dismiss()`            | Puts a failed batch back in the window, or clears a face that has nothing left to do.                                                                                                                                   |
+| `remaining()`                      | The time left in the window, in ms.                                                                                                                                                                                     |
+| `attach(target?)`                  | Listens on the window: a hidden page or an inactive window holds the countdown, and leaving the page commits. `useUndoToast` does it.                                                                                   |
+| `getState()` / `subscribe()`       | The state for your own view: `phase`, `entries`, `duration`, `paused`, `error` and `generation`.                                                                                                                        |
+
+</PropsTable>
+
+A row that is pushed twice counts once. Entries of the same batch can carry their own `onCommit` and `onUndo`, which run beside the controller's.
+
+### UndoToaster {/* #api-toaster */}
+
+<PropsTable>
+
+| Prop           | Type                                 | Default           | Description                                                                                     |
+| -------------- | ------------------------------------ | ----------------- | ----------------------------------------------------------------------------------------------- |
+| `controller`   | `UndoToastController`                | the shared one    | The queue it shows.                                                                             |
+| `indicator`    | `"ring" \| "bar" \| "none"`          | `"ring"`          | The countdown you can see: a ring with the seconds in it, or a bar along the foot of the toast. |
+| `undoShortcut` | `string \| false`                    | `"mod+z"`         | The key that undoes while the toast shows, drawn on the button. `false` turns it off.           |
+| `closeButton`  | `boolean`                            | `false`           | A close button, which keeps the removal and closes the toast. Escape and a swipe do the same.   |
+| `noun`         | `(n: number) => string`              | the library's     | What the things are called, counted in your words: `(n) => n === 1 ? "a file" : n + " files"`.  |
+| `message`      | `(entries) => string`                | the library's     | The whole sentence for a batch, in place of "3 items deleted".                                  |
+| `position`     | `"top-start" \| ... \| "bottom-end"` | `"bottom-center"` | Where it sits. Start and end follow the page direction.                                         |
+| `variant`      | `"default" \| "tinted"`              | `"default"`       | As on `Toaster`.                                                                                |
+| `shortcut`     | `string \| null`                     | `"F6"`            | The key that moves focus into the region and back. `null` turns it off.                         |
+
+</PropsTable>
+
+The rest are those of `ToastRegion`. The toast has `data-slot="undo-toast"` with `data-phase` (`counting`, `undoing`, `undone` or `failed`), and `data-paused` while the countdown is held. The countdown is the custom property `--ok-undo-remaining`, from 1 down to 0, on that element.
+
+| Token                 | Default     | What it is                                          |
+| --------------------- | ----------- | --------------------------------------------------- |
+| `--ok-undo-remaining` | `1` to `0`  | The fraction of the window left, set while it runs. |
+| `--ok-radius-surface` | the theme's | The radius of the toast.                            |
+
+## Anatomy {/* #anatomy */}
+
+A list, and `UndoToaster` with the controller. A removal hides the row and opens the toast: a ring that counts the seconds, what was done, and Undo with its shortcut. The row comes back where it was, because it never moved.
+
+<ComponentPreview name="undo-toast/basic" />
+
+## Batches {/* #batch */}
+
+A removal that arrives while the toast is showing joins it. The count grows, the time refills and the ring gives a small nudge, so five quick removals are one toast and one Undo. Kinds that differ read together, "1 conversation archived and 2 conversations deleted", and `noun` counts the thing in your own words.
+
+<ComponentPreview name="undo-toast/batch" />
+
+## Policy {/* #policy */}
+
+`policy: "batch"` keeps one toast for everything that waits. `policy: "replace"` keeps the earlier removal at once when a new one is made, which is right when each removal stands alone and only the latest should be undoable. The rows of a batch that is committing stay hidden until its handler settles, so nothing flickers back.
+
+<ComponentPreview name="undo-toast/policy" />
+
+## Async undo and commit {/* #async */}
+
+`onUndo` and `onCommit` can return a Promise. While Undo runs its button shows a spinner and ignores presses, and the rows stay hidden until it settles. If it rejects, the rows stay removed, the toast says "Couldn't undo. Try again." and the time starts again. If the commit rejects, the rows come back in the list and the toast says so, with Try again, which hides them again and starts a new window.
+
+<ComponentPreview name="undo-toast/async" />
+
+## Duration {/* #duration */}
+
+`duration` is how long a removal can be undone, six seconds by default. It is the time of the next window, so changing it does not move one that is running. `Infinity` never runs out: only Undo, the close button, Escape or a swipe ends it. The countdown holds while the pointer or focus is on the toast, while the window is inactive and while the page is hidden, and goes on with the time that was left.
+
+<ComponentPreview name="undo-toast/duration" />
+
+## Look {/* #look */}
+
+`indicator` is the countdown you can see: a ring with the seconds in it, a bar along the foot of the toast, or none. The bar drains toward the end of the line, and the ring turns the other way in right-to-left. `position` places the toast like the Toast's does. The sentence and the seconds say the time too, so the ring and the bar are never the only way to know.
+
+<ComponentPreview name="undo-toast/look" />
+
+## Keyboard shortcut {/* #shortcut */}
+
+Ctrl+Z, or Command+Z on Apple devices, undoes while the toast shows, from anywhere on the page. It does not run inside a text field, which keeps its own undo. The button shows it with Kbd, except on a touch screen, and has `aria-keyshortcuts`. `undoShortcut` changes the keys, or turns them off with `false`.
+
+<ComponentPreview name="undo-toast/shortcut" />
+
+## Tables and the shared toast {/* #table */}
+
+`undoToast` is a controller made for you, and an `UndoToaster` without a `controller` shows it. A removal from a store, a table or a fetch helper pushes to it, and each entry can bring its own `onCommit`. A component that filters its rows reads `undoToast.isPending(key)` and subscribes to `getRevision`.
+
+<ComponentPreview name="undo-toast/table" />
+
+## What commits, and when {/* #commit */}
+
+The batch is committed once, by whichever of these comes first:
+
+- the time runs out;
+- the toast is closed with its close button, Escape or a swipe, which keep the removal;
+- a new removal replaces it, with `policy: "replace"`;
+- the component that made the controller goes away, such as a route change;
+- the page is left (`pagehide`), unless `flushOnLeave` is `false`.
+
+Leaving the page cannot wait for a Promise, so a request that must survive it should be sent as the page unloads, for example with `fetch` and `keepalive: true`. Undo is the only thing that stops a commit.
+
+## Motion {/* #motion */}
+
+The toast uses Toast's motion: it slides in from the edge it sits on and fades in, and slides back out. The ring nudges when a removal joins the batch. Under `prefers-reduced-motion: reduce` nothing slides or scales and the toast only fades. The countdown still drains, because the time limit is information, not decoration.
+
+## Accessibility {/* #accessibility */}
+
+- **Announcement.** The toast is announced politely, once, with what was done, the time left and the shortcut: "3 items deleted. You have 6 seconds to undo. Press Ctrl+Z to undo." A removal that joins the batch announces the new count. The countdown itself is not announced every second.
+- **Focus.** Focus is not moved when the toast appears, so nobody is taken out of what they were doing. F6 moves focus into the toast and back, and the shortcut undoes without focus at all.
+- **Time.** Hovering or focusing the toast holds the countdown (WCAG 2.2.1), and it goes on with what was left. Someone who needs longer can rest focus on the toast, and a `duration` of `Infinity` is a window with no end.
+- **Not by color.** The ring has the seconds in it and the toast has a sentence. A restored batch shows a check and a failure shows an alert, each with words.
+- **Text and edges.** The text is `text-popover-foreground` on `bg-popover`, at 4.5:1 or more in light and dark. The arc of the ring and the fill of the bar are `foreground` over a track in the strong border color, so the part that is left is well above 3:1 against the surface.
+- **Undo is a Button.** It has its name, a spinner and `aria-busy` while it runs, and it keeps its name when the shortcut is drawn on it.
+
+## RTL {/* #rtl */}
+
+`start` and `end` follow the page direction, so `bottom-start` is the bottom left in English and the bottom right in Arabic. The ring turns the other way in right-to-left and the bar drains toward the end of the line, which is the left. The shortcut is drawn left to right in both directions. Arabic counts have a form for one, for two, for three to ten and for eleven or more, so a batch of two reads with the dual and a batch of twelve with the singular noun after the number, as Arabic grammar asks. Numbers are written with Western digits in both languages.
+
+## FAQ {/* #faq */}
+
+### How is this different from the Undo action of a Toast? {/* #faq-1 */}
+
+A Toast action runs your code when it is pressed, so you delete first and put the row back after. An Undo Toast does it the other way round: nothing is deleted until the time is up, so Undo only drops the plan, and a failed network request never leaves the list out of step with the server.
+
+### Does the row come back in the same place? {/* #faq-2 */}
+
+Yes. The row is hidden, not removed from your data, so it returns where it was. Filter your list with `isPending(key)` and keep the order in your own state.
+
+### What if the person closes the tab? {/* #faq-3 */}
+
+The batch is committed on `pagehide`, unless you set `flushOnLeave` to `false`. A request that has to finish after the page is gone should use `keepalive`.
+
+### Can I undo with the keyboard? {/* #faq-4 */}
+
+Yes. Ctrl+Z, or Command+Z on Apple devices, while the toast shows, and never inside a text field. F6 moves focus to the toast so Undo can be pressed.
+
+### What if the undo or the commit fails? {/* #faq-5 */}
+
+A failed undo keeps the rows removed, says so, and starts the time again. A failed commit brings the rows back in the list, says so, and offers Try again.
+
+### Should I use one toast or one per removal? {/* #faq-6 */}
+
+One toast for many is the default, and fits bulk triage. Use `policy: "replace"` when each removal stands alone and only the last one should be undoable.

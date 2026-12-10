@@ -328,6 +328,7 @@ describe("navigation and search", () => {
         "/components/empty-state",
         "/components/loader",
         "/components/toast",
+        "/components/undo-toast",
         "/components/announcement-bar",
         "/components/tooltip",
         "/components/popover",

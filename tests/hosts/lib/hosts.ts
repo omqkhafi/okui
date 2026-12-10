@@ -98,6 +98,7 @@ export const ITEMS = [
   "empty-state",
   "kbd",
   "toast",
+  "undo-toast",
   "announcement-bar",
   "drawer",
 ] as const;
@@ -268,6 +269,7 @@ import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "$
 import { TriggerMenu, TriggerMenuInput } from "${h.alias}components/okui/trigger-menu";
 import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
+import { UndoToaster, undoToast } from "${h.alias}components/okui/undo-toast";
 import { EmptyState } from "${h.alias}components/okui/empty-state";
 import { ScrubInput } from "${h.alias}components/okui/scrub-input";
 import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
@@ -498,6 +500,8 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
       </Dialog>
       <Button onClick={() => toast.success("Saved", { description: "Your changes are in." })}>Save</Button>
       <Toaster position="bottom-end" closeButton />
+      <Button onClick={() => undoToast.push({ key: "row", item: null })}>Delete row</Button>
+      <UndoToaster position="bottom-start" />
       <EmptyState preset="no-results" size="sm" variant="dashed" />
       <ScrubInput label="W" aria-label="Width" defaultValue={24} min={0} max={100} unit="px" name="width" />
       <AnnouncementBar

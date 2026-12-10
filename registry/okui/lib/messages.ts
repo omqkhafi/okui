@@ -336,6 +336,27 @@ export type Messages = {
   toastClose: string;
   /** What screen readers hear once a toast's button has been working for a second. */
   toastPending: string;
+  /** The name of the region that holds the undo toast, a landmark while there is one. */
+  undoToastRegion: string;
+  /** The Undo button, and what it says while the undo is running. */
+  undoToastUndo: string;
+  undoToastUndoing: string;
+  /** What was removed, counted: "1 item", "3 items". */
+  undoToastItems: (n: number) => string;
+  /** What was done to it, for a built-in kind (delete, archive, move, remove) or any other: "3 items deleted". */
+  undoToastDone: (kind: string, items: string) => string;
+  /** Several of those in one line, for a batch of different kinds: "1 item archived and 2 items deleted". */
+  undoToastJoin: (parts: string[]) => string;
+  /** What the toast says once Undo has put the rows back. */
+  undoToastRestored: (items: string) => string;
+  /** What the toast says when an undo failed and the rows are still removed. */
+  undoToastUndoFailed: string;
+  /** What the toast says when the action could not be finished and the rows came back. */
+  undoToastCommitFailed: string;
+  /** What a screen reader hears of the time left, once, when the window opens or refills. */
+  undoToastWithin: (seconds: number) => string;
+  /** What a screen reader hears of the shortcut. `keys` is the shortcut as written for the platform. */
+  undoToastShortcut: (keys: string) => string;
   /** The name of the button that closes an alert and has no text of its own. */
   alertClose: string;
   /** Said before an alert's text so its tone is not carried by color alone. Neutral has none. */
@@ -575,6 +596,44 @@ const count = (locale: "ar" | "en") => {
 const arCount = count("ar");
 const enCount = count("en");
 
+// "1 item", "3 items", and the Arabic forms of the noun, which has one for each of one, two, three to
+// ten, and eleven and more. The same forms serve after a verb and after "restored".
+const enItems = (n: number) => `${enCount.format(n)} ${n === 1 ? "item" : "items"}`;
+const arItems = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "عنصر واحد";
+  if (category === "two") return "عنصرين";
+  if (category === "few") return `${arCount.format(n)} عناصر`;
+  return `${arCount.format(n)} عنصرًا`;
+};
+const enUndoVerbs: Record<string, string> = {
+  delete: "deleted",
+  archive: "archived",
+  move: "moved",
+  remove: "removed",
+};
+const arUndoVerbs: Record<string, string> = {
+  delete: "تم حذف",
+  archive: "تمت أرشفة",
+  move: "تم نقل",
+  remove: "تمت إزالة",
+};
+const enUndoJoin = (parts: string[]) =>
+  new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(parts);
+// Arabic joins with a comma and a conjunction that attaches to the next word.
+const arUndoJoin = (parts: string[]) =>
+  parts.length < 2
+    ? parts.join("")
+    : `${parts.slice(0, -1).join("، ")} و${parts[parts.length - 1]}`;
+const enSeconds = (n: number) => `${enCount.format(n)} ${n === 1 ? "second" : "seconds"}`;
+const arSeconds = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "ثانية واحدة";
+  if (category === "two") return "ثانيتان";
+  if (category === "few") return `${arCount.format(n)} ثوانٍ`;
+  return `${arCount.format(n)} ثانية`;
+};
+
 export const en: Messages = {
   loading: "Loading",
   done: "Done",
@@ -787,6 +846,17 @@ export const en: Messages = {
   toastRegion: "Notifications",
   toastClose: "Close",
   toastPending: "Still working",
+  undoToastRegion: "Undo",
+  undoToastUndo: "Undo",
+  undoToastUndoing: "Restoring…",
+  undoToastItems: enItems,
+  undoToastDone: (kind, items) => `${items} ${enUndoVerbs[kind] ?? "updated"}`,
+  undoToastJoin: enUndoJoin,
+  undoToastRestored: (items) => `${items} restored`,
+  undoToastUndoFailed: "Couldn’t undo. Try again.",
+  undoToastCommitFailed: "Couldn’t finish. The items are back in the list.",
+  undoToastWithin: (seconds) => `You have ${enSeconds(seconds)} to undo.`,
+  undoToastShortcut: (keys) => `Press ${keys} to undo.`,
   alertClose: "Dismiss alert",
   alertInfo: "Information",
   alertSuccess: "Success",
@@ -1271,6 +1341,17 @@ export const ar: Messages = {
   toastRegion: "الإشعارات",
   toastClose: "إغلاق",
   toastPending: "ما زال العمل جاريًا",
+  undoToastRegion: "التراجع",
+  undoToastUndo: "تراجع",
+  undoToastUndoing: "جارٍ التراجع…",
+  undoToastItems: arItems,
+  undoToastDone: (kind, items) => `${arUndoVerbs[kind] ?? "تم تحديث"} ${items}`,
+  undoToastJoin: arUndoJoin,
+  undoToastRestored: (items) => `تمت استعادة ${items}`,
+  undoToastUndoFailed: "تعذّر التراجع. حاول مرة أخرى.",
+  undoToastCommitFailed: "تعذّر إتمام الإجراء. عادت العناصر إلى القائمة.",
+  undoToastWithin: (seconds) => `لديك ${arSeconds(seconds)} للتراجع.`,
+  undoToastShortcut: (keys) => `اضغط ${keys} للتراجع.`,
   alertClose: "إغلاق التنبيه",
   alertInfo: "معلومة",
   alertSuccess: "نجاح",

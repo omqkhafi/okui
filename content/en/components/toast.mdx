@@ -144,7 +144,7 @@ A `Toaster` and a button that calls the toaster. The toast has the title and the
 
 ## Action and cancel {/* #action */}
 
-`action` is the button that does something, such as Undo; `cancel` is the one that only closes. Their callbacks can update your app. `onDismiss` says why the toast is closing: `timeout`, `close-press`, `swipe`, `escape-key`, `action` or `imperative`. `details.cancel()` keeps it open, and a canceled timeout starts counting again.
+`action` is the button that does something, such as Undo; `cancel` is the one that only closes. For a removal that should wait until the time is up, with a countdown and one Undo for several removals, use [Undo Toast](/components/undo-toast). Their callbacks can update your app. `onDismiss` says why the toast is closing: `timeout`, `close-press`, `swipe`, `escape-key`, `action` or `imperative`. `details.cancel()` keeps it open, and a canceled timeout starts counting again.
 
 <ComponentPreview name="toast/action" />
 

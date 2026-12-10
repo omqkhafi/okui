@@ -63,6 +63,7 @@ import {
   Timer02Icon,
   ToggleOnIcon,
   ToolboxIcon,
+  Undo02Icon,
   UnfoldMoreIcon,
   UserCircleIcon,
   WaterfallDown01Icon,
@@ -130,6 +131,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/components/loader": Loading03Icon,
   "/components/alert": Alert02Icon,
   "/components/toast": Notification03Icon,
+  "/components/undo-toast": Undo02Icon,
   "/components/announcement-bar": Megaphone01Icon,
   // Overlays
   "/components/tooltip": Comment01Icon,

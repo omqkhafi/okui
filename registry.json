@@ -1375,6 +1375,39 @@
       ]
     },
     {
+      "name": "undo-toast",
+      "type": "registry:component",
+      "title": "Undo Toast",
+      "description": "A toast for a removal that can be taken back: a delete, an archive or a move is only hidden, and the real action runs when the time is up, so Undo drops it instead of reversing it. A controller holds the batch and a countdown that shows as a ring with the seconds in it or a bar that drains toward the end of the line (mirrored in right-to-left), and holds while the pointer or focus is on the toast, the window is inactive or the page is hidden, then goes on with what was left. More removals join one toast (the count and the countdown refill, mixed kinds read as 1 archived and 2 deleted) or, by policy, commit the earlier batch at once. onCommit runs for the batch when the time is up, the toast is closed, a swipe or Escape keeps it, a new batch replaces it, the component goes away or the page is left; onUndo can be async with a working face, and a rejection keeps the rows removed and says so. Undo has a Ctrl or Command Z shortcut drawn with Kbd and kept out of text fields, a polite announcement with the time left and the shortcut that never takes focus, text in Arabic and English with the right plural forms, a close that is only a fade under reduced motion, and a shared controller for removals made away from a component.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/kbd",
+        "@okui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/undo-toast.tsx",
+          "type": "registry:component",
+          "target": "components/okui/undo-toast.tsx"
+        },
+        {
+          "path": "registry/okui/lib/undo-toast.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/undo-toast.ts"
+        }
+      ]
+    },
+    {
       "name": "announcement-bar",
       "type": "registry:component",
       "title": "Announcement Bar",

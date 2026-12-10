@@ -85,6 +85,7 @@ describe("registry items", () => {
         "empty-state",
         "kbd",
         "toast",
+        "undo-toast",
         "announcement-bar",
         "drawer",
         ...themeItems().map((item) => item.name),
@@ -487,6 +488,25 @@ describe("registry items", () => {
     ]);
     expect(byName["toast"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/toast.tsx",
+    ]);
+  });
+
+  test("undo-toast sits on the toast and kbd items, and installs the component and its rules", () => {
+    expect(byName["undo-toast"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+      "@okui/kbd",
+      "@okui/toast",
+    ]);
+    expect(byName["undo-toast"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["undo-toast"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/undo-toast.tsx",
+      "lib/okui/undo-toast.ts",
     ]);
   });
 

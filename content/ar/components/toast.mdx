@@ -144,7 +144,7 @@ import { Toaster, toast } from "@/components/okui/toast";
 
 ## الإجراء والإلغاء {/* #action */}
 
-`action` هو الزر الذي يفعل شيئًا مثل «تراجع»؛ و`cancel` هو الذي يغلق فقط. ويمكن لدالتيهما تحديث تطبيقك. و`onDismiss` تبيّن لماذا يُغلق الإشعار: `timeout` أو `close-press` أو `swipe` أو `escape-key` أو `action` أو `imperative`. و`details.cancel()` يُبقيه مفتوحًا، والمهلة الملغاة تبدأ العدّ من جديد.
+`action` هو الزر الذي يفعل شيئًا مثل «تراجع»؛ و`cancel` هو الذي يغلق فقط. وللإزالة التي يجب أن تنتظر حتى تنتهي المهلة، مع عدّ تنازلي و«تراجع» واحد لعدة إزالات، استخدم [إشعار التراجع](/components/undo-toast). ويمكن لدالتيهما تحديث تطبيقك. و`onDismiss` تبيّن لماذا يُغلق الإشعار: `timeout` أو `close-press` أو `swipe` أو `escape-key` أو `action` أو `imperative`. و`details.cancel()` يُبقيه مفتوحًا، والمهلة الملغاة تبدأ العدّ من جديد.
 
 <ComponentPreview name="toast/action" />
 
