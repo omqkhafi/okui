@@ -41,11 +41,11 @@ const VARIANT = {
 // standard ease-out over the menu duration, and `none` shows and hides at once. A closing panel
 // always uses the quick ease-out, since a spring has nothing to overshoot on the way to zero.
 // Under reduced motion there is no travel at all, whatever is chosen.
-const SPRING =
-  "linear(0,0.059,0.195,0.362,0.528,0.675,0.796,0.889,0.954,0.997,1.023,1.035,1.038,1.036,1.031,1.025,1.018,1.013,1.008,1.004,1.002,1,0.999,0.999,0.999,0.999,0.999,0.999,1)";
-
+// The classes are written out whole: Tailwind finds a class only by reading it in the source, so a
+// curve joined from a constant would never reach the style sheet.
 const MOTION = {
-  spring: `[--ok-co-ease:${SPRING}] [--ok-co-dur:600ms]`,
+  spring:
+    "[--ok-co-ease:linear(0,0.059,0.195,0.362,0.528,0.675,0.796,0.889,0.954,0.997,1.023,1.035,1.038,1.036,1.031,1.025,1.018,1.013,1.008,1.004,1.002,1,0.999,0.999,0.999,0.999,0.999,0.999,1)] [--ok-co-dur:600ms]",
   ease: "[--ok-co-ease:var(--ok-ease-out)] [--ok-co-dur:var(--ok-dur-menu)]",
   none: "[--ok-co-ease:linear] [--ok-co-dur:0ms]",
 } as const;

@@ -144,7 +144,9 @@ const [controller] = useState(createCollapsibleController);
 <Collapsible controller={controller}>…</Collapsible>;
 ```
 
-## المظاهر {/* #looks */}
+## الأنواع {/* #variants */}
+
+ثلاثة مظاهر للأجزاء نفسها: بلا سطح، أو حد، أو تعبئة هادئة. ويضبطها `variant` على القابل للطي.
 
 ### الافتراضي {/* #variant-default */}
 
@@ -164,85 +166,79 @@ const [controller] = useState(createCollapsibleController);
 
 <ComponentPreview name="collapsible/variant-soft" />
 
-### الأحجام {/* #sizes */}
+## المقاسات {/* #sizes */}
 
 يحدد `size` حجم النص والحشو للزناد واللوحة معًا: `sm` و`default` و`lg`.
 
 <ComponentPreview name="collapsible/sizes" />
 
-## الزناد {/* #trigger */}
-
-### العنوان والوصف {/* #title */}
+## العنوان والوصف {/* #title */}
 
 يترصّ `CollapsibleTitle` و`CollapsibleDescription` في الزناد. والسطر تحت العنوان يقول ما بالداخل قبل أن تُفتح اللوحة.
 
 <ComponentPreview name="collapsible/overview" />
 
-### المؤشر {/* #indicator */}
+## المؤشر {/* #indicator */}
 
 يدور السهم نصف دورة حين تُفتح اللوحة. وينقله `indicatorPosition` إلى البداية، ويزيله `indicator={false}`، وتحل محله عقدة من عندك.
 
 <ComponentPreview name="collapsible/indicator" />
 
-### نص يتبع الحالة {/* #state */}
+## نص يتبع الحالة {/* #state */}
 
 يأخذ الزناد دالة تستقبل الحالة، فيتغير نصه معها: «عرض المزيد» و«عرض أقل».
 
 <ComponentPreview name="collapsible/state" />
 
-### مع useCollapsible {/* #use-collapsible */}
+## مع useCollapsible {/* #use-collapsible */}
 
 تقرأ `useCollapsible` الحالة من أي جزء بالداخل. هنا الزناد `Button` عبر `render`، ونصه يتبع `open`، والسهم `CollapsibleIndicator` موضوع بداخله، وزر في اللوحة يغلق القابل للطي بـ`setOpen(false)`.
 
 <ComponentPreview name="collapsible/use-collapsible" />
 
-## حالة الفتح {/* #open-state */}
-
-### مفتوح في البداية {/* #default-open */}
+## مفتوح في البداية {/* #default-open */}
 
 يبدأها `defaultOpen` مفتوحة ويتركها غير متحكَّم بها. واللوحة المفتوحة عند أول رسم لا تتحرك.
 
 <ComponentPreview name="collapsible/default-open" />
 
-### متحكَّم به {/* #controlled */}
+## متحكَّم به {/* #controlled */}
 
 مرّر `open` وحدّثها في `onOpenChange`. و`details.reason` هو `trigger-press` للضغط، و`find-in-page` لبحث المتصفح، و`imperative` للمتحكم. واستدعِ `details.cancel()` لإيقاف تغيير.
 
 <ComponentPreview name="collapsible/controlled" />
 
-### من أي مكان {/* #controller */}
+## من أي مكان {/* #controller */}
 
 يفتحها المتحكم ويغلقها ويبدّلها من زر في مكان آخر، ويستطيع نقل التركيز إلى الزناد. والتغيير من متحكم ليس ضغطة، فلا يصدر صوت تغذية راجعة.
 
 <ComponentPreview name="collapsible/controller" />
 
-### معطَّل {/* #disabled */}
+## معطَّل {/* #disabled */}
 
 يمنع `disabled` الزناد من فتح اللوحة أو إغلاقها. ويبقى الزناد في ترتيب التبويب ويقول `aria-disabled`، فيستطيع الشخص أن يجده. وكذلك يعطّله `fieldset` معطَّل حوله.
 
 <ComponentPreview name="collapsible/disabled" />
 
-## اللوحة {/* #panel */}
-
-### إبقاؤها مركّبة {/* #keep-mounted */}
+## إبقاؤها مركّبة {/* #keep-mounted */}
 
 تغادر اللوحة الصفحة حين تُغلق، فيتخطى Tab محتواها. ويُبقيها `keepMounted` في الصفحة مخفية، فيحتفظ الحقل بما كُتب فيه. اكتب ملاحظة، ثم أغلق اللوحة وافتحها من جديد.
 
 <ComponentPreview name="collapsible/keep-mounted" />
 
-### البحث في الصفحة {/* #find-in-page */}
+## البحث في الصفحة {/* #find-in-page */}
 
 يُبقي `hiddenUntilFound` اللوحة المغلقة في الصفحة، فيفتحها بحث المتصفح، ورابط إلى نص داخلها. وتُفتح بلا حركة ليظهر المطابَق في الحال. اتركها مغلقة وابحث في هذه الصفحة عن «الهيل».
 
 <ComponentPreview name="collapsible/find-in-page" />
 
-### الحركة {/* #motion */}
+## الحركة {/* #motion */}
 
 تحدد `motion` كيف يتحرك الارتفاع. `spring` (الافتراضي) نابض ناعم يتجاوز بنحو 4% ويستقر في نصف ثانية. و`ease` تسارع الخروج المعتاد بمدة القائمة، و`none` يُظهر ويخفي في الحال. واللوحة التي تُغلق تستخدم دائمًا تسارع الخروج السريع، إذ ليس للنابض ما يتجاوزه في طريقه إلى الصفر.
 
 <ComponentPreview name="collapsible/motion" />
 
-### التحريك {/* #animation */}
+## التحريك {/* #animation */}
 
 يتحرك الارتفاع بين الصفر وارتفاع المحتوى المقيس. والنابض مكتوب منحنى CSS من `linear()`، فهو انتقال عادي: تُزال اللوحة حين ينتهي، ولا شيء ينتظر شيفرة. وتعمل `onOpenChangeComplete` بعد انتهائه، لمتابعة تحتاج إلى الحجم النهائي. ومع تقليل الحركة تُفتح وتُغلق في الحال.
 

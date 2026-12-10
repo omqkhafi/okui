@@ -225,6 +225,11 @@ describe("Collapsible motion", () => {
     expect(html).toContain("data-ending-style:duration-(--ok-dur-menu)");
   });
 
+  test("the curve is written into the source as a whole class, where Tailwind can read it", () => {
+    expect(source).toContain('"[--ok-co-ease:linear(0,0.059,');
+    expect(source).not.toContain("${SPRING}");
+  });
+
   test("the spring curve starts at 0, ends at 1 and overshoots by a few percent", () => {
     const curve = (/linear\(([^)]+)\)/.exec(source)?.[1] ?? "").split(",").map(Number);
     expect(curve[0]).toBe(0);

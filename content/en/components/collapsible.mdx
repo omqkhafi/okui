@@ -144,7 +144,9 @@ const [controller] = useState(createCollapsibleController);
 <Collapsible controller={controller}>…</Collapsible>;
 ```
 
-## Looks {/* #looks */}
+## Variants {/* #variants */}
+
+Three looks for the same parts: no surface, an edge, or a quiet fill. `variant` sets it on the Collapsible.
 
 ### Default {/* #variant-default */}
 
@@ -164,85 +166,79 @@ A quiet fill with no edge, for a page of its own color.
 
 <ComponentPreview name="collapsible/variant-soft" />
 
-### Sizes {/* #sizes */}
+## Sizes {/* #sizes */}
 
 `size` sets the text and the padding of the trigger and the panel together: `sm`, `default` and `lg`.
 
 <ComponentPreview name="collapsible/sizes" />
 
-## Trigger {/* #trigger */}
-
-### Title and description {/* #title */}
+## Title and description {/* #title */}
 
 `CollapsibleTitle` and `CollapsibleDescription` stack in the trigger. The line under the title says what is inside before the panel opens.
 
 <ComponentPreview name="collapsible/overview" />
 
-### Indicator {/* #indicator */}
+## Indicator {/* #indicator */}
 
 The chevron turns half a turn when the panel opens. `indicatorPosition` moves it to the start, `indicator={false}` removes it, and a node of your own replaces it.
 
 <ComponentPreview name="collapsible/indicator" />
 
-### Text that follows the state {/* #state */}
+## Text that follows the state {/* #state */}
 
 The trigger takes a function that receives the state, so its text can change with it: "Show more" and "Show less".
 
 <ComponentPreview name="collapsible/state" />
 
-### With useCollapsible {/* #use-collapsible */}
+## With useCollapsible {/* #use-collapsible */}
 
 `useCollapsible` reads the state from any part inside. Here the trigger is a `Button` through `render`, its text follows `open`, the chevron is a `CollapsibleIndicator` placed inside it, and a button in the panel closes the collapsible with `setOpen(false)`.
 
 <ComponentPreview name="collapsible/use-collapsible" />
 
-## Open state {/* #open-state */}
-
-### Open at first {/* #default-open */}
+## Open at first {/* #default-open */}
 
 `defaultOpen` starts it open and leaves it uncontrolled. A panel that is open on its first paint does not animate.
 
 <ComponentPreview name="collapsible/default-open" />
 
-### Controlled {/* #controlled */}
+## Controlled {/* #controlled */}
 
 Pass `open` and update it in `onOpenChange`. `details.reason` is `trigger-press` for a press, `find-in-page` for the browser's find, and `imperative` for a controller. Call `details.cancel()` to stop a change.
 
 <ComponentPreview name="collapsible/controlled" />
 
-### From anywhere {/* #controller */}
+## From anywhere {/* #controller */}
 
 A controller opens, closes and toggles it from a button elsewhere, and can move focus to the trigger. A change from a controller is not a press, so it makes no feedback sound.
 
 <ComponentPreview name="collapsible/controller" />
 
-### Disabled {/* #disabled */}
+## Disabled {/* #disabled */}
 
 `disabled` stops the trigger from opening or closing the panel. The trigger stays in the tab order and says `aria-disabled`, so a person can still find it. A disabled `fieldset` around it disables it too.
 
 <ComponentPreview name="collapsible/disabled" />
 
-## Panel {/* #panel */}
-
-### Keep mounted {/* #keep-mounted */}
+## Keep mounted {/* #keep-mounted */}
 
 A panel leaves the page when it closes, so Tab skips its contents. `keepMounted` keeps it in the page, hidden, so a field keeps what was typed in it. Type a note, close the panel and open it again.
 
 <ComponentPreview name="collapsible/keep-mounted" />
 
-### Find in page {/* #find-in-page */}
+## Find in page {/* #find-in-page */}
 
 `hiddenUntilFound` keeps the closed panel in the page, so the browser's Find, and a link to text inside it, open it. It opens without an animation so the match is visible at once. Leave it closed and search this page for "cardamom".
 
 <ComponentPreview name="collapsible/find-in-page" />
 
-### Motion {/* #motion */}
+## Motion {/* #motion */}
 
 `motion` sets how the height travels. `spring` (the default) is a soft spring that overshoots by about 4% and settles in half a second. `ease` is the standard ease-out over the menu duration, and `none` shows and hides at once. A closing panel always uses the quick ease-out, since a spring has nothing to overshoot on the way to zero.
 
 <ComponentPreview name="collapsible/motion" />
 
-### Animation {/* #animation */}
+## Animation {/* #animation */}
 
 The height animates between zero and the measured height of the content. The spring is written as a CSS `linear()` curve, so it is a plain transition: the panel is removed when it ends, and nothing waits on script. `onOpenChangeComplete` runs after it finishes, for a follow-up that needs the final size. Under reduced motion it opens and closes at once.
 
