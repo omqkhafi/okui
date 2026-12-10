@@ -687,20 +687,37 @@
 
   /* ---------- Page header and footer ---------- */
   .page-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     gap: 1rem 1.5rem;
   }
+  /* The lead sits under the title and the actions, across the whole header, so it never wraps
+     in the column the actions leave and leaves the space beside it empty. */
   .page-heading {
-    flex: 1 1 24rem;
-    min-inline-size: 0;
+    display: contents;
   }
   .page-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
+  }
+  @media (min-width: 40rem) {
+    .page-header {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .page-header .page-title {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .page-header .page-actions {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .page-header .page-lead {
+      grid-column: 1 / -1;
+    }
   }
   [dir="rtl"] .rtl-flip {
     scale: -1 1;
@@ -719,6 +736,10 @@
   }
   .page-title .badge {
     margin-inline-start: 0;
+  }
+  .page-header .page-lead {
+    max-inline-size: none;
+    margin-block-start: 0;
   }
   .page-lead {
     margin-block-start: 0.75rem;

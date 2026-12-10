@@ -331,8 +331,8 @@ function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * A row for the buttons that end the task, at the end of the line; in a right-to-left page the end
- * is the left. The first button is the one that backs out, the last the one that goes on. On a
+ * A row for the buttons that end the task, at the end of the line, which follows the page
+ * direction. The first button is the one that backs out, the last the one that goes on. On a
  * narrow screen they stack, the one that goes on on top.
  */
 function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
