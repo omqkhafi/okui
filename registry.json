@@ -1338,6 +1338,28 @@
       ]
     },
     {
+      "name": "timeline",
+      "type": "registry:component",
+      "title": "Timeline",
+      "description": "Events in order, such as an activity feed, a changelog or the progress of an order, with one tab stop and arrow keys between them: vertical or horizontal, with the events after the line, before it or alternating, three marker sizes, a complete, current or upcoming status for each event that a screen reader also hears, icons in the markers, a feed that loads more as people scroll, details that open, an entrance that brings the events in one after another, and a controller that focuses an event from anywhere.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/timeline.tsx",
+          "type": "registry:component",
+          "target": "components/okui/timeline.tsx"
+        }
+      ]
+    },
+    {
       "name": "heat",
       "type": "registry:lib",
       "title": "Heat",

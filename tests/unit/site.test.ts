@@ -296,6 +296,7 @@ describe("navigation and search", () => {
         "/components/carousel",
         "/components/meter",
         "/components/resizable",
+        "/components/timeline",
         "/components/skeleton",
         "/components/loader",
         "/components/tooltip",
