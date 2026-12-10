@@ -1683,15 +1683,110 @@
     font-size: 0.8125rem;
     font-weight: 500;
   }
+  /* The third panel of a stage: the value the example holds, as JSON, under its source. */
+  .stage-outcome {
+    border-radius: var(--ok-radius-surface);
+    background: var(--background);
+    overflow: hidden;
+  }
+  /* The bar of the source: the file name and Copy sit together at the start, and the fold button
+     at the end. Copy belongs to the block below, so the block and the bar give up their boxes and
+     the parts take the cells of one grid. */
+  .stage-code {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+  }
+  .stage-code-bar,
+  .stage-code .code-block {
+    display: contents;
+  }
+  .stage-code-chip {
+    grid-area: 1 / 1;
+    margin: 0.5rem;
+  }
+  .stage-code .code-copy {
+    position: static;
+    grid-area: 1 / 2;
+  }
+  .stage-code .code-scroll {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .stage-code-toggle {
+    grid-area: 1 / 4;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    margin: 0.5rem;
+    border-radius: var(--ok-radius-control);
+    cursor: pointer;
+    color: var(--muted-foreground);
+  }
+  .stage-code-toggle:hover {
+    color: var(--foreground);
+    background: var(--muted);
+  }
+  .stage-code:not([data-folded]) .stage-outcome-chevron {
+    rotate: 180deg;
+  }
+  /* Folded, the panel is its bar: the source is out of sight. */
+  .stage-code[data-folded] :is(.code-scroll, .stage-expand),
+  .stage-code[data-folded]::after {
+    display: none;
+  }
+  /* The bar of the Outcome block is the bar of the source: the same name, the same fold button. */
+  .stage-outcome-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 3rem;
+  }
+  .stage-outcome-chevron {
+    transition: rotate var(--ok-dur-hover, 150ms) var(--ok-ease-out, ease-out);
+  }
+  .stage-outcome[data-open] .stage-outcome-chevron {
+    rotate: 180deg;
+  }
+  .stage-outcome-value {
+    display: block;
+    padding: 0.25rem 1rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+  /* The colors of the JSON are those of the code blocks (github high-contrast, light and dark). */
+  .json-key {
+    color: #024c1a;
+  }
+  .json-string {
+    color: #032563;
+  }
+  .json-literal {
+    color: #023b95;
+  }
+  .dark .json-key {
+    color: #72f088;
+  }
+  .dark .json-string {
+    color: #addcff;
+  }
+  .dark .json-literal {
+    color: #91cbff;
+  }
+  .stage-outcome-value[data-empty] {
+    font-family: inherit;
+    color: var(--muted-foreground);
+  }
   .stage-code .code-block {
     position: static;
     border: 0;
     border-radius: 0;
     background: transparent;
-  }
-  .stage-code .code-copy {
-    inset-block-start: 0.5rem;
-    inset-inline-end: 0.5rem;
   }
   /* Same as in the install block: the bar starts at the right on a right-to-left page and keeps
      room for Copy at its end, so Copy takes the direction of the page. */
@@ -1731,6 +1826,8 @@
     font-size: 0.8125rem;
   }
   .stage-code[data-expanded] .stage-expand {
+    grid-column: 1 / -1;
+    justify-self: center;
     position: static;
     translate: none;
     display: block;

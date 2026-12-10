@@ -1,8 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowShrink02Icon, FullScreenIcon, RefreshIcon } from "@hugeicons/core-free-icons";
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  ArrowDown01Icon,
+  ArrowShrink02Icon,
+  FullScreenIcon,
+  RefreshIcon,
+} from "@hugeicons/core-free-icons";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { flushSync } from "react-dom";
 
 import { Icon } from "@/components/okui/icon";
@@ -12,6 +25,7 @@ import { DURATION_MS, EASE_DRAWER } from "@/lib/okui/motion";
 
 import { DIRECTION, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
+import { formatOutcome, JsonText, OutcomeContext } from "./outcome";
 import {
   DEFAULT_RADIUS,
   RADIUS_REM,
@@ -49,6 +63,7 @@ export function PreviewStage({
   code,
   title,
   collapsible,
+  outcome = false,
 }: {
   locale: Locale;
   preview: ReactNode;
@@ -57,12 +72,30 @@ export function PreviewStage({
   title: string;
   /** Whether the source is long enough to need the expand toggle. */
   collapsible: boolean;
+  /** Whether the example reports its value, so the stage shows the Outcome block. */
+  outcome?: boolean;
 }) {
   const m = siteMessages[locale];
   const settings = usePreviewSettings();
   const { dir: storedDir, theme, shape, radius } = settings;
   const dir = storedDir ?? DIRECTION[locale];
   const [expanded, setExpanded] = useState(false);
+  // The Outcome block starts closed; what the example reports is kept while it is.
+  const [outcomeOpen, setOutcomeOpen] = useState(false);
+  // The source panel starts open and can be folded to its bar.
+  const [codeOpen, setCodeOpen] = useState(true);
+  // What the example reported, by field: `""` holds a value that came with no name. One unnamed value
+  // is shown as it is, and named ones as an object. Written as JSON.
+  const [reported, setReported] = useState<Record<string, unknown>>({});
+  const report = useCallback((value: unknown, name?: unknown) => {
+    const key = typeof name === "string" ? name : "";
+    setReported((current) => ({ ...current, [key]: value }));
+  }, []);
+  const keys = Object.keys(reported);
+  const result =
+    keys.length === 0
+      ? null
+      : formatOutcome(keys.length === 1 && keys[0] === "" ? reported[""] : reported);
   // Reload remounts the example, so its own state starts again.
   const [run, setRun] = useState(0);
   const [full, setFull] = useState(false);
@@ -144,111 +177,155 @@ export function PreviewStage({
   };
 
   return (
-    <div className="stage">
-      <div className="stage-frame">
-        <div ref={canvasRef} data-testid="preview" {...canvas}>
-          <Fragment key={run}>
-            <FieldLookProvider variant={settings.variant} focusRing={settings.ring}>
-              {preview}
-            </FieldLookProvider>
-          </Fragment>
-        </div>
-        <div className="stage-tools">
-          {replayable ? (
-            <button
-              type="button"
-              className="stage-tool ok-focus-ring ok-press"
-              aria-label={m.reloadExample}
-              title={m.reloadExample}
-              onClick={() => {
-                setReplayable(false);
-                setRun((value) => value + 1);
-              }}
-            >
-              <Icon icon={RefreshIcon} size={18} />
-            </button>
-          ) : null}
-          <button
-            type="button"
-            className="stage-tool ok-focus-ring ok-press"
-            aria-label={m.expandExample}
-            title={m.expandExample}
-            aria-haspopup="dialog"
-            onClick={openFull}
-          >
-            <Icon icon={FullScreenIcon} size={18} />
-          </button>
-        </div>
-      </div>
-      <dialog
-        ref={dialog}
-        aria-label={m.expandExample}
-        className="stage-full"
-        onCancel={(event) => {
-          // Escape plays the shrink first.
-          event.preventDefault();
-          void closeFull();
-        }}
-        onClose={() => {
-          closing.current = false;
-          dialog.current?.getAnimations().forEach((animation) => animation.cancel());
-          setFull(false);
-        }}
-      >
-        {full ? (
-          <div {...canvas} className={`${canvas.className} stage-canvas-full`}>
-            <Fragment key={fullRun}>
+    <OutcomeContext value={report}>
+      <div className="stage">
+        <div className="stage-frame">
+          <div ref={canvasRef} data-testid="preview" {...canvas}>
+            <Fragment key={run}>
               <FieldLookProvider variant={settings.variant} focusRing={settings.ring}>
                 {preview}
               </FieldLookProvider>
             </Fragment>
           </div>
-        ) : null}
-        <div className="stage-tools">
-          {replayable ? (
+          <div className="stage-tools">
+            {replayable ? (
+              <button
+                type="button"
+                className="stage-tool ok-focus-ring ok-press"
+                aria-label={m.reloadExample}
+                title={m.reloadExample}
+                onClick={() => {
+                  setReplayable(false);
+                  setRun((value) => value + 1);
+                }}
+              >
+                <Icon icon={RefreshIcon} size={18} />
+              </button>
+            ) : null}
             <button
               type="button"
               className="stage-tool ok-focus-ring ok-press"
-              aria-label={m.reloadExample}
-              title={m.reloadExample}
-              onClick={() => setFullRun((value) => value + 1)}
+              aria-label={m.expandExample}
+              title={m.expandExample}
+              aria-haspopup="dialog"
+              onClick={openFull}
             >
-              <Icon icon={RefreshIcon} size={18} />
+              <Icon icon={FullScreenIcon} size={18} />
+            </button>
+          </div>
+        </div>
+        <dialog
+          ref={dialog}
+          aria-label={m.expandExample}
+          className="stage-full"
+          onCancel={(event) => {
+            // Escape plays the shrink first.
+            event.preventDefault();
+            void closeFull();
+          }}
+          onClose={() => {
+            closing.current = false;
+            dialog.current?.getAnimations().forEach((animation) => animation.cancel());
+            setFull(false);
+          }}
+        >
+          {full ? (
+            <div {...canvas} className={`${canvas.className} stage-canvas-full`}>
+              <Fragment key={fullRun}>
+                <FieldLookProvider variant={settings.variant} focusRing={settings.ring}>
+                  {preview}
+                </FieldLookProvider>
+              </Fragment>
+            </div>
+          ) : null}
+          <div className="stage-tools">
+            {replayable ? (
+              <button
+                type="button"
+                className="stage-tool ok-focus-ring ok-press"
+                aria-label={m.reloadExample}
+                title={m.reloadExample}
+                onClick={() => setFullRun((value) => value + 1)}
+              >
+                <Icon icon={RefreshIcon} size={18} />
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="stage-tool ok-focus-ring ok-press"
+              aria-label={m.closeExample}
+              title={m.closeExample}
+              onClick={() => void closeFull()}
+            >
+              <Icon icon={ArrowShrink02Icon} size={18} />
+            </button>
+          </div>
+        </dialog>
+        <div
+          className="stage-code"
+          role="region"
+          aria-label={m.code}
+          data-expanded={expanded ? "" : undefined}
+          data-collapsible={collapsible ? "" : undefined}
+          data-folded={codeOpen ? undefined : ""}
+        >
+          <div className="stage-code-bar">
+            <span className="stage-code-chip">{title}</span>
+            <button
+              type="button"
+              className="stage-code-toggle ok-focus-ring"
+              aria-expanded={codeOpen}
+              aria-label={codeOpen ? m.hideCode : m.showCode}
+              title={codeOpen ? m.hideCode : m.showCode}
+              onClick={() => setCodeOpen((value) => !value)}
+            >
+              <Icon icon={ArrowDown01Icon} size={18} className="stage-outcome-chevron" />
+            </button>
+          </div>
+          {code}
+          {collapsible ? (
+            <button
+              type="button"
+              className="stage-expand ok-focus-ring"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((value) => !value)}
+            >
+              {expanded ? m.collapseCode : m.expandCode}
             </button>
           ) : null}
-          <button
-            type="button"
-            className="stage-tool ok-focus-ring ok-press"
-            aria-label={m.closeExample}
-            title={m.closeExample}
-            onClick={() => void closeFull()}
-          >
-            <Icon icon={ArrowShrink02Icon} size={18} />
-          </button>
         </div>
-      </dialog>
-      <div
-        className="stage-code"
-        role="region"
-        aria-label={m.code}
-        data-expanded={expanded ? "" : undefined}
-        data-collapsible={collapsible ? "" : undefined}
-      >
-        <div className="stage-code-bar">
-          <span className="stage-code-chip">{title}</span>
-        </div>
-        {code}
-        {collapsible ? (
-          <button
-            type="button"
-            className="stage-expand ok-focus-ring"
-            aria-expanded={expanded}
-            onClick={() => setExpanded((value) => !value)}
+        {outcome ? (
+          <div
+            className="stage-outcome"
+            role="region"
+            aria-label={m.outcome}
+            data-open={outcomeOpen ? "" : undefined}
           >
-            {expanded ? m.collapseCode : m.expandCode}
-          </button>
+            <div className="stage-outcome-bar">
+              <span className="stage-code-chip">{m.outcome}</span>
+              <button
+                type="button"
+                className="stage-code-toggle ok-focus-ring"
+                aria-expanded={outcomeOpen}
+                aria-label={outcomeOpen ? m.hideOutcome : m.showOutcome}
+                title={outcomeOpen ? m.hideOutcome : m.showOutcome}
+                onClick={() => setOutcomeOpen((value) => !value)}
+              >
+                <Icon icon={ArrowDown01Icon} size={18} className="stage-outcome-chevron" />
+              </button>
+            </div>
+            {outcomeOpen ? (
+              <output
+                dir="ltr"
+                className="stage-outcome-value"
+                data-empty={result === null ? "" : undefined}
+              >
+                {result === null ? m.outcomeEmpty : <JsonText text={result} />}
+              </output>
+            ) : null}
+          </div>
         ) : null}
       </div>
-    </div>
+    </OutcomeContext>
   );
 }

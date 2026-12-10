@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { exampleFile, exampleSource } from "../../_lib/examples";
+import { exampleFile, exampleHasOutcome, exampleSource } from "../../_lib/examples";
 import type { Locale } from "../../_lib/locale";
 import { CodeBlock } from "./code-block";
 import { LazyExample } from "./lazy-example";
@@ -14,6 +14,7 @@ export function ComponentPreview({ name, locale }: { name: string; locale: Local
     <PreviewStage
       locale={locale}
       title={exampleFile(name, locale).split("/")[1]!}
+      outcome={exampleHasOutcome(name, locale)}
       collapsible={source.split("\n").length > COLLAPSE_AFTER}
       preview={<LazyExample name={name} locale={locale} />}
       code={<CodeBlock code={source} lang="tsx" locale={locale} />}
