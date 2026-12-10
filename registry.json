@@ -2049,6 +2049,41 @@
       ]
     },
     {
+      "name": "inline-edit",
+      "type": "registry:component",
+      "title": "Inline Edit",
+      "description": "A value that reads as text and becomes a field in the same place when it is activated, with the field an Input, a Textarea, a Select or an editor of your own, a value and an editing state you can control, activation by click, double click, focus or a button of its own, Enter to save and Escape to put the old text back, leaving the field saves it unless you turn that off, optional save and cancel buttons, an async save that shows it is saving, blocks a second send, and keeps the editor open with the error or, when optimistic, rolls the text back and opens it again to retry, required, length, pattern and validate rules with aria-invalid and a message that is announced, read-only and disabled, the same box in both states so nothing jumps, a heading that stays a heading, the three looks and six sizes of every field, a hidden input for forms, numerals, focus that returns to the button, and text at 4.5:1 and edges at 3:1 in light and dark.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/input",
+        "@okui/textarea",
+        "@okui/select",
+        "@okui/loader"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/inline-edit.tsx",
+          "type": "registry:component",
+          "target": "components/okui/inline-edit.tsx"
+        },
+        {
+          "path": "registry/okui/lib/inline-edit.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/inline-edit.ts"
+        }
+      ]
+    },
+    {
       "name": "theme-neutral",
       "type": "registry:theme",
       "title": "Neutral theme",

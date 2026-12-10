@@ -288,6 +288,7 @@ describe("navigation and search", () => {
         "/components/textarea",
         "/components/textarea/trigger-menu",
         "/components/select",
+        "/components/inline-edit",
         "/components/checkbox",
         "/components/radio-group",
         "/components/switch",

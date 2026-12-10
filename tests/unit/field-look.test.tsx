@@ -20,6 +20,7 @@ import { Select, SelectTrigger } from "../../registry/okui/components/select";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
 import { TriggerMenu, TriggerMenuInput } from "../../registry/okui/components/trigger-menu";
 import { Textarea } from "../../registry/okui/components/textarea";
+import { InlineEdit } from "../../registry/okui/components/inline-edit";
 import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 
 const HALO = "outline:var(--ok-ring-width)";
@@ -29,6 +30,7 @@ const HALO = "outline:var(--ok-ring-width)";
 const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElement> = {
   Input: (p) => <Input aria-label="x" {...p} />,
   Textarea: (p) => <Textarea aria-label="x" {...p} />,
+  InlineEdit: (p) => <InlineEdit label="x" defaultValue="a" defaultEditing {...p} />,
   InputGroup: (p) => <InputGroup {...p} />,
   Command: (p) => (
     <Command {...p}>

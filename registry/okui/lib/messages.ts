@@ -407,6 +407,30 @@ export type Messages = {
   emptyStateNoAccessDescription: string;
   emptyStateFirstUseTitle: string;
   emptyStateFirstUseDescription: string;
+  /** The name of the button of an Inline Edit: `{label}` is its label and `{value}` its text. */
+  inlineEditName: string;
+  /** The same for an Inline Edit with no label. */
+  inlineEditNameUnlabeled: string;
+  /** What a screen reader hears for an Inline Edit that has no text yet. */
+  inlineEditEmpty: string;
+  /** The save button of an Inline Edit. */
+  inlineEditSave: string;
+  /** The cancel button of an Inline Edit. */
+  inlineEditCancel: string;
+  /** Said while an Inline Edit saves. */
+  inlineEditSaving: string;
+  /** Said when an Inline Edit has saved. */
+  inlineEditSaved: string;
+  /** Said when an edit is canceled and the previous text is back. */
+  inlineEditCanceled: string;
+  /** What a failed save says when the error has no message of its own. */
+  inlineEditSaveFailed: string;
+  /** Said when an optimistic save failed and the previous text was put back. */
+  inlineEditRolledBack: string;
+  /** The retry button after a save that failed. */
+  inlineEditRetry: string;
+  /** A development warning: the button and the field of an Inline Edit need a name. */
+  inlineEditNeedsLabel: string;
   /** The name of an announcement bar's region, which several bars on a page can each replace. */
   announcementRegion: string;
   /** The name of the button that closes an announcement bar. */
@@ -883,6 +907,18 @@ export const en: Messages = {
   emptyStateNoAccessDescription: "Ask the owner to give you permission to see this.",
   emptyStateFirstUseTitle: "Get started",
   emptyStateFirstUseDescription: "Create your first item to see it here.",
+  inlineEditName: "{label}: {value}. Edit",
+  inlineEditNameUnlabeled: "{value}. Edit",
+  inlineEditEmpty: "Empty",
+  inlineEditSave: "Save",
+  inlineEditCancel: "Cancel",
+  inlineEditSaving: "Saving",
+  inlineEditSaved: "Saved",
+  inlineEditCanceled: "Edit canceled",
+  inlineEditSaveFailed: "Could not save. Try again.",
+  inlineEditRolledBack: "Could not save, so the previous text is back.",
+  inlineEditRetry: "Retry",
+  inlineEditNeedsLabel: "An InlineEdit needs a label, so its button and its field have a name.",
   announcementRegion: "Announcements",
   announcementClose: "Dismiss announcement",
   announcementPrevious: "Previous announcement",
@@ -1369,6 +1405,18 @@ export const ar: Messages = {
   emptyStateNoAccessDescription: "اطلب من المالك أن يمنحك إذنًا لعرض هذا.",
   emptyStateFirstUseTitle: "ابدأ من هنا",
   emptyStateFirstUseDescription: "أنشئ أول عنصر لك ليظهر هنا.",
+  inlineEditName: "{label}: {value}. تحرير",
+  inlineEditNameUnlabeled: "{value}. تحرير",
+  inlineEditEmpty: "فارغ",
+  inlineEditSave: "حفظ",
+  inlineEditCancel: "إلغاء",
+  inlineEditSaving: "جارٍ الحفظ",
+  inlineEditSaved: "تم الحفظ",
+  inlineEditCanceled: "أُلغي التعديل",
+  inlineEditSaveFailed: "تعذّر الحفظ. حاول مرة أخرى.",
+  inlineEditRolledBack: "تعذّر الحفظ، فعاد النص السابق.",
+  inlineEditRetry: "إعادة المحاولة",
+  inlineEditNeedsLabel: "يحتاج التحرير في مكانه إلى تسمية، ليكون لزره وحقله اسم.",
   announcementRegion: "الإعلانات",
   announcementClose: "إغلاق الإعلان",
   announcementPrevious: "الإعلان السابق",

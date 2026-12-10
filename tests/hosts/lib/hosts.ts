@@ -76,6 +76,7 @@ export const ITEMS = [
   "image-cropper",
   "signature-pad",
   "select",
+  "inline-edit",
   "separator",
   "file-dropzone",
   "signature-pad",
@@ -271,6 +272,7 @@ import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogD
 import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { UndoToaster, undoToast } from "${h.alias}components/okui/undo-toast";
 import { EmptyState } from "${h.alias}components/okui/empty-state";
+import { InlineEdit } from "${h.alias}components/okui/inline-edit";
 import { ScrubInput } from "${h.alias}components/okui/scrub-input";
 import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
@@ -503,6 +505,7 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
       <Button onClick={() => undoToast.push({ key: "row", item: null })}>Delete row</Button>
       <UndoToaster position="bottom-start" />
       <EmptyState preset="no-results" size="sm" variant="dashed" />
+      <InlineEdit label="Name" defaultValue="Atlas" onSave={() => {}} />
       <ScrubInput label="W" aria-label="Width" defaultValue={24} min={0} max={100} unit="px" name="width" />
       <AnnouncementBar
         tone="info"

@@ -1,0 +1,273 @@
+---
+title: Inline Edit
+description: Text that becomes a field in the same place when a person activates it, with an Input, a Textarea, a Select or an editor of your own, a value and an editing state you can control, activation by click, double click, focus or its own button, Enter to save and Escape to put the old text back, an async save that shows it is saving and keeps the editor open on an error or rolls back, rules with a message that is announced, the same box in both states, and a heading that stays a heading.
+kind: component
+group: components
+order: 9.7
+category: forms
+status: new
+item: inline-edit
+example: inline-edit/basic
+related:
+  - /components/input
+  - /components/textarea
+  - /components/select
+  - /components/field
+  - /components/dialog
+---
+
+## Usage {/* #usage */}
+
+An Inline Edit is a value that is read far more often than it is changed: a project name, a description, a status, a price in a table. It shows as plain text. Activating it turns the text into a field in the same place, and when the person is done it becomes text again, so the page never changes layout and never opens a form.
+
+- **Use an Inline Edit for one value that saves on its own.** A title, a label, a field on a profile card, a cell. Each value has its own save, so it suits data that is saved by a request of its own.
+- **Use an [Input](/components/input) or a [Textarea](/components/textarea) in a form when several fields are saved together.** A form has one Save button and one set of errors. An Inline Edit saves each value by itself, which is the wrong model for a form.
+- **Use an Input when the field should always look editable.** A search box, a sign-in form and a settings field that people are expected to fill in should show their box from the start.
+- **Use a [Dialog](/components/dialog) when the change needs more than a field.** A change that needs a confirmation, several related values, an explanation or a file belongs in a dialog.
+
+Installing Inline Edit also installs Foundation, Icon, Button, Input, Textarea, Select and Loader, and adds the free Hugeicons pack, `motion` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is two files: `inline-edit.tsx` and `lib/okui/inline-edit.ts`, which holds the rules.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. The text
+  of the buttons and of the announcements comes from the messages table of OKUI, in the language of
+  the page.
+</Callout>
+
+```tsx
+import { InlineEdit } from "@/components/okui/inline-edit";
+
+<InlineEdit
+  label="Project name"
+  value={project.name}
+  onSave={(next) => renameProject(project.id, next)}
+/>;
+```
+
+Editing is the behavior `createInlineEdit` of UI SDK defines: Enter or F2 starts it with the text selected, Enter saves, Escape puts the old text back, and focus goes back to where it was. On top of it OKUI adds the field, the rules, the save that waits and the looks. An Inline Edit is a plain `div` with `data-slot="inline-edit"`, and it has `data-editing`, `data-saving` and `data-invalid` while those are true.
+
+## API reference {/* #api */}
+
+### InlineEdit {/* #api-inline-edit */}
+
+<PropsTable>
+
+| Prop              | Type                                                                     | Default     | Description                                                                                 |
+| ----------------- | ------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------- |
+| `value`           | `string`                                                                 | none        | The saved text. Give it with `onValueChange` to own it.                                     |
+| `defaultValue`    | `string`                                                                 | `""`        | The saved text to start with, when you do not own it.                                       |
+| `onValueChange`   | `(value: string) => void`                                                | none        | The new text once it is saved, and the old one when an optimistic save is rolled back.      |
+| `editing`         | `boolean`                                                                | none        | Whether the editor is open. Give it with `onEditingChange` to own it.                       |
+| `defaultEditing`  | `boolean`                                                                | `false`     | Starts with the editor open, when you do not own it.                                        |
+| `onEditingChange` | `(editing: boolean) => void`                                             | none        | Runs when the editor opens or closes.                                                       |
+| `onSave`          | `(next: string) => void \| Promise<unknown>`                             | none        | Persists the text. A promise shows the saving state, and a rejection is an error.           |
+| `label`           | `string`                                                                 | none        | The name of the field: "Project name". The button says it together with the text.           |
+| `placeholder`     | `string`                                                                 | none        | Shown, muted, when there is no text, on the button and in the field.                        |
+| `as`              | `"span" \| "p" \| "div" \| "h1"` … `"h6"`                                | `"span"`    | The element that holds the text, so a title stays a heading.                                |
+| `size`            | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`                     | `"default"` | The height, the padding and the corners of an Input of that size.                           |
+| `variant`         | `"outline" \| "soft" \| "bare"`                                          | `"outline"` | The look of the field, as on every text field.                                              |
+| `focusRing`       | `boolean`                                                                | `false`     | The soft halo around the field. Off by default, as on every text field.                     |
+| `fullWidth`       | `boolean`                                                                | `false`     | Fills the width of its container. Left out, it is as wide as its text, at least `8rem`.     |
+| `multiline`       | `boolean`                                                                | `false`     | A Textarea. Enter saves and Shift+Enter adds a line.                                        |
+| `options`         | `{ value: string; label: string; disabled?: boolean }[]`                 | none        | A Select. Choosing an option saves it.                                                      |
+| `renderEditor`    | `(editor: InlineEditEditorContext) => ReactNode`                         | none        | An editor of your own. It wins over `options` and `multiline`.                              |
+| `renderValue`     | `(value: string) => ReactNode`                                           | the text    | What the button shows, such as a price or a status badge.                                   |
+| `activationMode`  | `"click" \| "dblclick" \| "focus" \| "button"`                           | `"click"`   | What starts editing.                                                                        |
+| `submitOnBlur`    | `boolean`                                                                | `true`      | Leaving the field saves it. Off, the field stays open until Enter, Escape or a button.      |
+| `controls`        | `boolean`                                                                | `false`     | A button that saves and a button that cancels, at the end of the field.                     |
+| `optimistic`      | `boolean`                                                                | `false`     | With a save that returns a promise, closes at once and rolls back if it fails.              |
+| `selectOnFocus`   | `boolean`                                                                | `true`      | Selects all the text when editing opens. Off, the caret goes to the end.                    |
+| `editIcon`        | `boolean`                                                                | `true`      | The pencil at the end of the text, on hover and on keyboard focus.                          |
+| `trim`            | `boolean`                                                                | `true`      | Takes the spaces off both ends before the text is checked and saved.                        |
+| `required`        | `boolean`                                                                | `false`     | An empty text is refused.                                                                   |
+| `minLength`       | `number`                                                                 | none        | The fewest characters, counted as a person sees them.                                       |
+| `maxLength`       | `number`                                                                 | none        | The most characters. The field also stops taking text at that length.                       |
+| `pattern`         | `RegExp \| string`                                                       | none        | The whole text must match. A string is anchored, as the `pattern` attribute is.             |
+| `validate`        | `(next: string) => string \| null \| undefined`                          | none        | Returns the problem in words. It is asked first, and its message wins.                      |
+| `readOnly`        | `boolean`                                                                | `false`     | Shows the text, and it cannot be edited.                                                    |
+| `disabled`        | `boolean`                                                                | `false`     | Dimmed, and it cannot be edited or focused.                                                 |
+| `name`            | `string`                                                                 | none        | Puts the saved text in a hidden input of this name, so a form sends it.                     |
+| `form`            | `string`                                                                 | none        | The `form` of that hidden input.                                                            |
+| `type`            | `"text" \| "email" \| "tel" \| "url"`                                    | `"text"`    | The type of the Input.                                                                      |
+| `numerals`        | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali" \| false` | none        | Writes every digit in one numeral system, in the field and in the text.                     |
+| `fieldProps`      | `object`                                                                 | none        | Any other prop of the Input, or of the Textarea with `multiline`.                           |
+| `animated`        | `boolean`                                                                | `true`      | The short transitions. Reduced motion shortens them whatever this says.                     |
+| `className`       | `string`                                                                 | none        | On the root. A text size or a weight you set here is inherited by the button and the field. |
+
+</PropsTable>
+
+Other props of a `div` pass through to the root: an `id`, `dir`, `style`, `data-*`.
+
+### The editor of your own {/* #api-editor */}
+
+`renderEditor` receives one object and returns the editor. It is rendered as a part of its own, so it can use hooks.
+
+<PropsTable>
+
+| Field                          | Type                      | What it is                                                                                                |
+| ------------------------------ | ------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `value`                        | `string`                  | The text being written. It starts as the saved text each time editing opens.                              |
+| `setValue`                     | `(next: string) => void`  | Changes it.                                                                                               |
+| `commit`                       | `(next?: string) => void` | Saves `next`, or the text being written when it is left out.                                              |
+| `cancel`                       | `() => void`              | Closes the editor and keeps the saved text.                                                               |
+| `saving`                       | `boolean`                 | True while a save runs.                                                                                   |
+| `error`                        | `string \| null`          | The problem with the last attempt.                                                                        |
+| `props`                        | `object`                  | A `ref` that receives focus, `aria-label`, `aria-invalid`, `aria-describedby` and `aria-busy`. Spread it. |
+| `size`, `variant`, `focusRing` | as on the root            | The look the editor should take.                                                                          |
+
+</PropsTable>
+
+## Basic {/* #basic */}
+
+The text is a button. Click it, or focus it and press Enter or F2, and it becomes a field with its text selected. Enter saves it, Escape puts the old text back, and leaving the field saves it. The result below shows each saved value.
+
+<ComponentPreview name="inline-edit/basic" />
+
+## A title {/* #title */}
+
+`as="h1"` keeps the text a heading while it is read and while it is edited, so the outline of the page does not change. The text size and the weight come from the `className` of the root, and the button and the field inherit them, so the text is the same size in both. `variant="bare"` draws no box, so a title looks like a title until someone points at it.
+
+<ComponentPreview name="inline-edit/title" />
+
+## No layout jump {/* #layout */}
+
+The button and the field sit in one grid cell. The button is never removed: it keeps its place and is hidden while the field is open, so the field takes exactly its box. They use the same height, padding, corners and text size, from the tokens of the size you chose, so the text does not move by a pixel between the two. The room for the pencil and for the buttons of `controls` is reserved in both states, so a long text wraps in the same place.
+
+## Several lines {/* #multiline */}
+
+`multiline` edits in a Textarea. Enter saves, Shift+Enter adds a line, and the box grows with the text up to the maximum height of Textarea, then scrolls. The text keeps its line breaks.
+
+<ComponentPreview name="inline-edit/multiline" />
+
+## A choice {/* #select */}
+
+`options` edits in a Select that opens as soon as editing starts. Choosing an option saves it, Escape closes the list and Escape again puts the old choice back. The button shows the label of the option, and the value is what is saved.
+
+<ComponentPreview name="inline-edit/select" />
+
+## An editor of your own {/* #custom */}
+
+`renderEditor` takes the place of the Input. Spread `props` on the element that holds the text so it gets focus, a name and the invalid state, and call `commit` when the person is done. Leaving the editor saves it like any other, and Escape cancels it.
+
+<ComponentPreview name="inline-edit/custom" />
+
+## What starts editing {/* #activation */}
+
+`activationMode` is how a person starts. `click` is the default. `dblclick` is for text that is also a link or a selection target. `focus` opens the field as soon as the text takes the keyboard focus, which suits a table that people move through with Tab. `button` leaves the text as text and adds a pencil button of its own. In every mode but `button`, Enter and F2 on the focused text start editing, so a keyboard user is never left out of `dblclick`.
+
+<ComponentPreview name="inline-edit/activation" />
+
+## Saving and cancelling {/* #keys */}
+
+| Key or event        | What it does                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------- |
+| Enter, on the text  | Starts editing with the text selected. F2 does the same.                                           |
+| Enter, in the field | Saves. In a multiline field Shift+Enter adds a line. Enter that confirms an input method does not. |
+| Escape              | Puts the old text back, closes the editor and says so. A save that is running cannot be cancelled. |
+| Tab                 | Saves and moves on. With `controls`, Tab goes to the buttons instead.                              |
+| Leaving the field   | Saves, unless `submitOnBlur` is off. A window that loses focus does not count.                     |
+
+When the text did not change, or only its spaces did, the editor closes and nothing is saved. When it closes, focus goes back to the button, unless the person moved it somewhere else.
+
+## Buttons {/* #controls */}
+
+`controls` adds a button that saves and a button that cancels. A press on them does not take the focus from the field, so the field does not save itself before the click arrives. They suit a touch screen and a field where leaving it should not save, so they usually come with `submitOnBlur={false}`.
+
+<ComponentPreview name="inline-edit/controls" />
+
+## Rules {/* #validation */}
+
+`required`, `minLength`, `maxLength` and `pattern` are checked when the person saves, and `validate` is asked first and wins. The first problem is shown under the field, the field gets `aria-invalid` and is described by the message, and the editor stays open with the text as written. The messages of the rules come from the messages table, in the language of the page. An empty text is refused only by `required`, and the length and the pattern are not asked of it.
+
+<ComponentPreview name="inline-edit/validation" />
+
+## Saving that takes time {/* #async */}
+
+When `onSave` returns a promise, the field becomes read-only and shows that it is saving, and a second Enter, a second press of Save or a blur does nothing until it is over. When it resolves, the text is saved, the editor closes and a check is drawn once. When it rejects, the editor stays open with the text as written, and the message of the error is shown and announced. An error with no message says the one in the messages table.
+
+<ComponentPreview name="inline-edit/async" />
+
+## Optimistic saving {/* #optimistic */}
+
+With `optimistic`, a save that returns a promise closes the editor at once and shows the new text with a spinner. If the promise rejects, the old text comes back through `onValueChange`, the editor opens again with what was written and the message is shown, so one press retries it.
+
+<ComponentPreview name="inline-edit/optimistic" />
+
+## Controlled {/* #controlled */}
+
+`value` and `onValueChange` own the text, and `editing` and `onEditingChange` own the editor, so a button elsewhere on the page can start a rename. When you own the text, update it in `onValueChange`: with a promise it is called after the promise resolves, or at once with `optimistic`.
+
+<ComponentPreview name="inline-edit/controlled" />
+
+## Variants {/* #variants */}
+
+The three looks of every text field. `outline` shows its edge when it is pointed at, `soft` a tint, and `bare` only a tint, so it suits a title.
+
+<ComponentPreview name="inline-edit/variants" />
+
+## Sizes {/* #sizes */}
+
+<ComponentPreview name="inline-edit/sizes" />
+
+## In a form {/* #form */}
+
+`name` puts the saved text in a hidden input, so a form sends what was saved and not the text being written. A disabled Inline Edit sends nothing. The Input inside has no name, and a press of Enter in it saves the value and never submits the form. `required` is checked when the value is saved, not when the form is submitted.
+
+<ComponentPreview name="inline-edit/form" />
+
+## States {/* #states */}
+
+`readOnly` shows the text as plain text, with no button, and `disabled` dims it and takes it out of the tab order. An empty value shows the `placeholder`, muted.
+
+<ComponentPreview name="inline-edit/states" />
+
+## Numerals {/* #numerals */}
+
+`numerals` writes every digit in one numeral system, in the field as the person types and in the text. The saved text has those digits. An Input with `type="tel"` writes Western digits by default; `numerals="arabic"` writes the Arabic-Indic digits.
+
+<ComponentPreview name="inline-edit/numerals" />
+
+## In a card {/* #card */}
+
+<ComponentPreview name="inline-edit/card" />
+
+## Announcements {/* #live */}
+
+Saved, edit canceled and a failed save are announced through the live region of UI SDK, so a screen reader says them once. The message of a validation problem is shown in a polite live region under the field, which the field points to with `aria-describedby`, so it is said when it appears and read again with the field.
+
+## Accessibility {/* #accessibility */}
+
+- The text is a native `button`, so it is focusable and activated by Enter and Space. Its name says what it is: "Project name: Atlas web app. Edit", in the language of the page. An empty text says "Empty".
+- The field has the `label` as its name, `aria-invalid` while it is refused and `aria-describedby` pointing to the message. While it saves it has `aria-busy` and is read-only, not disabled, so it keeps the focus.
+- Nothing depends on the mouse. The pencil shows on keyboard focus as it does on hover, and it is always shown on a touch screen.
+- Escape and Enter work as above, and Enter that confirms an input method does not save. Escape never reaches a dialog or a popover around the field.
+- The text is at 4.5:1 or more and the edge and the focus ring at 3:1, in light and dark, as on every text field.
+
+## Motion {/* #motion */}
+
+The field fades in over 120 ms, a new text fades in over 150 ms, and the check draws itself once. Under reduced motion the transitions are shortened and the check is simply there. `animated={false}` turns the transitions off, and the first render, including a server-rendered one, plays none.
+
+## RTL {/* #rtl */}
+
+Everything uses logical properties. The pencil and the buttons are at the inline-end, the padding reserved for them is at the inline-end, and the text of the field follows what is typed, so Arabic text in an English page is aligned to its own side in both states. The text of the buttons and of the announcements is in Arabic on an Arabic page. Switch the direction in the toolbar to see it.
+
+## FAQ {/* #faq */}
+
+### When do I use an Inline Edit and when an Input? {/* #faq-1 */}
+
+Use an Inline Edit for one value that is read much more often than it is changed and that saves on its own, such as a title or a description. Use an Input in a form when several fields are saved together or when the field should always look editable.
+
+### When do I use an Inline Edit and when a Dialog? {/* #faq-2 */}
+
+An Inline Edit changes one value in the place where it is read. A Dialog is for a change that needs a confirmation, several related values or an explanation. A rename needs no more than a field, and deleting a project needs a dialog.
+
+### What happens when the save fails? {/* #faq-3 */}
+
+The editor stays open with the text as written and shows the message of the error, so nothing is lost and a second Enter tries again. With `optimistic` the old text comes back and the editor opens again with the text that failed.
+
+### Can the text be a heading? {/* #faq-4 */}
+
+Yes. Set `as="h1"`, or any level up to `h6`, and give the root the text size and the weight you want. The button and the field inherit them, and the heading stays a heading in both states.
+
+### How does an Inline Edit work in a form? {/* #faq-5 */}
+
+Give it a `name`. A hidden input carries the saved text, so the form sends the value that was saved. The field inside is never submitted, and Enter in it saves the value without submitting the form.

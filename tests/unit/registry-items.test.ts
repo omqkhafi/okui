@@ -65,6 +65,7 @@ describe("registry items", () => {
         "loader",
         "radio-group",
         "select",
+        "inline-edit",
         "separator",
         "skeleton",
         "slot-picker",
@@ -472,6 +473,27 @@ describe("registry items", () => {
     ]);
     expect(byName["empty-state"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/empty-state.tsx",
+    ]);
+  });
+
+  test("inline-edit depends on the fields it edits with and installs a component and its rules", () => {
+    expect(byName["inline-edit"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+      "@okui/input",
+      "@okui/textarea",
+      "@okui/select",
+      "@okui/loader",
+    ]);
+    expect(byName["inline-edit"]?.dependencies).toEqual([
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+      "motion@15.0.1",
+    ]);
+    expect(byName["inline-edit"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/inline-edit.tsx",
+      "lib/okui/inline-edit.ts",
     ]);
   });
 
