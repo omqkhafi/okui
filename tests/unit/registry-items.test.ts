@@ -32,6 +32,7 @@ describe("registry items", () => {
         "carousel",
         "slider",
         "meter",
+        "resizable",
         "color-picker",
         "calendar",
         "card",
@@ -250,6 +251,18 @@ describe("registry items", () => {
     ]);
     expect(byName["segmented-control"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/segmented-control.tsx",
+    ]);
+  });
+
+  test("resizable depends on the foundation and icon, and installs one file", () => {
+    expect(byName["resizable"]?.registryDependencies).toEqual(["@okui/foundation", "@okui/icon"]);
+    expect(byName["resizable"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["resizable"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/resizable.tsx",
     ]);
   });
 

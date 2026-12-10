@@ -62,6 +62,7 @@ export const ITEMS = [
   "carousel",
   "slider",
   "meter",
+  "resizable",
   "color-picker",
   "select",
   "separator",
@@ -233,6 +234,7 @@ import { Separator } from "${h.alias}components/okui/separator";
 import { Switch } from "${h.alias}components/okui/switch";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigger } from "${h.alias}components/okui/tooltip";
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "${h.alias}components/okui/popover";
+import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
@@ -363,6 +365,15 @@ function Probe() {
           <PopoverClose render={<Button size="sm" />}>Done</PopoverClose>
         </PopoverContent>
       </Popover>
+      <div style={{ height: 80 }}>
+        <Resizable>
+          <ResizablePanel defaultSize={30} minSize={20} collapsible>
+            Files
+          </ResizablePanel>
+          <ResizableHandle withHandle aria-label="Resize files" />
+          <ResizablePanel>Editor</ResizablePanel>
+        </Resizable>
+      </div>
       <Separator orientation="vertical" decorative={false} />
       <AvatarGroup aria-label="Team">
         <Avatar name="Ada Lovelace">

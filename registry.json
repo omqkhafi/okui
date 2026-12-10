@@ -1116,6 +1116,28 @@
       ]
     },
     {
+      "name": "resizable",
+      "type": "registry:component",
+      "title": "Resizable",
+      "description": "A row or a column of panels with a handle between each two, which people drag, or focus and move with the arrow keys, to share the room differently: horizontal, vertical or both nested, sizes in percent, px or rem with a default, a minimum and a maximum, panels that fold down to a rail by a drag, Enter, a double click or a controller, a layout that is controlled, saved on complete or kept in local storage, session storage or a cookie, a controller to collapse, expand and resize from anywhere, step sizes for the keys, a handle that is a line or has a grip, disabled handles, and a separator with the values a screen reader needs. Everything follows the page direction.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "files": [
+        {
+          "path": "registry/okui/components/resizable.tsx",
+          "type": "registry:component",
+          "target": "components/okui/resizable.tsx"
+        }
+      ]
+    },
+    {
       "name": "calendar",
       "type": "registry:component",
       "title": "Calendar",

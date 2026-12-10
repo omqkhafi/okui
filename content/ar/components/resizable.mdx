@@ -1,0 +1,337 @@
+---
+title: لوحات قابلة لتغيير الحجم
+description: لوحات قابلة لتغيير الحجم (Resizable) صفٌّ أو عمودٌ من اللوحات بينها مقابض يسحبها الناس أو يحرّكونها بمفاتيح الأسهم، بأحجام بالنسبة المئوية أو px أو rem وحدود لكل لوحة، ولوحات تنطوي إلى شريط، وتخطيط يُتحكَّم به أو يُحفظ أو يبقى في التخزين، ومتحكِّم لقيادته من الشيفرة، وتخطيط يتبع اتجاه الصفحة.
+kind: component
+group: components
+order: 18.96
+category: display
+status: new
+item: resizable
+example: resizable/overview
+related:
+  - /components/separator
+  - /components/collapsible
+  - /components/card
+  - /foundation
+---
+
+## الاستخدام {/* #usage */}
+
+تتيح اللوحات القابلة لتغيير الحجم للناس أن يقرروا كيف يتقاسم التخطيط مساحته: قائمة ملفات بجانب محرر، وشجرة مجلدات بجانب قائمة رسائل. تصفّ اللوحات في صف (أو عمود)، وتضع مقبضًا بين كل لوحتين، فيسحب الشخص المقبض، أو يركّز عليه ويستخدم مفاتيح الأسهم، ليعطي لوحة أكثر ولجارتها أقل.
+
+- **أعطِ المجموعة حجمًا.** اللوحات تتقاسم المجموعة، وحجم اللوحة جزء منها. والمجموعة بعرض وارتفاع ما يحويها، فضعها في عنصر له ارتفاع.
+- **سمِّ كل مقبض.** المقبض فاصل يقبل التركيز، وقارئ الشاشة يقرأ اسمه والحجم الذي يحمله. مرّر `aria-label` مثل «تغيير حجم الملفات»؛ وبدونه يُسمّى «تغيير حجم اللوحات»، وهو الاسم نفسه لكل مقبض.
+- **أبقِ حدًّا أدنى.** أعطِ اللوحة `minSize` كي لا يجعلها السحب غير مقروءة، ودعها تنطوي (`collapsible`) حين يكون بقية التخطيط أهم.
+
+تثبيت Resizable يثبّت أيضًا Foundation وIcon، ويضيف `@ui-sdk/react` و`@ui-sdk/core` وحزمة Hugeicons المجانية. ولا يضيف مكتبة حركة. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. العنصر ملف واحد هو `resizable.tsx`.
+
+<Callout type="note" title="المتطلبات">
+  لا بد أن يكون سجل `@okui` في `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import { Resizable, ResizableHandle, ResizablePanel } from "@/components/okui/resizable";
+
+<div className="h-64 rounded-(--ok-radius-surface) border">
+  <Resizable>
+    <ResizablePanel defaultSize={30} minSize={20}>
+      Files
+    </ResizablePanel>
+    <ResizableHandle aria-label="Resize files" />
+    <ResizablePanel>Editor</ResizablePanel>
+  </Resizable>
+</div>;
+```
+
+اللوحة التي بلا `defaultSize` تأخذ الباقي، وهو هنا 70%. المكون مبني على Resizable من UI SDK. والصادرات هي `Resizable` و`ResizablePanel` و`ResizableHandle` و`createResizableController` و`resizableStorageKey`.
+
+## مرجع الواجهة {/* #api */}
+
+### Resizable {/* #api-resizable */}
+
+المجموعة. تصفّ لوحاتها على امتداد `orientation` وتملك التخطيط.
+
+<PropsTable>
+
+| Prop             | Type                         | Default        | Description                                                                                               |
+| ---------------- | ---------------------------- | -------------- | --------------------------------------------------------------------------------------------------------- |
+| `orientation`    | `"horizontal" \| "vertical"` | `"horizontal"` | اتجاه صفّ اللوحات. الأفقية جنبًا إلى جنب، والرأسية فوق بعضها.                                               |
+| `defaultLayout`  | `number[]`                   | بلا            | حجم كل لوحة بالنسبة المئوية، بالترتيب، في البداية. أما `defaultSize` الخاصة بكل لوحة فهي ما يعرضه الخادم. |
+| `layout`         | `number[]`                   | بلا            | يتحكم بالمجموعة: نسبة واحدة لكل لوحة، بالترتيب، مجموعها 100.                                              |
+| `onLayoutChange` | `(layout, details) => void`  | بلا            | يعمل في كل إطار من السحب وعند كل مفتاح. `details.reason` يقول السبب، و`details.cancel()` يُبقي التخطيط.    |
+| `onLayoutCommit` | `(layout, details) => void`  | بلا            | يعمل مرة واحدة حين ينتهي التفاعل الذي غيّر التخطيط: يُرفع المؤشر أو يُرفع المفتاح أو تنطوي لوحة.             |
+| `autoSaveId`     | `string`                     | بلا            | يحفظ التخطيط حين يكتمل تفاعل ويستعيده في الزيارة التالية، تحت هذا المفتاح.                                |
+| `storage`        | `ResizableStorage`           | التخزين المحلي | أين يحفظ `autoSaveId`: أي شيء فيه `getItem` و`setItem`، كتخزين الجلسة أو ملف تعريف ارتباط.                |
+| `controller`     | `ResizableController`        | بلا            | يقود المجموعة من أي مكان. أنشئ واحدًا بـ `createResizableController()`.                                    |
+| `step`           | `number`                     | `1`            | كم يحرّك مفتاح السهم المقبض، بالنسبة المئوية.                                                              |
+| `largeStep`      | `number`                     | `10`           | كم يحرّكه Shift مع السهم، بالنسبة المئوية.                                                                 |
+| `disabled`       | `boolean`                    | `false`        | يثبّت كل المقابض: لا سحب ولا مفاتيح، وتخرج من ترتيب Tab.                                                   |
+| `debug`          | `boolean`                    | `false`        | يسجّل كل تغيير وسببه في الطرفية، أثناء التطوير.                                                            |
+| `className`      | `string`                     | بلا            | يُضاف إلى المجموعة، وهي `size-full` وصفّ أو عمود مرن.                                                       |
+
+</PropsTable>
+
+للمجموعة `data-orientation` و`data-disabled`، و`data-dragging` أثناء سحب مقبض. و`children` و`render` يمكن أن يكونا دالتين في حالتها: `{ orientation, disabled, dragging, layout }`.
+
+### ResizablePanel {/* #api-panel */}
+
+<PropsTable>
+
+| Prop            | Type            | Default | Description                                                                                                              |
+| --------------- | --------------- | ------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `id`            | `string`        | مولَّد    | يسمّي اللوحة للمتحكِّم ولـ `aria-controls` وللتخطيط المحفوظ. وهو `id` العنصر.                                               |
+| `defaultSize`   | `ResizableSize` | الباقي  | أين تبدأ، بالنسبة أو بوحدة: `30` و`"30%"` و`"240px"` و`"15rem"`. اللوحات التي بلا واحد تتقاسم الباقي بالتساوي.           |
+| `minSize`       | `ResizableSize` | بلا     | أصغر ما تبلغه وهي مفتوحة. والحد بـ `px` أو `rem` يثبت وتتغير المجموعة.                                                   |
+| `maxSize`       | `ResizableSize` | بلا     | أكبر ما تبلغه.                                                                                                           |
+| `collapsible`   | `boolean`       | `false` | يتيح لها أن تنطوي تحت `minSize` إلى `collapsedSize`: بسحبها أبعد من منتصف الطريق، أو بـ Enter أو نقرة مزدوجة على مقبضها. |
+| `collapsedSize` | `ResizableSize` | `0`     | الحجم الذي تنطوي إليه اللوحة القابلة للطي. عند 0 يخرج محتواها من ترتيب Tab ومن شجرة إمكانية الوصول.                      |
+| `className`     | `string`        | بلا     | يُضاف إلى اللوحة، وهي تمرّر محتواها بنفسها وتقصّه وهي مطويّة.                                                                |
+| `children`      | عقدة أو دالة    | بلا     | الدالة تستقبل `{ orientation, size, collapsed, collapsible }`. وقراءة `size` تعيد رسمها في كل إطار من السحب.             |
+
+</PropsTable>
+
+للوحة `data-collapsed` وهي مطويّة، و`--resizable-panel-size`، حصتها من المجموعة بالنسبة المئوية، وتُكتب في كل إطار من السحب دون إعادة رسم.
+
+### ResizableHandle {/* #api-handle */}
+
+<PropsTable>
+
+| Prop         | Type         | Default             | Description                                                                                    |
+| ------------ | ------------ | ------------------- | ---------------------------------------------------------------------------------------------- |
+| `withHandle` | `boolean`    | `false`             | يضع مقبضًا على الخط، فيتضح أنه يُسحب. والخط وحده هو الافتراضي.                                   |
+| `disabled`   | `boolean`    | `false`             | يثبّت هذا المقبض: لا سحب ولا مفاتيح، ويخرج من ترتيب Tab.                                        |
+| `aria-label` | `string`     | «تغيير حجم اللوحات» | اسم الفاصل، مثل «تغيير حجم الملفات». وإن لم تمرّر واحدًا فهو بلغة الصفحة.                        |
+| `className`  | `string`     | بلا                 | يُضاف إلى المقبض.                                                                               |
+| `children`   | عقدة أو دالة | المقبض، أو لا شيء   | ما تضعه بداخله يحلّ محل المقبض. والدالة تستقبل `{ orientation, disabled, dragging, hovering }`. |
+
+</PropsTable>
+
+للمقبض `data-orientation` (اتجاه المجموعة، فخطه يقطعها)، و`data-disabled` و`data-dragging` و`data-hovering`، وهو موجود ما دام المؤشر على المقبض أو في منطقة ضغطه. وكل خاصية أخرى لـ `div` تمرّ إليه.
+
+### المتحكِّم {/* #api-controller */}
+
+يعيد `createResizableController()` كائنًا تمرّره إلى مجموعة بوصفه `controller`، وتستخدمه من أي مكان.
+
+<PropsTable>
+
+| Method                          | Returns    | What it does                                                             |
+| ------------------------------- | ---------- | ------------------------------------------------------------------------ |
+| `getLayout()`                   | `number[]` | حجم كل لوحة بالنسبة المئوية، بالترتيب.                                   |
+| `setLayout(layout, options?)`   | `boolean`  | يضبط حجم كل لوحة دفعة واحدة. ويُلائم حدود اللوحات ويبلغ مجموعه 100.       |
+| `collapse(panel, options?)`     | `boolean`  | يطوي لوحة قابلة للطي، بـ `id` أو بفهرسها.                                |
+| `expand(panel, options?)`       | `boolean`  | يعيد لوحة مطويّة إلى حجمها السابق، أو إلى حدها الأدنى.                    |
+| `resize(panel, size, options?)` | `boolean`  | يغيّر حجم لوحة واحدة إلى حجم مثل `"240px"`. وتعطي جاراتها الفرق أو تأخذه. |
+| `isCollapsed(panel)`            | `boolean`  | هل اللوحة مطويّة.                                                         |
+
+</PropsTable>
+
+تعيد الكتابة `false` حين لا يتغير شيء أو يُلغى التغيير. وتغييرها يعلن السبب `imperative`.
+
+### الأسباب {/* #api-reasons */}
+
+يقول `details.reason` سبب تغيّر التخطيط: `drag` أو `step-key` (سهم أو Home أو End) أو `collapse` (طوى Enter أو نقرة مزدوجة لوحة أو أعادها) أو `resize` (تغيّر حجم المجموعة فحرّك حدٌّ بالبكسل لوحة) أو `imperative` (نداء متحكِّم).
+
+### التنسيق {/* #api-styling */}
+
+المقبض خط بعرض بكسل واحد بلون الحدود، حوله منطقة ضغط يمنحها UI SDK: 10 بكسل عرضًا على الأقل، و24 للّمس. وعند التحويم وأثناء السحب وعند تركيز لوحة المفاتيح يظهر شريط بعرض ثلاثة بكسل فوق الخط: الحد القوي عند التحويم، واللون الأساسي أثناء السحب، ولون حلقة التركيز عند التركيز. ويُرسم الشريط فوق اللوحات فلا يتحرك شيء. والمقبض، لسان صغير بست نقاط، مستدير كاستدارة عنصر تحكم: يتبع `--ok-radius-control-xs` فيصله إعداد الشكل في الثيم. والألوان من رموز الثيم. وليس للوحات حشوة ولا خلفية من عندها.
+
+## نظرة عامة {/* #overview */}
+
+لوحتان ومقبض. اسحب المقبض، أو ركّز عليه واضغط مفاتيح الأسهم. اللوحة التي بلا `defaultSize` تأخذ الباقي، و`minSize` يوقف السحب عند عرض لا تزال اللوحة مقروءة عنده.
+
+<ComponentPreview name="resizable/overview" />
+
+## الرأسي {/* #vertical */}
+
+`orientation="vertical"` يرصّ اللوحات فوق بعضها، وتحتاج المجموعة إلى ارتفاع. السهمان لأعلى ولأسفل يحرّكان المقبض. ولكل جزء `data-orientation` باتجاه المجموعة.
+
+<ComponentPreview name="resizable/vertical" />
+
+## مجموعات متداخلة {/* #nested */}
+
+مجموعة داخل لوحة تقسمها في الاتجاه الآخر: ملفات بجانب محرر، وطرفية تحت المحرر. ولكل مجموعة تخطيطها ومقابضها.
+
+<ComponentPreview name="resizable/nested" />
+
+## المقبض {/* #handle */}
+
+المقبض خط رفيع افتراضيًا، ومنطقة ضغطه بالحجم نفسه مع المقبض أو بدونه. `withHandle` يضع عليه مقبضًا يدل على أنه يُسحب ويسهّل العثور عليه. وفي مجموعة تمتد لأعلى وأسفل يُدار المقبض ربع دورة.
+
+<ComponentPreview name="resizable/handle" />
+
+## الأحجام {/* #sizes */}
+
+الحجم رقم، نسبة مئوية من المجموعة، أو نص فيه `%` أو `px` أو `rem`. وتقبل `defaultSize` و`minSize` و`maxSize` و`collapsedSize` كلتيهما. والحد بالبكسل أو rem يثبت وتتغير المجموعة، فقائمة تنقل بـ `minSize="160px"` لا تضيق أبدًا. والتغيير الذي يسببه حد يعلن السبب `resize`.
+
+<ComponentPreview name="resizable/sizes" />
+
+## التخطيط الافتراضي {/* #default-layout */}
+
+`defaultLayout` يضبط حجم كل لوحة دفعة واحدة، بالترتيب. وبدونه تتقاسم اللوحات التي بلا `defaultSize` الباقي بالتساوي.
+
+<ComponentPreview name="resizable/default-layout" />
+
+## القابلة للطي {/* #collapsible */}
+
+`collapsible` يتيح للوحة أن تنطوي تحت `minSize`. السحب أبعد من منتصف الطريق إلى الحجم المطوي يطويها، والسحب عائدًا أبعد من النقطة نفسها يفتحها عند حدها الأدنى. وEnter أو نقرة مزدوجة على مقبضها تطويها وتعيد حجمها السابق. وللوحة المطويّة `data-collapsed`.
+
+### إلى شريط {/* #collapsible-rail */}
+
+`collapsedSize` هو الحجم الذي تنطوي إليه. وشريط الأيقونات لوحة مطويّة إلى `"48px"`، ومحتواها يبقى في الصفحة.
+
+<ComponentPreview name="resizable/collapsible" />
+
+### إلى لا شيء {/* #collapsible-full */}
+
+`collapsedSize` هو 0 افتراضيًا. واللوحة المطويّة إلى 0 تخرج من ترتيب Tab ومن شجرة إمكانية الوصول، فلا شيء مخفيًا يمكن تركيزه.
+
+<ComponentPreview name="resizable/collapsible-full" />
+
+## المُتحكَّم بها {/* #controlled */}
+
+`layout` مع `onLayoutChange` يتحكمان بالمجموعة. التخطيط نسبة واحدة لكل لوحة، بالترتيب، مجموعها 100. ولكل تغيير سبب، و`details.cancel()` يُبقي التخطيط كما كان. والمجموعة المتحكَّم بها التي تتجاهل تغييرًا لا تُكمل شيئًا.
+
+<ComponentPreview name="resizable/controlled" />
+
+## الحفظ عند الانتهاء {/* #commit */}
+
+يعمل `onLayoutChange` في كل إطار من السحب. أما `onLayoutCommit` فيعمل مرة واحدة حين ينتهي التفاعل: يُرفع المؤشر أو المفتاح أو تنطوي لوحة. احفظ هنا. وEscape أثناء السحب يعيد اللوحات إلى حيث بدأت، ولا يُعتمد شيء.
+
+<ComponentPreview name="resizable/commit" />
+
+## تذكّر التخطيط {/* #persistence */}
+
+`autoSaveId` يحفظ التخطيط في `localStorage` حين يكتمل تفاعل، ويستعيده حين ترتبط المجموعة في المتصفح. ويعرض الخادم `defaultSize` لكل لوحة، فيصل التخطيط المحفوظ حين تُرطَّب الصفحة. ولكل مجموعة لوحات تخطيطها. أعطِ اللوحات `id` ليبقى التخطيط المحفوظ حين يتغير شيء آخر في الصفحة.
+
+<ComponentPreview name="resizable/persistence" />
+
+### التخزين {/* #storage */}
+
+يأخذ `storage` أي شيء فيه `getItem` و`setItem`: `sessionStorage` ليبقى التخطيط للتبويب، أو ملف تعريف ارتباط يستطيع الخادم قراءته.
+
+<ComponentPreview name="resizable/storage" />
+
+الخادم لا يقرأ `localStorage`، فلعرض التخطيط المحفوظ من أول رسم احفظه في ملف تعريف ارتباط ومرّر الأحجام عائدةً بوصفها `defaultSize` لكل لوحة. و`resizableStorageKey` يسمّي ملف التعريف، وهو مُصدَّر لملف خادم، لأن مداخل المكونات وحدات عميل:
+
+```tsx
+import { resizableStorageKey } from "@ui-sdk/core/resizable";
+import { cookies } from "next/headers";
+
+const saved = JSON.parse((await cookies()).get(resizableStorageKey("editor"))?.value ?? "{}");
+const [sidebar = 25, main = 75] = saved["sidebar,main"] ?? [];
+```
+
+```tsx
+"use client";
+
+import {
+  Resizable,
+  ResizableHandle,
+  ResizablePanel,
+  type ResizableStorage,
+} from "@/components/okui/resizable";
+
+const cookieStorage: ResizableStorage = {
+  getItem: (key) => {
+    const value = document.cookie.match(new RegExp(`(?:^|; )${key}=([^;]*)`))?.[1];
+    return value === undefined ? null : decodeURIComponent(value);
+  },
+  setItem: (key, value) => {
+    document.cookie = `${key}=${encodeURIComponent(value)}; path=/; max-age=31536000`;
+  },
+};
+
+export function Editor({ sidebar, main }: { sidebar: number; main: number }) {
+  return (
+    <Resizable autoSaveId="editor" storage={cookieStorage}>
+      <ResizablePanel id="sidebar" defaultSize={sidebar} />
+      <ResizableHandle aria-label="Resize sidebar" />
+      <ResizablePanel id="main" defaultSize={main} />
+    </Resizable>
+  );
+}
+```
+
+## المتحكِّم {/* #controller */}
+
+متحكِّم من `createResizableController()` يطوي اللوحات ويوسّعها ويغيّر حجمها من أي مكان، بـ `id` أو بالفهرس، ويقرأ التخطيط بـ `getLayout()`. وتغييراته تعلن السبب `imperative`.
+
+<ComponentPreview name="resizable/controller" />
+
+## حجم الخطوة {/* #keyboard */}
+
+`step` كم يحرّك مفتاح السهم المقبض، 1% افتراضيًا، و`largeStep` كم يحرّكه Shift مع السهم، 10% افتراضيًا. وHome وEnd يحرّكانه إلى أبعد ما تسمح به اللوحات. واللوحة عند حدها الأدنى تمرّر ما بقي من الحركة إلى اللوحة التالية.
+
+<ComponentPreview name="resizable/keyboard" />
+
+## المعطَّل {/* #disabled */}
+
+`disabled` على مقبض يثبّته في مكانه. وعلى المجموعة يثبّت كل المقابض. والمقابض المعطلة تخرج من ترتيب Tab، وتحتفظ لوحاتها بأحجامها. وعنصر `fieldset` معطل حول المجموعة يثبّت كل المقابض أيضًا.
+
+<ComponentPreview name="resizable/disabled" />
+
+## قراءة الحالة {/* #render */}
+
+يمكن أن يكون `children` اللوحة، و`className` و`render` كل جزء، دوالَّ في حالته: `size` اللوحة وهل هي `collapsed`، أو هل المقبض `dragging` أو `hovering`. وقراءة `size` أو `layout` تعيد رسم ذلك الجزء في كل إطار من السحب.
+
+<ComponentPreview name="resizable/render" />
+
+## الاتجاه {/* #direction */}
+
+تتبع المجموعة اتجاه الصفحة، أو أقرب `dir`. وفي اليمين إلى اليسار تكون اللوحة الأولى عند اليمين، ويتبع السحب المؤشر، والسهم الذي يشير نحو اللوحة الأولى يكبّرها. والأحجام هي النسب نفسها في الاتجاهين. لا شيء لتضبطه.
+
+<ComponentPreview name="resizable/direction" />
+
+## في سياق {/* #context */}
+
+### مساحة عمل {/* #context-editor */}
+
+شريط جانبي ينطوي إلى شريط أيقونات، ومحرر، وطرفية تحته تنطوي. والتخطيط يبقى بين الزيارات.
+
+<ComponentPreview name="resizable/context-editor" />
+
+### تطبيق بريد {/* #context-mail */}
+
+ثلاثة أقسام. قسم المجلدات بحجم بالبكسل، بحد أدنى وحد أعلى، والقسمان الآخران يتقاسمان الباقي.
+
+<ComponentPreview name="resizable/context-mail" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- يتبع المقبض [نمط مقسِّم النافذة](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/). وهو `separator` يقبل التركيز: `aria-valuenow` حجم اللوحة التي قبله، و`aria-valuemin` و`aria-valuemax` أبعد ما تسمح به اللوحات، و`aria-controls` يشير إلى تلك اللوحة، و`aria-orientation` يقطع المجموعة.
+- **لوحة المفاتيح.** مفاتيح الأسهم على امتداد محور المجموعة تحرّك المقبض بمقدار `step`، وShift بمقدار `largeStep`. وHome وEnd يحرّكانه إلى أبعد ما يبلغ. وEnter يطوي لوحة قابلة للطي بجانبه أو يعيدها. والمقابض المعطلة تخرج من ترتيب Tab.
+- **الأسماء.** يحتاج كل مقبض إلى اسمه الخاص، مثل «تغيير حجم الملفات». والافتراضي «تغيير حجم اللوحات» بلغة الصفحة، وهو نفسه على كل مقبض.
+- **المؤشر واللمس.** منطقة الضغط 10 بكسل عرضًا على الأقل و24 للّمس، حول خط بكسل واحد. والضغط بجانب الخط يسحبه، وسحب اللمس الذي يبدأ هناك يغيّر الحجم دون تمرير. والزر الرئيسي وحده يسحب، وEscape أثناء السحب يعيد اللوحات.
+- **التركيز.** الشريط على الخط والإطار على المقبض يستخدمان لون حلقة التركيز، وكلاهما مرئي على اللوحات.
+- **اللوحات المطويّة.** عند الحجم 0 يخرج محتوى اللوحة من ترتيب Tab ومن شجرة إمكانية الوصول.
+- **الحركة.** لا شيء يتحرك من تلقاء نفسه: اللوحات تتبع المؤشر والمفاتيح. والشريط والمقبض يغيّران اللون خلال `--ok-dur-hover`، ولا يغيّرانه إطلاقًا تحت تقليل الحركة.
+
+## RTL {/* #rtl */}
+
+يقرأ UI SDK الاتجاه من الصفحة. وفي اليمين إلى اليسار تكون اللوحة الأولى عند اليمين، والسحب نحو اليسار يكبّر اللوحة التي عند اليسار، والسهم الأيسر يكبّر اللوحة الأولى لأنه يشير نحوها. و`layout` و`defaultLayout` بترتيب اللوحات، فـ `[30, 70]` لوحة أولى بنسبة 30% في الاتجاهين. وكل الأنماط منطقية، والمقبض، وهو متماثل، لا يحتاج إلى قلب. وتسميات العربية بلغة الصفحة، بلا تباعد أحرف.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### كيف أجعل اللوحة تنطوي؟ {/* #faq-1 */}
+
+اضبط collapsible على اللوحة، وcollapsedSize على الحجم الذي تنطوي إليه، وهو 0 افتراضيًا. يطويها الناس بسحبها أبعد من منتصف الطريق إلى ذلك الحجم، أو بالضغط على Enter أو النقر المزدوج على مقبضها. ويستطيع المتحكِّم طيّها وإعادتها من الشيفرة.
+
+### هل تتذكر التخطيط بين الزيارات؟ {/* #faq-2 */}
+
+نعم، بـ autoSaveId على المجموعة. يُحفظ التخطيط في التخزين المحلي حين ينتهي تفاعل، ويُستعاد حين تُرطَّب الصفحة. أعطِ اللوحات id ليبقى حين يتغير شيء آخر في الصفحة، ومرّر storage مثل ملف تعريف ارتباط لقراءته على الخادم.
+
+### هل أستطيع تحديد حجم اللوحة بالبكسل؟ {/* #faq-3 */}
+
+نعم. الحجم نسبة مئوية، أو نص فيه %‎ أو px أو rem. والحد الأدنى أو الأقصى بالبكسل يثبت وتتغير المجموعة، فقائمة تنقل حدها الأدنى 160px لا تضيق أبدًا.
+
+### كيف أضع مجموعة رأسية داخل أفقية؟ {/* #faq-4 */}
+
+ضع مجموعة orientation فيها vertical داخل لوحة. لها مقابضها وتخطيطها، ولا تحتاج المجموعة الخارجية أن تعرف عنها شيئًا.
+
+### كيف أحرّك مقبضًا من الشيفرة؟ {/* #faq-5 */}
+
+أنشئ متحكِّمًا بـ createResizableController ومرّره إلى المجموعة، ثم استدعِ عليه resize أو setLayout أو collapse أو expand بمعرّف اللوحة أو فهرسها. وكل تغيير يشغّل onLayoutChange بالسبب imperative.
+
+### هل تعمل بالعربية؟ {/* #faq-6 */}
+
+نعم. تتبع المجموعة اتجاه الصفحة: اللوحة الأولى عند اليمين، ويتبع السحب المؤشر، وتتبع مفاتيح الأسهم الاتجاه. والتخطيطات بترتيب اللوحات، فالأرقام نفسها صحيحة في اللغتين.

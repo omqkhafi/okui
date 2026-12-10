@@ -1,0 +1,337 @@
+---
+title: Resizable
+description: A Resizable is a row or a column of panels with a handle between each two, which people drag or move with the arrow keys, with sizes in percent, px or rem and bounds on each, panels that fold to a rail, a layout that is controlled, saved or kept in storage, a controller to drive it from code, and a layout that follows the page direction.
+kind: component
+group: components
+order: 18.96
+category: display
+status: new
+item: resizable
+example: resizable/overview
+related:
+  - /components/separator
+  - /components/collapsible
+  - /components/card
+  - /foundation
+---
+
+## Usage {/* #usage */}
+
+A Resizable lets people decide how a layout shares its room: a file list beside an editor, a folder tree beside a message list. It lays panels out in a row (or a column), puts a handle between every two, and the person drags the handle, or focuses it and uses the arrow keys, to give one panel more and its neighbour less.
+
+- **Give the group a size.** The panels share the group, and a size of a panel is a part of it. The group is as wide and tall as what holds it, so put it in something with a height.
+- **Name every handle.** A handle is a focusable separator, and a screen reader reads its name and the size it holds. Pass an `aria-label` such as "Resize files"; without one it is named "Resize panels", which is the same for every handle.
+- **Keep a floor.** Give a panel a `minSize` so a drag cannot make it unreadable, and let it fold (`collapsible`) when the rest of the layout matters more.
+
+Installing Resizable also installs Foundation and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It adds no motion library. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `resizable.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Resizable, ResizableHandle, ResizablePanel } from "@/components/okui/resizable";
+
+<div className="h-64 rounded-(--ok-radius-surface) border">
+  <Resizable>
+    <ResizablePanel defaultSize={30} minSize={20}>
+      Files
+    </ResizablePanel>
+    <ResizableHandle aria-label="Resize files" />
+    <ResizablePanel>Editor</ResizablePanel>
+  </Resizable>
+</div>;
+```
+
+The panel without a `defaultSize` takes what is left, here 70%. Resizable is built on the UI SDK Resizable. The exports are `Resizable`, `ResizablePanel`, `ResizableHandle`, `createResizableController` and `resizableStorageKey`.
+
+## API reference {/* #api */}
+
+### Resizable {/* #api-resizable */}
+
+The group. It lays its panels out along `orientation` and owns the layout.
+
+<PropsTable>
+
+| Prop             | Type                         | Default        | Description                                                                                                            |
+| ---------------- | ---------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `orientation`    | `"horizontal" \| "vertical"` | `"horizontal"` | The direction the panels are laid out in. Horizontal panels sit side by side, vertical ones stack.                     |
+| `defaultLayout`  | `number[]`                   | none           | Every panel's size in percent, in order, at first. Panels with a `defaultSize` of their own are what a server renders. |
+| `layout`         | `number[]`                   | none           | Controls the group: one percentage per panel, in order, adding up to 100.                                              |
+| `onLayoutChange` | `(layout, details) => void`  | none           | Runs on every frame of a drag and on every key. `details.reason` says why and `details.cancel()` keeps the layout.     |
+| `onLayoutCommit` | `(layout, details) => void`  | none           | Runs once when the interaction that changed the layout ends: the pointer lifts, the key comes up or a panel folds.     |
+| `autoSaveId`     | `string`                     | none           | Saves the layout when an interaction completes and restores it on the next visit, under this key.                      |
+| `storage`        | `ResizableStorage`           | local storage  | Where `autoSaveId` saves: anything with `getItem` and `setItem`, such as session storage or a cookie.                  |
+| `controller`     | `ResizableController`        | none           | Drives the group from anywhere. Create one with `createResizableController()`.                                         |
+| `step`           | `number`                     | `1`            | How far an arrow key moves a handle, in percent.                                                                       |
+| `largeStep`      | `number`                     | `10`           | How far Shift with an arrow key moves a handle, in percent.                                                            |
+| `disabled`       | `boolean`                    | `false`        | Fixes every handle: no drags, no keys, and they leave the tab order.                                                   |
+| `debug`          | `boolean`                    | `false`        | Logs each change and its reason to the console, in development.                                                        |
+| `className`      | `string`                     | none           | Added to the group, which is `size-full` and a flex row or column.                                                     |
+
+</PropsTable>
+
+The group has `data-orientation`, `data-disabled` and, while a handle is dragged, `data-dragging`. `children` and `render` may be functions of its state: `{ orientation, disabled, dragging, layout }`.
+
+### ResizablePanel {/* #api-panel */}
+
+<PropsTable>
+
+| Prop            | Type             | Default   | Description                                                                                                                    |
+| --------------- | ---------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `id`            | `string`         | generated | Names the panel for the controller, for `aria-controls` and for a saved layout. It is the element's `id`.                      |
+| `defaultSize`   | `ResizableSize`  | the rest  | Where it starts, in percent or with a unit: `30`, `"30%"`, `"240px"`, `"15rem"`. Panels without one share what is left evenly. |
+| `minSize`       | `ResizableSize`  | none      | The smallest it gets while open. A bound in `px` or `rem` holds as the group resizes.                                          |
+| `maxSize`       | `ResizableSize`  | none      | The largest it gets.                                                                                                           |
+| `collapsible`   | `boolean`        | `false`   | Lets it fold below `minSize` to `collapsedSize`: by a drag past half the way, with Enter or a double click on its handle.      |
+| `collapsedSize` | `ResizableSize`  | `0`       | The size a collapsible panel folds to. At 0 its content leaves the tab order and the accessibility tree.                       |
+| `className`     | `string`         | none      | Added to the panel, which scrolls its own content and clips it while it is collapsed.                                          |
+| `children`      | node or function | none      | A function receives `{ orientation, size, collapsed, collapsible }`. Reading `size` renders it on every frame of a drag.       |
+
+</PropsTable>
+
+A panel has `data-collapsed` while it is folded, and `--resizable-panel-size`, its share of the group in percent, written on every frame of a drag without a render.
+
+### ResizableHandle {/* #api-handle */}
+
+<PropsTable>
+
+| Prop         | Type             | Default           | Description                                                                                                 |
+| ------------ | ---------------- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| `withHandle` | `boolean`        | `false`           | Puts a grip on the line, so it is plain that it can be dragged. The line alone is the default.              |
+| `disabled`   | `boolean`        | `false`           | Fixes this handle: no drags and no keys, and it leaves the tab order.                                       |
+| `aria-label` | `string`         | "Resize panels"   | The name of the separator, such as "Resize files". It is in the page's language when you do not pass one.   |
+| `className`  | `string`         | none              | Added to the handle.                                                                                        |
+| `children`   | node or function | the grip, or none | What you put inside replaces the grip. A function receives `{ orientation, disabled, dragging, hovering }`. |
+
+</PropsTable>
+
+A handle has `data-orientation` (the group's, so its line runs across it), `data-disabled`, `data-dragging` and `data-hovering`, which is present while the pointer is on the handle or within its press area. Every other prop of a `div` passes through.
+
+### The controller {/* #api-controller */}
+
+`createResizableController()` returns an object that you pass to a group as `controller`, and use from anywhere.
+
+<PropsTable>
+
+| Method                          | Returns    | What it does                                                                               |
+| ------------------------------- | ---------- | ------------------------------------------------------------------------------------------ |
+| `getLayout()`                   | `number[]` | Each panel's size in percent, in order.                                                    |
+| `setLayout(layout, options?)`   | `boolean`  | Sets every panel's size at once. It is fitted to the panels' bounds and adds up to 100.    |
+| `collapse(panel, options?)`     | `boolean`  | Folds a collapsible panel, by its `id` or its index.                                       |
+| `expand(panel, options?)`       | `boolean`  | Brings a folded panel back to the size it had, or its minimum.                             |
+| `resize(panel, size, options?)` | `boolean`  | Resizes one panel to a size such as `"240px"`. Its neighbours give or take the difference. |
+| `isCollapsed(panel)`            | `boolean`  | Whether a panel is folded.                                                                 |
+
+</PropsTable>
+
+A write returns `false` when nothing changed or the change was canceled. Its change reports the `imperative` reason.
+
+### Reasons {/* #api-reasons */}
+
+`details.reason` says why the layout changed: `drag`, `step-key` (an arrow, Home or End), `collapse` (Enter or a double click folded or restored a panel), `resize` (the group changed size and a bound in pixels moved a panel) or `imperative` (a controller call).
+
+### Styling {/* #api-styling */}
+
+The handle is a one-pixel line in the border color, with a press area around it that the UI SDK gives it: at least 10 pixels across, and 24 for touch. On hover, while dragging and on keyboard focus a bar three pixels wide shows over the line: the strong border on hover, the primary color while dragging and the focus ring color on focus. The bar is drawn over the panels, so nothing moves. The grip, a small tab with six dots, is as round as a control: it follows `--ok-radius-control-xs`, so the shape setting of the theme reaches it. Colors come from the theme's tokens. Panels have no padding or background of their own.
+
+## Overview {/* #overview */}
+
+Two panels and a handle. Drag the handle, or focus it and press the arrow keys. The panel without a `defaultSize` takes what is left, and `minSize` stops a drag at a width a panel can still be read at.
+
+<ComponentPreview name="resizable/overview" />
+
+## Vertical {/* #vertical */}
+
+`orientation="vertical"` stacks the panels, and the group needs a height. ArrowUp and ArrowDown move the handle. Every part has `data-orientation` with the group's direction.
+
+<ComponentPreview name="resizable/vertical" />
+
+## Nested groups {/* #nested */}
+
+A group inside a panel splits it the other way: files beside an editor, and a terminal under the editor. Each group has its own layout and its own handles.
+
+<ComponentPreview name="resizable/nested" />
+
+## Handle {/* #handle */}
+
+The handle is a thin line by default, and its press area is the same size with or without a grip. `withHandle` puts a grip on it, which shows that it can be dragged and makes it easier to find. On a group that runs up and down the grip is turned a quarter.
+
+<ComponentPreview name="resizable/handle" />
+
+## Sizes {/* #sizes */}
+
+A size is a number, a percentage of the group, or a string with `%`, `px` or `rem`. `defaultSize`, `minSize`, `maxSize` and `collapsedSize` all take either. A bound in pixels or rem holds as the group resizes, so a navigation with `minSize="160px"` never gets narrower. A change that a bound causes reports the `resize` reason.
+
+<ComponentPreview name="resizable/sizes" />
+
+## Default layout {/* #default-layout */}
+
+`defaultLayout` sets every panel's size at once, in order. Without it, panels without a `defaultSize` share what is left evenly.
+
+<ComponentPreview name="resizable/default-layout" />
+
+## Collapsible {/* #collapsible */}
+
+`collapsible` lets a panel fold below its `minSize`. A drag past the middle of the way to the folded size folds it, and a drag back past the same point opens it at its minimum. Enter or a double click on its handle folds it, and restores the size it had. A folded panel has `data-collapsed`.
+
+### To a rail {/* #collapsible-rail */}
+
+`collapsedSize` is the size it folds to. A rail of icons is a panel folded to `"48px"`, and its content stays in the page.
+
+<ComponentPreview name="resizable/collapsible" />
+
+### To nothing {/* #collapsible-full */}
+
+`collapsedSize` is 0 by default. A panel folded to 0 leaves the tab order and the accessibility tree, so nothing hidden can be focused.
+
+<ComponentPreview name="resizable/collapsible-full" />
+
+## Controlled {/* #controlled */}
+
+`layout` with `onLayoutChange` controls the group. The layout is one percentage per panel, in order, adding up to 100. Every change carries a reason, and `details.cancel()` keeps the layout as it was. A controlled group that ignores a change completes nothing.
+
+<ComponentPreview name="resizable/controlled" />
+
+## Saving when it ends {/* #commit */}
+
+`onLayoutChange` runs on every frame of a drag. `onLayoutCommit` runs once, when the interaction ends: the pointer lifts, the key comes up or a panel folds. Save there. Escape during a drag puts the panels back where they started, and nothing is committed.
+
+<ComponentPreview name="resizable/commit" />
+
+## Remembering the layout {/* #persistence */}
+
+`autoSaveId` saves the layout in `localStorage` when an interaction completes, and restores it when the group attaches in the browser. The server renders each panel's `defaultSize`, so the saved layout arrives when the page hydrates. Each set of panels keeps its own layout. Give the panels an `id` so the saved layout survives changes elsewhere on the page.
+
+<ComponentPreview name="resizable/persistence" />
+
+### Storage {/* #storage */}
+
+`storage` takes anything with `getItem` and `setItem`: `sessionStorage` to keep the layout for the tab, or a cookie, which a server can read.
+
+<ComponentPreview name="resizable/storage" />
+
+A server cannot read `localStorage`, so to render the saved layout on the first paint, keep it in a cookie and pass the sizes back as each panel's `defaultSize`. `resizableStorageKey` names the cookie, and it is exported for a server file, since the component entries are client modules:
+
+```tsx
+import { resizableStorageKey } from "@ui-sdk/core/resizable";
+import { cookies } from "next/headers";
+
+const saved = JSON.parse((await cookies()).get(resizableStorageKey("editor"))?.value ?? "{}");
+const [sidebar = 25, main = 75] = saved["sidebar,main"] ?? [];
+```
+
+```tsx
+"use client";
+
+import {
+  Resizable,
+  ResizableHandle,
+  ResizablePanel,
+  type ResizableStorage,
+} from "@/components/okui/resizable";
+
+const cookieStorage: ResizableStorage = {
+  getItem: (key) => {
+    const value = document.cookie.match(new RegExp(`(?:^|; )${key}=([^;]*)`))?.[1];
+    return value === undefined ? null : decodeURIComponent(value);
+  },
+  setItem: (key, value) => {
+    document.cookie = `${key}=${encodeURIComponent(value)}; path=/; max-age=31536000`;
+  },
+};
+
+export function Editor({ sidebar, main }: { sidebar: number; main: number }) {
+  return (
+    <Resizable autoSaveId="editor" storage={cookieStorage}>
+      <ResizablePanel id="sidebar" defaultSize={sidebar} />
+      <ResizableHandle aria-label="Resize sidebar" />
+      <ResizablePanel id="main" defaultSize={main} />
+    </Resizable>
+  );
+}
+```
+
+## Controller {/* #controller */}
+
+A controller from `createResizableController()` collapses, expands and resizes panels from anywhere, by `id` or by index, and reads the layout with `getLayout()`. Its changes report the `imperative` reason.
+
+<ComponentPreview name="resizable/controller" />
+
+## Step size {/* #keyboard */}
+
+`step` is how far an arrow key moves a handle, 1% by default, and `largeStep` how far Shift with an arrow key moves it, 10% by default. Home and End move it as far as the panels allow. A panel at its minimum passes the rest of a move on to the next panel.
+
+<ComponentPreview name="resizable/keyboard" />
+
+## Disabled {/* #disabled */}
+
+`disabled` on a handle fixes it in place. On the group it fixes every handle. Disabled handles leave the tab order, and their panels keep their sizes. A disabled `fieldset` around the group fixes every handle too.
+
+<ComponentPreview name="resizable/disabled" />
+
+## Reading the state {/* #render */}
+
+A panel's `children`, and the `className` and `render` of every part, can be functions of its state: the panel's `size` and whether it is `collapsed`, or whether a handle is `dragging` or `hovering`. Reading `size` or `layout` renders that part on every frame of a drag.
+
+<ComponentPreview name="resizable/render" />
+
+## Direction {/* #direction */}
+
+The group follows the page direction, or the nearest `dir`. In right-to-left the first panel is at the right, dragging follows the pointer, and the arrow that points toward the first panel makes it larger. Sizes are the same percentages in both directions. There is nothing to set.
+
+<ComponentPreview name="resizable/direction" />
+
+## In context {/* #context */}
+
+### A workspace {/* #context-editor */}
+
+A sidebar that folds to a rail, an editor, and a terminal under it that folds away. The layout is kept between visits.
+
+<ComponentPreview name="resizable/context-editor" />
+
+### A mail app {/* #context-mail */}
+
+Three panes. The folders pane is sized in pixels, with a floor and a ceiling, and the other two share what is left.
+
+<ComponentPreview name="resizable/context-mail" />
+
+## Accessibility {/* #accessibility */}
+
+- A handle follows the [window splitter pattern](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/). It is a focusable `separator`: `aria-valuenow` is the size of the panel before it, `aria-valuemin` and `aria-valuemax` are as far as the panels allow, `aria-controls` points at that panel, and `aria-orientation` runs across the group.
+- **Keyboard.** Arrow keys along the group's axis move the handle by `step`, and Shift by `largeStep`. Home and End move it as far as it goes. Enter folds or restores a collapsible panel beside it. Disabled handles leave the tab order.
+- **Names.** Each handle needs a name of its own, such as "Resize files". The default, "Resize panels", is in the page's language and the same on every handle.
+- **Pointer and touch.** The press area is at least 10 pixels across and 24 for touch, around a one-pixel line. A press beside the line drags it, and a touch drag that starts there resizes without scrolling. Only the main button drags, and Escape during a drag puts the panels back.
+- **Focus.** The bar on the line and the outline on the grip use the focus ring color, and each is visible against the panels.
+- **Folded panels.** At size 0 a panel's content leaves the tab order and the accessibility tree.
+- **Motion.** Nothing moves by itself: the panels follow the pointer and the keys. The bar and the grip change color over `--ok-dur-hover`, and not at all under reduced motion.
+
+## RTL {/* #rtl */}
+
+The UI SDK reads the direction from the page. In right-to-left the first panel is at the right, a drag toward the left makes the panel at the left larger, and ArrowLeft makes the first panel larger, since that is the way it points. `layout` and `defaultLayout` are in panel order, so `[30, 70]` is a 30% first panel in both directions. All the styles are logical, and the grip, which is symmetric, needs no mirroring. Arabic labels use the page's language, with no letter spacing.
+
+## FAQ {/* #faq */}
+
+### How do I make a panel collapse? {/* #faq-1 */}
+
+Set collapsible on the panel, and collapsedSize to the size it folds to, 0 by default. People fold it by dragging past half the way to that size, or by pressing Enter or double clicking its handle. A controller can fold and restore it from code.
+
+### Does it remember the layout between visits? {/* #faq-2 */}
+
+Yes, with autoSaveId on the group. The layout is saved in local storage when an interaction ends and restored when the page hydrates. Give the panels an id so it survives changes elsewhere on the page, and pass a storage such as a cookie to read it on the server.
+
+### Can I size a panel in pixels? {/* #faq-3 */}
+
+Yes. A size is a percentage, or a string with %, px or rem. A minimum or a maximum in pixels holds as the group resizes, so a navigation with a minimum of 160px never gets narrower.
+
+### How do I nest a vertical group inside a horizontal one? {/* #faq-4 */}
+
+Put a group with orientation set to vertical inside a panel. It has its own handles and layout, and the outer group does not need to know about it.
+
+### How do I move a handle from code? {/* #faq-5 */}
+
+Create a controller with createResizableController, pass it to the group, and call resize, setLayout, collapse or expand on it with a panel id or index. Each change runs onLayoutChange with the imperative reason.
+
+### Does it work in Arabic? {/* #faq-6 */}
+
+Yes. The group follows the page direction: the first panel is at the right, dragging follows the pointer, and the arrow keys follow the direction. Layouts are in panel order, so the same numbers are right in both languages.
