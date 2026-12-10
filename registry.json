@@ -1160,28 +1160,6 @@
       ]
     },
     {
-      "name": "dialog",
-      "type": "registry:component",
-      "title": "Dialog",
-      "description": "A task in its own space over the page: a title and a description that name it, a header, a body that scrolls between the header and the footer, and a footer whose buttons follow the page direction. Four sizes up to the whole screen, modal, trap-focus or non-modal behavior with a dim only where the page is inert, a press outside or Escape that can be refused while there is unsaved work, a corner close button, focus control, a controller with a payload for one dialog serving a whole list or opened from code with a promise, a keyboard shortcut, nested dialogs, a form that closes it with a return value, a Close action that keeps it open while a promise runs, a bottom sheet on touch screens, an alert dialog for questions that must be answered, with a destructive action that carries data-agent-confirm and a confirm helper, and an enter and exit that is a fade only under reduced motion.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
-      "files": [
-        {
-          "path": "registry/okui/components/dialog.tsx",
-          "type": "registry:component",
-          "target": "components/okui/dialog.tsx"
-        }
-      ]
-    },
-    {
       "name": "drawer",
       "type": "registry:component",
       "title": "Drawer",
@@ -1200,6 +1178,28 @@
           "path": "registry/okui/components/drawer.tsx",
           "type": "registry:component",
           "target": "components/okui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "description": "A task in its own space over the page: a title and a description that name it, a header, a body that scrolls between the header and the footer, and a footer whose buttons follow the page direction. Four sizes up to the whole screen, modal, trap-focus or non-modal behavior with a dim only where the page is inert, a press outside or Escape that can be refused while there is unsaved work, a corner close button, focus control, a controller with a payload for one dialog serving a whole list or opened from code with a promise, a keyboard shortcut, nested dialogs, a form that closes it with a return value, a Close action that keeps it open while a promise runs, a bottom sheet on touch screens, an alert dialog for questions that must be answered, with a destructive action that carries data-agent-confirm and a confirm helper, and an enter and exit that is a fade only under reduced motion.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/okui/dialog.tsx"
         }
       ]
     },
@@ -1381,6 +1381,50 @@
       ]
     },
     {
+      "name": "timeline",
+      "type": "registry:component",
+      "title": "Timeline",
+      "description": "Events in order, such as an activity feed, a changelog or the progress of an order, with one tab stop and arrow keys between them: vertical or horizontal, with the events after the line, before it or alternating, three marker sizes, a complete, current or upcoming status for each event that a screen reader also hears, icons in the markers, a feed that loads more as people scroll, details that open, an entrance that brings the events in one after another, and a controller that focuses an event from anywhere.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/timeline.tsx",
+          "type": "registry:component",
+          "target": "components/okui/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:component",
+      "title": "Scroll Area",
+      "description": "Content in a region of its own that scrolls natively, with scrollbars that follow the theme: vertical, horizontal or both with the corner, shown on hover, on scroll, when the content overflows or always, with a hide delay and three thicknesses, or the browser's own. Marks the edges the content continues past with a fade or a shade, follows the end of a chat or a log with a button back to it, scrolls from anywhere through a controller, calls back at the start and the end, and takes its start and its scrollbar from the direction of the page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/scroll-area.tsx",
+          "type": "registry:component",
+          "target": "components/okui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
       "name": "color-picker",
       "type": "registry:component",
       "title": "Color Picker",
@@ -1400,28 +1444,6 @@
           "path": "registry/okui/components/color-picker.tsx",
           "type": "registry:component",
           "target": "components/okui/color-picker.tsx"
-        }
-      ]
-    },
-    {
-      "name": "timeline",
-      "type": "registry:component",
-      "title": "Timeline",
-      "description": "Events in order, such as an activity feed, a changelog or the progress of an order, with one tab stop and arrow keys between them: vertical or horizontal, with the events after the line, before it or alternating, three marker sizes, a complete, current or upcoming status for each event that a screen reader also hears, icons in the markers, a feed that loads more as people scroll, details that open, an entrance that brings the events in one after another, and a controller that focuses an event from anywhere.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "motion@15.0.1"
-      ],
-      "registryDependencies": ["@okui/foundation"],
-      "files": [
-        {
-          "path": "registry/okui/components/timeline.tsx",
-          "type": "registry:component",
-          "target": "components/okui/timeline.tsx"
         }
       ]
     },

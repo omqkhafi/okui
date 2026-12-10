@@ -1,0 +1,196 @@
+// SPDX-License-Identifier: Apache-2.0
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+
+import {
+  createScrollAreaController,
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaRoot,
+  ScrollAreaScrollbar,
+  ScrollAreaViewport,
+} from "../../registry/okui/components/scroll-area";
+import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
+import { ar, en } from "../../registry/okui/lib/messages";
+
+const source = readFileSync("registry/okui/components/scroll-area.tsx", "utf8");
+const html = (props: Partial<React.ComponentProps<typeof ScrollArea>> = {}) =>
+  renderToStaticMarkup(
+    <ScrollArea className="h-40" {...props}>
+      <p>Content</p>
+    </ScrollArea>,
+  );
+const bars = (out: string) => out.match(/data-slot="scroll-area-scrollbar"/g)?.length ?? 0;
+
+describe("ScrollArea", () => {
+  test("a viewport holds the content, and a scrollbar with a thumb comes with it", () => {
+    const out = html();
+    expect(out).toContain('data-slot="scroll-area"');
+    expect(out).toContain('data-slot="scroll-area-viewport"');
+    expect(out).toContain('data-slot="scroll-area-content"');
+    expect(out).toContain('data-orientation="vertical"');
+    expect(bars(out)).toBe(1);
+    expect(out).not.toContain('data-slot="scroll-area-corner"');
+  });
+
+  test("orientation chooses the scrollbars, and both draws the corner", () => {
+    expect(html({ orientation: "horizontal" })).toContain('data-orientation="horizontal"');
+    expect(html({ orientation: "horizontal" })).not.toContain('data-orientation="vertical"');
+    expect(bars(html({ orientation: "horizontal" }))).toBe(1);
+    const both = html({ orientation: "both" });
+    expect(bars(both)).toBe(2);
+    expect(both).toContain('data-slot="scroll-area-corner"');
+  });
+
+  test("an axis that is not scrolled is clipped, so it cannot be scrolled sideways by accident", () => {
+    expect(html()).toContain("overflow-x-hidden!");
+    expect(html({ orientation: "horizontal" })).toContain("overflow-y-hidden!");
+    const both = html({ orientation: "both" });
+    expect(both).not.toContain("overflow-x-hidden!");
+    expect(both).not.toContain("overflow-y-hidden!");
+  });
+
+  test("native leaves the browser's own scrollbars", () => {
+    const out = html({ native: true, orientation: "both" });
+    expect(bars(out)).toBe(0);
+    expect(out).not.toContain('data-slot="scroll-area-corner"');
+    expect(out).toContain('data-slot="scroll-area-viewport"');
+  });
+
+  test("label names the viewport as a region, labelledBy points at its name", () => {
+    const named = html({ label: "Tags" });
+    expect(named).toContain('role="region"');
+    expect(named).toContain('aria-label="Tags"');
+    expect(html()).not.toContain('role="region"');
+    const by = html({ labelledBy: "heading" });
+    expect(by).toContain('role="region"');
+    expect(by).toContain('aria-labelledby="heading"');
+  });
+
+  test("viewportProps reach the viewport, such as a log role for a chat", () => {
+    const out = html({ label: "Chat", viewportProps: { role: "log" } });
+    expect(out).toContain('role="log"');
+    expect(out).not.toContain('role="region"');
+  });
+
+  test("the scrollbars sit at the inline end and the bottom, so a right-to-left page flips them", () => {
+    expect(html()).toContain("inset-inline-end:0");
+  });
+
+  test("the size is one token on the root", () => {
+    expect(html()).toContain("[--ok-scrollbar:0.75rem]");
+    expect(html({ size: "sm" })).toContain("[--ok-scrollbar:0.5rem]");
+    expect(html({ size: "lg" })).toContain("[--ok-scrollbar:1rem]");
+  });
+
+  test("the edges are a mask on the viewport, or four shades laid over the root", () => {
+    expect(html()).not.toContain("mask-image");
+    const fade = html({ edges: "fade" });
+    expect(fade).toContain("[--ok-fade:2rem]");
+    expect(fade).toContain("[mask-image:var(--ok-fade-y)]");
+    expect(fade).toContain("[--scroll-area-overflow-y-start:inherit]");
+    expect(fade).not.toContain('data-slot="scroll-area-edge"');
+    expect(html({ edges: "fade", orientation: "horizontal" })).toContain(
+      "[mask-image:var(--ok-fade-x)]",
+    );
+    expect(html({ edges: "fade", orientation: "both" })).toContain("[mask-composite:intersect]");
+    const shadow = html({ edges: "shadow" });
+    expect(shadow.match(/data-slot="scroll-area-edge"/g)?.length).toBe(2);
+    expect(
+      html({ edges: "shadow", orientation: "both" }).match(/data-slot="scroll-area-edge"/g)?.length,
+    ).toBe(4);
+    expect(shadow).not.toContain("mask-image");
+  });
+
+  test("the horizontal fade and shades turn around in a right-to-left page", () => {
+    expect(html({ edges: "fade", orientation: "horizontal" })).toContain(
+      "rtl:[--ok-fade-x:linear-gradient(to_left",
+    );
+    expect(html({ edges: "shadow", orientation: "horizontal" })).toContain("rtl:bg-linear-to-l");
+  });
+
+  test("bordered draws the frame of a surface", () => {
+    expect(html()).not.toContain("border-border");
+    const out = html({ bordered: true });
+    expect(out).toContain("border-border");
+    expect(out).toContain("rounded-(--ok-radius-surface)");
+  });
+
+  test("the button back to the end is there only when asked for, named by the page's language", () => {
+    expect(html()).not.toContain('data-slot="scroll-area-scroll-to-end"');
+    const out = html({ scrollToEndButton: true, stickToEnd: true });
+    expect(out).toContain('data-slot="scroll-area-scroll-to-end"');
+    expect(out).toContain(`aria-label="${en.scrollAreaToEnd}"`);
+    const arabic = renderToStaticMarkup(
+      <MessagesProvider lang="ar">
+        <ScrollArea scrollToEndButton className="h-40">
+          Content
+        </ScrollArea>
+      </MessagesProvider>,
+    );
+    expect(arabic).toContain(`aria-label="${ar.scrollAreaToEnd}"`);
+  });
+
+  test("a controller of your own is used, and one is made when none is given", () => {
+    const controller = createScrollAreaController();
+    expect(typeof controller.scrollToEnd).toBe("function");
+    expect(typeof controller.isAtStart).toBe("function");
+    expect(html({ controller })).toContain('data-slot="scroll-area"');
+  });
+
+  test("className reaches the root and viewportClassName the viewport", () => {
+    const out = html({
+      className: "h-72 w-56",
+      viewportClassName: "px-2",
+      contentClassName: "py-9",
+    });
+    expect(/class="[^"]*h-72 w-56[^"]*" data-slot="scroll-area"/.test(out)).toBe(true);
+    expect(/class="[^"]*px-2[^"]*" data-slot="scroll-area-viewport"/.test(out)).toBe(true);
+    expect(/class="[^"]*py-9[^"]*" data-slot="scroll-area-content"/.test(out)).toBe(true);
+  });
+});
+
+describe("the parts", () => {
+  test("compose a layout of your own", () => {
+    const out = renderToStaticMarkup(
+      <ScrollAreaRoot className="h-40">
+        <ScrollAreaViewport role="region" aria-label="Guide">
+          <ScrollAreaContent>Text</ScrollAreaContent>
+        </ScrollAreaViewport>
+        <ScrollAreaScrollbar className="w-4" />
+      </ScrollAreaRoot>,
+    );
+    expect(out).toContain('aria-label="Guide"');
+    expect(out).toContain("w-4");
+    expect(out).toContain('data-slot="scroll-area-thumb"');
+  });
+});
+
+describe("the source", () => {
+  test("uses logical sides only", () => {
+    expect(source).not.toMatch(/\b(ml|mr|pl|pr)-|text-(left|right)|rounded-[lr]\b|border-[lr]\b/);
+    expect(source).not.toMatch(/\b(left|right)-\d|\b(left|right)-\[/);
+    expect(source).toContain("end-3");
+    expect(source).toContain("start-0");
+  });
+
+  test("every corner comes from a radius token of the theme", () => {
+    const rounded = source.match(/rounded-[^\s"`]*/g) ?? [];
+    expect(rounded.length).toBeGreaterThan(0);
+    for (const value of rounded) {
+      expect(value).toMatch(/^rounded-(\(--ok-radius-[a-z-]+\)|\[inherit\])$/);
+    }
+  });
+
+  test("motion is off under reduced motion", () => {
+    const transitions = source.match(/transition[-\w[\],]*/g) ?? [];
+    expect(transitions.length).toBeGreaterThan(0);
+    expect(source.match(/motion-reduce:transition-none/g)?.length).toBeGreaterThanOrEqual(3);
+  });
+
+  test("the text of the button is in both languages", () => {
+    expect(en.scrollAreaToEnd.length).toBeGreaterThan(3);
+    expect(ar.scrollAreaToEnd).toMatch(/[؀-ۿ]/);
+  });
+});

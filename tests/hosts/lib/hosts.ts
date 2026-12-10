@@ -63,10 +63,11 @@ export const ITEMS = [
   "slider",
   "meter",
   "timeline",
+  "scroll-area",
   "resizable",
   "color-picker",
-  "select",
   "image-cropper",
+  "select",
   "separator",
   "badge",
   "avatar",
@@ -79,8 +80,8 @@ export const ITEMS = [
   "tooltip",
   "popover",
   "dialog",
-  "drawer",
   "toast",
+  "drawer",
 ] as const;
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
@@ -245,8 +246,8 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
-import { Textarea } from "${h.alias}components/okui/textarea";
 import { ImageCropper } from "${h.alias}components/okui/image-cropper";
+import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
@@ -397,19 +398,6 @@ function Probe() {
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
-      <Drawer side="end">
-        <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
-        <DrawerContent showClose>
-          <DrawerHeader>
-            <DrawerTitle>Filters</DrawerTitle>
-            <DrawerDescription>Narrow down the results.</DrawerDescription>
-          </DrawerHeader>
-          <DrawerBody>Choose what to show.</DrawerBody>
-          <DrawerFooter>
-            <DrawerClose render={<Button size="sm" />}>Done</DrawerClose>
-          </DrawerFooter>
-        </DrawerContent>
-      </Drawer>
       <AlertDialog>
         <AlertDialogTrigger render={<Button variant="destructive" />}>Delete</AlertDialogTrigger>
         <AlertDialogContent>
@@ -418,12 +406,6 @@ function Probe() {
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction destructive>Delete</AlertDialogAction>
         </AlertDialogContent>
-      <ImageCropper
-        aria-label="Probe photo"
-        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48'%3E%3Crect width='64' height='48' fill='%23ccc'/%3E%3C/svg%3E"
-        ratios
-        onSave={() => {}}
-      />
       </AlertDialog>
       <Button onClick={() => toast.success("Saved", { description: "Your changes are in." })}>Save</Button>
       <Toaster position="bottom-end" closeButton />
@@ -436,6 +418,12 @@ function Probe() {
           <ResizablePanel>Editor</ResizablePanel>
         </Resizable>
       </div>
+      <ImageCropper
+        aria-label="Probe photo"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48'%3E%3Crect width='64' height='48' fill='%23ccc'/%3E%3C/svg%3E"
+        ratios
+        onSave={() => {}}
+      />
       <Separator orientation="vertical" decorative={false} />
       <AvatarGroup aria-label="Team">
         <Avatar name="Ada Lovelace">

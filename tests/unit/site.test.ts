@@ -287,6 +287,7 @@ describe("navigation and search", () => {
         "/components/image-cropper",
         "/components/icon",
         "/components/separator",
+        "/components/scroll-area",
         "/components/badge",
         "/components/avatar",
         "/components/card",

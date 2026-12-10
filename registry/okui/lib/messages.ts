@@ -156,6 +156,9 @@ export type Messages = {
   /** What a Slider warns when a `variant` is asked of what it cannot draw: an upright inline or ruler, a range ruler, or children. */
   sliderLookFallback: string;
   meterNeedsName: string;
+  timelineNeedsName: string;
+  /** What a screen reader hears after the title of a Timeline event that has a status, in parentheses. */
+  timelineStatus: (status: "complete" | "current" | "upcoming") => string;
   treeNeedsName: string;
   /** What a Tree says when a branch starts loading its children. `label` is the branch's text. */
   treeLoading: (label: string) => string;
@@ -165,9 +168,8 @@ export type Messages = {
   treeExpanded: string;
   /** What a Tree says, on Apple platforms, when a branch closes. */
   treeCollapsed: string;
-  timelineNeedsName: string;
-  /** What a screen reader hears after the title of a Timeline event that has a status, in parentheses. */
-  timelineStatus: (status: "complete" | "current" | "upcoming") => string;
+  /** The name of the Scroll Area button that brings the view back to the end of its content. */
+  scrollAreaToEnd: string;
   /** The name of the button a Popover shows in its corner with `showClose`. */
   popoverClose: string;
   /** The name of the button a Dialog shows in its corner with `showClose`. */
@@ -186,8 +188,6 @@ export type Messages = {
   drawerHandle: string;
   /** What screen readers hear once a Drawer's Close action has been running for a second. */
   drawerPending: string;
-  /** The name of a Color picker that has no label of its own. */
-  colorPicker: string;
   /** The name of an Image cropper that has no label of its own. */
   imageCropper: string;
   /** The name of the crop area, a slider the arrow keys move. */
@@ -222,6 +222,8 @@ export type Messages = {
   imageCropperError: string;
   imageCropperChoose: string;
   imageCropperEmpty: string;
+  /** The name of a Color picker that has no label of its own. */
+  colorPicker: string;
   /** The name of a color channel, in a number input, a slider or the spoken value of the area. */
   colorChannel: Record<
     | "hue"
@@ -428,14 +430,15 @@ export const en: Messages = {
   sliderLookFallback:
     "The inline look is horizontal and the ruler look is one thumb on a horizontal track; a Slider with children keeps its default look.",
   meterNeedsName: "A Meter needs a label or an aria-label to be read by a screen reader.",
+  timelineNeedsName: "A Timeline needs an aria-label or an aria-labelledby to be a named list.",
+  timelineStatus: (status) =>
+    ({ complete: "completed", current: "in progress", upcoming: "upcoming" })[status],
   treeNeedsName: "A Tree needs an aria-label or an aria-labelledby to be named.",
   treeLoading: (label) => `Loading ${label}`,
   treeLoadFailed: (label) => `${label} did not load. Try again.`,
   treeExpanded: "Expanded",
   treeCollapsed: "Collapsed",
-  timelineNeedsName: "A Timeline needs an aria-label or an aria-labelledby to be a named list.",
-  timelineStatus: (status) =>
-    ({ complete: "completed", current: "in progress", upcoming: "upcoming" })[status],
+  scrollAreaToEnd: "Scroll to the end",
   popoverClose: "Close",
   dialogClose: "Close",
   toastRegion: "Notifications",
@@ -445,9 +448,6 @@ export const en: Messages = {
   drawerClose: "Close",
   drawerHandle: "Resize the drawer",
   drawerPending: "Still working",
-  colorPicker: "Color",
-  colorChannel: {
-    hue: "Hue",
   imageCropper: "Image cropper",
   imageCropperSelection: "Crop area",
   imageCropperSelectionValue: ({ width, height, x, y }) =>
@@ -479,6 +479,9 @@ export const en: Messages = {
   imageCropperError: "The image could not be loaded.",
   imageCropperChoose: "Choose an image",
   imageCropperEmpty: "Choose an image to start cropping.",
+  colorPicker: "Color",
+  colorChannel: {
+    hue: "Hue",
     saturation: "Saturation",
     brightness: "Brightness",
     lightness: "Lightness",
@@ -683,14 +686,15 @@ export const ar: Messages = {
   sliderLookFallback:
     "الشكل المضمَّن أفقي، والمسطرة مقبض واحد على مسار أفقي، والشريط الذي له أبناء يبقى على شكله الافتراضي.",
   meterNeedsName: "يحتاج المقياس (Meter) إلى label أو aria-label ليقرأه قارئ الشاشة.",
+  timelineNeedsName:
+    "يحتاج الخط الزمني (Timeline) إلى aria-label أو aria-labelledby ليكون قائمة لها اسم.",
+  timelineStatus: (status) => ({ complete: "مكتمل", current: "جارٍ", upcoming: "قادم" })[status],
   treeNeedsName: "تحتاج الشجرة (Tree) إلى aria-label أو aria-labelledby لتُسمّى.",
   treeLoading: (label) => `جارٍ تحميل ${label}`,
   treeLoadFailed: (label) => `تعذّر تحميل ${label}. حاول مرة أخرى.`,
   treeExpanded: "مفتوح",
   treeCollapsed: "مغلق",
-  timelineNeedsName:
-    "يحتاج الخط الزمني (Timeline) إلى aria-label أو aria-labelledby ليكون قائمة لها اسم.",
-  timelineStatus: (status) => ({ complete: "مكتمل", current: "جارٍ", upcoming: "قادم" })[status],
+  scrollAreaToEnd: "الانتقال إلى النهاية",
   popoverClose: "إغلاق",
   dialogClose: "إغلاق",
   toastRegion: "الإشعارات",
@@ -700,10 +704,6 @@ export const ar: Messages = {
   drawerClose: "إغلاق",
   drawerHandle: "تغيير حجم الدرج",
   drawerPending: "ما زال العمل جاريًا",
-  colorPicker: "اللون",
-  colorChannel: {
-    hue: "الصبغة",
-    saturation: "التشبّع",
   imageCropper: "قص الصورة",
   imageCropperSelection: "منطقة القص",
   imageCropperSelectionValue: ({ width, height, x, y }) =>
@@ -735,6 +735,10 @@ export const ar: Messages = {
   imageCropperError: "تعذّر تحميل الصورة.",
   imageCropperChoose: "اختر صورة",
   imageCropperEmpty: "اختر صورة لتبدأ القص.",
+  colorPicker: "اللون",
+  colorChannel: {
+    hue: "الصبغة",
+    saturation: "التشبّع",
     brightness: "السطوع",
     lightness: "الإضاءة",
     chroma: "النقاء",

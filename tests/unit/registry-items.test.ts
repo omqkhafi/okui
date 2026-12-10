@@ -34,10 +34,11 @@ describe("registry items", () => {
         "slider",
         "meter",
         "timeline",
+        "scroll-area",
         "resizable",
         "color-picker",
-        "calendar",
         "image-cropper",
+        "calendar",
         "card",
         "checkbox",
         "collapsible",
@@ -66,8 +67,8 @@ describe("registry items", () => {
         "tooltip",
         "popover",
         "dialog",
-        "drawer",
         "toast",
+        "drawer",
         ...themeItems().map((item) => item.name),
       ].sort(),
     );
@@ -334,7 +335,6 @@ describe("registry items", () => {
     ]);
   });
 
-  test("the blocked-press hook ships with the foundation, for Switch and Toggle to reuse", () => {
   test("image-cropper depends on the foundation, icon, button, loader and toggle, and installs one file", () => {
     expect(byName["image-cropper"]?.registryDependencies).toEqual([
       "@okui/foundation",
@@ -353,6 +353,7 @@ describe("registry items", () => {
     ]);
   });
 
+  test("the blocked-press hook ships with the foundation, for Switch and Toggle to reuse", () => {
     expect(byName["foundation"]?.files?.map((file) => file.target)).toContain(
       "hooks/okui/use-blocked-press.ts",
     );
