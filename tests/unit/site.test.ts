@@ -288,6 +288,7 @@ describe("navigation and search", () => {
         "/components/collapsible",
         "/components/accordion",
         "/components/heatmap",
+        "/components/matrix",
         "/components/skeleton",
         "/components/loader",
         "/components/tooltip",

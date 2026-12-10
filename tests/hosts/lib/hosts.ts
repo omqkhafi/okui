@@ -57,6 +57,7 @@ export const ITEMS = [
   "slot-picker",
   "heat",
   "heatmap",
+  "matrix",
   "select",
   "separator",
   "badge",

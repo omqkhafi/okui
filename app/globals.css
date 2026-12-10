@@ -1663,6 +1663,9 @@
   .stage-canvas > [data-slot="slot-picker"] {
     max-inline-size: 40rem;
   }
+  .stage-canvas > [data-slot="matrix"] {
+    max-inline-size: 36rem;
+  }
   .stage-canvas > [data-slot="heatmap"] {
     max-inline-size: 52rem;
   }

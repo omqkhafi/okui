@@ -41,6 +41,7 @@ describe("registry items", () => {
         "foundation",
         "heat",
         "heatmap",
+        "matrix",
         "icon",
         "input",
         "label",

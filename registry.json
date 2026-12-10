@@ -1148,6 +1148,24 @@
       ]
     },
     {
+      "name": "matrix",
+      "type": "registry:component",
+      "title": "Matrix",
+      "description": "A grid of rows and columns with a color for each cell, like months across years or hours across weekdays. Each cell is shaded by the size of its value, with a scale that tells above zero from below it, values in the cells, a total for each row, a loading state and cells that can be chosen with the arrow keys.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/heat"],
+      "files": [
+        {
+          "path": "registry/okui/components/matrix.tsx",
+          "type": "registry:component",
+          "target": "components/okui/matrix.tsx"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:component",
       "title": "Select",
