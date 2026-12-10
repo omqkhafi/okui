@@ -100,7 +100,7 @@ const FILLED = [
 const soften = (fill: string) => FILLED.map((selector) => `${selector}:${fill}`).join(" ");
 const VARIANT: Record<TagInputVariant, string> = {
   outline: "has-[[data-slot=combobox-chip]]:bg-input/50",
-  soft: `border-transparent bg-foreground/8 hover:border-transparent hover:bg-foreground/12 ${soften("bg-foreground/8")}`,
+  soft: `border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] ${soften("bg-muted")}`,
   bare: `rounded-none border-transparent bg-transparent px-0 shadow-none hover:border-transparent hover:bg-transparent ${soften("bg-transparent")}`,
 };
 

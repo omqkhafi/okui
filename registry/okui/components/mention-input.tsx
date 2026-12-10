@@ -228,7 +228,7 @@ const tokensIn = (value: TokenInputValue): Token[] =>
 // element, and a mention is a part of its content.
 const VARIANT: Record<FieldVariant, string> = {
   outline: "",
-  soft: "border-transparent bg-foreground/8 hover:border-transparent hover:bg-foreground/12 not-data-empty:bg-foreground/8",
+  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] not-data-empty:bg-muted",
   bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent not-data-empty:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:text-destructive",
 };
 

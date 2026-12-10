@@ -157,7 +157,7 @@ const POPUP = [
 
 // The buttons of the header are as tall as the swatch, and sit the same distance from the edge.
 const HEAD_BUTTON =
-  "size-7 bg-foreground/8 [--ok-btn-icon:1rem] [--ok-radius-self:var(--ok-radius-control-sm)]";
+  "size-7 bg-foreground/10 [--ok-btn-icon:1rem] [--ok-radius-self:var(--ok-radius-control-sm)]";
 
 // The popup follows the look of the field, as the popup of a Select does: `soft` has no edge and a
 // filled surface, `bare` has neither an edge nor a shadow.
@@ -178,7 +178,7 @@ const TRIGGER_VARIANT: Record<FieldVariant, string> = {
   outline: buttonVariants({ variant: "outline" }),
   soft: cn(
     buttonVariants({ variant: "ghost" }),
-    "border-transparent bg-foreground/8 hover:bg-foreground/12",
+    "border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)]",
   ),
   bare: buttonVariants({ variant: "ghost" }),
 };
@@ -549,7 +549,7 @@ function ColorPickerEyeDropper({ className, ...props }: EyeDropperProps) {
       aria-label={messages.colorEyeDropper}
       className={cn(
         buttonVariants({ variant: "ghost", size: "icon-sm" }),
-        "size-8 bg-foreground/8 [--ok-btn-icon:1.125rem] data-unsupported:hidden",
+        "size-8 bg-foreground/10 [--ok-btn-icon:1.125rem] data-unsupported:hidden",
         className,
       )}
       {...props}

@@ -216,7 +216,7 @@ describe("Select looks", () => {
     const soft = server(roles({ variant: "soft" }));
     expect(soft).toContain('data-variant="soft"');
     expect(soft).toContain("border-transparent");
-    expect(soft).toContain("bg-foreground/8");
+    expect(soft).toContain("bg-muted");
     const bare = server(roles({ variant: "bare" }));
     expect(bare).toContain('data-variant="bare"');
     expect(bare).toContain("bg-transparent");
@@ -231,7 +231,7 @@ describe("Select looks", () => {
       </Select>,
     );
     expect(html).toContain('data-variant="soft"');
-    expect(html).toContain("has-[input:not(:placeholder-shown)]:bg-foreground/8");
+    expect(html).toContain("has-[input:not(:placeholder-shown)]:bg-muted");
   });
 });
 

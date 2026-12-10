@@ -29,7 +29,7 @@ const VARIANT = {
   // its lift carry the state. The tint is of the text color, so it shows on a page, a card or a
   // popup alike.
   soft: [
-    "bg-foreground/8 [--ok-seg-fill:var(--background)] [--ok-seg-line:transparent]",
+    "bg-muted [--ok-seg-fill:var(--background)] [--ok-seg-line:transparent]",
     "[--ok-seg-on:var(--foreground)] [--ok-seg-lift:0_1px_2px_0_rgb(0_0_0/0.08)]",
   ].join(" "),
   // An edge around an empty track, and the accent under the choice, which has its own edge: the
@@ -45,7 +45,7 @@ const VARIANT = {
   ].join(" "),
   // A tinted track and the primary color under the choice, for a state that must not be missed.
   solid: [
-    "bg-foreground/8 [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)]",
+    "bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)]",
     "[--ok-seg-on:var(--primary-foreground)] [--ok-seg-lift:none]",
   ].join(" "),
 } as const;

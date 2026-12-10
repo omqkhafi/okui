@@ -169,7 +169,7 @@ describe("ColorPicker", () => {
     const outline = html({ popover: true, label: "Accent" });
     const soft = html({ popover: true, label: "Accent", variant: "soft" });
     const bare = html({ popover: true, label: "Accent", variant: "bare" });
-    expect(soft).toContain("bg-foreground/8");
+    expect(soft).toContain("bg-muted");
     expect(soft).not.toBe(outline);
     expect(bare).not.toBe(outline);
     // The popup itself only exists while open, so its source is what is checked.
@@ -195,7 +195,7 @@ describe("ColorPicker", () => {
 
   test("the fields take variant and focusRing like every field", () => {
     const outline = html({ channels: true });
-    expect(html({ channels: true, variant: "soft" })).toContain("bg-foreground/8");
+    expect(html({ channels: true, variant: "soft" })).toContain("bg-muted");
     expect(html({ channels: true, variant: "bare" })).not.toBe(outline);
     expect(html({ channels: true, focusRing: true })).not.toBe(outline);
   });

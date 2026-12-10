@@ -279,14 +279,14 @@ describe("the page size select and the page field", () => {
   });
 
   test("take the look of a field from fieldVariant and focusRing, and their own props", () => {
-    expect(withSizes({ fieldVariant: "soft" })).toContain("bg-foreground/8");
+    expect(withSizes({ fieldVariant: "soft" })).toContain("bg-muted");
     expect(withSizes({ focusRing: true })).not.toBe(withSizes());
     const own = renderToStaticMarkup(
       <Pagination pageCount={9} fieldVariant="outline">
         <PaginationGoto variant="soft" />
       </Pagination>,
     );
-    expect(own).toContain("bg-foreground/8");
+    expect(own).toContain("bg-muted");
     const size = renderToStaticMarkup(
       <Pagination total={99} defaultPageSize={20}>
         <PaginationPageSize sizes={[20, 40]} variant="bare" />

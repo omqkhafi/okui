@@ -129,16 +129,16 @@ describe("Segmented", () => {
     expect(html({ size: "lg" })).toContain('data-size="lg"');
   });
 
-  test("four looks that differ, and soft is a tint of the text color", () => {
+  test("four looks that differ, and soft is a solid muted track", () => {
     const [outline, soft, bare, solid] = (["outline", "soft", "bare", "solid"] as const).map(
       (variant) => html({ variant }),
     );
     expect(new Set([outline, soft, bare, solid]).size).toBe(4);
-    expect(soft).toContain("bg-foreground/8");
-    expect(soft).not.toMatch(/(?<![:-])bg-(muted|secondary)(?![\w/-])/);
+    expect(soft).toContain("bg-muted");
+    expect(soft).not.toContain("bg-foreground/8");
     expect(outline).toContain("ring-(--ok-edge)");
     expect(bare).not.toContain("ring-(--ok-edge)");
-    expect(bare).not.toContain("bg-foreground/8");
+    expect(bare).not.toContain("bg-muted");
     expect(solid).toContain("[--ok-seg-fill:var(--primary)]");
     expect(solid).toContain("[--ok-seg-on:var(--primary-foreground)]");
   });

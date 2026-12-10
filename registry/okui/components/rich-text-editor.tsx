@@ -111,7 +111,7 @@ type Host = "fixed" | "floating";
 
 const VARIANT: Record<FieldVariant, string> = {
   outline: "",
-  soft: "border-transparent bg-foreground/8 hover:border-transparent hover:bg-foreground/12 data-filled:bg-foreground/8",
+  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted",
   bare: "rounded-none border-0 bg-transparent shadow-none hover:bg-transparent data-filled:bg-transparent",
 };
 
@@ -160,10 +160,10 @@ const CONTENT = [
   "[&_blockquote]:border-s-2 [&_blockquote]:border-(--ok-edge) [&_blockquote]:ps-4 [&_blockquote]:text-muted-foreground",
   "[&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-2 [&_a]:decoration-foreground/50 hover:[&_a]:decoration-foreground [&_a]:cursor-pointer",
   "[&_code]:rounded-(--ok-radius-control-xs) [&_code]:bg-foreground/10 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em]",
-  "[&_pre]:overflow-x-auto [&_pre]:rounded-(--ok-radius-control) [&_pre]:bg-foreground/8 [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-sm [&_pre]:text-start [&_pre]:[direction:ltr] [&_pre_code]:bg-transparent [&_pre_code]:p-0",
+  "[&_pre]:overflow-x-auto [&_pre]:rounded-(--ok-radius-control) [&_pre]:bg-foreground/10 [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-sm [&_pre]:text-start [&_pre]:[direction:ltr] [&_pre_code]:bg-transparent [&_pre_code]:p-0",
   "[&_hr]:my-4 [&_hr]:border-0 [&_hr]:border-t [&_hr]:border-(--ok-edge)",
   "[&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-(--ok-radius-control)",
-  "[&_table]:w-full [&_table]:table-fixed [&_table]:border-collapse [&_th]:border [&_td]:border [&_th]:border-(--ok-edge) [&_td]:border-(--ok-edge) [&_th]:bg-foreground/8 [&_th]:p-2 [&_td]:p-2 [&_th]:text-start [&_td]:align-top [&_th]:font-semibold [&_td>p]:my-0 [&_th>p]:my-0 [&_.selectedCell]:bg-foreground/12",
+  "[&_table]:w-full [&_table]:table-fixed [&_table]:border-collapse [&_th]:border [&_td]:border [&_th]:border-(--ok-edge) [&_td]:border-(--ok-edge) [&_th]:bg-foreground/10 [&_th]:p-2 [&_td]:p-2 [&_th]:text-start [&_td]:align-top [&_th]:font-semibold [&_td>p]:my-0 [&_th>p]:my-0 [&_.selectedCell]:bg-foreground/12",
   "[&_.is-empty]:before:pointer-events-none [&_.is-empty]:before:float-start [&_.is-empty]:before:h-0 [&_.is-empty]:before:text-muted-foreground [&_.is-empty]:before:content-[attr(data-placeholder)]",
   "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-solid [&_.ProseMirror-selectednode]:outline-(--ok-ring-color)",
   "[&_.ProseMirror-gapcursor:after]:border-foreground",
@@ -772,7 +772,7 @@ function RichTextEditor({
         <div
           data-slot="rich-text-editor-toolbar"
           className={cn(
-            "shrink-0 border-b border-(--ok-edge)/60",
+            "shrink-0 border-b border-(--ok-edge)/25",
             variant === "bare" && "border-(--ok-edge)",
           )}
           // A press on a tool must not take the focus from the text, or the selection it acts on
@@ -831,7 +831,7 @@ function RichTextEditor({
       {showFooter ? (
         <div
           data-slot="rich-text-editor-footer"
-          className="flex shrink-0 items-center justify-between gap-3 border-t border-(--ok-edge)/60 px-3 py-1.5 text-xs text-muted-foreground tabular-nums"
+          className="flex shrink-0 items-center justify-between gap-3 border-t border-(--ok-edge)/25 px-3 py-1.5 text-xs text-muted-foreground tabular-nums"
         >
           <span>
             {text.words(counts.words)} · {text.characters(counts.characters)}

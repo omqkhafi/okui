@@ -26,7 +26,7 @@ export type DateFieldVariant = "outline" | "soft" | "bare";
 // specific. A bare field has no edge to color, so an invalid one turns its text red instead.
 export const DATE_VARIANT: Record<DateFieldVariant, string> = {
   outline: "",
-  soft: "border-transparent bg-foreground/8 hover:border-transparent hover:bg-foreground/12 data-readonly:bg-transparent",
+  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-readonly:bg-transparent",
   bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent data-[problem]:text-destructive [&:has([data-problem])]:text-destructive",
 };
 

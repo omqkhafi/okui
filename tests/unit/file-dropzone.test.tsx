@@ -779,7 +779,7 @@ describe("FileDropzone on the server", () => {
     expect(server(<FileDropzone aria-label="x" focusRing />)).toContain(
       "outline:var(--ok-ring-width)",
     );
-    expect(server(<FileDropzone aria-label="x" variant="soft" />)).toContain("bg-foreground/8");
+    expect(server(<FileDropzone aria-label="x" variant="soft" />)).toContain("bg-muted");
   });
 });
 
@@ -859,9 +859,7 @@ describe("FileDropzone contrast, in light and dark", () => {
     for (const share of [
       "bg-input/30",
       "bg-input/50",
-      "bg-foreground/8",
       "bg-foreground/10",
-      "bg-foreground/12",
       "data-drag-reject:bg-destructive/10",
       "[--ok-edge:var(--border-strong,var(--border))]",
     ]) {

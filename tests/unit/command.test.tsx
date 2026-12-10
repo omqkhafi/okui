@@ -200,7 +200,7 @@ describe("the look follows the fields", () => {
     expect(outline).toContain("bg-popover");
     const soft = classesOf(tag(server(basic({ variant: "soft" })), "command"));
     expect(soft).toContain("border-transparent");
-    expect(soft).toContain("bg-foreground/8");
+    expect(soft).toContain("bg-muted");
     const bare = classesOf(tag(server(basic({ variant: "bare" })), "command"));
     expect(bare).toContain("border-transparent");
     expect(bare).toContain("bg-transparent");

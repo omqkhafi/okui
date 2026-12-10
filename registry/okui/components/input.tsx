@@ -80,7 +80,7 @@ type Variant = "outline" | "soft" | "bare";
 // the ring color on its edge when focused.
 const VARIANT: Record<Variant, string> = {
   outline: "",
-  soft: "border-transparent bg-foreground/8 hover:border-transparent hover:bg-foreground/12 data-filled:bg-foreground/8",
+  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted",
   bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent data-filled:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:text-destructive",
 };
 
@@ -991,7 +991,7 @@ const inputGroupVariants = cva(
 // win over `soft`: their classes are more specific.
 const GROUP_VARIANT: Record<Variant, string> = {
   outline: "",
-  soft: "border-transparent bg-foreground/8 hover:border-transparent hover:bg-foreground/12 has-[[data-filled]]:bg-foreground/8",
+  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] has-[[data-filled]]:bg-muted",
   bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent has-[[aria-invalid=true],[data-invalid]]:text-destructive",
 };
 

@@ -326,7 +326,7 @@ describe("InlineEdit with the editor open", () => {
 
   test("the look and the focus ring follow the field rules", () => {
     const soft = server(<InlineEdit label="x" defaultValue="a" defaultEditing variant="soft" />);
-    expect(soft).toContain("bg-foreground/8");
+    expect(soft).toContain("bg-muted");
     const ringed = server(
       <FieldLookProvider variant="soft" focusRing>
         <InlineEdit label="x" defaultValue="a" defaultEditing />
@@ -522,7 +522,7 @@ const ratio = (a: Oklch, b: Oklch) => {
 describe("InlineEdit contrast, in light and dark", () => {
   test("the tints the button takes are the shares the test mixes", () => {
     expect(source).toContain("hover:bg-foreground/4");
-    expect(source).toContain("hover:bg-foreground/8");
+    expect(source).toContain("hover:bg-muted");
     expect(source).toContain("hover:bg-foreground/6");
     expect(source).toContain("[--ok-edge:var(--border-strong,var(--border))]");
   });

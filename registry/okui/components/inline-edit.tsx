@@ -226,7 +226,7 @@ const TEXT_FIT = "py-0 pb-0.5";
 // The same three looks as Input, drawn on the button as far as it needs them: `bare` has no box.
 const VIEW_VARIANT: Record<Variant, string> = {
   outline: "hover:border-(--ok-edge) hover:bg-foreground/4 focus-visible:border-transparent",
-  soft: "hover:bg-foreground/8",
+  soft: "hover:bg-muted",
   bare: "border-0 px-0 hover:bg-foreground/6",
 };
 

@@ -93,7 +93,7 @@ const SURFACE = [
 // Which look it has, as the other fields do: the edge, a fill with no edge, or no box.
 const VARIANT: Record<FieldVariant, string> = {
   outline: "",
-  soft: "border-transparent bg-foreground/8",
+  soft: "border-transparent bg-muted",
   bare: "border-transparent bg-transparent",
 };
 

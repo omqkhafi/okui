@@ -226,7 +226,7 @@ const SIZE: Record<
 // The three looks of a field on the box that draws the edge, as an Input Group has them.
 const VARIANT: Record<FieldVariant, string> = {
   outline: "",
-  soft: "border-transparent bg-foreground/8 hover:border-transparent hover:bg-foreground/12 has-[[data-filled]]:bg-foreground/8",
+  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] has-[[data-filled]]:bg-muted",
   bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent",
 };
 

@@ -106,7 +106,7 @@ const BOX = [
 const VARIANT: Record<FieldVariant, string> = {
   outline:
     "border-dashed border-(--ok-edge) bg-input/30 hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50",
-  soft: "border-dashed border-transparent bg-foreground/8 hover:bg-foreground/12 data-filled:bg-foreground/8",
+  soft: "border-dashed border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted",
   bare: "border-dashed border-transparent bg-transparent hover:bg-foreground/5",
 };
 
@@ -184,7 +184,7 @@ const TRIGGER_FULL =
   "ok-text flex cursor-pointer flex-col items-center gap-[inherit] border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none after:absolute after:inset-0 after:content-[''] focus-visible:outline-none disabled:cursor-not-allowed";
 
 const ICON_BOX =
-  "grid shrink-0 place-items-center rounded-(--ok-radius-control) bg-foreground/8 text-muted-foreground motion-safe:transition-[transform,background-color,color] motion-safe:duration-(--ok-dur-hover)";
+  "grid shrink-0 place-items-center rounded-(--ok-radius-control) bg-foreground/10 text-muted-foreground motion-safe:transition-[transform,background-color,color] motion-safe:duration-(--ok-dur-hover)";
 
 const KIND_ICON: Record<FileKind, IconSvgElement> = {
   image: Image01Icon,
@@ -211,7 +211,7 @@ const ROW_INLINE =
 const NOT_YET: (sentence: string) => void = () => {};
 
 const THUMB =
-  "grid shrink-0 place-items-center overflow-hidden rounded-[max(2px,calc(var(--ok-radius-control)-9px))] bg-foreground/8 text-muted-foreground";
+  "grid shrink-0 place-items-center overflow-hidden rounded-[max(2px,calc(var(--ok-radius-control)-9px))] bg-foreground/10 text-muted-foreground";
 
 const noop = () => () => {};
 
