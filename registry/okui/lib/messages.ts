@@ -95,6 +95,34 @@ export type Messages = {
   done: string;
   tryAgain: string;
   confirmByPerson: string;
+  /** The question of a Confirm Morph that has no prompt of its own. */
+  confirmMorphPrompt: string;
+  /** The name of its Confirm button when it has no `confirmLabel`. */
+  confirmMorphConfirm: string;
+  /** The name of its Cancel button. */
+  confirmMorphCancel: string;
+  /** Shown beside the spinner while the action runs. */
+  confirmMorphPending: string;
+  /** The result when the action worked. */
+  confirmMorphDone: string;
+  /** The result when the action failed. */
+  confirmMorphError: string;
+  /** The button that runs a failed action again. */
+  confirmMorphRetry: string;
+  /** The button that reverses a finished action. */
+  confirmMorphUndo: string;
+  /** Shown beside the spinner while an undo runs. */
+  confirmMorphUndoing: string;
+  /** Said when the question opens; `{prompt}` is the question and `{confirm}` the Confirm button. */
+  confirmMorphAsk: string;
+  /** The same for a Confirm that has to be held. */
+  confirmMorphAskHold: string;
+  /** The hint a screen reader gets after the name of a Confirm button that has to be held. */
+  confirmMorphHold: string;
+  /** Said when Confirm was let go before the hold was complete. */
+  confirmMorphHoldShort: string;
+  /** Said with the result when it can be undone. */
+  confirmMorphUndoAvailable: string;
   iconButtonNeedsLabel: string;
   groupNeedsLabel: string;
   floatGroupNeedsLabel: string;
@@ -161,34 +189,6 @@ export type Messages = {
   /** Said by a password field when it matches, or does not match, the one it is to repeat. */
   passwordMatches: string;
   passwordMismatch: string;
-  /** The question of a Confirm Morph that has no prompt of its own. */
-  confirmMorphPrompt: string;
-  /** The name of its Confirm button when it has no `confirmLabel`. */
-  confirmMorphConfirm: string;
-  /** The name of its Cancel button. */
-  confirmMorphCancel: string;
-  /** Shown beside the spinner while the action runs. */
-  confirmMorphPending: string;
-  /** The result when the action worked. */
-  confirmMorphDone: string;
-  /** The result when the action failed. */
-  confirmMorphError: string;
-  /** The button that runs a failed action again. */
-  confirmMorphRetry: string;
-  /** The button that reverses a finished action. */
-  confirmMorphUndo: string;
-  /** Shown beside the spinner while an undo runs. */
-  confirmMorphUndoing: string;
-  /** Said when the question opens; `{prompt}` is the question and `{confirm}` the Confirm button. */
-  confirmMorphAsk: string;
-  /** The same for a Confirm that has to be held. */
-  confirmMorphAskHold: string;
-  /** The hint a screen reader gets after the name of a Confirm button that has to be held. */
-  confirmMorphHold: string;
-  /** Said when Confirm was let go before the hold was complete. */
-  confirmMorphHoldShort: string;
-  /** Said with the result when it can be undone. */
-  confirmMorphUndoAvailable: string;
   /** Said by a password field whose strength is below the one asked for, and one whose rules are not all met. */
   passwordWeak: string;
   passwordRules: string;
@@ -449,36 +449,6 @@ export type Messages = {
   emptyStateNoDataDescription: string;
   emptyStateErrorTitle: string;
   emptyStateErrorDescription: string;
-  /** The Signature Pad: its name, its two states, the hint on the baseline and the buttons. */
-  signatureLabel: string;
-  signatureNone: string;
-  signatureSigned: string;
-  signatureHint: string;
-  signatureUndo: string;
-  signatureRedo: string;
-  signatureClear: string;
-  signatureInkGroup: string;
-  signatureInkInk: string;
-  signatureInkBlue: string;
-  signatureInkViolet: string;
-  signatureInkRed: string;
-  signatureWidthGroup: string;
-  signatureWidthFine: string;
-  signatureWidthMedium: string;
-  signatureWidthBold: string;
-  signatureSavePng: string;
-  signatureSaveSvg: string;
-  /** The keys of the pad, read out when it is focused. */
-  signatureKeys: string;
-  signatureAdded: string;
-  signatureCleared: string;
-  signatureUndone: string;
-  signatureRedone: string;
-  signatureRequired: string;
-  signatureTypeInstead: string;
-  signatureDrawInstead: string;
-  signatureTypeLabel: string;
-  signatureTypePlaceholder: string;
   emptyStateOfflineTitle: string;
   emptyStateOfflineDescription: string;
   emptyStateNoAccessTitle: string;
@@ -634,38 +604,6 @@ export type Messages = {
   heatmapNoData: string;
   /** The low end of a Heatmap's legend. */
   heatmapLess: string;
-  /** The high end of a Heatmap's legend. */
-  heatmapMore: string;
-  /** The name of a quarter above its block, `n` from 1 to 4. */
-  heatmapQuarter: (n: number) => string;
-  /** What a Heatmap says while its data is on the way. */
-  heatmapLoading: string;
-  dateBefore: (date: string) => string;
-  dateAfter: (date: string) => string;
-  timeBefore: (time: string) => string;
-  timeAfter: (time: string) => string;
-  datePresets: string;
-  presetToday: string;
-  presetTomorrow: string;
-  presetYesterday: string;
-  presetNextWeek: string;
-  presetLast7Days: string;
-  presetLast30Days: string;
-  presetThisMonth: string;
-  presetLastMonth: string;
-  /** What a select shows while nothing is chosen. */
-  selectPlaceholder: string;
-  /** Shown in a list when nothing matches, and said when the search finds none. */
-  noResults: string;
-  /** How many results the search found; `{n}` is the count. */
-  resultsCount: string;
-  /** The row of a multiple select that chooses every item. */
-  selectAll: string;
-  /** The name of the button of a select that empties the choice. */
-  clearSelection: string;
-  /** What a multiple select writes for the choices it does not name; `{n}` is how many. */
-  selectedMore: string;
-  createOption: string;
   /** Words of the Rich Text Editor. */
   richText: {
     /** The name of the editing surface when the page gives it none. */
@@ -739,10 +677,52 @@ export type Messages = {
     limit: (count: number, max: number) => string;
     limitReached: string;
   };
+  /** The high end of a Heatmap's legend. */
+  heatmapMore: string;
+  /** The name of a quarter above its block, `n` from 1 to 4. */
+  heatmapQuarter: (n: number) => string;
+  /** What a Heatmap says while its data is on the way. */
+  heatmapLoading: string;
+  dateBefore: (date: string) => string;
+  dateAfter: (date: string) => string;
+  timeBefore: (time: string) => string;
+  timeAfter: (time: string) => string;
+  datePresets: string;
+  presetToday: string;
+  presetTomorrow: string;
+  presetYesterday: string;
+  presetNextWeek: string;
+  presetLast7Days: string;
+  presetLast30Days: string;
+  presetThisMonth: string;
+  presetLastMonth: string;
+  /** What a select shows while nothing is chosen. */
+  selectPlaceholder: string;
+  /** Shown in a list when nothing matches, and said when the search finds none. */
+  noResults: string;
+  /** How many results the search found; `{n}` is the count. */
+  resultsCount: string;
+  /** The heading over the recent searches an Expanding Search offers before anything is typed. */
+  expandingSearchRecent: string;
+  /** The name of the list of results of an Expanding Search. */
+  expandingSearchResults: string;
+  /** The tip under "No results" in an Expanding Search. */
+  expandingSearchEmptyHint: string;
+  /** Shown in the list of an Expanding Search whose results failed to load. */
+  expandingSearchError: string;
+  /** The row of a multiple select that chooses every item. */
+  selectAll: string;
+  /** The name of the button of a select that empties the choice. */
+  clearSelection: string;
+  /** What a multiple select writes for the choices it does not name; `{n}` is how many. */
+  selectedMore: string;
+  createOption: string;
   removeChip: string;
   showOptions: string;
   /** Said when a choice is taken out of a multiple select; `{label}` is its name. */
   selectRemoved: string;
+  /** Said when a Morph Select takes a choice; `{label}` is its name. */
+  morphSelectChosen: string;
   /** The name of the list of addresses an email Input suggests. */
   emailSuggestions: string;
   /** The name of the list of words a text Input suggests. */
@@ -858,6 +838,20 @@ export const en: Messages = {
   done: "Done",
   tryAgain: "Try again",
   confirmByPerson: "A person must confirm this action",
+  confirmMorphPrompt: "Are you sure?",
+  confirmMorphConfirm: "Confirm",
+  confirmMorphCancel: "Cancel",
+  confirmMorphPending: "Working…",
+  confirmMorphDone: "Done",
+  confirmMorphError: "Couldn’t finish",
+  confirmMorphRetry: "Retry",
+  confirmMorphUndo: "Undo",
+  confirmMorphUndoing: "Restoring…",
+  confirmMorphAsk: "{prompt} Choose {confirm}, or press Escape to cancel.",
+  confirmMorphAskHold: "{prompt} Press and hold {confirm}, or press Escape to cancel.",
+  confirmMorphHold: "Press and hold",
+  confirmMorphHoldShort: "Hold longer to confirm",
+  confirmMorphUndoAvailable: "Undo is available",
   iconButtonNeedsLabel: "An icon-only Button needs an aria-label.",
   groupNeedsLabel: "A ButtonGroup needs an aria-label or aria-labelledby.",
   floatGroupNeedsLabel: "A FloatGroup needs an aria-label or aria-labelledby.",
@@ -900,8 +894,6 @@ export const en: Messages = {
   scrubSet: (text) => `Set to ${text}`,
   scrubCanceled: (text) => `Back to ${text}`,
   showPassword: "Show password",
-  /** Said when a Morph Select takes a choice; `{label}` is its name. */
-  morphSelectChosen: string;
   capsLockOn: "Caps Lock is on",
   generatePassword: "Generate a password",
   copyPassword: "Copy the password",
@@ -1094,14 +1086,6 @@ export const en: Messages = {
   emptyStateNoResultsTitle: "No results found",
   emptyStateNoResultsDescription: "Try a shorter search, or clear the filters.",
   emptyStateNoDataTitle: "Nothing here yet",
-  /** The heading over the recent searches an Expanding Search offers before anything is typed. */
-  expandingSearchRecent: string;
-  /** The name of the list of results of an Expanding Search. */
-  expandingSearchResults: string;
-  /** The tip under "No results" in an Expanding Search. */
-  expandingSearchEmptyHint: string;
-  /** Shown in the list of an Expanding Search whose results failed to load. */
-  expandingSearchError: string;
   emptyStateNoDataDescription: "When there is something to show, it will appear here.",
   emptyStateErrorTitle: "Something went wrong",
   emptyStateErrorDescription: "This could not be loaded. Try again in a moment.",
@@ -1221,6 +1205,93 @@ export const en: Messages = {
   colorGrade: { aaa: "AAA", aa: "AA", aaLarge: "AA large", fail: "Fails" },
   heatmapNoData: "No data",
   heatmapLess: "Less",
+  richText: {
+    label: "Rich text editor",
+    placeholder: "Write something…",
+    toolbar: "Formatting",
+    loading: "Loading the editor",
+    tools: {
+      undo: "Undo",
+      redo: "Redo",
+      block: "Text style",
+      bold: "Bold",
+      italic: "Italic",
+      underline: "Underline",
+      strike: "Strikethrough",
+      code: "Inline code",
+      subscript: "Subscript",
+      superscript: "Superscript",
+      link: "Link",
+      bulletList: "Bulleted list",
+      orderedList: "Numbered list",
+      taskList: "Task list",
+      outdent: "Decrease indent",
+      indent: "Increase indent",
+      blockquote: "Quote",
+      codeBlock: "Code block",
+      horizontalRule: "Divider",
+      align: "Alignment",
+      direction: "Text direction",
+      image: "Image",
+      table: "Table",
+      clear: "Clear formatting",
+    },
+    blocks: {
+      paragraph: "Paragraph",
+      heading1: "Heading 1",
+      heading2: "Heading 2",
+      heading3: "Heading 3",
+      heading4: "Heading 4",
+    },
+    alignments: {
+      start: "Align to start",
+      center: "Center",
+      end: "Align to end",
+      justify: "Justify",
+    },
+    directions: { ltr: "Left to right", rtl: "Right to left", auto: "Automatic" },
+    table: {
+      insert: "Insert table",
+      rowAfter: "Add row below",
+      columnAfter: "Add column after",
+      deleteRow: "Delete row",
+      deleteColumn: "Delete column",
+      headerRow: "Toggle header row",
+      delete: "Delete table",
+    },
+    link: {
+      title: "Link",
+      address: "Address",
+      text: "Text",
+      placeholder: "https://example.com",
+      apply: "Apply",
+      remove: "Remove link",
+      added: "Link added",
+      removed: "Link removed",
+      problems: {
+        empty: "Enter an address",
+        invalid: "That is not a valid address",
+        protocol: "That kind of link is not allowed",
+      },
+    },
+    image: {
+      title: "Image",
+      address: "Image address",
+      alt: "Description",
+      insert: "Insert",
+      upload: "Upload a file",
+      uploading: "Uploading…",
+      failed: "The upload failed. Try again.",
+      invalid: "Enter an address that starts with https://",
+      added: "Image added",
+    },
+    on: (name) => `${name} on`,
+    off: (name) => `${name} off`,
+    words: (count) => `${enCount.format(count)} ${count === 1 ? "word" : "words"}`,
+    characters: (count) => `${enCount.format(count)} ${count === 1 ? "character" : "characters"}`,
+    limit: (count, max) => `${enCount.format(count)} / ${enCount.format(max)}`,
+    limitReached: "Character limit reached",
+  },
   heatmapMore: "More",
   heatmapQuarter: (n) => `Q${enCount.format(n)}`,
   heatmapLoading: "Loading",
@@ -1240,27 +1311,18 @@ export const en: Messages = {
   selectPlaceholder: "Select an option",
   noResults: "No results",
   resultsCount: "{n} results",
+  expandingSearchRecent: "Recent",
+  expandingSearchResults: "Search results",
+  expandingSearchEmptyHint: "Try a shorter word or check the spelling.",
+  expandingSearchError: "The search failed. Try again.",
   selectAll: "Select all",
-  confirmMorphPrompt: "Are you sure?",
-  confirmMorphConfirm: "Confirm",
-  confirmMorphCancel: "Cancel",
-  confirmMorphPending: "Working…",
-  confirmMorphDone: "Done",
-  confirmMorphError: "Couldn’t finish",
-  confirmMorphRetry: "Retry",
-  confirmMorphUndo: "Undo",
-  confirmMorphUndoing: "Restoring…",
-  confirmMorphAsk: "{prompt} Choose {confirm}, or press Escape to cancel.",
-  confirmMorphAskHold: "{prompt} Press and hold {confirm}, or press Escape to cancel.",
-  confirmMorphHold: "Press and hold",
-  confirmMorphHoldShort: "Hold longer to confirm",
-  confirmMorphUndoAvailable: "Undo is available",
   clearSelection: "Clear selection",
   selectedMore: "{n} more",
   createOption: "Create “{query}”",
   removeChip: "Remove {label}",
   showOptions: "Show options",
   selectRemoved: "{label} removed",
+  morphSelectChosen: "{label} selected",
   emailSuggestions: "Email suggestions",
   inputSuggestions: "Suggestions",
   tagInputLabel: "Tags",
@@ -1367,6 +1429,20 @@ export const ar: Messages = {
   done: "تم",
   tryAgain: "حاول مرة أخرى",
   confirmByPerson: "يجب أن يؤكد شخص هذا الإجراء",
+  confirmMorphPrompt: "هل أنت متأكد؟",
+  confirmMorphConfirm: "تأكيد",
+  confirmMorphCancel: "إلغاء",
+  confirmMorphPending: "جارٍ التنفيذ…",
+  confirmMorphDone: "تم",
+  confirmMorphError: "تعذّر الإكمال",
+  confirmMorphRetry: "إعادة المحاولة",
+  confirmMorphUndo: "تراجع",
+  confirmMorphUndoing: "جارٍ الاستعادة…",
+  confirmMorphAsk: "{prompt} اختر {confirm} أو اضغط Esc للإلغاء.",
+  confirmMorphAskHold: "{prompt} اضغط مطوّلًا على {confirm} أو اضغط Esc للإلغاء.",
+  confirmMorphHold: "اضغط مطوّلًا",
+  confirmMorphHoldShort: "أطل الضغط للتأكيد",
+  confirmMorphUndoAvailable: "التراجع متاح",
   iconButtonNeedsLabel: "يحتاج الزر الذي يحوي أيقونة فقط إلى aria-label.",
   groupNeedsLabel: "تحتاج مجموعة الأزرار إلى aria-label أو aria-labelledby.",
   floatGroupNeedsLabel: "تحتاج المجموعة العائمة إلى aria-label أو aria-labelledby.",
@@ -1374,93 +1450,6 @@ export const ar: Messages = {
   toggleGroupNeedsLabel: "تحتاج مجموعة أزرار التبديل إلى aria-label أو aria-labelledby.",
   toolbarNeedsLabel: "يحتاج شريط الأدوات إلى aria-label أو aria-labelledby.",
   segmentedNeedsName:
-  richText: {
-    label: "Rich text editor",
-    placeholder: "Write something…",
-    toolbar: "Formatting",
-    loading: "Loading the editor",
-    tools: {
-      undo: "Undo",
-      redo: "Redo",
-      block: "Text style",
-      bold: "Bold",
-      italic: "Italic",
-      underline: "Underline",
-      strike: "Strikethrough",
-      code: "Inline code",
-      subscript: "Subscript",
-      superscript: "Superscript",
-      link: "Link",
-      bulletList: "Bulleted list",
-      orderedList: "Numbered list",
-      taskList: "Task list",
-      outdent: "Decrease indent",
-      indent: "Increase indent",
-      blockquote: "Quote",
-      codeBlock: "Code block",
-      horizontalRule: "Divider",
-      align: "Alignment",
-      direction: "Text direction",
-      image: "Image",
-      table: "Table",
-      clear: "Clear formatting",
-    },
-    blocks: {
-      paragraph: "Paragraph",
-      heading1: "Heading 1",
-      heading2: "Heading 2",
-      heading3: "Heading 3",
-      heading4: "Heading 4",
-    },
-    alignments: {
-      start: "Align to start",
-      center: "Center",
-      end: "Align to end",
-      justify: "Justify",
-    },
-    directions: { ltr: "Left to right", rtl: "Right to left", auto: "Automatic" },
-    table: {
-      insert: "Insert table",
-      rowAfter: "Add row below",
-      columnAfter: "Add column after",
-      deleteRow: "Delete row",
-      deleteColumn: "Delete column",
-      headerRow: "Toggle header row",
-      delete: "Delete table",
-    },
-    link: {
-      title: "Link",
-      address: "Address",
-      text: "Text",
-      placeholder: "https://example.com",
-      apply: "Apply",
-      remove: "Remove link",
-      added: "Link added",
-      removed: "Link removed",
-      problems: {
-        empty: "Enter an address",
-        invalid: "That is not a valid address",
-        protocol: "That kind of link is not allowed",
-      },
-    },
-    image: {
-      title: "Image",
-      address: "Image address",
-      alt: "Description",
-      insert: "Insert",
-      upload: "Upload a file",
-      uploading: "Uploading…",
-      failed: "The upload failed. Try again.",
-      invalid: "Enter an address that starts with https://",
-      added: "Image added",
-    },
-    on: (name) => `${name} on`,
-    off: (name) => `${name} off`,
-    words: (count) => `${enCount.format(count)} ${count === 1 ? "word" : "words"}`,
-    characters: (count) => `${enCount.format(count)} ${count === 1 ? "character" : "characters"}`,
-    limit: (count, max) => `${enCount.format(count)} / ${enCount.format(max)}`,
-    limitReached: "Character limit reached",
-  },
     "يحتاج المقسَّم (Segmented) إلى aria-label أو aria-labelledby أو تسمية Field ليُعرف اسمه.",
   segmentedItemNeedsLabel: "يحتاج عنصر المقسَّم الذي يحوي أيقونة فقط إلى aria-label.",
   badgeNeedsLabel: "تحتاج الشارة التي تحوي أيقونة فقط إلى aria-label.",
@@ -1519,35 +1508,6 @@ export const ar: Messages = {
   ruleNumber: "رقم",
   ruleSymbol: "رمز",
   ruleMet: "مستوفى",
-  signatureLabel: "Signature",
-  signatureNone: "No signature",
-  signatureSigned: "Signed",
-  signatureHint: "Sign here",
-  signatureUndo: "Undo",
-  signatureRedo: "Redo",
-  signatureClear: "Clear",
-  signatureInkGroup: "Ink color",
-  signatureInkInk: "Black ink",
-  signatureInkBlue: "Blue ink",
-  signatureInkViolet: "Violet ink",
-  signatureInkRed: "Red ink",
-  signatureWidthGroup: "Pen width",
-  signatureWidthFine: "Fine",
-  signatureWidthMedium: "Medium",
-  signatureWidthBold: "Bold",
-  signatureSavePng: "Save PNG",
-  signatureSaveSvg: "Save SVG",
-  signatureKeys:
-    "Draw with a mouse, a finger or a pen. Press Control or Command Z to undo, add Shift to redo, and Delete to clear.",
-  signatureAdded: "Signature added",
-  signatureCleared: "Signature cleared",
-  signatureUndone: "Undone",
-  signatureRedone: "Redone",
-  signatureRequired: "Please sign before you continue.",
-  signatureTypeInstead: "Can't draw? Type your name instead",
-  signatureDrawInstead: "Draw instead",
-  signatureTypeLabel: "Type your name",
-  signatureTypePlaceholder: "Full name",
   ruleUnmet: "غير مستوفى",
   verificationCode: "رمز التحقق",
   resendCode: "إعادة إرسال الرمز",
@@ -1651,7 +1611,6 @@ export const ar: Messages = {
   // The noun follows the count it comes after: one and two have a word of their own, three to ten
   // take the plural, and from eleven on it is singular again.
   ratingStars: (value, max) => {
-  morphSelectChosen: "{label} selected",
     const category = arCount.category(max);
     const noun =
       category === "one"
@@ -1878,6 +1837,107 @@ export const ar: Messages = {
   colorGrade: { aaa: "AAA", aa: "AA", aaLarge: "AA للنص الكبير", fail: "لا يجتاز" },
   heatmapNoData: "لا بيانات",
   heatmapLess: "أقل",
+  richText: {
+    label: "محرر النصوص الغنية",
+    placeholder: "اكتب شيئًا…",
+    toolbar: "التنسيق",
+    loading: "جارٍ تحميل المحرر",
+    tools: {
+      undo: "تراجع",
+      redo: "إعادة",
+      block: "نمط النص",
+      bold: "غامق",
+      italic: "مائل",
+      underline: "تسطير",
+      strike: "يتوسطه خط",
+      code: "كود مضمّن",
+      subscript: "تحت السطر",
+      superscript: "فوق السطر",
+      link: "رابط",
+      bulletList: "قائمة نقطية",
+      orderedList: "قائمة مرقمة",
+      taskList: "قائمة مهام",
+      outdent: "تقليل الإزاحة",
+      indent: "زيادة الإزاحة",
+      blockquote: "اقتباس",
+      codeBlock: "كتلة كود",
+      horizontalRule: "فاصل",
+      align: "المحاذاة",
+      direction: "اتجاه النص",
+      image: "صورة",
+      table: "جدول",
+      clear: "مسح التنسيق",
+    },
+    blocks: {
+      paragraph: "فقرة",
+      heading1: "عنوان 1",
+      heading2: "عنوان 2",
+      heading3: "عنوان 3",
+      heading4: "عنوان 4",
+    },
+    alignments: {
+      start: "محاذاة إلى البداية",
+      center: "توسيط",
+      end: "محاذاة إلى النهاية",
+      justify: "ضبط",
+    },
+    directions: {
+      ltr: "من اليسار إلى اليمين",
+      rtl: "من اليمين إلى اليسار",
+      auto: "تلقائي",
+    },
+    table: {
+      insert: "إدراج جدول",
+      rowAfter: "إضافة صف بعده",
+      columnAfter: "إضافة عمود بعده",
+      deleteRow: "حذف الصف",
+      deleteColumn: "حذف العمود",
+      headerRow: "تبديل صف الرأس",
+      delete: "حذف الجدول",
+    },
+    link: {
+      title: "رابط",
+      address: "العنوان",
+      text: "النص",
+      placeholder: "https://example.com",
+      apply: "تطبيق",
+      remove: "إزالة الرابط",
+      added: "أُضيف الرابط",
+      removed: "أُزيل الرابط",
+      problems: {
+        empty: "اكتب عنوانًا",
+        invalid: "هذا ليس عنوانًا صالحًا",
+        protocol: "هذا النوع من الروابط غير مسموح",
+      },
+    },
+    image: {
+      title: "صورة",
+      address: "عنوان الصورة",
+      alt: "الوصف",
+      insert: "إدراج",
+      upload: "رفع ملف",
+      uploading: "جارٍ الرفع…",
+      failed: "تعذّر الرفع. حاول مرة أخرى.",
+      invalid: "اكتب عنوانًا يبدأ بـ https://",
+      added: "أُضيفت الصورة",
+    },
+    on: (name) => `${name}: مفعّل`,
+    off: (name) => `${name}: غير مفعّل`,
+    words: (count) => {
+      const category = arCount.category(count);
+      if (category === "one") return "كلمة واحدة";
+      if (category === "two") return "كلمتان";
+      return `${arCount.format(count)} ${category === "few" ? "كلمات" : "كلمة"}`;
+    },
+    characters: (count) => {
+      const category = arCount.category(count);
+      if (category === "one") return "حرف واحد";
+      if (category === "two") return "حرفان";
+      return `${arCount.format(count)} ${category === "few" ? "أحرف" : "حرفًا"}`;
+    },
+    limit: (count, max) => `${arCount.format(count)} / ${arCount.format(max)}`,
+    limitReached: "بلغتَ الحد الأقصى من الأحرف",
+  },
   heatmapMore: "أكثر",
   heatmapQuarter: (n) => `الربع ${arCount.format(n)}`,
   heatmapLoading: "جارٍ التحميل",
@@ -1897,6 +1957,10 @@ export const ar: Messages = {
   selectPlaceholder: "اختر خيارًا",
   noResults: "لا توجد نتائج",
   resultsCount: "{n} نتائج",
+  expandingSearchRecent: "الأخيرة",
+  expandingSearchResults: "نتائج البحث",
+  expandingSearchEmptyHint: "جرّب كلمة أقصر أو راجع الإملاء.",
+  expandingSearchError: "تعذّر البحث. حاول مرة أخرى.",
   selectAll: "تحديد الكل",
   clearSelection: "مسح الاختيار",
   selectedMore: "{n} أخرى",
@@ -1904,6 +1968,7 @@ export const ar: Messages = {
   removeChip: "إزالة {label}",
   showOptions: "إظهار الخيارات",
   selectRemoved: "أُزيل {label}",
+  morphSelectChosen: "تم اختيار {label}",
   emailSuggestions: "اقتراحات البريد الإلكتروني",
   inputSuggestions: "اقتراحات",
   tagInputLabel: "الوسوم",
@@ -2021,10 +2086,6 @@ export const ar: Messages = {
     badInput: { number: "أدخل رقمًا صحيحًا", other: "أدخل قيمة صالحة" },
   },
 };
-  expandingSearchRecent: "Recent",
-  expandingSearchResults: "Search results",
-  expandingSearchEmptyHint: "Try a shorter word or check the spelling.",
-  expandingSearchError: "The search failed. Try again.",
 
 export type Locale = "ar" | "en";
 
@@ -2060,152 +2121,3 @@ function merge(base: Record<string, unknown>, changes: Record<string, unknown>) 
   }
   return merged;
 }
-  confirmMorphPrompt: "هل أنت متأكد؟",
-  confirmMorphConfirm: "تأكيد",
-  confirmMorphCancel: "إلغاء",
-  confirmMorphPending: "جارٍ التنفيذ…",
-  confirmMorphDone: "تم",
-  confirmMorphError: "تعذّر الإكمال",
-  confirmMorphRetry: "إعادة المحاولة",
-  confirmMorphUndo: "تراجع",
-  confirmMorphUndoing: "جارٍ الاستعادة…",
-  confirmMorphAsk: "{prompt} اختر {confirm} أو اضغط Esc للإلغاء.",
-  confirmMorphAskHold: "{prompt} اضغط مطوّلًا على {confirm} أو اضغط Esc للإلغاء.",
-  confirmMorphHold: "اضغط مطوّلًا",
-  confirmMorphHoldShort: "أطل الضغط للتأكيد",
-  confirmMorphUndoAvailable: "التراجع متاح",
-  expandingSearchRecent: "الأخيرة",
-  expandingSearchResults: "نتائج البحث",
-  expandingSearchEmptyHint: "جرّب كلمة أقصر أو راجع الإملاء.",
-  expandingSearchError: "تعذّر البحث. حاول مرة أخرى.",
-  signatureLabel: "التوقيع",
-  richText: {
-    label: "محرر النصوص الغنية",
-    placeholder: "اكتب شيئًا…",
-    toolbar: "التنسيق",
-    loading: "جارٍ تحميل المحرر",
-    tools: {
-      undo: "تراجع",
-      redo: "إعادة",
-      block: "نمط النص",
-      bold: "غامق",
-      italic: "مائل",
-      underline: "تسطير",
-      strike: "يتوسطه خط",
-      code: "كود مضمّن",
-      subscript: "تحت السطر",
-      superscript: "فوق السطر",
-      link: "رابط",
-      bulletList: "قائمة نقطية",
-      orderedList: "قائمة مرقمة",
-      taskList: "قائمة مهام",
-      outdent: "تقليل الإزاحة",
-      indent: "زيادة الإزاحة",
-      blockquote: "اقتباس",
-      codeBlock: "كتلة كود",
-      horizontalRule: "فاصل",
-      align: "المحاذاة",
-      direction: "اتجاه النص",
-      image: "صورة",
-      table: "جدول",
-      clear: "مسح التنسيق",
-    },
-    blocks: {
-      paragraph: "فقرة",
-      heading1: "عنوان 1",
-      heading2: "عنوان 2",
-      heading3: "عنوان 3",
-      heading4: "عنوان 4",
-    },
-    alignments: {
-      start: "محاذاة إلى البداية",
-      center: "توسيط",
-      end: "محاذاة إلى النهاية",
-      justify: "ضبط",
-    },
-    directions: {
-      ltr: "من اليسار إلى اليمين",
-      rtl: "من اليمين إلى اليسار",
-      auto: "تلقائي",
-    },
-    table: {
-      insert: "إدراج جدول",
-      rowAfter: "إضافة صف بعده",
-      columnAfter: "إضافة عمود بعده",
-      deleteRow: "حذف الصف",
-      deleteColumn: "حذف العمود",
-      headerRow: "تبديل صف الرأس",
-      delete: "حذف الجدول",
-    },
-    link: {
-      title: "رابط",
-      address: "العنوان",
-      text: "النص",
-      placeholder: "https://example.com",
-      apply: "تطبيق",
-      remove: "إزالة الرابط",
-      added: "أُضيف الرابط",
-      removed: "أُزيل الرابط",
-      problems: {
-        empty: "اكتب عنوانًا",
-        invalid: "هذا ليس عنوانًا صالحًا",
-        protocol: "هذا النوع من الروابط غير مسموح",
-      },
-    },
-    image: {
-      title: "صورة",
-      address: "عنوان الصورة",
-      alt: "الوصف",
-      insert: "إدراج",
-      upload: "رفع ملف",
-      uploading: "جارٍ الرفع…",
-      failed: "تعذّر الرفع. حاول مرة أخرى.",
-      invalid: "اكتب عنوانًا يبدأ بـ https://",
-      added: "أُضيفت الصورة",
-    },
-    on: (name) => `${name}: مفعّل`,
-    off: (name) => `${name}: غير مفعّل`,
-    words: (count) => {
-      const category = arCount.category(count);
-      if (category === "one") return "كلمة واحدة";
-      if (category === "two") return "كلمتان";
-      return `${arCount.format(count)} ${category === "few" ? "كلمات" : "كلمة"}`;
-    },
-    characters: (count) => {
-      const category = arCount.category(count);
-      if (category === "one") return "حرف واحد";
-      if (category === "two") return "حرفان";
-      return `${arCount.format(count)} ${category === "few" ? "أحرف" : "حرفًا"}`;
-    },
-    limit: (count, max) => `${arCount.format(count)} / ${arCount.format(max)}`,
-    limitReached: "بلغتَ الحد الأقصى من الأحرف",
-  },
-  signatureNone: "لا يوجد توقيع",
-  signatureSigned: "تم التوقيع",
-  signatureHint: "وقّع هنا",
-  signatureUndo: "تراجع",
-  signatureRedo: "إعادة",
-  signatureClear: "مسح",
-  signatureInkGroup: "لون الحبر",
-  signatureInkInk: "حبر أسود",
-  signatureInkBlue: "حبر أزرق",
-  signatureInkViolet: "حبر بنفسجي",
-  signatureInkRed: "حبر أحمر",
-  signatureWidthGroup: "سماكة القلم",
-  signatureWidthFine: "رفيع",
-  signatureWidthMedium: "متوسط",
-  signatureWidthBold: "عريض",
-  signatureSavePng: "حفظ PNG",
-  signatureSaveSvg: "حفظ SVG",
-  signatureKeys:
-    "ارسم بالفأرة أو بإصبعك أو بالقلم. اضغط Ctrl أو ⌘ مع Z للتراجع، وأضف Shift للإعادة، واضغط Delete للمسح.",
-  signatureAdded: "أُضيف التوقيع",
-  signatureCleared: "تم مسح التوقيع",
-  signatureUndone: "تم التراجع",
-  signatureRedone: "تمت الإعادة",
-  signatureRequired: "وقّع قبل المتابعة.",
-  signatureTypeInstead: "لا تستطيع الرسم؟ اكتب اسمك بدلًا من ذلك",
-  signatureDrawInstead: "ارسم بدلًا من ذلك",
-  signatureTypeLabel: "اكتب اسمك",
-  signatureTypePlaceholder: "الاسم الكامل",
-  morphSelectChosen: "تم اختيار {label}",

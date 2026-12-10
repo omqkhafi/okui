@@ -1800,9 +1800,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
+      "dependencies": ["@hugeicons/core-free-icons@4.4.0"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/button",

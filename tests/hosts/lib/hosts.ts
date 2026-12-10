@@ -75,15 +75,14 @@ export const ITEMS = [
   "resizable",
   "color-picker",
   "image-cropper",
+  "file-dropzone",
   "signature-pad",
   "select",
   "morph-select",
   "tag-input",
   "inline-edit",
-  "separator",
-  "file-dropzone",
   "rich-text-editor",
-  "signature-pad",
+  "separator",
   "badge",
   "avatar",
   "card",
@@ -98,6 +97,7 @@ export const ITEMS = [
   "menu",
   "dialog",
   "command",
+  "expanding-search",
   "trigger-menu",
   "mention-input",
   "alert",
@@ -108,7 +108,6 @@ export const ITEMS = [
   "announcement-bar",
   "drawer",
 ] as const;
-  "expanding-search",
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
 // installed after it.
@@ -272,27 +271,29 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigg
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "${h.alias}components/okui/popover";
 import { Menu, MenuCheckboxItem, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger, Menubar } from "${h.alias}components/okui/menu";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "${h.alias}components/okui/command";
+import { ExpandingSearch } from "${h.alias}components/okui/expanding-search";
 import { TriggerMenu, TriggerMenuInput } from "${h.alias}components/okui/trigger-menu";
 import { MentionInput } from "${h.alias}components/okui/mention-input";
 import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { UndoToaster, undoToast } from "${h.alias}components/okui/undo-toast";
 import { EmptyState } from "${h.alias}components/okui/empty-state";
-import { InlineEdit } from "${h.alias}components/okui/inline-edit";
 import { MorphSelect } from "${h.alias}components/okui/morph-select";
 import { TagInput } from "${h.alias}components/okui/tag-input";
 import { ScrubInput } from "${h.alias}components/okui/scrub-input";
-import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
 import { InlineEdit } from "${h.alias}components/okui/inline-edit";
 import { RichTextEditor } from "${h.alias}components/okui/rich-text-editor";
+import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { ImageCropper } from "${h.alias}components/okui/image-cropper";
+import { FileDropzone } from "${h.alias}components/okui/file-dropzone";
 import { SignaturePad } from "${h.alias}components/okui/signature-pad";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
-import { ExpandingSearch } from "${h.alias}components/okui/expanding-search";
+import { ConfirmMorph } from "${h.alias}components/okui/confirm-morph";
 import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "${h.alias}components/okui/toolbar";
+import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button-group";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
 import { EASE_OUT } from "${h.alias}lib/okui/motion";
@@ -305,13 +306,9 @@ function Probe() {
   return (
     <div data-ease={EASE_OUT.join(",")}>
       <button
-import { FileDropzone } from "${h.alias}components/okui/file-dropzone";
-import { SignaturePad } from "${h.alias}components/okui/signature-pad";
         type="button"
-import { ConfirmMorph } from "${h.alias}components/okui/confirm-morph";
         className="ok-press ok-focus-ring ok-hover ok-text"
         onClick={() => emit("press", { source: "pointer" })}
-import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button-group";
       >
         <Icon icon={ArrowLeft01Icon} aria-label={messages.done} />
       </button>
@@ -394,6 +391,7 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
         </FieldGroup>
       </form>
       <Toggle variant="outline" size="sm" aria-label="Pin" />
+      <ConfirmMorph label="Delete" prompt="Delete this?" variant="destructive" onConfirm={() => {}} />
       <Float anchor="container" aria-label="Float">
         <FloatButton aria-label="Add" />
       </Float>
@@ -409,8 +407,14 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
         <ToolbarToggleGroup aria-label="Style" multiple>
           <ToolbarToggleItem value="bold">Bold</ToolbarToggleItem>
         </ToolbarToggleGroup>
-      <ConfirmMorph label="Delete" prompt="Delete this?" variant="destructive" onConfirm={() => {}} />
       </Toolbar>
+      <ExpandingButtonGroup
+        aria-label="Actions"
+        items={[
+          { id: "reply", label: "Reply", icon: <span aria-hidden>R</span> },
+          { id: "archive", label: "Archive", doneLabel: "Archived", icon: <span aria-hidden>A</span> },
+        ]}
+      />
       <Separator />
       <Skeleton className="h-4 w-24" />
       <Skeleton animation="pulse" className="size-8 rounded-full" />
@@ -426,13 +430,6 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
         <Tooltip type="label" shortcut="mod+b">
           <TooltipTrigger render={<Button size="icon" aria-label="Bold" />}>B</TooltipTrigger>
           <TooltipContent arrow side="inline-end">
-      <ExpandingButtonGroup
-        aria-label="Actions"
-        items={[
-          { id: "reply", label: "Reply", icon: <span aria-hidden>R</span> },
-          { id: "archive", label: "Archive", doneLabel: "Archived", icon: <span aria-hidden>A</span> },
-        ]}
-      />
             Bold <TooltipShortcut>Ctrl B</TooltipShortcut>
           </TooltipContent>
         </Tooltip>
@@ -484,6 +481,7 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
           <CommandItem value="open">Open</CommandItem>
         </CommandList>
       </Command>
+      <ExpandingSearch label="Search docs" items={[{ id: "a", title: "Alpha", group: "Docs" }]} />
       <TriggerMenu triggers={[{ char: "@", items: ["Aisha", "Omar"] }]}>
         <TriggerMenuInput aria-label="Message" />
       </TriggerMenu>
@@ -504,7 +502,6 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
       <Dialog alert>
         <DialogTrigger render={<Button variant="destructive" />}>Delete</DialogTrigger>
         <DialogContent>
-      <ExpandingSearch label="Search docs" items={[{ id: "a", title: "Alpha", group: "Docs" }]} />
           <DialogTitle>Delete this?</DialogTitle>
           <DialogDescription>It cannot be undone.</DialogDescription>
           <DialogCancel>Cancel</DialogCancel>
@@ -516,14 +513,11 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
       <Button onClick={() => undoToast.push({ key: "row", item: null })}>Delete row</Button>
       <UndoToaster position="bottom-start" />
       <EmptyState preset="no-results" size="sm" variant="dashed" />
+      <MorphSelect label="Status" items={[{ value: "todo", label: "Todo" }, { value: "done", label: "Done" }]} defaultValue="todo" name="status" />
       <TagInput aria-label="Tags" defaultValue={["a", "b"]} suggestions={["alpha", "beta"]} name="tags" />
       <ScrubInput label="W" aria-label="Width" defaultValue={24} min={0} max={100} unit="px" name="width" />
       <InlineEdit label="Name" defaultValue="Atlas" onSave={() => {}} />
       <RichTextEditor aria-label="Notes" defaultValue="<p>Hello</p>" name="notes" />
-      <InlineEdit label="Name" defaultValue="Atlas" onSave={() => {}} />
-      <ScrubInput label="W" aria-label="Width" defaultValue={24} min={0} max={100} unit="px" name="width" />
-      <MorphSelect label="Status" items={[{ value: "todo", label: "Todo" }, { value: "done", label: "Done" }]} defaultValue="todo" name="status" />
-      <TagInput aria-label="Tags" defaultValue={["a", "b"]} suggestions={["alpha", "beta"]} name="tags" />
       <AnnouncementBar
         tone="info"
         messages={[
@@ -548,6 +542,7 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
         ratios
         onSave={() => {}}
       />
+      <FileDropzone aria-label="Probe files" accept={["image/*", ".pdf"]} maxFiles={3} onUpload={async () => {}} name="probe-files" />
       <SignaturePad aria-label="Probe signature" size="sm" penControls typedFallback />
       <Separator orientation="vertical" decorative={false} />
       <AvatarGroup aria-label="Team">
@@ -572,8 +567,6 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
       <Collapsible variant="outline">
         <CollapsibleTrigger>Details</CollapsibleTrigger>
         <CollapsiblePanel keepMounted>More</CollapsiblePanel>
-      <FileDropzone aria-label="Probe files" accept={["image/*", ".pdf"]} maxFiles={3} onUpload={async () => {}} name="probe-files" />
-      <SignaturePad aria-label="Probe signature" size="sm" penControls typedFallback />
       </Collapsible>
       <Accordion variant="cards" motion="bouncy" defaultValue={["one"]}>
         <AccordionItem value="one">

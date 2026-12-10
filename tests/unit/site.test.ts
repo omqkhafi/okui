@@ -267,8 +267,8 @@ describe("navigation and search", () => {
         "/components/button/float",
         "/components/button/expanding",
         "/components/toggle",
-        "/components/toolbar",
         "/components/confirm-morph",
+        "/components/toolbar",
         "/components/label",
         "/components/field",
         "/components/input",
@@ -293,8 +293,8 @@ describe("navigation and search", () => {
         "/components/select/morph-select",
         "/components/tag-input",
         "/components/inline-edit",
-        "/components/checkbox",
         "/components/rich-text-editor",
+        "/components/checkbox",
         "/components/radio-group",
         "/components/switch",
         "/components/segmented",
@@ -302,6 +302,7 @@ describe("navigation and search", () => {
         "/components/rating",
         "/components/color-picker",
         "/components/image-cropper",
+        "/components/file-dropzone",
         "/components/signature-pad",
         "/components/calendar",
         "/components/date-picker",
@@ -309,8 +310,6 @@ describe("navigation and search", () => {
         "/components/menu",
         "/components/command",
         "/components/pagination",
-        "/components/file-dropzone",
-        "/components/signature-pad",
         "/components/breadcrumb",
         "/components/tree",
         "/components/separator",
@@ -387,6 +386,7 @@ describe("navigation and search", () => {
       "/components/button/stateful",
       "/components/button/group",
       "/components/button/float",
+      "/components/button/expanding",
     ]);
   });
 
@@ -395,7 +395,6 @@ describe("navigation and search", () => {
     expect(searchEntries(index, "icon")[0]?.url).toBe("/en/components/icon");
     expect(searchEntries(index, "button")[0]?.url).toBe("/en/components/button");
   });
-      "/components/button/expanding",
 
   test("the sidebar lists the planned components after the real ones, as entries without pages", () => {
     const components = getNav("en").find((group) => group.id === "components")!;

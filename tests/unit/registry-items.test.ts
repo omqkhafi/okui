@@ -44,11 +44,10 @@ describe("registry items", () => {
         "resizable",
         "color-picker",
         "image-cropper",
+        "file-dropzone",
         "signature-pad",
         "calendar",
         "card",
-        "file-dropzone",
-        "signature-pad",
         "checkbox",
         "collapsible",
         "date-picker",
@@ -79,15 +78,16 @@ describe("registry items", () => {
         "confirm-morph",
         "segmented",
         "toolbar",
+        "expanding-button-group",
         "tooltip",
         "popover",
         "menu",
         "dialog",
         "command",
+        "expanding-search",
         "trigger-menu",
         "mention-input",
         "alert",
-        "expanding-button-group",
         "empty-state",
         "kbd",
         "toast",
@@ -95,7 +95,6 @@ describe("registry items", () => {
         "announcement-bar",
         "drawer",
         ...themeItems().map((item) => item.name),
-        "expanding-search",
       ].sort(),
     );
   });
@@ -319,16 +318,6 @@ describe("registry items", () => {
     expect(byName["command-dialog"]).toBeUndefined();
   });
 
-  test("trigger-menu depends on the foundation, icon, input and textarea, and shares the search file with command", () => {
-    expect(byName["trigger-menu"]?.registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/icon",
-      "@okui/input",
-      "@okui/textarea",
-    ]);
-    expect(byName["trigger-menu"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.24",
-      "@ui-sdk/core@0.1.0-beta.24",
   test("expanding-search depends on the foundation, icon, button and loader, and shares the search file with command", () => {
     expect(byName["expanding-search"]?.registryDependencies).toEqual([
       "@okui/foundation",
@@ -348,6 +337,16 @@ describe("registry items", () => {
     ]);
   });
 
+  test("trigger-menu depends on the foundation, icon, input and textarea, and shares the search file with command", () => {
+    expect(byName["trigger-menu"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/input",
+      "@okui/textarea",
+    ]);
+    expect(byName["trigger-menu"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
     ]);
     expect(byName["trigger-menu"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/trigger-menu.tsx",
@@ -449,6 +448,22 @@ describe("registry items", () => {
     expect(byName["kbd"]?.files?.map((file) => file.target)).toEqual(["components/okui/kbd.tsx"]);
   });
 
+  test("expanding-button-group depends on the toolbar and button, and installs one file", () => {
+    expect(byName["expanding-button-group"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+      "@okui/toolbar",
+    ]);
+    expect(byName["expanding-button-group"]?.dependencies).toEqual([
+      "@hugeicons/core-free-icons@4.4.0",
+      "motion@15.0.1",
+    ]);
+    expect(byName["expanding-button-group"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/expanding-button-group.tsx",
+    ]);
+  });
+
   test("confirm-morph depends on the foundation, feedback, icon and button, and installs a component and a lib", () => {
     expect(byName["confirm-morph"]?.registryDependencies).toEqual([
       "@okui/foundation",
@@ -495,22 +510,6 @@ describe("registry items", () => {
       "@hugeicons/core-free-icons@4.4.0",
       "class-variance-authority@0.7.1",
       "motion@15.0.1",
-  test("expanding-button-group depends on the toolbar and button, and installs one file", () => {
-    expect(byName["expanding-button-group"]?.registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/icon",
-      "@okui/button",
-      "@okui/toolbar",
-    ]);
-    expect(byName["expanding-button-group"]?.dependencies).toEqual([
-      "@hugeicons/core-free-icons@4.4.0",
-      "motion@15.0.1",
-    ]);
-    expect(byName["expanding-button-group"]?.files?.map((file) => file.target)).toEqual([
-      "components/okui/expanding-button-group.tsx",
-    ]);
-  });
-
     ]);
     expect(byName["empty-state"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/empty-state.tsx",
@@ -556,23 +555,6 @@ describe("registry items", () => {
     ]);
   });
 
-  test("toast depends on the foundation, icon and button, and installs one file", () => {
-    expect(byName["toast"]?.registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/icon",
-      "@okui/button",
-    ]);
-    expect(byName["toast"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.24",
-      "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
-    ]);
-    expect(byName["toast"]?.files?.map((file) => file.target)).toEqual([
-      "components/okui/toast.tsx",
-    ]);
-  });
-
-  test("undo-toast sits on the toast and kbd items, and installs the component and its rules", () => {
   test("rich-text-editor pins Tiptap exactly and installs the component and its two libs", () => {
     expect(byName["rich-text-editor"]?.registryDependencies).toEqual([
       "@okui/foundation",
@@ -597,6 +579,23 @@ describe("registry items", () => {
     ]);
   });
 
+  test("toast depends on the foundation, icon and button, and installs one file", () => {
+    expect(byName["toast"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+    ]);
+    expect(byName["toast"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["toast"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/toast.tsx",
+    ]);
+  });
+
+  test("undo-toast sits on the toast and kbd items, and installs the component and its rules", () => {
     expect(byName["undo-toast"]?.registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/icon",
@@ -699,6 +698,23 @@ describe("registry items", () => {
     ]);
   });
 
+  test("file-dropzone depends on the foundation, icon and button, and installs the zone with its logic", () => {
+    expect(byName["file-dropzone"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+    ]);
+    expect(byName["file-dropzone"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["file-dropzone"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/file-dropzone.tsx",
+      "lib/okui/file-dropzone.ts",
+    ]);
+  });
+
   test("signature-pad depends on the foundation, icon, button, input and toggle, and installs the pad with its math", () => {
     expect(byName["signature-pad"]?.registryDependencies).toEqual([
       "@okui/foundation",
@@ -766,39 +782,3 @@ describe("registry.json is in sync with registry/okui/styles", () => {
     expect(Object.keys(byName["foundation"]?.css as object)[0]).toBe("@layer ui-sdk, ok");
   });
 });
-  test("file-dropzone depends on the foundation, icon and button, and installs the zone with its logic", () => {
-    expect(byName["file-dropzone"]?.registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/icon",
-      "@okui/button",
-    ]);
-    expect(byName["file-dropzone"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.24",
-      "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
-    ]);
-    expect(byName["file-dropzone"]?.files?.map((file) => file.target)).toEqual([
-      "components/okui/file-dropzone.tsx",
-      "lib/okui/file-dropzone.ts",
-    ]);
-  });
-
-  test("signature-pad depends on the foundation, icon, button, input and toggle, and installs the pad with its math", () => {
-    expect(byName["signature-pad"]?.registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/icon",
-      "@okui/button",
-      "@okui/input",
-      "@okui/toggle",
-    ]);
-    expect(byName["signature-pad"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.24",
-      "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
-    ]);
-    expect(byName["signature-pad"]?.files?.map((file) => file.target)).toEqual([
-      "components/okui/signature-pad.tsx",
-      "lib/okui/signature.ts",
-    ]);
-  });
-

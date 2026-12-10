@@ -10,6 +10,7 @@ import { Command, CommandInput } from "../../registry/okui/components/command";
 import { DatePicker } from "../../registry/okui/components/date-picker";
 import { FileDropzone } from "../../registry/okui/components/file-dropzone";
 import { ExpandingSearch } from "../../registry/okui/components/expanding-search";
+import { InlineEdit } from "../../registry/okui/components/inline-edit";
 import { Input, InputGroup } from "../../registry/okui/components/input";
 import {
   Pagination,
@@ -18,14 +19,13 @@ import {
 } from "../../registry/okui/components/pagination";
 import { MorphSelect } from "../../registry/okui/components/morph-select";
 import { ScrubInput } from "../../registry/okui/components/scrub-input";
+import { RichTextEditor } from "../../registry/okui/components/rich-text-editor";
 import { Select, SelectTrigger } from "../../registry/okui/components/select";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
-import { RichTextEditor } from "../../registry/okui/components/rich-text-editor";
 import { MentionInput } from "../../registry/okui/components/mention-input";
 import { TagInput } from "../../registry/okui/components/tag-input";
 import { TriggerMenu, TriggerMenuInput } from "../../registry/okui/components/trigger-menu";
 import { Textarea } from "../../registry/okui/components/textarea";
-import { InlineEdit } from "../../registry/okui/components/inline-edit";
 import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 
 const HALO = "outline:var(--ok-ring-width)";
@@ -56,11 +56,10 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
     </Select>
   ),
   TagInput: (p) => <TagInput aria-label="x" defaultValue={["a"]} {...p} />,
-  PaginationGoto: (p) => (
-    <Pagination pageCount={9}>
-  TagInput: (p) => <TagInput aria-label="x" defaultValue={["a"]} {...p} />,
   RichTextEditor: (p) => <RichTextEditor aria-label="x" {...p} />,
   MorphSelect: (p) => <MorphSelect label="x" items={[{ value: "a", label: "A" }]} {...p} />,
+  PaginationGoto: (p) => (
+    <Pagination pageCount={9}>
       <PaginationGoto {...p} />
     </Pagination>
   ),
@@ -69,9 +68,8 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
       <PaginationPageSize {...p} />
     </Pagination>
   ),
-  ExpandingSearch: (p) => <ExpandingSearch label="x" {...p} />,
   ScrubInput: (p) => <ScrubInput aria-label="x" label="x" {...p} />,
-  MorphSelect: (p) => <MorphSelect label="x" items={[{ value: "a", label: "A" }]} {...p} />,
+  ExpandingSearch: (p) => <ExpandingSearch label="x" {...p} />,
   DateInput: (p) => <DateInput aria-label="x" {...p} />,
   TimeInput: (p) => <TimeInput aria-label="x" {...p} />,
   DatePicker: (p) => <DatePicker aria-label="x" {...p} />,

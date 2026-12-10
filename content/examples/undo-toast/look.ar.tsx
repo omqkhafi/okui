@@ -17,7 +17,7 @@ const POSITIONS: Position[] = [
 ];
 
 // The countdown is a ring with the seconds in it, or a bar that drains toward the end of the line
-// (and the other way in right-to-left), or nothing: the sentence says the time too. The toast sits
+// (and the other way on an Arabic page), or nothing: the sentence says the time too. The toast sits
 // where `position` puts it, and start and end follow the page direction.
 export default function UndoToastLookExample() {
   const [indicator, setIndicator] = React.useState<UndoToastIndicator>("ring");
