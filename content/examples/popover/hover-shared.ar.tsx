@@ -27,20 +27,20 @@ export default function PopoverHoverSharedExample() {
   const [card] = React.useState(() => createHoverCardController<Person>());
   return (
     <div className="flex flex-col items-center gap-3">
-      <ul className="m-0 flex list-none flex-wrap justify-center gap-4 p-0">
+      <div className="flex flex-wrap justify-center gap-4">
         {people.map((person) => (
-          <li key={person.handle}>
-            <PopoverTrigger
-              trigger="hover"
-              controller={card}
-              payload={person}
-              href={`#${person.handle}`}
-            >
-              {person.handle}
-            </PopoverTrigger>
-          </li>
+          <PopoverTrigger
+            key={person.handle}
+            dir="ltr"
+            trigger="hover"
+            controller={card}
+            payload={person}
+            href={`#${person.handle}`}
+          >
+            {person.handle}
+          </PopoverTrigger>
         ))}
-      </ul>
+      </div>
       <Popover trigger="hover" controller={card}>
         <PopoverContent<Person>>
           {(state) => (

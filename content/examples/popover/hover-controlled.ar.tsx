@@ -28,7 +28,9 @@ export default function PopoverHoverControlledExample() {
           outcome(details.reason); // @outcome
         }}
       >
-        <PopoverTrigger href="#ines">@noura</PopoverTrigger>
+        <PopoverTrigger dir="ltr" href="#ines">
+          @noura
+        </PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle className="text-sm">نورة العتيبي</PopoverTitle>

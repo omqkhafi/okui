@@ -13,7 +13,7 @@ import {
 export default function PopoverHoverCardExample() {
   return (
     <Popover trigger="hover">
-      <PopoverTrigger render={<Button variant="link" render={<a href="#profile" />} />}>
+      <PopoverTrigger dir="ltr" render={<Button variant="link" render={<a href="#profile" />} />}>
         @khalid
       </PopoverTrigger>
       <PopoverContent>

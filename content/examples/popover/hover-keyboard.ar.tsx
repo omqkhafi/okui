@@ -15,7 +15,9 @@ export default function PopoverHoverKeyboardExample() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
       <Popover trigger="hover" delay={400}>
-        <PopoverTrigger href="#kofi">@sultan</PopoverTrigger>
+        <PopoverTrigger dir="ltr" href="#kofi">
+          @sultan
+        </PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle className="text-sm">سلطان الشمري</PopoverTitle>

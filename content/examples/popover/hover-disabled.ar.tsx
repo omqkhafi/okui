@@ -22,7 +22,9 @@ export default function PopoverHoverDisabledExample() {
         معاينات الروابط
       </label>
       <Popover trigger="hover" delay={200} disabled={!previews}>
-        <PopoverTrigger href="#hollis">@khalid</PopoverTrigger>
+        <PopoverTrigger dir="ltr" href="#hollis">
+          @khalid
+        </PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle className="text-sm">خالد المنصوري</PopoverTitle>
