@@ -1334,28 +1334,6 @@
       ]
     },
     {
-      "name": "drawer",
-      "type": "registry:component",
-      "title": "Drawer",
-      "description": "A sheet that slides in from the top, the bottom, the start or the end of the screen for a task of its own: dragged toward its edge to close, resting on snap points with a handle that steps through them, modal, trap-focus or beside a usable page above a snap point, with a scrolling body between a header and a footer, three sizes of width, three surfaces, a corner close button, a dismissal that can be refused, a Close action that can wait on a promise, nested sheets, an outlet that steps the page back behind it, a controller with a payload for one sheet serving a whole list and a promise for an action sheet, a keyboard shortcut, and a spring that is only a fade under reduced motion. Everything follows the page direction.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
-      "files": [
-        {
-          "path": "registry/okui/components/drawer.tsx",
-          "type": "registry:component",
-          "target": "components/okui/drawer.tsx"
-        }
-      ]
-    },
-    {
       "name": "announcement-bar",
       "type": "registry:component",
       "title": "Announcement Bar",
@@ -1376,6 +1354,28 @@
           "path": "registry/okui/components/announcement-bar.tsx",
           "type": "registry:component",
           "target": "components/okui/announcement-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:component",
+      "title": "Drawer",
+      "description": "A sheet that slides in from the top, the bottom, the start or the end of the screen for a task of its own: dragged toward its edge to close, resting on snap points with a handle that steps through them, modal, trap-focus or beside a usable page above a snap point, with a scrolling body between a header and a footer, three sizes of width, three surfaces, a corner close button, a dismissal that can be refused, a Close action that can wait on a promise, nested sheets, an outlet that steps the page back behind it, a controller with a payload for one sheet serving a whole list and a promise for an action sheet, a keyboard shortcut, and a spring that is only a fade under reduced motion. Everything follows the page direction.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/drawer.tsx",
+          "type": "registry:component",
+          "target": "components/okui/drawer.tsx"
         }
       ]
     },
@@ -1657,34 +1657,6 @@
       ]
     },
     {
-      "name": "rating",
-      "type": "registry:component",
-      "title": "Rating",
-      "description": "A score picked from a row of stars, whole or half, as a radio group with one tab stop and arrow keys that follow the page direction, with a preview as the pointer moves and a callback for it, a score that can be cleared, a read-only form that shows any average such as 3.7 as a partly filled star filled from the start side, a maximum, three sizes, four tones, any Hugeicons icon or an icon for each star or a drawing of your own, the score and the number of ratings written beside it, spoken names with the right plural in Arabic and English, a short pop on a pick that reduced motion turns off, a controller, and form submission with required and invalid.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
-        "motion@15.0.1"
-      ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon"],
-      "files": [
-        {
-          "path": "registry/okui/components/rating.tsx",
-          "type": "registry:component",
-          "target": "components/okui/rating.tsx"
-        }
-      ]
-    },
-    {
-      "name": "timeline",
-      "type": "registry:component",
-      "title": "Timeline",
-      "description": "Events in order, such as an activity feed, a changelog or the progress of an order, with one tab stop and arrow keys between them: vertical or horizontal, with the events after the line, before it or alternating, three marker sizes, a complete, current or upcoming status for each event that a screen reader also hears, icons in the markers, a feed that loads more as people scroll, details that open, an entrance that brings the events in one after another, and a controller that focuses an event from anywhere.",
-    {
       "name": "countdown",
       "type": "registry:component",
       "title": "Countdown",
@@ -1722,6 +1694,34 @@
         }
       ]
     },
+    {
+      "name": "rating",
+      "type": "registry:component",
+      "title": "Rating",
+      "description": "A score picked from a row of stars, whole or half, as a radio group with one tab stop and arrow keys that follow the page direction, with a preview as the pointer moves and a callback for it, a score that can be cleared, a read-only form that shows any average such as 3.7 as a partly filled star filled from the start side, a maximum, three sizes, four tones, any Hugeicons icon or an icon for each star or a drawing of your own, the score and the number of ratings written beside it, spoken names with the right plural in Arabic and English, a short pop on a pick that reduced motion turns off, a controller, and form submission with required and invalid.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "motion@15.0.1"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "files": [
+        {
+          "path": "registry/okui/components/rating.tsx",
+          "type": "registry:component",
+          "target": "components/okui/rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:component",
+      "title": "Timeline",
+      "description": "Events in order, such as an activity feed, a changelog or the progress of an order, with one tab stop and arrow keys between them: vertical or horizontal, with the events after the line, before it or alternating, three marker sizes, a complete, current or upcoming status for each event that a screen reader also hears, icons in the markers, a feed that loads more as people scroll, details that open, an entrance that brings the events in one after another, and a controller that focuses an event from anywhere.",
       "meta": {
         "license": "Apache-2.0"
       },

@@ -186,9 +186,6 @@ export type Messages = {
   /** What a Slider warns when a `variant` is asked of what it cannot draw: an upright inline or ruler, a range ruler, or children. */
   sliderLookFallback: string;
   meterNeedsName: string;
-  /** The name of one score of a Rating, for its radios: "4 of 5 stars". */
-  ratingStars: (value: number, max: number) => string;
-  /** The name of a read-only Rating, which shows a score as one image: "Rated 4.5 out of 5". */
   /** The name of a Countdown that has no `label` of its own. */
   countdownLabel: string;
   /** Shown in place of the digits at zero, and said once when the countdown ends. */
@@ -210,6 +207,9 @@ export type Messages = {
   countdownRemaining: (text: string) => string;
   /** What is read for a time that is past: "Overdue by 2 minutes". */
   countdownOverdue: (text: string) => string;
+  /** The name of one score of a Rating, for its radios: "4 of 5 stars". */
+  ratingStars: (value: number, max: number) => string;
+  /** The name of a read-only Rating, which shows a score as one image: "Rated 4.5 out of 5". */
   ratingReadOnly: (value: number, max: number) => string;
   /** The score written beside the stars, with the maximum: "4.5 of 5". */
   ratingOutOf: (value: number, max: number) => string;
@@ -294,6 +294,20 @@ export type Messages = {
   emptyStateNoAccessDescription: string;
   emptyStateFirstUseTitle: string;
   emptyStateFirstUseDescription: string;
+  /** The name of an announcement bar's region, which several bars on a page can each replace. */
+  announcementRegion: string;
+  /** The name of the button that closes an announcement bar. */
+  announcementClose: string;
+  announcementPrevious: string;
+  announcementNext: string;
+  /** What pressing the toggle does: it stops the announcements from rotating, or starts them again. */
+  announcementPause: string;
+  announcementPlay: string;
+  /** Said before the text of a bar that is not neutral, so its tone is not carried by color alone. */
+  announcementInfo: string;
+  announcementSuccess: string;
+  announcementWarning: string;
+  announcementDestructive: string;
   /** What a screen reader says for each key of a Kbd, by the canonical key name. */
   kbdKeys: {
     command: string;
@@ -321,20 +335,6 @@ export type Messages = {
   };
   /** The word between the steps of a key sequence, as in "G then I". */
   kbdThen: string;
-  /** The name of an announcement bar's region, which several bars on a page can each replace. */
-  announcementRegion: string;
-  /** The name of the button that closes an announcement bar. */
-  announcementClose: string;
-  announcementPrevious: string;
-  announcementNext: string;
-  /** What pressing the toggle does: it stops the announcements from rotating, or starts them again. */
-  announcementPause: string;
-  announcementPlay: string;
-  /** Said before the text of a bar that is not neutral, so its tone is not carried by color alone. */
-  announcementInfo: string;
-  announcementSuccess: string;
-  announcementWarning: string;
-  announcementDestructive: string;
   /** The name of a Resizable handle that was not given one of its own. */
   resizableHandle: string;
   /** The name of the button a Drawer shows in its corner with `showClose`. */
@@ -606,6 +606,24 @@ export const en: Messages = {
   sliderLookFallback:
     "The inline look is horizontal and the ruler look is one thumb on a horizontal track; a Slider with children keeps its default look.",
   meterNeedsName: "A Meter needs a label or an aria-label to be read by a screen reader.",
+  countdownLabel: "Time remaining",
+  countdownComplete: "Time's up",
+  countdownOvertime: "Overdue",
+  countdownNeedsTarget: "A Countdown needs a `to` or a `duration`, or a controller that has one.",
+  countdownUnit: (unit, style) =>
+    style === "short"
+      ? { days: "d", hours: "h", minutes: "m", seconds: "s" }[unit]
+      : { days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds" }[unit],
+  countdownCount: (unit, n) => {
+    const noun = { days: "day", hours: "hour", minutes: "minute", seconds: "second" }[unit];
+    return `${enCount.format(n)} ${noun}${n === 1 ? "" : "s"}`;
+  },
+  countdownJoin: (items) =>
+    items.length < 2
+      ? (items[0] ?? "")
+      : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`,
+  countdownRemaining: (text) => `${text} remaining`,
+  countdownOverdue: (text) => `Overdue by ${text}`,
   ratingStars: (value, max) =>
     `${enCount.format(value)} of ${enCount.format(max)} ${max === 1 ? "star" : "stars"}`,
   ratingReadOnly: (value, max) => `Rated ${enCount.format(value)} out of ${enCount.format(max)}`,
@@ -625,24 +643,6 @@ export const en: Messages = {
   treeLoading: (label) => `Loading ${label}`,
   treeLoadFailed: (label) => `${label} did not load. Try again.`,
   treeExpanded: "Expanded",
-  countdownLabel: "Time remaining",
-  countdownComplete: "Time's up",
-  countdownOvertime: "Overdue",
-  countdownNeedsTarget: "A Countdown needs a `to` or a `duration`, or a controller that has one.",
-  countdownUnit: (unit, style) =>
-    style === "short"
-      ? { days: "d", hours: "h", minutes: "m", seconds: "s" }[unit]
-      : { days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds" }[unit],
-  countdownCount: (unit, n) => {
-    const noun = { days: "day", hours: "hour", minutes: "minute", seconds: "second" }[unit];
-    return `${enCount.format(n)} ${noun}${n === 1 ? "" : "s"}`;
-  },
-  countdownJoin: (items) =>
-    items.length < 2
-      ? (items[0] ?? "")
-      : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`,
-  countdownRemaining: (text) => `${text} remaining`,
-  countdownOverdue: (text) => `Overdue by ${text}`,
   treeCollapsed: "Collapsed",
   scrollAreaToEnd: "Scroll to the end",
   popoverClose: "Close",
@@ -682,6 +682,16 @@ export const en: Messages = {
   emptyStateNoAccessDescription: "Ask the owner to give you permission to see this.",
   emptyStateFirstUseTitle: "Get started",
   emptyStateFirstUseDescription: "Create your first item to see it here.",
+  announcementRegion: "Announcements",
+  announcementClose: "Dismiss announcement",
+  announcementPrevious: "Previous announcement",
+  announcementNext: "Next announcement",
+  announcementPause: "Pause the announcements",
+  announcementPlay: "Rotate the announcements",
+  announcementInfo: "Information",
+  announcementSuccess: "Good news",
+  announcementWarning: "Warning",
+  announcementDestructive: "Important",
   kbdKeys: {
     command: "Command",
     windows: "Windows",
@@ -707,16 +717,6 @@ export const en: Messages = {
     plus: "Plus",
   },
   kbdThen: "then",
-  announcementRegion: "Announcements",
-  announcementClose: "Dismiss announcement",
-  announcementPrevious: "Previous announcement",
-  announcementNext: "Next announcement",
-  announcementPause: "Pause the announcements",
-  announcementPlay: "Rotate the announcements",
-  announcementInfo: "Information",
-  announcementSuccess: "Good news",
-  announcementWarning: "Warning",
-  announcementDestructive: "Important",
   resizableHandle: "Resize panels",
   drawerClose: "Close",
   drawerHandle: "Resize the drawer",
@@ -980,6 +980,34 @@ export const ar: Messages = {
   sliderLookFallback:
     "الشكل المضمَّن أفقي، والمسطرة مقبض واحد على مسار أفقي، والشريط الذي له أبناء يبقى على شكله الافتراضي.",
   meterNeedsName: "يحتاج المقياس (Meter) إلى label أو aria-label ليقرأه قارئ الشاشة.",
+  countdownLabel: "الوقت المتبقي",
+  countdownComplete: "انتهى الوقت",
+  countdownOvertime: "متأخر",
+  countdownNeedsTarget:
+    "يحتاج العدّ التنازلي (Countdown) إلى to أو duration، أو إلى controller فيه أحدهما.",
+  countdownUnit: (unit, style) =>
+    style === "short"
+      ? { days: "ي", hours: "س", minutes: "د", seconds: "ث" }[unit]
+      : { days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثوانٍ" }[unit],
+  // one and two have a word of their own, three to ten take the plural of the noun, and from
+  // eleven on the noun is singular again, after the number.
+  countdownCount: (unit, n) => {
+    const nouns = {
+      days: ["يوم واحد", "يومان", "أيام", "يومًا"],
+      hours: ["ساعة واحدة", "ساعتان", "ساعات", "ساعة"],
+      minutes: ["دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة"],
+      seconds: ["ثانية واحدة", "ثانيتان", "ثوانٍ", "ثانية"],
+    }[unit];
+    const category = arCount.category(n);
+    if (category === "one") return nouns[0]!;
+    if (category === "two") return nouns[1]!;
+    if (category === "few") return `${arCount.format(n)} ${nouns[2]}`;
+    return `${arCount.format(n)} ${nouns[3]}`;
+  },
+  // The conjunction is written against the word it introduces.
+  countdownJoin: (items) => items.join(" و"),
+  countdownRemaining: (text) => `المتبقي ${text}`,
+  countdownOverdue: (text) => `التأخير ${text}`,
   // The noun follows the count it comes after: one and two have a word of their own, three to ten
   // take the plural, and from eleven on it is singular again.
   ratingStars: (value, max) => {
@@ -1015,34 +1043,6 @@ export const ar: Messages = {
   timelineStatus: (status) => ({ complete: "مكتمل", current: "جارٍ", upcoming: "قادم" })[status],
   treeNeedsName: "تحتاج الشجرة (Tree) إلى aria-label أو aria-labelledby لتُسمّى.",
   treeLoading: (label) => `جارٍ تحميل ${label}`,
-  countdownLabel: "الوقت المتبقي",
-  countdownComplete: "انتهى الوقت",
-  countdownOvertime: "متأخر",
-  countdownNeedsTarget:
-    "يحتاج العدّ التنازلي (Countdown) إلى to أو duration، أو إلى controller فيه أحدهما.",
-  countdownUnit: (unit, style) =>
-    style === "short"
-      ? { days: "ي", hours: "س", minutes: "د", seconds: "ث" }[unit]
-      : { days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثوانٍ" }[unit],
-  // one and two have a word of their own, three to ten take the plural of the noun, and from
-  // eleven on the noun is singular again, after the number.
-  countdownCount: (unit, n) => {
-    const nouns = {
-      days: ["يوم واحد", "يومان", "أيام", "يومًا"],
-      hours: ["ساعة واحدة", "ساعتان", "ساعات", "ساعة"],
-      minutes: ["دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة"],
-      seconds: ["ثانية واحدة", "ثانيتان", "ثوانٍ", "ثانية"],
-    }[unit];
-    const category = arCount.category(n);
-    if (category === "one") return nouns[0]!;
-    if (category === "two") return nouns[1]!;
-    if (category === "few") return `${arCount.format(n)} ${nouns[2]}`;
-    return `${arCount.format(n)} ${nouns[3]}`;
-  },
-  // The conjunction is written against the word it introduces.
-  countdownJoin: (items) => items.join(" و"),
-  countdownRemaining: (text) => `المتبقي ${text}`,
-  countdownOverdue: (text) => `التأخير ${text}`,
   treeLoadFailed: (label) => `تعذّر تحميل ${label}. حاول مرة أخرى.`,
   treeExpanded: "مفتوح",
   treeCollapsed: "مغلق",
@@ -1083,6 +1083,16 @@ export const ar: Messages = {
   emptyStateNoAccessDescription: "اطلب من المالك أن يمنحك إذنًا لعرض هذا.",
   emptyStateFirstUseTitle: "ابدأ من هنا",
   emptyStateFirstUseDescription: "أنشئ أول عنصر لك ليظهر هنا.",
+  announcementRegion: "الإعلانات",
+  announcementClose: "إغلاق الإعلان",
+  announcementPrevious: "الإعلان السابق",
+  announcementNext: "الإعلان التالي",
+  announcementPause: "إيقاف تدوير الإعلانات",
+  announcementPlay: "تدوير الإعلانات",
+  announcementInfo: "معلومة",
+  announcementSuccess: "خبر سار",
+  announcementWarning: "تحذير",
+  announcementDestructive: "مهم",
   kbdKeys: {
     command: "كوماند",
     windows: "ويندوز",
@@ -1108,16 +1118,6 @@ export const ar: Messages = {
     plus: "زائد",
   },
   kbdThen: "ثم",
-  announcementRegion: "الإعلانات",
-  announcementClose: "إغلاق الإعلان",
-  announcementPrevious: "الإعلان السابق",
-  announcementNext: "الإعلان التالي",
-  announcementPause: "إيقاف تدوير الإعلانات",
-  announcementPlay: "تدوير الإعلانات",
-  announcementInfo: "معلومة",
-  announcementSuccess: "خبر سار",
-  announcementWarning: "تحذير",
-  announcementDestructive: "مهم",
   resizableHandle: "تغيير حجم اللوحات",
   drawerClose: "إغلاق",
   drawerHandle: "تغيير حجم الدرج",

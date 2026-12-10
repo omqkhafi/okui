@@ -92,9 +92,9 @@ export const ITEMS = [
   "empty-state",
   "kbd",
   "toast",
+  "announcement-bar",
   "drawer",
 ] as const;
-  "announcement-bar",
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
 // installed after it.
@@ -262,9 +262,9 @@ import { TriggerMenu, TriggerMenuInput } from "${h.alias}components/okui/trigger
 import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { EmptyState } from "${h.alias}components/okui/empty-state";
+import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
-import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
 import { ImageCropper } from "${h.alias}components/okui/image-cropper";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
@@ -385,14 +385,14 @@ function Probe() {
       <Separator />
       <Skeleton className="h-4 w-24" />
       <Skeleton animation="pulse" className="size-8 rounded-full" />
-      <Loader />
-      <Loader variant="dots" delay={200} speed={1.2} />
-      <Loader variant="bars" size="sm" aria-hidden="true" />
       <Skeleton shape="circle" size="lg" speed={1.2} />
       <SkeletonText lines={2} />
       <SkeletonRegion avatar lines={2} loading={false}>
         Loaded
       </SkeletonRegion>
+      <Loader />
+      <Loader variant="dots" delay={200} speed={1.2} />
+      <Loader variant="bars" size="sm" aria-hidden="true" />
       <TooltipProvider delay={300}>
         <Tooltip type="label" shortcut="mod+b">
           <TooltipTrigger render={<Button size="icon" aria-label="Bold" />}>B</TooltipTrigger>
@@ -476,8 +476,6 @@ function Probe() {
       <Button onClick={() => toast.success("Saved", { description: "Your changes are in." })}>Save</Button>
       <Toaster position="bottom-end" closeButton />
       <EmptyState preset="no-results" size="sm" variant="dashed" />
-      <div style={{ height: 80 }}>
-        <Resizable>
       <AnnouncementBar
         tone="info"
         messages={[
@@ -487,6 +485,8 @@ function Probe() {
         controls
         storageKey="host-probe"
       />
+      <div style={{ height: 80 }}>
+        <Resizable>
           <ResizablePanel defaultSize={30} minSize={20} collapsible>
             Files
           </ResizablePanel>
