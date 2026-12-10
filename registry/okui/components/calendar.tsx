@@ -55,8 +55,10 @@ const DAY = [
   // that face outward rounded and the ones that face the band square. Every day has a clear 2px edge
   // so two chosen days never touch; the band drops it on the sides that face the band.
   "data-range-middle:data-selected:rounded-none data-range-middle:data-selected:bg-accent data-range-middle:data-selected:text-accent-foreground data-range-middle:data-selected:hover:bg-accent",
-  "data-range-middle:border-x-0 data-range-start:border-e-0 data-range-end:border-s-0 data-preview:border-x-0 data-range-start:rounded-e-none data-range-end:rounded-s-none data-range-start:data-range-end:rounded-(--ok-radius-control)",
-  "data-preview:bg-accent/60 data-preview:rounded-none",
+  "data-range-middle:border-x-0 data-range-start:border-e-0 data-range-end:border-s-0 data-preview:not-data-range-start:not-data-range-end:border-x-0 data-range-start:rounded-e-none data-range-end:rounded-s-none data-range-start:data-range-end:rounded-(--ok-radius-control)",
+  // The days a range would cover as the pointer moves are the band only: the two ends keep what a chosen
+  // end has, the fill and the rounded outer corners, as the radius setting gives them.
+  "data-preview:not-data-range-start:not-data-range-end:bg-accent/60 data-preview:not-data-range-start:not-data-range-end:rounded-none",
 ].join(" ");
 
 const NAV = (size: CalendarSize) =>
