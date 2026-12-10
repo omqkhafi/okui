@@ -83,12 +83,12 @@ describe("motion parity: CSS tokens equal motion.ts", () => {
 
 describe("foundation tokens", () => {
   test("geometry", () => {
-    expect(tokens["--ok-control-xs"]).toBe("24px");
-    expect(tokens["--ok-control-sm"]).toBe("28px");
-    expect(tokens["--ok-control-md"]).toBe("32px");
-    expect(tokens["--ok-control-lg"]).toBe("36px");
-    expect(tokens["--ok-control-xl"]).toBe("40px");
-    expect(tokens["--ok-control-2xl"]).toBe("48px");
+    expect(tokens["--ok-control-xs"]).toBe("1.5rem");
+    expect(tokens["--ok-control-sm"]).toBe("1.75rem");
+    expect(tokens["--ok-control-md"]).toBe("2rem");
+    expect(tokens["--ok-control-lg"]).toBe("2.25rem");
+    expect(tokens["--ok-control-xl"]).toBe("2.5rem");
+    expect(tokens["--ok-control-2xl"]).toBe("3rem");
     expect(tokens["--ok-choice-size-sm"]).toBe("14px");
     expect(tokens["--ok-choice-size-md"]).toBe("16px");
     expect(tokens["--ok-choice-size-lg"]).toBe("20px");

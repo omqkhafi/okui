@@ -25,12 +25,12 @@
     --ok-shake-distance: 4px;
     --ok-nudge-distance: 2px;
 
-    --ok-control-xs: 24px;
-    --ok-control-sm: 28px;
-    --ok-control-md: 32px;
-    --ok-control-lg: 36px;
-    --ok-control-xl: 40px;
-    --ok-control-2xl: 48px;
+    --ok-control-xs: 1.5rem;
+    --ok-control-sm: 1.75rem;
+    --ok-control-md: 2rem;
+    --ok-control-lg: 2.25rem;
+    --ok-control-xl: 2.5rem;
+    --ok-control-2xl: 3rem;
     --ok-hit-min: 44px;
     --ok-avatar-sm: 24px;
     --ok-avatar-md: 32px;
@@ -200,6 +200,21 @@
       --ok-press-scale-choice: 1 !important;
       --ok-switch-squish: 1 !important;
       --ok-spinner-speed: 2400ms !important;
+    }
+  }
+
+  /* A person who asks for more contrast gets a thicker, further-out focus ring. */
+  @media (prefers-contrast: more) {
+    :where(:root) {
+      --ok-ring-width: 4px;
+      --ok-ring-offset: 3px;
+    }
+  }
+
+  /* In forced colors the browser replaces every color; the ring takes the system's highlight. */
+  @media (forced-colors: active) {
+    :where(:root) {
+      --ok-ring-color: Highlight;
     }
   }
 

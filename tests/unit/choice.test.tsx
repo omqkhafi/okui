@@ -201,7 +201,7 @@ describe("what the two files may use", () => {
   test("the hit area is 24 px, and 44 px on a coarse pointer, around a box that stays small", () => {
     expect(CHOICE_SURFACE).toContain("max(100%,var(--ok-control-xs))");
     expect(CHOICE_SURFACE).toContain("pointer-coarse:after:[--hit:max(100%,var(--ok-hit-min))]");
-    expect(tokens["--ok-control-xs"]).toBe("24px");
+    expect(tokens["--ok-control-xs"]).toBe("1.5rem");
     expect(tokens["--ok-hit-min"]).toBe("44px");
   });
 

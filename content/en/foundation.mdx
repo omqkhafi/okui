@@ -1,20 +1,22 @@
 ---
 title: Foundation
-description: The tokens, shape presets, utilities, messages and motion values every other item builds on.
+description: The tokens, shape presets, utilities, messages and motion values every other item builds on, and how they meet WCAG 2.2 and the WCAG 3.0 draft.
 kind: component
 group: introduction
 order: 2
 status: beta
 item: foundation
-example: foundation/tokens
+example: foundation/overview
 related:
   - /components/icon
-  - /themes/neutral
+  - /themes/tokens
 ---
 
 ## Usage {/* #usage */}
 
 Foundation has no component to render. It adds CSS to your global stylesheet and three files to your project: `lib/okui/messages.ts`, `lib/okui/motion.ts` and `hooks/okui/use-messages.tsx`. Other items depend on it, so you rarely install it by hand.
+
+It is the part of OKUI that decides how everything moves, rounds, focuses and speaks: the radius of every control, the length of a press, the ring on a focused field, the language of every text. Change a token here and every component follows.
 
 ```tsx title="components/retry.tsx"
 import { useMessages } from "@/hooks/okui/use-messages";
@@ -38,7 +40,7 @@ Tokens are CSS variables on `:root`, in the `ok` layer, so your own CSS can over
 | `--ok-dur-press`   | `120ms`                         | Press feedback. `hover` is 150ms, `popover` 180ms, `menu` 200ms, `modal` 300ms.                    |
 | `--ok-ease-out`    | `cubic-bezier(0.16, 1, 0.3, 1)` | Default easing. `--ok-ease-in-out` and `--ok-ease-drawer` sit beside it.                           |
 | `--ok-press-scale` | `0.97`                          | Scale while pressed. Surfaces use `--ok-press-scale-surface`, `0.985`.                             |
-| `--ok-control-md`  | `32px`                          | Control height. `xs` is 24px, `sm` 28px, `lg` 36px, `xl` 40px, `2xl` 48px.                         |
+| `--ok-control-md`  | `2rem`                          | Control height. `xs` is 1.5rem, `sm` 1.75rem, `lg` 2.25rem, `xl` 2.5rem, `2xl` 3rem.               |
 | `--ok-hit-min`     | `44px`                          | Minimum touch target.                                                                              |
 | `--ok-ring-width`  | `3px`                           | Focus ring width, with `--ok-ring-offset` at 2px.                                                  |
 | `--ok-icon-stroke` | `1.5`                           | Icon stroke width.                                                                                 |
@@ -48,27 +50,9 @@ Tokens are CSS variables on `:root`, in the `ok` layer, so your own CSS can over
 
 </PropsTable>
 
-Under `prefers-reduced-motion: reduce`, every duration becomes 1ms and the press scales become 1. Loading indicators are the exception: a [Skeleton](/components/skeleton) and a [Loader](/components/loader) must never look frozen, so they change from movement to an opacity pulse (the spinner keeps turning at the slow speed `--ok-spinner-speed` sets) instead of stopping. Popups, the [Tooltip](/components/tooltip) first, share four tokens: `--ok-popup-scale` (`0.96`), `--ok-popup-slide` (`4px`), `--ok-popup-exit-ratio` (`0.65`) and `--ok-popup-fade` (`100ms`). Under reduced motion they lose the scale and the slide and keep a short fade, which has a value of its own because `--ok-dur-popover` is 1ms there. A popup that needs another duration sets `--ok-popup-duration` on itself; it falls back to `--ok-dur-popover`.
+Control sizes are in `rem`, so they grow with the text size a person chooses in their browser. A label at 200% never outgrows its button.
 
-### Shape presets {/* #shapes */}
-
-Set `data-ok-shape` on any element to change the radius of everything inside it. Without the attribute, the defaults apply.
-
-<PropsTable>
-
-| Preset    | Control       | Surface             | Badge      |
-| --------- | ------------- | ------------------- | ---------- |
-| `sharp`   | 0             | 0                   | 0          |
-| `rounded` | `--ok-radius` | `--ok-radius`       | half of it |
-| `pill`    | full          | twice `--ok-radius` | full       |
-
-</PropsTable>
-
-Every radius derives from one token, `--ok-radius`, which defaults to `var(--radius-lg, 0.5rem)`. Set it once to choose how round the whole project is: `:root { --ok-radius: 1rem; }` rescales controls, surfaces, badges, avatars and checks together and keeps them in proportion (a check is a third of it, a badge half). To change it for one region only, set it on an element that also carries `data-ok-shape`. The settings button at the end of the site header opens a side sheet with Shape, Radius, Color mode and Direction; it applies to every live example on the site.
-
-The radius scales with the size of the thing it rounds, so one setting suits every size: `--ok-radius-control-xs`, `-sm` and `-lg` are 0.75, 0.875 and 1.25 times `--ok-radius` and are what the small and large Button, Toggle and Input use, and `--ok-radius-surface-lg` is 1.5 times it and is what a Card uses. Under `sharp` they are all 0, and under `pill` the controls are full and the large surface is three times `--ok-radius`. The site's Radius choice has four named levels (Small, Medium, Large and Extra large, from 0.375rem to 1rem), not pixel counts, for that reason.
-
-Avatar and check radii follow the same presets. Components read `--ok-radius-control`, `--ok-radius-surface`, `--ok-radius-badge`, `--ok-radius-avatar` and `--ok-radius-check`, never a fixed radius.
+<ComponentPreview name="foundation/tokens" />
 
 ### Utilities {/* #utilities */}
 
@@ -85,17 +69,75 @@ Tailwind utilities from Foundation, used by every item.
 
 </PropsTable>
 
-The attribute `data-ok-mirror` flips an element horizontally in right-to-left. `data-ok-icon` applies the icon stroke token to an SVG.
+The attribute `data-ok-mirror` flips an element horizontally in right-to-left. `data-ok-icon` applies the icon stroke token to an SVG. `data-ok-shape` sets the shape of everything inside an element.
 
-### Messages {/* #messages */}
+## Shape presets {/* #shapes */}
 
-`lib/okui/messages.ts` exports the `en` and `ar` message sets, the `Messages` type, and `resolveMessages(lang)`, which returns the Arabic set for any `ar` language tag and English otherwise. Components never carry inline English.
+Set `data-ok-shape` on any element to change the radius of everything inside it. Without the attribute, the defaults apply.
 
-`useMessages(lang?)` picks the language from its argument, then from `MessagesProvider`, then from the nearest `lang` attribute in the document. [Installation](/installation) shows where to place the provider.
+<PropsTable>
 
-To change a text, pass `messages` to `MessagesProvider`: an object keyed by language that names only the entries that differ. [Field](/components/field#messages) shows an example.
+| Preset    | Control       | Surface             | Badge      |
+| --------- | ------------- | ------------------- | ---------- |
+| `sharp`   | 0             | 0                   | 0          |
+| `rounded` | `--ok-radius` | `--ok-radius`       | half of it |
+| `pill`    | full          | twice `--ok-radius` | full       |
 
-### Motion values {/* #motion */}
+</PropsTable>
+
+Avatar and check radii follow the same presets. Components read `--ok-radius-control`, `--ok-radius-surface`, `--ok-radius-badge`, `--ok-radius-avatar` and `--ok-radius-check`, never a fixed radius.
+
+### Sharp {/* #shape-sharp */}
+
+<ComponentPreview name="foundation/shape-sharp" />
+
+### Rounded {/* #shape-rounded */}
+
+<ComponentPreview name="foundation/shape-rounded" />
+
+### Pill {/* #shape-pill */}
+
+<ComponentPreview name="foundation/shape-pill" />
+
+## Radius {/* #radius */}
+
+Every radius derives from one token, `--ok-radius`, which defaults to `var(--radius-lg, 0.5rem)`. Set it once to choose how round the whole project is: `:root { --ok-radius: 1rem; }` rescales controls, surfaces, badges, avatars and checks together and keeps them in proportion (a check is a third of it, a badge half). To change it for one region only, set it on an element that also carries `data-ok-shape`.
+
+The radius scales with the size of the thing it rounds, so one setting suits every size: `--ok-radius-control-xs`, `-sm` and `-lg` are 0.75, 0.875 and 1.25 times `--ok-radius`, and `--ok-radius-surface-lg` is 1.5 times it and is what a Card uses. Under `sharp` they are all 0, and under `pill` the controls are full and the large surface is three times `--ok-radius`. The site's Radius choice, in the settings sheet at the end of the header, has four named levels, from 0.375rem to 1rem, for that reason. Pick one below to see it.
+
+### Small {/* #radius-small */}
+
+`--ok-radius: 0.375rem`
+
+<ComponentPreview name="foundation/radius-small" />
+
+### Medium {/* #radius-medium */}
+
+`--ok-radius: 0.5rem`
+
+<ComponentPreview name="foundation/radius-medium" />
+
+### Large {/* #radius-large */}
+
+`--ok-radius: 0.75rem`
+
+<ComponentPreview name="foundation/radius-large" />
+
+### Extra large {/* #radius-xl */}
+
+`--ok-radius: 1rem`
+
+<ComponentPreview name="foundation/radius-xl" />
+
+## Motion {/* #motion */}
+
+Every duration and easing is a token, so one change retimes the whole library, and one media query quiets it. Press play to compare the durations.
+
+<ComponentPreview name="foundation/motion-durations" />
+
+Under `prefers-reduced-motion: reduce`, every duration becomes 1ms and the press scales become 1. Loading indicators are the exception: a [Skeleton](/components/skeleton) and a [Loader](/components/loader) must never look frozen, so they change from movement to an opacity pulse (the spinner keeps turning at the slow speed `--ok-spinner-speed` sets) instead of stopping.
+
+Popups, the [Tooltip](/components/tooltip) first, share four tokens: `--ok-popup-scale` (`0.96`), `--ok-popup-slide` (`4px`), `--ok-popup-exit-ratio` (`0.65`) and `--ok-popup-fade` (`100ms`). Under reduced motion they lose the scale and the slide and keep a short fade. A popup that needs another duration sets `--ok-popup-duration` on itself; it falls back to `--ok-dur-popover`.
 
 `lib/okui/motion.ts` has the same values as the CSS tokens, for animation code. They are plain numbers and arrays, so they work with any animation library.
 
@@ -107,7 +149,40 @@ const transition = { duration: DURATION.popover, ease: EASE_OUT };
 
 `DURATION_MS` holds milliseconds, `DURATION` seconds, and `PRESS_SCALE` and `PRESS_SCALE_SURFACE` the press scales. `SPRING_PRESS` and `SPRING_SWAP` are spring settings.
 
-### Feedback seam {/* #feedback */}
+## Focus {/* #focus */}
+
+`ok-focus-ring` draws a ring on `:focus-visible`: 3px wide, 2px away from the control, in the `ring` color of your theme. It shows for the keyboard and stays away for a mouse click. The ring color has at least 3:1 contrast on every surface in every OKUI theme.
+
+<ComponentPreview name="foundation/focus-ring" />
+
+The ring also answers the person's settings:
+
+- With `prefers-contrast: more` it is 4px wide and 3px away.
+- In forced colors, where the browser replaces every color, it takes the system's `Highlight` color.
+
+## Press and hover {/* #press */}
+
+`ok-press` gives a control weight under the finger, and `ok-hover` a faint overlay under the pointer. The overlay is only for devices that can hover, so a touch screen never keeps a hover state after a tap.
+
+<ComponentPreview name="foundation/press-hover" />
+
+## Text and Arabic {/* #text */}
+
+`ok-text` keeps Latin and Arabic text each in its own rules. Wide tracking and uppercase are fine for a Latin label and break Arabic, where letters join. In Arabic text `ok-text` removes them and sets the Arabic line height, `--ok-leading-ar`. Latin text keeps what it has.
+
+<ComponentPreview name="foundation/text-arabic" />
+
+## Messages {/* #messages */}
+
+`lib/okui/messages.ts` exports the `en` and `ar` message sets, the `Messages` type, and `resolveMessages(lang)`, which returns the Arabic set for any `ar` language tag and English otherwise. Components never carry inline English.
+
+`useMessages(lang?)` picks the language from its argument, then from `MessagesProvider`, then from the nearest `lang` attribute in the document. [Installation](/installation) shows where to place the provider.
+
+<ComponentPreview name="foundation/messages" />
+
+To change a text, pass `messages` to `MessagesProvider`: an object keyed by language that names only the entries that differ. [Field](/components/field#messages) shows an example.
+
+## Feedback seam {/* #feedback */}
 
 The feedback seam is a separate item, `@okui/feedback`. Components emit events such as `press`, `toggle`, `success` and `error`, each with a `source` of `pointer`, `keyboard` or `agent`. By default nothing handles them. A provider can handle them without changing any component.
 
@@ -125,14 +200,77 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 Keep `handlers` stable, defined outside the component or memoized.
 
+## In context {/* #context */}
+
+### Three products from the same components {/* #context-brand */}
+
+A brand is a few tokens: how round it is and which shape it uses. The card below is the same component three times.
+
+<ComponentPreview name="foundation/context-brand" />
+
+## WCAG 3.0 {/* #wcag */}
+
+WCAG 3.0 is the W3C's next accessibility standard. It is still a working draft: the one read for this page is dated 10 September 2026, and the W3C says it will change and does not replace WCAG 2. So OKUI holds itself to WCAG 2.2 level AA today, and maps what it does to the requirements the 3.0 draft has already written, so that moving to 3.0 is a change of label and not of code.
+
+<Callout type="note" title="What the draft says about conformance">
+  The draft has one level of conformance, the **core requirements**, which build on WCAG 2.2 levels
+  A and AA. Core requirements are tagged by what failing them does: physical harm, risk, barrier or
+  friction. Beyond them are supplemental requirements and assertions. Bronze, Silver and Gold are no
+  longer the model.
+</Callout>
+
+What Foundation covers, requirement by requirement. A requirement the library meets on its own is marked **Met**. One that depends on your content too is marked **Yours too**.
+
+| Requirement in the draft                                       | OKUI                                                                                                                                                                                                  | Status     |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Text size adjustable (core): at least 200%                     | Control sizes and the textarea limits are in `rem`, so a larger text size grows the controls and never clips the label.                                                                               | Yours too  |
+| Text color adjustable (core)                                   | Every color is a token. Components carry no fixed colors, and in forced colors the ring takes the system highlight.                                                                                   | Met        |
+| Focus indicator contrast (core)                                | The ring is 3px, offset 2px, and at least 3:1 against every surface in every theme, checked for each base with each accent. It gets thicker for more contrast.                                        | Met        |
+| Interactive element contrast, graphical object contrast (core) | `border-strong`, the edge of a control, is at least 3:1 against the page, cards and muted areas, in light and dark.                                                                                   | Met        |
+| Text contrast, minimum (core)                                  | The draft has not chosen a contrast measure yet. Every text pair in every theme is at least 4.5:1 by the WCAG 2 ratio the core requirements build on.                                                 | Met on 2.2 |
+| No visual motion (core): nothing moving over 5 seconds         | Every transition is 300ms or less. A loader and a skeleton keep moving because they tell the person that work is going on, which the draft allows. Under reduced motion they pulse instead of moving. | Met        |
+| Interactive element names available (core)                     | Controls that cannot name themselves, such as an icon-only button or a field with no label, warn in development. A Field and a Label give the name.                                                   | Yours too  |
+| Human language detectable (core)                               | `useMessages` reads the `lang` of the page, and `ok-text` follows `:lang(ar)`. Set `lang` and `dir` on `html`.                                                                                        | Yours too  |
+| Blocks of text readable, adjustable (core)                     | The Arabic line height is a token, `--ok-leading-ar`. The draft's own values are still to be decided.                                                                                                 | Partly     |
+| Pointer focus appearance (core)                                | The pointer is the browser's own, and OKUI does not hide it.                                                                                                                                          | Met        |
+
+Where the draft says "to be determined", OKUI does not guess. When it names a contrast measure, the contrast checks of the themes will follow it.
+
+Touch targets are not in the draft yet. WCAG 2.2 asks for 24 by 24 pixels (2.5.8), and OKUI gives every control a hit area of at least 24px, and 44px on a touch screen (`--ok-hit-min`).
+
+### How it is checked {/* #wcag-checks */}
+
+- A unit test holds the numbers above: the `rem` control sizes, the 44px target, the ring width, the contrast media queries, and the 4.5:1 and 3:1 contrast of every theme with every accent.
+- The Playwright suite runs axe on the pages.
+- It does not replace testing with a keyboard, a screen reader and real people, which no tool can do for your content.
+
 ## Accessibility {/* #accessibility */}
 
-- `ok-focus-ring` gives every control a visible focus ring, and the ring color has at least 3:1 contrast on the neutral theme.
-- `--ok-hit-min` sets 44px as the touch target size.
-- Reduced-motion users get 1ms durations and no press scaling.
+- `ok-focus-ring` gives every control a visible focus ring, and the ring color has at least 3:1 contrast on every surface in every theme.
+- `--ok-hit-min` sets 44px as the touch target size on a touch screen.
+- Reduced-motion users get 1ms durations and no press scaling, and a person who asks for more contrast gets a thicker ring.
+- Text can grow to 200% without clipping a control.
 
 ## RTL {/* #rtl */}
 
 - `--ok-dir` follows the `dir` attribute of the nearest ancestor, so mirrored elements follow the direction of their own container.
 - Arabic text uses `ok-text` for the right letter spacing and line height.
 - All CSS in Foundation uses logical properties, with no physical left or right.
+
+## FAQ {/* #faq */}
+
+### Is OKUI WCAG 3.0 compliant? {/* #faq-1 */}
+
+WCAG 3.0 is a working draft and cannot be conformed to yet. OKUI meets WCAG 2.2 level AA in what it controls and maps its work to the requirements the draft has written, so the move will be small.
+
+### Does OKUI use APCA for contrast? {/* #faq-2 */}
+
+No. The 3.0 draft has not chosen a contrast measure, and its core requirements build on WCAG 2.2, so OKUI holds the WCAG 2 ratios of 4.5:1 for text and 3:1 for marks.
+
+### Do I still need to test my own pages? {/* #faq-3 */}
+
+Yes. A component can be accessible and a page built from it can still fail, for example with a missing label or a wrong heading order. The library covers what it controls.
+
+### How do I make everything rounder or sharper? {/* #faq-4 */}
+
+Set `--ok-radius` for the whole project, or `data-ok-shape` on one region to choose sharp, rounded or pill.
