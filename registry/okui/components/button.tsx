@@ -433,7 +433,7 @@ function Morph({
               <m.span
                 key={key}
                 ref={measure}
-                className="col-start-1 row-start-1 inline-flex w-max items-center justify-self-start gap-[inherit] whitespace-nowrap"
+                className="col-start-1 row-start-1 inline-flex w-max items-center justify-self-start gap-(--ok-btn-gap) whitespace-nowrap"
                 initial={{ opacity: 0, y: move, filter: reduced ? "blur(0px)" : "blur(2px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{
@@ -554,12 +554,420 @@ function ButtonGroupSeparator({
   );
 }
 
+type FloatPosition =
+  | "bottom-end"
+  | "bottom-start"
+  | "bottom-center"
+  | "top-end"
+  | "top-start"
+  | "top-center";
+type FloatAnchor = "viewport" | "container";
+type FloatElevation = "none" | "sm" | "md" | "lg";
+/** Where a stack grows from its first child: `start` and `end` are the edges of the line. */
+type FloatDirection = "up" | "down" | "start" | "end";
+
+// Logical offsets only: `end` and `start` follow the page direction. Bottom positions also clear the
+// safe area of a phone. The center positions go to the middle of the line and move back by half
+// their own width, which takes the opposite sign when the page is RTL. The `translate` property is
+// separate from the `transform` that the press feedback uses, so the two do not fight.
+const FLOAT_BOTTOM = "bottom-[max(var(--ok-float-offset),env(safe-area-inset-bottom))]";
+const FLOAT_POSITION: Record<FloatPosition, string> = {
+  "bottom-end": `${FLOAT_BOTTOM} end-(--ok-float-offset)`,
+  "bottom-start": `${FLOAT_BOTTOM} start-(--ok-float-offset)`,
+  "bottom-center": `${FLOAT_BOTTOM} start-1/2 -translate-x-1/2 rtl:translate-x-1/2`,
+  "top-end": "top-(--ok-float-offset) end-(--ok-float-offset)",
+  "top-start": "top-(--ok-float-offset) start-(--ok-float-offset)",
+  "top-center": "top-(--ok-float-offset) start-1/2 -translate-x-1/2 rtl:translate-x-1/2",
+};
+const FLOAT_ELEVATION: Record<FloatElevation, string> = {
+  none: "shadow-none",
+  sm: "shadow-sm",
+  md: "shadow-md",
+  lg: "shadow-lg",
+};
+const FLOAT_DIRECTION: Record<FloatDirection, string> = {
+  up: "flex-col-reverse",
+  down: "flex-col",
+  start: "flex-row-reverse",
+  end: "flex-row",
+};
+// Showing and hiding fade and scale. `visibility` flips at the end, so a hidden button is also out
+// of the tab order and of the accessibility tree. The press feedback keeps its own duration.
+const FLOAT_VISIBILITY =
+  "[transition-property:transform,opacity,scale,visibility] [transition-duration:var(--ok-dur-press),0.2s,0.2s,0.2s] motion-reduce:[transition-duration:0s] data-[hidden=true]:invisible data-[hidden=true]:scale-90 data-[hidden=true]:opacity-0";
+
+function floatPlacement(position: FloatPosition, anchor: FloatAnchor) {
+  return cn(
+    anchor === "viewport" ? "fixed" : "absolute",
+    "z-30 [--ok-float-offset:1rem]",
+    FLOAT_POSITION[position],
+  );
+}
+
+function floatVars(offset: number | string | undefined): React.CSSProperties | undefined {
+  if (offset === undefined) return undefined;
+  return {
+    "--ok-float-offset": typeof offset === "number" ? `${offset}px` : offset,
+  } as React.CSSProperties;
+}
+
+const defaultDirection = (position: FloatPosition): FloatDirection =>
+  position.startsWith("top") ? "down" : "up";
+
+function floatAlign(position: FloatPosition, direction: FloatDirection) {
+  if (direction === "start" || direction === "end") return "items-center";
+  return position.endsWith("end")
+    ? "items-end"
+    : position.endsWith("start")
+      ? "items-start"
+      : "items-center";
+}
+
+// A button inside a group or a menu is laid out by it, so it takes no position of its own.
+const FloatGroupContext = React.createContext(false);
+
+type FloatPlacementProps = {
+  /** Where it sits in its anchor. `start` and `end` follow the page direction. */
+  position?: FloatPosition;
+  /** `viewport` stays on screen while the page scrolls; `container` sits in the nearest positioned parent. */
+  anchor?: FloatAnchor;
+  /** Distance from the edge, in pixels or as a CSS length. It sets `--ok-float-offset`. Default `1rem`. */
+  offset?: number | string;
+  /** `false` hides it with a short fade and takes it out of the tab order. */
+  visible?: boolean;
+};
+
+type FloatButtonProps = ButtonProps &
+  FloatPlacementProps & {
+    /** A full circle or pill. Off by default, so the corners follow the control radius of the shape preset. */
+    round?: boolean;
+    /** The shadow under it. */
+    elevation?: FloatElevation;
+  };
+
+function FloatButton({
+  position = "bottom-end",
+  anchor = "viewport",
+  offset,
+  visible = true,
+  round = false,
+  elevation = "lg",
+  variant = "default",
+  size = "icon-2xl",
+  className,
+  style,
+  ...props
+}: FloatButtonProps) {
+  const grouped = React.useContext(FloatGroupContext);
+  return (
+    <Button
+      variant={variant}
+      size={size}
+      data-hidden={!grouped && !visible ? "true" : undefined}
+      style={
+        grouped || offset === undefined
+          ? style
+          : typeof style === "function"
+            ? (state) => ({ ...floatVars(offset), ...style(state) })
+            : { ...floatVars(offset), ...style }
+      }
+      className={cn(
+        FLOAT_ELEVATION[elevation],
+        round && "rounded-(--ok-radius-full)",
+        !grouped && [floatPlacement(position, anchor), FLOAT_VISIBILITY],
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+type FloatGroupProps = React.ComponentProps<"div"> &
+  FloatPlacementProps & {
+    /** Where the stack grows from its first child. By default away from the nearest edge. */
+    direction?: FloatDirection;
+  };
+
+function FloatButtonGroup({
+  position = "bottom-end",
+  anchor = "viewport",
+  offset,
+  visible = true,
+  direction,
+  className,
+  style,
+  ...props
+}: FloatGroupProps) {
+  const named = Boolean(props["aria-label"] || props["aria-labelledby"]);
+  React.useEffect(() => {
+    if (!named) warnOnce("groupNeedsLabel");
+  }, [named]);
+  const way = direction ?? defaultDirection(position);
+  return (
+    <FloatGroupContext.Provider value>
+      <div
+        role="group"
+        data-slot="float-button-group"
+        data-hidden={visible ? undefined : "true"}
+        style={{ ...floatVars(offset), ...style }}
+        className={cn(
+          "flex gap-2",
+          FLOAT_DIRECTION[way],
+          floatAlign(position, way),
+          floatPlacement(position, anchor),
+          FLOAT_VISIBILITY,
+          className,
+        )}
+        {...props}
+      />
+    </FloatGroupContext.Provider>
+  );
+}
+
+type FloatMenuContextValue = {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  contentId: string;
+  direction: FloatDirection;
+  align: string;
+  closeOnSelect: boolean;
+};
+const FloatMenuContext = React.createContext<FloatMenuContextValue | null>(null);
+
+function useFloatMenu() {
+  const context = React.useContext(FloatMenuContext);
+  if (!context) throw new Error("A float menu part must sit inside FloatButtonMenu.");
+  return context;
+}
+
+type FloatButtonMenuProps = Omit<FloatGroupProps, "visible"> &
+  Pick<FloatPlacementProps, "visible"> & {
+    /** Controls whether the items are shown. */
+    open?: boolean;
+    /** Whether the items are shown at first, when `open` is not controlled. */
+    defaultOpen?: boolean;
+    /** Called when a press, Escape or a press outside asks to open or close it. */
+    onOpenChange?: (open: boolean) => void;
+    /** Close the menu after an item is pressed. Default `true`. */
+    closeOnSelect?: boolean;
+  };
+
+/**
+ * A float button that opens a few more. The trigger is always shown; the items grow out of it
+ * when it opens. It is a disclosure, not a menu: the trigger has `aria-expanded`, the items are
+ * ordinary buttons in the tab order, Escape closes it and puts focus back on the trigger.
+ */
+function FloatButtonMenu({
+  position = "bottom-end",
+  anchor = "viewport",
+  offset,
+  visible = true,
+  direction,
+  open: controlled,
+  defaultOpen = false,
+  onOpenChange,
+  closeOnSelect = true,
+  className,
+  style,
+  onKeyDown,
+  ...props
+}: FloatButtonMenuProps) {
+  const named = Boolean(props["aria-label"] || props["aria-labelledby"]);
+  React.useEffect(() => {
+    if (!named) warnOnce("groupNeedsLabel");
+  }, [named]);
+
+  const [inner, setInner] = React.useState(defaultOpen);
+  const open = controlled ?? inner;
+  const root = React.useRef<HTMLDivElement>(null);
+  const contentId = React.useId();
+  const way = direction ?? defaultDirection(position);
+
+  const setOpen = React.useCallback(
+    (next: boolean) => {
+      if (controlled === undefined) setInner(next);
+      onOpenChange?.(next);
+    },
+    [controlled, onOpenChange],
+  );
+
+  // A press anywhere else closes it.
+  React.useEffect(() => {
+    if (!open) return;
+    const away = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open, setOpen]);
+
+  const value = React.useMemo(
+    () => ({
+      open,
+      setOpen,
+      contentId,
+      direction: way,
+      align: floatAlign(position, way),
+      closeOnSelect,
+    }),
+    [open, setOpen, contentId, way, position, closeOnSelect],
+  );
+
+  return (
+    <FloatMenuContext.Provider value={value}>
+      <FloatGroupContext.Provider value>
+        <LazyMotion features={loadFeatures}>
+          <MotionConfig reducedMotion="user">
+            <div
+              ref={root}
+              role="group"
+              data-slot="float-button-menu"
+              data-open={open ? "" : undefined}
+              data-hidden={visible ? undefined : "true"}
+              style={{ ...floatVars(offset), ...style }}
+              className={cn(
+                "flex gap-2",
+                FLOAT_DIRECTION[way],
+                floatAlign(position, way),
+                floatPlacement(position, anchor),
+                FLOAT_VISIBILITY,
+                className,
+              )}
+              onKeyDown={(event) => {
+                onKeyDown?.(event);
+                if (event.defaultPrevented || event.key !== "Escape" || !open) return;
+                setOpen(false);
+                root.current?.querySelector<HTMLElement>("[data-float-trigger]")?.focus();
+              }}
+              {...props}
+            />
+          </MotionConfig>
+        </LazyMotion>
+      </FloatGroupContext.Provider>
+    </FloatMenuContext.Provider>
+  );
+}
+
+/** The button that opens and closes the menu. Its icon turns a quarter of a turn while it is open. */
+function FloatButtonMenuTrigger({
+  className,
+  onClick,
+  elevation,
+  ...props
+}: Omit<FloatButtonProps, keyof FloatPlacementProps | "round">) {
+  const { open, setOpen, contentId } = useFloatMenu();
+  return (
+    <FloatButton
+      data-float-trigger=""
+      data-open={open ? "" : undefined}
+      aria-expanded={open}
+      aria-controls={open ? contentId : undefined}
+      elevation={elevation}
+      className={cn(
+        "[&_svg]:transition-transform data-open:[&_svg]:rotate-45 motion-reduce:[&_svg]:transition-none",
+        className,
+      )}
+      onClick={(event, details) => {
+        onClick?.(event, details);
+        if (!event.defaultPrevented) setOpen(!open);
+      }}
+      {...props}
+    />
+  );
+}
+
+/** The items. They are mounted only while the menu is open, and grow out of the trigger one by one. */
+function FloatButtonMenuContent({
+  className,
+  ...props
+}: Omit<React.ComponentProps<"div">, "children"> & { children: React.ReactNode }) {
+  const { open, contentId, direction, align } = useFloatMenu();
+  const reduced = useReducedMotion() ?? false;
+  return (
+    <AnimatePresence initial={false}>
+      {open ? (
+        <m.div
+          key="content"
+          id={contentId}
+          data-slot="float-button-menu-content"
+          className={cn("flex gap-2", FLOAT_DIRECTION[direction], align, className)}
+          initial="closed"
+          animate="open"
+          exit="closed"
+          variants={{
+            open: { transition: { staggerChildren: reduced ? 0 : 0.04 } },
+            closed: {
+              transition: { staggerChildren: reduced ? 0 : 0.03, staggerDirection: -1 },
+            },
+          }}
+          {...(props as object)}
+        />
+      ) : null}
+    </AnimatePresence>
+  );
+}
+
+/** One of the items. It is a float button laid out by the menu, so it takes no position of its own. */
+function FloatButtonMenuItem({
+  className,
+  onClick,
+  variant = "secondary",
+  size = "icon-lg",
+  elevation = "md",
+  ...props
+}: Omit<FloatButtonProps, keyof FloatPlacementProps>) {
+  const { setOpen, closeOnSelect, direction } = useFloatMenu();
+  const reduced = useReducedMotion() ?? false;
+  const travel = reduced ? 0 : direction === "up" ? 10 : direction === "down" ? -10 : 0;
+  return (
+    <m.div
+      className="flex"
+      variants={{
+        closed: { opacity: 0, scale: reduced ? 1 : 0.85, y: travel },
+        open: { opacity: 1, scale: 1, y: 0, transition: reduced ? { duration: 0 } : SPRING_SWAP },
+      }}
+    >
+      <FloatButton
+        variant={variant}
+        size={size}
+        elevation={elevation}
+        className={className}
+        onClick={(event, details) => {
+          onClick?.(event, details);
+          if (closeOnSelect && !event.defaultPrevented) {
+            setOpen(false);
+            document
+              .querySelector<HTMLElement>("[data-float-trigger]")
+              ?.focus({ preventScroll: true });
+          }
+        }}
+        {...props}
+      />
+    </m.div>
+  );
+}
+
 export {
   Button,
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText,
+  FloatButton,
+  FloatButtonGroup,
+  FloatButtonMenu,
+  FloatButtonMenuContent,
+  FloatButtonMenuItem,
+  FloatButtonMenuTrigger,
   buttonGroupVariants,
   buttonVariants,
 };
-export type { ButtonProps, ResultState as ButtonResultState };
+export type {
+  ButtonProps,
+  FloatAnchor,
+  FloatButtonMenuProps,
+  FloatButtonProps,
+  FloatDirection,
+  FloatElevation,
+  FloatPosition,
+  ResultState as ButtonResultState,
+};
