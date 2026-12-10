@@ -8,6 +8,7 @@ import { localePath, otherLocale, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
 import { REPO_URL } from "../../_lib/site";
 import { CONTROL, CONTROL_ICON } from "../control";
+import { Logo } from "../logo";
 import { MobileNav } from "./mobile-nav";
 import { PreviewSettingsMenu } from "./preview-settings";
 import { SearchTrigger } from "./search";
@@ -29,8 +30,12 @@ export function SiteHeader({ locale, current }: { locale: Locale; current?: stri
         <MobileNav label={m.menu} closeLabel={m.closeMenu}>
           <SidebarNav locale={locale} current={current} label={m.docsNav} />
         </MobileNav>
-        <Link href={localePath(locale, "/")} className="site-logo ok-focus-ring">
-          {m.siteName}
+        <Link
+          href={localePath(locale, "/")}
+          aria-label={m.siteName}
+          className="site-logo ok-focus-ring"
+        >
+          <Logo className="site-logo-mark" />
         </Link>
         <nav aria-label={m.mainNav} className="site-nav">
           {NAV.map((name) => {
