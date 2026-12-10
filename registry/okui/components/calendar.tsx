@@ -22,8 +22,13 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
-import { useMessages } from "@/hooks/okui/use-messages";
+import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import type { CalendarSystemName } from "@/lib/okui/calendar-system";
 import { cn } from "@/lib/utils";
+
+// The calendars of other systems are drawn by DayPicker, from a file and a package that load only
+// when `calendar` names one, so a Gregorian calendar carries none of it.
+const CalendarSystem = React.lazy(() => import("@/lib/okui/calendar-system"));
 
 type CalendarSize = "sm" | "default" | "lg";
 
@@ -213,6 +218,15 @@ type CalendarProps = Omit<
   Pick<BodyProps, "selects" | "size" | "renderDay"> & {
     /** How many months are shown side by side. */
     months?: number;
+    /**
+     * The calendar system: `"gregorian"` (default, from UI SDK), or `"hijri"`, `"persian"`,
+     * `"buddhist"`, `"ethiopic"` or `"hebrew"`, drawn by DayPicker. Values stay ISO dates in the
+     * Gregorian calendar. A system supports `mode`, `value`, `defaultValue`, `onValueChange`,
+     * `month`, `defaultMonth`, `onMonthChange`, `months`, `selects`, `min`, `max`, `disabled`,
+     * `readOnly`, `size`, `locale`, `weekStartsOn`, `fixedWeeks`, `showOutsideDays`, `today` and
+     * `timeZone`.
+     */
+    calendar?: "gregorian" | CalendarSystemName;
     className?: string;
   };
 
@@ -222,7 +236,33 @@ type CalendarProps = Omit<
  * move through the days, Page Up and Page Down move a month, and the names and the first day of
  * the week come from the language of the page. It is built on the Calendar of UI SDK.
  */
-function Calendar({ months = 1, selects, size, renderDay, className, ...props }: CalendarProps) {
+function Calendar({
+  months = 1,
+  selects,
+  size,
+  renderDay,
+  calendar = "gregorian",
+  className,
+  ...props
+}: CalendarProps) {
+  const language = useLocale();
+  if (calendar !== "gregorian") {
+    // Names, digits and direction follow `locale`, or the language of the page.
+    const own = props as Record<string, unknown>;
+    return (
+      <React.Suspense fallback={<div className={cn("min-h-72 w-64", className)} />}>
+        <CalendarSystem
+          {...own}
+          system={calendar}
+          months={months}
+          selects={selects}
+          size={size}
+          locale={typeof own.locale === "string" ? own.locale : language}
+          className={className}
+        />
+      </React.Suspense>
+    );
+  }
   return (
     <CalendarPrimitive
       months={months}

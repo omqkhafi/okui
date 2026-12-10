@@ -25,6 +25,16 @@ import ExampleSelects from "./selects";
 import ExampleSizesDefault from "./sizes-default";
 import ExampleSizesLg from "./sizes-lg";
 import ExampleSizesSm from "./sizes-sm";
+import ExampleSystemBuddhist from "./system-buddhist";
+import ExampleSystemBuddhistRange from "./system-buddhist-range";
+import ExampleSystemEthiopic from "./system-ethiopic";
+import ExampleSystemEthiopicRange from "./system-ethiopic-range";
+import ExampleSystemHebrew from "./system-hebrew";
+import ExampleSystemHebrewRange from "./system-hebrew-range";
+import ExampleSystemHijri from "./system-hijri";
+import ExampleSystemHijriRange from "./system-hijri-range";
+import ExampleSystemPersian from "./system-persian";
+import ExampleSystemPersianRange from "./system-persian-range";
 import ExampleWeekStart from "./week-start";
 
 export const examples = {
@@ -53,5 +63,15 @@ export const examples = {
   "sizes-default": ExampleSizesDefault,
   "sizes-lg": ExampleSizesLg,
   "sizes-sm": ExampleSizesSm,
+  "system-buddhist": ExampleSystemBuddhist,
+  "system-buddhist-range": ExampleSystemBuddhistRange,
+  "system-ethiopic": ExampleSystemEthiopic,
+  "system-ethiopic-range": ExampleSystemEthiopicRange,
+  "system-hebrew": ExampleSystemHebrew,
+  "system-hebrew-range": ExampleSystemHebrewRange,
+  "system-hijri": ExampleSystemHijri,
+  "system-hijri-range": ExampleSystemHijriRange,
+  "system-persian": ExampleSystemPersian,
+  "system-persian-range": ExampleSystemPersianRange,
   "week-start": ExampleWeekStart,
 } as const;

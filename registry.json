@@ -1041,7 +1041,13 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+        "@hugeicons/core-free-icons@4.4.0",
+        "@daypicker/react@10.0.2",
+        "@daypicker/hijri@10.0.2",
+        "@daypicker/persian@10.0.2",
+        "@daypicker/buddhist@10.0.2",
+        "@daypicker/ethiopic@10.0.2",
+        "@daypicker/hebrew@10.0.2"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/icon", "@okui/select"],
       "files": [
@@ -1049,6 +1055,11 @@
           "path": "registry/okui/components/calendar.tsx",
           "type": "registry:component",
           "target": "components/okui/calendar.tsx"
+        },
+        {
+          "path": "registry/okui/lib/calendar-system.tsx",
+          "type": "registry:lib",
+          "target": "lib/okui/calendar-system.tsx"
         }
       ]
     },
