@@ -180,6 +180,12 @@ export type Messages = {
   toastPending: string;
   /** The name of a Resizable handle that was not given one of its own. */
   resizableHandle: string;
+  /** The name of the button a Drawer shows in its corner with `showClose`. */
+  drawerClose: string;
+  /** The name of the handle a Drawer shows with `handle="button"`, which steps through its snap points. */
+  drawerHandle: string;
+  /** What screen readers hear once a Drawer's Close action has been running for a second. */
+  drawerPending: string;
   /** The name of a Color picker that has no label of its own. */
   colorPicker: string;
   /** The name of a color channel, in a number input, a slider or the spoken value of the area. */
@@ -402,6 +408,9 @@ export const en: Messages = {
   toastClose: "Close",
   toastPending: "Still working",
   resizableHandle: "Resize panels",
+  drawerClose: "Close",
+  drawerHandle: "Resize the drawer",
+  drawerPending: "Still working",
   colorPicker: "Color",
   colorChannel: {
     hue: "Hue",
@@ -623,6 +632,9 @@ export const ar: Messages = {
   toastClose: "إغلاق",
   toastPending: "ما زال العمل جاريًا",
   resizableHandle: "تغيير حجم اللوحات",
+  drawerClose: "إغلاق",
+  drawerHandle: "تغيير حجم الدرج",
+  drawerPending: "ما زال العمل جاريًا",
   colorPicker: "اللون",
   colorChannel: {
     hue: "الصبغة",

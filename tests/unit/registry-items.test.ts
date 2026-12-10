@@ -65,6 +65,7 @@ describe("registry items", () => {
         "tooltip",
         "popover",
         "dialog",
+        "drawer",
         "toast",
         ...themeItems().map((item) => item.name),
       ].sort(),
@@ -224,6 +225,22 @@ describe("registry items", () => {
     ]);
     expect(byName["tooltip"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/tooltip.tsx",
+    ]);
+  });
+
+  test("drawer depends on the foundation, icon and button, and installs one file", () => {
+    expect(byName["drawer"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+    ]);
+    expect(byName["drawer"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["drawer"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/drawer.tsx",
     ]);
   });
 

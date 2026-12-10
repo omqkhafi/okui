@@ -78,6 +78,7 @@ export const ITEMS = [
   "tooltip",
   "popover",
   "dialog",
+  "drawer",
   "toast",
 ] as const;
 
@@ -241,6 +242,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigg
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "${h.alias}components/okui/popover";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
+import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
@@ -380,6 +382,19 @@ function Probe() {
           <DialogClose render={<Button size="sm" />}>Done</DialogClose>
         </DialogContent>
       </Dialog>
+      <Drawer side="end">
+        <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
+        <DrawerContent showClose>
+          <DrawerHeader>
+            <DrawerTitle>Filters</DrawerTitle>
+            <DrawerDescription>Narrow down the results.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody>Choose what to show.</DrawerBody>
+          <DrawerFooter>
+            <DrawerClose render={<Button size="sm" />}>Done</DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
       <Drawer side="end">
         <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
         <DrawerContent showClose>

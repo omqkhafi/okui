@@ -1182,6 +1182,28 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:component",
+      "title": "Drawer",
+      "description": "A sheet that slides in from the top, the bottom, the start or the end of the screen for a task of its own: dragged toward its edge to close, resting on snap points with a handle that steps through them, modal, trap-focus or beside a usable page above a snap point, with a scrolling body between a header and a footer, three sizes of width, three surfaces, a corner close button, a dismissal that can be refused, a Close action that can wait on a promise, nested sheets, an outlet that steps the page back behind it, a controller with a payload for one sheet serving a whole list and a promise for an action sheet, a keyboard shortcut, and a spring that is only a fade under reduced motion. Everything follows the page direction.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/drawer.tsx",
+          "type": "registry:component",
+          "target": "components/okui/drawer.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:component",
       "title": "Resizable",
