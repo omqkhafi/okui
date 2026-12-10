@@ -3,12 +3,17 @@
 import { useState } from "react";
 
 import { Calendar, type CalendarProps } from "@/components/okui/calendar";
+import { useEffect } from "react"; // @outcome
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 type Value = CalendarProps["value"];
 
 export default function CalendarControlledExample() {
   const [value, setValue] = useState<Value>("2026-11-12");
   const [month, setMonth] = useState("2026-11");
+  const outcome = useOutcome(); // @outcome
+  useEffect(() => outcome(value, "value"), [value, outcome]); // @outcome
+  useEffect(() => outcome(month, "month"), [month, outcome]); // @outcome
   return (
     <div className="flex flex-col items-start gap-3">
       <div className="flex gap-2">
@@ -37,9 +42,6 @@ export default function CalendarControlledExample() {
         month={month}
         onMonthChange={setMonth}
       />
-      <output dir="ltr" className="text-sm text-muted-foreground">
-        {String(value ?? "…")}
-      </output>
     </div>
   );
 }

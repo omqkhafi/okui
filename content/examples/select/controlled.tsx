@@ -4,10 +4,15 @@ import { useState } from "react";
 
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { useEffect } from "react"; // @outcome
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function SelectControlledExample() {
   const [value, setValue] = useState<string | null>("editor");
   const [open, setOpen] = useState(false);
+  const outcome = useOutcome(); // @outcome
+  useEffect(() => outcome(value, "value"), [value, outcome]); // @outcome
+  useEffect(() => outcome(open, "open"), [open, outcome]); // @outcome
   return (
     <div className="flex flex-col gap-3">
       <Field>
@@ -37,9 +42,6 @@ export default function SelectControlledExample() {
           Open the list
         </button>
       </div>
-      <output dir="ltr" className="text-sm text-muted-foreground">
-        {String(value)} · {open ? "open" : "closed"}
-      </output>
     </div>
   );
 }

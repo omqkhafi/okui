@@ -13,7 +13,7 @@ describe("Outcome block", () => {
   });
 
   test("an example that reports nothing has no block", () => {
-    expect(exampleHasOutcome("calendar/controlled")).toBe(false);
+    expect(exampleHasOutcome("badge/animated")).toBe(false);
   });
 
   test("no printed source of any example mentions the Outcome hook", () => {
