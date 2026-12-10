@@ -192,7 +192,9 @@ function CalendarBody({
             </CalendarWeekdays>
             <CalendarWeeks>
               {(cell) => (
-                <CalendarDay value={cell.date} className={cn(DAY, day)}>
+                // The label of a day is written by Intl too, and Node and a browser can place the
+                // comma differently ("٣١ أكتوبر، ٢٠٢٦" or "٣١ أكتوبر ٢٠٢٦"), so it may differ at hydration.
+                <CalendarDay value={cell.date} className={cn(DAY, day)} suppressHydrationWarning>
                   {renderDay}
                 </CalendarDay>
               )}
