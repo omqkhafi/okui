@@ -258,6 +258,7 @@ describe("navigation and search", () => {
       expect(order.map((page) => page.path)).toEqual([
         "/installation",
         "/foundation",
+        "/foundation/motion",
         "/components",
         "/components/button",
         "/components/button/icon",
@@ -351,7 +352,8 @@ describe("navigation and search", () => {
         "/components/textarea",
       );
       expect(getNeighbours(locale, "/installation").previous).toBeUndefined();
-      expect(getNeighbours(locale, "/foundation").next?.path).toBe("/components");
+      expect(getNeighbours(locale, "/foundation").next?.path).toBe("/foundation/motion");
+      expect(getNeighbours(locale, "/foundation/motion").next?.path).toBe("/components");
       expect(getNeighbours(locale, "/themes/tokens").next?.path).toBe("/corrections");
       expect(getNeighbours(locale, "/corrections").next).toBeUndefined();
     }

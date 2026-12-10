@@ -3,7 +3,12 @@
 import ExampleContextBrand from "./context-brand";
 import ExampleFocusRing from "./focus-ring";
 import ExampleMessages from "./messages";
+import ExampleMotionDirection from "./motion-direction";
 import ExampleMotionDurations from "./motion-durations";
+import ExampleMotionEasing from "./motion-easing";
+import ExampleMotionReduced from "./motion-reduced";
+import ExampleMotionSpring from "./motion-spring";
+import ExampleMotionStagger from "./motion-stagger";
 import ExampleOverview from "./overview";
 import ExamplePressHover from "./press-hover";
 import ExampleRadiusLarge from "./radius-large";
@@ -20,7 +25,12 @@ export const examples = {
   "context-brand": ExampleContextBrand,
   "focus-ring": ExampleFocusRing,
   messages: ExampleMessages,
+  "motion-direction": ExampleMotionDirection,
   "motion-durations": ExampleMotionDurations,
+  "motion-easing": ExampleMotionEasing,
+  "motion-reduced": ExampleMotionReduced,
+  "motion-spring": ExampleMotionSpring,
+  "motion-stagger": ExampleMotionStagger,
   overview: ExampleOverview,
   "press-hover": ExamplePressHover,
   "radius-large": ExampleRadiusLarge,
