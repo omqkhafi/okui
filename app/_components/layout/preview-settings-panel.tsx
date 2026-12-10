@@ -33,6 +33,7 @@ import {
 
 import { DIRECTION, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
+import { TAILWIND_COLORS } from "../../_lib/tailwind-colors";
 import { ACCENT_HEX, BASE_HEX, PREVIEW_ACCENTS, PREVIEW_BASES } from "../../_lib/preview-colors";
 import {
   deletePreset,
@@ -129,22 +130,35 @@ const iconGlyph = (icon: Parameters<typeof Icon>[0]["icon"]) => (
   <Icon icon={icon} className="size-5" />
 );
 
-function ColorField({
+// The eleven steps of a palette, light to dark: what choosing it gives the examples.
+function shades(name: string): string[] {
+  return (TAILWIND_COLORS[name] ?? []).map(
+    ([lightness, chroma, hue]) => `oklch(${lightness} ${chroma} ${hue})`,
+  );
+}
+
+/** One color choice: its name, the list to choose from, and the scale it gives, as a strip. */
+function ColorCard({
   label,
-  dot,
+  scale,
   children,
 }: {
   label: string;
-  dot: ReactNode;
+  scale: string[];
   children: ReactNode;
 }) {
   return (
-    <div className="setting-row">
-      <span className="setting-label">
-        {dot}
+    <div className="color-card">
+      <span className="color-card-label">
+        <Dot color={scale[5]} />
         {label}
       </span>
-      <div className="w-44 shrink-0">{children}</div>
+      {children}
+      <div className="shade-strip" aria-hidden="true">
+        {scale.map((color, index) => (
+          <i key={index} style={{ background: color }} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -286,7 +300,7 @@ export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
             <Icon icon={ColorsIcon} className="size-3.5" />
             {m.colors}
           </legend>
-          <ColorField label={m.previewBase} dot={<Dot color={BASE_HEX[settings.base]} />}>
+          <ColorCard label={m.previewBase} scale={shades(settings.base)}>
             <Select
               combobox
               fullWidth
@@ -307,15 +321,8 @@ export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
                 ))}
               </SelectContent>
             </Select>
-          </ColorField>
-          <ColorField
-            label={m.previewAccent}
-            dot={
-              <Dot
-                color={settings.accent ? ACCENT_HEX[settings.accent] : BASE_HEX[settings.base]}
-              />
-            }
-          >
+          </ColorCard>
+          <ColorCard label={m.previewAccent} scale={shades(settings.accent ?? settings.base)}>
             <Select
               combobox
               fullWidth
@@ -346,7 +353,7 @@ export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
                 ))}
               </SelectContent>
             </Select>
-          </ColorField>
+          </ColorCard>
         </fieldset>
 
         <Cards
