@@ -266,6 +266,7 @@ describe("navigation and search", () => {
         "/components/button/float",
         "/components/toggle",
         "/components/toolbar",
+        "/components/confirm-morph",
         "/components/label",
         "/components/field",
         "/components/input",

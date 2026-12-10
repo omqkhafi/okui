@@ -922,6 +922,29 @@
       ]
     },
     {
+      "name": "confirm-morph",
+      "type": "registry:component",
+      "title": "Confirm Morph",
+      "description": "A button for a sensitive action that turns into its own question in place, instead of opening a dialog: Cancel and Confirm beside a prompt, with the control growing toward the end of the line (and flipped in right-to-left) on a spring that is a plain swap under reduced motion. It returns on Cancel, Escape, a press outside, the focus leaving, or a timeout with an optional progress bar that waits while the pointer rests on it, a keyboard user holds it, or the tab is hidden; a Confirm that must be held with a fill that shows the time and a keyboard hold on Space or Enter; an async onConfirm with a working face, a result with an optional Undo, an error with Retry and no double submit; controlled open state, a width that can be reserved so nothing beside it moves or stretched to a container, six sizes, the Button looks, a destructive tone that marks the final Confirm for agents, focus that follows the morph, a polite live region with the question in Arabic and English, and text at 4.5:1 in light and dark.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@hugeicons/core-free-icons@4.4.0", "motion@15.0.1"],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/confirm-morph.tsx",
+          "type": "registry:component",
+          "target": "components/okui/confirm-morph.tsx"
+        },
+        {
+          "path": "registry/okui/lib/confirm-morph.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/confirm-morph.ts"
+        }
+      ]
+    },
+    {
       "name": "toolbar",
       "type": "registry:component",
       "title": "Toolbar",

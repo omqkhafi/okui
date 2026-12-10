@@ -52,6 +52,7 @@ export const ITEMS = [
   "radio-group",
   "switch",
   "toggle",
+  "confirm-morph",
   "segmented",
   "toolbar",
   "calendar",
@@ -282,6 +283,7 @@ function Probe() {
     <div data-ease={EASE_OUT.join(",")}>
       <button
         type="button"
+import { ConfirmMorph } from "${h.alias}components/okui/confirm-morph";
         className="ok-press ok-focus-ring ok-hover ok-text"
         onClick={() => emit("press", { source: "pointer" })}
       >
@@ -381,6 +383,7 @@ function Probe() {
         <ToolbarToggleGroup aria-label="Style" multiple>
           <ToolbarToggleItem value="bold">Bold</ToolbarToggleItem>
         </ToolbarToggleGroup>
+      <ConfirmMorph label="Delete" prompt="Delete this?" variant="destructive" onConfirm={() => {}} />
       </Toolbar>
       <Separator />
       <Skeleton className="h-4 w-24" />

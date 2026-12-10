@@ -95,6 +95,34 @@ export type Messages = {
   /** Said by a password field when it matches, or does not match, the one it is to repeat. */
   passwordMatches: string;
   passwordMismatch: string;
+  /** The question of a Confirm Morph that has no prompt of its own. */
+  confirmMorphPrompt: string;
+  /** The name of its Confirm button when it has no `confirmLabel`. */
+  confirmMorphConfirm: string;
+  /** The name of its Cancel button. */
+  confirmMorphCancel: string;
+  /** Shown beside the spinner while the action runs. */
+  confirmMorphPending: string;
+  /** The result when the action worked. */
+  confirmMorphDone: string;
+  /** The result when the action failed. */
+  confirmMorphError: string;
+  /** The button that runs a failed action again. */
+  confirmMorphRetry: string;
+  /** The button that reverses a finished action. */
+  confirmMorphUndo: string;
+  /** Shown beside the spinner while an undo runs. */
+  confirmMorphUndoing: string;
+  /** Said when the question opens; `{prompt}` is the question and `{confirm}` the Confirm button. */
+  confirmMorphAsk: string;
+  /** The same for a Confirm that has to be held. */
+  confirmMorphAskHold: string;
+  /** The hint a screen reader gets after the name of a Confirm button that has to be held. */
+  confirmMorphHold: string;
+  /** Said when Confirm was let go before the hold was complete. */
+  confirmMorphHoldShort: string;
+  /** Said with the result when it can be undone. */
+  confirmMorphUndoAvailable: string;
   /** Said by a password field whose strength is below the one asked for, and one whose rules are not all met. */
   passwordWeak: string;
   passwordRules: string;
@@ -799,6 +827,20 @@ export const en: Messages = {
   noResults: "No results",
   resultsCount: "{n} results",
   selectAll: "Select all",
+  confirmMorphPrompt: "Are you sure?",
+  confirmMorphConfirm: "Confirm",
+  confirmMorphCancel: "Cancel",
+  confirmMorphPending: "Working…",
+  confirmMorphDone: "Done",
+  confirmMorphError: "Couldn’t finish",
+  confirmMorphRetry: "Retry",
+  confirmMorphUndo: "Undo",
+  confirmMorphUndoing: "Restoring…",
+  confirmMorphAsk: "{prompt} Choose {confirm}, or press Escape to cancel.",
+  confirmMorphAskHold: "{prompt} Press and hold {confirm}, or press Escape to cancel.",
+  confirmMorphHold: "Press and hold",
+  confirmMorphHoldShort: "Hold longer to confirm",
+  confirmMorphUndoAvailable: "Undo is available",
   clearSelection: "Clear selection",
   selectedMore: "{n} more",
   createOption: "Create “{query}”",
@@ -1285,3 +1327,17 @@ function merge(base: Record<string, unknown>, changes: Record<string, unknown>) 
   }
   return merged;
 }
+  confirmMorphPrompt: "هل أنت متأكد؟",
+  confirmMorphConfirm: "تأكيد",
+  confirmMorphCancel: "إلغاء",
+  confirmMorphPending: "جارٍ التنفيذ…",
+  confirmMorphDone: "تم",
+  confirmMorphError: "تعذّر الإكمال",
+  confirmMorphRetry: "إعادة المحاولة",
+  confirmMorphUndo: "تراجع",
+  confirmMorphUndoing: "جارٍ الاستعادة…",
+  confirmMorphAsk: "{prompt} اختر {confirm} أو اضغط Esc للإلغاء.",
+  confirmMorphAskHold: "{prompt} اضغط مطوّلًا على {confirm} أو اضغط Esc للإلغاء.",
+  confirmMorphHold: "اضغط مطوّلًا",
+  confirmMorphHoldShort: "أطل الضغط للتأكيد",
+  confirmMorphUndoAvailable: "التراجع متاح",

@@ -51,6 +51,7 @@ import {
   ScrollVerticalIcon,
   SeparatorHorizontalIcon,
   ShapesIcon,
+  ShieldCheckIcon,
   SlidersHorizontalIcon,
   StarIcon,
   Tag01Icon,
@@ -74,6 +75,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   // Actions
   "/components/button": CursorPointer01Icon,
   "/components/toggle": Bookmark01Icon,
+  "/components/confirm-morph": ShieldCheckIcon,
   "/components/toolbar": ToolboxIcon,
   // Form controls
   "/components/label": Tag01Icon,

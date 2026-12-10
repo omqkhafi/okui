@@ -67,6 +67,7 @@ describe("registry items", () => {
         "switch",
         "textarea",
         "toggle",
+        "confirm-morph",
         "segmented",
         "toolbar",
         "tooltip",
@@ -397,6 +398,23 @@ describe("registry items", () => {
       "class-variance-authority@0.7.1",
     ]);
     expect(byName["kbd"]?.files?.map((file) => file.target)).toEqual(["components/okui/kbd.tsx"]);
+  });
+
+  test("confirm-morph depends on the foundation, feedback, icon and button, and installs a component and a lib", () => {
+    expect(byName["confirm-morph"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/feedback",
+      "@okui/icon",
+      "@okui/button",
+    ]);
+    expect(byName["confirm-morph"]?.dependencies).toEqual([
+      "@hugeicons/core-free-icons@4.4.0",
+      "motion@15.0.1",
+    ]);
+    expect(byName["confirm-morph"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/confirm-morph.tsx",
+      "lib/okui/confirm-morph.ts",
+    ]);
   });
 
   test("empty-state depends on the foundation, icon and button, and installs one file", () => {
