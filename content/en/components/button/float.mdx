@@ -1,31 +1,37 @@
 ---
-title: Float button
+title: Float Button
 nav: Float
-description: "A button that floats above the page in a corner of the screen or of a container, with a menu of more actions that grows out of it."
+description: "A Float Button keeps a Button in one place on the screen, and a speed dial grows more buttons out of it."
 kind: component
 group: components
 category: actions
 order: 4
 parent: /components/button
-item: button
-example: button/float-overview
+item: float-button
+example: float-button/overview
 related:
+  - /components/float
   - /components/button
 ---
 
 ## Usage {/* #usage */}
 
-A float button keeps one action in reach while the page scrolls under it, like "New note" or "Sync". It is a Button with a shadow and a fixed place, so it is installed with Button, and it takes every prop of Button: its variants, its sizes, `loadingText`, `ripple` and the rest.
+A Float Button is a [Button](/components/button) kept in a [Float](/components/float). It keeps one action in reach while the page scrolls under it, like "New note" or "Sync". It takes the placement props of Float, and every prop of Button: its variants, its sizes, `loadingText`, `ripple` and the rest.
 
-Its corners follow the control radius of the active shape preset, like every other Button. Add `round` for a full circle or pill.
+Its corners follow the control radius of the active shape preset, like every Button. Add `round` for a full circle or pill.
 
-There are three parts, from small to large:
+There are two parts:
 
 - **FloatButton** is one button in one place. Use it for the **main action** of a screen.
-- **FloatButtonGroup** stacks a few of them in one place.
 - **FloatButtonMenu** is one button that opens more: the items grow out of it and close again. It is the speed dial.
 
-A float button is fixed to the screen by default (`anchor="viewport"`). Put `anchor="container"` to place it inside the nearest positioned parent instead, which is how the examples on this page keep it in their frames.
+To stack several buttons, or to float something that is not a button, use [Float Group](/components/float#group) and [Float](/components/float).
+
+Installing Float Button also installs Button and Float, and adds `motion`, which only the speed dial uses. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
 
 ```tsx
 import {
@@ -34,7 +40,7 @@ import {
   FloatButtonMenuContent,
   FloatButtonMenuItem,
   FloatButtonMenuTrigger,
-} from "@/components/okui/button";
+} from "@/components/okui/float-button";
 import { Icon } from "@/components/okui/icon";
 
 <FloatButton aria-label="New note">
@@ -58,46 +64,24 @@ import { Icon } from "@/components/okui/icon";
 
 ### FloatButton {/* #api-float-button */}
 
-These props come on top of the props of [Button](/components/button#api), which a float button also takes.
+It takes the placement props of [Float](/components/float#api-float) (`position`, `anchor`, `offset`, `visible`, `motion`, `layer`, `safeArea`), the props of [Button](/components/button#api), and these:
 
 <PropsTable>
 
-| Prop        | Type                                                                                            | Default        | Description                                                                                |
-| ----------- | ----------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------ |
-| `position`  | `"bottom-end" \| "bottom-start" \| "bottom-center" \| "top-end" \| "top-start" \| "top-center"` | `"bottom-end"` | Where it sits. `start` and `end` follow the page direction.                                |
-| `anchor`    | `"viewport" \| "container"`                                                                     | `"viewport"`   | `viewport` is fixed to the screen. `container` is placed in the nearest positioned parent. |
-| `offset`    | `number \| string`                                                                              | `"1rem"`       | Distance from the edge, in pixels or as a CSS length. It sets `--ok-float-offset`.         |
-| `visible`   | `boolean`                                                                                       | `true`         | `false` fades it out and takes it out of the tab order and of the accessibility tree.      |
-| `round`     | `boolean`                                                                                       | `false`        | A full circle or pill. Off, the corners follow the control radius of the shape preset.     |
-| `elevation` | `"none" \| "sm" \| "md" \| "lg"`                                                                | `"lg"`         | The shadow under it.                                                                       |
-| `size`      | the sizes of Button                                                                             | `"icon-2xl"`   | A 48px square. Use a text size, such as `xl`, with a label for an extended button.         |
-| `variant`   | the variants of Button                                                                          | `"default"`    | The look of the button.                                                                    |
+| Prop        | Type                             | Default      | Description                                                                            |
+| ----------- | -------------------------------- | ------------ | -------------------------------------------------------------------------------------- |
+| `round`     | `boolean`                        | `false`      | A full circle or pill. Off, the corners follow the control radius of the shape preset. |
+| `elevation` | `"none" \| "sm" \| "md" \| "lg"` | `"lg"`       | The shadow under it.                                                                   |
+| `size`      | the sizes of Button              | `"icon-2xl"` | A 48px square. Use a text size, such as `xl`, with a label for an extended button.     |
+| `variant`   | the variants of Button           | `"default"`  | The look of the button.                                                                |
 
 </PropsTable>
 
-Bottom positions also stay clear of the safe area of a phone.
-
-### FloatButtonGroup {/* #api-float-button-group */}
-
-<PropsTable>
-
-| Prop              | Type                                                                                            | Default            | Description                                                                                 |
-| ----------------- | ----------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------- |
-| `position`        | `"bottom-end" \| "bottom-start" \| "bottom-center" \| "top-end" \| "top-start" \| "top-center"` | `"bottom-end"`     | Where the stack sits, as for FloatButton.                                                   |
-| `anchor`          | `"viewport" \| "container"`                                                                     | `"viewport"`       | As for FloatButton.                                                                         |
-| `offset`          | `number \| string`                                                                              | `"1rem"`           | As for FloatButton.                                                                         |
-| `visible`         | `boolean`                                                                                       | `true`             | As for FloatButton.                                                                         |
-| `direction`       | `"up" \| "down" \| "start" \| "end"`                                                            | away from the edge | Where the stack grows from its first child: up from a bottom position, down from a top one. |
-| `aria-label`      | `string`                                                                                        | none               | Names the group. It needs this or `aria-labelledby`.                                        |
-| `aria-labelledby` | `string`                                                                                        | none               | Names the group from another element.                                                       |
-
-</PropsTable>
-
-A `div` with `role="group"`. The first child sits at the corner, and the others follow in `direction`. A FloatButton inside it is laid out by the group and takes no position of its own.
+A FloatButton inside a Float or a group takes no position of its own: the parent places it.
 
 ### FloatButtonMenu {/* #api-float-button-menu */}
 
-The root. It takes the props of FloatButtonGroup, and these:
+The root of a speed dial. It takes the props of [Float Group](/components/float#api-float-group), and these:
 
 <PropsTable>
 
@@ -126,67 +110,55 @@ One action. It takes the props of FloatButton except the placement ones, with `v
 
 ## Float button {/* #float-button */}
 
-### Basic {/* #float-basic */}
+### Basic {/* #basic */}
 
 An icon-only float button needs an `aria-label`. This one adds a note on every press.
 
-<ComponentPreview name="button/float-basic" />
+<ComponentPreview name="float-button/basic" />
 
-### Extended {/* #float-extended */}
+### Extended {/* #extended */}
 
 A label beside the icon says what the action is. Use a text size, such as `xl`, instead of an icon size. It takes the same states as any Button, such as `loadingText` and `successText`.
 
-<ComponentPreview name="button/float-extended" />
+<ComponentPreview name="float-button/extended" />
 
-### Back to top {/* #float-back-to-top */}
+### Back to top {/* #back-to-top */}
 
-`visible` shows and hides the button with a short fade, and a hidden button leaves the tab order. Here it appears after the list has scrolled, and scrolls it back.
+`visible` shows and hides the button with a short fade, and a hidden button leaves the tab order. `useFloatScroll` says when the list has scrolled, and the press scrolls it back.
 
-<ComponentPreview name="button/float-back-to-top" />
+<ComponentPreview name="float-button/back-to-top" />
 
-## Menu {/* #menu */}
+## Speed dial {/* #menu */}
 
-### Speed dial {/* #float-menu */}
+### Speed dial {/* #speed-dial */}
 
 One button that opens the related actions. The items are extended buttons, each with an icon and a label. Press the trigger, press an item, press outside, or press Escape.
 
-<ComponentPreview name="button/float-overview" />
+<ComponentPreview name="float-button/overview" />
 
-### Direction {/* #float-menu-direction */}
+### Direction {/* #menu-direction */}
 
 `direction` sets where the items grow from the trigger. Here they run along the line from a bottom-start corner, as icon-only buttons with names.
 
-<ComponentPreview name="button/float-menu-direction" />
+<ComponentPreview name="float-button/menu-direction" />
 
-### With a scrim {/* #float-menu-scrim */}
+### With a scrim {/* #menu-scrim */}
 
 Control `open` to do more when the menu opens. Here a veil covers the page, so the items stand out.
 
-<ComponentPreview name="button/float-menu-scrim" />
-
-## Look {/* #look */}
-
-### Shape, shadow and offset {/* #float-options */}
-
-Top left: the default, which follows the control radius. Top center: `round`. Top right: an outline button with no shadow. Bottom: a smaller, softer one with `offset={32}`.
-
-<ComponentPreview name="button/float-options" />
-
-## Positions {/* #positions */}
-
-Six places, three along the top and three along the bottom. `start` and `end` are the edges of the line, so they swap in right-to-left, and `center` is the same in both.
-
-### Six positions {/* #float-positions */}
-
-<ComponentPreview name="button/float-positions" />
+<ComponentPreview name="float-button/menu-scrim" />
 
 ## Group {/* #group */}
 
-A FloatButtonGroup stacks several float buttons in one place, with the first at the corner. Name the group, and give every button in it a name.
+A [Float Group](/components/float#group) stacks several float buttons in one place, with the first at the corner. Name the group, and give every button in it a name.
 
-### Stack of actions {/* #float-group */}
+<ComponentPreview name="float-button/group" />
 
-<ComponentPreview name="button/float-group" />
+## Look {/* #look */}
+
+Top left: the default, which follows the control radius. Top center: `round`. Top right: an outline button with no shadow. Bottom: a smaller, softer one with `offset={32}`.
+
+<ComponentPreview name="float-button/options" />
 
 ## Accessibility {/* #accessibility */}
 
@@ -201,31 +173,31 @@ A FloatButtonGroup stacks several float buttons in one place, with the first at 
 ## RTL {/* #rtl */}
 
 - `start` and `end` are logical: `bottom-end` is at the bottom right in right-to-left and at the bottom left in left-to-right. `center` is centered in both.
-- The offset uses logical insets, and a menu grown along the line (`direction="end"`) follows the page direction too.
+- A menu grown along the line (`direction="end"`) follows the page direction too.
 - An icon at the start of an item follows the page direction, and directional icons mirror on their own.
 
 ## FAQ {/* #faq */}
 
-### What is the difference between viewport and container? {/* #faq-1 */}
+### What is the difference between Float and Float Button? {/* #faq-1 */}
 
-`viewport` fixes the button to the screen, so it stays while the page scrolls. `container` places it inside the nearest parent that has a position, such as a card or a panel, and it scrolls away with that parent.
+Float places anything: a notice, a toolbar, a chip. Float Button is a Button placed with it, with the speed dial. Float Button uses Float inside, so it takes the same placement props.
 
-### How do I keep a float button from covering content? {/* #faq-2 */}
-
-Leave space at the end of the page, about the height of the button plus its offset. Then the last lines can scroll above it. The offset itself is the property `--ok-float-offset`, which `offset` sets.
-
-### Can a float button have a label? {/* #faq-3 */}
+### Can a float button have a label? {/* #faq-2 */}
 
 Yes. Use a text size such as `xl` and put an icon and a text inside it. The icon takes `data-icon="inline-start"`, as in any other Button.
 
-### How do I make a speed dial? {/* #faq-4 */}
+### How do I make a speed dial? {/* #faq-3 */}
 
 Use FloatButtonMenu with a trigger and a content part that holds the items. The items grow out of the trigger when it opens, and the menu closes after a press, on Escape, and on a press outside.
 
-### Can I keep a speed dial open or open it from code? {/* #faq-5 */}
+### Can I keep a speed dial open or open it from code? {/* #faq-4 */}
 
 Yes. Set `open` and `onOpenChange` to control it, or `defaultOpen` to start it open. With `closeOnSelect={false}` an item press leaves it open.
 
+### How do I keep a float button from covering content? {/* #faq-5 */}
+
+Leave space at the end of the page, about the height of the button plus its offset. Then the last lines can scroll above it.
+
 ### How many float buttons should a screen have? {/* #faq-6 */}
 
-One main action, or one speed dial. For a few related actions, use a FloatButtonMenu or a FloatButtonGroup rather than several loose buttons.
+One main action, or one speed dial. For a few related actions, use a FloatButtonMenu or a Float Group rather than several loose buttons.

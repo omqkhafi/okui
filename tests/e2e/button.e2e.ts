@@ -612,10 +612,17 @@ test.describe("accessibility and rendering", () => {
 
   for (const locale of ["en", "ar"] as const) {
     for (const theme of ["light", "dark"] as const) {
-      for (const sub of ["", "/icon", "/stateful", "/group", "/float"]) {
-        test(`axe: the Button page${sub} in ${locale}, ${theme}`, async ({ page }) => {
+      for (const sub of [
+        "button",
+        "button/icon",
+        "button/stateful",
+        "button/group",
+        "button/float",
+        "float",
+      ]) {
+        test(`axe: the ${sub} page in ${locale}, ${theme}`, async ({ page }) => {
           await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
-          await open(page, `/${locale}/components/button${sub}`);
+          await open(page, `/${locale}/components/${sub}`);
           expect(await violations(page)).toEqual([]);
         });
       }

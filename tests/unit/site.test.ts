@@ -257,6 +257,7 @@ describe("navigation and search", () => {
         "/components/button/group",
         "/components/button/float",
         "/components/toggle",
+        "/components/toggle/group",
         "/components/label",
         "/components/field",
         "/components/input",
@@ -286,6 +287,7 @@ describe("navigation and search", () => {
         "/components/skeleton",
         "/components/loader",
         "/components/tooltip",
+        "/components/float",
         "/themes",
         "/themes/neutral",
         "/corrections",
@@ -616,6 +618,11 @@ describe("sidebar names of the pages below another page", () => {
   test("Button lists Icon, Stateful, Group and Float, in that order", () => {
     expect(labels("en", "/components/button")).toEqual(["Icon", "Stateful", "Group", "Float"]);
     expect(labels("ar", "/components/button")).toHaveLength(4);
+  });
+
+  test("Toggle lists its group", () => {
+    expect(labels("en", "/components/toggle")).toEqual(["Group"]);
+    expect(labels("ar", "/components/toggle")).toEqual(["مجموعة"]);
   });
 
   test("Input lists its types without repeating the word input", () => {
