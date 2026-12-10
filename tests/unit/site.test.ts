@@ -293,6 +293,7 @@ describe("navigation and search", () => {
         "/components/select/morph-select",
         "/components/inline-edit",
         "/components/checkbox",
+        "/components/rich-text-editor",
         "/components/radio-group",
         "/components/switch",
         "/components/segmented",

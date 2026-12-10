@@ -604,6 +604,79 @@ export type Messages = {
   /** What a multiple select writes for the choices it does not name; `{n}` is how many. */
   selectedMore: string;
   createOption: string;
+  /** Words of the Rich Text Editor. */
+  richText: {
+    /** The name of the editing surface when the page gives it none. */
+    label: string;
+    placeholder: string;
+    /** The name of the toolbar. */
+    toolbar: string;
+    loading: string;
+    tools: Record<
+      | "undo"
+      | "redo"
+      | "block"
+      | "bold"
+      | "italic"
+      | "underline"
+      | "strike"
+      | "code"
+      | "subscript"
+      | "superscript"
+      | "link"
+      | "bulletList"
+      | "orderedList"
+      | "taskList"
+      | "outdent"
+      | "indent"
+      | "blockquote"
+      | "codeBlock"
+      | "horizontalRule"
+      | "align"
+      | "direction"
+      | "image"
+      | "table"
+      | "clear",
+      string
+    >;
+    blocks: Record<"paragraph" | "heading1" | "heading2" | "heading3" | "heading4", string>;
+    alignments: Record<"start" | "center" | "end" | "justify", string>;
+    directions: Record<"ltr" | "rtl" | "auto", string>;
+    table: Record<
+      "insert" | "rowAfter" | "columnAfter" | "deleteRow" | "deleteColumn" | "headerRow" | "delete",
+      string
+    >;
+    link: {
+      title: string;
+      address: string;
+      text: string;
+      placeholder: string;
+      apply: string;
+      remove: string;
+      added: string;
+      removed: string;
+      problems: Record<"empty" | "invalid" | "protocol", string>;
+    };
+    image: {
+      title: string;
+      address: string;
+      alt: string;
+      insert: string;
+      upload: string;
+      uploading: string;
+      failed: string;
+      invalid: string;
+      added: string;
+    };
+    /** What is said after a toggle: `name` is the tool. */
+    on: (name: string) => string;
+    off: (name: string) => string;
+    words: (count: number) => string;
+    characters: (count: number) => string;
+    /** The counter of a editor with a limit: the count and the most it takes. */
+    limit: (count: number, max: number) => string;
+    limitReached: string;
+  };
   removeChip: string;
   showOptions: string;
   /** Said when a choice is taken out of a multiple select; `{label}` is its name. */
@@ -1132,6 +1205,93 @@ export const ar: Messages = {
   toggleGroupNeedsLabel: "تحتاج مجموعة أزرار التبديل إلى aria-label أو aria-labelledby.",
   toolbarNeedsLabel: "يحتاج شريط الأدوات إلى aria-label أو aria-labelledby.",
   segmentedNeedsName:
+  richText: {
+    label: "Rich text editor",
+    placeholder: "Write something…",
+    toolbar: "Formatting",
+    loading: "Loading the editor",
+    tools: {
+      undo: "Undo",
+      redo: "Redo",
+      block: "Text style",
+      bold: "Bold",
+      italic: "Italic",
+      underline: "Underline",
+      strike: "Strikethrough",
+      code: "Inline code",
+      subscript: "Subscript",
+      superscript: "Superscript",
+      link: "Link",
+      bulletList: "Bulleted list",
+      orderedList: "Numbered list",
+      taskList: "Task list",
+      outdent: "Decrease indent",
+      indent: "Increase indent",
+      blockquote: "Quote",
+      codeBlock: "Code block",
+      horizontalRule: "Divider",
+      align: "Alignment",
+      direction: "Text direction",
+      image: "Image",
+      table: "Table",
+      clear: "Clear formatting",
+    },
+    blocks: {
+      paragraph: "Paragraph",
+      heading1: "Heading 1",
+      heading2: "Heading 2",
+      heading3: "Heading 3",
+      heading4: "Heading 4",
+    },
+    alignments: {
+      start: "Align to start",
+      center: "Center",
+      end: "Align to end",
+      justify: "Justify",
+    },
+    directions: { ltr: "Left to right", rtl: "Right to left", auto: "Automatic" },
+    table: {
+      insert: "Insert table",
+      rowAfter: "Add row below",
+      columnAfter: "Add column after",
+      deleteRow: "Delete row",
+      deleteColumn: "Delete column",
+      headerRow: "Toggle header row",
+      delete: "Delete table",
+    },
+    link: {
+      title: "Link",
+      address: "Address",
+      text: "Text",
+      placeholder: "https://example.com",
+      apply: "Apply",
+      remove: "Remove link",
+      added: "Link added",
+      removed: "Link removed",
+      problems: {
+        empty: "Enter an address",
+        invalid: "That is not a valid address",
+        protocol: "That kind of link is not allowed",
+      },
+    },
+    image: {
+      title: "Image",
+      address: "Image address",
+      alt: "Description",
+      insert: "Insert",
+      upload: "Upload a file",
+      uploading: "Uploading…",
+      failed: "The upload failed. Try again.",
+      invalid: "Enter an address that starts with https://",
+      added: "Image added",
+    },
+    on: (name) => `${name} on`,
+    off: (name) => `${name} off`,
+    words: (count) => `${enCount.format(count)} ${count === 1 ? "word" : "words"}`,
+    characters: (count) => `${enCount.format(count)} ${count === 1 ? "character" : "characters"}`,
+    limit: (count, max) => `${enCount.format(count)} / ${enCount.format(max)}`,
+    limitReached: "Character limit reached",
+  },
     "يحتاج المقسَّم (Segmented) إلى aria-label أو aria-labelledby أو تسمية Field ليُعرف اسمه.",
   segmentedItemNeedsLabel: "يحتاج عنصر المقسَّم الذي يحوي أيقونة فقط إلى aria-label.",
   badgeNeedsLabel: "تحتاج الشارة التي تحوي أيقونة فقط إلى aria-label.",
@@ -1677,6 +1837,107 @@ function merge(base: Record<string, unknown>, changes: Record<string, unknown>) 
   expandingSearchEmptyHint: "جرّب كلمة أقصر أو راجع الإملاء.",
   expandingSearchError: "تعذّر البحث. حاول مرة أخرى.",
   signatureLabel: "التوقيع",
+  richText: {
+    label: "محرر النصوص الغنية",
+    placeholder: "اكتب شيئًا…",
+    toolbar: "التنسيق",
+    loading: "جارٍ تحميل المحرر",
+    tools: {
+      undo: "تراجع",
+      redo: "إعادة",
+      block: "نمط النص",
+      bold: "غامق",
+      italic: "مائل",
+      underline: "تسطير",
+      strike: "يتوسطه خط",
+      code: "كود مضمّن",
+      subscript: "تحت السطر",
+      superscript: "فوق السطر",
+      link: "رابط",
+      bulletList: "قائمة نقطية",
+      orderedList: "قائمة مرقمة",
+      taskList: "قائمة مهام",
+      outdent: "تقليل الإزاحة",
+      indent: "زيادة الإزاحة",
+      blockquote: "اقتباس",
+      codeBlock: "كتلة كود",
+      horizontalRule: "فاصل",
+      align: "المحاذاة",
+      direction: "اتجاه النص",
+      image: "صورة",
+      table: "جدول",
+      clear: "مسح التنسيق",
+    },
+    blocks: {
+      paragraph: "فقرة",
+      heading1: "عنوان 1",
+      heading2: "عنوان 2",
+      heading3: "عنوان 3",
+      heading4: "عنوان 4",
+    },
+    alignments: {
+      start: "محاذاة إلى البداية",
+      center: "توسيط",
+      end: "محاذاة إلى النهاية",
+      justify: "ضبط",
+    },
+    directions: {
+      ltr: "من اليسار إلى اليمين",
+      rtl: "من اليمين إلى اليسار",
+      auto: "تلقائي",
+    },
+    table: {
+      insert: "إدراج جدول",
+      rowAfter: "إضافة صف بعده",
+      columnAfter: "إضافة عمود بعده",
+      deleteRow: "حذف الصف",
+      deleteColumn: "حذف العمود",
+      headerRow: "تبديل صف الرأس",
+      delete: "حذف الجدول",
+    },
+    link: {
+      title: "رابط",
+      address: "العنوان",
+      text: "النص",
+      placeholder: "https://example.com",
+      apply: "تطبيق",
+      remove: "إزالة الرابط",
+      added: "أُضيف الرابط",
+      removed: "أُزيل الرابط",
+      problems: {
+        empty: "اكتب عنوانًا",
+        invalid: "هذا ليس عنوانًا صالحًا",
+        protocol: "هذا النوع من الروابط غير مسموح",
+      },
+    },
+    image: {
+      title: "صورة",
+      address: "عنوان الصورة",
+      alt: "الوصف",
+      insert: "إدراج",
+      upload: "رفع ملف",
+      uploading: "جارٍ الرفع…",
+      failed: "تعذّر الرفع. حاول مرة أخرى.",
+      invalid: "اكتب عنوانًا يبدأ بـ https://",
+      added: "أُضيفت الصورة",
+    },
+    on: (name) => `${name}: مفعّل`,
+    off: (name) => `${name}: غير مفعّل`,
+    words: (count) => {
+      const category = arCount.category(count);
+      if (category === "one") return "كلمة واحدة";
+      if (category === "two") return "كلمتان";
+      return `${arCount.format(count)} ${category === "few" ? "كلمات" : "كلمة"}`;
+    },
+    characters: (count) => {
+      const category = arCount.category(count);
+      if (category === "one") return "حرف واحد";
+      if (category === "two") return "حرفان";
+      return `${arCount.format(count)} ${category === "few" ? "أحرف" : "حرفًا"}`;
+    },
+    limit: (count, max) => `${arCount.format(count)} / ${arCount.format(max)}`,
+    limitReached: "بلغتَ الحد الأقصى من الأحرف",
+  },
   signatureNone: "لا يوجد توقيع",
   signatureSigned: "تم التوقيع",
   signatureHint: "وقّع هنا",

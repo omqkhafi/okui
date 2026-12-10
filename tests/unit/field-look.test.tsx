@@ -19,6 +19,7 @@ import { MorphSelect } from "../../registry/okui/components/morph-select";
 import { ScrubInput } from "../../registry/okui/components/scrub-input";
 import { Select, SelectTrigger } from "../../registry/okui/components/select";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
+import { RichTextEditor } from "../../registry/okui/components/rich-text-editor";
 import { MentionInput } from "../../registry/okui/components/mention-input";
 import { TriggerMenu, TriggerMenuInput } from "../../registry/okui/components/trigger-menu";
 import { Textarea } from "../../registry/okui/components/textarea";
@@ -54,6 +55,9 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   ),
   PaginationGoto: (p) => (
     <Pagination pageCount={9}>
+  TagInput: (p) => <TagInput aria-label="x" defaultValue={["a"]} {...p} />,
+  RichTextEditor: (p) => <RichTextEditor aria-label="x" {...p} />,
+  MorphSelect: (p) => <MorphSelect label="x" items={[{ value: "a", label: "A" }]} {...p} />,
       <PaginationGoto {...p} />
     </Pagination>
   ),

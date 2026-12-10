@@ -68,6 +68,7 @@ describe("registry items", () => {
         "select",
         "morph-select",
         "inline-edit",
+        "rich-text-editor",
         "separator",
         "skeleton",
         "slot-picker",
@@ -553,6 +554,30 @@ describe("registry items", () => {
   });
 
   test("undo-toast sits on the toast and kbd items, and installs the component and its rules", () => {
+  test("rich-text-editor pins Tiptap exactly and installs the component and its two libs", () => {
+    expect(byName["rich-text-editor"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+      "@okui/input",
+      "@okui/menu",
+      "@okui/popover",
+      "@okui/toggle",
+      "@okui/toolbar",
+      "@okui/tooltip",
+    ]);
+    const dependencies = byName["rich-text-editor"]?.dependencies ?? [];
+    const tiptap = dependencies.filter((one) => one.startsWith("@tiptap/"));
+    expect(tiptap.length).toBeGreaterThan(5);
+    // Every Tiptap package is pinned to one exact version: a range would let them drift apart.
+    for (const one of tiptap) expect(one).toMatch(/^@tiptap\/[\w-]+@3\.35\.2$/);
+    expect(byName["rich-text-editor"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/rich-text-editor.tsx",
+      "lib/okui/rich-text.ts",
+      "lib/okui/rich-text-engine.ts",
+    ]);
+  });
+
     expect(byName["undo-toast"]?.registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/icon",

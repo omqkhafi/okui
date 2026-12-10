@@ -1581,6 +1581,58 @@
       ]
     },
     {
+      "name": "rich-text-editor",
+      "type": "registry:component",
+      "title": "Rich Text Editor",
+      "description": "A rich text editor on Tiptap and ProseMirror that loads when it first shows, with a toolbar made of the OKUI Toolbar, Toggle, Menu, Popover and Tooltip that follows the arrow keys in both directions and has shortcuts shown in each tooltip: bold, italic, underline, strikethrough, inline code, subscript and superscript, headings, bulleted, numbered and task lists with indent, quotes, code blocks and dividers, links in a small panel that checks the address and always writes a safe rel, pictures by address or by an upload you provide, tables, an alignment and a direction for each paragraph with automatic direction for mixed Arabic and English, undo and redo, Markdown shortcuts as you type, clean paste of Word and web content and of Markdown text, dropped and pasted pictures, a word and character count and a limit, a value as HTML, Markdown or JSON that is controlled or not and is written from a strict schema so no script, handler or unsafe address can come out, a form value with a required check, Field labels and errors, read-only and disabled states, the three looks and three sizes of a field with a minimum, maximum or filled height, features and toolbar you can cut down, a ref to run tools and read the value, and a status that screen readers hear.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0",
+        "@tiptap/core@3.35.2",
+        "@tiptap/pm@3.35.2",
+        "@tiptap/starter-kit@3.35.2",
+        "@tiptap/extensions@3.35.2",
+        "@tiptap/extension-list@3.35.2",
+        "@tiptap/extension-link@3.35.2",
+        "@tiptap/extension-image@3.35.2",
+        "@tiptap/extension-table@3.35.2",
+        "@tiptap/extension-subscript@3.35.2",
+        "@tiptap/extension-superscript@3.35.2"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/input",
+        "@okui/menu",
+        "@okui/popover",
+        "@okui/toggle",
+        "@okui/toolbar",
+        "@okui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/rich-text-editor.tsx",
+          "type": "registry:component",
+          "target": "components/okui/rich-text-editor.tsx"
+        },
+        {
+          "path": "registry/okui/lib/rich-text.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/rich-text.ts"
+        },
+        {
+          "path": "registry/okui/lib/rich-text-engine.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/rich-text-engine.ts"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:component",
       "title": "Resizable",

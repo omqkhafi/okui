@@ -81,6 +81,7 @@ export const ITEMS = [
   "inline-edit",
   "separator",
   "file-dropzone",
+  "rich-text-editor",
   "signature-pad",
   "badge",
   "avatar",
@@ -280,6 +281,8 @@ import { InlineEdit } from "${h.alias}components/okui/inline-edit";
 import { MorphSelect } from "${h.alias}components/okui/morph-select";
 import { ScrubInput } from "${h.alias}components/okui/scrub-input";
 import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
+import { InlineEdit } from "${h.alias}components/okui/inline-edit";
+import { RichTextEditor } from "${h.alias}components/okui/rich-text-editor";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { ImageCropper } from "${h.alias}components/okui/image-cropper";
@@ -511,6 +514,10 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
       <Button onClick={() => undoToast.push({ key: "row", item: null })}>Delete row</Button>
       <UndoToaster position="bottom-start" />
       <EmptyState preset="no-results" size="sm" variant="dashed" />
+      <TagInput aria-label="Tags" defaultValue={["a", "b"]} suggestions={["alpha", "beta"]} name="tags" />
+      <ScrubInput label="W" aria-label="Width" defaultValue={24} min={0} max={100} unit="px" name="width" />
+      <InlineEdit label="Name" defaultValue="Atlas" onSave={() => {}} />
+      <RichTextEditor aria-label="Notes" defaultValue="<p>Hello</p>" name="notes" />
       <InlineEdit label="Name" defaultValue="Atlas" onSave={() => {}} />
       <ScrubInput label="W" aria-label="Width" defaultValue={24} min={0} max={100} unit="px" name="width" />
       <MorphSelect label="Status" items={[{ value: "todo", label: "Todo" }, { value: "done", label: "Done" }]} defaultValue="todo" name="status" />
