@@ -483,6 +483,30 @@ describe("ConfirmMorph on the server", () => {
     );
   });
 
+  test("the countdown face is a ring, the seconds and Cancel, with no Confirm to press", () => {
+    const html = server(<ConfirmMorph state="counting" countdown={3} label="x" />);
+    expect(part(html, "cancel")).toBeDefined();
+    expect(part(html, "confirm")).toBeUndefined();
+    expect(html).toContain("<circle");
+    expect(html).not.toContain("confirm-morph-progress");
+  });
+
+  test("a result is a disc with a tick, and an error offers Retry alone", () => {
+    const done = server(<ConfirmMorph state="done" label="x" />);
+    expect(done).toContain("<circle");
+    expect(done).toContain("M5.6 9.3 7.8 11.4 12.4 6.7");
+    const failed = server(<ConfirmMorph state="error" label="x" />);
+    expect(part(failed, "retry")).toBeDefined();
+    expect(part(failed, "cancel")).toBeUndefined();
+  });
+
+  test("cancelling and undoing are said in both languages", () => {
+    expect(en.confirmMorphCancelled).toBe("Cancelled");
+    expect(en.confirmMorphUndone).toBe("Undone");
+    expect(ar.confirmMorphCancelled).toMatch(/[\u0600-\u06FF]/);
+    expect(ar.confirmMorphUndone).toMatch(/[\u0600-\u06FF]/);
+  });
+
   test("a countdown speaks its words and the seconds, and numerals follow the option", () => {
     expect(en.confirmMorphCounting).toContain("{label}");
     expect(en.confirmMorphCounting).toContain("{n}");
@@ -602,6 +626,20 @@ describe("the source", () => {
     expect(source).toContain('reducedMotion="user"');
     expect(source).toContain("SPRING_GROW");
     expect(source).toContain("SPRING_SHRINK");
+  });
+
+  test("the width spring is critically damped, so the pill never overshoots", () => {
+    expect(source).toContain("damping: 2 * root");
+    expect(source).not.toMatch(
+      /SPRING_GROW = \{ type: "spring", stiffness: \d+, damping: \d+, mass: 0\./,
+    );
+  });
+
+  test("Enter answers from the root, a hold keeps its pointer, and the parts arrive together", () => {
+    expect(source).toContain('event.key === "Enter"');
+    expect(source).toContain("setPointerCapture");
+    expect(source).toContain("onLostPointerCapture");
+    expect(source).not.toMatch(/delay: [^,}]*index/);
   });
 
   test("the exiting face cannot be reached", () => {

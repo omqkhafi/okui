@@ -136,7 +136,7 @@ The fill respects reduced motion: it still shows the time, which is information,
 
 ## Countdown {/* #countdown */}
 
-`countdown` makes Confirm start a count instead of running the action. The prompt becomes "Starting in 3", the seconds swap with a small rise as they change, and a bar runs down under them. Cancel or Escape stops it, and Confirm runs the action at once. At zero the action runs and the usual working face follows. `true` is three seconds, and a number is that many seconds. It suits an action that is easy to regret a moment later and not worth a hold: the person gets a last chance without having to do anything to proceed.
+`countdown` makes Confirm start a count instead of running the action. The question becomes a ring that drains, "Starting in 3", and Cancel, and the seconds swap with a small rise as they change. Cancel or Escape stops it, and Enter runs the action at once; there is no Confirm to press a second time. At zero the action runs and the usual working face follows. `true` is three seconds, and a number is that many seconds. It suits an action that is easy to regret a moment later and not worth a hold: the person gets a last chance without having to do anything to proceed.
 
 - **Choose between hold and countdown by who acts.** A hold asks for an effort to go on; a countdown asks for an effort to stop. Use a hold when a mistake is costly, and a countdown when the usual answer is yes.
 - **The seconds are spoken once,** when the countdown starts, with how to stop it, so a screen reader is not read a number a second. `numerals` writes them in Latin digits by default, or in Arabic-Indic and others.
@@ -163,7 +163,7 @@ It does not start over when it is released: it goes on with what was left. The e
 
 Return a promise from `onConfirm` and the control shows a working face with a spinner and `pendingLabel`, then the result with `doneLabel`, then returns to rest by itself. While it works a second press does nothing: the action cannot run twice, however fast the person is. A function that returns at once skips the working face.
 
-If the promise rejects, the face becomes the error, `errorLabel` with Retry and Cancel. Retry runs the same `onConfirm` again. `onError` receives what was thrown, for your own logging.
+If the promise rejects, the face becomes the error, `errorLabel` with Retry. Escape or the timeout dismisses it. Retry runs the same `onConfirm` again. `onError` receives what was thrown, for your own logging.
 
 `resultTimeout={0}` skips the result and returns to rest at once, for a row that is about to disappear anyway.
 
@@ -211,9 +211,9 @@ A key that is held down and repeats never answers: the question opens under the 
 
 ## Motion {/* #motion */}
 
-The control is one pill that changes what it holds. Its width follows the width of the face it shows on a spring: it grows with a little life and settles back more calmly when it shrinks. The surface changes with it, from the look of the first button to a quiet panel with an edge, and each button inside draws its own corner a little smaller than the pill's, so the two stay concentric at every size. Every face sits against the start edge at its natural width, so text is never squeezed, stretched or pushed off its baseline, and the control never changes height.
+The control is one pill that changes what it holds. Its width follows the width of the face it shows on a spring that never overshoots: it reaches the next face in under 300 milliseconds, and shrinking is a touch quicker than growing. The surface changes with it, from the look of the first button to a quiet panel with an edge, and each button inside draws its own corner a little smaller than the pill's, so the two stay concentric at every size. Every face sits against the start edge at its natural width, so text is never squeezed, stretched or pushed off its baseline, and the control never changes height.
 
-The face that leaves fades where it stood, and the parts of the new one come in one after another in reading order, each clearing a small blur. The check on a result pops in and draws itself. The seconds of a countdown rise into place. The fill of a hold and the bar of a timeout or countdown run on the time itself, and wait while the timer is held.
+The face that leaves fades where it stood, and the new one comes in right behind it, all of its parts together, each clearing a small blur. The check on a result is a disc that pops in with a tick that draws across it. The seconds of a countdown rise into place. The fill of a hold, the ring of a countdown and the bar of a timeout run on the time itself, and the timeout waits while its timer is held.
 
 Under reduced motion the width changes at once, there is no blur or rise, and faces simply fade into each other. The spinner is slower, and the fill of a hold and the bars still show their time.
 

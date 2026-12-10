@@ -33,6 +33,7 @@ export default function ConfirmMorphOverviewExample() {
           pendingLabel="Deleting…"
           doneLabel="Deleted"
           errorLabel="Couldn’t delete"
+          countdownLabel="Deleting in"
           holdToConfirm={mode === "hold"}
           countdown={mode === "countdown"}
           timeoutProgress

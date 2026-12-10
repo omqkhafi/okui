@@ -127,6 +127,10 @@ export type Messages = {
   confirmMorphCountdown: string;
   /** Said when a countdown starts; `{label}` is the words before the seconds and `{n}` the seconds. */
   confirmMorphCounting: string;
+  /** Said when the question is cancelled. */
+  confirmMorphCancelled: string;
+  /** Said when an undo finished. */
+  confirmMorphUndone: string;
   iconButtonNeedsLabel: string;
   groupNeedsLabel: string;
   floatGroupNeedsLabel: string;
@@ -864,6 +868,8 @@ export const en: Messages = {
   confirmMorphUndoAvailable: "Undo is available",
   confirmMorphCountdown: "Starting in",
   confirmMorphCounting: "{label} {n}. Press Cancel or Escape to stop.",
+  confirmMorphCancelled: "Cancelled",
+  confirmMorphUndone: "Undone",
   iconButtonNeedsLabel: "An icon-only Button needs an aria-label.",
   groupNeedsLabel: "A ButtonGroup needs an aria-label or aria-labelledby.",
   floatGroupNeedsLabel: "A FloatGroup needs an aria-label or aria-labelledby.",
@@ -1460,6 +1466,8 @@ export const ar: Messages = {
   confirmMorphUndoAvailable: "التراجع متاح",
   confirmMorphCountdown: "يبدأ خلال",
   confirmMorphCounting: "{label} {n}. اضغط إلغاء أو Esc للإيقاف.",
+  confirmMorphCancelled: "أُلغي",
+  confirmMorphUndone: "تم التراجع",
   iconButtonNeedsLabel: "يحتاج الزر الذي يحوي أيقونة فقط إلى aria-label.",
   groupNeedsLabel: "تحتاج مجموعة الأزرار إلى aria-label أو aria-labelledby.",
   floatGroupNeedsLabel: "تحتاج المجموعة العائمة إلى aria-label أو aria-labelledby.",

@@ -33,6 +33,7 @@ export default function ConfirmMorphOverviewExample() {
           pendingLabel="جارٍ الحذف…"
           doneLabel="تم الحذف"
           errorLabel="تعذّر الحذف"
+          countdownLabel="الحذف خلال"
           holdToConfirm={mode === "hold"}
           countdown={mode === "countdown"}
           timeoutProgress

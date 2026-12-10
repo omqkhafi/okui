@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Alert02Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { Alert02Icon } from "@hugeicons/core-free-icons";
 import {
   animate,
   AnimatePresence,
@@ -34,7 +34,7 @@ import {
 } from "@/lib/okui/confirm-morph";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
-import { DURATION, EASE_OUT } from "@/lib/okui/motion";
+import { EASE_OUT } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
 
 type ConfirmMorphVariant = "default" | "outline" | "secondary" | "ghost" | "destructive";
@@ -100,9 +100,14 @@ const BAR: Record<ConfirmMorphTone, string> = {
   destructive: "bg-destructive/60",
 };
 
-// The pill grows on a spring with a little life in it, and shrinks on one that settles.
-const SPRING_GROW = { type: "spring", stiffness: 420, damping: 30, mass: 0.9 } as const;
-const SPRING_SHRINK = { type: "spring", stiffness: 360, damping: 42, mass: 1 } as const;
+// A spring written as the time it takes to arrive, with no overshoot: the pill reaches the width of
+// the next face in under 300 ms, and shrinking is a touch quicker than growing.
+const settle = (seconds: number) => {
+  const root = (2 * Math.PI) / (seconds * 1.2);
+  return { type: "spring", stiffness: root * root, damping: 2 * root, mass: 1 } as const;
+};
+const SPRING_GROW = settle(0.28);
+const SPRING_SHRINK = settle(0.24);
 const SPRING_POP = { type: "spring", stiffness: 520, damping: 24, mass: 0.7 } as const;
 const SPRING_DRAIN = { type: "spring", stiffness: 400, damping: 40, mass: 1 } as const;
 
@@ -264,11 +269,11 @@ function ConfirmMorph({
   const rootRef = React.useRef<HTMLDivElement | null>(null);
 
   const [timer] = React.useState(() => new PausableTimer());
-  const [clock] = React.useState(() => new PausableTimer());
   const [phase, setPhase] = React.useState<"idle" | "counting" | "pending" | "done" | "error">(
     "idle",
   );
   const [left, setLeft] = React.useState(0);
+  const remaining = useMotionValue(1);
   const [openState, setOpenState] = React.useState(defaultOpen);
   const [hint, setHint] = React.useState("");
   const controlled = openProp !== undefined;
@@ -336,6 +341,7 @@ function ConfirmMorph({
   const source = React.useRef<FeedbackDetail["source"]>("pointer");
   const focusNext = React.useRef<"trigger" | "confirm" | "root" | "undo" | "retry" | null>(null);
   const hold = React.useRef<{ stop: () => void } | null>(null);
+  const counter = React.useRef<{ stop: () => void } | null>(null);
   const fill = useMotionValue(0);
 
   React.useEffect(() => {
@@ -343,10 +349,10 @@ function ConfirmMorph({
     return () => {
       mounted.current = false;
       timer.stop();
-      clock.stop();
+      counter.current?.stop();
       hold.current?.stop();
     };
-  }, [timer, clock]);
+  }, [timer]);
 
   // The face is reported once each time it changes.
   const reported = React.useRef(face);
@@ -396,14 +402,14 @@ function ConfirmMorph({
     }
     if (go("cancel") === state.face) return;
     hold.current?.stop();
-    setHint("");
+    setHint(messages.confirmMorphCancelled);
     if (reason !== "outside" && reason !== "blur" && (reason === "escape" || focusWithin())) {
       focusNext.current = "trigger";
     }
     emit("close", { source: source.current });
     if (state.face === "counting") {
       // The countdown is over, so there is no question to close, only a face to leave.
-      clock.stop();
+      counter.current?.stop();
       setPhase("idle");
     } else {
       setOpen(false, reason);
@@ -424,6 +430,7 @@ function ConfirmMorph({
     emit("success", { source: source.current });
     if (kind === "undo" || state.resultMs === 0) {
       if (focusWithin()) focusNext.current = "trigger";
+      if (kind === "undo") setHint(messages.confirmMorphUndone);
       setPhase("idle");
       return;
     }
@@ -449,7 +456,7 @@ function ConfirmMorph({
     busy.current = true;
     last.current = kind;
     setLastKind(kind);
-    clock.stop();
+    counter.current?.stop();
     hold.current?.stop();
     focusNext.current = "root";
     setHint("");
@@ -473,19 +480,32 @@ function ConfirmMorph({
     const state = live.current;
     if (state.face !== "confirming" || state.countdownS === 0) return run("confirm");
     hold.current?.stop();
-    openedAt.current = Date.now();
-    focusNext.current = "confirm";
+    // The face has no Confirm button, only Cancel, so the focus waits on the root, where Enter runs
+    // the action at once and Escape stops it.
+    focusNext.current = "root";
     setHint("");
-    setLeft(state.countdownS);
+    const total = state.countdownS;
+    setLeft(total);
+    remaining.set(1);
     setPhase("counting");
     setOpen(false, "confirm");
-    const tick = (n: number) =>
-      clock.start(1000, () => {
-        if (n <= 1) return run("confirm");
-        setLeft(n - 1);
-        tick(n - 1);
-      });
-    tick(state.countdownS);
+    // The ring and the seconds both read this one value, so they never drift apart.
+    const off = remaining.on("change", (value) => setLeft(Math.max(1, Math.ceil(value * total))));
+    const controls = animate(remaining, 0, {
+      duration: total,
+      ease: "linear",
+      onComplete: () => {
+        counter.current?.stop();
+        run("confirm");
+      },
+    });
+    counter.current = {
+      stop: () => {
+        off();
+        controls.stop();
+        counter.current = null;
+      },
+    };
   };
 
   // Time: an unanswered question goes back to rest, and so do a result and an error.
@@ -683,22 +703,18 @@ function ConfirmMorph({
       id={`${id}-count`}
       label={text.countdown}
       seconds={still || phase !== "counting" ? countdownS : left}
-      total={countdownS}
+      progress={remaining}
       format={digits}
-      confirmLabel={text.confirm}
       cancelLabel={text.cancel}
-      confirmIcon={confirmIcon}
       tone={answerTone}
       fullWidth={fullWidth}
-      agentConfirm={agentConfirm}
       reduced={reduced}
       onCancel={() => cancel("cancel")}
-      onPress={confirmPress}
     />
   );
 
   const trigger = (
-    <Part index={0} reduced={reduced} className={fullWidth ? "w-full" : undefined}>
+    <Part reduced={reduced} className={fullWidth ? "w-full" : undefined}>
       <Button
         data-part="trigger"
         variant={variant}
@@ -741,8 +757,23 @@ function ConfirmMorph({
       )}
       onKeyDown={(event) => {
         onKeyDown?.(event);
-        if (event.defaultPrevented || event.key !== "Escape") return;
+        if (event.defaultPrevented) return;
         const current = live.current.face;
+        // Enter answers yes from anywhere in the question except a button of its own, so Cancel keeps
+        // meaning Cancel. In a countdown it runs the action at once. A hold has to be held.
+        if (
+          event.key === "Enter" &&
+          !event.repeat &&
+          !(event.target instanceof HTMLButtonElement)
+        ) {
+          if (current === "counting") run("confirm");
+          else if (current === "confirming" && !holdMs) confirmPress("keyboard");
+          else return;
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+        if (event.key !== "Escape") return;
         if (current === "confirming" || current === "counting") cancel("escape");
         else if (current === "done" || current === "error") dismiss();
         else return;
@@ -817,7 +848,6 @@ function ConfirmMorph({
                       source.current = "pointer";
                       retry();
                     }}
-                    onCancel={() => cancel("cancel")}
                   />
                 )}
               </Frame>
@@ -880,7 +910,11 @@ function Frame({
       // Under reduced motion the faces cross-fade, since the parts do not move or clear a blur.
       initial={reduced ? { opacity: 0 } : false}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: reduced ? 0.12 : DURATION.swapOut } }}
+      exit={
+        reduced
+          ? { opacity: 0, transition: { duration: 0.08 } }
+          : { opacity: 0, filter: "blur(2px)", transition: { duration: 0.1, ease: EASE_OUT } }
+      }
       transition={{ duration: reduced ? 0.12 : 0, ease: EASE_OUT }}
     >
       {children}
@@ -888,14 +922,13 @@ function Frame({
   );
 }
 
-// A part of a face. They arrive in reading order, each clearing a small blur as it comes in.
+// A part of a face. They arrive together right behind the face that leaves, each clearing a 2px
+// blur, with no chain of delays.
 function Part({
-  index,
   reduced,
   className,
   children,
 }: {
-  index: number;
   reduced: boolean;
   className?: string;
   children: React.ReactNode;
@@ -903,9 +936,9 @@ function Part({
   return (
     <m.span
       className={cn("inline-flex items-stretch", className)}
-      initial={reduced ? false : { opacity: 0, filter: "blur(3px)" }}
+      initial={reduced ? false : { opacity: 0, filter: "blur(2px)" }}
       animate={{ opacity: 1, filter: "blur(0px)" }}
-      transition={{ duration: DURATION.swapIn + 0.06, ease: EASE_OUT, delay: 0.05 + index * 0.05 }}
+      transition={{ duration: 0.18, ease: EASE_OUT, delay: 0.03 }}
     >
       {children}
     </m.span>
@@ -1028,11 +1061,7 @@ function Question({
         fullWidth && "w-full",
       )}
     >
-      <Part
-        index={0}
-        reduced={reduced}
-        className={cn("items-center px-2.5", fullWidth && "min-w-0 flex-1")}
-      >
+      <Part reduced={reduced} className={cn("items-center px-2.5", fullWidth && "min-w-0 flex-1")}>
         <span
           id={id}
           data-slot="confirm-morph-prompt"
@@ -1041,7 +1070,7 @@ function Question({
           {prompt}
         </span>
       </Part>
-      <Part index={1} reduced={reduced}>
+      <Part reduced={reduced}>
         <Button
           data-part="cancel"
           variant="ghost"
@@ -1053,7 +1082,7 @@ function Question({
           {cancelLabel}
         </Button>
       </Part>
-      <Part index={2} reduced={reduced}>
+      <Part reduced={reduced}>
         <Button
           data-part="confirm"
           variant={tone === "destructive" ? "destructive" : holding ? "secondary" : "default"}
@@ -1067,12 +1096,15 @@ function Question({
           onPointerDown={
             holding && !still
               ? (event) => {
-                  if (event.button === 0) onHoldStart("pointer");
+                  if (event.button !== 0) return;
+                  // The hold keeps the pointer, so drifting off the button does not end it.
+                  event.currentTarget.setPointerCapture?.(event.pointerId);
+                  onHoldStart("pointer");
                 }
               : undefined
           }
           onPointerUp={holding && !still ? onHoldEnd : undefined}
-          onPointerLeave={holding && !still ? onHoldEnd : undefined}
+          onLostPointerCapture={holding && !still ? onHoldEnd : undefined}
           onPointerCancel={holding && !still ? onHoldEnd : undefined}
           onBlur={holding && !still ? onHoldEnd : undefined}
           onContextMenu={holding ? (event) => event.preventDefault() : undefined}
@@ -1115,42 +1147,58 @@ function Question({
   );
 }
 
-// The face of a countdown: the words and the seconds, which swap on tabular figures, Cancel to stop
-// it, and Confirm, which runs the action now. A bar under them runs down with the time.
+// A ring that drains with the countdown. It reads the same value as the seconds beside it.
+function Ring({ progress, tone }: { progress: MotionValue<number>; tone: ConfirmMorphTone }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className="size-(--ok-face-icon) shrink-0 -rotate-90 rtl:rotate-90 rtl:-scale-x-100"
+    >
+      <circle cx="8" cy="8" r="6.25" strokeWidth="1.75" className="stroke-border" />
+      <m.circle
+        cx="8"
+        cy="8"
+        r="6.25"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        style={{ pathLength: progress }}
+        className={tone === "destructive" ? "stroke-destructive" : "stroke-foreground"}
+      />
+    </svg>
+  );
+}
+
+// The face of a countdown: a ring that drains, the words and the seconds, which swap on tabular
+// figures, and Cancel. There is no Confirm: the action runs when the ring is empty, or at once on
+// Enter.
 function Counting({
   size,
   still,
   id,
   label,
   seconds,
-  total,
+  progress,
   format,
-  confirmLabel,
   cancelLabel,
-  confirmIcon,
   tone,
   fullWidth,
-  agentConfirm,
   reduced,
   onCancel,
-  onPress,
 }: {
   size: ConfirmMorphSize;
   still: boolean;
   id: string;
   label: string;
   seconds: number;
-  total: number;
+  progress: MotionValue<number>;
   format: (n: number) => string;
-  confirmLabel: string;
   cancelLabel: string;
-  confirmIcon: React.ReactNode;
   tone: ConfirmMorphTone;
   fullWidth: boolean;
-  agentConfirm: ButtonProps["agentConfirm"];
   reduced: boolean;
   onCancel: () => void;
-  onPress: (via: FeedbackDetail["source"]) => void;
 }) {
   return (
     <div
@@ -1163,36 +1211,32 @@ function Counting({
       )}
     >
       <Part
-        index={0}
         reduced={reduced}
-        className={cn("items-center gap-1.5 px-2.5", fullWidth && "min-w-0 flex-1")}
+        className={cn("items-center gap-2 ps-2.5 pe-2", fullWidth && "min-w-0 flex-1")}
       >
+        <Ring progress={progress} tone={tone} />
         <span id={id} className={cn("font-medium text-foreground", fullWidth && "truncate")}>
           {label}
         </span>
         <span
           data-slot="confirm-morph-seconds"
-          className="relative inline-grid font-medium text-foreground tabular-nums"
+          className="relative -ms-1 inline-grid font-medium text-foreground tabular-nums"
         >
           <AnimatePresence initial={false} mode="popLayout">
             <m.span
               key={seconds}
               className="col-start-1 row-start-1 text-center"
-              initial={reduced ? { opacity: 0 } : { opacity: 0, y: "60%", filter: "blur(2px)" }}
+              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 4, filter: "blur(2px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={
-                reduced
-                  ? { opacity: 0 }
-                  : { opacity: 0, y: "-60%", filter: "blur(2px)", transition: { duration: 0.14 } }
-              }
-              transition={{ duration: reduced ? 0.12 : 0.22, ease: EASE_OUT }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4, filter: "blur(2px)" }}
+              transition={{ duration: 0.15, ease: EASE_OUT }}
             >
               {format(seconds)}
             </m.span>
           </AnimatePresence>
         </span>
       </Part>
-      <Part index={1} reduced={reduced}>
+      <Part reduced={reduced}>
         <Button
           data-part="cancel"
           variant="ghost"
@@ -1204,34 +1248,40 @@ function Counting({
           {cancelLabel}
         </Button>
       </Part>
-      <Part index={2} reduced={reduced}>
-        <Button
-          data-part="confirm"
-          variant={tone === "destructive" ? "destructive" : "default"}
-          size={size}
-          className={INNER}
-          agentConfirm={agentConfirm}
-          tabIndex={still ? -1 : undefined}
-          onKeyDown={(event) => {
-            if (event.repeat && (event.key === " " || event.key === "Enter"))
-              event.preventDefault();
-          }}
-          onClick={
-            still
-              ? undefined
-              : (_event, details) => onPress(feedbackSource(details.source) ?? "pointer")
-          }
-        >
-          {confirmIcon ? (
-            <span data-icon="inline-start" className="inline-flex">
-              {confirmIcon}
-            </span>
-          ) : null}
-          {confirmLabel}
-        </Button>
-      </Part>
-      {still ? null : <Bar ms={total * 1000} tone={tone} key={total} />}
     </div>
+  );
+}
+
+// A disc that pops in with a tick drawing across it, the moment the action lands.
+function Check({ reduced }: { reduced: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+      className="size-(--ok-face-icon) shrink-0"
+    >
+      <m.circle
+        cx="9"
+        cy="9"
+        r="8"
+        className="fill-foreground"
+        style={{ transformOrigin: "9px 9px" }}
+        initial={reduced ? false : { scale: 0.7, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={SPRING_POP}
+      />
+      <m.path
+        d="M5.6 9.3 7.8 11.4 12.4 6.7"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="stroke-background"
+        initial={reduced ? false : { pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.22, ease: EASE_OUT, delay: 0.06 }}
+      />
+    </svg>
   );
 }
 
@@ -1245,21 +1295,19 @@ function Result({
   undoing,
   onUndo,
   onRetry,
-  onCancel,
 }: {
   size: ConfirmMorphSize;
   face: "pending" | "done" | "error";
   fullWidth: boolean;
   reduced: boolean;
-  text: Record<"pending" | "done" | "error" | "retry" | "undo" | "undoing" | "cancel", string>;
+  text: Record<"pending" | "done" | "error" | "retry" | "undo" | "undoing", string>;
   hasUndo: boolean;
   undoing: boolean;
   onUndo: () => void;
   onRetry: () => void;
-  onCancel: () => void;
 }) {
   const label = (children: React.ReactNode, className: string) => (
-    <Part index={1} reduced={reduced} className={cn("items-center", fullWidth && "min-w-0 flex-1")}>
+    <Part reduced={reduced} className={cn("items-center", fullWidth && "min-w-0 flex-1")}>
       <span className={cn("font-medium", fullWidth && "truncate", className)}>{children}</span>
     </Part>
   );
@@ -1272,20 +1320,11 @@ function Result({
         fullWidth && "w-full",
       )}
     >
-      <Part index={0} reduced={reduced} className="items-center ps-2.5">
+      <Part reduced={reduced} className="items-center ps-2.5">
         {face === "pending" ? (
           <span aria-hidden="true" className="ok-spinner shrink-0" />
         ) : face === "done" ? (
-          // The check pops in and draws itself; under reduced motion it is simply there.
-          <m.span
-            aria-hidden="true"
-            className="ok-draw inline-flex text-foreground"
-            initial={reduced ? false : { scale: 0.5, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={SPRING_POP}
-          >
-            <Icon icon={Tick02Icon} className="[--ok-draw-length:21]" />
-          </m.span>
+          <Check reduced={reduced} />
         ) : (
           <Icon icon={Alert02Icon} aria-hidden="true" className="text-destructive" />
         )}
@@ -1296,31 +1335,24 @@ function Result({
           ? label(text.done, hasUndo ? "text-foreground" : "pe-2.5 text-foreground")
           : label(text.error, "text-destructive")}
       {face === "done" && hasUndo ? (
-        <Part index={2} reduced={reduced}>
+        <Part reduced={reduced}>
           <Button data-part="undo" variant="ghost" size={size} className={INNER} onClick={onUndo}>
             {text.undo}
           </Button>
         </Part>
       ) : null}
       {face === "error" ? (
-        <>
-          <Part index={2} reduced={reduced}>
-            <Button
-              data-part="retry"
-              variant="outline"
-              size={size}
-              className={INNER}
-              onClick={onRetry}
-            >
-              {text.retry}
-            </Button>
-          </Part>
-          <Part index={3} reduced={reduced}>
-            <Button variant="ghost" size={size} className={INNER} onClick={onCancel}>
-              {text.cancel}
-            </Button>
-          </Part>
-        </>
+        <Part reduced={reduced}>
+          <Button
+            data-part="retry"
+            variant="outline"
+            size={size}
+            className={INNER}
+            onClick={onRetry}
+          >
+            {text.retry}
+          </Button>
+        </Part>
       ) : null}
     </div>
   );
