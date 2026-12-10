@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { renderToString } from "react-dom/server";
 
 import { ConfirmMorph } from "../../registry/okui/components/confirm-morph";
+import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import {
   HOLD_DEFAULT_MS,
@@ -337,6 +338,22 @@ describe("ConfirmMorph on the server", () => {
     expect(html).toContain("Remove");
     expect(slot(html, "confirm-morph")).toContain('data-face="confirming"');
     expect(part(html, "trigger")).toBeUndefined();
+  });
+
+  test("the panel of the question follows the field look: outline, soft or bare, or the page's", () => {
+    const panel = (el: React.ReactElement) => slot(server(el), "confirm-morph-surface")!;
+    const outline = panel(<ConfirmMorph open label="Delete" />);
+    expect(outline).toContain("inset_0_0_0_1px");
+    const soft = panel(<ConfirmMorph open label="Delete" surface="soft" />);
+    expect(soft).toContain("bg-foreground/8");
+    expect(soft).not.toContain("inset_0_0_0_1px");
+    expect(panel(<ConfirmMorph open label="Delete" surface="bare" />)).toContain("bg-transparent");
+    const inherited = panel(
+      <FieldLookProvider variant="soft">
+        <ConfirmMorph open label="Delete" />
+      </FieldLookProvider>,
+    );
+    expect(inherited).toBe(soft);
   });
 
   test("a destructive answer marks Confirm for agents, a neutral one does not, and it can be changed", () => {

@@ -17,6 +17,7 @@ import * as React from "react";
 
 import { Button, type ButtonProps } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   nextFace,
@@ -73,7 +74,11 @@ const REST: Record<ConfirmMorphVariant, string> = {
   ghost: "bg-transparent",
   destructive: "bg-destructive/10",
 };
-const ASKING = "bg-muted/60 shadow-[inset_0_0_0_1px_var(--border-strong,var(--border))]";
+const ASKING: Record<FieldVariant, string> = {
+  outline: "bg-muted/60 shadow-[inset_0_0_0_1px_var(--border-strong,var(--border))]",
+  soft: "bg-foreground/8",
+  bare: "bg-transparent",
+};
 
 // A Button that sits in the pill. At rest it only gives the text and the press; the focus ring is
 // drawn inside it, since the pill clips whatever is outside.
@@ -145,6 +150,11 @@ type ConfirmMorphProps = Omit<React.ComponentProps<"div">, "children" | "onError
   /** The look of the first button. A `destructive` one also makes the question destructive. */
   variant?: ConfirmMorphVariant;
   /**
+   * The look of the panel the question turns into: `outline` (an edge and a light fill), `soft`
+   * (a fill with no edge) or `bare` (no box). Default: the page's field look, else `outline`.
+   */
+  surface?: FieldVariant;
+  /**
    * The color of the answer: `destructive` for an action that destroys something, `default` for an
    * important one that can be reversed. The first button follows `variant`; this follows it too
    * unless you say otherwise.
@@ -214,6 +224,7 @@ function ConfirmMorph({
   countdownLabel,
   numerals = "latin",
   variant = "default",
+  surface: ownSurface,
   tone,
   size = "default",
   fullWidth = false,
@@ -246,6 +257,7 @@ function ConfirmMorph({
   ...props
 }: ConfirmMorphProps) {
   const messages = useMessages();
+  const { variant: surface } = useFieldLook({ variant: ownSurface });
   const emit = useFeedback();
   const reduced = useReducedMotion() ?? false;
   const id = React.useId();
@@ -773,7 +785,7 @@ function ConfirmMorph({
               "relative grid min-w-0 overflow-hidden rounded-[var(--ok-radius-self,var(--ok-radius-control))]",
               "transition-[background-color,box-shadow] duration-200 ease-out motion-reduce:transition-none",
               SIZES[size],
-              face === "idle" ? REST[variant] : ASKING,
+              face === "idle" ? REST[variant] : ASKING[surface],
               fullWidth && "w-full",
             )}
             initial={false}
