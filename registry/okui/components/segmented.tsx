@@ -25,10 +25,11 @@ import { cn } from "@/lib/utils";
 // indicator, the line around it, the color of the checked text, and the edge of the track.
 // Class names are written out in full, since Tailwind finds classes by reading the source.
 const VARIANT = {
-  // A tinted track with a raised surface under the choice. The tint is of the text color, so it
-  // shows on a page, a card or a popup alike.
+  // A tinted track with a raised surface under the choice, and no edge anywhere: the surface and
+  // its lift carry the state. The tint is of the text color, so it shows on a page, a card or a
+  // popup alike.
   soft: [
-    "bg-foreground/8 [--ok-seg-fill:var(--background)] [--ok-seg-line:var(--ok-edge)]",
+    "bg-foreground/8 [--ok-seg-fill:var(--background)] [--ok-seg-line:transparent]",
     "[--ok-seg-on:var(--foreground)] [--ok-seg-lift:0_1px_2px_0_rgb(0_0_0/0.08)]",
   ].join(" "),
   // An edge around an empty track, and the accent under the choice, which has its own edge: the
