@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: A panel beside its trigger for a small task, with a title, a form or a list; on any side, with an optional arrow, an anchor, modal or trap-focus behavior, hover opening, a keyboard shortcut, a controller for one panel over a whole list, a bottom sheet on touch screens and a fade-and-scale motion that is only a fade under reduced motion.
+description: A panel beside its trigger for a small task, with a title, a form or a list, that can also preview a link as a Hover Card; on any side, with an optional arrow, an anchor, modal or trap-focus behavior, hover opening, a keyboard shortcut, a controller for one panel over a whole list, a bottom sheet on touch screens and a fade-and-scale motion that is only a fade under reduced motion.
 kind: component
 group: components
 order: 21.5
@@ -68,6 +68,7 @@ Popover is built on the UI SDK Popover. The trigger is any element you give to `
 | `onOpenChange`         | `(open, details) => void`             | none        | `details.reason` says why, and `details.cancel()` stops it.                                                  |
 | `onOpenChangeComplete` | `(open) => void`                      | none        | Runs once it has finished opening or closing, after the animation.                                           |
 | `modal`                | `boolean \| "trap-focus"`             | `false`     | `true` makes the page inert and locks scrolling, `"trap-focus"` only keeps Tab inside, `false` does neither. |
+| `trigger`              | `"press" \| "hover"`                  | `"press"`   | `"hover"` makes it a [Hover Card](#hover-card): a preview of a link, opened by hover and keyboard focus.     |
 | `openOnHover`          | `boolean`                             | `false`     | Resting the pointer on the trigger opens it. Pressing it still does.                                         |
 | `delay`                | `number`                              | none        | Milliseconds the pointer rests before it opens, with `openOnHover`.                                          |
 | `closeDelay`           | `number`                              | none        | Milliseconds before it closes once the pointer has left the trigger and the panel, with `openOnHover`.       |
@@ -84,14 +85,15 @@ Popover is built on the UI SDK Popover. The trigger is any element you give to `
 
 <PropsTable>
 
-| Prop                    | Type                | Default | Description                                                                     |
-| ----------------------- | ------------------- | ------- | ------------------------------------------------------------------------------- |
-| `render`                | element             | button  | The element to use, such as a Button. Its props merge with the trigger's.       |
-| `disabled`              | `boolean`           | `false` | Stops it from opening the popover.                                              |
-| `focusableWhenDisabled` | `boolean`           | `false` | Keeps a disabled trigger in the tab order with `aria-disabled`.                 |
-| `shortcut`              | `string`            | none    | A keyboard shortcut that toggles it, like `"mod+i"`. Sets `aria-keyshortcuts`.  |
-| `payload`               | `unknown`           | none    | Data for the content when this trigger opens it, such as the row it belongs to. |
-| `controller`            | `PopoverController` | none    | Connects a trigger outside the Popover.                                         |
+| Prop                    | Type                 | Default       | Description                                                                     |
+| ----------------------- | -------------------- | ------------- | ------------------------------------------------------------------------------- |
+| `render`                | element              | button        | The element to use, such as a Button. Its props merge with the trigger's.       |
+| `disabled`              | `boolean`            | `false`       | Stops it from opening the popover.                                              |
+| `focusableWhenDisabled` | `boolean`            | `false`       | Keeps a disabled trigger in the tab order with `aria-disabled`.                 |
+| `shortcut`              | `string`             | none          | A keyboard shortcut that toggles it, like `"mod+i"`. Sets `aria-keyshortcuts`.  |
+| `payload`               | `unknown`            | none          | Data for the content when this trigger opens it, such as the row it belongs to. |
+| `trigger`               | `"press" \| "hover"` | the Popover's | Which kind of Popover a trigger outside it connects to.                         |
+| `controller`            | `PopoverController`  | none          | Connects a trigger outside the Popover.                                         |
 
 </PropsTable>
 
@@ -233,6 +235,53 @@ A `PopoverAnchor` is the element the panel lines up with in place of the trigger
 
 <ComponentPreview name="popover/hover" />
 
+## Hover card {/* #hover-card */}
+
+`trigger="hover"` on the Popover makes it a Hover Card: a preview of where a link goes, such as a person's profile, shown to someone who pauses on it. It is the same Popover, so the panel, `arrow`, `side`, `align`, the offsets, `anchor`, `keepMounted`, the controller and the motion are the ones above; only the way it opens differs.
+
+- **The trigger is a link.** Give `PopoverTrigger` an `href`, or a Button with `render={<a href="…" />}`, and pressing it follows the link. Resting the pointer on it opens the card after `delay` (600 ms by default), and keyboard focus opens it after the same delay, so tabbing through a page of links does not flash a card at every stop. `closeDelay` (300 ms by default) is how long it stays once the pointer has left the link and the card; the pointer can cross the gap between them.
+- **It is a preview, not a dialog.** Focus is never moved into it and nothing in the page is made inert, so there is no `modal`, `presentation`, `dismissible`, `initialFocus`, `finalFocus`, `inline`, `shortcut`, `PopoverClose`, `PopoverShortcut` or `showClose` here: development builds warn once when a part is used that a preview does not have. The title and the description are plain elements. Everything in the card should be on the page the link goes to, because a touch screen has no hover (a tap follows the link) and a screen reader may never open it. For anything a person acts on, use a press Popover.
+- **Keyboard.** Tab onto the link opens the card after `delay`. Tab again moves into the card if it has links of its own, and Tab past its end moves on past the link and closes it. Shift+Tab goes back to the link. Escape closes it and leaves focus on the link, and Enter follows the link.
+- **From code.** `open` with `onOpenChange` controls it; the reasons are `trigger-hover`, `trigger-focus`, `focus-out`, `escape-key`, `outside-press`, `window-blur` and `imperative`. `disabled` stops it from opening and leaves a plain link. `createHoverCardController` opens it from code and shares one card between many links: pass the controller to the Popover and to each trigger, with `trigger="hover"` on the triggers that stand outside it.
+
+### A profile card {/* #hover-card-profile */}
+
+<ComponentPreview name="popover/hover-card" />
+
+### A link preview {/* #hover-card-link */}
+
+An inline link in a sentence, with an arrow, `delay` and `closeDelay`.
+
+<ComponentPreview name="popover/hover-link-preview" />
+
+### Delays {/* #hover-card-delays */}
+
+<ComponentPreview name="popover/hover-delays" />
+
+### Placement {/* #hover-card-sides */}
+
+<ComponentPreview name="popover/hover-sides" />
+
+### From the keyboard {/* #hover-card-keyboard */}
+
+Tab to the link and wait for the card, press Tab again to move into it, and press Escape to close it.
+
+<ComponentPreview name="popover/hover-keyboard" />
+
+### Controlled {/* #hover-card-controlled */}
+
+<ComponentPreview name="popover/hover-controlled" />
+
+### One card for many links {/* #hover-card-shared */}
+
+A feed or a list can share one card instead of rendering one per link. Each trigger passes a `payload`, and the content reads it from its state.
+
+<ComponentPreview name="popover/hover-shared" />
+
+### Disabled {/* #hover-card-disabled */}
+
+<ComponentPreview name="popover/hover-disabled" />
+
 ## Open from code {/* #open */}
 
 `defaultOpen` starts it open. `open` with `onOpenChange` controls it, and every change carries a `reason` (`trigger-press`, `trigger-hover`, `shortcut`, `escape-key`, `outside-press`, `focus-out`, `window-blur`, `close-press`, `back`, `swipe`, `anchor-hidden` or `imperative`), which `details.cancel()` can stop.
@@ -371,6 +420,10 @@ Yes. Create one controller with createPopoverController, give each row's trigger
 
 Set presentation to auto on the Popover. It is a floating panel on a desktop and a sheet on a small touch screen, decided each time it opens. Use sheet to always show a sheet.
 
-### Which side should I use so it works in Arabic? {/* #faq-6 */}
+### What is the difference between openOnHover and the hover trigger? {/* #faq-6 */}
+
+openOnHover keeps a press popover: a button that opens a dialog, which also opens when the pointer rests on it, moves focus in when it is pressed and can hold forms. Setting trigger to hover makes a Hover Card: a link that stays a link, with a preview that opens on hover and focus, never takes focus and has no Close part. Use openOnHover for a panel of controls that is quicker to reach, and the hover trigger for a preview of where a link goes.
+
+### Which side should I use so it works in Arabic? {/* #faq-7 */}
 
 Use the logical values inline-start and inline-end for the side, and start and end for the alignment. UI SDK resolves them from the page direction, so one value is right in English and in Arabic.

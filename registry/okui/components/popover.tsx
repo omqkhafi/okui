@@ -14,12 +14,20 @@ import {
   PopoverTrigger as PopoverTriggerPrimitive,
   type PopoverContentState,
 } from "@ui-sdk/react/popover";
+import {
+  createHoverCardController,
+  HoverCard as HoverCardPrimitive,
+  HoverCardArrow as HoverCardArrowPrimitive,
+  HoverCardContent as HoverCardContentPrimitive,
+  HoverCardTrigger as HoverCardTriggerPrimitive,
+} from "@ui-sdk/react/hover-card";
 import * as React from "react";
 
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
 // PopoverAnchor lets an element other than the trigger be what the content lines up with. The
@@ -31,7 +39,24 @@ type AnchorContextValue = {
 
 const AnchorContext = React.createContext<AnchorContextValue | null>(null);
 
-type PopoverProps = React.ComponentProps<typeof PopoverPrimitive>;
+// A Popover opens by a press (`trigger="press"`, the default) or, as a Hover Card, previews a link
+// while the pointer rests on it or keyboard focus stays on it (`trigger="hover"`). The two are
+// different UI SDK parts, so the Popover tells its trigger, content and arrow which to render.
+type Mode = "press" | "hover";
+
+const ModeContext = React.createContext<Mode>("press");
+
+// Warns, in development, when a part a preview does not have is used in one. It runs in an effect:
+// the warning reads the page language, which a server render has no access to.
+function useHoverPreviewWarning(active: boolean) {
+  React.useEffect(() => {
+    if (active) warnOnce("popoverHoverPreview");
+  }, [active]);
+}
+
+type PressProps = React.ComponentProps<typeof PopoverPrimitive> & { trigger?: "press" };
+type HoverProps = React.ComponentProps<typeof HoverCardPrimitive> & { trigger: "hover" };
+type PopoverProps = PressProps | HoverProps;
 
 /**
  * Rich content in a panel beside its trigger, opened by a press, by a keyboard shortcut or, with
@@ -39,22 +64,54 @@ type PopoverProps = React.ComponentProps<typeof PopoverPrimitive>;
  * Close part. `modal` makes the page inert (`true`), only traps Tab (`"trap-focus"`) or leaves the
  * page alone (`false`, the default). `presentation="auto"` turns it into a sheet on a small touch
  * screen, and `"sheet"` always does.
+ *
+ * `trigger="hover"` makes it a Hover Card: a preview of a link, shown when the pointer rests on the
+ * link or keyboard focus stays on it, while the link still works as a link. It is not a dialog, so
+ * it has no Close part, shortcut, modal, sheet or focus handling of its own.
  */
-function Popover(props: PopoverProps) {
+function Popover({ trigger = "press", ...props }: PopoverProps) {
   const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
   const value = React.useMemo(() => ({ anchor, setAnchor }), [anchor]);
   return (
     <AnchorContext.Provider value={value}>
-      <PopoverPrimitive {...props} />
+      <ModeContext.Provider value={trigger}>
+        {trigger === "hover" ? (
+          <HoverCardPrimitive {...(props as React.ComponentProps<typeof HoverCardPrimitive>)} />
+        ) : (
+          <PopoverPrimitive {...(props as React.ComponentProps<typeof PopoverPrimitive>)} />
+        )}
+      </ModeContext.Provider>
     </AnchorContext.Provider>
   );
 }
 
-type PopoverTriggerProps = React.ComponentProps<typeof PopoverTriggerPrimitive>;
+type PressTriggerProps = React.ComponentProps<typeof PopoverTriggerPrimitive>;
+type HoverTriggerProps = React.ComponentProps<typeof HoverCardTriggerPrimitive>;
+type PopoverTriggerProps =
+  | (PressTriggerProps & { trigger?: "press" })
+  | (HoverTriggerProps & { trigger: "hover" });
 
-/** The button that opens the popover. `render` takes the element to use, usually a Button. */
-function PopoverTrigger(props: PopoverTriggerProps) {
-  return <PopoverTriggerPrimitive {...props} />;
+// A hover trigger is a link with no look of its own. A render element, such as a Button, brings its own.
+const LINK = "rounded-sm font-medium text-primary underline-offset-4 ok-focus-ring hover:underline";
+
+/**
+ * The button that opens the popover. `render` takes the element to use, usually a Button. With
+ * `trigger="hover"` on the Popover it is a link, so give it an `href`: pressing it follows the link.
+ * A trigger outside the Popover, connected by `controller`, says which kind it is with `trigger`.
+ */
+function PopoverTrigger({ trigger, ...props }: PopoverTriggerProps) {
+  const mode = React.useContext(ModeContext);
+  if ((trigger ?? mode) === "hover") {
+    const { className, render, ...rest } = props as HoverTriggerProps;
+    return (
+      <HoverCardTriggerPrimitive
+        {...rest}
+        render={render}
+        className={render || typeof className === "function" ? className : cn(LINK, className)}
+      />
+    );
+  }
+  return <PopoverTriggerPrimitive {...(props as PressTriggerProps)} />;
 }
 
 /**
@@ -82,13 +139,18 @@ const POPUP = [
 const CLIP = "overflow-auto";
 const NO_CLIP = "overflow-visible data-[presentation=sheet]:overflow-auto";
 
+// What a children function is given: whether it is open and the payload of the trigger that opened
+// it, in both kinds. A press popover adds `modal` and `presentation`.
+type ContentState<Payload> = Pick<PopoverContentState<Payload>, "open" | "payload"> &
+  Partial<Pick<PopoverContentState<Payload>, "modal" | "presentation">>;
+
 type PopoverContentProps<Payload = unknown> = Omit<
   React.ComponentProps<typeof PopoverContentPrimitive<Payload>>,
   "className" | "children"
 > & {
   className?: string;
   /** What is in the panel. A function receives its state, whose `payload` is the one of the trigger that opened it. */
-  children?: React.ReactNode | ((state: PopoverContentState<Payload>) => React.ReactNode);
+  children?: React.ReactNode | ((state: ContentState<Payload>) => React.ReactNode);
   /** A pointer toward the trigger, on the side the panel landed on. Off by default. */
   arrow?: boolean;
   /** A close button in the corner of the panel, named from the page's language. Off by default. */
@@ -116,11 +178,14 @@ function PopoverContent<Payload = unknown>({
   ...props
 }: PopoverContentProps<Payload>) {
   const context = React.useContext(AnchorContext);
+  const mode = React.useContext(ModeContext);
   const messages = useMessages();
+  const hover = mode === "hover";
+  useHoverPreviewWarning(hover && showClose);
 
   const extras = (
     <>
-      {showClose ? (
+      {showClose && !hover ? (
         <PopoverClosePrimitive
           aria-label={messages.popoverClose}
           data-slot="popover-close-button"
@@ -136,36 +201,47 @@ function PopoverContent<Payload = unknown>({
     </>
   );
 
+  const classes = cn(
+    POPUP,
+    arrow ? NO_CLIP : CLIP,
+    // The title leaves room for the close button, which sits over the corner.
+    showClose && !hover && "[--ok-popover-title-end:1.75rem]",
+    className,
+  );
+  const shared = {
+    side,
+    align,
+    sideOffset,
+    collisionPadding,
+    arrowPadding,
+    anchor: anchor ?? context?.anchor ?? undefined,
+    className: classes,
+  };
+  const wrap = (state?: ContentState<Payload>) => (
+    <>
+      {typeof children === "function" ? children(state as ContentState<Payload>) : children}
+      {extras}
+    </>
+  );
+
+  if (hover) {
+    // A preview has no focus to place and no inline form: those belong to the press popover.
+    const { initialFocus: _focus, finalFocus: _final, inline: _inline, ...rest } = props;
+    return (
+      <HoverCardContentPrimitive<Payload>
+        {...(rest as React.ComponentProps<typeof HoverCardContentPrimitive<Payload>>)}
+        {...shared}
+      >
+        {typeof children === "function" ? (state: ContentState<Payload>) => wrap(state) : wrap()}
+      </HoverCardContentPrimitive>
+    );
+  }
+
   return (
-    <PopoverContentPrimitive<Payload>
-      {...props}
-      side={side}
-      align={align}
-      sideOffset={sideOffset}
-      collisionPadding={collisionPadding}
-      arrowPadding={arrowPadding}
-      anchor={anchor ?? context?.anchor ?? undefined}
-      className={cn(
-        POPUP,
-        arrow ? NO_CLIP : CLIP,
-        // The title leaves room for the close button, which sits over the corner.
-        showClose && "[--ok-popover-title-end:1.75rem]",
-        className,
-      )}
-    >
-      {typeof children === "function" ? (
-        (state: PopoverContentState<Payload>) => (
-          <>
-            {children(state)}
-            {extras}
-          </>
-        )
-      ) : (
-        <>
-          {children}
-          {extras}
-        </>
-      )}
+    <PopoverContentPrimitive<Payload> {...props} {...shared}>
+      {typeof children === "function"
+        ? (state: PopoverContentState<Payload>) => wrap(state)
+        : wrap()}
     </PopoverContentPrimitive>
   );
 }
@@ -190,20 +266,28 @@ const ARROW = [
  * it only to move the arrow or restyle it.
  */
 function PopoverArrow({ className, ...props }: React.ComponentProps<typeof PopoverArrowPrimitive>) {
-  return <PopoverArrowPrimitive {...props} className={cn(ARROW, className)} />;
+  const Arrow =
+    React.useContext(ModeContext) === "hover" ? HoverCardArrowPrimitive : PopoverArrowPrimitive;
+  return <Arrow {...props} className={cn(ARROW, className)} />;
 }
 
 /** The popover's name: a level 2 heading, the one the dialog is named by. */
 function PopoverTitle({ className, ...props }: React.ComponentProps<typeof PopoverTitlePrimitive>) {
-  return (
-    <PopoverTitlePrimitive
-      {...props}
-      className={cn(
-        "m-0 text-base leading-snug font-semibold pe-(--ok-popover-title-end,0)",
-        className,
-      )}
-    />
+  const classes = cn(
+    "m-0 text-base leading-snug font-semibold pe-(--ok-popover-title-end,0)",
+    className,
   );
+  // A preview is not a dialog, so there is nothing for a title to name: it is a plain heading.
+  if (React.useContext(ModeContext) === "hover") {
+    return (
+      <h2
+        {...(props as React.ComponentProps<"h2">)}
+        data-slot="popover-title"
+        className={classes}
+      />
+    );
+  }
+  return <PopoverTitlePrimitive {...props} className={classes} />;
 }
 
 /** What the popover is for, in a sentence or two. It describes the dialog to a screen reader. */
@@ -211,12 +295,17 @@ function PopoverDescription({
   className,
   ...props
 }: React.ComponentProps<typeof PopoverDescriptionPrimitive>) {
-  return (
-    <PopoverDescriptionPrimitive
-      {...props}
-      className={cn("m-0 text-sm text-muted-foreground", className)}
-    />
-  );
+  const classes = cn("m-0 text-sm text-muted-foreground", className);
+  if (React.useContext(ModeContext) === "hover") {
+    return (
+      <p
+        {...(props as React.ComponentProps<"p">)}
+        data-slot="popover-description"
+        className={classes}
+      />
+    );
+  }
+  return <PopoverDescriptionPrimitive {...props} className={classes} />;
 }
 
 /** The title and the description together, a little closer than the other children of the panel. */
@@ -242,6 +331,9 @@ function PopoverFooter({ className, ...props }: React.ComponentProps<"div">) {
  * Button: `<PopoverClose render={<Button variant="outline" />}>Cancel</PopoverClose>`.
  */
 function PopoverClose(props: React.ComponentProps<typeof PopoverClosePrimitive>) {
+  const hover = React.useContext(ModeContext) === "hover";
+  useHoverPreviewWarning(hover);
+  if (hover) return null;
   return <PopoverClosePrimitive {...props} />;
 }
 
@@ -254,6 +346,9 @@ function PopoverShortcut({
   className,
   ...props
 }: React.ComponentProps<typeof PopoverShortcutPrimitive>) {
+  const hover = React.useContext(ModeContext) === "hover";
+  useHoverPreviewWarning(hover);
+  if (hover) return null;
   return (
     <PopoverShortcutPrimitive
       dir="ltr"
@@ -267,6 +362,7 @@ function PopoverShortcut({
 }
 
 export {
+  createHoverCardController,
   createPopoverController,
   Popover,
   PopoverAnchor,

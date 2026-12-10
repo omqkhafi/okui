@@ -5,8 +5,10 @@ import { join } from "node:path";
 import * as React from "react";
 import { renderToString } from "react-dom/server";
 
+import * as realHover from "@ui-sdk/react/hover-card";
 import * as realSdk from "@ui-sdk/react/popover";
 import {
+  createHoverCardController,
   createPopoverController,
   Popover,
   PopoverAnchor,
@@ -26,6 +28,7 @@ import { root } from "./helpers/files";
 
 // The real parts, copied before anything is mocked: the namespace is live.
 const realParts = { ...realSdk };
+const realHoverParts = { ...realHover };
 const source = readFileSync(join(root, "registry/okui/components/popover.tsx"), "utf8");
 // What the server sends: the first render, which a browser hydrates.
 const server = (element: React.ReactElement) => renderToString(element).replace(/<!-- -->/g, "");
@@ -293,6 +296,142 @@ describe("Popover on the server (the real UI SDK)", () => {
 
 // A recording stand-in for the UI SDK root and content, to read the props OKUI gives them. The real
 // parts are put back after, so no other file sees it.
+const card = (props: Record<string, unknown> = {}, contentProps: Record<string, unknown> = {}) => (
+  <Popover trigger="hover" defaultOpen {...props}>
+    <PopoverTrigger href="/people/hollis">@hollis</PopoverTrigger>
+    <PopoverContent {...contentProps}>
+      <PopoverTitle>Hollis Grant</PopoverTitle>
+      <PopoverDescription>Design engineer.</PopoverDescription>
+    </PopoverContent>
+  </Popover>
+);
+
+describe('Popover as a Hover Card (trigger="hover", the real UI SDK)', () => {
+  test("the trigger is a link that stays a link, with the look of one", () => {
+    const html = server(card());
+    const link = /<a[^>]*data-slot="hover-card-trigger"[^>]*>/.exec(html)![0];
+    expect(attr(link, "href")).toBe("/people/hollis");
+    expect(link).not.toContain("<button");
+    expect(classesOf(link)).toContain("underline-offset-4");
+    expect(html).not.toContain('aria-haspopup="dialog"');
+  });
+
+  test("a render element on the trigger brings its own look, so the link look is not added", () => {
+    const html = server(
+      <Popover trigger="hover">
+        <PopoverTrigger render={<a href="#x" className="mine" />}>x</PopoverTrigger>
+        <PopoverContent>y</PopoverContent>
+      </Popover>,
+    );
+    const link = /<a[^>]*data-slot="hover-card-trigger"[^>]*>/.exec(html)![0];
+    expect(classesOf(link)).toContain("mine");
+    expect(classesOf(link)).not.toContain("underline-offset-4");
+  });
+
+  test("the content is the card, not a dialog, in the same surface as a popover", () => {
+    const html = server(card());
+    const tag = /<div[^>]*data-slot="hover-card-content"[^>]*>/.exec(html)![0];
+    expect(tag).not.toContain('role="dialog"');
+    const classes = classesOf(tag);
+    for (const c of ["ok-popup", "bg-popover", "rounded-(--ok-radius-surface)", "w-72"]) {
+      expect(classes).toContain(c);
+    }
+    expect(classes).toContain("[&:is(:popover-open,:not([popover],[hidden]))]:flex");
+  });
+
+  test("closed, the card is not in the page", () => {
+    expect(server(card({ defaultOpen: false }))).not.toContain("Hollis Grant");
+  });
+
+  test("the title and the description are plain elements, with the look of the popover's", () => {
+    const html = server(card());
+    const title = /<h2[^>]*>/.exec(html)![0];
+    expect(attr(title, "data-slot")).toBe("popover-title");
+    expect(classesOf(title)).toContain("font-semibold");
+    expect(html).not.toContain("aria-labelledby");
+    expect(classesOf(/<p[^>]*data-slot="popover-description"[^>]*>/.exec(html)![0])).toContain(
+      "text-muted-foreground",
+    );
+  });
+
+  test("the arrow is the card's arrow, with the same classes, and the gap grows for it", () => {
+    const html = server(card({}, { arrow: true }));
+    const arrow = /<div[^>]*data-slot="hover-card-arrow"[^>]*>/.exec(html)![0];
+    expect(classesOf(arrow)).toContain("rotate-45");
+    expect(classesOf(arrow)).toContain("[direction:ltr]");
+  });
+
+  test("PopoverArrow placed by hand is the card's arrow too", () => {
+    const html = server(
+      <Popover trigger="hover" defaultOpen>
+        <PopoverTrigger href="/x">x</PopoverTrigger>
+        <PopoverContent>
+          y<PopoverArrow />
+        </PopoverContent>
+      </Popover>,
+    );
+    expect(html).toContain('data-slot="hover-card-arrow"');
+  });
+
+  test("a close button, a Close part and a shortcut are not rendered in a card", () => {
+    const html = server(
+      <Popover trigger="hover" defaultOpen>
+        <PopoverTrigger href="/x">
+          x<PopoverShortcut>⌘I</PopoverShortcut>
+        </PopoverTrigger>
+        <PopoverContent showClose>
+          y<PopoverClose>Cancel</PopoverClose>
+        </PopoverContent>
+      </Popover>,
+    );
+    expect(html).not.toContain("popover-close-button");
+    expect(html).not.toContain("Cancel");
+    expect(html).not.toContain("⌘I");
+    expect(html).not.toContain(en.popoverClose + '"');
+  });
+
+  test("a press popover next to it is unchanged: a button that opens a dialog", () => {
+    const html = server(basic);
+    expect(html).toContain('data-slot="popover-trigger"');
+    expect(html).not.toContain("hover-card");
+  });
+
+  test("a function child gets the open state and the payload, plus the arrow", () => {
+    const html = server(
+      <Popover trigger="hover" defaultOpen>
+        <PopoverTrigger href="/x">x</PopoverTrigger>
+        <PopoverContent arrow>
+          {(state) => <span>{state.open ? "open" : "closed"}</span>}
+        </PopoverContent>
+      </Popover>,
+    );
+    expect(html).toContain("<span>open</span>");
+    expect(html).toContain('data-slot="hover-card-arrow"');
+  });
+
+  test("the hover controller is exported, and a trigger outside the card connects through it", () => {
+    const controller = createHoverCardController<{ name: string }>();
+    const html = server(
+      <>
+        <PopoverTrigger
+          trigger="hover"
+          controller={controller}
+          payload={{ name: "Ines" }}
+          href="/i"
+        >
+          @ines
+        </PopoverTrigger>
+        <Popover trigger="hover" controller={controller}>
+          <PopoverContent<{ name: string }>>{(state) => state.payload?.name}</PopoverContent>
+        </Popover>
+      </>,
+    );
+    expect(html).toContain("<a ");
+    expect(html).toContain("@ines");
+    expect(createHoverCardController).toBeTypeOf("function");
+  });
+});
+
 describe("with a recording UI SDK", () => {
   type Props = Record<string, unknown>;
   const seen = { root: [] as Props[], content: [] as Props[] };
@@ -450,6 +589,120 @@ describe("with a recording UI SDK", () => {
   });
 });
 
+describe("with a recording hover card UI SDK", () => {
+  type Props = Record<string, unknown>;
+  const seen = { root: [] as Props[], content: [] as Props[], trigger: [] as Props[] };
+  const render = (element: React.ReactElement) => {
+    seen.root.length = seen.content.length = seen.trigger.length = 0;
+    renderToString(element);
+  };
+
+  beforeAll(() => {
+    mock.module("@ui-sdk/react/hover-card", () => ({
+      ...realHoverParts,
+      HoverCard: (props: Props) => (seen.root.push(props), props.children),
+      HoverCardContent: (props: Props) => (seen.content.push(props), null),
+      HoverCardTrigger: (props: Props) => (seen.trigger.push(props), null),
+    }));
+  });
+  afterAll(() => {
+    mock.module("@ui-sdk/react/hover-card", () => realHoverParts);
+  });
+
+  test("the delays, disabled, the controlled state and the callbacks reach UI SDK unchanged", () => {
+    const onOpenChange = () => {};
+    render(
+      <Popover
+        trigger="hover"
+        delay={300}
+        closeDelay={150}
+        disabled
+        open
+        onOpenChange={onOpenChange}
+      >
+        x
+      </Popover>,
+    );
+    expect(seen.root[0]).toMatchObject({
+      delay: 300,
+      closeDelay: 150,
+      disabled: true,
+      open: true,
+      onOpenChange,
+    });
+    expect(seen.root[0]).not.toHaveProperty("trigger");
+  });
+
+  test("the press options a card has no use for are not passed on to it", () => {
+    render(
+      <Popover trigger="hover">
+        <PopoverTrigger href="/x">x</PopoverTrigger>
+        <PopoverContent initialFocus="a" finalFocus="b" inline className="mine" />
+      </Popover>,
+    );
+    expect(seen.content[0]).not.toHaveProperty("initialFocus");
+    expect(seen.content[0]).not.toHaveProperty("finalFocus");
+    expect(seen.content[0]).not.toHaveProperty("inline");
+    expect(String(seen.content[0]?.className)).toContain("mine");
+  });
+
+  test("the placement defaults are the popover's: below, centered, 8px away, 8px from the edges", () => {
+    render(
+      <Popover trigger="hover">
+        <PopoverContent />
+      </Popover>,
+    );
+    expect(seen.content[0]).toMatchObject({
+      side: "bottom",
+      align: "center",
+      sideOffset: 8,
+      collisionPadding: 8,
+      arrowPadding: 12,
+    });
+  });
+
+  test("with an arrow the gap is 12px, and the options of the content reach the card unchanged", () => {
+    render(
+      <Popover trigger="hover">
+        <PopoverContent arrow side="inline-end" align="start" alignOffset={4} keepMounted />
+      </Popover>,
+    );
+    expect(seen.content[0]).toMatchObject({
+      sideOffset: 12,
+      side: "inline-end",
+      align: "start",
+      alignOffset: 4,
+      keepMounted: true,
+    });
+  });
+
+  test("an anchor of your own is where the card lines up, and without one it is left to the trigger", () => {
+    const el = {} as HTMLElement;
+    render(
+      <Popover trigger="hover">
+        <PopoverContent anchor={el} />
+      </Popover>,
+    );
+    expect(seen.content[0]?.anchor).toBe(el);
+    render(
+      <Popover trigger="hover">
+        <PopoverContent />
+      </Popover>,
+    );
+    expect(seen.content[0]?.anchor).toBeUndefined();
+  });
+
+  test("a trigger forwards its link props and a payload", () => {
+    const payload = { id: 1 };
+    render(
+      <Popover trigger="hover">
+        <PopoverTrigger href="/x" payload={payload} />
+      </Popover>,
+    );
+    expect(seen.trigger[0]).toMatchObject({ href: "/x", payload });
+  });
+});
+
 describe("shipped source", () => {
   test("starts with the SPDX line and uses client components", () => {
     expect(source.startsWith("// SPDX-License-Identifier: Apache-2.0\n")).toBe(true);
@@ -471,6 +724,12 @@ describe("shipped source", () => {
   test("moves with Foundation's popup classes, not a motion library", () => {
     expect(source).toContain("ok-popup");
     expect(source).not.toMatch(/from "motion/);
+  });
+
+  test("the warning for a part a card does not have is a message, in both languages", () => {
+    expect(en.popoverHoverPreview).toContain("Close");
+    expect(ar.popoverHoverPreview.length).toBeGreaterThan(10);
+    expect(source).toContain('warnOnce("popoverHoverPreview")');
   });
 
   test("takes its icon from the free Hugeicons pack", () => {

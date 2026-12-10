@@ -17,6 +17,14 @@ import ExampleDismissible from "./dismissible";
 import ExampleFocus from "./focus";
 import ExampleForm from "./form";
 import ExampleHover from "./hover";
+import ExampleHoverCard from "./hover-card";
+import ExampleHoverControlled from "./hover-controlled";
+import ExampleHoverDelays from "./hover-delays";
+import ExampleHoverDisabled from "./hover-disabled";
+import ExampleHoverKeyboard from "./hover-keyboard";
+import ExampleHoverLinkPreview from "./hover-link-preview";
+import ExampleHoverShared from "./hover-shared";
+import ExampleHoverSides from "./hover-sides";
 import ExampleInline from "./inline";
 import ExampleKeepMounted from "./keep-mounted";
 import ExampleModal from "./modal";
@@ -50,6 +58,14 @@ export const examples = {
   focus: ExampleFocus,
   form: ExampleForm,
   hover: ExampleHover,
+  "hover-card": ExampleHoverCard,
+  "hover-controlled": ExampleHoverControlled,
+  "hover-delays": ExampleHoverDelays,
+  "hover-disabled": ExampleHoverDisabled,
+  "hover-keyboard": ExampleHoverKeyboard,
+  "hover-link-preview": ExampleHoverLinkPreview,
+  "hover-shared": ExampleHoverShared,
+  "hover-sides": ExampleHoverSides,
   inline: ExampleInline,
   "keep-mounted": ExampleKeepMounted,
   modal: ExampleModal,
