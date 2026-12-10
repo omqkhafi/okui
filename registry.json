@@ -1882,6 +1882,39 @@
       ]
     },
     {
+      "name": "signature-pad",
+      "type": "registry:component",
+      "title": "Signature Pad",
+      "description": "A pad to sign on with a mouse, a finger or a pen: a line that thickens where the hand slows and thins where it speeds up, or follows a pen's pressure, drawn as SVG that scales without distortion, with Undo, Redo and Clear as buttons and keys, ink colors and nib widths from the theme, a baseline with its hint and a signer's name, a value of strokes, a saved picture or a typed name that can be controlled, a typed-name fallback for a person who cannot draw, export as strokes, SVG or PNG in print inks with trimming and scale, a form value that can be required, a controller, and a status line that announces each change.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@hugeicons/core-free-icons@4.4.0"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/input",
+        "@okui/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/signature-pad.tsx",
+          "type": "registry:component",
+          "target": "components/okui/signature-pad.tsx"
+        },
+        {
+          "path": "registry/okui/lib/signature.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/signature.ts"
+        }
+      ]
+    },
+    {
       "name": "heat",
       "type": "registry:lib",
       "title": "Heat",

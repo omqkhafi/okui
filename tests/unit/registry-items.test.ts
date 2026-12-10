@@ -42,6 +42,7 @@ describe("registry items", () => {
         "resizable",
         "color-picker",
         "image-cropper",
+        "signature-pad",
         "calendar",
         "card",
         "file-dropzone",
@@ -569,6 +570,25 @@ describe("registry items", () => {
     ]);
     expect(byName["image-cropper"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/image-cropper.tsx",
+    ]);
+  });
+
+  test("signature-pad depends on the foundation, icon, button, input and toggle, and installs the pad with its math", () => {
+    expect(byName["signature-pad"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+      "@okui/input",
+      "@okui/toggle",
+    ]);
+    expect(byName["signature-pad"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@hugeicons/core-free-icons@4.4.0",
+    ]);
+    expect(byName["signature-pad"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/signature-pad.tsx",
+      "lib/okui/signature.ts",
     ]);
   });
 

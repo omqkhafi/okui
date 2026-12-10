@@ -295,6 +295,7 @@ describe("navigation and search", () => {
         "/components/rating",
         "/components/color-picker",
         "/components/image-cropper",
+        "/components/signature-pad",
         "/components/calendar",
         "/components/date-picker",
         "/components/slot-picker",

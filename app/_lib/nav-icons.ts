@@ -52,6 +52,7 @@ import {
   SeparatorHorizontalIcon,
   ShapesIcon,
   ShieldCheckIcon,
+  SignatureIcon,
   SlidersHorizontalIcon,
   StarIcon,
   Tag01Icon,
@@ -92,6 +93,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/components/rating": StarIcon,
   "/components/color-picker": ColorPickerIcon,
   "/components/image-cropper": ImageCropIcon,
+  "/components/signature-pad": SignatureIcon,
   // Date and time
   "/components/calendar": Calendar01Icon,
   "/components/date-picker": CalendarAdd01Icon,

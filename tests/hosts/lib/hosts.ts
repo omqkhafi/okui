@@ -73,6 +73,7 @@ export const ITEMS = [
   "resizable",
   "color-picker",
   "image-cropper",
+  "signature-pad",
   "select",
   "separator",
   "file-dropzone",
@@ -271,6 +272,7 @@ import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { ImageCropper } from "${h.alias}components/okui/image-cropper";
+import { SignaturePad } from "${h.alias}components/okui/signature-pad";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
 import { ExpandingSearch } from "${h.alias}components/okui/expanding-search";
@@ -519,6 +521,7 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
         ratios
         onSave={() => {}}
       />
+      <SignaturePad aria-label="Probe signature" size="sm" penControls typedFallback />
       <Separator orientation="vertical" decorative={false} />
       <AvatarGroup aria-label="Team">
         <Avatar name="Ada Lovelace">

@@ -244,6 +244,36 @@ export type Messages = {
   /** The number of ratings an average comes from: "1,284 ratings". */
   ratingCount: (n: number) => string;
   ratingNeedsName: string;
+  /** The Signature Pad: its name, its two states, the hint on the baseline and the buttons. */
+  signatureLabel: string;
+  signatureNone: string;
+  signatureSigned: string;
+  signatureHint: string;
+  signatureUndo: string;
+  signatureRedo: string;
+  signatureClear: string;
+  signatureInkGroup: string;
+  signatureInkInk: string;
+  signatureInkBlue: string;
+  signatureInkViolet: string;
+  signatureInkRed: string;
+  signatureWidthGroup: string;
+  signatureWidthFine: string;
+  signatureWidthMedium: string;
+  signatureWidthBold: string;
+  signatureSavePng: string;
+  signatureSaveSvg: string;
+  /** The keys of the pad, read out when it is focused. */
+  signatureKeys: string;
+  signatureAdded: string;
+  signatureCleared: string;
+  signatureUndone: string;
+  signatureRedone: string;
+  signatureRequired: string;
+  signatureTypeInstead: string;
+  signatureDrawInstead: string;
+  signatureTypeLabel: string;
+  signatureTypePlaceholder: string;
   waterfallNeedsName: string;
   /** The header of the column that names each span in a Waterfall. */
   waterfallName: string;
@@ -689,6 +719,35 @@ export const en: Messages = {
   ratingCount: (n) => `${enCount.format(n)} ${n === 1 ? "rating" : "ratings"}`,
   ratingNeedsName:
     "A Rating needs an aria-label, an aria-labelledby, or a Field label to be named.",
+  signatureLabel: "Signature",
+  signatureNone: "No signature",
+  signatureSigned: "Signed",
+  signatureHint: "Sign here",
+  signatureUndo: "Undo",
+  signatureRedo: "Redo",
+  signatureClear: "Clear",
+  signatureInkGroup: "Ink color",
+  signatureInkInk: "Black ink",
+  signatureInkBlue: "Blue ink",
+  signatureInkViolet: "Violet ink",
+  signatureInkRed: "Red ink",
+  signatureWidthGroup: "Pen width",
+  signatureWidthFine: "Fine",
+  signatureWidthMedium: "Medium",
+  signatureWidthBold: "Bold",
+  signatureSavePng: "Save PNG",
+  signatureSaveSvg: "Save SVG",
+  signatureKeys:
+    "Draw with a mouse, a finger or a pen. Press Control or Command Z to undo, add Shift to redo, and Delete to clear.",
+  signatureAdded: "Signature added",
+  signatureCleared: "Signature cleared",
+  signatureUndone: "Undone",
+  signatureRedone: "Redone",
+  signatureRequired: "Please sign before you continue.",
+  signatureTypeInstead: "Can't draw? Type your name instead",
+  signatureDrawInstead: "Draw instead",
+  signatureTypeLabel: "Type your name",
+  signatureTypePlaceholder: "Full name",
   waterfallNeedsName: "A Waterfall needs an aria-label or an aria-labelledby to be named.",
   waterfallName: "Name",
   waterfallTimeline: "Timeline",
@@ -1142,6 +1201,35 @@ export const ar: Messages = {
   },
   ratingNeedsName:
     "يحتاج التقييم (Rating) إلى aria-label أو aria-labelledby أو تسمية Field ليكون له اسم.",
+  signatureLabel: "التوقيع",
+  signatureNone: "لا يوجد توقيع",
+  signatureSigned: "تم التوقيع",
+  signatureHint: "وقّع هنا",
+  signatureUndo: "تراجع",
+  signatureRedo: "إعادة",
+  signatureClear: "مسح",
+  signatureInkGroup: "لون الحبر",
+  signatureInkInk: "حبر أسود",
+  signatureInkBlue: "حبر أزرق",
+  signatureInkViolet: "حبر بنفسجي",
+  signatureInkRed: "حبر أحمر",
+  signatureWidthGroup: "سماكة القلم",
+  signatureWidthFine: "رفيع",
+  signatureWidthMedium: "متوسط",
+  signatureWidthBold: "عريض",
+  signatureSavePng: "حفظ PNG",
+  signatureSaveSvg: "حفظ SVG",
+  signatureKeys:
+    "ارسم بالفأرة أو بإصبعك أو بالقلم. اضغط Ctrl أو ⌘ مع Z للتراجع، وأضف Shift للإعادة، واضغط Delete للمسح.",
+  signatureAdded: "أُضيف التوقيع",
+  signatureCleared: "تم مسح التوقيع",
+  signatureUndone: "تم التراجع",
+  signatureRedone: "تمت الإعادة",
+  signatureRequired: "وقّع قبل المتابعة.",
+  signatureTypeInstead: "لا تستطيع الرسم؟ اكتب اسمك بدلًا من ذلك",
+  signatureDrawInstead: "ارسم بدلًا من ذلك",
+  signatureTypeLabel: "اكتب اسمك",
+  signatureTypePlaceholder: "الاسم الكامل",
   waterfallNeedsName: "يحتاج الشلال (Waterfall) إلى aria-label أو aria-labelledby ليُسمّى.",
   waterfallName: "الاسم",
   waterfallTimeline: "المحور الزمني",
