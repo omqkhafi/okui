@@ -62,9 +62,12 @@ describe("ColorPicker", () => {
     expect(out).not.toContain("degrees");
   });
 
-  test("the area and the sliders keep their direction in every page", () => {
+  test("the area and the sliders follow the direction of the page, as the part draws them", () => {
+    // The part flips its gradient, its thumb and its keys by the direction it reads, so forcing
+    // `ltr` on it would leave the thumb on one side and the gradient on the other.
     const out = html({ alpha: true });
-    expect(out.match(/dir="ltr"/g)?.length).toBeGreaterThanOrEqual(3);
+    expect(out).not.toMatch(/data-slot="color-picker-(area|slider)"[^>]*dir="ltr"/);
+    expect(out).not.toMatch(/dir="ltr"[^>]*data-slot="color-picker-(area|slider)"/);
   });
 
   test("alpha adds an opacity slider, and channels a number field per channel", () => {
@@ -162,8 +165,31 @@ describe("ColorPicker", () => {
     expect(html({ disabled: true })).toContain("data-disabled");
   });
 
+  test("the swatch and the popup follow the variant, as a Select does", () => {
+    const outline = html({ popover: true, label: "Accent" });
+    const soft = html({ popover: true, label: "Accent", variant: "soft" });
+    const bare = html({ popover: true, label: "Accent", variant: "bare" });
+    expect(soft).toContain("bg-foreground/8");
+    expect(soft).not.toBe(outline);
+    expect(bare).not.toBe(outline);
+    // The popup itself only exists while open, so its source is what is checked.
+    const source = readFileSync("registry/okui/components/color-picker.tsx", "utf8");
+    expect(source).toMatch(/POPUP_VARIANT\[variant\]/);
+    expect(source).toMatch(/soft: "border-transparent bg-secondary"/);
+  });
+
+  test("every radius comes from the theme's tokens, so the shape setting reaches all of them", () => {
+    const source = readFileSync("registry/okui/components/color-picker.tsx", "utf8");
+    const radii = [...source.matchAll(/rounded-(?:\[[^\]]+\]|\([^)]+\)|[a-z0-9-]+)/g)].map(
+      (match) => match[0],
+    );
+    for (const radius of radii) {
+      expect(radius).toMatch(/^rounded-(\(--ok-radius-[a-z-]+\)|\[inherit\]|none|b-none)$/);
+    }
+  });
+
   test("the size sets the tokens of the width and the area", () => {
-    expect(html({ size: "sm" })).toContain("--ok-cp-width:14rem");
+    expect(html({ size: "sm" })).toContain("--ok-cp-width:16rem");
     expect(html({ size: "lg" })).toContain("--ok-cp-area:13rem");
   });
 
@@ -192,6 +218,17 @@ describe("ColorPicker", () => {
     expect(Object.keys(ar.colorChannel)).toEqual(Object.keys(en.colorChannel));
     expect(Object.keys(ar.colorGrade)).toEqual(Object.keys(en.colorGrade));
     expect(ar.colorFormat("HEX")).toContain("HEX");
+  });
+
+  test("the field fits the format: a number per channel outside hex", () => {
+    // The format is switched by a press, so the fields are checked in the source.
+    expect(source).toContain("FORMAT_FIELDS");
+    for (const letter of ['"R"', '"G"', '"B"', '"H"', '"S"', '"L"', '"C"']) {
+      expect(source).toContain(`letter: ${letter}`);
+    }
+    // Hex stays one text field with the room a hex color takes.
+    expect(html()).toContain('maxLength="9"');
+    expect(html()).not.toContain('aria-label="Red"');
   });
 
   test("source: no inline English, and the checkerboard classes are written out whole", () => {

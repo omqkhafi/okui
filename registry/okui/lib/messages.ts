@@ -179,6 +179,8 @@ export type Messages = {
   colorInput: string;
   /** The name of the button that picks a color from the screen. */
   colorEyeDropper: string;
+  /** The name of the button that closes a popover Color picker once the color is chosen. */
+  colorDone: string;
   /** The name of the list of preset colors. */
   colorPresets: string;
   /** The name of the list of colors a person saved. */
@@ -359,9 +361,9 @@ export const en: Messages = {
   sliderLookFallback:
     "The inline look is horizontal and the ruler look is one thumb on a horizontal track; a Slider with children keeps its default look.",
   meterNeedsName: "A Meter needs a label or an aria-label to be read by a screen reader.",
+  popoverClose: "Close",
   colorPicker: "Color",
   colorChannel: {
-  popoverClose: "Close",
     hue: "Hue",
     saturation: "Saturation",
     brightness: "Brightness",
@@ -376,6 +378,7 @@ export const en: Messages = {
   colorAreaValue: (x, y) => `${x}, ${y}`,
   colorInput: "Color value",
   colorEyeDropper: "Pick a color from the screen",
+  colorDone: "Done",
   colorPresets: "Preset colors",
   colorSaved: "Saved colors",
   colorSave: "Save this color",
@@ -563,10 +566,10 @@ export const ar: Messages = {
   sliderLookFallback:
     "الشكل المضمَّن أفقي، والمسطرة مقبض واحد على مسار أفقي، والشريط الذي له أبناء يبقى على شكله الافتراضي.",
   meterNeedsName: "يحتاج المقياس (Meter) إلى label أو aria-label ليقرأه قارئ الشاشة.",
+  popoverClose: "إغلاق",
   colorPicker: "اللون",
   colorChannel: {
     hue: "الصبغة",
-  popoverClose: "إغلاق",
     saturation: "التشبّع",
     brightness: "السطوع",
     lightness: "الإضاءة",
@@ -580,6 +583,7 @@ export const ar: Messages = {
   colorAreaValue: (x, y) => `${x}، ${y}`,
   colorInput: "قيمة اللون",
   colorEyeDropper: "التقاط لون من الشاشة",
+  colorDone: "تم",
   colorPresets: "ألوان جاهزة",
   colorSaved: "الألوان المحفوظة",
   colorSave: "حفظ هذا اللون",

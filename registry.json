@@ -1263,7 +1263,9 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+        "@hugeicons/core-free-icons@4.4.0",
+        "motion@15.0.1",
+        "motion@15.0.1"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/input"],
       "files": [
