@@ -19,7 +19,7 @@ export function getNav(locale: Locale): NavGroup[] {
   const entryOf = (page: Page): NavEntry => ({
     type: "page",
     page,
-    label: page.kind === "index" ? m.overview : page.title,
+    label: page.kind === "index" ? m.overview : (page.nav ?? page.title),
     category: page.category,
     children: pages.filter((child) => child.parent === page.path).map(entryOf),
   });

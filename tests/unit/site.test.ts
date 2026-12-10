@@ -252,8 +252,13 @@ describe("navigation and search", () => {
         "/foundation",
         "/components",
         "/components/button",
-        "/components/icon",
+        "/components/button/icon",
+        "/components/button/stateful",
+        "/components/button/group",
+        "/components/button/float",
+        "/components/toggle",
         "/components/label",
+        "/components/field",
         "/components/input",
         "/components/input/text",
         "/components/input/search",
@@ -268,13 +273,12 @@ describe("navigation and search", () => {
         "/components/input/group",
         "/components/textarea",
         "/components/select",
-        "/components/field",
         "/components/checkbox",
         "/components/radio-group",
         "/components/switch",
-        "/components/toggle",
         "/components/calendar",
         "/components/date-picker",
+        "/components/icon",
         "/components/separator",
         "/components/badge",
         "/components/avatar",
@@ -309,6 +313,28 @@ describe("navigation and search", () => {
         (entry) => entry.type === "page" && entry.page.path === "/components/input/text",
       ),
     ).toBe(false);
+  });
+
+  test("the sub-pages of Button are listed below it in their own order", () => {
+    const components = getNav("en").find((group) => group.id === "components")!;
+    const button = components.entries.find(
+      (entry) => entry.type === "page" && entry.page.path === "/components/button",
+    );
+    const paths =
+      button?.type === "page" &&
+      button.children.map((child) => (child.type === "page" ? child.page.path : child.id));
+    expect(paths).toEqual([
+      "/components/button/icon",
+      "/components/button/stateful",
+      "/components/button/group",
+      "/components/button/float",
+    ]);
+  });
+
+  test("search puts a page named exactly like the query before pages that only contain it", () => {
+    const index = buildSearchIndex("en");
+    expect(searchEntries(index, "icon")[0]?.url).toBe("/en/components/icon");
+    expect(searchEntries(index, "button")[0]?.url).toBe("/en/components/button");
   });
 
   test("the sidebar lists the planned components after the real ones, as entries without pages", () => {
@@ -568,5 +594,49 @@ describe("site source", () => {
     expect(css.startsWith(".light{")).toBe(true);
     expect(css).toContain("--background: oklch(1 0 0)");
     expect(css).not.toContain("--ok-");
+  });
+});
+
+describe("sidebar names of the pages below another page", () => {
+  const labels = (locale: "en" | "ar", parent: string) => {
+    const find = (entries: ReturnType<typeof getNav>[number]["entries"]): string[] | undefined => {
+      for (const entry of entries) {
+        if (entry.type !== "page") continue;
+        if (entry.page.path === parent) {
+          return entry.children.map((child) => (child.type === "page" ? child.label : child.id));
+        }
+        const inner = find(entry.children);
+        if (inner) return inner;
+      }
+      return undefined;
+    };
+    return getNav(locale).flatMap((group) => find(group.entries) ?? []);
+  };
+
+  test("Button lists Icon, Stateful, Group and Float, in that order", () => {
+    expect(labels("en", "/components/button")).toEqual(["Icon", "Stateful", "Group", "Float"]);
+    expect(labels("ar", "/components/button")).toHaveLength(4);
+  });
+
+  test("Input lists its types without repeating the word input", () => {
+    expect(labels("en", "/components/input")).toEqual([
+      "Text",
+      "Search",
+      "Email",
+      "URL",
+      "Phone",
+      "Number",
+      "Password",
+      "Code",
+      "Date",
+      "Time",
+      "Group",
+    ]);
+  });
+
+  test("the page keeps its full title as the heading", () => {
+    const group = getPages("en").find((page) => page.path === "/components/button/group");
+    expect(group?.title).toBe("Button Group");
+    expect(group?.nav).toBe("Group");
   });
 });

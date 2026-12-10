@@ -14,7 +14,7 @@ import { parseBody, type OutlineHeading, type TemplateOptions } from "./mdx";
 export const GROUPS = ["introduction", "components", "themes", "about"] as const;
 export type Group = (typeof GROUPS)[number];
 // The sub-groups of the Components section in the sidebar, in the order they appear.
-export const CATEGORIES = ["base", "forms", "display", "feedback", "overlays"] as const;
+export const CATEGORIES = ["actions", "forms", "date", "display", "feedback", "overlays"] as const;
 export type Category = (typeof CATEGORIES)[number];
 export const STATUSES = ["new", "beta", "stable"] as const;
 export type Status = (typeof STATUSES)[number];
@@ -30,6 +30,8 @@ export type Page = {
   /** The source file, relative to the repository root. */
   file: string;
   title: string;
+  /** A shorter name for the sidebar, for a page that sits below another and needs no repeated word. */
+  nav?: string;
   description: string;
   kind: PageKind;
   group: Group;
@@ -97,6 +99,7 @@ function loadPage(locale: Locale, file: string): Page {
     path: slug.length ? `/${slug.join("/")}` : "/",
     file: `content/${locale}/${rel}.mdx`,
     title: meta.title,
+    nav: typeof meta.nav === "string" ? meta.nav : undefined,
     description: meta.description,
     kind,
     group,

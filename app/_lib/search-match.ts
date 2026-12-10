@@ -37,6 +37,8 @@ function score(entry: SearchEntry, words: string[]): number {
     total += entry.heading ? (inHeading ? 4 : inTitle ? 1 : 0.5) : inTitle ? 8 : 0.5;
     if ((entry.heading ? heading : title).startsWith(word)) total += 2;
   }
+  // A page named exactly what was typed comes before pages whose titles only contain it.
+  if (!entry.heading && title === words.join(" ")) total += 4;
   return total;
 }
 
