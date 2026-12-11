@@ -26,29 +26,37 @@ import { cn } from "@/lib/utils";
 // Every look sets the same four tokens on the root and the parts read them: the fill of the
 // indicator, the line around it, the color of the checked text, and the edge of the track.
 // Class names are written out in full, since Tailwind finds classes by reading the source.
+// The line is an inset ring and not a border, so the lit edge of the lift sits on the edge of the
+// surface and not one pixel inside it. Ring and lift are one list of shadows, so a look with no
+// lift says `0 0 transparent`: `none` would void the list.
 const VARIANT = {
   // A tinted track with a raised surface under the choice, and no edge anywhere: the surface and
   // its lift carry the state. The tint is of the text color, so it shows on a page, a card or a
-  // popup alike.
+  // popup alike. The surface is the page color in light, where the page is the lightest thing
+  // there is. In dark the page is the darkest, and a surface of it would be a hole in the track,
+  // so there it is lit: the color of the track with a tenth of the text color in it, wherever the
+  // shadow scale has its lit edge on (`--ok-shadow-rim-k`), one step above the track in any theme. It has no
+  // border, so it asks for the lit edge of the shadow scale (`ok-lit`).
   soft: [
-    "bg-muted [--ok-seg-fill:var(--background)] [--ok-seg-line:transparent]",
-    "[--ok-seg-on:var(--foreground)] [--ok-seg-lift:0_1px_2px_0_rgb(0_0_0/0.08)]",
+    "ok-lit bg-muted [--ok-seg-line:transparent]",
+    "[--ok-seg-fill:color-mix(in_oklab,color-mix(in_oklab,var(--background),var(--muted)_calc(100%*var(--ok-shadow-rim-k))),var(--foreground)_calc(10%*var(--ok-shadow-rim-k)))]",
+    "[--ok-seg-on:var(--foreground)] [--ok-seg-lift:var(--ok-shadow-sm)]",
   ].join(" "),
   // An edge around an empty track, and the accent under the choice, which has its own edge: the
   // fill alone would not carry the state to everyone. It is what a field is without a variant.
   outline: [
     "ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)]",
-    "[--ok-seg-on:var(--accent-foreground)] [--ok-seg-lift:none]",
+    "[--ok-seg-on:var(--accent-foreground)] [--ok-seg-lift:0_0_transparent]",
   ].join(" "),
   // No box around the track: the accent under the choice, with its edge, is all there is.
   bare: [
     "[--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)]",
-    "[--ok-seg-on:var(--accent-foreground)] [--ok-seg-lift:none]",
+    "[--ok-seg-on:var(--accent-foreground)] [--ok-seg-lift:0_0_transparent]",
   ].join(" "),
   // A tinted track and the primary color under the choice, for a state that must not be missed.
   solid: [
     "bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)]",
-    "[--ok-seg-on:var(--primary-foreground)] [--ok-seg-lift:none]",
+    "[--ok-seg-on:var(--primary-foreground)] [--ok-seg-lift:0_0_transparent]",
   ].join(" "),
 } as const;
 
@@ -122,11 +130,11 @@ const INDICATOR = [
   "top-(--segmented-control-indicator-top) ltr:start-(--segmented-control-indicator-left) rtl:start-(--segmented-control-indicator-right)",
   "h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width)",
   "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-(--ok-seg-fill) shadow-(--ok-seg-lift)",
-  "border border-(--ok-seg-line)",
+  "inset-ring inset-ring-(--ok-seg-line)",
   "transition-[top,inset-inline-start,width,height,background-color] duration-(--ok-dur-menu) ease-(--ok-ease-out)",
   "motion-reduce:transition-none data-[activation-direction=none]:transition-none",
   "not-data-visible:opacity-0",
-  "forced-colors:border-[Highlight] forced-colors:bg-[Highlight]",
+  "forced-colors:border forced-colors:border-[Highlight] forced-colors:bg-[Highlight]",
 ].join(" ");
 
 // The surface of the default look is a shared element of the control: the checked item renders
@@ -137,8 +145,8 @@ const INDICATOR = [
 const PILL = [
   "pointer-events-none absolute inset-0 -z-10",
   "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-(--ok-seg-fill) shadow-(--ok-seg-lift)",
-  "border border-(--ok-seg-line)",
-  "forced-colors:border-[Highlight] forced-colors:bg-[Highlight]",
+  "inset-ring inset-ring-(--ok-seg-line)",
+  "forced-colors:border forced-colors:border-[Highlight] forced-colors:bg-[Highlight]",
 ].join(" ");
 
 // What an item holds while it is checked: the surface, and the job of bringing the item into view
@@ -191,7 +199,102 @@ const ITEM = [
   // A disabled control dims as a whole; an item that is disabled by itself dims alone.
   "[[data-slot=segmented-control]:not([data-disabled])>&]:data-disabled:opacity-50",
   "data-[icon-only]:px-0 group-data-[orientation=vertical]/segmented:justify-start",
+  // Where the surface can be dragged, a touch that starts on it moves it along the track and
+  // scrolls the page only across it. The item that was pressed stays pressed for the whole drag,
+  // so it gives up its press scale once the surface has left it.
+  "group-data-drag/segmented:data-checked:[touch-action:pan-y]",
+  "group-data-drag/segmented:group-data-[orientation=vertical]/segmented:data-checked:[touch-action:pan-x]",
+  "group-data-dragging/segmented:active:transform-none!",
 ].join(" ");
+
+const ITEM_SLOT = "[data-slot=segmented-control-item]";
+
+// Dragging the surface. A press on the checked item takes hold of it, and from then until the
+// release the item under the pointer is the checked one: each item the pointer crosses is pressed
+// as a click would press it, so the value changes on the way, with its callback, its feedback and
+// the right to cancel, and the surface glides after the pointer. Only the position along the track
+// counts, so the pointer may wander off the control, and past an end the last item holds. Disabled
+// items are passed over, and a control that is disabled or read-only is not dragged. A press
+// anywhere else is a plain click, as before.
+//
+// A click this code sends is not one the browser made, so the UI SDK reports its source as
+// `programmatic`, which makes no feedback. `sending` is up while such a click is handled, and the
+// change it causes is then reported as `drag`, by pointer: each item crossed plays a small tick,
+// which is not the detent a press plays.
+function useDragToCheck(
+  enabled: boolean,
+  sending: React.RefObject<boolean>,
+): React.RefCallback<HTMLDivElement> {
+  return React.useCallback(
+    (control) => {
+      if (!control || !enabled) return;
+      let release: (() => void) | undefined;
+      const down = (press: PointerEvent) => {
+        if (press.button !== 0 || control.matches("[data-disabled], [data-readonly]")) return;
+        const held = press.target instanceof Element ? press.target.closest(ITEM_SLOT) : null;
+        if (!held || !control.contains(held) || !held.hasAttribute("data-checked")) return;
+        const vertical = control.getAttribute("data-orientation") === "vertical";
+        // The item the surface was last sent to. The attribute is not read for it: the page
+        // draws the change a moment after the press, and the pointer moves again before that.
+        let last: Element = held;
+        const move = (event: PointerEvent) => {
+          if (event.pointerId !== press.pointerId) return;
+          const at = vertical ? event.clientY : event.clientX;
+          let over: HTMLElement | undefined;
+          let gap = Infinity;
+          for (const item of control.querySelectorAll<HTMLElement>(ITEM_SLOT)) {
+            const box = item.getBoundingClientRect();
+            const from = vertical ? box.top : box.left;
+            const to = vertical ? box.bottom : box.right;
+            const away = at < from ? from - at : at > to ? at - to : 0;
+            if (away < gap) {
+              gap = away;
+              over = item;
+            }
+          }
+          if (!over || over === last || over.hasAttribute("data-disabled")) return;
+          last = over;
+          control.setAttribute("data-dragging", "");
+          sending.current = true;
+          over.dispatchEvent(
+            new PointerEvent("click", {
+              bubbles: true,
+              cancelable: true,
+              composed: true,
+              detail: 1,
+              pointerId: event.pointerId,
+              pointerType: event.pointerType,
+              clientX: event.clientX,
+              clientY: event.clientY,
+            }),
+          );
+          sending.current = false;
+          // The focus goes with the choice, as it does on a click.
+          over.focus({ preventScroll: true });
+        };
+        const end = (event?: PointerEvent) => {
+          if (event && event.pointerId !== press.pointerId) return;
+          document.removeEventListener("pointermove", move);
+          document.removeEventListener("pointerup", end);
+          document.removeEventListener("pointercancel", end);
+          control.removeAttribute("data-dragging");
+          release = undefined;
+        };
+        release?.();
+        release = () => end();
+        document.addEventListener("pointermove", move);
+        document.addEventListener("pointerup", end);
+        document.addEventListener("pointercancel", end);
+      };
+      control.addEventListener("pointerdown", down);
+      return () => {
+        control.removeEventListener("pointerdown", down);
+        release?.();
+      };
+    },
+    [enabled, sending],
+  );
+}
 
 const warnWhenUnnamed = (control: HTMLDivElement | null) => {
   if (!control) return;
@@ -290,6 +393,8 @@ type SegmentedProps<T extends string = string> = Omit<
   indicator?: boolean;
   /** The surface follows the item under the pointer (drawn by the UI SDK), and goes back to the checked one on leaving. */
   followHover?: boolean;
+  /** A press on the checked item drags the surface, and each item it is moved over is checked. On by default. */
+  drag?: boolean;
   /** The items, as data. Give children instead for markup of your own. */
   options?: readonly SegmentedOption<T>[];
 };
@@ -308,6 +413,7 @@ function Segmented<T extends string = string>({
   fullWidth = false,
   indicator = true,
   followHover,
+  drag = true,
   options,
   orientation,
   onValueChange,
@@ -316,7 +422,9 @@ function Segmented<T extends string = string>({
   ...props
 }: SegmentedProps<T>) {
   const emit = useFeedback();
-  const composed = useComposedRefs(ref, warnWhenUnnamed);
+  const sending = React.useRef(false);
+  const dragged = useDragToCheck(drag, sending);
+  const composed = useComposedRefs(ref, warnWhenUnnamed, dragged);
   const { variant, focusRing } = useFieldLook({
     variant: ownVariant === "solid" ? undefined : ownVariant,
     focusRing: ownRing,
@@ -333,10 +441,12 @@ function Segmented<T extends string = string>({
   const handleChange: NonNullable<SegmentedProps<T>["onValueChange"]> = (value, details) => {
     onValueChange?.(value, details);
     // One event per choice. A reset, a restored value or a controller is not a choice, and neither
-    // is a change the page canceled.
+    // is a change the page canceled. A choice made by dragging the surface is `drag`, a step
+    // passed under a held pointer, and not the `select` of a press.
+    if (details.canceled || value === null) return;
+    if (sending.current) return emit("drag", { source: "pointer" });
     const source = feedbackSource(details.source);
-    if (!source || details.canceled || value === null) return;
-    emit("select", { source });
+    if (source) emit("select", { source });
   };
 
   return (
@@ -355,6 +465,7 @@ function Segmented<T extends string = string>({
               data-variant={look}
               data-size={size}
               data-full-width={fullWidth ? "" : undefined}
+              data-drag={drag ? "" : undefined}
               className={cn(
                 ROOT,
                 VARIANT[look],

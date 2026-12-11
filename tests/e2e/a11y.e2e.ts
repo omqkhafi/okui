@@ -60,7 +60,7 @@ for (const locale of LOCALES) {
   test(`axe: ${locale} component page with the settings sheet set to RTL and dark`, async ({
     page,
   }) => {
-    await open(page, `/${locale}/components/icon`);
+    await open(page, `/${locale}/docs/components/icon`);
     const preview = page.getByTestId("preview");
     const sheet = await openSettings(page, t.settings);
     await sheet.getByRole("radio", { name: t.rtl, exact: true }).check();
@@ -75,7 +75,7 @@ for (const locale of LOCALES) {
   });
 
   test(`axe: ${locale} expanded code and Manual install`, async ({ page }) => {
-    await open(page, `/${locale}/foundation`);
+    await open(page, `/${locale}/docs/foundation`);
     await page.getByRole("button", { name: /^(Expand code|عرض الشيفرة كاملة)$/ }).click();
     expect(await violations(page)).toEqual([]);
     await page.getByRole("tab", { name: t.manual, exact: true }).click();
@@ -93,7 +93,7 @@ for (const locale of LOCALES) {
 
   test(`axe: ${locale} mobile menu open`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
-    await open(page, `/${locale}/installation`);
+    await open(page, `/${locale}/docs/installation`);
     await page.getByRole("button", { name: t.menu, exact: true }).click();
     await expect(page.getByRole("dialog", { name: t.menu })).toBeVisible();
     expect(await violations(page)).toEqual([]);

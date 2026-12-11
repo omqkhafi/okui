@@ -20,7 +20,7 @@ const config: NextConfig = {
     ],
   },
   async rewrites() {
-    // `/en/components/button.md` is the Markdown twin of `/en/components/button`; the route that
+    // `/en/docs/components/button.md` is the Markdown twin of `/en/docs/components/button`; the route that
     // serves it lives under /twin. `Accept: text/markdown` reaches the same route from proxy.ts.
     return {
       beforeFiles: [
@@ -28,6 +28,28 @@ const config: NextConfig = {
         { source: "/:locale(en|ar)/:path+.md", destination: "/twin/:locale/:path+" },
       ],
     };
+  },
+  async redirects() {
+    // The docs moved under /docs. The addresses they had before still answer, with the page's new
+    // address: `/en/components/button` and its Markdown twin `/en/components/button.md`.
+    const sections = "installation|components|themes|foundation|corrections";
+    return [
+      {
+        source: `/:locale(en|ar)/:section(${sections})/:path*`,
+        destination: "/:locale/docs/:section/:path*",
+        permanent: true,
+      },
+      {
+        source: `/:locale(en|ar)/:section(${sections}).md`,
+        destination: "/:locale/docs/:section.md",
+        permanent: true,
+      },
+      {
+        source: `/:section(${sections})/:path*`,
+        destination: "/docs/:section/:path*",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

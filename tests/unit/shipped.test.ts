@@ -190,7 +190,7 @@ describe("shipped-file hygiene", () => {
     expect(selectors.length).toBeGreaterThan(0);
     for (const selector of selectors) {
       expect(selector).toMatch(
-        /^(\[[a-z-]+(="[a-z]+")?\]|:where\(:root\)|:where\(\.(dark|light)\)|:where\(:root, \.dark, \.light(, \[data-ok-scope\])?\)|\.ok-[a-z-]+)/,
+        /^(\[[a-z-]+(="[a-z]+")?\]|:where\(:root\)|:where\(\.(dark|light)\)|:where\(:root, \.dark, \.light(, \[data-ok-scope\](, \.ok-lit)?)?\)|\.ok-[a-z-]+)/,
       );
     }
   });

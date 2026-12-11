@@ -1,0 +1,91 @@
+---
+title: Theme generator
+description: Pick a base color and an accent, preview them in light and dark, and install the result with one command.
+kind: doc
+group: themes
+order: 2
+related:
+  - /docs/themes/colors
+  - /docs/themes/tokens
+---
+
+Choose a base, then an accent. The two panels show the same screen in light and in dark, built from OKUI components that read the tokens. The address of the page holds your choice, so you can share it.
+
+## Generator {/* #generator */}
+
+<ThemeGenerator />
+
+## How a theme is made {/* #how */}
+
+Every role keeps the lightness it has in the neutral theme. The base lends it a hue and a little chroma, so Zinc and Slate are tinted where Neutral is gray. The accent sets the primary color, the focus ring and the chart colors; everything else stays with the base.
+
+| Choice  | What it changes                                                                                           |
+| ------- | --------------------------------------------------------------------------------------------------------- |
+| Base    | Background, text, cards, popovers, secondary, muted and accent surfaces, borders, inputs and the sidebar. |
+| Accent  | `primary` and its text, `ring`, `chart-1` to `chart-5`, `sidebar-primary` and its text, `sidebar-ring`.   |
+| Neither | The status colors. `success`, `warning`, `info` and `danger` stay as they are.                            |
+
+An accent does not depend on the base. It is fitted against a neutral page, so the same accent works on any base, and installing the base and the accent one after the other gives exactly what the generator shows.
+
+## The contrast is kept {/* #contrast */}
+
+Light mode usually puts white text on the primary color and dark mode puts near-black. When a color is too light for white text, as yellow is, the text turns dark and the color keeps its brightness. When a small change is enough, the color moves a little instead. In both modes the primary stands out from the page by at least 3:1, and the focus ring is seen on every surface.
+
+Text and marks never fall under the numbers the themes promise: 4.5:1 for text, 3:1 for the focus ring and the border of a control. The grays are placed with room to spare: secondary text has about 5:1 on every surface and `border-strong` about 3.5:1, where the promise is 4.5:1 and 3:1. The tests check every base with every accent.
+
+## Colors of your own {/* #custom */}
+
+**Your own tint** keeps the lightness of the neutral theme and gives every gray a hue you choose and an amount of tint. A little, about 0.01, is a hint. 0.03 is plain.
+
+**Your own accent** takes a hex color. If it is already readable it is used as it is. If it is not, it moves toward dark or light until it is, and the page says so.
+
+## The registry route {/* #route */}
+
+A base and an accent from the lists are items in the registry, and the command installs them one after the other. A choice of your own is served by a route that builds the theme from the query:
+
+```bash
+bunx --bun shadcn@latest add "https://ui.omqkhafi.dev/r/theme?base=zinc&accent=custom&color=e11d48"
+```
+
+<PropsTable>
+
+| Parameter | Values                                                                                   | Default   |
+| --------- | ---------------------------------------------------------------------------------------- | --------- |
+| `base`    | `neutral`, `stone`, `zinc`, `slate`, `gray`, `mauve`, `olive`, `mist`, `taupe`, `custom` | `neutral` |
+| `hue`     | 0 to 360. Only with `base=custom`.                                                       |           |
+| `tint`    | 0 to 0.04. Only with `base=custom`.                                                      |           |
+| `accent`  | `base`, any accent name, or `custom`                                                     | `base`    |
+| `color`   | A hex color without the `#`. Only with `accent=custom`.                                  |           |
+
+</PropsTable>
+
+A query that is not valid answers 400 with the reason, so you never get a theme you did not ask for.
+
+## Accessibility {/* #accessibility */}
+
+- Every chip is a button that says whether it is pressed, and the two sliders and the color field have visible labels.
+- The previews are real components, so keyboard use, focus rings and labels there are the ones your project will get.
+- Status messages, such as the note that your color moved, are announced.
+- Color is never the only way to tell the choices apart: every chip carries the name of its color.
+
+## RTL {/* #rtl */}
+
+The page follows the language. The scale of a color, from 50 to 950, and the sliders always run from left to right, as the numbers do, and everything else mirrors.
+
+## FAQ {/* #faq */}
+
+### Can I use my brand color? {/* #faq-1 */}
+
+Yes. Choose Custom under Accent Color and give a hex value. If text on it would be hard to read, the color moves a little and the page says so.
+
+### Does the accent work on every base? {/* #faq-2 */}
+
+Yes. An accent is fitted against a neutral page and changes only the tokens it owns, so it passes its contrast on every base, including a tint of your own.
+
+### How do I get hex, RGB or HSL instead of OKLCH? {/* #faq-3 */}
+
+Open the CSS tab and choose the format. The same colors are written in the format you pick, and the neutral theme file that ships uses OKLCH.
+
+### Does installing a theme change my components? {/* #faq-4 */}
+
+No. Components read tokens. A theme only writes the tokens, so nothing in your components changes.

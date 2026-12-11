@@ -1,0 +1,254 @@
+---
+title: Input
+description: A native input with sizes level with Button, direction that follows what is typed, and an Input Group for icons, prefixes, suffixes, a clear button and a Textarea with a header or footer.
+kind: component
+group: components
+order: 7
+category: forms
+status: beta
+item: input
+example: input/basic
+related:
+  - /docs/components/label
+  - /docs/components/textarea
+  - /docs/components/button
+---
+
+## Usage {/* #usage */}
+
+An Input is a one-line text field. Use it for a short value that a person types: a name, an email address, a search, a code. For several lines use [Textarea](/docs/components/textarea), to choose from a list use [Select](/docs/components/select), and to choose a date use [Date picker](/docs/components/date-picker).
+
+Do not use it to turn something on or off, or to pick one of a few known options: that is a [Switch](/docs/components/switch), a [Checkbox](/docs/components/checkbox) or a [Radio](/docs/components/radio).
+
+Installing Input also installs Foundation, Feedback and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `@hugeicons/core-free-icons` and `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. It does not depend on Button or Textarea.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, and an app wraps its tree in
+  `MessagesProvider` so the clear button is named in the page language. The installation page shows
+  both.
+</Callout>
+
+```tsx
+import { Input } from "@/components/okui/input";
+import { Label } from "@/components/okui/label";
+
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
+```
+
+Input is built on the UI SDK Input and renders a native `input`. Use it as in HTML: `value`, `defaultValue`, `onChange`, `name`, `type`, `placeholder`, `required`, `disabled` and `form` all work. `variant` sets how it looks.
+
+An Input needs a visible Label or an `aria-label`. In development, an unnamed one outside a field logs a warning.
+
+## API reference {/* #api */}
+
+### Input {/* #api-input */}
+
+<PropsTable>
+
+| Prop            | Type                                                 | Default                                            | Description                                                                                                                                                               |
+| --------------- | ---------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `alwaysLeft`    | `boolean`                                            | on for email, url, tel, number, password and codes | Keeps the field reading left to right and at the left, whatever the language of the page or of what is typed. `false` lets one of the automatic ones follow the language. |
+| `focusRing`     | `boolean`                                            | `false`                                            | Shows the soft focus halo. Off for every variant: whoever wants it turns it on.                                                                                           |
+| `fullWidth`     | `boolean`                                            | `false`                                            | Fills the width of its container. Left out, the width is `20rem`.                                                                                                         |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`                                        | Height from the `--ok-control-*` tokens: 24, 28, 32, 36, 40 or 48px.                                                                                                      |
+| `variant`       | `"outline" \| "soft" \| "bare"`                      | `"outline"`                                        | The look: an edge and a light fill, a fill with no edge, or no box at all.                                                                                                |
+| `type`          | `string`                                             | `"text"`                                           | A native input type. It also sets the direction.                                                                                                                          |
+| `dir`           | `"ltr" \| "rtl" \| "auto"`                           | by type                                            | `auto` for text and search, `ltr` for identity types. Set it to override.                                                                                                 |
+| `onValueChange` | `(value: string) => void`                            | none                                               | Called with the new text. An extra: `onChange` works as in HTML.                                                                                                          |
+
+</PropsTable>
+
+Props that belong to one type are on its page, with its examples: [Text input](/docs/components/input/text) for `clearable`, `icon`, `loading`, `shortcut`, `prefix`, `suffix`, `affixConflict`, `characters`, `symbols`, `script` and `numerals`; [Search input](/docs/components/input/search) for `onSearch` and `debounce`; [Email input](/docs/components/input/email) for `domains`, `addDomains` and `excludeDomains`; [URL input](/docs/components/input/url) for `protocol`, `protocols`, `normalize`, `openable` and `openProtocols`.
+
+Other props of a native `input` pass through. `className` is merged last.
+
+## Basic {/* #basic */}
+
+A plain Input with a label, used as in HTML.
+
+### Empty {/* #basic-empty */}
+
+<ComponentPreview name="input/basic" />
+
+### Filled {/* #filled */}
+
+An input with text has a slightly stronger background.
+
+<ComponentPreview name="input/filled" />
+
+## Variants {/* #variants */}
+
+`outline` is the field with an edge and a light fill. `soft` has no edge, only a fill; the edge comes back only when the field is invalid. `bare` is the text field alone, with no edge, fill, radius or inline padding, for a container of your own, so that container has to show the focus. Hover and focus draw no edge and no halo on `soft` or `bare`. The soft focus halo is off for all three; `focusRing` turns it on. An `outline` field without it still takes the ring color on its edge when focused. A bare field with the halo gets a rounded box and its usual inline padding, so the text does not touch it. The second choice beside the tabs below shows each one with and without it.
+
+All the fields share these two options with the same names and the same defaults: Input and its types, Textarea, Select, Date input, Time input, Date picker, Code input and Input group. To set them for a whole tree at once, wrap it in `FieldLookProvider` from `@/hooks/okui/use-field-look`: `FieldLookProvider` with `variant="soft"` and `focusRing`. A field's own `variant` and `focusRing` win over the provider's. The settings panel of this site uses it, so its Variant and Focus ring choices apply to every example.
+
+### Outline {/* #variant-outline */}
+
+<ComponentPreview name="input/variant-outline-plain" group="Focus ring" option="Natural" />
+<ComponentPreview name="input/variant-outline-ring" group="Focus ring" option="With ring" />
+
+### Soft {/* #variant-soft */}
+
+<ComponentPreview name="input/variant-soft-plain" group="Focus ring" option="Natural" />
+<ComponentPreview name="input/variant-soft-ring" group="Focus ring" option="With ring" />
+
+### Bare {/* #variant-bare */}
+
+<ComponentPreview name="input/variant-bare-plain" group="Focus ring" option="Natural" />
+<ComponentPreview name="input/variant-bare-ring" group="Focus ring" option="With ring" />
+
+## Sizes {/* #sizes */}
+
+Heights come from the `--ok-control-*` tokens, so an input and a Button of the same size are the same height: 24px for `xs`, 28px for `sm`, 32px by default, 36px for `lg`, 40px for `xl` and 48px for `2xl`. The radius scales with the size, from `--ok-radius-control-xs` to `--ok-radius-control-2xl`. Text is `text-base` below the `md` breakpoint, so mobile browsers do not zoom on focus, and `text-sm` above it. An input is `20rem` wide; `fullWidth` makes it fill its container, and the second choice beside the tabs shows each size both ways. Textarea and InputGroup take the same prop.
+
+### Tiny {/* #size-xs */}
+
+<ComponentPreview name="input/size-xs" group="Width" option="Natural" />
+<ComponentPreview name="input/size-xs-full" group="Width" option="Full width" />
+
+### Small {/* #size-sm */}
+
+<ComponentPreview name="input/size-sm" group="Width" option="Natural" />
+<ComponentPreview name="input/size-sm-full" group="Width" option="Full width" />
+
+### Default {/* #size-default */}
+
+<ComponentPreview name="input/size-default" group="Width" option="Natural" />
+<ComponentPreview name="input/size-default-full" group="Width" option="Full width" />
+
+### Large {/* #size-lg */}
+
+<ComponentPreview name="input/size-lg" group="Width" option="Natural" />
+<ComponentPreview name="input/size-lg-full" group="Width" option="Full width" />
+
+### Extra large {/* #size-xl */}
+
+<ComponentPreview name="input/size-xl" group="Width" option="Natural" />
+<ComponentPreview name="input/size-xl-full" group="Width" option="Full width" />
+
+### 2× large {/* #size-2xl */}
+
+<ComponentPreview name="input/size-2xl" group="Width" option="Natural" />
+<ComponentPreview name="input/size-2xl-full" group="Width" option="Full width" />
+
+## States {/* #states */}
+
+Hover darkens the edge, and focus from the keyboard draws the ring. Both fade over `--ok-dur-hover`.
+
+### Disabled {/* #disabled */}
+
+A disabled input leaves the tab order and is dimmed.
+
+<ComponentPreview name="input/disabled" />
+
+### Read only {/* #read-only */}
+
+A read-only input stays focusable and keeps full-contrast text, with no input background.
+
+<ComponentPreview name="input/read-only" />
+
+### Invalid {/* #invalid */}
+
+`aria-invalid` gives the destructive edge and ring, and the input shakes once. Reduced motion turns the shake off. Input only styles the state: a Field decides when it applies.
+
+<ComponentPreview name="input/invalid" />
+
+### Valid {/* #valid */}
+
+<ComponentPreview name="input/valid" />
+
+## Controlled {/* #controlled */}
+
+Pass `value` and update it in `onChange` to own the text, or listen with `onValueChange`, which gives the new text instead of the event.
+
+### With value {/* #controlled-value */}
+
+<ComponentPreview name="input/controlled" />
+
+### With onValueChange {/* #on-value-change */}
+
+`onValueChange` is an extra that gives the new text instead of the event. `onChange` works as in HTML.
+
+<ComponentPreview name="input/on-value-change" />
+
+## In a form {/* #form */}
+
+The input submits with its form and returns to its default on reset.
+
+<ComponentPreview name="input/form" />
+
+## Types and direction {/* #types */}
+
+Free text, which is `text` and `search`, has `dir="auto"` and follows the first strong letter typed. Identity values, which are `email`, `url`, `tel`, `number`, passwords and codes, have `dir="ltr"` and stay at the left in every page (see `alwaysLeft`), so an English address in an Arabic form still starts at the left. `date` and `time` are native and follow the browser.
+
+<ComponentPreview name="input/direction" />
+
+Each type has its own page, with its props and its examples:
+
+- [Text input](/docs/components/input/text)
+- [Search input](/docs/components/input/search)
+- [Email input](/docs/components/input/email)
+- [URL input](/docs/components/input/url)
+- [Telephone input](/docs/components/input/telephone)
+- [Number input](/docs/components/input/number)
+- [Password input](/docs/components/input/password)
+- [Code input](/docs/components/input/code)
+- [Date input](/docs/components/input/date)
+- [Time input](/docs/components/input/time)
+- [Input Group](/docs/components/input/group): an input with icons, prefixes, suffixes and buttons inside one edge.
+
+## In context {/* #context */}
+
+Three forms from a real product, built from Input and the components next to it.
+
+### Profile settings {/* #context-profile */}
+
+A name with a clear button, a handle behind a fixed prefix, an email, and a bio in a Textarea, all in one Card.
+
+<ComponentPreview name="input/context-profile" />
+
+### Card payment {/* #context-payment */}
+
+Digits-only fields for the card number and the code keep the number pad on a phone, and identity values read in one direction in every page.
+
+<ComponentPreview name="input/context-payment" />
+
+### Sign in {/* #context-sign-in */}
+
+An email, a password with a show button, and a server that refuses the wrong one: the field shakes once and says why. Try `okui-2026`.
+
+<ComponentPreview name="input/context-sign-in" />
+
+## Press feedback and sound {/* #feedback */}
+
+`InputClear` emits `press` through the feedback seam once per activation, as Button does. With no provider, it is a no-op.
+
+## Accessibility {/* #accessibility */}
+
+- An input is named by its Label or `aria-label`. An unnamed one logs a warning in development.
+- A disabled input leaves the tab order. A read-only one stays in it.
+- Text, placeholder and the field edge meet contrast in every state and in both modes. The edge uses `--border-strong`, since the softer `--border` does not reach 3:1.
+- A group with an invalid input marks its edge, and the ring appears on the group for keyboard focus only.
+- `InputClear` is a real button with a name. Escape in a filled input clears it first.
+- Under `pointer: coarse` the clear button's hit area grows to at least 24px without changing its size.
+
+## RTL {/* #rtl */}
+
+- Padding, gaps and addons use logical properties. `inline-start` is the right in right-to-left.
+- Identity types read left to right and stay at the left, as `alwaysLeft` says. That needs no physical rule, because the control's own start is the left: the prefix and the icon sit before the text and the clear button after it, in a right-to-left page too.
+- Digits are written as typed. `numerals` writes them in one system, and it is `latin` for phone numbers.
+
+## FAQ {/* #faq */}
+
+### Which direction does text typed into an Input follow? {/* #faq-direction */}
+
+Free text, which is `text` and `search`, has `dir="auto"` and follows the first strong letter typed. Identity values such as `email`, `url`, `tel`, `number`, passwords and codes have `dir="ltr"` and stay at the left in every page.
+
+### Does an Input show Arabic digits or Western digits? {/* #faq-digits */}
+
+The digits the person typed. `numerals` writes every typed and pasted digit in one system, `latin` for Western or `arabic` for Arabic-Indic, and it is `latin` by default for `type="tel"`.
+
+### Does an Input need a label? {/* #faq-label */}
+
+Yes. An Input needs a visible Label or an `aria-label`. In development, an unnamed Input outside a Field logs a warning.

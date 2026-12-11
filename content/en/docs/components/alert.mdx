@@ -1,0 +1,209 @@
+---
+title: Alert
+description: A message that stays in the page until something changes, with five tones and icons, three looks, three sizes, actions made of Buttons, a close button that collapses it, a live region that is polite or assertive, and text, icon and edge colors that meet their contrast in light and dark.
+kind: component
+group: components
+order: 39.5
+category: feedback
+status: beta
+item: alert
+example: alert/tones
+related:
+  - /docs/components/toast
+  - /docs/components/dialog
+  - /docs/components/badge
+  - /docs/components/button
+---
+
+## Usage {/* #usage */}
+
+An Alert is a message that belongs to the page: a state of a form, a notice about an account, the result of a check. It stays where it is until the state it describes changes or a person closes it, and the content around it reflows when it goes.
+
+- **Use an Alert for a message that stays.** An expiring card, a form that has errors, a service that is degraded.
+- **Use a [Toast](/docs/components/toast) for a result that passes.** "Saved" or "Message sent" appears after an action and goes away by itself, on the edge of the page.
+- **Use a [Dialog](/docs/components/dialog) for a question.** If a person must answer before they continue, an alert that sits in the page is too easy to miss.
+
+Installing Alert also installs Foundation, Icon and Button, and adds the free Hugeicons pack, `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `alert.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. The four
+  status tones read the `success`, `warning`, `info` and `danger` color pairs, which
+  `@okui/theme-neutral` defines. With your own theme, define the four pairs.
+</Callout>
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/okui/alert";
+
+<Alert tone="warning">
+  <AlertTitle>Card expires soon</AlertTitle>
+  <AlertDescription>Update your payment method before March 1.</AlertDescription>
+</Alert>;
+```
+
+An Alert is a plain `div` with `data-slot="alert"`, `data-tone` and `data-variant`. Every part is optional: use a title, a description, or both.
+
+## API reference {/* #api */}
+
+### Alert {/* #api-alert */}
+
+<PropsTable>
+
+| Prop           | Type                                                             | Default     | Description                                                                         |
+| -------------- | ---------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------- |
+| `tone`         | `"neutral" \| "info" \| "success" \| "warning" \| "destructive"` | `"neutral"` | The meaning: color and default icon.                                                |
+| `variant`      | `"soft" \| "outline" \| "solid"`                                 | `"soft"`    | A wash of the tone, an edge on the page, or a fill.                                 |
+| `size`         | `"sm" \| "default" \| "lg"`                                      | `"default"` | Padding, text and icon.                                                             |
+| `icon`         | `ReactNode \| false`                                             | the tone's  | An icon of your own, or `false` for none.                                           |
+| `iconAlign`    | `"start" \| "center"`                                            | `"start"`   | Level with the first line, or in the middle of the whole alert.                     |
+| `dismissible`  | `boolean`                                                        | `false`     | Adds a close button at the inline-end.                                              |
+| `open`         | `boolean`                                                        | none        | Controls whether it is shown.                                                       |
+| `defaultOpen`  | `boolean`                                                        | `true`      | Whether an uncontrolled alert starts shown.                                         |
+| `onOpenChange` | `(open: boolean, details: { source: "close-button" }) => void`   | none        | Called when the close button hides it.                                              |
+| `live`         | `"assertive" \| "polite" \| "off"`                               | by the tone | `role="alert"`, `role="status"` or none. Destructive is assertive, the rest polite. |
+| `toneLabel`    | `string \| false`                                                | the tone's  | The tone, said before the text. `false` says nothing.                               |
+| `closeLabel`   | `string`                                                         | built in    | The name of the close button.                                                       |
+| `className`    | `string`                                                         | none        | Merged last.                                                                        |
+
+</PropsTable>
+
+Other props of a `div` pass through, `role` included: one you set wins over `live`.
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part               | Props                                                                        | What it is                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `AlertIcon`        | none                                                                         | The icon box. Alert adds it; use it with `icon={false}` to place it yourself.                   |
+| `AlertTitle`       | `as`: `"h2" \| "h3" \| "h4"`                                                 | The headline. A `div` unless `as` makes it a heading.                                           |
+| `AlertDescription` | none                                                                         | The details. Paragraphs, links, and lists keep the look of the alert.                           |
+| `AlertActions`     | `placement`: `"below" \| "end"`, `orientation`: `"horizontal" \| "vertical"` | The row or column of actions.                                                                   |
+| `AlertAction`      | every `Button` prop                                                          | A small outlined Button. `render={<a href="…" />}` makes it a link.                             |
+| `AlertClose`       | every `Button` prop                                                          | Closes the alert. Alert adds an icon one when `dismissible`; with children it is a text button. |
+| `useAlert()`       | none                                                                         | `{ tone, variant, close }` for a part of your own inside an alert.                              |
+
+</PropsTable>
+
+`alertVariants` is exported for a surface that should look like an alert.
+
+## Tones {/* #tones */}
+
+`neutral` is the text color on the page color. `info`, `success`, `warning` and `destructive` read the status color pairs of the theme, so a theme of your own changes them all. Each tone has an icon of the free Hugeicons pack, and a screen reader hears the tone before the text, so the meaning is never only a color.
+
+<ComponentPreview name="alert/tones" />
+
+## Variants {/* #variants */}
+
+`soft` is a faint wash of the tone with a quiet edge, and is the default. `outline` is the page's own surface with the edge at full strength. `solid` fills the alert with the tone and puts the paired text color on it. The colors move over 200 ms when the tone or the variant changes, and not at all under reduced motion.
+
+<ComponentPreview name="alert/variants" />
+
+## Sizes {/* #sizes */}
+
+`sm`, `default` and `lg` set the padding, the text size, the space after the icon and the icon itself from one set of tokens, so every part reads the same numbers.
+
+<ComponentPreview name="alert/sizes" />
+
+## Content {/* #content */}
+
+A title alone, a description alone, or a description with paragraphs and a list: the icon stays level with the first line in each, in Latin and in Arabic, because it sits in a box one line high. Lists inside `AlertDescription` get a bullet and a start padding that follow the direction of the page.
+
+<ComponentPreview name="alert/content" />
+
+## Icon {/* #icon */}
+
+`icon` takes a node of your own in place of the icon of the tone, and `false` removes it. `iconAlign="center"` puts the icon in the middle of the whole alert, which suits text of several lines.
+
+<ComponentPreview name="alert/icon" />
+
+## Actions {/* #actions */}
+
+`AlertActions` holds `AlertAction` buttons. `placement` puts the row `below` the text or `end` beside it, and `orientation` makes it a row that wraps or a column. An `AlertAction` is a `Button`: small and outlined by default, any variant works, and `render` makes it a link.
+
+<ComponentPreview name="alert/actions" />
+
+## Destructive action {/* #destructive */}
+
+A destructive `AlertAction` is a Button with `variant="destructive"`, so it carries `data-agent-confirm` and an agent asks a person before it runs it.
+
+<ComponentPreview name="alert/destructive-action" />
+
+## Dismissible {/* #dismissible */}
+
+`dismissible` adds a close button named from the messages table in the language of the page. The alert collapses and the content below moves up to fill the space.
+
+<ComponentPreview name="alert/dismissible" />
+
+## Controlled {/* #controlled */}
+
+`open` and `onOpenChange` let the page decide. An alert that is hidden by the page leaves the same way and comes back with the same motion.
+
+<ComponentPreview name="alert/controlled" />
+
+## Announcements {/* #live */}
+
+A destructive alert is `role="alert"` and interrupts. Every other tone is `role="status"` and waits. `live` changes that for one alert, and `live="off"` removes the live region, for a message that is already on the page when it loads.
+
+An alert is announced when it is added to the page or when its text changes. Add it after the action that caused it. The element is never replaced between renders, so a rerender with the same text says nothing.
+
+<ComponentPreview name="alert/live" />
+
+## In context {/* #context */}
+
+### An expiring card {/* #context-billing */}
+
+A warning with one action and a close button, above the thing it is about.
+
+<ComponentPreview name="alert/context-billing" />
+
+### A form summary {/* #context-form */}
+
+A destructive alert at the top of a form lists what to fix. Each link moves focus to its field.
+
+<ComponentPreview name="alert/context-form" />
+
+### A status that changes {/* #context-status */}
+
+One alert stays mounted while a task moves from one state to the next. The tone, title and text change in place and the colors move between tones.
+
+<ComponentPreview name="alert/context-status" />
+
+## Motion {/* #motion */}
+
+Closing animates the height to zero and fades the alert out in 200 ms, so the content below closes the gap. Opening runs the same motion in reverse. Under reduced motion it is a short fade and the height changes at once. A plain alert, one that is not `dismissible` and has no `open`, is the element alone, with no wrapper and no animation.
+
+An alert that is leaving is hidden from assistive technology as soon as it starts to go.
+
+## Accessibility {/* #accessibility */}
+
+- A destructive alert is `role="alert"` (assertive). The other tones are `role="status"` (polite). `live="off"` has no role.
+- The tone is said before the text: "Warning: Card expires soon". The icon is hidden from assistive technology. Neutral says nothing.
+- The close button has a name from the messages table, and Enter and Space activate it. Pass `closeLabel` to name it after the alert.
+- The text is at 4.5:1 or more on every fill, and the icon and the edge are at 3:1 or more, in light and dark, for every tone. A test computes them from the theme.
+- Focus is not moved when an alert appears or closes. After a close, move it yourself to where the person was.
+
+## RTL {/* #rtl */}
+
+The icon is at the inline-start, the close button and an `end` row of actions at the inline-end, and the padding, the lists and the order of the actions follow the direction of the page. Switch the direction in the toolbar to see it.
+
+## FAQ {/* #faq */}
+
+### When do I use an Alert and when a Toast? {/* #faq-1 */}
+
+Use an Alert for a message that belongs to the page and stays until something changes, such as a form with errors. Use a Toast for the result of an action, which appears at the edge of the page and goes away by itself.
+
+### Why is only the destructive tone assertive? {/* #faq-2 */}
+
+An assertive message interrupts whatever a screen reader is saying, so it is for what cannot wait. The other tones are polite. Set `live="assertive"` on any alert that must interrupt.
+
+### Why does a screen reader not announce my alert when the page loads? {/* #faq-3 */}
+
+Most screen readers announce a live region when its content changes after the page has loaded, and some skip one that was already there. Add the alert after the action that caused it, or use `live="off"` for a message that is simply part of the page.
+
+### How do I make a link in an alert? {/* #faq-4 */}
+
+Use `AlertAction` with `render={<a href="…" />}`, or an ordinary link in the description, which is underlined.
+
+### Can I close an alert without a button? {/* #faq-5 */}
+
+Yes. Control it with `open`, and set it to false from anything: a timer, a route change or another button.

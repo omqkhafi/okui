@@ -49,10 +49,9 @@ describe("site constants", () => {
   test("the registry entry shown in the docs is the one in the constants", () => {
     const entry = `"@okui": "${REGISTRY_URL_TEMPLATE}"`;
     expect(REGISTRY_URL_TEMPLATE).toBe("https://ui.omqkhafi.dev/r/{name}.json");
+    // The home page no longer carries the quick start; the installation page is where it is shown.
     for (const locale of LOCALES) {
-      for (const slug of [[], ["installation"]]) {
-        expect(getPage(locale, slug)!.body).toContain(entry);
-      }
+      expect(getPage(locale, ["docs", "installation"])!.body).toContain(entry);
     }
     expect(llmsIndex()).toContain(entry);
   });
@@ -92,8 +91,8 @@ describe("Markdown twins", () => {
     const routes = siteRoutes();
     expect(routes.length).toBe(allPages().length);
     expect(new Set(routes.map((route) => route.twinPath)).size).toBe(routes.length);
-    expect(routeOf(getPage("en", ["components", "button"])!).twinPath).toBe(
-      "/en/components/button.md",
+    expect(routeOf(getPage("en", ["docs", "components", "button"])!).twinPath).toBe(
+      "/en/docs/components/button.md",
     );
     expect(routeOf(getPage("ar", [])!).twinPath).toBe("/ar.md");
     for (const route of routes) {
@@ -306,7 +305,7 @@ describe("FAQ", () => {
   test("Button, Input and Field have a real FAQ of two or three questions in both languages", () => {
     for (const locale of LOCALES) {
       for (const slug of ["button", "input", "field"]) {
-        const page = getPage(locale, ["components", slug])!;
+        const page = getPage(locale, ["docs", "components", slug])!;
         expect(page.faq.length, name(page)).toBeGreaterThanOrEqual(2);
         expect(page.faq.length, name(page)).toBeLessThanOrEqual(3);
         expect(page.headings.some((h) => h.id === "faq" && h.depth === 2)).toBe(true);

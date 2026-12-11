@@ -76,7 +76,8 @@
    a token carries --shiki-light and --shiki-dark, and the rules in the code section pick one. */
 :root {
   --header-h: 3.5rem;
-  --page-max: none;
+  --site-max: 84rem;
+  --page-max: var(--site-max);
   --code-foreground: oklch(0.27 0 0);
   --code-background: var(--muted);
 }
@@ -121,25 +122,86 @@
 
 @layer components {
   /* ---------- Frame: header, main, footer ---------- */
+  /* The header has two states, told by data-floating (set from an observer, see HeaderLook).
+     At the top the bar is flat: as wide as the page, no radius, no edge, no shadow, the page's own
+     ground. Once the page has moved it shrinks to the width of the site and floats: a gap
+     above, the radius of the shape, an edge, a shadow of the scale and a blurred, mostly opaque
+     ground. The header itself is a fixed --header-h tall and sticky in both states, and only the bar
+     inside it changes, so nothing under it moves. --header-h is also where the sidebar and the
+     scroll offsets start. The edge of the floating bar follows the field look: outline draws a line,
+     soft trades it for a stronger shadow, bare has neither. */
+  .site-header-guard {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    pointer-events: none;
+    visibility: hidden;
+  }
   .site-header {
+    --header-gap: 0.5rem;
+    --header-radius: var(--ok-radius-surface-lg);
+    --header-ground: var(--card);
     position: sticky;
     inset-block-start: 0;
     z-index: 40;
-    border-block-end: 1px solid var(--border);
-    background: color-mix(in oklab, var(--background) 88%, transparent);
-    backdrop-filter: blur(10px);
+    block-size: var(--header-h);
+    display: flow-root;
+    /* Only the bar takes the pointer: the gap above it and the sides of a floating bar stay the
+       page's. */
+    pointer-events: none;
   }
-  .site-header-bar,
-  .site-footer-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    max-inline-size: var(--page-max);
-    margin-inline: auto;
-    padding-inline: clamp(1rem, 3vw, 2rem);
+  .site-header[data-ok-shape="pill"] {
+    --header-radius: calc(var(--header-h) / 2);
   }
   .site-header-bar {
+    box-sizing: border-box;
     block-size: var(--header-h);
+    max-inline-size: 100%;
+    margin-inline: auto;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: color-mix(in oklab, var(--header-ground) 0%, transparent);
+    backdrop-filter: blur(0px) saturate(1);
+    pointer-events: auto;
+  }
+  .site-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    block-size: 100%;
+    max-inline-size: var(--site-max);
+    margin-inline: auto;
+    padding-inline: clamp(0.5rem, 2vw, 1.5rem);
+  }
+  .site-header[data-floating] .site-header-bar {
+    block-size: calc(var(--header-h) - var(--header-gap));
+    max-inline-size: min(100% - 1rem, var(--site-max));
+    margin-block-start: var(--header-gap);
+    border-color: var(--border);
+    border-radius: var(--header-radius);
+    background: color-mix(in oklab, var(--header-ground) 88%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: var(--shadow-md);
+  }
+  .site-header[data-look-variant="soft"][data-floating] .site-header-bar {
+    border-color: transparent;
+    box-shadow: var(--shadow-lg);
+  }
+  .site-header[data-look-variant="bare"][data-floating] .site-header-bar {
+    border-color: transparent;
+    box-shadow: none;
+  }
+  /* The change between the two states moves with the tokens of the library's motion, and only once
+     the first state is set (data-ready), so a page that loads already scrolled does not animate. */
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header[data-ready] .site-header-bar {
+      transition-property:
+        max-inline-size, block-size, margin-block-start, border-color, border-radius,
+        background-color, backdrop-filter, box-shadow;
+      transition-duration: var(--ok-dur-modal);
+      transition-timing-function: var(--ok-ease-out);
+    }
   }
   .skip-link {
     position: absolute;
@@ -152,6 +214,7 @@
     border: 1px solid var(--border-strong);
     padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
+    pointer-events: auto;
   }
   .skip-link:focus {
     translate: 0 0;
@@ -159,36 +222,31 @@
   .site-logo {
     display: inline-flex;
     align-items: center;
-    margin-inline-end: 0.75rem;
-    border-radius: 0.375rem;
+    block-size: 2.25rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--ok-radius-control);
   }
   .site-logo-mark {
     block-size: 0.875rem;
     inline-size: auto;
     aspect-ratio: 304 / 72;
+    transition: scale var(--ok-dur-menu) var(--ok-ease-out);
+  }
+  .site-logo:hover .site-logo-mark {
+    scale: 1.06;
   }
   .site-nav {
+    position: relative;
     display: none;
-    gap: 0.25rem;
+    align-items: center;
+    /* No rule between the logo and the menu: the menu's trigger is a surface of its own, and the
+       gap, with the logo's own padding, is the space between two things in the bar. */
+    margin-inline-start: 0.25rem;
   }
   @media (min-width: 48rem) {
     .site-nav {
       display: flex;
     }
-  }
-  .site-nav-link {
-    border-radius: var(--ok-radius-control);
-    padding: 0.4rem 0.75rem;
-    font-size: 0.875rem;
-    color: var(--muted-foreground);
-    transition: color var(--ok-dur-hover) var(--ok-ease-out);
-  }
-  .site-nav-link:hover,
-  .site-nav-link[data-active] {
-    color: var(--foreground);
-  }
-  .site-nav-link[data-active] {
-    font-weight: 600;
   }
   .site-actions {
     display: flex;
@@ -196,35 +254,96 @@
     gap: 0.5rem;
     margin-inline-start: auto;
   }
+  .site-tools {
+    display: flex;
+    align-items: center;
+  }
   .site-main {
     min-block-size: calc(100dvh - var(--header-h) - 12rem);
     outline: none;
   }
   .site-footer {
-    margin-block-start: 5rem;
+    position: relative;
+    margin-block-start: clamp(4rem, 10vw, 7rem);
     border-block-start: 1px solid var(--border);
+    overflow: hidden;
   }
   .site-footer-bar {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-    padding-block: 2rem;
+    display: grid;
+    gap: 2.5rem 3rem;
+    max-inline-size: 84rem;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 3vw, 2rem) 0;
     font-size: 0.875rem;
     color: var(--muted-foreground);
   }
+  @media (min-width: 48rem) {
+    .site-footer-bar {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+  }
   .site-footer-brand {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-inline-size: 26rem;
   }
-  .site-footer-brand strong {
+  .site-footer-logo {
+    display: inline-flex;
+    border-radius: 0.375rem;
     color: var(--foreground);
+  }
+  .site-footer-logo svg {
+    block-size: 1.125rem;
+    inline-size: auto;
+    aspect-ratio: 304 / 72;
+  }
+  .site-footer-brand p {
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .site-footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .site-footer-title {
+    margin-block-end: 0.875rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--foreground);
+  }
+  .site-footer-title:lang(ar) {
+    font-size: 0.8125rem;
+    letter-spacing: 0;
   }
   .site-footer-links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+  .site-footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.25rem;
+    transition: color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .site-footer-link:hover {
+    color: var(--foreground);
+  }
+  /* The wordmark closes the page: as wide as the footer, sunk below its edge and fading into it. */
+  .site-footer-mark {
+    display: block;
+    inline-size: min(100% - 2rem, 84rem);
+    block-size: auto;
+    margin: clamp(2.5rem, 6vw, 4rem) auto -6%;
+    color: color-mix(in oklab, var(--foreground) 9%, transparent);
+    mask-image: linear-gradient(to bottom, black 20%, transparent 95%);
   }
   .link-quiet {
     border-radius: 0.25rem;
@@ -560,7 +679,7 @@
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: color-mix(in oklab, var(--muted-foreground) 75%, transparent);
+    color: var(--muted-foreground);
   }
   .sidebar-subhead:lang(ar) {
     letter-spacing: 0;
@@ -2103,43 +2222,112 @@
 
   /* ---------- Home ---------- */
   .hero {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
-    padding: clamp(3.5rem, 8vw, 6rem) clamp(1rem, 3vw, 2rem) clamp(2.5rem, 6vw, 4rem);
+    gap: clamp(1.75rem, 4vw, 2.75rem);
+    padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) clamp(2.5rem, 6vw, 4rem);
     text-align: center;
-    background: radial-gradient(
-      55% 70% at 50% 0%,
-      color-mix(in oklab, var(--foreground) 7%, transparent),
-      transparent
-    );
+    isolation: isolate;
   }
+  /* A grid of dots that fades out from the top. A second, stronger copy shows only around the
+     pointer, through a mask that follows --mx and --my. */
+  .hero-grid,
+  .hero-grid::after {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklab, var(--foreground) var(--dot, 14%), transparent) 1px,
+      transparent 0
+    );
+    background-size: 24px 24px;
+    background-position: center top;
+  }
+  .hero-grid {
+    inset-block-start: calc(var(--header-h) * -1);
+    z-index: -1;
+    mask-image: radial-gradient(75% 60% at 50% 0%, black, transparent);
+  }
+  .hero-grid::after {
+    content: "";
+    --dot: 60%;
+    opacity: 0;
+    mask-image: radial-gradient(15rem circle at var(--mx, 50%) var(--my, 0%), black, transparent);
+    transition: opacity 400ms var(--ok-ease-out);
+  }
+  .hero-grid[data-lit]::after {
+    opacity: 1;
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    /* The corner outside is the chip's corner plus the gap around it, so the two stay concentric. */
+    border-radius: calc(var(--ok-radius-badge) + 0.25rem);
+    background: color-mix(in oklab, var(--card) 80%, transparent);
+    backdrop-filter: blur(8px);
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    transition:
+      color var(--ok-dur-hover) var(--ok-ease-out),
+      border-color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .hero-badge:hover {
+    border-color: var(--border-strong);
+    color: var(--foreground);
+  }
+  .hero-badge svg {
+    transition: translate var(--ok-dur-menu) var(--ok-ease-out);
+  }
+  .hero-badge:hover svg {
+    translate: calc(3px * var(--ok-dir)) 0;
+  }
+  /* The count is a tinted chip in the info color, with a fine edge of it: a note, not an action. */
+  .hero-badge-count {
+    padding: 0.0625rem 0.5rem;
+    border-radius: var(--ok-radius-badge);
+    background: color-mix(in oklab, var(--info) 18%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--info) 35%, transparent);
+    color: color-mix(in oklab, var(--info) 55%, var(--foreground));
+    font-size: 0.75rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The title is one face at two weights: the claim heavy, its second half light. */
   .hero-title {
-    max-inline-size: 22ch;
-    font-size: clamp(2.25rem, 6vw, 3.75rem);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.25rem, 5.6vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
     text-wrap: balance;
   }
+  .hero-title-tail {
+    display: block;
+    font-weight: 250;
+    color: var(--muted-foreground);
+  }
   .hero-title:lang(ar) {
+    font-size: clamp(2rem, 5vw, 3.75rem);
     line-height: 1.35;
+    letter-spacing: 0;
   }
   .hero-lead {
-    max-inline-size: 38rem;
+    max-inline-size: 42rem;
     font-size: clamp(1rem, 2vw, 1.1875rem);
     line-height: 1.65;
     color: var(--muted-foreground);
     text-wrap: pretty;
-  }
-  .hero-install {
-    inline-size: min(100%, 36rem);
-  }
-  .hero-install p {
-    margin-block-start: 0.5rem;
-    font-size: 0.8125rem;
-    color: var(--muted-foreground);
   }
   .hero-actions {
     display: flex;
@@ -2153,183 +2341,345 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem 1rem;
-    margin-block-start: 0.5rem;
     font-size: 0.8125rem;
     color: var(--muted-foreground);
   }
   .hero-works-list {
     display: inline-flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.25rem 1.25rem;
     color: var(--foreground);
     font-weight: 500;
   }
-  .home-section {
-    max-inline-size: var(--page-max);
-    margin-inline: auto;
-    padding-block: 3rem 0;
-    padding-inline: clamp(1rem, 3vw, 2rem);
-  }
-  .home-prose {
-    max-inline-size: 46rem;
-  }
-  .home-heading {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .home-lead {
-    margin-block: 0.5rem 1.5rem;
-    max-inline-size: 40rem;
-    color: var(--muted-foreground);
-  }
-  .tiles {
-    display: grid;
-    gap: 1rem;
-  }
-  @media (min-width: 40rem) {
-    .tiles {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 64rem) {
-    .tiles {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .tile {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-surface);
-    overflow: hidden;
-  }
-  .tile-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    border-block-end: 1px solid var(--border);
-    background: var(--muted);
-  }
-  .tile-head h3 {
-    font-size: 0.9375rem;
-    font-weight: 650;
-  }
-  .tile-stage {
-    display: grid;
-    flex: 1;
-    place-items: center;
-    min-block-size: 11rem;
-    padding: 1.5rem 1rem;
-    background-image: radial-gradient(
-      circle at 1px 1px,
-      color-mix(in oklab, var(--foreground) 12%, transparent) 1px,
-      transparent 0
-    );
-    background-size: 20px 20px;
-  }
-  .tile-caption {
-    padding: 0.75rem 1rem;
-    border-block-start: 1px solid var(--border);
-    font-size: 0.8125rem;
-    line-height: 1.6;
-    color: var(--muted-foreground);
-  }
-  .segmented {
-    display: inline-flex;
-    padding: 2px;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-control);
-    background: var(--background);
-  }
-  .segmented-wrap {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .segmented button {
-    padding: 0.2rem 0.625rem;
-    border-radius: calc(var(--ok-radius-control) - 2px);
-    font-size: 0.75rem;
-    color: var(--muted-foreground);
-  }
-  .segmented button[aria-pressed="true"] {
-    background: var(--accent);
+
+  /* ---------- Home: the page wears the theme ---------- */
+  /* The home page sits in one box that carries the chosen colors, shape and radius, header and
+     footer included, so the box paints the page's own background. */
+  .site-look {
+    min-block-size: 100dvh;
+    padding-block-end: 5.5rem;
+    background-color: var(--background);
     color: var(--foreground);
-    font-weight: 600;
+    transition:
+      background-color 0.35s var(--ok-ease-out),
+      color 0.35s var(--ok-ease-out);
   }
-  .demo-control,
-  .demo-press {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: var(--ok-control-lg);
-    padding-inline: 1rem;
-    border-radius: var(--ok-radius-control);
-    background: var(--primary);
-    color: var(--primary-foreground);
-    font-size: 0.875rem;
-    font-weight: 500;
+  /* A chosen accent shows in the header's mark and a wash of it sits behind the hero. */
+  .site-look[data-ok-colors] .site-logo {
+    color: var(--primary);
   }
-  .demo-press {
-    min-block-size: 2.75rem;
-    padding-inline: 1.5rem;
-    cursor: pointer;
-  }
-  .demo-surface {
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--ok-radius-surface);
-    background: var(--card);
-    font-size: 0.875rem;
-  }
-  .demo-badge {
-    padding: 0.125rem 0.75rem;
-    border-radius: var(--ok-radius-badge);
-    background: var(--muted);
-    border: 1px solid var(--border);
-    font-size: 0.75rem;
-    font-weight: 500;
-  }
-  .demo-type {
-    font-size: 1.125rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    line-height: 1.5;
-  }
-  .demo-tokens {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-surface);
-    background: var(--background);
-    color: var(--foreground);
-  }
-  .demo-track {
-    position: relative;
-    block-size: 2.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-badge);
-    background: var(--background);
-  }
-  .demo-dot {
+  .site-look .hero::before {
+    content: "";
     position: absolute;
-    inset-block: 3px;
-    inset-inline-start: 3px;
-    inline-size: calc(2.25rem - 8px);
-    border-radius: 9999px;
-    background: var(--primary);
-    transition-property: inset-inline-start, translate;
+    inset-block-start: calc(var(--header-h) * -1);
+    inset-inline: 0;
+    block-size: 38rem;
+    z-index: -2;
+    background:
+      radial-gradient(
+        50% 60% at 30% 0%,
+        color-mix(in oklab, var(--primary) 16%, transparent),
+        transparent
+      ),
+      radial-gradient(
+        40% 50% at 75% 10%,
+        color-mix(in oklab, var(--ring) 14%, transparent),
+        transparent
+      );
+    opacity: 0;
+    transition: opacity 0.6s var(--ok-ease-out);
+    pointer-events: none;
   }
-  .demo-dot[data-moved] {
-    inset-inline-start: calc(100% - 3px);
-    translate: calc(-100% * var(--ok-dir)) 0;
+  .site-look[data-ok-colors] .hero::before {
+    opacity: 1;
   }
 
+  /* ---------- Home: the wall ---------- */
+  /* Real components on the page's own surface, in twelve columns on a wide screen. */
+  .wall {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 80rem);
+    text-align: start;
+  }
+  @media (min-width: 40rem) {
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wall-cell[data-span="8"] {
+      grid-column: span 2;
+    }
+  }
+  @media (min-width: 72rem) {
+    .wall {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-flow: dense;
+    }
+    .wall-cell {
+      grid-column: span 4;
+    }
+    .wall-cell[data-span="3"] {
+      grid-column: span 3;
+    }
+    .wall-cell[data-span="8"] {
+      grid-column: span 8;
+    }
+    .wall-cell[data-tall] {
+      grid-row: span 2;
+    }
+  }
+  .wall-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--ok-radius-surface) * 2);
+    background: var(--card);
+    animation: wall-rise 0.6s var(--ok-ease-out) backwards;
+    animation-delay: calc(var(--i) * 45ms);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  }
+  /* In the dark theme the card color is close to the tint of a soft field, so the cell sits a
+     step under it and a tinted track stays visible on it. */
+  .dark .wall-cell {
+    background: color-mix(in oklab, var(--card) 45%, var(--background));
+  }
+  /* The surface follows the field look: an outline draws its edge, soft lifts the cell on a
+     shadow with no edge, and bare is a tint with neither. */
+  .site-look[data-look-variant="soft"] .wall-cell {
+    border-color: transparent;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.06),
+      0 12px 32px -14px rgb(0 0 0 / 0.2);
+  }
+  .dark .site-look[data-look-variant="soft"] .wall-cell {
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, white 6%, transparent),
+      0 1px 2px rgb(0 0 0 / 0.4),
+      0 18px 36px -16px rgb(0 0 0 / 0.9);
+  }
+  .site-look[data-look-variant="bare"] .wall-cell {
+    border-color: transparent;
+    background: color-mix(in oklab, var(--muted) 45%, transparent);
+    box-shadow: none;
+  }
+  /* A column of the cell's width, not of the example's, so an example with a width of its own
+     shrinks on a narrow phone. */
+  .wall-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    flex: 1;
+    min-block-size: 12rem;
+    padding: 2rem 1.25rem 1rem;
+  }
+  .wall-name {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.375rem;
+    margin: 0 0.75rem 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--ok-radius-control-sm);
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+  .wall-name:hover {
+    color: var(--foreground);
+  }
+  .wall-name svg {
+    transition: translate var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .wall-name:dir(rtl) svg {
+    scale: -1 1;
+  }
+  @keyframes wall-rise {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+
+  /* ---------- Home: the dock ---------- */
+  /* The theme tools, floating over the page they change. */
+  .dock {
+    position: fixed;
+    inset-block-end: 1rem;
+    inset-inline: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    inline-size: fit-content;
+    max-inline-size: calc(100% - 1.5rem);
+    margin-inline: auto;
+    padding: 0.5rem 0.875rem;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--ok-radius-surface) * 2.5);
+    background: color-mix(in oklab, var(--card) 78%, transparent);
+    backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, white 45%, transparent),
+      0 16px 40px -16px rgb(0 0 0 / 0.35);
+    scrollbar-width: none;
+    animation: wall-rise 0.6s 0.5s var(--ok-ease-out) backwards;
+  }
+  .dark .dock {
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, white 8%, transparent),
+      0 16px 40px -12px rgb(0 0 0 / 0.8);
+  }
+  .dock > * {
+    flex: none;
+  }
+  .dock-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .dock-bases {
+    padding-inline-start: 0.875rem;
+    border-inline-start: 1px solid var(--border);
+  }
+  .dock-dot {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-radius: var(--ok-radius-badge);
+    background: var(--dot);
+    background-clip: content-box;
+    padding: 3px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: border-color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .dock-bases .dock-dot {
+    border-radius: var(--ok-radius-control-sm);
+  }
+  .dock-dot:hover {
+    border-color: var(--border-strong);
+  }
+  .dock-dot[aria-pressed="true"] {
+    border-color: var(--foreground);
+  }
+
+  /* ---------- Home: the closing block ---------- */
+  /* The page's own heading and paragraph, centered, then one line to copy and two ways on. */
+  .home-section.home-prose {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    max-inline-size: 46rem;
+    text-align: center;
+  }
+  .home-prose .prose > h2 {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .home-prose .prose > h2:lang(ar) {
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+  .home-prose .prose > p {
+    margin: 0;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
+  .install-line {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-inline-size: 100%;
+    padding-block: 0.375rem;
+    padding-inline: 1rem 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: var(--ok-radius-surface);
+    background: var(--card);
+    text-align: start;
+  }
+  .install-line code {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.8125rem;
+  }
+  .install-copy {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--ok-radius-control-sm);
+    color: var(--muted-foreground);
+    cursor: pointer;
+  }
+  .install-copy:hover {
+    color: var(--foreground);
+  }
+
+  /* ---------- Home: sections ---------- */
+  .home-band {
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--border);
+  }
+  .home-chip {
+    display: inline-flex;
+    align-items: center;
+    block-size: 2.5rem;
+    padding-inline: 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: var(--ok-radius-badge);
+    background: var(--card);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    transition:
+      color var(--ok-dur-hover) var(--ok-ease-out),
+      border-color var(--ok-dur-hover) var(--ok-ease-out),
+      background-color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .home-chip:hover {
+    border-color: var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .home-section {
+    max-inline-size: 76rem;
+    margin-inline: auto;
+    padding-block: clamp(3.5rem, 8vw, 6rem) 0;
+    padding-inline: clamp(1rem, 3vw, 2rem);
+  }
+  .home-heading {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .home-heading:lang(ar) {
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+  .home-lead {
+    margin-block: 0.75rem 2rem;
+    max-inline-size: 40rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
   /* ---------- Not found ---------- */
   .not-found {
     display: flex;

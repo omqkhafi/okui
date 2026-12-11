@@ -41,6 +41,7 @@ export const DEFAULT_SOUND_MAP = {
   press: "tap",
   toggle: { on: "toggleOn", off: "toggleOff" },
   select: "select",
+  drag: "tick",
   open: "open",
   close: "close",
   success: "success",

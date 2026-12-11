@@ -518,7 +518,7 @@ test("without a provider, feedback is a no-op", async ({ page }) => {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  await open(page, "/en/components/button");
+  await open(page, "/en/docs/components/button");
   const stage = page
     .locator("#variant-default")
     .locator("xpath=following::*[@data-testid='preview'][1]");
@@ -622,7 +622,7 @@ test.describe("accessibility and rendering", () => {
       ]) {
         test(`axe: the ${sub} page in ${locale}, ${theme}`, async ({ page }) => {
           await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
-          await open(page, `/${locale}/components/${sub}`);
+          await open(page, `/${locale}/docs/components/${sub}`);
           expect(await violations(page)).toEqual([]);
         });
       }
@@ -647,7 +647,11 @@ test.describe("accessibility and rendering", () => {
     }
   }
 
-  for (const route of ["/en/components/button", "/ar/components/button", "/lab/harness"]) {
+  for (const route of [
+    "/en/docs/components/button",
+    "/ar/docs/components/button",
+    "/lab/harness",
+  ]) {
     test(`${route} renders on the server and hydrates without errors`, async ({ page }) => {
       const problems: string[] = [];
       page.on("pageerror", (error) => problems.push(error.message));

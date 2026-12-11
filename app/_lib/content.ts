@@ -34,7 +34,7 @@ export type Page = {
   locale: Locale;
   /** Path segments below the locale; empty for the home page. */
   slug: string[];
-  /** Locale-free site path, for example "/components/icon". */
+  /** Locale-free site path, for example "/docs/components/icon". */
   path: string;
   /** The source file, relative to the repository root. */
   file: string;

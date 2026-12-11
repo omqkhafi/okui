@@ -29,6 +29,6 @@ export function proxy(request: NextRequest) {
 }
 
 // Skips the registry (/r), the lab review pages (/lab), Next internals and anything with a file
-// extension: the Markdown twins (`/en/components/button.md`) and the llms files are reached by a
+// extension: the Markdown twins (`/en/docs/components/button.md`) and the llms files are reached by a
 // rewrite in next.config.ts, not here.
 export const config = { matcher: ["/((?!_next/|r/|lab/|.*\\..*).*)"] };

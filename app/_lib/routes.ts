@@ -8,10 +8,10 @@ import { absoluteUrl } from "./site";
 export type SiteRoute = {
   locale: Locale;
   page: Page;
-  /** The page, for example "/en/components/button". */
+  /** The page, for example "/en/docs/components/button". */
   path: string;
   url: string;
-  /** Its Markdown twin: the same path with `.md`, so "/en/components/button.md" and "/en.md". */
+  /** Its Markdown twin: the same path with `.md`, so "/en/docs/components/button.md" and "/en.md". */
   twinPath: string;
   twinUrl: string;
 };

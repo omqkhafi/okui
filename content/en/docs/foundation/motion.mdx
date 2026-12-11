@@ -1,0 +1,287 @@
+---
+title: Motion principles
+nav: Motion
+description: Why OKUI moves anything at all, how long and how fast it moves, which properties it animates, and how it stays calm for people who ask for less motion.
+kind: doc
+group: introduction
+order: 1
+parent: /docs/foundation
+related:
+  - /docs/foundation
+  - /docs/components/toast
+  - /docs/components/drawer
+  - /docs/components/skeleton
+---
+
+Every animation in OKUI answers one question for the person using it: what just happened, and where did it come from? This page is the reasoning behind the numbers in [Foundation](/docs/foundation#motion), so that a component you write moves the way the ones that ship do.
+
+Two pages build on this one. [Micro interactions](/docs/foundation/micro-interactions) is the dictionary of the small answers a control gives to a hand: a press, a check, a flash, a copy. [Morph behavior](/docs/foundation/morph) is how one element changes shape without looking like two. Both read the tokens below.
+
+## Why we animate {/* #purpose */}
+
+Motion has three jobs, and a movement that does none of them is removed.
+
+- **Feedback.** The thing you touched answers. A button gives under the finger, a field shakes once when it turns invalid, a switch thumb travels to the other end.
+- **Orientation.** The thing that appeared says where it came from. A popup grows out of its trigger, a toast slides in from the edge it sits on, a card arrives from the side the next step lies on.
+- **Continuity.** A change in size or content is followed, not jumped. A button's label rolls into the next one, a list closes the gap a removed row leaves.
+
+What is not on the list: decoration, delight for its own sake, and anything that makes a person wait. Three rules follow from that.
+
+- **Do not animate what is repeated.** A highlight that follows an arrow key through a list a dozen times a minute should be immediate. A press is allowed a quick `120ms` because it happens once and confirms the touch.
+- **Do not animate the first paint.** A page that loads is not an event. The rise, slide and grow utilities play only after a component has set `data-enter` or `data-flow`, which it does once the person has moved something.
+- **Never make motion the only signal.** A saved state, an error or a progress value is also text, an icon or a color. Motion is what makes it feel connected, not what makes it understood.
+
+## Timing {/* #timing */}
+
+Durations are tokens, so one change retimes the whole library. They are short on purpose: a person should never watch an interface finish.
+
+<PropsTable>
+
+| Token                  | Value   | What it times                                                                                                                               |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--ok-dur-press`       | `120ms` | The press scale of `ok-press`, the width of a switch thumb, a press in Inline Edit.                                                         |
+| `--ok-dur-hover`       | `150ms` | Colors and borders on hover and focus, and the turn of a chevron in Select.                                                                 |
+| `--ok-dur-popover`     | `180ms` | Tooltip, Popover and the Select list: a popup that opens from its trigger.                                                                  |
+| `--ok-dur-menu`        | `200ms` | Menu and its submenus, the turn of an accordion or tree indicator, Alert and Announcement Bar closing, the digits of an animated Countdown. |
+| `--ok-dur-modal`       | `300ms` | Dialog and its dim, Toast and the stack around it, the height of a Skeleton Region, Timeline and Waterfall.                                 |
+| `--ok-dur-swap-in`     | `180ms` | New content arriving in place: a Button's label, a Field's message, a Carousel's controls, `ok-rise`.                                       |
+| `--ok-dur-swap-out`    | `120ms` | The same content leaving. It is shorter than the way in.                                                                                    |
+| `--ok-dur-draw`        | `350ms` | An icon drawing its own stroke, a bar growing to its width.                                                                                 |
+| `--ok-dur-shake`       | `450ms` | One shake of an invalid control. `--ok-dur-nudge`, `200ms`, is the lighter one for a press that is blocked.                                 |
+| `--ok-dur-switch`      | `200ms` | The track color of a Switch.                                                                                                                |
+| `--ok-dur-check`       | `200ms` | The mark of a Checkbox drawing itself. A response, so it stays inside `300ms`.                                                              |
+| `--ok-dur-flash`       | `300ms` | The wash of `ok-flash` that confirms a result.                                                                                              |
+| `--ok-dur-morph`       | `280ms` | A surface growing into the next face of a [morph](/docs/foundation/morph). Shrinking takes a little less.                                   |
+| `--ok-dur-morph-out`   | `100ms` | The content of a morph that is leaving.                                                                                                     |
+| `--ok-dur-morph-delay` | `30ms`  | How long the content that arrives waits for its frame.                                                                                      |
+| `--ok-dur-ripple`      | `800ms` | The fade of the ripple on a Button.                                                                                                         |
+
+</PropsTable>
+
+Read the scale as three tiers. Up to `150ms` is a response: it has to feel instant. `180ms` to `200ms` is a surface that is small or close to its trigger. `300ms` is a surface that fills part of the screen, and it is the longest an interface surface takes. Effects that play once and carry no choice (the draw, the shake, the ripple) are longer, and none of them is on a path to anything.
+
+<ComponentPreview name="foundation/motion-durations" />
+
+**A way out is quicker than a way in.** Content leaves in `--ok-dur-swap-out`, two thirds of the way in. A popup's exit takes `--ok-popup-exit-ratio` of its enter, `0.65`, and a Dialog and its dim do the same. The person has already decided; the interface should not hold them up.
+
+## Easing {/* #easing */}
+
+Easing says how the speed changes over the trip. OKUI has three curves, and nearly everything uses the first.
+
+<PropsTable>
+
+| Token              | Curve                             | Use                                                                                                  |
+| ------------------ | --------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `--ok-ease-out`    | `cubic-bezier(0.16, 1, 0.3, 1)`   | The default. Starts fast and settles slowly, so the response is immediate and the arrival is gentle. |
+| `--ok-ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Something that moves from one place on screen to another and is on screen the whole time.            |
+| `--ok-ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)`  | The curve of a sheet. The same values are `EASE_DRAWER` in `lib/okui/motion.ts`.                     |
+
+</PropsTable>
+
+Entering and leaving both use ease-out. A leaving element could be taught to accelerate away, but in an interface the first moments of an exit are what the eye reads, so it starts quickly and is gone sooner. The difference between enter and exit is the duration, not the curve. Moving between two places on screen uses ease-in-out, because the element is visible for the whole trip and a symmetric curve reads as one smooth move. `linear` is for one thing, a timer: the fill under a carousel dot takes the time of the interval and nothing else.
+
+Components read `--ok-ease-out`. A few write the CSS keyword `ease-out` or a curve of their own, such as the overshoot on a Slider thumb, and no component reads the other two tokens yet. They are there for the motion you write yourself, and the reduced-motion rule covers them like every duration.
+
+<ComponentPreview name="foundation/motion-easing" />
+
+## Springs and tweens {/* #springs */}
+
+A tween has an end time. A spring has an end state, and keeps the speed it has when its target changes. That is the whole choice.
+
+- **A tween** for anything that fades, anything that is purely a response to a state, and anything with a fixed length: a popup, a Menu, a Dialog, a color.
+- **A spring** for anything that follows a hand or changes shape and can be interrupted: a thumb, a handle, a label that changes width, a panel that opens, a sheet released at speed.
+
+Springs are plain objects in `lib/okui/motion.ts`, for any animation library.
+
+<PropsTable>
+
+| Name            | Values                              | Where it moves                                                                                         |
+| --------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `SPRING_PRESS`  | stiffness 600, damping 35, mass 0.8 | The thumb of a Switch.                                                                                 |
+| `SPRING_SWAP`   | stiffness 400, damping 32, mass 1   | A label or icon changing in place, in Button, Field, Radio, Badge, Confirm Morph and the Float Button. |
+| `SPRING_PANEL`  | stiffness 420, damping 40, mass 0.5 | A panel that opens: Expanding Search, and a Slider's value panel.                                      |
+| `SPRING_SNAP`   | stiffness 500, damping 40, mass 0.6 | A Slider settling on its nearest tick, without overshooting it.                                        |
+| `SPRING_GLIDE`  | stiffness 700, damping 50, mass 0.5 | A handle that follows the pointer. It is critically damped, so it never rebounds off an end.           |
+| `SPRING_TILT`   | stiffness 260, damping 22, mass 0.4 | How loosely a value bubble leans with the speed of a drag.                                             |
+| `SPRING_BOUNCE` | stiffness 500, damping 14, mass 0.7 | The grab and release of a thumb. The one spring that is meant to overshoot.                            |
+
+</PropsTable>
+
+Most of them are damped enough to arrive without bouncing. Overshoot is kept for the one moment where a physical object would give: the grab and the release.
+
+Two components use springs without a library. [Accordion](/docs/components/accordion) and [Collapsible](/docs/components/collapsible) write theirs as a CSS `linear()` curve, so they are plain transitions and nothing waits on script, and a closing panel always takes the quick ease-out because a spring has nothing to overshoot on the way to zero. [Drawer](/docs/components/drawer) and the sheet of a Dialog are moved by the UI SDK, with a spring it samples into a `linear()` curve: a drag follows the pointer exactly, and the release continues at the speed of the hand.
+
+Try the button twice in a row, before the squares arrive. The tween restarts its clock from where it is; a spring bends into the new path with the speed it already had.
+
+<ComponentPreview name="foundation/motion-spring" />
+
+## What to animate {/* #properties */}
+
+Animate `transform` and `opacity`, which the browser can run without laying the page out again. In CSS that is `translate`, `scale`, `rotate` and `opacity`, written as separate properties so one can be changed without the others.
+
+- A popup scales, slides and fades: `opacity`, `scale` and `translate`.
+- A press scales: `transform`.
+- A shimmer is a band that crosses a placeholder with `transform`.
+- A chevron turns with `rotate`.
+
+Some things change size and there is no way around it, and they are the exceptions: the height of an Accordion or Collapsible panel, a Tree's children, a Toast stack and a Skeleton Region that gives way to its content, and the width of a Button whose label changes. Each of them animates the one box that grows, clips what is inside it, and never changes the size of a box in a single frame. If you can express a change as a move or a fade instead, do.
+
+`transition: all` is never used. A component lists the properties it changes, so a later style cannot start animating by accident.
+
+## Enter, exit and interruption {/* #enter-exit */}
+
+An element that arrives and leaves needs three things from the code that renders it.
+
+1. **A first frame that is not the last.** UI SDK parts set `data-starting-style` on the first frame of an enter and `data-ending-style` while leaving. The style for those two states is the one the element eases from and to; the style without them is where it rests.
+2. **A way to stay in the page until it is gone.** The part is kept mounted until its transitions end, so an exit is always seen. A component that is not on UI SDK uses Motion's `AnimatePresence` for the same job.
+3. **A reason to skip.** `data-instant` is set on a popup that opens at once, and it has no transition. A swiped toast sets `data-swiping`, and it follows the finger with no easing at all.
+
+Everything can be interrupted. A CSS transition that is reversed halfway goes back from where it is, not from the end. A spring keeps its speed. A press on a rising Drawer catches it and holds it under the finger, and a swipe that is refused springs back. Do not write an animation that has to finish before the next one can start.
+
+## Stagger and sequencing {/* #stagger */}
+
+When several things arrive together, a small delay between them says that they belong to one group and shows the order they should be read in. OKUI uses one convention: an element knows its place in the row as `--ok-i`, and the delay is that number times a step.
+
+<PropsTable>
+
+| Where        | Step                               | What it staggers                                                     |
+| ------------ | ---------------------------------- | -------------------------------------------------------------------- |
+| `ok-rise`    | `--ok-stagger-step`, `30ms`        | Rows that rise in once the person has changed the view.              |
+| `ok-slide`   | `--ok-stagger-step`                | The same, from the side the step lies on.                            |
+| `ok-grow`    | `--ok-stagger-step`, after `120ms` | Bars that fill after their frame is there.                           |
+| Skeleton     | `120ms` (the `stagger` prop)       | The sweep of the shimmer, one placeholder after the next.            |
+| Loader       | `0.16` and `0.12` of a cycle       | Each dot or bar is that far behind its neighbor.                     |
+| Float Button | `40ms` on opening, `30ms` back     | The actions of the menu. On closing they leave in the reverse order. |
+| Timeline     | `70ms`                             | The entries of the list.                                             |
+
+</PropsTable>
+
+Keep a group small, around five, and keep the whole run under `300ms`: a tenth item that starts after two seconds is a wait, not a rhythm. Let the exit go in reverse and a little faster, as the Float Button does. Under reduced motion the step is zero where a component sets it, and the utilities have no rule at all.
+
+<ComponentPreview name="foundation/motion-stagger" />
+
+## Direction and RTL {/* #direction */}
+
+Motion has a direction, and it follows the reading direction. A card for the next step comes from where the next thing is: the end of the line, which is the right in English and the left in Arabic. Describe every movement with `start` and `end`, never with a side of the screen.
+
+- `--ok-dir` is `1` in left-to-right and `-1` in right-to-left, set by `dir` on the nearest ancestor. A distance along the line is `calc(var(--ok-dir) * 3rem)`, and a Menu's content slides `3rem` along the line with exactly that.
+- `ok-slide` flips by itself. `data-flow="later"` comes in from the end and `"earlier"` from the start, and the rule for `:dir(rtl)` turns both around.
+- A popup slides from the side it landed on. `data-side` is where the popup is, so the slide always comes from the trigger, whichever way the page reads.
+- Things that stand for a direction turn with the page: the arrow of a Tree or Waterfall row, the thumb of a Switch, the sweep of a Skeleton.
+- Up and down do not mirror. A toast that comes from the top comes from the top in Arabic too.
+
+Do not set `dir` on a part to make an animation come out right. Set `--ok-dir` or use the utilities, and let the part follow its own container.
+
+<ComponentPreview name="foundation/motion-direction" />
+
+## Reduced motion {/* #reduced */}
+
+When a person asks their system for less motion, OKUI keeps the end state, the focus and the feedback, and takes out the travel. What is left is a fade.
+
+- Every duration token becomes `1ms`, and the press scales become `1`, with one media query. Anything that reads a token is quiet without further work.
+- A popup, a Dialog and a Toast lose their scale and slide and keep a short fade, `--ok-popup-fade`, `100ms`. It is a separate token because `--ok-dur-popover` is `1ms` there, which is no fade at all. This is the rule every component description repeats: enter and exit is a fade only.
+- Movement that is not a transition has a rule only where motion is welcome: the shake, the draw, the rise, the slide and the timer sit in a `prefers-reduced-motion: no-preference` block, so without it the control is still and the stroke is simply there.
+- Loading indicators are the exception. A [Skeleton](/docs/components/skeleton) and a [Loader](/docs/components/loader) must not look frozen, so they change from movement to an opacity pulse, and the spinner keeps turning slowly.
+- Things that move without being asked never start. A Carousel and an Announcement Bar do not rotate by themselves, and there is no parallax.
+
+In code, ask the same question once and branch on it. Motion's `useReducedMotion` returns the setting, and the library's components pass `{ duration: 0 }`, which keeps the end state and removes the trip.
+
+```tsx
+import { motion, useReducedMotion } from "motion/react";
+
+import { SPRING_SWAP } from "@/lib/okui/motion";
+
+export function Thumb({ on }: { on: boolean }) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.span
+      animate={{ x: on ? "100%" : "0%" }}
+      transition={reduced ? { duration: 0 } : SPRING_SWAP}
+    />
+  );
+}
+```
+
+In CSS, write the full motion inside `no-preference` and the fade outside it, so the quiet version is the default and the movement is the addition.
+
+```css
+.panel {
+  transition: opacity var(--ok-popup-fade) var(--ok-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    transition-property: opacity, scale, translate;
+    transition-duration: var(--ok-dur-popover);
+  }
+
+  .panel[data-starting-style] {
+    scale: var(--ok-popup-scale);
+    translate: 0 var(--ok-popup-slide);
+  }
+}
+```
+
+The button below stands in for the system setting, which a page cannot change. Switch it on and show the card again.
+
+<ComponentPreview name="foundation/motion-reduced" />
+
+## Motion and accessibility {/* #accessibility */}
+
+- **Nothing flashes.** The only things that repeat are loading indicators, which pulse or turn slowly, and the shake plays once. That keeps clear of WCAG 2.3.1.
+- **Anything that moves by itself can be stopped.** WCAG 2.2.2 asks for a way to pause, stop or hide motion that starts on its own and lasts more than five seconds. The [Carousel](/docs/components/carousel) has a play toggle, stops when focus moves into it, pauses under the pointer, in a hidden tab and out of view, and never starts for a person who asks for less motion. The [Announcement Bar](/docs/components/announcement-bar) offers pause and step controls through `controls`. Loaders and skeletons are allowed to keep going, because they tell the person that work is in progress.
+- **Motion from an interaction can be turned off.** WCAG 2.3.3 asks for it at level AAA, and `prefers-reduced-motion` is how a person does. Every duration, scale and slide above answers it.
+- **The focus ring is not animated.** It is an outline that appears at once, so a person on the keyboard never waits to see where they are.
+
+The [Foundation](/docs/foundation#wcag) page maps these to the WCAG 3.0 draft.
+
+## Performance {/* #performance */}
+
+- Movement runs on the compositor: `opacity`, `translate`, `scale` and `rotate`. The few height transitions listed above are the ones that cost a layout, which is why each is limited to one clipped box.
+- Components that need script load Motion lazily with `LazyMotion`, so a page that never opens one pays nothing, and Drawer, Toast, Dialog, Menu and Tooltip add no animation library at all.
+- Nothing runs while it cannot be seen. The Carousel rotates only while it is on screen and the tab is visible.
+- `will-change` is not set in advance. It costs memory for every element that has it, and a transition that is about to start does not need it.
+
+## Following it in your own components {/* #own */}
+
+A short checklist, in the order the decisions are made.
+
+1. **Does it need to move?** Name the job: feedback, orientation or continuity. If you cannot, do not animate it.
+2. **Is it repeated?** If a person will do it many times a minute, leave it still.
+3. **Pick a token.** A duration from the table, `--ok-ease-out`, and a spring from `lib/okui/motion.ts` only if the thing follows a hand or can be interrupted. No number of your own.
+4. **Animate `transform` and `opacity`.** If a size must change, change one box and clip it.
+5. **Make the exit shorter** than the enter, and keep the element in the page until it is gone.
+6. **Test an interruption.** Open it, close it halfway, open it again. Press twice.
+7. **Describe direction with `start` and `end`,** and use `--ok-dir` for a distance along the line. Check it in Arabic.
+8. **Give it a reduced-motion branch** that keeps the end state and a fade. A loader pulses instead of stopping.
+9. **Never let motion carry the meaning alone.** The state is also in text, an icon or a color.
+
+```tsx title="components/okui/hint.tsx"
+export function Hint({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="ok-popup rounded-(--ok-radius-surface) border border-border-strong bg-popover p-3 text-sm">
+      {children}
+    </p>
+  );
+}
+```
+
+That single utility is the whole enter, exit and reduced-motion branch of a popup. Reach for a tailored transition only when none of the utilities describes what you are doing.
+
+## FAQ {/* #faq */}
+
+### Can I make the whole library faster or slower? {/* #faq-1 */}
+
+Yes. Set the duration tokens on `:root` in your own CSS, after Foundation. One change retimes every component that reads the token. The reduced-motion rule is written with `!important`, so a person who asks for less motion still gets it.
+
+### Why do some animations still play when my system asks for reduced motion? {/* #faq-2 */}
+
+Loading indicators are meant to. A Skeleton and a Loader turn into an opacity pulse and a slow spinner so they never look frozen. Anything else that moves under the setting is a bug worth reporting.
+
+### Why a spring and not an ease for most movement that can be interrupted? {/* #faq-3 */}
+
+An ease has a clock, so when the target changes it either restarts or jumps. A spring has a state and a speed, so it bends into the new path, which feels like the same object responding. For a fade or a fixed-length surface a tween is simpler and as good.
+
+### Does OKUI have a token for the delay between items? {/* #faq-4 */}
+
+Yes, one: `--ok-stagger-step`, `30ms`, read by `ok-rise`, `ok-slide` and `ok-grow`, and `0` under reduced motion. Each item says its place in the row as `--ok-i`. A few components still keep a beat of their own (the Skeleton's `stagger`, the Loader, the Float Button and the Timeline), because theirs is not the beat of a list arriving.

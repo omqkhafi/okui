@@ -1,0 +1,169 @@
+---
+title: حقل رقم
+nav: رقم
+description: "حقل رقم بخطوات وحدود وكسور وإشارات وفواصل آلاف وصيغ عملة ونسبة ووحدة، وقيمة هي رقم."
+kind: component
+group: components
+category: forms
+order: 6
+status: beta
+parent: /docs/components/input
+item: input
+example: input/type-number
+related:
+  - /docs/components/input
+---
+
+## الاستخدام {/* #usage */}
+
+الرقم هو `NumberInput`. يُثبَّت مع حقل الإدخال، وهو `Input` يعرض نصًا ويقرأ أرقامًا.
+
+```tsx
+import { NumberInput } from "@/components/okui/number-input";
+
+<NumberInput
+  aria-label="Quantity"
+  min={1}
+  max={10}
+  stepper
+  value={quantity}
+  onValueChange={setQuantity}
+/>;
+```
+
+`type="number"` على `Input` هو حقل الرقم في المتصفح: يُقرأ من اليسار إلى اليمين، ويقبل `min` و`max` و`step`، ويترك الباقي للمتصفح، فيمرّر `e` و`+`، ولا يقبل الفاصلة العشرية العربية، ولا يكتب الآلاف منفصلة. أما الحقل الذي يقرأ الأرقام فهو `NumberInput`. هو `Input` يعرض نصًا ويقرؤه، فيقدر على هذا كله، وقيمته رقم، أو `null` ما دام لا رقم فيه. ويقبل خصائص `Input` التي تنطبق على حقل نص، ويضيف الخيارات التالية.
+
+## مرجع الواجهة {/* #api */}
+
+### NumberInput {/* #api-number-input */}
+
+حقل رقم، من `@/components/okui/number-input`. هو `Input` يعرض نصًا ويقرأ أرقامًا، فيقبل خصائص `Input` التي تنطبق على حقل نص، ويضيف ما يلي. أما `type` و`characters` و`symbols` و`script` و`numerals` وخيارات الروابط والبحث والعناوين فهي له ولا تُقبل.
+
+<PropsTable>
+
+| الخاصية         | النوع                                  | الافتراضي                | الوصف                                                                                                   |
+| --------------- | -------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `value`         | `number \| null`                       | لا شيء                   | الرقم، حين تمسكه بنفسك. استعملها مع `onValueChange`.                                                    |
+| `defaultValue`  | `number \| null`                       | لا شيء                   | الرقم قبل أن يُكتب شيء.                                                                                  |
+| `onValueChange` | `(value: number \| null) => void`      | لا شيء                   | تُستدعى بالرقم أثناء كتابته، و`null` ما دام لا رقم، ومرة أخرى إن غيّرته مغادرة الحقل.                     |
+| `min`           | `number`                               | لا شيء                   | أدنى رقم. و`min` فوق الصفر يزيل الناقص.                                                                 |
+| `max`           | `number`                               | لا شيء                   | أعلى رقم.                                                                                               |
+| `step`          | `number`                               | `1`                      | ما يزيده مفتاحا السهم والزرّان أو ينقصانه. و Page Up و Page Down والسهم مع Shift يخطون عشرًا.             |
+| `stepper`       | `boolean`                              | `false`                  | زرّا ناقص وزائد داخل الحافتين. الضغط المستمر يكرر الخطوة، ويتعطل الزر عند `min` و`max`.                  |
+| `clamp`         | `boolean`                              | `true`                   | يردّ الرقم إلى `min` و`max` عند مغادرة الحقل. و`false` يتركه ويجعل الحقل غير صالح.                       |
+| `decimals`      | `number`                               | ما يحمله الرقم           | أكثر عدد خانات بعد الفاصلة.                                                                             |
+| `integer`       | `boolean`                              | `false`                  | أعداد صحيحة فقط. تساوي `decimals={0}`.                                                                  |
+| `allowNegative` | `boolean`                              | مفعّل ما لم يكن `min` > 0 | هل تُقبل علامة الناقص.                                                                                   |
+| `grouping`      | `boolean`                              | `true`                   | يكتب الآلاف منفصلة أثناء الكتابة. والقيمة بلا فواصل.                                                    |
+| `format`        | `"decimal" \| "currency" \| "percent"` | `"decimal"`              | `currency` يكتب رمز `currency` في الجهة التي تكتبه فيها اللغة، بخاناتها. و`percent` يكتب `%` بعد الرقم. |
+| `currency`      | `string`                               | `"SAR"`                  | رمز ISO للعملة مع `format="currency"`.                                                                  |
+| `unit`          | `ReactNode`                            | لا شيء                   | وحدة بعد الرقم، للعرض.                                                                                  |
+| `fixed`         | `boolean`                              | مفعّل للعملة              | يكتب كل الخانات العشرية الممكنة عند مغادرة الحقل، فـ`2` تصير `2.00`.                                    |
+| `name`          | `string`                               | لا شيء                   | الاسم الذي يرسل به النموذج الرقم: الرقم وحده، من حقل مخفي. والحقل الظاهر بلا اسم.                       |
+
+</PropsTable>
+
+## أمثلة {/* #examples */}
+
+### الخطوة {/* #number-step */}
+
+مفتاحا السهم يزيدان خطوة `step` أو ينقصانها، و Page Up و Page Down عشر خطوات، والسهم مع Shift عشرًا كذلك. والحقل الفارغ يخطو من الصفر. و`stepper` يضيف زرّين داخل الحافتين، ناقص عند البداية وزائد عند النهاية: الضغط المستمر يكرر الخطوة، ويتعطل الزر عند `min` و`max`. ويُحفظ المجموع بعدد خانات الرقمين، فـ`0.1` و`0.2` يعطيان `0.3`.
+
+#### أزرار {/* #number-step-buttons */}
+
+<ComponentPreview name="input/number-stepper" />
+
+#### حجم الخطوة {/* #number-step-size */}
+
+<ComponentPreview name="input/number-step" />
+
+### الحدود {/* #number-limits */}
+
+`min` و`max` أدنى رقم وأعلاه. وعند مغادرة الحقل يُردّ الرقم الخارج عنهما إلى أقرب حد. و`clamp={false}` يتركه كما كُتب ويجعل الحقل غير صالح بدلًا من ذلك: يُضبط `aria-invalid` ويُبلَّغ النموذج برسالة مثل «أدخل رقمًا من 1 إلى 10». و`min` فوق الصفر يزيل علامة الناقص.
+
+#### ردّ إلى الحدود {/* #number-limits-clamp */}
+
+<ComponentPreview name="input/number-limits" />
+
+#### كما كُتب {/* #number-limits-keep */}
+
+<ComponentPreview name="input/number-no-clamp" />
+
+### الكسور والإشارة {/* #number-decimals */}
+
+يقبل الرقم من الخانات العشرية ما يحمله. و`decimals` يحدد أقصاها، و`integer` تساوي `decimals={0}`، و`allowNegative={false}` يزيل الناقص. وتُقبل الفاصلة `.` والفاصلة العربية `٫` فاصلةً عشرية، وتُكتب كلتاهما `.`.
+
+#### خانات عشرية {/* #number-decimals-count */}
+
+<ComponentPreview name="input/number-decimals" />
+
+#### أعداد صحيحة {/* #number-integer */}
+
+<ComponentPreview name="input/number-integer" />
+
+#### بلا ناقص {/* #number-no-negative */}
+
+<ComponentPreview name="input/number-no-negative" />
+
+### الآلاف {/* #number-grouping */}
+
+تُكتب الآلاف منفصلة أثناء الكتابة، `1,234,567`، ويبقى المؤشر عند رقمه. والقيمة بلا فواصل. و`grouping={false}` يكتب الأرقام متصلة.
+
+#### منفصلة {/* #number-grouping-on */}
+
+<ComponentPreview name="input/number-grouping" />
+
+#### متصلة {/* #number-grouping-off */}
+
+<ComponentPreview name="input/number-no-grouping" />
+
+### عملة ونسبة ووحدة {/* #number-format */}
+
+`format="currency"` يكتب رمز `currency` بجانب الرقم، في الجهة التي تكتبه فيها لغة الصفحة، ويأخذ خانات تلك العملة: خانتان للريال، ولا شيء للين. وتُكتب الخانات كاملة عند مغادرة الحقل، `1,250.00`؛ و`fixed` تفعل ذلك لأي رقم. و`format="percent"` يكتب `%` بعد الرقم، و15 تعني 15%، لا 0.15. و`unit` يكتب وحدة بعده، `kg` أو `km`. وكلاهما للعرض وليس من القيمة.
+
+#### عملة {/* #number-format-currency */}
+
+<ComponentPreview name="input/number-currency" />
+
+#### عملة أخرى {/* #number-format-currency-usd */}
+
+<ComponentPreview name="input/number-currency-usd" />
+
+#### نسبة {/* #number-format-percent */}
+
+<ComponentPreview name="input/number-percent" />
+
+#### وحدة {/* #number-format-unit */}
+
+<ComponentPreview name="input/number-unit" />
+
+### الكتابة واللصق {/* #number-paste */}
+
+الأرقام بأي نظام تُكتب غربية. و`١٬٢٣٤٫٥` الملصوقة تصير `1,234.5`، وما ليس رقمًا ولا فاصلة عشرية ولا ناقصًا في المقدمة يُحذف، مع العملة أو الوحدة التي جاءت معه. والفاصلة `,` فاصل آلاف ولا تكون عشرية أبدًا. ويُحصر الرقم في خمس عشرة خانة قبل الفاصلة، وبعدها لا يبقى دقيقًا. وعند مغادرة الحقل يُمسح `-` أو `.` المنفرد، ويُقرَّب الرقم إلى `decimals` ويُكتب كاملًا.
+
+### القيمة {/* #number-value */}
+
+`value` و`onValueChange` تمسكان الرقم بنفسك، رقمًا أو `null`. ويأخذ النموذج الرقم وحده تحت `name`، بلا فواصل ولا رمز، من حقل مخفي، فلا اسم للحقل الظاهر. والحقل `spinbutton`: `aria-valuenow` و`aria-valuemin` و`aria-valuemax` تتبع الرقم، و`aria-valuetext` هي النص كما يُعرض.
+
+<ComponentPreview name="input/number-value" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- الحقل `spinbutton`: تتبع `aria-valuenow` و`aria-valuemin` و`aria-valuemax` الرقم، وتكون `aria-valuetext` النص كما يظهر.
+- تزيد مفاتيح الأسهم الرقم أو تنقصه بخطوة، وPage Up وPage Down بعشر خطوات، ويضيف `stepper` الفعلين نفسيهما زرّين.
+- الرقم خارج `min` و`max` مع `clamp={false}` يضبط `aria-invalid` ويخبر النموذج.
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+- يُقرأ الرقم من اليسار إلى اليمين ويبقى عند اليسار في كل صفحة. وتُكتب الأرقام من أي نظام أرقامًا غربية، وتُؤخذ الفاصلتان العشريتان نقطة `.`.
+- يُكتب رمز العملة في الجهة التي تكتبه فيها لغة الصفحة.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### هل تحمل قيمة NumberInput فواصل؟ {/* #faq-1 */}
+
+لا. القيمة رقم أو `null` ما دام لا رقم، ويأخذ النموذج الرقم وحده تحت `name` بلا فواصل أو رمز. وتُكتب الآلاف منفصلة على الشاشة فقط.
+
+### هل يمكن لصق أرقام بنظام آخر؟ {/* #faq-2 */}
+
+نعم. الرقم الملصوق بأرقام هندية عربية مع فاصلة الآلاف والفاصلة العشرية العربيتين يُقرأ `1,234.5`. ويُسقَط كل ما ليس رقمًا أو نقطة أو إشارة سالب في البداية.

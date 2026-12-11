@@ -211,7 +211,7 @@ describe("MDX pipeline", () => {
       kind: "component",
       item: "icon",
       example: "icon/basic",
-      related: ["/foundation"],
+      related: ["/docs/foundation"],
     }).tree;
     const names: string[] = [];
     visit(tree, "mdxJsxFlowElement", (node) => void names.push(node.name ?? ""));
@@ -236,7 +236,7 @@ describe("Markdown export", () => {
   }
 
   test("a component page exports its example and its install command", () => {
-    const icon = getPages("en").find((page) => page.path === "/components/icon")!;
+    const icon = getPages("en").find((page) => page.path === "/docs/components/icon")!;
     const markdown = pageToMarkdown(icon);
     expect(markdown).toContain("bunx --bun shadcn@latest add @okui/icon");
     expect(markdown).toContain("components/okui/icon.tsx");
@@ -256,132 +256,140 @@ describe("navigation and search", () => {
     for (const locale of LOCALES) {
       const order = getReadingOrder(locale);
       expect(order.map((page) => page.path)).toEqual([
-        "/installation",
-        "/foundation",
-        "/foundation/motion",
-        "/foundation/micro-interactions",
-        "/foundation/morph",
-        "/foundation/sounds",
-        "/foundation/shadows",
-        "/components",
-        "/components/button",
-        "/components/button/icon",
-        "/components/button/stateful",
-        "/components/button/group",
-        "/components/button/float",
-        "/components/button/expanding",
-        "/components/toggle",
-        "/components/confirm-morph",
-        "/components/toolbar",
-        "/components/label",
-        "/components/field",
-        "/components/input",
-        "/components/input/text",
-        "/components/input/search",
-        "/components/input/expanding-search",
-        "/components/input/email",
-        "/components/input/suggestions",
-        "/components/input/url",
-        "/components/input/telephone",
-        "/components/input/number",
-        "/components/input/scrub",
-        "/components/input/password",
-        "/components/input/code",
-        "/components/input/date",
-        "/components/input/time",
-        "/components/input/group",
-        "/components/textarea",
-        "/components/textarea/trigger-menu",
-        "/components/textarea/mention-input",
-        "/components/select",
-        "/components/select/morph-select",
-        "/components/tag-input",
-        "/components/inline-edit",
-        "/components/rich-text-editor",
-        "/components/checkbox",
-        "/components/radio",
-        "/components/switch",
-        "/components/segmented",
-        "/components/slider",
-        "/components/rating",
-        "/components/color-picker",
-        "/components/image-cropper",
-        "/components/file-dropzone",
-        "/components/signature-pad",
-        "/components/calendar",
-        "/components/date-picker",
-        "/components/slot-picker",
-        "/components/menu",
-        "/components/command",
-        "/components/pagination",
-        "/components/breadcrumb",
-        "/components/tree",
-        "/components/separator",
-        "/components/scroll-area",
-        "/components/resizable",
-        "/components/collapsible",
-        "/components/accordion",
-        "/components/card",
-        "/components/carousel",
-        "/components/waterfall",
-        "/components/icon",
-        "/components/badge",
-        "/components/kbd",
-        "/components/avatar",
-        "/components/meter",
-        "/components/countdown",
-        "/components/timeline",
-        "/components/heatmap",
-        "/components/matrix",
-        "/components/alert",
-        "/components/skeleton",
-        "/components/empty-state",
-        "/components/loader",
-        "/components/toast",
-        "/components/undo-toast",
-        "/components/announcement-bar",
-        "/components/tooltip",
-        "/components/marquee",
-        "/components/popover",
-        "/components/dialog",
-        "/components/drawer",
-        "/components/float",
-        "/themes",
-        "/themes/generator",
-        "/themes/colors",
-        "/themes/tokens",
-        "/corrections",
+        "/docs",
+        "/docs/installation",
+        "/docs/foundation",
+        "/docs/foundation/motion",
+        "/docs/foundation/micro-interactions",
+        "/docs/foundation/morph",
+        "/docs/foundation/sounds",
+        "/docs/foundation/shadows",
+        "/docs/components",
+        "/docs/components/button",
+        "/docs/components/button/icon",
+        "/docs/components/button/stateful",
+        "/docs/components/button/group",
+        "/docs/components/button/float",
+        "/docs/components/button/expanding",
+        "/docs/components/toggle",
+        "/docs/components/confirm-morph",
+        "/docs/components/toolbar",
+        "/docs/components/label",
+        "/docs/components/field",
+        "/docs/components/input",
+        "/docs/components/input/text",
+        "/docs/components/input/search",
+        "/docs/components/input/expanding-search",
+        "/docs/components/input/email",
+        "/docs/components/input/suggestions",
+        "/docs/components/input/url",
+        "/docs/components/input/telephone",
+        "/docs/components/input/number",
+        "/docs/components/input/scrub",
+        "/docs/components/input/password",
+        "/docs/components/input/code",
+        "/docs/components/input/date",
+        "/docs/components/input/time",
+        "/docs/components/input/group",
+        "/docs/components/textarea",
+        "/docs/components/textarea/trigger-menu",
+        "/docs/components/textarea/mention-input",
+        "/docs/components/select",
+        "/docs/components/select/morph-select",
+        "/docs/components/tag-input",
+        "/docs/components/inline-edit",
+        "/docs/components/rich-text-editor",
+        "/docs/components/checkbox",
+        "/docs/components/radio",
+        "/docs/components/switch",
+        "/docs/components/segmented",
+        "/docs/components/slider",
+        "/docs/components/rating",
+        "/docs/components/color-picker",
+        "/docs/components/image-cropper",
+        "/docs/components/file-dropzone",
+        "/docs/components/signature-pad",
+        "/docs/components/calendar",
+        "/docs/components/date-picker",
+        "/docs/components/slot-picker",
+        "/docs/components/menu",
+        "/docs/components/command",
+        "/docs/components/pagination",
+        "/docs/components/breadcrumb",
+        "/docs/components/tree",
+        "/docs/components/separator",
+        "/docs/components/scroll-area",
+        "/docs/components/resizable",
+        "/docs/components/collapsible",
+        "/docs/components/accordion",
+        "/docs/components/card",
+        "/docs/components/carousel",
+        "/docs/components/waterfall",
+        "/docs/components/icon",
+        "/docs/components/badge",
+        "/docs/components/kbd",
+        "/docs/components/avatar",
+        "/docs/components/meter",
+        "/docs/components/countdown",
+        "/docs/components/timeline",
+        "/docs/components/heatmap",
+        "/docs/components/matrix",
+        "/docs/components/alert",
+        "/docs/components/skeleton",
+        "/docs/components/empty-state",
+        "/docs/components/loader",
+        "/docs/components/toast",
+        "/docs/components/undo-toast",
+        "/docs/components/announcement-bar",
+        "/docs/components/tooltip",
+        "/docs/components/marquee",
+        "/docs/components/popover",
+        "/docs/components/dialog",
+        "/docs/components/drawer",
+        "/docs/components/float",
+        "/docs/themes",
+        "/docs/themes/generator",
+        "/docs/themes/colors",
+        "/docs/themes/tokens",
+        "/docs/corrections",
       ]);
       // A page is followed by the pages listed below it, and the last of them by the next page.
-      expect(getNeighbours(locale, "/components/input").next?.path).toBe("/components/input/text");
-      expect(getNeighbours(locale, "/components/input/group").next?.path).toBe(
-        "/components/textarea",
+      expect(getNeighbours(locale, "/docs/components/input").next?.path).toBe(
+        "/docs/components/input/text",
       );
-      expect(getNeighbours(locale, "/installation").previous).toBeUndefined();
-      expect(getNeighbours(locale, "/foundation").next?.path).toBe("/foundation/motion");
-      expect(getNeighbours(locale, "/foundation/motion").next?.path).toBe(
-        "/foundation/micro-interactions",
+      expect(getNeighbours(locale, "/docs/components/input/group").next?.path).toBe(
+        "/docs/components/textarea",
       );
-      expect(getNeighbours(locale, "/foundation/micro-interactions").next?.path).toBe(
-        "/foundation/morph",
+      expect(getNeighbours(locale, "/docs").previous).toBeUndefined();
+      expect(getNeighbours(locale, "/docs/installation").previous?.path).toBe("/docs");
+      expect(getNeighbours(locale, "/docs/foundation").next?.path).toBe("/docs/foundation/motion");
+      expect(getNeighbours(locale, "/docs/foundation/motion").next?.path).toBe(
+        "/docs/foundation/micro-interactions",
       );
-      expect(getNeighbours(locale, "/foundation/morph").next?.path).toBe("/foundation/sounds");
-      expect(getNeighbours(locale, "/foundation/sounds").next?.path).toBe("/foundation/shadows");
-      expect(getNeighbours(locale, "/foundation/shadows").next?.path).toBe("/components");
-      expect(getNeighbours(locale, "/themes/tokens").next?.path).toBe("/corrections");
-      expect(getNeighbours(locale, "/corrections").next).toBeUndefined();
+      expect(getNeighbours(locale, "/docs/foundation/micro-interactions").next?.path).toBe(
+        "/docs/foundation/morph",
+      );
+      expect(getNeighbours(locale, "/docs/foundation/morph").next?.path).toBe(
+        "/docs/foundation/sounds",
+      );
+      expect(getNeighbours(locale, "/docs/foundation/sounds").next?.path).toBe(
+        "/docs/foundation/shadows",
+      );
+      expect(getNeighbours(locale, "/docs/foundation/shadows").next?.path).toBe("/docs/components");
+      expect(getNeighbours(locale, "/docs/themes/tokens").next?.path).toBe("/docs/corrections");
+      expect(getNeighbours(locale, "/docs/corrections").next).toBeUndefined();
     }
   });
 
   test("the sub-pages of Input are listed below it and have no entry of their own", () => {
     const components = getNav("en").find((group) => group.id === "components")!;
     const input = components.entries.find(
-      (entry) => entry.type === "page" && entry.page.path === "/components/input",
+      (entry) => entry.type === "page" && entry.page.path === "/docs/components/input",
     );
     expect(input?.type === "page" && input.children.length).toBe(14);
     expect(
       components.entries.some(
-        (entry) => entry.type === "page" && entry.page.path === "/components/input/text",
+        (entry) => entry.type === "page" && entry.page.path === "/docs/components/input/text",
       ),
     ).toBe(false);
   });
@@ -389,24 +397,24 @@ describe("navigation and search", () => {
   test("the sub-pages of Button are listed below it in their own order", () => {
     const components = getNav("en").find((group) => group.id === "components")!;
     const button = components.entries.find(
-      (entry) => entry.type === "page" && entry.page.path === "/components/button",
+      (entry) => entry.type === "page" && entry.page.path === "/docs/components/button",
     );
     const paths =
       button?.type === "page" &&
       button.children.map((child) => (child.type === "page" ? child.page.path : child.id));
     expect(paths).toEqual([
-      "/components/button/icon",
-      "/components/button/stateful",
-      "/components/button/group",
-      "/components/button/float",
-      "/components/button/expanding",
+      "/docs/components/button/icon",
+      "/docs/components/button/stateful",
+      "/docs/components/button/group",
+      "/docs/components/button/float",
+      "/docs/components/button/expanding",
     ]);
   });
 
   test("search puts a page named exactly like the query before pages that only contain it", () => {
     const index = buildSearchIndex("en");
-    expect(searchEntries(index, "icon")[0]?.url).toBe("/en/components/icon");
-    expect(searchEntries(index, "button")[0]?.url).toBe("/en/components/button");
+    expect(searchEntries(index, "icon")[0]?.url).toBe("/en/docs/components/icon");
+    expect(searchEntries(index, "button")[0]?.url).toBe("/en/docs/components/button");
   });
 
   test("the sidebar lists the planned components after the real ones, as entries without pages", () => {
@@ -438,14 +446,14 @@ describe("navigation and search", () => {
 
   test("search finds pages by title and headings by text, in both languages", () => {
     const en = buildSearchIndex("en");
-    expect(searchEntries(en, "icon")[0]?.url).toBe("/en/components/icon");
-    expect(searchEntries(en, "installation")[0]?.url).toBe("/en/installation");
-    expect(searchEntries(en, "shape presets")[0]?.url).toBe("/en/foundation#shapes");
+    expect(searchEntries(en, "icon")[0]?.url).toBe("/en/docs/components/icon");
+    expect(searchEntries(en, "installation")[0]?.url).toBe("/en/docs/installation");
+    expect(searchEntries(en, "shape presets")[0]?.url).toBe("/en/docs/foundation#shapes");
     expect(searchEntries(en, "zzzz")).toEqual([]);
     expect(searchEntries(en, "   ")).toEqual([]);
     const ar = buildSearchIndex("ar");
-    expect(searchEntries(ar, "الايقونة")[0]?.url).toBe("/ar/components/icon");
-    expect(searchEntries(ar, "التثبيت")[0]?.url).toBe("/ar/installation");
+    expect(searchEntries(ar, "الايقونة")[0]?.url).toBe("/ar/docs/components/icon");
+    expect(searchEntries(ar, "التثبيت")[0]?.url).toBe("/ar/docs/installation");
     expect(normalize("إِيقُونَة")).toBe(normalize("ايقونه"));
   });
 });
@@ -511,7 +519,7 @@ describe("install instructions", () => {
     expect(PLANNED).toHaveLength(0);
     for (const locale of LOCALES) {
       expect(renderToStaticMarkup(PlannedList({ locale }))).toBe("");
-      const index = getPages(locale).find((page) => page.path === "/components")!;
+      const index = getPages(locale).find((page) => page.path === "/docs/components")!;
       expect(pageToMarkdown(index)).not.toContain(siteMessages[locale].comingSoon);
       expect(index.headings.map((heading) => heading.text)).not.toContain(
         siteMessages[locale].comingSoon,
@@ -598,12 +606,12 @@ describe("locale routing", () => {
 
   test("paths", () => {
     expect(localePath("ar", "/")).toBe("/ar");
-    expect(localePath("en", "/components/icon")).toBe("/en/components/icon");
+    expect(localePath("en", "/docs/components/icon")).toBe("/en/docs/components/icon");
     expect(localePath("en", "https://example.com")).toBe("https://example.com");
     expect(localePath("en", "/r/icon.json")).toBe("/r/icon.json");
     expect(switchLocalePath("/en", "ar")).toBe("/ar");
-    expect(switchLocalePath("/en/components/icon", "ar")).toBe("/ar/components/icon");
-    expect(switchLocalePath("/ar/themes", "en")).toBe("/en/themes");
+    expect(switchLocalePath("/en/docs/components/icon", "ar")).toBe("/ar/docs/components/icon");
+    expect(switchLocalePath("/ar/docs/themes", "en")).toBe("/en/docs/themes");
   });
 
   test("both locales have the same site message keys, and no empty strings", () => {
@@ -686,18 +694,18 @@ describe("sidebar names of the pages below another page", () => {
   };
 
   test("Button lists Icon, Stateful, Group, Float and Expanding, in that order", () => {
-    expect(labels("en", "/components/button")).toEqual([
+    expect(labels("en", "/docs/components/button")).toEqual([
       "Icon",
       "Stateful",
       "Group",
       "Float",
       "Expanding",
     ]);
-    expect(labels("ar", "/components/button")).toHaveLength(5);
+    expect(labels("ar", "/docs/components/button")).toHaveLength(5);
   });
 
   test("Input lists its types without repeating the word input", () => {
-    expect(labels("en", "/components/input")).toEqual([
+    expect(labels("en", "/docs/components/input")).toEqual([
       "Text",
       "Search",
       "Expanding",
@@ -716,7 +724,7 @@ describe("sidebar names of the pages below another page", () => {
   });
 
   test("the page keeps its full title as the heading", () => {
-    const group = getPages("en").find((page) => page.path === "/components/button/group");
+    const group = getPages("en").find((page) => page.path === "/docs/components/button/group");
     expect(group?.title).toBe("Button Group");
     expect(group?.nav).toBe("Group");
   });

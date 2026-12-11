@@ -1,0 +1,215 @@
+---
+title: Rich Text Editor
+description: A writing field for formatted text that loads when it first shows, with a toolbar of the OKUI Toolbar and Toggles that can also float over the selection, a block menu that opens on a slash, bold, italic, underline, strikethrough, code, headings, bulleted, numbered and task lists, quotes, code blocks, links with a checked address, optional pictures and tables, a direction and an alignment for each paragraph with automatic direction for mixed Arabic and English, undo and redo, Markdown shortcuts and clean paste, a value as HTML, Markdown or JSON written from a strict schema, a character limit and counts, features and toolbar you can cut down, the three looks and three sizes of a field, form support with a required check, and keyboard use with shortcuts shown in tooltips.
+kind: component
+group: components
+order: 9.8
+category: forms
+status: beta
+item: rich-text-editor
+example: rich-text-editor/basic
+related:
+  - /docs/components/textarea
+  - /docs/components/textarea/trigger-menu
+  - /docs/components/toolbar
+  - /docs/components/field
+  - /docs/components/inline-edit
+---
+
+## Usage {/* #usage */}
+
+A Rich Text Editor is for text that needs structure: release notes, comments with lists and links, articles, descriptions that people style, the body of a message. The person writes, selects and formats, and you get back a clean document in the format you store.
+
+- **Use a Rich Text Editor when the text keeps its formatting.** Headings, lists, quotes, code and links are part of what you save, show or send.
+- **Use a [Textarea](/docs/components/textarea) for plain text.** Notes, short descriptions and anything stored as characters need no toolbar and no document model.
+- **Use a [Trigger Menu](/docs/components/textarea/trigger-menu) when the only structure is a mention or a command typed with `@` or `/`.** It works on a Textarea and does not need an editor.
+- **Use an [Inline Edit](/docs/components/inline-edit) for one line that is changed in place.**
+
+Installing Rich Text Editor also installs Foundation, Icon, Button, Input, Menu, Popover, Toggle, Toolbar and Tooltip, and adds the free Hugeicons pack, `@ui-sdk/react`, `@ui-sdk/core` and Tiptap (`@tiptap/core`, `@tiptap/pm`, `@tiptap/starter-kit` and six extensions, all MIT and all pinned to one exact version). It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is three files: `rich-text-editor.tsx`, `lib/okui/rich-text.ts` (formats, tools, cleaning and Markdown, with no browser code) and `lib/okui/rich-text-engine.ts`, the only file that imports Tiptap.
+
+<Callout type="note" title="Loaded when needed">
+  Tiptap is a dynamic import. The editor draws its box and toolbar at once and loads the library,
+  about 130 KB gzipped, when it first mounts, so a page that never shows one never downloads it. The
+  `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { RichTextEditor } from "@/components/okui/rich-text-editor";
+
+<RichTextEditor
+  aria-label="Notes"
+  defaultValue="<p>Hello</p>"
+  onValueChange={(value) => save(value.html)}
+/>;
+```
+
+The editor is a Tiptap (ProseMirror) document with OKUI's own toolbar on the UI SDK Toolbar, so the arrow keys, the single tab stop and the right-to-left reversal are the SDK's. The editing surface has the `textbox` role and `aria-multiline`, and needs a name from a Field label or from `aria-label`.
+
+## API reference {/* #api */}
+
+### RichTextEditor {/* #api-rich-text-editor */}
+
+<PropsTable>
+
+| Prop                                                                      | Type                                                      | Default                          | Description                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`                                                                   | `string` or `RichTextJSON`                                | none                             | The document, for a controlled editor. A string is read as `format`; an object is a JSON document. It is applied again only when it differs from what the editor last reported.                                                                                                                                      |
+| `defaultValue`                                                            | same as `value`                                           | an empty paragraph               | The document before anything is typed, when you do not control it.                                                                                                                                                                                                                                                   |
+| `format`                                                                  | `"html" \| "markdown" \| "json"`                          | `"html"`                         | How a string `value` is read and what a form receives.                                                                                                                                                                                                                                                               |
+| `onValueChange`                                                           | `(value: RichTextValue) => void`                          | none                             | Called after each edit with `{ html, json, markdown, text, empty, words, characters }`. Markdown is worked out when it is read.                                                                                                                                                                                      |
+| `features`                                                                | `RichTextFeature[]`                                       | everything but image and table   | What a document may contain: `bold`, `italic`, `underline`, `strike`, `code`, `subscript`, `superscript`, `link`, `heading`, `bulletList`, `orderedList`, `taskList`, `blockquote`, `codeBlock`, `horizontalRule`, `align`, `direction`, `image`, `table`, `history`. A feature that is off is gone from the schema. |
+| `toolbar`                                                                 | `(RichTextTool \| "\|")[] \| false`                       | every tool of the features       | The controls and their order, with `"\|"` for a separator. `false` has no toolbar. A tool whose feature is off is dropped.                                                                                                                                                                                           |
+| `floatingToolbar`                                                         | `boolean \| RichTextToolbarItem[]`                        | `false`                          | A toolbar that floats over the selected text. `true` gives the block menu, the marks, a link and a quote; an array names the tools. It stands alone with `toolbar={false}` or sits beside the fixed one.                                                                                                             |
+| `slashMenu`                                                               | `boolean`                                                 | `true`                           | The menu of blocks that opens on `/` at the start of a line or after a space: type to narrow, arrows to move, Enter or Tab to choose, Escape to close.                                                                                                                                                               |
+| `blockHint`                                                               | `string`                                                  | "Type / for blocks"              | What an empty line says while the caret is in it. Empty text says nothing.                                                                                                                                                                                                                                           |
+| `onHistoryChange`                                                         | `(state: { canUndo: boolean; canRedo: boolean }) => void` | none                             | Called when undo or redo becomes available or not, for buttons of your own.                                                                                                                                                                                                                                          |
+| `placeholder`                                                             | `string`                                                  | "Write something…"               | What shows while the document is empty.                                                                                                                                                                                                                                                                              |
+| `maxLength`                                                               | `number`                                                  | none                             | The most characters. Typing stops at it, and a paste that does not fit is refused whole.                                                                                                                                                                                                                             |
+| `showCount`                                                               | `boolean`                                                 | `false`                          | Shows the words and the characters under the text. A `maxLength` shows them as a count.                                                                                                                                                                                                                              |
+| `readOnly`, `disabled`                                                    | `boolean`                                                 | `false`                          | Read-only hides the toolbar and keeps the text selectable. Disabled is dimmed and not submitted.                                                                                                                                                                                                                     |
+| `required`, `name`                                                        | `boolean`, `string`                                       | none                             | Form support. `name` submits the document in `format`; `required` blocks an empty submit.                                                                                                                                                                                                                            |
+| `dir`                                                                     | `"auto" \| "ltr" \| "rtl"`                                | `"auto"`                         | The direction of the text. `auto` lets each block follow its first strong letter. The toolbar still sets one on a block.                                                                                                                                                                                             |
+| `variant`                                                                 | `"outline" \| "soft" \| "bare"`                           | `"outline"`                      | The look: an edge and a light fill, a fill with no edge, or no box. A `FieldLookProvider` sets it for every field below it.                                                                                                                                                                                          |
+| `focusRing`                                                               | `boolean`                                                 | `false`                          | Draws the soft halo around the edge while the text has the keyboard focus.                                                                                                                                                                                                                                           |
+| `size`                                                                    | `"sm" \| "default" \| "lg"`                               | `"default"`                      | The text, the padding and the toolbar controls.                                                                                                                                                                                                                                                                      |
+| `minHeight`, `maxHeight`                                                  | `number \| string`                                        | twice the Textarea's             | The writing area's bounds. A number is pixels. It scrolls past the maximum.                                                                                                                                                                                                                                          |
+| `fill`                                                                    | `boolean`                                                 | `false`                          | Takes the height of its container and scrolls inside it.                                                                                                                                                                                                                                                             |
+| `protocols`                                                               | `string[]`                                                | `https`, `http`, `mailto`, `tel` | The protocols a link may have. `javascript:` and `data:` are never accepted.                                                                                                                                                                                                                                         |
+| `onUpload`                                                                | `(file: File) => Promise<string>`                         | none                             | Turns a dropped, pasted or chosen picture into an address. Without it, a picture can only be an address.                                                                                                                                                                                                             |
+| `autoFocus`                                                               | `boolean`                                                 | `false`                          | Focuses the text with the caret at the end when it loads.                                                                                                                                                                                                                                                            |
+| `ref`                                                                     | `RichTextEditorHandle`                                    | none                             | `focus`, `blur`, `clear`, `getValue`, `getHTML`, `getMarkdown`, `getText`, `setValue`, `setHTML`, `setMarkdown`, `insertText`, `undo`, `redo`, `run(tool, argument)`, and the `editor` and `element` once loaded.                                                                                                    |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid` | `string`, `boolean`                                       | none                             | The editing surface's own attributes. A Field supplies the label, description and invalid state.                                                                                                                                                                                                                     |
+
+</PropsTable>
+
+The types `RichTextValue`, `RichTextJSON`, `RichTextFeature`, `RichTextTool`, `RichTextToolbarItem`, `RichTextFormat`, `RichTextAlign` and `RichTextDirection` are exported with the component. The tools are `undo`, `redo`, `block`, `bold`, `italic`, `underline`, `strike`, `code`, `subscript`, `superscript`, `link`, `bulletList`, `orderedList`, `taskList`, `outdent`, `indent`, `blockquote`, `codeBlock`, `horizontalRule`, `align`, `direction`, `image`, `table` and `clear`.
+
+## Writing {/* #writing */}
+
+### The value {/* #value */}
+
+Each change reports the document in every format at once. Store the one you need: HTML to show on a page, Markdown for a repository or a model, JSON to edit later without loss. `value` with `onValueChange` holds the document in your state; `defaultValue` leaves it to the editor.
+
+<ComponentPreview name="rich-text-editor/formats" />
+
+HTML is written from the editor's schema, never copied from what was loaded, so it holds only the tags of the features that are on: no script, no handler, no style, no class. Every link carries `rel="noopener noreferrer nofollow"` and `target="_blank"`, and an address that is not `https`, `http`, `mailto`, `tel`, a path or an anchor is dropped, in the document you load, the text you paste and the link a person types.
+
+### Floating toolbar and block menu {/* #floating */}
+
+`floatingToolbar` puts a small toolbar over the selected text, above it or below where there is no room, and kept inside the editor's width. It stands alone with `toolbar={false}` or sits beside the fixed one. On an empty line the caret shows a hint, and typing `/` at the start of a line or after a space opens the menu of blocks: paragraph, headings, lists, quote, code block, divider and, when they are on, the table. The menu is the UI SDK Trigger Menu reading the editor through an adapter, so its keys, its listbox and what a screen reader hears are the SDK's. Choosing a block removes the slash and what was typed after it.
+
+<ComponentPreview name="rich-text-editor/floating" />
+
+### Your own buttons {/* #history */}
+
+`onHistoryChange` says when undo and redo become available, and the ref runs them, so a page can draw its own buttons.
+
+<ComponentPreview name="rich-text-editor/history" />
+
+### Features and toolbar {/* #features */}
+
+`features` decides what a document may contain, and `toolbar` which controls show and in what order. Content that uses a feature that is off is not lost: a heading pasted into a comment box becomes a paragraph, a list becomes its lines.
+
+<ComponentPreview name="rich-text-editor/toolbar" />
+
+### Markdown as you type {/* #markdown */}
+
+Typing `# `, `## `, `- `, `1. `, `[ ] `, `> `, three backticks, `---` or `**bold**` makes the block or the mark. Pasting plain text that looks like Markdown reads it as Markdown, and pasting from Word, Google Docs or a web page keeps the structure and drops the rest.
+
+### Links {/* #links */}
+
+The link tool opens a small panel with the address and, on a collapsed selection, the text. The address is checked: a bare host gets `https://`, an email address becomes `mailto:`, and a problem is written in the panel, not thrown. The tool shows pressed on a link and the panel then offers to remove it. Typing or pasting an address makes a link by itself.
+
+### Direction and alignment {/* #direction */}
+
+With `dir="auto"` each block follows its first strong letter, so an Arabic paragraph, an English one and a mix sit in one document, each the way it reads, and a list marker lands on the side its text starts. The toolbar sets `ltr` or `rtl` on the blocks in the selection, and the same button sets it back to automatic. Alignment is `start`, `center`, `end` or `justify`, so it follows the direction of the paragraph.
+
+<ComponentPreview name="rich-text-editor/direction" />
+
+### Pictures and tables {/* #media */}
+
+Both are off until you list `image` or `table` in `features`. A picture is an address, or a file when you give `onUpload`: a dropped, pasted or chosen file is sent to your function and the address it returns is what goes in the document. A file is never embedded as data. The table menu inserts a table and adds or deletes rows and columns.
+
+<ComponentPreview name="rich-text-editor/media" />
+
+### Limit and counts {/* #limit */}
+
+<ComponentPreview name="rich-text-editor/limit" />
+
+## Looks {/* #looks */}
+
+`variant` and `focusRing` have the same names and meaning as on the other fields, and a `FieldLookProvider` sets them for a whole form.
+
+<ComponentPreview name="rich-text-editor/looks" />
+
+### Height {/* #height */}
+
+<ComponentPreview name="rich-text-editor/height" />
+
+### States {/* #states */}
+
+<ComponentPreview name="rich-text-editor/states" />
+
+## In a form {/* #form */}
+
+With a `name` the document is submitted in `format`. `required` blocks an empty one with the browser's own message, and a Field shows it with `FieldError`.
+
+<ComponentPreview name="rich-text-editor/form" />
+
+## With a ref {/* #controller */}
+
+<ComponentPreview name="rich-text-editor/controller" />
+
+## Keyboard {/* #keyboard */}
+
+Shortcuts use `mod`: Command on Apple platforms, Control elsewhere. Each is shown in the tooltip of its tool.
+
+| Key                                         | Does                                                                                                             |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `mod+B`, `mod+I`, `mod+U`, `mod+Shift+X`    | Bold, italic, underline, strikethrough.                                                                          |
+| `mod+E`, `mod+,`, `mod+.`                   | Inline code, subscript, superscript.                                                                             |
+| `mod+K`                                     | Opens the link panel.                                                                                            |
+| `mod+Shift+8`, `mod+Shift+7`, `mod+Shift+9` | Bulleted, numbered and task list.                                                                                |
+| `mod+Shift+B`, `mod+Alt+C`                  | Quote, code block.                                                                                               |
+| `mod+Alt+D`                                 | Turns the block to the other direction.                                                                          |
+| `mod+Z`, `mod+Shift+Z`, `mod+Y`             | Undo and redo.                                                                                                   |
+| `Tab`, `Shift+Tab`                          | In a list, indent and outdent; elsewhere, leave the editor.                                                      |
+| `/`                                         | At the start of a line or after a space, opens the block menu.                                                   |
+| `Enter`, `Backspace`                        | On an empty list item or quote, leave it; at the start of a heading, quote or item, turn it back to a paragraph. |
+| `Alt+F10`                                   | Moves focus into the toolbar, the floating one while it shows. `Escape` returns it to the text.                  |
+| `←` `→` in the toolbar                      | Move between tools, reversed in a right-to-left page.                                                            |
+
+## Accessibility {/* #accessibility */}
+
+- The editing surface has the `textbox` role, `aria-multiline`, a name from `aria-label` or the Field label, and `aria-readonly` and `aria-invalid` when they apply.
+- The toolbar is a UI SDK Toolbar: one tab stop, arrow keys between tools, and toggles with `aria-pressed`. Pressing a tool with the mouse never takes focus from the text.
+- The block menu is a listbox wired to the text with `aria-controls` and `aria-activedescendant`, and its count is said once typing pauses. The floating toolbar is a `toolbar` of toggles with `aria-pressed`.
+- A polite status says what a tool did: "Bold: on", "Link added", and when the limit is reached.
+- Tab leaves the editor, except in a list or a table where it indents or moves between cells.
+- The text and the links are 4.5:1 and the edge and the focus mark 3:1, in light and dark, and a link is underlined so color is never the only mark.
+
+## Motion and responsive behavior {/* #motion */}
+
+The floating toolbar and the block menu fade in and out, and with reduced motion they appear and disappear without a transition. Both open in the top layer of the page, so the edge of the editor, a scrolling area or a dialog never cuts them, and they flip above or below the text to stay in view. The fixed toolbar wraps onto more rows in a narrow editor.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The toolbar order, the arrow keys, the list indent and the direction of each block follow what is written, and the Arabic digits, the Arabic comma and mixed English words keep their place. A fixed `dir` makes every block read that way.
+
+## FAQ {/* #faq */}
+
+### Does the editor add a large dependency? {/* #faq-1 */}
+
+It adds Tiptap, about 130 KB gzipped, which loads only when an editor first mounts. A page without an editor never downloads it. The packages are pinned to one version.
+
+### Is the HTML safe to show? {/* #faq-2 */}
+
+It is written from a strict schema, so only the tags of the features that are on can come out, and links and pictures pass an address check. Still keep your own server-side rule for stored content, as for any HTML.
+
+### How do I load Markdown or JSON? {/* #faq-3 */}
+
+Set `format="markdown"` and pass the string, or pass a JSON document as `value` or `defaultValue`. Both go through the same cleaning as HTML.
+
+### Can people mention others with @? {/* #faq-4 */}
+
+Not built in. The `/` menu is the UI SDK Trigger Menu on an adapter of the editor, and the `editor` on the ref is the Tiptap editor, so a second trigger such as `@` can be added the same way; use a Textarea with a Trigger Menu, or a Mention Input, when mentions are all you need.

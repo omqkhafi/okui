@@ -1,0 +1,322 @@
+---
+title: Tree
+description: "A Tree shows a hierarchy of files, pages or choices with branches that open and close, from items or file paths or from parts, with the full keyboard of the WAI-ARIA tree pattern, single, multiple or no selection, checkboxes with a mixed state, children loaded on demand, links, disabled rows, a controller, three sizes and indent guides."
+kind: component
+group: components
+order: 24
+category: navigation
+status: beta
+item: tree
+example: tree/overview
+related:
+  - /docs/components/accordion
+  - /docs/components/collapsible
+  - /docs/components/checkbox
+---
+
+## Usage {/* #usage */}
+
+A Tree is for items that have children: files in folders, pages in a docs sidebar, permissions in groups. A branch opens and closes with its arrow or its row, the whole tree is one tab stop, and the arrow keys move between the rows that show. A screen reader hears the `tree` pattern: every row says its level and its place among its siblings, and a branch says whether it is open.
+
+Installing Tree also installs Foundation, Icon and Feedback and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `tree.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Tree } from "@/components/okui/tree";
+
+const items = [
+  {
+    value: "src",
+    label: "src",
+    children: [{ value: "src/index.ts", label: "index.ts" }],
+  },
+  { value: "package.json", label: "package.json" },
+];
+
+<Tree aria-label="Project files" items={items} icons />;
+```
+
+Give the tree an accessible name with `aria-label` or `aria-labelledby`, and every item a unique `value`. A tree with no name warns once in development. `items` is the whole hierarchy, closed branches included, so keyboard navigation, counts and a controller know every row. For file paths pass `paths`, and for a layout of your own pass the parts as children.
+
+```tsx
+import {
+  Tree,
+  TreeGroup,
+  TreeItem,
+  TreeItemIcon,
+  TreeItemIndicator,
+  TreeItemLabel,
+  TreeItemText,
+} from "@/components/okui/tree";
+
+<Tree aria-label="Project files">
+  <TreeItem value="src">
+    <TreeItemLabel>
+      <TreeItemIndicator />
+      <TreeItemText>src</TreeItemText>
+    </TreeItemLabel>
+    <TreeGroup>
+      <TreeItem value="src/index.ts">
+        <TreeItemLabel>
+          <TreeItemText>index.ts</TreeItemText>
+        </TreeItemLabel>
+      </TreeItem>
+    </TreeGroup>
+  </TreeItem>
+</Tree>;
+```
+
+## API reference {/* #api */}
+
+### Tree {/* #api-tree */}
+
+The props of Tree. It also takes the options of the UI SDK tree that are listed here, and the props of a `div`.
+
+<PropsTable>
+
+| Prop                    | Type                                              | Default                   | Description                                                                                                                                                |
+| ----------------------- | ------------------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`                 | `TreeNode[]`                                      | none                      | The items as data: each a `value`, a `label` and, for a branch, `children`. Draws the rows when there are no children, and gives the tree its whole shape. |
+| `paths`                 | `string[]`                                        | none                      | Items from file paths: each folder becomes a branch, folders first. A path ending in `/` is an empty folder.                                               |
+| `mode`                  | `"single" \| "multiple" \| "none"`                | `"single"`                | How many rows can be selected.                                                                                                                             |
+| `value`, `defaultValue` | `string \| null`, or `string[]` with `multiple`   | none                      | The selected value, controlled or at first.                                                                                                                |
+| `onValueChange`         | `(value, details) => void`                        | none                      | Runs when the selection wants to change. `details.reason` says why, and `details.cancel()` stops it.                                                       |
+| `activation`            | `"manual" \| "automatic"`                         | `"manual"`                | With one row selectable, whether moving focus selects it. Manual waits for Enter, Space or a press.                                                        |
+| `expanded`              | `string[]`                                        | none                      | The open branches, controlled. `defaultExpanded` sets them at first, and the ancestors of `current` are added.                                             |
+| `onExpandedChange`      | `(expanded, details) => void`                     | none                      | Runs when branches want to open or close.                                                                                                                  |
+| `expandOnPress`         | `boolean`                                         | `true`                    | Whether pressing a branch's row opens or closes it. Its arrow always does.                                                                                 |
+| `checkable`             | `boolean`                                         | `false`                   | Gives every row a checkbox that is kept apart from the selection.                                                                                          |
+| `checked`               | `string[]`                                        | none                      | The checked values, as `checkStrategy` reports them. `defaultChecked` sets them at first, and a branch stands for everything in it.                        |
+| `onCheckedChange`       | `(checked, details) => void`                      | none                      | Runs when checkboxes want to change.                                                                                                                       |
+| `checkStrategy`         | `"leaf" \| "trunk" \| "branch" \| "independent"`  | `"leaf"`                  | Which rows the checked list names. `independent` has no cascade.                                                                                           |
+| `onAction`              | `(value, details) => unknown`                     | none                      | Runs when a row is pressed or Enter is pressed on it, apart from selecting it. Return a Promise to mark the row pending until it settles.                  |
+| `pendingAnnouncement`   | `string`                                          | "Loading" in the language | What a screen reader hears once an action has been pending for a second.                                                                                   |
+| `loadChildren`          | `(value, { signal }) => void \| Promise<unknown>` | none                      | Loads a branch's children the first time it opens while it has none.                                                                                       |
+| `current`               | `string \| null`                                  | none                      | The row of the current page: `aria-current="page"`, the first tab stop, and its ancestors open.                                                            |
+| `onHighlight`           | `(value, { index }) => void`                      | none                      | Runs when the keyboard moves focus to a row, with its place among the rows that show. A virtualized list scrolls it into view here.                        |
+| `disabled`              | `boolean`                                         | `false`                   | Disables every row. Rows stay focusable unless `focusableWhenDisabled` is `false`.                                                                         |
+| `focusableWhenDisabled` | `boolean`                                         | `true`                    | Whether disabled rows take focus, so a screen reader still finds them.                                                                                     |
+| `keepMounted`           | `boolean`                                         | `false`                   | Keeps the groups of closed branches in the page, hidden.                                                                                                   |
+| `hiddenUntilFound`      | `boolean`                                         | `false`                   | Keeps them as `hidden="until-found"`, so the browser's find in page matches their text and opens them.                                                     |
+| `announcement`          | `(change) => string \| null`                      | the language of the page  | What a screen reader hears when a branch opens, closes, starts loading or fails to load.                                                                   |
+| `controller`            | `TreeController`                                  | none                      | Drives the tree from anywhere. Create one with `createTreeController()`.                                                                                   |
+| `size`                  | `"sm" \| "default" \| "lg"`                       | `"default"`               | The height of a row, its icons and the indent of a level.                                                                                                  |
+| `guides`                | `boolean`                                         | `false`                   | Draws a line down each open branch, at the arrow of its parent.                                                                                            |
+| `icons`                 | `boolean`                                         | `false`                   | With `items` or `paths`, a folder for a branch and a file for a leaf, unless an item brings its own `icon`.                                                |
+| `className`             | `string`                                          | none                      | Added to the root.                                                                                                                                         |
+| `children`              | `ReactNode`                                       | the rows of `items`       | Your own layout, from the parts below.                                                                                                                     |
+
+</PropsTable>
+
+### The items {/* #api-items */}
+
+Each object in `items` is a `TreeNode`: the data of the UI SDK tree, and what OKUI draws with it.
+
+<PropsTable>
+
+| Field      | Type         | Description                                                                              |
+| ---------- | ------------ | ---------------------------------------------------------------------------------------- |
+| `value`    | `string`     | Identifies the row. Unique in the tree, and what `value`, `expanded` and `checked` list. |
+| `label`    | `string`     | The text of the row, and what typing to find matches.                                    |
+| `children` | `TreeNode[]` | Makes it a branch. An empty array is a branch whose children load when it first opens.   |
+| `disabled` | `boolean`    | The row cannot be selected, checked, opened or run. It keeps focus.                      |
+| `href`     | `string`     | Makes the row a link to this address.                                                    |
+| `icon`     | `ReactNode`  | An icon before the text. It is decoration: the text is the name.                         |
+| `openIcon` | `ReactNode`  | The icon of a branch while it is open.                                                   |
+| `end`      | `ReactNode`  | Something at the end of the row, such as a count.                                        |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part                | Takes                                          | What it is                                                                                                                                           |
+| ------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TreeItem`          | `value`, `branch`, `disabled`, `label`         | A row and everything under it. `branch` makes one whose children load later. `label` is the text typing to find matches, when the label is not text. |
+| `TreeItemLabel`     | `leafSpace`, `render`, `className`             | The row: it names the item. It keeps the room of an arrow on a row that is not a branch, and shows a spinner at its end while an action is pending.  |
+| `TreeItemIndicator` | `className`, `children`                        | The arrow. While the branch loads it is a spinner, and after a failed load a retry arrow. A function of the item's state replaces it.                |
+| `TreeItemCheckbox`  | `className`                                    | The look of the checkbox, with `checkable`: checked, unchecked or mixed.                                                                             |
+| `TreeItemIcon`      | `icon`, `openIcon`                             | An icon in a row. With `openIcon` it swaps as the branch opens.                                                                                      |
+| `TreeItemText`      | `className`                                    | The text of the row, cut with an ellipsis when it is too long.                                                                                       |
+| `TreeGroup`         | `keepMounted`, `hiddenUntilFound`, `className` | The children of a branch. It is in the page while the branch is open and while it animates closed.                                                   |
+| `TreeItems`         | `items`                                        | Draws data items as rows. The tree uses it for `items` and `paths`; it is there for a layout that keeps OKUI's rows.                                 |
+
+</PropsTable>
+
+Every part also takes the props of the UI SDK part it is built on, and `TreeItemLabel` and `TreeItemIndicator` take children that are a function of the item's state: `expanded`, `selected`, `checked`, `disabled`, `branch`, `level`, `current`, `loading`, `failed` and `pending`.
+
+### Controller and helpers {/* #api-controller */}
+
+`createTreeController()` makes a controller to pass as `controller`. It opens and closes branches (`expand`, `collapse`, `toggle`, `expandAll`, `collapseAll`, `setExpanded`), changes the selection and the checks (`setValue`, `setChecked`), reads them (`getValue`, `getChecked`, `getExpanded`, `isExpanded`, `checkedState`), and moves focus (`focus`, and `reveal`, which opens a row's ancestors, scrolls it into view and focuses it). A call that a change callback cancels returns `false`.
+
+The module also exports `treeFromPaths(paths)`, the data that `paths` draws, `visibleTreeRows(items, expanded)`, the open branches flattened into rows for a virtualized list, and `treeCheckedStates` and `toggleTreeChecked`, which compute the checked, unchecked and mixed states of a tree.
+
+### Styling {/* #api-styling */}
+
+The root sets `--ok-tree-row`, the height of a row, `--ok-tree-icon`, the size of an icon, and `--ok-tree-indent`, the indent of a level; the size sets them, and a class on the root can change one, `className="[--ok-tree-indent:2rem]"`. UI SDK sets `--tree-level` on every row, which is what the padding of a row reads, and `--tree-group-height` on a group while it animates. Style a state from the data attributes of the label: `data-selected`, `data-current`, `data-expanded`, `data-disabled`, `data-loading`, `data-failed` and `data-pending`. Every part has a `data-slot`, such as `tree-label`. A row takes the radius of a control, so the shape setting of the theme reaches it.
+
+## Overview {/* #overview */}
+
+Pass `items` and the tree draws the rows. A press on a branch opens or closes it, a press on a leaf selects it, and `defaultExpanded` and `defaultValue` set where it starts.
+
+<ComponentPreview name="tree/overview" />
+
+## File paths {/* #paths */}
+
+`paths` is for a file explorer: folders become branches and sort before files, and a path that ends in `/` is an empty folder. Selection and running a row are separate. This example sets `activation="automatic"`, so the arrow keys select a file, and Enter runs `onAction`; a Promise from it marks the row pending, which shows a spinner, until it settles.
+
+<ComponentPreview name="tree/paths" />
+
+## Selection {/* #selection */}
+
+`mode="single"`, the default, has a value that is one string or `null`. `"multiple"` makes it a list, and `"none"` is for rows that only open, run an action or follow a link. With `activation="automatic"` the arrow keys select as they move.
+
+### Multiple {/* #selection-multiple */}
+
+Ctrl or Cmd with a click adds one row, Shift extends a range, Shift with the arrow keys extends from the focus, and Ctrl or Cmd with A selects every row that shows. This example sets `expandOnPress` to `false`, so pressing Inbox selects it and leaves opening to its arrow and the arrow keys.
+
+<ComponentPreview name="tree/multiple" />
+
+## Checkboxes {/* #checkboxes */}
+
+`checkable` gives every row a checkbox, with its own value apart from the selection. Checking a branch checks everything in it, a branch with only some of it checked is mixed, and a disabled row keeps its check. Space checks the focused row, and pressing the checkbox does too. With `mode="none"` a press on a row only checks it.
+
+<ComponentPreview name="tree/checkboxes" />
+
+### Check strategy {/* #checkboxes-strategy */}
+
+`checkStrategy` chooses what the checked list names: `leaf` the checked leaves (the default), `trunk` the outermost fully checked rows, `branch` every fully checked row, and `independent` each row on its own, with no cascade. The checks are the same; the list is not.
+
+<ComponentPreview name="tree/check-strategy" />
+
+## Links {/* #links */}
+
+For a navigation tree set `mode="none"` and give rows an `href`: the label is rendered as a link. `current` is the row of the page you are on: it gets `aria-current="page"`, its ancestors open, and it takes the tab stop. Update it when your route changes. A tree written from parts knows a row only once it renders, and a closed branch does not render its children, so use `items`, list the ancestors in `defaultExpanded`, or set `keepMounted`.
+
+<ComponentPreview name="tree/links" />
+
+## Disabled {/* #disabled */}
+
+A disabled row cannot be selected, checked, opened or run, and stays focusable so a screen reader finds it. `focusableWhenDisabled={false}` makes the arrow keys skip disabled rows, and `disabled` on the tree disables every row. A disabled `fieldset` around the tree does the same.
+
+<ComponentPreview name="tree/disabled" />
+
+## Loading children {/* #lazy */}
+
+Give a branch an empty `children` (or `branch` on a `TreeItem`) and `loadChildren` runs the first time it opens. The arrow becomes a spinner, the branch opens once the Promise resolves, and a screen reader hears that it is loading. Use the `signal` to cancel the request; opening the branch again while it loads cancels it. A rejection shows a retry arrow, is announced, and the next press tries again.
+
+<ComponentPreview name="tree/lazy" />
+
+## Controlled {/* #controlled */}
+
+The selection, the open branches and the checks are three separate values. Pass `value`, `expanded` or `checked` with its change callback to control it, or `defaultValue`, `defaultExpanded` or `defaultChecked` to start from one. Calling `details.cancel()` in a callback refuses the change.
+
+<ComponentPreview name="tree/controlled" />
+
+## Controller {/* #controller */}
+
+A controller opens or closes branches, changes the selection and the checks, and moves focus from outside the tree. `reveal` opens a row's ancestors, scrolls it into view and focuses it. Pass `items`, as this example does, so the controller knows the rows inside closed branches.
+
+<ComponentPreview name="tree/controller" />
+
+## Sizes {/* #sizes */}
+
+`size` sets the height of a row, its icons and the indent of a level: `sm`, `default` or `lg`. On a touch screen a row is never shorter than 44 px.
+
+<ComponentPreview name="tree/sizes" />
+
+## Guides {/* #guides */}
+
+`guides` draws a line down each open branch, at the arrow of its parent, which keeps a deep tree easy to follow.
+
+<ComponentPreview name="tree/guides" />
+
+## Icons {/* #icons */}
+
+`icons` draws a folder for a branch and a file for a leaf. An item can bring its own `icon`, an `openIcon` for while a branch is open, and `end`, which sits at the end of the row. The icons are decoration: the text is the name of the row.
+
+<ComponentPreview name="tree/icons" />
+
+## Your own layout {/* #compose */}
+
+Put the parts together yourself. A row that is not a branch keeps the room of an arrow on its own, so the texts line up; set `leafSpace={false}` on its label to turn that off.
+
+<ComponentPreview name="tree/compose" />
+
+## Virtualized {/* #virtualized */}
+
+For thousands of rows keep `items` on the tree, flatten the open branches with `visibleTreeRows(items, expanded)`, and render only the rows near the viewport, each placed at its index. The tree still reports the right level, size and position of every row on a flat list. `onHighlight` tells you the row the keyboard moved to, so you can scroll it in before it is rendered.
+
+<ComponentPreview name="tree/virtualized" />
+
+## Find in page {/* #find-in-page */}
+
+`hiddenUntilFound` keeps closed groups in the page as `hidden="until-found"`, so the browser's Find in page can match a hidden row and open the branches above it. Use `keepMounted` when you only need closed content to stay in the page.
+
+<ComponentPreview name="tree/find-in-page" />
+
+## In context {/* #context */}
+
+### Permissions of a role {/* #context-permissions */}
+
+A role's permissions as a checklist: checking a group grants all of it, a group with only some of it granted is mixed, and the count follows the checks.
+
+<ComponentPreview name="tree/context-permissions" />
+
+## Keyboard {/* #keyboard */}
+
+The tree is one tab stop. Tab enters at the current page, the selected row or the first row, and returns to the row focused last.
+
+| Key                                            | What it does                                                       |
+| ---------------------------------------------- | ------------------------------------------------------------------ |
+| <kbd>↓</kbd> / <kbd>↑</kbd>                    | Focuses the next or previous row that shows.                       |
+| <kbd>→</kbd> (<kbd>←</kbd> in RTL)             | Opens a closed branch, or moves to the first child of an open one. |
+| <kbd>←</kbd> (<kbd>→</kbd> in RTL)             | Closes an open branch, or moves to the parent.                     |
+| <kbd>Home</kbd> / <kbd>End</kbd>               | Focuses the first or last row that shows.                          |
+| <kbd>Alt</kbd> + <kbd>→</kbd> / <kbd>←</kbd>   | Opens or closes a branch and everything inside it.                 |
+| <kbd>\*</kbd>                                  | Opens every branch beside the focused row.                         |
+| <kbd>Enter</kbd>                               | Selects the row and runs its action, or follows its link.          |
+| <kbd>Space</kbd>                               | Checks the row when the tree is checkable, otherwise selects it.   |
+| <kbd>Shift</kbd> + <kbd>↓</kbd> / <kbd>↑</kbd> | Extends a multiple selection.                                      |
+| <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>A</kbd>  | Selects the rows that show, with multiple selection.               |
+| Typing                                         | Focuses the next row whose label starts with the text.             |
+
+## Accessibility {/* #accessibility */}
+
+- It follows the WAI-ARIA tree view pattern: `role="tree"` with `treeitem` rows that carry `aria-level`, `aria-setsize` and `aria-posinset`, `aria-expanded` on branches, `aria-selected` when rows can be selected, `aria-checked` (with `mixed`) when the tree is checkable, and `aria-current="page"` on the current row. The children of a branch are in a `group`.
+- Name the tree with `aria-label` or `aria-labelledby`. A tree with neither warns once in development.
+- Icons and the arrow are decoration. The text is the name, and the checkbox is the look of the state a screen reader hears from the row.
+- A screen reader hears when a branch starts loading or fails, and on Apple platforms when a branch opens or closes, in the language of the page. `announcement` changes the words.
+- Focus is drawn inside the row, in the ring color of the theme, and a selected row is told apart by more than color: it carries `aria-selected`, and in forced colors it takes the highlight colors.
+- A row is at least 44 px tall for a touch pointer.
+- The arrow turns and a group's height animates, and both stand still under reduced motion.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the indent grows from the right, the arrow turns the other way, the guides sit at the right, and the keys swap: the right arrow closes a branch and the left arrow opens it.
+
+## FAQ {/* #faq */}
+
+### Can I drag rows to reorder or nest them? {/* #faq-1 */}
+
+Not in this component. The UI SDK tree has no drag and drop of its own: it offers reordering as a separate behavior in `@ui-sdk/core`, which is built into a component of your own, and OKUI does not ship that yet. To move rows today, keep the hierarchy in state and change it from buttons or a menu.
+
+### How do I load the children of a branch from a server? {/* #faq-2 */}
+
+Give the branch an empty `children` and pass `loadChildren`. It runs the first time the branch opens, shows a spinner in the arrow, and opens the branch once the Promise resolves; put the loaded rows into the `items` you pass. If it rejects, the arrow becomes a retry arrow and the next press tries again.
+
+### What is the difference between selecting a row and checking it? {/* #faq-3 */}
+
+They are two values. Selection is the row you are on, or the rows you picked, and has `mode`; a check is the box, belongs to `checkable`, and cascades through a branch. Use `mode="none"` with `checkable` for a checklist, and `mode` alone for a navigation or a picker.
+
+### How do I make the rows links? {/* #faq-4 */}
+
+Give an item an `href`, or render its label as `<a>` with `render`, and set `mode="none"`. A link in a label leaves the tab order to its row, so the tree stays one tab stop. Mark the page you are on with `current`.
+
+### Does it work with thousands of rows? {/* #faq-5 */}
+
+Yes, by rendering only the rows near the viewport: flatten the open branches with `visibleTreeRows`, keep `items` on the tree, and place each row at its index. The Virtualized example has ten thousand rows.

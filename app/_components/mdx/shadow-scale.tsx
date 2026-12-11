@@ -44,7 +44,7 @@ function Scope({
 }) {
   return (
     <section
-      className={`${mode} flex flex-col gap-4 overflow-hidden rounded-xl border border-border bg-background px-5 pt-5 pb-12 text-foreground`}
+      className={`${mode} ok-lit flex flex-col gap-4 overflow-hidden rounded-xl border border-border bg-background px-5 pt-5 pb-12 text-foreground`}
       data-ok-scope=""
       aria-label={label}
     >
@@ -235,7 +235,7 @@ export function ShadowUses({ locale }: { locale: Locale }) {
                 ) : (
                   <ul className="m-0 flex list-none flex-col gap-1 p-0">
                     {level.uses.map((use) => {
-                      const page = getPageByPath(locale, `/components/${use.component}`);
+                      const page = getPageByPath(locale, `/docs/components/${use.component}`);
                       return (
                         <li key={`${use.component}:${use.part[0]}`} className="text-xs">
                           {page ? (

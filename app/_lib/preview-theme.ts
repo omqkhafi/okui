@@ -27,7 +27,8 @@ async function build(base: PreviewBase, accent: PreviewAccent | null) {
         (name) => `--${name}:${tokens[name]};`,
       ),
     ].join("");
-  const at = ".stage-canvas[data-ok-colors]";
+  // A canvas, or the box the home page puts around itself to wear the theme as a whole.
+  const at = ":is(.stage-canvas, .site-look)[data-ok-colors]";
   // Light by default, dark under a dark page or a canvas forced dark, and light again where the
   // canvas is forced light inside a dark page: the last rule wins on equal specificity.
   return [

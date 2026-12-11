@@ -13,6 +13,7 @@ import {
   buttonGroupVariants,
   buttonVariants,
 } from "../../registry/okui/components/button";
+import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import { ar, en } from "../../registry/okui/lib/messages";
 import { over, rgbContrast, toRgb, type Rgb } from "./helpers/color";
 import { readStyle, root } from "./helpers/files";
@@ -158,7 +159,7 @@ describe("touch hit area", () => {
 type Fill = { token: string; alpha: number } | null;
 const PAINT: Record<(typeof VARIANTS)[number], { text: string; fill: Fill }> = {
   default: { text: "primary-foreground", fill: { token: "primary", alpha: 1 } },
-  outline: { text: "foreground", fill: { token: "background", alpha: 1 } },
+  outline: { text: "foreground", fill: { token: "card", alpha: 1 } },
   secondary: { text: "secondary-foreground", fill: { token: "secondary", alpha: 1 } },
   ghost: { text: "foreground", fill: null },
   destructive: { text: "destructive", fill: { token: "destructive", alpha: 0 } },
@@ -207,13 +208,6 @@ describe("contrast, computed from the tokens", () => {
         expect(rgbContrast(ring, toRgb(modes[mode][`--${page}`] ?? ""))).toBeGreaterThanOrEqual(3);
       }
     });
-
-    test(`${mode}: the outline border is at least 3:1 against the page`, () => {
-      const border = toRgb(modes[mode]["--border-strong"] ?? "");
-      expect(rgbContrast(border, toRgb(modes[mode]["--background"] ?? ""))).toBeGreaterThanOrEqual(
-        3,
-      );
-    });
   }
 
   test("the ripple token is a light touch", () => {
@@ -225,6 +219,31 @@ describe("contrast, computed from the tokens", () => {
 });
 
 describe("source rules", () => {
+  test("an outline button follows the look of the fields around it, and no other variant does", () => {
+    const under = (look: "soft" | "bare", variant: "outline" | "default") =>
+      renderToStaticMarkup(
+        <FieldLookProvider variant={look}>
+          <Button variant={variant}>Save</Button>
+        </FieldLookProvider>,
+      );
+    const soft = under("soft", "outline");
+    expect(soft).toContain('data-look="soft"');
+    expect(soft).toContain("bg-muted");
+    expect(soft).toContain("border-transparent");
+    expect(soft).not.toContain("shadow-xs");
+    const bare = under("bare", "outline");
+    expect(bare).toContain("bg-transparent");
+    expect(bare).not.toContain("bg-card");
+    expect(under("soft", "default")).not.toContain("data-look");
+    expect(under("soft", "default")).toContain("bg-primary");
+  });
+
+  test("the outline variant is the outline look of a field: hairline, card fill, light shadow", () => {
+    const html = renderToStaticMarkup(<Button variant="outline">Save</Button>);
+    for (const name of ["border-border", "bg-card", "shadow-xs"]) expect(html).toContain(name);
+    expect(html).not.toContain("border-strong");
+  });
+
   test("starts with SPDX and keeps the adapted MIT notice", () => {
     expect(source.startsWith("// SPDX-License-Identifier: Apache-2.0\n")).toBe(true);
     expect(source).toContain("Copyright (c) 2023 shadcn");

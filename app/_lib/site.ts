@@ -5,7 +5,7 @@
 export const SITE_URL = "https://ui.omqkhafi.dev";
 export const SITE_NAME = "OKUI";
 export const SITE_DESCRIPTION =
-  "An Arabic-first shadcn registry on UI SDK, complete in RTL, installed as source with nothing on npm.";
+  "A shadcn registry of finished components on UI SDK, with motion, themes and full RTL built in, installed as source with nothing on npm.";
 
 export const GITHUB_ORG_URL = "https://github.com/omqkhafi";
 export const REPO_URL = `${GITHUB_ORG_URL}/okui`;

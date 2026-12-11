@@ -1,0 +1,731 @@
+---
+title: شريط التمرير
+nav: شريط التمرير
+description: يختار شريط التمرير (Slider) رقمًا أو نطاقًا بسحب مقبض على شريط أو الضغط على الشريط أو بمفاتيح الأسهم، مع أي عدد من المقابض لا يتجاوز أحدها الآخر، وشكل عمودي، وفقاعة للقيمة، وعلامات وتسميات، وخطوة وحدود، ومسافة دنيا بين المقابض، ومقبض يبقى داخل الشريط، وتنسيقات بلغة الصفحة، واستدعاء عند الاعتماد، ومتحكّم، وإرسال مع النموذج.
+kind: component
+group: components
+order: 14
+category: forms
+status: beta
+item: slider
+example: slider/overview
+related:
+  - /docs/components/field
+  - /docs/components/switch
+  - /docs/components/input/number
+---
+
+## الاستخدام {/* #usage */}
+
+يختار Slider رقمًا على مقياس، مثل مستوى الصوت، أو نطاقًا، مثل السعر: مقبض يُسحب، وضغطة على الشريط للقفز، ومن لوحة المفاتيح الأسهم وPage Up وPage Down وHome وEnd. وكل مقبض مُدخل `range` أصلي، فيضبطه قارئ الشاشة بإيماءاته. وللرقم الدقيق الذي يكتبه الشخص استعمل [حقل إدخال](/docs/components/input/number).
+
+يثبّت تثبيت Slider معه Foundation ويضيف `@ui-sdk/react` و`@ui-sdk/core`. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. والعنصر ملف واحد، `slider.tsx`.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import { Field, FieldLabel } from "@/components/okui/field";
+import { Slider } from "@/components/okui/slider";
+
+<Field>
+  <FieldLabel>Volume</FieldLabel>
+  <Slider defaultValue={50} showValue />
+</Field>;
+```
+
+أعطه رقمًا، أو مصفوفة لنطاق، فيرسم الشريط والتعبئة ومقبضًا لكل رقم. وسمِّه بـ`FieldLabel` داخل `Field`، أو بـ`aria-label`. ويسمّي النطاق مقبضيه «الحد الأدنى» و«الحد الأقصى»، أو بـ`thumbLabels`.
+
+ولتخطيط خاص مرّر الأجزاء أبناءً بدلًا من ذلك.
+
+```tsx
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderThumb,
+  SliderTrack,
+  SliderValue,
+} from "@/components/okui/slider";
+
+<Slider defaultValue={[20, 80]}>
+  <SliderValue />
+  <SliderControl>
+    <SliderTrack>
+      <SliderIndicator />
+      <SliderThumb index={0} aria-label="From" />
+      <SliderThumb index={1} aria-label="To" />
+    </SliderTrack>
+  </SliderControl>
+</Slider>;
+```
+
+## مرجع الواجهة {/* #api */}
+
+### Slider {/* #api-slider */}
+
+خصائص Slider. وهو يقبل أيضًا خيارات شريط UI SDK.
+
+<PropsTable>
+
+| Prop                    | Type                                                                             | Default                      | Description                                                                                                                                                                                                |
+| ----------------------- | -------------------------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`                 | `number \| number[]`                                                             | لا شيء                       | القيمة: رقم لمقبض واحد، أو مصفوفة برقم لكل مقبض. استعملها مع `onValueChange`.                                                                                                                              |
+| `defaultValue`          | `number \| number[]`                                                             | `min`                        | القيمة في البداية. وإعادة ضبط النموذج تعود إليها.                                                                                                                                                          |
+| `onValueChange`         | `(value, details) => void`                                                       | لا شيء                       | يعمل عند كل خطوة من سحب أو مفتاح. ويقول `details.reason` السبب، و`details.thumb` أي مقبض تحرك، ويُبقي `details.cancel()` القيمة الحالية.                                                                    |
+| `onValueCommit`         | `(value, details) => void`                                                       | لا شيء                       | يعمل مرة واحدة حين ينتهي التفاعل الذي غيّر القيمة. احفظ هنا.                                                                                                                                                |
+| `min`                   | `number`                                                                         | `0`                          | أدنى قيمة.                                                                                                                                                                                                 |
+| `max`                   | `number`                                                                         | `100`                        | أعلى قيمة. وإذا لم تقع الخطوات من `min` عليها كانت أعلى خطوة دونها هي النهاية.                                                                                                                             |
+| `step`                  | `number`                                                                         | `1`                          | مقدار الخطوة من `min`.                                                                                                                                                                                     |
+| `largeStep`             | `number`                                                                         | عشر خطوات                    | مقدار تحريك Page Up وPage Down وShift مع سهم.                                                                                                                                                              |
+| `minStepsBetweenThumbs` | `number`                                                                         | `0`                          | عدد الخطوات التي يبقى عليها المقبضان المتجاوران متباعدين.                                                                                                                                                  |
+| `orientation`           | `"horizontal" \| "vertical"`                                                     | `"horizontal"`               | المحور. والشريط العمودي ينمو لأعلى وارتفاعه `h-48`.                                                                                                                                                        |
+| `thumbAlignment`        | `"edge" \| "center"`                                                             | `"edge"`                     | يُبقي `edge` المقبض داخل الشريط؛ ويوسّطه `center` على قيمته فيتدلى نصفه عند الطرفين.                                                                                                                         |
+| `size`                  | `"sm" \| "default" \| "lg"`                                                      | `"default"`                  | سماكة الشريط وحجم المقبض.                                                                                                                                                                                  |
+| `showValue`             | `boolean`                                                                        | `false`                      | يكتب القيمة المنسّقة في طرف السطر الأول، والنطاق بشرطة بين الرقمين.                                                                                                                                         |
+| `bubble`                | `boolean \| "always"`                                                            | `false`                      | فقاعة بقيمة كل مقبض: وهو تحت المؤشر أو عليه التركيز أو يُسحب، أو دائمًا.                                                                                                                                     |
+| `marks`                 | `boolean \| (number \| { value, label? })[]`                                     | لا شيء                       | علامات على الشريط: `true` لكل خطوة، أو القيم، لكل منها تسمية اختيارية.                                                                                                                                     |
+| `thumbLabels`           | `string[]`                                                                       | «الحد الأدنى»، «الحد الأقصى» | أسماء مقابض النطاق بالترتيب. وثلاثة أو أكثر تُسمّى «1 من 3». والمقبض الواحد يأخذ `aria-label`.                                                                                                               |
+| `format`                | `Intl.NumberFormatOptions \| (value) => string`                                  | لا شيء                       | كيف تُقرأ القيم، في القيمة والفقاعة وعند قارئ الشاشة.                                                                                                                                                       |
+| `locale`                | `string`                                                                         | لغة الصفحة                   | اللغة التي تُنسَّق بها الأرقام. وهي بأرقام غربية في العربية والإنجليزية.                                                                                                                                      |
+| `name`                  | `string`                                                                         | لا شيء                       | الاسم الذي يُرسل به: الرقم، أو النطاق `"البداية/النهاية"`.                                                                                                                                                  |
+| `form`                  | `string`                                                                         | لا شيء                       | معرّف نموذج ينتمي إليه حين لا يكون بداخله.                                                                                                                                                                  |
+| `disabled`              | `boolean`                                                                        | `false`                      | لا يُركَّز عليه ولا يتحرك ولا يُرسل شيء.                                                                                                                                                                       |
+| `readOnly`              | `boolean`                                                                        | `false`                      | قابل للتركيز ومُرسَل، لكن القيمة لا تتغير.                                                                                                                                                                   |
+| `required`              | `boolean`                                                                        | `false`                      | يعلّمه مطلوبًا بـ`data-required`. وللشريط قيمة دائمًا، فلا يمنع نموذجًا أبدًا.                                                                                                                                  |
+| `controller`            | `SliderController`                                                               | لا شيء                       | يحرّكه من أي مكان. أنشئ واحدًا بـ`createSliderController()`.                                                                                                                                                 |
+| `variant`               | `"default" \| "inline" \| "stepped" \| "fluid" \| "wave" \| "bubble" \| "ruler"` | `"default"`                  | الشكل. الستة الأخرى تأخذ كل الخيارات هنا، والنطاق والمسار العمودي منها، ويرسمها Slider بلا أبناء. ويبقى `inline` أفقيًا ويأخذ `ruler` مقبضًا واحدًا؛ وإذا طُلب غير ذلك أو وُجدت أبناء بقيا على الشكل الافتراضي. |
+| `label`                 | `string`                                                                         | لا شيء                       | في `inline` و`fluid`: نص داخل المسار، من جهة البداية. وهو يسمّي الشريط ما لم يفعل `aria-label`.                                                                                                             |
+| `showTicks`             | `boolean`                                                                        | `true`                       | في `inline` و`stepped`: نقطة لكل خطوة.                                                                                                                                                                     |
+| `bars`                  | `number`                                                                         | `32`                         | في `wave`: عدد الأعمدة المرسومة على المسار.                                                                                                                                                                |
+| `gap`                   | `number`                                                                         | `14`                         | في `ruler`: البكسلات بين خطوتين.                                                                                                                                                                           |
+| `majorEvery`            | `number`                                                                         | `5`                          | في `ruler`: تسمية كل خطوة رقمها من مضاعفات هذا العدد، وتُرسم علامتها طويلة.                                                                                                                                 |
+| `unit`                  | `string`                                                                         | لا شيء                       | في `ruler`: الوحدة المكتوبة بجوار القيمة والمنطوقة معها.                                                                                                                                                   |
+| `onStep`                | `(step) => void`                                                                 | لا شيء                       | يبلّغ بخطوة من سحب أو مفتاح، مرة كل 35 مللي ثانية على الأكثر، بصيغة `{ value, ratio, thumb, source }`. و`ratio` من 0 إلى 1. لنقرة صوت أو لمسة.                                                              |
+| `className`             | `string`                                                                         | لا شيء                       | أصناف للجذر.                                                                                                                                                                                               |
+
+</PropsTable>
+
+### الأجزاء {/* #api-parts */}
+
+<PropsTable>
+
+| Part              | Props                                        | Description                                                                                        |
+| ----------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `SliderControl`   | `className`                                  | حيث تقع الضغطات. أطول من الشريط، 24 بكسل على الأقل و44 على شاشة اللمس.                             |
+| `SliderTrack`     | `className`                                  | الشريط الذي تتحرك عليه المقابض.                                                                    |
+| `SliderIndicator` | `className`                                  | التعبئة: حتى مقبض واحد، أو بين أول مقابض النطاق وآخرها.                                            |
+| `SliderThumb`     | `index`, `bubble`, `aria-label`, `className` | مقبض، وبداخله مُدخل `range` الأصلي الذي يأخذ التركيز. وفي النطاق يأخذ كل مقبض `index` خاصًا به من 0. |
+| `SliderValue`     | `className`, `children`                      | القيمة المنسّقة. وتحل محلها الأبناء، أو دالة في الحالة.                                             |
+| `SliderMarks`     | `marks`, `className`                         | العلامات. ضعه بعد `SliderControl`.                                                                 |
+
+</PropsTable>
+
+يقبل كل جزء أيضًا خصائص جزء UI SDK الذي بُني عليه، و`children` يمكن أن تكون دالة في حالة الجزء.
+
+### التنسيق {/* #api-styling */}
+
+يضبط الجذر `--ok-slider-track` و`--ok-slider-thumb`؛ اضبطهما بصنف على الجذر، `className="[--ok-slider-thumb:2rem]"`. ويكتب UI SDK المتغير `--slider-thumb-position` على كل مقبض، و`--slider-indicator-start` و`--slider-indicator-size` على التعبئة، بالنسبة المئوية، لما يجب أن يتبعها. وتحمل الأجزاء `data-orientation` و`data-disabled` و`data-readonly`، وعند سحب مقبض `data-dragging`.
+
+## نظرة عامة {/* #overview */}
+
+رقم يُختار على شريط. اسحب المقبض، أو اضغط على الشريط، أو ركّز على المقبض واستعمل مفاتيح الأسهم. ويكتب `showValue` القيمة في طرف سطر التسمية.
+
+يرسم `variant` الشريط بأحد ستة أشكال إلى جانب الشكل الافتراضي. وهي تُبقي شريط UI SDK تحتها، فتعمل القيمة والمفاتيح والنموذج و`format` و`controller` والمُدخل الأصلي الذي يضبطه قارئ الشاشة كما تعمل في كل شكل؛ والذي يتغير هو ما يُرسم وكيف يستجيب المقبض لليد. ولكل قسم في هذه الصفحة تبويب لكل شكل يأخذ خياره. ومع تقليل الحركة يُستبدل كل انزلاق وارتداد وميل بحركة عادية.
+
+- `inline`: التسمية `label` والقيمة داخل المسار على تعبئة، وينقسم المقبض إلى نقطتين وهو يمر بهما. وله عشر محطات موزعة بالتساوي أيًّا كان `step`، والتحرير ينزلق إلى أقربها. ويرسم `showTicks` نقطة عند كل محطة لا يغطيها النص.
+- `stepped`: مقبض عمود على مسار مستدير وتعبئة ناعمة خلفه ونقطة لكل خطوة حتى خمسين. ويتمدد العمود وهو ممسوك ويرتد حين يُترك.
+- `fluid`: بلا مقبض؛ الحبة كلها هي التحكم. تنزلق التعبئة خلف غطاء مستدير ويُقرأ النص معكوسًا حيثما غطّته. و`label` من جهة البداية.
+- `wave`: عدد `bars` من الأعمدة (32، أو 20 في الوضع العمودي) تعلو في قمة حول القيمة وتهبط وهي تمر. والأعمدة غير المملوءة تحافظ على تباين 3:1 الذي يحتاجه الرسم.
+- `bubble`: مقبض على سكة رفيعة، وفقاعة بالقيمة تنبثق عند الإمساك وتميل نحو اتجاه السحب وتنضغط بقدر سرعته.
+- `ruler`: إبرة ثابتة فوق مقياس يتحرك. والدفعة تحمل زخمًا وتستقر على أقرب علامة. ويضبط `gap` البكسلات بين الخطوات، و`majorEvery` أي العلامات طويلة ومسمّاة، و`unit` الكلمة بجوار الرقم.
+
+وهي تأخذ خيارات الشريط: النطاق والمسار العمودي و`size` و`marks` و`bubble` و`showValue` و`thumbLabels` و`disabled` وغيرها. واثنان أضيق بحكم طبيعتهما: `inline` سطر نص فيبقى أفقيًا، و`ruler` إبرة واحدة على مقياس أفقي فيأخذ مقبضًا واحدًا. وإذا طُلب منهما أكثر، أو وُجدت أبناء، بقيا على الشكل الافتراضي وحذّرا مرة واحدة أثناء التطوير.
+
+### الافتراضي {/* #overview-default */}
+
+<ComponentPreview name="slider/overview" />
+
+### مضمّن {/* #overview-inline */}
+
+<ComponentPreview name="slider/overview-inline" />
+
+### متدرّج {/* #overview-stepped */}
+
+<ComponentPreview name="slider/overview-stepped" />
+
+### سائل {/* #overview-fluid */}
+
+<ComponentPreview name="slider/overview-fluid" />
+
+### موجة {/* #overview-wave */}
+
+<ComponentPreview name="slider/overview-wave" />
+
+### فقاعة {/* #overview-bubble */}
+
+<ComponentPreview name="slider/overview-bubble" />
+
+### مسطرة {/* #overview-ruler */}
+
+<ComponentPreview name="slider/overview-ruler" />
+
+## نطاق {/* #range */}
+
+مرّر مصفوفة للنطاق. يرسم مقبضًا لكل رقم ويملأ الشريط بين الأول والأخير. وتُسمّى المقابض «الحد الأدنى» و«الحد الأقصى» بلغة الصفحة، أو بـ`thumbLabels`. ولا يتجاوز أحدها الآخر، والضغط على الشريط يحرّك الأقرب.
+
+نطاق في كل شكل إلا المسطرة فهي إبرة واحدة. في inline مقبضان ينقسمان ويُكتب الرقمان، وفي stepped عمود لكل طرف، وفي fluid تعبئة بينهما، وفي wave قمة عند كل مقبض، وفي bubble فقاعة لكل مقبض.
+
+### الافتراضي {/* #range-default */}
+
+<ComponentPreview name="slider/range" />
+
+### مضمّن {/* #range-inline */}
+
+<ComponentPreview name="slider/range-inline" />
+
+### متدرّج {/* #range-stepped */}
+
+<ComponentPreview name="slider/range-stepped" />
+
+### سائل {/* #range-fluid */}
+
+<ComponentPreview name="slider/range-fluid" />
+
+### موجة {/* #range-wave */}
+
+<ComponentPreview name="slider/range-wave" />
+
+### فقاعة {/* #range-bubble */}
+
+<ComponentPreview name="slider/range-bubble" />
+
+## عدة مقابض {/* #multiple */}
+
+أي عدد من المقابض يعمل بالطريقة نفسها. ويُسمّى كل مقبض بموضعه، «2 من 3»، ما لم تسمِّها.
+
+ثلاثة مقابض في الأشكال نفسها. ولا يتجاوز أحدها الآخر في أي منها.
+
+### الافتراضي {/* #multiple-default */}
+
+<ComponentPreview name="slider/multiple" />
+
+### مضمّن {/* #multiple-inline */}
+
+<ComponentPreview name="slider/multiple-inline" />
+
+### متدرّج {/* #multiple-stepped */}
+
+<ComponentPreview name="slider/multiple-stepped" />
+
+### سائل {/* #multiple-fluid */}
+
+<ComponentPreview name="slider/multiple-fluid" />
+
+### موجة {/* #multiple-wave */}
+
+<ComponentPreview name="slider/multiple-wave" />
+
+### فقاعة {/* #multiple-bubble */}
+
+<ComponentPreview name="slider/multiple-bubble" />
+
+## عمودي {/* #vertical */}
+
+يُقيم `orientation="vertical"` الشريط: القاع هو الحد الأدنى، ويزيد السهم لأعلى القيمة، وكذلك السحب لأعلى. وارتفاعه `h-48`؛ اضبط ارتفاعًا آخر بـ`className`.
+
+الأشكال التي يمكنها الوقوف: stepped يضجع عموده عبر المسار، وfluid يقيم الحبة ويدير نصها بمحاذاتها، وwave يكدّس أعمدته، وbubble يضع الفقاعة بجوار المقبض. أما inline فسطر نص والمسطرة مقياس أفقي، فإذا طُلب منهما الوقوف بقيا على الشكل الافتراضي.
+
+### الافتراضي {/* #vertical-default */}
+
+<ComponentPreview name="slider/vertical" />
+
+### متدرّج {/* #vertical-stepped */}
+
+<ComponentPreview name="slider/vertical-stepped" />
+
+### سائل {/* #vertical-fluid */}
+
+<ComponentPreview name="slider/vertical-fluid" />
+
+### موجة {/* #vertical-wave */}
+
+<ComponentPreview name="slider/vertical-wave" />
+
+### فقاعة {/* #vertical-bubble */}
+
+<ComponentPreview name="slider/vertical-bubble" />
+
+## فقاعة القيمة {/* #bubble */}
+
+يكتب `bubble` القيمة فوق المقبض وهو تحت المؤشر أو عليه التركيز أو يُسحب، ويبقيها `bubble="always"` دائمًا. وهي تقرأ `format` الشريط. وهي للعين: فقارئ الشاشة يسمع القيمة من المقبض أصلًا.
+
+الشكل الذي له مقبض فقط يحمل فقاعة: الافتراضي وstepped يعرضانها عند التمرير والتركيز والسحب، وشكل bubble ينبثق بفقاعته عند الإمساك ويميل مع سرعة السحب. ويُبقيها `bubble="always"` ظاهرة.
+
+### الافتراضي {/* #bubble-default */}
+
+<ComponentPreview name="slider/bubble" />
+
+### متدرّج {/* #bubble-stepped */}
+
+<ComponentPreview name="slider/bubble-stepped" />
+
+### فقاعة {/* #bubble-bubble */}
+
+<ComponentPreview name="slider/bubble-bubble" />
+
+## العلامات {/* #marks */}
+
+يرسم `marks` علامات على الشريط: `true` لكل خطوة، أو القيم التي تعطيها. وللقيمة أن تحمل `label` يُكتب تحت علامتها. ومع أكثر من مئة خطوة لا يرسم `true` شيئًا.
+
+العلامات والتسميات تحت كل شكل له مسار ثابت. وللمسطرة مقياسها الخاص.
+
+### الافتراضي {/* #marks-default */}
+
+<ComponentPreview name="slider/marks" />
+
+### مضمّن {/* #marks-inline */}
+
+<ComponentPreview name="slider/marks-inline" />
+
+### متدرّج {/* #marks-stepped */}
+
+<ComponentPreview name="slider/marks-stepped" />
+
+### سائل {/* #marks-fluid */}
+
+<ComponentPreview name="slider/marks-fluid" />
+
+### موجة {/* #marks-wave */}
+
+<ComponentPreview name="slider/marks-wave" />
+
+### فقاعة {/* #marks-bubble */}
+
+<ComponentPreview name="slider/marks-bubble" />
+
+## الخطوة والحدود {/* #step */}
+
+يضبط `min` و`max` الحدين، 0 و100 افتراضيًا، ويضبط `step` مقدار الخطوة محسوبة من `min`. والخطوة العشرية تتفادى انحراف التقريب فتبلغ 0.1 العدد 0.3 نظيفًا. وإذا لم تقع الخطوات على `max` كانت أعلى خطوة دونه هي النهاية.
+
+يرسم الشكل stepped نقطة لكل خطوة حتى خمسين. ويلتقط inline محطاته العشر أيًّا كانت الخطوة، وترسم المسطرة علامة لكل خطوة.
+
+### الافتراضي {/* #step-default */}
+
+<ComponentPreview name="slider/step" />
+
+### مضمّن {/* #step-inline */}
+
+<ComponentPreview name="slider/step-inline" />
+
+### متدرّج {/* #step-stepped */}
+
+<ComponentPreview name="slider/step-stepped" />
+
+### سائل {/* #step-fluid */}
+
+<ComponentPreview name="slider/step-fluid" />
+
+### موجة {/* #step-wave */}
+
+<ComponentPreview name="slider/step-wave" />
+
+### فقاعة {/* #step-bubble */}
+
+<ComponentPreview name="slider/step-bubble" />
+
+### مسطرة {/* #step-ruler */}
+
+<ComponentPreview name="slider/step-ruler" />
+
+## الخطوة الكبيرة {/* #large-step */}
+
+يحرّك مفتاح السهم خطوة واحدة. ويحرّك Page Up وPage Down وShift مع سهم بمقدار `largeStep`، عشر خطوات ما لم تضبطه. ويذهب Home وEnd إلى الحدّين.
+
+تتحرك Page Up وPage Down وShift مع سهم بمقدار `largeStep` في كل شكل. وفي inline تنتقل الأسهم من محطة إلى التالية.
+
+### الافتراضي {/* #large-step-default */}
+
+<ComponentPreview name="slider/large-step" />
+
+### مضمّن {/* #large-step-inline */}
+
+<ComponentPreview name="slider/large-step-inline" />
+
+### متدرّج {/* #large-step-stepped */}
+
+<ComponentPreview name="slider/large-step-stepped" />
+
+### سائل {/* #large-step-fluid */}
+
+<ComponentPreview name="slider/large-step-fluid" />
+
+### موجة {/* #large-step-wave */}
+
+<ComponentPreview name="slider/large-step-wave" />
+
+### فقاعة {/* #large-step-bubble */}
+
+<ComponentPreview name="slider/large-step-bubble" />
+
+### مسطرة {/* #large-step-ruler */}
+
+<ComponentPreview name="slider/large-step-ruler" />
+
+## المسافة بين المقابض {/* #min-steps */}
+
+يُبقي `minStepsBetweenThumbs` المقبضين المتجاورين على بُعد هذا العدد من الخطوات. ويقف المقبض عند جاره، ولا يحرّكه Home وEnd إلا بقدر ما يسمح جاره.
+
+يتوقف المقبض عند جاره في كل شكل يأخذ نطاقًا، ولا تحركه Home وEnd أبعد مما يسمح به جاره.
+
+### الافتراضي {/* #min-steps-default */}
+
+<ComponentPreview name="slider/min-steps" />
+
+### مضمّن {/* #min-steps-inline */}
+
+<ComponentPreview name="slider/min-steps-inline" />
+
+### متدرّج {/* #min-steps-stepped */}
+
+<ComponentPreview name="slider/min-steps-stepped" />
+
+### سائل {/* #min-steps-fluid */}
+
+<ComponentPreview name="slider/min-steps-fluid" />
+
+### موجة {/* #min-steps-wave */}
+
+<ComponentPreview name="slider/min-steps-wave" />
+
+### فقاعة {/* #min-steps-bubble */}
+
+<ComponentPreview name="slider/min-steps-bubble" />
+
+## محاذاة المقبض {/* #alignment */}
+
+افتراضيًا يبقى المقبض داخل الشريط: عند الحد الأدنى تلاقي حافته الأولى بداية الشريط، وعند الأقصى تلاقي حافته الأخيرة نهايته. ويوسّطه `thumbAlignment="center"` على قيمته، فيتدلى نصفه خارج الشريط عند الطرفين. وتتبع العلامات ما تختاره.
+
+التراصف للأشكال التي لها مقبض على مسار فقط: الافتراضي وstepped وbubble. وتتبع العلامات ما تختاره.
+
+### الافتراضي {/* #alignment-default */}
+
+<ComponentPreview name="slider/alignment" />
+
+### متدرّج {/* #alignment-stepped */}
+
+<ComponentPreview name="slider/alignment-stepped" />
+
+### فقاعة {/* #alignment-bubble */}
+
+<ComponentPreview name="slider/alignment-bubble" />
+
+## الأحجام {/* #sizes */}
+
+يضبط `size` سماكة الشريط وحجم المقبض: `sm` أو `default` أو `lg`. ويبقى هدف الضغط حوله 24 بكسل على الأقل، و44 على شاشة اللمس.
+
+يكبّر كل شكل سُمكه ومقبضه ونصه من `size`؛ أما المسطرة فلا سُمك لها.
+
+### الافتراضي {/* #sizes-default */}
+
+<ComponentPreview name="slider/sizes" />
+
+### مضمّن {/* #sizes-inline */}
+
+<ComponentPreview name="slider/sizes-inline" />
+
+### متدرّج {/* #sizes-stepped */}
+
+<ComponentPreview name="slider/sizes-stepped" />
+
+### سائل {/* #sizes-fluid */}
+
+<ComponentPreview name="slider/sizes-fluid" />
+
+### موجة {/* #sizes-wave */}
+
+<ComponentPreview name="slider/sizes-wave" />
+
+### فقاعة {/* #sizes-bubble */}
+
+<ComponentPreview name="slider/sizes-bubble" />
+
+## التنسيق واللغة {/* #format */}
+
+يقبل `format` خيارات `Intl.NumberFormat` أو دالة في القيمة. وهو يحدد ما تعرضه القيمة والفقاعة وما يسمعه قارئ الشاشة، بينما تبقى القيمة رقمًا عاديًا. وتُكتب الأرقام بالأرقام الغربية في اللغتين؛ اضبط `locale` لتغيير ذلك.
+
+`format` واحد يصل إلى القيمة والفقاعة وما يسمعه قارئ الشاشة في كل شكل.
+
+### الافتراضي {/* #format-default */}
+
+<ComponentPreview name="slider/format" />
+
+### مضمّن {/* #format-inline */}
+
+<ComponentPreview name="slider/format-inline" />
+
+### متدرّج {/* #format-stepped */}
+
+<ComponentPreview name="slider/format-stepped" />
+
+### سائل {/* #format-fluid */}
+
+<ComponentPreview name="slider/format-fluid" />
+
+### موجة {/* #format-wave */}
+
+<ComponentPreview name="slider/format-wave" />
+
+### فقاعة {/* #format-bubble */}
+
+<ComponentPreview name="slider/format-bubble" />
+
+### مسطرة {/* #format-ruler */}
+
+<ComponentPreview name="slider/format-ruler" />
+
+## الحفظ عند الاعتماد {/* #commit */}
+
+يعمل `onValueChange` عند كل خطوة من السحب. ويعمل `onValueCommit` مرة واحدة حين ينتهي التفاعل الذي غيّر القيمة: يُرفع المؤشر، أو يُترك المفتاح، أو يضبطها قارئ الشاشة. احفظ هناك. والضغط الذي لا يغيّر القيمة لا يعتمد شيئًا.
+
+يعمل `onValueCommit` مرة واحدة عند انتهاء التفاعل في كل شكل. وتُنجزه المسطرة بعد أن يستقر زخمها.
+
+### الافتراضي {/* #commit-default */}
+
+<ComponentPreview name="slider/commit" />
+
+### مضمّن {/* #commit-inline */}
+
+<ComponentPreview name="slider/commit-inline" />
+
+### متدرّج {/* #commit-stepped */}
+
+<ComponentPreview name="slider/commit-stepped" />
+
+### سائل {/* #commit-fluid */}
+
+<ComponentPreview name="slider/commit-fluid" />
+
+### موجة {/* #commit-wave */}
+
+<ComponentPreview name="slider/commit-wave" />
+
+### فقاعة {/* #commit-bubble */}
+
+<ComponentPreview name="slider/commit-bubble" />
+
+### مسطرة {/* #commit-ruler */}
+
+<ComponentPreview name="slider/commit-ruler" />
+
+## متحكَّم به {/* #controlled */}
+
+مرّر `value` و`onValueChange` لتملك القيمة. وهي تحتفظ بشكلها: الرقم يبقى رقمًا والمصفوفة مصفوفة. ويقول `details.reason` سبب التغيير، مثل `drag` أو `track-press` أو `step-key`، ويُبقي `details.cancel()` القيمة الحالية.
+
+قيمة واحدة تملك السبعة. حرّك أيًّا منها فتتبعه البقية.
+
+### الافتراضي {/* #controlled-default */}
+
+<ComponentPreview name="slider/controlled" />
+
+### مضمّن {/* #controlled-inline */}
+
+<ComponentPreview name="slider/controlled-inline" />
+
+### متدرّج {/* #controlled-stepped */}
+
+<ComponentPreview name="slider/controlled-stepped" />
+
+### سائل {/* #controlled-fluid */}
+
+<ComponentPreview name="slider/controlled-fluid" />
+
+### موجة {/* #controlled-wave */}
+
+<ComponentPreview name="slider/controlled-wave" />
+
+### فقاعة {/* #controlled-bubble */}
+
+<ComponentPreview name="slider/controlled-bubble" />
+
+### مسطرة {/* #controlled-ruler */}
+
+<ComponentPreview name="slider/controlled-ruler" />
+
+## من أي مكان {/* #controller */}
+
+يعطيك `createSliderController()` متحكّمًا تمرّره في `controller`. ويحرّك `setValue()` الشريط من أي مكان، مقيّدًا بالحدود ومضبوطًا على الخطوة ومرتبًا، ويبلّغ بالتغيير بسبب `imperative`. ويقرؤه `getValue()` ويركّز `focus()` على مقبض.
+
+متحكّم لكل شكل. يحرّك `setValue` أيًّا منها من الخارج: فيتبعه الانزلاق والارتداد وتمرير المسطرة.
+
+### الافتراضي {/* #controller-default */}
+
+<ComponentPreview name="slider/controller" />
+
+### مضمّن {/* #controller-inline */}
+
+<ComponentPreview name="slider/controller-inline" />
+
+### متدرّج {/* #controller-stepped */}
+
+<ComponentPreview name="slider/controller-stepped" />
+
+### سائل {/* #controller-fluid */}
+
+<ComponentPreview name="slider/controller-fluid" />
+
+### موجة {/* #controller-wave */}
+
+<ComponentPreview name="slider/controller-wave" />
+
+### فقاعة {/* #controller-bubble */}
+
+<ComponentPreview name="slider/controller-bubble" />
+
+### مسطرة {/* #controller-ruler */}
+
+<ComponentPreview name="slider/controller-ruler" />
+
+## داخل نموذج {/* #form */}
+
+يرسل المقبض الواحد رقمه باسم `name`، ويرسل النطاق `"البداية/النهاية"` مثل `200/800`. وبلا `name` لا يرسل شيئًا. وإعادة ضبط النموذج تعيده إلى `defaultValue`، ويضمّه `form` إلى نموذج في مكان آخر من الصفحة. وللشريط قيمة دائمًا، فلا يمنع نموذجًا أبدًا.
+
+يرسل كل شكل رقمه باسمه، وإعادة التعيين ترجعها كلها إلى قيمها الأولى.
+
+### الافتراضي {/* #form-default */}
+
+<ComponentPreview name="slider/form" />
+
+### مضمّن {/* #form-inline */}
+
+<ComponentPreview name="slider/form-inline" />
+
+### متدرّج {/* #form-stepped */}
+
+<ComponentPreview name="slider/form-stepped" />
+
+### سائل {/* #form-fluid */}
+
+<ComponentPreview name="slider/form-fluid" />
+
+### موجة {/* #form-wave */}
+
+<ComponentPreview name="slider/form-wave" />
+
+### فقاعة {/* #form-bubble */}
+
+<ComponentPreview name="slider/form-bubble" />
+
+### مسطرة {/* #form-ruler */}
+
+<ComponentPreview name="slider/form-ruler" />
+
+## المُعطَّل والقراءة فقط {/* #states */}
+
+لا يُركَّز على `disabled` ولا يتحرك ولا يُرسل؛ و`Field` أو `fieldset` معطَّل حوله يعطّله كذلك. ويبقى `readOnly` قابلًا للتركيز ومُرسَلًا، لكن السحب والمفاتيح وضبط قارئ الشاشة لا تمس قيمته.
+
+الأشكال المعطّلة تخفت ولا تُركَّز ولا تتحرك؛ والتي للقراءة فقط تبقى قابلة للتركيز وتحتفظ بقيمتها.
+
+### الافتراضي {/* #states-default */}
+
+<ComponentPreview name="slider/states" />
+
+### مضمّن {/* #states-inline */}
+
+<ComponentPreview name="slider/states-inline" />
+
+### متدرّج {/* #states-stepped */}
+
+<ComponentPreview name="slider/states-stepped" />
+
+### سائل {/* #states-fluid */}
+
+<ComponentPreview name="slider/states-fluid" />
+
+### موجة {/* #states-wave */}
+
+<ComponentPreview name="slider/states-wave" />
+
+### فقاعة {/* #states-bubble */}
+
+<ComponentPreview name="slider/states-bubble" />
+
+### مسطرة {/* #states-ruler */}
+
+<ComponentPreview name="slider/states-ruler" />
+
+## الإبلاغ عن الخطوات {/* #on-step */}
+
+يبلّغ `onStep` عن كل خطوة من سحب أو مفتاح بصيغة `{ value, ratio, thumb, source }`، بقيمة المقبض الذي تحرك ورقمه، مرة كل 35 مللي ثانية على الأكثر، فيكون السحب السريع نسيجًا لا طنينًا. و`ratio` من 0 عند الحد الأدنى إلى 1 عند الأقصى: شغّل نقرة ترتفع حدّتها معه، أو حرّك محرك اللمس.
+
+يبلّغ `onStep` عن خطوة في كل شكل، والافتراضي منها.
+
+### الافتراضي {/* #on-step-default */}
+
+<ComponentPreview name="slider/on-step" />
+
+### مضمّن {/* #on-step-inline */}
+
+<ComponentPreview name="slider/on-step-inline" />
+
+### متدرّج {/* #on-step-stepped */}
+
+<ComponentPreview name="slider/on-step-stepped" />
+
+### سائل {/* #on-step-fluid */}
+
+<ComponentPreview name="slider/on-step-fluid" />
+
+### موجة {/* #on-step-wave */}
+
+<ComponentPreview name="slider/on-step-wave" />
+
+### فقاعة {/* #on-step-bubble */}
+
+<ComponentPreview name="slider/on-step-bubble" />
+
+### مسطرة {/* #on-step-ruler */}
+
+<ComponentPreview name="slider/on-step-ruler" />
+
+## تخطيطك الخاص {/* #compose */}
+
+اترك أبناء `Slider` فيرسم كل شيء. وأعطه أبناءً وركّب الأجزاء بنفسك: `SliderControl` حول `SliderTrack`، ثم `SliderIndicator` و`SliderThumb` لكل قيمة، مع `SliderValue` و`SliderMarks` حيث تريد.
+
+<ComponentPreview name="slider/compose" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- يتبع نمط WAI-ARIA للشريط، والنمط متعدد المقابض للنطاق. وكل مقبض مُدخل `range` أصلي داخله، فيأخذ التركيز ويضبطه قارئ الشاشة بإيماءاته؛ ومجموعة النطاق مسمّاة بـ`aria-label` أو `FieldLabel`.
+- يُسمّى المقبض الواحد بـ`FieldLabel` داخل `Field` أو بـ`aria-label`. ويسمّي النطاق مقبضيه «الحد الأدنى» و«الحد الأقصى»، أو بـ`thumbLabels`، بلغة الصفحة.
+- يحرّك مفتاح السهم خطوة، ويحرّك Page Up وPage Down وShift مع سهم بمقدار `largeStep`، ويذهب Home وEnd إلى الحدّين أو إلى ما يسمح به المقبض الجار. وينتقل Tab بين المقابض بالترتيب.
+- الفقاعة والعلامات للعين ومخفية عن قارئ الشاشة، الذي يسمع أصلًا القيمة المنسّقة لكل مقبض.
+- الضغط على الشريط يحرّك أقرب مقبض ويركّز عليه دون أن يرسم حلقة تركيز، كما يفعل `range` الأصلي. وسحب اللمس على الشريط لا يمرّر الصفحة أبدًا.
+- لا يُركَّز على الشريط المعطَّل. ويُركَّز على القراءة فقط وتبقى قيمته.
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. في صفحة من اليمين إلى اليسار يكون الحد الأدنى على اليمين وتنمو التعبئة منه، ويُنقص السهم الأيمن القيمة ويزيدها الأيسر، وتتبعه العلامات والفقاعة، وتُكتب القيمة بأرقام غربية ما لم تضبط `locale`. والشريط العمودي واحد في الاتجاهين. وتجري الأشكال الستة من الجهة التي يبدأ منها الشريط: تنمو أرقام المسطرة نحو البداية، وتتبعها التعبئة والفقاعة، ويكون نص الشكل المضمَّن على جهتي البداية والنهاية.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### كيف أعرض القيمة مالًا أو نسبة مئوية؟ {/* #faq-1 */}
+
+مرّر `format` بخيارات `Intl.NumberFormat`، مثل `{ style: "currency", currency: "USD" }` أو `{ style: "percent" }` مع `max` يساوي 1، أو دالة في القيمة. وتبقى القيمة نفسها رقمًا عاديًا.
+
+### كيف أحفظ فقط حين يترك الشخص المقبض؟ {/* #faq-2 */}
+
+استعمل `onValueCommit`. فيعمل `onValueChange` عند كل خطوة من السحب، ويعمل `onValueCommit` مرة واحدة حين يُرفع المؤشر أو يُترك المفتاح.
+
+### لماذا يقف مقبض قبل الآخر؟ {/* #faq-3 */}
+
+لا تتجاوز مقابض النطاق بعضها. ويُبقيها `minStepsBetweenThumbs` على هذا العدد من الخطوات، ولا يحرّك Home وEnd المقبض إلا بقدر ما يسمح جاره.
+
+### هل يمكن وضع تسمية عند كل طرف أو عند بعض القيم؟ {/* #faq-4 */}
+
+نعم. يقبل `marks` قيمًا مع `label` اختيارية تُكتب تحت العلامة، مثل `{ value: 0, label: "Low" }`.
+
+### هل يأخذ النطاق أو الشريط العمودي أحد الأشكال الستة؟ {/* #faq-5 */}
+
+نعم، إلا في حالتين. الشكل المضمَّن سطر نص فيبقى أفقيًا، والمسطرة إبرة واحدة على مقياس أفقي. وإذا طُلب أكثر من ذلك أو وُجدت أبناء بقي Slider على شكله الافتراضي وحذّر مرة واحدة أثناء التطوير.

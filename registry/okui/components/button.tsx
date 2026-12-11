@@ -34,6 +34,7 @@ import * as m from "motion/react-m";
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
 import { swapMotion } from "@/lib/okui/micro";
@@ -62,8 +63,10 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "ok-press ok-hover bg-primary text-primary-foreground",
+        // The outline look of a field (`use-field-look`): the hairline, the card fill and a light
+        // shadow, so a button beside an input is the same kind of surface.
         outline:
-          "ok-press ok-hover border-[color:var(--border-strong,var(--border))] bg-background text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground",
+          "ok-press ok-hover border-border bg-card text-foreground shadow-xs aria-expanded:bg-accent aria-expanded:text-accent-foreground",
         secondary: "ok-press ok-hover bg-secondary text-secondary-foreground",
         ghost:
           "ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground",
@@ -166,6 +169,16 @@ type ButtonProps = Omit<React.ComponentProps<typeof ButtonPrimitive>, "className
     agentConfirm?: boolean | string;
   };
 
+// An outline button is the button that looks like a field, so it follows the look the fields
+// around it were given (`FieldLookProvider`), as a Segmented does: with `soft` it is the muted fill
+// with no edge and no shadow, and with `bare` it has no box at all. `outline` is what the variant
+// already says, so it adds nothing.
+const OUTLINE_LOOK: Record<FieldVariant, string> = {
+  outline: "",
+  soft: "border-transparent bg-muted shadow-none",
+  bare: "border-transparent bg-transparent shadow-none",
+};
+
 function Button({
   className,
   variant = "default",
@@ -186,6 +199,7 @@ function Button({
   ...props
 }: ButtonProps) {
   const messages = useMessages();
+  const { variant: look } = useFieldLook({});
   const emit = useFeedback();
   const reduced = useReducedMotion() ?? false;
   const [running, setRunning] = React.useState(false);
@@ -285,6 +299,7 @@ function Button({
     <ButtonPrimitive
       data-agent-confirm={confirm}
       data-variant={variant}
+      data-look={variant === "outline" ? look : undefined}
       data-size={size}
       data-state={stateful ? shown : undefined}
       {...props}
@@ -295,6 +310,7 @@ function Button({
       pendingAnnouncement={overridden ? "" : (pendingAnnouncement ?? messages.loading)}
       className={cn(
         buttonVariants({ variant, size, fullWidth }),
+        variant === "outline" && OUTLINE_LOOK[look],
         stateful && "ok-flash",
         className,
       )}

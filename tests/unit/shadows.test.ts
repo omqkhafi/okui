@@ -147,7 +147,9 @@ describe("the color", () => {
         expect(entry).toContain("transparent)");
       }
     }
-    const scope = declarations(findRule(layer, ":where(:root, .dark, .light, [data-ok-scope])"));
+    const scope = declarations(
+      findRule(layer, ":where(:root, .dark, .light, [data-ok-scope], .ok-lit)"),
+    );
     expect(scope["--ok-shadow-ink"]).toBe("var(--shadow-ink, var(--ok-shadow-ink-fallback))");
   });
 
@@ -194,13 +196,23 @@ describe("the modes", () => {
     );
   });
 
+  test("the lit edge is only on a surface that asks for it with ok-lit", () => {
+    expect(root["--ok-shadow-lit"]).toBe("0");
+    expect(declarations(findRule(layer, ".ok-lit"))["--ok-shadow-lit"]).toBe("1");
+    for (const rung of SHADOW_RUNGS) {
+      expect(shadowValue(rung, css)).toContain("var(--ok-shadow-rim-k) * var(--ok-shadow-lit)");
+    }
+  });
+
   test("a light scope inside a dark page puts the light numbers back", () => {
     expect(light["--ok-shadow-k"]).toBe(root["--ok-shadow-k"]);
     expect(light["--ok-shadow-rim-k"]).toBe(root["--ok-shadow-rim-k"]);
   });
 
   test("the scale is worked out again where the colors can change", () => {
-    const scope = declarations(findRule(layer, ":where(:root, .dark, .light, [data-ok-scope])"));
+    const scope = declarations(
+      findRule(layer, ":where(:root, .dark, .light, [data-ok-scope], .ok-lit)"),
+    );
     for (const name of [...SHADOW_RUNGS, "inset", "pressed"]) {
       expect(scope[`--ok-shadow-${name}`]).toBeDefined();
     }
@@ -225,7 +237,9 @@ describe("the modes", () => {
       (node) => node.kind === "rule" && node.prelude === "@media (forced-colors: active)",
     );
     const children = media!.kind === "rule" ? media!.children : [];
-    const scope = declarations(findRule(children, ":where(:root, .dark, .light, [data-ok-scope])"));
+    const scope = declarations(
+      findRule(children, ":where(:root, .dark, .light, [data-ok-scope], .ok-lit)"),
+    );
     for (const name of [...SHADOW_RUNGS, "inset", "pressed"]) {
       expect(scope[`--ok-shadow-${name}`]).toBe("0 0 transparent");
     }

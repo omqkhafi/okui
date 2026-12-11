@@ -1,0 +1,361 @@
+---
+title: Drawer
+description: A sheet that slides in from the top, the bottom, the start or the end of the screen for a task of its own, dragged toward its edge to close and resting on snap points, modal or beside a usable page, with a handle, a scrolling body, nested sheets, a page that steps back behind it, a controller, and a spring that is only a fade under reduced motion.
+kind: component
+group: components
+order: 46
+category: overlays
+status: beta
+item: drawer
+example: drawer/basic
+related:
+  - /docs/components/popover
+  - /docs/components/button
+  - /docs/components/scroll-area
+  - /docs/foundation
+---
+
+## Usage {/* #usage */}
+
+A Drawer gives a task its own sheet without leaving the page. It comes in from an edge of the screen, takes focus, dims or locks the page behind it, and goes back the way it came: dragged toward its edge, or closed by Escape, a press outside, a Close part or code.
+
+- **Use it for a task that needs room.** A filter panel, a cart, a menu, a form that would crowd a [Popover](/docs/components/popover), or the details of one row of a list. For a few words of text or a small form next to its trigger, a Popover is lighter.
+- **Choose the edge by the task.** The bottom is the sheet of a phone. The `start` and `end` edges are panels that belong beside the page, and they follow the page direction. The top is for what comes down on the page, such as notifications.
+- **Give it a name.** A `DrawerTitle` names the dialog and a `DrawerDescription` describes it. Without a title, give the content an `aria-label`.
+
+Installing Drawer also installs Foundation, Icon and Button, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It adds no motion library: the sheet is moved by the UI SDK, with a spring it samples into CSS, and reduced motion is a fade. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `drawer.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Button } from "@/components/okui/button";
+import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/okui/drawer";
+
+<Drawer>
+  <DrawerTrigger render={<Button variant="outline" />}>Open drawer</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Move goal</DrawerTitle>
+      <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerBody>Your goal is the number of calories you aim to burn each day.</DrawerBody>
+    <DrawerFooter>
+      <DrawerClose render={<Button />}>Save goal</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>;
+```
+
+Drawer is built on the UI SDK Drawer. The trigger and the Close parts are any element you give to `render`, usually a [Button](/docs/components/button); there is no `asChild`. There is no Portal part: the sheet renders in place and uses the browser's top layer, so it is above the page wherever it is written. `DrawerContent` adds the dim behind the sheet, so there is no Overlay to place. The exports are `Drawer`, `DrawerTrigger`, `DrawerContent`, `DrawerHeader`, `DrawerTitle`, `DrawerDescription`, `DrawerBody`, `DrawerFooter`, `DrawerClose`, `DrawerHandle`, `DrawerGrip`, `DrawerBackdrop`, `DrawerOutlet`, `DrawerShortcut` and `createDrawerController`.
+
+## API reference {/* #api */}
+
+### Drawer {/* #api-drawer */}
+
+<PropsTable>
+
+| Prop                   | Type                                                         | Default             | Description                                                                                                                        |
+| ---------------------- | ------------------------------------------------------------ | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `open`                 | `boolean`                                                    | none                | Controls it.                                                                                                                       |
+| `defaultOpen`          | `boolean`                                                    | `false`             | Starts it open. An open drawer that mounts skips its entrance.                                                                     |
+| `onOpenChange`         | `(open, details) => void`                                    | none                | `details.reason` says why (including `"swipe"`), `details.returnValue` what closed it, and `details.cancel()` stops it.            |
+| `onOpenChangeComplete` | `(open) => void`                                             | none                | Runs once it has settled after opening or closing.                                                                                 |
+| `side`                 | `"bottom" \| "top" \| "left" \| "right" \| "start" \| "end"` | `"bottom"`          | The edge it comes from. `start` and `end` follow the page direction. Exposed as `data-side`, resolved to the physical edge.        |
+| `snapPoints`           | `SnapPoint[]`                                                | `["content"]`       | Where it can rest: a fraction of the screen up to `1`, pixels above `1` or as `"320px"`, `"20rem"`, `"50%"`, or `"content"`.       |
+| `snapPoint`            | `SnapPoint \| null`                                          | none                | The snap point it rests on. Pass it to control it.                                                                                 |
+| `defaultSnapPoint`     | `SnapPoint`                                                  | the first           | The snap point it opens at, each time.                                                                                             |
+| `onSnapPointChange`    | `(snapPoint, details) => void`                               | none                | `details.reason` is `swipe`, `handle-press`, `handle-key`, `content-resize`, `back` or `imperative`.                               |
+| `modal`                | `boolean \| "trap-focus"`                                    | `true`              | `true` makes the page inert and locks scrolling, `"trap-focus"` only keeps Tab inside, `false` does neither.                       |
+| `modalAbove`           | `SnapPoint`                                                  | none                | At or below this snap point the page stays usable and undimmed. Above it, `modal` applies.                                         |
+| `dismissible`          | `boolean`                                                    | `true`              | Whether Escape, an outside press, the back gesture and a swipe can close it.                                                       |
+| `onDismissAttempt`     | `({ reason, event }) => void`                                | none                | Runs when `dismissible` refused a dismissal. A swipe resists and springs back.                                                     |
+| `closeOnOutsidePress`  | `boolean`                                                    | `true`              | Whether a press outside, such as on the dim, closes it. A non-modal drawer closes on one only when this is on.                     |
+| `expandOnScroll`       | `boolean`                                                    | `true`              | Whether dragging toward a larger snap point on scrollable content moves the drawer first.                                          |
+| `driver`               | `"auto" \| "pointer" \| "scroll-snap"`                       | `"auto"`            | How it moves: the browser's own scrolling for a bottom sheet on a touch screen, or pointer dragging with a spring everywhere else. |
+| `physics`              | `SheetPhysics` (part of it)                                  | iOS spring          | Tunes the pointer driver: `response`, `dampingRatio`, `momentumDampingRatio` and `rubberBand`.                                     |
+| `preventEdgeSwipe`     | `boolean`                                                    | `false`             | For a sheet from a side: keeps presses at the screen's edge from starting Safari's back and forward swipe.                         |
+| `themeColor`           | `boolean`                                                    | `false`             | Dims an existing `<meta name="theme-color">` with the backdrop, so the browser's toolbars follow it.                               |
+| `persistentElements`   | `(string \| Element)[] \| () => Element[]`                   | none                | Elements that stay usable while a modal drawer makes the page inert, such as a chat launcher.                                      |
+| `pendingAnnouncement`  | `string`                                                     | the page's language | What screen readers hear once a Close part's action has run for a second.                                                          |
+| `controller`           | `DrawerController`                                           | none                | Opens, closes and moves it from anywhere, and connects triggers and outlets outside it.                                            |
+| `container`            | `Element \| DocumentFragment \| null`                        | in place            | Renders the sheet into this element instead.                                                                                       |
+
+</PropsTable>
+
+### DrawerTrigger {/* #api-trigger */}
+
+<PropsTable>
+
+| Prop                    | Type               | Default | Description                                                                               |
+| ----------------------- | ------------------ | ------- | ----------------------------------------------------------------------------------------- |
+| `render`                | element            | button  | The element to use, such as a Button. Its props merge with the trigger's.                 |
+| `disabled`              | `boolean`          | `false` | Stops it from opening the drawer.                                                         |
+| `focusableWhenDisabled` | `boolean`          | `false` | Keeps a disabled trigger in the tab order with `aria-disabled`, so it can host a tooltip. |
+| `shortcut`              | `string`           | none    | A keyboard shortcut that presses it, like `"mod+j"`. Sets `aria-keyshortcuts`.            |
+| `payload`               | `unknown`          | none    | Data for the content when this trigger opens it, such as the row it belongs to.           |
+| `controller`            | `DrawerController` | none    | Connects a trigger outside the Drawer.                                                    |
+
+</PropsTable>
+
+The trigger has `data-open` while its drawer is open from it, and `aria-expanded`.
+
+### DrawerContent {/* #api-content */}
+
+<PropsTable>
+
+| Prop           | Type                                                                  | Default             | Description                                                                                                          |
+| -------------- | --------------------------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `size`         | `"sm" \| "default" \| "lg" \| "xl" \| "full"`                         | `"default"`         | The width of a sheet from a side, and the largest width of one from the top or the bottom.                           |
+| `variant`      | `"outline" \| "soft" \| "bare"`                                       | `"outline"`         | The surface: an edge and a raised fill, a filled surface with no edge, or neither the edge nor the shadow.           |
+| `handle`       | `"grip" \| "button" \| false`                                         | `"grip"`            | The bar at the edge the sheet is dragged by: a decorative bar, a handle that steps through the snap points, or none. |
+| `handleLabel`  | `string`                                                              | the page's language | The name of the `"button"` handle.                                                                                   |
+| `showClose`    | `boolean`                                                             | `false`             | A close button in the corner, named in the page's language.                                                          |
+| `backdrop`     | `boolean`                                                             | `true`              | The dim behind the sheet. Turn it off to place a `DrawerBackdrop` yourself.                                          |
+| `initialFocus` | `"auto" \| "content" \| "none" \| string \| Element \| () => Element` | `"auto"`            | Where focus goes when it opens. Opening with touch focuses the sheet itself, so no on-screen keyboard appears.       |
+| `finalFocus`   | `"none" \| string \| Element \| () => Element`                        | the trigger         | Where focus goes when it closes while focus is inside it.                                                            |
+| `keepMounted`  | `boolean`                                                             | `false`             | Keeps the closed sheet in the page, hidden, with its state.                                                          |
+| `className`    | `string`                                                              | none                | Merged after the defaults. Give it a `h-*` to make a sheet taller.                                                   |
+
+</PropsTable>
+
+`children` may be a function that receives the state: `snapPoint`, `expanded`, `dragging`, `interactive`, `side`, `stack`, `pending` and the `payload` of the trigger that opened it. Every other prop of a `div` passes through. The content has `data-side` (the physical edge), `data-snap-point`, `data-expanded`, `data-dragging`, `data-interactive`, `data-driver`, `data-open`, and `data-starting-style` and `data-ending-style` for the first frame and the exit.
+
+### The other parts {/* #api-parts */}
+
+- **DrawerTitle** renders an `h2` that names the dialog. **DrawerDescription** renders a `p` that describes it.
+- **DrawerHeader**, **DrawerBody** and **DrawerFooter** lay the sheet out. The header holds the title and the description a little closer than the other children. The body is the part that scrolls, between the two. The footer holds the buttons that end the task: a column on a narrow sheet, a row at the end of the line on a wide one, and at the bottom of a sheet from a side. All three are plain `div`s with the same padding at the sides, `--ok-drawer-pad`.
+- **DrawerClose** renders a `button` that closes the drawer and has no style of its own: pass a Button to `render`. `value` is what `onOpenChange` and a controller's `open()` report. `action` may return a Promise that keeps the drawer open while it runs; the part then has `data-pending`, and its children, as a function, receive `pending` and `error`.
+- **DrawerHandle** is a button that resizes the sheet: a press moves to the next larger snap point and wraps, the arrow keys along the axis step without wrapping, and Home and End go to the ends. `DrawerContent` adds one with `handle="button"`. **DrawerGrip** is a decorative bar for a sheet with one resting place.
+- **DrawerBackdrop** is the dim. **DrawerOutlet** is an element that follows the sheet as it opens. **DrawerShortcut** shows the keys of the trigger's `shortcut`. **createDrawerController** is the UI SDK's, re-exported.
+
+| Token               | Default   | What it is                                                                                                      |
+| ------------------- | --------- | --------------------------------------------------------------------------------------------------------------- |
+| `--ok-drawer-pad`   | `1.25rem` | The padding at the sides of the header, the body and the footer, and above and below the sheet.                 |
+| `--drawer-progress` | none      | Set by the drawer on the content: how far open it is, from 0 to 1 at its largest snap point.                    |
+| `--drawer-stack`    | none      | Set by the drawer on the content: how many sheets opened from inside it are open, for a parent to step back by. |
+| `--keyboard-inset`  | none      | Set by the drawer: how many pixels the on-screen keyboard covers, so the sheet rises above it.                  |
+
+## Anatomy {/* #anatomy */}
+
+A Drawer, its trigger and its content. The trigger is a Button, the title and the description name the dialog, the body holds the task, and the footer holds the buttons that end it. The grip at the top is decorative and shows where the sheet is dragged by.
+
+<ComponentPreview name="drawer/basic" />
+
+## Sides {/* #sides */}
+
+`side` is `bottom` by default. It takes `top`, `bottom`, `left` and `right`, and the logical `start` and `end`, which follow the page direction, so one value is right in English and in Arabic. Use the logical ones unless the edge is part of the design. Dragging the sheet back toward the edge it came from closes it, and the swipe follows the direction too: toward the start edge in a right-to-left page when the sheet is at the start.
+
+### Top {/* #side-top */}
+
+<ComponentPreview name="drawer/side-top" />
+
+### Bottom {/* #side-bottom */}
+
+<ComponentPreview name="drawer/side-bottom" />
+
+### Start {/* #side-start */}
+
+<ComponentPreview name="drawer/side-start" />
+
+### End {/* #side-end */}
+
+<ComponentPreview name="drawer/side-end" />
+
+### Left and right {/* #side-physical */}
+
+`left` and `right` name the physical edge and stay there in every language. `data-side` always reports the physical edge, whichever way the side was written, so it is what the sheet's own styles read: the edge that faces the page is chosen from it.
+
+<ComponentPreview name="drawer/side-physical" />
+
+## Sizes {/* #sizes */}
+
+`size` is the width of a sheet from a side (`sm` is 16rem, `default` 20rem, `lg` 24rem, `xl` 32rem, `full` the width of the screen) and the largest width of one from the top or the bottom (`sm` is 24rem, `default` 32rem, `lg` 42rem, `xl` 56rem, `full` unlimited). A sheet from a side never covers the whole screen, so there is always a strip of the page to press on. A sheet from the top or the bottom is as tall as its content, up to the screen; give it a `h-*` to make it taller.
+
+<ComponentPreview name="drawer/sizes" />
+
+## Surface {/* #variants */}
+
+The sheet is `bg-popover` on `text-popover-foreground` with the edge of a card, the same pair the popovers and the cards use, in light and in dark. `variant` changes it, as it does on a Select's list: `outline` is the edge and the shadow, `soft` a filled surface with no edge, and `bare` neither the edge nor the shadow, for a sheet that sits on a page of its own color. The top corners of a sheet from the bottom, and the bottom corners of one from the top, are `--ok-radius-surface-lg`.
+
+<ComponentPreview name="drawer/variants" />
+
+## Snap points {/* #snap-points */}
+
+`snapPoints` are the places the sheet can rest. It opens at the first, or at `defaultSnapPoint`, and settles on another after a drag; a fast fling can skip the ones between. A value up to `1` is a fraction of the screen along the sheet's axis, above `1` is pixels, `"20rem"` is rem, `"50%"` a share of the screen, and `"content"` the sheet's own size, which is the default. Points that land within a pixel of each other merge into one.
+
+The sheet's own CSS size is the limit: `1` cannot make a short sheet fill the screen, so give the content a height such as `h-[calc(100dvh-3rem)]` when the largest point should nearly fill it. The drawer measures again when the content or the room changes, and a resting place that moved reports `content-resize`.
+
+`handle="button"` adds a handle: a press moves to the next larger snap point and wraps to the smallest, the arrow keys along the axis step one point without wrapping, and Home and End go to the ends. It is a button with a name, so a screen reader on a phone can adjust it. For a sheet with one resting place use the default grip, which is only a decorative bar. `expandOnScroll` lets a drag on a scrolling list grow the sheet first, until it is at its largest.
+
+<ComponentPreview name="drawer/snap-points" />
+
+### Controlled {/* #snap-controlled */}
+
+`snapPoint` with `onSnapPointChange` controls where it rests, independently of `open`. The change says why it happened. A controller can read the snap point with `getSnapPoint()` and move it with `setSnapPoint()`.
+
+<ComponentPreview name="drawer/snap-controlled" />
+
+## Scrolling {/* #scroll */}
+
+Put long content in a `DrawerBody`, which is the part that scrolls between the header and the footer. A drag down on it scrolls it first, and once it is at the top the same gesture moves the sheet, so closing a long sheet never takes two tries. `initialFocus="content"` starts focus on the sheet itself instead of the first control.
+
+<ComponentPreview name="drawer/scroll" />
+
+Fields, sliders and color areas inside the sheet keep their own drags. For a surface of your own, like a canvas or a map, add `data-drawer-no-drag` to it, and a drag that starts there does not move the sheet.
+
+<ComponentPreview name="drawer/no-drag" />
+
+## A page that stays usable {/* #non-modal */}
+
+`modalAbove` is a snap point. At or below it there is no dim, no inert page, no scroll lock and no `aria-modal`, and a press beside the sheet reaches the page, like a map with a sheet of results. Above it `modal` applies. The change happens when the sheet settles and does not move focus; `data-interactive` on the content and the backdrop says which it is, and so does `state.interactive`.
+
+<ComponentPreview name="drawer/non-modal" />
+
+## Modal {/* #modal */}
+
+`modal` decides how the drawer shares the page:
+
+- `true`, the default, makes the rest of the page inert and locks scrolling, traps focus, and a press outside only closes the drawer.
+- `"trap-focus"` keeps Tab inside while the page can still scroll and receive clicks; a click on the page also closes it.
+- `false` leaves the page alone and lets focus leave. A non-modal drawer closes on a press outside only with `closeOnOutsidePress`.
+
+<ComponentPreview name="drawer/modal" />
+
+## Open from code {/* #open */}
+
+`open` with `onOpenChange` controls it. Every change carries a `reason` (`trigger-press`, `close-press`, `outside-press`, `escape-key`, `swipe`, `back`, `action`, `shortcut`, `parent-close` or `imperative`), which `details.cancel()` can stop; a swipe that is canceled springs back.
+
+<ComponentPreview name="drawer/controlled" />
+
+A drawer that is open when it mounts skips its entrance, so one the server renders open does not rise as the page loads. To have it slide in, mount it closed and open it on the next frame: set `open` from an effect that runs `requestAnimationFrame`.
+
+## Keep it open while editing {/* #dismissible */}
+
+Set `dismissible` to false while there is unsaved work. Escape, a press outside, the back gesture and a swipe then leave the drawer open and report `onDismissAttempt`, so you can ask whether to discard it; a swipe resists and springs back. The Close parts, the trigger and a controller can still close it.
+
+<ComponentPreview name="drawer/dismissible" />
+
+## Forms {/* #form */}
+
+A Close part's `action` may return a Promise. The sheet stays open while it runs, even if it is closed by Escape or a swipe, the part has `data-pending` and its children can show the state, and screen readers hear `pendingAnnouncement` after a second. A rejection keeps the sheet open and puts the reason in the part's `error` until the next press. `keepMounted` keeps what a person typed for when the sheet opens again, and `finalFocus` chooses where focus goes when it closes.
+
+<ComponentPreview name="drawer/form" />
+
+## One sheet for a list {/* #controller */}
+
+Connect the triggers and the drawer to one controller from `createDrawerController`. Each trigger passes its row as `payload`, and the content reads it from its state, so one sheet serves every row, including a trigger that is disabled. `controller.open({ payload })` opens it from code, `controller.setSnapPoint()` moves it, and `controller.close()` closes it even when it is not dismissible.
+
+<ComponentPreview name="drawer/controller" />
+
+### An action sheet {/* #action-sheet */}
+
+A sheet can offer choices instead of a form. `controller.open()` returns a Promise that resolves once it closes, with the `reason` and the `returnValue` of the Close part that was pressed. Escape, a press outside and a swipe return no value. Put the least risky choice first, because a keyboard or code open starts there, and use an alert dialog when a choice needs confirming.
+
+<ComponentPreview name="drawer/action-sheet" />
+
+## Nested {/* #nested */}
+
+A drawer opened inside another joins its stack. Escape and a press outside affect the topmost one, closing a parent closes its children, and `--drawer-stack` on the content follows the sheets above it, so a parent can step back as the child rises. A press in the inner one is not an outside press for the outer one.
+
+<ComponentPreview name="drawer/nested" />
+
+## The page behind {/* #outlet */}
+
+A `DrawerOutlet` makes an element follow the sheet's progress, such as the page behind it. Its `keyframes` run from collapsed to fully expanded, as transforms and opacity on the compositor; the default shrinks it to 95% and rounds its corners with `--ok-radius-surface-lg`, so it follows the theme's shape. An outlet outside the drawer connects through its `controller`.
+
+<ComponentPreview name="drawer/outlet" />
+
+## Close button {/* #close-button */}
+
+`showClose` puts a close button in the corner at the end of the sheet. Its name comes from the language of the page, and the title leaves room for it. Without it, a pointer user closes the drawer with a swipe, a press outside or a Close part you add.
+
+<ComponentPreview name="drawer/close-button" />
+
+## Keyboard shortcut {/* #shortcut */}
+
+A trigger's `shortcut` presses it from the keyboard. `mod+j` means Command+J on Apple platforms and Control+J elsewhere. `DrawerShortcut` shows the keys of the platform, left to right and with Western digits in every language, and the trigger advertises them through `aria-keyshortcuts`. A modal drawer pauses the page's shortcuts while it is open.
+
+<ComponentPreview name="drawer/shortcut" />
+
+## Responsive {/* #responsive */}
+
+A panel at the end on a wide screen and a sheet from the bottom on a narrow one: choose `side` from a media query, and read it while the drawer is closed so it never changes under an open sheet. To make it follow the same point as a Popover with `presentation="auto"`, read `matchesSheet()` from `@ui-sdk/core` as the drawer opens; it is false on the server.
+
+<ComponentPreview name="drawer/responsive" />
+
+## Shape presets {/* #presets */}
+
+The corners of the sheet follow `--ok-radius-surface-lg`, so `data-ok-shape` on the page or on a container changes them with the cards: square under `sharp`, `radius-lg` times 1.5 under `rounded`, and rounder under `pill`. A sheet from a side has square corners in every shape, because it is flush with the edge of the screen on both of them.
+
+<ComponentPreview name="drawer/presets" />
+
+## In context {/* #context */}
+
+### Cart {/* #context-cart */}
+
+A cart from the end edge: a header with the count, a list that scrolls, and a footer with the total that stays at the bottom however long the list is. The close button is on.
+
+<ComponentPreview name="drawer/context-cart" />
+
+### Navigation {/* #context-menu */}
+
+A menu from the start edge, where reading starts: the left in English and the right in Arabic. Each link is a Close part, so choosing one shows the page behind.
+
+<ComponentPreview name="drawer/context-menu" />
+
+## Motion {/* #motion */}
+
+The UI SDK moves the sheet. A drag follows the pointer exactly, and on release the sheet settles on a spring fitted to a system sheet, sampled into a CSS `linear()` easing so it runs on the compositor: it can pass over a snap point and come back, and a fast fling skips the points between. A press while it rises catches it and holds it under the finger. Past the largest snap point it stretches less than 24px and springs back. `physics` tunes the spring.
+
+Under `prefers-reduced-motion: reduce` there is no slide: the sheet and the dim fade in and out. OKUI adds no motion of its own to the sheet, so there is no second animation to turn off, and the dim, the page behind it and a parent sheet follow the same progress.
+
+## Accessibility {/* #accessibility */}
+
+- The trigger is a button with `aria-haspopup="dialog"` and `aria-expanded`. The content has the `dialog` role, named by its title and described by its description, and `aria-modal` while it is modal.
+- **Focus.** It moves into the sheet when it opens and returns to the trigger when it closes with focus inside. Tab stays inside while it is modal or traps focus. Opening with touch focuses the sheet, so no on-screen keyboard appears, unless `initialFocus` says otherwise.
+- **Escape** closes it, and only the topmost drawer. The page behind is inert and hidden from assistive technology while it is modal.
+- **The handle** is a button with a name that controls the drawer. The arrow keys along the drawer's axis step through the snap points, Home and End go to the ends, and a screen reader on a phone adjusts it like a slider.
+- **A swipe is never the only way.** Every drawer closes with Escape, a Close part or the close button; give it one of them, since a sheet without a visible control is closed by pointer users with a swipe or a press outside.
+- The sheet is `text-popover-foreground` on `bg-popover` with the border-strong edge, the same pair the cards use, in light and in dark.
+
+## RTL {/* #rtl */}
+
+`start` and `end` resolve from the page direction: in a right-to-left page `start` is the right edge and `end` the left. A swipe to close goes toward the edge the sheet came from, so it follows. The edge that faces the page is drawn with `ltr:` and `rtl:` on the physical `data-side`, so it is on the right side in both. The close button sits at the `end` corner and the title leaves room on that side. The handle and the arrow keys work along the axis of the drawer, so on a sheet from a side they are the up and down keys, which do not flip. The shortcut keeps its own left-to-right direction and Western digits. Arabic text in the sheet has no letter spacing and a taller line height, as in the other components.
+
+## FAQ {/* #faq */}
+
+### What is the difference between a drawer and a dialog? {/* #faq-1 */}
+
+Both move focus in, hide the page from assistive technology and close on Escape. A dialog is a box in the middle of the screen for a decision. A drawer is a sheet from an edge for a task, and adds what an edge allows: dragging it to close, resting on snap points, and a page that stays usable beside it.
+
+### What is the difference between a drawer and a popover? {/* #faq-2 */}
+
+A popover is a small panel next to its trigger, for a task that belongs to it. A drawer is a sheet from an edge of the screen, for a task that needs room or its own context. A popover can also become a sheet on a small touch screen, which is a bottom drawer with fewer options.
+
+### How do I make it open from the side in Arabic? {/* #faq-3 */}
+
+Use start or end for the side. They resolve from the page direction, so end is the right edge in English and the left edge in Arabic, and the swipe to close follows. Use left or right only when the physical edge is part of the design.
+
+### How do I keep a sheet from closing while there is unsaved work? {/* #faq-4 */}
+
+Set dismissible to false while the form is dirty. Escape, a press outside and a swipe then leave it open and call onDismissAttempt, where you can ask whether to discard. A Close part and a controller can still close it.
+
+### How do I let people use the page beside a small sheet? {/* #faq-5 */}
+
+Give the drawer snap points and set modalAbove to the small one. At or below that point there is no dim, no inert page and no scroll lock. Above it the drawer is modal again.
+
+### Can one drawer serve a whole list of rows? {/* #faq-6 */}
+
+Yes. Create one controller with createDrawerController, give each row's trigger the controller and a payload, and read the payload from the state that the content's children function receives.

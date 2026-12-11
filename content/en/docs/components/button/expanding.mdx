@@ -1,0 +1,196 @@
+---
+title: Expanding Button Group
+nav: Expanding
+description: "An Expanding Button Group is a row of icon buttons where the one you point at or focus opens its label while the others make room, and an action can confirm in place."
+kind: component
+group: components
+category: actions
+order: 5
+status: beta
+parent: /docs/components/button
+item: expanding-button-group
+example: expanding-button-group/overview
+related:
+  - /docs/components/button
+  - /docs/components/toolbar
+  - /docs/components/menu
+  - /docs/components/float
+---
+
+## Usage {/* #usage */}
+
+An Expanding Button Group is a compact action bar. Every action is an icon, and exactly one shows its label. Point at another, or reach it with the arrow keys, and its label opens while its neighbors slide aside. Leave, and the group goes back to the action open at rest.
+
+Use it for a row of three to six related actions on one thing, such as a message, a file or a card, where icons are recognisable but a label helps and space is tight. An action that finishes at once, like Archive or Copy link, can confirm in place with a `doneLabel`, so it needs no toast.
+
+It is a [Toolbar](/docs/components/toolbar) underneath: one tab stop, the arrow keys, Home and End, and each action is a [Button](/docs/components/button), so every Button look, shape and size applies.
+
+Installing it also installs Toolbar, Button and Icon, and adds `motion`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { ExpandingButtonGroup } from "@/components/okui/expanding-button-group";
+import { Icon } from "@/components/okui/icon";
+
+<ExpandingButtonGroup
+  aria-label="Message actions"
+  defaultExpanded="reply"
+  items={[
+    { id: "reply", label: "Reply", icon: <Icon icon={ArrowTurnBackwardIcon} /> },
+    {
+      id: "archive",
+      label: "Archive",
+      doneLabel: "Archived",
+      icon: <Icon icon={Archive02Icon} />,
+      onSelect: () => archive(message.id),
+    },
+    {
+      id: "delete",
+      label: "Delete",
+      tone: "danger",
+      icon: <Icon icon={Delete02Icon} />,
+      onSelect: () => remove(message.id),
+    },
+  ]}
+/>;
+```
+
+### Which one to use {/* #which */}
+
+- **Expanding Button Group** runs actions on one thing, as icons that show their label on demand. Use it when space is tight and there are three to six actions.
+- [Button Group](/docs/components/button/group) joins buttons into one control with shared edges. All the labels stay visible.
+- [Menu](/docs/components/menu) holds more than about six actions, or actions that need a description. It opens a list; this does not.
+- [Float Button](/docs/components/button/float) keeps one action, or a speed dial, in one place on the screen. This group sits in the flow of the page.
+- [Toggle Group](/docs/components/toggle) and [Segmented](/docs/components/segmented) pick a value. Here every button runs an action.
+
+## API reference {/* #api */}
+
+### ExpandingButtonGroup {/* #api-expanding-button-group */}
+
+It takes the props of [Toolbar](/docs/components/toolbar#api-toolbar) except its look, such as `orientation`, `loop`, `spacing` and `className`, and these:
+
+<PropsTable>
+
+| Prop               | Type                                  | Default                  | Description                                                                                                    |
+| ------------------ | ------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `items`            | `ExpandingButtonItem[]`               | none                     | The actions, in order.                                                                                         |
+| `aria-label`       | `string`                              | none                     | The name of the group. It has no text to be named by, so it needs this or `aria-labelledby`.                   |
+| `size`             | `"sm" \| "md" \| "lg"`                | `"md"`                   | The height of the buttons: 28, 36 or 40px, with the icon and text following.                                   |
+| `variant`          | `"secondary" \| "outline" \| "ghost"` | `"secondary"`            | The look of the buttons: a light fill, an edge, or flat.                                                       |
+| `defaultExpanded`  | `string \| null`                      | the first enabled action | The id of the action open at rest. The group returns to it when the pointer and focus leave. `null` shuts all. |
+| `onExpandedChange` | `(id: string \| null) => void`        | none                     | Called with the id of the open action, or `null`, whenever the open label changes.                             |
+| `onAction`         | `(id: string) => void`                | none                     | Called with the id of an action whenever it runs, before its own `onSelect`.                                   |
+| `confirmDuration`  | `number`                              | `1400`                   | How long a confirmation stays, in milliseconds.                                                                |
+| `orientation`      | `"horizontal" \| "vertical"`          | `"horizontal"`           | A row or a column. The arrow keys follow it.                                                                   |
+
+</PropsTable>
+
+### ExpandingButtonItem {/* #api-item */}
+
+One action, an object of `items`:
+
+<PropsTable>
+
+| Property    | Type                                                | Default     | Description                                                                                                     |
+| ----------- | --------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
+| `id`        | `string`                                            | none        | Names the action in `onAction`, `onExpandedChange` and `defaultExpanded`.                                       |
+| `label`     | `string`                                            | none        | Shown when the button is open, and always its accessible name.                                                  |
+| `icon`      | `ReactNode`                                         | none        | The icon: an `Icon` holding a Hugeicons icon, such as `Archive02Icon`.                                          |
+| `onSelect`  | `() => void \| boolean \| Promise<void \| boolean>` | none        | Runs the action. Return `false`, or reject, to say it did not happen. Return a promise to keep the button busy. |
+| `doneLabel` | `string`                                            | none        | After a successful `onSelect` the icon becomes a check and the label this word, such as "Archived".             |
+| `tone`      | `"neutral" \| "danger"`                             | `"neutral"` | `danger` is tinted and carries `data-agent-confirm`.                                                            |
+| `disabled`  | `boolean`                                           | `false`     | Stays focusable, opens its label, and does nothing when pressed.                                                |
+| `href`      | `string`                                            | none        | Makes it a link, with `target` and `rel`, drawn as the button and moved to with the arrow keys.                 |
+
+</PropsTable>
+
+## Examples {/* #examples */}
+
+### Message actions {/* #message-actions */}
+
+Point at a button, or move with the arrow keys. Archive, Snooze and Delete confirm in place; Reply and Forward open something, so they have no `doneLabel`.
+
+<ComponentPreview name="expanding-button-group/overview" />
+
+### Sizes {/* #sizes */}
+
+`sm`, `md` and `lg` set the height of the buttons. Use `md` or larger where touch matters.
+
+<ComponentPreview name="expanding-button-group/sizes" />
+
+### Looks {/* #looks */}
+
+`variant` is the look of the buttons. The open one is filled in all three.
+
+<ComponentPreview name="expanding-button-group/looks" />
+
+### Vertical {/* #vertical */}
+
+`orientation="vertical"` stacks the buttons. Up and Down move between them, and each label opens toward the end of the line.
+
+<ComponentPreview name="expanding-button-group/vertical" />
+
+### Busy and failed actions {/* #actions */}
+
+`onSelect` can return a promise. The button shows a spinner in place of its icon until it settles, and presses meanwhile are ignored. Return `false`, or reject, for no confirmation: Upload fails here.
+
+<ComponentPreview name="expanding-button-group/actions" />
+
+### Links, disabled and danger {/* #states */}
+
+A link is drawn as a button. A disabled action stays focusable, so it can open its label and be explained. A `danger` action is tinted and carries `data-agent-confirm`.
+
+<ComponentPreview name="expanding-button-group/states" />
+
+### Open at rest {/* #resting */}
+
+`defaultExpanded` is the label open at rest. `null` shows icons alone until one is pointed at, and `onExpandedChange` says which one is open.
+
+<ComponentPreview name="expanding-button-group/resting" />
+
+## Accessibility {/* #accessibility */}
+
+- The group is a toolbar named by `aria-label`, with one tab stop. Tab enters on the last focused action, or the first, and leaves again.
+- Left and Right (Up and Down in a column) move between actions, wrapping with `loop`; Home and End jump to the ends. The arrows swap in right-to-left.
+- Each button keeps its full label as its accessible name while closed. The visible label is hidden from assistive technology, so nothing is read twice.
+- A disabled action uses `aria-disabled`, so it stays focusable and still shows its label.
+- A confirmation is announced through a polite live region with the `doneLabel`, and said again on a repeat. It is never color alone: the icon becomes a check and the word changes to the past tense.
+- A busy action sets `aria-busy`.
+- The open label is the focus indicator. Only keyboard focus opens a label, so a mouse click leaves none open after the pointer goes.
+- Reduced motion changes widths and labels at once, with a quick fade.
+
+## Behavior {/* #behavior */}
+
+- **Pointer.** Hover follows real movement only: a button that slides under a resting pointer does not take over, and next to another button the pointer must be 4px inside before it does.
+- **Touch.** There is no hover, so the first tap opens an action's label and the second runs it. The action open at rest runs on the first tap. A tap outside closes a label opened by touch.
+- **Layout.** Each button's width springs between the icon and the icon with its label, and the group's width follows. The label slot reserves the wider of the label and the `doneLabel`, so a confirmation never moves the buttons. Put the group where it can grow toward the end of the line, in a row that reserves its widest width.
+
+## RTL {/* #rtl */}
+
+- The labels open toward the end of the line, so in right-to-left the row grows to the left. The arrow keys swap on their own.
+- Directional icons, such as Reply and Forward, turn over on their own. Keep the rest, such as a trash can or a check, as they are.
+
+## FAQ {/* #faq */}
+
+### What is the difference between this and a Button Group? {/* #faq-1 */}
+
+A Button Group joins buttons into one control with all labels visible. An Expanding Button Group keeps icons only, and opens one label at a time to save space.
+
+### When should I use a Menu instead? {/* #faq-2 */}
+
+Use a Menu for more than about six actions, or when an action needs a description. This group suits a few actions that the icons already explain.
+
+### Does it work on touch? {/* #faq-3 */}
+
+Yes. The first tap opens a button's label and the second runs the action, so the label is read before the action happens. The action open at rest runs on the first tap.
+
+### Which actions need a doneLabel? {/* #faq-4 */}
+
+The ones that finish at once and show nothing else, such as Archive, Snooze or Copy link. Leave it off for an action that opens something, such as Reply or Rename.
+
+### How many destructive actions can it hold? {/* #faq-5 */}
+
+Mark at most one with `tone="danger"`. It needs no confirmation dialog when the page offers Undo.

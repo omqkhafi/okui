@@ -8,11 +8,11 @@ import { useCallback, useEffect, useState, type ComponentType } from "react";
 import { Icon } from "@/components/okui/icon";
 
 import type { Locale } from "../../_lib/locale";
-import { CONTROL, CONTROL_ICON } from "../control";
+import { CONTROL, CONTROL_ICON, HEADER_ICON, HEADER_SEARCH } from "../control";
 
 export const OPEN_EVENT = "okui:search";
 // Any button can open the palette; the dialog itself lives once per page.
-function openSearch() {
+export function openSearch() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
 
@@ -22,9 +22,12 @@ export const SEARCH_SHORTCUT = "mod+k";
 export function SearchTrigger({
   label,
   compact,
+  look = "control",
   className,
 }: {
   label: string;
+  /** "header" is the look inside the header island. */
+  look?: "control" | "header";
   /** Icon only, for narrow screens. */
   compact?: boolean;
   className?: string;
@@ -35,7 +38,7 @@ export function SearchTrigger({
     return (
       <button
         type="button"
-        className={`${CONTROL_ICON} ${className ?? ""}`}
+        className={`${look === "header" ? HEADER_ICON : CONTROL_ICON} ${className ?? ""}`}
         aria-label={label}
         onClick={openSearch}
       >
@@ -46,7 +49,7 @@ export function SearchTrigger({
   return (
     <button
       type="button"
-      className={`${CONTROL} min-w-48 justify-start text-muted-foreground ${className ?? ""}`}
+      className={`${look === "header" ? `${HEADER_SEARCH} min-w-56` : `${CONTROL} min-w-48 justify-start text-muted-foreground`} ${className ?? ""}`}
       aria-keyshortcuts={hint.ariaKeyshortcuts}
       onClick={openSearch}
     >

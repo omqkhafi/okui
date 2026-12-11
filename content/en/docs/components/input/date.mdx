@@ -1,0 +1,225 @@
+---
+title: Date input
+nav: Date
+description: "A date typed a part at a time in the order of the language, or in the browser's own field, with limits, unavailable dates, a time and the states of a field."
+kind: component
+group: components
+category: forms
+order: 9
+status: beta
+parent: /docs/components/input
+item: input
+example: input/type-date
+related:
+  - /docs/components/input
+---
+
+## Usage {/* #usage */}
+
+A date typed a part at a time is `DateInput`. It is installed with Input, and it is not an `Input`: it has its own options.
+
+```tsx
+import { DateInput } from "@/components/okui/date-input";
+
+<DateInput aria-label="Date of birth" max="2026-12-31" onValueChange={setDate} />;
+```
+
+A date is `DateInput`, from `@/components/okui/date-input`. It is typed a part at a time, in the order the language of the page writes it: each of the day, the month and the year is a small input of its own, and typing a part moves on to the next. The arrow keys step a part, Page Up and Page Down step it further, and a pasted date such as `2026-11-02` fills every part. It is built on the Date Input of UI SDK, and it has the edge, the fill, the heights and the states of every other field. The value is an ISO date, `"2026-11-02"`, the same as a native date field gives. The digits are always 0 to 9 and the calendar is the Gregorian one, so the value means the same date everywhere. To choose from a calendar as well, use [Date picker](/docs/components/date-picker).
+
+The field reads left to right in every language: a date is made of digits. It is not an `Input`, so it takes its own options, below.
+
+## API reference {/* #api */}
+
+### DateInput {/* #api-date-input */}
+
+A date typed a part at a time, from `@/components/okui/date-input`. It is not an `Input` and takes only the props below.
+
+<PropsTable>
+
+| Prop            | Type                                                 | Default         | Description                                                                                                                                                           |
+| --------------- | ---------------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`         | `string \| null`                                     | none            | The date, or `null` while a part is empty. Use it with `onValueChange`.                                                                                               |
+| `defaultValue`  | `string \| null`                                     | none            | The value before anything is typed. A form reset returns to it.                                                                                                       |
+| `onValueChange` | `(value: string \| null) => void`                    | none            | Called with each whole value, and with `null` once a part is erased.                                                                                                  |
+| `granularity`   | `"day" \| "hour" \| "minute" \| "second"`            | `"day"`         | The smallest part it shows. The last three add the time.                                                                                                              |
+| `hourCycle`     | `12 \| 24`                                           | by the language | A 12 or 24 hour clock for the time.                                                                                                                                   |
+| `min`           | `string`                                             | none            | The earliest date. A date before it is invalid and is explained under the field.                                                                                      |
+| `max`           | `string`                                             | none            | The latest date. A date after it is invalid and is explained under the field.                                                                                         |
+| `unavailable`   | `DateMatchers`                                       | none            | Dates that cannot be chosen: dates, `{ from, to }`, `{ weekday }`, `{ before }`, `{ after }`, a function, or a list.                                                  |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`     | The height, from the control tokens.                                                                                                                                  |
+| `variant`       | `"outline" \| "soft" \| "bare"`                      | `"outline"`     | The look: an edge and a light fill, a fill with no edge, or no box at all. The same three on every field.                                                             |
+| `focusRing`     | `boolean`                                            | `false`         | Shows the soft focus halo while the field has the keyboard focus. Off by default on every field, as on an `Input`; a `FieldLookProvider` can set it for a whole tree. |
+| `fullWidth`     | `boolean`                                            | `false`         | Fills the width of its container.                                                                                                                                     |
+| `invalid`       | `boolean`                                            | on with `error` | Marks the value wrong: the edge turns red and the field shakes once.                                                                                                  |
+| `success`       | `boolean`                                            | `false`         | The edge takes the color of success.                                                                                                                                  |
+| `loading`       | `boolean`                                            | `false`         | A spinner at the end, while the value is checked.                                                                                                                     |
+| `error`         | `ReactNode`                                          | none            | Why the value is wrong, under the field, tied to it and read out as an alert.                                                                                         |
+| `clearable`     | `boolean`                                            | `false`         | A button at the end that empties every part.                                                                                                                          |
+| `locale`        | `string`                                             | the page's      | The language whose order, separators and clock it shows.                                                                                                              |
+| `name`          | `string`                                             | none            | The name the form sends the value under, as an ISO value.                                                                                                             |
+| `form`          | `string`                                             | none            | The id of the form to belong to, when the field is outside it.                                                                                                        |
+| `required`      | `boolean`                                            | `false`         | A value is needed before the form is sent.                                                                                                                            |
+| `disabled`      | `boolean`                                            | `false`         | It cannot be focused or changed, and is not sent.                                                                                                                     |
+| `readOnly`      | `boolean`                                            | `false`         | It cannot be changed, but can be focused and is sent.                                                                                                                 |
+| `autoFocus`     | `boolean`                                            | `false`         | Puts the caret in the first part when it appears.                                                                                                                     |
+
+</PropsTable>
+
+## Examples {/* #examples */}
+
+### Native field {/* #date-field */}
+
+A native date field is an `Input` with `type="date"`. The browser draws it, so it looks different in each one and takes none of the options below.
+
+<ComponentPreview name="input/date-field" />
+
+### Value {/* #date-value */}
+
+The value is `null` until every part holds something, so the app only sees whole dates. `onValueChange` is called with each whole date, and with `null` once a part is erased. Hold it with `value`, or start it with `defaultValue`.
+
+<ComponentPreview name="input/date-value" />
+
+### Limits {/* #date-limits */}
+
+`min` and `max` take ISO dates. A date outside them turns the field red and says why under it, in the language of the page, and a form with it does not send.
+
+<ComponentPreview name="input/date-limits" />
+
+### Dates that are not available {/* #date-unavailable */}
+
+`unavailable` names the dates that cannot be chosen: a date, `{ from, to }` for the days between two, `{ weekday: [5, 6] }` for days of the week (0 is Sunday), `{ before }`, `{ after }`, a function, or a list of those. Calendar and Date picker take the same.
+
+<ComponentPreview name="input/date-unavailable" />
+
+### Date and time {/* #date-time */}
+
+`granularity` is `"day"` (the default), `"hour"`, `"minute"` or `"second"`. The last three add the time, and the value is a local date and time such as `"2026-11-02T14:30"`. `hourCycle` chooses a 12 or 24 hour clock; without it the language decides. For a time alone, use [Time input](#type-time).
+
+<ComponentPreview name="input/date-time" />
+
+### Language {/* #date-locale */}
+
+The order of the parts and the separators come from `locale`, or from the language of the page when it is left out. The same date, 2 November 2026, is written in the order a person of that language expects, with that language's separators and digits. Choose a language to see it.
+
+#### English (UK) {/* #date-locale-en-gb */}
+
+<ComponentPreview name="input/date-locale-en-gb" />
+
+#### English (US) {/* #date-locale-en-us */}
+
+<ComponentPreview name="input/date-locale-en-us" />
+
+#### Arabic {/* #date-locale-ar */}
+
+<ComponentPreview name="input/date-locale-ar" />
+
+#### French {/* #date-locale-fr */}
+
+<ComponentPreview name="input/date-locale-fr" />
+
+#### German {/* #date-locale-de */}
+
+<ComponentPreview name="input/date-locale-de" />
+
+#### Turkish {/* #date-locale-tr */}
+
+<ComponentPreview name="input/date-locale-tr" />
+
+#### Japanese {/* #date-locale-ja */}
+
+<ComponentPreview name="input/date-locale-ja" />
+
+#### Korean {/* #date-locale-ko */}
+
+<ComponentPreview name="input/date-locale-ko" />
+
+### Sizes {/* #date-sizes */}
+
+`size` is `xs`, `sm`, `default`, `lg`, `xl` or `2xl`, the heights of an `Input` and a `Button`, so they sit level.
+
+#### Tiny {/* #date-size-xs */}
+
+<ComponentPreview name="input/date-size-xs" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-xs-full" group="Width" option="Full width" />
+
+#### Small {/* #date-size-sm */}
+
+<ComponentPreview name="input/date-size-sm" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-sm-full" group="Width" option="Full width" />
+
+#### Default {/* #date-size-default */}
+
+<ComponentPreview name="input/date-size-default" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-default-full" group="Width" option="Full width" />
+
+#### Large {/* #date-size-lg */}
+
+<ComponentPreview name="input/date-size-lg" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-lg-full" group="Width" option="Full width" />
+
+#### Extra large {/* #date-size-xl */}
+
+<ComponentPreview name="input/date-size-xl" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-xl-full" group="Width" option="Full width" />
+
+#### 2× large {/* #date-size-2xl */}
+
+<ComponentPreview name="input/date-size-2xl" group="Width" option="Natural" />
+<ComponentPreview name="input/date-size-2xl-full" group="Width" option="Full width" />
+
+### Clearing {/* #date-clearable */}
+
+`clearable` adds a button at the end that empties every part and puts the caret back in the first. It shows only while something is typed, and not in a field that is disabled or read-only.
+
+<ComponentPreview name="input/date-clearable" />
+
+### States {/* #date-states */}
+
+`error` says why the date is wrong, under the field. The edge turns red and the field shakes once, and the message is tied to the field and read out as an alert. `invalid` marks it wrong without a message. `success` gives the edge the color of success, and `loading` puts a spinner at the end while the date is checked. A date outside the limits, or one that is not available, is marked and explained by the field itself. `disabled` and `readOnly` work as on any field: a disabled date is not sent.
+
+#### Wrong {/* #date-states-invalid */}
+
+<ComponentPreview name="input/date-invalid" />
+
+#### Right {/* #date-states-success */}
+
+<ComponentPreview name="input/date-success" />
+
+#### Checking {/* #date-states-loading */}
+
+<ComponentPreview name="input/date-loading" />
+
+#### Read-only {/* #date-states-readonly */}
+
+<ComponentPreview name="input/date-readonly" />
+
+#### Disabled {/* #date-states-disabled */}
+
+<ComponentPreview name="input/date-disabled" />
+
+### Forms {/* #date-form */}
+
+`name` sends the ISO date with the form, and `required` stops an empty one. A date that is only part typed is too short to send. The text the browser shows when it stops the form is the browser's own, in its language. `form` ties a field outside the form to it by its id, and a form reset puts the date back to `defaultValue`. The group is named by its `aria-label`, or by `aria-labelledby`, or by a Field label around it, and by "Date" when it has none. Each part is a spin button named by its unit, and an empty one reads as empty.
+
+<ComponentPreview name="input/date-form" />
+
+## Accessibility {/* #accessibility */}
+
+- Each part is its own small input, reached with Tab, and the group is named by its `aria-label`, by `aria-labelledby`, or by a Field label.
+- The arrow keys step a part, and a date outside `min` and `max` is said under the field and read out as an alert.
+- `error` is tied to the field, `invalid` marks it wrong without a message, and a disabled field leaves the tab order.
+
+## RTL {/* #rtl */}
+
+- The field reads left to right in every language: a date is made of digits. The order of the parts and the separators come from `locale`, or from the language of the page.
+- The digits are always 0 to 9 and the calendar is the Gregorian one, so the value means the same date everywhere.
+
+## FAQ {/* #faq */}
+
+### What value does DateInput give? {/* #faq-1 */}
+
+An ISO date such as `"2026-11-02"`, the same as a native date field gives, and `null` until every part holds something. With `granularity` the value also has the time.
+
+### How do I let the person choose from a calendar too? {/* #faq-2 */}
+
+Use [Date picker](/docs/components/date-picker), which has this field and a calendar that opens. Calendar and Date picker take the same `unavailable` as this field.

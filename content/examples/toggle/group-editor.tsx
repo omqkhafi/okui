@@ -11,7 +11,7 @@ import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A group and a lone toggle side by side. Each group is its own tab stop.
-// For one tab stop and the arrow keys across all of it, use a Toolbar (see /components/toolbar).
+// For one tab stop and the arrow keys across all of it, use a Toolbar (see /docs/components/toolbar).
 export default function ToggleGroupEditorExample() {
   const outcome = useOutcome(); // @outcome
   return (

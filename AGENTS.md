@@ -14,19 +14,19 @@ Components install into the user's project at `components/okui/<name>.tsx`, neve
 
 One Next.js app (App Router, run on Bun) that is both the docs site and the registry host. No monorepo.
 
-| Path                                           | Purpose                                                                    |
-| ---------------------------------------------- | -------------------------------------------------------------------------- |
-| `registry.json`                                | Registry index (shadcn schema). Valid with zero items.                     |
-| `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                   |
-| `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                 |
-| `app/`                                         | The Next.js app (docs site + registry host).                               |
-| `content/<locale>/`, `content/examples/`       | Docs pages as MDX (`en`, `ar`, same structure) and live example TSX files. |
-| `docs/`                                        | Design documents. Do not edit unless the step says so.                     |
-| `scripts/`                                     | Repo tooling run by Bun (`registry:sync`). Never shipped.                  |
-| `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below). |
-| `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.     |
-| `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited. |
-| `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.     |
+| Path                                           | Purpose                                                                                                             |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `registry.json`                                | Registry index (shadcn schema). Valid with zero items.                                                              |
+| `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                                                            |
+| `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                                                          |
+| `app/`                                         | The Next.js app (docs site + registry host).                                                                        |
+| `content/<locale>/`, `content/examples/`       | The home page (`index.mdx`), the docs as MDX under `docs/` (`en`, `ar`, same structure) and live example TSX files. |
+| `docs/`                                        | Design documents. Do not edit unless the step says so.                                                              |
+| `scripts/`                                     | Repo tooling run by Bun (`registry:sync`). Never shipped.                                                           |
+| `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below).                                          |
+| `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.                                              |
+| `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited.                                          |
+| `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.                                              |
 
 `public/r/` is git-ignored: it is derived from `registry.json` and `registry/`, so committing it would add generated diffs and stale-output risk to every PR. `bun run build` runs `registry:build` first, so every deploy and CI run produces it fresh.
 
@@ -125,14 +125,15 @@ The agent contract test that enforces these comes in a later step.
 How the docs are read by answer engines and by coding agents. All of it is generated at build time from `content/`; nothing is written per page.
 
 - `app/_lib/site.ts` holds the base URL (`https://ui.omqkhafi.dev`), the name, the description and `SAME_AS`. Everything below reads it. `SAME_AS` holds only what is certain; the owner adds other profiles by hand.
-- Markdown twins: `/<locale>/<path>.md` (`/en/components/button.md`, `/en.md`), and `Accept: text/markdown` on the page URL. `app/_lib/markdown.ts` is the only converter, shared with "Copy page". `next.config.ts` rewrites the suffix and `proxy.ts` rewrites by Accept, both to the static route `app/twin/`. Paths with an extension still skip the proxy. Negotiation by Accept is best effort for shared caches: Next keeps `Vary: Accept` on the Markdown response but drops it from prerendered HTML, so the `.md` URL and the `<link rel="alternate" type="text/markdown">` are the dependable channel.
+- Markdown twins: `/<locale>/<path>.md` (`/en/docs/components/button.md`, `/en.md`), and `Accept: text/markdown` on the page URL. `app/_lib/markdown.ts` is the only converter, shared with "Copy page". `next.config.ts` rewrites the suffix and `proxy.ts` rewrites by Accept, both to the static route `app/twin/`. Paths with an extension still skip the proxy. Negotiation by Accept is best effort for shared caches: Next keeps `Vary: Accept` on the Markdown response but drops it from prerendered HTML, so the `.md` URL and the `<link rel="alternate" type="text/markdown">` are the dependable channel.
 - `app/_lib/llms.ts` builds `/llms.txt`, `/<locale>/llms.txt` and the `llms-full.txt` files. A page with an `item` gets its install token and command on its line.
 - `app/_lib/jsonld.ts` builds the JSON-LD: WebSite and Organization on the home page, BreadcrumbList and TechArticle on every other page, FAQPage when the page has a FAQ.
 - A page may end with `## FAQ {/* #faq */}`: each `###` is a question and the text under it the answer, with no components. It renders as plain headings and feeds the JSON-LD (`app/_lib/faq.ts`). Do not put inline code in a question.
 - A page's frontmatter `description` is its one-sentence definition. It is the meta description, the `llms.txt` line and the `TechArticle` description, and `tests/unit/aeo.test.ts` fails with the page name when it is missing or is more than one sentence.
 - `app/_lib/crawlers.ts` is the one list of crawlers `robots.txt` names. `/lab/` is disallowed.
 - `tests/support/aeo.ts` lists the library names no generated file may contain. Radix and Base UI are not in it, because the corrections page must say OKUI is not built on them.
-- A page can sit below another in the sidebar: give it `parent: /components/input` in its frontmatter (a `kind: doc` page, in a folder named like the parent, such as `content/en/components/input/text.mdx`). The sidebar always lists it under the parent, and reading order puts it right after it. Input's types and its Input Group, and Button's icon, stateful, group and float pages, Toggle's group page, are pages of this kind. Such a page may add `nav: Icon` in its frontmatter, a shorter name for the sidebar that drops the word the parent already says; its title stays the heading and the search result.
+- A page can sit below another in the sidebar: give it `parent: /docs/components/input` in its frontmatter (a `kind: doc` page, in a folder named like the parent, such as `content/en/docs/components/input/text.mdx`). The sidebar always lists it under the parent, and reading order puts it right after it. Input's types and its Input Group, and Button's icon, stateful, group and float pages, Toggle's group page, are pages of this kind. Such a page may add `nav: Icon` in its frontmatter, a shorter name for the sidebar that drops the word the parent already says; its title stays the heading and the search result.
+- Every docs page lives under `/docs` (`content/<locale>/docs/`, `/en/docs/components/button`); only the home page is outside it. The addresses from before the move (`/en/components/button`, `/en/installation`, their `.md` twins) are permanent redirects in `next.config.ts`; a new top-level docs section needs no redirect.
 - A new docs page needs no AEO work: it gets its twin, its `llms.txt` line, its JSON-LD, its hreflang links and its sitemap entry from the content.
 
 ## Pull requests

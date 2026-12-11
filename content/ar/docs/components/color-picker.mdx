@@ -1,0 +1,270 @@
+---
+title: منتقي الألوان
+nav: منتقي الألوان
+description: يختار منتقي الألوان (Color picker) لونًا بالسحب على مساحة وعلى أشرطة أو بكتابة أي لون CSS أو باختيار لون جاهز، في HSV أو HSL أو RGB أو OKLCH، مع التعتيم وحقول رقمية وألوان محفوظة وزر للصيغة وقراءة للتباين ونافذة منبثقة تنفتح من دائرة اللون.
+kind: component
+group: components
+order: 16
+category: forms
+status: beta
+item: color-picker
+example: color-picker/overview
+related:
+  - /docs/components/slider
+  - /docs/components/input
+  - /docs/components/date-picker
+---
+
+## الاستخدام {/* #usage */}
+
+يختار منتقي الألوان لونًا للهوية أو للسمة أو لتسمية. كل جزء فيه يحرّر القيمة نفسها، وهي نص لون CSS: مساحة لقناتين معًا، وشريط لكل قناة، وحقل نص يقرأ أي لون CSS، وحقول رقمية، وألوان جاهزة، وزر يلتقط لونًا من الشاشة. ويصل المستخدم إلى اللون نفسه بالسحب أو بالكتابة أو بالمفاتيح.
+
+يثبّت تثبيت منتقي الألوان معه Foundation وIcon وButton وInput، ويضيف `@ui-sdk/react` و`@ui-sdk/core` وحزمة `motion` وHugeicons المجانية. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. والعنصر ملف واحد هو `color-picker.tsx`.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في `components.json`، كما تعرضه صفحة التثبيت.
+</Callout>
+
+```tsx
+import { ColorPicker } from "@/components/okui/color-picker";
+
+<ColorPicker label="Brand color" defaultValue="#0ea5e9" />;
+```
+
+للمنتقي قيمة دائمًا، فلا يحتاج حالة «بلا لون». وبدون `defaultValue` يبدأ من الأسود. ويسمّيه `label` لقارئ الشاشة، ويُكتب بجانب دائرة اللون في المنتقي المنبثق؛ وسمِّ المضمَّن الذي بلا `label` بـ`aria-label`.
+
+ولترتيبه بنفسك مرّر الأجزاء أبناءً. فيصير المنتقي الجذر فقط، وتوضع المساحة والأشرطة واللون والحقول والألوان الجاهزة حيث تشاء.
+
+```tsx
+import {
+  ColorPicker,
+  ColorPickerArea,
+  ColorPickerInput,
+  ColorPickerSlider,
+  ColorPickerSwatch,
+} from "@/components/okui/color-picker";
+
+<ColorPicker label="Background" defaultValue="#22c55e">
+  <ColorPickerSwatch />
+  <ColorPickerArea />
+  <ColorPickerSlider channel="hue" />
+  <ColorPickerInput />
+</ColorPicker>;
+```
+
+## مرجع الواجهة {/* #api */}
+
+### ColorPicker {/* #api-color-picker */}
+
+خصائص ColorPicker. ويأخذ أيضًا خيارات منتقي الألوان في UI SDK.
+
+<PropsTable>
+
+| Prop                  | Type                                                                    | Default               | Description                                                                                                                             |
+| --------------------- | ----------------------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`               | `string`                                                                | بلا                   | القيمة، بأي لون CSS. مرّرها مع `onValueChange` لتتحكم بالمنتقي.                                                                          |
+| `defaultValue`        | `string`                                                                | `"#000000"`           | القيمة في البداية. وتعيدها إعادة تعيين النموذج.                                                                                         |
+| `onValueChange`       | `(value, details) => void`                                              | بلا                   | تعمل عند كل خطوة من سحب أو مفتاح. `details.color` هو اللون، و`details.reason` سبب التغيير، و`details.cancel()` تُبقي القيمة الحالية.     |
+| `onValueCommit`       | `(value, details) => void`                                              | بلا                   | تعمل مرة واحدة عند انتهاء السحب أو ضغطة المفتاح أو اللون المكتوب. احفظ عندها.                                                           |
+| `space`               | `"hsv" \| "hsl" \| "srgb" \| "oklch"`                                   | `"hsv"`               | الفضاء الذي تحرّر فيه الأجزاء، وهو يحدد قنواتها وما تُكتب به القيمة.                                                                      |
+| `format`              | `"hex" \| "srgb" \| "hsl" \| "oklch"`                                   | بحسب الفضاء           | صيغة كتابة القيمة. يكتب HSV صيغة hex، وتكتب بقية الفضاءات صيغة CSS الخاصة بها.                                                          |
+| `formatSwitch`        | `boolean`                                                               | `true`                | الزر الملتصق بحقل النص الذي يتنقل بين hex وRGB وHSL وOKLCH، ويكتب القيمة بالصيغة التي يعرضها. و`false` تبقي الصيغة كما يحددها `format`. |
+| `gamut`               | `"srgb" \| "p3" \| false`                                               | `"srgb"`              | الألوان التي تحملها القيمة. قد يتجاوز السحب الحافة فتكون القيمة أقرب لون داخلها. ويسمح `false` بأي لون.                                 |
+| `alpha`               | `boolean`                                                               | `false`               | يضيف شريط تعتيم على رقعة شطرنج، ومعه حقلًا رقميًا له عند استخدام `channels`.                                                              |
+| `channels`            | `boolean`                                                               | `false`               | يضيف حقلًا رقميًا لكل قناة من الفضاء.                                                                                                     |
+| `input`               | `boolean`                                                               | `true`                | حقل النص الذي يقرأ أي لون CSS عند Enter أو عند مغادرته. والنص الذي ليس لونًا يعود إلى القيمة.                                            |
+| `eyeDropper`          | `boolean`                                                               | `true`                | زر التقاط لون من الشاشة. ويُخفى حيث لا يستطيعه المتصفح.                                                                                  |
+| `swatches`            | `string[]`                                                              | بلا                   | ألوان جاهزة، بأي ألوان CSS.                                                                                                             |
+| `saveable`            | `boolean`                                                               | `false`               | يتيح حفظ اللون ويعرض المحفوظة. ويعمل أيضًا إذا ضُبط `savedColors` أو `defaultSavedColors`.                                                |
+| `savedColors`         | `string[]`                                                              | بلا                   | الألوان المحفوظة، لتتحكم بها مع `onSavedColorsChange`.                                                                                  |
+| `defaultSavedColors`  | `string[]`                                                              | `[]`                  | الألوان المحفوظة في البداية.                                                                                                            |
+| `onSavedColorsChange` | `(colors: string[]) => void`                                            | بلا                   | تعمل عند حفظ لون أو إزالته.                                                                                                             |
+| `maxSaved`            | `number`                                                                | `7`                   | أكثر عدد من الألوان يمكن حفظه. وبعده يخرج الأقدم.                                                                                       |
+| `contrast`            | `string`                                                                | بلا                   | الخلفية التي سيوضع عليها اللون، بأي لون CSS. تضيف قراءة التباين مقابلها.                                                                |
+| `label`               | `string`                                                                | `"اللون"`             | اسم المنتقي، ويُكتب بجانب دائرة اللون في المنبثق.                                                                                        |
+| `popover`             | `boolean`                                                               | `false`               | ينفتح من دائرة لون بدل أن يكون في الصفحة. وعلى الشاشة اللمسية الصغيرة ينفتح ورقةً من الأسفل.                                             |
+| `open`, `defaultOpen` | `boolean`                                                               | بلا                   | هل المنتقي المنبثق مفتوح، لتتحكم به مع `onOpenChange`.                                                                                  |
+| `side`, `align`       | `"top" \| "bottom" \| "start" \| "end"`, `"start" \| "center" \| "end"` | `"bottom"`, `"start"` | أين ينفتح المنتقي المنبثق. و`start` و`end` يتبعان اتجاه القراءة.                                                                        |
+| `size`                | `"sm" \| "default" \| "lg"`                                             | `"default"`           | عرض المنتقي وارتفاع مساحته: 16 أو 20 أو 24 rem.                                                                                         |
+| `variant`             | `"outline" \| "soft" \| "bare"`                                         | `"outline"`           | شكل حقل النص والحقول الرقمية، كما في كل حقل.                                                                                            |
+| `focusRing`           | `boolean`                                                               | `false`               | هل ترسم هذه الحقول هالة ناعمة وعليها تركيز لوحة المفاتيح.                                                                               |
+| `name`, `form`        | `string`                                                                | بلا                   | الاسم الذي تُرسل القيمة به، ومعرّف النموذج الذي ينتمي إليه.                                                                               |
+| `disabled`            | `boolean`                                                               | `false`               | لا يُركَّز على الأجزاء ولا تتغير، ولا تُرسل القيمة.                                                                                         |
+| `readOnly`            | `boolean`                                                               | `false`               | تبقى الأجزاء قابلة للتركيز والقيمة مُرسَلة، لكن لا شيء يغيّرها.                                                                            |
+| `controller`          | `ColorPickerController`                                                 | بلا                   | يضبط القيمة من أي مكان بـ`setValue()`. أنشئ واحدًا بـ`createColorPickerController()`.                                                    |
+| `children`            | `ReactNode`                                                             | المنتقي               | ترتيبك الخاص، من الأجزاء أدناه.                                                                                                         |
+
+</PropsTable>
+
+### الأجزاء {/* #api-parts */}
+
+<PropsTable>
+
+| Part                      | Takes                                 | What it is                                                                       |
+| ------------------------- | ------------------------------------- | -------------------------------------------------------------------------------- |
+| `ColorPickerArea`         | `x`, `y`, `canvas`, `className`       | قناتان معًا، مع مقبضها. يرسمها `canvas` بكسلًا بكسلًا، وهو مفعّل في OKLCH.           |
+| `ColorPickerSlider`       | `channel`, `orientation`, `className` | قناة واحدة على مسار، مع مقبضها. وتُرسم قناة التعتيم على رقعة شطرنج.               |
+| `ColorPickerSwatch`       | `className`                           | اللون نفسه، باسم يقرؤه قارئ الشاشة.                                              |
+| `ColorPickerInput`        | `variant`, `focusRing`, `className`   | حقل النص الذي يقرأ أي لون CSS.                                                   |
+| `ColorPickerChannelInput` | `channel`, `variant`, `focusRing`     | حقل رقمي لقناة واحدة، بالوحدات التي يقرؤها الناس.                                |
+| `ColorPickerEyeDropper`   | `className`                           | زر التقاط لون من الشاشة. وفيه `data-unsupported` حيث لا يستطيعه المتصفح.         |
+| `ColorPickerSwatches`     | `className`                           | قائمة ألوان جاهزة: محطة واحدة في Tab وتنقل بينها الأسهم.                         |
+| `ColorPickerSwatchItem`   | `value`                               | لون جاهز، وفيه `data-selected` ما دام المنتقي يحمل لونه، أيًّا كانت صيغة كل منهما. |
+
+</PropsTable>
+
+وكل جزء يأخذ أيضًا خصائص جزء UI SDK الذي بُني عليه، مثل `render` و`className` أو `children` الذي هو دالة في حالة الجزء: `value` و`color` و`space` و`outOfGamut`، و`channelValue` لمقبض الشريط.
+
+### التنسيق {/* #api-styling */}
+
+يضبط الجذر `--ok-cp-width` و`--ok-cp-area`، عرض المنتقي وارتفاع مساحته؛ غيّر أيًّا منهما بصنف على الجذر، `className="[--ok-cp-area:14rem]"`. ويكتب UI SDK `--color-picker-color` على كل جزء، وهو اللون نفسه، لأي شيء من عندك يريد عرضه. وتأخذ المساحة والأشرطة والمقابض والألوان والحقول نصف قطر التحكم، فيصل إليها إعداد شكل الثيم.
+
+## نظرة عامة {/* #overview */}
+
+مساحة للتشبّع والسطوع، وشريط للصبغة، وحقل نص وألوان جاهزة. اسحب أو اكتب أو استخدم المفاتيح.
+
+<ComponentPreview name="color-picker/overview" />
+
+## المنبثق {/* #popover */}
+
+يعرض `popover` دائرة لون بجانبها الاسم والقيمة، ويفتح المنتقي منها. تنفتح النافذة فوق الدائرة وتحل محلها برأس فيه اللون واسمه وزر التقاط اللون من الشاشة وعلامة صح تغلقها بعد اختيار اللون. وتُغلق أيضًا بـEscape أو بالضغط خارجها، وعلى الشاشة اللمسية الصغيرة تنفتح ورقةً من الأسفل.
+
+<ComponentPreview name="color-picker/popover" />
+
+## الفضاءات {/* #spaces */}
+
+يحدد `space` ما تحرّره المساحة والأشرطة والحقول الرقمية، وما تُكتب به القيمة. ويكتبها `format` بصيغة أخرى، مثل `format="hex"` في أي فضاء.
+
+### HSV {/* #spaces-hsv */}
+
+<ComponentPreview name="color-picker/spaces-hsv" />
+
+### HSL {/* #spaces-hsl */}
+
+<ComponentPreview name="color-picker/spaces-hsl" />
+
+### RGB {/* #spaces-srgb */}
+
+<ComponentPreview name="color-picker/spaces-srgb" />
+
+### OKLCH {/* #spaces-oklch */}
+
+<ComponentPreview name="color-picker/spaces-oklch" />
+
+## التعتيم {/* #alpha */}
+
+يضيف `alpha` شريطًا للتعتيم، ومعه `channels` حقلًا رقميًا له. فتحمل القيمة شفافيتها، مثل `#0ea5e9a6`، وتعرضها الدائرة والشريط فوق رقعة شطرنج.
+
+<ComponentPreview name="color-picker/alpha" />
+
+## الألوان الجاهزة {/* #swatches */}
+
+`swatches` قائمة ألوان للاختيار منها. وهي محطة واحدة في Tab والأسهم تنقل بين الألوان، ويختار Enter لونًا. ويُعلَّم اللون الذي يبدو كالقيمة، فيعلّم `#0000ff` اللونَ `rgb(0 0 255)`.
+
+<ComponentPreview name="color-picker/swatches" />
+
+## الألوان المحفوظة {/* #saved */}
+
+يتيح `saveable` للمستخدم الاحتفاظ بألوان. الزر بجانب القائمة يحفظ اللون الذي يُحرَّر، ويصير علامة إغلاق ما دام ذلك اللون محفوظًا، فيُخرجه. وDelete أو Backspace على لون محفوظ يزيله كذلك. أمسك القائمة بـ`savedColors` و`onSavedColorsChange` لتبقى بين الزيارات.
+
+<ComponentPreview name="color-picker/saved" />
+
+## القنوات والصيغ {/* #channels */}
+
+### القنوات {/* #channels-channels */}
+
+يضيف `channels` حقلًا رقميًا لكل قناة، بالوحدات التي يقرؤها الناس. ويضبطه Enter أو مغادرة الحقل أو أسهمه.
+
+<ComponentPreview name="color-picker/channels" />
+
+### الصيغة {/* #channels-format */}
+
+الزر في بداية حقل النص يتنقل بين hex وRGB وHSL وOKLCH، ويتلاشى اسمه بضبابية إلى التالي. ويتشكل الحقل بحسب الصيغة: hex حقل نص واحد، وRGB وHSL وOKLCH رقم لكل قناة بحرفها (R G B وH S L وL C H)، ورقم للتعتيم مع `alpha`. يضبط Enter أو مغادرة الرقم قيمته، وتخطو الأسهم به، وعشرًا مع Shift. وتُكتب القيمة، وما يستقبله `onValueChange`، بالصيغة التي يعرضها الزر. مرّر `formatSwitch={false}` لمنتقٍ يبقى على صيغة واحدة.
+
+<ComponentPreview name="color-picker/format" />
+
+## التباين {/* #contrast */}
+
+مرّر لون الخلفية التي سيوضع عليها المنتقي في `contrast`، فتعرض قراءة نسبة تباين WCAG 2 للون مقابلها، ونموذجًا للنص على الخلفية، والتقدير: AAA من 7، وAA من 4.5، وAA للنص الكبير من 3. ويوضع اللون الشفاف فوق الخلفية أولًا. ويسمع قارئ الشاشة النسبة والتقدير.
+
+<ComponentPreview name="color-picker/contrast" />
+
+## النطاق اللوني {/* #gamut */}
+
+يبقى اللون داخل sRGB ما لم يقل `gamut` غير ذلك. وما دام السحب يمسك لونًا خارج الحافة فالقيمة هي أقرب لون داخلها وفي كل جزء `data-out-of-gamut`؛ وعند انتهاء السحب ينتقل المقبض إليه. ويسمح `gamut="p3"` بالمدى الأوسع لمعظم الهواتف والحواسيب، ويسمح `false` بأي لون.
+
+<ComponentPreview name="color-picker/gamut" />
+
+## الأحجام {/* #sizes */}
+
+يحدد `size` عرض المنتقي وارتفاع مساحته: `sm` أو `default` أو `lg`.
+
+<ComponentPreview name="color-picker/sizes" />
+
+## شكل الحقول {/* #looks */}
+
+يأخذ حقل النص والحقول الرقمية `variant` و`focusRing` كأي حقل نصي، وقد يضبطهما `FieldLookProvider` فوقها لنموذج كامل. ويتبع المنتقي المنبثق الشكل أيضًا: الدائرة التي تفتحه ونافذته بحافة في `outline`، وبسطح مملوء بلا حافة في `soft`، وبلا حافة ولا ظل في `bare`.
+
+### الحدود {/* #looks-outline */}
+
+<ComponentPreview name="color-picker/looks-outline" />
+
+### ناعم {/* #looks-soft */}
+
+<ComponentPreview name="color-picker/looks-soft" />
+
+### بلا إطار {/* #looks-bare */}
+
+<ComponentPreview name="color-picker/looks-bare" />
+
+## التحكم بالقيمة {/* #controlled */}
+
+مرّر `value` وحدّثها في `onValueChange` الذي يعمل عند كل خطوة من السحب. ويعمل `onValueCommit` مرة واحدة عند انتهاء السحب أو ضغطة المفتاح أو اللون المكتوب، فهو الذي يُحفظ عنده. ويضبط المتحكّم من `createColorPickerController()` اللون من أي مكان، كما يفعل المستخدم.
+
+<ComponentPreview name="color-picker/controlled" />
+
+## النموذج {/* #form */}
+
+مع `name` يرسل المنتقي قيمته بالصيغة التي تُكتب بها، مثل `#f97316`. وتعيده إعادة تعيين النموذج إلى `defaultValue`، والمعطّل لا يرسل شيئًا. وللمنتقي قيمة دائمًا، فـ`required` يضيف `data-required` فقط.
+
+<ComponentPreview name="color-picker/form" />
+
+## معطّل وللقراءة فقط {/* #states */}
+
+<ComponentPreview name="color-picker/states" />
+
+## ترتيبك الخاص {/* #parts */}
+
+أعطِ `ColorPicker` أبناءً فيصير الجذر فقط. وضع الأجزاء حيث تريد وبأي عدد: شريطان، أو شريط عمودي بجانب مساحة طويلة، أو دائرة لون بلا مساحة.
+
+<ComponentPreview name="color-picker/parts" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- المنتقي مجموعة لها اسم. ومقبض المساحة ومقبض كل شريط يتبعان نمط المنزلق في WAI-ARIA، ويُسمّى مقبض المساحة بقناتيه ومكانهما، مثل «التشبّع 76%، السطوع 96%».
+- الألوان الجاهزة تتبع نمط القائمة، وتُسمّى بلونها. وكل جزء مسمّى بلغة الصفحة.
+- تحرك مفاتيح الأسهم المقبض خطوة، ومع Shift عشرًا؛ وPage Up وPage Down عُشر المدى، وHome وEnd الطرفين. وفي المساحة يتحرك اليسار واليمين عبرها، والأعلى والأسفل صعودًا ونزولًا. وكل ضغطة مفتاح تثبّت القيمة.
+- يقرأ Enter حقل النص، ويعيد Escape نصه إلى القيمة. ونسبة التباين وتقديرها تُقرآن، لا تُرسمان فقط.
+- يُخفى زر الالتقاط حيث لا يستطيع المتصفح أخذ لون من الشاشة.
+
+## RTL {/* #rtl */}
+
+المساحة والأشرطة تتبع الصفحة أيضًا: في الصفحة من اليمين إلى اليسار تمتد تدرجاتها ومقابضها ومفاتيح الأسهم من اليمين معًا، وتُرسم مساحة OKLCH بحدة الشاشة. وكل ما حولها يتبع الصفحة كذلك: فدائرة اللون والحقول والألوان المحفوظة تبدأ من اليمين، والمنبثق ينفتح من الحافة اليمنى لدائرته، ويُبقي حقل النص لونه من اليسار إلى اليمين لأن قيمة اللون شيفرة.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### بأي صيغة تأتي القيمة؟ {/* #faq-1 */}
+
+افتراضيًا hex في HSV، وصيغة CSS الخاصة بالفضاء في البقية، مثل `hsl(220 60% 50%)`. الزر بجانب حقل النص يتيح للمستخدم الاختيار؛ اضبط `format` للصيغة الأولى، أو `formatSwitch={false}` لتثبيتها.
+
+### كيف أحتفظ باللون في حالتي الخاصة؟ {/* #faq-2 */}
+
+مرّر `value` وحدّثها في `onValueChange`. واستخدم `onValueCommit` للحفظ، لأن `onValueChange` يعمل عند كل خطوة من السحب.
+
+### كيف أتحقق من أن للون تباينًا كافيًا؟ {/* #faq-3 */}
+
+مرّر الخلفية التي سيوضع عليها في `contrast`. فتعطي القراءة نسبة WCAG 2 وتقديرها كلما تغير اللون.
+
+### هل يمكن أن يحمل لونًا شفافًا؟ {/* #faq-4 */}
+
+نعم. أضف `alpha` فتحتفظ القيمة بتعتيمها، مثل `#0ea5e9a6`.

@@ -1,26 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { VolumeHighIcon, VolumeOffIcon } from "@hugeicons/core-free-icons";
+import { VolumeHighIcon } from "@hugeicons/core-free-icons";
 import { useSyncExternalStore } from "react";
 
 import { Icon } from "@/components/okui/icon";
-import { Label } from "@/components/okui/label";
-import {
-  Popover,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-} from "@/components/okui/popover";
 import { Slider } from "@/components/okui/slider";
-import { Switch } from "@/components/okui/switch";
 
 import { siteMessages } from "../../_lib/messages";
 import type { Locale } from "../../_lib/locale";
 import { setSiteSound, useSiteSound } from "../../_lib/site-sound";
-import { CONTROL_ICON } from "../control";
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
@@ -30,61 +19,48 @@ function subscribe(notify: () => void) {
   return () => query.removeEventListener("change", notify);
 }
 
-/**
- * The header button for sound: its icon says whether the site is silent, and it opens a small panel
- * with the switch and the volume. Sound is off until the reader turns it on.
- */
-export function SoundToggle({
-  locale,
-  className = CONTROL_ICON,
-}: {
-  locale: Locale;
-  className?: string;
-}) {
-  const m = siteMessages[locale];
-  const { enabled, volume } = useSiteSound();
-  const reduced = useSyncExternalStore(
+function useReduced() {
+  return useSyncExternalStore(
     subscribe,
     () => window.matchMedia(REDUCED).matches,
     () => false,
   );
-  const silent = !enabled || reduced;
+}
+
+/** Whether the site makes no sound: it is off, or the reader asked for reduced motion. */
+export function useSilent() {
+  const { enabled } = useSiteSound();
+  const reduced = useReduced();
+  return !enabled || reduced;
+}
+
+/**
+ * How loud the site is, as a group of the settings sheet. The header's sound button turns sound on
+ * and off; this sets the level, and says why nothing plays while it is off or held back.
+ */
+export function SoundVolume({ locale }: { locale: Locale }) {
+  const m = siteMessages[locale];
+  const { enabled, volume } = useSiteSound();
+  const reduced = useReduced();
+  const note = reduced ? m.soundReduced : enabled ? null : m.soundNote;
   return (
-    <Popover>
-      <PopoverTrigger
-        render={<button type="button" />}
-        className={className}
-        aria-label={m.sound}
-        title={m.sound}
-      >
-        <Icon icon={silent ? VolumeOffIcon : VolumeHighIcon} />
-      </PopoverTrigger>
-      <PopoverContent align="end" className="w-72">
-        <PopoverHeader>
-          <PopoverTitle>{m.sound}</PopoverTitle>
-          <PopoverDescription>{reduced ? m.soundReduced : m.soundNote}</PopoverDescription>
-        </PopoverHeader>
-        <Label className="flex items-center justify-between gap-3 text-sm">
-          {m.soundOn}
-          <Switch checked={enabled} onCheckedChange={(next) => setSiteSound({ enabled: next })} />
-        </Label>
-        <div className="flex items-center gap-3">
-          <span className="text-sm text-muted-foreground" aria-hidden="true">
-            {m.soundVolume}
-          </span>
-          <Slider
-            aria-label={m.soundVolume}
-            min={0}
-            max={100}
-            step={5}
-            value={Math.round(volume * 100)}
-            disabled={!enabled}
-            onValueChange={(next: number | number[]) =>
-              setSiteSound({ volume: (Array.isArray(next) ? (next[0] ?? 0) : next) / 100 })
-            }
-          />
-        </div>
-      </PopoverContent>
-    </Popover>
+    <fieldset className="setting">
+      <legend>
+        <Icon icon={VolumeHighIcon} className="size-3.5" />
+        {m.soundVolume}
+      </legend>
+      <Slider
+        aria-label={m.soundVolume}
+        min={0}
+        max={100}
+        step={5}
+        value={Math.round(volume * 100)}
+        disabled={!enabled}
+        onValueChange={(next: number | number[]) =>
+          setSiteSound({ volume: (Array.isArray(next) ? (next[0] ?? 0) : next) / 100 })
+        }
+      />
+      {note ? <p className="settings-note">{note}</p> : null}
+    </fieldset>
   );
 }

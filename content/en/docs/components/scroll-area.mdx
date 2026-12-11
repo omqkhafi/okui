@@ -1,0 +1,277 @@
+---
+title: Scroll Area
+description: A Scroll Area puts content in a region of its own that scrolls natively, with scrollbars that follow the theme on one axis or both, shown on hover, on scroll, when the content overflows or always, a fade or a shade on the edges the content continues past, a follow-the-end mode with a button back to it for a chat or a log, a controller, callbacks at the start and the end, and a start and a scrollbar that follow the direction of the page.
+kind: component
+group: components
+order: 26
+category: layout
+status: beta
+item: scroll-area
+example: scroll-area/overview
+related:
+  - /docs/components/separator
+  - /docs/components/card
+  - /docs/components/carousel
+---
+
+## Usage {/* #usage */}
+
+A Scroll Area gives a part of a page a height or a width of its own and lets what is inside scroll, with scrollbars that match the theme. The browser still does the scrolling, so the wheel, touch, the keyboard and find in page work as usual; the component only draws the scrollbars, tracks the edges and follows the end.
+
+- **It needs a size.** The viewport fills the root, so give the root a height (`className="h-72"`), a width for a horizontal area, or both. Without one the content just makes it taller.
+- **It is one scroller.** For a whole page, use the page's own scroll. For a row of cards you page through, use a [Carousel](/docs/components/carousel).
+- **Name it when it is worth finding.** `label` names the viewport and makes it a landmark. A viewport that scrolls and holds nothing focusable is a tab stop, so a keyboard user can reach it and scroll with the arrow keys.
+
+Installing Scroll Area also installs Foundation, Icon and Button, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `scroll-area.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { ScrollArea } from "@/components/okui/scroll-area";
+
+<ScrollArea label="Tags" bordered className="h-72 w-56">
+  {tags.map((tag) => (
+    <div key={tag}>{tag}</div>
+  ))}
+</ScrollArea>;
+```
+
+To lay it out yourself, use the root and the parts.
+
+```tsx
+import {
+  ScrollAreaContent,
+  ScrollAreaCorner,
+  ScrollAreaRoot,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+} from "@/components/okui/scroll-area";
+
+<ScrollAreaRoot className="h-72">
+  <ScrollAreaViewport role="region" aria-label="Tags">
+    <ScrollAreaContent>{children}</ScrollAreaContent>
+  </ScrollAreaViewport>
+  <ScrollAreaScrollbar orientation="vertical">
+    <ScrollAreaThumb />
+  </ScrollAreaScrollbar>
+  <ScrollAreaScrollbar orientation="horizontal">
+    <ScrollAreaThumb />
+  </ScrollAreaScrollbar>
+  <ScrollAreaCorner />
+</ScrollAreaRoot>;
+```
+
+## API reference {/* #api */}
+
+### ScrollArea {/* #api-scroll-area */}
+
+The props of ScrollArea. It also takes the options of the UI SDK scroll area and the props of a `div`, which go to the root.
+
+<PropsTable>
+
+| Prop                | Type                                        | Default      | Description                                                                                                                                       |
+| ------------------- | ------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `orientation`       | `"vertical" \| "horizontal" \| "both"`      | `"vertical"` | The axes that scroll, and the scrollbars drawn. `both` also draws the corner.                                                                     |
+| `type`              | `"hover" \| "scroll" \| "auto" \| "always"` | `"hover"`    | When a scrollbar shows: while the pointer is over the area or it scrolls, only while it scrolls, whenever the content overflows, or always.       |
+| `scrollHideDelay`   | `number`                                    | `600`        | How long a scrollbar stays after scrolling stops or the pointer leaves, in ms, with `hover` and `scroll`.                                         |
+| `size`              | `"sm" \| "default" \| "lg"`                 | `"default"`  | How thick the scrollbars are: 10, 12 or 16 px with their padding. The thumb is slim until the pointer is over its scrollbar.                      |
+| `edges`             | `"none" \| "fade" \| "shadow"`              | `"none"`     | What marks an edge the content continues past: a fade of the content, or a shade over it. Both grow in as the view leaves the edge.               |
+| `edgeSize`          | `number \| string`                          | none         | How far a fade or a shade reaches: a number is pixels, a string any CSS length. 2rem for `fade`, 0.75rem for `shadow`.                            |
+| `maxHeight`         | `number \| string`                          | none         | The tallest the area grows before it scrolls. For an area with no height of its own.                                                              |
+| `snap`              | `CSSProperties["scrollSnapType"]`           | none         | The scroll-snap-type of the viewport, such as `"x mandatory"`. The children set their own `snap-start`.                                           |
+| `wheelToHorizontal` | `boolean`                                   | `true`       | Turns the vertical wheel into horizontal scrolling over a horizontal area. It lets go at either end so the page scrolls on.                       |
+| `bordered`          | `boolean`                                   | `false`      | Draws a border and the corners of a surface around the area.                                                                                      |
+| `native`            | `boolean`                                   | `false`      | Keeps the browser's own scrollbars. The state, the edges, sticking to the end and the controller still work.                                      |
+| `label`             | `string`                                    | none         | Names the viewport and makes it a landmark (`role="region"`).                                                                                     |
+| `labelledBy`        | `string`                                    | none         | The id of an element that names the viewport, in place of `label`.                                                                                |
+| `stickToEnd`        | `boolean`                                   | `false`      | Starts at the end and keeps it in view while the content grows, until the user scrolls toward the start; scrolling back to the end follows again. |
+| `scrollToEndButton` | `boolean`                                   | `false`      | Draws a button that scrolls back to the end while the view is away from it.                                                                       |
+| `controller`        | `ScrollAreaController`                      | none         | Scrolls the area from anywhere and reads where it is. Create one with `createScrollAreaController()`.                                             |
+| `onScroll`          | `(event) => void`                           | none         | Called when the viewport scrolls, whether the user or the controller did it.                                                                      |
+| `onEdgeChange`      | `(edges) => void`                           | none         | Called on mount and whenever the content starts or stops continuing past an edge, with `{ top, bottom, start, end }`.                             |
+| `onReachStart`      | `() => void`                                | none         | Called once as the view arrives at the start (the top, or the inline start).                                                                      |
+| `onReachEnd`        | `() => void`                                | none         | Called once as the view arrives at the end (the bottom, or the inline end). Load the next page here.                                              |
+| `viewportRef`       | `ref`                                       | none         | The ref of the viewport, the element that scrolls.                                                                                                |
+| `viewportClassName` | `string`                                    | none         | Added to the viewport.                                                                                                                            |
+| `viewportProps`     | props of the viewport                       | none         | Any other prop of the viewport, such as `role="log"`.                                                                                             |
+| `contentClassName`  | `string`                                    | none         | Added to the wrapper around the children, such as padding.                                                                                        |
+| `className`         | `string`                                    | none         | Added to the root, which needs a size. The root sets `--ok-scrollbar` and, with `edges`, `--ok-fade`.                                             |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part                    | Takes                      | What it is                                                                                                       |
+| ----------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `ScrollAreaRoot`        | the options of the root    | The frame. It clips, holds the state and the CSS variables, and the scrollbars sit over its edges.               |
+| `ScrollAreaViewport`    | `className`                | The element that scrolls. It fills the root and takes its corners; a keyboard ring is drawn inside its edge.     |
+| `ScrollAreaContent`     | `className`                | Wraps what scrolls, so the SDK can measure it.                                                                   |
+| `ScrollAreaScrollbar`   | `orientation`, `className` | A scrollbar for one axis, `vertical` by default. It holds a thumb, and draws one when it has no children.        |
+| `ScrollAreaThumb`       | `className`                | The handle. It sizes and moves itself, and takes the shape of the theme.                                         |
+| `ScrollAreaCorner`      | `className`                | Fills the square where the two scrollbars meet.                                                                  |
+| `ScrollAreaScrollToEnd` | `className`, `children`    | A button that scrolls back to the end, shown while the view is away from it. It is named by the page's language. |
+
+</PropsTable>
+
+Every part also takes the props of the UI SDK part it is built on, and a `className` that is a plain string. `createScrollAreaController` is exported from the same file.
+
+### Controller {/* #api-controller */}
+
+<PropsTable>
+
+| Member                 | Description                                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `scrollToStart(opts?)` | Scrolls to the top, or to the inline start when only the horizontal axis overflows. `opts.behavior` is `"smooth"` or `"instant"`.     |
+| `scrollToEnd(opts?)`   | Scrolls to the bottom, or to the inline end. With `stickToEnd`, it sticks to the end again. `smooth` is instant under reduced motion. |
+| `isAtStart()`          | Whether the view is at the start now, even inside a scroll event.                                                                     |
+| `isAtEnd()`            | Whether the view is at the end now.                                                                                                   |
+| `isSticking()`         | Whether the view follows the end as the content grows.                                                                                |
+
+</PropsTable>
+
+### Styling {/* #api-styling */}
+
+The root sets `--ok-scrollbar`, how thick a scrollbar is with its padding, and, with `edges`, `--ok-fade`, how far a fade or a shade reaches. Set either with a class on the root, `className="[--ok-scrollbar:1.25rem]"`. The scrollbar fades with `data-visible`, the thumb darkens with `data-dragging`, and the thumb and the viewport take the radius of the theme, so the shape setting reaches them.
+
+The UI SDK writes the reach of the content past each edge on the root, `--scroll-area-overflow-y-start`, `-y-end`, `-x-start` and `-x-end` in pixels, and how far along the view is, `--scroll-area-progress-y` and `-x`, from 0 to 1. They do not inherit, so scrolling never restyles the content; an element inside the root that reads one takes it with `[--scroll-area-progress-y:inherit]`. The state is also in attributes on the root: `data-overflow-x`, `data-overflow-y`, `data-at-start`, `data-at-end`, `data-at-x-start`, `data-at-x-end`, `data-at-y-start`, `data-at-y-end`, `data-scrolling`, `data-hovering` and `data-sticking`.
+
+## Overview {/* #overview */}
+
+A list in a region of its own. The scrollbar shows while the pointer is over the list or it scrolls, and `bordered` draws the frame.
+
+<ComponentPreview name="scroll-area/overview" />
+
+## Horizontal {/* #horizontal */}
+
+`orientation="horizontal"` scrolls the inline axis, and the content grows as wide as it needs instead of wrapping: give it `w-max`. The row starts at the start of the page, which is the right in Arabic. The vertical wheel moves it too (`wheelToHorizontal`), and lets go at either end so the page keeps scrolling.
+
+<ComponentPreview name="scroll-area/horizontal" />
+
+## Both axes {/* #both-axes */}
+
+`orientation="both"` draws both scrollbars, each stopping short of the corner where they meet, and the corner itself. A sticky header stays in view while the rows scroll under it.
+
+<ComponentPreview name="scroll-area/both-axes" />
+
+## When scrollbars show {/* #type */}
+
+`type` decides when a scrollbar shows: `hover` (the default) while the pointer is over the area or it scrolls, `scroll` only while its own axis scrolls, `auto` whenever the content overflows, and `always` even when it fits, with no thumb then. A hidden scrollbar lets presses through to the content under it.
+
+<ComponentPreview name="scroll-area/type" />
+
+### Hide delay {/* #hide-delay */}
+
+With `hover` and `scroll`, `scrollHideDelay` keeps a scrollbar for a while after scrolling stops or the pointer leaves, in milliseconds.
+
+<ComponentPreview name="scroll-area/hide-delay" />
+
+## Max height {/* #max-height */}
+
+An area with no height of its own grows with its content. `maxHeight` stops it at a height and scrolls from there, so a short list stays short and a long one is capped. A `max-h-*` class on the root does the same.
+
+<ComponentPreview name="scroll-area/max-height" />
+
+## Sizes {/* #sizes */}
+
+`size` sets how thick the scrollbars are: `sm`, `default` or `lg`.
+
+<ComponentPreview name="scroll-area/sizes" />
+
+## Edges {/* #edges */}
+
+`edges` marks the sides the content continues past, so a list that is cut off does not look finished. `fade` turns the content transparent toward the edge, with no color to match to the background, and `shadow` lays a soft shade over it. Both grow in as the view leaves an edge and are gone when it arrives at the other end.
+
+<ComponentPreview name="scroll-area/edges" />
+
+### Horizontal edges {/* #edges-horizontal */}
+
+On the inline axis the edges follow the direction of the page.
+
+<ComponentPreview name="scroll-area/edges-horizontal" />
+
+## Snap {/* #snap */}
+
+`snap` sets the scroll-snap-type of the viewport, such as `"x mandatory"`, and each child sets its own `snap-start`, so a strip of cards comes to rest with one at the start. Snapping pauses while a thumb is dragged.
+
+<ComponentPreview name="scroll-area/snap" />
+
+## Native scrollbars {/* #native */}
+
+`native` keeps the browser's own scrollbars, with everything else: the edges, the state, sticking to the end and the controller.
+
+<ComponentPreview name="scroll-area/native" />
+
+## Controller {/* #controller */}
+
+A controller, from `createScrollAreaController()`, scrolls the area from anywhere and reads where it is. Pass it as `controller`. `scrollToEnd` and `scrollToStart` take `behavior: "smooth"` or `"instant"`; `smooth` is instant when the user prefers reduced motion.
+
+<ComponentPreview name="scroll-area/controller" />
+
+## Events {/* #events */}
+
+`onScroll` runs on every scroll of the viewport. `onReachStart` and `onReachEnd` run once as the view arrives at an edge, and again the next time it arrives after leaving: the end is where the next page loads.
+
+<ComponentPreview name="scroll-area/events" />
+
+### Edge signals {/* #edge-change */}
+
+`onEdgeChange` runs on mount and whenever the content starts or stops continuing past an edge, with `{ top, bottom, start, end }`. `start` and `end` follow the direction of the page. It is the signal for a "more below" hint.
+
+<ComponentPreview name="scroll-area/edge-change" />
+
+## Stick to the end {/* #stick-to-end */}
+
+For a chat or a log, `stickToEnd` starts at the bottom and keeps new content in view until the user scrolls toward the start. Scrolling back to the end follows again, and `scrollToEndButton` brings the view back from anywhere in between. Give the viewport `role="log"` through `viewportProps` so a screen reader reads what arrives.
+
+<ComponentPreview name="scroll-area/stick-to-end" />
+
+## Your own layout {/* #compose */}
+
+Use `ScrollAreaRoot` and the parts, and read the root's variables: here a reading bar scales with the progress, and the scrollbar and its thumb are restyled.
+
+<ComponentPreview name="scroll-area/compose" />
+
+## In context {/* #context */}
+
+### A card with a list {/* #context-notifications */}
+
+A card keeps its header in place while its list scrolls, and a fade marks that there is more below.
+
+<ComponentPreview name="scroll-area/context-notifications" />
+
+## Accessibility {/* #accessibility */}
+
+- The viewport is a native scroller, so the arrow keys, Page Up and Down, Home, End and Space scroll it once focus is inside it.
+- A viewport that scrolls and holds nothing focusable is a tab stop, with a focus ring drawn inside its edge. One that holds links or fields is not: Tab reaches them, and they scroll it.
+- `label` or `labelledBy` makes the viewport a named region; give a chat `role="log"` through `viewportProps`.
+- Scrollbars, the corner and the edge shades are hidden from screen readers, which scroll the viewport themselves.
+- Pressing a scrollbar never moves focus. Dragging the thumb with Escape puts the content back where the drag started.
+- The button back to the end is named by the page's language, and under reduced motion the scrollbar and the button change without a fade and a smooth scroll is instant.
+- Color is never the only sign: the thumb is the strong border color against the background, at 3:1, and in forced colors it is drawn in the text color.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the vertical scrollbar is at the left edge, a horizontal area starts at the right, the edges and the shades are laid on the inline start and end, and the button back to the end sits at the inline end.
+
+## FAQ {/* #faq */}
+
+### Why does my Scroll Area not scroll? {/* #faq-1 */}
+
+It has no size. The viewport fills the root, so the root needs a height (or a width, for a horizontal area), such as `className="h-72"`. In a flex column give it `min-h-0 flex-1`.
+
+### How do I load more when the user reaches the end? {/* #faq-2 */}
+
+Pass `onReachEnd`. It runs once as the view arrives at the end, and again after the content grows and the view reaches the new end.
+
+### How do I keep a chat scrolled to the newest message? {/* #faq-3 */}
+
+Use `stickToEnd`. The area starts at the bottom and follows new content until the user scrolls up, and `scrollToEndButton` brings them back.
+
+### Can I keep the browser's own scrollbars? {/* #faq-4 */}
+
+Yes, with `native`. The edges, the state, sticking to the end and the controller still work.

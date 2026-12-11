@@ -1,0 +1,315 @@
+---
+title: Date Picker
+description: A date typed in the order of the page's language or chosen from a calendar that opens below the field or up from the bottom of a small touch screen, with a range, shortcuts, limits, unavailable days, a clear button and form support.
+kind: component
+group: components
+order: 19
+category: date
+status: beta
+item: date-picker
+example: date-picker/basic
+related:
+  - /docs/components/calendar
+  - /docs/components/input
+  - /docs/components/field
+---
+
+## Usage {/* #usage */}
+
+A Date picker is a field for one date or for a range of two, typed a part at a time or chosen from a calendar that opens from a button. Use it inside a form, where a date is one answer among several: a due date, a birthday, a booking. Do not use it where the page itself should show the days, such as a booking board: there a calendar on the page is better.
+
+Installing Date picker also installs Foundation, Input, Calendar, Icon and Loader, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `date-picker.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { DatePicker } from "@/components/okui/date-picker";
+
+<DatePicker aria-label="Due date" onValueChange={(date) => console.log(date)} />;
+```
+
+Date picker is built on the UI SDK Date Picker. The field takes the date as a person writes it, in the order of the language of the page, and the button beside it opens a calendar. Both give the app an ISO date, `"2026-11-02"`, with no time and no time zone. A name for the field is needed, from `aria-label`, `aria-labelledby` or a Field label around it, and it is "Date" when none is given. To write a date a part at a time without a calendar, use [Date input](/docs/components/input/date); to show a calendar on the page, use [Calendar](/docs/components/calendar).
+
+## API reference {/* #api */}
+
+### DatePicker {/* #api-date-picker */}
+
+<PropsTable>
+
+| Prop                 | Type                                                 | Default                             | Description                                                                                                                                                           |
+| -------------------- | ---------------------------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mode`               | `"single" \| "range"`                                | `"single"`                          | One date, or a start and an end with a field for each.                                                                                                                |
+| `value`              | `string \| [string, string] \| null`                 | none                                | An ISO date, or `[start, end]`, or `null` until every part is filled. Use it with `onValueChange`.                                                                    |
+| `defaultValue`       | same as `value`                                      | none                                | The date before anything is chosen. A form reset returns to it.                                                                                                       |
+| `onValueChange`      | `(value) => void`                                    | none                                | Called when a date is chosen in the calendar, or once every part is typed, and with `null` when a part is erased.                                                     |
+| `open`               | `boolean`                                            | none                                | Whether the calendar is open. Use it with `onOpenChange`.                                                                                                             |
+| `defaultOpen`        | `boolean`                                            | `false`                             | Whether the calendar starts open.                                                                                                                                     |
+| `onOpenChange`       | `(open) => void`                                     | none                                | Called when the calendar wants to open or close.                                                                                                                      |
+| `closeOnSelect`      | `boolean`                                            | `true`                              | Whether choosing a date, or the end of a range, or a shortcut closes the calendar.                                                                                    |
+| `presentation`       | `"auto" \| "popover" \| "sheet"`                     | `"auto"`                            | How the calendar opens: below the field, up from the bottom of the screen, or a sheet on a small touch screen and below the field elsewhere.                          |
+| `presets`            | `boolean \| DatePreset[]`                            | `false`                             | Shortcuts in the calendar: `true` for the built-in ones, or your own list of `{ label, value }`.                                                                      |
+| `clearable`          | `boolean`                                            | `false`                             | A button that empties the field, shown while it holds something.                                                                                                      |
+| `months`             | `number`                                             | `1`, `2` for a range                | Months shown side by side.                                                                                                                                            |
+| `selects`            | `boolean`                                            | `true` for one month                | A month select and a year select in the calendar. Off by default for a range, which shows two months.                                                                 |
+| `min`                | `string`                                             | none                                | The earliest date that can be chosen or typed.                                                                                                                        |
+| `max`                | `string`                                             | none                                | The latest date that can be chosen or typed.                                                                                                                          |
+| `unavailable`        | `DateMatchers`                                       | none                                | Dates that cannot be chosen: dates, `{ from, to }`, `{ weekday }`, `{ before }`, `{ after }`, a function, or a list.                                                  |
+| `minDays`            | `number`                                             | none                                | The fewest days a range can span, counting both ends.                                                                                                                 |
+| `maxDays`            | `number`                                             | none                                | The most days a range can span, counting both ends.                                                                                                                   |
+| `allowUnavailable`   | `boolean`                                            | `false`                             | Whether a range may hold unavailable dates between its ends.                                                                                                          |
+| `locale`             | `string`                                             | the page's                          | The language of the date it writes and of the calendar.                                                                                                               |
+| `weekStartsOn`       | `number`                                             | by the language                     | The first day of the week, 0 for Sunday.                                                                                                                              |
+| `today`              | `string`                                             | today                               | The date counted as today.                                                                                                                                            |
+| `size`               | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`                         | The height, from the control tokens.                                                                                                                                  |
+| `variant`            | `"outline" \| "soft" \| "bare"`                      | `"outline"`                         | The look: an edge and a light fill, a fill with no edge, or no box at all. The same three on every field.                                                             |
+| `focusRing`          | `boolean`                                            | `false`                             | Shows the soft focus halo while the field has the keyboard focus. Off by default on every field, as on an `Input`; a `FieldLookProvider` can set it for a whole tree. |
+| `fullWidth`          | `boolean`                                            | `false`                             | Fills the width of its container.                                                                                                                                     |
+| `invalid`            | `boolean`                                            | on while the date is not allowed    | Marks the date wrong: the edge turns red and the field shakes once.                                                                                                   |
+| `success`            | `boolean`                                            | `false`                             | The edge takes the color of success.                                                                                                                                  |
+| `loading`            | `boolean`                                            | `false`                             | A spinner at the end, while the date is checked.                                                                                                                      |
+| `error`              | `ReactNode`                                          | none                                | Why the date is wrong, under the field, tied to it and read out as an alert.                                                                                          |
+| `name`               | `string`                                             | none                                | The name the date is sent under, as an ISO date.                                                                                                                      |
+| `startName, endName` | `string`                                             | none                                | Separate names for the two ends of a range.                                                                                                                           |
+| `form`               | `string`                                             | none                                | The id of the form to belong to, when the field is outside it.                                                                                                        |
+| `required`           | `boolean`                                            | `false`                             | A date is needed before the form is sent.                                                                                                                             |
+| `disabled`           | `boolean`                                            | `false`                             | It cannot be focused or changed, and is not sent.                                                                                                                     |
+| `readOnly`           | `boolean`                                            | `false`                             | It cannot be changed, but can be focused and is sent.                                                                                                                 |
+| `aria-label`         | `string`                                             | "Date", or "Start date" for a range | The name of the field.                                                                                                                                                |
+| `endLabel`           | `string`                                             | "End date"                          | The name of the end field of a range.                                                                                                                                 |
+
+</PropsTable>
+
+## One date {/* #basic */}
+
+Type a date a part at a time, in the order of the language, or open the calendar and choose a day. Each part moves to the next as it fills, steps with Up Arrow and Down Arrow, and takes a whole date when you paste one. The date is the value once every part is filled; erasing a part empties it.
+
+<ComponentPreview name="date-picker/basic" />
+
+## A range {/* #range */}
+
+`mode="range"` has a field for the start and another for the end, and two months side by side. The calendar stays open after the start is chosen and closes once both ends are. A typed end before the start is wrong. The value is `[start, end]`, and it is `null` until both are dates; emptying a part empties the value and leaves the other date in its field.
+
+<ComponentPreview name="date-picker/range" />
+
+## Length of a range {/* #range-limits */}
+
+`minDays` and `maxDays` count both ends. A press that would break a limit keeps the start, and the days that cannot end the range are disabled until it is chosen.
+
+<ComponentPreview name="date-picker/range-limits" />
+
+## Controlled {/* #value */}
+
+Pass `value` and update it in `onValueChange`, which is called with the ISO date, or with `null` when the field is emptied.
+
+<ComponentPreview name="date-picker/value" />
+
+## Shortcuts {/* #presets */}
+
+`presets` adds a column of shortcuts to the calendar. `true` gives the built-in ones, counted from today: yesterday, today, tomorrow and in a week for a date, and today, the last 7 days, the last 30 days, this month and last month for a range. Pressing one chooses its date and closes the calendar.
+
+### One date {/* #presets-single */}
+
+<ComponentPreview name="date-picker/presets" />
+
+### A range {/* #presets-range */}
+
+<ComponentPreview name="date-picker/presets-range" />
+
+### Your own {/* #presets-own */}
+
+Give a list of `{ label, value }`, where `value` is an ISO date, or `[start, end]` for a range. The labels are yours, so they are yours to write in each language.
+
+<ComponentPreview name="date-picker/presets-own" />
+
+## Clearing {/* #clearable */}
+
+`clearable` adds a button that empties the field and puts the caret back in it. It shows only while the field holds something, and not in a field that is disabled or read-only.
+
+<ComponentPreview name="date-picker/clearable" />
+
+## Limits and unavailable days {/* #limits */}
+
+`min` and `max` limit what can be chosen and what can be typed: a date outside them marks the field wrong and says why under it, in the language of the page. `unavailable` names days that cannot be chosen, such as booked ones or a day of the week; they are struck through in the calendar.
+
+### Limits {/* #limits-range */}
+
+<ComponentPreview name="date-picker/limits" />
+
+### Unavailable days {/* #limits-unavailable */}
+
+<ComponentPreview name="date-picker/unavailable" />
+
+## Month and year selects {/* #selects */}
+
+The calendar has a month select and a year select, so a date far from today, such as a birthday, is quick to reach. A range shows two months under one heading, so it has none by default; `selects={false}` turns them off for a single date.
+
+<ComponentPreview name="date-picker/selects" />
+
+## Opening and closing {/* #popup */}
+
+How the calendar opens, how long it stays, and where it appears.
+
+### Keeping it open {/* #keep-open */}
+
+`closeOnSelect={false}` leaves the calendar open after a date is chosen, for someone who is trying several.
+
+<ComponentPreview name="date-picker/keep-open" />
+
+### Opening from code {/* #open */}
+
+`open` and `onOpenChange` put the state of the calendar in your hands, so a button elsewhere can open it.
+
+<ComponentPreview name="date-picker/open" />
+
+### Sheet on a phone {/* #sheet */}
+
+`presentation` is `"auto"` by default: a popover below the field, and a sheet that slides up from the bottom of the screen on a small touch screen, where a floating calendar is hard to reach. `"sheet"` always opens as a sheet, and `"popover"` never does.
+
+<ComponentPreview name="date-picker/sheet" />
+
+## Language and week {/* #locale */}
+
+The order of the parts, the names, the digits and the first day of the week follow the language of the page. Each can be set on its own.
+
+### Language {/* #locale-example */}
+
+`locale` sets the language of the date it writes and of the calendar: here the same day in French and in Arabic.
+
+<ComponentPreview name="date-picker/locale" />
+
+### First day of the week {/* #week-start */}
+
+`weekStartsOn` sets the first day of the week in the calendar, with 0 for Sunday, so a week that starts on Saturday is 6.
+
+<ComponentPreview name="date-picker/week-start" />
+
+## Sizes {/* #sizes */}
+
+`size` is `xs`, `sm`, `default`, `lg`, `xl` or `2xl`, the heights of an `Input` and a `Button`, so they sit level.
+
+### Tiny {/* #size-xs */}
+
+<ComponentPreview name="date-picker/sizes-xs" />
+
+### Small {/* #size-sm */}
+
+<ComponentPreview name="date-picker/sizes-sm" />
+
+### Default {/* #size-default */}
+
+<ComponentPreview name="date-picker/sizes-default" />
+
+### Large {/* #size-lg */}
+
+<ComponentPreview name="date-picker/sizes-lg" />
+
+### Extra large {/* #size-xl */}
+
+<ComponentPreview name="date-picker/sizes-xl" />
+
+### 2× large {/* #size-2xl */}
+
+<ComponentPreview name="date-picker/sizes-2xl" />
+
+## States {/* #states */}
+
+`error` says why the date is wrong, under the field; the edge turns red and the field shakes once, and the message is tied to the field and read out as an alert. A date outside the limits or not available gets a message of the field's own. `success` gives the edge the color of success, and `loading` puts a spinner at the end. `disabled` and `readOnly` work as on any field: a disabled date is not sent.
+
+### Wrong {/* #states-invalid */}
+
+<ComponentPreview name="date-picker/invalid" />
+
+### Right {/* #states-success */}
+
+<ComponentPreview name="date-picker/success" />
+
+### Checking {/* #states-loading */}
+
+<ComponentPreview name="date-picker/loading" />
+
+### Read-only {/* #states-readonly */}
+
+<ComponentPreview name="date-picker/readonly" />
+
+### Disabled {/* #states-disabled */}
+
+<ComponentPreview name="date-picker/disabled" />
+
+## Forms {/* #form */}
+
+`name` sends the ISO date with the form, and a range sends both ends under it, or under `startName` and `endName`. `required` stops an empty one, and a date with a part missing stops the form too. The text the browser shows when it stops the form is the browser's own, in its language. A form reset puts the date back to `defaultValue`, and `form` ties a field outside the form to it by its id.
+
+### One date {/* #form-single */}
+
+A date is sent as an ISO date under `name`.
+
+<ComponentPreview name="date-picker/form" />
+
+### A range {/* #form-range */}
+
+Each end of a range is sent under its own name, `startName` and `endName`.
+
+<ComponentPreview name="date-picker/form-range" />
+
+## In context {/* #context */}
+
+The Date picker with the components it is used with: a trip search, a clinic booking and a report.
+
+### Trip search {/* #context-trip */}
+
+A city that is typed for, dates as a range that cannot start in the past or cross the nights the hotel is full, shortcuts of the booker's own, and a guest count.
+
+<ComponentPreview name="date-picker/context-trip" />
+
+### Clinic booking {/* #context-appointment */}
+
+One date inside a Field: closed on Friday and Saturday, at least a day ahead and within three months, with a time chosen from a Select.
+
+<ComponentPreview name="date-picker/context-appointment" />
+
+### Report range {/* #context-report */}
+
+The built-in range shortcuts and a clear button in a report header. The figures follow the range, and an empty field says what is missing.
+
+<ComponentPreview name="date-picker/context-report" />
+
+## Accessibility {/* #accessibility */}
+
+- The field is a group of parts, each its own input named by its unit, and the group is named by `aria-label`, `aria-labelledby` or a Field label. A range has a group for each end, named "Start date" and "End date".
+- The button that opens the calendar is named "Choose date" and the date chosen, and has `aria-haspopup="dialog"`. Enter and Space press it.
+- The calendar is a dialog. Opening it puts focus on the chosen date, otherwise today, otherwise the first date that can be chosen, and Escape closes it, or drops an unfinished range first. Tab moves through its controls, and leaving it closes it.
+- The calendar's grid, keys and names are those of [Calendar](/docs/components/calendar#accessibility).
+- An error is tied to the field with `aria-describedby` and read out as an alert; the edge being red is never the only mark.
+- A sheet on a small touch screen has the same parts, so the same keys and names.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The field, its button and the calendar follow the page: in a right-to-left page the field begins at the right, its buttons are at the left, the calendar opens from the starting edge of the field, the weeks read from the right and the arrows of the month buttons turn. The digits in the field read left to right, as an Arabic date is written.
+
+## FAQ {/* #faq */}
+
+### What does a Date picker give my app? {/* #faq-1 */}
+
+An ISO date such as 2026-11-02, with no time and no time zone. A range gives a pair of them, and the value is null until every part is a date.
+
+### How do I limit the dates people can choose? {/* #faq-2 */}
+
+Use min and max for the limits and unavailable for single days, runs of days or days of the week. They limit what is chosen and what is typed, and a date outside them marks the field wrong and says why.
+
+### How do I add shortcuts like the last 7 days? {/* #faq-3 */}
+
+Set presets to true for the built-in ones, counted from today, or pass your own list of label and value pairs. Pressing one chooses its date and closes the calendar.
+
+### What happens on a phone? {/* #faq-4 */}
+
+On a small touch screen the calendar opens as a sheet that slides up from the bottom, where a floating calendar is hard to reach. Set presentation to popover to keep the popup, or to sheet to use the sheet everywhere.
+
+### How do I send the date with a form? {/* #faq-5 */}
+
+Give it a name. A range sends both ends under startName and endName, required stops an empty one, and a reset returns to the default value. A disabled date is not sent.
+
+### When should I use a Date input instead? {/* #faq-6 */}
+
+Use a Date input when people know the date and only type it, with no calendar to open. Use a Date picker when seeing the month helps, or when you need a range, shortcuts or unavailable days.

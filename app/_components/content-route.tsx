@@ -48,9 +48,9 @@ export function NotFoundView({ locale }: { locale: Locale }) {
   const m = siteMessages[locale];
   const links = [
     { label: m.backHome, href: localePath(locale, "/") },
-    { label: m.nav.installation, href: localePath(locale, "/installation") },
-    { label: m.nav.components, href: localePath(locale, "/components") },
-    { label: m.nav.themes, href: localePath(locale, "/themes") },
+    { label: m.nav.docs, href: localePath(locale, "/docs") },
+    { label: m.nav.components, href: localePath(locale, "/docs/components") },
+    { label: m.nav.themes, href: localePath(locale, "/docs/themes") },
   ];
   return (
     <SiteFrame locale={locale}>

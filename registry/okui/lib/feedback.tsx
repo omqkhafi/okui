@@ -7,6 +7,7 @@ export const FEEDBACK_EVENTS = [
   "press",
   "toggle",
   "select",
+  "drag",
   "open",
   "close",
   "success",

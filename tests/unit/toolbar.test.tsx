@@ -427,7 +427,10 @@ describe("Toolbar item and examples", () => {
 
   test("the two pages show the same code and the same examples", () => {
     const blocks = (locale: string) => {
-      const text = readFileSync(join(root, `content/${locale}/components/toolbar.mdx`), "utf8");
+      const text = readFileSync(
+        join(root, `content/${locale}/docs/components/toolbar.mdx`),
+        "utf8",
+      );
       return {
         code: [...text.matchAll(/```tsx\n([\s\S]*?)```/g)].map((m) => m[1]),
         previews: [...text.matchAll(/<ComponentPreview name="([^"]+)"/g)].map((m) => m[1]),

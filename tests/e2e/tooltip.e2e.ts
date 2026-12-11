@@ -1144,7 +1144,7 @@ test.describe("tooltip: the docs pages", () => {
         page,
       }, testInfo) => {
         await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
-        await open(page, `/${locale}/components/tooltip`);
+        await open(page, `/${locale}/docs/components/tooltip`);
         const trigger = page
           .getByTestId("preview")
           .getByRole("button", { name: t[locale].first })
@@ -1164,7 +1164,7 @@ test.describe("tooltip: the docs pages", () => {
 
   test("every example of the page renders, in both languages", async ({ page }) => {
     for (const locale of ["en", "ar"] as const) {
-      await open(page, `/${locale}/components/tooltip`);
+      await open(page, `/${locale}/docs/components/tooltip`);
       const previews = page.getByTestId("preview");
       await expect(previews.first()).toBeVisible();
       expect(await previews.count()).toBeGreaterThanOrEqual(20);

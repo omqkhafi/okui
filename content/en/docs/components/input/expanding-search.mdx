@@ -1,0 +1,194 @@
+---
+title: Expanding search
+nav: Expanding
+description: "A search button that opens in place into a field, with grouped results below it that mark what matched, and folds back when you are done."
+kind: component
+group: components
+category: forms
+order: 2.5
+status: beta
+parent: /docs/components/input
+item: expanding-search
+example: expanding-search/basic
+related:
+  - /docs/components/input
+  - /docs/components/command
+  - /docs/components/input/suggestions
+---
+
+## Usage {/* #usage */}
+
+An Expanding Search is a search button that opens into a field where it stands, so a header or a toolbar keeps its room until the person wants to search. It is its own item, built on the UI SDK Autocomplete, and it is installed separately from Input.
+
+- **Use it where a full field would crowd the layout.** A header, a toolbar, a table's actions row.
+- **Use a [search Input](/docs/components/input/search) to filter a list that is on the page.** A field that is always there needs no button, and filters in place as the person types.
+- **Use a [Command](/docs/components/command) to find and run commands.** A palette opens in a dialog and holds actions, not results to open.
+
+Installing Expanding Search also installs Foundation, Icon, Button and Loader, and adds the UI SDK, the free Hugeicons pack and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. It writes `components/okui/expanding-search.tsx` and `lib/okui/search.ts`, the filter a Command uses.
+
+```tsx
+import { ExpandingSearch } from "@/components/okui/expanding-search";
+
+<ExpandingSearch
+  label="Search projects and docs"
+  items={[
+    { id: "p1", title: "Arc website", group: "Projects", meta: "Updated today" },
+    { id: "d1", title: "Motion tokens", group: "Docs", keywords: ["spring"] },
+  ]}
+  onSelect={(item) => router.push(`/items/${item.id}`)}
+/>;
+```
+
+Press the button and the field opens, with the focus in it. Type, and the results that match appear below it, with the matching letters marked. Choose one with the arrow keys and Enter, or with the pointer, and `onSelect` gets it; the text is cleared and the field folds back into the button.
+
+## API reference {/* #api */}
+
+### ExpandingSearch {/* #api-expanding-search */}
+
+<PropsTable>
+
+| Prop                 | Type                                                 | Default          | Description                                                                                                                                         |
+| -------------------- | ---------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`              | `string`                                             | "Search"         | The name of the button, the field and the results, such as "Search projects and docs". It is also the placeholder.                                  |
+| `placeholder`        | `string`                                             | `label`          | The placeholder of the open field.                                                                                                                  |
+| `items`              | `ExpandingSearchItem[]`                              | `[]`             | What the text is searched in. An item is `{ id, title, meta?, group?, icon?, keywords?, disabled? }`.                                               |
+| `suggestions`        | `ExpandingSearchItem[]`                              | none             | Listed while the text is empty, such as recent searches. They open as the field gets focus.                                                         |
+| `suggestionsLabel`   | `string`                                             | "Recent"         | The heading over `suggestions`, in the language of the page.                                                                                        |
+| `filter`             | `false \| (item, query) => number \| boolean`        | built in         | How the text narrows `items`. A function returns a score (0 hides) or a boolean. `false` shows `items` as given, for results from a server.         |
+| `maxResults`         | `number`                                             | `6`              | The most results shown.                                                                                                                             |
+| `emptyHint`          | `ReactNode`                                          | a hint           | The tip under "No results".                                                                                                                         |
+| `onSelect`           | `(item) => void`                                     | none             | A result was chosen. The text is cleared and the field folds back.                                                                                  |
+| `open`               | `boolean`                                            | none             | Whether the field is open. Pass it to control it. `defaultOpen` starts it open.                                                                     |
+| `onOpenChange`       | `(open, reason) => void`                             | none             | `reason` is `press`, `focus`, `shortcut`, `escape`, `blur`, `select` or `imperative`.                                                               |
+| `value`              | `string`                                             | none             | The text. Pass it to control it. `defaultValue` starts it with text, and `onValueChange` hears every change.                                        |
+| `onSearch`           | `(query: string) => void`                            | none             | The trimmed text, on Enter with no result highlighted, on a press of the magnifier, and with `debounce` when typing pauses. Clearing searches `""`. |
+| `debounce`           | `number`                                             | none             | Milliseconds of quiet after typing before `onSearch` is called.                                                                                     |
+| `openOn`             | `"press" \| "focus"`                                 | `"press"`        | A press on the button, or the button getting keyboard focus.                                                                                        |
+| `shortcut`           | `string`                                             | none             | A key in the syntax of the UI SDK, such as `mod+k` or `/`. It opens the field and focuses it.                                                       |
+| `anchor`             | `"start" \| "center" \| "end"`                       | `"start"`        | Where the button sits. The field grows away from it: toward the end, both ways, or toward the start. Reversed in a right-to-left page.              |
+| `collapsedWidth`     | `number \| string`                                   | the control size | How wide the closed button is. Wider than a square, it shows the placeholder and the key cap.                                                       |
+| `expandedWidth`      | `number \| string`                                   | `320`            | How wide the open field grows, never past the room it has.                                                                                          |
+| `fill`               | `boolean`                                            | `false`          | The root takes the whole row, and the open field is as wide as it. Use it in a flexible cell.                                                       |
+| `overlay`            | `boolean`                                            | `true`           | The open field grows over its neighbors, so nothing moves. `false`: the root grows in the flow and the neighbors give way.                          |
+| `collapseOnBlur`     | `boolean`                                            | `true`           | Folds when the focus leaves the field.                                                                                                              |
+| `keepOpenWhenFilled` | `boolean`                                            | `true`           | Stays open after the focus has left, while there is text.                                                                                           |
+| `clearable`          | `boolean`                                            | `true`           | A button that clears the text.                                                                                                                      |
+| `loading`            | `boolean`                                            | `false`          | A spinner in the field, and a busy state.                                                                                                           |
+| `status`             | `"idle" \| "loading" \| "error"`                     | `"idle"`         | For results that arrive late. `error` shows a message in the list.                                                                                  |
+| `autoHighlight`      | `boolean`                                            | no `onSearch`    | Highlights the first result as you type, so Enter chooses it.                                                                                       |
+| `size`               | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`      | The control size, so it sits level with a Button or an Input.                                                                                       |
+| `variant`            | `"outline" \| "soft" \| "bare"`                      | `"outline"`      | The look, as on every field.                                                                                                                        |
+| `focusRing`          | `boolean`                                            | `false`          | The soft halo while the field has the keyboard focus.                                                                                               |
+| `disabled`           | `boolean`                                            | `false`          | A button that does nothing.                                                                                                                         |
+| `name`               | `string`                                             | none             | The name the text submits under in a form.                                                                                                          |
+| `className`          | `string`                                             | none             | On the root. `fieldClassName` is on the box of the open field, and `inputRef` reaches the input.                                                    |
+
+</PropsTable>
+
+Results are listed under their `group`, groups in the order their best result was found, and results with no group first, with no heading. Each row shows the `icon` in a small box, the `title` with the matching letters marked, and the `meta` under it. A result that is `disabled` cannot be chosen, and the arrow keys skip it.
+
+## Examples {/* #examples */}
+
+### Results {/* #results */}
+
+Groups, icons and a second line. The text finds a title or a keyword, ignoring case, accents and Arabic diacritics, and folding the letters Arabic spells more than one way, so a plain alef finds a letter with a hamza.
+
+<ComponentPreview name="expanding-search/basic" />
+
+### Recent searches {/* #suggestions */}
+
+`suggestions` are shown before anything is typed. They open as the field gets focus, and give way to the results as soon as there is text.
+
+<ComponentPreview name="expanding-search/suggestions" />
+
+### Results from a server {/* #async */}
+
+Results that arrive late come from `useAsyncOptions` of the UI SDK, and `filter={false}` shows them as they came. `status` puts a spinner in the field, sets the list busy and, when it is `error`, says so in the list.
+
+<ComponentPreview name="expanding-search/async" />
+
+### A plain field {/* #submit */}
+
+With no `items` it is only the expanding field. `onSearch` hears Enter, a press of the magnifier and, with `debounce`, a pause in typing, and `loading` shows the spinner.
+
+<ComponentPreview name="expanding-search/submit" />
+
+### A shortcut {/* #shortcut */}
+
+`shortcut="mod+k"` opens the field from anywhere and puts the focus in it. A wide closed button (`collapsedWidth`) draws the key cap for the platform of the reader, and the closed button names the key for assistive technology.
+
+<ComponentPreview name="expanding-search/shortcut" />
+
+### Where it grows {/* #anchor */}
+
+`anchor` is where the button sits, and the field grows away from it. With `fill` the root takes the whole row and the field is as wide as it.
+
+<ComponentPreview name="expanding-search/anchor" />
+
+### Keeping its place {/* #layout */}
+
+By default the field opens over what is beside it, so nothing moves, and the root keeps the room of the button. `overlay={false}` lets the root grow, and the neighbors make room.
+
+<ComponentPreview name="expanding-search/layout" />
+
+### When it folds {/* #behavior */}
+
+The field folds on Escape, and when the focus leaves it with no text. `keepOpenWhenFilled={false}` folds it with its text kept, `collapseOnBlur={false}` leaves only Escape, and `openOn="focus"` opens it as the button gets keyboard focus.
+
+<ComponentPreview name="expanding-search/behavior" />
+
+### Controlled {/* #controlled */}
+
+<ComponentPreview name="expanding-search/controlled" />
+
+### Looks {/* #variants */}
+
+<ComponentPreview name="expanding-search/variants" />
+
+### Sizes {/* #sizes */}
+
+<ComponentPreview name="expanding-search/sizes" />
+
+## Keyboard {/* #keyboard */}
+
+| Keys              | Action                                                                     |
+| ----------------- | -------------------------------------------------------------------------- |
+| Enter or Space    | On the button, opens the field.                                            |
+| The `shortcut`    | Opens the field and focuses it, or focuses it if it is open.               |
+| Down and Up Arrow | Move through the results.                                                  |
+| Enter             | Chooses the highlighted result, or calls `onSearch` when none is.          |
+| Escape            | Closes the results. Pressed again, it clears the text and folds the field. |
+
+## Motion {/* #motion */}
+
+The field grows on a spring that does not overshoot, and its content fades in a moment later. Under reduced motion the width changes at once and nothing fades.
+
+## Accessibility {/* #accessibility */}
+
+- The root is `role="search"`, named by `label`.
+- The closed button is named by `label` and has `aria-expanded`. It carries `aria-keyshortcuts` from the UI SDK when there is a `shortcut`.
+- Opening moves the focus into the field. Escape folds it and puts the focus back on the button. The closed field is inert, so a screen reader and the Tab key do not meet it.
+- The field is a combobox, and the results are a listbox with its groups named. A screen reader hears how many results there are, or that there are none, politely, and "Loading" while results arrive.
+- The text is at 4.5:1 or more and the edge and the focus ring at 3:1, in light and dark.
+
+## RTL {/* #rtl */}
+
+Everything uses logical properties. The button is at the start edge, and the field grows toward the end: the left in a right-to-left page. The magnifier stays at the start of the open field, the clear button is at the end, and each result follows the direction of its own text.
+
+## FAQ {/* #faq */}
+
+### When do I use an Expanding Search and when a search Input? {/* #faq-1 */}
+
+Use an Expanding Search where a field would take room the layout cannot spare, such as a header. Use a search Input where the field is always there and filters a list in place.
+
+### How do I keep it from moving what is next to it? {/* #faq-2 */}
+
+By default it opens over its neighbors and keeps the room of the button. Put it last in a toolbar with `anchor="end"` so it opens over the buttons before it, or put it in a flexible cell with `fill`.
+
+### Can the results come from a server? {/* #faq-3 */}
+
+Yes. Pass the results to `items` as they arrive, set `filter={false}` so they are not filtered again, and pass the `status` of `useAsyncOptions` so the field shows that it is busy.
+
+### Does it replace a command palette? {/* #faq-4 */}
+
+No. A [Command](/docs/components/command) finds and runs commands in a dialog. An Expanding Search finds things to open, in a field that sits in the layout.

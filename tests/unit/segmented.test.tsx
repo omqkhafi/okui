@@ -68,6 +68,18 @@ describe("Segmented", () => {
     expect(pills(own)).toBeNull();
   });
 
+  test("the surface can be dragged unless drag is off, and a touch on it moves it along the track", () => {
+    expect(html()).toContain('data-drag=""');
+    expect(html({ drag: false })).not.toContain("data-drag=");
+    expect(html()).toContain("group-data-drag/segmented:data-checked:[touch-action:pan-y]");
+    expect(html()).toContain(
+      "group-data-drag/segmented:group-data-[orientation=vertical]/segmented:data-checked:[touch-action:pan-x]",
+    );
+    // A drag ends on a release and on a cancel, and a change it makes is `drag`, not `select`.
+    expect(code).toContain('"pointercancel"');
+    expect(code).toContain('if (sending.current) return emit("drag", { source: "pointer" });');
+  });
+
   test("followHover uses the SDK's indicator, which follows the pointer, instead of the glide", () => {
     const out = html({ followHover: true });
     expect(out.match(/data-slot="segmented-control-indicator"/g)).toHaveLength(1);

@@ -1,0 +1,360 @@
+---
+title: Accordion
+description: "An Accordion shows sections of content from their headings, one at a time or several, in three looks and three sizes, with icons, descriptions, an items shorthand, kept-mounted and find-in-page panels, a controller, and a soft or bouncy spring."
+kind: component
+group: components
+order: 29
+category: layout
+status: beta
+item: accordion
+example: accordion/overview
+related:
+  - /docs/components/collapsible
+  - /docs/components/card
+  - /docs/components/field
+---
+
+## Usage {/* #usage */}
+
+An Accordion is a list of sections, each opened from its heading. By default one is open at a time: opening another closes the open one, and pressing the open one closes it. What is below an opening section moves down with it, so the whole list reads as one thing that changes shape.
+
+Use it for content people explore one section at a time: answers to questions, a group of settings, a course outline. For one panel behind one button, use [Collapsible](/docs/components/collapsible).
+
+Do not use it to hide what a person must read to continue, or for a few short items that fit on the screen. Every closed section costs a press.
+
+It is built from the UI SDK `accordion` primitive, so its behavior is the one that is tested there: the WAI-ARIA accordion pattern, every trigger a button in a heading, Tab through the triggers, Enter or Space to open, a closed panel out of the tab order, and a value that is always an array of the open items.
+
+Installing Accordion also installs Foundation, Icon and Feedback, and adds `@ui-sdk/react`, `@ui-sdk/core` and the Hugeicons pack. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `accordion.tsx`, with `Accordion`, `AccordionItem`, `AccordionHeader`, `AccordionTrigger`, `AccordionTitle`, `AccordionDescription`, `AccordionPanel` and `createAccordionController`.
+
+```tsx
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/okui/accordion";
+
+<Accordion variant="outline" defaultValue={["shipping"]}>
+  <AccordionItem value="shipping">
+    <AccordionHeader>
+      <AccordionTrigger>Shipping</AccordionTrigger>
+    </AccordionHeader>
+    <AccordionPanel>Orders arrive in five to seven days.</AccordionPanel>
+  </AccordionItem>
+</Accordion>;
+```
+
+Give every item a unique `value`, put its trigger inside a heading, then add the panel it opens.
+
+```text
+Accordion
+├── AccordionItem
+│   ├── AccordionHeader
+│   │   └── AccordionTrigger
+│   └── AccordionPanel
+└── AccordionItem
+    └── …
+```
+
+## API reference {/* #api */}
+
+### Accordion {/* #api-accordion */}
+
+<PropsTable>
+
+| Prop               | Type                                       | Default     | Description                                                                                                                            |
+| ------------------ | ------------------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `variant`          | `"default" \| "outline" \| "cards"`        | `"default"` | Lines between items, one edge around the set, or a card for each item.                                                                 |
+| `size`             | `"sm" \| "default" \| "lg"`                | `"default"` | The text size and the padding of every trigger and panel.                                                                              |
+| `motion`           | `"spring" \| "bouncy" \| "ease" \| "none"` | `"spring"`  | How the height of a panel travels, and with it the items below. A closing panel always uses the quick ease-out.                        |
+| `items`            | `AccordionItemData[]`                      | none        | The items as data, rendered in place of `children`.                                                                                    |
+| `value`            | `string[]`                                 | none        | The open items' values. Pass it to control the accordion.                                                                              |
+| `defaultValue`     | `string[]`                                 | `[]`        | The items open at first, when uncontrolled.                                                                                            |
+| `onValueChange`    | `(value, details) => void`                 | none        | Runs when items want to open or close. `details.reason` says why, and `details.cancel()` stops it.                                     |
+| `multiple`         | `boolean`                                  | `false`     | Whether several items can be open at once.                                                                                             |
+| `collapsible`      | `boolean`                                  | `true`      | Whether the open item can close when only one may be open. With `false`, one item always stays open and its trigger cannot be pressed. |
+| `disabled`         | `boolean`                                  | `false`     | Stops every item from opening or closing. Triggers stay focusable.                                                                     |
+| `keepMounted`      | `boolean`                                  | `false`     | Keeps closed panels in the page, hidden.                                                                                               |
+| `hiddenUntilFound` | `boolean`                                  | `false`     | Keeps closed panels in the page as `hidden="until-found"`, so the browser's find in page can match their text and open them.           |
+| `controller`       | `AccordionController`                      | none        | Opens and closes items from anywhere. Create one with `createAccordionController()`.                                                   |
+| `debug`            | `boolean`                                  | `false`     | Logs every state change and its reason in development.                                                                                 |
+| `className`        | `string`                                   | none        | Merged last, so a radius or a color here wins.                                                                                         |
+
+</PropsTable>
+
+A `div`. Other `div` props pass through. The root carries `data-variant`, `data-size` and `data-motion`.
+
+### AccordionItem {/* #api-item */}
+
+<PropsTable>
+
+| Prop                   | Type                      | Default        | Description                                                                                |
+| ---------------------- | ------------------------- | -------------- | ------------------------------------------------------------------------------------------ |
+| `value`                | `string`                  | a generated id | Identifies the item. The accordion's value lists the open items' values.                   |
+| `disabled`             | `boolean`                 | `false`        | Stops the item from opening or closing. Its trigger stays focusable.                       |
+| `onOpenChange`         | `(open, details) => void` | none           | Runs before the item opens or closes, before `onValueChange`. `details.cancel()` stops it. |
+| `onOpenChangeComplete` | `(open) => void`          | none           | Runs once the panel has finished opening or closing, after the animation.                  |
+| `className`            | `string`                  | none           | Merged last.                                                                               |
+
+</PropsTable>
+
+It carries `data-open` or `data-closed` and `data-disabled`.
+
+### AccordionHeader {/* #api-header */}
+
+<PropsTable>
+
+| Prop | Type                                   | Default | Description                                                                 |
+| ---- | -------------------------------------- | ------- | --------------------------------------------------------------------------- |
+| `as` | `"h2" \| "h3" \| "h4" \| "h5" \| "h6"` | `"h3"`  | The heading level, so the accordion fits the outline of the page around it. |
+
+</PropsTable>
+
+### AccordionTrigger {/* #api-trigger */}
+
+<PropsTable>
+
+| Prop                | Type                                | Default | Description                                                                                                                                                                                 |
+| ------------------- | ----------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `icon`              | `ReactNode`                         | none    | An icon before the text. It is decoration, hidden from a screen reader: the text is the name.                                                                                               |
+| `indicator`         | `boolean \| ReactNode`              | `true`  | `true` is a chevron that turns when the item opens, `false` has none, and a node replaces it. A node of your own is not turned: answer the state with `group-data-open/accordion-trigger:`. |
+| `indicatorPosition` | `"start" \| "end"`                  | `"end"` | Which side of the text the indicator sits on. `start` and `end` follow the page direction.                                                                                                  |
+| `disabled`          | `boolean`                           | `false` | Stops this trigger from opening or closing the item. It stays focusable.                                                                                                                    |
+| `children`          | `ReactNode \| (state) => ReactNode` | none    | The text. A function receives `{ open, disabled, index }`, so the text can follow the state.                                                                                                |
+
+</PropsTable>
+
+A native `button` of type `button`. Its text is its name: an icon-only trigger needs `aria-label`.
+
+### AccordionTitle and AccordionDescription {/* #api-title */}
+
+Two `span`s for the trigger: a title, and a line of muted text under it that says what is inside before the item opens.
+
+### AccordionPanel {/* #api-panel */}
+
+<PropsTable>
+
+| Prop               | Type      | Default         | Description                                                               |
+| ------------------ | --------- | --------------- | ------------------------------------------------------------------------- |
+| `keepMounted`      | `boolean` | the accordion's | Keeps this panel in the page, hidden, while it is closed.                 |
+| `hiddenUntilFound` | `boolean` | the accordion's | Keeps this panel findable with `hidden="until-found"` while it is closed. |
+| `className`        | `string`  | none            | Styles the content inside the panel, which carries the padding.           |
+
+</PropsTable>
+
+A `div` with `role="region"`, named by its trigger. The panel itself only animates its height, so padding sits on the content inside it. It exposes `--accordion-panel-height`, `data-starting-style` and `data-ending-style` for your own animation.
+
+### The items shorthand {/* #api-items */}
+
+`items` writes the same parts as data, for a list of questions:
+
+```tsx
+<Accordion
+  items={[{ value: "delivery", title: "When does it arrive?", content: "Within a week." }]}
+/>
+```
+
+<PropsTable>
+
+| Field         | Type        | Description                                          |
+| ------------- | ----------- | ---------------------------------------------------- |
+| `value`       | `string`    | Identifies the item.                                 |
+| `title`       | `ReactNode` | The text of the trigger.                             |
+| `description` | `ReactNode` | A line under the title, shown before the item opens. |
+| `icon`        | `ReactNode` | An icon before the title.                            |
+| `content`     | `ReactNode` | What the panel holds.                                |
+| `disabled`    | `boolean`   | Stops the item from opening or closing.              |
+
+</PropsTable>
+
+### createAccordionController {/* #api-controller */}
+
+Returns a controller to pass as `controller`. Create one for each mounted accordion. Every write method runs the item and accordion callbacks like a press, and returns `false` when the change was canceled or did nothing.
+
+<PropsTable>
+
+| Method                                         | Description                                                                                                              |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `getValue()`                                   | The open items' values.                                                                                                  |
+| `isOpen(value)`                                | Whether an item is open.                                                                                                 |
+| `open(value)`, `close(value)`, `toggle(value)` | Change one item. With one item open at a time, opening closes the others, and the item that must stay open cannot close. |
+| `setValue(value)`                              | Sets the open items. Only the first counts unless `multiple` is set.                                                     |
+| `openAll()`, `closeAll()`                      | Open every enabled item (only with `multiple`), or close every item that may close.                                      |
+| `focus(value?)`                                | Moves focus to an item's trigger, or the first trigger.                                                                  |
+
+</PropsTable>
+
+```tsx
+import { Accordion, createAccordionController } from "@/components/okui/accordion";
+
+const [controller] = useState(createAccordionController);
+
+<button onClick={() => controller.openAll()}>Expand all</button>;
+<Accordion multiple controller={controller}>
+  …
+</Accordion>;
+```
+
+## Variants {/* #variants */}
+
+Three looks for the same parts: lines between items, one edge around the set, or a card for each item. `variant` sets it on the Accordion.
+
+### Default {/* #variant-default */}
+
+A line between items and no surface. The list sits in the flow of the page, flush with the text around it. Use it inside a Card or a page that already has a surface.
+
+<ComponentPreview name="accordion/variant-default" />
+
+### Outline {/* #variant-outline */}
+
+One edge around the whole set, with a line between items and the radius of a surface.
+
+<ComponentPreview name="accordion/variant-outline" />
+
+### Cards {/* #variant-cards */}
+
+A card for each item with a gap between them, and the open one takes a fill. It is the look that suits a spring best, since the cards move apart as one opens.
+
+<ComponentPreview name="accordion/variant-cards" />
+
+## Sizes {/* #sizes */}
+
+`size` sets the text and the padding of every trigger and panel together: `sm`, `default` and `lg`.
+
+<ComponentPreview name="accordion/sizes" />
+
+## One at a time {/* #single */}
+
+The default. Opening an item closes the open one, and pressing the open one closes it, so every item can be closed. The value is always an array, even when only one can be open.
+
+<ComponentPreview name="accordion/overview" />
+
+## Several at once {/* #multiple */}
+
+`multiple` lets several items stay open: opening one leaves the others as they are, and each closes on its own.
+
+<ComponentPreview name="accordion/multiple" />
+
+## Always one open {/* #always-open */}
+
+`collapsible={false}` keeps one item open until another replaces it. The open trigger reports `aria-disabled="true"`, because pressing it leaves its panel open. Pair it with `defaultValue` so a panel starts open.
+
+<ComponentPreview name="accordion/always-open" />
+
+## Disabled {/* #disabled */}
+
+`disabled` on an item stops it from opening or closing, and on the accordion stops every item. A disabled trigger stays in the tab order and says `aria-disabled`, so a person can still find it. A disabled `fieldset` around the accordion disables it too.
+
+<ComponentPreview name="accordion/disabled" />
+
+## Icons and descriptions {/* #rich-trigger */}
+
+A trigger can carry an icon before its text, and a title with a line under it. The icon is decoration: the title is the name. `indicatorPosition` moves the chevron to the start.
+
+<ComponentPreview name="accordion/rich-trigger" />
+
+## Items as data {/* #items */}
+
+`items` writes the parts from an array, which is the shortest way to a list of questions. It takes the same props as the parts, as `value`, `title`, `description`, `icon`, `content` and `disabled`.
+
+<ComponentPreview name="accordion/items" />
+
+## Heading level {/* #heading-level */}
+
+Every trigger is in a heading, `h3` by default. `as` on `AccordionHeader` sets the level so the accordion fits the outline of the page: under an `h2` use `h3`, under an `h3` use `h4`.
+
+<ComponentPreview name="accordion/heading-level" />
+
+## Controlled {/* #controlled */}
+
+Pass `value` and update it in `onValueChange`. `details.reason` is `trigger-press` for a press, `find-in-page` for the browser's find, and `imperative` for a controller. Call `details.cancel()` to stop a change: here the security item asks before it closes. An item's `onOpenChange` runs first, including for the item that would close when another opens, and canceling any one cancels the whole change.
+
+<ComponentPreview name="accordion/controlled" />
+
+## From anywhere {/* #controller */}
+
+A controller opens, closes and toggles items from a button elsewhere: one item, all of them, or none, and it can move focus to a trigger. A change from a controller is not a press, so it makes no feedback sound.
+
+<ComponentPreview name="accordion/controller" />
+
+## Keep mounted {/* #keep-mounted */}
+
+A panel leaves the page when it closes, so Tab skips its contents. `keepMounted` keeps it in the page, hidden, so a field keeps what was typed in it. Write a message, open Formatting, then come back. `keepMounted` on the accordion applies to every panel, and on one panel to that panel.
+
+<ComponentPreview name="accordion/keep-mounted" />
+
+## Find in page {/* #find-in-page */}
+
+`hiddenUntilFound` keeps closed panels in the page, so the browser's Find, and a link to text inside one, open it. A match opens without an animation so it is visible at once. Leave the sections closed and search this page for "pineapple".
+
+<ComponentPreview name="accordion/find-in-page" />
+
+## Motion {/* #motion */}
+
+`motion` sets how the height of a panel travels, and with it every item below it. `spring` (the default) is a soft spring that overshoots by about 4% and settles in half a second. `bouncy` is a heavier one that overshoots by about 12% and rocks back once. `ease` is the standard ease-out over the menu duration, and `none` shows and hides at once. A closing panel always uses the quick ease-out, since a spring has nothing to overshoot on the way to zero. Under reduced motion there is no travel at all.
+
+<ComponentPreview name="accordion/motion" />
+
+## Bouncy list {/* #bouncy */}
+
+A weighted, bouncy list: one section open at a time, a card for each, the open one filled, and a heavy spring that rocks the sections below it. It is `variant="cards"` with `motion="bouncy"` and icons. The springs are CSS `linear()` curves, so they are plain transitions: a panel is removed when its transition ends, and nothing waits on script.
+
+<ComponentPreview name="accordion/bouncy" />
+
+## In context {/* #context */}
+
+### In a card {/* #settings */}
+
+The default look inside a Card, where the lines between items are all the accordion adds. `multiple` lets a person open several groups at once.
+
+<ComponentPreview name="accordion/settings" />
+
+### Nested {/* #nested */}
+
+An accordion inside the panel of another. Each has its own value, so opening one never closes the other. Set the heading level of the inner one a step deeper.
+
+<ComponentPreview name="accordion/nested" />
+
+## Accessibility {/* #accessibility */}
+
+- It follows the WAI-ARIA accordion pattern. Every trigger is a `button` in a heading, with `aria-expanded`, and its panel is a `region` named by that trigger. These are tested in UI SDK, in React, Vue and web components.
+- Tab moves through every trigger in order, disabled ones included. Enter and Space open and close the focused one, and focus stays on it. Tab moves from an open trigger into its panel. Arrow keys, Home and End do nothing: the pattern no longer asks for them, and a screen reader's heading navigation already reaches each trigger.
+- Pick the heading level to fit the page: `as` on `AccordionHeader`. A trigger outside the page's outline confuses heading navigation.
+- A disabled item keeps its trigger in the tab order with `aria-disabled="true"`. With `collapsible={false}` the open trigger reports it too, because pressing it does nothing.
+- The text of the trigger is its name. The icon and the default chevron are `aria-hidden`.
+- A closed panel is out of the page, so a screen reader does not read it. `keepMounted` keeps it in the page but hidden, and `hiddenUntilFound` keeps it findable.
+- Opening and closing make sounds through the feedback seam, `open` and `close`, only for a person's press. A controller, a restored state or a canceled change makes none.
+- Reduced motion opens and closes every panel at once, whatever `motion` is, and the chevron turns at once.
+
+## RTL {/* #rtl */}
+
+- The trigger text is `text-start`, and the chevron sits on the end side. `indicatorPosition="start"` puts it at the start, which is the right side in right-to-left, and an icon comes before the text on the start side.
+- The chevron points down and turns half a turn, so it has no direction to mirror.
+- The padding is the same on both sides, and the panel content follows the page direction.
+
+## FAQ {/* #faq */}
+
+### What is the difference between an Accordion and a Collapsible? {/* #faq-1 */}
+
+A Collapsible is one panel behind one button. An Accordion is a set of them, where opening one can close another and the value says which are open. Use an Accordion for a list of questions or sections.
+
+### How do I let several sections stay open? {/* #faq-2 */}
+
+Add `multiple`. Opening one then leaves the others as they are, and the value lists every open item.
+
+### How do I keep one section always open? {/* #faq-3 */}
+
+Use `collapsible={false}` with a `defaultValue`. The open item stays open until another replaces it, and its trigger cannot be pressed.
+
+### Does a closed section stay in the page? {/* #faq-4 */}
+
+No, by default it is removed once the closing animation ends, so its contents are out of the tab order and out of the page. Use `keepMounted` to keep it hidden in the page, and `hiddenUntilFound` to keep it findable with the browser's Find.
+
+### Can I open a section from a link or from code? {/* #faq-5 */}
+
+Yes. With `hiddenUntilFound`, a link to an element inside a closed panel opens it. From code, control `value` or use a controller: `open("billing")`, `openAll()` or `closeAll()`.
+
+### How do I get the bouncy list? {/* #faq-6 */}
+
+Use `variant="cards"` with `motion="bouncy"`, and an `icon` on each trigger if you want one. Only the height is animated, so it stays a plain transition and stays quiet under reduced motion.

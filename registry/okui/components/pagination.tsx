@@ -790,15 +790,18 @@ function PaginationGoto({ className, variant, focusRing }: FieldPartProps) {
         placeholder={c.format(c.page)}
         className={cn(INPUT_WIDTH[c.size], "text-center tabular-nums")}
       />
-      <Button
-        type="submit"
-        variant="outline"
-        size={ICON_SIZE[c.size]}
-        disabled={c.disabled}
-        aria-label={messages.paginationGotoSubmit}
-      >
-        <Icon icon={ArrowRight01Icon} />
-      </Button>
+      {/* The button is the field's pair, so it takes the look the field was given here. */}
+      <FieldLookProvider variant={variant}>
+        <Button
+          type="submit"
+          variant="outline"
+          size={ICON_SIZE[c.size]}
+          disabled={c.disabled}
+          aria-label={messages.paginationGotoSubmit}
+        >
+          <Icon icon={ArrowRight01Icon} />
+        </Button>
+      </FieldLookProvider>
     </form>
   );
 }

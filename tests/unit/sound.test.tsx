@@ -294,6 +294,7 @@ describe("what a feedback event plays", () => {
   test("the defaults", () => {
     expect(play("press")).toBe(sounds.tap);
     expect(play("select")).toBe(sounds.select);
+    expect(play("drag")).toBe(sounds.tick);
     expect(play("open")).toBe(sounds.open);
     expect(play("close")).toBe(sounds.close);
     expect(play("success")).toBe(sounds.success);
@@ -553,11 +554,19 @@ describe("the header sound control", () => {
   });
 
   test("the header holds the button and both locales have its words", async () => {
-    expect(read("app/_components/layout/site-header.tsx")).toContain("<SoundToggle");
+    expect(read("app/_components/layout/site-header.tsx")).toContain("<HeaderTools");
+    expect(read("app/_components/layout/header-tools.tsx")).toContain("setSiteSound({ enabled");
+    expect(read("app/_components/layout/preview-settings-panel.tsx")).toContain("<SoundVolume");
     expect(read("app/_components/layout/site-root.tsx")).toContain("<SiteSoundProvider>");
     const { siteMessages } = await import("../../app/_lib/messages");
     for (const locale of ["en", "ar"] as const) {
-      for (const key of ["sound", "soundOn", "soundVolume", "soundNote", "soundReduced"] as const) {
+      for (const key of [
+        "soundOn",
+        "soundOff",
+        "soundVolume",
+        "soundNote",
+        "soundReduced",
+      ] as const) {
         expect(siteMessages[locale][key].length).toBeGreaterThan(0);
       }
     }

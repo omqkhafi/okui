@@ -1,0 +1,93 @@
+---
+title: Email input
+nav: Email
+description: "An email field with a fixed ending, a list of domains to suggest, and a value you control."
+kind: component
+group: components
+category: forms
+order: 3
+status: beta
+parent: /docs/components/input
+item: input
+example: input/type-email
+related:
+  - /docs/components/input
+---
+
+## Usage {/* #usage */}
+
+An email field is an `Input` with `type="email"`. It is installed with Input, and offers the common providers as the person types.
+
+```tsx
+import { Input } from "@/components/okui/input";
+
+<Input type="email" aria-label="Email" onValueChange={setEmail} />;
+```
+
+An Input is an email field when its `type` is `email`, its `autoComplete` is `email`, or its name is just the word, like `aria-label="Email"`. A name that only mentions it, like "Email subject", does not count. `domains={[]}` turns the suggestions off and leaves a plain field.
+
+Type a name in an email field and an Input offers the common providers below the field; type part of a provider after the @ and the list narrows. Arrow keys move through it, Enter fills the address in, and Escape closes it. The text stays free, so an address on any other domain is just typed out, and the field is a plain `type="email"` input to the form and the browser. It reads left to right and stays at the left, like every email field.
+
+## API reference {/* #api */}
+
+These props come on top of the props of [Input](/docs/components/input#api), which this field also takes.
+
+<PropsTable>
+
+| Prop             | Type                | Default         | Description                                                                                                       |
+| ---------------- | ------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `addDomains`     | `readonly string[]` | none            | For an email field: providers offered before the common ones.                                                     |
+| `excludeDomains` | `readonly string[]` | none            | For an email field: providers left out of the list.                                                               |
+| `domains`        | `readonly string[]` | `EMAIL_DOMAINS` | For an email field: the providers offered after the @, in place of the common ones. An empty list turns them off. |
+
+</PropsTable>
+
+## Examples {/* #examples */}
+
+### Fixed ending {/* #email-suffix */}
+
+`suffix` adds an ending the person does not type, like `@sac.com.sa`: they write `ali` and the value is `ali@sac.com.sa`, to the form and to `onValueChange`. If they type or paste an @, as in `ali@` or `ali@g`, the ending goes away and the address is theirs, with the providers offered as usual.
+
+<ComponentPreview name="input/email-suffix" />
+
+### Add domains {/* #email-domains-add */}
+
+`addDomains` offers more providers, before the common ones.
+
+<ComponentPreview name="input/email-domains-add" />
+
+### Leave some out {/* #email-domains-exclude */}
+
+`excludeDomains` takes providers out of the list, whether they are common ones or ones you added.
+
+<ComponentPreview name="input/email-domains-exclude" />
+
+### Your own list {/* #email-domains */}
+
+`domains` replaces the common providers with a list of your own. `addDomains` and `excludeDomains` still apply to it.
+
+<ComponentPreview name="input/email-domains" />
+
+### Controlled {/* #email-controlled */}
+
+<ComponentPreview name="input/email-controlled" />
+
+## Accessibility {/* #accessibility */}
+
+- The list of providers is reached with the arrow keys, Enter fills the address in, and Escape closes it. Nothing is chosen by accident, because the text stays free.
+- To the form and the browser the field is a plain `type="email"` input, so autofill and the native checks work.
+
+## RTL {/* #rtl */}
+
+- The field reads left to right and stays at the left in every page, like every email field, so an English address in an Arabic form starts at the left.
+- A fixed ending is written after what is typed, at the end of the address, in both directions.
+
+## FAQ {/* #faq */}
+
+### Can the person type a domain that is not in the list? {/* #faq-1 */}
+
+Yes. The text stays free, so an address on any other domain is just typed out. `domains`, `addDomains` and `excludeDomains` change what is offered, and `domains={[]}` turns the offers off.
+
+### How do I add a fixed ending such as @example.com? {/* #faq-2 */}
+
+Give the field a `suffix`. The person writes `ali` and the value is `ali@example.com`, to the form and to `onValueChange`. If they type an @ themselves, the ending goes away and the address is theirs.

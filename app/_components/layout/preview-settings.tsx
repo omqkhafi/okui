@@ -1,13 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  Cancel01Icon,
-  PaintBoardIcon,
-  RefreshIcon,
-  Settings02Icon,
-} from "@hugeicons/core-free-icons";
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { Cancel01Icon, PaintBoardIcon, RefreshIcon } from "@hugeicons/core-free-icons";
+import { Suspense, lazy, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 
 import { Icon } from "@/components/okui/icon";
 
@@ -22,18 +17,34 @@ import {
 import { CONTROL_ICON } from "../control";
 import { PreviewThemeStyle } from "./preview-theme-style";
 
+/** What the header holds to open the sheet from a button of its own. */
+export type PreviewSettingsHandle = { open: () => void };
+
 const Panel = lazy(() => import("./preview-settings-panel"));
 
 // One place for how every live example looks: shape, radius, color mode, colors and direction. It
 // is a side sheet on a native modal dialog: it traps focus, closes on Escape and gives focus back to
 // the button, like the mobile drawer. The page stays visible beside it, and the examples read the
 // same store, so a change shows at once and stays for the next page. The controls load the first
-// time the sheet opens, so the page does not carry them.
-export function PreviewSettingsMenu({ locale }: { locale: Locale }) {
+// time the sheet opens, so the page does not carry them. The button that opens it is the header's:
+// it calls `open` on the handle.
+export function PreviewSettingsMenu({
+  locale,
+  ref,
+}: {
+  locale: Locale;
+  ref: Ref<PreviewSettingsHandle>;
+}) {
   const m = siteMessages[locale];
   const dialog = useRef<HTMLDialogElement>(null);
   const [opened, setOpened] = useState(false);
   const settings = usePreviewSettings();
+  useImperativeHandle(ref, () => ({
+    open: () => {
+      setOpened(true);
+      dialog.current?.showModal();
+    },
+  }));
 
   // A direction chosen on a page of one language does not follow the reader to the other: the page
   // goes back to its own direction, and the reader can choose again.
@@ -45,18 +56,6 @@ export function PreviewSettingsMenu({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <button
-        type="button"
-        className={CONTROL_ICON}
-        aria-label={m.previewControls}
-        aria-haspopup="dialog"
-        onClick={() => {
-          setOpened(true);
-          dialog.current?.showModal();
-        }}
-      >
-        <Icon icon={Settings02Icon} />
-      </button>
       <PreviewThemeStyle />
       <dialog
         ref={dialog}

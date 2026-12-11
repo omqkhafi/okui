@@ -423,12 +423,13 @@ export const MORPH_TOKENS: { token: string; use: Pair }[] = [
 
 /** Where the page of a component is, for the few that sit under another one. */
 const PAGES: Record<string, string> = {
-  "expanding-search": "/components/input/expanding-search",
-  "expanding-button-group": "/components/button/expanding",
-  "morph-select": "/components/select/morph-select",
-  "code-input": "/components/input/code",
-  "float-button": "/components/button/float",
-  input: "/components/input",
+  "expanding-search": "/docs/components/input/expanding-search",
+  "expanding-button-group": "/docs/components/button/expanding",
+  "morph-select": "/docs/components/select/morph-select",
+  "code-input": "/docs/components/input/code",
+  "float-button": "/docs/components/button/float",
+  input: "/docs/components/input",
 };
 
-export const componentPath = (component: string) => PAGES[component] ?? `/components/${component}`;
+export const componentPath = (component: string) =>
+  PAGES[component] ?? `/docs/components/${component}`;

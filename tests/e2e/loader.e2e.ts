@@ -62,7 +62,7 @@ test.describe("loader: the status element", () => {
     ["ar", "جارٍ التحميل"],
   ] as const) {
     test(`the label is "${text}" on a page in ${locale}`, async ({ page }) => {
-      await open(page, `/${locale}/components/loader`);
+      await open(page, `/${locale}/docs/components/loader`);
       const loader = page.locator("[data-slot=loader][data-variant=spinner]").first();
       await expect(loader.locator(".sr-only")).toHaveText(text);
       await expect(loader).toHaveAttribute("role", "status");

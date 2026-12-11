@@ -1,0 +1,162 @@
+---
+title: Icon button
+nav: Icon
+description: "A button that holds only an icon in six square sizes, or an icon at either end of its label."
+kind: component
+group: components
+category: actions
+order: 1
+status: beta
+parent: /docs/components/button
+item: button
+example: button/icon-overview
+related:
+  - /docs/components/button
+---
+
+## Usage {/* #usage */}
+
+An icon button is a Button with an icon in it. It is installed with Button, and its icons come from Icon.
+
+Pick the form by what the action is:
+
+- **An icon and a label** for the main action of a screen or a form, like "Send email" or "Continue". The label does the explaining and the icon adds a cue.
+- **Only an icon** for a familiar action that repeats, like a toolbar, a row of actions or a close button. It takes little room, and it needs an `aria-label`. Add a [Tooltip](/docs/components/tooltip) when the meaning is not obvious.
+
+Mark an icon with `data-icon="inline-start"` or `data-icon="inline-end"` and the button trims the padding on that side. The icon takes its size from the button size by one CSS rule, so an `Icon` inside needs no size. For a button that is only an icon, pick one of the `icon` sizes.
+
+```tsx
+import { Button } from "@/components/okui/button";
+import { Icon } from "@/components/okui/icon";
+
+<Button>
+  <Icon icon={Mail01Icon} data-icon="inline-start" />
+  Send email
+</Button>;
+
+<Button size="icon" variant="outline" aria-label="Search">
+  <Icon icon={Search01Icon} />
+</Button>;
+```
+
+## API reference {/* #api */}
+
+These props come on top of the props of [Button](/docs/components/button#api), which an icon button also takes.
+
+<PropsTable>
+
+| Prop         | Type                                                                       | Default | Description                                                                             |
+| ------------ | -------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------- |
+| `size`       | `"icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "icon-xl" \| "icon-2xl"` | none    | A square button, as wide as the matching height of the text sizes.                      |
+| `aria-label` | `string`                                                                   | none    | Names an icon-only button. In development, a missing one logs a warning.                |
+| `data-icon`  | `"inline-start" \| "inline-end"`                                           | none    | Set on an icon inside a button with a label: the button trims the padding on that side. |
+
+</PropsTable>
+
+## With a label {/* #with-label */}
+
+An icon beside a label is decoration: the label names the button. Put it at the start for an action, and at the end for a direction, such as going on.
+
+### Icon at the start {/* #icon-start */}
+
+<ComponentPreview name="button/icon-start" />
+
+### Icon at the end {/* #icon-end */}
+
+<ComponentPreview name="button/icon-end" />
+
+### Back and next {/* #icon-directional */}
+
+A pair of directional icons in a Button Group. In right-to-left the arrows mirror and the order of the buttons flips, so "Back" still points back.
+
+<ComponentPreview name="button/icon-directional" />
+
+## Icon only {/* #icon-only-section */}
+
+A button with no text is as wide as it is tall. It needs an `aria-label`, because the icon alone has no name for a screen reader.
+
+### Icon only {/* #icon-only */}
+
+<ComponentPreview name="button/icon-only" />
+
+### In every variant {/* #icon-variants */}
+
+All six variants work with an icon. The destructive one carries `data-agent-confirm` like any other destructive button.
+
+<ComponentPreview name="button/icon-variants" />
+
+### With a tooltip {/* #icon-tooltip */}
+
+The `aria-label` names the button for a screen reader, and a Tooltip shows the same name to everyone else. Use both when the icon is not obvious.
+
+<ComponentPreview name="button/icon-tooltip" />
+
+## In context {/* #in-context */}
+
+### Toolbar {/* #icon-toolbar */}
+
+Icon buttons in a Button Group read as one control. Name the group, and name every button in it.
+
+<ComponentPreview name="button/icon-toolbar" />
+
+### Row actions {/* #icon-actions */}
+
+Ghost icon buttons at the `icon-sm` size keep a row quiet, and the hit area still grows to 44px on a touch screen.
+
+<ComponentPreview name="button/icon-actions" />
+
+## Sizes {/* #sizes */}
+
+The icon-only sizes are squares: each one is as wide as the matching height of the text sizes, so `icon` is 32px, `icon-xs` 24px, `icon-sm` 28px, `icon-lg` 36px, `icon-xl` 40px and `icon-2xl` 48px. Give every one an `aria-label`.
+
+### Default {/* #size-icon */}
+
+<ComponentPreview name="button/size-icon" />
+
+### Tiny {/* #size-icon-xs */}
+
+<ComponentPreview name="button/size-icon-xs" />
+
+### Small {/* #size-icon-sm */}
+
+<ComponentPreview name="button/size-icon-sm" />
+
+### Large {/* #size-icon-lg */}
+
+<ComponentPreview name="button/size-icon-lg" />
+
+### Extra large {/* #size-icon-xl */}
+
+<ComponentPreview name="button/size-icon-xl" />
+
+### 2× large {/* #size-icon-2xl */}
+
+<ComponentPreview name="button/size-icon-2xl" />
+
+## Accessibility {/* #accessibility */}
+
+- An icon-only button has no text, so it needs `aria-label`. Without one a screen reader says only "button". The icon itself is hidden from assistive technology.
+- Name what the button does, such as "Delete" or "Copy link", not what it looks like, such as "Trash" or "Two squares".
+- A group of icon buttons needs its own name too, with `aria-label` or `aria-labelledby`.
+- The hit area grows to 44px under `pointer: coarse` without changing the visible size. The extra-small icon size keeps at least 24px.
+- An icon beside a label is decoration: the label names the button.
+
+## RTL {/* #rtl */}
+
+- `inline-start` and `inline-end` follow the page direction, so an icon marked `inline-start` sits on the right in right-to-left.
+- Directional icons such as arrows mirror on their own. An icon without a direction, such as a search or a check, does not.
+- In a group, the order of the buttons flips with the page, so a toolbar reads from the right in right-to-left.
+
+## FAQ {/* #faq */}
+
+### Does an icon-only button need a label? {/* #faq-1 */}
+
+Yes. Give it an `aria-label`, because the icon alone has no name for a screen reader. In development, a missing one logs a warning.
+
+### How do I put an icon next to the text? {/* #faq-2 */}
+
+Put an `Icon` inside the button and mark it `data-icon="inline-start"` or `data-icon="inline-end"`. The button trims the padding on that side and sizes the icon from its own size.
+
+### When should an icon button have a tooltip? {/* #faq-3 */}
+
+When the icon is not one everybody knows. The `aria-label` already names the button for a screen reader, and a Tooltip gives the same name to people who see only the icon.

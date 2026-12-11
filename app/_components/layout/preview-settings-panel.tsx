@@ -57,6 +57,8 @@ import {
   type Shape,
 } from "../../_lib/preview-settings";
 
+import { SoundVolume } from "./sound-toggle";
+
 const capital = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
 const SAME = "same";
 
@@ -371,6 +373,8 @@ export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
             { value: "rtl", label: m.rtl, glyph: iconGlyph(TextAlignRightIcon) },
           ]}
         />
+
+        <SoundVolume locale={locale} />
       </div>
 
       <div className="settings-foot">

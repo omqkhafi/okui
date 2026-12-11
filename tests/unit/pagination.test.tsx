@@ -191,7 +191,7 @@ describe("Pagination", () => {
     expect(ghost).toContain("bg-primary");
     const outline = html({ variant: "outline", currentVariant: "secondary", defaultPage: 2 });
     expect(outline).toContain("bg-secondary");
-    expect(outline).toContain("bg-background");
+    expect(outline).toContain("bg-card");
     expect(html({ size: "xl" })).toContain("min-w-(--ok-control-xl)");
     expect(html({ shape: "pill" })).toContain("rounded-(--ok-radius-full)");
     expect(html()).not.toContain("rounded-(--ok-radius-full)");

@@ -1,0 +1,211 @@
+---
+title: Checkbox
+description: "A box that is checked, unchecked or indeterminate, and a group with a parent checkbox; it works in a Field, submits with a form, and answers a press it cannot act on."
+kind: component
+group: components
+order: 10
+category: forms
+status: beta
+item: checkbox
+example: checkbox/basic
+related:
+  - /docs/components/radio
+  - /docs/components/field
+  - /docs/components/label
+---
+
+## Usage {/* #usage */}
+
+Installing Checkbox also installs Foundation and Feedback, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The file holds `Checkbox` and `CheckboxGroup`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. For the
+  error texts of a required group, wrap the app in `MessagesProvider`.
+</Callout>
+
+```tsx
+import { Checkbox } from "@/components/okui/checkbox";
+import { Field, FieldLabel } from "@/components/okui/field";
+
+<Field name="terms" orientation="horizontal">
+  <Checkbox />
+  <FieldLabel>Accept the terms</FieldLabel>
+</Field>;
+```
+
+Checkbox is built on the UI SDK Checkbox. It has no `label` or `description` props: the label, the description and the error come from Field, or from a `Label` that wraps the box.
+
+The code above renders:
+
+<ComponentPreview name="checkbox/basic" />
+
+Use a Checkbox for an answer that waits: an option in a form, a row in a list, a choice that applies when the person presses Save. For a setting that takes effect at once, use a [Switch](/docs/components/switch). For one choice out of several, use a [Radio](/docs/components/radio). For a control that looks like a button and shows its state in place, use a [Toggle](/docs/components/toggle).
+
+## API reference {/* #api */}
+
+### Checkbox {/* #api-checkbox */}
+
+<PropsTable>
+
+| Prop              | Type                         | Default | Description                                                                                 |
+| ----------------- | ---------------------------- | ------- | ------------------------------------------------------------------------------------------- |
+| `checked`         | `boolean \| "indeterminate"` | none    | The state, when you control it.                                                             |
+| `defaultChecked`  | `boolean \| "indeterminate"` | `false` | The first state, when you do not.                                                           |
+| `onCheckedChange` | `(checked, details) => void` | none    | Called when the state changes. `details.source` says whether it was a press, a key or code. |
+| `size`            | `"sm" \| "default" \| "lg"`  | group   | 14, 16 or 20 px. Left out, it is 16 px.                                                     |
+| `name`, `value`   | `string`                     | none    | What a form submits when the box is checked. `value` is `"on"` by default.                  |
+| `required`        | `boolean`                    | `false` | Must be checked for a form to submit.                                                       |
+| `disabled`        | `boolean`                    | `false` | Cannot be pressed or focused.                                                               |
+| `readOnly`        | `boolean`                    | `false` | Can be focused, cannot change.                                                              |
+| `parent`          | `boolean`                    | `false` | In a `CheckboxGroup`, stands for the whole group.                                           |
+
+</PropsTable>
+
+A `button` with a hidden native input for forms. Other props of the UI SDK Checkbox pass through, and `className` is merged last.
+
+### CheckboxGroup {/* #api-checkbox-group */}
+
+<PropsTable>
+
+| Prop            | Type                       | Default | Description                                                      |
+| --------------- | -------------------------- | ------- | ---------------------------------------------------------------- |
+| `value`         | `string[]`                 | none    | The checked values, when you control them.                       |
+| `defaultValue`  | `string[]`                 | `[]`    | The first checked values.                                        |
+| `onValueChange` | `(value, details) => void` | none    | Called when the list changes.                                    |
+| `allValues`     | `string[]`                 | none    | Every value, so a parent checkbox is right on the server.        |
+| `name`          | `string`                   | none    | The name each checked box submits under.                         |
+| `required`      | `boolean`                  | `false` | At least one box must be checked.                                |
+| `disabled`      | `boolean`                  | `false` | Disables every box. A `FieldSet` that is disabled does the same. |
+
+</PropsTable>
+
+A `div` with `role="group"`, a column by default. Name it with a Field, `aria-label` or `aria-labelledby`.
+
+## Sizes {/* #sizes */}
+
+`size` is `sm`, `default` or `lg`: 14, 16 and 20 px, from the `--ok-choice-size-*` tokens. The box stays compact, and its press target does not: it is at least 24 px, and 44 px on a touch screen. The label next to it is part of the target.
+
+<ComponentPreview name="checkbox/sizes" />
+
+## States {/* #states */}
+
+Unchecked, checked, indeterminate, disabled, read only, invalid and required. A read-only box can take focus and cannot change, and keeps its full contrast. A box is invalid from `aria-invalid`, from `data-invalid`, or from the Field around it.
+
+<ComponentPreview name="checkbox/states" />
+
+## Indeterminate {/* #indeterminate */}
+
+`checked="indeterminate"` draws a dash and sets `aria-checked="mixed"`. Pressing a mixed box checks it.
+
+<ComponentPreview name="checkbox/indeterminate" />
+
+## Controlled {/* #controlled */}
+
+Pass `checked` and `onCheckedChange` to own the state, for example to clear it from a button or to keep it in a store. `details.source` says whether a person pressed it, a key did, or code did. Without them the box keeps its own state, which `defaultChecked` starts.
+
+<ComponentPreview name="checkbox/controlled" />
+
+## Group {/* #group */}
+
+`CheckboxGroup` keeps one list of checked values for the boxes inside it.
+
+### Select all {/* #group-select-all */}
+
+A box with `parent` stands for the whole group: checked when every value is, mixed when some are, and pressing it when mixed checks them all. Pass `allValues`, the full list, so the parent is right on the server, before anything is hydrated. A group submits one `name=value` for each checked box, and a parent submits nothing.
+
+<ComponentPreview name="checkbox/group" />
+
+### Required group {/* #required-group */}
+
+`required` on the group means at least one box. On a submit with none checked, the error shows in the page language and focus moves to the group.
+
+<ComponentPreview name="checkbox/required-group" />
+
+## In a Field {/* #field */}
+
+A horizontal Field puts the box at the inline-start, so it sits on the right in right-to-left. The Field gives the box its label, its description and its error.
+
+<ComponentPreview name="checkbox/field" />
+
+## Form values {/* #form-values */}
+
+`name` and `value` set what a form submits. A checked box submits `name=value`, `"on"` if there is no `value`, and an unchecked one submits nothing. A group submits one pair for each checked box. The box keeps a hidden native input for this, so a plain form, `FormData` and the browser's reset all work.
+
+<ComponentPreview name="checkbox/form-values" />
+
+## Invalid {/* #invalid */}
+
+`invalid` on the Field marks the box and its label, and `FieldError` carries the message, linked to the box with `aria-describedby`.
+
+<ComponentPreview name="checkbox/invalid" />
+
+## Disabled {/* #disabled */}
+
+A disabled box is dimmed. Say why in a `FieldDescription`, so that the reason is read with the box.
+
+<ComponentPreview name="checkbox/disabled" />
+
+## In context {/* #context */}
+
+### Checkout address {/* #context-checkout */}
+
+Two boxes in a shipping form. The first one decides whether a second address is asked for, and the second one keeps a preference. Each has a description that says what the choice does.
+
+<ComponentPreview name="checkbox/context-checkout" />
+
+### Sign up {/* #context-signup */}
+
+A required terms box next to an optional one. Pressing Create account with the terms unchecked shows the error in the page language and moves focus to the box.
+
+<ComponentPreview name="checkbox/context-signup" />
+
+### Select messages {/* #context-bulk */}
+
+A group with a parent box above a list. The count and the Archive button follow the selection, and the parent goes mixed when only some rows are chosen.
+
+<ComponentPreview name="checkbox/context-bulk" />
+
+## Blocked presses {/* #blocked */}
+
+A pointer press on a disabled or read-only box, or on its label, plays one small nudge so the control answers. It changes no state, sends no event, plays no sound and moves no focus. Under reduced motion there is none. The nudge is `ok-nudge` and `useBlockedPress` from Foundation, which Switch and Toggle reuse.
+
+## Feedback {/* #feedback */}
+
+Inside a `FeedbackProvider`, a press or key that changes a box sends `toggle` with `on: true` or `on: false`, once per activation. A reset, a controlled change from your code and a press that was blocked send nothing. In a `CheckboxGroup`, the group sends the event for its boxes and for the parent.
+
+## Accessibility {/* #accessibility */}
+
+- It is a `button` with `role="checkbox"` and `aria-checked` set to `true`, `false` or `mixed`. Space toggles it, and Enter does not: Enter in a form submits the form.
+- Every box needs a name, from Field, a wrapping `Label`, or `aria-label`.
+- The edge of the box against the page, and the check against the fill, meet 3:1 in every state, in light and dark. The focus ring meets 3:1.
+- A required group is `aria-required`, and its error is linked with `aria-describedby`.
+
+## RTL {/* #rtl */}
+
+Nothing inside the box mirrors: a check is a check. The box sits at the inline-start of a horizontal Field, and the group's indent uses a logical padding, so both follow the page direction.
+
+## FAQ {/* #faq */}
+
+### When should I use a Checkbox and when a Switch? {/* #faq-1 */}
+
+Use a Checkbox for an answer that waits until a form is sent or a Save button is pressed. Use a Switch for a setting that takes effect the moment it changes.
+
+### How do I build a select all box? {/* #faq-2 */}
+
+Put the boxes in a Checkbox Group, add one box with the parent prop, and pass the full list of values as allValues. The parent is checked when every box is, mixed when some are, and pressing it checks them all.
+
+### Why does Enter not check the box? {/* #faq-3 */}
+
+Enter inside a form submits the form, so a checkbox follows the native rule and answers only to Space. Tab moves to the box and Space checks or unchecks it.
+
+### How do I give a checkbox a label? {/* #faq-4 */}
+
+The box has no label prop. Put it in a Field with a Field Label, or wrap the box and its text in a Label, so the whole label is part of the press target. A box with neither needs an aria-label.
+
+### What does an unchecked box send with a form? {/* #faq-5 */}
+
+Nothing. A checked box sends its name and value, and the value is on when you do not set one. If you need an explicit no, read the missing name on the server or add a hidden input.
+
+### How do I show that a box is required or has an error? {/* #faq-6 */}
+
+Set required on the box, or on the group for at least one box, and add a Field Error with match valueMissing. The message shows in the page language after a submit, and focus moves to the box.
