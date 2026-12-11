@@ -5,6 +5,7 @@
 // a page has no icon or an entry names a page that is gone, so a new page gets one with its file.
 import {
   Alert02Icon,
+  ArrowHorizontalIcon,
   BadgeCheckIcon,
   Bookmark01Icon,
   BrowserIcon,
@@ -140,6 +141,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/components/toast": Notification03Icon,
   "/components/undo-toast": Undo02Icon,
   "/components/announcement-bar": Megaphone01Icon,
+  "/components/marquee": ArrowHorizontalIcon,
   // Overlays
   "/components/tooltip": Comment01Icon,
   "/components/popover": Message01Icon,

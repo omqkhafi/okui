@@ -1441,6 +1441,24 @@
       ]
     },
     {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "description": "A row of items that moves along a line without end, for logos, quotes and cards: the content is copied until the line is full and the row slides by exactly one copy and starts again, so the loop has no seam, horizontally or down a column, toward the start of the page by default so it turns around in Arabic by itself, or the other way with reverse. The speed is in pixels per second whatever the width, or the seconds of one pass, the gap between items is yours, the edges fade into the page in three sizes through a mask, and several rows stack in a group that alternates their direction and stops them together. It moves as one Web Animation of transform that the browser runs off the main thread, so React does not render per frame, and it slows to a stop and speeds up again instead of cutting, under the mouse, while focus is inside (bringing the focused item into view), while pressed, out of view and in a hidden tab, with a pause button, controlled and uncontrolled paused, and an optional drag with a mouse, a pen or a finger that carries on at the speed of the release. The copies after the first are hidden from assistive technology and inert, it is a named region, and under reduced motion it does not move at all: it becomes a row to scroll or a wrapped grid.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@hugeicons/core-free-icons@4.4.0"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/marquee.tsx",
+          "type": "registry:component",
+          "target": "components/okui/marquee.tsx"
+        }
+      ]
+    },
+    {
       "name": "drawer",
       "type": "registry:component",
       "title": "Drawer",

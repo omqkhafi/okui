@@ -1,0 +1,204 @@
+---
+title: Marquee
+description: A row of items, such as logos, quotes or cards, that moves along a line without end with no seam in the loop, horizontally or down a column, at a speed in pixels per second, toward the start of the page so it turns around in Arabic by itself, slowing to a stop under the mouse, with focus inside, while pressed, out of view or in a hidden tab, with edges that fade into the page, rows that stack and alternate, a pause button, an optional drag that carries on at the speed of your hand, and a still row to scroll or a grid under reduced motion.
+kind: component
+group: components
+order: 43.5
+category: display
+status: new
+item: marquee
+example: marquee/basic
+related:
+  - /components/carousel
+  - /components/announcement-bar
+  - /components/scroll-area
+  - /foundation/motion
+  - /components/button
+---
+
+## Usage {/* #usage */}
+
+A Marquee keeps a row of things in view that nobody has to read in order: the logos of customers, a wall of quotes, the names of the integrations. The items slide past in a loop that has no seam, and a person who wants to read one stops the row by pointing at it.
+
+- **Use it for a wall, not for a sequence.** Items that carry no order and no deadline, shown for the feeling of many.
+- **Use a [Carousel](/components/carousel) for items that are one at a time.** A person chooses the next slide, and each slide is read in full.
+- **Use an [Announcement Bar](/components/announcement-bar) for a message that must be read.** One short notice, in place, that rotates only if there are several.
+- **Use a [Scroll Area](/components/scroll-area) for content a person scrolls.** The person moves it. A Marquee moves by itself.
+
+Installing Marquee also installs Foundation, Icon and Button, and adds the free Hugeicons pack. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `marquee.tsx`. There is nothing in the UI SDK to build it on, since it has no part for continuous motion, so the movement is plain browser animation and the pause button is a [Button](/components/button).
+
+```tsx
+import { Marquee } from "@/components/okui/marquee";
+
+<Marquee label="Our customers">
+  {logos.map((logo) => (
+    <img key={logo.name} src={logo.src} alt={logo.name} height={32} />
+  ))}
+</Marquee>;
+```
+
+A Marquee is a named region, a `div` with `role="region"` and `data-slot="marquee"`. Its children are one pass of the content. They are copied until the line is full, so give them no `id` and keep any state outside them.
+
+<Callout type="warning" title="Movement that does not stop is an accessibility failure">
+  WCAG 2.2.2 asks for a way to pause, stop or hide anything that moves by itself for more than five
+  seconds. A Marquee stops under the mouse and with focus inside, but a person who uses neither
+  needs a button: give a row that is on the page for long `controls`, or hold `paused` in your own
+  control. A person who asks their system for less motion gets no movement at all.
+</Callout>
+
+## API reference {/* #api */}
+
+### Marquee {/* #api-marquee */}
+
+The props of a row. It also takes the props of a `div`.
+
+<PropsTable>
+
+| Prop             | Type                         | Default        | Description                                                                                                                  |
+| ---------------- | ---------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `orientation`    | `"horizontal" \| "vertical"` | `"horizontal"` | Along the line of text, or down a column. A vertical row needs a height from a class; it is `h-80` until you give one.       |
+| `reverse`        | `boolean`                    | `false`        | Runs the other way. A row moves toward the start of the line by default, so it is already turned around in an Arabic page.   |
+| `speed`          | `number`                     | `50`           | Pixels per second, whatever the width of the content.                                                                        |
+| `duration`       | `number`                     | none           | Seconds for one pass of the content, in place of `speed`. A wider content then moves faster.                                 |
+| `gap`            | `string \| number`           | `"1rem"`       | The space between items and between copies. A CSS length, or a number of pixels.                                             |
+| `repeat`         | `number`                     | auto           | The fewest copies of the content in the row. Auto is enough to fill the line plus one that leaves, and never fewer than two. |
+| `fade`           | `boolean \| "sm" \| "lg"`    | `true`         | The edges melt into the page: `true` is 3rem, `sm` is 1.5rem and `lg` is 5rem. `false` is a hard edge.                       |
+| `pauseOnHover`   | `boolean`                    | `true`         | Slows to a stop while a mouse or a pen is over the row.                                                                      |
+| `pauseOnFocus`   | `boolean`                    | `true`         | Stops while focus is inside, and brings the focused item into view.                                                          |
+| `pauseOnPress`   | `boolean`                    | `true`         | Stops while a finger or a button is held down on it.                                                                         |
+| `draggable`      | `boolean`                    | `false`        | Lets the row be dragged with a mouse, a pen or a finger. On release it carries on at the speed of the hand.                  |
+| `controls`       | `boolean`                    | `false`        | Shows a button under the row that pauses and resumes it.                                                                     |
+| `paused`         | `boolean`                    | none           | Controls whether the person has paused the row.                                                                              |
+| `defaultPaused`  | `boolean`                    | `false`        | Whether an uncontrolled row starts paused.                                                                                   |
+| `onPausedChange` | `(paused: boolean) => void`  | none           | Called with the new state when the button is pressed.                                                                        |
+| `reducedLayout`  | `"scroll" \| "wrap"`         | `"scroll"`     | What a person who asks for reduced motion gets: one row to scroll, or the items wrapped into a grid.                         |
+| `label`          | `string`                     | built in       | The name of the region, in the language of the page. It should say that the content moves.                                   |
+| `pauseLabel`     | `string`                     | built in       | The name of the button while the row moves.                                                                                  |
+| `playLabel`      | `string`                     | built in       | The name of the button while the row is paused.                                                                              |
+| `className`      | `string`                     | none           | Classes for the region.                                                                                                      |
+
+</PropsTable>
+
+### MarqueeGroup {/* #api-group */}
+
+Rows that belong together. It takes the props of a `div`, and passes its defaults to the `Marquee` rows inside it; a row's own prop wins.
+
+<PropsTable>
+
+| Prop                                                      | Type                         | Default        | Description                                                                    |
+| --------------------------------------------------------- | ---------------------------- | -------------- | ------------------------------------------------------------------------------ |
+| `orientation`                                             | `"horizontal" \| "vertical"` | `"horizontal"` | `horizontal` rows stack down the page, and `vertical` ones stand side by side. |
+| `alternate`                                               | `boolean`                    | `true`         | Every other row runs the other way.                                            |
+| `gap`                                                     | `string \| number`           | `"1rem"`       | The space between rows.                                                        |
+| `pauseOnHover`                                            | `boolean`                    | `true`         | The mouse over any row slows all of them, so the block reads as one.           |
+| `speed`, `duration`, `fade`, `draggable`, `reducedLayout` | as `Marquee`                 | none           | The default of the rows.                                                       |
+
+</PropsTable>
+
+### Helpers {/* #api-helpers */}
+
+<PropsTable>
+
+| Name              | Description                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| `marqueeDuration` | `({ distance, speed?, duration? }) => number`: the milliseconds one pass takes. It is what the row uses.     |
+| `marqueeCopies`   | `({ view, group, repeat? }) => number`: how many copies fill a line of `view` pixels from copies of `group`. |
+
+</PropsTable>
+
+### Styling {/* #api-styling */}
+
+The row has three parts: `data-slot="marquee-viewport"`, which clips and holds the fade, `marquee-track`, which is the one element that moves, and `marquee-content`, one copy of the items. `--ok-marquee-gap` is the gap, and `--ok-marquee-fade` the size of the fade. The viewport has `data-held` while the row is stopped for any reason, `data-dragging` during a drag, and the region has `data-paused` while the person has paused it.
+
+## Speed {/* #speed */}
+
+`speed` is pixels per second, so a row keeps its pace whatever its content, and a long row and a short one move at the same speed. `duration` is the seconds one copy takes to pass, for a row whose pace should depend on its width. Both can be given a different value on each row.
+
+<ComponentPreview name="marquee/speed" />
+
+## Direction {/* #direction */}
+
+A row moves toward the start of the line, which is where reading starts, so in an Arabic page it runs the other way with nothing to set, and the items keep their order. `reverse` turns a row around, and `orientation="vertical"` runs it down the column.
+
+<ComponentPreview name="marquee/vertical" />
+
+## Cards {/* #cards */}
+
+Anything can be an item. A card, a quote or a link keeps its own focus and its clicks while the row moves, and the row stops while the pointer or the focus is on it, so there is time to use it.
+
+<ComponentPreview name="marquee/testimonials" />
+
+## Fade {/* #fade */}
+
+`fade` melts the two ends of the row into the page with a mask, so it takes the color of whatever is behind it, in light and dark, with no color of its own. It comes in three sizes, and `false` gives a hard edge.
+
+<ComponentPreview name="marquee/fade" />
+
+## Pausing {/* #pause */}
+
+The row slows to a stop and speeds up again over about a third of a second, and never cuts. It stops under the mouse (`pauseOnHover`), while focus is inside (`pauseOnFocus`) and while a finger is down (`pauseOnPress`). When a person tabs into it, the focused item is moved into view first, so it is never hidden at the edge. Out of view and in a hidden tab the row does not run at all.
+
+<ComponentPreview name="marquee/pause" />
+
+## Controls {/* #controls */}
+
+`controls` adds a button that pauses the row until it is pressed again. Its name says what pressing it does: "Pause scrolling", then "Resume scrolling". Hold the state yourself with `paused` and `onPausedChange`, or start paused with `defaultPaused`.
+
+<ComponentPreview name="marquee/controls" />
+
+## Rows {/* #rows */}
+
+`MarqueeGroup` stacks rows that run in turn the other way, share a default speed and stop together. Give a row its own `speed` and the pace is different, and a row's own `reverse` wins over the alternation.
+
+<ComponentPreview name="marquee/rows" />
+
+## Drag {/* #drag */}
+
+`draggable` lets a person take the row in their hand, with a mouse, a pen or a finger. The row follows the pointer, and when it is released it carries on at the speed of the hand, then settles back to its own pace. A drag that ends over a link does not follow it. On a touch screen a row that runs along the line still lets the page scroll up and down.
+
+<ComponentPreview name="marquee/draggable" />
+
+## Reduced motion {/* #reduced-motion */}
+
+For a person who asks their system for less motion, nothing moves, and slowing it down would not be enough. The copies are removed and the pause button is hidden, and the content becomes one row that can be scrolled, with the keyboard too, or, with `reducedLayout="wrap"`, a grid that wraps. The fade is dropped so no item is half hidden. This is CSS alone, so the server's markup is already right and there is no flash.
+
+<ComponentPreview name="marquee/reduced-motion" />
+
+## Performance {/* #performance */}
+
+The row moves as one Web Animation of `transform` on one element, which the browser runs off the main thread, so React renders once and not for every frame, and a busy page does not make it stutter. `will-change` is not set. The animation stops while the row is out of view and while the tab is hidden. The size of one copy is measured once and again when the row or its content changes size, and the loop is exactly one copy long, so it never jumps.
+
+## Accessibility {/* #accessibility */}
+
+- The row is a region with a name that says the content moves: "Scrolling content" in the language of the page. Give each of several rows its own `label`.
+- Every item is read once. The copies after the first are `aria-hidden` and `inert`, so a screen reader does not read them and Tab does not stop in them. Under reduced motion they are removed.
+- Items that can be clicked or focused stay so while the row moves. Focus stops the row, and the focused item is moved into view.
+- A person who cannot point or tab can pause the row with `controls`. Use it on any row that stays on the page for more than a few seconds.
+- Under reduced motion nothing moves. A row to scroll is a focusable scroll region.
+- Do not put the only copy of something important in a Marquee. Whatever it says should be somewhere in the page that does not move.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In an Arabic page the row moves the other way and enters from the other end, the items keep their order, and the fade, which is the same at both ends, needs no mirror. A vertical row does not mirror: up is up.
+
+## FAQ {/* #faq */}
+
+### When do I use a Marquee, a Carousel or an Announcement Bar? {/* #faq-1 */}
+
+A Marquee is a wall of many small things that no one reads in order, such as logos. A Carousel shows one slide at a time and a person chooses the next. An Announcement Bar is one short notice that has to be read, and rotates only if there are several.
+
+### How do I make it faster or slower? {/* #faq-2 */}
+
+Set `speed`, in pixels per second. Use `duration` instead when the pace should follow the width of the content, in seconds for one pass.
+
+### Why is there no gap when my items are few? {/* #faq-3 */}
+
+The content is copied until the line is full, and one copy more than that, so a row of three logos on a wide screen is still a continuous line. `repeat` sets the fewest copies if you want more.
+
+### Is it accessible? {/* #faq-4 */}
+
+It stops under the mouse and with focus inside, has an optional pause button, reads each item once, and does not move at all for a person who asks for reduced motion. Put `controls` on a row that stays on the page, because WCAG 2.2.2 asks for a way to pause it.
+
+### Does it slow my page down? {/* #faq-5 */}
+
+No. The movement is one animation of `transform` that the browser runs off the main thread, so React does not render while it runs, and it stops when it is out of view or the tab is hidden.

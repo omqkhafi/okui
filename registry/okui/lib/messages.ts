@@ -501,6 +501,11 @@ export type Messages = {
   announcementSuccess: string;
   announcementWarning: string;
   announcementDestructive: string;
+  /** The name of a marquee, a row of items that moves by itself, which says that it moves. */
+  marqueeRegion: string;
+  /** What pressing the toggle does: it stops the row from moving, or starts it again. */
+  marqueePause: string;
+  marqueePlay: string;
   /** What a screen reader says for each key of a Kbd, by the canonical key name. */
   kbdKeys: {
     command: string;
@@ -1136,6 +1141,9 @@ export const en: Messages = {
   announcementSuccess: "Good news",
   announcementWarning: "Warning",
   announcementDestructive: "Important",
+  marqueeRegion: "Scrolling content",
+  marqueePause: "Pause scrolling",
+  marqueePlay: "Resume scrolling",
   kbdKeys: {
     command: "Command",
     windows: "Windows",
@@ -1775,6 +1783,9 @@ export const ar: Messages = {
   announcementSuccess: "خبر سار",
   announcementWarning: "تحذير",
   announcementDestructive: "مهم",
+  marqueeRegion: "محتوى متحرك",
+  marqueePause: "إيقاف الحركة مؤقتًا",
+  marqueePlay: "تشغيل الحركة",
   kbdKeys: {
     command: "كوماند",
     windows: "ويندوز",

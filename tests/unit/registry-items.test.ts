@@ -93,6 +93,7 @@ describe("registry items", () => {
         "toast",
         "undo-toast",
         "announcement-bar",
+        "marquee",
         "drawer",
         ...themeItems().map((item) => item.name),
       ].sort(),
@@ -432,6 +433,18 @@ describe("registry items", () => {
     ]);
     expect(byName["announcement-bar"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/announcement-bar.tsx",
+    ]);
+  });
+
+  test("marquee depends on the foundation, icon and button, and installs one file", () => {
+    expect(byName["marquee"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/button",
+    ]);
+    expect(byName["marquee"]?.dependencies).toEqual(["@hugeicons/core-free-icons@4.4.0"]);
+    expect(byName["marquee"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/marquee.tsx",
     ]);
   });
 

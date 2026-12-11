@@ -106,6 +106,7 @@ export const ITEMS = [
   "toast",
   "undo-toast",
   "announcement-bar",
+  "marquee",
   "drawer",
 ] as const;
 
@@ -284,6 +285,7 @@ import { ScrubInput } from "${h.alias}components/okui/scrub-input";
 import { InlineEdit } from "${h.alias}components/okui/inline-edit";
 import { RichTextEditor } from "${h.alias}components/okui/rich-text-editor";
 import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
+import { Marquee } from "${h.alias}components/okui/marquee";
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
 import { ImageCropper } from "${h.alias}components/okui/image-cropper";
@@ -527,6 +529,10 @@ function Probe() {
         controls
         storageKey="host-probe"
       />
+      <Marquee label="Logos" controls>
+        <span>Atlas</span>
+        <span>Beacon</span>
+      </Marquee>
       <div style={{ height: 80 }}>
         <Resizable>
           <ResizablePanel defaultSize={30} minSize={20} collapsible>

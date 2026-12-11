@@ -337,6 +337,7 @@ describe("navigation and search", () => {
         "/components/undo-toast",
         "/components/announcement-bar",
         "/components/tooltip",
+        "/components/marquee",
         "/components/popover",
         "/components/dialog",
         "/components/drawer",
