@@ -51,11 +51,65 @@ const SURFACE = [
 // are the language's, and the parts keep their own reading order so a number reads as it is typed.
 const PARTS = "flex min-w-0 items-center";
 
-// The popup is a surface like the other popups: it grows out of the field over --ok-dur-popover.
-// As a sheet it is as wide as the screen with its top corners rounded.
+// The popup of a Date Picker morphs out of the field, the way the panel of a Morph Select grows
+// out of its trigger (Foundation's Morph). As a popover the popup is only the box the morph happens
+// in: it has the final size and no edge, fill or shadow, because the skin draws those while it
+// grows from the size and radius of the field to the size of the calendar. The scale and slide of
+// a popup are off (the skin is the motion), and the fade at the end keeps the popup mounted until
+// the skin has folded back. As a sheet it is as wide as the screen with its top corners rounded.
+//
+// The skin and the panel read five numbers off the popup: how far each edge of the skin is from the
+// popup's, and the radius. They are zero while open and the field's size and radius while the popup
+// is entering or leaving. A field wider than the calendar is clamped, so no inset is negative.
 const POPUP = [
-  "group/popup ok-popup ok-text pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-3 text-popover-foreground shadow-md whitespace-normal [--ok-edge:var(--border-strong,var(--border))]",
+  "group/popup ok-popup ok-text pointer-events-auto m-0 max-w-[calc(100vw-1rem)] whitespace-normal [--ok-edge:var(--border-strong,var(--border))] text-popover-foreground",
+  "max-h-(--available-height) overflow-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-3 shadow-md",
   "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(0.75rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none",
+  "[--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px]",
+  "data-[presentation=popover]:overflow-visible data-[presentation=popover]:rounded-none data-[presentation=popover]:border-0 data-[presentation=popover]:bg-transparent data-[presentation=popover]:p-0 data-[presentation=popover]:shadow-none data-[presentation=popover]:outline-none",
+  "data-ending-style:opacity-0",
+  "[--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-r:var(--ok-radius-surface)]",
+  "[&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--ok-radius-control)]",
+  "[&:is([data-starting-style],[data-ending-style])]:[--m-ie:max(0px,calc(100%-var(--anchor-width)))] [&:is([data-starting-style],[data-ending-style])]:[--m-be:max(0px,calc(100%-var(--anchor-height)))]",
+  "[&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-is:max(0px,calc(100%-var(--anchor-width)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-ie:0px]",
+  "[&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-bs:max(0px,calc(100%-var(--anchor-height)))] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-be:0px]",
+].join(" ");
+
+// How long the surface takes to grow, and to fold back (the exit ratio of a popup).
+const MORPH =
+  "duration-(--ok-dur-modal) ease-(--ok-ease-out) group-data-[ending-style]/popup:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]";
+
+// The surface: the edge, the fill and the shadow of the popup, from the field's rectangle to the
+// popup's. It is drawn under the panel and never takes a press.
+const SKIN = [
+  "pointer-events-none absolute z-0 rounded-(--m-r) border border-(--ok-edge) bg-popover shadow-md",
+  "[inset-block-start:var(--m-bs)] [inset-block-end:var(--m-be)] [inset-inline-start:var(--m-is)] [inset-inline-end:var(--m-ie)]",
+  "transition-[inset-block-start,inset-block-end,inset-inline-start,inset-inline-end,border-radius,box-shadow,border-color]",
+  "group-data-[presentation=sheet]/popup:hidden",
+  "group-data-[starting-style]/popup:shadow-none group-data-[ending-style]/popup:shadow-none",
+  "group-data-[variant=soft]/popup:border-transparent group-data-[variant=soft]/popup:bg-[color-mix(in_oklab,var(--popover)_92%,var(--foreground))]",
+  "group-data-[variant=bare]/popup:group-data-[starting-style]/popup:border-transparent group-data-[variant=bare]/popup:group-data-[ending-style]/popup:border-transparent",
+  MORPH,
+].join(" ");
+
+// The panel holds the calendar at its final size and is clipped to the skin, so nothing in it is
+// laid out again while the surface grows. The clip takes the four insets in the physical order, so
+// the two inline ones swap in an Arabic page.
+const PANEL = [
+  "relative z-10 max-h-(--available-height) overflow-auto rounded-(--ok-radius-surface) p-3",
+  "[clip-path:inset(var(--m-bs)_var(--m-ie)_var(--m-be)_var(--m-is)_round_var(--m-r))]",
+  "rtl:[clip-path:inset(var(--m-bs)_var(--m-is)_var(--m-be)_var(--m-ie)_round_var(--m-r))]",
+  "group-data-[presentation=sheet]/popup:max-h-none group-data-[presentation=sheet]/popup:overflow-visible group-data-[presentation=sheet]/popup:rounded-none group-data-[presentation=sheet]/popup:p-0 group-data-[presentation=sheet]/popup:[clip-path:none]",
+  "transition-[clip-path]",
+  MORPH,
+].join(" ");
+
+// What is inside the morph arrives a beat after the frame, out of a small blur, and leaves first
+// and fast: the same order as `ok-morph-part`, written for a part whose popup holds the state.
+const PART = [
+  "transition-[opacity,filter] duration-(--ok-dur-swap-in) delay-(--ok-dur-morph-delay) ease-(--ok-ease-out)",
+  "group-data-[starting-style]/popup:opacity-0 group-data-[starting-style]/popup:blur-(--ok-morph-blur)",
+  "group-data-[ending-style]/popup:opacity-0 group-data-[ending-style]/popup:blur-(--ok-morph-blur) group-data-[ending-style]/popup:delay-0 group-data-[ending-style]/popup:duration-(--ok-dur-morph-out)",
 ].join(" ");
 
 const PRESET =
@@ -427,11 +481,20 @@ function DatePicker({
               sideOffset={6}
               collisionPadding={8}
               aria-label={messages.calendarLabel}
+              data-variant={variant}
               className={POPUP}
             >
-              <div className="flex gap-3 group-data-[presentation=sheet]/popup:justify-center">
-                {presets ? <Presets presets={presets} mode={mode} today={today} /> : null}
-                <CalendarBody months={shown} selects={selects} glide={!range} />
+              <span aria-hidden="true" data-slot="date-picker-skin" className={SKIN} />
+              <div data-slot="date-picker-panel" className={PANEL}>
+                <div
+                  className={cn(
+                    "flex gap-3 group-data-[presentation=sheet]/popup:justify-center",
+                    PART,
+                  )}
+                >
+                  {presets ? <Presets presets={presets} mode={mode} today={today} /> : null}
+                  <CalendarBody months={shown} selects={selects} glide={!range} />
+                </div>
               </div>
             </DatePickerContent>
           </>
