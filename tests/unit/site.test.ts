@@ -259,6 +259,8 @@ describe("navigation and search", () => {
         "/installation",
         "/foundation",
         "/foundation/motion",
+        "/foundation/micro-interactions",
+        "/foundation/morph",
         "/foundation/sounds",
         "/foundation/shadows",
         "/components",
@@ -357,7 +359,13 @@ describe("navigation and search", () => {
       );
       expect(getNeighbours(locale, "/installation").previous).toBeUndefined();
       expect(getNeighbours(locale, "/foundation").next?.path).toBe("/foundation/motion");
-      expect(getNeighbours(locale, "/foundation/motion").next?.path).toBe("/foundation/sounds");
+      expect(getNeighbours(locale, "/foundation/motion").next?.path).toBe(
+        "/foundation/micro-interactions",
+      );
+      expect(getNeighbours(locale, "/foundation/micro-interactions").next?.path).toBe(
+        "/foundation/morph",
+      );
+      expect(getNeighbours(locale, "/foundation/morph").next?.path).toBe("/foundation/sounds");
       expect(getNeighbours(locale, "/foundation/sounds").next?.path).toBe("/foundation/shadows");
       expect(getNeighbours(locale, "/foundation/shadows").next?.path).toBe("/components");
       expect(getNeighbours(locale, "/themes/tokens").next?.path).toBe("/corrections");

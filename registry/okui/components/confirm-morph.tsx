@@ -19,6 +19,7 @@ import { Button, type ButtonProps } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { useMorph } from "@/hooks/okui/use-morph";
 import {
   nextFace,
   PausableTimer,
@@ -35,6 +36,7 @@ import {
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
 import { EASE_OUT } from "@/lib/okui/motion";
+import { faceMotion, partMotion } from "@/lib/okui/morph";
 import { cn } from "@/lib/utils";
 
 type ConfirmMorphVariant = "default" | "outline" | "secondary" | "ghost" | "destructive";
@@ -100,14 +102,8 @@ const BAR: Record<ConfirmMorphTone, string> = {
   destructive: "bg-destructive/60",
 };
 
-// A spring written as the time it takes to arrive, with no overshoot: the pill reaches the width of
-// the next face in under 300 ms, and shrinking is a touch quicker than growing.
-const settle = (seconds: number) => {
-  const root = (2 * Math.PI) / (seconds * 1.2);
-  return { type: "spring", stiffness: root * root, damping: 2 * root, mass: 1 } as const;
-};
-const SPRING_GROW = settle(0.28);
-const SPRING_SHRINK = settle(0.24);
+// The pill grows and shrinks on the springs of the morph (lib/okui/morph.ts): under 300 ms, with no
+// overshoot, and shrinking is a touch quicker than growing.
 const SPRING_POP = { type: "spring", stiffness: 520, damping: 24, mass: 0.7 } as const;
 const SPRING_DRAIN = { type: "spring", stiffness: 400, damping: 40, mass: 1 } as const;
 
@@ -635,31 +631,13 @@ function ConfirmMorph({
 
   // --- Measuring the face that is shown --------------------------------------------------------
 
-  const [dim, setDim] = React.useState<{ width?: number; grow: boolean }>({ grow: true });
   const [reserved, setReserved] = React.useState<number>();
-  const observer = React.useRef<ResizeObserver | undefined>(undefined);
   const reserver = React.useRef<ResizeObserver | undefined>(undefined);
-  React.useEffect(
-    () => () => {
-      observer.current?.disconnect();
-      reserver.current?.disconnect();
-    },
-    [],
-  );
+  React.useEffect(() => () => reserver.current?.disconnect(), []);
 
   // Follows the natural width of the face now shown, and remembers which way it moved, since the
   // pill grows on one spring and shrinks on another. The first reading is the width it already has.
-  const measure = React.useCallback((node: HTMLElement | null) => {
-    if (!node) return;
-    observer.current?.disconnect();
-    const read = () => {
-      const width = node.getBoundingClientRect().width;
-      setDim((before) => ({ width, grow: before.width === undefined || width >= before.width }));
-    };
-    read();
-    observer.current = new ResizeObserver(read);
-    observer.current.observe(node);
-  }, []);
+  const { measure, size: dim, transition: morphTransition } = useMorph({ reduced });
 
   const measureSizer = React.useCallback((node: HTMLElement | null) => {
     if (!node) return;
@@ -821,7 +799,7 @@ function ConfirmMorph({
             )}
             initial={false}
             animate={fullWidth ? undefined : { width: dim.width ?? "auto" }}
-            transition={reduced ? { duration: 0 } : dim.grow ? SPRING_GROW : SPRING_SHRINK}
+            transition={morphTransition}
           >
             <AnimatePresence initial={false}>
               <Frame key={face} measure={measure} reduced={reduced} fullWidth={fullWidth}>
@@ -908,14 +886,7 @@ function Frame({
         fullWidth ? "w-full" : "w-max",
       )}
       // Under reduced motion the faces cross-fade, since the parts do not move or clear a blur.
-      initial={reduced ? { opacity: 0 } : false}
-      animate={{ opacity: 1 }}
-      exit={
-        reduced
-          ? { opacity: 0, transition: { duration: 0.08 } }
-          : { opacity: 0, filter: "blur(2px)", transition: { duration: 0.1, ease: EASE_OUT } }
-      }
-      transition={{ duration: reduced ? 0.12 : 0, ease: EASE_OUT }}
+      {...faceMotion({ reduced })}
     >
       {children}
     </m.div>
@@ -934,12 +905,7 @@ function Part({
   children: React.ReactNode;
 }) {
   return (
-    <m.span
-      className={cn("inline-flex items-stretch", className)}
-      initial={reduced ? false : { opacity: 0, filter: "blur(2px)" }}
-      animate={{ opacity: 1, filter: "blur(0px)" }}
-      transition={{ duration: 0.18, ease: EASE_OUT, delay: 0.03 }}
-    >
+    <m.span className={cn("inline-flex items-stretch", className)} {...partMotion({ reduced })}>
       {children}
     </m.span>
   );

@@ -15,6 +15,8 @@ related:
 
 Every animation in OKUI answers one question for the person using it: what just happened, and where did it come from? This page is the reasoning behind the numbers in [Foundation](/foundation#motion), so that a component you write moves the way the ones that ship do.
 
+Two pages build on this one. [Micro interactions](/foundation/micro-interactions) is the dictionary of the small answers a control gives to a hand: a press, a check, a flash, a copy. [Morph behavior](/foundation/morph) is how one element changes shape without looking like two. Both read the tokens below.
+
 ## Why we animate {/* #purpose */}
 
 Motion has three jobs, and a movement that does none of them is removed.
@@ -35,19 +37,24 @@ Durations are tokens, so one change retimes the whole library. They are short on
 
 <PropsTable>
 
-| Token               | Value   | What it times                                                                                                                               |
-| ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--ok-dur-press`    | `120ms` | The press scale of `ok-press`, the width of a switch thumb, a press in Inline Edit.                                                         |
-| `--ok-dur-hover`    | `150ms` | Colors and borders on hover and focus, and the turn of a chevron in Select.                                                                 |
-| `--ok-dur-popover`  | `180ms` | Tooltip, Popover and the Select list: a popup that opens from its trigger.                                                                  |
-| `--ok-dur-menu`     | `200ms` | Menu and its submenus, the turn of an accordion or tree indicator, Alert and Announcement Bar closing, the digits of an animated Countdown. |
-| `--ok-dur-modal`    | `300ms` | Dialog and its dim, Toast and the stack around it, the height of a Skeleton Region, Timeline and Waterfall.                                 |
-| `--ok-dur-swap-in`  | `180ms` | New content arriving in place: a Button's label, a Field's message, a Carousel's controls, `ok-rise`.                                       |
-| `--ok-dur-swap-out` | `120ms` | The same content leaving. It is shorter than the way in.                                                                                    |
-| `--ok-dur-draw`     | `350ms` | An icon drawing its own stroke, a bar growing to its width.                                                                                 |
-| `--ok-dur-shake`    | `450ms` | One shake of an invalid control. `--ok-dur-nudge`, `200ms`, is the lighter one for a press that is blocked.                                 |
-| `--ok-dur-switch`   | `200ms` | The track color of a Switch.                                                                                                                |
-| `--ok-dur-ripple`   | `800ms` | The fade of the ripple on a Button.                                                                                                         |
+| Token                  | Value   | What it times                                                                                                                               |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--ok-dur-press`       | `120ms` | The press scale of `ok-press`, the width of a switch thumb, a press in Inline Edit.                                                         |
+| `--ok-dur-hover`       | `150ms` | Colors and borders on hover and focus, and the turn of a chevron in Select.                                                                 |
+| `--ok-dur-popover`     | `180ms` | Tooltip, Popover and the Select list: a popup that opens from its trigger.                                                                  |
+| `--ok-dur-menu`        | `200ms` | Menu and its submenus, the turn of an accordion or tree indicator, Alert and Announcement Bar closing, the digits of an animated Countdown. |
+| `--ok-dur-modal`       | `300ms` | Dialog and its dim, Toast and the stack around it, the height of a Skeleton Region, Timeline and Waterfall.                                 |
+| `--ok-dur-swap-in`     | `180ms` | New content arriving in place: a Button's label, a Field's message, a Carousel's controls, `ok-rise`.                                       |
+| `--ok-dur-swap-out`    | `120ms` | The same content leaving. It is shorter than the way in.                                                                                    |
+| `--ok-dur-draw`        | `350ms` | An icon drawing its own stroke, a bar growing to its width.                                                                                 |
+| `--ok-dur-shake`       | `450ms` | One shake of an invalid control. `--ok-dur-nudge`, `200ms`, is the lighter one for a press that is blocked.                                 |
+| `--ok-dur-switch`      | `200ms` | The track color of a Switch.                                                                                                                |
+| `--ok-dur-check`       | `200ms` | The mark of a Checkbox drawing itself. A response, so it stays inside `300ms`.                                                              |
+| `--ok-dur-flash`       | `300ms` | The wash of `ok-flash` that confirms a result.                                                                                              |
+| `--ok-dur-morph`       | `280ms` | A surface growing into the next face of a [morph](/foundation/morph). Shrinking takes a little less.                                        |
+| `--ok-dur-morph-out`   | `100ms` | The content of a morph that is leaving.                                                                                                     |
+| `--ok-dur-morph-delay` | `30ms`  | How long the content that arrives waits for its frame.                                                                                      |
+| `--ok-dur-ripple`      | `800ms` | The fade of the ripple on a Button.                                                                                                         |
 
 </PropsTable>
 
@@ -137,15 +144,15 @@ When several things arrive together, a small delay between them says that they b
 
 <PropsTable>
 
-| Where        | Step                           | What it staggers                                                     |
-| ------------ | ------------------------------ | -------------------------------------------------------------------- |
-| `ok-rise`    | `30ms`                         | Rows that rise in once the person has changed the view.              |
-| `ok-slide`   | `25ms`                         | The same, from the side the step lies on.                            |
-| `ok-grow`    | `30ms`, after `120ms`          | Bars that fill after their frame is there.                           |
-| Skeleton     | `120ms` (the `stagger` prop)   | The sweep of the shimmer, one placeholder after the next.            |
-| Loader       | `0.16` and `0.12` of a cycle   | Each dot or bar is that far behind its neighbor.                     |
-| Float Button | `40ms` on opening, `30ms` back | The actions of the menu. On closing they leave in the reverse order. |
-| Timeline     | `70ms`                         | The entries of the list.                                             |
+| Where        | Step                               | What it staggers                                                     |
+| ------------ | ---------------------------------- | -------------------------------------------------------------------- |
+| `ok-rise`    | `--ok-stagger-step`, `30ms`        | Rows that rise in once the person has changed the view.              |
+| `ok-slide`   | `--ok-stagger-step`                | The same, from the side the step lies on.                            |
+| `ok-grow`    | `--ok-stagger-step`, after `120ms` | Bars that fill after their frame is there.                           |
+| Skeleton     | `120ms` (the `stagger` prop)       | The sweep of the shimmer, one placeholder after the next.            |
+| Loader       | `0.16` and `0.12` of a cycle       | Each dot or bar is that far behind its neighbor.                     |
+| Float Button | `40ms` on opening, `30ms` back     | The actions of the menu. On closing they leave in the reverse order. |
+| Timeline     | `70ms`                             | The entries of the list.                                             |
 
 </PropsTable>
 
@@ -277,4 +284,4 @@ An ease has a clock, so when the target changes it either restarts or jumps. A s
 
 ### Does OKUI have a token for the delay between items? {/* #faq-4 */}
 
-Not yet. The steps (`30ms`, `25ms`, `120ms` and the rest) are written next to each component, and each one reads `--ok-i` for the place in the row.
+Yes, one: `--ok-stagger-step`, `30ms`, read by `ok-rise`, `ok-slide` and `ok-grow`, and `0` under reduced motion. Each item says its place in the row as `--ok-i`. A few components still keep a beat of their own (the Skeleton's `stagger`, the Loader, the Float Button and the Timeline), because theirs is not the beat of a list arriving.

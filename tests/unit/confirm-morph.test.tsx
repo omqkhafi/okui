@@ -30,6 +30,7 @@ import { root } from "./helpers/files";
 import { findPhysical } from "./helpers/physical";
 
 const source = readFileSync(join(root, "registry/okui/components/confirm-morph.tsx"), "utf8");
+const morphSource = readFileSync(join(root, "registry/okui/lib/morph.ts"), "utf8");
 const lib = readFileSync(join(root, "registry/okui/lib/confirm-morph.ts"), "utf8");
 const theme = readFileSync(join(root, "registry/okui/styles/theme-neutral.css"), "utf8");
 const server = (element: React.ReactElement) => renderToString(element).replace(/<!-- -->/g, "");
@@ -624,14 +625,17 @@ describe("the source", () => {
   test("it honors reduced motion, and the width is the only thing that moves", () => {
     expect(source).toContain("useReducedMotion");
     expect(source).toContain('reducedMotion="user"');
-    expect(source).toContain("SPRING_GROW");
-    expect(source).toContain("SPRING_SHRINK");
+    // The pill grows and shrinks on the springs of the morph, through the shared hook.
+    expect(source).toContain("useMorph");
+    expect(source).toContain("morphTransition");
+    expect(morphSource).toContain("SPRING_MORPH_GROW");
+    expect(morphSource).toContain("SPRING_MORPH_SHRINK");
   });
 
   test("the width spring is critically damped, so the pill never overshoots", () => {
-    expect(source).toContain("damping: 2 * root");
-    expect(source).not.toMatch(
-      /SPRING_GROW = \{ type: "spring", stiffness: \d+, damping: \d+, mass: 0\./,
+    expect(morphSource).toContain("damping: 2 * root");
+    expect(morphSource).not.toMatch(
+      /SPRING_MORPH_GROW = \{ type: "spring", stiffness: \d+, damping: \d+, mass: 0\./,
     );
   });
 

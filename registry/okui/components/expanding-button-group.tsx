@@ -14,6 +14,7 @@ import {
   type ToolbarProps,
   type ToolbarVariant,
 } from "@/components/okui/toolbar";
+import { swapMotion } from "@/lib/okui/micro";
 import { DURATION, EASE_OUT, SPRING_SWAP } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
 
@@ -367,14 +368,7 @@ function ExpandingBody({
           <m.span
             key={busy ? "busy" : done ? "done" : "icon"}
             className="col-start-1 row-start-1 inline-flex items-center justify-center"
-            initial={{ opacity: 0, scale: reduced ? 1 : 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{
-              opacity: 0,
-              scale: reduced ? 1 : 0.5,
-              transition: fade(DURATION.swapOut),
-            }}
-            transition={fade(DURATION.swapIn)}
+            {...swapMotion({ reduced })}
           >
             {busy ? <span className="ok-spinner" /> : done ? <Icon icon={Tick02Icon} /> : item.icon}
           </m.span>

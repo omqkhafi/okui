@@ -20,6 +20,9 @@ import { DEFAULT_CHOICE, generateTheme } from "./theme-gen";
 import { SOUND_GROUPS, SOUND_LABELS, SOUND_PAGE } from "./sound-labels";
 import { SHADOW_LEVELS, SHADOW_PAGE, SHADOW_RUNGS, layerSummary, shadowLayers } from "./shadows";
 import { TOKEN_GROUPS } from "./theme-token-groups";
+import { MICRO_LABELS, MICRO_PAGE, MICRO_USES, MORPH_TOKENS, MORPH_USES, pick } from "./micro-page";
+import { curveLabel, foundationToken } from "./micro-tokens";
+import { MICRO } from "@/lib/okui/micro";
 import { sounds } from "@/lib/okui/sounds";
 
 function attribute(node: MdxJsxFlowElement, name: string): string {
@@ -180,6 +183,68 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
           ]),
         ]),
       ]);
+    }
+    // The labs are things to try; the tables beside them say the same in words.
+    case "MicroLab":
+    case "MorphLab":
+    case "MorphSequence":
+      return [];
+    case "MicroTable": {
+      const t = MICRO_PAGE[locale];
+      return [
+        table([
+          [t.name, t.use, t.length, t.curve, t.reduced, t.direction],
+          ...MICRO.map((entry) => {
+            const curve = curveLabel(entry.curve);
+            return [
+              `${entry.name} (${pick(MICRO_LABELS[entry.name].name, locale)})`,
+              entry.use,
+              `${entry.band === "instant" ? 0 : entry.ms} ms${entry.token === "none" ? "" : `, ${entry.token}`}`,
+              curve.token ?? curve.word ?? "-",
+              pick(MICRO_LABELS[entry.name].reduced, locale),
+              entry.direction === "along-the-line" ? t.flips : t.fixed,
+            ];
+          }),
+        ]),
+      ];
+    }
+    case "MicroUses": {
+      const t = MICRO_PAGE[locale];
+      return [
+        table([
+          [t.behavior, t.components],
+          ...MICRO_USES.map((row) => [
+            row.behavior,
+            row.uses.map((use) => `${use.component}: ${pick(use.part, locale)}`).join("; ") || "-",
+          ]),
+        ]),
+      ];
+    }
+    case "MorphTokens": {
+      const t = MICRO_PAGE[locale];
+      return [
+        table([
+          [t.token, t.value, t.use],
+          ...MORPH_TOKENS.map((row) => [
+            row.token,
+            foundationToken(row.token),
+            pick(row.use, locale),
+          ]),
+        ]),
+      ];
+    }
+    case "MorphUses": {
+      const t = MICRO_PAGE[locale];
+      return [
+        table([
+          [t.components, t.behavior, t.use],
+          ...MORPH_USES.map((row) => [
+            row.component,
+            pick(row.change, locale),
+            pick(row.made, locale),
+          ]),
+        ]),
+      ];
     }
     // The live scale and the layer by layer view are pictures; the tables beside them say the same.
     case "ShadowScale":

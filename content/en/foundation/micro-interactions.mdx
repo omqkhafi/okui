@@ -1,0 +1,143 @@
+---
+title: Micro interactions
+nav: Micro interactions
+description: A dictionary of fourteen small answers an interface gives to what a person just did, such as a press, a check, a copy or a result, each with one name, one length, one curve and a quiet form for people who ask for less motion.
+kind: doc
+group: introduction
+order: 1.3
+status: beta
+parent: /foundation
+related:
+  - /foundation
+  - /foundation/motion
+  - /foundation/morph
+  - /components/button
+  - /components/checkbox
+  - /components/switch
+---
+
+A micro interaction is the answer a control gives in the moment after a hand has touched it: it sank, it ticked, it turned, it said that it worked. It is small and it is quick, and a person who has it does not notice it. A person who does not have it notices that something is off. [Motion principles](/foundation/motion) says why OKUI moves and how long. This page is the vocabulary: fourteen names, so that a component says "this has a `press`" and not "scale it to 0.97 over 120 ms", and every control that has one feels like the others.
+
+## What counts {/* #principle */}
+
+A micro interaction answers one action, plays once, and is over before a person would wait for it. Four rules decide whether something is one.
+
+- **It follows the action.** It starts on the press, the change or the result, never on its own, and it is never on the first paint.
+- **It is between `100` and `300ms`.** A response under a tenth of a second is felt as part of the touch. Over a third it is watched. The only exceptions are two effects that play once and carry no choice: the shake of an error and the ripple.
+- **It moves one thing.** A press moves the control, a check draws a mark, a flash washes a color. Never two of them on the same property, which is how interactions end up fighting.
+- **It is never the only signal.** What happened is also in a label, an icon or a color. The motion is what makes it feel connected, not what makes it understood.
+
+## The dictionary {/* #dictionary */}
+
+Fourteen names, each with the class or the call that turns it on, the token that sets its length, its curve, what is left of it for a person who asks for less motion, and whether it runs along the line of the page.
+
+<MicroTable />
+
+Each token has a button that copies it as `var(...)`. The lengths are the tokens of [Motion principles](/foundation/motion#timing) and five that this page adds: `--ok-dur-check`, `--ok-dur-flash`, and the three of the [morph](/foundation/morph). One change to a token retimes every control that reads it.
+
+## Try them {/* #try */}
+
+Every card is a control that ships, or a plain element wearing the class it names. The quarter-speed button stretches the tokens, so what the CSS plays can be watched; the springs of the switch thumb and of the loading button are Motion's, and stay as they are. The reduce button does what the system setting does.
+
+<MicroLab />
+
+## Keeping them from fighting {/* #conflicts */}
+
+Most of the work in a micro interaction is deciding what it does not do. Each name has a rule that keeps it out of the way of the others.
+
+- **Each one owns a property.** `press` owns `transform`, `hover` owns `background-image`, `focus` owns `outline`, `success` owns the opacity of its own `::before`, and `error` owns `translate`. Two of them can play at once because they never write the same property, and a press on a hovered control is a sink over an overlay, not a fight.
+- **Hover is for pointers.** `ok-hover` is written inside `@media (hover: hover)`, so a touch screen has no hover that sticks to the last thing it touched.
+- **Focus is immediate.** The ring appears at once and is never eased, so a person on a keyboard never waits to see where they are.
+- **A blocked press answers lightly.** A press on a disabled or read-only control plays `ok-nudge`, a two pixel shake, and changes nothing. It has no ripple, no sink and no sound.
+- **A new play replaces the old.** `useFlash` and the nudge of a blocked press restart from the beginning when they are called again, so ten fast presses are ten starts and never a queue.
+- **Do not animate what is repeated.** A highlight that follows an arrow key, a value that changes while it is dragged and a row that is scrolled past have no micro interaction at all.
+
+## Reduced motion {/* #reduced */}
+
+Each name ends up in one of three places when a person asks for less motion, and the table above says which.
+
+- **Still.** The end state is there with no travel. `press` has a scale of 1, the check is drawn whole, the thumb is at the other end. The duration token is `1ms`, so nothing in a component has to be written twice.
+- **Color.** Only a color, an opacity or an icon changes. A hover is a color already, and a copy button swaps its icon with a fade and no scale.
+- **None.** It does not play. `success` has no wash, `error` has no shake, `count` has no roll, and `stagger` has a step of `0`. What they would have announced is in the state: the icon, the word, the message and the invalid color.
+
+## Direction {/* #direction */}
+
+Only three of the fourteen move along the line: the thumb of a `toggle`, the shake of an `error` and the order of a `stagger`. None of them says which side of the screen it moves to.
+
+- The thumb travels with Motion's `layout`, from where the track puts it, so it needs no sign.
+- The shake goes both ways in turn, so it needs none either.
+- A stagger delays by place in the row, `--ok-i`, and the row is laid out in the reading direction, so the first one is at the start of the line in either language.
+- A distance along the line is `calc(var(--ok-dir) * 3rem)`, as in [Motion principles](/foundation/motion#direction). Nothing here is `translateX` with a fixed sign.
+
+## Using them {/* #tools */}
+
+The dictionary ships with the foundation: the classes and tokens are in your global stylesheet, and the helpers are two files, `lib/okui/micro.ts` and `hooks/okui/use-micro-interaction.ts`.
+
+<InstallBlock item="foundation" />
+
+**The three classes of a hand.** A plain element answers a hand with `ok-hover`, `ok-press` and `ok-focus-ring`. Each reads its token, so retiming `--ok-dur-press` retimes all of them.
+
+<ComponentPreview name="micro/classes" />
+
+**A result.** `ok-flash` draws a wash over the control, in the success color or, for `data-flash="error"`, the destructive one. `useFlash` plays it. A [Button](/components/button) with a loading, success or error text already wears it, through its own `data-state`.
+
+<ComponentPreview name="micro/flash" />
+
+**A copy.** `useCopy` says when the text is on the clipboard, and `swapMotion` is the swap of one icon for another that a Button uses for loading and done. The word is spoken in a status region.
+
+<ComponentPreview name="micro/copy" />
+
+**A number.** `ok-roll` rises a digit into its place. Keying each digit by its place and its value rolls only the ones that changed.
+
+<ComponentPreview name="micro/count" />
+
+**A group.** An element says its place as `--ok-i`, and `ok-rise` waits that many `--ok-stagger-step`s, `30ms`. `staggerDelay` gives the same number in JavaScript, capped at `300ms`, so a long list never waits.
+
+<ComponentPreview name="micro/stagger" />
+
+```ts
+import { MICRO, micro, staggerDelay, swapMotion } from "@/lib/okui/micro";
+
+micro("press"); // { name: "press", band: "response", token: "--ok-dur-press", ms: 120, ... }
+staggerDelay(3); // 90, in milliseconds
+```
+
+## Where the components use them {/* #uses */}
+
+<MicroUses />
+
+A name with no component, `copy`, is the one thing here the library gives as a hook and not as a control, because what a copy button copies, and from where, is yours.
+
+## Accessibility {/* #accessibility */}
+
+- **Nothing flashes.** A flash is a single wash at `18%` that fades in `300ms`, and nothing repeats, which keeps clear of WCAG 2.3.1.
+- **The state is also words.** A copy says "Copied" in a status region, a result is a label, and an error is a message tied to its field. Switch the motion off and everything is still said.
+- **A press is never held up.** No micro interaction waits for another to finish, and none blocks input while it plays.
+- **A target stays a target.** A control that sinks keeps its hit area: a Button on a touch screen has the full `44px` around it while it is pressed.
+
+## Making your own {/* #own */}
+
+1. **Name it.** If it is not one of the fourteen, ask whether it is one of them in another place. A new name is rare.
+2. **Pick its tokens.** A duration from the table, `--ok-ease-out`, and a spring only if it follows a hand.
+3. **Give it a property.** One that nothing else on the control writes.
+4. **Decide its quiet form.** Still, color or none, and write it in the reduced-motion block or let the token do it.
+5. **Check the line.** Say `start` and `end`, or use `--ok-dir`. Open it in Arabic.
+6. **Interrupt it.** Press twice, fast. It should restart, not queue.
+
+## FAQ {/* #faq */}
+
+### What is the difference between a micro interaction and a morph? {/* #faq-1 */}
+
+A micro interaction answers an action on a control that stays the shape it is: a press, a tick, a flash. A [morph](/foundation/morph) is a control that changes shape: a button that becomes a question, an icon that becomes a field. They share the tokens of [Motion principles](/foundation/motion), and a morph is made of micro interactions at each end.
+
+### Can I turn one off for a single control? {/* #faq-2 */}
+
+Yes. Leave out its class, or set the token on that element: `style={{ "--ok-dur-flash": "1ms" }}` is a flash that does not show. A person's reduced-motion setting does the same for every control at once.
+
+### Why does the check take 200ms and not the 350ms of a drawn icon? {/* #faq-3 */}
+
+The check is a response, so it keeps inside `300ms`. `--ok-dur-draw` is for a stroke that is not an answer to anything, such as the tick an Inline Edit shows once it has saved, and it keeps its longer time.
+
+### Why is there no sound in the dictionary? {/* #faq-4 */}
+
+A sound is a second channel for the same events, and it has its own page: [Sounds](/foundation/sounds). Components report an event once, and the motion and the sound each answer it.

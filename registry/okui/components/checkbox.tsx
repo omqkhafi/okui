@@ -56,7 +56,7 @@ type CheckboxProps = Omit<
 // them, so nothing animates on first render. Reduced motion shortens every duration to 1 ms.
 const DRAW = [
   "[stroke-dasharray:1_2] [stroke-dashoffset:0]",
-  "transition-[stroke-dashoffset] duration-(--ok-dur-draw) ease-(--ok-ease-out)",
+  "transition-[stroke-dashoffset] duration-(--ok-dur-check) ease-(--ok-ease-out)",
 ].join(" ");
 
 const INDICATOR = [

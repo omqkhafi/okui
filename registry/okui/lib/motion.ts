@@ -17,7 +17,19 @@ export const DURATION_MS = {
   draw: 350,
   nudge: 200,
   switch: 200,
+  // The micro interaction dictionary and the morph: a mark that draws itself, the flash of a
+  // result, how long a surface takes to grow, how fast its content leaves, and how long the content
+  // waits for the frame (see lib/okui/micro.ts and lib/okui/morph.ts).
+  check: 200,
+  flash: 300,
+  morph: 280,
+  morphOut: 100,
+  morphDelay: 30,
 } as const;
+
+// The beat between the members of a group that arrives together, and the longest a whole run may take.
+export const STAGGER_STEP_MS = 30;
+export const STAGGER_MAX_MS = 300;
 
 export const DURATION = Object.fromEntries(
   Object.entries(DURATION_MS).map(([name, ms]) => [name, ms / 1000]),

@@ -30,7 +30,7 @@ import {
 import { useMessages } from "@/hooks/okui/use-messages";
 import type { FieldSize } from "@/lib/okui/date-field";
 import { useFeedback, useOpenFeedback } from "@/lib/okui/feedback";
-import { EASE_OUT } from "@/lib/okui/motion";
+import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { searchFilter } from "@/lib/okui/search";
 import { cn } from "@/lib/utils";
 
@@ -229,7 +229,7 @@ function Roll({ text, icon, muted }: { text: string; icon?: React.ReactNode; mut
           initial="enter"
           animate="center"
           exit="exit"
-          transition={{ duration: 0.2, ease: EASE_OUT }}
+          transition={{ duration: DURATION.menu, ease: EASE_OUT }}
           className={cn("flex items-center gap-2", muted && "text-muted-foreground")}
         >
           {icon ? <span className="inline-flex shrink-0 [&_svg]:size-4">{icon}</span> : null}

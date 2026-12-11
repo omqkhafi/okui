@@ -51,6 +51,11 @@ describe("motion parity: CSS tokens equal motion.ts", () => {
     expect(ms("draw")).toBe(DURATION_MS.draw);
     expect(ms("nudge")).toBe(DURATION_MS.nudge);
     expect(ms("switch")).toBe(DURATION_MS.switch);
+    expect(ms("check")).toBe(DURATION_MS.check);
+    expect(ms("flash")).toBe(DURATION_MS.flash);
+    expect(ms("morph")).toBe(DURATION_MS.morph);
+    expect(ms("morph-out")).toBe(DURATION_MS.morphOut);
+    expect(ms("morph-delay")).toBe(DURATION_MS.morphDelay);
   });
 
   test("every duration is exported in both milliseconds and seconds", () => {

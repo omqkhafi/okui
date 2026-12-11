@@ -36,6 +36,7 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
+import { swapMotion } from "@/lib/okui/micro";
 import { DURATION, DURATION_MS, EASE_OUT, SPRING_SWAP } from "@/lib/okui/motion";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -292,7 +293,11 @@ function Button({
       aria-disabled={blocked ? true : props["aria-disabled"]}
       // Our own text announces loading, so UI SDK's announcement would say it twice.
       pendingAnnouncement={overridden ? "" : (pendingAnnouncement ?? messages.loading)}
-      className={cn(buttonVariants({ variant, size, fullWidth }), className)}
+      className={cn(
+        buttonVariants({ variant, size, fullWidth }),
+        stateful && "ok-flash",
+        className,
+      )}
       onPointerDown={handlePointerDown}
       onClick={handleClick}
     >
@@ -401,14 +406,7 @@ function Morph({
                     <m.span
                       key={icon}
                       className="col-start-1 row-start-1 inline-flex items-center"
-                      initial={{ opacity: 0, scale: reduced ? 1 : 0.5 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{
-                        opacity: 0,
-                        scale: reduced ? 1 : 0.5,
-                        transition: fade(DURATION.swapOut),
-                      }}
-                      transition={fade(DURATION.swapIn)}
+                      {...swapMotion({ reduced })}
                     >
                       {icon === "loading" ? (
                         <span className="ok-spinner" />

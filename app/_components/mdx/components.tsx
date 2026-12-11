@@ -12,6 +12,9 @@ import { FileList } from "./file-list";
 import { InstallBlock } from "./install-block";
 import { ColorFormat, ColorPalettes } from "./color-palettes";
 import { PlannedList, Related, SectionPages } from "./page-lists";
+import { MicroLab } from "./micro-lab";
+import { MicroTable, MicroUses, MorphTokens, MorphUses } from "./micro-tables";
+import { MorphLab, MorphSequence } from "./morph-lab";
 import { ShadowLayers, ShadowScale, ShadowTokens, ShadowUses } from "./shadow-scale";
 import { SoundLibrary } from "./sound-library";
 import { ThemeGenerator } from "./theme-generator";
@@ -171,6 +174,13 @@ export function mdxComponents(page: Page) {
     Related: (props: { to: string }) => <Related {...props} locale={locale} />,
     PlannedList: () => <PlannedList locale={locale} />,
     SoundLibrary: () => <SoundLibrary locale={locale} />,
+    MicroLab: () => <MicroLab locale={locale} />,
+    MicroTable: () => <MicroTable locale={locale} />,
+    MicroUses: () => <MicroUses locale={locale} />,
+    MorphLab: () => <MorphLab locale={locale} />,
+    MorphSequence: () => <MorphSequence locale={locale} />,
+    MorphTokens: () => <MorphTokens locale={locale} />,
+    MorphUses: () => <MorphUses locale={locale} />,
     ShadowScale: () => <ShadowScale locale={locale} />,
     ShadowLayers: () => <ShadowLayers locale={locale} />,
     ShadowTokens: () => <ShadowTokens locale={locale} />,

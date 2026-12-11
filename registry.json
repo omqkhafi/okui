@@ -56,6 +56,26 @@
           "path": "registry/okui/hooks/use-blocked-press.ts",
           "type": "registry:hook",
           "target": "hooks/okui/use-blocked-press.ts"
+        },
+        {
+          "path": "registry/okui/lib/micro.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/micro.ts"
+        },
+        {
+          "path": "registry/okui/lib/morph.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/morph.ts"
+        },
+        {
+          "path": "registry/okui/hooks/use-micro-interaction.ts",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-micro-interaction.ts"
+        },
+        {
+          "path": "registry/okui/hooks/use-morph.ts",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-morph.ts"
         }
       ],
       "css": {
@@ -77,6 +97,14 @@
             "--ok-dur-draw": "350ms",
             "--ok-dur-nudge": "200ms",
             "--ok-dur-switch": "200ms",
+            "--ok-dur-check": "200ms",
+            "--ok-dur-flash": "300ms",
+            "--ok-dur-morph": "280ms",
+            "--ok-dur-morph-out": "100ms",
+            "--ok-dur-morph-delay": "30ms",
+            "--ok-morph-blur": "2px",
+            "--ok-flash-opacity": "0.18",
+            "--ok-stagger-step": "30ms",
             "--ok-press-scale": "0.97",
             "--ok-press-scale-surface": "0.985",
             "--ok-press-scale-choice": "0.92",
@@ -243,6 +271,12 @@
               "--ok-dur-draw": "1ms !important",
               "--ok-dur-nudge": "1ms !important",
               "--ok-dur-switch": "1ms !important",
+              "--ok-dur-check": "1ms !important",
+              "--ok-dur-flash": "1ms !important",
+              "--ok-dur-morph": "1ms !important",
+              "--ok-dur-morph-out": "1ms !important",
+              "--ok-dur-morph-delay": "1ms !important",
+              "--ok-stagger-step": "0ms !important",
               "--ok-press-scale": "1 !important",
               "--ok-press-scale-surface": "1 !important",
               "--ok-press-scale-choice": "1 !important",
@@ -369,6 +403,14 @@
               "translate": "calc(1rem * var(--ok-slide-sign, 1)) 0"
             }
           },
+          "@keyframes ok-flash": {
+            "from": {
+              "opacity": "var(--ok-flash-opacity)"
+            },
+            "to": {
+              "opacity": "0"
+            }
+          },
           "@keyframes ok-bar-grow": {
             "from": {
               "inline-size": "0"
@@ -404,14 +446,17 @@
           ".ok-roll": {
             "animation": "ok-roll-in var(--ok-dur-swap-in) var(--ok-ease-out) both"
           },
+          ".ok-flash:is([data-flash], [data-state=\"success\"], [data-state=\"error\"])::before": {
+            "animation": "ok-flash var(--ok-dur-flash) var(--ok-ease-out) both"
+          },
           ".ok-rise[data-enter]": {
             "animation": "ok-rise-in var(--ok-dur-swap-in) var(--ok-ease-out) backwards",
-            "animation-delay": "calc(var(--ok-i, 0) * 30ms)"
+            "animation-delay": "calc(var(--ok-i, 0) * var(--ok-stagger-step))"
           },
           ".ok-slide[data-flow]": {
             "--ok-slide-sign": "1",
             "animation": "ok-slide-in var(--ok-dur-swap-in) var(--ok-ease-out) backwards",
-            "animation-delay": "calc(var(--ok-i, 0) * 25ms)"
+            "animation-delay": "calc(var(--ok-i, 0) * var(--ok-stagger-step))"
           },
           ".ok-slide[data-flow=\"earlier\"]": {
             "--ok-slide-sign": "-1"
@@ -430,7 +475,7 @@
           },
           ".ok-grow[data-enter]": {
             "animation": "ok-bar-grow var(--ok-dur-draw) var(--ok-ease-out) backwards",
-            "animation-delay": "calc(var(--ok-i, 0) * 30ms + 120ms)"
+            "animation-delay": "calc(var(--ok-i, 0) * var(--ok-stagger-step) + 120ms)"
           },
           ".ok-skeleton[data-animation=\"shimmer\"]": {
             "animation": "none"
@@ -486,6 +531,43 @@
         "@media (hover: hover)": {
           ".ok-hover:hover:not(:disabled, [aria-disabled=\"true\"])": {
             "background-image": "linear-gradient(var(--ok-hover-overlay), var(--ok-hover-overlay))"
+          }
+        },
+        "@utility ok-flash": {
+          "position": "relative",
+          "&::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset": "0",
+            "border-radius": "inherit",
+            "pointer-events": "none",
+            "opacity": "0",
+            "background-color": "var(--ok-flash-color, var(--success, currentColor))"
+          },
+          "&:is([data-flash=\"error\"], [data-state=\"error\"])": {
+            "--ok-flash-color": "var(--destructive, currentColor)"
+          }
+        },
+        "@utility ok-morph": {
+          "overflow": "clip",
+          "inline-size": "var(--ok-morph-inline)",
+          "block-size": "var(--ok-morph-block)",
+          "transition-property": "inline-size, block-size, border-radius, background-color, border-color, box-shadow",
+          "transition-duration": "var(--ok-dur-morph)",
+          "transition-timing-function": "var(--ok-ease-out)"
+        },
+        "@utility ok-morph-part": {
+          "transition-property": "opacity, filter",
+          "transition-duration": "var(--ok-dur-swap-in)",
+          "transition-delay": "var(--ok-dur-morph-delay)",
+          "transition-timing-function": "var(--ok-ease-out)",
+          "&:is([data-starting-style], [data-ending-style])": {
+            "opacity": "0",
+            "filter": "blur(var(--ok-morph-blur))"
+          },
+          "&[data-ending-style]": {
+            "transition-duration": "var(--ok-dur-morph-out)",
+            "transition-delay": "0ms"
           }
         },
         "@utility ok-focus-field": {
