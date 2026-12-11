@@ -46,14 +46,18 @@ describe("Segmented", () => {
   test("with no default nothing is checked, and a controlled value checks its item", () => {
     expect(html({ defaultValue: undefined })).not.toContain('aria-checked="true"');
     expect(html({ defaultValue: undefined, value: "list" })).toMatch(
-      /aria-checked="true"[^>]*tabindex="0"[^>]*data-checked=""[^>]*>List/,
+      /aria-checked="true"[^>]*tabindex="0"[^>]*data-checked=""[^>]*>(<span[^>]*><\/span>)?List/,
     );
     expect(html({ defaultValue: undefined, value: null })).not.toContain('aria-checked="true"');
   });
 
-  test("draws the indicator itself, once, and indicator={false} leaves it to you", () => {
-    expect(html().match(/data-slot="segmented-control-indicator"/g)).toHaveLength(1);
-    expect(html({ indicator: false })).not.toContain("segmented-control-indicator");
+  test("the checked item draws the surface, once, and indicator={false} leaves it to you", () => {
+    const pills = (out: string) =>
+      out.match(/<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10/g);
+    expect(pills(html())).toHaveLength(1);
+    expect(pills(html({ defaultValue: undefined }))).toBeNull();
+    expect(pills(html({ indicator: false }))).toBeNull();
+    expect(html()).not.toContain("segmented-control-indicator");
     const own = renderToStaticMarkup(
       <Segmented aria-label="x" indicator={false} defaultValue="a">
         <SegmentedIndicator />
@@ -61,10 +65,17 @@ describe("Segmented", () => {
       </Segmented>,
     );
     expect(own.match(/data-slot="segmented-control-indicator"/g)).toHaveLength(1);
+    expect(pills(own)).toBeNull();
   });
 
-  test("the indicator is placed from the SDK's variables, for both directions and for a column", () => {
-    const out = html();
+  test("followHover uses the SDK's indicator, which follows the pointer, instead of the glide", () => {
+    const out = html({ followHover: true });
+    expect(out.match(/data-slot="segmented-control-indicator"/g)).toHaveLength(1);
+    expect(out).not.toContain("inset-0 -z-10");
+  });
+
+  test("the SDK's indicator is placed from its variables, for both directions and for a column", () => {
+    const out = html({ followHover: true });
     expect(out).toContain("top-(--segmented-control-indicator-top)");
     expect(out).toContain("ltr:start-(--segmented-control-indicator-left)");
     expect(out).toContain("rtl:start-(--segmented-control-indicator-right)");
@@ -75,13 +86,33 @@ describe("Segmented", () => {
     expect(html({ orientation: "vertical" })).toContain('aria-orientation="vertical"');
   });
 
-  test("the indicator is hidden until placed, and slides on an ease that reduced motion turns off", () => {
-    const out = html();
+  test("the SDK's indicator is hidden until placed, and slides on an ease that reduced motion turns off", () => {
+    const out = html({ followHover: true });
     expect(out).toContain("not-data-visible:opacity-0");
     expect(out).toContain("data-[activation-direction=none]:transition-none");
     expect(out).toContain("motion-reduce:transition-none");
     expect(out).toContain("transition-[top,inset-inline-start,width,height,background-color]");
     expect(out).toContain("ease-(--ok-ease-out)");
+  });
+
+  test("the surface is a shared layout of the control, on a spring", () => {
+    const src = readFileSync("registry/okui/components/segmented.tsx", "utf8");
+    expect(src).toContain("layoutId={`${pill.id}-pill`}");
+    expect(src).toContain("SPRING_GLIDE");
+    expect(src).toContain("pill.reduced ? { duration: 0 } : SPRING_GLIDE");
+    expect(src).toContain('reducedMotion="user"');
+    expect(src).toContain("LazyMotion");
+  });
+
+  test("the track scrolls along a row, the glide knows it, and a checked item is brought into view", () => {
+    const out = html();
+    expect(out).toContain("data-[orientation=horizontal]:overflow-x-auto");
+    expect(out).toContain("auto-cols-[minmax(max-content,1fr)]");
+    const src = readFileSync("registry/okui/components/segmented.tsx", "utf8");
+    expect(src).toContain("[&::-webkit-scrollbar]:hidden");
+    expect(src).toContain("layoutScroll");
+    expect(src).toContain("track.scrollBy");
+    expect(src).toContain('behavior: reduced ? "auto" : "smooth"');
   });
 
   test("disabled stops the control and its items, and one item can be disabled alone", () => {
@@ -165,7 +196,7 @@ describe("Segmented", () => {
     );
     expect(out.match(/role="radio"/g)).toHaveLength(3);
     expect(out).toContain("Free");
-    expect(out).toMatch(/aria-checked="true"[^>]*>(<svg.*?<\/svg>)?Pro/);
+    expect(out).toMatch(/aria-checked="true"[^>]*>(<span[^>]*><\/span>)?(<svg.*?<\/svg>)?Pro/);
     expect(out.match(/<button[^>]*disabled=""/g)).toHaveLength(1);
   });
 

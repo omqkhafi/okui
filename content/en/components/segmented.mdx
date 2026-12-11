@@ -1,6 +1,6 @@
 ---
 title: Segmented
-description: Segmented picks one of a few options from a row of buttons, with a surface that slides to the checked one on an ease that reduced motion turns off, in four looks that follow the fields around it and three sizes, horizontal or vertical, with text, icons or both, items as data or as markup, disabled or read-only as a whole or per item, one tab stop with arrow keys that follow the page direction, a controller, and form submission.
+description: Segmented picks one of a few options from a row of buttons, with a surface that glides to the checked one on a spring that reduced motion turns off, in four looks that follow the fields around it and three sizes, horizontal or vertical, with text, icons or both, items as data or as markup, disabled or read-only as a whole or per item, one tab stop with arrow keys that follow the page direction, a controller, and form submission.
 kind: component
 group: components
 order: 13
@@ -16,9 +16,9 @@ related:
 
 ## Usage {/* #usage */}
 
-Segmented switches between a few views or settings that are all on show at once, such as List and Grid, or Monthly and Yearly. It is a radio group drawn as buttons: it holds one value, it has a single tab stop, and a surface slides to the checked item. For more than five or six options, or options that need a sentence each, use a [Radio](/components/radio) or a [Select](/components/select).
+Segmented switches between a few views or settings that are all on show at once, such as List and Grid, or Monthly and Yearly. It is a radio group drawn as buttons: it holds one value, it has a single tab stop, and a surface glides to the checked item on a spring, the way the dot of a Radio does. For more than five or six options, or options that need a sentence each, use a [Radio](/components/radio) or a [Select](/components/select).
 
-Installing Segmented also installs Foundation, Icon and Feedback, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `segmented.tsx`, with the control, its items and the indicator.
+Installing Segmented also installs Foundation, Icon and Feedback, and adds `@ui-sdk/react`, `@ui-sdk/core` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `segmented.tsx`, with the control, its items and the indicator.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.
@@ -75,7 +75,7 @@ The props of Segmented. It also takes the options of the UI SDK segmented contro
 | `size`          | `"sm" \| "default" \| "lg"`                          | `"default"`           | The height of the control: the 28, 32 or 36 px control size, with its radius.                                                                                                                                                                                                 |
 | `fullWidth`     | `boolean`                                            | `false`               | Fills the width of its container, and the items share it equally.                                                                                                                                                                                                             |
 | `followHover`   | `boolean`                                            | `false`               | The surface follows the item under the pointer, and goes back to the checked one when the pointer leaves. It passes over disabled items.                                                                                                                                      |
-| `indicator`     | `boolean`                                            | `true`                | Draws the sliding surface. Turn it off to place `SegmentedIndicator` yourself.                                                                                                                                                                                                |
+| `indicator`     | `boolean`                                            | `true`                | Draws the gliding surface. Turn it off to place `SegmentedIndicator` yourself.                                                                                                                                                                                                |
 | `disabled`      | `boolean`                                            | `false`               | Disables every item and submits nothing. A fieldset does the same.                                                                                                                                                                                                            |
 | `readOnly`      | `boolean`                                            | `false`               | Keeps the value and the focus, and stops changes. The value still submits.                                                                                                                                                                                                    |
 | `required`      | `boolean`                                            | `false`               | Blocks form submission until an item is checked, with the browser's own message.                                                                                                                                                                                              |
@@ -102,7 +102,7 @@ The props of Segmented. It also takes the options of the UI SDK segmented contro
 
 ### SegmentedIndicator {/* #api-indicator */}
 
-The surface that slides to the checked item. The control draws one itself; use this part only with `indicator={false}`.
+The surface the UI SDK places under the checked item, or under the item you point at with `followHover`. The control draws the checked item's own surface by itself; use this part only with `indicator={false}`, or to place the surface your own way.
 
 <PropsTable>
 
@@ -131,7 +131,9 @@ Pass `value` and update it in `onValueChange`. `details.reason` says why it chan
 
 ## Orientation {/* #orientation */}
 
-`orientation="vertical"` stacks the items, and the surface slides along the column. The arrow keys on both axes still move between the items, as in any radio group.
+`orientation="vertical"` stacks the items, and the surface glides along the column. The arrow keys on both axes still move between the items, as in any radio group.
+
+A row that is wider than the room it has does not spill out: it scrolls along its own axis, with no scrollbar, and the checked item is brought into view in it, by a click, a controller or a restored value. The surface keeps its place under the item while the row is scrolled.
 
 <ComponentPreview name="segmented/vertical" />
 
@@ -215,11 +217,11 @@ Icons with text, in a field with a description.
 - Name it with a Field label, an `aria-label` or an `aria-labelledby`. A control with none warns once in development, and so does an icon-only item with no `aria-label`.
 - Tab moves into the control, onto the checked item or the first enabled one, and the next Tab leaves. The arrow keys check the next or previous item and skip disabled ones, Home and End go to the ends, Space checks the focused item, and Enter submits its form.
 - The checked item is shown by the surface and by stronger text, not by color alone, and the focus ring is drawn on the item, or around the control with `focusRing`. In forced colors the surface takes the highlight color.
-- A press on a disabled or read-only item plays a small nudge and changes nothing. Under reduced motion the surface moves at once and the nudge is not played.
+- A press on a disabled or read-only item plays a small nudge and changes nothing. Under reduced motion the surface moves at once, a row that does not fit does not scroll smoothly, and the nudge is not played.
 
 ## RTL {/* #rtl */}
 
-Nothing to set. In a right-to-left page the first item is at the right, the surface slides to the left as you move on, and the arrow keys swap: the left arrow checks the next item.
+Nothing to set. In a right-to-left page the first item is at the right, the surface glides to the left as you move on, and the arrow keys swap: the left arrow checks the next item.
 
 ## FAQ {/* #faq */}
 

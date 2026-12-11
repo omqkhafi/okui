@@ -7,6 +7,8 @@ import {
   SegmentedControlIndicator as SegmentedControlIndicatorPrimitive,
   SegmentedControlItem as SegmentedControlItemPrimitive,
 } from "@ui-sdk/react/segmented-control";
+import { LazyMotion, MotionConfig, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
@@ -67,19 +69,45 @@ const RING = {
   quiet: "",
   ring: "has-[[data-slot=segmented-control-item]:focus-visible]:ring-(--ok-ring-color) has-[[data-slot=segmented-control-item]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
 } as const;
-const ITEM_FOCUS = { quiet: "ok-focus-ring", ring: "focus-visible:outline-none" } as const;
+// The track scrolls when its items are wider than the room it has, so the quiet ring is drawn
+// inside the item: an outline outside it would be cut by the edge of the track.
+const ITEM_FOCUS = {
+  quiet: "ok-focus-ring focus-visible:-outline-offset-2",
+  ring: "focus-visible:outline-none",
+} as const;
 
 const FocusContext = React.createContext<keyof typeof RING>("quiet");
+
+// Motion loads on demand, as in Radio: the glide needs its layout features, which arrive
+// after the first paint. Until then the surface is simply under the checked item.
+// A little softer than the swap spring of a dot: the surface crosses a whole item, so it takes a
+// beat longer and settles without a visible bounce. It can be interrupted at any moment, and a
+// second press turns it around from where it is.
+const SPRING_GLIDE = { type: "spring", stiffness: 280, damping: 30, mass: 1 } as const;
+
+const loadFeatures = () => import("motion/react").then((mod) => mod.domMax);
+
+type PillContext = {
+  /** Names the shared layout of this control, so two controls on a page never trade surfaces. */
+  id: string;
+  reduced: boolean;
+};
+
+// Set when the surface is drawn by the items (the default); null when it is the SDK's indicator,
+// which is what `followHover` and `indicator={false}` use.
+const PillContext = React.createContext<PillContext | null>(null);
 type Size = keyof typeof SIZE;
 
 // The items run along the flow: a row of equal columns, or a stack. A row follows the direction of
 // the page, so the first item is at the start of the line and the arrow keys swap in RTL.
 const ROOT = [
-  "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-fr gap-0.5",
+  "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5",
   "p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))]",
   "[--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))]",
   "rounded-(--ok-seg-radius) font-medium",
   "data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto",
+  // In a narrow place a row scrolls along its own axis instead of spilling out, without a bar.
+  "data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
   "data-disabled:opacity-50",
   "aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)]",
 ].join(" ");
@@ -101,11 +129,56 @@ const INDICATOR = [
   "forced-colors:border-[Highlight] forced-colors:bg-[Highlight]",
 ].join(" ");
 
+// The surface of the default look is a shared element of the control: the checked item renders
+// it, so checking another item unmounts it there and mounts it there, and the shared `layoutId`
+// glides it between the two real boxes on a spring, along either axis and in either direction of
+// the page. It sits behind the text in the item's own stacking context, and it is there from the
+// first render, so a control that starts with a value has nothing to animate in.
+const PILL = [
+  "pointer-events-none absolute inset-0 -z-10",
+  "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-(--ok-seg-fill) shadow-(--ok-seg-lift)",
+  "border border-(--ok-seg-line)",
+  "forced-colors:border-[Highlight] forced-colors:bg-[Highlight]",
+].join(" ");
+
+// What an item holds while it is checked: the surface, and the job of bringing the item into view
+// inside its own track when the track scrolls, whether it was checked by a click, a controller or a
+// restored value. The page is never scrolled for it, and focus already does this for the keys.
+function Checked() {
+  const pill = React.useContext(PillContext);
+  const reduced = useReducedMotion() ?? false;
+  const mark = React.useRef<HTMLSpanElement | null>(null);
+  React.useEffect(() => {
+    const item = mark.current?.parentElement;
+    const track = item?.parentElement;
+    if (!item || !track || track.scrollWidth <= track.clientWidth) return;
+    const edge = track.getBoundingClientRect();
+    const box = item.getBoundingClientRect();
+    const by =
+      box.left < edge.left
+        ? box.left - edge.left
+        : box.right > edge.right
+          ? box.right - edge.right
+          : 0;
+    if (by !== 0) track.scrollBy({ left: by, behavior: reduced ? "auto" : "smooth" });
+  }, [reduced]);
+  if (!pill) return <span ref={mark} hidden />;
+  return (
+    <m.span
+      ref={mark}
+      aria-hidden="true"
+      layoutId={`${pill.id}-pill`}
+      className={PILL}
+      transition={pill.reduced ? { duration: 0 } : SPRING_GLIDE}
+    />
+  );
+}
+
 // An item is a button on the track. The checked one takes the color the look names, and the others
 // the muted text color until they are pointed at. A blocked item (disabled or read-only) does not
 // answer to the pointer, and a press on it plays the nudge.
 const ITEM = [
-  "ok-press ok-nudge relative inline-flex h-(--ok-seg-item) min-w-(--ok-seg-item) select-none items-center justify-center gap-1.5",
+  "ok-press ok-nudge relative isolate inline-flex h-(--ok-seg-item) min-w-(--ok-seg-item) select-none items-center justify-center gap-1.5",
   "whitespace-nowrap rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] px-3 text-muted-foreground outline-transparent",
   "[--ok-press-scale:var(--ok-press-scale-surface)]",
   "transition-[color,background-color,transform] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
@@ -174,8 +247,13 @@ function SegmentedItem({ className, icon, children, ref, ...props }: SegmentedIt
       className={cn(ITEM, ITEM_FOCUS[focus], className)}
       {...props}
     >
-      {icon ? <Icon icon={icon} size={16} /> : null}
-      {children}
+      {(state) => (
+        <>
+          {state.checked ? <Checked /> : null}
+          {icon ? <Icon icon={icon} size={16} /> : null}
+          {children}
+        </>
+      )}
     </SegmentedControlItemPrimitive>
   );
 }
@@ -208,9 +286,9 @@ type SegmentedProps<T extends string = string> = Omit<
   size?: Size;
   /** Fills the width of its container, and its items share it equally. */
   fullWidth?: boolean;
-  /** Draws the indicator. Turn it off to place `SegmentedIndicator` yourself. */
+  /** Draws the surface that glides to the checked item. Turn it off to place `SegmentedIndicator` yourself. */
   indicator?: boolean;
-  /** The indicator follows the item under the pointer, and goes back to the checked one on leaving. */
+  /** The surface follows the item under the pointer (drawn by the UI SDK), and goes back to the checked one on leaving. */
   followHover?: boolean;
   /** The items, as data. Give children instead for markup of your own. */
   options?: readonly SegmentedOption<T>[];
@@ -245,6 +323,12 @@ function Segmented<T extends string = string>({
   });
   const look: Variant = ownVariant === "solid" ? "solid" : variant;
   const ring = focusRing ? "ring" : "quiet";
+  const id = React.useId();
+  const reduced = useReducedMotion() ?? false;
+  // The items draw the surface, unless it follows the pointer (which the SDK's indicator does) or
+  // the page places the indicator itself.
+  const drawn = indicator && !followHover;
+  const pill = React.useMemo(() => (drawn ? { id, reduced } : null), [drawn, id, reduced]);
 
   const handleChange: NonNullable<SegmentedProps<T>["onValueChange"]> = (value, details) => {
     onValueChange?.(value, details);
@@ -257,39 +341,50 @@ function Segmented<T extends string = string>({
 
   return (
     <FocusContext.Provider value={ring}>
-      <SegmentedControlPrimitive<T>
-        ref={composed}
-        orientation={orientation}
-        data-variant={look}
-        data-size={size}
-        data-full-width={fullWidth ? "" : undefined}
-        className={cn(
-          ROOT,
-          VARIANT[look],
-          RING[ring],
-          SIZE[size],
-          fullWidth && "w-full",
-          className,
-        )}
-        onValueChange={handleChange}
-        {...props}
-      >
-        {indicator ? <SegmentedIndicator followHover={followHover} /> : null}
-        {options
-          ? options.map((option) => (
-              <SegmentedItem
-                key={option.value}
-                value={option.value}
-                icon={option.icon}
-                disabled={option.disabled}
-                aria-label={option["aria-label"]}
-              >
-                {option.label}
-              </SegmentedItem>
-            ))
-          : null}
-        {children}
-      </SegmentedControlPrimitive>
+      <PillContext.Provider value={pill}>
+        <LazyMotion features={loadFeatures}>
+          <MotionConfig reducedMotion="user">
+            <SegmentedControlPrimitive<T>
+              ref={composed}
+              render={(rootProps) => (
+                // `layoutScroll` tells the glide that this track scrolls, so the surface is
+                // measured from where the items really are and does not jump after a scroll.
+                <m.div {...(rootProps as React.ComponentProps<typeof m.div>)} layoutScroll />
+              )}
+              orientation={orientation}
+              data-variant={look}
+              data-size={size}
+              data-full-width={fullWidth ? "" : undefined}
+              className={cn(
+                ROOT,
+                VARIANT[look],
+                RING[ring],
+                SIZE[size],
+                fullWidth && "w-full",
+                className,
+              )}
+              onValueChange={handleChange}
+              {...props}
+            >
+              {indicator && followHover ? <SegmentedIndicator followHover /> : null}
+              {options
+                ? options.map((option) => (
+                    <SegmentedItem
+                      key={option.value}
+                      value={option.value}
+                      icon={option.icon}
+                      disabled={option.disabled}
+                      aria-label={option["aria-label"]}
+                    >
+                      {option.label}
+                    </SegmentedItem>
+                  ))
+                : null}
+              {children}
+            </SegmentedControlPrimitive>
+          </MotionConfig>
+        </LazyMotion>
+      </PillContext.Provider>
     </FocusContext.Provider>
   );
 }

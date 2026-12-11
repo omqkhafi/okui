@@ -989,11 +989,15 @@
       "name": "segmented",
       "type": "registry:component",
       "title": "Segmented",
-      "description": "One choice out of a few as a row of buttons, with a surface that slides to the checked one on an ease that reduced motion turns off. Controlled or not, horizontal or vertical, in four looks (the first three follow the fields around it, like an Input) and three sizes, with the same focusRing option as a field, full width, with text, icons with text or icons alone, items given as data or as markup, disabled or read-only as a whole or per item, a hover-following indicator, one tab stop with arrow keys (swapped for right-to-left), Home and End, a controller, and form submission with name, form and required.",
+      "description": "One choice out of a few as a row of buttons, with a surface that glides to the checked one on a spring that reduced motion turns off. Controlled or not, horizontal or vertical, in four looks (the first three follow the fields around it, like an Input) and three sizes, with the same focusRing option as a field, full width, with text, icons with text or icons alone, items given as data or as markup, disabled or read-only as a whole or per item, a hover-following indicator, one tab stop with arrow keys (swapped for right-to-left), Home and End, a controller, and form submission with name, form and required.",
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "motion@15.0.1"
+      ],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
       "files": [
         {

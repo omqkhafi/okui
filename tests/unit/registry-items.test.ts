@@ -134,13 +134,10 @@ describe("registry items", () => {
       "@okui/foundation",
       "@okui/feedback",
     ]);
-    expect(byName["radio"]?.registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/feedback",
-    ]);
+    expect(byName["radio"]?.registryDependencies).toEqual(["@okui/foundation", "@okui/feedback"]);
   });
 
-  test("only radio asks for motion, and both pin UI SDK", () => {
+  test("radio and segmented ask for motion, checkbox does not, and all pin UI SDK", () => {
     const sdk = (item: string) =>
       byName[item]?.dependencies?.filter((name) => name.startsWith("@ui-sdk/"));
     expect(sdk("checkbox")).toEqual(["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"]);
@@ -625,6 +622,7 @@ describe("registry items", () => {
     expect(byName["segmented"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
+      "motion@15.0.1",
     ]);
     expect(byName["segmented"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/segmented.tsx",
