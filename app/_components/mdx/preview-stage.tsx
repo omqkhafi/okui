@@ -169,6 +169,8 @@ export function PreviewStage({
     dir,
     "data-ok-shape": shape,
     "data-ok-colors": hasCustomColors(settings) ? "" : undefined,
+    // A canvas with colors of its own casts its shadows in their ink.
+    "data-ok-scope": hasCustomColors(settings) ? "" : undefined,
     style:
       radius === DEFAULT_RADIUS
         ? undefined

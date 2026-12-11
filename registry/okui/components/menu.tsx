@@ -69,7 +69,7 @@ const ItemsContext = React.createContext<MenuData | undefined>(undefined);
 // edge, or no box at all.
 const POPUP_VARIANT: Record<FieldVariant, string> = {
   outline: "",
-  soft: "border-transparent bg-secondary shadow-md",
+  soft: "border-transparent bg-secondary shadow-lg",
   bare: "border-transparent shadow-none",
 };
 

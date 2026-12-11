@@ -42,7 +42,7 @@ const cardVariants = cva(
     "ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground",
     // An AvatarBadge ring is in the color of what the avatar sits on.
     "[--ok-avatar-ring:var(--card)]",
-    "transition-[transform,border-color,box-shadow,background-color,color] duration-200 ease-(--ok-ease-out) motion-reduce:transition-none",
+    "transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
   ],
   {
     variants: {
@@ -61,12 +61,18 @@ const cardVariants = cva(
       interactive: {
         true: [
           "ok-press [--ok-press-scale:var(--ok-press-scale-surface)]",
-          "hover:shadow-md",
           "has-focus-visible:outline-(length:--ok-ring-width) has-focus-visible:outline-solid has-focus-visible:outline-(--ok-ring-color) has-focus-visible:outline-offset-(--ok-ring-offset)",
         ].join(" "),
         false: "",
       },
     },
+    // A card that answers to a hover rises one step above where it rests: an outline card from xs to
+    // md, a soft one from md to lg, and a bare one stays flat, as it has no shadow to raise.
+    compoundVariants: [
+      { variant: "default", interactive: true, className: "hover:shadow-md" },
+      { variant: "muted", interactive: true, className: "hover:shadow-sm" },
+      { variant: "soft", interactive: true, className: "hover:shadow-lg" },
+    ],
     defaultVariants: { size: "default", variant: "default", interactive: false },
   },
 );

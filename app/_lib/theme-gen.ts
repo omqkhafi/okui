@@ -83,6 +83,9 @@ const ROLES: Record<string, Role> = {
   "sidebar-accent-foreground": [0.205, 900, 0.985, 50],
   "sidebar-border": [0.922, 200, 0.3, 800],
   "sidebar-ring": [0.58, 400, 0.65, 400],
+  // The color shadows are cast in: a dark of the base, never black, so a shadow is a deeper patch of
+  // the surface under it. In dark it is darker than the page, which is all it has to be.
+  "shadow-ink": [0.21, 900, 0.1, 950],
 };
 
 // Status colors do not follow the base or the accent: a red that means "danger" stays that red.

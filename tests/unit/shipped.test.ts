@@ -129,9 +129,17 @@ describe("shipped-file hygiene", () => {
 
   test("foundation.css defines only --ok-* properties", () => {
     const source = readFileSync(`${shippedRoot}/styles/foundation.css`, "utf8");
+    const s = source;
     const props = [...source.matchAll(/(^|[\s;{])(--[\w-]+)\s*:/g)].map((match) => match[2]);
     expect(props.length).toBeGreaterThan(0);
-    for (const prop of props) expect(prop).toStartWith("--ok-");
+    // The Tailwind names of the shadow scale (@theme inline) are the one exception: they are what
+    // makes shadow-md read the scale, and they only ever point at --ok-shadow-*.
+    const tailwind = s.match(/@theme inline \{[^}]*\}/)?.[0] ?? "";
+    const own = props.filter((prop) => !tailwind.includes(`${prop}:`));
+    for (const prop of own) expect(prop).toStartWith("--ok-");
+    for (const match of tailwind.matchAll(/(--shadow-[\w-]+):\s*var\((--ok-shadow-[\w-]+)\)/g)) {
+      expect(match[1]).toBe(match[2]!.replace("--ok-", "--"));
+    }
   });
 
   test("foundation.css utilities are exactly the ok-* set", () => {
@@ -179,7 +187,7 @@ describe("shipped-file hygiene", () => {
     expect(selectors.length).toBeGreaterThan(0);
     for (const selector of selectors) {
       expect(selector).toMatch(
-        /^(\[[a-z-]+(="[a-z]+")?\]|:where\(:root\)|:where\(\.dark\)|\.ok-[a-z-]+)/,
+        /^(\[[a-z-]+(="[a-z]+")?\]|:where\(:root\)|:where\(\.(dark|light)\)|:where\(:root, \.dark, \.light(, \[data-ok-scope\])?\)|\.ok-[a-z-]+)/,
       );
     }
   });

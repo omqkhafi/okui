@@ -4,7 +4,7 @@
 import { join } from "node:path";
 
 import { DEFAULT_CHOICE, generateTheme, themeCss, themeItems } from "../app/_lib/theme-gen";
-import { parseCss, toRegistryCss, type RegistryCss } from "./css";
+import { declarations, findRule, parseCss, toRegistryCss, type RegistryCss } from "./css";
 
 const root = join(import.meta.dir, "..");
 
@@ -13,7 +13,16 @@ async function readStyle(name: string) {
 }
 
 export async function foundationCss(): Promise<RegistryCss> {
-  return toRegistryCss(await readStyle("foundation.css"));
+  const css = toRegistryCss(await readStyle("foundation.css"));
+  // The Tailwind variables go in the item's cssVars.theme, as the theme items do, and not in css.
+  delete css["@theme inline"];
+  return css;
+}
+
+/** The Tailwind theme variables of foundation.css (the shadow scale), without their dashes. */
+export async function foundationTheme(): Promise<Record<string, string>> {
+  const rule = declarations(findRule(await readStyle("foundation.css"), "@theme inline"));
+  return Object.fromEntries(Object.entries(rule).map(([name, value]) => [name.slice(2), value]));
 }
 
 /** The text of registry/okui/styles/theme-neutral.css: the neutral theme, from the generator. */
@@ -25,7 +34,10 @@ export function neutralThemeFile(): string {
 // They replace whatever theme items registry.json holds, in the place of the first one.
 export async function syncRegistry(registry: { items: Record<string, unknown>[] }) {
   for (const item of registry.items) {
-    if (item.name === "foundation") item.css = await foundationCss();
+    if (item.name === "foundation") {
+      item.cssVars = { theme: await foundationTheme() };
+      item.css = await foundationCss();
+    }
   }
   const isTheme = (item: Record<string, unknown>) => String(item.name).startsWith("theme-");
   const at = registry.items.findIndex(isTheme);

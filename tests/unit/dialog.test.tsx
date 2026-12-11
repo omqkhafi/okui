@@ -100,7 +100,7 @@ describe("Dialog on the server (the real UI SDK)", () => {
       "border-(--ok-edge)",
       "bg-popover",
       "text-popover-foreground",
-      "shadow-lg",
+      "shadow-xl",
       "rounded-(--ok-radius-surface-lg)",
       "p-(--ok-dialog-pad)",
       "gap-4",

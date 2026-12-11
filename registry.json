@@ -134,6 +134,9 @@
             "--ok-popup-exit-ratio": "0.65",
             "--ok-popup-fade": "100ms",
             "--ok-dir": "1",
+            "--ok-shadow-ink-fallback": "oklch(0.21 0.015 260)",
+            "--ok-shadow-k": "1",
+            "--ok-shadow-rim-k": "0",
             "--ok-radius": "var(--radius-lg, 0.5rem)",
             "--ok-radius-full": "9999px",
             "--ok-radius-control": "var(--ok-radius)",
@@ -152,13 +155,33 @@
             "--ok-leading-ar": "1.75"
           },
           ":where(.dark)": {
-            "--ok-skeleton-shine": "color-mix(in srgb, var(--foreground) 9%, transparent)"
+            "--ok-skeleton-shine": "color-mix(in srgb, var(--foreground) 9%, transparent)",
+            "--ok-shadow-ink-fallback": "oklch(0.1 0.01 260)",
+            "--ok-shadow-k": "2.4",
+            "--ok-shadow-rim-k": "1"
           },
           "[dir=\"ltr\"]": {
             "--ok-dir": "1"
           },
           "[dir=\"rtl\"]": {
             "--ok-dir": "-1"
+          },
+          ":where(.light)": {
+            "--ok-shadow-ink-fallback": "oklch(0.21 0.015 260)",
+            "--ok-shadow-k": "1",
+            "--ok-shadow-rim-k": "0"
+          },
+          ":where(:root, .dark, .light, [data-ok-scope])": {
+            "--ok-shadow-ink": "var(--shadow-ink, var(--ok-shadow-ink-fallback))",
+            "--ok-shadow-2xs": "0 1px 1px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(5% * var(--ok-shadow-k)), transparent), 0 1px 2px -1px color-mix(in oklab, var(--ok-shadow-ink) calc(3% * var(--ok-shadow-k)), transparent), 0 2px 4px -2px color-mix(in oklab, var(--ok-shadow-ink) calc(2% * var(--ok-shadow-k)), transparent), inset 0 1px 0 0 color-mix(in oklab, var(--foreground, white) calc(3% * var(--ok-shadow-rim-k)), transparent)",
+            "--ok-shadow-xs": "0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(6% * var(--ok-shadow-k)), transparent), 0 1px 3px -1px color-mix(in oklab, var(--ok-shadow-ink) calc(5% * var(--ok-shadow-k)), transparent), 0 2px 6px -3px color-mix(in oklab, var(--ok-shadow-ink) calc(3% * var(--ok-shadow-k)), transparent), inset 0 1px 0 0 color-mix(in oklab, var(--foreground, white) calc(4% * var(--ok-shadow-rim-k)), transparent)",
+            "--ok-shadow-sm": "0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(7% * var(--ok-shadow-k)), transparent), 0 2px 5px -1px color-mix(in oklab, var(--ok-shadow-ink) calc(6% * var(--ok-shadow-k)), transparent), 0 4px 10px -3px color-mix(in oklab, var(--ok-shadow-ink) calc(5% * var(--ok-shadow-k)), transparent), inset 0 1px 0 0 color-mix(in oklab, var(--foreground, white) calc(5% * var(--ok-shadow-rim-k)), transparent)",
+            "--ok-shadow-md": "0 1px 3px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent), 0 4px 8px -2px color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent), 0 8px 20px -6px color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent), inset 0 1px 0 0 color-mix(in oklab, var(--foreground, white) calc(6% * var(--ok-shadow-rim-k)), transparent)",
+            "--ok-shadow-lg": "0 2px 4px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent), 0 8px 16px -4px color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent), 0 16px 36px -10px color-mix(in oklab, var(--ok-shadow-ink) calc(12% * var(--ok-shadow-k)), transparent), inset 0 1px 0 0 color-mix(in oklab, var(--foreground, white) calc(7% * var(--ok-shadow-rim-k)), transparent)",
+            "--ok-shadow-xl": "0 2px 6px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(9% * var(--ok-shadow-k)), transparent), 0 12px 24px -6px color-mix(in oklab, var(--ok-shadow-ink) calc(12% * var(--ok-shadow-k)), transparent), 0 28px 56px -14px color-mix(in oklab, var(--ok-shadow-ink) calc(16% * var(--ok-shadow-k)), transparent), inset 0 1px 0 0 color-mix(in oklab, var(--foreground, white) calc(9% * var(--ok-shadow-rim-k)), transparent)",
+            "--ok-shadow-2xl": "0 4px 8px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent), 0 20px 40px -10px color-mix(in oklab, var(--ok-shadow-ink) calc(15% * var(--ok-shadow-k)), transparent), 0 48px 96px -24px color-mix(in oklab, var(--ok-shadow-ink) calc(22% * var(--ok-shadow-k)), transparent), inset 0 1px 0 0 color-mix( in oklab, var(--foreground, white) calc(11% * var(--ok-shadow-rim-k)), transparent )",
+            "--ok-shadow-inset": "inset 0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent), inset 0 2px 4px -1px color-mix(in oklab, var(--ok-shadow-ink) calc(6% * var(--ok-shadow-k)), transparent)",
+            "--ok-shadow-pressed": "0 1px 1px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent), 0 0 0 0 transparent, 0 0 0 0 transparent, inset 0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent)"
           },
           "[data-ok-shape=\"sharp\"]": {
             "--ok-radius-control": "0",
@@ -231,11 +254,29 @@
             ":where(:root)": {
               "--ok-ring-width": "4px",
               "--ok-ring-offset": "3px"
+            },
+            ":where(:root, .dark, .light)": {
+              "--ok-shadow-k": "1.6"
+            },
+            ":where(.dark)": {
+              "--ok-shadow-k": "3",
+              "--ok-shadow-rim-k": "1.6"
             }
           },
           "@media (forced-colors: active)": {
             ":where(:root)": {
               "--ok-ring-color": "Highlight"
+            },
+            ":where(:root, .dark, .light, [data-ok-scope])": {
+              "--ok-shadow-2xs": "0 0 transparent",
+              "--ok-shadow-xs": "0 0 transparent",
+              "--ok-shadow-sm": "0 0 transparent",
+              "--ok-shadow-md": "0 0 transparent",
+              "--ok-shadow-lg": "0 0 transparent",
+              "--ok-shadow-xl": "0 0 transparent",
+              "--ok-shadow-2xl": "0 0 transparent",
+              "--ok-shadow-inset": "0 0 transparent",
+              "--ok-shadow-pressed": "0 0 transparent"
             }
           },
           "@keyframes ok-spin": {
@@ -568,6 +609,19 @@
             "text-transform": "none",
             "line-height": "var(--ok-leading-ar)"
           }
+        }
+      },
+      "cssVars": {
+        "theme": {
+          "shadow-2xs": "var(--ok-shadow-2xs)",
+          "shadow-xs": "var(--ok-shadow-xs)",
+          "shadow-sm": "var(--ok-shadow-sm)",
+          "shadow-md": "var(--ok-shadow-md)",
+          "shadow-lg": "var(--ok-shadow-lg)",
+          "shadow-xl": "var(--ok-shadow-xl)",
+          "shadow-2xl": "var(--ok-shadow-2xl)",
+          "shadow-inset": "var(--ok-shadow-inset)",
+          "shadow-pressed": "var(--ok-shadow-pressed)"
         }
       }
     },
@@ -2372,6 +2426,7 @@
           "sidebar-accent-foreground": "oklch(0.205 0 0)",
           "sidebar-border": "oklch(0.922 0 0)",
           "sidebar-ring": "oklch(0.58 0 0)",
+          "shadow-ink": "oklch(0.21 0 0)",
           "success": "oklch(0.5 0.12 150)",
           "success-foreground": "oklch(0.985 0 0)",
           "warning": "oklch(0.5 0.1 70)",
@@ -2414,6 +2469,7 @@
           "sidebar-accent-foreground": "oklch(0.985 0 0)",
           "sidebar-border": "oklch(0.3 0 0)",
           "sidebar-ring": "oklch(0.65 0 0)",
+          "shadow-ink": "oklch(0.1 0 0)",
           "success": "oklch(0.75 0.14 150)",
           "success-foreground": "oklch(0.145 0 0)",
           "warning": "oklch(0.8 0.13 80)",
@@ -2478,6 +2534,7 @@
           "sidebar-accent-foreground": "oklch(0.205 0.006 56.04)",
           "sidebar-border": "oklch(0.922 0.003 48.72)",
           "sidebar-ring": "oklch(0.58 0.01 56.26)",
+          "shadow-ink": "oklch(0.21 0.006 56.04)",
           "success": "oklch(0.5 0.12 150)",
           "success-foreground": "oklch(0.985 0 0)",
           "warning": "oklch(0.5 0.1 70)",
@@ -2520,6 +2577,7 @@
           "sidebar-accent-foreground": "oklch(0.985 0.001 106.42)",
           "sidebar-border": "oklch(0.3 0.007 34.3)",
           "sidebar-ring": "oklch(0.65 0.01 56.26)",
+          "shadow-ink": "oklch(0.1 0.004 49.25)",
           "success": "oklch(0.75 0.14 150)",
           "success-foreground": "oklch(0.145 0 0)",
           "warning": "oklch(0.8 0.13 80)",
@@ -2584,6 +2642,7 @@
           "sidebar-accent-foreground": "oklch(0.205 0.006 285.88)",
           "sidebar-border": "oklch(0.922 0.004 286.32)",
           "sidebar-ring": "oklch(0.58 0.015 286.07)",
+          "shadow-ink": "oklch(0.21 0.006 285.88)",
           "success": "oklch(0.5 0.12 150)",
           "success-foreground": "oklch(0.985 0 0)",
           "warning": "oklch(0.5 0.1 70)",
@@ -2626,6 +2685,7 @@
           "sidebar-accent-foreground": "oklch(0.985 0 0)",
           "sidebar-border": "oklch(0.3 0.006 286.03)",
           "sidebar-ring": "oklch(0.65 0.015 286.07)",
+          "shadow-ink": "oklch(0.1 0.005 285.82)",
           "success": "oklch(0.75 0.14 150)",
           "success-foreground": "oklch(0.145 0 0)",
           "warning": "oklch(0.8 0.13 80)",
@@ -2690,6 +2750,7 @@
           "sidebar-accent-foreground": "oklch(0.205 0.042 265.75)",
           "sidebar-border": "oklch(0.922 0.013 255.51)",
           "sidebar-ring": "oklch(0.58 0.04 256.79)",
+          "shadow-ink": "oklch(0.21 0.042 265.75)",
           "success": "oklch(0.5 0.12 150)",
           "success-foreground": "oklch(0.985 0 0)",
           "warning": "oklch(0.5 0.1 70)",
@@ -2732,6 +2793,7 @@
           "sidebar-accent-foreground": "oklch(0.985 0.003 247.86)",
           "sidebar-border": "oklch(0.3 0.041 260.03)",
           "sidebar-ring": "oklch(0.65 0.04 256.79)",
+          "shadow-ink": "oklch(0.1 0.042 264.69)",
           "success": "oklch(0.75 0.14 150)",
           "success-foreground": "oklch(0.145 0 0)",
           "warning": "oklch(0.8 0.13 80)",
@@ -2796,6 +2858,7 @@
           "sidebar-accent-foreground": "oklch(0.205 0.034 264.67)",
           "sidebar-border": "oklch(0.922 0.006 264.53)",
           "sidebar-ring": "oklch(0.58 0.022 261.32)",
+          "shadow-ink": "oklch(0.21 0.034 264.67)",
           "success": "oklch(0.5 0.12 150)",
           "success-foreground": "oklch(0.985 0 0)",
           "warning": "oklch(0.5 0.1 70)",
@@ -2838,6 +2901,7 @@
           "sidebar-accent-foreground": "oklch(0.985 0.002 247.84)",
           "sidebar-border": "oklch(0.3 0.033 256.85)",
           "sidebar-ring": "oklch(0.65 0.022 261.32)",
+          "shadow-ink": "oklch(0.1 0.028 261.69)",
           "success": "oklch(0.75 0.14 150)",
           "success-foreground": "oklch(0.145 0 0)",
           "warning": "oklch(0.8 0.13 80)",
@@ -2902,6 +2966,7 @@
           "sidebar-accent-foreground": "oklch(0.205 0.019 322.12)",
           "sidebar-border": "oklch(0.922 0.005 325.62)",
           "sidebar-ring": "oklch(0.58 0.019 323.02)",
+          "shadow-ink": "oklch(0.21 0.019 322.12)",
           "success": "oklch(0.5 0.12 150)",
           "success-foreground": "oklch(0.985 0 0)",
           "warning": "oklch(0.5 0.1 70)",
@@ -2944,6 +3009,7 @@
           "sidebar-accent-foreground": "oklch(0.985 0 0)",
           "sidebar-border": "oklch(0.3 0.024 320.12)",
           "sidebar-ring": "oklch(0.65 0.019 323.02)",
+          "shadow-ink": "oklch(0.1 0.008 326)",
           "success": "oklch(0.75 0.14 150)",
           "success-foreground": "oklch(0.145 0 0)",
           "warning": "oklch(0.8 0.13 80)",
@@ -3008,6 +3074,7 @@
           "sidebar-accent-foreground": "oklch(0.205 0.013 107.4)",
           "sidebar-border": "oklch(0.922 0.007 106.5)",
           "sidebar-ring": "oklch(0.58 0.021 106.9)",
+          "shadow-ink": "oklch(0.21 0.013 107.4)",
           "success": "oklch(0.5 0.12 150)",
           "success-foreground": "oklch(0.985 0 0)",
           "warning": "oklch(0.5 0.1 70)",
@@ -3050,6 +3117,7 @@
           "sidebar-accent-foreground": "oklch(0.985 0.003 106.5)",
           "sidebar-border": "oklch(0.3 0.016 107.4)",
           "sidebar-ring": "oklch(0.65 0.021 106.9)",
+          "shadow-ink": "oklch(0.1 0.006 107.1)",
           "success": "oklch(0.75 0.14 150)",
           "success-foreground": "oklch(0.145 0 0)",
           "warning": "oklch(0.8 0.13 80)",
@@ -3114,6 +3182,7 @@
           "sidebar-accent-foreground": "oklch(0.205 0.008 223.9)",
           "sidebar-border": "oklch(0.922 0.005 214.3)",
           "sidebar-ring": "oklch(0.58 0.014 214.4)",
+          "shadow-ink": "oklch(0.21 0.008 223.9)",
           "success": "oklch(0.5 0.12 150)",
           "success-foreground": "oklch(0.985 0 0)",
           "warning": "oklch(0.5 0.1 70)",
@@ -3156,6 +3225,7 @@
           "sidebar-accent-foreground": "oklch(0.985 0.002 197.1)",
           "sidebar-border": "oklch(0.3 0.011 216.9)",
           "sidebar-ring": "oklch(0.65 0.014 214.4)",
+          "shadow-ink": "oklch(0.1 0.004 228.8)",
           "success": "oklch(0.75 0.14 150)",
           "success-foreground": "oklch(0.145 0 0)",
           "warning": "oklch(0.8 0.13 80)",
@@ -3220,6 +3290,7 @@
           "sidebar-accent-foreground": "oklch(0.205 0.009 43.1)",
           "sidebar-border": "oklch(0.922 0.005 34.3)",
           "sidebar-ring": "oklch(0.58 0.014 41.2)",
+          "shadow-ink": "oklch(0.21 0.009 43.1)",
           "success": "oklch(0.5 0.12 150)",
           "success-foreground": "oklch(0.985 0 0)",
           "warning": "oklch(0.5 0.1 70)",
@@ -3262,6 +3333,7 @@
           "sidebar-accent-foreground": "oklch(0.985 0.002 67.8)",
           "sidebar-border": "oklch(0.3 0.011 36.5)",
           "sidebar-ring": "oklch(0.65 0.014 41.2)",
+          "shadow-ink": "oklch(0.1 0.004 49.3)",
           "success": "oklch(0.75 0.14 150)",
           "success-foreground": "oklch(0.145 0 0)",
           "warning": "oklch(0.8 0.13 80)",

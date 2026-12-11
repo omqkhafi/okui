@@ -89,7 +89,7 @@ type DrawerHandleStyle = "grip" | "button" | false;
 // so Arabic gets its line height, and the sheet is a column so the body can scroll between a header
 // and a footer that stay.
 const SHEET = [
-  "group/drawer ok-text relative flex flex-col gap-4 py-(--ok-drawer-pad) bg-popover text-sm text-popover-foreground shadow-lg outline-none [--ok-drawer-pad:1.25rem] [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge)",
+  "group/drawer ok-text relative flex flex-col gap-4 py-(--ok-drawer-pad) bg-popover text-sm text-popover-foreground shadow-xl outline-none [--ok-drawer-pad:1.25rem] [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge)",
   "data-[side=bottom]:max-h-[calc(100dvh-2rem)] data-[side=top]:max-h-[calc(100dvh-2rem)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full",
   "data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg)",
   "data-[side=bottom]:border-t data-[side=top]:border-b",

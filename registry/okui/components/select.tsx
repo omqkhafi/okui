@@ -223,7 +223,7 @@ const POPUP = [
 // edge and a filled surface; `bare` has no edge and no shadow, for a list that sits in a container.
 const POPUP_VARIANT: Record<SelectVariant, string> = {
   outline: "",
-  soft: "border-transparent bg-secondary shadow-md",
+  soft: "border-transparent bg-secondary shadow-lg",
   bare: "border-transparent shadow-none",
 };
 

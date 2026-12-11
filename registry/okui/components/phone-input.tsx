@@ -151,7 +151,7 @@ const DIVIDER = (
 // shadow, `soft` has no edge and a filled surface, and `bare` has neither edge nor shadow.
 const POPUP_LOOK: Record<NonNullable<InputProps["variant"]>, string> = {
   outline: "border-(--ok-edge) bg-popover shadow-md",
-  soft: "border-transparent bg-secondary shadow-md",
+  soft: "border-transparent bg-secondary shadow-lg",
   bare: "border-transparent bg-popover shadow-none",
 };
 

@@ -18,6 +18,7 @@ import { PALETTE_GROUPS, TAILWIND_STEPS, paletteScale, type PaletteGroup } from 
 import { toOklchString } from "./color";
 import { DEFAULT_CHOICE, generateTheme } from "./theme-gen";
 import { SOUND_GROUPS, SOUND_LABELS, SOUND_PAGE } from "./sound-labels";
+import { SHADOW_LEVELS, SHADOW_PAGE, SHADOW_RUNGS, layerSummary, shadowLayers } from "./shadows";
 import { TOKEN_GROUPS } from "./theme-token-groups";
 import { sounds } from "@/lib/okui/sounds";
 
@@ -179,6 +180,39 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
           ]),
         ]),
       ]);
+    }
+    // The live scale and the layer by layer view are pictures; the tables beside them say the same.
+    case "ShadowScale":
+    case "ShadowLayers":
+      return [];
+    case "ShadowTokens": {
+      const t = SHADOW_PAGE[locale];
+      return [
+        table([
+          [t.token, t.class, t.layers],
+          ...SHADOW_RUNGS.map((rung) => [
+            `--ok-shadow-${rung}`,
+            `shadow-${rung}`,
+            shadowLayers(rung)
+              .map((layer) => layerSummary(layer))
+              .join("; "),
+          ]),
+        ]),
+      ];
+    }
+    case "ShadowUses": {
+      const t = SHADOW_PAGE[locale];
+      const index = locale === "ar" ? 1 : 0;
+      return [
+        table([
+          [t.level, t.use, t.components],
+          ...SHADOW_LEVELS.map((level) => [
+            `shadow-${level.rung} (${level.name[index]})`,
+            level.use[index],
+            level.uses.map((use) => `${use.component}: ${use.part[index]}`).join("; ") || "-",
+          ]),
+        ]),
+      ];
     }
     case "SectionPages":
       return [

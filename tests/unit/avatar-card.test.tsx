@@ -510,7 +510,7 @@ describe("Card on the server", () => {
     expect(html).toContain("hover:shadow-md");
     expect(html).toContain("hover:border-");
     expect(html).toContain("has-focus-visible:outline-solid");
-    expect(html).toContain("duration-200");
+    expect(html).toContain("duration-(--ok-dur-hover)");
     expect(html).toContain("motion-reduce:transition-none");
     expect(html).not.toContain("tabindex");
     expect(html).not.toContain("role=");

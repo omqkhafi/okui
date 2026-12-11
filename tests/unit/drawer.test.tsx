@@ -96,7 +96,7 @@ describe("Drawer on the server (the real UI SDK)", () => {
       "ok-text",
       "bg-popover",
       "text-popover-foreground",
-      "shadow-lg",
+      "shadow-xl",
       "data-[side=bottom]:rounded-t-(--ok-radius-surface-lg)",
       "data-[side=top]:rounded-b-(--ok-radius-surface-lg)",
       "data-[side=bottom]:border-t",

@@ -236,7 +236,7 @@ const POPUP =
   "group/popup ok-popup ok-text m-0 max-h-[min(22rem,var(--available-height))] w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]";
 const POPUP_VARIANT: Record<FieldVariant, string> = {
   outline: "",
-  soft: "border-transparent bg-secondary shadow-md",
+  soft: "border-transparent bg-secondary shadow-lg",
   bare: "border-transparent shadow-none",
 };
 

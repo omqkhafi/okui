@@ -768,7 +768,7 @@ const isPromise = (value: unknown): value is PromiseLike<unknown> =>
 // edge and no shadow.
 const PANEL_VARIANT: Record<FieldVariant, string> = {
   outline: "",
-  soft: "border-transparent bg-secondary shadow-md",
+  soft: "border-transparent bg-secondary shadow-lg",
   bare: "border-transparent shadow-none",
 };
 

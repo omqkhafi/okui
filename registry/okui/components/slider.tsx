@@ -97,7 +97,7 @@ const THUMB = [
   "size-(--ok-slider-thumb) border-2 border-primary bg-background shadow-xs",
   "transition-[scale,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   "has-focus-visible:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] has-focus-visible:[outline-offset:var(--ok-ring-offset)]",
-  "not-data-disabled:not-data-readonly:hover:shadow-md not-data-disabled:not-data-readonly:data-dragging:scale-110 not-data-disabled:not-data-readonly:data-dragging:shadow-md",
+  "not-data-disabled:not-data-readonly:hover:shadow-sm not-data-disabled:not-data-readonly:data-dragging:scale-110 not-data-disabled:not-data-readonly:data-dragging:shadow-md",
   "in-data-invalid:border-destructive in-data-invalid:[--ok-ring-color:var(--destructive)]",
 ].join(" ");
 
