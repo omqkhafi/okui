@@ -94,7 +94,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/components/inline-edit": PencilEdit02Icon,
   "/components/rich-text-editor": TextFontIcon,
   "/components/checkbox": CheckmarkSquare02Icon,
-  "/components/radio-group": RadioButtonIcon,
+  "/components/radio": RadioButtonIcon,
   "/components/switch": ToggleOnIcon,
   "/components/segmented": Layout3ColumnIcon,
   "/components/slider": SlidersHorizontalIcon,

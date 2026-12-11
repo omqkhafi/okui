@@ -1,5 +1,5 @@
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/okui/field";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const plans = [
@@ -10,10 +10,10 @@ const plans = [
 
 // The Field is the card. The label stretches over it, so the whole card is the target, and the
 // card takes its border from the radio inside it through `has-data-checked`.
-export default function RadioGroupCardsExample() {
+export default function RadioCardsExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <RadioGroup
+    <Radio
       onValueChange={outcome} // @outcome
       aria-label="Plan"
       defaultValue="pro"
@@ -25,13 +25,13 @@ export default function RadioGroupCardsExample() {
           orientation="horizontal"
           className="relative rounded-xl border border-border p-4 has-data-checked:border-primary has-data-checked:bg-primary/5 has-data-checked:ring-1 has-data-checked:ring-primary"
         >
-          <RadioGroupItem value={plan.value} />
+          <RadioItem value={plan.value} />
           <FieldContent>
             <FieldLabel className="after:absolute after:inset-0">{plan.title}</FieldLabel>
             <FieldDescription>{plan.text}</FieldDescription>
           </FieldContent>
         </Field>
       ))}
-    </RadioGroup>
+    </Radio>
   );
 }

@@ -5,11 +5,11 @@ import { useState } from "react";
 import { Button } from "@/components/okui/button";
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The chosen item submits its value under the group's name. Nothing chosen, nothing submitted.
-export default function RadioGroupFormValuesExample() {
+export default function RadioFormValuesExample() {
   const outcome = useOutcome(); // @outcome
   const [sent, setSent] = useState("");
 
@@ -24,24 +24,24 @@ export default function RadioGroupFormValuesExample() {
     >
       <Field name="size">
         <FieldLabel>مقاس القميص</FieldLabel>
-        <RadioGroup
+        <Radio
           onValueChange={outcome} // @outcome
           name="size"
           className="flex gap-6"
         >
           <Label>
-            <RadioGroupItem value="s" />
+            <RadioItem value="s" />
             صغير
           </Label>
           <Label>
-            <RadioGroupItem value="m" />
+            <RadioItem value="m" />
             متوسط
           </Label>
           <Label>
-            <RadioGroupItem value="l" />
+            <RadioItem value="l" />
             كبير
           </Label>
-        </RadioGroup>
+        </Radio>
       </Field>
       <Button type="submit" className="w-fit">
         إرسال

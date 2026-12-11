@@ -1,29 +1,29 @@
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 import { Label } from "@/components/okui/label";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A grid by default. A class makes it a row: there is no `orientation` prop.
-export default function RadioGroupRowExample() {
+export default function RadioRowExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <RadioGroup
+    <Radio
       onValueChange={outcome} // @outcome
       aria-label="النطاق"
       defaultValue="week"
       className="flex gap-6"
     >
       <Label>
-        <RadioGroupItem value="day" />
+        <RadioItem value="day" />
         يوم
       </Label>
       <Label>
-        <RadioGroupItem value="week" />
+        <RadioItem value="week" />
         أسبوع
       </Label>
       <Label>
-        <RadioGroupItem value="month" />
+        <RadioItem value="month" />
         شهر
       </Label>
-    </RadioGroup>
+    </Radio>
   );
 }

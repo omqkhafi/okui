@@ -22,7 +22,7 @@ const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json
 const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
 
 describe("registry items", () => {
-  test("the items are foundation, icon, feedback, button, float-button, float, label, input, textarea, field, checkbox, radio-group, switch, toggle, separator, badge, avatar, card, collapsible, accordion, skeleton, loader, tooltip, calendar, date-picker, slot-picker, heatmap, select and the themes", () => {
+  test("the items are foundation, icon, feedback, button, float-button, float, label, input, textarea, field, checkbox, radio, switch, toggle, separator, badge, avatar, card, collapsible, accordion, skeleton, loader, tooltip, calendar, date-picker, slot-picker, heatmap, select and the themes", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual(
       [
         "accordion",
@@ -63,7 +63,7 @@ describe("registry items", () => {
         "input",
         "label",
         "loader",
-        "radio-group",
+        "radio",
         "select",
         "morph-select",
         "tag-input",
@@ -129,23 +129,23 @@ describe("registry items", () => {
     }
   });
 
-  test("checkbox and radio-group depend on the foundation and the feedback seam, and nothing else of ours", () => {
+  test("checkbox and radio depend on the foundation and the feedback seam, and nothing else of ours", () => {
     expect(byName["checkbox"]?.registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/feedback",
     ]);
-    expect(byName["radio-group"]?.registryDependencies).toEqual([
+    expect(byName["radio"]?.registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/feedback",
     ]);
   });
 
-  test("only radio-group asks for motion, and both pin UI SDK", () => {
+  test("only radio asks for motion, and both pin UI SDK", () => {
     const sdk = (item: string) =>
       byName[item]?.dependencies?.filter((name) => name.startsWith("@ui-sdk/"));
     expect(sdk("checkbox")).toEqual(["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"]);
-    expect(sdk("radio-group")).toEqual(sdk("checkbox"));
-    expect(byName["radio-group"]?.dependencies).toContain("motion@15.0.1");
+    expect(sdk("radio")).toEqual(sdk("checkbox"));
+    expect(byName["radio"]?.dependencies).toContain("motion@15.0.1");
     expect(byName["checkbox"]?.dependencies?.some((name) => name.startsWith("motion@"))).toBe(
       false,
     );

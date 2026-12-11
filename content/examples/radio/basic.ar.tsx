@@ -1,30 +1,30 @@
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-export default function RadioGroupBasicExample() {
+export default function RadioBasicExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <Field name="plan">
       <FieldLabel>الباقة</FieldLabel>
-      <RadioGroup
+      <Radio
         onValueChange={outcome} // @outcome
         defaultValue="pro"
       >
         <Label>
-          <RadioGroupItem value="free" />
+          <RadioItem value="free" />
           مجانية
         </Label>
         <Label>
-          <RadioGroupItem value="pro" />
+          <RadioItem value="pro" />
           احترافية
         </Label>
         <Label>
-          <RadioGroupItem value="team" />
+          <RadioItem value="team" />
           فريق
         </Label>
-      </RadioGroup>
+      </Radio>
     </Field>
   );
 }

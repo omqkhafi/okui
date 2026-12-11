@@ -216,7 +216,7 @@ for (const def of selected(HOSTS)) {
     test("checkbox and radio group install after Field, with pinned dependencies, and compile their CSS", async () => {
       const r = await report(def.name);
       // They are in the stage after Field, not the one before it.
-      for (const file of ["components/okui/checkbox.tsx", "components/okui/radio-group.tsx"]) {
+      for (const file of ["components/okui/checkbox.tsx", "components/okui/radio.tsx"]) {
         expect(Object.keys(r.field.files)).not.toContain(`${r.host.src}${file}`);
         expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
       }
@@ -229,7 +229,7 @@ for (const def of selected(HOSTS)) {
         join(r.host.dir, `${r.host.src}components/okui/checkbox.tsx`),
       ).text();
       const radio = await Bun.file(
-        join(r.host.dir, `${r.host.src}components/okui/radio-group.tsx`),
+        join(r.host.dir, `${r.host.src}components/okui/radio.tsx`),
       ).text();
       for (const source of [checkbox, radio]) {
         expect(source).toContain(`from "${r.host.alias}lib/utils"`);
@@ -242,7 +242,7 @@ for (const def of selected(HOSTS)) {
       expect(checkbox).not.toContain("motion/react");
       expect(radio).toContain("motion/react");
       const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
-      for (const name of ["checkbox", "radio-group"]) {
+      for (const name of ["checkbox", "radio"]) {
         const item = registryJson.items.find((entry: { name: string }) => entry.name === name);
         for (const dependency of item.dependencies as string[]) {
           const at = dependency.lastIndexOf("@");
@@ -264,7 +264,7 @@ for (const def of selected(HOSTS)) {
         expect(Object.keys(r.field.files)).not.toContain(`${r.host.src}${file}`);
         expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
       }
-      for (const file of ["components/okui/checkbox.tsx", "components/okui/radio-group.tsx"]) {
+      for (const file of ["components/okui/checkbox.tsx", "components/okui/radio.tsx"]) {
         expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
       }
       const read = (file: string) =>

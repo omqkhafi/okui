@@ -17,7 +17,7 @@ import {
 } from "@/components/okui/card";
 import { Checkbox } from "@/components/okui/checkbox";
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/okui/field";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 
 // What a control inside a card needs to stretch over it: it must not be positioned, and a press
 // must not scale it, or the overlay would shrink to the control while the pointer is down.
@@ -166,12 +166,12 @@ export function Fixtures() {
           </CardContent>
         </Card>
 
-        <RadioGroup aria-label="Plan" defaultValue="pro" className="grid-cols-3">
+        <Radio aria-label="Plan" defaultValue="pro" className="grid-cols-3">
           {["free", "pro", "team"].map((value) => (
             <Card key={value} interactive selected="auto" size="sm" data-testid={`choice-${value}`}>
               <CardContent>
                 <Field orientation="horizontal">
-                  <RadioGroupItem
+                  <RadioItem
                     value={value}
                     className={TARGET}
                     data-testid={`choice-${value}-control`}
@@ -184,7 +184,7 @@ export function Fixtures() {
               </CardContent>
             </Card>
           ))}
-        </RadioGroup>
+        </Radio>
       </section>
     </main>
   );

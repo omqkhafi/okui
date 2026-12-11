@@ -24,7 +24,7 @@ import {
   FieldSet,
 } from "@/components/okui/field";
 import { Input } from "@/components/okui/input";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const methods = [
@@ -55,7 +55,7 @@ export default function FieldContextCheckoutExample() {
         <CardContent className="py-(--card-spacing)">
           <FieldSet>
             <FieldLegend variant="label">طريقة الدفع</FieldLegend>
-            <RadioGroup
+            <Radio
               aria-label="طريقة الدفع"
               value={method}
               onValueChange={(value) => setMethod(String(value))}
@@ -67,14 +67,14 @@ export default function FieldContextCheckoutExample() {
                   orientation="horizontal"
                   className="relative rounded-xl border border-border p-4 has-data-checked:border-primary has-data-checked:bg-primary/5 has-data-checked:ring-1 has-data-checked:ring-primary"
                 >
-                  <RadioGroupItem value={item.value} />
+                  <RadioItem value={item.value} />
                   <FieldContent>
                     <FieldLabel className="after:absolute after:inset-0">{item.title}</FieldLabel>
                     <FieldDescription>{item.text}</FieldDescription>
                   </FieldContent>
                 </Field>
               ))}
-            </RadioGroup>
+            </Radio>
             {method === "card" ? (
               <FieldGroup>
                 <Field name="holder">

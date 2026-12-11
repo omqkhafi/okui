@@ -11,7 +11,7 @@ example: card/basic
 related:
   - /components/avatar
   - /components/field
-  - /components/radio-group
+  - /components/radio
 ---
 
 ## Usage {/* #usage */}
@@ -131,7 +131,7 @@ The card itself never takes focus and is not a tab stop. The control inside it i
 
 ## Choice card {/* #choice */}
 
-A choice card is a Field around a Checkbox or a Radio Group item, in a card that is `interactive` with `selected="auto"`. The control is named by its Field, stretched over the card with `cardTargetClass`, and announces its own state once.
+A choice card is a Field around a Checkbox or a Radio item, in a card that is `interactive` with `selected="auto"`. The control is named by its Field, stretched over the card with `cardTargetClass`, and announces its own state once.
 
 ### With a checkbox {/* #choice-checkbox */}
 
@@ -139,7 +139,7 @@ A choice card is a Field around a Checkbox or a Radio Group item, in a card that
 
 ### With a radio group {/* #choice-radio */}
 
-With a Radio Group, each card follows its own radio and the arrow keys move between the cards: the group is a single tab stop.
+With Radio, each card follows its own radio and the arrow keys move between the cards: the group is a single tab stop.
 
 <ComponentPreview name="card/choice-radio" />
 

@@ -224,7 +224,7 @@ function ToggleGroup<T extends string = string>({
     const source = feedbackSource(details.source);
     if (!source || details.canceled) return;
     if (multiple) emit("toggle", { source, on: next.length > before.length });
-    // One at a time is a choice, as in a Radio Group. Clearing it is the one press that chooses
+    // One at a time is a choice, as in a Radio. Clearing it is the one press that chooses
     // nothing, so it is the toggle going off.
     else if (next.length > 0) emit("select", { source });
     else emit("toggle", { source, on: false });

@@ -856,9 +856,9 @@
       ]
     },
     {
-      "name": "radio-group",
+      "name": "radio",
       "type": "registry:component",
-      "title": "Radio Group",
+      "title": "Radio",
       "description": "One choice out of several, with arrow keys, one tab stop, sizes and a dot that glides to the chosen option. Compose its labels with Field.",
       "meta": {
         "license": "Apache-2.0"
@@ -871,9 +871,9 @@
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
       "files": [
         {
-          "path": "registry/okui/components/radio-group.tsx",
+          "path": "registry/okui/components/radio.tsx",
           "type": "registry:component",
-          "target": "components/okui/radio-group.tsx"
+          "target": "components/okui/radio.tsx"
         }
       ]
     },

@@ -7,7 +7,7 @@ import { Button } from "@/components/okui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 
 const plans = [
   { value: "free", title: "Free", text: "For trying it out.", monthly: 0, yearly: 0 },
@@ -22,7 +22,7 @@ const plans = [
 ];
 
 // Two groups: the billing cycle in a row, and the plan as cards. The prices follow the cycle.
-export default function RadioGroupContextPlanExample() {
+export default function RadioContextPlanExample() {
   const [cycle, setCycle] = useState("monthly");
   const [plan, setPlan] = useState("pro");
   const chosen = plans.find((item) => item.value === plan) ?? plans[0]!;
@@ -34,23 +34,23 @@ export default function RadioGroupContextPlanExample() {
         <CardDescription>Change or cancel at any time.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
-        <RadioGroup
+        <Radio
           aria-label="Billing cycle"
           value={cycle}
           onValueChange={(next) => setCycle(String(next))}
           className="flex flex-wrap items-center gap-6"
         >
           <Label>
-            <RadioGroupItem value="monthly" />
+            <RadioItem value="monthly" />
             Monthly
           </Label>
           <Label>
-            <RadioGroupItem value="yearly" />
+            <RadioItem value="yearly" />
             Yearly
             <Badge variant="success">Save 20%</Badge>
           </Label>
-        </RadioGroup>
-        <RadioGroup
+        </Radio>
+        <Radio
           aria-label="Plan"
           value={plan}
           onValueChange={(next) => setPlan(String(next))}
@@ -62,7 +62,7 @@ export default function RadioGroupContextPlanExample() {
               orientation="horizontal"
               className="relative rounded-xl border border-border p-4 has-data-checked:border-primary has-data-checked:bg-primary/5 has-data-checked:ring-1 has-data-checked:ring-primary"
             >
-              <RadioGroupItem value={item.value} />
+              <RadioItem value={item.value} />
               <FieldContent>
                 <FieldLabel className="after:absolute after:inset-0">{item.title}</FieldLabel>
                 <FieldDescription>{item.text}</FieldDescription>
@@ -72,7 +72,7 @@ export default function RadioGroupContextPlanExample() {
               </FieldContent>
             </Field>
           ))}
-        </RadioGroup>
+        </Radio>
         <Button className="w-fit">
           {chosen.monthly === 0 ? "Start for free" : `Upgrade to ${chosen.title}`}
         </Button>

@@ -61,7 +61,7 @@ const RatingContext = React.createContext<Context>({
   reduced: false,
 });
 
-// Motion loads on demand, as in Button and RadioGroup: the pop needs its animation features, which
+// Motion loads on demand, as in Button and Radio: the pop needs its animation features, which
 // arrive after the first paint. Until then a star is simply where it is.
 const loadFeatures = () => import("motion/react").then((mod) => mod.domAnimation);
 

@@ -49,7 +49,7 @@ export const ITEMS = [
   "input",
   "textarea",
   "checkbox",
-  "radio-group",
+  "radio",
   "switch",
   "toggle",
   "confirm-morph",
@@ -252,7 +252,7 @@ import {
 } from "${h.alias}components/okui/field";
 import { Checkbox, CheckboxGroup } from "${h.alias}components/okui/checkbox";
 import { Label } from "${h.alias}components/okui/label";
-import { RadioGroup, RadioGroupItem } from "${h.alias}components/okui/radio-group";
+import { Radio, RadioItem } from "${h.alias}components/okui/radio";
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "${h.alias}components/okui/avatar";
 import { Badge } from "${h.alias}components/okui/badge";
 import { Float } from "${h.alias}components/okui/float";
@@ -372,10 +372,10 @@ function Probe() {
             </CheckboxGroup>
           </Field>
           <Field name="plan">
-            <RadioGroup defaultValue="free" size="lg" className="flex gap-6" required readOnly>
-              <RadioGroupItem value="free" aria-label="Free" />
-              <RadioGroupItem value="pro" size="sm" aria-label="Pro" />
-            </RadioGroup>
+            <Radio defaultValue="free" size="lg" className="flex gap-6" required readOnly>
+              <RadioItem value="free" aria-label="Free" />
+              <RadioItem value="pro" size="sm" aria-label="Pro" />
+            </Radio>
           </Field>
         </FieldGroup>
         <FieldGroup>

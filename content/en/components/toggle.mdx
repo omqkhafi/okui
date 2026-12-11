@@ -194,7 +194,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
 </ToggleGroup>;
 ```
 
-A Toggle Group is not a radio group, and not a toolbar. It is a `div` with `role="group"`. For a choice that is part of a form, use a Radio Group. A group has no value in a form: if you keep one in a form, copy its value into hidden inputs.
+A Toggle Group is not a radio group, and not a toolbar. It is a `div` with `role="group"`. For a choice that is part of a form, use Radio. A group has no value in a form: if you keep one in a form, copy its value into hidden inputs.
 
 <ComponentPreview name="toggle/group-overview" />
 
@@ -360,9 +360,9 @@ It has no value in a form and never submits one. Keep its state in your code and
 
 Use a Toggle Group. It gives them one tab stop and arrow keys, lets one or several be pressed, and can join them into one bar.
 
-### What is the difference between a Toggle Group and a Radio Group? {/* #faq-6 */}
+### What is the difference between a Toggle Group and Radio? {/* #faq-6 */}
 
-A Radio Group is a form control that always holds one answer. A Toggle Group is for choices that look like buttons, such as a view or an alignment. It can also hold several values or none.
+Radio is a form control that always holds one answer. A Toggle Group is for choices that look like buttons, such as a view or an alignment. It can also hold several values or none.
 
 ### How do I make one value always stay pressed? {/* #faq-7 */}
 
@@ -374,7 +374,7 @@ Yes. Put them side by side, and separate them with a Separator. Each group is it
 
 ### Does a group work in a form? {/* #faq-9 */}
 
-It has no value in a form and never submits one. Copy its value into hidden inputs, or use a Radio Group or a Checkbox for form data.
+It has no value in a form and never submits one. Copy its value into hidden inputs, or use Radio or a Checkbox for form data.
 
 ### Why are the arrow keys swapped in Arabic? {/* #faq-10 */}
 

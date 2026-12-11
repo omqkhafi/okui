@@ -80,7 +80,7 @@ const THUMB = [
   "group-not-data-readonly/switch:group-not-data-disabled/switch:group-active/switch:w-[calc(var(--ok-switch-thumb)*var(--ok-switch-squish))]",
 ].join(" ");
 
-// Motion loads on demand, as in Radio Group: the glide needs its layout features, which arrive
+// Motion loads on demand, as in Radio: the glide needs its layout features, which arrive
 // after the first paint. Until then the thumb is simply where the markup puts it.
 const loadFeatures = () => import("motion/react").then((mod) => mod.domMax);
 

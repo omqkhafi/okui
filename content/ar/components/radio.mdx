@@ -1,13 +1,13 @@
 ---
-title: مجموعة الاختيار
+title: الراديو
 description: "اختيار واحد من عدة خيارات، بمحطة تبويب واحدة ومفاتيح الأسهم؛ تنزلق النقطة من خيار إلى التالي، وتعمل المجموعة داخل الحقل والنموذج."
 kind: component
 group: components
 order: 11
 category: forms
 status: new
-item: radio-group
-example: radio-group/basic
+item: radio
+example: radio/basic
 related:
   - /components/checkbox
   - /components/field
@@ -16,7 +16,7 @@ related:
 
 ## الاستخدام {/* #usage */}
 
-يثبّت تثبيت مجموعة الاختيار معها الأساس والتغذية الراجعة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`motion`. وتستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. ويحوي الملف `RadioGroup` و`RadioGroupItem`.
+يثبّت تثبيت الراديو معه الأساس والتغذية الراجعة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`motion`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. ويحوي الملف `Radio` و`RadioItem`.
 
 <Callout type="note" title="المتطلبات">
   يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت. ولنص خطأ المجموعة
@@ -26,34 +26,34 @@ related:
 ```tsx
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 
 <Field name="plan">
   <FieldLabel>Plan</FieldLabel>
-  <RadioGroup defaultValue="pro">
+  <Radio defaultValue="pro">
     <Label>
-      <RadioGroupItem value="free" />
+      <RadioItem value="free" />
       Free
     </Label>
     <Label>
-      <RadioGroupItem value="pro" />
+      <RadioItem value="pro" />
       Pro
     </Label>
-  </RadioGroup>
+  </Radio>
 </Field>;
 ```
 
-مجموعة الاختيار مبنية على Radio من UI SDK. وليس لها خاصيتا `label` و`description`: ركّبهما بالحقل، أو لُفّ كل خيار بـ `Label`. وتنزلق النقطة بين الخيارات بـ `motion`، وهي تُحمَّل بعد أول رسم، فتصل الصفحة التي فيها مجموعة بقطعة منفصلة. وإلى أن تصل تبقى النقطة في مكانها.
+الراديو مبني على Radio من UI SDK ومجموعته. وليس له خاصيتا `label` و`description`: ركّبهما بالحقل، أو لُفّ كل خيار بـ `Label`. وتنزلق النقطة بين الخيارات بـ `motion`، وهي تُحمَّل بعد أول رسم، فتصل الصفحة التي فيها مجموعة بقطعة منفصلة. وإلى أن تصل تبقى النقطة في مكانها.
 
 الشيفرة أعلاه تُظهر:
 
-<ComponentPreview name="radio-group/basic" />
+<ComponentPreview name="radio/basic" />
 
-استخدم مجموعة الاختيار لاختيار واحد من عدد قليل، حين تساعد رؤية كل الخيارات على القرار: خطة، أو طريقة توصيل، أو مدى. وللخيارات الكثيرة استخدم القائمة المنسدلة. ولجواب بنعم أو لا استخدم [خانة الاختيار](/components/checkbox) أو [المفتاح](/components/switch). ولعدة أجوبة معًا استخدم مجموعة خانات.
+استخدم الراديو لاختيار واحد من عدد قليل، حين تساعد رؤية كل الخيارات على القرار: خطة، أو طريقة توصيل، أو مدى. وللخيارات الكثيرة استخدم القائمة المنسدلة. ولجواب بنعم أو لا استخدم [خانة الاختيار](/components/checkbox) أو [المفتاح](/components/switch). ولعدة أجوبة معًا استخدم مجموعة خانات.
 
 ## مرجع الواجهة {/* #api */}
 
-### مجموعة الاختيار RadioGroup {/* #api-radio-group */}
+### الراديو Radio {/* #api-radio */}
 
 <PropsTable>
 
@@ -70,9 +70,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
 
 </PropsTable>
 
-عنصر `div` بدور `role="radiogroup"`، وهو شبكة بفجوة افتراضيًا. سمِّه بالحقل أو `aria-label` أو `aria-labelledby`. وبقية خصائص RadioGroup من UI SDK تمرّ كما هي، ويُدمج `className` أخيرًا.
+عنصر `div` بدور `role="radiogroup"`، وهو شبكة بفجوة افتراضيًا. سمِّه بالحقل أو `aria-label` أو `aria-labelledby`. وبقية خصائص Radio من UI SDK تمرّ كما هي، ويُدمج `className` أخيرًا.
 
-### خيار المجموعة RadioGroupItem {/* #api-radio-group-item */}
+### خيار المجموعة RadioItem {/* #api-radio-item */}
 
 <PropsTable>
 
@@ -90,55 +90,55 @@ import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
 
 `size` على المجموعة يضبط كل الخيارات، ولكل خيار أن يضبط مقاسه. المقاسات 14 و16 و20 بكسل، ومنطقة الضغط 24 بكسل على الأقل، و44 بكسل على شاشة اللمس.
 
-<ComponentPreview name="radio-group/sizes" />
+<ComponentPreview name="radio/sizes" />
 
 ## الحالات {/* #states */}
 
 معطّلة، وللقراءة فقط، وغير صالحة. تأخذ مجموعة القراءة فقط التركيز ولا تتغير، وتحتفظ بتباينها الكامل.
 
-<ComponentPreview name="radio-group/states" />
+<ComponentPreview name="radio/states" />
 
 ## صف {/* #row */}
 
 المجموعة شبكة عمودية. وصنف CSS يجعلها صفًا: لا توجد خاصية `orientation`.
 
-<ComponentPreview name="radio-group/row" />
+<ComponentPreview name="radio/row" />
 
 ## المتحكَّم بها {/* #controlled */}
 
 مرّر `value` و`onValueChange` لتملك الاختيار، مثلًا لإعادته من زر أو لحفظه في مخزن. وبدونهما تحتفظ المجموعة باختيارها، وتبدؤه `defaultValue`.
 
-<ComponentPreview name="radio-group/controlled" />
+<ComponentPreview name="radio/controlled" />
 
 ## قيم النموذج {/* #form-values */}
 
 `name` يحدّد ما يرسله النموذج: قيمة الخيار المختار، بهذا الاسم. وإن لم يُختر شيء فلا ترسل المجموعة شيئًا. ويحتفظ كل خيار بزر راديو أصلي مخفي لهذا، فيعمل النموذج العادي و`FormData`، وتعيد إعادة الضبط الاختيار إلى `defaultValue`.
 
-<ComponentPreview name="radio-group/form-values" />
+<ComponentPreview name="radio/form-values" />
 
 ## مطلوبة {/* #required */}
 
 عند الإرسال دون اختيار شيء يظهر الخطأ بلغة الصفحة وينتقل التركيز إلى المجموعة.
 
-<ComponentPreview name="radio-group/required" />
+<ComponentPreview name="radio/required" />
 
 ## داخل الحقل {/* #field */}
 
 كل خيار حقل أفقي داخل المجموعة، وعنصر التحكم عند بداية السطر.
 
-<ComponentPreview name="radio-group/field" />
+<ComponentPreview name="radio/field" />
 
 ## بطاقات الاختيار {/* #cards */}
 
 الحقل هو البطاقة. والتسمية تمتد فوقها فتصير البطاقة كلها منطقة الضغط، و`has-data-checked` يعطي البطاقة المختارة حدّها.
 
-<ComponentPreview name="radio-group/cards" />
+<ComponentPreview name="radio/cards" />
 
 ## معطّلة {/* #disabled */}
 
 اذكر السبب في `FieldDescription` ليُقرأ مع المجموعة.
 
-<ComponentPreview name="radio-group/disabled" />
+<ComponentPreview name="radio/disabled" />
 
 ## في السياق {/* #context */}
 
@@ -146,19 +146,19 @@ import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
 
 ثلاث بطاقات توصيل في صفحة الدفع، لكل منها مدتها وسعرها. وملخص الطلب تحتها يتبع الاختيار.
 
-<ComponentPreview name="radio-group/context-shipping" />
+<ComponentPreview name="radio/context-shipping" />
 
 ### اختيار خطة {/* #context-plan */}
 
 مجموعتان تعملان معًا: دورة الفوترة في صف، والخطة في بطاقات. تتغير الأسعار حين تتغير الدورة، ويقول الزر ما سيحدث.
 
-<ComponentPreview name="radio-group/context-plan" />
+<ComponentPreview name="radio/context-plan" />
 
 ### نموذج ملاحظات {/* #context-feedback */}
 
 تقييم مطلوب في صف، وتعليق اختياري، وشكر يحلّ محل النموذج بعد إرساله. اضغط «إرسال» دون تقييم لترى الخطأ والتركيز.
 
-<ComponentPreview name="radio-group/context-feedback" />
+<ComponentPreview name="radio/context-feedback" />
 
 ## لوحة المفاتيح {/* #keyboard */}
 
@@ -185,9 +185,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
 
 ## الأسئلة الشائعة {/* #faq */}
 
-### متى أستخدم مجموعة الاختيار ومتى القائمة المنسدلة؟ {/* #faq-1 */}
+### متى أستخدم الراديو ومتى القائمة المنسدلة؟ {/* #faq-1 */}
 
-استخدم مجموعة الاختيار حين تكون الخيارات قليلة وتساعد رؤيتها كلها على القرار. واستخدم القائمة المنسدلة حين تكثر الخيارات أو تضيق المساحة.
+استخدم الراديو حين تكون الخيارات قليلة وتساعد رؤيتها كلها على القرار. واستخدم القائمة المنسدلة حين تكثر الخيارات أو تضيق المساحة.
 
 ### كيف أرتّب الخيارات في صف؟ {/* #faq-2 */}
 
@@ -203,7 +203,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
 
 ### لماذا تختار مفاتيح الأسهم عنصرًا؟ {/* #faq-5 */}
 
-تتبع مجموعة الاختيار النمط الأصلي: هي محطة تبويب واحدة، وتنقل الأسهم الاختيار وتلتف عند الطرفين. وفي الاتجاه من اليمين إلى اليسار يتبادل السهمان الأيمن والأيسر، فيتبعان ما يراه الشخص.
+يتبع الراديو النمط الأصلي: هو محطة تبويب واحدة، وتنقل الأسهم الاختيار وتلتف عند الطرفين. وفي الاتجاه من اليمين إلى اليسار يتبادل السهمان الأيمن والأيسر، فيتبعان ما يراه الشخص.
 
 ### ماذا ترسل المجموعة مع النموذج؟ {/* #faq-6 */}
 

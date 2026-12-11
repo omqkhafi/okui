@@ -7,7 +7,7 @@ import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { declarations, findRule } from "../../scripts/css";
 import { Checkbox, CheckboxGroup } from "../../registry/okui/components/checkbox";
 import { Field, FieldLabel } from "../../registry/okui/components/field";
-import { RadioGroup, RadioGroupItem } from "../../registry/okui/components/radio-group";
+import { Radio, RadioItem } from "../../registry/okui/components/radio";
 import { CHOICE_SIZE, CHOICE_SURFACE } from "../../registry/okui/lib/choice";
 import { ar, en } from "../../registry/okui/lib/messages";
 import { validityText, type Control } from "../../registry/okui/lib/validity";
@@ -17,7 +17,7 @@ const read = (path: string) => readFileSync(join(root, path), "utf8");
 // The code without its comments, which say what the code leaves out.
 const strip = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 const checkboxCode = strip(read("registry/okui/components/checkbox.tsx"));
-const radioCode = strip(read("registry/okui/components/radio-group.tsx"));
+const radioCode = strip(read("registry/okui/components/radio.tsx"));
 
 const foundationNodes = await readStyle("foundation.css");
 const tokens = declarations(findRule(findRule(foundationNodes, "@layer ok"), ":where(:root)"));
@@ -115,14 +115,14 @@ describe("Checkbox on the server", () => {
   });
 });
 
-describe("RadioGroup on the server", () => {
+describe("Radio on the server", () => {
   const radios = (props: Record<string, unknown> = {}) =>
     server(
-      <RadioGroup aria-label="Plan" defaultValue="pro" {...props}>
-        <RadioGroupItem value="free" aria-label="Free" />
-        <RadioGroupItem value="pro" aria-label="Pro" />
-        <RadioGroupItem value="team" aria-label="Team" />
-      </RadioGroup>,
+      <Radio aria-label="Plan" defaultValue="pro" {...props}>
+        <RadioItem value="free" aria-label="Free" />
+        <RadioItem value="pro" aria-label="Pro" />
+        <RadioItem value="team" aria-label="Team" />
+      </Radio>,
     );
 
   test("renders the chosen item once, with one dot, one tab stop and the form's inputs", () => {
@@ -138,9 +138,9 @@ describe("RadioGroup on the server", () => {
 
   test("a group of nothing chosen renders no dot", () => {
     const html = server(
-      <RadioGroup aria-label="Plan">
-        <RadioGroupItem value="a" aria-label="A" />
-      </RadioGroup>,
+      <Radio aria-label="Plan">
+        <RadioItem value="a" aria-label="A" />
+      </Radio>,
     );
     expect(html).not.toContain("radio-indicator");
   });
@@ -156,10 +156,10 @@ describe("RadioGroup on the server", () => {
 
   test("sets the size on the group, and an item may override it", () => {
     const html = server(
-      <RadioGroup aria-label="Plan" size="lg" defaultValue="a">
-        <RadioGroupItem value="a" aria-label="A" />
-        <RadioGroupItem value="b" aria-label="B" size="sm" />
-      </RadioGroup>,
+      <Radio aria-label="Plan" size="lg" defaultValue="a">
+        <RadioItem value="a" aria-label="A" />
+        <RadioItem value="b" aria-label="B" size="sm" />
+      </Radio>,
     );
     expect(html).toContain('data-size="lg"');
     expect(html).toContain('data-size="sm"');
@@ -178,7 +178,7 @@ describe("what the two files may use", () => {
     expect(checkboxCode).toContain("data-ending-style");
   });
 
-  test("RadioGroup loads the layout features of motion on demand, and does not use Icon", () => {
+  test("Radio loads the layout features of motion on demand, and does not use Icon", () => {
     expect(radioCode).toMatch(/import\("motion\/react"\)\.then\(\(mod\) => mod\.domMax\)/);
     expect(radioCode).not.toMatch(/import\s*\{[^}]*domMax/);
     expect(radioCode).toContain("layoutId");

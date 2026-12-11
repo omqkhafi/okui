@@ -295,7 +295,7 @@ describe("navigation and search", () => {
         "/components/inline-edit",
         "/components/rich-text-editor",
         "/components/checkbox",
-        "/components/radio-group",
+        "/components/radio",
         "/components/switch",
         "/components/segmented",
         "/components/slider",

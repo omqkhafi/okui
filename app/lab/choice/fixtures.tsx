@@ -14,7 +14,7 @@ import {
   FieldLegend,
   FieldSet,
 } from "@/components/okui/field";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 import { MessagesProvider } from "@/hooks/okui/use-messages";
 import { FeedbackProvider, type FeedbackHandlers } from "@/lib/okui/feedback";
 
@@ -104,32 +104,32 @@ export function Fixtures() {
               ))}
             </div>
             <div id="cx-radio-sizes" className="flex flex-col gap-4">
-              <RadioGroup aria-label="Small" size="sm" defaultValue="a" className="flex gap-4">
+              <Radio aria-label="Small" size="sm" defaultValue="a" className="flex gap-4">
                 {["a", "b"].map((value) => (
                   <label key={value} className="flex items-center gap-2 text-sm">
-                    <RadioGroupItem value={value} />
+                    <RadioItem value={value} />
                     Small {value}
                   </label>
                 ))}
-              </RadioGroup>
-              <RadioGroup aria-label="Large" size="lg" defaultValue="a" className="flex gap-4">
+              </Radio>
+              <Radio aria-label="Large" size="lg" defaultValue="a" className="flex gap-4">
                 {["a", "b"].map((value) => (
                   <label key={value} className="flex items-center gap-2 text-sm">
-                    <RadioGroupItem value={value} />
+                    <RadioItem value={value} />
                     Large {value}
                   </label>
                 ))}
-              </RadioGroup>
-              <RadioGroup aria-label="Override" size="sm" defaultValue="a" className="flex gap-4">
+              </Radio>
+              <Radio aria-label="Override" size="sm" defaultValue="a" className="flex gap-4">
                 <label className="flex items-center gap-2 text-sm">
-                  <RadioGroupItem value="a" />
+                  <RadioItem value="a" />
                   Inherits
                 </label>
                 <label className="flex items-center gap-2 text-sm">
-                  <RadioGroupItem value="b" size="lg" />
+                  <RadioItem value="b" size="lg" />
                   Overrides
                 </label>
-              </RadioGroup>
+              </Radio>
             </div>
           </section>
 
@@ -175,14 +175,14 @@ export function Fixtures() {
             </Field>
             <Field name="plan">
               <FieldLabel>Plan</FieldLabel>
-              <RadioGroup required>
+              <Radio required>
                 {plans.map((plan) => (
                   <label key={plan.value} className="flex w-fit items-center gap-2 text-sm">
-                    <RadioGroupItem value={plan.value} />
+                    <RadioItem value={plan.value} />
                     {plan.label}
                   </label>
                 ))}
-              </RadioGroup>
+              </Radio>
               <FieldError match="valueMissing" />
             </Field>
             <Field name="agree" orientation="horizontal">
@@ -196,14 +196,14 @@ export function Fixtures() {
           <form id="cx-radio" className="flex flex-col gap-4" onSubmit={record}>
             <Field>
               <FieldLabel>Speed</FieldLabel>
-              <RadioGroup name="speed" defaultValue="standard" data-testid="speed">
+              <Radio name="speed" defaultValue="standard" data-testid="speed">
                 {["standard", "express", "overnight"].map((value) => (
                   <label key={value} className="flex w-fit items-center gap-2 text-sm">
-                    <RadioGroupItem value={value} />
+                    <RadioItem value={value} />
                     {value}
                   </label>
                 ))}
-              </RadioGroup>
+              </Radio>
             </Field>
             <div className="flex gap-2">
               <Button type="submit">Ship</Button>
@@ -215,19 +215,14 @@ export function Fixtures() {
           </form>
 
           <section aria-label="Row" className="flex flex-col gap-4">
-            <RadioGroup
-              aria-label="Row"
-              defaultValue="free"
-              className="flex gap-8"
-              data-testid="row"
-            >
+            <Radio aria-label="Row" defaultValue="free" className="flex gap-8" data-testid="row">
               {plans.map((plan) => (
                 <label key={plan.value} className="flex items-center gap-2 text-sm">
-                  <RadioGroupItem value={plan.value} />
+                  <RadioItem value={plan.value} />
                   {plan.label}
                 </label>
               ))}
-            </RadioGroup>
+            </Radio>
           </section>
 
           <form
@@ -252,22 +247,22 @@ export function Fixtures() {
               <Checkbox />
               <FieldLabel>Invalid</FieldLabel>
             </Field>
-            <RadioGroup aria-label="Locked" defaultValue="free" readOnly className="flex gap-4">
+            <Radio aria-label="Locked" defaultValue="free" readOnly className="flex gap-4">
               {plans.map((plan) => (
                 <label key={plan.value} className="flex items-center gap-2 text-sm">
-                  <RadioGroupItem value={plan.value} />
+                  <RadioItem value={plan.value} />
                   {plan.label} (read only)
                 </label>
               ))}
-            </RadioGroup>
-            <RadioGroup aria-label="Off" defaultValue="free" disabled className="flex gap-4">
+            </Radio>
+            <Radio aria-label="Off" defaultValue="free" disabled className="flex gap-4">
               {plans.map((plan) => (
                 <label key={plan.value} className="flex items-center gap-2 text-sm">
-                  <RadioGroupItem value={plan.value} />
+                  <RadioItem value={plan.value} />
                   {plan.label} (disabled)
                 </label>
               ))}
-            </RadioGroup>
+            </Radio>
             <Button type="submit">Save states</Button>
           </form>
 
@@ -284,21 +279,21 @@ export function Fixtures() {
           </FieldSet>
 
           <section aria-label="Cards" className="flex flex-col gap-4">
-            <RadioGroup aria-label="Plan card" defaultValue="pro" className="grid-cols-3">
+            <Radio aria-label="Plan card" defaultValue="pro" className="grid-cols-3">
               {plans.map((plan) => (
                 <Field
                   key={plan.value}
                   orientation="horizontal"
                   className="relative rounded-xl border border-border p-3 has-data-checked:border-primary"
                 >
-                  <RadioGroupItem value={plan.value} />
+                  <RadioItem value={plan.value} />
                   <FieldContent>
                     <FieldLabel className="after:absolute after:inset-0">{plan.label}</FieldLabel>
                     <FieldDescription>Description</FieldDescription>
                   </FieldContent>
                 </Field>
               ))}
-            </RadioGroup>
+            </Radio>
           </section>
         </main>
       </FeedbackProvider>

@@ -5,30 +5,30 @@ import { useState } from "react";
 import { Button } from "@/components/okui/button";
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 
 // You own the choice with value and onValueChange. A press and your own code change the same value.
-export default function RadioGroupControlledExample() {
+export default function RadioControlledExample() {
   const [theme, setTheme] = useState("system");
 
   return (
     <div className="flex flex-col items-start gap-3">
       <Field name="theme">
         <FieldLabel>Theme</FieldLabel>
-        <RadioGroup value={theme} onValueChange={(next) => setTheme(String(next))}>
+        <Radio value={theme} onValueChange={(next) => setTheme(String(next))}>
           <Label>
-            <RadioGroupItem value="light" />
+            <RadioItem value="light" />
             Light
           </Label>
           <Label>
-            <RadioGroupItem value="dark" />
+            <RadioItem value="dark" />
             Dark
           </Label>
           <Label>
-            <RadioGroupItem value="system" />
+            <RadioItem value="system" />
             Same as the system
           </Label>
-        </RadioGroup>
+        </Radio>
       </Field>
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="ghost" onClick={() => setTheme("system")}>

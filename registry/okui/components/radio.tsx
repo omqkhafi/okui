@@ -57,10 +57,7 @@ type GroupContextValue = {
 
 const GroupContext = React.createContext<GroupContextValue | null>(null);
 
-type RadioGroupProps = Omit<
-  React.ComponentProps<typeof RadioGroupPrimitive>,
-  "className" | "render"
-> & {
+type RadioProps = Omit<React.ComponentProps<typeof RadioGroupPrimitive>, "className" | "render"> & {
   className?: string;
   /** Box size of the items: 14, 16 or 20 px. An item may set its own. */
   size?: Size;
@@ -71,7 +68,7 @@ type RadioGroupProps = Omit<
  * by default; pass a class such as `flex gap-6` for a row. The dot glides from one item to the
  * next. Name it with a Field, an `aria-label` or `aria-labelledby`.
  */
-function RadioGroup({ className, size, onValueChange, ...props }: RadioGroupProps) {
+function Radio({ className, size, onValueChange, ...props }: RadioProps) {
   const id = React.useId();
   const reduced = useReducedMotion() ?? false;
   const emit = useFeedback();
@@ -80,7 +77,7 @@ function RadioGroup({ className, size, onValueChange, ...props }: RadioGroupProp
     armed.current = true;
   }, []);
 
-  const handleChange: NonNullable<RadioGroupProps["onValueChange"]> = (value, details) => {
+  const handleChange: NonNullable<RadioProps["onValueChange"]> = (value, details) => {
     onValueChange?.(value, details);
     // One event per choice. A reset, a restored value or a controller is not a choice, and neither
     // is a change the page canceled.
@@ -107,7 +104,7 @@ function RadioGroup({ className, size, onValueChange, ...props }: RadioGroupProp
   );
 }
 
-type RadioGroupItemProps = Omit<
+type RadioItemProps = Omit<
   React.ComponentProps<typeof RadioPrimitive>,
   "className" | "children" | "render"
 > & {
@@ -141,7 +138,7 @@ function Dot({ className, ref, ...props }: React.ComponentProps<"span">) {
   );
 }
 
-function RadioGroupItem({ className, size, ref, ...props }: RadioGroupItemProps) {
+function RadioItem({ className, size, ref, ...props }: RadioItemProps) {
   const blocked = useBlockedPress();
   const composed = useComposedRefs(ref, blocked);
   return (
@@ -161,5 +158,5 @@ function RadioGroupItem({ className, size, ref, ...props }: RadioGroupItemProps)
   );
 }
 
-export { RadioGroup, RadioGroupItem };
-export type { RadioGroupItemProps, RadioGroupProps };
+export { Radio, RadioItem };
+export type { RadioItemProps, RadioProps };

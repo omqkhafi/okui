@@ -1,13 +1,13 @@
 ---
-title: Radio Group
+title: Radio
 description: "One choice out of several, with one tab stop and arrow keys; the dot glides from one option to the next, and a group works in a Field and in a form."
 kind: component
 group: components
 order: 11
 category: forms
 status: new
-item: radio-group
-example: radio-group/basic
+item: radio
+example: radio/basic
 related:
   - /components/checkbox
   - /components/field
@@ -16,7 +16,7 @@ related:
 
 ## Usage {/* #usage */}
 
-Installing Radio Group also installs Foundation and Feedback, and adds `@ui-sdk/react`, `@ui-sdk/core` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The file holds `RadioGroup` and `RadioGroupItem`.
+Installing Radio also installs Foundation and Feedback, and adds `@ui-sdk/react`, `@ui-sdk/core` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The file holds `Radio` and `RadioItem`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows. For the
@@ -26,34 +26,34 @@ Installing Radio Group also installs Foundation and Feedback, and adds `@ui-sdk/
 ```tsx
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 
 <Field name="plan">
   <FieldLabel>Plan</FieldLabel>
-  <RadioGroup defaultValue="pro">
+  <Radio defaultValue="pro">
     <Label>
-      <RadioGroupItem value="free" />
+      <RadioItem value="free" />
       Free
     </Label>
     <Label>
-      <RadioGroupItem value="pro" />
+      <RadioItem value="pro" />
       Pro
     </Label>
-  </RadioGroup>
+  </Radio>
 </Field>;
 ```
 
-Radio Group is built on the UI SDK Radio. It has no `label` or `description` props: compose them with Field, or wrap each item in a `Label`. The dot glides between options with `motion`, which loads after the first paint, so a page with a group ships it as a separate chunk. Until then the dot is simply where it is.
+Radio is built on the UI SDK Radio and its group. It has no `label` or `description` props: compose them with Field, or wrap each item in a `Label`. The dot glides between options with `motion`, which loads after the first paint, so a page with a group ships it as a separate chunk. Until then the dot is simply where it is.
 
 The code above renders:
 
-<ComponentPreview name="radio-group/basic" />
+<ComponentPreview name="radio/basic" />
 
-Use a Radio Group for one choice out of a few, where seeing every option helps the decision: a plan, a delivery method, a range. For many options, use a Select. For a yes or no answer, use a [Checkbox](/components/checkbox) or a [Switch](/components/switch). For several answers at once, use a Checkbox Group.
+Use Radio for one choice out of a few, where seeing every option helps the decision: a plan, a delivery method, a range. For many options, use a Select. For a yes or no answer, use a [Checkbox](/components/checkbox) or a [Switch](/components/switch). For several answers at once, use a Checkbox Group.
 
 ## API reference {/* #api */}
 
-### RadioGroup {/* #api-radio-group */}
+### Radio {/* #api-radio */}
 
 <PropsTable>
 
@@ -70,9 +70,9 @@ Use a Radio Group for one choice out of a few, where seeing every option helps t
 
 </PropsTable>
 
-A `div` with `role="radiogroup"`, a grid with a gap by default. Name it with a Field, `aria-label` or `aria-labelledby`. Other props of the UI SDK RadioGroup pass through, and `className` is merged last.
+A `div` with `role="radiogroup"`, a grid with a gap by default. Name it with a Field, `aria-label` or `aria-labelledby`. Other props of the UI SDK radio group pass through, and `className` is merged last.
 
-### RadioGroupItem {/* #api-radio-group-item */}
+### RadioItem {/* #api-radio-item */}
 
 <PropsTable>
 
@@ -90,55 +90,55 @@ A `button` with `role="radio"`. Other props of the UI SDK Radio pass through.
 
 `size` on the group sets every item, and an item may set its own. The sizes are 14, 16 and 20 px, with a press target of at least 24 px, and 44 px on a touch screen.
 
-<ComponentPreview name="radio-group/sizes" />
+<ComponentPreview name="radio/sizes" />
 
 ## States {/* #states */}
 
 Disabled, read only and invalid. A read-only group can take focus and cannot change, and keeps its full contrast.
 
-<ComponentPreview name="radio-group/states" />
+<ComponentPreview name="radio/states" />
 
 ## Row {/* #row */}
 
 A group is a vertical grid. A class makes it a row: there is no `orientation` prop.
 
-<ComponentPreview name="radio-group/row" />
+<ComponentPreview name="radio/row" />
 
 ## Controlled {/* #controlled */}
 
 Pass `value` and `onValueChange` to own the choice, for example to reset it from a button or to keep it in a store. Without them the group keeps its own choice, which `defaultValue` starts.
 
-<ComponentPreview name="radio-group/controlled" />
+<ComponentPreview name="radio/controlled" />
 
 ## Form values {/* #form-values */}
 
 `name` sets what a form submits: the value of the chosen item, under that name. With nothing chosen the group submits nothing. Each item keeps a hidden native radio for this, so a plain form and `FormData` work, and a reset returns the choice to `defaultValue`.
 
-<ComponentPreview name="radio-group/form-values" />
+<ComponentPreview name="radio/form-values" />
 
 ## Required {/* #required */}
 
 On a submit with nothing chosen, the error shows in the page language and focus moves to the group.
 
-<ComponentPreview name="radio-group/required" />
+<ComponentPreview name="radio/required" />
 
 ## In a Field {/* #field */}
 
 Each option is a horizontal Field, with its control at the inline-start.
 
-<ComponentPreview name="radio-group/field" />
+<ComponentPreview name="radio/field" />
 
 ## Choice cards {/* #cards */}
 
 The Field is the card. The label stretches over it, so the whole card is the target, and `has-data-checked` gives the chosen card its border.
 
-<ComponentPreview name="radio-group/cards" />
+<ComponentPreview name="radio/cards" />
 
 ## Disabled {/* #disabled */}
 
 Say why in a `FieldDescription`, so that the reason is read with the group.
 
-<ComponentPreview name="radio-group/disabled" />
+<ComponentPreview name="radio/disabled" />
 
 ## In context {/* #context */}
 
@@ -146,19 +146,19 @@ Say why in a `FieldDescription`, so that the reason is read with the group.
 
 Three delivery cards in a checkout, each with its time and its price. The order summary under them follows the choice.
 
-<ComponentPreview name="radio-group/context-shipping" />
+<ComponentPreview name="radio/context-shipping" />
 
 ### Choose a plan {/* #context-plan */}
 
 Two groups that work together: the billing cycle as a row, and the plan as cards. The prices change when the cycle does, and the button says what will happen.
 
-<ComponentPreview name="radio-group/context-plan" />
+<ComponentPreview name="radio/context-plan" />
 
 ### Feedback form {/* #context-feedback */}
 
 A required rating in a row, an optional comment, and a thank-you in place of the form once it is sent. Press Send without a rating to see the error and the focus.
 
-<ComponentPreview name="radio-group/context-feedback" />
+<ComponentPreview name="radio/context-feedback" />
 
 ## Keyboard {/* #keyboard */}
 
@@ -185,9 +185,9 @@ The dot glides to the real position of the next item, in either direction. Nothi
 
 ## FAQ {/* #faq */}
 
-### When should I use a Radio Group and when a Select? {/* #faq-1 */}
+### When should I use Radio and when a Select? {/* #faq-1 */}
 
-Use a Radio Group when there are a few options and seeing all of them helps the choice. Use a Select when there are many, or when the space is tight.
+Use Radio when there are a few options and seeing all of them helps the choice. Use a Select when there are many, or when the space is tight.
 
 ### How do I lay the options out in a row? {/* #faq-2 */}
 

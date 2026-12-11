@@ -1,6 +1,6 @@
 import { Card, CardContent, cardTargetClass } from "@/components/okui/card";
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/okui/field";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const plans = [
@@ -14,7 +14,7 @@ const plans = [
 export default function CardChoiceRadioExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <RadioGroup
+    <Radio
       onValueChange={outcome} // @outcome
       aria-label="الخطة"
       defaultValue="pro"
@@ -24,7 +24,7 @@ export default function CardChoiceRadioExample() {
         <Card key={plan.value} interactive selected="auto" size="sm">
           <CardContent>
             <Field orientation="horizontal">
-              <RadioGroupItem
+              <RadioItem
                 value={plan.value}
                 className={`${cardTargetClass} static active:transform-none!`}
               />
@@ -36,6 +36,6 @@ export default function CardChoiceRadioExample() {
           </CardContent>
         </Card>
       ))}
-    </RadioGroup>
+    </Radio>
   );
 }

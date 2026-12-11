@@ -12,12 +12,12 @@ import {
   FieldLabel,
 } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 import { Textarea } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The rating is required: press Send without one and focus moves to the group.
-export default function RadioGroupContextFeedbackExample() {
+export default function RadioContextFeedbackExample() {
   const outcome = useOutcome(); // @outcome
   const [sent, setSent] = useState(false);
 
@@ -53,28 +53,28 @@ export default function RadioGroupContextFeedbackExample() {
           <FieldGroup>
             <Field name="rating">
               <FieldLabel>Your rating</FieldLabel>
-              <RadioGroup
+              <Radio
                 onValueChange={(value) => outcome(value, "radioGroup")} // @outcome
                 required
                 className="flex flex-wrap gap-x-5 gap-y-2"
               >
                 <Label>
-                  <RadioGroupItem value="poor" />
+                  <RadioItem value="poor" />
                   Poor
                 </Label>
                 <Label>
-                  <RadioGroupItem value="fair" />
+                  <RadioItem value="fair" />
                   Fair
                 </Label>
                 <Label>
-                  <RadioGroupItem value="good" />
+                  <RadioItem value="good" />
                   Good
                 </Label>
                 <Label>
-                  <RadioGroupItem value="great" />
+                  <RadioItem value="great" />
                   Great
                 </Label>
-              </RadioGroup>
+              </Radio>
               <FieldError match="valueMissing" />
             </Field>
             <Field name="comment">

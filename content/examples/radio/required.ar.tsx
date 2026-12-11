@@ -1,29 +1,29 @@
 import { Button } from "@/components/okui/button";
 import { Field, FieldError, FieldLabel } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // Press Send with nothing chosen: the error appears and focus moves to the group.
-export default function RadioGroupRequiredExample() {
+export default function RadioRequiredExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <form className="flex w-full max-w-sm flex-col gap-4">
       <Field name="delivery">
         <FieldLabel>التوصيل</FieldLabel>
-        <RadioGroup
+        <Radio
           onValueChange={outcome} // @outcome
           required
         >
           <Label>
-            <RadioGroupItem value="standard" />
+            <RadioItem value="standard" />
             عادي
           </Label>
           <Label>
-            <RadioGroupItem value="express" />
+            <RadioItem value="express" />
             سريع
           </Label>
-        </RadioGroup>
+        </Radio>
         <FieldError match="valueMissing" />
       </Field>
       <Button type="submit">إرسال</Button>

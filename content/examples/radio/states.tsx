@@ -1,27 +1,27 @@
-import { RadioGroup, RadioGroupItem } from "@/components/okui/radio-group";
+import { Radio, RadioItem } from "@/components/okui/radio";
 import { Label } from "@/components/okui/label";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-export default function RadioGroupStatesExample() {
+export default function RadioStatesExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="flex flex-col gap-4">
-      <RadioGroup
+      <Radio
         onValueChange={(value) => outcome(value, "Default")} // @outcome
         aria-label="Default"
         defaultValue="a"
         className="flex gap-6"
       >
         <Label>
-          <RadioGroupItem value="a" />
+          <RadioItem value="a" />
           Chosen
         </Label>
         <Label>
-          <RadioGroupItem value="b" />
+          <RadioItem value="b" />
           Other
         </Label>
-      </RadioGroup>
-      <RadioGroup
+      </Radio>
+      <Radio
         onValueChange={(value) => outcome(value, "Disabled")} // @outcome
         aria-label="Disabled"
         defaultValue="a"
@@ -29,15 +29,15 @@ export default function RadioGroupStatesExample() {
         className="flex gap-6"
       >
         <Label>
-          <RadioGroupItem value="a" />
+          <RadioItem value="a" />
           Disabled
         </Label>
         <Label>
-          <RadioGroupItem value="b" />
+          <RadioItem value="b" />
           Other
         </Label>
-      </RadioGroup>
-      <RadioGroup
+      </Radio>
+      <Radio
         onValueChange={(value) => outcome(value, "Read only")} // @outcome
         aria-label="Read only"
         defaultValue="a"
@@ -45,29 +45,29 @@ export default function RadioGroupStatesExample() {
         className="flex gap-6"
       >
         <Label>
-          <RadioGroupItem value="a" />
+          <RadioItem value="a" />
           Read only
         </Label>
         <Label>
-          <RadioGroupItem value="b" />
+          <RadioItem value="b" />
           Other
         </Label>
-      </RadioGroup>
-      <RadioGroup
+      </Radio>
+      <Radio
         onValueChange={(value) => outcome(value, "Invalid")} // @outcome
         aria-label="Invalid"
         aria-invalid
         className="flex gap-6"
       >
         <Label>
-          <RadioGroupItem value="a" />
+          <RadioItem value="a" />
           Invalid
         </Label>
         <Label>
-          <RadioGroupItem value="b" />
+          <RadioItem value="b" />
           Other
         </Label>
-      </RadioGroup>
+      </Radio>
     </div>
   );
 }
