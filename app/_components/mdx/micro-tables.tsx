@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The tables of the Micro interactions and Morph pages. Every number is read from the files that
 // ship (lib/okui/micro.ts, foundation.css), so a table cannot say something the library does not do.
-import Link from "next/link";
+import { IntentLink as Link } from "../layout/intent-link";
 
 import { MICRO } from "@/lib/okui/micro";
 

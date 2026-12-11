@@ -11,15 +11,18 @@ import { SiteHeader } from "./site-header";
 export function SiteFrame({
   locale,
   current,
+  nav,
   children,
 }: {
   locale: Locale;
   current?: string;
+  /** The navigation element the page also draws itself, so the drawer shares it (see SiteHeader). */
+  nav?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <>
-      <SiteHeader locale={locale} current={current} />
+      <SiteHeader locale={locale} current={current} nav={nav} />
       <SearchHost locale={locale} />
       <main id="main" tabIndex={-1} className="site-main">
         {children}

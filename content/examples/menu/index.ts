@@ -24,6 +24,7 @@ import ExampleNavCloseOnSelect from "./nav-close-on-select";
 import ExampleNavControlled from "./nav-controlled";
 import ExampleNavController from "./nav-controller";
 import ExampleNavDelay from "./nav-delay";
+import ExampleNavGlide from "./nav-glide";
 import ExampleNavIndicator from "./nav-indicator";
 import ExampleNavKeepMounted from "./nav-keep-mounted";
 import ExampleNavLinkAndPanel from "./nav-link-and-panel";
@@ -72,6 +73,7 @@ export const examples = {
   "nav-controlled": ExampleNavControlled,
   "nav-controller": ExampleNavController,
   "nav-delay": ExampleNavDelay,
+  "nav-glide": ExampleNavGlide,
   "nav-indicator": ExampleNavIndicator,
   "nav-keep-mounted": ExampleNavKeepMounted,
   "nav-link-and-panel": ExampleNavLinkAndPanel,

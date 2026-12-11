@@ -642,6 +642,65 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
     expect(classes).toContain("rtl:start-(--active-item-right)");
   });
 
+  test("a panel draws one gliding bar, and its links are the rows it moves to", () => {
+    const html = server(nav({ defaultValue: "guides" }));
+    const host = tag(html, "navigation-menu-glide");
+    const hostClasses = classesOf(host);
+    expect(hostClasses).toContain("relative");
+    expect(hostClasses).toContain("motion-safe:[--nav-row-hover:transparent]");
+    const bar = tag(html, "navigation-menu-glide-bar");
+    expect(bar).toContain('aria-hidden="true"');
+    expect(bar).not.toContain("data-on=");
+    const barClasses = classesOf(bar);
+    expect(barClasses).toContain("start-0");
+    expect(barClasses).toContain("bg-(--nav-hl)");
+    expect(barClasses).toContain("motion-reduce:hidden");
+    expect(barClasses).toContain("transition-[translate,width,height,opacity]");
+    expect(barClasses).toContain("duration-(--ok-dur-menu)");
+    const link = html.match(/<a[^>]*href="\/docs"[^>]*>/)![0];
+    expect(link).toContain("data-glide-row");
+    // The link's own highlight goes through the variable the glide turns off, and is not `accent`.
+    expect(link).toContain("hover:bg-[var(--nav-row-hover,var(--nav-hl))]");
+    expect(link).not.toContain("hover:bg-accent");
+    expect(link).toContain("data-current");
+  });
+
+  test("the highlight is the text color at a low strength, on the bar, the panels and the viewport", () => {
+    for (const variant of ["outline", "soft", "bare"] as const) {
+      const html = server(nav({ defaultValue: "guides", variant }));
+      const color = "[--nav-hl:color-mix(in_oklab,var(--foreground)_9%,transparent)]";
+      expect(classesOf(tag(html, "navigation-menu-viewport"))).toContain(color);
+      expect(classesOf(tag(html, "navigation-menu"))).toContain(color);
+      expect(classesOf(tag(html, "navigation-menu-glide"))).toContain(color);
+    }
+  });
+
+  test("glide={false} draws no bar and leaves each link its own background", () => {
+    const html = server(nav({ defaultValue: "guides", glide: false }));
+    expect(html).not.toContain("navigation-menu-glide-bar");
+    expect(html).toContain("hover:bg-[var(--nav-row-hover,var(--nav-hl))]");
+  });
+
+  test("a link at the top of the bar is not a row of a panel", () => {
+    const html = server(nav());
+    const top = html.match(/<a[^>]*href="\/docs\/components"[^>]*>/)![0];
+    expect(top).not.toContain("data-glide-row");
+  });
+
+  test("the bar is placed from layout and mirrored in RTL, and it listens for the pointer and focus", () => {
+    // Offsets, not bounding boxes, because a panel that is scaling in changes the boxes.
+    expect(source).toContain("offsetLeft");
+    expect(source).toContain("offsetTop");
+    expect(source).not.toMatch(/getBoundingClientRect/);
+    expect(source).toContain('=== "rtl"');
+    expect(source).toContain('"pointerover"');
+    expect(source).toContain('"pointerleave"');
+    expect(source).toContain('"focusin"');
+    expect(source).toContain(":focus-visible");
+    // The first placement after it was hidden has no travel.
+    expect(source).toContain('setAttribute("data-instant"');
+  });
+
   test("the controller is the UI SDK's", () => {
     const controller = createNavigationMenuController();
     expect(typeof controller.setValue).toBe("function");

@@ -264,6 +264,10 @@ describe("navigation and search", () => {
         "/docs/foundation/morph",
         "/docs/foundation/sounds",
         "/docs/foundation/shadows",
+        "/docs/themes",
+        "/docs/themes/generator",
+        "/docs/themes/colors",
+        "/docs/themes/tokens",
         "/docs/components",
         "/docs/components/button",
         "/docs/components/button/icon",
@@ -347,10 +351,6 @@ describe("navigation and search", () => {
         "/docs/components/dialog",
         "/docs/components/drawer",
         "/docs/components/float",
-        "/docs/themes",
-        "/docs/themes/generator",
-        "/docs/themes/colors",
-        "/docs/themes/tokens",
         "/docs/corrections",
       ]);
       // A page is followed by the pages listed below it, and the last of them by the next page.
@@ -375,8 +375,9 @@ describe("navigation and search", () => {
       expect(getNeighbours(locale, "/docs/foundation/sounds").next?.path).toBe(
         "/docs/foundation/shadows",
       );
-      expect(getNeighbours(locale, "/docs/foundation/shadows").next?.path).toBe("/docs/components");
-      expect(getNeighbours(locale, "/docs/themes/tokens").next?.path).toBe("/docs/corrections");
+      expect(getNeighbours(locale, "/docs/foundation/shadows").next?.path).toBe("/docs/themes");
+      expect(getNeighbours(locale, "/docs/themes").next?.path).toBe("/docs/themes/generator");
+      expect(getNeighbours(locale, "/docs/themes/tokens").next?.path).toBe("/docs/components");
       expect(getNeighbours(locale, "/docs/corrections").next).toBeUndefined();
     }
   });
@@ -409,6 +410,26 @@ describe("navigation and search", () => {
       "/docs/components/button/float",
       "/docs/components/button/expanding",
     ]);
+  });
+
+  test("Themes is a sub-page of Foundation, with the generator, colors and tokens below it, and no group of its own", () => {
+    for (const locale of LOCALES) {
+      const nav = getNav(locale);
+      expect(nav.map((group) => group.id)).toEqual(["introduction", "components", "about"]);
+      const foundation = nav
+        .find((group) => group.id === "introduction")!
+        .entries.find((entry) => entry.type === "page" && entry.page.path === "/docs/foundation");
+      const children = foundation?.type === "page" ? foundation.children : [];
+      const themes = children.at(-1);
+      expect(themes?.type === "page" && themes.page.path).toBe("/docs/themes");
+      expect(themes?.type === "page" && themes.label).toBe(
+        themes?.type === "page" ? themes.page.title : "",
+      );
+      expect(
+        themes?.type === "page" &&
+          themes.children.map((child) => (child.type === "page" ? child.page.path : child.id)),
+      ).toEqual(["/docs/themes/generator", "/docs/themes/colors", "/docs/themes/tokens"]);
+    }
   });
 
   test("search puts a page named exactly like the query before pages that only contain it", () => {

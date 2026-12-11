@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import Link from "next/link";
+import { IntentLink as Link } from "../layout/intent-link";
 
 import { Icon } from "@/components/okui/icon";
 
@@ -16,7 +16,8 @@ import { PlannedList } from "../mdx/page-lists";
 import { PageContent } from "../mdx/page-content";
 import { LazyExample } from "../mdx/lazy-example";
 import { LazyMarquee, LazyMarqueeGroup } from "./band-lazy";
-import { Dock, InstallLine, Wall, type WallCell } from "./studio";
+import type { WallCell } from "./studio";
+import { LazyDock, LazyInstallLine, LazyWall } from "./studio-lazy";
 import { HeroGlow } from "./hero-glow";
 import { HomeLook } from "./home-look";
 
@@ -91,7 +92,7 @@ export function HomePage({ page }: { page: Page }) {
               </Link>
             </div>
           </div>
-          <Wall locale={locale} cells={cells} />
+          <LazyWall locale={locale} cells={cells} />
           <p className="hero-works">
             <span>{m.worksWith}</span>
             <span dir="ltr" className="hero-works-list">
@@ -136,7 +137,7 @@ export function HomePage({ page }: { page: Page }) {
           <div className="prose ok-text">
             <PageContent page={page} />
           </div>
-          <InstallLine locale={locale} />
+          <LazyInstallLine locale={locale} />
           <div className="hero-actions">
             <Link href={localePath(locale, "/docs/installation")} className={BUTTON_PRIMARY}>
               {m.readInstallation}
@@ -146,7 +147,7 @@ export function HomePage({ page }: { page: Page }) {
             </Link>
           </div>
         </section>
-        <Dock locale={locale} />
+        <LazyDock locale={locale} />
       </SiteFrame>
     </HomeLook>
   );

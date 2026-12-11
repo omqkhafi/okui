@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import Link from "next/link";
+import { IntentLink as Link } from "../layout/intent-link";
 import { Children, isValidElement, type ComponentProps, type ReactNode } from "react";
 
 import type { Page } from "../../_lib/content";
@@ -9,15 +9,19 @@ import { Callout } from "./callout";
 import { CodeBlock } from "./code-block";
 import { ComponentPreview } from "./component-preview";
 import { FileList } from "./file-list";
+import {
+  ColorFormat,
+  ColorPalettes,
+  MicroLab,
+  MorphLab,
+  MorphSequence,
+  SoundLibrary,
+  ThemeGenerator,
+} from "./lazy-labs";
 import { InstallBlock } from "./install-block";
-import { ColorFormat, ColorPalettes } from "./color-palettes";
 import { PlannedList, Related, SectionPages } from "./page-lists";
-import { MicroLab } from "./micro-lab";
 import { MicroTable, MicroUses, MorphTokens, MorphUses } from "./micro-tables";
-import { MorphLab, MorphSequence } from "./morph-lab";
 import { ShadowLayers, ShadowScale, ShadowTokens, ShadowUses } from "./shadow-scale";
-import { SoundLibrary } from "./sound-library";
-import { ThemeGenerator } from "./theme-generator";
 import { ThemeTokens } from "./theme-tokens";
 import { PropsTable } from "./props-table";
 import { Steps } from "./steps";

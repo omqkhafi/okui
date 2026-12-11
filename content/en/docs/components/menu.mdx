@@ -421,6 +421,7 @@ A link has a title and, in a `data-slot="hint"` element, a hint under it. A pane
 | `variant`              | `"outline" \| "soft" \| "bare"` | `"outline"`       | The look of the panels, as the popup of a Menu has.                                                                                                                                                  |
 | `viewport`             | `boolean \| placement`          | `true`            | One viewport for every panel. `false` gives each its own popup. An object sets its `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding` and `anchor`. A nested menu has none by default. |
 | `indicator`            | `boolean \| { followHover }`    | `false`           | A line under the open trigger or the current link. `followHover` also follows the pointer.                                                                                                           |
+| `glide`                | `boolean`                       | `true`            | One highlight that glides between the links of a panel as the pointer or the keyboard moves, and fades out when it leaves. `false` gives each link a plain background.                               |
 | `controller`           | `NavigationMenuController`      | none              | Opens, closes and focuses the menu from anywhere.                                                                                                                                                    |
 | `container`            | `Element`                       | in place          | Renders the panels somewhere else, for an iframe or a shadow root.                                                                                                                                   |
 
@@ -488,6 +489,12 @@ The viewport opens below the open trigger, lined up with its start, and flips an
 
 <ComponentPreview name="menu/nav-indicator" />
 
+### Gliding highlight {/* #nav-glide */}
+
+Pointing at a link in a panel, or moving the keyboard focus to it, highlights it. The highlight is one surface that glides from link to link, taking the height of each (a link with a hint is taller), fades in where the first link is and fades out when the pointer and the focus both leave the panel. The pointer and the keyboard share it: the one that moved last decides where it is. The link of the current page keeps a lighter fill of its own, so it still reads while another link is highlighted. `glide={false}` turns it off and gives each link its plain background; so does `prefers-reduced-motion: reduce`.
+
+<ComponentPreview name="menu/nav-glide" />
+
 ### Controlled {/* #nav-controlled */}
 
 `value` with `onValueChange` controls which item is open. Every change carries a reason, and `details.cancel()` refuses it.
@@ -521,6 +528,8 @@ The panels follow `variant`, as the popup of a Menu does.
 ### How it moves and what it reads {/* #nav-motion */}
 
 The viewport grows from its trigger with the popup's scale and fade over `--ok-dur-menu`, and transitions its width, height and place as it follows the open item. A panel that gives way to another slides out the way the other comes in, 3rem along the line, and `--ok-dir` turns that around in right-to-left pages. Under reduced motion `--ok-dur-menu` is 1ms, so panels switch and close at once.
+
+The highlight of a panel travels on the same `--ok-dur-menu` and `--ok-ease-out`, as a translate and a size, so it is measured from layout and a panel that is scaling or sliding in does not throw it off; its inline position is mirrored in right-to-left pages. Under reduced motion it is not drawn, and each link shows its own plain background. Its color is the text color at 9%, the same in the light and the dark theme and in every `variant`, because `accent` is the panel's own fill in the soft look.
 
 Tab moves through the triggers and links in order. Enter or Space on a trigger opens its panel and leaves focus on the trigger, and Tab from an open trigger moves into the panel, wherever it renders. Escape closes the panel and returns focus to its trigger, and focus leaving the navigation closes it. Along the bar the arrow keys move between the items (Up and Down in a vertical menu), reversed in right-to-left text; Home and End go to the first and last, and Down opens a trigger's panel and moves into it. In a panel the arrow keys move between the links. Touch screens have no hover: a tap opens a panel and another tap closes it.
 

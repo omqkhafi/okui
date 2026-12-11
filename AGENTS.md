@@ -136,6 +136,15 @@ How the docs are read by answer engines and by coding agents. All of it is gener
 - Every docs page lives under `/docs` (`content/<locale>/docs/`, `/en/docs/components/button`); only the home page is outside it. The addresses from before the move (`/en/components/button`, `/en/installation`, their `.md` twins) are permanent redirects in `next.config.ts`; a new top-level docs section needs no redirect.
 - A new docs page needs no AEO work: it gets its twin, its `llms.txt` line, its JSON-LD, its hreflang links and its sitemap entry from the content.
 
+## Site performance
+
+What keeps the docs site fast, so a change does not undo it.
+
+- Every docs page and the home page are one route (`app/<locale>/[[...slug]]`), so a client component imported by a server component in that graph lands in the script list of every page. A client component that only some pages draw (a lab, a generator, the home studio, the Marquee) is loaded through a client file that calls `next/dynamic` (`app/_components/mdx/lazy-labs.tsx`, `app/_components/home/studio-lazy.tsx`, `band-lazy.tsx`). It still renders on the server. Check with `bun run build && bun run report:js` (the same list for every page is expected; compare the totals).
+- Links on the site are `IntentLink` (`app/_components/layout/intent-link.tsx`), which prefetches on pointer, focus or touch and never when scrolled into view. The sidebar lists every page, and the default prefetch fetched the full data of a screenful of them on each page view.
+- The sidebar element is made once per page and passed to both the column and the header's drawer (`nav` on `SiteFrame`), so it is serialized once.
+- In development `getPages` is cached against file modification times (`app/_lib/content.ts`); a page asks for the list many times, and parsing every MDX file on each call made a request take half a minute. Do not read `content/` per call.
+
 ## Pull requests
 
 - Branch from `main`; never commit on `main`.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import Link from "next/link";
+import { IntentLink as Link } from "../layout/intent-link";
 
 import { getPageByPath, type Group, type Page } from "../../_lib/content";
 import { localePath, type Locale } from "../../_lib/locale";

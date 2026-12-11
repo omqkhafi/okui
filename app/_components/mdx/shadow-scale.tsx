@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The live parts of the Shadows page. Every number comes from foundation.css through
 // `app/_lib/shadows.ts`, so what is drawn and listed here is what ships.
-import Link from "next/link";
+import { IntentLink as Link } from "../layout/intent-link";
 import type { CSSProperties, ReactNode } from "react";
 
 import { getPageByPath } from "../../_lib/content";

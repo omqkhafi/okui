@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { GithubIcon } from "@hugeicons/core-free-icons";
-import Link from "next/link";
+import { IntentLink as Link } from "./intent-link";
 
 import { Icon } from "@/components/okui/icon";
 

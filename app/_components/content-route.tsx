@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // What app/<locale>/[[...slug]]/page.tsx, and not-found.tsx do, once for both locales.
 import type { Metadata } from "next";
-import Link from "next/link";
+import { IntentLink as Link } from "./layout/intent-link";
 import { notFound } from "next/navigation";
 
 import { getPage, getPages } from "../_lib/content";

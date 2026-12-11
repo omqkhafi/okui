@@ -609,3 +609,73 @@ test.describe("examples are loaded per page", () => {
     );
   });
 });
+
+test.describe("header menu", () => {
+  for (const [locale, name, rtl] of [
+    ["en", "Docs", false],
+    ["ar", /^التوثيق$/, true],
+  ] as const) {
+    test(`${locale}: one highlight glides between the links of the panel, by pointer and by keyboard`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await open(page, `/${locale}/docs`);
+      await header(page).locator(".site-nav").getByRole("button", { name }).click();
+      const bar = page.locator('[data-slot="navigation-menu-glide-bar"]');
+      const rows = page.locator("[data-glide-row]");
+      await expect(rows.nth(1)).toBeVisible();
+      // Before the pointer is on a link there is no highlight.
+      await expect(bar).not.toHaveAttribute("data-on", "");
+      await rows.nth(1).hover();
+      await expect(bar).toHaveAttribute("data-on", "");
+      const place = async (index: number) => {
+        const row = (await rows.nth(index).boundingBox())!;
+        await expect
+          .poll(async () => {
+            const box = (await bar.boundingBox())!;
+            return [
+              Math.abs(box.y - row.y) < 1.5,
+              Math.abs(box.height - row.height) < 1.5,
+              Math.abs(box.x - row.x) < 1.5,
+              Math.abs(box.width - row.width) < 1.5,
+            ];
+          })
+          .toEqual([true, true, true, true]);
+      };
+      await place(1);
+      await rows.nth(3).hover();
+      await place(3);
+      // The bar is painted: the row is not what shows the highlight.
+      expect(await bar.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toBe(
+        "rgba(0, 0, 0, 0)",
+      );
+      expect(await rows.nth(3).evaluate((node) => getComputedStyle(node).backgroundColor)).toBe(
+        "rgba(0, 0, 0, 0)",
+      );
+      // The keyboard moves it too, and it follows the direction of the page.
+      await rows.nth(3).focus();
+      await page.keyboard.press("ArrowUp");
+      await place(2);
+      expect(await bar.evaluate((node) => getComputedStyle(node).direction)).toBe(
+        rtl ? "rtl" : "ltr",
+      );
+      // Leaving the panel fades it out.
+      await page.mouse.move(5, 400);
+      await page.keyboard.press("Escape");
+    });
+
+    test(`${locale}: with reduced motion there is no bar, and a link has its own background when pointed at`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, `/${locale}/docs`);
+      await header(page).locator(".site-nav").getByRole("button", { name }).click();
+      const rows = page.locator("[data-glide-row]");
+      await rows.nth(2).hover();
+      await expect(page.locator('[data-slot="navigation-menu-glide-bar"]')).toBeHidden();
+      await expect
+        .poll(() => rows.nth(2).evaluate((node) => getComputedStyle(node).backgroundColor))
+        .not.toBe("rgba(0, 0, 0, 0)");
+    });
+  }
+});

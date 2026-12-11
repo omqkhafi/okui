@@ -16,7 +16,12 @@ export function ScrollKeeper({ children, className }: { children: ReactNode; cla
     const saved = Number(sessionStorage.getItem(KEY));
     if (saved > 0) element.scrollTop = saved;
     else element.querySelector("[aria-current=page]")?.scrollIntoView({ block: "center" });
-    const save = () => sessionStorage.setItem(KEY, String(element.scrollTop));
+    // While the list is filtered it is shorter, and the browser moves the position to fit it. That
+    // is not where the reader was, so it is not stored; the list puts the old one back.
+    const save = () => {
+      if (element.querySelector("[data-filtering]")) return;
+      sessionStorage.setItem(KEY, String(element.scrollTop));
+    };
     element.addEventListener("scroll", save, { passive: true });
     return () => element.removeEventListener("scroll", save);
   }, []);

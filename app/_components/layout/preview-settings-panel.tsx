@@ -57,7 +57,7 @@ import {
   type Shape,
 } from "../../_lib/preview-settings";
 
-import { SoundVolume } from "./sound-toggle";
+import { SoundVolume } from "./sound-volume";
 
 const capital = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
 const SAME = "same";

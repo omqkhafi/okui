@@ -23,7 +23,6 @@ const en = {
   groups: {
     introduction: "Introduction",
     components: "Components",
-    themes: "Themes",
     about: "About",
   },
   overview: "Overview",
@@ -53,6 +52,10 @@ const en = {
   searchFailed: "The search index could not be loaded.",
   searchCount: "results",
   closeSearch: "Close search",
+  // The field above the sidebar list, which filters it
+  filterLabel: "Filter the pages",
+  filterPlaceholder: "Filter pages",
+  filterEmpty: "No pages match",
   closeSettings: "Close settings",
   // Page chrome
   copyPage: "Copy page",
@@ -296,7 +299,7 @@ const ar: SiteMessages = {
     feedback: "التنبيهات والتحميل",
     overlays: "الطبقات المنبثقة",
   },
-  groups: { introduction: "مقدمة", components: "المكوّنات", themes: "السمات", about: "حول" },
+  groups: { introduction: "مقدمة", components: "المكوّنات", about: "حول" },
   overview: "نظرة عامة",
   available: "المتاح",
   soon: "قريبًا",
@@ -323,6 +326,9 @@ const ar: SiteMessages = {
   searchFailed: "تعذّر تحميل فهرس البحث.",
   searchCount: "نتيجة",
   closeSearch: "إغلاق البحث",
+  filterLabel: "تصفية الصفحات",
+  filterPlaceholder: "تصفية الصفحات",
+  filterEmpty: "لا صفحات تطابق",
   closeSettings: "إغلاق الإعدادات",
   copyPage: "نسخ الصفحة",
   copiedPage: "تم نسخ الصفحة",

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-import Link from "next/link";
+import type { ReactNode } from "react";
+
+import { IntentLink as Link } from "./intent-link";
 
 import { localePath, otherLocale, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
@@ -46,7 +48,19 @@ function mainNav(locale: Locale, current?: string): NavItem[] {
  * preview settings.
  * `current` is the locale-free path of the page, so the header knows where the reader is.
  */
-export function SiteHeader({ locale, current }: { locale: Locale; current?: string }) {
+export function SiteHeader({
+  locale,
+  current,
+  nav,
+}: {
+  locale: Locale;
+  current?: string;
+  /**
+   * The navigation the drawer holds. A page that draws the same navigation in its own column
+   * passes the one element to both places: the server sends an element used twice once.
+   */
+  nav?: ReactNode;
+}) {
   const m = siteMessages[locale];
   const other = otherLocale(locale);
   return (
@@ -57,7 +71,7 @@ export function SiteHeader({ locale, current }: { locale: Locale; current?: stri
       <div className="site-header-bar">
         <div className="site-header-inner">
           <MobileNav label={m.menu} closeLabel={m.closeMenu} className={HEADER_ICON}>
-            <SidebarNav locale={locale} current={current} label={m.docsNav} />
+            {nav ?? <SidebarNav locale={locale} current={current} label={m.docsNav} />}
           </MobileNav>
           <Link
             href={localePath(locale, "/")}

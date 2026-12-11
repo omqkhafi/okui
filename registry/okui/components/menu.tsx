@@ -658,6 +658,7 @@ type NavContextValue = {
   variant: FieldVariant;
   orientation: "horizontal" | "vertical";
   viewport: boolean;
+  glide: boolean;
 };
 
 const NavContext = React.createContext<NavContextValue | null>(null);
@@ -692,6 +693,28 @@ const NAV_PANEL_POPUP = "overflow-y-auto";
 const NAV_PAD =
   "[--ok-menu-inset:2.125rem] [--ok-menu-pad:0.375rem] [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_li]:m-0";
 
+// The highlight of a row in a panel: the text color at a low strength over whatever the panel is.
+// Not `accent`, which is a fixed gray that is the panel's own ground in the soft look (the panel is
+// `secondary`) and a hair off it in the dark theme, so pointing at a row changed nothing. A mix of the
+// foreground is a step above any ground in the light and the dark theme and in every look. The
+// row that is the current page keeps half of it, so it still reads while another row is pointed at.
+const NAV_HL = "[--nav-hl:color-mix(in_oklab,var(--foreground)_9%,transparent)]";
+
+// The gliding highlight of a panel: one surface that moves between its rows, on the timing of the
+// menu (--ok-dur-menu is 1ms under reduced motion, and the bar is hidden there, so the rows keep
+// their own plain background). It sits in the panel and scrolls with it. Its position and size are
+// translate, width and height, set from the row it is on; the inline offset is negative in RTL
+// because the bar is pinned to the start edge. `data-instant` places it with no travel, as the
+// first placement after it has been hidden is, and `data-on` shows it.
+const NAV_GLIDE_BAR = [
+  "pointer-events-none absolute start-0 top-0 z-0 rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] bg-(--nav-hl) opacity-0",
+  "transition-[translate,width,height,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) data-instant:transition-[opacity] data-on:opacity-100 motion-reduce:hidden",
+].join(" ");
+
+// The host of the bar wraps the panel's links. While the glide is on (and motion is allowed) the
+// rows draw no highlight of their own, so the bar is the only one; with reduced motion they do.
+const NAV_GLIDE_HOST = "group/glide relative motion-safe:[--nav-row-hover:transparent]";
+
 // What a trigger or a top-level link looks like: a flat button of the bar that fills while hovered
 // or open. Inside a panel (a nested menu) it is a row of that panel instead.
 const NAV_ITEM = [
@@ -703,13 +726,15 @@ const NAV_ITEM = [
 const NAV_ITEM_BAR =
   "h-9 rounded-(--ok-radius-control) px-3 group-data-[orientation=vertical]/list:flex-1 group-data-[orientation=vertical]/list:justify-between";
 
-const NAV_ITEM_ROW =
-  "min-h-8 flex-1 justify-between rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-1.5";
+const NAV_ITEM_ROW = [
+  "relative min-h-8 flex-1 justify-between rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-1.5",
+  "hover:bg-[var(--nav-row-hover,var(--nav-hl))] hover:text-foreground focus-visible:bg-[var(--nav-row-hover,var(--nav-hl))] data-open:bg-(--nav-hl) data-open:text-foreground",
+].join(" ");
 
 // A link in a panel: a row with a title and, under it, a hint. A link with an icon puts it first.
 const NAV_LINK = [
   "ok-text flex items-center gap-2 rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-2 text-sm leading-snug font-medium text-popover-foreground no-underline outline-none select-none ok-focus-ring",
-  "hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground data-current:bg-accent data-current:text-accent-foreground",
+  "relative hover:bg-[var(--nav-row-hover,var(--nav-hl))] focus-visible:bg-[var(--nav-row-hover,var(--nav-hl))] data-current:bg-[color-mix(in_oklab,var(--nav-hl)_55%,transparent)]",
   "[&:has([data-slot=hint])]:flex-col [&:has([data-slot=hint])]:items-start [&:has([data-slot=hint])]:gap-0.5",
   "group-data-has-icons/panel:[&:not([data-has-icon])]:ps-(--ok-menu-inset)",
   "[&_svg]:size-4 [&_svg]:shrink-0",
@@ -745,6 +770,12 @@ type NavigationMenuProps<T extends string = string> = Omit<
   viewport?: boolean | NavViewportOptions;
   /** A line under the open trigger, or under the current page's link while every panel is closed. `{ followHover: true }` also follows the pointer. */
   indicator?: boolean | { followHover?: boolean };
+  /**
+   * `true` (the default) draws one highlight that glides between the links of a panel as the pointer
+   * or the keyboard focus moves, and fades out when it leaves; `false` gives every link a plain
+   * background of its own. A person who asks for less motion gets the plain background either way.
+   */
+  glide?: boolean;
 };
 
 /**
@@ -760,6 +791,7 @@ function NavigationMenu<T extends string = string>({
   variant: own,
   viewport,
   indicator = false,
+  glide = true,
   orientation,
   children,
   "aria-label": ariaLabel,
@@ -774,8 +806,13 @@ function NavigationMenu<T extends string = string>({
   const placement = typeof viewport === "object" ? viewport : undefined;
   const vertical = orientation === "vertical";
   const value = React.useMemo<NavContextValue>(
-    () => ({ variant, orientation: vertical ? "vertical" : "horizontal", viewport: withViewport }),
-    [variant, vertical, withViewport],
+    () => ({
+      variant,
+      orientation: vertical ? "vertical" : "horizontal",
+      viewport: withViewport,
+      glide,
+    }),
+    [variant, vertical, withViewport, glide],
   );
   const extras = (
     <>
@@ -791,7 +828,7 @@ function NavigationMenu<T extends string = string>({
           collisionPadding={8}
           {...placement}
           data-variant={variant}
-          className={cn(NAV_VIEWPORT, NAV_PAD, POPUP_VARIANT[variant])}
+          className={cn(NAV_VIEWPORT, NAV_PAD, NAV_HL, POPUP_VARIANT[variant])}
         />
       ) : null}
     </>
@@ -806,7 +843,12 @@ function NavigationMenu<T extends string = string>({
         }
         aria-labelledby={labelledBy}
         {...props}
-        className={cn("relative", nested ? "flex w-full" : "inline-flex max-w-full", className)}
+        className={cn(
+          "relative",
+          NAV_HL,
+          nested ? "flex w-full" : "inline-flex max-w-full",
+          className,
+        )}
       >
         {around(children, undefined, extras)}
       </NavigationMenuPrimitive>
@@ -886,11 +928,137 @@ function NavigationMenuTrigger({
   ) : undefined;
   return (
     <NavigationMenuTriggerPrimitive
+      {...(inPanel ? { "data-glide-row": "" } : {})}
       {...props}
       className={cn(NAV_ITEM, inPanel ? NAV_ITEM_ROW : NAV_ITEM_BAR, className)}
     >
       {around(children, undefined, arrow)}
     </NavigationMenuTriggerPrimitive>
+  );
+}
+
+// The bar of a panel follows the row that is pointed at or that has the keyboard focus, whichever
+// moved last. It reads rows off the DOM (`data-glide-row`) from events that bubble to the host, so
+// links the page draws itself and nested menus work, and it measures with offsets, which a scale
+// or a slide of the panel does not change. The first placement after it was hidden has no travel,
+// so it fades in where the row is instead of sliding in from where it last was.
+function useNavGlide(enabled: boolean) {
+  const host = React.useRef<HTMLDivElement>(null);
+  const bar = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => {
+    const root = host.current;
+    const glide = bar.current;
+    if (!enabled || !root || !glide) return;
+    let hovered: HTMLElement | null = null;
+    let focused: HTMLElement | null = null;
+    let shown: HTMLElement | null = null;
+    const rowOf = (target: EventTarget | null) => {
+      if (!(target instanceof Element)) return null;
+      const row = target.closest<HTMLElement>("[data-glide-row]");
+      if (!row || row.closest('[data-slot="navigation-menu-glide"]') !== root) return null;
+      return row.hasAttribute("data-disabled") ? null : row;
+    };
+    const place = (row: HTMLElement) => {
+      let x = 0;
+      let y = 0;
+      let node: HTMLElement | null = row;
+      while (node && node !== root) {
+        x += node.offsetLeft;
+        y += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+      if (node !== root) return false;
+      const rtl = getComputedStyle(root).direction === "rtl";
+      const inline = rtl ? root.clientWidth - (x + row.offsetWidth) : x;
+      glide.style.translate = `${rtl ? -inline : inline}px ${y}px`;
+      glide.style.width = `${row.offsetWidth}px`;
+      glide.style.height = `${row.offsetHeight}px`;
+      return true;
+    };
+    const show = (row: HTMLElement | null) => {
+      shown = row;
+      if (!row) {
+        glide.removeAttribute("data-on");
+        return;
+      }
+      const fresh = !glide.hasAttribute("data-on");
+      if (fresh) glide.setAttribute("data-instant", "");
+      if (!place(row)) {
+        glide.removeAttribute("data-on");
+        return;
+      }
+      if (fresh) {
+        // Reading the layout commits the position with no travel, then the fade can start.
+        void glide.offsetWidth;
+        glide.removeAttribute("data-instant");
+        glide.setAttribute("data-on", "");
+      }
+    };
+    // A browser fires `pointerover` again when the layout moves under a pointer that is resting,
+    // such as a panel sliding in or a row scrolling; while the keyboard has the focus, that is not
+    // the person pointing, so a pointer that has not moved leaves the bar where the focus put it.
+    let lastX = Number.NaN;
+    let lastY = Number.NaN;
+    const over = (event: PointerEvent) => {
+      const moved = event.screenX !== lastX || event.screenY !== lastY;
+      lastX = event.screenX;
+      lastY = event.screenY;
+      if (event.pointerType === "touch" || (!moved && focused)) return;
+      const row = rowOf(event.target);
+      if (!row) return;
+      hovered = row;
+      if (row !== shown) show(row);
+    };
+    const leave = () => {
+      hovered = null;
+      show(focused);
+    };
+    const focusIn = (event: FocusEvent) => {
+      const row = rowOf(event.target);
+      if (!row || !row.matches(":focus-visible")) return;
+      focused = row;
+      show(row);
+    };
+    const focusOut = (event: FocusEvent) => {
+      if (rowOf(event.target) !== focused) return;
+      focused = null;
+      show(hovered);
+    };
+    const resize = new ResizeObserver(() => {
+      if (shown && glide.hasAttribute("data-on")) place(shown);
+    });
+    resize.observe(root);
+    root.addEventListener("pointerover", over);
+    root.addEventListener("pointerleave", leave);
+    root.addEventListener("focusin", focusIn);
+    root.addEventListener("focusout", focusOut);
+    return () => {
+      resize.disconnect();
+      root.removeEventListener("pointerover", over);
+      root.removeEventListener("pointerleave", leave);
+      root.removeEventListener("focusin", focusIn);
+      root.removeEventListener("focusout", focusOut);
+    };
+  }, [enabled]);
+  return { host, bar };
+}
+
+// The wrapper of a panel's links that holds the bar. The hook lives here, not in the panel, because
+// the panel's content is only in the page while it is open: the listeners need the host to exist.
+function NavGlideHost({ glide, children }: { glide: boolean; children?: React.ReactNode }) {
+  const { host, bar } = useNavGlide(glide);
+  return (
+    <div ref={host} data-slot="navigation-menu-glide" className={cn(NAV_GLIDE_HOST, NAV_HL)}>
+      {glide ? (
+        <span
+          ref={bar}
+          aria-hidden="true"
+          data-slot="navigation-menu-glide-bar"
+          className={NAV_GLIDE_BAR}
+        />
+      ) : null}
+      {children}
+    </div>
   );
 }
 
@@ -914,8 +1082,11 @@ function NavigationMenuContent({ className, children, ...props }: NavigationMenu
   const nav = React.useContext(NavContext);
   const variant = nav?.variant ?? "outline";
   const inViewport = nav?.viewport ?? true;
+  const glide = nav?.glide ?? true;
   const wrap = (node: React.ReactNode) => (
-    <PanelContext.Provider value={true}>{node}</PanelContext.Provider>
+    <PanelContext.Provider value={true}>
+      <NavGlideHost glide={glide}>{node}</NavGlideHost>
+    </PanelContext.Provider>
   );
   return (
     <NavigationMenuContentPrimitive
@@ -954,6 +1125,7 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuLinkProps) {
   const inPanel = React.useContext(PanelContext);
   return (
     <NavigationMenuLinkPrimitive
+      {...(inPanel ? { "data-glide-row": "" } : {})}
       {...props}
       className={cn(
         inPanel ? NAV_LINK : cn(NAV_ITEM, NAV_ITEM_BAR),
