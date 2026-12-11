@@ -23,6 +23,7 @@ import * as React from "react";
 import { Button, buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
+import { SURFACE_LOOK, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import type { CalendarSystemName } from "@/lib/okui/calendar-system";
 import { SIZE, SelectionGlide, dayMarks, type CalendarSize } from "@/lib/okui/calendar-look";
@@ -249,8 +250,7 @@ function CalendarBody({
 }
 
 // The card the calendar sits on: as round as a surface, with room around the header and the days.
-const SURFACE =
-  "rounded-(--ok-radius-surface-lg) border border-border bg-card p-4 text-card-foreground";
+const SURFACE = "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground";
 
 // Today as an ISO date, in the time zone the calendar counts by.
 function todayIso(today?: string, timeZone?: string) {
@@ -276,6 +276,11 @@ type CalendarProps = Omit<
     calendar?: "gregorian" | CalendarSystemName;
     /** Drops the card: its border, fill and padding, for a calendar that sits in one of your own. */
     bare?: boolean;
+    /**
+     * The look of the card: `outline` (an edge), `soft` (no edge, a deeper shadow) or `bare` (no
+     * box, the padding stays). Left out, it takes the look of the nearest `FieldLookProvider`.
+     */
+    variant?: FieldVariant;
     className?: string;
   };
 
@@ -294,12 +299,14 @@ function Calendar({
   calendar = "gregorian",
   fixedWeeks = true,
   bare = false,
+  variant,
   className,
   ...props
 }: CalendarProps) {
   const language = useLocale();
+  const look = useFieldLook({ variant }).variant;
   const [own] = React.useState(() => createCalendarController());
-  const surface = bare ? undefined : SURFACE;
+  const surface = bare ? undefined : cn(SURFACE, SURFACE_LOOK[look]);
   // Choosing a day answers with a sound if the page has a provider.
   const handleValueChange = useSelectFeedback(
     props.onValueChange as ((...args: unknown[]) => unknown) | undefined,

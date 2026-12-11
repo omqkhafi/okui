@@ -23,9 +23,12 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
+"use client";
+
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { cn } from "@/lib/utils";
 
 // Class names are written out in full: Tailwind finds classes by reading the source.
@@ -50,6 +53,8 @@ const cardVariants = cva(
       variant: {
         default: "border-border bg-card shadow-xs",
         muted: "border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
+        soft: "border-transparent bg-card shadow-md",
+        bare: "border-transparent bg-transparent shadow-none",
       },
       // Hover and press belong to a card the whole card answers to. The card is never focusable:
       // the control inside it is, and the card shows the ring while that control has keyboard focus.
@@ -83,7 +88,11 @@ type CardProps = Omit<React.ComponentProps<"div">, "className"> & {
   className?: string;
   /** `default` pads with 24 px, `sm` with 16 px: the `--card-spacing` of the card. */
   size?: NonNullable<CardVariants["size"]>;
-  /** `muted` is a quiet fill with no edge. */
+  /**
+   * `default` has an edge and a light shadow, `muted` is a quiet fill with no edge, `soft` has no
+   * edge and a deeper shadow in its place, and `bare` has no box at all. Left out, the card takes
+   * the look the nearest `FieldLookProvider` sets (`outline` is `default`).
+   */
   variant?: NonNullable<CardVariants["variant"]>;
   /**
    * The whole card answers to the pointer: a stronger edge and a shadow on hover, and a small
@@ -107,11 +116,13 @@ type CardProps = Omit<React.ComponentProps<"div">, "className"> & {
 function Card({
   className,
   size = "default",
-  variant = "default",
+  variant: own,
   interactive = false,
   selected,
   ...props
 }: CardProps) {
+  const look = useFieldLook({}).variant;
+  const variant = own ?? (look === "outline" ? "default" : look);
   return (
     <div
       data-slot="card"
