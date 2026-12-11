@@ -108,6 +108,68 @@ describe("theme generator: every base and accent", () => {
   });
 });
 
+// The light theme is layered: a raised surface is lighter than the page, a field fill is darker than
+// both, and the grays that carry meaning keep a margin over the contrast the theme promises.
+describe("theme generator: the light layers", () => {
+  const lightness = (tokens: Tokens, name: string) => parseOklchString(tokens[name]!)!.l;
+  const themes = [
+    ...BASE_NAMES.map((name) => ({ name, base: { kind: "palette", name } as const })),
+    { name: "tint 150", base: { kind: "tint", hue: 150, chroma: 0.04 } as const },
+    { name: "tint 30", base: { kind: "tint", hue: 30, chroma: 0.04 } as const },
+  ];
+
+  for (const { name, base } of themes) {
+    const light = generateTheme({ base, accent: { kind: "base" } }).light;
+
+    test(`${name}: card and menu are raised above the page, and the fills sit below both`, () => {
+      const step = (higher: string, lower: string) =>
+        lightness(light, higher) - lightness(light, lower);
+      expect(step("card", "background")).toBeGreaterThanOrEqual(0.02);
+      expect(step("popover", "background")).toBeGreaterThanOrEqual(0.02);
+      // A field fill is seen on the page and, more, on a card.
+      expect(step("background", "muted")).toBeGreaterThanOrEqual(0.03);
+      expect(step("card", "muted")).toBeGreaterThanOrEqual(0.055);
+      expect(step("card", "secondary")).toBeGreaterThanOrEqual(0.045);
+      expect(step("background", "secondary")).toBeGreaterThanOrEqual(0.02);
+      expect(step("background", "accent")).toBeGreaterThanOrEqual(0.03);
+      // The sidebar is its own step, below the page.
+      expect(step("background", "sidebar")).toBeGreaterThanOrEqual(0.01);
+      // The hairline is darker than every fill, so a border on a fill still shows.
+      expect(step("muted", "border")).toBeGreaterThanOrEqual(0.025);
+      expect(step("card", "border")).toBeGreaterThanOrEqual(0.08);
+    });
+
+    test(`${name}: the grays that carry meaning keep a margin`, () => {
+      const surfaces = ["background", "card", "popover", "muted", "secondary", "accent"];
+      for (const surface of surfaces) {
+        // Secondary text: 5:1 where the promise is 4.5:1.
+        expect(ratio(light, "muted-foreground", surface)).toBeGreaterThanOrEqual(5);
+        // The edge of a control and the focus ring: 3.5:1 and 3.1:1 where the promise is 3:1.
+        expect(ratio(light, "border-strong", surface)).toBeGreaterThanOrEqual(3.5);
+        expect(ratio(light, "ring", surface)).toBeGreaterThanOrEqual(3.1);
+      }
+      // Tone text on the two surfaces it is most often set on.
+      for (const tone of ["success", "warning", "info", "danger", "destructive"]) {
+        for (const surface of ["card", "muted"]) {
+          expect(ratio(light, tone, surface)).toBeGreaterThanOrEqual(4.8);
+        }
+      }
+    });
+  }
+
+  test("the hairline decorates only: it is far below what a control edge needs", () => {
+    const light = generateTheme(DEFAULT_CHOICE).light;
+    expect(ratio(light, "border", "card")).toBeLessThan(1.5);
+    expect(ratio(light, "border-strong", "card")).toBeGreaterThanOrEqual(UI_CONTRAST);
+  });
+
+  test("the dark theme keeps its own order: the page is the lowest and the card is above it", () => {
+    const dark = generateTheme(DEFAULT_CHOICE).dark;
+    expect(lightness(dark, "card")).toBeGreaterThan(lightness(dark, "background"));
+    expect(lightness(dark, "muted")).toBeGreaterThan(lightness(dark, "card"));
+  });
+});
+
 describe("theme generator: colors of your own", () => {
   const extremes = [
     "#000000",
@@ -230,7 +292,7 @@ describe("theme CSS output", () => {
     expect(css).toContain(".dark {");
     expect(css).toContain("@theme inline {");
     expect(css).toContain("--color-danger: var(--danger);");
-    expect(css).toContain("--border-strong: oklch(0.6 0 0);");
+    expect(css).toContain("--border-strong: oklch(0.58 0 0);");
   });
 
   test("hex, rgb and hsl write the same colors in the other formats", () => {

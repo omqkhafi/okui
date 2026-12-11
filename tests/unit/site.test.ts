@@ -664,7 +664,7 @@ describe("site source", () => {
   test(".light is derived from the :root block of the shipped theme", () => {
     const css = lightScopeCss();
     expect(css.startsWith(".light{")).toBe(true);
-    expect(css).toContain("--background: oklch(1 0 0)");
+    expect(css).toContain("--background: oklch(0.98 0 0)");
     expect(css).not.toContain("--ok-");
   });
 });

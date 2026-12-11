@@ -5,8 +5,14 @@
 // lightness it has in the neutral theme and takes its chroma and hue from the base, so the neutral
 // theme comes out exactly as shipped. Colors that must be read or seen are then nudged until they
 // pass the contrast the theme promises: 4.5:1 for text, 3:1 for the focus ring and the border of a
-// control. Nothing here depends on the DOM, so the docs site, the registry build, the route that
-// serves custom themes and the tests all call it.
+// control, each fitted a little past the promise. Nothing here depends on the DOM, so the docs site,
+// the registry build, the route that serves custom themes and the tests all call it.
+//
+// The light theme is layered, as the dark one is: a surface that is raised (a card, a menu) is
+// lighter than the page it stands on, and a field fill is darker than both, so the three read apart
+// even where there is no edge. The steps, in lightness, are the page 0.98, a raised surface 1, the
+// secondary fill 0.95, the muted and accent fill 0.935, the hairline 0.91. A hairline only decorates:
+// what a control must show (its edge, the focus ring) is border-strong and ring, never border.
 import {
   contrastRatio,
   parseHex,
@@ -52,7 +58,7 @@ type Role = readonly [number, Source, number, Source];
 // The lightness of each role is the neutral theme's. The step says which step of the base lends its
 // chroma and hue, so a tinted base looks tinted where the neutral one is gray.
 const ROLES: Record<string, Role> = {
-  background: [1, "white", 0.145, 950],
+  background: [0.98, 50, 0.145, 950],
   foreground: [0.145, 950, 0.985, 50],
   card: [1, "white", 0.205, 900],
   "card-foreground": [0.145, 950, 0.985, 50],
@@ -60,28 +66,28 @@ const ROLES: Record<string, Role> = {
   "popover-foreground": [0.145, 950, 0.985, 50],
   primary: [0.205, 900, 0.922, 200],
   "primary-foreground": [0.985, 50, 0.205, 900],
-  secondary: [0.97, 100, 0.269, 800],
+  secondary: [0.95, 200, 0.269, 800],
   "secondary-foreground": [0.205, 900, 0.985, 50],
-  muted: [0.97, 100, 0.269, 800],
-  "muted-foreground": [0.5, 500, 0.708, 400],
-  accent: [0.97, 100, 0.269, 800],
+  muted: [0.935, 200, 0.269, 800],
+  "muted-foreground": [0.47, 500, 0.708, 400],
+  accent: [0.935, 200, 0.269, 800],
   "accent-foreground": [0.205, 900, 0.985, 50],
-  border: [0.922, 200, 0.3, 800],
-  "border-strong": [0.6, 400, 0.58, 500],
-  input: [0.922, 200, 0.33, 700],
+  border: [0.91, 200, 0.3, 800],
+  "border-strong": [0.58, 400, 0.58, 500],
+  input: [0.91, 200, 0.33, 700],
   ring: [0.58, 400, 0.65, 400],
   "chart-1": [0.87, 300, 0.87, 300],
   "chart-2": [0.556, 500, 0.556, 500],
   "chart-3": [0.439, 600, 0.439, 600],
   "chart-4": [0.371, 700, 0.371, 700],
   "chart-5": [0.269, 800, 0.269, 800],
-  sidebar: [0.985, 50, 0.205, 900],
+  sidebar: [0.96, 100, 0.205, 900],
   "sidebar-foreground": [0.145, 950, 0.985, 50],
   "sidebar-primary": [0.205, 900, 0.922, 200],
   "sidebar-primary-foreground": [0.985, 50, 0.205, 900],
-  "sidebar-accent": [0.97, 100, 0.269, 800],
+  "sidebar-accent": [0.93, 200, 0.269, 800],
   "sidebar-accent-foreground": [0.205, 900, 0.985, 50],
-  "sidebar-border": [0.922, 200, 0.3, 800],
+  "sidebar-border": [0.91, 200, 0.3, 800],
   "sidebar-ring": [0.58, 400, 0.65, 400],
   // The color shadows are cast in: a dark of the base, never black, so a shadow is a deeper patch of
   // the surface under it. In dark it is darker than the page, which is all it has to be.
@@ -91,14 +97,14 @@ const ROLES: Record<string, Role> = {
 // Status colors do not follow the base or the accent: a red that means "danger" stays that red.
 const STATUS: Record<"light" | "dark", Tokens> = {
   light: {
-    destructive: "oklch(0.5 0.16 27)",
-    success: "oklch(0.5 0.12 150)",
+    destructive: "oklch(0.48 0.16 27)",
+    success: "oklch(0.49 0.12 150)",
     "success-foreground": "oklch(0.985 0 0)",
     warning: "oklch(0.5 0.1 70)",
     "warning-foreground": "oklch(0.985 0 0)",
     info: "oklch(0.5 0.12 245)",
     "info-foreground": "oklch(0.985 0 0)",
-    danger: "oklch(0.5 0.16 27)",
+    danger: "oklch(0.48 0.16 27)",
     "danger-foreground": "oklch(0.985 0 0)",
   },
   dark: {
@@ -167,6 +173,9 @@ export const TEXT_PAIRS: [string, string][] = [
   ["muted-foreground", "background"],
   ["muted-foreground", "card"],
   ["muted-foreground", "muted"],
+  ["muted-foreground", "secondary"],
+  ["muted-foreground", "accent"],
+  ["foreground", "muted"],
   ["accent-foreground", "accent"],
   ["sidebar-foreground", "sidebar"],
   ["sidebar-primary-foreground", "sidebar-primary"],
@@ -184,6 +193,11 @@ export const TEXT_PAIRS: [string, string][] = [
   ["warning", "card"],
   ["info", "card"],
   ["danger", "card"],
+  ["success", "muted"],
+  ["warning", "muted"],
+  ["info", "muted"],
+  ["danger", "muted"],
+  ["destructive", "muted"],
 ];
 
 // [foreground, background]: marks that must be seen at 3:1.
@@ -195,12 +209,15 @@ export const UI_PAIRS: [string, string][] = [
   ["border-strong", "background"],
   ["border-strong", "card"],
   ["border-strong", "muted"],
+  ["border-strong", "secondary"],
 ];
 
 export const TEXT_CONTRAST = 4.5;
 export const UI_CONTRAST = 3;
 // The accent is fitted to a little more than the promise, so rounding to three decimals and a base
-// with a little chroma never take it under.
+// with a little chroma never take it under. The grays and the tones are placed with a larger margin
+// in the roles themselves (muted text about 5:1 on its darkest surface, border-strong about 3.5:1),
+// and the fit only moves what still falls short.
 const TEXT_TARGET = 4.6;
 const UI_TARGET = 3.1;
 // How far, in hundredths of lightness, a light primary may darken to keep white text on it.
@@ -212,7 +229,8 @@ const LIGHT_SURFACE: Oklch = { l: 1, c: 0, h: 0 };
 const DARK_SURFACE: Oklch = { l: 0.145, c: 0, h: 0 };
 const NEAR_WHITE: Oklch = { l: 0.985, c: 0, h: 0 };
 const NEAR_BLACK: Oklch = { l: 0.145, c: 0, h: 0 };
-const LIGHT_MUTED: Oklch = { l: 0.97, c: 0, h: 0 };
+// The darkest surface a light control stands on: the muted fill, which is below the page and the card.
+const LIGHT_MUTED: Oklch = { l: 0.935, c: 0, h: 0 };
 const DARK_MUTED: Oklch = { l: 0.269, c: 0, h: 0 };
 const DARK_CARD: Oklch = { l: 0.205, c: 0, h: 0 };
 

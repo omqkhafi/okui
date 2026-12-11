@@ -75,10 +75,10 @@
     --ok-spinner-size: 1rem;
     --ok-spinner-speed: 700ms;
 
-    /* A placeholder is the text color at 12% over whatever it sits on, which is 1.3:1 or more
+    /* A placeholder is the text color at 13% over whatever it sits on, which is 1.3:1 or more
        against the page and a card in light and dark (a unit test computes it). The shine is the
        band that sweeps over it. */
-    --ok-skeleton: color-mix(in srgb, var(--foreground) 12%, transparent);
+    --ok-skeleton: color-mix(in srgb, var(--foreground) 13%, transparent);
     --ok-skeleton-shine: color-mix(in srgb, var(--background) 60%, transparent);
     --ok-skeleton-shimmer-speed: 1.6s;
     --ok-skeleton-pulse-speed: 2s;
