@@ -27,6 +27,7 @@ import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { useOpenFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -70,6 +71,11 @@ type PopoverProps = PressProps | HoverProps;
  * it has no Close part, shortcut, modal, sheet or focus handling of its own.
  */
 function Popover({ trigger = "press", ...props }: PopoverProps) {
+  // A popover a person opens or closes reports it to the feedback seam. A hover card does not:
+  // resting the pointer on a link is not something to answer with a sound.
+  const onOpenChange = useOpenFeedback(
+    (props as React.ComponentProps<typeof PopoverPrimitive>).onOpenChange as never,
+  );
   const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
   const value = React.useMemo(() => ({ anchor, setAnchor }), [anchor]);
   return (
@@ -78,7 +84,10 @@ function Popover({ trigger = "press", ...props }: PopoverProps) {
         {trigger === "hover" ? (
           <HoverCardPrimitive {...(props as React.ComponentProps<typeof HoverCardPrimitive>)} />
         ) : (
-          <PopoverPrimitive {...(props as React.ComponentProps<typeof PopoverPrimitive>)} />
+          <PopoverPrimitive
+            {...(props as React.ComponentProps<typeof PopoverPrimitive>)}
+            onOpenChange={onOpenChange as never}
+          />
         )}
       </ModeContext.Provider>
     </AnchorContext.Provider>

@@ -18,6 +18,7 @@ import {
   type ToastRegionProps,
 } from "@/components/okui/toast";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { useFeedback } from "@/lib/okui/feedback";
 import {
   createUndoToast,
   progressRemaining,
@@ -229,6 +230,19 @@ function UndoContent<T>({
   // The words are read from the controller, not from the toast's data: the data is what a screen
   // reader is told, and it follows one render behind, so showing it could flash the old sentence.
   const words = useWords(state, { noun, message, shortcut });
+
+  // The page made this toast, not a person: it reports that a removal can be undone, that it was,
+  // and that it failed, as the `system`, once per change of phase.
+  const emit = useFeedback();
+  const phase = React.useRef(state.phase);
+  React.useEffect(() => {
+    const before = phase.current;
+    phase.current = state.phase;
+    if (before === state.phase) return;
+    if (state.phase === "counting" && before === "idle") emit("notify", { source: "system" });
+    else if (state.phase === "undone") emit("success", { source: "system" });
+    else if (state.phase === "failed") emit("error", { source: "system" });
+  }, [state.phase, emit]);
 
   // A removal that joins the batch nudges the ring: the window has refilled.
   const [nudged, setNudged] = React.useState(false);

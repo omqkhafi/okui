@@ -95,6 +95,7 @@ describe("registry items", () => {
         "announcement-bar",
         "marquee",
         "drawer",
+        "sounds",
         ...themeItems().map((item) => item.name),
       ].sort(),
     );
@@ -186,7 +187,10 @@ describe("registry items", () => {
   });
 
   test("countdown installs the clock, the hook and the digits, and needs no UI SDK", () => {
-    expect(byName["countdown"]?.registryDependencies).toEqual(["@okui/foundation"]);
+    expect(byName["countdown"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/feedback",
+    ]);
     expect(byName["countdown"]?.dependencies).toEqual(["motion@15.0.1"]);
     expect(byName["countdown"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/countdown.tsx",

@@ -33,6 +33,7 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { useFeedback, type FeedbackEvent } from "@/lib/okui/feedback";
 import { cn } from "@/lib/utils";
 
 type ButtonVariants = VariantProps<typeof buttonVariants>;
@@ -294,6 +295,31 @@ type ToasterProps = Omit<ToastRegionProps, "children"> & {
   icons?: Partial<Record<ToastType, React.ReactNode>>;
 };
 
+// What a toast of each type reports when it arrives. A loading toast says nothing yet: its result
+// is a toast of its own.
+const ARRIVAL: Partial<Record<ToastType, FeedbackEvent>> = {
+  success: "success",
+  error: "error",
+  warning: "warning",
+  info: "notify",
+  default: "notify",
+};
+
+/**
+ * Reports a toast that arrives, once, by its type. The page made it, not a person, so the source is
+ * `system`; a handler that answers it with a sound makes the toast audible as well as visible.
+ */
+function useArrivalFeedback(type: ToastType) {
+  const emit = useFeedback();
+  const reported = React.useRef(false);
+  React.useEffect(() => {
+    const event = ARRIVAL[type];
+    if (!event || reported.current) return;
+    reported.current = true;
+    emit(event, { source: "system" });
+  }, [type, emit]);
+}
+
 /** What a destructive action says about itself: `toast(..., { data: { destructive: true } })`. */
 function isDestructive(data: ToastData<React.ReactNode>) {
   return (data.data as { destructive?: boolean } | null | undefined)?.destructive === true;
@@ -308,6 +334,7 @@ function ToastContent({
   closeButton: boolean;
   icons?: Partial<Record<ToastType, React.ReactNode>>;
 }) {
+  useArrivalFeedback(data.type);
   const closable = closeButton && data.dismissible !== false;
   const buttons = Boolean(data.cancel || data.action || closable);
   return (

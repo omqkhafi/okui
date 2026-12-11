@@ -23,6 +23,7 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { useOpenFeedback } from "@/lib/okui/feedback";
 import { cn } from "@/lib/utils";
 
 type DrawerProps = React.ComponentProps<typeof DrawerPrimitive>;
@@ -35,11 +36,14 @@ type DrawerProps = React.ComponentProps<typeof DrawerPrimitive>;
  * the default), only traps Tab (`"trap-focus"`) or leaves the page alone (`false`); `modalAbove`
  * leaves the page usable while the drawer rests at a small snap point.
  */
-function Drawer({ pendingAnnouncement, ...props }: DrawerProps) {
+function Drawer({ pendingAnnouncement, onOpenChange, ...props }: DrawerProps) {
   const messages = useMessages();
+  // A drawer a person opens or closes reports it to the feedback seam, for sound and haptics.
+  const handleOpenChange = useOpenFeedback(onOpenChange as never);
   return (
     <DrawerPrimitive
       pendingAnnouncement={pendingAnnouncement ?? messages.drawerPending}
+      onOpenChange={handleOpenChange as never}
       {...props}
     />
   );

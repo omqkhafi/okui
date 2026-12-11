@@ -108,6 +108,7 @@ export const ITEMS = [
   "announcement-bar",
   "marquee",
   "drawer",
+  "sounds",
 ] as const;
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
@@ -299,6 +300,8 @@ import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
 import { EASE_OUT } from "${h.alias}lib/okui/motion";
+import { SoundProvider } from "${h.alias}lib/okui/sound";
+import { sounds } from "${h.alias}lib/okui/sounds";
 
 const handlers = {};
 
@@ -533,6 +536,9 @@ function Probe() {
         <span>Atlas</span>
         <span>Beacon</span>
       </Marquee>
+      <SoundProvider volume={0.5}>
+        <Button onClick={() => sounds.success.play()}>Play</Button>
+      </SoundProvider>
       <div style={{ height: 80 }}>
         <Resizable>
           <ResizablePanel defaultSize={30} minSize={20} collapsible>

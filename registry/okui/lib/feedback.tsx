@@ -19,7 +19,11 @@ export const FEEDBACK_EVENTS = [
 export type FeedbackEvent = (typeof FEEDBACK_EVENTS)[number];
 
 export type FeedbackDetail = {
-  source: "pointer" | "keyboard" | "agent";
+  /**
+   * Who or what caused it: a person with a pointer or the keyboard, an agent, or the page itself
+   * (`"system"`: a toast that arrives, a countdown that ends), which no person is acting on.
+   */
+  source: "pointer" | "keyboard" | "agent" | "system";
   on?: boolean;
 };
 
@@ -77,4 +81,24 @@ export function FeedbackProvider({
 
 export function useFeedback(): EmitFeedback {
   return useContext(FeedbackContext);
+}
+
+type ChangeDetails = {
+  source?: Parameters<typeof feedbackSource>[0];
+  canceled?: boolean;
+};
+
+/**
+ * Wraps an `onOpenChange` so that a surface a person opens or closes reports `open` or `close`
+ * once. A controller, a restored state and a change that the handler cancels report nothing.
+ */
+export function useOpenFeedback<Details extends ChangeDetails>(
+  onOpenChange?: (open: boolean, details: Details) => void,
+) {
+  const emit = useFeedback();
+  return (open: boolean, details: Details) => {
+    onOpenChange?.(open, details);
+    const source = details.source ? feedbackSource(details.source) : undefined;
+    if (source && !details.canceled) emit(open ? "open" : "close", { source });
+  };
 }

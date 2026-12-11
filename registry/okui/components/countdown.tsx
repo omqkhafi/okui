@@ -17,6 +17,7 @@ import {
   type CountdownUnit,
 } from "@/lib/okui/countdown";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
+import { useFeedback } from "@/lib/okui/feedback";
 import type { Messages } from "@/lib/okui/messages";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -272,6 +273,12 @@ function Own({
   ...props
 }: OwnProps) {
   const granularity = normalizeUnits(units).at(-1);
+  // The end of the count is the page's, not a person's: it is reported as `notify` from the `system`.
+  const emit = useFeedback();
+  const complete = React.useCallback(() => {
+    onComplete?.();
+    emit("notify", { source: "system" });
+  }, [onComplete, emit]);
   const controller = useCountdown({
     to,
     timeZone,
@@ -281,7 +288,7 @@ function Own({
     granularity,
     now,
     onTick,
-    onComplete,
+    onComplete: complete,
   });
   const missing = to === undefined && duration === undefined;
   React.useEffect(() => {

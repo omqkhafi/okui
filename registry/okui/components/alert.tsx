@@ -24,6 +24,7 @@ import * as React from "react";
 import { Button, type ButtonProps } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { useFeedback, type FeedbackEvent } from "@/lib/okui/feedback";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
 
@@ -134,6 +135,21 @@ type AlertProps = Omit<React.ComponentProps<"div">, "className"> & {
   toneLabel?: string | false;
   /** The name of the close button. A built-in text in the page's language by default. */
   closeLabel?: string;
+  /**
+   * Answers with the sound of its tone once, when the alert appears: for one that arrives after
+   * something a person did, like a failed save. It needs a `SoundProvider`, and a message that is
+   * already on the page when it loads should leave this off. Default: false.
+   */
+  sound?: boolean;
+};
+
+// What an alert of each tone reports when it appears with `sound`.
+const TONE_EVENT: Record<AlertTone, FeedbackEvent> = {
+  neutral: "notify",
+  info: "notify",
+  success: "success",
+  warning: "warning",
+  destructive: "error",
 };
 
 const ROLE: Record<AlertLive, "alert" | "status" | undefined> = {
@@ -166,11 +182,19 @@ function Alert({
   live,
   toneLabel,
   closeLabel,
+  sound = false,
   children,
   ref,
   ...props
 }: AlertProps) {
   const messages = useMessages();
+  const emit = useFeedback();
+  const announced = React.useRef(false);
+  React.useEffect(() => {
+    if (!sound || announced.current) return;
+    announced.current = true;
+    emit(TONE_EVENT[tone], { source: "system" });
+  }, [sound, tone, emit]);
   const reduced = useReducedMotion() ?? false;
   const controlled = openProp !== undefined;
   const [inner, setInner] = React.useState(defaultOpen);
@@ -179,7 +203,8 @@ function Alert({
   const close = React.useCallback(() => {
     if (!controlled) setInner(false);
     onOpenChange?.(false, { source: "close-button" });
-  }, [controlled, onOpenChange]);
+    emit("dismiss", { source: "pointer" });
+  }, [controlled, onOpenChange, emit]);
 
   const context = React.useMemo<AlertContextValue>(
     () => ({ tone, variant, close }),

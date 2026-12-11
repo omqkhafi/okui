@@ -606,6 +606,33 @@
       ]
     },
     {
+      "name": "sounds",
+      "type": "registry:lib",
+      "title": "Sounds",
+      "description": "Forty-nine interface sounds, the OKUI sound library, made on the page with Web Audio so there is no audio file to download: taps, presses, toggles on and off, opening and closing, success, error, warning, notify, copy, delete and more, each a short recipe of a contact click, a ringing body and a little room. A SoundProvider opts the components into sound through the feedback seam and plays the right one for what each reports, with a switch, a volume, a map to change any sound, silence under reduced motion, silence for an agent, and a hook to play one yourself. Nothing plays on the server or before the person has used the page, and every component stays silent without the provider.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/feedback"],
+      "files": [
+        {
+          "path": "registry/okui/lib/sound-engine.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/sound-engine.ts"
+        },
+        {
+          "path": "registry/okui/lib/sounds.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/sounds.ts"
+        },
+        {
+          "path": "registry/okui/lib/sound.tsx",
+          "type": "registry:lib",
+          "target": "lib/okui/sound.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",
@@ -1857,7 +1884,7 @@
         "@ui-sdk/core@0.1.0-beta.24",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation"],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback"],
       "files": [
         {
           "path": "registry/okui/components/slider.tsx",
@@ -1925,7 +1952,7 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["motion@15.0.1"],
-      "registryDependencies": ["@okui/foundation"],
+      "registryDependencies": ["@okui/foundation", "@okui/feedback"],
       "files": [
         {
           "path": "registry/okui/components/countdown.tsx",

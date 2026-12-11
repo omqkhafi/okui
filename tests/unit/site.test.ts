@@ -259,6 +259,7 @@ describe("navigation and search", () => {
         "/installation",
         "/foundation",
         "/foundation/motion",
+        "/foundation/sounds",
         "/components",
         "/components/button",
         "/components/button/icon",
@@ -355,7 +356,8 @@ describe("navigation and search", () => {
       );
       expect(getNeighbours(locale, "/installation").previous).toBeUndefined();
       expect(getNeighbours(locale, "/foundation").next?.path).toBe("/foundation/motion");
-      expect(getNeighbours(locale, "/foundation/motion").next?.path).toBe("/components");
+      expect(getNeighbours(locale, "/foundation/motion").next?.path).toBe("/foundation/sounds");
+      expect(getNeighbours(locale, "/foundation/sounds").next?.path).toBe("/components");
       expect(getNeighbours(locale, "/themes/tokens").next?.path).toBe("/corrections");
       expect(getNeighbours(locale, "/corrections").next).toBeUndefined();
     }

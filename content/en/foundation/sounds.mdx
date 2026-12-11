@@ -1,0 +1,181 @@
+---
+title: Sounds
+description: Forty-nine short interface sounds made on the page with Web Audio, with no file to download, that the components play through one provider when a person presses, switches, opens, saves or fails, off until you ask and silent for anyone who turns them down.
+kind: doc
+group: introduction
+order: 2
+status: beta
+item: sounds
+parent: /foundation
+related:
+  - /foundation
+  - /foundation/motion
+  - /components/button
+  - /components/toast
+  - /components/dialog
+---
+
+A sound answers what a person just did, the way a small movement does: the button went down, the switch turned on, the sheet opened. OKUI ships a library of forty-nine of them, each a few hundredths of a second to half a second long, and a provider that plays the right one for what a component reports. Nothing plays until you add the provider, and nothing is the only way to know something happened.
+
+Every sound is a recipe, not a recording. It is made with Web Audio at the moment it plays: a contact click, a body that rings like a small wooden, glass or metal object, and a little of a quiet room. So the library is a few kilobytes of source, there is no audio file to host or to wait for, and a sound costs nothing until it is played.
+
+## Install {/* #installation */}
+
+<InstallBlock item="sounds" />
+
+It installs three files: `lib/okui/sound-engine.ts` (the engine), `lib/okui/sounds.ts` (the forty-nine recipes) and `lib/okui/sound.tsx` (the provider and the hooks). It also installs the feedback seam, which every component already uses to report what a person did.
+
+## The library {/* #library */}
+
+Press a card to hear it. The code of a sound is `sounds.<name>.play()`, and the button beside the name copies that line. The switch and the volume above the cards are the ones a project would give its own people.
+
+<SoundLibrary />
+
+```ts
+import { sounds } from "@/lib/okui/sounds";
+
+sounds.success.play();
+sounds.tap.play({ volume: 0.5, pitch: 1.2 });
+```
+
+`play` does nothing on the server, nothing before the person has used the page, and nothing while sounds are off, so it is safe to call from any handler.
+
+## Sounds in the components {/* #components */}
+
+Wrap the part of the app that should make sound in a `SoundProvider`. Components that already report what a person did, such as a Button, a Switch or a Dialog, are then heard. Remove the provider and every one of them is silent again; no component has to change.
+
+```tsx
+import { SoundProvider } from "@/lib/okui/sound";
+
+<SoundProvider>
+  <App />
+</SoundProvider>;
+```
+
+<ComponentPreview name="sounds/basic" />
+
+### What the components report {/* #reports */}
+
+A component reports one of ten events through the feedback seam, and the provider plays the sound set for it.
+
+| Event     | Plays                   | Reported by                                                                                       |
+| --------- | ----------------------- | ------------------------------------------------------------------------------------------------- |
+| `press`   | `tap`                   | Button, and the buttons inside Input.                                                             |
+| `toggle`  | `toggleOn`, `toggleOff` | Switch, Checkbox, Toggle and Toggle Group.                                                        |
+| `select`  | `select`                | Radio, Segmented, Rating, Slider (each step), Tree, Matrix, Heatmap, Slot Picker.                 |
+| `open`    | `open`                  | Dialog, Drawer, Popover, Accordion, Collapsible, Tree, Waterfall and Confirm Morph.               |
+| `close`   | `close`                 | The same surfaces closing.                                                                        |
+| `success` | `success`               | A Toast of type success, an Undo Toast that was undone, Confirm Morph and a Button that succeeds. |
+| `error`   | `error`                 | A Toast of type error, an Undo Toast that failed, Confirm Morph and a Button that fails.          |
+| `warning` | `warning`               | A Toast of type warning, and an Alert with `sound` and the warning tone.                          |
+| `notify`  | `notify`                | A Toast of type info or default, an Undo Toast that appears, and a Countdown that ends.           |
+| `dismiss` | `dismiss`               | The close button of an Alert.                                                                     |
+
+A change that no person made is silent: a controller, a restored value and a reset report nothing. A change made by an agent is reported with the source `agent`, and the provider keeps quiet for it. A Toast, an Undo Toast and a Countdown are made by the page itself, so they report with the source `system`; an Alert does the same only when it is given `sound`, because an alert that is on the page when it loads is not an event.
+
+## Choose the sounds {/* #custom */}
+
+`sounds` replaces the sound of an event. Give it the name of a sound, a sound of your own, a pair of sounds for a toggle's on and off, or `false` to silence the event.
+
+<ComponentPreview name="sounds/custom-map" />
+
+## Give people a switch {/* #settings */}
+
+A product with sound needs a way to turn it off and down. The provider is controlled by props, so a switch and a volume of your own are all it takes. Keep them in your settings, and in storage so they survive a visit.
+
+<ComponentPreview name="sounds/settings" />
+
+## Play one yourself {/* #use-sound */}
+
+For a moment no component reports, such as a result that arrives later, a drop or a timer, `useSound` gives a stable function that plays one sound. It does nothing outside a `SoundProvider`.
+
+<ComponentPreview name="sounds/use-sound" />
+
+## Surfaces and messages {/* #surfaces */}
+
+A Dialog, a Drawer and a Popover report when a person opens and closes them, whether by a press, Escape or a press outside.
+
+<ComponentPreview name="sounds/overlays" />
+
+A Toast answers with the sound of its type when it arrives. An Alert takes `sound` for the case where it appears after something a person did.
+
+<ComponentPreview name="sounds/tones" />
+
+## API reference {/* #api */}
+
+### SoundProvider {/* #api-sound-provider */}
+
+<PropsTable>
+
+| Prop                  | Type               | Default | Description                                                                                                      |
+| --------------------- | ------------------ | ------- | ---------------------------------------------------------------------------------------------------------------- |
+| `enabled`             | `boolean`          | `true`  | Turns the sounds on. The provider is how a project opts in; hold this in state to give people a switch.          |
+| `volume`              | `number`           | `1`     | From 0 to 1. Scales every sound, the ones you play with `sounds.<name>.play()` included.                         |
+| `muteOnReducedMotion` | `boolean`          | `true`  | Silences everything while the person's system asks for reduced motion.                                           |
+| `sounds`              | `SoundMap`         | none    | The sound of an event: a name, a sound of your own, `{ on, off }` for `toggle`, or `false`.                      |
+| `handlers`            | `FeedbackHandlers` | none    | Other feedback handlers, such as haptics or analytics, called alongside the sounds. They keep running while off. |
+
+</PropsTable>
+
+A `SoundProvider` is also a `FeedbackProvider`, so it replaces one around it. To combine them, pass your handlers to `handlers`, or build the handlers yourself with `useSoundHandlers`.
+
+### useSound {/* #api-use-sound */}
+
+`useSound(sound, { enabled, volume })` returns a stable `play(options)`. `sound` is a name from the library or a sound of your own. `enabled` and `volume` apply to this sound only. `play` takes `{ volume, pitch }`.
+
+### useSoundSettings, useSoundHandlers {/* #api-hooks */}
+
+`useSoundSettings()` returns `{ enabled, volume }` as the provider resolved them, which is `enabled: false` outside one. `useSoundHandlers(map)` returns the feedback handlers that play sounds, for a `FeedbackProvider` of your own.
+
+### The engine {/* #api-engine */}
+
+`sounds` is the library, and `SOUND_NAMES` lists its names. `defineSound({ duration, vary, room, build })` makes a sound of your own: `build` adds layers to a voice with `tone`, `noise`, `click` and `strike`, `vary` is a random pitch spread so repeats do not sound stamped, and `room` is how much of a small room it is played in. `configureSound({ enabled, volume })` sets the page-wide switch and level directly, which the provider does for you, and so it does `prepareSound()`, which readies the audio context on the first press, key or touch so that the first sound is not lost.
+
+```ts
+import { defineSound } from "@/lib/okui/sound-engine";
+
+export const confirm = defineSound({
+  duration: 0.2,
+  build: (voice) => {
+    voice.click({ freq: 3000, gain: 0.4 });
+    voice.strike({ freq: 880, material: "glass", decay: 0.15, gain: 0.5 });
+  },
+});
+```
+
+## Accessibility {/* #accessibility */}
+
+<Callout type="warning" title="Sound is an extra, never the message">
+  A person who cannot hear, who has the sound off or who is in a quiet room must lose nothing. Every
+  event a sound marks is also visible text, an icon or a change of state, and a screen reader hears
+  it through the component's own announcement. Do not build a flow in which a sound is the only sign
+  that something happened.
+</Callout>
+
+- **Nothing plays by itself.** A sound is the answer to something a person just did. No sound plays on load, on the server or before the first press or key, and a sound that the browser would hold back is dropped, never queued to play late.
+- **The person can turn it off.** WCAG 1.4.2 asks for a way to stop audio that plays by itself for more than three seconds. These sounds last half a second at most, but a product that has any should still offer a switch and a volume, and keep the choice.
+- **It follows the system.** With `muteOnReducedMotion`, the default, a person who asks their system for less motion hears nothing. Turn it off only if your people have said they want sound.
+- **Repeats stay calm.** The same sound is not played twice within thirty milliseconds, so a held key or a dragged slider cannot stack a hundred voices.
+- **Agents stay quiet.** A change an agent makes carries `source: "agent"`, and no sound answers it.
+
+## Credits {/* #credits */}
+
+The recipes and the engine are adapted from the beUI sound library (MIT License, Copyright (c) 2026 Saurabh Chauhan). The notice stays at the top of `sound-engine.ts` and `sounds.ts`, and the project is listed in `NOTICE`. OKUI changed the engine to wait for the first user gesture, to drop what cannot be heard, to take its settings from a provider, and to play through the feedback seam, and it renamed and regrouped the sounds.
+
+## FAQ {/* #faq */}
+
+### Does the library download audio files? {/* #faq-1 */}
+
+No. Each sound is a short recipe that the browser turns into audio when it plays, so there is no file to host and nothing to wait for. The whole library is a few kilobytes of source.
+
+### Why is there no sound the first time I press something? {/* #faq-2 */}
+
+A browser lets a page make sound only after the person has used it. The first press can be silent in a browser that starts the audio context suspended, and a sound that cannot be heard yet is dropped rather than played late. From the second one on, sounds play as expected.
+
+### How do I turn the sounds off for a person who asks? {/* #faq-3 */}
+
+Hold a boolean in your settings and pass it as `enabled` to the `SoundProvider`. Every component under it goes silent at once, with no other change.
+
+### Do sounds play for the components that do not report events? {/* #faq-4 */}
+
+Not through the provider. Use `useSound` for those, or ask for the event to be reported. A component that reports nothing stays silent.

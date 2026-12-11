@@ -12,6 +12,7 @@ import { FileList } from "./file-list";
 import { InstallBlock } from "./install-block";
 import { ColorFormat, ColorPalettes } from "./color-palettes";
 import { PlannedList, Related, SectionPages } from "./page-lists";
+import { SoundLibrary } from "./sound-library";
 import { ThemeGenerator } from "./theme-generator";
 import { ThemeTokens } from "./theme-tokens";
 import { PropsTable } from "./props-table";
@@ -168,6 +169,7 @@ export function mdxComponents(page: Page) {
     ),
     Related: (props: { to: string }) => <Related {...props} locale={locale} />,
     PlannedList: () => <PlannedList locale={locale} />,
+    SoundLibrary: () => <SoundLibrary locale={locale} />,
     ThemeGenerator: () => (
       <ThemeGenerator
         m={siteMessages[locale].themes.generator}

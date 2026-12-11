@@ -184,7 +184,7 @@ To change a text, pass `messages` to `MessagesProvider`: an object keyed by lang
 
 ## Feedback seam {/* #feedback */}
 
-The feedback seam is a separate item, `@okui/feedback`. Components emit events such as `press`, `toggle`, `success` and `error`, each with a `source` of `pointer`, `keyboard` or `agent`. By default nothing handles them. A provider can handle them without changing any component.
+The feedback seam is a separate item, `@okui/feedback`. Components emit events such as `press`, `toggle`, `success` and `error`, each with a `source` of `pointer`, `keyboard`, `agent` or `system` (the page itself, as when a toast arrives). By default nothing handles them. A provider can handle them without changing any component, and [Sounds](/foundation/sounds) is one that plays a sound for each.
 
 <InstallBlock item="feedback" manual={false} />
 

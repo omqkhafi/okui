@@ -25,6 +25,7 @@ import {
 } from "@/components/okui/slider-styles";
 import type { SliderStep, StyledVariant } from "@/components/okui/slider-styles";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -345,10 +346,18 @@ function Slider<Value extends number | number[] = number | number[]>({
     if (fallback) warnOnce("sliderLookFallback");
   }, [fallback]);
 
+  // Each step a person moves a thumb is a `select`; a controller or a restored value is not.
+  const emit = useFeedback();
+  const handleValueChange = (value: unknown, details: { source?: never; canceled?: boolean }) => {
+    (onValueChange as ((value: unknown, details: unknown) => void) | undefined)?.(value, details);
+    const source = details.source ? feedbackSource(details.source) : undefined;
+    if (source && !details.canceled) emit("select", { source });
+  };
+
   const look = useLook({
     variant: mode,
     controller: controller as never,
-    onValueChange: onValueChange as never,
+    onValueChange: handleValueChange as never,
     onValueCommit: onValueCommit as never,
     onStep,
     min,

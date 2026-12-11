@@ -31,6 +31,7 @@ import * as React from "react";
 import { Button, buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { useOpenFeedback } from "@/lib/okui/feedback";
 import { cn } from "@/lib/utils";
 
 // Whether the page is dimmed behind the dialog: only a modal one (`true`) dims it, because one
@@ -106,6 +107,8 @@ type DialogProps = Omit<DialogOptions, "controller"> & {
  */
 function Dialog(props: DialogProps) {
   const messages = useMessages();
+  // A dialog a person opens or closes reports it to the feedback seam, for sound and haptics.
+  const onOpenChange = useOpenFeedback(props.onOpenChange as never);
   const alert = props.alert ?? false;
   const modal = alert ? true : (props.modal ?? true);
   const mode = React.useMemo<Mode>(
@@ -128,7 +131,11 @@ function Dialog(props: DialogProps) {
     } = props;
     return (
       <ModeContext.Provider value={mode}>
-        <AlertDialogPrimitive {...(rest as AlertOptions)} pendingAnnouncement={announcement} />
+        <AlertDialogPrimitive
+          {...(rest as AlertOptions)}
+          onOpenChange={onOpenChange as never}
+          pendingAnnouncement={announcement}
+        />
       </ModeContext.Provider>
     );
   }
@@ -138,6 +145,7 @@ function Dialog(props: DialogProps) {
     <ModeContext.Provider value={mode}>
       <DialogPrimitive
         {...(rest as DialogOptions)}
+        onOpenChange={onOpenChange as never}
         modal={modal}
         pendingAnnouncement={announcement}
       />

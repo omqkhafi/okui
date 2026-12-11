@@ -17,7 +17,9 @@ import { INSTALL_COMMAND, installToken } from "./site";
 import { PALETTE_GROUPS, TAILWIND_STEPS, paletteScale, type PaletteGroup } from "./palettes";
 import { toOklchString } from "./color";
 import { DEFAULT_CHOICE, generateTheme } from "./theme-gen";
+import { SOUND_GROUPS, SOUND_LABELS, SOUND_PAGE } from "./sound-labels";
 import { TOKEN_GROUPS } from "./theme-token-groups";
+import { sounds } from "@/lib/okui/sounds";
 
 function attribute(node: MdxJsxFlowElement, name: string): string {
   const found = node.attributes.find(
@@ -157,6 +159,26 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
           ]),
         ]),
       ];
+    }
+    case "SoundLibrary": {
+      // The cards play sounds, which a text twin cannot: it lists each one with its code.
+      const index = locale === "ar" ? 1 : 0;
+      return SOUND_GROUPS.flatMap((group) => [
+        {
+          type: "heading" as const,
+          depth: 3 as const,
+          children: [{ type: "text" as const, value: group.title[index] }],
+        },
+        table([
+          [...SOUND_PAGE[locale].columns],
+          ...group.sounds.map((name) => [
+            SOUND_LABELS[name].name[index],
+            `sounds.${name}.play()`,
+            SOUND_LABELS[name].use[index],
+            `${Math.round(sounds[name].duration * 1000)} ms`,
+          ]),
+        ]),
+      ]);
     }
     case "SectionPages":
       return [

@@ -184,7 +184,7 @@ const transition = { duration: DURATION.popover, ease: EASE_OUT };
 
 ## نقطة الاتصال بالتغذية الراجعة {/* #feedback */}
 
-نقطة التغذية الراجعة عنصر منفصل، `@okui/feedback`. تُصدر المكوّنات أحداثًا مثل `press` و`toggle` و`success` و`error`، لكل منها `source` هو `pointer` أو `keyboard` أو `agent`. وافتراضيًا لا يعالجها شيء. ويمكن لمزوّد معالجتها دون تغيير أي مكوّن.
+نقطة التغذية الراجعة عنصر منفصل، `@okui/feedback`. تُصدر المكوّنات أحداثًا مثل `press` و`toggle` و`success` و`error`، لكل منها `source` هو `pointer` أو `keyboard` أو `agent` أو `system` (الصفحة نفسها، كوصول Toast). وافتراضيًا لا يعالجها شيء. ويمكن لمزوّد معالجتها دون تغيير أي مكوّن، و[الأصوات](/foundation/sounds) مزوّد يشغّل صوتًا لكل حدث منها.
 
 <InstallBlock item="feedback" manual={false} />
 

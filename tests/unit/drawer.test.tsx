@@ -277,7 +277,8 @@ describe("with a recording UI SDK", () => {
   });
 
   test("every option of the root reaches UI SDK unchanged", () => {
-    const onOpenChange = () => {};
+    const calls: unknown[][] = [];
+    const onOpenChange = (...args: unknown[]) => void calls.push(args);
     render(
       <Drawer
         side="start"
@@ -308,7 +309,11 @@ describe("with a recording UI SDK", () => {
     expect(props.driver).toBe("pointer");
     expect(props.preventEdgeSwipe).toBe(true);
     expect(props.themeColor).toBe(true);
-    expect(props.onOpenChange).toBe(onOpenChange);
+    // The handler is wrapped, to report a person's open and close to the feedback seam, and is
+    // called with the same arguments.
+    const details = { source: "programmatic" };
+    (props.onOpenChange as (...args: unknown[]) => void)(true, details);
+    expect(calls).toEqual([[true, details]]);
   });
 
   test("what screen readers hear while a Close action runs is in the page's language, unless set", () => {
