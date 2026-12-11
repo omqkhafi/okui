@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: What your project needs, and the steps to install your first OKUI item.
+description: How to set up a project for OKUI with one init command, or by hand, and how to install your first item.
 kind: doc
 group: introduction
 order: 1
@@ -10,50 +10,48 @@ order: 1
 
 OKUI installs through the shadcn CLI, so your project needs the following.
 
-- A project set up with the shadcn CLI, which means it has a `components.json`, and Tailwind CSS v4.
+- Tailwind CSS v4, in a project that the shadcn CLI supports, such as Next.js.
 - The `@/*` import alias mapped to the project root, or to `src/` if your project has one.
-- A `dark` class on an ancestor of the page if you use the neutral theme in dark mode.
 
 <Callout type="note" title="Tested hosts">
-  The install is tested on Next.js projects created with `shadcn init`, with and without a `src/`
-  folder, on the default, UI SDK and Radix bases.
+  `init` is tested on new Next.js projects, with and without a `src/` folder, and on one that
+  already ran `shadcn init`. The by-hand install is tested on Next.js projects created with `shadcn
+  init`, with and without `src/`, on the default, UI SDK and Radix bases.
 </Callout>
 
-## Setup {/* #setup */}
+## Set up with one command {/* #init */}
 
 <Steps>
 
-### Add the registry {/* #registry */}
+### Initialize the project {/* #initialize */}
 
-Add an `@okui` entry under `registries` in `components.json`:
+Run this once, in a new project or in one that has Tailwind CSS v4 and no `components.json` yet:
 
-```json title="components.json"
-{
-  "registries": {
-    "@okui": "https://ui.omqkhafi.dev/r/{name}.json"
-  }
-}
-```
+<CommandBlock command="init https://ui.omqkhafi.dev/r/init.json" />
 
-The registry index is at `/r/registry.json`, and every item is at `/r/<name>.json`.
+It does the following, and you can check each of them in your project afterwards.
 
-### Install an item {/* #install */}
+- Writes `components.json`: the `@okui` registry, Hugeicons as the icon library and the shadcn base color, `neutral`.
+- Installs the `cn` helper, Foundation and the neutral theme, and the dependencies they need.
+- Adds the UI SDK layer line, `@layer ui-sdk, ok;`, to your global CSS, before the Tailwind import.
+- Writes `lib/okui/look.ts`, the default look of the text fields, which a [preset](/docs/installation/presets) can change.
+- Prints the one edit it cannot make for you, the root layout. It is the next step.
 
-Pass the item name with the `@okui/` prefix. Items that depend on others install them too, so Icon brings Foundation with it.
+Components go to `components/okui/`, library code to `lib/okui/` and hooks to `hooks/okui/`, never to `components/ui/`. Running the command again is safe: it adds nothing twice.
 
-<InstallBlock item="icon" manual={false} />
+To start from a look you saved in Preview settings, run the same command with `--preset` and the address of your preset. See [Presets](/docs/installation/presets).
 
-Three things happen on the first install, and you can check each of them in your project afterwards.
-
-- Components are written to `components/okui/`, never to `components/ui/`. Library code goes to `lib/okui/` and hooks to `hooks/okui/`.
-- The installer adds the UI SDK layer line, `@layer ui-sdk, ok;`, to your global CSS, before the Tailwind import. You do not write it yourself.
-- Foundation adds its tokens, shape presets and utilities to your global CSS.
+<Callout type="warning" title="init writes over some files">
+  Like the shadcn `init`, it replaces `lib/utils.ts` and the color tokens of your global CSS. If the
+  project already ran `shadcn init`, or has its own colors or its own `cn`, set it up by hand with
+  the steps [below](#by-hand): `init` would reset what `shadcn init` chose, such as the style.
+</Callout>
 
 ### Wrap the app in MessagesProvider {/* #messages */}
 
-Components read their strings through `useMessages`. Without the provider, the first render uses English and switches to the document language after hydration, so an Arabic page flashes English. Wrap the app once, in the root layout:
+A command cannot edit your layout, so this one is yours. Components read their strings through `useMessages`. Without the provider, the first render uses English and switches to the document language after hydration, so an Arabic page flashes English. Wrap the app once, in the root layout, and set `lang` and `dir` on `html` from the page's language. Foundation reads `dir` to mirror directional icons.
 
-```tsx title="app/layout.tsx" {7}
+```tsx title="app/layout.tsx" {1,7}
 import { MessagesProvider } from "@/hooks/okui/use-messages";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -67,13 +65,53 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-Set `lang` and `dir` on `html` from the page's language. Foundation reads `dir` to mirror directional icons.
+`init` prints the same snippet. Add the `dark` class to `html`, or to any ancestor of the page, if you use dark mode.
+
+### Install an item {/* #install */}
+
+Pass the item name with the `@okui/` prefix. Items that depend on others install them too, so Icon brings Foundation with it.
+
+<InstallBlock item="icon" manual={false} />
+
+Three things happen, and you can check each of them in your project afterwards.
+
+- Components are written to `components/okui/`, never to `components/ui/`. Library code goes to `lib/okui/` and hooks to `hooks/okui/`.
+- On the first install of a project set up by hand, the installer adds the UI SDK layer line, `@layer ui-sdk, ok;`, to your global CSS, before the Tailwind import. You do not write it yourself.
+- Foundation adds its tokens, shape presets and utilities to your global CSS.
 
 </Steps>
 
-## Opt in to the theme {/* #theme */}
+## Install by hand {/* #by-hand */}
 
-The neutral theme is not installed with the components. Install it when you want it:
+Use this when the project already ran `shadcn init`, or has colors or a `cn` of its own that `init` must not replace. It installs the same code and leaves everything else as it is.
+
+<Steps>
+
+### Add the registry {/* #registry */}
+
+One command adds the `@okui` entry under `registries` in `components.json` and changes nothing else:
+
+<CommandBlock command='registry add "@okui=https://ui.omqkhafi.dev/r/{name}.json"' />
+
+Or add it to the file yourself:
+
+```json title="components.json"
+{
+  "registries": {
+    "@okui": "https://ui.omqkhafi.dev/r/{name}.json"
+  }
+}
+```
+
+The registry index is at `/r/registry.json`, and every item is at `/r/<name>.json`.
+
+### Install an item, and wrap the app {/* #by-hand-install */}
+
+Install an item as shown [above](#install), and wrap the app in `MessagesProvider` as shown [above](#messages). Both are the same in a project set up by hand.
+
+### Opt in to the theme {/* #theme */}
+
+`init` installs the neutral theme. In a project set up by hand it is not installed with the components, so install it when you want it:
 
 <InstallBlock item="theme-neutral" manual={false} />
 
@@ -81,5 +119,7 @@ The neutral theme is not installed with the components. Install it when you want
   The theme replaces the color tokens in your global CSS, for both light and dark. If your project
   already defines its own colors, they are overwritten.
 </Callout>
+
+</Steps>
 
 See [Themes](/docs/themes) to choose a base and an accent, and [Tokens](/docs/themes/tokens) for the tokens.

@@ -2,7 +2,7 @@
 // llms.txt and llms-full.txt, in the llms.txt format: an H1, a one-line summary, a block of notes
 // without headings, then H2 sections of `- [Title](url): description`. Built at build time from
 // the same pages the site renders; links point at the Markdown twins.
-import { GROUPS, getPage, type Page } from "./content";
+import { GROUPS, getPage, getPages, type Page } from "./content";
 import { LOCALES, localePath, type Locale } from "./locale";
 import { pageToMarkdown } from "./markdown";
 import { llmsMessages } from "./llms-messages";
@@ -60,8 +60,12 @@ function pageLine(route: SiteRoute): string {
   return `- [${page.title}](${route.twinUrl}): ${page.description}${install}`;
 }
 
-// Every page of a language: the home page, then the sidebar order.
-const orderedPages = (locale: Locale): Page[] => [getPage(locale, [])!, ...getReadingOrder(locale)];
+// Every page of a language: the home page, the app pages (Create), then the sidebar order.
+const orderedPages = (locale: Locale): Page[] => [
+  getPage(locale, [])!,
+  ...getPages(locale).filter((page) => page.kind === "app"),
+  ...getReadingOrder(locale),
+];
 
 // One section per sidebar group, in sidebar order. The home page opens the first one.
 function pageSections(locale: Locale, labels: Locale = locale, suffix = ""): string[] {

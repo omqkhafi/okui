@@ -38,6 +38,19 @@ function mainNav(locale: Locale, current?: string): NavItem[] {
       within: current === "/docs" || Boolean(current?.startsWith("/docs/")),
       links,
     },
+    // Create is a page of its own, outside the docs: a link and not a panel.
+    {
+      id: "create",
+      label: m.nav.create,
+      within: current === "/create",
+      href: localePath(locale, "/create"),
+    },
+    {
+      id: "colors",
+      label: m.nav.colors,
+      within: current === "/colors",
+      href: localePath(locale, "/colors"),
+    },
   ];
 }
 

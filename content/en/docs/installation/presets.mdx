@@ -1,0 +1,81 @@
+---
+title: Presets
+description: A preset is a short code for the look you chose in Preview settings, which init applies to a project in one command.
+kind: doc
+group: introduction
+order: 1
+parent: /docs/installation
+related:
+  - /docs/installation
+  - /docs/themes
+---
+
+Preview settings on this site let you try a look on every page: the shape, the radius, the look of the text fields, the focus ring, and the base and accent colors. A preset is those choices as one short code. Give the code to `init` and a project starts with the same look. The color mode and the direction are also in Preview settings, but they are not part of a preset: they are how you view the site, and your project sets them itself.
+
+## What a preset holds {/* #contents */}
+
+<PropsTable>
+
+| Choice     | Values                                                           | What `init` writes with it                              |
+| ---------- | ---------------------------------------------------------------- | ------------------------------------------------------- |
+| Shape      | sharp, rounded, pill                                             | the shape tokens, in your global CSS                    |
+| Radius     | small, medium, large, extra large                                | `--ok-radius`, in your global CSS                       |
+| Variant    | outline, soft, bare                                              | the default look of the text fields, `lib/okui/look.ts` |
+| Focus ring | off, on                                                          | the same file                                           |
+| Base       | one of nine bases, or a tint of your own                         | the base theme                                          |
+| Accent     | one of seventeen accents, the base's own, or a color of your own | the accent theme                                        |
+
+</PropsTable>
+
+A choice you leave out stays at the default of the library. The default preset is the same as the plain `init` command.
+
+## Save a preset {/* #save */}
+
+1. Open Preview settings from the header and set the look you want. Shuffle tries a random one.
+2. Choose Save preset, give it a name and confirm.
+3. The saved card shows the **code** and the **command**. Copy the command with its button.
+
+Every saved preset in the list has a copy button for its command too, so you can come back to it later. To load a code back into the settings, paste it, or the whole command, into the Load a preset field.
+
+## Use a preset {/* #use */}
+
+Run the command in your project. It is the `init` command with `--preset` and the address of the preset:
+
+<CommandBlock command="init --preset https://ui.omqkhafi.dev/r/preset/10003k.json" />
+
+`10003k` is the default preset. Replace it with your own code. The address is a registry item, built from the code when it is asked for, so nothing is stored for you.
+
+<Callout type="note" title="Why an address and not only the code">
+  The shadcn CLI takes `--preset` as one of its own names or codes, or as an address. A bare OKUI
+  code is not one of those, so the command carries the address that holds it.
+</Callout>
+
+On top of what the plain command does (see [Installation](/docs/installation#init)), the preset's shape, radius, base and accent are applied, and the default look of the fields is written. It prints the one edit left, the same for every preset: the `MessagesProvider`, with `lang` and `dir` on `html` and the `dark` class for dark mode. A command cannot edit your layout, so that edit stays yours.
+
+## Change it later {/* #change */}
+
+Run the command again with another code. The tokens and `lib/okui/look.ts` are updated in place, so the look changes and nothing is added twice. Add `--force` so the CLI does not stop to ask about files that exist.
+
+<CommandBlock command="init --force --preset https://ui.omqkhafi.dev/r/preset/<code>.json" />
+
+The look of a single field can still be set on the field with `variant` and `focusRing`, which wins over the preset.
+
+## What a code looks like {/* #code */}
+
+A code is a version digit, the choices packed into a few letters and digits, and a check character at the end. The defaults are `10003k`, six characters. A tint of your own adds three characters and a color of your own adds five, so a code is never longer than fourteen. The check character catches a mistyped character, and a code that fails it, or has a version this site does not know, is refused with the reason, in the settings and by the address (a 400 answer).
+
+The version is the first digit. A new option never changes the meaning of an existing code: it gets a new version, and the old codes keep working.
+
+## FAQ {/* #faq */}
+
+### Do I need a preset to use OKUI? {/* #faq-1 */}
+
+No. The plain `init` command gives you the defaults, and you can skip `init` too and set the project up by hand, as the installation page shows.
+
+### Can I make a preset with a color that is not in the list? {/* #faq-2 */}
+
+Yes. Pick a custom tint for the base or a custom color for the accent in Preview settings. The code holds the color, and the generated theme keeps the same contrast as a built-in one.
+
+### Does a preset install components? {/* #faq-3 */}
+
+No. It sets up the look: the tokens, the default field look and the configuration. Install components after it with the `add` command, and they follow the preset.

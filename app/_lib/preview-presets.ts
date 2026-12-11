@@ -2,25 +2,36 @@
 import { useSyncExternalStore } from "react";
 
 import { PREVIEW_ACCENTS, PREVIEW_BASES } from "./preview-colors";
+import type { PresetLook } from "./preset-code";
 import { FIELD_VARIANTS, RADII, sanitizeSettings, type PreviewSettings } from "./preview-settings";
 
-/** What a preset keeps: how the examples look. The direction follows the page, so it is not kept. */
+/** What a preset keeps: how the examples look. The color mode and the direction are not part of it. */
 export type PresetSettings = Pick<
   PreviewSettings,
-  "shape" | "radius" | "theme" | "base" | "accent" | "variant" | "ring"
+  "shape" | "radius" | "base" | "accent" | "tint" | "color" | "variant" | "ring"
 >;
 export type Preset = { id: string; name: string; settings: PresetSettings };
 
 export const MAX_PRESETS = 6;
 export const MAX_NAME = 24;
 
-export function presetOf(settings: PreviewSettings): PresetSettings {
-  const { shape, radius, theme, base, accent, variant, ring } = settings;
-  return { shape, radius, theme, base, accent, variant, ring };
+/** The sheet's settings for a decoded preset code: the look, and nothing of the view. */
+export function settingsOfChoice(choice: PresetLook): PresetSettings {
+  const {
+    theme: _mode,
+    dir: _dir,
+    ...look
+  } = choice as PresetLook & { theme?: unknown; dir?: unknown };
+  return presetOf(sanitizeSettings({ ...look } as Partial<PreviewSettings>));
 }
 
-/** A random look: shape, radius, base, accent, field variant and ring. The color mode stays as the reader set it. */
-export function shuffled(random: () => number = Math.random): Omit<PresetSettings, "theme"> {
+export function presetOf(settings: PreviewSettings): PresetSettings {
+  const { shape, radius, base, accent, tint, color, variant, ring } = settings;
+  return { shape, radius, base, accent, tint, color, variant, ring };
+}
+
+/** A random look: shape, radius, base, accent, field variant and ring. The color mode and the direction stay as the reader set them. */
+export function shuffled(random: () => number = Math.random): PresetSettings {
   const pick = <T>(list: readonly T[]) => list[Math.floor(random() * list.length)]!;
   const shapes = ["sharp", "rounded", "pill"] as const;
   const shape = pick(shapes);
@@ -30,6 +41,9 @@ export function shuffled(random: () => number = Math.random): Omit<PresetSetting
     base: pick(PREVIEW_BASES),
     // About one in five keeps the base's own accent, so a plain theme can come up too.
     accent: random() < 0.2 ? null : pick(PREVIEW_ACCENTS),
+    // A random look is made of the lists, so a color of the reader's own gives way to it.
+    tint: null,
+    color: null,
     variant: pick(FIELD_VARIANTS),
     ring: random() < 0.5,
   };

@@ -3,13 +3,14 @@
 
 import {
   BookmarkAdd01Icon,
+  FlashIcon,
   Cancel01Icon,
   ColorsIcon,
   ComputerIcon,
   FocusPointIcon,
   InputCursorTextIcon,
-  Delete02Icon,
   Moon02Icon,
+  RefreshIcon,
   ShuffleIcon,
   Sun01Icon,
   TextAlignLeftIcon,
@@ -19,8 +20,10 @@ import {
   SquareIcon,
 } from "@hugeicons/core-free-icons";
 import { useId, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 import { Button } from "@/components/okui/button";
+import { ExpandingButtonGroup } from "@/components/okui/expanding-button-group";
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import {
@@ -36,7 +39,6 @@ import { siteMessages } from "../../_lib/messages";
 import { TAILWIND_COLORS } from "../../_lib/tailwind-colors";
 import { ACCENT_HEX, BASE_HEX, PREVIEW_ACCENTS, PREVIEW_BASES } from "../../_lib/preview-colors";
 import {
-  deletePreset,
   presetOf,
   savePreset,
   shuffled,
@@ -49,6 +51,8 @@ import {
   FIELD_VARIANTS,
   RADII,
   RADIUS_REM,
+  isDefaultSettings,
+  resetPreviewSettings,
   setPreviewSettings,
   usePreviewSettings,
   type FieldVariant,
@@ -57,6 +61,8 @@ import {
   type Shape,
 } from "../../_lib/preview-settings";
 
+import { encodePreset } from "../../_lib/preset-code";
+import { PresetsSection } from "./presets-section";
 import { SoundVolume } from "./sound-volume";
 
 const capital = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
@@ -82,7 +88,9 @@ function Cards<T extends string>({
   value,
   options,
   onChange,
+  collapsed,
 }: {
+  collapsed?: boolean;
   legend: string;
   icon: Parameters<typeof Icon>[0]["icon"];
   name: string;
@@ -90,7 +98,7 @@ function Cards<T extends string>({
   options: { value: T; label: string; glyph: ReactNode }[];
   onChange: (value: T) => void;
 }) {
-  return (
+  const group = (
     <fieldset className="setting">
       <legend>
         <Icon icon={icon} className="size-3.5" />
@@ -114,6 +122,15 @@ function Cards<T extends string>({
         ))}
       </div>
     </fieldset>
+  );
+  // A collapsible group stays mounted, so its choice and its place survive; `inert` takes it out
+  // of the tab order and the accessibility tree while it is folded.
+  return collapsed === undefined ? (
+    group
+  ) : (
+    <div className="setting-fold" data-collapsed={collapsed || undefined} inert={collapsed}>
+      <div className="setting-fold-inner">{group}</div>
+    </div>
   );
 }
 
@@ -165,11 +182,27 @@ function ColorCard({
   );
 }
 
+// Shuffle keeps the stored radius while the Sharp shape hides it, so nothing changes that the
+// reader cannot see or undo; the radius returns with the shape they pick next.
+function shuffleLook(): Partial<PresetSettings> {
+  const look = shuffled();
+  if (look.shape !== "sharp") return look;
+  const { radius: _hidden, ...rest } = look;
+  return rest;
+}
+
 // ---- The panel ------------------------------------------------------------------------------
 
 // The body and the footer of the settings sheet. It loads the first time the sheet opens: the
 // select, the input and the buttons are not part of the page's own code.
-export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
+export default function PreviewSettingsPanel({
+  locale,
+  actions,
+}: {
+  locale: Locale;
+  /** The row under the sheet's header the action group (Shuffle, Save preset, Reset) is drawn into. */
+  actions: HTMLElement | null;
+}) {
   const m = siteMessages[locale];
   const settings = usePreviewSettings();
   const presets = usePresets();
@@ -177,6 +210,8 @@ export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
   const [naming, setNaming] = useState(false);
   const [name, setName] = useState("");
   const nameId = useId();
+  // The preset just saved, with its code and the command that applies it: shown until dismissed.
+  const [saved, setSaved] = useState<{ name: string; code: string } | null>(null);
 
   const bases = PREVIEW_BASES.map((value) => ({ value, label: capital(value) }));
   const accents = [
@@ -184,78 +219,57 @@ export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
     ...PREVIEW_ACCENTS.map((value) => ({ value, label: capital(value) })),
   ];
   const apply = (look: Partial<PresetSettings>) => setPreviewSettings(look);
+  const codeOf = (look: PresetSettings) => encodePreset(look);
 
   return (
     <>
       <div className="settings-body">
-        {presets.length > 0 ? (
-          <fieldset className="setting">
-            <legend>
-              <Icon icon={BookmarkAdd01Icon} className="size-3.5" />
-              {m.presets}
-            </legend>
-            <ul className="preset-list">
-              {presets.map((preset) => (
-                <li key={preset.id} className="preset">
-                  <button
-                    type="button"
-                    className="preset-apply ok-focus-ring"
-                    aria-label={m.presetApply.replace("{name}", preset.name)}
-                    onClick={() => apply(preset.settings)}
-                  >
-                    <Dot color={BASE_HEX[preset.settings.base]} />
-                    {preset.settings.accent ? (
-                      <Dot color={ACCENT_HEX[preset.settings.accent]} />
-                    ) : null}
-                    <span>{preset.name}</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="preset-delete ok-focus-ring"
-                    aria-label={m.presetDelete.replace("{name}", preset.name)}
-                    onClick={() => deletePreset(preset.id)}
-                  >
-                    <Icon icon={Delete02Icon} className="size-3.5" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </fieldset>
+        {naming ? (
+          <form
+            className="preset-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const label = name.trim() || `${m.presetDefault} ${presets.length + 1}`;
+              const look = presetOf(settings);
+              savePreset(label, look);
+              setSaved({ name: label, code: codeOf(look) });
+              setNaming(false);
+              setName("");
+            }}
+          >
+            <Input
+              id={nameId}
+              fullWidth
+              autoFocus
+              maxLength={MAX_NAME}
+              aria-label={m.presetName}
+              placeholder={`${m.presetDefault} ${presets.length + 1}`}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+            />
+            <Button type="submit" size="icon" aria-label={m.presetSave}>
+              <Icon icon={Tick02Icon} />
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label={m.presetCancel}
+              onClick={() => setNaming(false)}
+            >
+              <Icon icon={Cancel01Icon} />
+            </Button>
+          </form>
         ) : null}
-
-        <Cards<Shape>
-          legend={m.shape}
-          icon={SquareIcon}
-          name="settings-shape"
-          value={settings.shape}
-          onChange={(shape) => setPreviewSettings({ shape })}
-          options={(["sharp", "rounded", "pill"] as const).map((shape) => ({
-            value: shape,
-            label: m[shape],
-            glyph: shapeGlyph(shape),
-          }))}
+        {naming && presets.length >= MAX_PRESETS ? (
+          <p className="settings-note">{m.presetsFull}</p>
+        ) : null}
+        <PresetsSection
+          locale={locale}
+          settings={settings}
+          saved={saved}
+          onCloseSaved={() => setSaved(null)}
         />
-
-        {settings.shape === "sharp" ? null : (
-          <Cards
-            legend={m.radius}
-            icon={Layout01Icon}
-            name="settings-radius"
-            value={settings.radius}
-            onChange={(radius) => setPreviewSettings({ radius })}
-            options={RADII.map((radius) => ({
-              value: radius,
-              label: m.radii[radius],
-              glyph: (
-                <i
-                  className="glyph-corner"
-                  aria-hidden="true"
-                  style={{ "--r": `${RADIUS_REM[radius] * 1.75}rem` } as React.CSSProperties}
-                />
-              ),
-            }))}
-          />
-        )}
 
         <Cards<FieldVariant>
           legend={m.variant}
@@ -270,6 +284,39 @@ export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
           }))}
         />
 
+        <Cards<Shape>
+          legend={m.shape}
+          icon={SquareIcon}
+          name="settings-shape"
+          value={settings.shape}
+          onChange={(shape) => setPreviewSettings({ shape })}
+          options={(["sharp", "rounded", "pill"] as const).map((shape) => ({
+            value: shape,
+            label: m[shape],
+            glyph: shapeGlyph(shape),
+          }))}
+        />
+
+        <Cards
+          collapsed={settings.shape === "sharp"}
+          legend={m.radius}
+          icon={Layout01Icon}
+          name="settings-radius"
+          value={settings.radius}
+          onChange={(radius) => setPreviewSettings({ radius })}
+          options={RADII.map((radius) => ({
+            value: radius,
+            label: m.radii[radius],
+            glyph: (
+              <i
+                className="glyph-corner"
+                aria-hidden="true"
+                style={{ "--r": `${RADIUS_REM[radius] * 1.75}rem` } as React.CSSProperties}
+              />
+            ),
+          }))}
+        />
+
         <Cards<"on" | "off">
           legend={m.focusRing}
           icon={FocusPointIcon}
@@ -279,19 +326,6 @@ export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
           options={[
             { value: "off", label: m.ringOff, glyph: fieldGlyph("outline") },
             { value: "on", label: m.ringOn, glyph: fieldGlyph("outline", true) },
-          ]}
-        />
-
-        <Cards
-          legend={m.colorMode}
-          icon={Sun01Icon}
-          name="settings-theme"
-          value={settings.theme ?? "auto"}
-          onChange={(value) => setPreviewSettings({ theme: value === "auto" ? null : value })}
-          options={[
-            { value: "auto", label: m.auto, glyph: iconGlyph(ComputerIcon) },
-            { value: "light", label: m.light, glyph: iconGlyph(Sun01Icon) },
-            { value: "dark", label: m.dark, glyph: iconGlyph(Moon02Icon) },
           ]}
         />
 
@@ -357,6 +391,19 @@ export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
         </fieldset>
 
         <Cards
+          legend={m.colorMode}
+          icon={Sun01Icon}
+          name="settings-theme"
+          value={settings.theme ?? "auto"}
+          onChange={(value) => setPreviewSettings({ theme: value === "auto" ? null : value })}
+          options={[
+            { value: "auto", label: m.auto, glyph: iconGlyph(ComputerIcon) },
+            { value: "light", label: m.light, glyph: iconGlyph(Sun01Icon) },
+            { value: "dark", label: m.dark, glyph: iconGlyph(Moon02Icon) },
+          ]}
+        />
+
+        <Cards
           legend={m.direction}
           icon={TextAlignLeftIcon}
           name="settings-dir"
@@ -376,56 +423,44 @@ export default function PreviewSettingsPanel({ locale }: { locale: Locale }) {
 
         <SoundVolume locale={locale} />
       </div>
-
-      <div className="settings-foot">
-        {naming ? (
-          <form
-            className="preset-form"
-            onSubmit={(event) => {
-              event.preventDefault();
-              savePreset(name || `${m.presetDefault} ${presets.length + 1}`, presetOf(settings));
-              setNaming(false);
-              setName("");
-            }}
-          >
-            <Input
-              id={nameId}
-              fullWidth
-              autoFocus
-              maxLength={MAX_NAME}
-              aria-label={m.presetName}
-              placeholder={`${m.presetDefault} ${presets.length + 1}`}
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-            <Button type="submit" size="icon" aria-label={m.presetSave}>
-              <Icon icon={Tick02Icon} />
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              aria-label={m.presetCancel}
-              onClick={() => setNaming(false)}
-            >
-              <Icon icon={Cancel01Icon} />
-            </Button>
-          </form>
-        ) : null}
-        {naming && presets.length >= MAX_PRESETS ? (
-          <p className="settings-note">{m.presetsFull}</p>
-        ) : null}
-        <div className="settings-actions">
-          <Button type="button" variant="outline" onClick={() => apply(shuffled())}>
-            <Icon icon={ShuffleIcon} data-icon="inline-start" />
-            {m.shuffle}
-          </Button>
-          <Button type="button" onClick={() => setNaming(true)} aria-expanded={naming}>
-            <Icon icon={BookmarkAdd01Icon} data-icon="inline-start" />
-            {m.savePreset}
-          </Button>
-        </div>
-      </div>
+      {actions
+        ? createPortal(
+            <fieldset className="setting">
+              <legend>
+                <Icon icon={FlashIcon} className="size-3.5" />
+                {m.settingsActions}
+              </legend>
+              <ExpandingButtonGroup
+                aria-label={m.previewControls}
+                variant="ghost"
+                defaultExpanded={null}
+                spacing={0}
+                items={[
+                  {
+                    id: "shuffle",
+                    label: m.shuffle,
+                    icon: <Icon icon={ShuffleIcon} />,
+                    onSelect: () => apply(shuffleLook()),
+                  },
+                  {
+                    id: "save",
+                    label: m.savePreset,
+                    icon: <Icon icon={BookmarkAdd01Icon} />,
+                    onSelect: () => setNaming(true),
+                  },
+                  {
+                    id: "reset",
+                    label: m.reset,
+                    icon: <Icon icon={RefreshIcon} />,
+                    disabled: isDefaultSettings(settings),
+                    onSelect: resetPreviewSettings,
+                  },
+                ]}
+              />
+            </fieldset>,
+            actions,
+          )
+        : null}
     </>
   );
 }

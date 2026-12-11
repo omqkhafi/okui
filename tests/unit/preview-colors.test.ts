@@ -2,6 +2,7 @@
 import { expect, test } from "bun:test";
 
 import { toHex } from "../../app/_lib/color";
+import { DEFAULT_PRESET } from "../../app/_lib/preset-code";
 import { ACCENT_NAMES, BASE_NAMES, paletteScale } from "../../app/_lib/palettes";
 import {
   ACCENT_HEX,
@@ -14,6 +15,7 @@ import {
   MAX_PRESETS,
   parsePresets,
   presetOf,
+  settingsOfChoice,
   shuffled,
   withPreset,
   type Preset,
@@ -23,6 +25,7 @@ import {
   FIELD_VARIANTS,
   RADII,
   hasCustomColors,
+  isDefaultSettings,
   sanitizeSettings,
 } from "../../app/_lib/preview-settings";
 
@@ -70,17 +73,37 @@ test("shuffle always gives a look that is valid, and reaches every base and acce
   expect(accents.size).toBe(PREVIEW_ACCENTS.length + 1);
 });
 
-test("a preset keeps the look and not the direction", () => {
-  const kept = presetOf({ ...DEFAULT_SETTINGS, dir: "rtl", dirLocale: "ar", shape: "pill" });
+test("a preset keeps the look, and neither the color mode nor the direction", () => {
+  const kept = presetOf({
+    ...DEFAULT_SETTINGS,
+    dir: "rtl",
+    dirLocale: "ar",
+    theme: "dark",
+    shape: "pill",
+  });
   expect(Object.keys(kept).sort()).toEqual([
     "accent",
     "base",
+    "color",
     "radius",
     "ring",
     "shape",
-    "theme",
+    "tint",
     "variant",
   ]);
+  expect(kept.shape).toBe("pill");
+});
+
+test("the color mode and the direction do not count against the default look", () => {
+  expect(
+    isDefaultSettings({ ...DEFAULT_SETTINGS, theme: "dark", dir: "rtl", dirLocale: "ar" }),
+  ).toBe(true);
+  expect(isDefaultSettings({ ...DEFAULT_SETTINGS, shape: "pill" })).toBe(false);
+});
+
+test("a decoded code gives the look and ignores a color mode or direction it carries", () => {
+  const look = settingsOfChoice({ ...DEFAULT_PRESET, theme: "dark", dir: "rtl" } as never);
+  expect("theme" in look || "dir" in look).toBe(false);
 });
 
 test("saving a preset adds it, a name taken is replaced, and a full list drops the oldest", () => {

@@ -1,0 +1,62 @@
+---
+title: Language and direction
+nav: Language
+description: Messages in Arabic and English, the rules that keep Arabic text correct, and the token that mirrors a layout in right-to-left.
+kind: doc
+group: introduction
+order: 12
+parent: /docs/foundation
+related:
+  - /docs/installation
+  - /docs/components/field
+  - /docs/foundation/accessibility
+---
+
+OKUI is Arabic first, and every component works in both directions. Three pieces of Foundation make that so: a set of messages in two languages, a few text rules for Arabic, and one direction token that anything that moves along a line can read.
+
+```tsx title="components/retry.tsx"
+import { useMessages } from "@/hooks/okui/use-messages";
+
+export function Retry() {
+  const messages = useMessages();
+  return <button type="button">{messages.tryAgain}</button>;
+}
+```
+
+## Messages {/* #messages */}
+
+`lib/okui/messages.ts` exports the `en` and `ar` message sets, the `Messages` type, and `resolveMessages(lang)`, which returns the Arabic set for any `ar` language tag and English otherwise. Components never carry inline English.
+
+`useMessages(lang?)` picks the language from its argument, then from `MessagesProvider`, then from the nearest `lang` attribute in the document. [Installation](/docs/installation) shows where to place the provider.
+
+<ComponentPreview name="foundation/messages" />
+
+To change a text, pass `messages` to `MessagesProvider`: an object keyed by language that names only the entries that differ. [Field](/docs/components/field#messages) shows an example.
+
+## Arabic text {/* #text */}
+
+`ok-text` keeps Latin and Arabic text each in its own rules. Wide tracking and uppercase are fine for a Latin label and break Arabic, where letters join. In Arabic text `ok-text` removes them and sets the Arabic line height, `--ok-leading-ar`. Latin text keeps what it has.
+
+<ComponentPreview name="foundation/text-arabic" />
+
+The font is `--ok-font-sans`: Estedad first, then the system fonts with Noto Sans Arabic. Load Estedad yourself; the docs site does.
+
+## Direction {/* #direction */}
+
+- `--ok-dir` is `1` in left-to-right and `-1` in right-to-left. It follows the `dir` attribute of the nearest ancestor, so a mirrored element follows the direction of its own container.
+- `data-ok-mirror` flips an element horizontally in right-to-left, for an arrow or a chevron that points along the line.
+- All CSS in Foundation uses logical properties, with no physical left or right. Components use `start` and `end`, `ms-` and `me-`, never `left` and `right`.
+
+A distance along the line is `calc(var(--ok-dir) * 3rem)`, and [Motion principles](/docs/foundation/motion#direction) shows what that means for movement.
+
+## Tokens {/* #tokens */}
+
+<PropsTable>
+
+| Token             | Default                        | Use                                               |
+| ----------------- | ------------------------------ | ------------------------------------------------- |
+| `--ok-dir`        | `1`                            | `1` in left-to-right, `-1` in right-to-left.      |
+| `--ok-leading-ar` | `1.75`                         | Line height for Arabic text.                      |
+| `--ok-font-sans`  | Estedad, then the system stack | The sans-serif font stack, with Arabic fallbacks. |
+
+</PropsTable>

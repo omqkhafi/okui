@@ -17,6 +17,9 @@ import {
   PaginationGoto,
   PaginationPageSize,
 } from "../../registry/okui/components/pagination";
+import { NumberInput } from "../../registry/okui/components/number-input";
+import { PasswordInput } from "../../registry/okui/components/password-input";
+import { PhoneInput } from "../../registry/okui/components/phone-input";
 import { MorphSelect } from "../../registry/okui/components/morph-select";
 import { ScrubInput } from "../../registry/okui/components/scrub-input";
 import { RichTextEditor } from "../../registry/okui/components/rich-text-editor";
@@ -68,6 +71,9 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
       <PaginationPageSize {...p} />
     </Pagination>
   ),
+  NumberInput: (p) => <NumberInput aria-label="x" {...p} />,
+  PasswordInput: (p) => <PasswordInput aria-label="x" {...p} />,
+  PhoneInput: (p) => <PhoneInput aria-label="x" {...p} />,
   ScrubInput: (p) => <ScrubInput aria-label="x" label="x" {...p} />,
   ExpandingSearch: (p) => <ExpandingSearch label="x" {...p} />,
   DateInput: (p) => <DateInput aria-label="x" {...p} />,

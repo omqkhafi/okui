@@ -17,7 +17,10 @@ import { SiteFrame } from "./layout/site-frame";
 export type RouteProps = { params: Promise<{ slug?: string[] }> };
 
 export function contentParams(locale: Locale) {
-  return getPages(locale).map((page) => ({ slug: page.slug }));
+  // An app page has a route of its own, which wins over this one.
+  return getPages(locale)
+    .filter((page) => page.kind !== "app")
+    .map((page) => ({ slug: page.slug }));
 }
 
 export async function contentMetadata(locale: Locale, { params }: RouteProps): Promise<Metadata> {

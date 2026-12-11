@@ -13,8 +13,9 @@ import { plannedItems } from "./planned";
 import { getInstallPlan } from "./registry-files";
 import { getReadingOrder } from "./nav";
 import { siteMessages } from "./messages";
-import { INSTALL_COMMAND, installToken } from "./site";
-import { PALETTE_GROUPS, TAILWIND_STEPS, paletteScale, type PaletteGroup } from "./palettes";
+import { INSTALL_COMMAND, installToken, SHADCN_RUN } from "./site";
+import { partNames, type ColorsPart } from "./colors-page";
+import { TAILWIND_STEPS, paletteScale, type PaletteGroup } from "./palettes";
 import { toOklchString } from "./color";
 import { DEFAULT_CHOICE, generateTheme } from "./theme-gen";
 import { SOUND_GROUPS, SOUND_LABELS, SOUND_PAGE } from "./sound-labels";
@@ -96,6 +97,8 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
         list(plan.files.map((file) => [text(`${file.target} (${file.lines} ${m.lines})`)])),
       ];
     }
+    case "CommandBlock":
+      return [code(`${SHADCN_RUN} ${attribute(node, "command")}`, "bash")];
     case "FileList":
       return [
         list(
@@ -131,13 +134,9 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
     case "Steps":
     case "PropsTable":
       return node.children as RootContent[];
-    // Interactive: the page's own text says what it does, and the data is in the tables below it.
-    case "ThemeGenerator":
-    case "ColorFormat":
-      return [];
+    // Interactive: the page's own text says what it does, and the data is in the tables.
     case "ColorPalettes": {
-      const group = attribute(node, "group") as PaletteGroup;
-      const names = PALETTE_GROUPS.find((entry) => entry.group === group)?.names ?? [];
+      const names = partNames(attribute(node, "group") as ColorsPart | PaletteGroup);
       return [
         table([
           ["", ...TAILWIND_STEPS.map(String)],
@@ -292,6 +291,7 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
     case "PlannedList":
       return [list(plannedItems(locale).map((item) => [text(item.title)]))];
     case "Related":
+    case "ObjectCards":
       return [
         list(
           attribute(node, "to")

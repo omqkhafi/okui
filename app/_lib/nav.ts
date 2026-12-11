@@ -14,7 +14,7 @@ export type NavGroup = { id: Group; label: string; entries: NavEntry[] };
 
 export function getNav(locale: Locale): NavGroup[] {
   const m = siteMessages[locale];
-  const pages = getPages(locale).filter((page) => page.kind !== "home");
+  const pages = getPages(locale).filter((page) => page.kind !== "home" && page.kind !== "app");
   // A page with a `parent` is listed below it, in its own order, and has no entry of its own.
   const entryOf = (page: Page): NavEntry => ({
     type: "page",

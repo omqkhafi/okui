@@ -4,6 +4,46 @@
   "homepage": "https://ui.omqkhafi.dev",
   "items": [
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "init",
+      "type": "registry:base",
+      "extends": "none",
+      "title": "OKUI init",
+      "description": "Prepares a project for OKUI: the registry, the Foundation tokens, the neutral theme and the default look.",
+      "meta": {
+        "license": "Apache-2.0",
+        "preset": "10003k"
+      },
+      "registryDependencies": ["@okui/utils", "@okui/foundation", "@okui/theme-neutral"],
+      "config": {
+        "tailwind": {
+          "baseColor": "neutral",
+          "cssVariables": true
+        },
+        "iconLibrary": "hugeicons",
+        "registries": {
+          "@okui": "https://ui.omqkhafi.dev/r/{name}.json"
+        }
+      },
+      "css": {
+        ":root": {
+          "--ok-radius": "var(--radius-lg, 0.5rem)",
+          "--ok-radius-control": "var(--ok-radius)",
+          "--ok-radius-surface": "var(--ok-radius)",
+          "--ok-radius-badge": "calc(var(--ok-radius) / 2)",
+          "--ok-radius-avatar": "var(--ok-radius)",
+          "--ok-radius-check": "calc(var(--ok-radius) / 3)",
+          "--ok-radius-control-xs": "calc(var(--ok-radius) * 0.75)",
+          "--ok-radius-control-sm": "calc(var(--ok-radius) * 0.875)",
+          "--ok-radius-control-lg": "calc(var(--ok-radius) * 1.25)",
+          "--ok-radius-control-xl": "calc(var(--ok-radius) * 1.5)",
+          "--ok-radius-control-2xl": "calc(var(--ok-radius) * 1.75)",
+          "--ok-radius-surface-lg": "calc(var(--ok-radius) * 1.5)"
+        }
+      },
+      "docs": "OKUI is set up. One edit to your root layout is left, because a command does not edit your layout.\nAdd this import to it (use your own alias prefix if it is not @/):\n\n  import { MessagesProvider } from \"@/hooks/okui/use-messages\";\n\nand make the <html> and <body> of the layout read:\n\n  <html lang=\"en\" dir=\"ltr\">\n    <body>\n      <MessagesProvider lang=\"en\">{children}</MessagesProvider>\n    </body>\n  </html>\n\nSet lang and dir from the language of your page: lang=\"ar\" dir=\"rtl\" for Arabic.\nThe dark theme applies under a \"dark\" class on <html> or an ancestor: add it when the reader chooses dark.\nDocs: https://ui.omqkhafi.dev/en/docs/installation"
+    },
+    {
       "name": "foundation",
       "type": "registry:lib",
       "title": "OKUI Foundation",
@@ -76,6 +116,11 @@
           "path": "registry/okui/hooks/use-morph.ts",
           "type": "registry:hook",
           "target": "hooks/okui/use-morph.ts"
+        },
+        {
+          "path": "registry/okui/lib/look.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/look.ts"
         }
       ],
       "css": {
@@ -710,6 +755,23 @@
           "shadow-pressed": "var(--ok-shadow-pressed)"
         }
       }
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The cn helper of a shadcn project, for a project that has none yet. OKUI init installs it.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["clsx@2.1.1", "tailwind-merge@3.7.3"],
+      "files": [
+        {
+          "path": "registry/okui/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/utils.ts"
+        }
+      ]
     },
     {
       "name": "icon",

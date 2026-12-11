@@ -9,16 +9,9 @@ import { Callout } from "./callout";
 import { CodeBlock } from "./code-block";
 import { ComponentPreview } from "./component-preview";
 import { FileList } from "./file-list";
-import {
-  ColorFormat,
-  ColorPalettes,
-  MicroLab,
-  MorphLab,
-  MorphSequence,
-  SoundLibrary,
-  ThemeGenerator,
-} from "./lazy-labs";
-import { InstallBlock } from "./install-block";
+import { MicroLab, MorphLab, MorphSequence, SoundLibrary } from "./lazy-labs";
+import { CommandBlock, InstallBlock } from "./install-block";
+import { ObjectCards } from "./object-cards";
 import { PlannedList, Related, SectionPages } from "./page-lists";
 import { MicroTable, MicroUses, MorphTokens, MorphUses } from "./micro-tables";
 import { ShadowLayers, ShadowScale, ShadowTokens, ShadowUses } from "./shadow-scale";
@@ -171,11 +164,15 @@ export function mdxComponents(page: Page) {
     InstallBlock: (props: Omit<ComponentProps<typeof InstallBlock>, "locale">) => (
       <InstallBlock {...props} locale={locale} />
     ),
+    CommandBlock: (props: Omit<ComponentProps<typeof CommandBlock>, "locale">) => (
+      <CommandBlock {...props} locale={locale} />
+    ),
     FileList: (props: { item: string }) => <FileList {...props} locale={locale} />,
     SectionPages: (props: { group: ComponentProps<typeof SectionPages>["group"] }) => (
       <SectionPages {...props} locale={locale} />
     ),
     Related: (props: { to: string }) => <Related {...props} locale={locale} />,
+    ObjectCards: (props: { to: string }) => <ObjectCards {...props} locale={locale} />,
     PlannedList: () => <PlannedList locale={locale} />,
     SoundLibrary: () => <SoundLibrary locale={locale} />,
     MicroLab: () => <MicroLab locale={locale} />,
@@ -189,20 +186,6 @@ export function mdxComponents(page: Page) {
     ShadowLayers: () => <ShadowLayers locale={locale} />,
     ShadowTokens: () => <ShadowTokens locale={locale} />,
     ShadowUses: () => <ShadowUses locale={locale} />,
-    ThemeGenerator: () => (
-      <ThemeGenerator
-        m={siteMessages[locale].themes.generator}
-        labels={{
-          copy: siteMessages[locale].copy,
-          copied: siteMessages[locale].copied,
-          failed: siteMessages[locale].copyFailed,
-        }}
-      />
-    ),
-    ColorFormat: () => <ColorFormat m={siteMessages[locale].themes.colors} />,
-    ColorPalettes: (props: { group: ComponentProps<typeof ColorPalettes>["group"] }) => (
-      <ColorPalettes {...props} m={siteMessages[locale].themes.colors} />
-    ),
     ThemeTokens: (props: { group: ComponentProps<typeof ThemeTokens>["group"] }) => (
       <ThemeTokens {...props} m={siteMessages[locale].themes.tokens} />
     ),

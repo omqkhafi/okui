@@ -10,7 +10,14 @@ import { siteMessages } from "../../_lib/messages";
 import { REPO_URL } from "../../_lib/site";
 import { Logo } from "../logo";
 
-const DOCS = ["/docs/installation", "/docs/components", "/docs/themes", "/docs/foundation"];
+const DOCS = [
+  "/docs/installation",
+  "/docs/components",
+  "/docs/themes",
+  "/docs/foundation",
+  "/create",
+  "/colors",
+];
 
 // The footer says what OKUI is in one sentence, lists where to go in two short columns, and closes
 // the page with the wordmark at the full width.

@@ -715,10 +715,15 @@ const NAV_GLIDE_BAR = [
 // rows draw no highlight of their own, so the bar is the only one; with reduced motion they do.
 const NAV_GLIDE_HOST = "group/glide relative motion-safe:[--nav-row-hover:transparent]";
 
+// Keyboard focus on a trigger or a link is always drawn, in the text color and not the muted --ring:
+// `focusRing` is the opt-in of text fields, whose own edge already shows focus, and these are buttons
+// with a flat fill, so the ring is their only sign. It is the `ok-focus-ring` outline with its
+// color set to --foreground (the system Highlight in forced colors), which is at least 3:1 on the
+// page and on every fill, and a row in a panel draws it inside its edge so the panel does not clip it.
 // What a trigger or a top-level link looks like: a flat button of the bar that fills while hovered
 // or open. Inside a panel (a nested menu) it is a row of that panel instead.
 const NAV_ITEM = [
-  "ok-text group/trigger inline-flex shrink-0 items-center gap-1.5 text-sm font-medium whitespace-nowrap text-foreground no-underline outline-none select-none ok-focus-ring",
+  "ok-text group/trigger inline-flex shrink-0 items-center gap-1.5 text-sm font-medium whitespace-nowrap text-foreground no-underline outline-none select-none ok-focus-ring [--ok-ring-color:var(--foreground)] forced-colors:[--ok-ring-color:Highlight]",
   "hover:bg-accent hover:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground data-current:bg-accent data-current:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
   "[&_svg]:size-4 [&_svg]:shrink-0",
 ].join(" ");
@@ -727,13 +732,13 @@ const NAV_ITEM_BAR =
   "h-9 rounded-(--ok-radius-control) px-3 group-data-[orientation=vertical]/list:flex-1 group-data-[orientation=vertical]/list:justify-between";
 
 const NAV_ITEM_ROW = [
-  "relative min-h-8 flex-1 justify-between rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-1.5",
+  "relative min-h-8 flex-1 justify-between rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-1.5 [--ok-ring-offset:-3px]",
   "hover:bg-[var(--nav-row-hover,var(--nav-hl))] hover:text-foreground focus-visible:bg-[var(--nav-row-hover,var(--nav-hl))] data-open:bg-(--nav-hl) data-open:text-foreground",
 ].join(" ");
 
 // A link in a panel: a row with a title and, under it, a hint. A link with an icon puts it first.
 const NAV_LINK = [
-  "ok-text flex items-center gap-2 rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-2 text-sm leading-snug font-medium text-popover-foreground no-underline outline-none select-none ok-focus-ring",
+  "ok-text flex items-center gap-2 rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-2 text-sm leading-snug font-medium text-popover-foreground no-underline outline-none select-none ok-focus-ring [--ok-ring-color:var(--foreground)] [--ok-ring-offset:-3px] forced-colors:[--ok-ring-color:Highlight]",
   "relative hover:bg-[var(--nav-row-hover,var(--nav-hl))] focus-visible:bg-[var(--nav-row-hover,var(--nav-hl))] data-current:bg-[color-mix(in_oklab,var(--nav-hl)_55%,transparent)]",
   "[&:has([data-slot=hint])]:flex-col [&:has([data-slot=hint])]:items-start [&:has([data-slot=hint])]:gap-0.5",
   "group-data-has-icons/panel:[&:not([data-has-icon])]:ps-(--ok-menu-inset)",
@@ -921,7 +926,7 @@ function NavigationMenuTrigger({
       icon={vertical ? ArrowRight01Icon : ArrowDown01Icon}
       size={16}
       className={cn(
-        "text-muted-foreground transition-transform duration-(--ok-dur-hover)",
+        "text-muted-foreground transition-[transform,color] duration-(--ok-dur-hover) group-focus-visible/trigger:text-foreground group-data-open/trigger:text-foreground",
         !vertical && "group-data-open/trigger:rotate-180",
       )}
     />

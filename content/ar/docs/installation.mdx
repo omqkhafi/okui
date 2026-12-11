@@ -1,6 +1,6 @@
 ---
 title: التثبيت
-description: ما يحتاجه مشروعك، وخطوات تثبيت أول عنصر من OKUI.
+description: كيف تهيّئ مشروعًا لـ OKUI بأمر init واحد أو يدويًا، وكيف تثبّت أول عنصر.
 kind: doc
 group: introduction
 order: 1
@@ -10,50 +10,48 @@ order: 1
 
 يُثبَّت OKUI عبر أداة shadcn، فيحتاج مشروعك إلى ما يلي.
 
-- مشروع مهيّأ بأداة shadcn، أي فيه ملف `components.json`، مع Tailwind CSS v4.
+- Tailwind CSS v4 في مشروع تدعمه أداة shadcn، مثل Next.js.
 - المسار المختصر `@/*` موجَّهًا إلى جذر المشروع، أو إلى `src/` إن كان في مشروعك.
-- الصنف `dark` على عنصر أب للصفحة إن استخدمت السمة المحايدة في الوضع الداكن.
 
 <Callout type="note" title="البيئات المجرَّبة">
-  جُرّب التثبيت على مشاريع Next.js أُنشئت بالأمر `shadcn init`، مع المجلد `src/` وبدونه، وعلى القواعد
+  جُرّب `init` على مشاريع Next.js جديدة، مع المجلد `src/` وبدونه، وعلى مشروع شغّل `shadcn init` من قبل.
+  وجُرّب التثبيت اليدوي على مشاريع Next.js أُنشئت بالأمر `shadcn init`، مع `src/` وبدونه، وعلى القواعد
   الافتراضية وUI SDK وRadix.
 </Callout>
 
-## الإعداد {/* #setup */}
+## هيّئ بأمر واحد {/* #init */}
 
 <Steps>
 
-### أضف السجل {/* #registry */}
+### هيّئ المشروع {/* #initialize */}
 
-أضف مدخل `@okui` تحت `registries` في ملف `components.json`:
+شغّله مرة واحدة، في مشروع جديد أو في مشروع فيه Tailwind CSS v4 ولا ملف `components.json` فيه بعد:
 
-```json title="components.json"
-{
-  "registries": {
-    "@okui": "https://ui.omqkhafi.dev/r/{name}.json"
-  }
-}
-```
+<CommandBlock command="init https://ui.omqkhafi.dev/r/init.json" />
 
-فهرس السجل في `/r/registry.json`، وكل عنصر في `/r/<name>.json`.
+يفعل ما يلي، ويمكنك التحقق من كل منها في مشروعك بعد ذلك.
 
-### ثبّت عنصرًا {/* #install */}
+- يكتب `components.json`: سجل `@okui`، وHugeicons مكتبةً للأيقونات، ولون shadcn الأساسي `neutral`.
+- يثبّت الدالة `cn` والأساس (Foundation) والسمة المحايدة، مع ما تحتاجه من حزم.
+- يضيف سطر طبقات UI SDK، `@layer ui-sdk, ok;`، إلى ملف CSS العام قبل استيراد Tailwind.
+- يكتب `lib/okui/look.ts`، وهو المظهر الافتراضي لحقول النص، ويمكن [للإعداد المسبق](/docs/installation/presets) أن يغيّره.
+- يطبع التعديل الوحيد الذي لا يستطيع أداءه عنك، وهو التخطيط الجذري. وهو الخطوة التالية.
 
-مرِّر اسم العنصر مسبوقًا بـ `@okui/`. العناصر التي تعتمد على غيرها تثبّتها معها، فتأتي الأيقونة بالأساس.
+تذهب المكوّنات إلى `components/okui/` وشيفرة المكتبة إلى `lib/okui/` والخطّافات إلى `hooks/okui/`، لا إلى `components/ui/`. وتشغيل الأمر مرة أخرى آمن: لا يضيف شيئًا مرتين.
 
-<InstallBlock item="icon" manual={false} />
+وللبدء من مظهر حفظته في إعدادات المعاينة، شغّل الأمر نفسه مع `--preset` وعنوان إعدادك. انظر [الإعدادات المسبقة](/docs/installation/presets).
 
-يحدث ثلاثة أشياء عند أول تثبيت، ويمكنك التحقق من كل منها في مشروعك بعد ذلك.
-
-- تُكتب المكوّنات في `components/okui/` لا في `components/ui/`. وتذهب شيفرة المكتبة إلى `lib/okui/` والخطّافات إلى `hooks/okui/`.
-- يضيف المثبّت سطر طبقات UI SDK، `@layer ui-sdk, ok;`، إلى ملف CSS العام قبل استيراد Tailwind. فلا تكتبه بنفسك.
-- يضيف الأساس رموزه وأشكال الزوايا وأدواته إلى ملف CSS العام.
+<Callout type="warning" title="يكتب init فوق بعض الملفات">
+  مثل `init` في shadcn، يستبدل `lib/utils.ts` ورموز الألوان في ملف CSS العام. وإن كان المشروع قد شغّل
+  `shadcn init` من قبل، أو فيه ألوان خاصة أو `cn` خاصة، فهيّئه يدويًا بالخطوات [أدناه](#by-hand): فـ
+  `init` يعيد ضبط ما اختاره `shadcn init`، مثل النمط.
+</Callout>
 
 ### غلّف التطبيق بـ MessagesProvider {/* #messages */}
 
-تقرأ المكوّنات نصوصها عبر `useMessages`. وبدون المزوّد، يستخدم أول عرض الإنجليزية ثم يتحول إلى لغة المستند بعد التهيئة، فتومض الصفحة العربية بالإنجليزية. غلّف التطبيق مرة واحدة في التخطيط الجذري:
+لا يستطيع أمر أن يعدّل تخطيطك، فهذه الخطوة لك. تقرأ المكوّنات نصوصها عبر `useMessages`. وبدون المزوّد، يستخدم أول عرض الإنجليزية ثم يتحول إلى لغة المستند بعد التهيئة، فتومض الصفحة العربية بالإنجليزية. غلّف التطبيق مرة واحدة في التخطيط الجذري، واضبط `lang` و`dir` على `html` من لغة الصفحة. يقرأ الأساس `dir` ليعكس الأيقونات الاتجاهية.
 
-```tsx title="app/layout.tsx" {7}
+```tsx title="app/layout.tsx" {1,7}
 import { MessagesProvider } from "@/hooks/okui/use-messages";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -67,13 +65,53 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-اضبط `lang` و`dir` على `html` من لغة الصفحة. يقرأ الأساس `dir` ليعكس الأيقونات الاتجاهية.
+يطبع `init` المقطع نفسه. وأضف الصنف `dark` إلى `html` أو إلى أي عنصر أب للصفحة إن استخدمت الوضع الداكن.
+
+### ثبّت عنصرًا {/* #install */}
+
+مرِّر اسم العنصر مسبوقًا بـ `@okui/`. العناصر التي تعتمد على غيرها تثبّتها معها، فتأتي الأيقونة بالأساس.
+
+<InstallBlock item="icon" manual={false} />
+
+يحدث ثلاثة أشياء، ويمكنك التحقق من كل منها في مشروعك بعد ذلك.
+
+- تُكتب المكوّنات في `components/okui/` لا في `components/ui/`. وتذهب شيفرة المكتبة إلى `lib/okui/` والخطّافات إلى `hooks/okui/`.
+- عند أول تثبيت في مشروع هيّأته يدويًا يضيف المثبّت سطر طبقات UI SDK، `@layer ui-sdk, ok;`، إلى ملف CSS العام قبل استيراد Tailwind. فلا تكتبه بنفسك.
+- يضيف الأساس رموزه وأشكال الزوايا وأدواته إلى ملف CSS العام.
 
 </Steps>
 
-## فعّل السمة {/* #theme */}
+## ثبّت يدويًا {/* #by-hand */}
 
-لا تُثبَّت السمة المحايدة مع المكوّنات. ثبّتها حين تريدها:
+استخدمه حين يكون المشروع قد شغّل `shadcn init` من قبل، أو فيه ألوان أو `cn` خاصة لا يجوز أن يستبدلها `init`. يثبّت الشيفرة نفسها ويترك كل شيء آخر كما هو.
+
+<Steps>
+
+### أضف السجل {/* #registry */}
+
+أمر واحد يضيف مدخل `@okui` تحت `registries` في `components.json` ولا يغيّر شيئًا غيره:
+
+<CommandBlock command='registry add "@okui=https://ui.omqkhafi.dev/r/{name}.json"' />
+
+أو أضفه إلى الملف بنفسك:
+
+```json title="components.json"
+{
+  "registries": {
+    "@okui": "https://ui.omqkhafi.dev/r/{name}.json"
+  }
+}
+```
+
+فهرس السجل في `/r/registry.json`، وكل عنصر في `/r/<name>.json`.
+
+### ثبّت عنصرًا وغلّف التطبيق {/* #by-hand-install */}
+
+ثبّت عنصرًا كما هو [أعلاه](#install)، وغلّف التطبيق بـ `MessagesProvider` كما هو [أعلاه](#messages). الخطوتان نفسهما في مشروع هيّأته يدويًا.
+
+### فعّل السمة {/* #theme */}
+
+يثبّت `init` السمة المحايدة. أما في مشروع هيّأته يدويًا فلا تُثبَّت مع المكوّنات، فثبّتها حين تريدها:
 
 <InstallBlock item="theme-neutral" manual={false} />
 
@@ -81,5 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   تستبدل السمة رموز الألوان في ملف CSS العام، للفاتح والداكن معًا. فإن كان في مشروعك ألوان خاصة،
   فستُستبدل.
 </Callout>
+
+</Steps>
 
 انظر [السمات](/docs/themes) لاختيار أساس وتمييز، و[الرموز](/docs/themes/tokens) لقائمة الرموز.

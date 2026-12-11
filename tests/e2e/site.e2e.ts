@@ -135,24 +135,24 @@ test.describe("layout", () => {
   test("on this page lists the headings and follows the reading position", async ({ page }) => {
     await open(page, "/en/docs/foundation");
     const toc = page.getByRole("navigation", { name: "On this page" });
-    for (const name of [
-      "Installation",
-      "Usage",
-      "API reference",
-      "Tokens",
-      "Accessibility",
-      "RTL",
-      "Related",
-    ]) {
+    for (const name of ["Main objects", "Theming", "Start here", "Install", "FAQ"]) {
       await expect(toc.getByRole("link", { name, exact: true })).toBeVisible();
     }
-    await page.evaluate(() => document.getElementById("rtl")?.scrollIntoView());
-    await expect(toc.getByRole("link", { name: "RTL", exact: true })).toHaveAttribute(
+    await page.evaluate(() => document.getElementById("faq")?.scrollIntoView());
+    await expect(toc.getByRole("link", { name: "FAQ", exact: true })).toHaveAttribute(
       "aria-current",
       "location",
     );
-    await toc.getByRole("link", { name: "Tokens", exact: true }).click();
-    await expect(page).toHaveURL(/#tokens$/);
+    await toc.getByRole("link", { name: "Theming", exact: true }).click();
+    await expect(page).toHaveURL(/#theming$/);
+  });
+
+  test("the Foundation page is a hub: every page below it is one card away", async ({ page }) => {
+    await open(page, "/en/docs/foundation");
+    const cards = page.locator("article ul.related-cards a.related-card");
+    await expect(cards).toHaveCount(13);
+    await cards.filter({ hasText: "Shape" }).first().click();
+    await expect(page).toHaveURL(/\/en\/docs\/foundation\/shape$/);
   });
 
   test("the page ends with previous and next links in sidebar order, and an edit link", async ({
@@ -198,15 +198,15 @@ test.describe("search", () => {
     await expect(dialog).toBeVisible();
     const input = dialog.getByRole("combobox");
     await expect(input).toBeFocused();
-    await input.fill("shape");
+    await input.fill("control sizes");
     const options = dialog.getByRole("option");
-    await expect(options.first()).toContainText("Shape presets");
+    await expect(options.first()).toContainText("Control sizes");
     await expect(options.first()).toHaveAttribute("aria-selected", "true");
     await page.keyboard.press("ArrowDown");
     await expect(options.nth(1)).toHaveAttribute("aria-selected", "true");
     await page.keyboard.press("ArrowUp");
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/\/en\/docs\/foundation#shapes$/);
+    await expect(page).toHaveURL(/\/en\/docs\/foundation\/shape#sizes$/);
     await expect(dialog).toBeHidden();
   });
 
@@ -450,7 +450,7 @@ test.describe("mobile", () => {
 });
 
 test.describe("home", () => {
-  test("hero, the wall of live components, the dock that themes the whole page with its header, and no coming soon section", async ({
+  test("hero, the wall of live components, the page that wears the chosen theme, and no coming soon section", async ({
     page,
   }) => {
     await open(page, "/en");
@@ -473,41 +473,13 @@ test.describe("home", () => {
     await expect(page.getByRole("heading", { name: "Start with one component" })).toBeVisible();
     const look = page.locator(".site-look");
     const take = page.getByRole("group", { name: "Install command" });
-    const dock = page.getByRole("group", { name: "Theme of this page" });
     await expect(look.getByRole("banner")).toBeVisible();
     await expect(look).not.toHaveAttribute("data-ok-colors");
     await expect(take).toHaveText("bunx --bun shadcn@latest add @okui/button");
-    const before = await header(page)
-      .locator(".site-logo")
-      .evaluate((el) => getComputedStyle(el).color);
-
-    // An accent recolors the page and the header, and joins the command.
-    await dock.getByRole("button", { name: "violet" }).click();
-    await expect(dock.getByRole("button", { name: "violet" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    await expect(look).toHaveAttribute("data-ok-colors", "");
-    await expect(take).toContainText("@okui/theme-accent-violet");
-    await expect
-      .poll(() =>
-        header(page)
-          .locator(".site-logo")
-          .evaluate((el) => getComputedStyle(el).color),
-      )
-      .not.toBe(before);
-    await dock.getByRole("button", { name: "slate" }).click();
-    await expect(take).toHaveText(
-      "bunx --bun shadcn@latest add @okui/button @okui/theme-slate @okui/theme-accent-violet",
-    );
-
-    // The shape reaches the header too, and the direction turns the examples only.
-    await dock.getByRole("radio", { name: "Pill" }).click();
-    await expect(look).toHaveAttribute("data-ok-shape", "pill");
-    await expect(page.locator(".site-header")).toHaveAttribute("data-ok-shape", "pill");
-    await dock.getByRole("radio", { name: "RTL" }).click();
-    await expect(wall.locator(".wall-stage").first()).toHaveAttribute("dir", "rtl");
-    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    await expect(page.getByRole("group", { name: "Theme of this page" })).toHaveCount(0);
+    await expect(
+      page.getByRole("region", { name: "Components in the registry" }).first(),
+    ).toBeVisible();
 
     await expect(page.getByText("Arabic-first")).toHaveCount(0);
     await expect(page.getByRole("region", { name: "Coming soon" })).toHaveCount(0);

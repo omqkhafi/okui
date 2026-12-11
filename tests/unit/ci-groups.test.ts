@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
-import { HOSTS, PROBES } from "../hosts/lib/hosts";
+import { HOSTS, INITS, PROBES } from "../hosts/lib/hosts";
 
 // The CI jobs `e2e` and `hosts` are matrices of groups. A spec or host in no group would silently never
 // run in CI, so this test reads the real workflow file and checks the groups against what is on disk.
@@ -89,7 +89,7 @@ describe("hosts groups in .github/workflows/ci.yml", () => {
   const groups = groupsOf("hosts-group");
   const listed = groups.map((group) => list(group.only, /,/));
   // OKUI_HOSTS_ONLY filters the hosts and the alias probes by name, so both must be covered.
-  const names = [...HOSTS, ...PROBES].map((def) => def.name);
+  const names = [...HOSTS, ...INITS, ...PROBES].map((def) => def.name);
 
   test("there are groups and each has a label and a host list", () => {
     expect(groups.length).toBeGreaterThan(0);

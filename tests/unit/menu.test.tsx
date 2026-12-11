@@ -681,6 +681,21 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
     expect(html).toContain("hover:bg-[var(--nav-row-hover,var(--nav-hl))]");
   });
 
+  test("keyboard focus is always drawn in the text color, and the arrow follows the trigger's state", () => {
+    const html = server(nav({ defaultValue: "guides", viewport: false }));
+    const trigger = classesOf(tag(html, "navigation-menu-trigger"));
+    expect(trigger).toContain("ok-focus-ring");
+    expect(trigger).toContain("[--ok-ring-color:var(--foreground)]");
+    expect(trigger).toContain("forced-colors:[--ok-ring-color:Highlight]");
+    const link = html.match(/<a[^>]*href="\/docs"[^>]*>/)![0];
+    expect(link).toContain("[--ok-ring-color:var(--foreground)]");
+    expect(link).toContain("[--ok-ring-offset:-3px]");
+    const arrow = html.match(/<svg[^>]*data-ok-icon[^>]*>/)![0];
+    expect(arrow).toContain("group-focus-visible/trigger:text-foreground");
+    expect(arrow).toContain("group-data-open/trigger:text-foreground");
+    expect(arrow).toContain("transition-[transform,color]");
+  });
+
   test("a link at the top of the bar is not a row of a panel", () => {
     const html = server(nav());
     const top = html.match(/<a[^>]*href="\/docs\/components"[^>]*>/)![0];

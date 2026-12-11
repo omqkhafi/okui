@@ -34,9 +34,18 @@ export type NavItem = {
   label: string;
   /** The reader is on one of its pages. */
   within: boolean;
-  /** The places its panel lists. */
-  links: NavLink[];
-};
+} & (
+  | {
+      /** The places its panel lists. */
+      links: NavLink[];
+      href?: undefined;
+    }
+  | {
+      /** A page of its own: the item is a link and opens no panel. */
+      href: string;
+      links?: undefined;
+    }
+);
 
 // A trigger of the bar is smaller than the library's own, to sit with the header's controls.
 const TRIGGER = "h-8 gap-1 px-2.5 [&_svg]:size-3.5";
@@ -65,36 +74,51 @@ export function NavLinks({ label, items }: { label: string; items: NavItem[] }) 
     <div className="site-nav">
       <NavigationMenu aria-label={label} variant={variant}>
         <NavigationMenuList>
-          {items.map((item) => (
-            <NavigationMenuItem key={item.id} value={item.id}>
-              <NavigationMenuTrigger
-                data-active={item.within ? "" : undefined}
-                className={item.within ? `${TRIGGER} ${WITHIN}` : TRIGGER}
-              >
-                {item.label}
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-[20rem] max-w-full gap-1">
-                  {item.links.map((link) => (
-                    <li key={link.href}>
-                      <NavigationMenuLink render={<Link href={link.href} />} current={link.current}>
-                        {/* A link with a hint stacks its parts, so the icon and the title share a row. */}
-                        <span className="flex items-center gap-2">
-                          {link.icon ? (
-                            <NavigationMenuLinkIcon>
-                              <Icon icon={link.icon} size={16} />
-                            </NavigationMenuLinkIcon>
-                          ) : null}
-                          {link.label}
-                        </span>
-                        {link.hint ? <span data-slot="hint">{link.hint}</span> : null}
-                      </NavigationMenuLink>
-                    </li>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-          ))}
+          {items.map((item) =>
+            item.href !== undefined ? (
+              <NavigationMenuItem key={item.id} value={item.id}>
+                <NavigationMenuLink
+                  render={<Link href={item.href} />}
+                  current={item.within}
+                  className={item.within ? `${TRIGGER} ${WITHIN}` : TRIGGER}
+                >
+                  {item.label}
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            ) : (
+              <NavigationMenuItem key={item.id} value={item.id}>
+                <NavigationMenuTrigger
+                  data-active={item.within ? "" : undefined}
+                  className={item.within ? `${TRIGGER} ${WITHIN}` : TRIGGER}
+                >
+                  {item.label}
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid w-[20rem] max-w-full gap-1">
+                    {item.links.map((link) => (
+                      <li key={link.href}>
+                        <NavigationMenuLink
+                          render={<Link href={link.href} />}
+                          current={link.current}
+                        >
+                          {/* A link with a hint stacks its parts, so the icon and the title share a row. */}
+                          <span className="flex items-center gap-2">
+                            {link.icon ? (
+                              <NavigationMenuLinkIcon>
+                                <Icon icon={link.icon} size={16} />
+                              </NavigationMenuLinkIcon>
+                            ) : null}
+                            {link.label}
+                          </span>
+                          {link.hint ? <span data-slot="hint">{link.hint}</span> : null}
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+            ),
+          )}
         </NavigationMenuList>
       </NavigationMenu>
     </div>

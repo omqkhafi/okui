@@ -1,9 +1,9 @@
 ---
 title: الأصوات
-description: تسعة وأربعون صوتًا قصيرًا للواجهة تُصنع في الصفحة بتقنية Web Audio دون أي ملف يُنزَّل، تشغّلها المكوّنات عبر مزوّد واحد عند الضغط والتبديل والفتح والحفظ والفشل، وهي مغلقة حتى تطلبها وصامتة لمن يخفضها.
+description: تسعة وأربعون صوتًا قصيرًا للواجهة تُصنع في الصفحة بـWeb Audio دون ملف يُنزَّل، وتبقى مغلقة حتى تطلبها.
 kind: doc
 group: introduction
-order: 2
+order: 11
 status: beta
 item: sounds
 parent: /docs/foundation
@@ -75,6 +75,24 @@ import { SoundProvider } from "@/lib/okui/sound";
 التغيير الذي لم يصنعه شخص صامت: المتحكّم والقيمة المستعادة وإعادة الضبط لا تبلّغ عن شيء. والتغيير الذي يجريه وكيل (agent) يُبلَّغ عنه بالمصدر `agent`، ويسكت المزوّد عنه. أما Toast وUndo Toast وCountdown فتصنعها الصفحة نفسها، فتبلّغ بالمصدر `system`؛ وAlert يفعل ذلك فقط حين تعطيه `sound`، لأن التنبيه الموجود في الصفحة عند تحميلها ليس حدثًا.
 
 في هذا الموقع، زر السماعة في الرأس يشغّل الأصوات ويضبط مستواها لكل الأمثلة الحية. يبدأ مطفأً، ويتذكّر اختيارك.
+
+### نقطة التغذية الراجعة {/* #seam */}
+
+نقطة التغذية الراجعة عنصر منفصل، `@okui/feedback`، والأصوات تثبّته لك. تُصدر المكوّنات أحداثًا مثل `press` و`toggle` و`success` و`error`، لكل منها `source` هو `pointer` أو `keyboard` أو `agent` أو `system` (الصفحة نفسها، كوصول Toast). وافتراضيًا لا يعالجها شيء. ويمكن لمزوّد معالجتها دون تغيير أي مكوّن، و`SoundProvider` مزوّد يشغّل صوتًا لكل حدث منها. ومزوّد آخر لك أن تكتبه:
+
+<InstallBlock item="feedback" manual={false} />
+
+```tsx
+import { FeedbackProvider } from "@/lib/okui/feedback";
+
+const handlers = { success: ({ source }) => console.log("success from", source) };
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return <FeedbackProvider handlers={handlers}>{children}</FeedbackProvider>;
+}
+```
+
+أبقِ `handlers` ثابتًا، معرَّفًا خارج المكوّن أو مخزَّنًا بـ`useMemo`.
 
 ## اختر الأصوات {/* #custom */}
 

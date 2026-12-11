@@ -1,0 +1,68 @@
+---
+title: Create
+description: A full-screen builder where you choose how OKUI looks, watch a real screen change as you do, and leave with a preset code and one install command.
+kind: app
+group: introduction
+order: 1
+related:
+  - /colors
+  - /docs/themes
+  - /docs/foundation/shape
+  - /docs/installation
+---
+
+Create is a page of its own, outside the docs. The controls are at the start side and a sample screen built from OKUI components is beside them. Every choice shows on the sample at once, in light or in dark, left to right or right to left, at the width of a desktop, a tablet or a phone.
+
+## The choices {/* #choices */}
+
+| Choice       | What it changes                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Variant      | The look of every field: outline, soft or bare.                                                                          |
+| Shape        | Sharp, rounded or pill corners for controls and surfaces.                                                                |
+| Radius       | How round the corners are. Sharp has no corners, so it hides this choice.                                                |
+| Focus ring   | Whether fields draw the soft halo while they have the keyboard.                                                          |
+| Color mode   | Light, dark, or the mode of the page.                                                                                    |
+| Base color   | The grays of every surface, border and text: one of nine Tailwind bases, or a tint of your own with a hue and an amount. |
+| Accent color | The primary color, the focus ring and the chart colors: one of seventeen Tailwind colors, or a hex color of your own.    |
+| Direction    | Left to right or right to left. It follows the page and is not part of the preset code.                                  |
+
+The choices are the same as in the Preview settings sheet of the site header, but they are not linked to it. What you choose here changes only the preview frame on this page and lives in the address of the page, so it starts from the default look or from the preset in the link, and nothing is stored. The Preview settings sheet changes the site itself, the live examples across the docs and the home page, and does not touch this page. A code made here can be loaded into that sheet with its Load field.
+
+## The preset code {/* #preset */}
+
+The code at the top of the page holds every choice except the direction. Copy it, or copy the command under it, to start a project with that look:
+
+```bash
+bunx --bun shadcn@latest init @okui/init --preset <code>
+```
+
+The address of the page holds the code, so a link to the page is a link to your look: `/en/create?preset=<code>`. Shuffle picks a random look, Start over goes back to the default, and the link button copies the address.
+
+## Contrast is kept {/* #contrast */}
+
+Every theme, including a tint or a color of your own, keeps 4.5:1 contrast for text and 3:1 for the focus ring and the edge of a control. When a color of yours is too light or too dark to do that, it moves a little and the page says so.
+
+## Accessibility {/* #accessibility */}
+
+- Every control is a native radio, a button that says whether it is pressed, or a Segmented control with arrow-key navigation.
+- On a small screen the controls open in a sheet that traps focus and closes with Escape.
+- The sample screen is made of real components, so the keyboard use and the labels there are what your project gets.
+- Motion is off when your system asks for reduced motion.
+
+## RTL {/* #rtl */}
+
+The controls sit at the start side of the page, so they move to the right in Arabic. The Direction choice flips only the sample screen, without a reload, so you can check a layout both ways.
+
+## FAQ {/* #faq */}
+
+### Does Create change my project? {/* #faq-1 */}
+
+No. The page only builds a preset code and a command. Nothing is installed until you run the command in your own project.
+
+### Can I use my brand color? {/* #faq-2 */}
+
+Yes. Choose Custom under Accent color and give a hex value. If text on it would be hard to read, the color moves a little and the page says so.
+
+### Where did the theme generator go? {/* #faq-3 */}
+
+The theme generator became this page. Its old address redirects here, and the same themes are still installed from the registry.

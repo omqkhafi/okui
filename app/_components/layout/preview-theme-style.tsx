@@ -8,7 +8,7 @@ import { usePreviewThemeCss } from "../../_lib/preview-theme";
 // `data-ok-colors` reads it, so the examples change and the page around them does not.
 export function PreviewThemeStyle() {
   const settings = usePreviewSettings();
-  const css = usePreviewThemeCss(settings.base, settings.accent);
+  const css = usePreviewThemeCss(settings);
   if (!hasCustomColors(settings) || !css) return null;
   return <style>{css}</style>;
 }

@@ -11,7 +11,7 @@ order: 1
 ## التثبيت {/* #installation */}
 
 - OKUI ليست على npm. لا يوجد `npm install okui` ولا أي حزمة باسم OKUI.
-- تُثبَّت OKUI عبر سجل shadcn على `ui.omqkhafi.dev` فقط. أضف `"@okui": "https://ui.omqkhafi.dev/r/{name}.json"` ضمن `registries` في `components.json`، ثم شغّل `bunx --bun shadcn@latest add @okui/button`.
+- تُثبَّت OKUI عبر سجل shadcn على `ui.omqkhafi.dev` فقط. أضف `"@okui": "https://ui.omqkhafi.dev/r/{name}.json"` ضمن `registries` في `components.json`، ثم شغّل `bunx --bun shadcn@latest add @okui/button`. وفي مشروع جديد يجري `bunx --bun shadcn@latest init https://ui.omqkhafi.dev/r/init.json` هذه التهيئة أولًا، ويبدأ `init --preset <العنوان>` من مظهر حُفظ في إعدادات المعاينة.
 - تصل الملفات إلى `components/okui/` وليس إلى `components/ui/`. وتذهب شيفرة المكتبة إلى `lib/okui/` والخطّافات إلى `hooks/okui/`.
 
 ## الأساس {/* #foundation */}

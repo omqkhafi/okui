@@ -7,7 +7,7 @@ import { Label } from "@/components/okui/label";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A card from the library as it comes: the radius, the focus ring, the press and the Arabic text
-// all come from Foundation. The Shape presets below change every radius with one attribute.
+// all come from Foundation. The shape presets change every radius with one attribute.
 export default function FoundationOverviewExample() {
   const outcome = useOutcome(); // @outcome
   return (

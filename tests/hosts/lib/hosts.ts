@@ -37,6 +37,15 @@ export const PROBES: HostDef[] = [
   { name: "alias-none", src: false, stock: [], alias: { kind: "none" } },
 ];
 
+// Fresh Next apps that never ran `shadcn init`: `shadcn init --preset <OKUI item>` is the first and only
+// setup, so it has to create components.json, the aliases' files, the CSS and the registry entry itself.
+// A host with a `base` has already run `shadcn init`, so OKUI's init runs over a components.json, with `--force`.
+export const INITS: HostDef[] = [
+  { name: "init-fresh", src: false, stock: [] },
+  { name: "init-src", src: true, stock: [] },
+  { name: "init-shadcn", src: false, base: "radix", stock: [] },
+];
+
 export const ITEMS = [
   "foundation",
   "icon",
@@ -158,7 +167,8 @@ export async function createHost(def: HostDef, root: string): Promise<Host> {
       "--disable-git",
       "--import-alias",
       `${h.alias}*`,
-      ...(def.src ? ["--src-dir"] : []),
+      // `create-next-app@latest` may default to a src directory, so say which the host is.
+      def.src ? "--src-dir" : "--no-src-dir",
     ],
     { cwd: root, log: h.log },
   );
@@ -198,6 +208,17 @@ export async function addRegistry(h: Host, registry: ServedRegistry): Promise<vo
   const config = JSON.parse(await readFile(path, "utf8"));
   config.registries = { ...config.registries, "@okui": registry.template };
   await writeFile(path, `${JSON.stringify(config, null, 2)}\n`);
+}
+
+// What the docs ask a reader to run in a project with no components.json: `init` with an OKUI preset
+// (a URL, because the CLI takes no bare code of ours). `force` is for a second run over the first.
+export function initOkui(
+  h: Host,
+  presetUrl: string,
+  opts: { force?: boolean; allowFail?: boolean } = {},
+): Promise<RunResult> {
+  const again = opts.force ? ["--force", "--no-reinstall"] : [];
+  return shadcn(h, ["init", "--preset", presetUrl, "--no-monorepo", ...again], opts);
 }
 
 // One helper installs an item: the same `shadcn add <url>` a user runs, one invocation per item.

@@ -34,6 +34,22 @@ const config: NextConfig = {
     // address: `/en/components/button` and its Markdown twin `/en/components/button.md`.
     const sections = "installation|components|themes|foundation|corrections";
     return [
+      // The theme generator became the Create page, at every address it ever had (before and after
+      // the docs moved under /docs). The query comes along, and Create reads the generator's own
+      // parameters (base, accent, hue, tint, color), so a shared link still opens its look.
+      ...["/:locale(en|ar)/docs/themes/generator", "/:locale(en|ar)/themes/generator"].flatMap(
+        (source) => [
+          { source, destination: "/:locale/create", permanent: true },
+          { source: `${source}.md`, destination: "/:locale/create.md", permanent: true },
+        ],
+      ),
+      // Colors left the docs and became a page of its own, at every address it had.
+      ...["/:locale(en|ar)/docs/themes/colors", "/:locale(en|ar)/themes/colors"].flatMap(
+        (source) => [
+          { source, destination: "/:locale/colors", permanent: true },
+          { source: `${source}.md`, destination: "/:locale/colors.md", permanent: true },
+        ],
+      ),
       {
         source: `/:locale(en|ar)/:section(${sections})/:path*`,
         destination: "/:locale/docs/:section/:path*",

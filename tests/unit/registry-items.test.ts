@@ -22,10 +22,14 @@ const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json
 const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
 
 describe("registry items", () => {
+  // `init` (the default preset, no files) and `utils` (the cn helper, installed by init) are the two
+  // items that are not components; init is made by registry:sync.
   test("the items are foundation, icon, feedback, button, float-button, float, label, input, textarea, field, checkbox, radio, switch, toggle, separator, badge, avatar, card, collapsible, accordion, skeleton, loader, tooltip, calendar, date-picker, slot-picker, heatmap, select and the themes", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual(
       [
         "accordion",
+        "init",
+        "utils",
         "tree",
         "waterfall",
         "avatar",
@@ -108,7 +112,9 @@ describe("registry items", () => {
   test("every file has an explicit target under components/okui, lib/okui or hooks/okui", () => {
     for (const item of registry.items) {
       for (const file of item.files ?? []) {
-        expect(file.target).toMatch(/^(components|lib|hooks)\/okui\/[\w-]+\.tsx?$/);
+        // The one file outside okui/ is the project's `cn`, which init installs where shadcn keeps it.
+        if (item.name === "utils") expect(file.target).toBe("lib/utils.ts");
+        else expect(file.target).toMatch(/^(components|lib|hooks)\/okui\/[\w-]+\.tsx?$/);
         expect(file.path).toStartWith("registry/okui/");
       }
     }

@@ -1,10 +1,10 @@
 ---
 title: Motion principles
 nav: Motion
-description: Why OKUI moves anything at all, how long and how fast it moves, which properties it animates, and how it stays calm for people who ask for less motion.
+description: Why OKUI moves, how long and how fast, and how it stays calm for people who ask for less motion.
 kind: doc
 group: introduction
-order: 1
+order: 7
 parent: /docs/foundation
 related:
   - /docs/foundation
@@ -13,7 +13,7 @@ related:
   - /docs/components/skeleton
 ---
 
-Every animation in OKUI answers one question for the person using it: what just happened, and where did it come from? This page is the reasoning behind the numbers in [Foundation](/docs/foundation#motion), so that a component you write moves the way the ones that ship do.
+Every animation in OKUI answers one question for the person using it: what just happened, and where did it come from? This page is the reasoning behind the numbers in OKUI's CSS and in `lib/okui/motion.ts`, so that a component you write moves the way the ones that ship do.
 
 Two pages build on this one. [Micro interactions](/docs/foundation/micro-interactions) is the dictionary of the small answers a control gives to a hand: a press, a check, a flash, a copy. [Morph behavior](/docs/foundation/morph) is how one element changes shape without looking like two. Both read the tokens below.
 
@@ -63,6 +63,8 @@ Read the scale as three tiers. Up to `150ms` is a response: it has to feel insta
 <ComponentPreview name="foundation/motion-durations" />
 
 **A way out is quicker than a way in.** Content leaves in `--ok-dur-swap-out`, two thirds of the way in. A popup's exit takes `--ok-popup-exit-ratio` of its enter, `0.65`, and a Dialog and its dim do the same. The person has already decided; the interface should not hold them up.
+
+Popups, the [Tooltip](/docs/components/tooltip) first, share four more tokens: `--ok-popup-scale` (`0.96`), `--ok-popup-slide` (`4px`), `--ok-popup-exit-ratio` (`0.65`) and `--ok-popup-fade` (`100ms`). A popup that needs another duration sets `--ok-popup-duration` on itself; it falls back to `--ok-dur-popover`.
 
 ## Easing {/* #easing */}
 
@@ -114,6 +116,18 @@ Two components use springs without a library. [Accordion](/docs/components/accor
 Try the button twice in a row, before the squares arrive. The tween restarts its clock from where it is; a spring bends into the new path with the speed it already had.
 
 <ComponentPreview name="foundation/motion-spring" />
+
+## In code {/* #code */}
+
+`lib/okui/motion.ts` has the same values as the CSS tokens, for animation code. They are plain numbers and arrays, so they work with any animation library.
+
+```ts
+import { DURATION, EASE_OUT, SPRING_PRESS } from "@/lib/okui/motion";
+
+const transition = { duration: DURATION.popover, ease: EASE_OUT };
+```
+
+`DURATION_MS` holds milliseconds, `DURATION` seconds, and `PRESS_SCALE` and `PRESS_SCALE_SURFACE` the press scales. `SPRING_PRESS` and `SPRING_SWAP` are spring settings.
 
 ## What to animate {/* #properties */}
 
@@ -233,7 +247,7 @@ The button below stands in for the system setting, which a page cannot change. S
 - **Motion from an interaction can be turned off.** WCAG 2.3.3 asks for it at level AAA, and `prefers-reduced-motion` is how a person does. Every duration, scale and slide above answers it.
 - **The focus ring is not animated.** It is an outline that appears at once, so a person on the keyboard never waits to see where they are.
 
-The [Foundation](/docs/foundation#wcag) page maps these to the WCAG 3.0 draft.
+[Accessibility](/docs/foundation/accessibility#wcag) maps these to the WCAG 3.0 draft.
 
 ## Performance {/* #performance */}
 

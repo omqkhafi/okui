@@ -6,19 +6,10 @@ import Link from "next/link";
 import { useState, type CSSProperties, type ReactNode } from "react";
 
 import { Icon } from "@/components/okui/icon";
-import { Segmented, SegmentedItem } from "@/components/okui/segmented";
 
 import { DIRECTION, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
-import { ACCENT_HEX, BASE_HEX } from "../../_lib/preview-colors";
-import {
-  DEFAULT_SETTINGS,
-  setPreviewSettings,
-  usePreviewSettings,
-  type PreviewAccent,
-  type PreviewBase,
-  type Shape,
-} from "../../_lib/preview-settings";
+import { DEFAULT_SETTINGS, usePreviewSettings } from "../../_lib/preview-settings";
 
 export type WallCell = {
   /** The example that runs, as `item/name`. */
@@ -32,9 +23,6 @@ export type WallCell = {
   example: ReactNode;
 };
 
-// A few of each; the settings sheet in the header has every base and accent.
-const ACCENTS: PreviewAccent[] = ["blue", "violet", "rose", "orange", "emerald"];
-const BASES: PreviewBase[] = ["neutral", "slate", "stone", "mauve"];
 const INSTALL = "bunx --bun shadcn@latest add";
 
 // Real components, running, on the page's own surface: the page wears the chosen theme as a
@@ -66,79 +54,7 @@ export function Wall({ locale, cells }: { locale: Locale; cells: WallCell[] }) {
   );
 }
 
-// The theme tools, floating over the page they change. They write the same settings as the sheet
-// in the header, so the look chosen here is also the look of every example in the docs.
-export function Dock({ locale }: { locale: Locale }) {
-  const m = siteMessages[locale];
-  const settings = usePreviewSettings();
-  const dir = settings.dir ?? DIRECTION[locale];
-  return (
-    <div className="dock" role="group" aria-label={m.studio.dock}>
-      <div className="dock-dots" role="group" aria-label={m.studio.accent}>
-        <button
-          type="button"
-          className="dock-dot ok-focus-ring ok-press"
-          aria-label={m.studio.neutral}
-          title={m.studio.neutral}
-          aria-pressed={settings.accent === null}
-          style={{ "--dot": "var(--foreground)" } as CSSProperties}
-          onClick={() => setPreviewSettings({ accent: null })}
-        />
-        {ACCENTS.map((accent) => (
-          <button
-            key={accent}
-            type="button"
-            className="dock-dot ok-focus-ring ok-press"
-            aria-label={accent}
-            title={accent}
-            aria-pressed={settings.accent === accent}
-            style={{ "--dot": ACCENT_HEX[accent] } as CSSProperties}
-            onClick={() => setPreviewSettings({ accent })}
-          />
-        ))}
-      </div>
-      <div className="dock-dots dock-bases" role="group" aria-label={m.studio.base}>
-        {BASES.map((base) => (
-          <button
-            key={base}
-            type="button"
-            className="dock-dot ok-focus-ring ok-press"
-            aria-label={base}
-            title={base}
-            aria-pressed={settings.base === base}
-            style={{ "--dot": BASE_HEX[base] } as CSSProperties}
-            onClick={() => setPreviewSettings({ base })}
-          />
-        ))}
-      </div>
-      <Segmented
-        aria-label={m.shape}
-        size="sm"
-        value={settings.shape}
-        onValueChange={(value) => {
-          if (value) setPreviewSettings({ shape: value as Shape });
-        }}
-      >
-        <SegmentedItem value="sharp">{m.sharp}</SegmentedItem>
-        <SegmentedItem value="rounded">{m.rounded}</SegmentedItem>
-        <SegmentedItem value="pill">{m.pill}</SegmentedItem>
-      </Segmented>
-      <Segmented
-        aria-label={m.direction}
-        size="sm"
-        value={dir}
-        onValueChange={(value) => {
-          if (value) setPreviewSettings({ dir: value as "ltr" | "rtl", dirLocale: locale });
-        }}
-      >
-        <SegmentedItem value="ltr">LTR</SegmentedItem>
-        <SegmentedItem value="rtl">RTL</SegmentedItem>
-      </Segmented>
-    </div>
-  );
-}
-
-// One line to start with: a component, and the theme the reader chose in the dock, if any.
+// One line to start with: a component, and the theme chosen in the settings sheet, if any.
 export function InstallLine({ locale }: { locale: Locale }) {
   const m = siteMessages[locale];
   const settings = usePreviewSettings();

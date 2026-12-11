@@ -1,9 +1,9 @@
 ---
 title: Themes
-description: Color themes you install on top of the components, made of a base color and an accent, with a generator for your own.
+description: Color themes you install on top of the components, made of a base color and an accent, with a builder for your own.
 kind: doc
 group: introduction
-order: 4
+order: 1
 parent: /docs/foundation
 ---
 
@@ -20,7 +20,7 @@ There are nine bases and seventeen accents. The names are Tailwind's, and so are
 | Base   | Neutral, and eight grays with a tint: Stone, Zinc, Slate, Gray, Mauve, Olive, Mist, Taupe                            | `theme-<name>`        |
 | Accent | Red, Orange, Amber, Yellow, Lime, Green, Emerald, Teal, Cyan, Sky, Blue, Indigo, Violet, Purple, Fuchsia, Pink, Rose | `theme-accent-<name>` |
 
-The [generator](/docs/themes/generator) previews any pair in light and dark and writes the command for you. It also takes a tint of your own and an accent of your own. The [colors](/docs/themes/colors) page lists every Tailwind color in the format you need.
+[Create](/create) previews any pair in light and dark on a real screen and writes the command for you. It also takes a tint of your own and an accent of your own. The [colors](/colors) page lists every Tailwind color in the format you need.
 
 ## Install {/* #install */}
 
@@ -52,4 +52,50 @@ The page you are reading uses the neutral theme, and the toggle in the header ad
 - The status colors, `success`, `warning`, `info` and `danger`, do not change with the base or the accent. A red that means danger stays that red.
 - Tokens are the shadcn names, plus `border-strong` and the status colors, so a project that already uses shadcn tokens keeps working. See [Tokens](/docs/themes/tokens).
 
-The theme generator holds a color of your own to the same numbers: if your accent cannot pass, it moves a little, and the page tells you.
+Create holds a color of your own to the same numbers: if your accent cannot pass, it moves a little, and the page tells you.
+
+## How a theme is made {/* #how */}
+
+Every role keeps the lightness it has in the neutral theme. The base lends it a hue and a little chroma, so Zinc and Slate are tinted where Neutral is gray. The accent sets the primary color, the focus ring and the chart colors; everything else stays with the base.
+
+| Choice  | What it changes                                                                                           |
+| ------- | --------------------------------------------------------------------------------------------------------- |
+| Base    | Background, text, cards, popovers, secondary, muted and accent surfaces, borders, inputs and the sidebar. |
+| Accent  | `primary` and its text, `ring`, `chart-1` to `chart-5`, `sidebar-primary` and its text, `sidebar-ring`.   |
+| Neither | The status colors. `success`, `warning`, `info` and `danger` stay as they are.                            |
+
+An accent does not depend on the base. It is fitted against a neutral page, so the same accent works on any base, and installing the base and the accent one after the other gives exactly what Create shows.
+
+## The contrast is kept {/* #contrast */}
+
+Light mode usually puts white text on the primary color and dark mode puts near-black. When a color is too light for white text, as yellow is, the text turns dark and the color keeps its brightness. When a small change is enough, the color moves a little instead. In both modes the primary stands out from the page by at least 3:1, and the focus ring is seen on every surface.
+
+Text and marks never fall under the numbers the themes promise: 4.5:1 for text, 3:1 for the focus ring and the border of a control. The grays are placed with room to spare: secondary text has about 5:1 on every surface and `border-strong` about 3.5:1, where the promise is 4.5:1 and 3:1. The tests check every base with every accent.
+
+## Colors of your own {/* #custom */}
+
+**Your own tint** keeps the lightness of the neutral theme and gives every gray a hue you choose and an amount of tint. A little, about 0.01, is a hint. 0.03 is plain.
+
+**Your own accent** takes a hex color. If it is already readable it is used as it is. If it is not, it moves toward dark or light until it is, and the page says so.
+
+## The registry route {/* #route */}
+
+A base and an accent from the lists are items in the registry, and the command installs them one after the other. A choice of your own is served by a route that builds the theme from the query:
+
+```bash
+bunx --bun shadcn@latest add "https://ui.omqkhafi.dev/r/theme?base=zinc&accent=custom&color=e11d48"
+```
+
+<PropsTable>
+
+| Parameter | Values                                                                                   | Default   |
+| --------- | ---------------------------------------------------------------------------------------- | --------- |
+| `base`    | `neutral`, `stone`, `zinc`, `slate`, `gray`, `mauve`, `olive`, `mist`, `taupe`, `custom` | `neutral` |
+| `hue`     | 0 to 360. Only with `base=custom`.                                                       |           |
+| `tint`    | 0 to 0.04. Only with `base=custom`.                                                      |           |
+| `accent`  | `base`, any accent name, or `custom`                                                     | `base`    |
+| `color`   | A hex color without the `#`. Only with `accent=custom`.                                  |           |
+
+</PropsTable>
+
+A query that is not valid answers 400 with the reason, so you never get a theme you did not ask for.

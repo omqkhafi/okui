@@ -105,7 +105,7 @@ const remarkCodeBlocks: Plugin<[], Root> = () => (tree) => {
 /** What the page template needs to know about a page. */
 export type TemplateOptions = {
   locale: Locale;
-  kind: "home" | "doc" | "component" | "index";
+  kind: "home" | "doc" | "component" | "index" | "app";
   group: string;
   item?: string;
   example?: string;

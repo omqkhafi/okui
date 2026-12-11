@@ -27,7 +27,9 @@ export const CATEGORIES = [
 export type Category = (typeof CATEGORIES)[number];
 export const STATUSES = ["new", "beta", "stable"] as const;
 export type Status = (typeof STATUSES)[number];
-export const KINDS = ["home", "doc", "component", "index"] as const;
+// `app` is a page the site draws itself (the Create page), listed by everything that lists pages
+// but not in the sidebar; its Markdown is the description the twin and llms.txt carry.
+export const KINDS = ["home", "doc", "component", "index", "app"] as const;
 export type PageKind = (typeof KINDS)[number];
 
 export type Page = {

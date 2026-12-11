@@ -18,7 +18,8 @@ export const SAME_AS: readonly string[] = [GITHUB_ORG_URL, REPO_URL];
 export const REGISTRY_NAME = "@okui";
 export const REGISTRY_URL_TEMPLATE = `${SITE_URL}/r/{name}.json`;
 export const REGISTRY_INDEX_URL = `${SITE_URL}/r/registry.json`;
-export const INSTALL_COMMAND = "bunx --bun shadcn@latest add";
+export const SHADCN_RUN = "bunx --bun shadcn@latest";
+export const INSTALL_COMMAND = `${SHADCN_RUN} add`;
 
 /** The install token of a registry item: `@okui/button`. */
 export const installToken = (item: string) => `${REGISTRY_NAME}/${item}`;

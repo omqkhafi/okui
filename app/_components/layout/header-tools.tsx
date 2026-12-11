@@ -3,7 +3,7 @@
 
 import {
   GithubIcon,
-  LanguageSkillIcon,
+  TranslateIcon,
   Moon02Icon,
   Search01Icon,
   Settings02Icon,
@@ -45,7 +45,7 @@ export function HeaderTools({ locale, languageHref }: { locale: Locale; language
     {
       id: "language",
       label: m.languageName,
-      icon: <Icon icon={LanguageSkillIcon} />,
+      icon: <Icon icon={TranslateIcon} />,
       href: languageHref,
     },
     {

@@ -1,9 +1,9 @@
 ---
 title: Sounds
-description: Forty-nine short interface sounds made on the page with Web Audio, with no file to download, that the components play through one provider when a person presses, switches, opens, saves or fails, off until you ask and silent for anyone who turns them down.
+description: Forty-nine short interface sounds made on the page with Web Audio, with no file to download, that components play through one provider and that stay off until you ask.
 kind: doc
 group: introduction
-order: 2
+order: 11
 status: beta
 item: sounds
 parent: /docs/foundation
@@ -75,6 +75,24 @@ A component reports one of eleven events through the feedback seam, and the prov
 A change that no person made is silent: a controller, a restored value and a reset report nothing. A change made by an agent is reported with the source `agent`, and the provider keeps quiet for it. A Toast, an Undo Toast and a Countdown are made by the page itself, so they report with the source `system`; an Alert does the same only when it is given `sound`, because an alert that is on the page when it loads is not an event.
 
 On this site the speaker button in the header turns the sounds on and sets their volume for every live example. It starts off, and it remembers the choice.
+
+### The feedback seam {/* #seam */}
+
+The seam is a separate item, `@okui/feedback`, and Sounds installs it for you. Components emit events such as `press`, `toggle`, `success` and `error`, each with a `source` of `pointer`, `keyboard`, `agent` or `system` (the page itself, as when a toast arrives). By default nothing handles them. A provider can handle them without changing any component, and `SoundProvider` is one that plays a sound for each. Another is yours to write:
+
+<InstallBlock item="feedback" manual={false} />
+
+```tsx
+import { FeedbackProvider } from "@/lib/okui/feedback";
+
+const handlers = { success: ({ source }) => console.log("success from", source) };
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return <FeedbackProvider handlers={handlers}>{children}</FeedbackProvider>;
+}
+```
+
+Keep `handlers` stable, defined outside the component or memoized.
 
 ## Choose the sounds {/* #custom */}
 

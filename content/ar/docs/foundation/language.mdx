@@ -1,0 +1,62 @@
+---
+title: اللغة والاتجاه
+nav: اللغة
+description: رسائل بالعربية والإنجليزية، وقواعد تُبقي النص العربي سليمًا، ورمز اتجاه يعكس التخطيط في الكتابة من اليمين إلى اليسار.
+kind: doc
+group: introduction
+order: 12
+parent: /docs/foundation
+related:
+  - /docs/installation
+  - /docs/components/field
+  - /docs/foundation/accessibility
+---
+
+OKUI عربيّ أولًا، وكل مكوّن فيه يعمل في الاتجاهين. وثلاثة أجزاء من الأساس تحقق ذلك: رسائل بلغتين، وبضع قواعد للنص العربي، ورمز اتجاه واحد يقرؤه كل ما يتحرك على امتداد السطر.
+
+```tsx title="components/retry.tsx"
+import { useMessages } from "@/hooks/okui/use-messages";
+
+export function Retry() {
+  const messages = useMessages();
+  return <button type="button">{messages.tryAgain}</button>;
+}
+```
+
+## الرسائل {/* #messages */}
+
+يصدّر `lib/okui/messages.ts` مجموعتي الرسائل `en` و`ar`، والنوع `Messages`، والدالة `resolveMessages(lang)` التي تعيد المجموعة العربية لأي وسم لغة `ar` والإنجليزية فيما عداه. ولا تحمل المكوّنات إنجليزية مكتوبة في شيفرتها.
+
+تختار `useMessages(lang?)` اللغة من وسيطها، ثم من `MessagesProvider`، ثم من أقرب سمة `lang` في المستند. يبيّن [التثبيت](/docs/installation) أين تضع المزوّد.
+
+<ComponentPreview name="foundation/messages" />
+
+ولتغيير نص مرّر `messages` إلى `MessagesProvider`: كائن مفاتيحه اللغات ولا يسمّي إلا الإدخالات المختلفة. يعرض [الحقل](/docs/components/field#messages) مثالًا.
+
+## النص العربي {/* #text */}
+
+تُبقي `ok-text` النص اللاتيني والعربي كلًّا في قواعده. التباعد الواسع والأحرف الكبيرة مناسبان لوسم لاتيني ويكسران العربية التي تتصل حروفها. وفي النص العربي تزيلهما `ok-text` وتضبط ارتفاع السطر العربي `--ok-leading-ar`. أما النص اللاتيني فيحتفظ بما له.
+
+<ComponentPreview name="foundation/text-arabic" />
+
+الخط هو `--ok-font-sans`: Estedad أولًا ثم خطوط النظام مع Noto Sans Arabic. حمّل Estedad في مشروعك؛ موقع التوثيق يفعل ذلك.
+
+## الاتجاه {/* #direction */}
+
+- `--ok-dir` هو `1` في الكتابة من اليسار إلى اليمين و`-1` من اليمين إلى اليسار. ويتبع السمة `dir` لأقرب عنصر أب، فتتبع العناصر المنعكسة اتجاه حاويتها هي.
+- تقلب `data-ok-mirror` العنصر أفقيًا في الكتابة من اليمين إلى اليسار، لسهم أو علامة اتجاه تشير على امتداد السطر.
+- كل CSS في الأساس يستخدم الخصائص المنطقية، دون أي يسار أو يمين فيزيائي. وتستخدم المكوّنات `start` و`end` و`ms-` و`me-`، ولا تستخدم `left` و`right`.
+
+والمسافة على امتداد السطر هي `calc(var(--ok-dir) * 3rem)`، وتبيّن [مبادئ الحركة](/docs/foundation/motion#direction) ما يعنيه ذلك للحركة.
+
+## الرموز {/* #tokens */}
+
+<PropsTable>
+
+| الرمز             | الافتراضي              | الاستخدام                                             |
+| ----------------- | ---------------------- | ----------------------------------------------------- |
+| `--ok-dir`        | `1`                    | `1` من اليسار إلى اليمين، و`-1` من اليمين إلى اليسار. |
+| `--ok-leading-ar` | `1.75`                 | ارتفاع السطر للنص العربي.                             |
+| `--ok-font-sans`  | Estedad ثم خطوط النظام | حزمة الخط بلا زوائد، مع بدائل عربية.                  |
+
+</PropsTable>

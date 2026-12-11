@@ -212,7 +212,9 @@ export function SidebarList({
 
   return (
     <div ref={root} className="sidebar" data-filtering={filtering ? "" : undefined}>
-      {/* The field wears the shape, radius and variant of the preview settings, as the header does. */}
+      {/* The field is always bare, whatever the preview settings say: no fill and no edge, so it reads as
+          part of the list's header. It keeps the shape and radius of the settings, as the header does,
+          and its magnifier turns to full contrast while the field has focus (see `.sidebar-search`). */}
       <div
         role="search"
         className="sidebar-search"
@@ -228,8 +230,7 @@ export function SidebarList({
           type="search"
           fullWidth
           clearable
-          variant={settings.variant}
-          focusRing={settings.ring}
+          variant="bare"
           autoComplete="off"
           spellCheck={false}
           enterKeyHint="go"

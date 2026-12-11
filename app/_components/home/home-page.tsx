@@ -17,12 +17,10 @@ import { PageContent } from "../mdx/page-content";
 import { LazyExample } from "../mdx/lazy-example";
 import { LazyMarquee, LazyMarqueeGroup } from "./band-lazy";
 import type { WallCell } from "./studio";
-import { LazyDock, LazyInstallLine, LazyWall } from "./studio-lazy";
+import { LazyInstallLine, LazyWall } from "./studio-lazy";
 import { HeroGlow } from "./hero-glow";
 import { HomeLook } from "./home-look";
-
-// What OKUI is built with. A fact for each, not a claim.
-const WORKS_WITH = ["shadcn CLI", "UI SDK", "Tailwind CSS v4", "Hugeicons"];
+import { WorksWith } from "./works-with";
 
 // The examples on the wall, in order, each with the page it comes from, how many of the twelve
 // columns it takes and whether it is two rows tall. They are the files the docs run.
@@ -90,35 +88,30 @@ export function HomePage({ page }: { page: Page }) {
               <Link href={localePath(locale, "/docs/installation")} className={BUTTON_OUTLINE}>
                 {m.readInstallation}
               </Link>
+              <Link href={localePath(locale, "/create")} className={BUTTON_OUTLINE}>
+                {m.nav.create}
+              </Link>
             </div>
           </div>
+          <WorksWith label={m.worksWith} />
           <LazyWall locale={locale} cells={cells} />
-          <p className="hero-works">
-            <span>{m.worksWith}</span>
-            <span dir="ltr" className="hero-works-list">
-              {WORKS_WITH.map((name) => (
-                <span key={name}>{name}</span>
+          <div className="home-band" role="region" aria-label={m.componentsRow}>
+            <LazyMarqueeGroup gap="0.625rem">
+              {rows.map((row, index) => (
+                <LazyMarquee key={index} label={`${m.componentsRow} ${index + 1}`} speed={32} fade>
+                  {row.map((entry) => (
+                    <Link
+                      key={entry.path}
+                      href={localePath(locale, entry.path)}
+                      className="home-chip ok-focus-ring"
+                    >
+                      {entry.title}
+                    </Link>
+                  ))}
+                </LazyMarquee>
               ))}
-            </span>
-          </p>
-        </section>
-
-        <section className="home-band" aria-label={m.componentsRow}>
-          <LazyMarqueeGroup gap="0.625rem">
-            {rows.map((row, index) => (
-              <LazyMarquee key={index} label={`${m.componentsRow} ${index + 1}`} speed={32} fade>
-                {row.map((entry) => (
-                  <Link
-                    key={entry.path}
-                    href={localePath(locale, entry.path)}
-                    className="home-chip ok-focus-ring"
-                  >
-                    {entry.title}
-                  </Link>
-                ))}
-              </LazyMarquee>
-            ))}
-          </LazyMarqueeGroup>
+            </LazyMarqueeGroup>
+          </div>
         </section>
 
         {PLANNED.length > 0 ? (
@@ -147,7 +140,6 @@ export function HomePage({ page }: { page: Page }) {
             </Link>
           </div>
         </section>
-        <LazyDock locale={locale} />
       </SiteFrame>
     </HomeLook>
   );

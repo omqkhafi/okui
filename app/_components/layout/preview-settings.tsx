@@ -1,19 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon, PaintBoardIcon, RefreshIcon } from "@hugeicons/core-free-icons";
+import { Cancel01Icon, PaintBoardIcon } from "@hugeicons/core-free-icons";
 import { Suspense, lazy, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 
 import { Icon } from "@/components/okui/icon";
 
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
-import {
-  isDefaultSettings,
-  resetPreviewSettings,
-  setPreviewSettings,
-  usePreviewSettings,
-} from "../../_lib/preview-settings";
+import { setPreviewSettings, usePreviewSettings } from "../../_lib/preview-settings";
 import { CONTROL_ICON } from "../control";
 import { PreviewThemeStyle } from "./preview-theme-style";
 
@@ -38,6 +33,7 @@ export function PreviewSettingsMenu({
   const m = siteMessages[locale];
   const dialog = useRef<HTMLDialogElement>(null);
   const [opened, setOpened] = useState(false);
+  const [actions, setActions] = useState<HTMLElement | null>(null);
   const settings = usePreviewSettings();
   useImperativeHandle(ref, () => ({
     open: () => {
@@ -61,6 +57,8 @@ export function PreviewSettingsMenu({
         ref={dialog}
         aria-label={m.previewControls}
         className="sheet settings-sheet"
+        data-look-variant={settings.variant}
+        suppressHydrationWarning
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current?.close();
         }}
@@ -69,17 +67,10 @@ export function PreviewSettingsMenu({
           <Icon icon={PaintBoardIcon} className="size-5" />
           <div className="settings-heading">
             <p className="settings-title">{m.previewControls}</p>
-            <p className="settings-note">{m.previewControlsNote}</p>
+            <p className="settings-note" title={m.previewControlsNote}>
+              {m.previewControlsNote}
+            </p>
           </div>
-          <button
-            type="button"
-            className={`${CONTROL_ICON} ms-auto`}
-            aria-label={m.reset}
-            disabled={isDefaultSettings(settings)}
-            onClick={resetPreviewSettings}
-          >
-            <Icon icon={RefreshIcon} />
-          </button>
           <button
             type="button"
             className={CONTROL_ICON}
@@ -89,9 +80,10 @@ export function PreviewSettingsMenu({
             <Icon icon={Cancel01Icon} />
           </button>
         </div>
+        <div className="settings-actions" ref={setActions} />
         {opened ? (
           <Suspense fallback={null}>
-            <Panel locale={locale} />
+            <Panel locale={locale} actions={actions} />
           </Suspense>
         ) : null}
       </dialog>

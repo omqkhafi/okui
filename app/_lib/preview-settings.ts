@@ -21,6 +21,10 @@ export type Radius = keyof typeof RADIUS_REM;
 export type { PreviewAccent, PreviewBase };
 export const RADII = Object.keys(RADIUS_REM) as Radius[];
 
+export type CustomTint = { hue: number; chroma: number };
+export const TINT_MAX = { hue: 360, chroma: 0.04 } as const;
+export const HEX_COLOR = /^#[\da-f]{6}$/;
+
 /** How every live example on the site looks. `null` means "follow the page". */
 export type PreviewSettings = {
   dir: Dir | null;
@@ -34,6 +38,10 @@ export type PreviewSettings = {
   base: PreviewBase;
   /** The accent of the live examples, or `null` to take the base's own. */
   accent: PreviewAccent | null;
+  /** A tint of the reader's own for the grays (hue 0 to 360, chroma 0 to 0.04). It replaces `base`. */
+  tint: CustomTint | null;
+  /** An accent of the reader's own, as `#rrggbb`. It replaces `accent`. */
+  color: string | null;
   /** The variant fields take unless they set their own. */
   variant: FieldVariant;
   /** Whether fields draw the soft focus halo unless they set their own. */
@@ -49,6 +57,8 @@ export const DEFAULT_SETTINGS: PreviewSettings = {
   radius: DEFAULT_RADIUS,
   base: "neutral",
   accent: null,
+  tint: null,
+  color: null,
   variant: "outline",
   ring: false,
 };
@@ -74,10 +84,26 @@ export function sanitizeSettings(value: Partial<PreviewSettings>): PreviewSettin
     accent: PREVIEW_ACCENTS.includes(value.accent as PreviewAccent)
       ? (value.accent as PreviewAccent)
       : null,
+    tint: sanitizeTint(value.tint),
+    color:
+      typeof value.color === "string" && HEX_COLOR.test(value.color.toLowerCase())
+        ? value.color.toLowerCase()
+        : null,
     variant: FIELD_VARIANTS.includes(value.variant as FieldVariant)
       ? (value.variant as FieldVariant)
       : DEFAULT_SETTINGS.variant,
     ring: value.ring === true,
+  };
+}
+
+function sanitizeTint(value: unknown): CustomTint | null {
+  if (!value || typeof value !== "object") return null;
+  const { hue, chroma } = value as Partial<CustomTint>;
+  if (typeof hue !== "number" || typeof chroma !== "number") return null;
+  if (!Number.isFinite(hue) || !Number.isFinite(chroma)) return null;
+  return {
+    hue: Math.min(Math.max(Math.round(hue), 0), TINT_MAX.hue),
+    chroma: Math.min(Math.max(Number(chroma.toFixed(3)), 0), TINT_MAX.chroma),
   };
 }
 
@@ -135,14 +161,14 @@ export function setPreviewSettings(patch: Partial<PreviewSettings>) {
   emit();
 }
 
+/** Back to the default look. The color mode and the direction are the reader's view and stay. */
 export function resetPreviewSettings() {
-  setPreviewSettings(DEFAULT_SETTINGS);
+  const { theme: _mode, dir: _dir, dirLocale: _dirLocale, ...look } = DEFAULT_SETTINGS;
+  setPreviewSettings(look);
 }
 
 export function isDefaultSettings(settings: PreviewSettings): boolean {
   return (
-    settings.dir === null &&
-    settings.theme === null &&
     settings.shape === DEFAULT_SETTINGS.shape &&
     settings.radius === DEFAULT_RADIUS &&
     settings.variant === DEFAULT_SETTINGS.variant &&
@@ -152,6 +178,14 @@ export function isDefaultSettings(settings: PreviewSettings): boolean {
 }
 
 /** Whether the live examples wear a theme other than the site's own. */
-export function hasCustomColors(settings: Pick<PreviewSettings, "base" | "accent">): boolean {
-  return settings.base !== DEFAULT_SETTINGS.base || settings.accent !== null;
+export function hasCustomColors(
+  settings: Pick<PreviewSettings, "base" | "accent"> &
+    Partial<Pick<PreviewSettings, "tint" | "color">>,
+): boolean {
+  return (
+    settings.base !== DEFAULT_SETTINGS.base ||
+    settings.accent !== null ||
+    Boolean(settings.tint) ||
+    Boolean(settings.color)
+  );
 }

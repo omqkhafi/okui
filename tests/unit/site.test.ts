@@ -246,7 +246,9 @@ describe("Markdown export", () => {
 
 describe("navigation and search", () => {
   test("every page that is not below another has a sidebar icon, and every icon has a page", () => {
-    const pages = getPages("en").filter((page) => page.kind !== "home" && !page.parent);
+    const pages = getPages("en").filter(
+      (page) => page.kind !== "home" && page.kind !== "app" && !page.parent,
+    );
     const paths = pages.map((page) => page.path);
     expect(paths.filter((path) => !(path in NAV_ICONS))).toEqual([]);
     expect(Object.keys(NAV_ICONS).filter((path) => !paths.includes(path))).toEqual([]);
@@ -258,16 +260,19 @@ describe("navigation and search", () => {
       expect(order.map((page) => page.path)).toEqual([
         "/docs",
         "/docs/installation",
+        "/docs/installation/presets",
         "/docs/foundation",
+        "/docs/themes",
+        "/docs/themes/tokens",
+        "/docs/foundation/shape",
+        "/docs/foundation/shadows",
         "/docs/foundation/motion",
         "/docs/foundation/micro-interactions",
         "/docs/foundation/morph",
+        "/docs/foundation/interaction",
         "/docs/foundation/sounds",
-        "/docs/foundation/shadows",
-        "/docs/themes",
-        "/docs/themes/generator",
-        "/docs/themes/colors",
-        "/docs/themes/tokens",
+        "/docs/foundation/language",
+        "/docs/foundation/accessibility",
         "/docs/components",
         "/docs/components/button",
         "/docs/components/button/icon",
@@ -362,22 +367,26 @@ describe("navigation and search", () => {
       );
       expect(getNeighbours(locale, "/docs").previous).toBeUndefined();
       expect(getNeighbours(locale, "/docs/installation").previous?.path).toBe("/docs");
-      expect(getNeighbours(locale, "/docs/foundation").next?.path).toBe("/docs/foundation/motion");
-      expect(getNeighbours(locale, "/docs/foundation/motion").next?.path).toBe(
-        "/docs/foundation/micro-interactions",
-      );
-      expect(getNeighbours(locale, "/docs/foundation/micro-interactions").next?.path).toBe(
-        "/docs/foundation/morph",
-      );
-      expect(getNeighbours(locale, "/docs/foundation/morph").next?.path).toBe(
-        "/docs/foundation/sounds",
-      );
-      expect(getNeighbours(locale, "/docs/foundation/sounds").next?.path).toBe(
+      // Foundation is a hub: its sub-pages follow it in the order of the groups on its page.
+      const foundationChain = [
+        "/docs/foundation",
+        "/docs/themes",
+        "/docs/themes/tokens",
+        "/docs/foundation/shape",
         "/docs/foundation/shadows",
-      );
-      expect(getNeighbours(locale, "/docs/foundation/shadows").next?.path).toBe("/docs/themes");
-      expect(getNeighbours(locale, "/docs/themes").next?.path).toBe("/docs/themes/generator");
-      expect(getNeighbours(locale, "/docs/themes/tokens").next?.path).toBe("/docs/components");
+        "/docs/foundation/motion",
+        "/docs/foundation/micro-interactions",
+        "/docs/foundation/morph",
+        "/docs/foundation/interaction",
+        "/docs/foundation/sounds",
+        "/docs/foundation/language",
+        "/docs/foundation/accessibility",
+        "/docs/components",
+        "/docs/components/button",
+      ];
+      for (const [index, path] of foundationChain.slice(0, -1).entries()) {
+        expect(getNeighbours(locale, path).next?.path).toBe(foundationChain[index + 1]);
+      }
       expect(getNeighbours(locale, "/docs/corrections").next).toBeUndefined();
     }
   });
@@ -412,7 +421,7 @@ describe("navigation and search", () => {
     ]);
   });
 
-  test("Themes is a sub-page of Foundation, with the generator, colors and tokens below it, and no group of its own", () => {
+  test("every page of Foundation is listed below it, in the order of the groups on its page", () => {
     for (const locale of LOCALES) {
       const nav = getNav(locale);
       expect(nav.map((group) => group.id)).toEqual(["introduction", "components", "about"]);
@@ -420,15 +429,41 @@ describe("navigation and search", () => {
         .find((group) => group.id === "introduction")!
         .entries.find((entry) => entry.type === "page" && entry.page.path === "/docs/foundation");
       const children = foundation?.type === "page" ? foundation.children : [];
-      const themes = children.at(-1);
-      expect(themes?.type === "page" && themes.page.path).toBe("/docs/themes");
-      expect(themes?.type === "page" && themes.label).toBe(
-        themes?.type === "page" ? themes.page.title : "",
+      expect(children.map((child) => (child.type === "page" ? child.page.path : child.id))).toEqual(
+        [
+          "/docs/themes",
+          "/docs/themes/tokens",
+          "/docs/foundation/shape",
+          "/docs/foundation/shadows",
+          "/docs/foundation/motion",
+          "/docs/foundation/micro-interactions",
+          "/docs/foundation/morph",
+          "/docs/foundation/interaction",
+          "/docs/foundation/sounds",
+          "/docs/foundation/language",
+          "/docs/foundation/accessibility",
+        ],
       );
-      expect(
-        themes?.type === "page" &&
-          themes.children.map((child) => (child.type === "page" ? child.page.path : child.id)),
-      ).toEqual(["/docs/themes/generator", "/docs/themes/colors", "/docs/themes/tokens"]);
+      // One flat list: nothing is nested a second level, so the sidebar reads as one column.
+      expect(children.every((child) => child.type === "page" && child.children.length === 0)).toBe(
+        true,
+      );
+    }
+  });
+
+  test("the Foundation page shows every page below it as a card, once, in sidebar order", () => {
+    for (const locale of LOCALES) {
+      const hub = getPages(locale).find((page) => page.path === "/docs/foundation")!;
+      const shown: string[] = [];
+      visit(hub.tree, "mdxJsxFlowElement", (node) => {
+        if (node.name !== "ObjectCards") return;
+        const to = node.attributes.find((a) => a.type === "mdxJsxAttribute" && a.name === "to");
+        shown.push(...String(to && "value" in to ? to.value : "").split(","));
+      });
+      const children = getReadingOrder(locale)
+        .filter((page) => page.parent === "/docs/foundation")
+        .map((page) => page.path);
+      expect(shown).toEqual(children);
     }
   });
 
@@ -469,7 +504,7 @@ describe("navigation and search", () => {
     const en = buildSearchIndex("en");
     expect(searchEntries(en, "icon")[0]?.url).toBe("/en/docs/components/icon");
     expect(searchEntries(en, "installation")[0]?.url).toBe("/en/docs/installation");
-    expect(searchEntries(en, "shape presets")[0]?.url).toBe("/en/docs/foundation#shapes");
+    expect(searchEntries(en, "control sizes")[0]?.url).toBe("/en/docs/foundation/shape#sizes");
     expect(searchEntries(en, "zzzz")).toEqual([]);
     expect(searchEntries(en, "   ")).toEqual([]);
     const ar = buildSearchIndex("ar");

@@ -3,10 +3,12 @@
 
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 
+import { DEFAULT_LOOK } from "@/lib/okui/look";
+
 /** The three looks every field has: the edge and a light fill, a fill with no edge, or no box. */
 export type FieldVariant = "outline" | "soft" | "bare";
 
-type FieldLook = {
+export type FieldLook = {
   variant?: FieldVariant;
   /** Whether a field draws a soft halo around its edge while it has the keyboard focus. */
   focusRing?: boolean;
@@ -28,7 +30,8 @@ const FieldLookContext = createContext<FieldLook>({});
 
 /**
  * Sets how every field below it looks, unless the field says otherwise: the variant, and whether
- * the focus ring is drawn. Without it a field is `outline` and has no halo. A provider inside
+ * the focus ring is drawn. Without it a field takes `DEFAULT_LOOK` (lib/okui/look.ts): `outline`, no
+ * halo, unless an OKUI preset chose another. A provider inside
  * another one changes only what it names. Memoize nothing: the two values are primitives.
  */
 export function FieldLookProvider({
@@ -46,13 +49,13 @@ export function FieldLookProvider({
 
 /**
  * The variant and the focus ring a field uses: its own props first, then the nearest
- * `FieldLookProvider`, then `outline` without a halo. Every field takes its look from here, so the
+ * `FieldLookProvider`, then `DEFAULT_LOOK`. Every field takes its look from here, so the
  * defaults are the same on all of them.
  */
 export function useFieldLook(own: FieldLook): Required<FieldLook> {
   const inherited = useContext(FieldLookContext);
   return {
-    variant: own.variant ?? inherited.variant ?? "outline",
-    focusRing: own.focusRing ?? inherited.focusRing ?? false,
+    variant: own.variant ?? inherited.variant ?? DEFAULT_LOOK.variant,
+    focusRing: own.focusRing ?? inherited.focusRing ?? DEFAULT_LOOK.focusRing,
   };
 }

@@ -3,6 +3,8 @@
 // stylesheet has one source of truth. Run with `bun run registry:sync`.
 import { join } from "node:path";
 
+import { DEFAULT_PRESET } from "../app/_lib/preset-code";
+import { presetItem } from "../app/_lib/preset-item";
 import { DEFAULT_CHOICE, generateTheme, themeCss, themeItems } from "../app/_lib/theme-gen";
 import { declarations, findRule, parseCss, toRegistryCss, type RegistryCss } from "./css";
 
@@ -31,7 +33,9 @@ export function neutralThemeFile(): string {
 }
 
 // The theme items are made by the generator (app/_lib/theme-gen.ts): nine bases and the accents.
-// They replace whatever theme items registry.json holds, in the place of the first one.
+// They replace whatever theme items registry.json holds, in the place of the first one. The `init`
+// item is the default preset (app/_lib/preset-item.ts), with no file of its own: Foundation ships the
+// default look.
 export async function syncRegistry(registry: { items: Record<string, unknown>[] }) {
   for (const item of registry.items) {
     if (item.name === "foundation") {
@@ -39,6 +43,10 @@ export async function syncRegistry(registry: { items: Record<string, unknown>[] 
       item.css = await foundationCss();
     }
   }
+  const init = presetItem(DEFAULT_PRESET, { withLook: false });
+  const initAt = registry.items.findIndex((item) => item.name === "init");
+  if (initAt === -1) registry.items.unshift(init);
+  else registry.items[initAt] = init;
   const isTheme = (item: Record<string, unknown>) => String(item.name).startsWith("theme-");
   const at = registry.items.findIndex(isTheme);
   const rest = registry.items.filter((item) => !isTheme(item));

@@ -11,7 +11,7 @@ Each statement below is a fact about OKUI. When a generated answer or snippet di
 ## Installation {/* #installation */}
 
 - OKUI is not on npm. There is no `npm install okui` and no OKUI package of any kind.
-- OKUI installs only through the shadcn registry at `ui.omqkhafi.dev`. Add `"@okui": "https://ui.omqkhafi.dev/r/{name}.json"` under `registries` in `components.json`, then run `bunx --bun shadcn@latest add @okui/button`.
+- OKUI installs only through the shadcn registry at `ui.omqkhafi.dev`. Add `"@okui": "https://ui.omqkhafi.dev/r/{name}.json"` under `registries` in `components.json`, then run `bunx --bun shadcn@latest add @okui/button`. In a new project, `bunx --bun shadcn@latest init https://ui.omqkhafi.dev/r/init.json` does that setup first, and `init --preset <address>` starts from a look saved in Preview settings.
 - Files land in `components/okui/`, never `components/ui/`. Library code goes to `lib/okui/` and hooks to `hooks/okui/`.
 
 ## Foundation {/* #foundation */}
