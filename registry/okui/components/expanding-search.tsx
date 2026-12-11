@@ -26,6 +26,7 @@ import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
+import { useFeedback } from "@/lib/okui/feedback";
 import { SPRING_PANEL } from "@/lib/okui/motion";
 import { matchSearchText, searchFilter } from "@/lib/okui/search";
 import { cn } from "@/lib/utils";
@@ -444,6 +445,7 @@ function ExpandingSearch({
   // back to the button. A field that was open from the start, or opened by its parent, leaves it.
   const focusing = React.useRef<"field" | "button" | null>(null);
   const quiet = React.useRef(false);
+  const emit = useFeedback();
 
   const change = React.useCallback(
     (next: boolean, reason: OpenReason) => {
@@ -455,8 +457,11 @@ function ExpandingSearch({
       }
       if (openProp === undefined) setOwnOpen(next);
       onOpenChange?.(next, reason);
+      // The field opening from a press or a shortcut, and closing on Escape, answer with a sound.
+      if (reason === "press" || reason === "shortcut" || reason === "escape")
+        emit(next ? "open" : "close", { source: reason === "press" ? "pointer" : "keyboard" });
     },
-    [open, openProp, onOpenChange],
+    [open, openProp, onOpenChange, emit],
   );
   const setText = React.useCallback(
     (next: string) => {
@@ -560,6 +565,7 @@ function ExpandingSearch({
   };
   const choose = (item: ExpandingSearchItem) => {
     onSelect?.(item);
+    emit("select", { source: "pointer" });
     if (valueProp === undefined) setOwnText("");
     onValueChange?.("");
     collapse("select");

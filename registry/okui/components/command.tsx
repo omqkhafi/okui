@@ -36,6 +36,7 @@ import { Loader } from "@/components/okui/loader";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS } from "@/lib/okui/control";
+import { useActionFeedback } from "@/lib/okui/feedback";
 import {
   matchSearchText as matchCommandText,
   searchFilter as commandFilter,
@@ -148,9 +149,12 @@ function Command({
   announcement,
   pendingAnnouncement,
   children,
+  onAction,
   ...props
 }: CommandProps) {
   const messages = useMessages();
+  // Running a command answers with a sound if the page has a provider.
+  const handleAction = useActionFeedback(onAction);
   const embedded = React.useContext(EmbeddedContext);
   const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const [own] = React.useState(() => createCommandController());
@@ -206,6 +210,7 @@ function Command({
         announcement={announcement ?? said}
         pendingAnnouncement={pendingAnnouncement ?? messages.commandPending}
         {...props}
+        onAction={handleAction}
         className={cn(
           SURFACE,
           embedded

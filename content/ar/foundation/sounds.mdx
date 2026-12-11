@@ -58,20 +58,22 @@ import { SoundProvider } from "@/lib/okui/sound";
 
 يبلّغ المكوّن عن واحد من عشرة أحداث عبر طبقة التغذية الراجعة، ويشغّل المزوّد الصوت المحدَّد له.
 
-| الحدث     | يشغّل                    | يبلّغ عنه                                                                            |
-| --------- | ----------------------- | ----------------------------------------------------------------------------------- |
-| `press`   | `tap`                   | Button، والأزرار داخل Input.                                                        |
-| `toggle`  | `toggleOn`، `toggleOff` | Switch وCheckbox وToggle وToggle Group.                                             |
-| `select`  | `select`                | Radio وSegmented وRating وSlider (عند كل خطوة) وTree وMatrix وHeatmap وSlot Picker. |
-| `open`    | `open`                  | Dialog وDrawer وPopover وAccordion وCollapsible وTree وWaterfall وConfirm Morph.    |
-| `close`   | `close`                 | الأسطح نفسها حين تُغلق.                                                              |
-| `success` | `success`               | Toast من نوع نجاح، وUndo Toast بعد التراجع، وConfirm Morph، وButton ينجح.           |
-| `error`   | `error`                 | Toast من نوع خطأ، وUndo Toast إذا فشل، وConfirm Morph، وButton يفشل.                |
-| `warning` | `warning`               | Toast من نوع تحذير، وAlert بنبرة التحذير مع `sound`.                                |
-| `notify`  | `notify`                | Toast من نوع معلومة أو افتراضي، وظهور Undo Toast، وانتهاء Countdown.                |
-| `dismiss` | `dismiss`               | زر إغلاق Alert.                                                                     |
+| الحدث     | يشغّل                    | يبلّغ عنه                                                                                                                                                                   |
+| --------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `press`   | `tap`                   | Button، والأزرار داخل Input.                                                                                                                                               |
+| `toggle`  | `toggleOn`، `toggleOff` | Switch وCheckbox وToggle وToggle Group وعناصر الاختيار في Menu.                                                                                                            |
+| `select`  | `select`                | Radio وSegmented وRating وSlider (عند كل خطوة) وSelect وMorph Select وعناصر Menu وCommand وأيام Calendar وTag Input وExpanding Search وTree وMatrix وHeatmap وSlot Picker. |
+| `open`    | `open`                  | Dialog وDrawer وPopover وSelect وMenu وCommand وExpanding Search وAccordion وCollapsible وTree وWaterfall وConfirm Morph.                                                  |
+| `close`   | `close`                 | الأسطح نفسها حين تُغلق.                                                                                                                                                     |
+| `success` | `success`               | Toast من نوع نجاح، وUndo Toast بعد التراجع، وInline Edit بعد الحفظ، وFile Dropzone حين يقبل ملفات، وConfirm Morph، وButton ينجح.                                           |
+| `error`   | `error`                 | Toast من نوع خطأ، وUndo Toast إذا فشل، وFile Dropzone حين يرفض ملفًا، وConfirm Morph، وButton يفشل.                                                                         |
+| `warning` | `warning`               | Toast من نوع تحذير، وAlert بنبرة التحذير مع `sound`.                                                                                                                       |
+| `notify`  | `notify`                | Toast من نوع معلومة أو افتراضي، وظهور Undo Toast، وانتهاء Countdown.                                                                                                       |
+| `dismiss` | `dismiss`               | زر إغلاق Alert أو Announcement Bar، وإزالة وسم أو ملف.                                                                                                                     |
 
 التغيير الذي لم يصنعه شخص صامت: المتحكّم والقيمة المستعادة وإعادة الضبط لا تبلّغ عن شيء. والتغيير الذي يجريه وكيل (agent) يُبلَّغ عنه بالمصدر `agent`، ويسكت المزوّد عنه. أما Toast وUndo Toast وCountdown فتصنعها الصفحة نفسها، فتبلّغ بالمصدر `system`؛ وAlert يفعل ذلك فقط حين تعطيه `sound`، لأن التنبيه الموجود في الصفحة عند تحميلها ليس حدثًا.
+
+في هذا الموقع، زر السماعة في الرأس يشغّل الأصوات ويضبط مستواها لكل الأمثلة الحية. يبدأ مطفأً، ويتذكّر اختيارك.
 
 ## اختر الأصوات {/* #custom */}
 

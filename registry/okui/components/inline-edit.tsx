@@ -35,6 +35,7 @@ import {
   saveFailureMessage,
   type InlineEditRules,
 } from "@/lib/okui/inline-edit";
+import { useFeedback } from "@/lib/okui/feedback";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -297,6 +298,8 @@ function InlineEdit({
   const [saving, setSaving] = React.useState(false);
   const [justSaved, setJustSaved] = React.useState(false);
 
+  const emit = useFeedback();
+
   // Everything an event handler reads is read from here, so a handler made once is never stale.
   const snapshot = {
     saved,
@@ -306,6 +309,7 @@ function InlineEdit({
     onValueChange,
     onEditingChange,
     onSave,
+    emit,
     rules: { required, minLength, maxLength, pattern, validate } as InlineEditRules,
     trim,
     numerals,
@@ -350,6 +354,7 @@ function InlineEdit({
     now.saved = next;
     if (!now.valueOwned) setInnerValue(next);
     now.onValueChange?.(next);
+    now.emit("success", { source: "pointer" });
   }, []);
 
   // The text that is fixed once written: spaces, and the numerals.

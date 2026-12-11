@@ -29,6 +29,7 @@ import {
 } from "@/components/okui/select";
 import { useMessages } from "@/hooks/okui/use-messages";
 import type { FieldSize } from "@/lib/okui/date-field";
+import { useFeedback, useOpenFeedback } from "@/lib/okui/feedback";
 import { EASE_OUT } from "@/lib/okui/motion";
 import { searchFilter } from "@/lib/okui/search";
 import { cn } from "@/lib/utils";
@@ -476,6 +477,9 @@ function MorphSelect({
   const indexOf = (target: string | null) =>
     target === null ? -1 : model.options.findIndex((option) => option.value === target);
 
+  const emit = useFeedback();
+  const handleOpenChange = useOpenFeedback(onOpenChange);
+
   const handleValue = (next: string | null) => {
     if (next === null) return;
     const option = model.byValue.get(next);
@@ -484,6 +488,7 @@ function MorphSelect({
     setChosen(next);
     setSaid(messages.morphSelectChosen.replace("{label}", option.label));
     onValueChange?.(next, option);
+    emit("select", { source: "pointer" });
   };
 
   const keys = (event: React.KeyboardEvent<HTMLElement>) => {
@@ -553,7 +558,7 @@ function MorphSelect({
               onValueChange={handleValue}
               open={open}
               defaultOpen={defaultOpen}
-              onOpenChange={onOpenChange}
+              onOpenChange={handleOpenChange}
             >
               <SelectLabel className={hideLabel ? "sr-only" : undefined}>{label}</SelectLabel>
               <SelectTrigger

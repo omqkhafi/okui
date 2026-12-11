@@ -5,7 +5,14 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { SOUND_GROUPS, SOUND_LABELS } from "../../app/_lib/sound-labels";
-import { FEEDBACK_EVENTS, type FeedbackEvent } from "../../registry/okui/lib/feedback";
+import {
+  FEEDBACK_EVENTS,
+  FeedbackProvider,
+  useActionFeedback,
+  useSelectFeedback,
+  useToggleFeedback,
+  type FeedbackEvent,
+} from "../../registry/okui/lib/feedback";
 import {
   DEFAULT_SOUND_MAP,
   SoundProvider,
@@ -429,6 +436,130 @@ describe("components report to the feedback seam", () => {
       expect(registry.items.find((entry) => entry.name === name)?.registryDependencies).toContain(
         "@okui/feedback",
       );
+    }
+  });
+});
+
+describe("the choices a person makes in lists, menus and fields are answered", () => {
+  const code = (path: string) => read(`registry/okui/components/${path}`);
+
+  // Runs a hook under a provider that records the events it gets.
+  function run<T>(use: () => T): { value: T; events: [FeedbackEvent, unknown][] } {
+    const events: [FeedbackEvent, unknown][] = [];
+    const handlers = Object.fromEntries(
+      FEEDBACK_EVENTS.map((event) => [event, (detail: unknown) => events.push([event, detail])]),
+    );
+    let value!: T;
+    function Probe() {
+      value = use();
+      return null;
+    }
+    renderToStaticMarkup(
+      <FeedbackProvider handlers={handlers}>
+        <Probe />
+      </FeedbackProvider>,
+    );
+    return { value, events };
+  }
+
+  test("a choice by pointer or keyboard reports select once, and passes the result on", () => {
+    const calls: unknown[][] = [];
+    const { value, events } = run(() =>
+      useSelectFeedback((...args: unknown[]) => (calls.push(args), "kept")),
+    );
+    expect(value("a", { source: "mouse" })).toBe("kept");
+    value("b", { source: "keyboard" });
+    expect(calls).toHaveLength(2);
+    expect(events).toEqual([
+      ["select", { source: "pointer" }],
+      ["select", { source: "keyboard" }],
+    ]);
+  });
+
+  test("a restored, programmatic or canceled change is silent", () => {
+    const { value, events } = run(() => useSelectFeedback());
+    value("a", { source: "programmatic" });
+    value("b", { source: "mouse", canceled: true });
+    value("c");
+    expect(events).toEqual([]);
+  });
+
+  test("a checkbox item reports toggle with the state it moved to", () => {
+    const { value, events } = run(() => useToggleFeedback());
+    value(true, { source: "mouse" });
+    value(false, { source: "keyboard" });
+    expect(events).toEqual([
+      ["toggle", { source: "pointer", on: true }],
+      ["toggle", { source: "keyboard", on: false }],
+    ]);
+  });
+
+  test("an action reports select, from the key or the pointer that ran it", () => {
+    const { value, events } = run(() => useActionFeedback());
+    value("copy", { event: new Event("keydown") });
+    value("copy", { event: new Event("click") });
+    value("copy", {});
+    expect(events.map(([, detail]) => detail)).toEqual([
+      { source: "keyboard" },
+      { source: "pointer" },
+      { source: "pointer" },
+    ]);
+  });
+
+  test("select, menu, command, calendar and morph select wrap the handlers of the person's choice", () => {
+    expect(code("select.tsx")).toContain("useSelectFeedback");
+    expect(code("select.tsx")).toContain("useOpenFeedback");
+    const menu = code("menu.tsx");
+    for (const hook of [
+      "useOpenFeedback",
+      "useSelectFeedback",
+      "useToggleFeedback",
+      "useActionFeedback",
+    ]) {
+      expect(menu).toContain(hook);
+    }
+    expect(code("command.tsx")).toContain("useActionFeedback");
+    expect(code("calendar.tsx")).toContain("useSelectFeedback");
+    expect(code("morph-select.tsx")).toContain('emit("select"');
+  });
+
+  test("dismissals, saves and files report what happened", () => {
+    expect(code("announcement-bar.tsx")).toContain('emit("dismiss"');
+    expect(code("inline-edit.tsx")).toContain('"success"');
+    const dropzone = code("file-dropzone.tsx");
+    expect(dropzone).toContain('emit("success"');
+    expect(dropzone).toContain('emit("error"');
+    expect(code("tag-input.tsx")).toContain('feedback("dismiss"');
+    expect(code("expanding-search.tsx")).toContain('emit(next ? "open" : "close"');
+  });
+
+  test("menu installs the feedback seam", () => {
+    expect(registry.items.find((entry) => entry.name === "menu")?.registryDependencies).toContain(
+      "@okui/feedback",
+    );
+  });
+});
+
+describe("the header sound control", () => {
+  test("is off until the reader turns it on, and clamps what is stored", async () => {
+    const { DEFAULT_SITE_SOUND, sanitizeSiteSound } = await import("../../app/_lib/site-sound");
+    expect(DEFAULT_SITE_SOUND.enabled).toBe(false);
+    expect(sanitizeSiteSound(null)).toEqual(DEFAULT_SITE_SOUND);
+    expect(sanitizeSiteSound({ enabled: true, volume: 3 })).toEqual({ enabled: true, volume: 1 });
+    expect(sanitizeSiteSound({ enabled: true, volume: -1 }).volume).toBe(0);
+    expect(sanitizeSiteSound({ enabled: "yes" as never, volume: Number.NaN })).toEqual(
+      DEFAULT_SITE_SOUND,
+    );
+  });
+
+  test("the header holds the button and both locales have its words", async () => {
+    expect(read("app/_components/layout/site-header.tsx")).toContain("<SoundToggle");
+    expect(read("app/_components/layout/site-root.tsx")).toContain("<SiteSoundProvider>");
+    const { siteMessages } = await import("../../app/_lib/messages");
+    for (const locale of ["en", "ar"] as const) {
+      for (const key of ["sound", "soundOn", "soundVolume", "soundNote", "soundReduced"] as const) {
+        expect(siteMessages[locale][key].length).toBeGreaterThan(0);
+      }
     }
   });
 });

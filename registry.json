@@ -1313,7 +1313,7 @@
         "@ui-sdk/core@0.1.0-beta.24",
         "@hugeicons/core-free-icons@4.4.0"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
       "files": [
         {
           "path": "registry/okui/components/menu.tsx",

@@ -46,6 +46,12 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
+import {
+  useActionFeedback,
+  useOpenFeedback,
+  useSelectFeedback,
+  useToggleFeedback,
+} from "@/lib/okui/feedback";
 import { cn } from "@/lib/utils";
 
 // A Menu is a menu button: a trigger that opens a list of actions and settings. Put in a Menubar it
@@ -142,10 +148,24 @@ type MenuProps = Omit<MenuPrimitiveProps, "presentation"> & {
  * pointer instead. On a small touch screen it is a bottom sheet. Inside a `Menubar` it is one of
  * its menus.
  */
-function Menu({ variant: own, presentation = "auto", ...props }: MenuProps) {
+function Menu({
+  variant: own,
+  presentation = "auto",
+  onOpenChange,
+  onValueChange,
+  onCheckedChange,
+  onAction,
+  ...props
+}: MenuProps) {
   const bar = React.useContext(BarContext);
   const messages = useMessages();
   const { variant } = useFieldLook({ variant: own ?? bar?.variant });
+  // A menu opens and closes, an item runs, a radio is chosen and a checkbox is turned over, each
+  // with a sound if the page has a provider.
+  const handleOpenChange = useOpenFeedback(onOpenChange);
+  const handleValueChange = useSelectFeedback(onValueChange);
+  const handleCheckedChange = useToggleFeedback(onCheckedChange);
+  const handleAction = useActionFeedback(onAction);
   return (
     <LookContext.Provider value={variant}>
       <ItemsContext.Provider value={props.items}>
@@ -153,6 +173,10 @@ function Menu({ variant: own, presentation = "auto", ...props }: MenuProps) {
           presentation={presentation}
           pendingAnnouncement={messages.menuPending}
           {...props}
+          onOpenChange={handleOpenChange}
+          onValueChange={handleValueChange}
+          onCheckedChange={handleCheckedChange}
+          onAction={handleAction}
         />
       </ItemsContext.Provider>
     </LookContext.Provider>

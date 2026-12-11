@@ -13,6 +13,7 @@ import { MobileNav } from "./mobile-nav";
 import { PreviewSettingsMenu } from "./preview-settings";
 import { SearchTrigger } from "./search";
 import { SidebarNav } from "./sidebar";
+import { SoundToggle } from "./sound-toggle";
 import { ThemeToggle } from "./theme-toggle";
 
 const NAV = ["installation", "components", "themes"] as const;
@@ -67,6 +68,7 @@ export function SiteHeader({ locale, current }: { locale: Locale; current?: stri
             {m.languageName}
           </Link>
           <ThemeToggle label={m.darkTheme} />
+          <SoundToggle locale={locale} />
           <a href={REPO_URL} className={`${CONTROL_ICON} max-sm:hidden`} aria-label={m.repository}>
             <Icon icon={GithubIcon} />
           </a>

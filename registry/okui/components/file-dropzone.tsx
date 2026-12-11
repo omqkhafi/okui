@@ -63,6 +63,7 @@ import {
   type UploadStatus,
   type Uploader,
 } from "@/lib/okui/file-dropzone";
+import { useFeedback } from "@/lib/okui/feedback";
 import { cn } from "@/lib/utils";
 
 type Size = "sm" | "default" | "lg";
@@ -831,9 +832,14 @@ function FileDropzone({
     return () => element.removeEventListener("paste", stop, true);
   }, [paste]);
 
+  const emit = useFeedback();
   const handleChange = (next: File[], details: FileInputValueChangeDetails) => {
     onValueChange?.(next, details);
     if (details.canceled) return;
+    // Files taken in by a person answer with success; a removal is dismissed.
+    if (details.added.length > 0) emit("success", { source: "pointer" });
+    else if (details.removed.length > 0 && details.reason !== "reset")
+      emit("dismiss", { source: "pointer" });
     setInner(next);
     if (details.reason === "reset") setRejected([]);
     if (details.added.length) {
@@ -853,6 +859,7 @@ function FileDropzone({
       })),
     );
     onFilesRejected?.(list);
+    emit("error", { source: "pointer" });
   };
   const announcement = (change: FileInputChange) => {
     if (change.added.length) {

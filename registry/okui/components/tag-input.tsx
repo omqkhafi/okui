@@ -31,6 +31,7 @@ import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, type FieldSize } from "@/lib/okui/date-field";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { squareButtonStyle } from "@/lib/okui/inset";
+import { useFeedback } from "@/lib/okui/feedback";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
 
@@ -469,9 +470,13 @@ function TagInput<T extends TagValue = string>({
   const items = allowDuplicates ? listed : listed.filter((item) => !taken.has(same(item.value)));
   const hasSuggestions = asynchronous || (suggestions?.length ?? 0) > 0;
 
+  const feedback = useFeedback();
   const emit = (next: TagValue[], details: TagChangeDetails) => {
     if (!isControlled) setInner(next);
     onValueChange?.(next as T[], details);
+    // A tag added is a choice made; one taken away is dismissed.
+    if (details.added.length > 0) feedback("select", { source: "pointer" });
+    else if (details.removed.length > 0) feedback("dismiss", { source: "pointer" });
   };
 
   const splitter = React.useMemo(() => {

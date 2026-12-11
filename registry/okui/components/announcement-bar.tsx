@@ -39,6 +39,7 @@ import { Icon } from "@/components/okui/icon";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
+import { useFeedback } from "@/lib/okui/feedback";
 import { cn } from "@/lib/utils";
 
 type AnnouncementTone = "neutral" | "info" | "success" | "warning" | "destructive";
@@ -402,11 +403,13 @@ function AnnouncementBar({
     wasStored.current = stored;
   }, [stored, controlled, onOpenChange]);
 
+  const emit = useFeedback();
   const close = React.useCallback(() => {
     if (storageKey !== undefined) saveDismissal(storageKey, saveVersion);
     if (!controlled) setInner(false);
     onOpenChange?.(false, { source: "close-button" });
-  }, [storageKey, saveVersion, controlled, onOpenChange]);
+    emit("dismiss", { source: "pointer" });
+  }, [storageKey, saveVersion, controlled, onOpenChange, emit]);
 
   const slides = React.useMemo(
     () =>

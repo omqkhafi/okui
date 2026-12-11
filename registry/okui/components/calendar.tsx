@@ -26,6 +26,7 @@ import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import type { CalendarSystemName } from "@/lib/okui/calendar-system";
 import { SIZE, SelectionGlide, dayMarks, type CalendarSize } from "@/lib/okui/calendar-look";
+import { useSelectFeedback } from "@/lib/okui/feedback";
 import { cn } from "@/lib/utils";
 
 // The calendars of other systems are drawn by DayPicker, from a file and a package that load only
@@ -299,6 +300,10 @@ function Calendar({
   const language = useLocale();
   const [own] = React.useState(() => createCalendarController());
   const surface = bare ? undefined : SURFACE;
+  // Choosing a day answers with a sound if the page has a provider.
+  const handleValueChange = useSelectFeedback(
+    props.onValueChange as ((...args: unknown[]) => unknown) | undefined,
+  ) as never;
   if (calendar !== "gregorian") {
     // Names, digits and direction follow `locale`, or the language of the page.
     const rest = props as Record<string, unknown>;
@@ -312,6 +317,7 @@ function Calendar({
       >
         <CalendarSystem
           {...rest}
+          onValueChange={handleValueChange}
           system={calendar}
           months={months}
           selects={selects}
@@ -338,6 +344,7 @@ function Calendar({
         className,
       )}
       {...props}
+      onValueChange={handleValueChange}
     >
       <CalendarBody
         months={months}

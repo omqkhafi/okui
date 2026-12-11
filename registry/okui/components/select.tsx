@@ -74,6 +74,7 @@ import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
+import { useOpenFeedback, useSelectFeedback } from "@/lib/okui/feedback";
 import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
 import { cn } from "@/lib/utils";
 
@@ -298,6 +299,8 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
   disabled = false,
   readOnly = false,
   children,
+  onOpenChange,
+  onValueChange,
   ...options
 }: SelectProps<T, Multiple>) {
   const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
@@ -355,8 +358,15 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
       shell,
     ],
   );
+  // The list opens and closes, and a choice is made, with a sound if the page has a provider.
+  const handleOpenChange = useOpenFeedback(onOpenChange);
+  const handleValueChange = useSelectFeedback(
+    onValueChange as ((...args: unknown[]) => unknown) | undefined,
+  );
   const rest = {
     ...options,
+    onOpenChange: handleOpenChange,
+    onValueChange: handleValueChange,
     items,
     disabled,
     readOnly,

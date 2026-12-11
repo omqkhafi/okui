@@ -9,6 +9,7 @@ import { lightScopeCss } from "../../_lib/light-scope";
 import { THEME_INIT_SCRIPT } from "../../_lib/theme";
 import "../../globals.css";
 import { Ready } from "./ready";
+import { SiteSoundProvider } from "./site-sound";
 
 // The root layout of one locale: html and body. Header, main and footer are drawn by each page.
 export function SiteRoot({ locale, children }: { locale: Locale; children: ReactNode }) {
@@ -29,7 +30,9 @@ export function SiteRoot({ locale, children }: { locale: Locale; children: React
         <style dangerouslySetInnerHTML={{ __html: lightScopeCss() }} />
       </head>
       <body>
-        <MessagesProvider lang={locale}>{children}</MessagesProvider>
+        <MessagesProvider lang={locale}>
+          <SiteSoundProvider>{children}</SiteSoundProvider>
+        </MessagesProvider>
         <Ready />
       </body>
     </html>

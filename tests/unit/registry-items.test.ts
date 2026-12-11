@@ -288,7 +288,11 @@ describe("registry items", () => {
   });
 
   test("menu, with its Menubar, depends on the foundation and icon, and installs one file", () => {
-    expect(byName["menu"]?.registryDependencies).toEqual(["@okui/foundation", "@okui/icon"]);
+    expect(byName["menu"]?.registryDependencies).toEqual([
+      "@okui/foundation",
+      "@okui/icon",
+      "@okui/feedback",
+    ]);
     expect(byName["menu"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",

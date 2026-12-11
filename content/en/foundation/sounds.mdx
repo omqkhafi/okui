@@ -58,20 +58,22 @@ import { SoundProvider } from "@/lib/okui/sound";
 
 A component reports one of ten events through the feedback seam, and the provider plays the sound set for it.
 
-| Event     | Plays                   | Reported by                                                                                       |
-| --------- | ----------------------- | ------------------------------------------------------------------------------------------------- |
-| `press`   | `tap`                   | Button, and the buttons inside Input.                                                             |
-| `toggle`  | `toggleOn`, `toggleOff` | Switch, Checkbox, Toggle and Toggle Group.                                                        |
-| `select`  | `select`                | Radio, Segmented, Rating, Slider (each step), Tree, Matrix, Heatmap, Slot Picker.                 |
-| `open`    | `open`                  | Dialog, Drawer, Popover, Accordion, Collapsible, Tree, Waterfall and Confirm Morph.               |
-| `close`   | `close`                 | The same surfaces closing.                                                                        |
-| `success` | `success`               | A Toast of type success, an Undo Toast that was undone, Confirm Morph and a Button that succeeds. |
-| `error`   | `error`                 | A Toast of type error, an Undo Toast that failed, Confirm Morph and a Button that fails.          |
-| `warning` | `warning`               | A Toast of type warning, and an Alert with `sound` and the warning tone.                          |
-| `notify`  | `notify`                | A Toast of type info or default, an Undo Toast that appears, and a Countdown that ends.           |
-| `dismiss` | `dismiss`               | The close button of an Alert.                                                                     |
+| Event     | Plays                   | Reported by                                                                                                                                                                    |
+| --------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `press`   | `tap`                   | Button, and the buttons inside Input.                                                                                                                                          |
+| `toggle`  | `toggleOn`, `toggleOff` | Switch, Checkbox, Toggle, Toggle Group and the checkbox items of a Menu.                                                                                                       |
+| `select`  | `select`                | Radio, Segmented, Rating, Slider (each step), Select and Morph Select, Menu and Command items, Calendar days, Tag Input, Expanding Search, Tree, Matrix, Heatmap, Slot Picker. |
+| `open`    | `open`                  | Dialog, Drawer, Popover, Select, Menu, Command, Expanding Search, Accordion, Collapsible, Tree, Waterfall and Confirm Morph.                                                   |
+| `close`   | `close`                 | The same surfaces closing.                                                                                                                                                     |
+| `success` | `success`               | A Toast of type success, an Undo Toast that was undone, an Inline Edit that saved, a File Dropzone that took files, Confirm Morph and a Button that succeeds.                  |
+| `error`   | `error`                 | A Toast of type error, an Undo Toast that failed, a File Dropzone that refused a file, Confirm Morph and a Button that fails.                                                  |
+| `warning` | `warning`               | A Toast of type warning, and an Alert with `sound` and the warning tone.                                                                                                       |
+| `notify`  | `notify`                | A Toast of type info or default, an Undo Toast that appears, and a Countdown that ends.                                                                                        |
+| `dismiss` | `dismiss`               | The close button of an Alert or an Announcement Bar, and a tag or a file taken away.                                                                                           |
 
 A change that no person made is silent: a controller, a restored value and a reset report nothing. A change made by an agent is reported with the source `agent`, and the provider keeps quiet for it. A Toast, an Undo Toast and a Countdown are made by the page itself, so they report with the source `system`; an Alert does the same only when it is given `sound`, because an alert that is on the page when it loads is not an event.
+
+On this site the speaker button in the header turns the sounds on and sets their volume for every live example. It starts off, and it remembers the choice.
 
 ## Choose the sounds {/* #custom */}
 
