@@ -26,7 +26,7 @@ export default function RadioCardsExample() {
           className="relative rounded-xl border border-border p-4 has-data-checked:border-primary has-data-checked:bg-primary/5 has-data-checked:ring-1 has-data-checked:ring-primary"
         >
           <RadioItem value={plan.value} />
-          <FieldContent>
+          <FieldContent className="gap-0">
             <FieldLabel className="after:absolute after:inset-0">{plan.title}</FieldLabel>
             <FieldDescription>{plan.text}</FieldDescription>
           </FieldContent>
