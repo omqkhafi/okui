@@ -16,6 +16,7 @@ import {
   dotFadeStops,
   dotPath,
   featureAnchor,
+  fitChoroplethMercator,
   frameFeature,
   isoRegionCode,
   mainland,
@@ -205,5 +206,23 @@ describe("server render", () => {
     expect(html).toContain('data-slot="choropleth-chart"');
     expect(html).not.toContain("France");
     expect(html).not.toContain("فرنسا");
+  });
+});
+
+describe("the default framing", () => {
+  test("shows every country north of Antarctica inside the plot", () => {
+    const { scale, translate } = fitChoroplethMercator(world.features, [
+      [0, 0],
+      [608, 342],
+    ]);
+    const { projection } = createChoroplethMercator({ scale, translate, center: [0, 0] });
+    const [, north] = projection([0, 83.6])!;
+    const [, south] = projection([0, -55.5])!;
+    const [west] = projection([-179.9, 0])!;
+    const [east] = projection([179.9, 0])!;
+    expect(north).toBeGreaterThanOrEqual(-0.5);
+    expect(south).toBeLessThanOrEqual(342.5);
+    expect(west).toBeGreaterThanOrEqual(-0.5);
+    expect(east).toBeLessThanOrEqual(608.5);
   });
 });

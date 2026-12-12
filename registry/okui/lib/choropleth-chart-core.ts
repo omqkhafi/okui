@@ -9,6 +9,7 @@ import {
   type GeoPermissibleObjects,
   type GeoProjection,
   geoArea,
+  geoBounds,
   geoCentroid,
   geoGraticule,
   geoMercator,
@@ -79,6 +80,23 @@ function createChoroplethMercator({
   if (translate) projection.translate(translate);
   if (center) projection.center(center);
   return { path: geoPath(projection).digits(3), projection };
+}
+
+// Land that lies wholly south of this latitude is drawn but not framed: Mercator stretches Antarctica
+// past the rest of the world, which would shrink every other country to make room for it.
+const FIT_SOUTH_LIMIT = -60;
+
+/** The scale and the translate that show all of `features` inside `extent`, with Mercator's own center. */
+function fitChoroplethMercator(
+  features: readonly ChoroplethFeature[],
+  extent: [[number, number], [number, number]],
+): { scale: number; translate: [number, number] } {
+  const north = features.filter((feature) => geoBounds(feature)[1][1] > FIT_SOUTH_LIMIT);
+  const projection = geoMercator().fitExtent(extent, {
+    type: "FeatureCollection",
+    features: [...(north.length > 0 ? north : features)],
+  });
+  return { scale: projection.scale(), translate: projection.translate() };
 }
 
 /** One SVG path string per feature (null when the geometry draws nothing). */
@@ -437,6 +455,7 @@ export {
   dotFadeStops,
   dotPath,
   featureAnchor,
+  fitChoroplethMercator,
   frameFeature,
   graticulePath,
   isoRegionCode,

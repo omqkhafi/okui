@@ -70,8 +70,8 @@ const countries = feature(topology, topology.objects.countries);
 | `aria-label`        | `string`                               | لا شيء                     | اسم المخطط. هذه أو `aria-labelledby` مطلوبة.                                           |
 | `margin`            | `Partial<{ top, end, bottom, start }>` | كلها `0`                   | المسافة حول الخريطة بأطراف منطقية.                                                     |
 | `aspectRatio`       | `string`                               | `"16 / 9"`                 | العرض على الارتفاع كما في CSS.                                                         |
-| `scale`             | `number`                               | من العرض                   | مقياس الإسقاط.                                                                         |
-| `center`            | `[number, number]`                     | `[0, 20]`                  | خط الطول ودائرة العرض في الوسط.                                                        |
+| `scale`             | `number`                               | يلائم الخريطة              | مقياس الإسقاط. دون `scale` و`center` و`translate` تظهر الخريطة كاملة ملائمة للمساحة.   |
+| `center`            | `[number, number]`                     | `[0, 20]`                  | خط الطول ودائرة العرض في الوسط، لخريطة تؤطّرها بنفسك.                                   |
 | `translate`         | `[number, number]`                     | الوسط                      | موضع `center` بالبكسل.                                                                 |
 | `animationDuration` | `number`                               | `800`                      | مدة الظهور بالملّي ثانية.                                                               |
 | `enterTransition`   | `Transition`                           | انتقال مدته 1100 ملّي ثانية | توقيت الظهور.                                                                          |

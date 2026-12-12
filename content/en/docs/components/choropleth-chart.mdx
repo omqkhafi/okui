@@ -64,30 +64,30 @@ The root. It sizes the map, builds the projection and the camera and provides th
 
 <PropsTable>
 
-| Prop                | Type                                   | Default                      | Description                                                                                               |
-| ------------------- | -------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `data`              | `FeatureCollection`                    | none                         | The regions to draw, as GeoJSON.                                                                          |
-| `aria-label`        | `string`                               | none                         | The name of the chart. This or `aria-labelledby` is required.                                             |
-| `margin`            | `Partial<{ top, end, bottom, start }>` | all `0`                      | Space round the map, in logical sides.                                                                    |
-| `aspectRatio`       | `string`                               | `"16 / 9"`                   | The width over the height of the box, as in CSS.                                                          |
-| `scale`             | `number`                               | from the width               | The projection scale.                                                                                     |
-| `center`            | `[number, number]`                     | `[0, 20]`                    | The longitude and latitude in the middle.                                                                 |
-| `translate`         | `[number, number]`                     | the middle                   | Where `center` lands, in pixels.                                                                          |
-| `animationDuration` | `number`                               | `800`                        | How long the reveal lasts, in milliseconds.                                                               |
-| `enterTransition`   | `Transition`                           | a 1100 ms tween              | The timing of the reveal.                                                                                 |
-| `revealSignature`   | `string`                               | `""`                         | Plays the reveal again when it changes.                                                                   |
-| `zoomEnabled`       | `boolean`                              | `false`                      | Drag, wheel, pinch and the plus and minus keys zoom and pan.                                              |
-| `zoomMin`           | `number`                               | `0.5`                        | The least zoom.                                                                                           |
-| `zoomMax`           | `number`                               | `4`                          | The most zoom.                                                                                            |
-| `initialZoom`       | `TransformMatrix`                      | identity                     | The zoom the map starts at.                                                                               |
-| `clickToZoom`       | `boolean`                              | `false`                      | Click a region or a marker to fly to it. Click it again, click the empty map or press Escape to fly back. |
-| `focusMaxZoom`      | `number`                               | `6`                          | The most the camera scales when it focuses a region.                                                      |
-| `zoomTransition`    | `{ duration?, ease? }`                 | 700 ms, `[0.83, 0, 0.17, 1]` | The timing of the flight and of the change of camera angle.                                               |
-| `perspective`       | `ChoroplethPerspective`                | none                         | A 3D camera, see [Camera and perspective](#camera).                                                       |
-| `getFeatureCode`    | `(feature) => string \| undefined`     | `iso_a2` or numeric `id`     | The ISO 3166-1 alpha-2 code of a region, which gives it a localized name.                                 |
-| `dir`               | `"auto" \| "ltr" \| "rtl"`             | `"auto"`                     | Follows the page.                                                                                         |
-| `locale`            | `string`                               | the page                     | The language of names and numbers.                                                                        |
-| `className`         | `string`                               | none                         | A class for the box the chart is in.                                                                      |
+| Prop                | Type                                   | Default                      | Description                                                                                                |
+| ------------------- | -------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `data`              | `FeatureCollection`                    | none                         | The regions to draw, as GeoJSON.                                                                           |
+| `aria-label`        | `string`                               | none                         | The name of the chart. This or `aria-labelledby` is required.                                              |
+| `margin`            | `Partial<{ top, end, bottom, start }>` | all `0`                      | Space round the map, in logical sides.                                                                     |
+| `aspectRatio`       | `string`                               | `"16 / 9"`                   | The width over the height of the box, as in CSS.                                                           |
+| `scale`             | `number`                               | fits the map                 | The projection scale. With no `scale`, `center` or `translate` the whole map is shown, fitted to the plot. |
+| `center`            | `[number, number]`                     | `[0, 20]`                    | The longitude and latitude in the middle, for a map you frame by hand.                                     |
+| `translate`         | `[number, number]`                     | the middle                   | Where `center` lands, in pixels.                                                                           |
+| `animationDuration` | `number`                               | `800`                        | How long the reveal lasts, in milliseconds.                                                                |
+| `enterTransition`   | `Transition`                           | a 1100 ms tween              | The timing of the reveal.                                                                                  |
+| `revealSignature`   | `string`                               | `""`                         | Plays the reveal again when it changes.                                                                    |
+| `zoomEnabled`       | `boolean`                              | `false`                      | Drag, wheel, pinch and the plus and minus keys zoom and pan.                                               |
+| `zoomMin`           | `number`                               | `0.5`                        | The least zoom.                                                                                            |
+| `zoomMax`           | `number`                               | `4`                          | The most zoom.                                                                                             |
+| `initialZoom`       | `TransformMatrix`                      | identity                     | The zoom the map starts at.                                                                                |
+| `clickToZoom`       | `boolean`                              | `false`                      | Click a region or a marker to fly to it. Click it again, click the empty map or press Escape to fly back.  |
+| `focusMaxZoom`      | `number`                               | `6`                          | The most the camera scales when it focuses a region.                                                       |
+| `zoomTransition`    | `{ duration?, ease? }`                 | 700 ms, `[0.83, 0, 0.17, 1]` | The timing of the flight and of the change of camera angle.                                                |
+| `perspective`       | `ChoroplethPerspective`                | none                         | A 3D camera, see [Camera and perspective](#camera).                                                        |
+| `getFeatureCode`    | `(feature) => string \| undefined`     | `iso_a2` or numeric `id`     | The ISO 3166-1 alpha-2 code of a region, which gives it a localized name.                                  |
+| `dir`               | `"auto" \| "ltr" \| "rtl"`             | `"auto"`                     | Follows the page.                                                                                          |
+| `locale`            | `string`                               | the page                     | The language of names and numbers.                                                                         |
+| `className`         | `string`                               | none                         | A class for the box the chart is in.                                                                       |
 
 </PropsTable>
 

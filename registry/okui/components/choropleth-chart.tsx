@@ -54,6 +54,7 @@ import {
   type ChoroplethTarget,
   choroplethCssVars,
   createChoroplethMercator,
+  fitChoroplethMercator,
   createRegionNames,
   defaultChoroplethColors,
   featureAnchor,
@@ -958,7 +959,7 @@ function ChoroplethChart({
   revealSignature = "",
   aspectRatio = "16 / 9",
   scale: scaleProp,
-  center = [0, 20],
+  center: centerProp,
   translate,
   zoomEnabled = false,
   zoomMin = 0.5,
@@ -1022,11 +1023,24 @@ function ChoroplethChart({
   const left = dir === "rtl" ? margin.end : margin.start;
   const innerWidth = width - margin.start - margin.end;
   const innerHeight = height - margin.top - margin.bottom;
-  const scale = scaleProp ?? (innerWidth / 630) * 100;
-  const translateX = translate?.[0] ?? innerWidth / 2 + left;
-  const translateY = translate?.[1] ?? innerHeight / 2 + margin.top + 50;
-  const [centerX, centerY] = center;
   const sized = width >= 10 && height >= 10;
+  // With no framing of its own the map is shown whole, fitted to the plot. A `scale`, `center` or
+  // `translate` frames it by hand, and what is left out keeps its value for that framing.
+  const framed = scaleProp !== undefined || centerProp !== undefined || translate !== undefined;
+  const fitted = React.useMemo(
+    () =>
+      framed || !sized || data.features.length === 0
+        ? null
+        : fitChoroplethMercator(data.features, [
+            [left, margin.top],
+            [left + innerWidth, margin.top + innerHeight],
+          ]),
+    [framed, sized, data.features, left, margin.top, innerWidth, innerHeight],
+  );
+  const scale = fitted?.scale ?? scaleProp ?? (innerWidth / 630) * 100;
+  const translateX = fitted?.translate[0] ?? translate?.[0] ?? innerWidth / 2 + left;
+  const translateY = fitted?.translate[1] ?? translate?.[1] ?? innerHeight / 2 + margin.top + 50;
+  const [centerX, centerY] = centerProp ?? (fitted ? [0, 0] : [0, 20]);
 
   const mercator = React.useMemo(
     () =>
