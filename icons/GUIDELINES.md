@@ -99,7 +99,7 @@ Every `d` is absolute-start path data in grid units. Circles and rectangles are 
 
 `dot` layers are filled in every style. A `cut` circle grows and shrinks with the stroke: `r + (w − 1.5) / 2`.
 
-`reference/render.mjs` is these rules as code. `reference/golden.json` holds a hash of its output for every icon, family and style at stroke 1.5; any other implementation must produce the same markup.
+`registry/okui/lib/icon-render.ts` is these rules as code. `reference/golden.json` holds a hash of its output for every icon, family and style at stroke 1.5; any other implementation must produce the same markup.
 
 ## 4. Derived icons
 
