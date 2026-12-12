@@ -3811,12 +3811,12 @@
 }
 
 /* ---------- Colors: the palette of Tailwind as a page of its own ---------- */
-/* The page has the header of Create (a title and one line), then one toolbar, then two parts (the
-   neutrals, the colors) with one palette to a row. The toolbar is the plain toolbar of the page at
-   the top; once it sticks it docks under the floating site header: the same width and inset, a
-   radius on its bottom corners only, its top edge tucked behind the header's, a shadow below it,
-   and a layer under the header's (z-index). Spacing is on one scale (0.5, 1, 1.5, 2rem); the type
-   is 1.125rem for the title, 0.875rem for a name and 0.75rem for notes, so it reads with Create. */
+/* The page is one toolbar, then two parts (the neutrals, the colors) with one palette to a row.
+   The toolbar is the plain toolbar of the page at the top; once it sticks it docks under the
+   floating site header: the same width and inset, a radius on its bottom corners only, its top
+   edge tucked behind the header's, a shadow below it, and a layer under the header's (z-index).
+   Spacing is on one scale (0.5, 1, 1.5, 2rem); the type is 1.125rem for a part's heading,
+   0.875rem for a name and 0.75rem for notes, so it reads with Create. */
 @layer components {
   .colors {
     --colors-gutter: clamp(1rem, 3vw, 2.5rem);
@@ -3827,27 +3827,10 @@
   :root:has(.site-header[data-ok-shape="pill"]) .colors {
     --colors-radius: calc(var(--header-h) / 2);
   }
-  .colors-header,
   .colors-main {
     max-inline-size: 100rem;
     margin-inline: auto;
     padding-inline: var(--colors-gutter);
-  }
-  .colors-header {
-    display: grid;
-    gap: 0.25rem;
-    padding-block-end: 1rem;
-  }
-  .colors-title {
-    font-size: 1.125rem;
-    font-weight: 650;
-    line-height: 1.4;
-  }
-  .colors-note {
-    max-inline-size: 46rem;
-    font-size: 0.75rem;
-    line-height: 1.5;
-    color: var(--muted-foreground);
   }
   .colors-main.prose {
     margin-block-start: 0;

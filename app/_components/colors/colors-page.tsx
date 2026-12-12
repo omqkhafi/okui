@@ -22,10 +22,8 @@ export function ColorsPage({ locale }: { locale: Locale }) {
     <SiteFrame locale={locale} current={page.path}>
       <JsonLd data={pageJsonLd(page)} />
       <div className="colors">
-        <header className="colors-header">
-          <h1 className="colors-title ok-text">{page.title}</h1>
-          <p className="colors-note">{page.description}</p>
-        </header>
+        {/* Unseen: the menu says where the reader is, and the page starts at its toolbar. */}
+        <h1 className="sr-only">{page.title}</h1>
         <ColorsBar m={m} />
         <div className="colors-main prose ok-text">
           <PageContent
