@@ -415,6 +415,10 @@ function suggestItem(look: FieldLook) {
   );
 }
 
+// The X some browsers draw in a search field is never shown: a clear button is asked for, with
+// `clearable` or `InputClear`, and then there is one, ours.
+const NO_NATIVE_CLEAR = "[&::-webkit-search-cancel-button]:appearance-none";
+
 // The classes of a field with its own edge: the surface, the size, the variant, the focus and the
 // width. An Input and the email field share them, so the two look the same.
 function fieldClass({
@@ -433,9 +437,7 @@ function fieldClass({
     VARIANT[variant],
     !focusRing && QUIET_FOCUS[variant],
     variant === "bare" && focusRing && BARE_RING,
-    // The X some browsers draw in a search field is never shown: a clear button is asked for with
-    // `clearable`, and then there is one, ours.
-    "[&::-webkit-search-cancel-button]:appearance-none",
+    NO_NATIVE_CLEAR,
   );
 }
 
@@ -1049,6 +1051,7 @@ function InputGroupInput({
         BARE_CONTROL,
         "h-full px-2.5",
         TEXT,
+        NO_NATIVE_CLEAR,
         // The group carries the size, and the text inside follows it.
         "group-data-[size=xs]/input-group:md:text-xs group-data-[size=xl]/input-group:md:text-base group-data-[size=2xl]/input-group:text-lg group-data-[size=2xl]/input-group:md:text-lg",
         className,
