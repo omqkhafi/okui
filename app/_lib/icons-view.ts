@@ -39,7 +39,7 @@ export const SIZE_RANGE = { min: 12, max: 48, step: 4 } as const;
 export const STROKE_RANGE = { min: 1, max: 2.5, step: 0.25 } as const;
 /** The sizes a file is offered in. */
 export const EXPORT_SIZES = [16, 24, 32, 48, 64, 128, 256, 512] as const;
-export const DEFAULT_EXPORT_SIZE = 48;
+export const DEFAULT_EXPORT_SIZE = 24;
 
 /** The styles with a second tone, which a second color can replace. */
 export const hasSecondTone = (variant: IconVariant) =>

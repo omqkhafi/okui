@@ -1,16 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-// Everything about one icon: how it looks large and small, what it is, and the ways to take it (a
-// file, the registry item, the code). The same content sits beside the grid on a wide screen and in
-// a sheet on a narrow one.
+// Everything about one icon: it large on its 24 by 24 grid, what it is, the size to take it in,
+// the ways to take it (the registry item, the code) and its files. The same content sits beside the
+// grid on a wide screen and in a sheet on a narrow one.
 import { memo, useState, type ElementType } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu";
-import { Segmented } from "@/components/okui/segmented";
-import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
+import { Segmented, SegmentedItem } from "@/components/okui/segmented";
 import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { DownloadIcon } from "@/lib/okui/icons/download";
 
@@ -79,6 +78,7 @@ export const IconDetails = memo(function IconDetails({
   const [manager, setManager] = useState<string>(PACKAGE_MANAGERS[0].name);
   const [failed, setFailed] = useState(false);
   const data = iconData(name, icon);
+  // The style holds the size where the control around the drawing would set one of its own.
   const draw = (pixels: number) => (
     <Icon
       icon={data}
@@ -86,20 +86,21 @@ export const IconDetails = memo(function IconDetails({
       variant={view.variant}
       size={pixels}
       className="icons-drawing"
+      style={{ inlineSize: pixels, blockSize: pixels }}
     />
   );
   const run = PACKAGE_MANAGERS.find((entry) => entry.name === manager) ?? PACKAGE_MANAGERS[0];
   const command = `${run.run} add ${installToken(iconItemName(name))}`;
   const react = reactCode(name, view, size);
   const svg = svgCode(name, icon, view, size);
-  const sizes = EXPORT_SIZES.map((value) => ({ value: String(value), label: `${value} px` }));
 
-  async function download(kind: string) {
+  async function download(kind: "svg" | "png", pixels: number) {
     setFailed(false);
     try {
+      const file = svgCode(name, icon, view, pixels);
       const blob =
-        kind === "png" ? await toPng(svg, size) : new Blob([svg], { type: "image/svg+xml" });
-      save(blob, svgFileName(name, view, kind === "png" ? "png" : "svg"));
+        kind === "png" ? await toPng(file, pixels) : new Blob([file], { type: "image/svg+xml" });
+      save(blob, svgFileName(name, view, kind));
     } catch {
       setFailed(true);
     }
@@ -113,123 +114,123 @@ export const IconDetails = memo(function IconDetails({
 
   return (
     <div className="icons-details" style={iconVars(view)}>
+      <div className="icons-stage">
+        {/* The icon on the grid it is drawn on, with the margin its shapes keep to. */}
+        <div role="img" aria-label={fill(m.preview, { name })} className="icons-blueprint">
+          <Icon icon={data} family={view.family} variant={view.variant} className="icons-drawing" />
+        </div>
+        <span className="icons-badge" data-at="grid">
+          <bdi dir="ltr">24 × 24</bdi>
+        </span>
+        <span className="icons-badge" data-at="look">
+          {m.styles[view.variant]} · {m.shapes[view.family]}
+        </span>
+        {icon.rtl === "mirror" ? (
+          <span className="icons-badge" data-at="mirror">
+            {m.mirrors}
+          </span>
+        ) : null}
+      </div>
+
       <div className="icons-details-head">
-        <span className="icons-thumb">{draw(24)}</span>
         <div>
           <Title className="icons-details-name" dir="ltr">
             {name}
           </Title>
-          <p>
-            {m.styles[view.variant]} · {category}
-          </p>
+          <p>{category}</p>
         </div>
+        <CopyButton
+          text={name}
+          label={m.copyName}
+          done={m.copied}
+          failed={m.copyFailed}
+          className="size-8! min-h-8!"
+        />
       </div>
 
-      <div role="img" aria-label={fill(m.preview, { name })} className="icons-stage">
-        {draw(128)}
-      </div>
-
-      <ul className="icons-sizes" aria-label={m.sizes}>
+      {/* The sizes are both the preview and the choice the code and the SVG file take. */}
+      <Segmented
+        fullWidth
+        aria-label={m.exportSize}
+        value={String(size)}
+        onValueChange={(next) => next && setSize(Number(next))}
+        className="icons-size-picker"
+      >
         {COMMON_SIZES.map((pixels) => (
-          <li key={pixels}>
-            {draw(pixels)}
-            <span>{pixels}</span>
-          </li>
-        ))}
-      </ul>
-
-      <dl className="icons-facts">
-        <div>
-          <dt>{m.license}</dt>
-          <dd dir="ltr">Apache-2.0</dd>
-        </div>
-        <div>
-          <dt>{m.grid}</dt>
-          <dd dir="ltr">24 × 24</dd>
-        </div>
-        <div>
-          <dt>{m.shape}</dt>
-          <dd>{m.shapes[view.family]}</dd>
-        </div>
-        <div>
-          <dt>{m.color}</dt>
-          <dd>{view.color ? <bdi dir="ltr">{view.color}</bdi> : m.textColor}</dd>
-        </div>
-        <div>
-          <dt>{m.direction}</dt>
-          <dd>{icon.rtl === "mirror" ? m.mirrors : m.fixed}</dd>
-        </div>
-      </dl>
-
-      <div className="icons-export">
-        <div className="icons-export-size">
-          <Select
-            size="sm"
-            fullWidth
-            items={sizes}
-            value={String(size)}
-            onValueChange={(value) => value && setSize(Number(value))}
+          <SegmentedItem
+            key={pixels}
+            value={String(pixels)}
+            aria-label={`${pixels} px`}
+            className="h-auto! flex-col justify-end gap-1.5 px-0 py-2"
           >
-            <SelectTrigger aria-label={m.exportSize} />
-            <SelectContent />
-          </Select>
-        </div>
-        <Menu onAction={(value) => void download(String(value))}>
-          <MenuTrigger render={<Button variant="outline" size="sm" />}>
-            <Icon icon={DownloadIcon} />
-            {m.download}
-            <Icon icon={ChevronDownIcon} />
-          </MenuTrigger>
-          <MenuContent>
-            <MenuItem value="svg">{m.downloadSvg}</MenuItem>
-            <MenuItem value="png">{m.downloadPng}</MenuItem>
-          </MenuContent>
-        </Menu>
-        {failed ? <p role="alert">{m.downloadFailed}</p> : null}
-      </div>
-
-      <div>
-        <div className="icons-section-head">
-          <h3>{m.install}</h3>
-          <Segmented
-            size="sm"
-            aria-label={m.packageManager}
-            value={manager}
-            onValueChange={(next) => next && setManager(next)}
-            options={PACKAGE_MANAGERS.map((entry) => ({ value: entry.name, label: entry.name }))}
-          />
-        </div>
-        <div className="icons-command">
-          {code(command)}
-          <CopyButton
-            text={command}
-            label={m.copyCommand}
-            done={m.copied}
-            failed={m.copyFailed}
-            className="size-8! min-h-8!"
-          />
-        </div>
-      </div>
+            {draw(pixels)}
+            <span className="icons-size">{pixels}</span>
+          </SegmentedItem>
+        ))}
+      </Segmented>
 
       <Tabs
         label={m.code}
         variant="pill"
         className="icons-tabs"
         items={[
+          {
+            id: "install",
+            label: m.install,
+            panel: (
+              <>
+                <Segmented
+                  size="sm"
+                  fullWidth
+                  aria-label={m.packageManager}
+                  value={manager}
+                  onValueChange={(next) => next && setManager(next)}
+                  options={PACKAGE_MANAGERS.map((entry) => ({
+                    value: entry.name,
+                    label: entry.name,
+                  }))}
+                />
+                {code(command)}
+              </>
+            ),
+          },
           { id: "react", label: m.react, panel: code(react) },
           { id: "svg", label: m.svg, panel: code(svg.trimEnd()) },
         ]}
         trailing={(active) => (
           <CopyButton
             key={active}
-            text={active === "svg" ? svg : react}
-            label={active === "svg" ? m.copySvg : m.copyReact}
+            text={active === "install" ? command : active === "svg" ? svg : react}
+            label={
+              active === "install" ? m.copyCommand : active === "svg" ? m.copySvg : m.copyReact
+            }
             done={m.copied}
             failed={m.copyFailed}
             className="ms-auto size-8! min-h-8!"
           />
         )}
       />
+
+      <div className="icons-export">
+        <Button size="sm" onClick={() => void download("svg", size)}>
+          <Icon icon={DownloadIcon} />
+          {m.downloadSvg}
+        </Button>
+        <Menu onAction={(value) => void download("png", Number(value))}>
+          <MenuTrigger render={<Button variant="outline" size="sm" />}>
+            {m.downloadPng}
+            <Icon icon={ChevronDownIcon} />
+          </MenuTrigger>
+          <MenuContent>
+            {EXPORT_SIZES.map((pixels) => (
+              <MenuItem key={pixels} value={String(pixels)}>
+                {pixels} px
+              </MenuItem>
+            ))}
+          </MenuContent>
+        </Menu>
+        {failed ? <p role="alert">{m.downloadFailed}</p> : null}
+      </div>
     </div>
   );
 });

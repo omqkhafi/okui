@@ -139,19 +139,27 @@ test.describe("the Icons page", () => {
     await panel(page).getByRole("button", { name: "Copy the install command" }).click();
     expect(await clipboard()).toBe("npx shadcn@latest add @okui/icon-tag");
 
+    // One copy button, for whichever tab is open.
+    await panel(page).getByRole("tab", { name: "React" }).click();
     await panel(page).getByRole("button", { name: "Copy the React code" }).click();
     expect(await clipboard()).toContain('from "@/lib/okui/icons/tag"');
+    await panel(page).getByRole("radio", { name: "48 px" }).check();
+    await panel(page).getByRole("button", { name: "Copy the React code" }).click();
+    expect(await clipboard()).toContain("size={48}");
     await panel(page).getByRole("tab", { name: "SVG" }).click();
-    await panel(page).getByRole("button", { name: "Copy the SVG code" }).click();
+    await panel(page).getByRole("button", { name: "Copy the SVG" }).click();
     expect(await clipboard()).toMatch(/^<svg/);
   });
 
   test("the chosen icon downloads as SVG and as PNG", async ({ page }) => {
     await openIcons(page, "/en/icons?icon=tag");
     for (const format of ["SVG", "PNG"]) {
-      await panel(page).getByRole("button", { name: "Download" }).click();
       const download = page.waitForEvent("download");
-      await page.getByRole("menuitem", { name: `Download ${format}` }).click();
+      await panel(page)
+        .getByRole("button", { name: `Download ${format}` })
+        .click();
+      // The PNG is asked for at a size of its own.
+      if (format === "PNG") await page.getByRole("menuitem", { name: "256 px" }).click();
       expect((await download).suggestedFilename()).toBe(
         `tag-rounded-stroke.${format.toLowerCase()}`,
       );

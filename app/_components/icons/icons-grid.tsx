@@ -28,8 +28,10 @@ import { INSTALL_COMMAND, installToken } from "../../_lib/site";
 import { CopyButton } from "../copy-button";
 import type { IconsMessages } from "./icons-toolbar";
 
-const GAP = 8;
-const GROUP_HEIGHT = 44;
+const GAP = 4;
+const GROUP_HEIGHT = 64;
+/** The first heading has no group above it to stand apart from. */
+const FIRST_HEIGHT = 40;
 /** How far above and below the screen rows are kept, in pixels. */
 const OVERSCAN = 400;
 
@@ -107,7 +109,7 @@ const Cell = memo(function Cell({
               data-icon={name}
               tabIndex={active ? 0 : -1}
               onClick={() => pick(name)}
-              className="icons-button ok-focus-ring ok-hover"
+              className="icons-button ok-focus-ring"
             />
           }
         >
@@ -153,9 +155,10 @@ export const IconsGrid = memo(function IconsGrid({
   const [active, setActive] = useState("");
   const focusNext = useRef(false);
 
-  // Square tiles: an icon and the room around it.
-  const cell = Math.max(72, size + 40);
-  const columns = width ? Math.max(2, Math.floor((width + GAP) / (cell + GAP))) : 0;
+  // Square tiles: as many as fit with room around the icon, sharing the width evenly.
+  const least = Math.max(64, size + 36);
+  const columns = width ? Math.max(2, Math.floor((width + GAP) / (least + GAP))) : 0;
+  const cell = columns ? (width - GAP * (columns - 1)) / columns : least;
 
   const rows = useMemo(
     () => (columns ? gridRows(categories, columns, locale) : []),
@@ -163,9 +166,9 @@ export const IconsGrid = memo(function IconsGrid({
   );
   const { offsets, total } = useMemo(() => {
     let at = 0;
-    const starts = rows.map((row) => {
+    const starts = rows.map((row, index) => {
       const start = at;
-      at += row.kind === "icons" ? cell + GAP : GROUP_HEIGHT;
+      at += row.kind === "icons" ? cell + GAP : index === 0 ? FIRST_HEIGHT : GROUP_HEIGHT;
       return start;
     });
     return { offsets: starts, total: at };
@@ -309,18 +312,19 @@ export const IconsGrid = memo(function IconsGrid({
                 role="row"
                 aria-rowindex={index + 1}
                 className="icons-head"
-                style={{ ...at, blockSize: GROUP_HEIGHT }}
+                style={{ ...at, blockSize: index === 0 ? FIRST_HEIGHT : GROUP_HEIGHT }}
               >
                 <div role="gridcell" aria-colspan={columns}>
                   <h2>
                     {row.title} <span className="icons-head-count">{row.count}</span>
                   </h2>
+                  <span aria-hidden="true" className="icons-rule" />
                   <CopyButton
                     text={`${INSTALL_COMMAND} ${installToken(iconGroupName(row.group))}`}
                     label={fill(m.copyGroup, { group: row.title })}
                     done={m.groupCopied}
                     failed={m.copyFailed}
-                    className="size-8! min-h-8!"
+                    className="size-8! min-h-8! border-transparent!"
                   />
                 </div>
               </div>
