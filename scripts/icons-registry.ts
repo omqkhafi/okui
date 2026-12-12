@@ -3,7 +3,7 @@
 // after `shadcn build`, as the second half of `bun run registry:build`.
 //
 // These items are built and never committed: they are a pure function of icons/source, as public/r is
-// of registry/. Committed, they would be 1,689 modules that change in bulk with every redraw and as
+// of registry/. Committed, they would be some 1,700 modules that change in bulk with every redraw and as
 // many entries in registry.json. The module text comes from the same generator and formatter as the
 // committed modules of registry/okui/lib/icons, so an icon installed twice is the same file twice.
 import { mkdtemp, readdir, rm } from "node:fs/promises";

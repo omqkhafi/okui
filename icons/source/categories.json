@@ -1182,7 +1182,6 @@
             "queue",
             "inventory",
             "restock",
-            "box-off",
             "tags",
             "coupon",
             "loyalty-card",

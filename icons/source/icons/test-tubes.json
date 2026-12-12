@@ -3,16 +3,13 @@
   "category": "education",
   "subcategory": "science-lab-math",
   "tags": { "en": ["test", "tubes"], "ar": ["اختبار", "أنابيب"] },
-  "status": "review",
-  "note": "weak in Solid",
   "families": {
     "rounded": [
       {
         "layers": [
-          { "d": "M5 3.5v10a2 2 0 0 0 4 0v-10", "role": "shape" },
-          { "d": "M10 3.5v10a2 2 0 0 0 4 0v-10", "role": "shape", "sec": true },
-          { "d": "M15 3.5v10a2 2 0 0 0 4 0v-10", "role": "shape" },
-          { "d": "M5 10.5h4M15 11.5h4", "role": "in", "sec": true },
+          { "d": "M4.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
+          { "d": "M10.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape", "sec": true },
+          { "d": "M16.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
           { "d": "M3 18v2.5h18V18M3 20.5h18", "role": "out" }
         ]
       }
@@ -20,10 +17,9 @@
     "standard": [
       {
         "layers": [
-          { "d": "M5 3.5v10a2 2 0 0 0 4 0v-10", "role": "shape" },
-          { "d": "M10 3.5v10a2 2 0 0 0 4 0v-10", "role": "shape", "sec": true },
-          { "d": "M15 3.5v10a2 2 0 0 0 4 0v-10", "role": "shape" },
-          { "d": "M5 10.5h4M15 11.5h4", "role": "in", "sec": true },
+          { "d": "M4.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
+          { "d": "M10.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape", "sec": true },
+          { "d": "M16.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
           { "d": "M3 18v2.5h18V18M3 20.5h18", "role": "out" }
         ]
       }
@@ -31,10 +27,9 @@
     "sharp": [
       {
         "layers": [
-          { "d": "M5 3.5v10a2 2 0 0 0 4 0v-10", "role": "shape" },
-          { "d": "M10 3.5v10a2 2 0 0 0 4 0v-10", "role": "shape", "sec": true },
-          { "d": "M15 3.5v10a2 2 0 0 0 4 0v-10", "role": "shape" },
-          { "d": "M5 10.5h4M15 11.5h4", "role": "in", "sec": true },
+          { "d": "M4.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
+          { "d": "M10.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape", "sec": true },
+          { "d": "M16.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
           { "d": "M3 18v2.5h18V18M3 20.5h18", "role": "out" }
         ]
       }
