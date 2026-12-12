@@ -4,21 +4,29 @@ import ExampleAnimation from "./animation.ar";
 import ExampleArcStyles from "./arc-styles.ar";
 import ExampleCenterDisc from "./center-disc.ar";
 import ExampleColors from "./colors.ar";
+import ExampleDashboardDial from "./dashboard-dial.ar";
+import ExampleDither from "./dither.ar";
 import ExampleDots from "./dots.ar";
+import ExampleDualGradients from "./dual-gradients.ar";
 import ExampleFanDuty from "./fan-duty.ar";
 import ExampleGlow from "./glow.ar";
 import ExampleLabelPlacement from "./label-placement.ar";
 import ExampleLinear from "./linear.ar";
 import ExampleLinearLabel from "./linear-label.ar";
+import ExampleLiveLoad from "./live-load.ar";
 import ExampleNeedleTip from "./needle-tip.ar";
 import ExampleNeedles from "./needles.ar";
+import ExampleNotchCorners from "./notch-corners.ar";
 import ExampleOverview from "./overview.ar";
+import ExamplePatternFill from "./pattern-fill.ar";
 import ExampleProgressRing from "./progress-ring.ar";
 import ExampleRuler from "./ruler.ar";
 import ExampleSectors from "./sectors.ar";
 import ExampleSpeedometer from "./speedometer.ar";
 import ExampleSurface from "./surface.ar";
+import ExampleSweeps from "./sweeps.ar";
 import ExampleThroughput from "./throughput.ar";
+import ExampleUptime from "./uptime.ar";
 import ExampleZones from "./zones.ar";
 
 export const examples = {
@@ -26,20 +34,28 @@ export const examples = {
   "arc-styles": ExampleArcStyles,
   "center-disc": ExampleCenterDisc,
   colors: ExampleColors,
+  "dashboard-dial": ExampleDashboardDial,
+  dither: ExampleDither,
   dots: ExampleDots,
+  "dual-gradients": ExampleDualGradients,
   "fan-duty": ExampleFanDuty,
   glow: ExampleGlow,
   "label-placement": ExampleLabelPlacement,
   linear: ExampleLinear,
   "linear-label": ExampleLinearLabel,
+  "live-load": ExampleLiveLoad,
   "needle-tip": ExampleNeedleTip,
   needles: ExampleNeedles,
+  "notch-corners": ExampleNotchCorners,
   overview: ExampleOverview,
+  "pattern-fill": ExamplePatternFill,
   "progress-ring": ExampleProgressRing,
   ruler: ExampleRuler,
   sectors: ExampleSectors,
   speedometer: ExampleSpeedometer,
   surface: ExampleSurface,
+  sweeps: ExampleSweeps,
   throughput: ExampleThroughput,
+  uptime: ExampleUptime,
   zones: ExampleZones,
 } as const;

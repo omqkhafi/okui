@@ -129,9 +129,49 @@ The ids of patterns are shared by the whole page: build one for each gauge with 
 
 <ComponentPreview name="gauge-chart/center-disc" />
 
+## Notches and paints {/* #notches */}
+
+What the notches and the sector can look like.
+
+### Notch corners {/* #notch-corners */}
+
+`notchCornerRadius` runs from a light fillet to an almost round notch, and `notchLengthPercent` sets how deep the notches are.
+
+<ComponentPreview name="gauge-chart/notch-corners" />
+
+### Sweeps {/* #sweeps */}
+
+A few wide-set notches on half a circle, turned three ways with `startAngle` and `endAngle`.
+
+<ComponentPreview name="gauge-chart/sweeps" />
+
+### Two gradients {/* #dual-gradients */}
+
+`activeGradient` and `inactiveGradient` give the lit notches and the track a ramp each, with `useGradient`.
+
+<ComponentPreview name="gauge-chart/dual-gradients" />
+
+### Patterned fill {/* #pattern-fill */}
+
+A pattern preset as `activeFill` over a dim, solid track.
+
+<ComponentPreview name="gauge-chart/pattern-fill" />
+
+### Dither {/* #dither */}
+
+A flat dithered tone as the paint of the sector. A gauge draws around the middle of its box, so use a flat tone here rather than a radial ramp.
+
+<ComponentPreview name="gauge-chart/dither" />
+
 ## Recipes {/* #recipes */}
 
-Dials that put the layers together.
+Dashboard cards with a dial that puts the layers together.
+
+### Dashboard dial {/* #dashboard-dial */}
+
+Fine notches with a scale inside them and a line needle; the ticks light up behind the fill.
+
+<ComponentPreview name="gauge-chart/dashboard-dial" />
 
 ### Fan duty {/* #fan-duty */}
 
@@ -150,6 +190,18 @@ Dense glowing notches that turn red past the zone, an outside ruler that stays d
 No track: a conic sector, a thin progress ring, a ruler inside labelled in real units (0 to 800 tonnes), a triangle needle reaching the outer edge and a disc round the reading.
 
 <ComponentPreview name="gauge-chart/throughput" />
+
+### Progress dots {/* #uptime */}
+
+No notches: seven rings of dots light up to the score inside a thin progress ring.
+
+<ComponentPreview name="gauge-chart/uptime" />
+
+### Live load dial {/* #live-load */}
+
+A solid arc with traffic-light zones. Each new sample sweeps on from where the dial is.
+
+<ComponentPreview name="gauge-chart/live-load" />
 
 ## Label placement {/* #label-placement */}
 

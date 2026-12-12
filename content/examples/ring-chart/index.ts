@@ -4,9 +4,12 @@ import ExampleArc270 from "./arc-270";
 import ExampleChannels from "./channels";
 import ExampleColors from "./colors";
 import ExampleDither from "./dither";
+import ExampleFlatCaps from "./flat-caps";
+import ExampleLinkedLegend from "./linked-legend";
 import ExampleOverview from "./overview";
 import ExampleSemicircle from "./semicircle";
 import ExampleSurface from "./surface";
+import ExampleThickRings from "./thick-rings";
 import ExampleUsage from "./usage";
 
 export const examples = {
@@ -14,8 +17,11 @@ export const examples = {
   channels: ExampleChannels,
   colors: ExampleColors,
   dither: ExampleDither,
+  "flat-caps": ExampleFlatCaps,
+  "linked-legend": ExampleLinkedLegend,
   overview: ExampleOverview,
   semicircle: ExampleSemicircle,
   surface: ExampleSurface,
+  "thick-rings": ExampleThickRings,
   usage: ExampleUsage,
 } as const;

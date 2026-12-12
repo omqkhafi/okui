@@ -1,22 +1,63 @@
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/okui/card";
 import { Gauge } from "@/components/okui/gauge-chart";
 
-// A solid arc with an outside ruler, a red zone and a short needle.
+function GaugeCard({
+  title,
+  meta,
+  stats,
+  children,
+}: {
+  title: string;
+  meta: string;
+  stats: { label: string; value: string }[];
+  children: React.ReactNode;
+}) {
+  return (
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        <CardAction className="text-xs text-muted-foreground">{meta}</CardAction>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-3">
+        <div className="mx-auto w-full max-w-[280px]">{children}</div>
+        <dl className="grid grid-cols-3 gap-2 border-t border-border pt-3">
+          {stats.map((stat) => (
+            <div className="flex min-w-0 flex-col gap-0.5" key={stat.label}>
+              <dt className="truncate text-xs text-muted-foreground">{stat.label}</dt>
+              <dd className="text-sm font-medium tabular-nums">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </CardContent>
+    </Card>
+  );
+}
+
+// One rounded solid arc, an outside scale with end labels, a red band past the limit and a short needle.
 export default function GaugeChartFanDutyExample() {
   return (
-    <div className="mx-auto w-full max-w-md">
+    <GaugeCard
+      title="Fan duty"
+      meta="Rack B · auto"
+      stats={[
+        { label: "Speed", value: "3,240 rpm" },
+        { label: "Inlet", value: "41 °C" },
+        { label: "Limit", value: "80%" },
+      ]}
+    >
       <Gauge
-        activeFill="var(--foreground)"
-        arcStyle="solid"
+        value={72}
         centerValue={72}
         defaultLabel="Duty %"
         formatOptions={{ maximumFractionDigits: 0 }}
+        arcStyle="solid"
+        activeFill="var(--foreground)"
         inactiveFillOpacity={0.6}
-        needle={{ variant: "line", length: 0.22, width: 5 }}
         ruler={{ position: "outside", ticks: 20, majorEvery: 5, labels: "ends" }}
-        value={72}
-        zones={[{ from: 80, to: 100, color: "#ef4444" }]}
+        zones={[{ from: 80, to: 100, color: "var(--destructive)" }]}
+        needle={{ variant: "line", length: 0.22, width: 5 }}
         minWidth={0}
       />
-    </div>
+    </GaugeCard>
   );
 }

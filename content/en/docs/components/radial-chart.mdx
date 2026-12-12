@@ -456,6 +456,34 @@ A series takes its color from the first of these that is set: its own `color`, t
 
 <ComponentPreview name="radial-chart/controlled" />
 
+## Dither {/* #dither */}
+
+Stacked bars dithered from sparse at the hub to solid at the rim. The chart draws around its own middle, so a part of your own reads `innerRadius` and `outerRadius` from `useRadialChart` and hands them to `DitherPattern`. A `url()` color does not paint a legend swatch, so there is no legend.
+
+<ComponentPreview name="radial-chart/dither" />
+
+## Recipes {/* #recipes */}
+
+Dashboard cards built on the chart.
+
+### 24-hour activity card {/* #activity-card */}
+
+A dot clock beside its numbers: point at an hour and the figures follow. The hours still to come are `null`.
+
+<ComponentPreview name="radial-chart/activity-card" />
+
+### Storage usage card {/* #storage-card */}
+
+A half circle for a storage plan: the kinds of content stacked along the arc and the free space left as the track.
+
+<ComponentPreview name="radial-chart/storage-card" />
+
+### Seasonal temperature card {/* #temperature-card */}
+
+A year of temperatures wrapped into a loop, with the normals and records of the hovered day beside it. The data is a stand-in.
+
+<ComponentPreview name="radial-chart/temperature-card" />
+
 ## Accessibility {/* #accessibility */}
 
 - A chart needs a name: `aria-label` or `aria-labelledby` is required, and a warning is logged in development without one. The drawing is hidden from a screen reader, which instead gets one line that sums the chart up and a table of every value.

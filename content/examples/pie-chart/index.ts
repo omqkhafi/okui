@@ -13,8 +13,13 @@ import ExampleHoverEffects from "./hover-effects";
 import ExampleInCard from "./in-card";
 import ExampleLegendProgress from "./legend-progress";
 import ExampleLegendVariants from "./legend-variants";
+import ExampleLinkedLegend from "./linked-legend";
 import ExampleOverview from "./overview";
+import ExamplePatternedSlices from "./patterned-slices";
 import ExamplePatterns from "./patterns";
+import ExamplePixelDonut from "./pixel-donut";
+import ExampleRadialGradients from "./radial-gradients";
+import ExampleTickRing from "./tick-ring";
 import ExampleTicks from "./ticks";
 import ExampleUpdate from "./update";
 import ExampleUsage from "./usage";
@@ -33,8 +38,13 @@ export const examples = {
   "in-card": ExampleInCard,
   "legend-progress": ExampleLegendProgress,
   "legend-variants": ExampleLegendVariants,
+  "linked-legend": ExampleLinkedLegend,
   overview: ExampleOverview,
+  "patterned-slices": ExamplePatternedSlices,
   patterns: ExamplePatterns,
+  "pixel-donut": ExamplePixelDonut,
+  "radial-gradients": ExampleRadialGradients,
+  "tick-ring": ExampleTickRing,
   ticks: ExampleTicks,
   update: ExampleUpdate,
   usage: ExampleUsage,

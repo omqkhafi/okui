@@ -129,9 +129,49 @@ export function RevenueGauge() {
 
 <ComponentPreview name="gauge-chart/center-disc" />
 
+## الشرائح والطلاء {/* #notches */}
+
+ما يمكن أن تبدو عليه الشرائح والقطاع.
+
+### زوايا الشرائح {/* #notch-corners */}
+
+`notchCornerRadius` من تدوير خفيف إلى شريحة شبه دائرية، و`notchLengthPercent` يحدد عمق الشرائح.
+
+<ComponentPreview name="gauge-chart/notch-corners" />
+
+### امتداد القوس {/* #sweeps */}
+
+شرائح قليلة متباعدة على نصف دائرة، في ثلاثة اتجاهات بـ`startAngle` و`endAngle`.
+
+<ComponentPreview name="gauge-chart/sweeps" />
+
+### تدرجان {/* #dual-gradients */}
+
+`activeGradient` و`inactiveGradient` يعطيان الشرائح المضيئة والمسار تدرجًا لكل منهما، مع `useGradient`.
+
+<ComponentPreview name="gauge-chart/dual-gradients" />
+
+### تعبئة بنمط {/* #pattern-fill */}
+
+نمط جاهز في `activeFill` فوق مسار مصمت خافت.
+
+<ComponentPreview name="gauge-chart/pattern-fill" />
+
+### التنقيط {/* #dither */}
+
+درجة منقطة ثابتة طلاءً للقطاع. يرسم المقياس حول منتصف صندوقه، فاستخدم درجة ثابتة لا تدرجًا شعاعيًا.
+
+<ComponentPreview name="gauge-chart/dither" />
+
 ## وصفات {/* #recipes */}
 
-أقراص تجمع الطبقات معًا.
+بطاقات لوحة تحكم بقرص يجمع الطبقات معًا.
+
+### قرص لوحة التحكم {/* #dashboard-dial */}
+
+شرائح دقيقة بمسطرة داخلية وإبرة خطية؛ وتضيء العلامات خلف التعبئة.
+
+<ComponentPreview name="gauge-chart/dashboard-dial" />
 
 ### دورة المروحة {/* #fan-duty */}
 
@@ -150,6 +190,18 @@ export function RevenueGauge() {
 بلا مسار: قطاع مخروطي وحلقة تقدم رفيعة ومسطرة داخلية بوحدات حقيقية (0 إلى 800 طن) وإبرة مثلثة تبلغ الحافة الخارجية وقرص يؤطر القراءة.
 
 <ComponentPreview name="gauge-chart/throughput" />
+
+### نقاط التقدم {/* #uptime */}
+
+دون شرائح: سبع حلقات من النقاط تضيء حتى النتيجة داخل حلقة تقدم رفيعة.
+
+<ComponentPreview name="gauge-chart/uptime" />
+
+### قرص الحمل المباشر {/* #live-load */}
+
+قوس متصل بنطاقات كإشارة المرور. وكل قراءة جديدة تتحرك من موضع القرص الحالي.
+
+<ComponentPreview name="gauge-chart/live-load" />
 
 ## موضع التسمية {/* #label-placement */}
 
