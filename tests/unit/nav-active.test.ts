@@ -15,19 +15,31 @@ describe("the active item of the header", () => {
     expect(css).toMatch(
       /\.dark \.site-header\[data-floating\] \.site-nav\s*\{[^}]*--nav-fill:[^;]*black/,
     );
-    expect(css).toMatch(
-      /\.site-header\[data-floating\]\[data-look-depth\] \.site-nav\s*\{[^}]*--ok-shadow-inset/,
-    );
     expect(nav).not.toMatch(/var\(--(card|muted|accent)\)/);
+  });
+
+  test("each mode has its own depth: white with a cast shadow in light, lit in dark", () => {
+    // Standing.
+    expect(css).toMatch(
+      /  \.site-header\[data-look-depth\] \.site-nav\s*\{\s*--nav-fill:[^;]*white\);\s*--nav-depth:[^;]*--ok-shadow-md/,
+    );
+    expect(css).toMatch(
+      /\.dark \.site-header\[data-look-depth\] \.site-nav\s*\{[^}]*--nav-depth: var\(--ok-shadow-sm\), var\(--ok-lit\);/,
+    );
+    // Sunk.
+    expect(css).toMatch(
+      /  \.site-header\[data-floating\]\[data-look-depth\] \.site-nav\s*\{\s*--nav-depth:\s*inset/,
+    );
+    expect(css).toMatch(
+      /\.dark \.site-header\[data-floating\]\[data-look-depth\] \.site-nav\s*\{[^}]*--ok-shadow-inset/,
+    );
   });
 
   test("shadows come with depth alone; outline adds a hairline", () => {
     expect(css).toMatch(
-      /\.site-header\[data-look-variant="outline"\] \.site-nav\s*\{\s*--nav-shadow: inset 0 0 0 1px/,
+      /\.site-header\[data-look-variant="outline"\] \.site-nav\s*\{\s*--nav-edge: inset 0 0 0 1px/,
     );
-    expect(css).toMatch(
-      /\.site-header\[data-look-depth\] \.site-nav\s*\{\s*--nav-shadow: var\(--ok-shadow-sm\)/,
-    );
+    expect(css).toMatch(/\.site-nav\s*\{[^}]*--nav-depth: 0 0 transparent;/);
     expect(nav).toContain("[box-shadow:var(--nav-shadow)]");
     expect(nav).not.toMatch(/[ "](shadow-sm|inset-shadow-lit(-bordered)?)[ "]/);
   });

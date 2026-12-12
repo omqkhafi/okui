@@ -278,40 +278,51 @@
      with the header flat, it stands on it; once the header floats, itself a raised surface, the item
      is a well in it. Both kinds of item (the one that opens a panel and the plain link) read these,
      and the field look decides the rest: outline adds a hairline, depth a shadow (cast when it
-     stands, held inside when it is sunk), bare neither a box nor a shadow (see nav-links.tsx). */
+     stands, held inside when it is sunk), bare neither a box nor a shadow (see nav-links.tsx).
+     The two modes make depth differently. On a light page a raised thing is white, edged and casts
+     a shadow, and a well is shaded under its top edge. On a dark one a raised thing is lighter than
+     the page and lit from above, and a well is darker, with the light on its lower lip. */
   .site-nav {
     --nav-fill: var(--accent);
     --nav-hover: var(--accent);
     --nav-ring: color-mix(in oklab, var(--foreground) 14%, transparent);
-    --nav-shadow: 0 0 transparent;
+    --nav-edge: 0 0 transparent;
+    --nav-depth: 0 0 transparent;
+    --nav-shadow: var(--nav-edge), var(--nav-depth);
   }
   .site-header[data-look-variant="outline"] .site-nav {
-    --nav-shadow: inset 0 0 0 1px var(--nav-ring);
+    --nav-edge: inset 0 0 0 1px var(--nav-ring);
   }
+  /* Standing. */
   .site-header[data-look-depth] .site-nav {
-    --nav-shadow: var(--ok-shadow-sm), var(--ok-lit);
+    --nav-fill: color-mix(in oklab, var(--card), white);
+    --nav-depth:
+      0 0 0 1px color-mix(in oklab, var(--foreground) 9%, transparent),
+      inset 0 -1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent), var(--ok-shadow-md);
   }
-  .site-header[data-look-variant="outline"][data-look-depth] .site-nav {
-    --nav-shadow: inset 0 0 0 1px var(--nav-ring), var(--ok-shadow-sm), var(--ok-lit);
+  .dark .site-header[data-look-depth] .site-nav {
+    --nav-fill: var(--accent);
+    --nav-depth: var(--ok-shadow-sm), var(--ok-lit);
   }
+  /* Sunk. */
   .site-header[data-floating] .site-nav {
-    --nav-fill: color-mix(in oklab, var(--card), black 6%);
+    --nav-fill: color-mix(in oklab, var(--card), black 7%);
     --nav-hover: var(--nav-fill);
   }
   .dark .site-header[data-floating] .site-nav {
     --nav-fill: color-mix(in oklab, var(--background) 60%, black);
   }
-  /* The well: shade under its top edge, and the light its lower lip catches. */
   .site-header[data-floating][data-look-depth] .site-nav {
-    --nav-shadow:
+    --nav-depth:
+      inset 0 2px 4px 0 color-mix(in oklab, var(--ok-shadow-ink) 24%, transparent),
+      inset 0 1px 1px 0 color-mix(in oklab, var(--ok-shadow-ink) 16%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+  }
+  .dark .site-header[data-floating][data-look-depth] .site-nav {
+    --nav-depth:
       var(--ok-shadow-inset), 0 1px 0 0 color-mix(in oklab, var(--ok-lit-glow) 8%, transparent);
   }
-  .site-header[data-floating][data-look-variant="outline"][data-look-depth] .site-nav {
-    --nav-shadow:
-      inset 0 0 0 1px var(--nav-ring), var(--ok-shadow-inset),
-      0 1px 0 0 color-mix(in oklab, var(--ok-lit-glow) 8%, transparent);
-  }
-  /* The attribute twice, to win over the floating and depth rules above. */
+  /* The attribute twice, to win over the floating rules above. */
   .site-header[data-look-variant="bare"][data-look-variant] .site-nav {
     --nav-fill: transparent;
     --nav-hover: var(--accent);
