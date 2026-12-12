@@ -140,13 +140,13 @@ test.describe("the Icons page", () => {
     expect(await clipboard()).toBe("npx shadcn@latest add @okui/icon-tag");
 
     // One copy button, for whichever tab is open.
-    await panel(page).getByRole("tab", { name: "React" }).click();
+    await panel(page).getByRole("radio", { name: "React" }).click();
     await panel(page).getByRole("button", { name: "Copy the React code" }).click();
     expect(await clipboard()).toContain('from "@/lib/okui/icons/tag"');
     await panel(page).getByRole("radio", { name: "48 px" }).check();
     await panel(page).getByRole("button", { name: "Copy the React code" }).click();
     expect(await clipboard()).toContain("size={48}");
-    await panel(page).getByRole("tab", { name: "SVG" }).click();
+    await panel(page).getByRole("radio", { name: "SVG" }).click();
     await panel(page).getByRole("button", { name: "Copy the SVG" }).click();
     expect(await clipboard()).toMatch(/^<svg/);
   });

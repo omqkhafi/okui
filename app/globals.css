@@ -4458,33 +4458,19 @@
     font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
-  .icons-tabs {
+  /* One height for every source, so the panel does not move when another is chosen. The install
+     command has the row of package managers above it, and the others take that room. */
+  .icons-code-block {
     flex: none;
-    margin: 0;
   }
-  /* One height for every tab, so the panel does not move when another is opened. */
-  .icons-tabs .tabs-panel:not([hidden]) {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    block-size: clamp(6.5rem, 14dvh, 8.5rem);
-    margin-block-start: 0.5rem;
+  .icons-code-block [data-slot="code-block-source"] {
+    --icons-code-height: clamp(4.25rem, 11dvh, 6rem);
+    block-size: calc(var(--icons-code-height) + 2.375rem);
   }
-  .icons-code {
-    flex: 1;
-    min-block-size: 0;
-    margin: 0;
-    padding: 0.75rem;
-    overflow: auto;
-    border-radius: var(--ok-radius-surface);
-    background: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1.6;
-    text-align: start;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+  .icons-code-block [data-slot="code-block-toolbar"] + * [data-slot="code-block-source"] {
+    block-size: var(--icons-code-height);
   }
+
   .icons-export {
     display: grid;
     flex: none;

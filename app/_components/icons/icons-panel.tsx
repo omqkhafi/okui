@@ -7,6 +7,7 @@
 import { memo, useState, type ElementType } from "react";
 
 import { Button } from "@/components/okui/button";
+import { CodeBlock } from "@/components/okui/code-block";
 import { Icon } from "@/components/okui/icon";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu";
 import { Segmented, SegmentedItem } from "@/components/okui/segmented";
@@ -28,11 +29,13 @@ import {
 import { PACKAGE_MANAGERS } from "../../_lib/package-managers";
 import { installToken } from "../../_lib/site";
 import { CopyButton } from "../copy-button";
-import { Tabs } from "../tabs";
 import type { IconsMessages } from "./icons-toolbar";
 import { iconVars } from "./icons-vars";
 
 const COMMON_SIZES = [16, 24, 32, 48] as const;
+/** The ways to take an icon, and the language each is written in. */
+const SOURCES = { install: "bash", react: "tsx", svg: "svg" } as const;
+type SourceKind = keyof typeof SOURCES;
 /** The corner of the template's shapes in each shape of the set. */
 const KEYLINE_RADIUS = { rounded: 2, standard: 1, sharp: 0 } as const;
 
@@ -96,6 +99,7 @@ export const IconDetails = memo(function IconDetails({
   const [size, setSize] = useState<number>(DEFAULT_EXPORT_SIZE);
   const [manager, setManager] = useState<string>(PACKAGE_MANAGERS[0].name);
   const [failed, setFailed] = useState(false);
+  const [kind, setKind] = useState<SourceKind>("install");
   const data = iconData(name, icon);
   // The style holds the size where the control around the drawing would set one of its own.
   const draw = (pixels: number) => (
@@ -125,11 +129,11 @@ export const IconDetails = memo(function IconDetails({
     }
   }
 
-  const code = (text: string) => (
-    <pre dir="ltr" tabIndex={0} className="icons-code ok-focus-ring">
-      <code>{text}</code>
-    </pre>
-  );
+  const source = {
+    install: { code: command, copy: m.copyCommand },
+    react: { code: react, copy: m.copyReact },
+    svg: { code: svg.trimEnd(), copy: m.copySvg },
+  }[kind];
 
   return (
     <div className="icons-details" style={iconVars(view)}>
@@ -164,6 +168,7 @@ export const IconDetails = memo(function IconDetails({
       {/* The sizes are both the preview and the choice the code and the SVG file take. */}
       <Segmented
         fullWidth
+        variant="soft"
         aria-label={m.exportSize}
         value={String(size)}
         onValueChange={(next) => next && setSize(Number(next))}
@@ -182,46 +187,43 @@ export const IconDetails = memo(function IconDetails({
         ))}
       </Segmented>
 
-      <Tabs
-        label={m.code}
-        variant="pill"
-        className="icons-tabs"
-        items={[
-          {
-            id: "install",
-            label: m.install,
-            panel: (
-              <>
-                <Segmented
-                  size="sm"
-                  fullWidth
-                  aria-label={m.packageManager}
-                  value={manager}
-                  onValueChange={(next) => next && setManager(next)}
-                  options={PACKAGE_MANAGERS.map((entry) => ({
-                    value: entry.name,
-                    label: entry.name,
-                  }))}
-                />
-                {code(command)}
-              </>
-            ),
-          },
-          { id: "react", label: m.react, panel: code(react) },
-          { id: "svg", label: m.svg, panel: code(svg.trimEnd()) },
-        ]}
-        trailing={(active) => (
-          <CopyButton
-            key={active}
-            text={active === "install" ? command : active === "svg" ? svg : react}
-            label={
-              active === "install" ? m.copyCommand : active === "svg" ? m.copySvg : m.copyReact
-            }
-            done={m.copied}
-            failed={m.copyFailed}
-            className="ms-auto size-8! min-h-8!"
+      <CodeBlock
+        code={source.code}
+        language={SOURCES[kind]}
+        copyLabel={source.copy}
+        aria-label={m.code}
+        variant="soft"
+        wrap
+        className="icons-code-block"
+        header={
+          <Segmented
+            size="sm"
+            variant="soft"
+            aria-label={m.code}
+            value={kind}
+            onValueChange={(next) => next && setKind(next as SourceKind)}
+            options={(Object.keys(SOURCES) as SourceKind[]).map((id) => ({
+              value: id,
+              label: m[id],
+            }))}
           />
-        )}
+        }
+        toolbar={
+          kind === "install" ? (
+            <Segmented
+              size="sm"
+              variant="soft"
+              fullWidth
+              aria-label={m.packageManager}
+              value={manager}
+              onValueChange={(next) => next && setManager(next)}
+              options={PACKAGE_MANAGERS.map((entry) => ({
+                value: entry.name,
+                label: entry.name,
+              }))}
+            />
+          ) : null
+        }
       />
 
       <div className="icons-export">
