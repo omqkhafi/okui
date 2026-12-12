@@ -848,6 +848,27 @@ export type Messages = {
   ) => string;
   heatmapChartDateColumn: string;
   heatmapChartCountColumn: string;
+  /** Choropleth chart: the words of the map, its controls, its tooltip and what is read out. */
+  choroplethChartRoleDescription: string;
+  choroplethChartSummary: (count: number, formatted: string) => string;
+  choroplethChartHint: string;
+  choroplethChartZoomHint: string;
+  choroplethChartFocusHint: string;
+  choroplethChartNeedsName: string;
+  choroplethChartValue: string;
+  choroplethChartLocation: string;
+  choroplethChartRegionColumn: string;
+  choroplethChartFeature: (number: string) => string;
+  choroplethChartMarkerColumn: string;
+  choroplethChartZoomIn: string;
+  choroplethChartZoomOut: string;
+  choroplethChartZoomReset: string;
+  choroplethChartZoomControls: string;
+  choroplethChartZoomLevel: (percent: string) => string;
+  choroplethChartFocused: (name: string) => string;
+  choroplethChartOverview: string;
+  /** Names that differ from the ones the browser writes for a region code. */
+  choroplethChartRegionNames: Readonly<Record<string, string>>;
   dateBefore: (date: string) => string;
   dateAfter: (date: string) => string;
   timeBefore: (time: string) => string;
@@ -1789,6 +1810,28 @@ export const en: Messages = {
   ganttSelected: (name) => `${name} selected`,
   ganttTableWindow: (from, to, total) =>
     `The tasks of rows ${enCount.format(from)} to ${enCount.format(to)} of ${enCount.format(total)}`,
+  choroplethChartRoleDescription: "map",
+  choroplethChartSummary: (count, formatted) =>
+    `Map chart of ${formatted} ${count === 1 ? "region" : "regions"}.`,
+  choroplethChartHint:
+    "Use the arrow keys to move from region to region, Home and End for the first and last by name, and Escape to leave.",
+  choroplethChartZoomHint: "Plus and minus zoom the map, and 0 puts it back.",
+  choroplethChartFocusHint: "Enter zooms to the region, and Escape zooms back out.",
+  choroplethChartNeedsName:
+    "A Choropleth chart needs a name: give it aria-label or aria-labelledby.",
+  choroplethChartValue: "Value",
+  choroplethChartLocation: "Location",
+  choroplethChartRegionColumn: "Region",
+  choroplethChartFeature: (number) => `Region ${number}`,
+  choroplethChartMarkerColumn: "Places marked on the map",
+  choroplethChartZoomIn: "Zoom in",
+  choroplethChartZoomOut: "Zoom out",
+  choroplethChartZoomReset: "Reset zoom",
+  choroplethChartZoomControls: "Map zoom",
+  choroplethChartZoomLevel: (percent) => `Zoom ${percent}`,
+  choroplethChartFocused: (name) => `Zoomed to ${name}`,
+  choroplethChartOverview: "Showing the whole map",
+  choroplethChartRegionNames: { CN: "China", PS: "Palestine" },
   dateBefore: (date) => `Choose a date on or after ${date}.`,
   dateAfter: (date) => `Choose a date on or before ${date}.`,
   timeBefore: (time) => `Choose a time at or after ${time}.`,
@@ -2618,6 +2661,26 @@ export const ar: Messages = {
   ganttSelected: (name) => `تم تحديد ${name}`,
   ganttTableWindow: (from, to, total) =>
     `مهام الصفوف من ${arCount.format(from)} إلى ${arCount.format(to)} من أصل ${arCount.format(total)}`,
+  choroplethChartRoleDescription: "خريطة",
+  choroplethChartSummary: (count, formatted) => `مخطط خريطة، عدد المناطق: ${formatted}.`,
+  choroplethChartHint:
+    "استخدم مفاتيح الأسهم للتنقل بين المناطق، وHome وEnd للأولى والأخيرة بحسب الاسم، وEscape للخروج.",
+  choroplethChartZoomHint: "مفتاحا الزائد والناقص للتكبير والتصغير، ومفتاح 0 لإعادة الخريطة.",
+  choroplethChartFocusHint: "مفتاح Enter للتقريب من المنطقة، وEscape للعودة.",
+  choroplethChartNeedsName: "يحتاج مخطط الخريطة إلى اسم: أعطه aria-label أو aria-labelledby.",
+  choroplethChartValue: "القيمة",
+  choroplethChartLocation: "الموقع",
+  choroplethChartRegionColumn: "المنطقة",
+  choroplethChartFeature: (number) => `المنطقة ${number}`,
+  choroplethChartMarkerColumn: "الأماكن المحددة على الخريطة",
+  choroplethChartZoomIn: "تكبير",
+  choroplethChartZoomOut: "تصغير",
+  choroplethChartZoomReset: "إعادة التكبير",
+  choroplethChartZoomControls: "تكبير الخريطة",
+  choroplethChartZoomLevel: (percent) => `التكبير ${percent}`,
+  choroplethChartFocused: (name) => `تم التقريب من ${name}`,
+  choroplethChartOverview: "تظهر الخريطة كاملة",
+  choroplethChartRegionNames: { CN: "الصين", PS: "فلسطين" },
   dateBefore: (date) => `اختر تاريخًا في ${date} أو بعده.`,
   dateAfter: (date) => `اختر تاريخًا في ${date} أو قبله.`,
   timeBefore: (time) => `اختر وقتًا في ${time} أو بعده.`,
