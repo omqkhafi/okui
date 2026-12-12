@@ -463,9 +463,9 @@ for (const def of selected(HOSTS)) {
     test("no host color token or stock rule in the source CSS changed before the theme", async () => {
       const r = await report(def.name);
       const { removed } = diffSource(r.baseline.globals, r.items.globals);
-      // The shadow scale is the only thing added to the host's @theme inline: without it, the block is
-      // as it was.
-      const rest = (css: string) => css.replace(/^\s*--shadow-[\w-]+:[^;]*;\n/gm, "");
+      // The shadow scale and the lit edges are the only things added to the host's @theme inline:
+      // without them, the block is as it was.
+      const rest = (css: string) => css.replace(/^\s*--(inset-)?shadow-[\w-]+:[^;]*;\n/gm, "");
       const other = diffSource(rest(r.baseline.globals), rest(r.items.globals));
       expect(other.removed.map((node) => node.id)).toEqual([]);
       expect(removed.map((node) => node.id).filter((id) => id !== "@theme inline")).toEqual([]);
@@ -646,7 +646,7 @@ for (const def of selected(INITS)) {
 
     test("the default look is the one Foundation ships", async () => {
       const r = await initReport(def.name);
-      expect(r.plain.look).toContain('variant: "outline", focusRing: false');
+      expect(r.plain.look).toMatch(/variant: "outline",\s*focusRing: false/);
     });
 
     test("items install from the registry init wrote, and the host typechecks and builds", async () => {
