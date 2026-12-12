@@ -9,12 +9,18 @@ import {
   ICON_FAMILIES,
   ICON_VARIANTS,
   toSvg,
-  type IconData,
   type IconFamily,
   type IconVariant,
 } from "@/lib/okui/icon-render";
 
-import type { LabIcon, LabSet } from "./data";
+import {
+  filterSet,
+  iconCount,
+  iconData as data,
+  searchTexts,
+  type IconSet as LabSet,
+  type SetIcon as LabIcon,
+} from "../../_lib/icons-view";
 
 type Look = {
   family: IconFamily | "auto";
@@ -40,11 +46,6 @@ const DEFAULTS: Look = {
 
 const field = "h-8 rounded-md border bg-background px-2 text-sm text-foreground";
 const label = "flex flex-col gap-1 text-xs text-muted-foreground";
-
-const data = (name: string, icon: LabIcon): IconData => ({ name, ...icon });
-
-// Arabic search ignores the marks and the hamza forms.
-const plain = (text: string) => text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 
 function glyphProps(look: Look) {
   return {
@@ -220,30 +221,16 @@ export function IconBrowser() {
       .then(setSet, () => setFailed(true));
   }, []);
 
+  const texts = useMemo(() => searchTexts(set?.icons ?? {}), [set]);
   const groups = useMemo(() => {
     if (!set) return [];
-    const words = plain(query.trim());
-    const matches = (name: string) => {
-      const icon = set.icons[name];
-      if (!icon || (review && icon.status !== "review")) return false;
-      return !words || plain([name, ...icon.tags.en, ...icon.tags.ar].join(" ")).includes(words);
-    };
-    return set.categories
-      .map((category) => ({
-        id: category.id,
-        title: category.name.en,
-        subcategories: category.subcategories
-          .map((sub) => ({ id: sub.id, title: sub.name.en, names: sub.icons.filter(matches) }))
-          .filter((sub) => sub.names.length > 0),
-      }))
-      .filter((category) => category.subcategories.length > 0);
-  }, [set, query, review]);
+    const shown = review
+      ? new Map([...texts].filter(([name]) => set.icons[name]?.status === "review"))
+      : texts;
+    return filterSet(set.categories, shown, query);
+  }, [set, texts, query, review]);
 
-  const count = groups.reduce(
-    (total, category) =>
-      total + category.subcategories.reduce((sum, sub) => sum + sub.names.length, 0),
-    0,
-  );
+  const count = iconCount(groups);
   const chosen = selected ? set?.icons[selected] : undefined;
 
   return (
@@ -368,15 +355,15 @@ export function IconBrowser() {
           ? groups.map((category) => (
               <section
                 key={category.id}
-                aria-label={category.title}
+                aria-label={category.name.en}
                 className="flex flex-col gap-4"
               >
-                <h2 className="text-lg font-semibold">{category.title}</h2>
+                <h2 className="text-lg font-semibold">{category.name.en}</h2>
                 {category.subcategories.map((sub) => (
                   <Group
                     key={sub.id}
-                    title={sub.title}
-                    names={sub.names}
+                    title={sub.name.en}
+                    names={sub.icons}
                     set={set}
                     look={drawn}
                     review={review}

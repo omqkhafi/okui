@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// What installing an item by hand involves, read from registry.json and the built items in
-// public/r, so the Manual instructions on a page can never drift from what the CLI installs.
-import { existsSync, readFileSync } from "node:fs";
+// What installing an item by hand involves, read from registry.json and the source files it names,
+// which `shadcn build` sends as they are, so the Manual instructions on a page can never drift from
+// what the CLI installs.
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
+
+import { iconItem, iconOfItem } from "./icon-items";
 
 const ROOT = process.cwd();
 
@@ -35,34 +38,32 @@ function readRegistry(): RegistryItem[] {
   return (JSON.parse(readFileSync(file, "utf8")) as { items: RegistryItem[] }).items;
 }
 
-// The built item holds the file text the CLI sends; before `registry:build` ran, the source file does.
-function countLines(item: string, file: RegistryFile): number {
-  const built = join(/* turbopackIgnore: true */ ROOT, "public", "r", `${item}.json`);
-  let text: string | undefined;
-  if (existsSync(built)) {
-    const files = (
-      JSON.parse(readFileSync(built, "utf8")) as { files?: { path: string; content?: string }[] }
-    ).files;
-    text = files?.find((entry) => entry.path === file.path)?.content;
-  }
-  text ??= readFileSync(join(/* turbopackIgnore: true */ ROOT, file.path), "utf8");
+function countLines(file: RegistryFile): number {
+  const text = readFileSync(join(/* turbopackIgnore: true */ ROOT, file.path), "utf8");
   return text.replace(/\n$/, "").split("\n").length;
 }
 
 /** The files and dependencies of an item and of the registry items it depends on. */
 export function getInstallPlan(name: string): InstallPlan {
   const registry = readRegistry();
+  // The item of one icon is built from icons/source and is not in registry.json (icon-items.ts).
+  const find = (current: string): RegistryItem => {
+    const item = registry.find((entry) => entry.name === current);
+    if (item) return item;
+    const icon = iconOfItem(current);
+    if (!icon) throw new Error(`registry.json has no item "${current}"`);
+    return iconItem(icon);
+  };
   const order: string[] = [];
   const visit = (current: string) => {
     if (order.includes(current)) return;
-    const item = registry.find((entry) => entry.name === current);
-    if (!item) throw new Error(`registry.json has no item "${current}"`);
+    const item = find(current);
     for (const dependency of item.registryDependencies ?? [])
       visit(dependency.replace(/^@okui\//, ""));
     order.push(current);
   };
   visit(name);
-  const items = order.map((current) => registry.find((entry) => entry.name === current)!);
+  const items = order.map(find);
   return {
     items: order,
     files: items.flatMap((item) =>
@@ -70,7 +71,7 @@ export function getInstallPlan(name: string): InstallPlan {
         item: item.name,
         source: file.path,
         target: file.target ?? file.path,
-        lines: countLines(item.name, file),
+        lines: countLines(file),
       })),
     ),
     dependencies: [...new Set(items.flatMap((item) => item.dependencies ?? []))],

@@ -12,6 +12,7 @@ import { visit } from "unist-util-visit";
 import { FileList } from "../../app/_components/mdx/file-list";
 import { PlannedList } from "../../app/_components/mdx/page-lists";
 import { NAV_ICONS } from "../../app/_lib/nav-icons";
+import { iconItem, iconOfItem } from "../../app/_lib/icon-items";
 import { getPages, CATEGORIES, GROUPS, KINDS, STATUSES, type Page } from "../../app/_lib/content";
 import { exampleFile, examplePath, EXAMPLES_ROOT } from "../../app/_lib/examples";
 import { lightScopeCss } from "../../app/_lib/light-scope";
@@ -562,17 +563,20 @@ describe("install instructions", () => {
       const plan = getInstallPlan(item);
       // The item and the registry items it depends on, in install order.
       const expected: string[] = [];
+      // The item of one icon is built, not listed in registry.json.
+      const find = (name: string) => {
+        const icon = iconOfItem(name);
+        return icon ? iconItem(icon) : registry.items.find((candidate) => candidate.name === name)!;
+      };
       const collect = (name: string) => {
-        const entry = registry.items.find((candidate) => candidate.name === name)!;
+        const entry = find(name);
         for (const dependency of entry.registryDependencies ?? [])
           collect(dependency.replace("@okui/", ""));
         if (!expected.includes(name)) expected.push(name);
       };
       collect(item);
       expect(plan.items).toEqual(expected);
-      const files = expected.flatMap(
-        (name) => registry.items.find((entry) => entry.name === name)!.files ?? [],
-      );
+      const files = expected.flatMap((name) => find(name).files ?? []);
       expect(plan.files.map((file) => file.target)).toEqual(files.map((file) => file.target));
       for (const file of plan.files) {
         const source = readFileSync(join(root, file.source), "utf8");
@@ -581,7 +585,14 @@ describe("install instructions", () => {
       }
       for (const locale of LOCALES) {
         const html = renderToStaticMarkup(FileList({ item, locale }));
-        for (const file of plan.files) expect(html).toContain(file.target);
+        // The icon modules are one row: their folder once, then each file by name.
+        for (const file of plan.files) {
+          if (!iconOfItem(file.item)) expect(html).toContain(file.target);
+          else {
+            expect(html).toContain("lib/okui/icons/");
+            expect(html).toContain(`>${file.target.split("/").at(-1)}<`);
+          }
+        }
       }
     });
   }

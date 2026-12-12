@@ -22,6 +22,7 @@ import { ar, en } from "../../registry/okui/lib/messages";
 import { over, rgbContrast, toRgb, type Rgb } from "./helpers/color";
 import { readStyle, root } from "./helpers/files";
 import { findPhysical } from "./helpers/physical";
+import { ownDependencies } from "../../app/_lib/icon-items";
 
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const sources = {
@@ -389,12 +390,8 @@ describe("registry items", () => {
   });
 
   test("input depends on foundation, feedback, icon and loader, and not on button or textarea", () => {
-    expect(item("input").registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/feedback",
-      "@okui/icon",
-      "@okui/loader",
-    ]);
+    const own = ownDependencies(item("input").registryDependencies);
+    expect(own).toEqual(["@okui/foundation", "@okui/feedback", "@okui/icon", "@okui/loader"]);
     expect(item("label").registryDependencies).toEqual(["@okui/foundation"]);
     expect(item("textarea").registryDependencies).toEqual(["@okui/foundation"]);
   });

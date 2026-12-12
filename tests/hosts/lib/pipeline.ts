@@ -11,9 +11,11 @@ import {
   install,
   shadcn,
   AFTER_FIELD,
+  ICON_ITEMS,
   ITEMS,
   WITH_FIELD,
   typecheck,
+  writeIconProbe,
   writeProbePage,
   type Host,
   type HostDef,
@@ -37,6 +39,8 @@ export type Report = {
   items: Stage & { typecheck: RunResult; probe: string };
   // After theme-neutral.
   theme: Stage;
+  // After a single icon, a subcategory and an icon that was there already (and a page that draws them).
+  icons: Stage & { typecheck: RunResult; probe: string };
 };
 
 // `cssFile` is the host's Tailwind entry from components.json, e.g. app/globals.css.
@@ -85,6 +89,11 @@ export async function runHost(
   await build(h);
   const theme = await stage(h, cssFile);
 
+  for (const item of ICON_ITEMS) await install(h, registry, item);
+  const iconProbe = await writeIconProbe(h);
+  const iconTsc = await typecheck(h);
+  const icons = { ...(await stage(h, cssFile)), typecheck: iconTsc, probe: iconProbe };
+
   return {
     host: h,
     cssFile,
@@ -93,6 +102,7 @@ export async function runHost(
     field,
     items,
     theme,
+    icons,
   };
 }
 

@@ -18,6 +18,7 @@ import { ar, en } from "../../registry/okui/lib/messages";
 import { over, rgbContrast, toRgb, type Rgb } from "./helpers/color";
 import { readStyle, root } from "./helpers/files";
 import { findPhysical } from "./helpers/physical";
+import { ownDependencies } from "../../app/_lib/icon-items";
 
 const source = readFileSync(join(root, "registry/okui/components/button.tsx"), "utf8");
 const foundation = declarations(
@@ -326,7 +327,11 @@ describe("registry item", () => {
   });
 
   test("depends on foundation, feedback and icon, and does not ship cn", () => {
-    expect(item.registryDependencies).toEqual(["@okui/foundation", "@okui/feedback", "@okui/icon"]);
+    expect(ownDependencies(item.registryDependencies)).toEqual([
+      "@okui/foundation",
+      "@okui/feedback",
+      "@okui/icon",
+    ]);
     expect(JSON.stringify(item)).not.toContain("utils");
   });
 

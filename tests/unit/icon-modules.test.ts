@@ -5,7 +5,8 @@ import { join } from "node:path";
 
 import { readSourceIcon } from "../../icons/reference/source";
 import { ICON_LIST } from "../../scripts/icons-list";
-import { exportName, iconModulesDir } from "../../scripts/icons-sync";
+import { iconExportName } from "../../app/_lib/icon-items";
+import { iconModulesDir } from "../../scripts/icons-sync";
 import { root } from "./helpers/files";
 
 function sources(dir: string): string[] {
@@ -28,8 +29,8 @@ describe("icon modules", () => {
     for (const name of ICON_LIST) {
       const source = await readSourceIcon(name);
       const loaded = await import(join(iconModulesDir, `${name}.ts`));
-      expect(Object.keys(loaded)).toEqual([exportName(name)]);
-      expect(loaded[exportName(name)]).toEqual({
+      expect(Object.keys(loaded)).toEqual([iconExportName(name)]);
+      expect(loaded[iconExportName(name)]).toEqual({
         name,
         ...(source.rtl ? { rtl: source.rtl } : {}),
         ...(source.override ? { override: source.override } : {}),

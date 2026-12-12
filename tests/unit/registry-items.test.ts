@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { iconImports, iconOfItem, ownDependencies } from "../../app/_lib/icon-items";
 import { themeItems } from "../../app/_lib/theme-gen";
 import { syncRegistry } from "../../scripts/registry-sync";
 import { root } from "./helpers/files";
@@ -19,7 +20,17 @@ type Item = {
 };
 
 const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json();
-const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
+// The icons an item draws are dependencies of their own, checked for every item in one test below; the
+// lists the other tests spell out are the rest.
+const byName = Object.fromEntries(
+  registry.items.map((item) => [
+    item.name,
+    {
+      ...item,
+      registryDependencies: ownDependencies(item.registryDependencies),
+    },
+  ]),
+);
 
 describe("registry items", () => {
   // `init` (the default preset, no files) and `utils` (the cn helper, installed by init) are the two
@@ -165,6 +176,19 @@ describe("registry items", () => {
           );
         expect(file.path).toStartWith("registry/okui/");
       }
+    }
+  });
+
+  test("an item depends on the icons its files import, and on no other", async () => {
+    for (const item of registry.items) {
+      const texts = await Promise.all(
+        (item.files ?? []).map((file) => Bun.file(`${root}/${file.path}`).text()),
+      );
+      const imported = [...new Set(texts.flatMap(iconImports))].sort();
+      const declared = (item.registryDependencies ?? []).flatMap(
+        (dependency) => iconOfItem(dependency.replace("@okui/", "")) ?? [],
+      );
+      expect({ item: item.name, icons: declared }).toEqual({ item: item.name, icons: imported });
     }
   });
 

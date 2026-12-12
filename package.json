@@ -15,7 +15,7 @@
     "format:check": "bun --bun oxfmt --check",
     "test": "bun test ./tests/unit",
     "test:e2e": "bun --bun playwright test --pass-with-no-tests",
-    "registry:build": "bun --bun shadcn build",
+    "registry:build": "bun --bun shadcn build && bun scripts/icons-registry.ts",
     "registry:sync": "bun scripts/registry-sync.ts",
     "examples:sync": "bun scripts/examples-sync.ts",
     "colors:sync": "bun scripts/colors-sync.ts",

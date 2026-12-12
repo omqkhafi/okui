@@ -4,18 +4,12 @@
 import { rmSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
+import { iconExportName } from "../app/_lib/icon-items";
 import { readSourceIcon, type SourceIcon } from "../icons/reference/source";
 import { ICON_FAMILIES } from "../registry/okui/lib/icon-render";
 import { ICON_LIST } from "./icons-list";
 
 export const iconModulesDir = join(import.meta.dir, "..", "registry/okui/lib/icons");
-
-/** `home-add` is `HomeAddIcon`. */
-export const exportName = (name: string) =>
-  `${name
-    .split("-")
-    .map((word) => word.slice(0, 1).toUpperCase() + word.slice(1))
-    .join("")}Icon`;
 
 /** The text of one module, before formatting. A family drawn like an earlier one is written once. */
 export function iconModule(icon: SourceIcon): string {
@@ -42,7 +36,7 @@ export function iconModule(icon: SourceIcon): string {
     "",
     ...constants,
     "",
-    `export const ${exportName(icon.name)}: IconData = { ${fields.join(", ")} };`,
+    `export const ${iconExportName(icon.name)}: IconData = { ${fields.join(", ")} };`,
     "",
   ].join("\n");
 }

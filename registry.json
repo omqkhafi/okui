@@ -833,491 +833,6 @@
           "path": "registry/okui/lib/icon-render.ts",
           "type": "registry:lib",
           "target": "lib/okui/icon-render.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/add.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/add.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/alert.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/alert.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/align-center.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/align-center.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/align-justify.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/align-justify.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/align-left.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/align-left.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/align-right.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/align-right.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/alphabet.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/alphabet.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/arrow-double-left.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/arrow-double-left.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/arrow-double-right.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/arrow-double-right.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/arrow-left-right.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/arrow-left-right.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/arrow-up.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/arrow-up.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/calendar.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/calendar.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/check.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/check.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/check-circle.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/check-circle.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/chevron-down.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/chevron-down.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/chevron-left.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/chevron-left.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/chevron-right.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/chevron-right.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/chevron-up.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/chevron-up.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/circle.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/circle.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/clear-formatting.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/clear-formatting.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/close.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/close.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/close-circle.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/close-circle.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/cloud-upload.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/cloud-upload.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/code.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/code.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/code-square.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/code-square.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/copy.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/copy.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/download.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/download.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/edit.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/edit.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/expand.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/expand.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/external-link.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/external-link.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/eye.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/eye.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/eye-off.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/eye-off.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/eyedropper.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/eyedropper.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/file.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/file.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/file-doc.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/file-doc.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/file-pdf.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/file-pdf.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/file-ppt.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/file-ppt.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/file-txt.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/file-txt.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/file-xls.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/file-xls.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/file-zip.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/file-zip.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/flip-horizontal.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/flip-horizontal.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/flip-vertical.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/flip-vertical.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/folder.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/folder.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/folder-open.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/folder-open.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/folder-upload.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/folder-upload.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/grip.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/grip.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/heading-1.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/heading-1.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/heading-2.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/heading-2.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/heading-3.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/heading-3.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/image.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/image.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/image-add.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/image-add.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/image-off.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/image-off.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/inbox.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/inbox.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/indent-decrease.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/indent-decrease.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/indent-increase.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/indent-increase.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/info-circle.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/info-circle.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/link.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/link.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/list.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/list.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/list-check.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/list-check.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/list-ordered.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/list-ordered.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/loading.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/loading.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/lock.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/lock.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/magic-wand.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/magic-wand.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/message.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/message.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/minus.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/minus.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/more-horizontal.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/more-horizontal.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/music.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/music.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/paragraph.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/paragraph.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/pause.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/pause.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/phone.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/phone.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/play.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/play.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/quote.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/quote.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/redo.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/redo.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/refresh.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/refresh.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/rocket.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/rocket.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/rotate-left.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/rotate-left.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/rotate-right.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/rotate-right.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/search.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/search.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/star.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/star.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/sticky-note.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/sticky-note.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/subscript.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/subscript.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/superscript.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/superscript.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/table.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/table.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/text-bold.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/text-bold.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/text-direction-ltr.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/text-direction-ltr.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/text-direction-rtl.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/text-direction-rtl.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/text-italic.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/text-italic.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/text-strikethrough.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/text-strikethrough.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/text-underline.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/text-underline.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/trash.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/trash.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/undo.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/undo.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/upload.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/upload.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/user.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/user.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/video.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/video.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/wifi-off.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/wifi-off.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/zoom-in.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/zoom-in.ts"
-        },
-        {
-          "path": "registry/okui/lib/icons/zoom-out.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/icons/zoom-out.ts"
         }
       ]
     },
@@ -1378,7 +893,13 @@
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/icon"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/icon-check",
+        "@okui/icon-close"
+      ],
       "files": [
         {
           "path": "registry/okui/components/button.tsx",
@@ -1458,7 +979,28 @@
         "@ui-sdk/core@0.1.0-beta.24",
         "class-variance-authority@0.7.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/icon", "@okui/loader"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/icon-add",
+        "@okui/icon-arrow-up",
+        "@okui/icon-check",
+        "@okui/icon-chevron-down",
+        "@okui/icon-circle",
+        "@okui/icon-close",
+        "@okui/icon-copy",
+        "@okui/icon-external-link",
+        "@okui/icon-eye",
+        "@okui/icon-eye-off",
+        "@okui/icon-link",
+        "@okui/icon-magic-wand",
+        "@okui/icon-message",
+        "@okui/icon-minus",
+        "@okui/icon-phone",
+        "@okui/icon-search"
+      ],
       "files": [
         {
           "path": "registry/okui/components/input.tsx",
@@ -1579,7 +1121,7 @@
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/label", "@okui/icon"],
+      "registryDependencies": ["@okui/foundation", "@okui/label", "@okui/icon", "@okui/icon-check"],
       "files": [
         {
           "path": "registry/okui/components/field.tsx",
@@ -1686,7 +1228,13 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["motion@15.0.1"],
-      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/icon", "@okui/button"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-alert"
+      ],
       "files": [
         {
           "path": "registry/okui/components/confirm-morph.tsx",
@@ -1732,7 +1280,13 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["motion@15.0.1"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/toolbar"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/toolbar",
+        "@okui/icon-check"
+      ],
       "files": [
         {
           "path": "registry/okui/components/expanding-button-group.tsx",
@@ -1795,7 +1349,7 @@
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-close"],
       "files": [
         {
           "path": "registry/okui/components/badge.tsx",
@@ -1827,7 +1381,7 @@
         "@ui-sdk/core@0.1.0-beta.24",
         "class-variance-authority@0.7.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-user"],
       "files": [
         {
           "path": "registry/okui/components/avatar.tsx",
@@ -1863,7 +1417,12 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-chevron-down"
+      ],
       "files": [
         {
           "path": "registry/okui/components/collapsible.tsx",
@@ -1881,7 +1440,12 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-chevron-down"
+      ],
       "files": [
         {
           "path": "registry/okui/components/accordion.tsx",
@@ -1899,7 +1463,17 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-chevron-down",
+        "@okui/icon-file",
+        "@okui/icon-folder",
+        "@okui/icon-folder-open",
+        "@okui/icon-loading",
+        "@okui/icon-refresh"
+      ],
       "files": [
         {
           "path": "registry/okui/components/tree.tsx",
@@ -1925,7 +1499,8 @@
         "@okui/foundation",
         "@okui/icon",
         "@okui/skeleton",
-        "@okui/feedback"
+        "@okui/feedback",
+        "@okui/icon-chevron-down"
       ],
       "files": [
         {
@@ -2001,7 +1576,12 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-close"
+      ],
       "files": [
         {
           "path": "registry/okui/components/popover.tsx",
@@ -2019,7 +1599,14 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-check",
+        "@okui/icon-chevron-down",
+        "@okui/icon-chevron-right"
+      ],
       "files": [
         {
           "path": "registry/okui/components/menu.tsx",
@@ -2037,7 +1624,17 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["class-variance-authority@0.7.1", "motion@15.0.1"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-alert",
+        "@okui/icon-check-circle",
+        "@okui/icon-close",
+        "@okui/icon-close-circle",
+        "@okui/icon-info-circle",
+        "@okui/icon-sticky-note"
+      ],
       "files": [
         {
           "path": "registry/okui/components/alert.tsx",
@@ -2077,7 +1674,18 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["class-variance-authority@0.7.1", "motion@15.0.1"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-alert",
+        "@okui/icon-folder-open",
+        "@okui/icon-inbox",
+        "@okui/icon-lock",
+        "@okui/icon-rocket",
+        "@okui/icon-search",
+        "@okui/icon-wifi-off"
+      ],
       "files": [
         {
           "path": "registry/okui/components/empty-state.tsx",
@@ -2095,7 +1703,16 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-alert",
+        "@okui/icon-check-circle",
+        "@okui/icon-close",
+        "@okui/icon-close-circle",
+        "@okui/icon-info-circle"
+      ],
       "files": [
         {
           "path": "registry/okui/components/toast.tsx",
@@ -2118,7 +1735,9 @@
         "@okui/icon",
         "@okui/button",
         "@okui/kbd",
-        "@okui/toast"
+        "@okui/toast",
+        "@okui/icon-alert",
+        "@okui/icon-check-circle"
       ],
       "files": [
         {
@@ -2147,7 +1766,21 @@
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/badge"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/badge",
+        "@okui/icon-alert",
+        "@okui/icon-check-circle",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right",
+        "@okui/icon-close",
+        "@okui/icon-close-circle",
+        "@okui/icon-info-circle",
+        "@okui/icon-pause",
+        "@okui/icon-play"
+      ],
       "files": [
         {
           "path": "registry/okui/components/announcement-bar.tsx",
@@ -2164,7 +1797,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-pause",
+        "@okui/icon-play"
+      ],
       "files": [
         {
           "path": "registry/okui/components/marquee.tsx",
@@ -2182,7 +1821,12 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-close"
+      ],
       "files": [
         {
           "path": "registry/okui/components/drawer.tsx",
@@ -2200,7 +1844,12 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-close"
+      ],
       "files": [
         {
           "path": "registry/okui/components/dialog.tsx",
@@ -2218,7 +1867,14 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/loader", "@okui/dialog"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/dialog",
+        "@okui/icon-chevron-left",
+        "@okui/icon-search"
+      ],
       "files": [
         {
           "path": "registry/okui/components/command.tsx",
@@ -2245,7 +1901,14 @@
         "@ui-sdk/core@0.1.0-beta.24",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/loader"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/loader",
+        "@okui/icon-close",
+        "@okui/icon-search"
+      ],
       "files": [
         {
           "path": "registry/okui/components/expanding-search.tsx",
@@ -2295,7 +1958,8 @@
         "@okui/foundation",
         "@okui/icon",
         "@okui/avatar",
-        "@okui/trigger-menu"
+        "@okui/trigger-menu",
+        "@okui/icon-close"
       ],
       "files": [
         {
@@ -2337,7 +2001,40 @@
         "@okui/toggle",
         "@okui/toolbar",
         "@okui/tooltip",
-        "@okui/trigger-menu"
+        "@okui/trigger-menu",
+        "@okui/icon-align-center",
+        "@okui/icon-align-justify",
+        "@okui/icon-align-left",
+        "@okui/icon-align-right",
+        "@okui/icon-chevron-down",
+        "@okui/icon-clear-formatting",
+        "@okui/icon-code",
+        "@okui/icon-code-square",
+        "@okui/icon-heading-1",
+        "@okui/icon-heading-2",
+        "@okui/icon-heading-3",
+        "@okui/icon-image",
+        "@okui/icon-indent-decrease",
+        "@okui/icon-indent-increase",
+        "@okui/icon-link",
+        "@okui/icon-list",
+        "@okui/icon-list-check",
+        "@okui/icon-list-ordered",
+        "@okui/icon-minus",
+        "@okui/icon-paragraph",
+        "@okui/icon-quote",
+        "@okui/icon-redo",
+        "@okui/icon-subscript",
+        "@okui/icon-superscript",
+        "@okui/icon-table",
+        "@okui/icon-text-bold",
+        "@okui/icon-text-direction-ltr",
+        "@okui/icon-text-direction-rtl",
+        "@okui/icon-text-italic",
+        "@okui/icon-text-strikethrough",
+        "@okui/icon-text-underline",
+        "@okui/icon-undo",
+        "@okui/icon-upload"
       ],
       "files": [
         {
@@ -2366,7 +2063,7 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-grip"],
       "files": [
         {
           "path": "registry/okui/components/resizable.tsx",
@@ -2393,7 +2090,14 @@
         "@daypicker/ethiopic@10.0.2",
         "@daypicker/hebrew@10.0.2"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/icon", "@okui/select"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/select",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right"
+      ],
       "files": [
         {
           "path": "registry/okui/components/calendar.tsx",
@@ -2426,7 +2130,9 @@
         "@okui/icon",
         "@okui/input",
         "@okui/calendar",
-        "@okui/loader"
+        "@okui/loader",
+        "@okui/icon-calendar",
+        "@okui/icon-close"
       ],
       "files": [
         {
@@ -2445,7 +2151,14 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/icon", "@okui/feedback"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right"
+      ],
       "files": [
         {
           "path": "registry/okui/components/slot-picker.tsx",
@@ -2463,7 +2176,18 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/icon", "@okui/feedback"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-chevron-down",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right",
+        "@okui/icon-chevron-up",
+        "@okui/icon-pause",
+        "@okui/icon-play"
+      ],
       "files": [
         {
           "path": "registry/okui/components/carousel.tsx",
@@ -2486,7 +2210,11 @@
         "@okui/button",
         "@okui/icon",
         "@okui/input",
-        "@okui/select"
+        "@okui/select",
+        "@okui/icon-arrow-double-left",
+        "@okui/icon-arrow-double-right",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right"
       ],
       "files": [
         {
@@ -2509,7 +2237,9 @@
         "@okui/button",
         "@okui/icon",
         "@okui/menu",
-        "@okui/tooltip"
+        "@okui/tooltip",
+        "@okui/icon-chevron-right",
+        "@okui/icon-more-horizontal"
       ],
       "files": [
         {
@@ -2560,7 +2290,12 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/icon-arrow-left-right"
+      ],
       "files": [
         {
           "path": "registry/okui/components/scrub-input.tsx",
@@ -2643,7 +2378,7 @@
         "@ui-sdk/core@0.1.0-beta.24",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-star"],
       "files": [
         {
           "path": "registry/okui/components/rating.tsx",
@@ -2683,7 +2418,12 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-chevron-down"
+      ],
       "files": [
         {
           "path": "registry/okui/components/scroll-area.tsx",
@@ -2705,7 +2445,16 @@
         "@ui-sdk/core@0.1.0-beta.24",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/input"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/input",
+        "@okui/icon-add",
+        "@okui/icon-check",
+        "@okui/icon-close",
+        "@okui/icon-eyedropper"
+      ],
       "files": [
         {
           "path": "registry/okui/components/color-picker.tsx",
@@ -2728,7 +2477,16 @@
         "@okui/icon",
         "@okui/button",
         "@okui/loader",
-        "@okui/toggle"
+        "@okui/toggle",
+        "@okui/icon-flip-horizontal",
+        "@okui/icon-flip-vertical",
+        "@okui/icon-image-add",
+        "@okui/icon-image-off",
+        "@okui/icon-refresh",
+        "@okui/icon-rotate-left",
+        "@okui/icon-rotate-right",
+        "@okui/icon-zoom-in",
+        "@okui/icon-zoom-out"
       ],
       "files": [
         {
@@ -2747,7 +2505,28 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-alert",
+        "@okui/icon-check-circle",
+        "@okui/icon-close",
+        "@okui/icon-cloud-upload",
+        "@okui/icon-download",
+        "@okui/icon-file",
+        "@okui/icon-file-doc",
+        "@okui/icon-file-pdf",
+        "@okui/icon-file-ppt",
+        "@okui/icon-file-txt",
+        "@okui/icon-file-xls",
+        "@okui/icon-file-zip",
+        "@okui/icon-folder-upload",
+        "@okui/icon-image",
+        "@okui/icon-music",
+        "@okui/icon-refresh",
+        "@okui/icon-video"
+      ],
       "files": [
         {
           "path": "registry/okui/components/file-dropzone.tsx",
@@ -2775,7 +2554,12 @@
         "@okui/icon",
         "@okui/button",
         "@okui/input",
-        "@okui/toggle"
+        "@okui/toggle",
+        "@okui/icon-alphabet",
+        "@okui/icon-download",
+        "@okui/icon-redo",
+        "@okui/icon-trash",
+        "@okui/icon-undo"
       ],
       "files": [
         {
@@ -3818,7 +3602,10 @@
         "@okui/chart-core",
         "@okui/background",
         "@okui/polar-core",
-        "@okui/choropleth-chart-core"
+        "@okui/choropleth-chart-core",
+        "@okui/icon-add",
+        "@okui/icon-expand",
+        "@okui/icon-minus"
       ],
       "files": [
         {
@@ -3900,7 +3687,19 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input", "@okui/loader"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/loader",
+        "@okui/icon-add",
+        "@okui/icon-check",
+        "@okui/icon-chevron-down",
+        "@okui/icon-chevron-up",
+        "@okui/icon-close",
+        "@okui/icon-minus",
+        "@okui/icon-search"
+      ],
       "files": [
         {
           "path": "registry/okui/components/select.tsx",
@@ -3922,7 +3721,13 @@
         "@ui-sdk/core@0.1.0-beta.24",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/loader", "@okui/select"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/select",
+        "@okui/icon-chevron-down"
+      ],
       "files": [
         {
           "path": "registry/okui/components/morph-select.tsx",
@@ -3949,7 +3754,14 @@
         "@ui-sdk/core@0.1.0-beta.24",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input", "@okui/loader"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/loader",
+        "@okui/icon-add",
+        "@okui/icon-close"
+      ],
       "files": [
         {
           "path": "registry/okui/components/tag-input.tsx",
@@ -3974,7 +3786,10 @@
         "@okui/input",
         "@okui/textarea",
         "@okui/select",
-        "@okui/loader"
+        "@okui/loader",
+        "@okui/icon-check",
+        "@okui/icon-close",
+        "@okui/icon-edit"
       ],
       "files": [
         {

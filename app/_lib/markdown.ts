@@ -10,9 +10,11 @@ import { getPageByPath, type Page } from "./content";
 import { exampleFile, exampleSource } from "./examples";
 import { localePath } from "./locale";
 import { plannedItems } from "./planned";
-import { getInstallPlan } from "./registry-files";
+import { getInstallPlan, type InstallFile } from "./registry-files";
+import { ICONS_DIR, iconOfItem, splitIconFiles } from "./icon-items";
+import { iconGroupRows } from "./icon-set";
 import { getReadingOrder } from "./nav";
-import { siteMessages } from "./messages";
+import { siteMessages, type SiteMessages } from "./messages";
 import { INSTALL_COMMAND, installToken, SHADCN_RUN } from "./site";
 import { partNames, type ColorsPart } from "./colors-page";
 import { TAILWIND_STEPS, paletteScale, type PaletteGroup } from "./palettes";
@@ -79,6 +81,17 @@ const link = (label: string, url: string, tail = ""): Block[] => [
   },
 ];
 
+// The files of an install, one line each, with the icon modules together on one.
+function fileLines(files: InstallFile[], m: SiteMessages): string[] {
+  const { icons, rest } = splitIconFiles(files);
+  const lines = rest.map((file) => `${file.target} (${file.lines} ${m.lines})`);
+  if (icons.length > 0) {
+    const names = icons.map((file) => iconOfItem(file.item)).join(", ");
+    lines.push(`${ICONS_DIR} ${m.iconFiles}: ${icons.length} (${names})`);
+  }
+  return lines;
+}
+
 // One rule per component. A component without a rule fails the export, so a new one cannot ship
 // without saying what it is in Markdown.
 function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
@@ -101,7 +114,7 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
       return [
         code(`${INSTALL_COMMAND} ${installToken(item)}`, "bash"),
         text(`${m.manual}: ${m.copyFiles}.`),
-        list(plan.files.map((file) => [text(`${file.target} (${file.lines} ${m.lines})`)])),
+        list(fileLines(plan.files, m).map((line) => [text(line)])),
       ];
     }
     case "CommandBlock":
@@ -109,9 +122,7 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
     case "FileList":
       return [
         list(
-          getInstallPlan(attribute(node, "item")).files.map((file) => [
-            text(`${file.target} (${file.lines} ${m.lines})`),
-          ]),
+          fileLines(getInstallPlan(attribute(node, "item")).files, m).map((line) => [text(line)]),
         ),
       ];
     case "Callout": {
@@ -151,6 +162,15 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
             name,
             ...TAILWIND_STEPS.map((step) => toOklchString(paletteScale(name)[step])),
           ]),
+        ]),
+      ];
+    }
+    case "IconGroups": {
+      const t = m.iconsPage;
+      return [
+        table([
+          [t.groups, t.item, t.iconCount],
+          ...iconGroupRows(locale).map((group) => [group.name, group.token, String(group.count)]),
         ]),
       ];
     }

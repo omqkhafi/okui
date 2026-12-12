@@ -15,7 +15,6 @@ const config: NextConfig = {
       "./registry/okui/styles/theme-neutral.css",
       "./registry.json",
       "./registry/okui/**/*",
-      "./public/r/**/*",
       "./content/**/*",
     ],
   },
