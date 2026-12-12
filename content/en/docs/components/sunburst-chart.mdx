@@ -288,6 +288,12 @@ The chart is transparent and takes the card's background. Here the hint adds the
 
 <ComponentPreview name="sunburst-chart/in-card" />
 
+## Dither {/* #dither */}
+
+A radial `DitherPattern` for each category, solid at the core and breaking into pixels toward the outer rings. `fillOpacity={1}` turns off the depth fade, which the dither does.
+
+<ComponentPreview name="sunburst-chart/dither" />
+
 ## Accessibility {/* #accessibility */}
 
 - The chart is named after its root, or by your `aria-label`. The drawing is hidden from a screen reader, which instead gets a line that sums the chart up and a table of every segment with its level, value and share of the total.

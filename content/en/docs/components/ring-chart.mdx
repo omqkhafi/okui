@@ -212,6 +212,28 @@ A ring takes its color from the first of these that is set: its own `color`, the
 
 <ComponentPreview name="ring-chart/colors" />
 
+## Flat caps {/* #flat-caps */}
+
+`lineCap="butt"` ends each arc square.
+
+<ComponentPreview name="ring-chart/flat-caps" />
+
+## Thick rings {/* #thick-rings */}
+
+A wider `strokeWidth` and `ringGap`, with the total written as money.
+
+<ComponentPreview name="ring-chart/thick-rings" />
+
+## Recipes {/* #recipes */}
+
+Complete looks, ready to copy. For progress arcs with a pixel tail, see [Dither](#dither).
+
+### Linked legend {/* #linked-legend */}
+
+A legend with progress bars beside the rings, sharing their hover state.
+
+<ComponentPreview name="ring-chart/linked-legend" />
+
 ## Theming {/* #theming */}
 
 The track of a ring is the grid color of the chart, `--chart-grid`, which is `--border` by default, and the labels and the grid take `--chart-label` and `--chart-foreground`. The colors of the rings are `--chart-1` to `--chart-5`, as the other charts take them.

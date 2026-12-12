@@ -307,6 +307,12 @@ interface ChartLegendItemData {
 
 <ComponentPreview name="pie-chart/gradients" />
 
+## تدرجات شعاعية {/* #radial-gradients */}
+
+عنصر `<radialGradient>` لكل شريحة يشير إليه `fill` في صفها.
+
+<ComponentPreview name="pie-chart/radial-gradients" />
+
 ## المفتاح {/* #legend */}
 
 مفتاح بشريط تقدّم ونسبة مئوية لكل عنصر، متزامن مع الرسم. يأخذ المفتاح ألوانه من `pieLegendItems`، فتطابق الشرائح أيًّا كانت اللوحة.
@@ -336,6 +342,34 @@ interface ChartLegendItemData {
 بلا `size` يأخذ الرسم عرض صندوقه ويبقى مربعًا، فيناسب بطاقة بأي عرض.
 
 <ComponentPreview name="pie-chart/in-card" />
+
+## وصفات {/* #recipes */}
+
+أشكال مكتملة جاهزة للنسخ.
+
+### شرائح مخططة {/* #patterned-slices */}
+
+لكل شريحة خطوط باتجاه مختلف، دائرةً مرة وحلقةً مرة، فتُقرأ دون اللون.
+
+<ComponentPreview name="pie-chart/patterned-slices" />
+
+### مفتاح مرتبط {/* #linked-legend */}
+
+مفتاح بجانب الحلقة يشاركها حالة التمرير: أشر إلى أي منهما فيضيء الاثنان.
+
+<ComponentPreview name="pie-chart/linked-legend" />
+
+### حلقة العلامات {/* #tick-ring */}
+
+حلقة من العلامات بلون واحد، لكل شريحة درجة من لون النص؛ ويترك التمرير أثرًا من العلامات المرتفعة.
+
+<ComponentPreview name="pie-chart/tick-ring" />
+
+### حلقة بالبكسل {/* #pixel-donut */}
+
+كل شريحة تتدرج بالتنقيط من حافة مصمتة إلى مربعات متفرقة عند الفتحة.
+
+<ComponentPreview name="pie-chart/pixel-donut" />
 
 ## إمكانية الوصول {/* #accessibility */}
 

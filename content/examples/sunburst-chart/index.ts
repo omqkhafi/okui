@@ -4,6 +4,7 @@ import ExampleBasic from "./basic";
 import ExampleBreadcrumb from "./breadcrumb";
 import ExampleColors from "./colors";
 import ExampleCustomHint from "./custom-hint";
+import ExampleDither from "./dither";
 import ExampleInCard from "./in-card";
 import ExampleLegend from "./legend";
 import ExampleOverview from "./overview";
@@ -15,6 +16,7 @@ export const examples = {
   breadcrumb: ExampleBreadcrumb,
   colors: ExampleColors,
   "custom-hint": ExampleCustomHint,
+  dither: ExampleDither,
   "in-card": ExampleInCard,
   legend: ExampleLegend,
   overview: ExampleOverview,

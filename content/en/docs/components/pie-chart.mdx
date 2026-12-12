@@ -307,6 +307,12 @@ A `fill` can be a gradient you draw as a child of the chart.
 
 <ComponentPreview name="pie-chart/gradients" />
 
+## Radial gradients {/* #radial-gradients */}
+
+A `<radialGradient>` for each slice, pointed at by the row's `fill`.
+
+<ComponentPreview name="pie-chart/radial-gradients" />
+
 ## Legend {/* #legend */}
 
 A legend with a progress bar and a percentage for each item, kept in step with the chart. The legend takes its colors from `pieLegendItems`, so they match the slices whatever the palette.
@@ -336,6 +342,34 @@ New rows move the slices to their new angles, and the figure in the center rolls
 Without a `size` the chart takes the width of its box and stays square, so it fits a card at any width.
 
 <ComponentPreview name="pie-chart/in-card" />
+
+## Recipes {/* #recipes */}
+
+Complete looks, ready to copy.
+
+### Patterned slices {/* #patterned-slices */}
+
+Every slice hatched in its own direction, as a pie and as a donut, so it reads without color.
+
+<ComponentPreview name="pie-chart/patterned-slices" />
+
+### Linked legend {/* #linked-legend */}
+
+A legend beside the donut that shares its hover state: point at either and both light.
+
+<ComponentPreview name="pie-chart/linked-legend" />
+
+### Tick ring {/* #tick-ring */}
+
+A monochrome donut of ticks, one grey of the foreground per slice; hovering leaves a trail of rising ticks.
+
+<ComponentPreview name="pie-chart/tick-ring" />
+
+### Pixel donut {/* #pixel-donut */}
+
+Every slice dithers from a solid rim to scattered squares at the hole.
+
+<ComponentPreview name="pie-chart/pixel-donut" />
 
 ## Accessibility {/* #accessibility */}
 

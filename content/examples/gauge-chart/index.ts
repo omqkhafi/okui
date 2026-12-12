@@ -4,21 +4,29 @@ import ExampleAnimation from "./animation";
 import ExampleArcStyles from "./arc-styles";
 import ExampleCenterDisc from "./center-disc";
 import ExampleColors from "./colors";
+import ExampleDashboardDial from "./dashboard-dial";
+import ExampleDither from "./dither";
 import ExampleDots from "./dots";
+import ExampleDualGradients from "./dual-gradients";
 import ExampleFanDuty from "./fan-duty";
 import ExampleGlow from "./glow";
 import ExampleLabelPlacement from "./label-placement";
 import ExampleLinear from "./linear";
 import ExampleLinearLabel from "./linear-label";
+import ExampleLiveLoad from "./live-load";
 import ExampleNeedleTip from "./needle-tip";
 import ExampleNeedles from "./needles";
+import ExampleNotchCorners from "./notch-corners";
 import ExampleOverview from "./overview";
+import ExamplePatternFill from "./pattern-fill";
 import ExampleProgressRing from "./progress-ring";
 import ExampleRuler from "./ruler";
 import ExampleSectors from "./sectors";
 import ExampleSpeedometer from "./speedometer";
 import ExampleSurface from "./surface";
+import ExampleSweeps from "./sweeps";
 import ExampleThroughput from "./throughput";
+import ExampleUptime from "./uptime";
 import ExampleZones from "./zones";
 
 export const examples = {
@@ -26,20 +34,28 @@ export const examples = {
   "arc-styles": ExampleArcStyles,
   "center-disc": ExampleCenterDisc,
   colors: ExampleColors,
+  "dashboard-dial": ExampleDashboardDial,
+  dither: ExampleDither,
   dots: ExampleDots,
+  "dual-gradients": ExampleDualGradients,
   "fan-duty": ExampleFanDuty,
   glow: ExampleGlow,
   "label-placement": ExampleLabelPlacement,
   linear: ExampleLinear,
   "linear-label": ExampleLinearLabel,
+  "live-load": ExampleLiveLoad,
   "needle-tip": ExampleNeedleTip,
   needles: ExampleNeedles,
+  "notch-corners": ExampleNotchCorners,
   overview: ExampleOverview,
+  "pattern-fill": ExamplePatternFill,
   "progress-ring": ExampleProgressRing,
   ruler: ExampleRuler,
   sectors: ExampleSectors,
   speedometer: ExampleSpeedometer,
   surface: ExampleSurface,
+  sweeps: ExampleSweeps,
   throughput: ExampleThroughput,
+  uptime: ExampleUptime,
   zones: ExampleZones,
 } as const;

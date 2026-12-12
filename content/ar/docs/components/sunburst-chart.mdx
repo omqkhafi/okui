@@ -288,6 +288,12 @@ interface SunburstNode {
 
 <ComponentPreview name="sunburst-chart/in-card" />
 
+## التنقيط {/* #dither */}
+
+`DitherPattern` شعاعي لكل فئة، مصمت في القلب ويتفتت إلى مربعات نحو الحلقات الخارجية. و`fillOpacity={1}` يوقف خفوت العمق لأن التنقيط يقوم به.
+
+<ComponentPreview name="sunburst-chart/dither" />
+
 ## إتاحة الوصول {/* #accessibility */}
 
 - يُسمّى الرسم باسم جذره، أو بـ `aria-label` من عندك. والرسمة مخفية عن قارئ الشاشة، الذي يحصل بدلًا منها على سطر يلخّص الرسم وجدول بكل قطعة ومستواها وقيمتها وحصتها من المجموع.

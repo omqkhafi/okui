@@ -263,6 +263,30 @@ The chart has no background, border or padding of its own, so in a card it takes
 
 <ComponentPreview name="radar-chart/hook" />
 
+## Hexagon {/* #hexagon */}
+
+Six metrics as fills only, with `showStroke`, `showPoints` and `showGlow` off and no numbers on the grid.
+
+<ComponentPreview name="radar-chart/hexagon" />
+
+## Single series {/* #single-series */}
+
+One lopsided profile without the dots at its corners.
+
+<ComponentPreview name="radar-chart/single-series" />
+
+## Minimal {/* #minimal */}
+
+Three rings, no spokes, no numbers and no dots.
+
+<ComponentPreview name="radar-chart/minimal" />
+
+## Grid only {/* #grid-only */}
+
+Leave `RadarAxis` out for a softer look.
+
+<ComponentPreview name="radar-chart/grid-only" />
+
 ## Accessibility {/* #accessibility */}
 
 - A chart needs a name: `aria-label` or `aria-labelledby` is required, and a warning is logged in development without one. The drawing is hidden from a screen reader, which instead gets one line that sums the chart up and a table with a row for each series and a column for each metric.

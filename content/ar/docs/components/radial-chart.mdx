@@ -456,6 +456,34 @@ function PeakMarkers({ dataKey }: { dataKey: string }) {
 
 <ComponentPreview name="radial-chart/controlled" />
 
+## التنقيط {/* #dither */}
+
+أعمدة مكدسة منقطة من متباعدة عند المركز إلى مصمتة عند الحافة. يرسم المخطط حول منتصفه، فيقرأ جزء من عندك `innerRadius` و`outerRadius` من `useRadialChart` ويمررهما إلى `DitherPattern`. ولون `url()` لا يلوّن عينة المفتاح، لذلك لا مفتاح هنا.
+
+<ComponentPreview name="radial-chart/dither" />
+
+## وصفات {/* #recipes */}
+
+بطاقات لوحة تحكم مبنية على المخطط.
+
+### بطاقة نشاط 24 ساعة {/* #activity-card */}
+
+ساعة من النقاط بجانب أرقامها: أشر إلى ساعة فتتبعها الأرقام. والساعات القادمة قيمتها `null`.
+
+<ComponentPreview name="radial-chart/activity-card" />
+
+### بطاقة استخدام التخزين {/* #storage-card */}
+
+نصف دائرة لخطة تخزين: أنواع المحتوى مكدسة على القوس والمساحة المتاحة هي المسار.
+
+<ComponentPreview name="radial-chart/storage-card" />
+
+### بطاقة الحرارة الموسمية {/* #temperature-card */}
+
+سنة من درجات الحرارة ملفوفة في حلقة، وبجانبها المعتاد والقياسي لليوم المشار إليه. البيانات تمثيلية.
+
+<ComponentPreview name="radial-chart/temperature-card" />
+
 ## إمكانية الوصول {/* #accessibility */}
 
 - يحتاج الرسم إلى اسم: `aria-label` أو `aria-labelledby` مطلوب، ويُسجَّل تحذير في التطوير بدونه. والرسم مخفي عن قارئ الشاشة، الذي يحصل بدله على سطر واحد يلخّص الرسم وجدول بكل القيم.
