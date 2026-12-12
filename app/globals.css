@@ -4509,6 +4509,10 @@
     font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
+  /* The chosen size has no surface, so its number says it by weight as well as by color. */
+  .icons-size-picker [data-checked] .icons-size {
+    font-weight: 700;
+  }
   /* One height for every source, so the panel does not move when another is chosen. The install
      command has the row of package managers above it, and the others take that room. */
   .icons-code-block {

@@ -166,13 +166,14 @@ export const IconDetails = memo(function IconDetails({
       </div>
 
       {/* The sizes are both the preview and the choice the code and the SVG file take. */}
+      {/* Flat: the drawings stand on the panel with no track and no surface behind the chosen one. */}
       <Segmented
         fullWidth
-        variant="soft"
+        variant="bare"
         aria-label={m.exportSize}
         value={String(size)}
         onValueChange={(next) => next && setSize(Number(next))}
-        className="icons-size-picker"
+        className="icons-size-picker [--ok-lit:0_0_transparent] [--ok-seg-fill:transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-line:transparent]"
       >
         {COMMON_SIZES.map((pixels) => (
           <SegmentedItem
