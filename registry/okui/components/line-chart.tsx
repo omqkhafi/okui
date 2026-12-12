@@ -84,6 +84,8 @@ type LineProps = {
   markerShape?: MarkerShape | "series";
   /** The radius of a marker. It is 3.5 by default. */
   markerSize?: number;
+  /** Fills each marker and sets a ring round it; the active one grows. A `gap` and a `width` of 2 by default. */
+  markerRing?: boolean | { gap?: number; width?: number };
   /** The stretch of the line round the active point stands out and the rest steps back. On by default; give it options, or `false`. */
   highlight?: boolean | LineHighlight;
 };
@@ -107,14 +109,31 @@ function Marker({
   y,
   size,
   color,
+  ring = null,
 }: {
   shape: MarkerShape;
   x: number;
   y: number;
   size: number;
   color: string;
+  ring?: { gap: number; width: number } | null;
 }) {
   const common = { fill: color, stroke: "var(--background)", strokeWidth: 1.5 } as const;
+  if (ring) {
+    return (
+      <g data-slot="line-marker-ring">
+        <Marker shape={shape} x={x} y={y} size={size} color={color} />
+        <circle
+          cx={x}
+          cy={y}
+          r={size + ring.gap + ring.width / 2}
+          fill="none"
+          stroke={color}
+          strokeWidth={ring.width}
+        />
+      </g>
+    );
+  }
   if (shape === "square") {
     return <rect x={x - size} y={y - size} width={size * 2} height={size * 2} {...common} />;
   }
@@ -149,6 +168,7 @@ function Line({
   showMarkers = false,
   markerShape = "circle",
   markerSize = 3.5,
+  markerRing = false,
   highlight = true,
 }: LineProps) {
   const chart = useChart();
@@ -194,6 +214,8 @@ function Line({
   const opacity = backed ? 0.25 : lit !== null && stretch ? dim : 1;
   const highlightGlow = glowOf(options?.glow, options?.strokeWidth ?? strokeWidth + 0.5);
   const softness = Math.min(50, Math.max(0, options?.fadeLength ?? 30)) / 100;
+
+  const ring = markerRing ? { gap: 2, width: 2, ...(markerRing === true ? {} : markerRing) } : null;
 
   const fadeStart = fadeEdges === true || fadeEdges === "start";
   const fadeEnd = fadeEdges === true || fadeEdges === "end";
@@ -337,7 +359,7 @@ function Line({
         {showMarkers ? (
           <g className={tween} opacity={opacity}>
             {points.map((point, index) =>
-              point.y === null ? null : (
+              point.y === null || (ring && index === active?.index) ? null : (
                 <Marker
                   key={index}
                   shape={markerShape === "series" ? series.marker : markerShape}
@@ -345,10 +367,21 @@ function Line({
                   y={point.y}
                   size={markerSize}
                   color={stroke}
+                  ring={ring}
                 />
               ),
             )}
           </g>
+        ) : null}
+        {showMarkers && ring && active && points[active.index]?.y != null ? (
+          <Marker
+            shape={markerShape === "series" ? series.marker : markerShape}
+            x={points[active.index]!.x}
+            y={points[active.index]!.y!}
+            size={markerSize * 1.35}
+            color={stroke}
+            ring={ring}
+          />
         ) : null}
       </g>
     </ChartPortal>

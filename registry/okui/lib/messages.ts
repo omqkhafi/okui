@@ -756,6 +756,9 @@ export type Messages = {
   lineChartName: string;
   /** What a Line Chart says about a series that has been hidden, by name. */
   lineChartHidden: (name: string) => string;
+  chartProfit: string;
+  chartLoss: string;
+  chartProfitLoss: string;
   /** Bar chart: what a screen reader is told about the chart, and the words of its data table. */
   barChartName: string;
   barChartHint: string;
@@ -1678,6 +1681,9 @@ export const en: Messages = {
   chartBrushRange: (from, to) => `From ${from} to ${to}`,
   lineChartName: "Line chart",
   lineChartHidden: (name) => `${name} is hidden`,
+  chartProfit: "Profit",
+  chartLoss: "Loss",
+  chartProfitLoss: "Profit and loss",
   barChartName: "Bar chart",
   barChartHint:
     "Use the arrow keys to move between the bars, Home and End to jump to the ends, and Escape to leave.",
@@ -2523,6 +2529,9 @@ export const ar: Messages = {
   chartBrushRange: (from, to) => `من ${from} إلى ${to}`,
   lineChartName: "رسم بياني خطي",
   lineChartHidden: (name) => `${name} مخفية`,
+  chartProfit: "الربح",
+  chartLoss: "الخسارة",
+  chartProfitLoss: "الربح والخسارة",
   barChartName: "رسم بياني بالأعمدة",
   barChartHint:
     "استخدم مفاتيح الأسهم للتنقل بين الأعمدة، وHome وEnd للانتقال إلى الطرفين، وEscape للخروج.",

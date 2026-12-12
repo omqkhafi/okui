@@ -114,6 +114,7 @@ const data = [
 | `showMarkers`        | `boolean`                                                        | `false`      | علامة على كل نقطة.                                                                                               |
 | `markerShape`        | `"circle" \| "square" \| "diamond" \| "triangle" \| "series"`    | `"circle"`   | شكل العلامة. و`series` يعطي كل خط شكله.                                                                          |
 | `markerSize`         | `number`                                                         | `3.5`        | نصف قطر العلامة.                                                                                                 |
+| `markerRing`         | `boolean \| { gap, width }`                                      | `false`      | فراغ وحلقة بلون السلسلة حول كل علامة لتُقرأ فوق النمط. وتكبر النشطة. و`gap` و`width` قيمتهما 2.                   |
 | `highlight`          | `boolean \| { span, strokeWidth, dimOpacity, glow, fadeLength }` | `true`       | يبرز المقطع حول النقطة النشطة وينزلق معها ويتراجع الباقي. و`fadeLength` (من 0 إلى 50، والافتراضي 30) يليّن طرفيه. |
 
 </PropsTable>
@@ -135,6 +136,54 @@ const data = [
 | `children` | `ReactNode`                     | لا شيء                         | SVG خاص بك بإحداثيات السطح بدل التدرج: نجوم لسماء مثلًا. يظهر تدريجيًا معه. |
 
 </PropsTable>
+
+### ParticleLine {/* #api-particle-line */}
+
+يحلّ `ParticleLine` محلّ `Line`: يجمع الخط من جسيمات عند دخول الرسم، ثم يسلّمه إلى خط SVG عادي. وهو عنصر مستقل اسمه `chart-particle-line` ويحتاج إلى WebGL: من دونه، أو مع تقليل الحركة، يظهر الخط العادي مباشرة.
+
+<PropsTable>
+
+| الخاصية       | النوع                                       | الافتراضي                                       | الوصف                                                                 |
+| ------------- | ------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------- |
+| `dataKey`     | `string`                                    | none                                            | مفتاح القيمة في كل صف.                                                |
+| `label`       | `string`                                    | المفتاح                                         | الاسم في المفتاح والتلميح والجدول.                                    |
+| `effect`      | `"assemble" \| "comet" \| "stardust"`       | `"assemble"`                                    | طريقة تجمّع الخط: سرب يتكاثف، أو رأس بذيل من الشرر، أو طرف يترك غبارًا. |
+| `colors`      | `string[]`                                  | درجات لون السلسلة                               | أربعة ألوان للجسيمات والخط، من حافة البداية إلى النهاية.              |
+| `stroke`      | `string`                                    | لوحة الألوان                                    | لون السلسلة في التلميح والمفتاح.                                      |
+| `strokeWidth` | `number`                                    | `2.5`                                           | عرض الخط.                                                             |
+| `curve`       | `CurveName \| CurveFactory`                 | `"monotone"`                                    | المنحنى، كما في `Line`.                                               |
+| `yAxisId`     | `string`                                    | `"start"`                                       | المحور y الذي يُرسم عليه.                                              |
+| `duration`    | `number`                                    | `1100`                                          | مدة الظهور بالملّي ثانية.                                              |
+| `delay`       | `number`                                    | `0`                                             | انتظار قبل الظهور بالملّي ثانية.                                       |
+| `easing`      | `[number, number, number, number]`          | `[0.85, 0, 0.15, 1]`                            | منحنى الظهور.                                                         |
+| `density`     | `number`                                    | `7`                                             | الجسيمات لكل بكسل من الخط، بحد أقصى 14,000.                           |
+| `spread`      | `number`                                    | `150`                                           | بعد بداية الجسيمات عن الخط بالبكسل.                                   |
+| `trail`       | `number`                                    | `90`                                            | طول ذيل المذنّب بالبكسل.                                               |
+| `highlight`   | `false \| { span, fadeLength, dimOpacity }` | `{ span: 3, fadeLength: 40, dimOpacity: 0.25 }` | المقطع حول النقطة النشطة الذي يبرز.                                   |
+
+</PropsTable>
+
+### ProfitLossLine {/* #api-profit-loss */}
+
+العنصر `chart-profit-loss`. ويعطي `profitLossColor(value)` لون الجانب.
+
+<PropsTable>
+
+| الخاصية         | النوع                        | الافتراضي               | الوصف                     |
+| --------------- | ---------------------------- | ----------------------- | ------------------------- |
+| `dataKey`       | `string`                     | none                    | مفتاح القيمة في كل صف.    |
+| `label`         | `string`                     | «الربح والخسارة»        | الاسم في التلميح والجدول. |
+| `positiveColor` | `string`                     | `var(--chart-positive)` | اللون من الصفر فما فوق.   |
+| `negativeColor` | `string`                     | `var(--chart-negative)` | اللون تحت الصفر.          |
+| `curve`         | `CurveName \| CurveFactory`  | `"linear"`              | المنحنى، كما في `Line`.   |
+| `strokeWidth`   | `number`                     | `2.5`                   | عرض الخط.                 |
+| `yAxisId`       | `string`                     | `"start"`               | المحور y الذي يُرسم عليه.  |
+| `fadeEdges`     | `boolean`                    | `false`                 | يلاشي الخط عند طرفيه.     |
+| `hovered`       | `"profit" \| "loss" \| null` | من النقطة النشطة        | الجانب الذي يُقدَّم.         |
+
+</PropsTable>
+
+ويقبل `ProfitLossLegend`: ‏`onHoverChange(side)` و`positiveColor` و`negativeColor` و`className`.
 
 ### أجزاء مشتركة مع الرسوم الأخرى {/* #api-parts */}
 
@@ -164,7 +213,7 @@ const data = [
 | `TrendLine`          | `dataKey`, `yAxisId`, `stroke`, `strokeWidth`, `strokeStyle`, `strokeDasharray`, `gradientStart`, `gradientEnd`, `fadeEdges`, `opacity`                                                                                                | خط المربعات الصغرى عبر سلسلة: متقطعًا أو متصلًا أو متدرج اللون.                                                                                                                                                                                                   |
 | `ReferenceArea`      | `y1`, `y2`, `x1`, `x2`, `yAxisId`, `fill`, `pattern`, `strokeStyle`, `showMarkers`, `axisLabelColor`, `ifOverflow`, `label`                                                                                                            | يظلّل مدى من القيم، على عرض الرسم أو على جزء منه.                                                                                                                                                                                                                |
 | `ReferenceLine`      | `y`, `x`, `yAxisId`, `stroke`, `strokeDasharray`, `label`                                                                                                                                                                              | خط عند قيمة أو تاريخ.                                                                                                                                                                                                                                           |
-| `Weekends`           | `days`, `fill`, `fillType`, `pattern`, `align`                                                                                                                                                                                         | يظلّل عطلات نهاية الأسبوع على محور التاريخ. تتبع الأيام اللغة: الجمعة والسبت بالعربية.                                                                                                                                                                           |
+| `Weekends`           | `days`, `fill`, `fillType`, `pattern`, `align`, `fade`                                                                                                                                                                                 | يظلّل عطلات نهاية الأسبوع على محور التاريخ. تتبع الأيام اللغة: الجمعة والسبت بالعربية.                                                                                                                                                                           |
 | `Deadline`           | `date`, `endDate`, `label`, `color`, `fillType`, `fade`, `showLine`, `labelPosition`                                                                                                                                                   | خط عند موعد التسليم وتسمية ومدى مظلل بعده، نحو حافة النهاية، يتلاشى. خلف السلاسل، وما في العرض فقط.                                                                                                                                                             |
 | `ChartMarkers`       | `items`, `showLines`, `size`, `animate`                                                                                                                                                                                                | شارات مستديرة عند تواريخ بأيقونة، وكل شارة موصولة بتاريخها بخط متقطع. تُقرأ عبر محطة Tab الواحدة للرسم، وعلامات اليوم الواحد تشترك في شارة تنتشر منها تحت المؤشر.                                                                                                |
 | `ChartCallout`       | `x`, `y`, `dataKey`, `label`, `direction`, `flip`, `length`, `marker`                                                                                                                                                                  | تسمية مربوطة بنقطة واحدة بخط توصيل.                                                                                                                                                                                                                             |
@@ -180,6 +229,12 @@ const data = [
 خطان بلونين من اللوحة يتلاشيان عند الطرفين، وتوهج `glow` ناعم على الرئيسي، وشبكة متقطعة تتلاشى نحو الحواف، وعلامات عند تواريخ، وتلميح بخط تقاطع يتلاشى وهالة حول كل نقطة وحبة تاريخ على المحور. يتبع المؤشر ومفاتيح الأسهم.
 
 <ComponentPreview name="line-chart/overview" />
+
+## خطوط الشبكة {/* #grid-lines */}
+
+يرسم `Grid` خطوطًا عرضية في مساحة الرسم، ومع `vertical` خطوطًا طولية أيضًا. ومن دون `YAxis` تحمل هي المقياس.
+
+<ComponentPreview name="line-chart/grid" />
 
 ## تحديث البيانات بسلاسة {/* #data-update */}
 
@@ -198,6 +253,20 @@ const data = [
 يضع `LineBackdrop` تدرجًا شعاعيًا بين الخط وأعلى السطح، فلا يظهر إلا فوق الخط. ويتبع الخط في الدخول وتغيّر البيانات وإعادة قياس المحور، ويظهر تدريجيًا بعد أن يُرسم الخط. ضع الزخارف كالنجوم فيه `children`: تُقصّ على السماء وتظهر معها. وفي التلميح، `indicatorEnd="point"` يوقف الخط المتقاطع عند النقطة، و`indicatorEndColor` يدرّج لونه، و`dotHaloBlur` يحوّل هالة النقطة إلى توهج ناعم. وبلا ألوان خاصة يأخذ الخلفية لون السلسلة فتتبع السمة.
 
 <ComponentPreview name="line-chart/sky" />
+
+تتراكم عدة خلفيات. هنا كل ستارة ضوء `LineBackdrop` بمركزها `center` ونصف قطرها `radius`، فوق سماء ليلية خاصة بها، والنجوم `children`.
+
+<ComponentPreview name="line-chart/aurora" />
+
+## ظهور بالجسيمات {/* #particles */}
+
+يُظهر `ParticleLine` الخط من الجسيمات بثلاث طرق: `assemble` و`comet` و`stardust`. وتلوّن `colors` الجسيمات والخط.
+
+<ComponentPreview name="line-chart/particle-assemble" />
+
+<ComponentPreview name="line-chart/particle-comet" />
+
+<ComponentPreview name="line-chart/particle-stardust" />
 
 ## محوران y {/* #dual-axis */}
 
@@ -225,6 +294,10 @@ const data = [
 
 <ComponentPreview name="line-chart/band-series" />
 
+يُظهر `Band` المخطط بين سلسلتين الفرق بين هذا العام والعام الماضي.
+
+<ComponentPreview name="line-chart/year-over-year" />
+
 يشتق `withBollingerBands` الحدّين من سلسلة: متوسطها المتحرك وعددًا من الانحرافات المعيارية على جانبيه.
 
 <ComponentPreview name="line-chart/bollinger" />
@@ -240,6 +313,16 @@ const data = [
 `ChartBrush` شريط تحت الرسم هو أداة التحكم نفسها. أعطِه `data` و`dataKey` فيرسم السلسلة كلها، بارتفاع 72 بكسل افتراضيًا؛ ويُخطَّط المدى المختار بين مقبضين على شكل حبّتين ويتراجع ما خارجه. اسحب مقبضًا لتغيير المدى، أو اسحب المدى المختار لتحريكه، أو اسحب خارجه لاختيار مدى جديد. والمقبضان منزلقان، فيتحركان أيضًا بالأسهم وHome وEnd وPage Up وPage Down. اقتطع بيانات الرسم بالمدى: يحرّك الرسم مقياس y وخطه إلى الصفوف الظاهرة. ويمتد الشريط من حافة البداية إلى حافة النهاية.
 
 <ComponentPreview name="line-chart/brush" />
+
+يقبل `dataKey` أيضًا قائمة مفاتيح: يرسم الشريط كل السلاسل على مقياس واحد.
+
+<ComponentPreview name="line-chart/trio-brush" />
+
+## الربح والخسارة {/* #profit-loss */}
+
+يحلّ `ProfitLossLine` محلّ `Line` للقيم على جانبي الصفر. يلوّن كل مقطع بحسب إشارة قيمه، ويُبرز `ProfitLossLegend` تحت الرسم أحد الجانبين ما دام المؤشر عليه. ارسم الخط المتقطع عند الصفر بـ `highlightRowValues` في `Grid`، ويعطي `profitLossColor` التلميح لون الجانب.
+
+<ComponentPreview name="line-chart/profit-loss" />
 
 ## التحميل {/* #loading */}
 
@@ -304,11 +387,19 @@ const data = [
 
 <ComponentPreview name="line-chart/curves" />
 
+مع `curve="linear"` تُوصل النقاط بخطوط مستقيمة.
+
+<ComponentPreview name="line-chart/linear" />
+
 ## خط الاتجاه {/* #trend */}
 
 يحسب `TrendLine` خط المربعات الصغرى عبر سلسلة ويرسمه من النقطة الأولى إلى الأخيرة. ضعه بعد `Line` ليكون فوقه.
 
 <ComponentPreview name="line-chart/trend" />
+
+مع `strokeStyle="gradient"` يتدرّج خط الاتجاه من `gradientStart` إلى `gradientEnd`، ويخفّف `fadeEdges` طرفيه.
+
+<ComponentPreview name="line-chart/trend-gradient" />
 
 ## منطقة مرجعية وخط مرجعي {/* #reference */}
 
@@ -316,11 +407,43 @@ const data = [
 
 <ComponentPreview name="line-chart/reference" />
 
+يخطّط `pattern` المدى، ويلوّن `axisLabelColor` أرقام `YAxis` الواقعة داخله.
+
+<ComponentPreview name="line-chart/reference-pattern" />
+
 ## علامات وتسمية {/* #annotations */}
 
 يضع `ChartMarkers` شارة مستديرة عند كل تاريخ، بأيقونة و`count` إن كانت تمثل عدة أشياء. وهي ليست محطة Tab مستقلة للوحة المفاتيح: الانتقال بالأسهم إلى نقطة علامة يعرض عنوانها ووصفها في التلميح ويقرؤهما، ومفتاح Enter يشغّل `onClick`. وبالمؤشر يمكن الضغط على الشارة. ويربط `ChartCallout` تسمية بنقطة واحدة.
 
 <ComponentPreview name="line-chart/annotations" />
+
+## الخلفيات {/* #backgrounds */}
+
+يضع `Background` نمطًا خلف الخط بدل الشبكة: خطوطًا مائلة، أو حقل نقاط يتلاشى عند حوافه. ويضيف `markerRing` فراغًا وحلقة حول كل علامة لتُقرأ فوق النمط. ويخطّط `Weekends` مع `fade` عطلة نهاية الأسبوع ويلاشيها من الأعلى والأسفل.
+
+<ComponentPreview name="line-chart/backdrop" />
+
+<ComponentPreview name="line-chart/dot-matrix" />
+
+<ComponentPreview name="line-chart/weekend-stripes" />
+
+## حبر واحد {/* #monochrome */}
+
+بلون النص للفترة الحالية ولونه الخافت للسابقة، يناسب الرسم أي سطح من دون صبغة.
+
+<ComponentPreview name="line-chart/monochrome" />
+
+## الخط المصغّر {/* #sparkline */}
+
+من دون `Grid` والمحاور، وبارتفاع `height` وهامش `margin` صغيرين، يناسب الرسم بطاقة أو صف جدول ويبقى يستجيب للمؤشر ولوحة المفاتيح.
+
+<ComponentPreview name="line-chart/sparkline" />
+
+## مؤشرك الخاص {/* #indicator */}
+
+يعطي `useActivePoint` النقطة النشطة، فترسم علامتك في إحدى طبقات الرسم بـ `ChartPortal`. هنا شعاع ضوء يتحرك بنوابض، و`showCrosshair={false}` يوقف خط التقاطع.
+
+<ComponentPreview name="line-chart/custom-indicator" />
 
 ## على بطاقة {/* #surface */}
 

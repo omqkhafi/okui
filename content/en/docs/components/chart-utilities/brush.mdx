@@ -66,7 +66,7 @@ Drag a handle to resize the range, drag the selection to move it, or drag outsid
 | Prop                | Type                                              | Default           | Description                                                                                                   |
 | ------------------- | ------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------- |
 | `data`              | `Record<string, unknown>[]`                       | none              | The rows. With `dataKey` the strip draws the series; dates come from here too.                                |
-| `dataKey`           | `string`                                          | none              | The series the strip draws.                                                                                   |
+| `dataKey`           | `string \| string[]`                              | none              | The series the strip draws. An array draws one line for each.                                                 |
 | `xKey`              | `string`                                          | `"date"`          | The key of the date in each row.                                                                              |
 | `length`            | `number`                                          | `data.length`     | How many rows there are to pick from, when you give no `data`.                                                |
 | `value`             | `[number, number]`                                | none              | The range as first and last row, when you control it.                                                         |

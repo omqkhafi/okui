@@ -124,6 +124,7 @@ The root. It takes the props of Chart, the shell shared by every chart, and thre
 | `showMarkers`          | `boolean`                                                                           | `false`             | A marker on each point.                                                                                                                                     |
 | `markerShape`          | `"circle" \| "square" \| "diamond" \| "triangle" \| "series"`                       | `"circle"`          | The shape of a marker. `series` gives each area its own.                                                                                                    |
 | `markerSize`           | `number`                                                                            | `3.5`               | The radius of a marker.                                                                                                                                     |
+| `markerRing`           | `boolean \| { gap, width }`                                                         | `false`             | A gap and a ring round each marker, in the color of the series, so it reads over a pattern. The active one grows. `gap` and `width` are 2.                  |
 | `showValue`            | `boolean`                                                                           | `false`             | Writes the value above a few of the points.                                                                                                                 |
 | `valueLabelMinCount`   | `number`                                                                            | `2`                 | How many labels it prefers, at least. Room and collisions can lower it.                                                                                     |
 | `valueLabelMaxCount`   | `number`                                                                            | as many fit         | The most labels. 0 hides them all.                                                                                                                          |
@@ -162,6 +163,26 @@ A pattern for the plot, in place of a `Grid`. It sits behind the areas and fades
 Two series, a grid, both axes, a tooltip that follows the pointer and the arrow keys, and a legend.
 
 <ComponentPreview name="area-chart/overview" />
+
+## Selecting and curves {/* #interactive */}
+
+Revenue against costs, with drag selection and a choice of `curve`.
+
+<ComponentPreview name="area-chart/interactive" />
+
+## Step and no line {/* #step */}
+
+`curve="step"` holds each value until the next. `showLine={false}` leaves the fill alone.
+
+<ComponentPreview name="area-chart/step" />
+
+<ComponentPreview name="area-chart/no-line" />
+
+## Gradient glow {/* #gradient-glow */}
+
+No grid, a strong `fillOpacity` that falls to `gradientToOpacity={0}`, and `fadeEdges` at both ends.
+
+<ComponentPreview name="area-chart/gradient-glow" />
 
 ## Patterns {/* #patterns */}
 
@@ -230,6 +251,26 @@ The overlays of the Line Chart work inside an Area Chart as they are: `Weekends`
 
 <ComponentPreview name="area-chart/overlays" />
 
+## Reference area {/* #reference */}
+
+`ReferenceArea` shades a range of values: with dashed edges and `showMarkers` brackets, or hatched with a `pattern`, and `axisLabelColor` colors the axis figures inside it.
+
+<ComponentPreview name="area-chart/reference" />
+
+<ComponentPreview name="area-chart/reference-pattern" />
+
+## Trend line {/* #trend */}
+
+`TrendLine` fits a line through a series. `strokeStyle="gradient"` runs it between two colors.
+
+<ComponentPreview name="area-chart/trend-gradient" />
+
+## A figure in a card {/* #deployments */}
+
+A headline number over a dithered area, on a card that stays dark, with `ChartCallout` naming the turning points and a rule at the start of the year drawn through `ChartPortal`.
+
+<ComponentPreview name="area-chart/deployments" />
+
 ## Projection {/* #projection */}
 
 `projectSeries` adds rows to a goal (`target`) or along a trend, and a second column that starts at the last real row. `ProjectionLine` draws the forecast with an area under it (`areaFill`), the goal (`target`), guides at the hand-off and at the crossing (`showGuides`) and the value at its end (`showEndLabel`), and `TerminalMarker` rings the last known point. The y axis grows to hold the goal and the horizon. The rows extend the x axis, so a projection does not go with a brush.
@@ -278,6 +319,14 @@ The overlays of the Line Chart work inside an Area Chart as they are: `Weekends`
 
 <ComponentPreview name="area-chart/background" />
 
+A diagonal hatch, a field of dots with a ring marker on each point (`markerRing`), and weekends hatched with `Weekends` with `fade`.
+
+<ComponentPreview name="area-chart/backdrop" />
+
+<ComponentPreview name="area-chart/dot-matrix" />
+
+<ComponentPreview name="area-chart/weekend-stripes" />
+
 ## Fading {/* #fades */}
 
 `fadeBottom` fades the fill out over the bottom part of the area, and `fadeEdges` fades the fill and the line out at the edges. `start` is where time begins: the left in an English page and the right in an Arabic one.
@@ -308,6 +357,24 @@ An area takes the first of these that is set:
 `palette` is `theme`, `default` (indigo, amber, teal, rose and violet), `ocean` (blues and cyans), `sunset` (reds, oranges and magentas), `grove` (greens and olives) or `monochrome` (the text color and steps of it). The first area takes the first color, the sixth starts over. Gradient, pattern, dither, line and markers all follow the area's color.
 
 <ComponentPreview name="area-chart/palette" />
+
+## One ink {/* #monochrome */}
+
+With the text color for this period and the muted one for the last, the chart takes on any surface without a hue.
+
+<ComponentPreview name="area-chart/monochrome" />
+
+## Sparkline {/* #sparkline */}
+
+Without `Grid` and the axes, with a small `height` and `margin`, the chart fits a card or a row of a table.
+
+<ComponentPreview name="area-chart/sparkline" />
+
+## Your own indicator {/* #indicator */}
+
+`useActivePoint` gives the active point, so you can draw your own mark in a layer of the chart with `ChartPortal`, and `showCrosshair={false}` turns the crosshair off.
+
+<ComponentPreview name="area-chart/custom-indicator" />
 
 ## Accessibility {/* #accessibility */}
 

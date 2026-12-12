@@ -114,6 +114,7 @@ The root. It takes the props of Chart, the shell shared by every chart.
 | `showMarkers`        | `boolean`                                                        | `false`      | A marker on each point.                                                                                                                         |
 | `markerShape`        | `"circle" \| "square" \| "diamond" \| "triangle" \| "series"`    | `"circle"`   | The shape of a marker. `series` gives each line its own.                                                                                        |
 | `markerSize`         | `number`                                                         | `3.5`        | The radius of a marker.                                                                                                                         |
+| `markerRing`         | `boolean \| { gap, width }`                                      | `false`      | A gap and a ring round each marker, in the color of the series, so it reads over a pattern. The active one grows. `gap` and `width` are 2.      |
 | `highlight`          | `boolean \| { span, strokeWidth, dimOpacity, glow, fadeLength }` | `true`       | The stretch round the active point stands out, slides with it, and the rest steps back. `fadeLength` (0 to 50, 30 by default) softens its ends. |
 
 </PropsTable>
@@ -135,6 +136,54 @@ A fill behind a line, clipped to the stretch between it and the top of the plot,
 | `children` | `ReactNode`                     | none                          | Your own SVG in the plot's coordinates, in place of the gradient: stars, for a sky. It fades in with it. |
 
 </PropsTable>
+
+### ParticleLine {/* #api-particle-line */}
+
+`ParticleLine` takes the place of a `Line`: it gathers the line from particles as the chart enters, then hands off to a plain SVG line. It is its own item, `chart-particle-line`, and needs WebGL: without it, or with reduced motion, the plain line shows at once.
+
+<PropsTable>
+
+| Prop          | Type                                        | Default                                         | Description                                                                                                |
+| ------------- | ------------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `dataKey`     | `string`                                    | none                                            | The key of the value in each row.                                                                          |
+| `label`       | `string`                                    | the key                                         | The name in the legend, the tooltip and the table.                                                         |
+| `effect`      | `"assemble" \| "comet" \| "stardust"`       | `"assemble"`                                    | How the line is gathered: a swarm that condenses, a head with a tail of embers, or a tip that leaves dust. |
+| `colors`      | `string[]`                                  | tones of the series color                       | Four colors of the particles and the line, from the start edge to the end.                                 |
+| `stroke`      | `string`                                    | the palette                                     | The color of the series in the tooltip and the legend.                                                     |
+| `strokeWidth` | `number`                                    | `2.5`                                           | The width of the line.                                                                                     |
+| `curve`       | `CurveName \| CurveFactory`                 | `"monotone"`                                    | The curve, as on `Line`.                                                                                   |
+| `yAxisId`     | `string`                                    | `"start"`                                       | The y axis it is drawn on.                                                                                 |
+| `duration`    | `number`                                    | `1100`                                          | How long the reveal takes, in milliseconds.                                                                |
+| `delay`       | `number`                                    | `0`                                             | A wait before the reveal, in milliseconds.                                                                 |
+| `easing`      | `[number, number, number, number]`          | `[0.85, 0, 0.15, 1]`                            | The curve of the reveal.                                                                                   |
+| `density`     | `number`                                    | `7`                                             | Particles for each pixel of the line, 14,000 at most.                                                      |
+| `spread`      | `number`                                    | `150`                                           | How far from the line the particles start, in pixels.                                                      |
+| `trail`       | `number`                                    | `90`                                            | The length of the tail of the comet, in pixels.                                                            |
+| `highlight`   | `false \| { span, fadeLength, dimOpacity }` | `{ span: 3, fadeLength: 40, dimOpacity: 0.25 }` | The stretch round the active point that stands out.                                                        |
+
+</PropsTable>
+
+### ProfitLossLine {/* #api-profit-loss */}
+
+The item is `chart-profit-loss`. `profitLossColor(value)` gives the color of a side.
+
+<PropsTable>
+
+| Prop            | Type                         | Default                 | Description                            |
+| --------------- | ---------------------------- | ----------------------- | -------------------------------------- |
+| `dataKey`       | `string`                     | none                    | The key of the value in each row.      |
+| `label`         | `string`                     | "Profit and loss"       | The name in the tooltip and the table. |
+| `positiveColor` | `string`                     | `var(--chart-positive)` | The color from zero up.                |
+| `negativeColor` | `string`                     | `var(--chart-negative)` | The color below zero.                  |
+| `curve`         | `CurveName \| CurveFactory`  | `"linear"`              | The curve, as on `Line`.               |
+| `strokeWidth`   | `number`                     | `2.5`                   | The width of the line.                 |
+| `yAxisId`       | `string`                     | `"start"`               | The y axis it is drawn on.             |
+| `fadeEdges`     | `boolean`                    | `false`                 | Fades the line out at its ends.        |
+| `hovered`       | `"profit" \| "loss" \| null` | from the active point   | The side to bring forward.             |
+
+</PropsTable>
+
+`ProfitLossLegend` takes `onHoverChange(side)`, `positiveColor`, `negativeColor` and `className`.
 
 ### Parts shared with the other charts {/* #api-parts */}
 
@@ -164,7 +213,7 @@ Overlays are separate items, each an import of its own. They draw into the layer
 | `TrendLine`          | `dataKey`, `yAxisId`, `stroke`, `strokeWidth`, `strokeStyle`, `strokeDasharray`, `gradientStart`, `gradientEnd`, `fadeEdges`, `opacity`                                                                                                                                                                                                                        | The least-squares line through a series: dashed, solid or a gradient.                                                                                                                                                                                                                                                                                   |
 | `ReferenceArea`      | `y1`, `y2`, `x1`, `x2`, `yAxisId`, `fill`, `pattern`, `strokeStyle`, `showMarkers`, `axisLabelColor`, `ifOverflow`, `label`                                                                                                                                                                                                                                    | Shades a range of values, across the plot or over part of it.                                                                                                                                                                                                                                                                                           |
 | `ReferenceLine`      | `y`, `x`, `yAxisId`, `stroke`, `strokeDasharray`, `label`                                                                                                                                                                                                                                                                                                      | A line at a value or a date.                                                                                                                                                                                                                                                                                                                            |
-| `Weekends`           | `days`, `fill`, `fillType`, `pattern`, `align`                                                                                                                                                                                                                                                                                                                 | Shades the weekends of a date axis. The days follow the language: Friday and Saturday in Arabic.                                                                                                                                                                                                                                                        |
+| `Weekends`           | `days`, `fill`, `fillType`, `pattern`, `align`, `fade`                                                                                                                                                                                                                                                                                                         | Shades the weekends of a date axis. The days follow the language: Friday and Saturday in Arabic.                                                                                                                                                                                                                                                        |
 | `Deadline`           | `date`, `endDate`, `label`, `color`, `fillType`, `fade`, `showLine`, `labelPosition`                                                                                                                                                                                                                                                                           | A line at a due date, a label, and a filled stretch after it, toward the end edge, that fades out. Behind the series, and only what is in view.                                                                                                                                                                                                         |
 | `ChartMarkers`       | `items`, `showLines`, `size`, `animate`                                                                                                                                                                                                                                                                                                                        | Round badges at dates with an icon, each joined to its date by a dashed line. They are read through the chart's one tab stop, and markers of one day share a badge that fans them out under the pointer.                                                                                                                                                |
 | `ChartCallout`       | `x`, `y`, `dataKey`, `label`, `direction`, `flip`, `length`, `marker`                                                                                                                                                                                                                                                                                          | A label tied to one point by a leader line.                                                                                                                                                                                                                                                                                                             |
@@ -180,6 +229,12 @@ Overlays are separate items, each an import of its own. They draw into the layer
 Two lines in two colors of the palette that fade out at both ends, a soft `glow` on the main one, a dashed grid that fades toward the edges, markers on dates, and a tooltip with a fading crosshair, a halo on each dot and a date pill on the axis. It follows the pointer and the arrow keys.
 
 <ComponentPreview name="line-chart/overview" />
+
+## Grid lines {/* #grid-lines */}
+
+`Grid` draws lines across the plot, and with `vertical` up it too. Without a `YAxis` they carry the scale.
+
+<ComponentPreview name="line-chart/grid" />
 
 ## Updating data smoothly {/* #data-update */}
 
@@ -198,6 +253,20 @@ When the data changes, a new range, another dataset or a series shown or hidden,
 `LineBackdrop` lays a radial gradient between the line and the top of the plot, so it shows only above the line. It follows the line through the entrance, a change of data and a rescaled axis, and fades in once the line has drawn. Put decorations such as stars in it as `children`: they are clipped to the sky and fade in with it. On the tooltip, `indicatorEnd="point"` stops the crosshair at the point, `indicatorEndColor` ramps its color, and `dotHaloBlur` softens the halo of a dot into a glow. Without colors of its own the backdrop uses the color of the series, so it follows the theme.
 
 <ComponentPreview name="line-chart/sky" />
+
+Several backdrops add up. Here each curtain of light is one `LineBackdrop` with its own `center` and `radius`, over a night sky of its own, with stars as `children`.
+
+<ComponentPreview name="line-chart/aurora" />
+
+## Particle reveal {/* #particles */}
+
+`ParticleLine` brings a line in out of particles, in three ways: `assemble`, `comet` and `stardust`. `colors` paints the particles and the line.
+
+<ComponentPreview name="line-chart/particle-assemble" />
+
+<ComponentPreview name="line-chart/particle-comet" />
+
+<ComponentPreview name="line-chart/particle-stardust" />
 
 ## Two y axes {/* #dual-axis */}
 
@@ -225,6 +294,10 @@ Give each line the `yAxisId` of its axis and add a `YAxis` for each. The axis wi
 
 <ComponentPreview name="line-chart/band-series" />
 
+A hatched `Band` between two series shows the gap between this year and the last.
+
+<ComponentPreview name="line-chart/year-over-year" />
+
 `withBollingerBands` derives the edges from a series: its moving average and a number of standard deviations either side.
 
 <ComponentPreview name="line-chart/bollinger" />
@@ -240,6 +313,16 @@ Give each line the `yAxisId` of its axis and add a `YAxis` for each. The axis wi
 `ChartBrush` is a strip under the chart that is the control itself. Give it `data` and `dataKey` and it draws the whole series, 72 px high by default; the selection is hatched between two pill handles and what is outside it steps back. Drag a handle to resize the range, drag the selection to move it, or drag outside it to pick a new one. The handles are sliders, so they also move with the arrow keys, Home, End and Page Up and Down. Slice the data of the chart with the range: the chart tweens its y scale and its line to the rows in view. The strip runs from the start edge to the end edge.
 
 <ComponentPreview name="line-chart/brush" />
+
+`dataKey` also takes a list of keys: the strip draws every series on one scale.
+
+<ComponentPreview name="line-chart/trio-brush" />
+
+## Profit and loss {/* #profit-loss */}
+
+`ProfitLossLine` takes the place of a `Line` for values on both sides of zero. It colors each stretch by the sign of its values, and `ProfitLossLegend` under the chart brings one side forward while it is pointed at. Give the dashed line at zero with `highlightRowValues` of `Grid`, and `profitLossColor` gives the tooltip the color of the side.
+
+<ComponentPreview name="line-chart/profit-loss" />
 
 ## Loading {/* #loading */}
 
@@ -304,11 +387,19 @@ The other palettes are held at a lightness where a line reads at 3:1 or more aga
 
 <ComponentPreview name="line-chart/curves" />
 
+With `curve="linear"` the points are joined by straight lines.
+
+<ComponentPreview name="line-chart/linear" />
+
 ## Trend line {/* #trend */}
 
 `TrendLine` fits the least-squares line through a series and draws it from the first point to the last. Put it after the `Line` so it sits on top.
 
 <ComponentPreview name="line-chart/trend" />
+
+With `strokeStyle="gradient"` the trend line runs from `gradientStart` to `gradientEnd`, and `fadeEdges` softens its ends.
+
+<ComponentPreview name="line-chart/trend-gradient" />
 
 ## Reference area and line {/* #reference */}
 
@@ -316,11 +407,43 @@ The other palettes are held at a lightness where a line reads at 3:1 or more aga
 
 <ComponentPreview name="line-chart/reference" />
 
+A `pattern` hatches the range, and `axisLabelColor` colors the figures of the `YAxis` that fall inside it.
+
+<ComponentPreview name="line-chart/reference-pattern" />
+
 ## Markers and a callout {/* #annotations */}
 
 `ChartMarkers` puts a round badge at each date, with an icon and a `count` if it stands for several things. For a keyboard it is not a stop of its own: moving to the point of a marker with the arrow keys shows its title and description in the tooltip and reads them out, and Enter runs its `onClick`. With a pointer a badge can be pressed. `ChartCallout` ties a label to one point.
 
 <ComponentPreview name="line-chart/annotations" />
+
+## Backgrounds {/* #backgrounds */}
+
+`Background` lays a pattern behind the line in place of the grid: a diagonal hatch, or a field of dots that fades at its edges. `markerRing` sets a gap and a ring round each marker so it reads over the pattern. `Weekends` with `fade` hatches the weekends and fades them at the top and the bottom.
+
+<ComponentPreview name="line-chart/backdrop" />
+
+<ComponentPreview name="line-chart/dot-matrix" />
+
+<ComponentPreview name="line-chart/weekend-stripes" />
+
+## One ink {/* #monochrome */}
+
+With the text color for this period and the muted one for the last, the chart takes on any surface without a hue.
+
+<ComponentPreview name="line-chart/monochrome" />
+
+## Sparkline {/* #sparkline */}
+
+Without `Grid` and the axes, with a small `height` and `margin`, the chart fits a card or a row of a table and still answers the pointer and the keyboard.
+
+<ComponentPreview name="line-chart/sparkline" />
+
+## Your own indicator {/* #indicator */}
+
+`useActivePoint` gives the active point, so you can draw your own mark in a layer of the chart with `ChartPortal`. Here a beam of light rides on springs, and `showCrosshair={false}` turns the crosshair off.
+
+<ComponentPreview name="line-chart/custom-indicator" />
 
 ## On a card {/* #surface */}
 

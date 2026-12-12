@@ -124,6 +124,7 @@ const data = [
 | `showMarkers`          | `boolean`                                                                           | `false`             | علامة على كل نقطة.                                                                                                     |
 | `markerShape`          | `"circle" \| "square" \| "diamond" \| "triangle" \| "series"`                       | `"circle"`          | شكل العلامة. و`series` يعطي كل مساحة شكلها.                                                                            |
 | `markerSize`           | `number`                                                                            | `3.5`               | نصف قطر العلامة.                                                                                                       |
+| `markerRing`           | `boolean \| { gap, width }`                                                         | `false`             | فراغ وحلقة بلون السلسلة حول كل علامة لتُقرأ فوق النمط. وتكبر النشطة. و`gap` و`width` قيمتهما 2.                         |
 | `showValue`            | `boolean`                                                                           | `false`             | يكتب القيمة فوق بعض النقاط.                                                                                            |
 | `valueLabelMinCount`   | `number`                                                                            | `2`                 | أقل عدد تفضّله من القيم المكتوبة. والمساحة والتصادمات قد تخفضه.                                                         |
 | `valueLabelMaxCount`   | `number`                                                                            | بقدر ما يتسع        | أكبر عدد. و0 يخفيها كلها.                                                                                              |
@@ -162,6 +163,26 @@ const data = [
 سلسلتان، وشبكة، والمحوران، وتلميح يتبع المؤشر وأسهم لوحة المفاتيح، ومفتاح.
 
 <ComponentPreview name="area-chart/overview" />
+
+## التحديد والمنحنيات {/* #interactive */}
+
+الإيرادات مقابل التكاليف، مع التحديد بالسحب واختيار `curve`.
+
+<ComponentPreview name="area-chart/interactive" />
+
+## الدرج ومن دون خط {/* #step */}
+
+يُبقي `curve="step"` كل قيمة حتى التالية. ويترك `showLine={false}` التعبئة وحدها.
+
+<ComponentPreview name="area-chart/step" />
+
+<ComponentPreview name="area-chart/no-line" />
+
+## توهج متدرّج {/* #gradient-glow */}
+
+من دون شبكة، بـ `fillOpacity` قوية تنتهي إلى `gradientToOpacity={0}`، و`fadeEdges` عند الطرفين.
+
+<ComponentPreview name="area-chart/gradient-glow" />
 
 ## النقوش {/* #patterns */}
 
@@ -230,6 +251,26 @@ const data = [
 
 <ComponentPreview name="area-chart/overlays" />
 
+## المنطقة المرجعية {/* #reference */}
+
+تظلّل `ReferenceArea` مدى من القيم: بحواف متقطعة وأقواس `showMarkers`، أو مخططة بـ `pattern`، ويلوّن `axisLabelColor` أرقام المحور داخلها.
+
+<ComponentPreview name="area-chart/reference" />
+
+<ComponentPreview name="area-chart/reference-pattern" />
+
+## خط الاتجاه {/* #trend */}
+
+يمرّر `TrendLine` خطًا عبر السلسلة. ويدرّجه `strokeStyle="gradient"` بين لونين.
+
+<ComponentPreview name="area-chart/trend-gradient" />
+
+## رقم في بطاقة {/* #deployments */}
+
+رقم بارز فوق مساحة منقّطة، على بطاقة داكنة دائمًا، مع `ChartCallout` يسمّي نقاط التحوّل، وخط عند بداية السنة مرسوم عبر `ChartPortal`.
+
+<ComponentPreview name="area-chart/deployments" />
+
 ## التوقع {/* #projection */}
 
 تضيف `projectSeries` صفوفًا نحو هدف (`target`) أو على امتداد اتجاه، وعمودًا ثانيًا يبدأ من آخر صف حقيقي. ويرسم `ProjectionLine` التوقع مع مساحة تحته (`areaFill`) والهدف (`target`) وخطوطًا إرشادية عند التسليم وعند الالتقاء (`showGuides`) وقيمة نهايته (`showEndLabel`)، ويحلّق `TerminalMarker` آخر نقطة معلومة. ويتسع المحور الرأسي ليسع الهدف والأفق. والصفوف تمدّ المحور الأفقي، فلا يجتمع التوقع مع الفرشاة.
@@ -278,6 +319,14 @@ const data = [
 
 <ComponentPreview name="area-chart/background" />
 
+خطوط مائلة، وحقل نقاط مع علامة بحلقة على كل نقطة (`markerRing`)، وعطلة نهاية الأسبوع مخططة بـ `Weekends` مع `fade`.
+
+<ComponentPreview name="area-chart/backdrop" />
+
+<ComponentPreview name="area-chart/dot-matrix" />
+
+<ComponentPreview name="area-chart/weekend-stripes" />
+
 ## الإخفات {/* #fades */}
 
 `fadeBottom` يُخفت التعبئة على الجزء الأسفل من المساحة، و`fadeEdges` يُخفت التعبئة والخط عند الطرفين. و`start` هو حيث يبدأ الزمن: اليسار في صفحة إنجليزية واليمين في صفحة عربية.
@@ -308,6 +357,24 @@ const data = [
 `palette` واحدة من: `theme`، و`default` (النيلي والعنبري والأزرق المخضر والوردي والبنفسجي)، و`ocean` (الأزرق والسماوي)، و`sunset` (الأحمر والبرتقالي والأرجواني)، و`grove` (الأخضر والزيتوني)، أو `monochrome` (لون النص ودرجاته). تأخذ المساحة الأولى اللون الأول، وتعود السادسة إلى البداية. والتدرّج والنقش والتنقيط والخط والعلامات كلها تتبع لون المساحة.
 
 <ComponentPreview name="area-chart/palette" />
+
+## حبر واحد {/* #monochrome */}
+
+بلون النص للفترة الحالية ولونه الخافت للسابقة، يناسب الرسم أي سطح من دون صبغة.
+
+<ComponentPreview name="area-chart/monochrome" />
+
+## الخط المصغّر {/* #sparkline */}
+
+من دون `Grid` والمحاور، وبارتفاع `height` وهامش `margin` صغيرين، يناسب الرسم بطاقة أو صف جدول.
+
+<ComponentPreview name="area-chart/sparkline" />
+
+## مؤشرك الخاص {/* #indicator */}
+
+يعطي `useActivePoint` النقطة النشطة، فترسم علامتك في إحدى طبقات الرسم بـ `ChartPortal`، و`showCrosshair={false}` يوقف خط التقاطع.
+
+<ComponentPreview name="area-chart/custom-indicator" />
 
 ## إمكانية الوصول {/* #accessibility */}
 

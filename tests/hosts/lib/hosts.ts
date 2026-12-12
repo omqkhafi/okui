@@ -82,6 +82,8 @@ export const ITEMS = [
   "chart-projection",
   "chart-annotations",
   "chart-brush",
+  "chart-profit-loss",
+  "chart-particle-line",
   "bar-chart-core",
   "bar-chart",
   "pie-chart-core",

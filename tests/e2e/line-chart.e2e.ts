@@ -323,3 +323,19 @@ test("the brush strip is the control: a handle resizes the range, the selection 
   await page.keyboard.press("Home");
   await expect(start).toHaveAttribute("aria-valuenow", "0");
 });
+
+test("a marker ring goes round every point, and the legend of a profit and loss line dims the other side", async ({
+  page,
+}) => {
+  await open(page, "/en/docs/components/line-chart");
+
+  const ringed = page.locator("[data-slot=line-marker-ring]").first();
+  await ringed.scrollIntoViewIfNeeded();
+  await expect(ringed).toBeAttached();
+
+  const line = page.locator("[data-slot=chart-profit-loss]").first();
+  await line.scrollIntoViewIfNeeded();
+  const before = await line.innerHTML();
+  await page.locator("[data-slot=chart-profit-loss-legend]").first().getByText("Loss").hover();
+  await expect.poll(() => line.innerHTML()).not.toBe(before);
+});
