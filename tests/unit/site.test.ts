@@ -346,6 +346,8 @@ describe("navigation and search", () => {
         "/docs/components/line-chart",
         "/docs/components/area-chart",
         "/docs/components/bar-chart",
+        "/docs/components/radial-chart",
+        "/docs/components/ring-chart",
         "/docs/components/alert",
         "/docs/components/skeleton",
         "/docs/components/empty-state",

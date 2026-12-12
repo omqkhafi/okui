@@ -30,6 +30,8 @@ import {
   ChartColumnIcon,
   ChartAreaIcon,
   ChartLineData01Icon,
+  ChartRingIcon,
+  ChartRoseIcon,
   Grid02Icon,
   ImageCropIcon,
   InboxIcon,
@@ -136,6 +138,8 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/line-chart": ChartLineData01Icon,
   "/docs/components/area-chart": ChartAreaIcon,
   "/docs/components/bar-chart": ChartColumnIcon,
+  "/docs/components/radial-chart": ChartRoseIcon,
+  "/docs/components/ring-chart": ChartRingIcon,
   // Feedback
   "/docs/components/skeleton": LayoutListIcon,
   "/docs/components/empty-state": InboxIcon,
