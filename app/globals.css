@@ -5,6 +5,7 @@
 @import "tailwindcss";
 @import "../registry/okui/styles/foundation.css";
 @import "../registry/okui/styles/theme-neutral.css";
+@import "../registry/okui/styles/chart-tokens.css";
 
 /* Estedad (SIL OFL 1.1), self-hosted from public/fonts. It is the font of the docs site and the first
    name of the foundation's --ok-font-sans. A project that wants it loads it the same way.

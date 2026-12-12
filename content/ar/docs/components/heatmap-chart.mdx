@@ -1,0 +1,358 @@
+---
+title: مخطط الخريطة الحرارية
+description: يرسم مخطط الخريطة الحرارية النشاط يومًا بيوم شبكةً من أعمدة الأسابيع تنساب عند ظهورها، بألوان وأنماط للمستويات تضبطها، وأداة منبثقة تتبع المؤشر، ومفتاح ألوان يخفّت بقية المستويات، وجدول بيانات ونموذج لوحة مفاتيح لقارئات الشاشة.
+kind: component
+group: components
+order: 39.483
+category: charts
+status: beta
+item: heatmap-chart
+example: heatmap-chart/overview
+related:
+  - /docs/components/heatmap
+  - /docs/components/bar-chart
+  - /docs/components/line-chart
+---
+
+## الاستخدام {/* #usage */}
+
+مخطط الخريطة الحرارية لرسوم المساهمات وما شابهها من النشاط يومًا بيوم: عمود لكل أسبوع، ومربع لكل يوم، ولون يدل على مقدار ما حدث. تنساب الخانات أسبوعًا بعد أسبوع، وتتبع أداة منبثقة المؤشر، والإشارة إلى مستوى في مفتاح الألوان تُرجع بقية الأيام إلى الخلف.
+
+يثبّت تثبيت مخطط الخريطة الحرارية معه الأساس (Foundation) ونواة الرسم (Chart Core) وأنماط الرسم (Chart Patterns) ونواة مخطط الخريطة الحرارية، وهي ملف صغير `lib/okui/heatmap-chart-core.ts` فيه حساب التقويم والحركة، ويضيف `motion`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ثلاثة ملفات: `heatmap-chart.tsx` و`heatmap-chart-tooltip.tsx` و`heatmap-chart-legend.tsx`.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+وهو مبني من أجزاء. غلّف المخطط ومفتاح الألوان بـ`HeatmapInteractionProvider`، فيخفّت التمرير كليهما وتبقى الأداة المنبثقة متزامنة:
+
+```tsx
+import {
+  HeatmapCells,
+  HeatmapChart,
+  HeatmapInteractionBoundary,
+  HeatmapInteractionProvider,
+  HeatmapXAxis,
+  HeatmapYAxis,
+} from "@/components/okui/heatmap-chart";
+import { HeatmapLegend } from "@/components/okui/heatmap-chart-legend";
+import { HeatmapTooltip } from "@/components/okui/heatmap-chart-tooltip";
+
+const data = [
+  {
+    bin: 0,
+    bins: [
+      { bin: 0, count: 2, date: new Date(2024, 0, 1) },
+      { bin: 1, count: 0, date: new Date(2024, 0, 2) },
+      // one week column has 7 day bins
+    ],
+  },
+  // one column for each week
+];
+
+<HeatmapInteractionProvider>
+  <HeatmapInteractionBoundary>
+    <HeatmapChart data={data} layout="fluid" aria-label="Contributions over the year">
+      <HeatmapCells />
+      <HeatmapXAxis />
+      <HeatmapYAxis />
+      <HeatmapTooltip />
+    </HeatmapChart>
+    <HeatmapLegend />
+  </HeatmapInteractionBoundary>
+</HeatmapInteractionProvider>;
+```
+
+يقرأ المخطط اتجاه الصفحة ولغتها. ففي الصفحة العربية يكون الأسبوع الأول عند اليمين ويجري الزمن نحو اليسار، وتجلس أسماء الأيام على اليمين، وتنقلب الأداة المنبثقة، وتتبع الأسهم اتجاه القراءة، وتُكتب التواريخ والأعداد بالعربية بأرقام غربية. وحين لا تضبط `weekStartDay` تبدأ الشبكة بأول أيام الأسبوع في لغة الصفحة، وتُعاد البيانات التي هي تقويم حقيقي إلى أسابيع حقيقية.
+
+والشبكة نقطة توقف واحدة: الأعلى والأسفل ينقلان من يوم إلى يوم، واليمين واليسار من أسبوع إلى أسبوع، وHome وEnd ينتقلان إلى أول يوم وآخره، وEscape يخرج. واليوم الذي تصل إليه يظهر في الأداة المنبثقة ويُقرأ مع مستواه، ويبقى جدول بكل يوم في الصفحة لقارئ الشاشة.
+
+## الخريطة الحرارية أم مخطط الخريطة الحرارية {/* #difference */}
+
+كلاهما يرسم تقويم المساهمات. تأخذ [الخريطة الحرارية](/docs/components/heatmap) قائمة بسيطة من أيام `{ date, value }` وترسم شبكة CSS بفواصل الأشهر ومفتاحها وأداتها المنبثقة، مع درجات لون وأشكال ونقوش ومقياس متباعد وأيام تُختار. ويأخذ مخطط الخريطة الحرارية أعمدة أسابيع، ويرسم SVG تركّبه من أجزاء، ويضيف موجة الأعمدة والأداة المنبثقة الزنبركية ومفتاحًا يخفّت بقية المستويات وعنصرًا نائبًا للتحميل وفواصل أرباع السنة. استعمل الخريطة الحرارية لتقويم مكتنز أو لتقويم يختار المرء أيامًا فيه، واستعمل مخطط الخريطة الحرارية حين تكون الشبكة مخططًا إلى جانب مخططاتك الأخرى.
+
+## مرجع الواجهة {/* #api */}
+
+### HeatmapChart {/* #api-heatmap-chart */}
+
+الجذر. يقيس الشبكة ويبني الألوان ويمرّرها إلى الأجزاء.
+
+<PropsTable>
+
+| الخاصية                 | النوع                                  | الافتراضي                                    | الوصف                                                                                                          |
+| ----------------------- | -------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `data`                  | `HeatmapColumn[]`                      | بلا                                          | عمود لكل أسبوع أو فئة، وخانات صفوفه بداخله.                                                                    |
+| `aria-label`            | `string`                               | بلا                                          | اسم المخطط. هذا أو `aria-labelledby` مطلوب.                                                                    |
+| `xDomain`               | `[Date, Date]`                         | بلا                                          | المدى الزمني الظاهر. تُرسم أعمدة الأسابيع التي تتقاطع معه.                                                      |
+| `sizingColumnCount`     | `number`                               | بلا                                          | عدد الأعمدة التي تُقاس الخانات عليها حين يُضبط `xDomain`، فتحتفظ الخانة بحجمها أثناء التنقل في الزمن.            |
+| `layout`                | `"fluid" \| "fill"`                    | `"fluid"`                                    | `fluid` يحفظ ارتفاع الشبكة. و`fill` يقيس الخانات على العنصر الأب.                                              |
+| `margin`                | `Partial<{ top, end, bottom, start }>` | `{ top: 28, end: 16, bottom: 0, start: 40 }` | المساحة حول الرسم، بأطراف منطقية. وفي الصفحة العربية يكون `start` هو 60، لأن أسماء الأيام تُكتب كاملة.          |
+| `binSize`               | `number`                               | `0`                                          | حجم ثابت للخانة بالبكسل. و0 يقيس الخانات لتملأ المكان.                                                         |
+| `gap`                   | `number`                               | `2`                                          | المسافة بين الخانات بالبكسل.                                                                                   |
+| `colorScale`            | `(count) => string`                    | بلا                                          | لونك الخاص لعدد ما.                                                                                            |
+| `levelColors`           | خمسة ألوان                             | `--chart-scale-01` to `05`                   | ألوان المستوى الفارغ ومستويات النشاط الأربعة.                                                                  |
+| `levelStyles`           | خمسة أنماط                             | بلا                                          | لون ونمط اختياري لكل مستوى. ويغلب `levelColors`.                                                               |
+| `aspectRatio`           | `string`                               | بلا                                          | عرض الصندوق على ارتفاعه، كما في CSS.                                                                           |
+| `status`                | `"loading" \| "ready"`                 | `"ready"`                                    | `loading` يعرض شبكة نائبة.                                                                                     |
+| `loadingLabel`          | `string`                               | بلا                                          | كلمات فوق الشبكة أثناء التحميل.                                                                                |
+| `animationDuration`     | `number`                               | `1100`                                       | مدة انسياب موجة الأعمدة بالمللي ثانية حين لا يوجد `enterTransition`. وتتلاشى كل خانة وتستقر في 450 مللي ثانية. |
+| `enterTransition`       | `Transition`                           | انتقال مدته 1100 مللي ثانية                  | توقيت الانسياب: الانتقال المتدرج يعطي مدته ومنحناه، والزنبرك مدته.                                             |
+| `enterStaggerScale`     | `number`                               | `1`                                          | يضاعف مدة الانسياب.                                                                                            |
+| `revealSignature`       | `string`                               | `""`                                         | يعيد تشغيل الظهور حين يتغير.                                                                                   |
+| `animate`               | `boolean`                              | `true`                                       | يشغّل الظهور ونبض التحميل. ولا يعمل أيٌّ منهما لمن يطلب حركة أقل.                                                 |
+| `loadingOpacity`        | `number`                               | `1`                                          | عتامة الشبكة أثناء التحميل.                                                                                    |
+| `showLoadingCells`      | `boolean`                              | `true`                                       | ينبض بالخانات أثناء التحميل.                                                                                   |
+| `loadingCellMaxOpacity` | `number`                               | `0.85`                                       | أقوى ما تبلغه خانة التحميل في نبضها.                                                                           |
+| `loadingCellRandomness` | `number`                               | `1`                                          | نصيب الخانات التي تنبض، من 0 إلى 1.                                                                            |
+| `columnSeparators`      | `HeatmapSeparatorParsedConfig`         | بلا                                          | فراغات بين مجموعات الأعمدة دون عنصر `HeatmapSeparator`.                                                        |
+| `weekStartDay`          | `0` to `6`                             | لغة الصفحة                                   | الصف الأول من الشبكة، و0 هو الأحد. وحين يُعطى يدوّر صفوف كل عمود.                                                |
+| `dir`                   | `"auto" \| "ltr" \| "rtl"`             | `"auto"`                                     | يتبع الصفحة.                                                                                                   |
+| `locale`                | `string`                               | الصفحة                                       | لغة الأسماء والأرقام.                                                                                          |
+| `className`             | `string`                               | بلا                                          | صنف للصندوق الذي فيه المخطط.                                                                                   |
+
+</PropsTable>
+
+### HeatmapCells {/* #api-heatmap-cells */}
+
+يرسم الشبكة مع ظهورها وتخفيتها عند التمرير.
+
+<PropsTable>
+
+| الخاصية           | النوع                | الافتراضي | الوصف                                                               |
+| ----------------- | -------------------- | --------- | ------------------------------------------------------------------- |
+| `cornerRadius`    | `number`             | `2`       | نصف قطر زوايا الخانة.                                               |
+| `colorScale`      | `(count) => string`  | بلا       | لونك الخاص لعدد ما، فوق لون المخطط.                                 |
+| `inactiveOpacity` | `number`             | `0.3`     | عتامة بقية الخانات حين يُشار إلى واحدة.                              |
+| `inactiveScale`   | `number`             | `1`       | حجم بقية الخانات حين يُشار إلى واحدة.                                |
+| `activeScale`     | `number`             | `1`       | حجم الخانة المشار إليها. وحين تكون الثلاثة 1 يتوقف التخفيت.         |
+| `rowOpacity`      | `number \| number[]` | `1`       | عتامة كل صف حسب موضعه من الأعلى. انظر [عتامة الصفوف](#row-opacity). |
+| `interactive`     | `boolean`            | `true`    | التمرير بالمؤشر والتخفيت.                                           |
+| `hideGhostCells`  | `boolean`            | `true`    | يخفي أيام الشبكة التقويمية الواقعة خارج مداها.                      |
+
+</PropsTable>
+
+### HeatmapXAxis وHeatmapYAxis {/* #api-axes */}
+
+أسماء الأشهر فوق الشبكة وأسماء الأيام عند بدايتها. وتتبع أسماء الأيام `weekStartDay`.
+
+<PropsTable>
+
+| الخاصية       | النوع                      | الافتراضي | الوصف                                                                |
+| ------------- | -------------------------- | --------- | -------------------------------------------------------------------- |
+| `tickFilter`  | `"all" \| "odd" \| "even"` | `"odd"`   | أي الصفوف تُسمّى. لـ`HeatmapYAxis` وحده.                               |
+| `labelFormat` | `"full" \| "initial"`      | `"full"`  | الاسم، أو أقصر اسم لليوم. لـ`HeatmapYAxis` وحده.                     |
+| `rowOpacity`  | `number \| number[]`       | بلا       | عتامة اسم كل صف. أعطه قيمة `HeatmapCells` نفسها. للمحور الرأسي وحده. |
+| `className`   | `string`                   | بلا       | صنف للتسميات.                                                        |
+
+</PropsTable>
+
+### HeatmapLegend {/* #api-heatmap-legend */}
+
+مفتاح الألوان من أقل إلى أكثر. أعطه `levelStyles` نفسها التي للمخطط.
+
+<PropsTable>
+
+| الخاصية           | النوع                          | الافتراضي    | الوصف                                          |
+| ----------------- | ------------------------------ | ------------ | ---------------------------------------------- |
+| `lessLabel`       | `ReactNode`                    | "أقل"        | الكلمة قبل المربعات، بلغة الصفحة.              |
+| `moreLabel`       | `ReactNode`                    | "أكثر"       | الكلمة بعد المربعات.                           |
+| `cellSize`        | `number`                       | `11`         | حجم المربع بالبكسل.                            |
+| `gap`             | `number`                       | `2`          | المسافة بين المربعات.                          |
+| `cornerRadius`    | `number`                       | `2`          | نصف قطر زوايا المربع.                          |
+| `variant`         | `"swatches" \| "gradient"`     | `"swatches"` | مربعات منفصلة، أو شريط متصل واحد (ألوان صلبة). |
+| `gradientSpan`    | `number`                       | `5`          | عرض الشريط بعدد المربعات.                      |
+| `fontSize`        | `number`                       | بلا          | حجم الكلمات بالبكسل.                           |
+| `labelClassName`  | `string`                       | بلا          | صنف للكلمات.                                   |
+| `align`           | `"start" \| "center" \| "end"` | `"end"`      | موضع المفتاح في سطره.                          |
+| `levelStyles`     | خمسة أنماط                     | بلا          | ألوان المستويات وأنماطها.                      |
+| `colorScale`      | `(count) => string`            | بلا          | ألوانك الخاصة، دون `levelStyles`.              |
+| `inactiveOpacity` | `number`                       | `0.3`        | عتامة بقية المستويات حين ينشط أحدها.           |
+| `inactiveScale`   | `number`                       | `1`          | حجم بقية المستويات.                            |
+| `activeScale`     | `number`                       | `1`          | حجم المستوى النشط.                             |
+| `interactive`     | `boolean`                      | تلقائي       | يخفت مع المخطط. ويعمل داخل الموفّر.             |
+| `className`       | `string`                       | بلا          | صنف للسطر.                                     |
+
+</PropsTable>
+
+### HeatmapSeparator {/* #api-heatmap-separator */}
+
+خطوط بين مجموعات أعمدة الأسابيع، مع أسماء أرباع اختيارية.
+
+<PropsTable>
+
+| الخاصية           | النوع                            | الافتراضي       | الوصف                                                   |
+| ----------------- | -------------------------------- | --------------- | ------------------------------------------------------- |
+| `groupBy`         | `"every" \| "quarter"`           | `"every"`       | يجمع الأعمدة بعدد أو بربع السنة التقويمي.               |
+| `every`           | `number`                         | بلا             | خط قبل كل عمود رقمه من مضاعفات N، مع `groupBy="every"`. |
+| `spacing`         | `number`                         | `0`             | مسافة زائدة بين المجموعات، تباعد الخانات.               |
+| `startOffset`     | `number`                         | أعلى الرسم      | من أين يبدأ الخط، من أعلى المخطط.                       |
+| `labelOffset`     | `number`                         | `0`             | كم ينزل اسم الربع عن أعلى الخط.                         |
+| `showLabels`      | `boolean`                        | `false`         | يكتب أسماء الأرباع.                                     |
+| `labelFormat`     | `(quarter, startDate) => string` | "الربع 1"       | اسم الربع.                                              |
+| `labelClassName`  | `string`                         | بلا             | صنف لأسماء الأرباع.                                     |
+| `stroke`          | `string`                         | `var(--border)` | لون الخط دون `gradient`.                                |
+| `strokeStyle`     | `"solid" \| "dashed"`            | `"solid"`       | شكل الخط.                                               |
+| `strokeDasharray` | `string`                         | `"4,4"`         | شُرَط الخط المتقطع.                                       |
+| `strokeWidth`     | `number`                         | `1`             | عرض الخط.                                               |
+| `strokeOpacity`   | `number`                         | `1`             | يضاعف عتامة الخط أو كل نقطة في التدرج.                  |
+| `gradient`        | `HeatmapSeparatorGradient`       | بلا             | تلاشٍ رأسي على كل خط.                                    |
+| `paddingX`        | `number`                         | `0`             | نصف عرض الشريط الذي يقع فيه الخط.                       |
+| `paddingY`        | `number`                         | `0`             | مسافة تُترك تحت الخط.                                    |
+| `className`       | `string`                         | بلا             | صنف لمجموعة كل خط.                                      |
+
+</PropsTable>
+
+### HeatmapTooltip {/* #api-heatmap-tooltip */}
+
+التاريخ واليوم والعدد لليوم المشار إليه. تتلاشى ظهورًا، وتنتقل على زنبرك من خانة إلى خانة، وتنقلب قبل أن تخرج من المخطط، وتتلاشى اختفاءً. ومع تقليل الحركة تقفز دون تكبير.
+
+<PropsTable>
+
+| الخاصية           | النوع                        | الافتراضي                    | الوصف                                                                  |
+| ----------------- | ---------------------------- | ---------------------------- | ---------------------------------------------------------------------- |
+| `formatLabel`     | `(count, date) => ReactNode` | "3 مساهمات"                  | السطر تحت التاريخ.                                                     |
+| `showDelay`       | `number`                     | `0`                          | التأخير قبل ظهورها أول مرة، بالمللي ثانية. والانتقال بين الخانات فوري. |
+| `hideDelay`       | `number`                     | `120`                        | المهلة قبل أن تختفي، وهي تعبر الفراغ بين الخانات.                      |
+| `instant`         | `boolean`                    | `false`                      | تظهر وتتحرك وتختفي بلا حركة.                                           |
+| `damping`         | `number`                     | `20`                         | تخميد زنبرك التتبّع. و0 يقفز بين الخانات.                               |
+| `springConfig`    | `{ stiffness, damping }`     | بلا                          | زنبرك التتبّع نفسه. ويغلب `damping`.                                    |
+| `backgroundColor` | `string`                     | `--chart-tooltip-background` | خلفية اللوحة.                                                          |
+| `panelStyle`      | `CSSProperties`              | بلا                          | أنماط مضمّنة للوحة.                                                     |
+| `className`       | `string`                     | بلا                          | صنف للصندوق الذي تجلس فيه اللوحة.                                      |
+
+</PropsTable>
+
+### HeatmapChartLoading {/* #api-heatmap-chart-loading */}
+
+شبكة نائبة قائمة بذاتها، لحين لا تملك بعدُ البيانات التي تعطيها `HeatmapChart`. أعطها أعمدة بالأسابيع المنتظرة، وتُهمل أعدادها. وتأخذ `data` و`label` و`xDomain` و`margin` و`gap` و`cornerRadius` و`className` و`aria-label`.
+
+## مثال الاستخدام {/* #usage-example */}
+
+أسبوعا قسم الاستخدام.
+
+<ComponentPreview name="heatmap-chart/usage" />
+
+## الفواصل {/* #separators */}
+
+يرسم `HeatmapSeparator` خطًا بين مجموعات الأسابيع. تجلس أسماء الأرباع في أعلى خطوطها، لذا ترفع هذه الأمثلة الهامش العلوي وتضبط `startOffset` لتمنحها صفًا فوق الشبكة. خط متصل دون `gradient`:
+
+<ComponentPreview name="heatmap-chart/separator-solid" />
+
+والتدرج يليّن أعلى كل خط وأسفله:
+
+<ComponentPreview name="heatmap-chart/separator-gradient" />
+
+## أنماط المستويات ونقوشها {/* #level-styles */}
+
+تأخذ `levelStyles` خمسة عناصر، المستوى الفارغ والمستويات من 1 إلى 4، وتنسّق الخانات ومفتاح الألوان معًا. كل مستوى صلب أو يستعمل نقشًا جاهزًا (الافتراضي `"diagonal-up"`). اترك `patternColor` ليُشتق من لون المستوى، أو اضبطه على `var(--chart-scale-pattern-color)` لتأخذ لون السمة. والنقش يفرّق المستويات دون لون أيضًا.
+
+<ComponentPreview name="heatmap-chart/level-styles" />
+
+## صيغة البيانات {/* #data */}
+
+```tsx
+interface HeatmapBin {
+  bin: number; // row index, 0 to 6 for the days of a week
+  count: number; // activity level 0 to 4
+  date: Date;
+}
+
+interface HeatmapColumn {
+  bin: number; // column index, the week number
+  bins: HeatmapBin[];
+}
+```
+
+تقابل الأعداد خمسة مستويات: 0 فارغ، و1 إلى 4 نشاط متزايد، وما زاد يبقى في الرابع. ويعطي `getHeatmapContributionLevel(count)` مستوى العدد.
+
+## عتامة الصفوف {/* #row-opacity */}
+
+تضبط `rowOpacity` على `HeatmapCells` و`HeatmapYAxis` عتامة كل صف كما يُرسم، بعد `weekStartDay`، و0 هو الأعلى. أعط كليهما القيمة نفسها ليبقى الصف الخافت واسمه معًا. ومع `weekStartDay={1}` يكون الصفان 5 و6 السبت والأحد.
+
+```tsx
+const rowOpacity = [1, 1, 1, 1, 1, 0.35, 0.35]; // one entry for each row
+
+const weekendOpacity = buildHeatmapRowOpacity([5, 6], 0.35); // by row number
+const sameThing = buildHeatmapRowOpacity((row) => row >= 5, 0.35); // by rule
+
+buildHeatmapRowOpacity((row) => row % 2 === 0, 0.5); // every other row
+buildHeatmapRowOpacity((row) => row < 2, 0.5); // the first two rows
+
+<HeatmapCells rowOpacity={0.6} />; // every row
+```
+
+<ComponentPreview name="heatmap-chart/row-opacity" />
+
+## الاثنين أولًا مع تخفيف نهاية الأسبوع {/* #monday-first */}
+
+يمكن أن تبقى البيانات تبدأ بالأحد: `weekStartDay` يدوّر الصفوف المرسومة دون إعادة تشكيلها.
+
+<ComponentPreview name="heatmap-chart/monday-first" />
+
+## المعرض {/* #gallery */}
+
+نقش لكل مستوى، وخانات دائرية في مجموعات من ثلاثة عشر أسبوعًا.
+
+<ComponentPreview name="heatmap-chart/gallery" />
+
+## التحميل {/* #loading */}
+
+يعرض `status="loading"` شبكة نائبة تنبض خاناتها، وتلمع فوقها `loadingLabel`. وحين تصل البيانات يخبو النبض وتنساب الأسابيع.
+
+<ComponentPreview name="heatmap-chart/loading" />
+
+## مفتاح متدرج {/* #gradient-legend */}
+
+يرسم `variant="gradient"` شريطًا متصلًا واحدًا، منعكسًا في الصفحة من اليمين إلى اليسار.
+
+<ComponentPreview name="heatmap-chart/gradient-legend" />
+
+## سطرك في الأداة المنبثقة {/* #tooltip */}
+
+تكتب `formatLabel` السطر تحت التاريخ، وتكبّر `activeScale` اليوم المشار إليه.
+
+<ComponentPreview name="heatmap-chart/tooltip" />
+
+## داخل بطاقة {/* #in-card */}
+
+ليس للمخطط خلفية ولا حدّ ولا حشو خاص، فيأخذ في البطاقة ما لها.
+
+<ComponentPreview name="heatmap-chart/in-card" />
+
+## السمة {/* #theming */}
+
+المستويات الافتراضية هي `--chart-scale-01` إلى `--chart-scale-05`، وهي تتبع لون التمييز في السمة في الفاتح والداكن. غيّر المتغيرات لتغيّر كل مخطط يقرؤها، أو اضبط `levelColors` لمخطط واحد.
+
+## إمكانية الوصول {/* #accessibility */}
+
+المخطط مجموعة بالاسم الذي تعطيه، ونقطة توقف واحدة. رسمه مخفي عن التقنيات المساعدة، ويحلّ محله ما يحتاجه المرء: جملة تلخّص المجموع وعدد الأيام، وطريقة التنقل بالمفاتيح، وإعلان مهذّب لكل يوم بتاريخه وعدده ومستواه، وجدول فيه صف لكل يوم. ويُنطق المستوى دائمًا، والنقوش متاحة حين لا يكفي اللون وحده. ومع تقليل الحركة تُرسم الشبكة فورًا، وتسكن خانات التحميل، وتقفز الأداة المنبثقة.
+
+| المفتاح                   | الفعل                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------- |
+| `Tab`                     | يدخل المخطط ويقع على أول يوم.                                                     |
+| `ArrowUp`، `ArrowDown`    | اليوم السابق أو التالي، صعودًا ونزولًا في الأسبوع.                                  |
+| `ArrowRight`، `ArrowLeft` | الأسبوع التالي أو السابق، باتجاه القراءة (منعكسًا في الصفحة من اليمين إلى اليسار). |
+| `Home`، `End`             | أول يوم وآخر يوم.                                                                 |
+| `Escape`                  | يمسح اليوم والأداة المنبثقة.                                                      |
+
+## الاتجاه من اليمين لليسار {/* #rtl */}
+
+لا شيء تضبطه. ففي الصفحة من اليمين إلى اليسار يكون الأسبوع الأول عند الحافة اليمنى ويجري الزمن نحو اليسار، وتنقلب معه أسماء الأشهر والأيام ومفتاح الألوان والفواصل وأسماء الأرباع والأداة المنبثقة، وتتحرك الأسهم باتجاه القراءة. اضبط `dir` لفرض اتجاه. وتُكتب الأعداد بأرقام غربية، والتواريخ بالتقويم الميلادي.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### متى أستعمل مخطط الخريطة الحرارية؟ {/* #faq-1 */}
+
+استعمله للنشاط يومًا بيوم على مدى أشهر، كالإيداعات أو الدروس أو التمارين، حيث يهم نمط الأيام المزدحمة والهادئة أكثر من أي قيمة منفردة. ولمقارنة القيم بين الفئات استعمل الرسم البياني بالأعمدة.
+
+### من أين يأتي أول أيام الأسبوع؟ {/* #faq-2 */}
+
+من لغة الصفحة، فقد تبدأ صفحة عربية بيوم غير الذي تبدأ به صفحة إنجليزية. اضبط `weekStartDay` لتختاره بنفسك، مثل 1 للاثنين.
+
+### هل يعمل بالعربية؟ {/* #faq-3 */}
+
+نعم. تجري الشبكة من اليمين إلى اليسار، والأسماء والتواريخ بالعربية بأرقام غربية، وتتبع الأداة المنبثقة ومفتاح الألوان ولوحة المفاتيح اتجاه القراءة.
+
+### هل يمكن اختيار يوم؟ {/* #faq-4 */}
+
+مخطط الخريطة الحرارية يعرض الأيام ولا يختارها. وللأيام التي يختارها المرء استعمل مكوّن الخريطة الحرارية.

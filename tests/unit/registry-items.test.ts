@@ -78,6 +78,8 @@ describe("registry items", () => {
         "sankey-chart",
         "funnel-chart-core",
         "funnel-chart",
+        "heatmap-chart-core",
+        "heatmap-chart",
         "background",
         "chart-fills",
         "patterns",

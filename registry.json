@@ -3055,6 +3055,57 @@
       ]
     },
     {
+      "name": "heatmap-chart-core",
+      "type": "registry:lib",
+      "title": "Heatmap chart core",
+      "description": "The calendar, level, separator, skeleton and reveal math of the Heatmap chart, with no React.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": ["@okui/chart-fills"],
+      "files": [
+        {
+          "path": "registry/okui/lib/heatmap-chart-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/heatmap-chart-core.ts"
+        }
+      ]
+    },
+    {
+      "name": "heatmap-chart",
+      "type": "registry:component",
+      "title": "Heatmap chart",
+      "description": "A contribution calendar drawn as an SVG of week columns, from parts you compose: cells, month and weekday axes, quarter or every-N-week separators, a tooltip that follows the pointer and a Less to More legend. A column wave reveals it, a shimmering skeleton stands in while it loads, levels take colors or patterns, the arrow keys move day by day in reading direction and a data table holds the same numbers.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart-core",
+        "@okui/heatmap-chart-core",
+        "@okui/patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/heatmap-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/heatmap-chart.tsx"
+        },
+        {
+          "path": "registry/okui/components/heatmap-chart-tooltip.tsx",
+          "type": "registry:component",
+          "target": "components/okui/heatmap-chart-tooltip.tsx"
+        },
+        {
+          "path": "registry/okui/components/heatmap-chart-legend.tsx",
+          "type": "registry:component",
+          "target": "components/okui/heatmap-chart-legend.tsx"
+        }
+      ]
+    },
+    {
       "name": "heatmap",
       "type": "registry:component",
       "title": "Heatmap",

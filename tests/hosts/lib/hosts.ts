@@ -98,6 +98,8 @@ export const ITEMS = [
   "sankey-chart",
   "funnel-chart-core",
   "funnel-chart",
+  "heatmap-chart-core",
+  "heatmap-chart",
   "chart-fills",
   "patterns",
   "dither",
