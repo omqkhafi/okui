@@ -2366,6 +2366,10 @@
     background: var(--background);
     color: var(--foreground);
   }
+  /* A sky or a map is the whole picture, so it reaches the canvas's edges. */
+  .stage-canvas[data-full-view] {
+    padding: 0;
+  }
   /* The System | Custom switch of a chart preview: the series colors the chart reads (`--ok-series-N`),
      set on the canvas. System is the theme's chart colors and Custom the colorful `default` palette;
      tests/unit/chart-preview-colors.test.ts keeps both equal to chart-core's tables. */

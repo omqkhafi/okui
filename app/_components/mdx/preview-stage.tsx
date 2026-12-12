@@ -130,6 +130,7 @@ export function PreviewStage({
   collapsible,
   outcome = false,
   colorSwitch = false,
+  fullView = false,
 }: {
   locale: Locale;
   preview: ReactNode;
@@ -146,6 +147,8 @@ export function PreviewStage({
   outcome?: boolean;
   /** Shows the System | Custom switch of series colors, for a chart's first example. */
   colorSwitch?: boolean;
+  /** The example fills the canvas, with no padding around it. */
+  fullView?: boolean;
 }) {
   const m = siteMessages[locale];
   const settings = usePreviewSettings();
@@ -250,6 +253,7 @@ export function PreviewStage({
     // A canvas with colors of its own casts its shadows in their ink.
     "data-ok-scope": hasCustomColors(settings) ? "" : undefined,
     "data-chart-colors": colorSwitch ? chartColors : undefined,
+    "data-full-view": fullView ? "" : undefined,
     style:
       radius === DEFAULT_RADIUS
         ? undefined

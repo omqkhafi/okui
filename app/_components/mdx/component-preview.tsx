@@ -29,6 +29,10 @@ function hasColorSwitch(item: string, name: string): boolean {
   return (item.endsWith("-chart") || CHART_PARTS.test(item)) && !COLOR_EXAMPLES.test(name);
 }
 
+// Examples that draw a scene of their own, a sky or a map, fill the canvas edge to edge. A map with a
+// card or words around it keeps the canvas's padding.
+const FULL_VIEW = /^(line-chart\/sky$|choropleth-chart\/(?!analytics|interactive|in-card))/;
+
 // Runs an example live and shows the source of the same file. `name` is "<item>/<name>".
 export function ComponentPreview({
   name,
@@ -50,6 +54,7 @@ export function ComponentPreview({
       title={exampleFile(name, locale).split("/")[1]!}
       outcome={exampleHasOutcome(name, locale)}
       colorSwitch={hasColorSwitch(item, name)}
+      fullView={FULL_VIEW.test(name)}
       collapsible={source.split("\n").length > COLLAPSE_AFTER}
       preview={<LazyExample name={name} locale={locale} />}
       code={<CodeBlock code={source} lang="tsx" locale={locale} />}
