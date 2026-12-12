@@ -98,11 +98,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # a11y 266, field 96, separator 13, shape 8, estedad 6, tag-input 26, line-chart (not yet timed), area-chart (not yet timed), bar-chart (not yet timed), pie-chart (not yet timed), radar-chart (not yet timed), create 17, aeo (request API only, no browser; not yet timed)
+          # a11y 266, field 96, separator 13, shape 8, estedad 6, tag-input 26, line-chart (not yet timed), area-chart (not yet timed), bar-chart (not yet timed), pie-chart (not yet timed), radar-chart (not yet timed), sankey-chart (not yet timed), create 17, aeo (request API only, no browser; not yet timed)
           - id: a11y-field
             label: a11y, field, aeo
             dev: "off"
-            files: tests/e2e/a11y.e2e.ts tests/e2e/aeo.e2e.ts tests/e2e/colors.e2e.ts tests/e2e/create.e2e.ts tests/e2e/field.e2e.ts tests/e2e/separator.e2e.ts tests/e2e/shape.e2e.ts tests/e2e/estedad.e2e.ts tests/e2e/tag-input.e2e.ts tests/e2e/line-chart.e2e.ts tests/e2e/area-chart.e2e.ts tests/e2e/bar-chart.e2e.ts tests/e2e/pie-chart.e2e.ts tests/e2e/slider.e2e.ts tests/e2e/radar-chart.e2e.ts
+            files: tests/e2e/a11y.e2e.ts tests/e2e/aeo.e2e.ts tests/e2e/colors.e2e.ts tests/e2e/create.e2e.ts tests/e2e/field.e2e.ts tests/e2e/separator.e2e.ts tests/e2e/shape.e2e.ts tests/e2e/estedad.e2e.ts tests/e2e/tag-input.e2e.ts tests/e2e/line-chart.e2e.ts tests/e2e/area-chart.e2e.ts tests/e2e/bar-chart.e2e.ts tests/e2e/pie-chart.e2e.ts tests/e2e/slider.e2e.ts tests/e2e/radar-chart.e2e.ts tests/e2e/sankey-chart.e2e.ts
           # tooltip 251, avatar 74, badge 47, loader 35
           - id: tooltip-avatar
             label: tooltip, avatar

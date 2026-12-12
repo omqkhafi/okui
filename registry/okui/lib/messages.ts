@@ -782,6 +782,21 @@ export type Messages = {
   radarChartSummary: (series: number, metrics: number) => string;
   radarChartHint: string;
   radarChartNeedsName: string;
+  /** Sankey chart: what a screen reader is told about the chart, and the words of its data table and tooltip. */
+  sankeyChartName: string;
+  sankeyChartSummary: (nodes: number, links: number) => string;
+  sankeyChartHint: string;
+  sankeyChartNeedsName: string;
+  sankeyTableSource: string;
+  sankeyTableTarget: string;
+  sankeyTableValue: string;
+  /** The row of a node's tooltip, and the row of a flow's. */
+  sankeySessions: string;
+  sankeyFlow: string;
+  /** The figure written under a node's name: its count, formatted, and the number it is for the noun's form. */
+  sankeyNodeValue: (formatted: string, count: number) => string;
+  /** The name of a flow: where it leaves and where it enters, with an arrow that points along the reading direction. */
+  sankeyLinkTitle: (source: string, target: string) => string;
   dateBefore: (date: string) => string;
   dateAfter: (date: string) => string;
   timeBefore: (time: string) => string;
@@ -953,6 +968,30 @@ const arMetrics = (n: number) => {
   if (category === "two") return "مقياسين";
   if (category === "few") return `${arCount.format(n)} مقاييس`;
   return `${arCount.format(n)} مقياسًا`;
+};
+// The nouns of a Sankey chart: its nodes, its flows and the sessions that flow.
+const enNodes = (n: number) => `${enCount.format(n)} ${n === 1 ? "node" : "nodes"}`;
+const enFlows = (n: number) => `${enCount.format(n)} ${n === 1 ? "flow" : "flows"}`;
+const arNodes = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "عقدة واحدة";
+  if (category === "two") return "عقدتان";
+  if (category === "few") return `${arCount.format(n)} عقد`;
+  return `${arCount.format(n)} عقدة`;
+};
+const arFlows = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "تدفق واحد";
+  if (category === "two") return "تدفقان";
+  if (category === "few") return `${arCount.format(n)} تدفقات`;
+  return `${arCount.format(n)} تدفقًا`;
+};
+const arSessionsOf = (formatted: string, n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "جلسة واحدة";
+  if (category === "two") return "جلستان";
+  if (category === "few") return `${formatted} جلسات`;
+  return `${formatted} جلسة`;
 };
 const enList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
 // Arabic joins with a comma and a conjunction that attaches to the last word. Intl.ListFormat adds
@@ -1502,6 +1541,18 @@ export const en: Messages = {
   radarChartHint:
     "Use the arrow keys to move between the series, Home and End to jump to the ends, and Escape to leave.",
   radarChartNeedsName: "A radar chart needs a name: give it aria-label or aria-labelledby.",
+  sankeyChartName: "Sankey chart",
+  sankeyChartSummary: (nodes, links) => `Sankey chart: ${enNodes(nodes)} and ${enFlows(links)}.`,
+  sankeyChartHint:
+    "Use Up and Down to move between the nodes of a column, the arrow along the flow to follow its biggest flow, the arrow against it to go back, Home and End to jump to the ends, and Escape to leave.",
+  sankeyChartNeedsName: "A Sankey chart needs a name: give it aria-label or aria-labelledby.",
+  sankeyTableSource: "From",
+  sankeyTableTarget: "To",
+  sankeyTableValue: "Value",
+  sankeySessions: "Sessions",
+  sankeyFlow: "Flow",
+  sankeyNodeValue: (formatted, count) => `${formatted} ${count === 1 ? "session" : "sessions"}`,
+  sankeyLinkTitle: (source, target) => `${source} → ${target}`,
   dateBefore: (date) => `Choose a date on or after ${date}.`,
   dateAfter: (date) => `Choose a date on or before ${date}.`,
   timeBefore: (time) => `Choose a time at or after ${time}.`,
@@ -2235,6 +2286,18 @@ export const ar: Messages = {
   radarChartHint:
     "استخدم مفاتيح الأسهم للتنقل بين السلاسل، وHome وEnd للانتقال إلى الطرفين، وEscape للخروج.",
   radarChartNeedsName: "يحتاج الرسم البياني إلى اسم: أعطه aria-label أو aria-labelledby.",
+  sankeyChartName: "مخطط سانكي",
+  sankeyChartSummary: (nodes, links) => `مخطط سانكي: ${arNodes(nodes)} و${arFlows(links)}.`,
+  sankeyChartHint:
+    "استخدم السهمين الأعلى والأسفل للتنقل بين عقد العمود، والسهم في اتجاه التدفق لاتباع أكبر تدفق، والسهم المعاكس للرجوع، وHome وEnd للانتقال إلى الطرفين، وEscape للخروج.",
+  sankeyChartNeedsName: "يحتاج مخطط سانكي إلى اسم: أعطه aria-label أو aria-labelledby.",
+  sankeyTableSource: "من",
+  sankeyTableTarget: "إلى",
+  sankeyTableValue: "القيمة",
+  sankeySessions: "الجلسات",
+  sankeyFlow: "التدفق",
+  sankeyNodeValue: (formatted, count) => arSessionsOf(formatted, count),
+  sankeyLinkTitle: (source, target) => `${source} ← ${target}`,
   dateBefore: (date) => `اختر تاريخًا في ${date} أو بعده.`,
   dateAfter: (date) => `اختر تاريخًا في ${date} أو قبله.`,
   timeBefore: (time) => `اختر وقتًا في ${time} أو بعده.`,

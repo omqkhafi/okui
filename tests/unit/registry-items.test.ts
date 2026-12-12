@@ -74,6 +74,8 @@ describe("registry items", () => {
         "radial-chart-core",
         "radial-chart",
         "ring-chart",
+        "sankey-chart-core",
+        "sankey-chart",
         "background",
         "chart-fills",
         "patterns",

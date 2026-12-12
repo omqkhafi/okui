@@ -190,6 +190,8 @@ const chartFiles = [
   "registry/okui/components/chart-dither.tsx",
   "registry/okui/components/chart-patterns.tsx",
   "registry/okui/lib/area-chart-core.ts",
+  "registry/okui/components/sankey-chart.tsx",
+  "registry/okui/lib/sankey-core.ts",
   "registry/okui/lib/chart-fills.ts",
 ];
 
