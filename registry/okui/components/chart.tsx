@@ -5,6 +5,7 @@ import { Toggle as TogglePrimitive } from "@ui-sdk/react/toggle";
 import * as React from "react";
 import { createPortal } from "react-dom";
 
+import { CHART_GLASS_CLASS, ChartGlass } from "@/components/okui/chart-glass";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
@@ -15,8 +16,10 @@ import {
   useSpringNumber,
   useTickPresence,
   useTween,
+  PILL_SWELL,
+  trailingSpring,
 } from "@/lib/okui/chart-motion";
-import type { LoadPhase } from "@/lib/okui/chart-motion";
+import type { ChartSpring, LoadPhase } from "@/lib/okui/chart-motion";
 import {
   CHART_CHIP,
   CHART_FLOAT,
@@ -117,10 +120,20 @@ type ChartState = {
   selection: ChartSelection | null;
   /** The series a legend item or the pointer is on, so the others can step back. */
   focusKey: string | null;
+  /** Where the pointer is, in pixels from the physical left and top of the plot. */
+  pointer: { x: number; y: number } | null;
+  /** The value pill a crosshair draws on a y axis, so the labels under it step aside. */
+  valuePill: { yAxisId: string; y: number } | null;
 };
 
 function createStore() {
-  let state: ChartState = { active: null, selection: null, focusKey: null };
+  let state: ChartState = {
+    active: null,
+    selection: null,
+    focusKey: null,
+    pointer: null,
+    valuePill: null,
+  };
   const listeners = new Set<() => void>();
   return {
     get: () => state,
@@ -130,7 +143,11 @@ function createStore() {
         next.active?.index === state.active?.index &&
         next.active?.source === state.active?.source &&
         next.selection === state.selection &&
-        next.focusKey === state.focusKey;
+        next.focusKey === state.focusKey &&
+        next.pointer?.x === state.pointer?.x &&
+        next.pointer?.y === state.pointer?.y &&
+        next.valuePill?.y === state.valuePill?.y &&
+        next.valuePill?.yAxisId === state.valuePill?.yAxisId;
       if (same) return;
       state = next;
       for (const listener of listeners) listener();
@@ -165,19 +182,35 @@ type ChartPointRow = {
   text: string;
   /** Where the top of the series is, in pixels from the top of the plot, or `null`. */
   y: number | null;
+  /** For a range between two keys: where each of its edges is, in pixels from the top of the plot. */
+  edges?: Array<{ dataKey: string; y: number }>;
 };
 
-/** The row of the data that is active, with what to show for it. */
+/** A range between two keys of each row, listed in the tooltip as one value. */
+type ChartRange = {
+  lowerKey: string;
+  upperKey: string;
+  label: string;
+  color: string;
+  yAxisId: string;
+};
+
+/** A range of values on a y axis whose labels are drawn in `color`. An open end runs to the edge of the axis. */
+type ChartAxisTint = { yAxisId: string; low?: number; high?: number; color: string };
+
 /** A note pinned to a row: a marker or a callout. It shows in the tooltip, is read out with the point, and Enter runs it. */
 type ChartNote = {
   title: string;
   description?: string;
   /** Something drawn before the title in the tooltip: an icon or an emoji. */
   icon?: React.ReactNode;
+  /** Drawn in place of the title and the description in the tooltip. The title is still read out. */
+  content?: React.ReactNode;
   /** Run when Enter is pressed on the point it is pinned to, or the note's own marker is pressed. */
   onActivate?: () => void;
 };
 
+/** The row of the data that is active, with what to show for it. */
 type ChartPoint = {
   index: number;
   datum: Datum;
@@ -264,6 +297,12 @@ type ChartContextValue = {
   registerPill: () => () => void;
   /** Whether a tooltip draws a date pill. */
   pill: boolean;
+  /** Colors the y axis labels that fall in a range of values, for a reference area. `null` takes it away. */
+  registerTint: (id: string, tint: ChartAxisTint | null) => void;
+  /** The tints of the y axis labels. */
+  tints: ChartAxisTint[];
+  /** Lists a range between two keys in the tooltip, with a dot on each edge. `null` takes it away. */
+  registerRange: (id: string, range: ChartRange | null) => void;
   /** Pins notes to rows, each with its row index. Pass `null` to take them away. */
   registerNotes: (id: string, notes: Array<{ index: number; note: ChartNote }> | null) => void;
   store: Store;
@@ -297,6 +336,11 @@ function useChartSelection(): ChartSelection | null {
 /** The series the legend or pointer is on, so others can step back. */
 function useChartFocusKey(): string | null {
   return useChartState((state) => state.focusKey);
+}
+
+/** Where the pointer is over the plot, or `null`. It changes with every move, so only read it where it is drawn. */
+function useChartPointer(): { x: number; y: number } | null {
+  return useChartState((state) => state.pointer);
 }
 
 /** The point the pointer or keyboard is on, with its rows. */
@@ -607,6 +651,25 @@ function Chart(props: ChartProps) {
     }
     return byIndex;
   }, [noteSets]);
+  const [tintSets, setTintSets] = React.useState<Map<string, ChartAxisTint>>(() => new Map());
+  const registerTint = React.useCallback((id: string, tint: ChartAxisTint | null) => {
+    setTintSets((current) => {
+      const next = new Map(current);
+      if (tint) next.set(id, tint);
+      else next.delete(id);
+      return next;
+    });
+  }, []);
+  const tints = React.useMemo(() => [...tintSets.values()], [tintSets]);
+  const [rangeSets, setRangeSets] = React.useState<Map<string, ChartRange>>(() => new Map());
+  const registerRange = React.useCallback((id: string, range: ChartRange | null) => {
+    setRangeSets((current) => {
+      const next = new Map(current);
+      if (range) next.set(id, range);
+      else next.delete(id);
+      return next;
+    });
+  }, []);
   const [pills, setPills] = React.useState(0);
   const registerPill = React.useCallback(() => {
     setPills((count) => count + 1);
@@ -810,22 +873,47 @@ function Chart(props: ChartProps) {
         label: formatX(xValue, "label"),
         notes: notesByIndex.get(index) ?? [],
         x: positions[index] ?? 0,
-        rows: series.map((entry) => {
-          const value = columns[entry.dataKey]?.[index] ?? null;
-          const top = plotted[entry.dataKey]?.top[index] ?? null;
-          const scale = yScales[entry.yAxisId] ?? yScales[DEFAULT_Y_AXIS_ID];
-          return {
-            key: entry.dataKey,
-            label: entry.label,
-            color: entry.color,
-            kind: entry.kind,
-            marker: entry.marker,
-            dash: entry.dash,
-            value,
-            text: value === null ? messages.chartNoValue : formatValue(value, entry.dataKey),
-            y: top === null || !scale ? null : scale(top),
-          };
-        }),
+        rows: [
+          ...series.map((entry): ChartPointRow => {
+            const value = columns[entry.dataKey]?.[index] ?? null;
+            const top = plotted[entry.dataKey]?.top[index] ?? null;
+            const scale = yScales[entry.yAxisId] ?? yScales[DEFAULT_Y_AXIS_ID];
+            return {
+              key: entry.dataKey,
+              label: entry.label,
+              color: entry.color,
+              kind: entry.kind,
+              marker: entry.marker,
+              dash: entry.dash,
+              value,
+              text: value === null ? messages.chartNoValue : formatValue(value, entry.dataKey),
+              y: top === null || !scale ? null : scale(top),
+            };
+          }),
+          ...[...rangeSets.values()].flatMap((range): ChartPointRow[] => {
+            const low = readNumber(datum, range.lowerKey);
+            const high = readNumber(datum, range.upperKey);
+            const scale = yScales[range.yAxisId] ?? yScales[DEFAULT_Y_AXIS_ID];
+            if (low === null || high === null || !scale) return [];
+            return [
+              {
+                key: `range:${range.upperKey}:${range.lowerKey}`,
+                label: range.label,
+                color: range.color,
+                kind: "area",
+                marker: "square",
+                dash: undefined,
+                value: high,
+                text: `${formatValue(low, range.lowerKey)} – ${formatValue(high, range.upperKey)}`,
+                y: null,
+                edges: [
+                  { dataKey: range.upperKey, y: scale(high) },
+                  { dataKey: range.lowerKey, y: scale(low) },
+                ],
+              },
+            ];
+          }),
+        ],
       };
     },
     [
@@ -840,6 +928,7 @@ function Chart(props: ChartProps) {
       yScales,
       messages,
       formatValue,
+      rangeSets,
     ],
   );
 
@@ -874,6 +963,7 @@ function Chart(props: ChartProps) {
 
   const indexAt = (event: React.PointerEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
+    store.set({ pointer: { x: event.clientX - rect.left, y: event.clientY - rect.top } });
     return nearestIndex(latest.current.positions, event.clientX - rect.left);
   };
 
@@ -921,10 +1011,12 @@ function Chart(props: ChartProps) {
   function onPointerLeave(event: React.PointerEvent<HTMLDivElement>) {
     if (event.pointerType === "touch") return;
     if (store.get().selection?.dragging) return;
+    store.set({ pointer: null });
     if (store.get().active?.source === "pointer") activate(null, "pointer");
   }
   function onPointerCancel() {
     if (store.get().selection?.dragging) commitSelection(null);
+    store.set({ pointer: null });
     activate(null, "pointer");
   }
 
@@ -1001,7 +1093,11 @@ function Chart(props: ChartProps) {
           values,
         );
         return point.notes.length > 0
-          ? `${said} ${formatters.list(point.notes.map((note) => note.title))}`
+          ? `${said} ${formatters.list(
+              point.notes.map((note) =>
+                note.description ? `${note.title} ${note.description}` : note.title,
+              ),
+            )}`
           : said;
       }
     }
@@ -1073,6 +1169,9 @@ function Chart(props: ChartProps) {
     registerPill,
     pill: pills > 0,
     registerNotes,
+    registerTint,
+    tints,
+    registerRange,
     store,
   };
 
@@ -1336,7 +1435,7 @@ function DataTable() {
 
 // --- Grid ------------------------------------------------------------------------------------------
 
-type XTick = { x: number; label: string; index?: number };
+type XTick = { x: number; label: string; index?: number; value?: XValue };
 
 /**
  * The places along the x axis to label and to draw a vertical line, as `{ x, label }`. `data`
@@ -1350,7 +1449,7 @@ function useXTicks(count?: number, mode?: "data" | "domain"): XTick[] {
     if (mode === "domain" && xScale && xKind !== "band") {
       return xScale.ticks(wanted).map((value) => {
         const original = value instanceof Date ? value : Number(value);
-        return { x: xScale(original as never), label: formatX(original, "tick") };
+        return { x: xScale(original as never), label: formatX(original, "tick"), value: original };
       });
     }
     return dataTickIndexes(data.length, wanted).map((index) => ({
@@ -1370,15 +1469,38 @@ type GridProps = {
   yAxisId?: string;
   numTicksRows?: number;
   numTicksColumns?: number;
+  /** The y values of the horizontal lines. It wins over `numTicksRows`. */
+  rowTickValues?: number[];
+  /** The color of the lines. The border color of the theme by default. */
+  stroke?: string;
+  strokeOpacity?: number;
+  strokeWidth?: number;
   /** The lines pulse with the placeholder while the chart is loading. On by default. */
   shimmer?: boolean;
   /** A dash pattern for the lines, such as `"4 4"`. It is solid by default. */
   strokeDasharray?: string;
   /** Values on the y axis to draw stronger, such as `[0]` for the break-even line. */
   highlightRowValues?: number[];
+  highlightRowStroke?: string;
+  highlightRowStrokeOpacity?: number;
+  highlightRowStrokeWidth?: number;
+  highlightRowStrokeDasharray?: string;
   /** The lines fade out toward both ends instead of stopping. Off by default. */
   fadeEdges?: boolean;
+  /** The horizontal lines fade toward both ends. It follows `fadeEdges`. */
+  fadeHorizontal?: boolean;
+  /** The vertical lines fade toward both ends. It follows `fadeEdges`. */
+  fadeVertical?: boolean;
+  /** Leaves out the first and the last horizontal line. */
+  hideHorizontalEdgeLines?: boolean;
+  /** Leaves out the first and the last vertical line. */
+  hideVerticalEdgeLines?: boolean;
 };
+
+/** Drops the first and the last of a list of ticks, when there is something between them. */
+function inner<T>(ticks: readonly T[], hide: boolean): T[] {
+  return hide && ticks.length > 2 ? ticks.slice(1, -1) : [...ticks];
+}
 
 /**
  * The surface of a chart is the `Card`: its radius, edge, padding of 16 px (the `sm` size) and text color,
@@ -1391,15 +1513,25 @@ const CHART_SURFACE_LOOK = {
   bare: "border-transparent bg-transparent shadow-none",
 } as const;
 
-// A stroke that is clear at both ends and the border color, at full strength between. A line has no height, so the
+// A stroke that is clear at both ends and the line color, at full strength between. A line has no height, so the
 // gradient is in the plot's own units, not the line's box.
-function FadeGradient({ id, x2 = 0, y2 = 0 }: { id: string; x2?: number; y2?: number }) {
+function FadeGradient({
+  id,
+  color,
+  x2 = 0,
+  y2 = 0,
+}: {
+  id: string;
+  color: string;
+  x2?: number;
+  y2?: number;
+}) {
   return (
     <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={x2} y2={y2}>
-      <stop offset={0} style={{ stopColor: "var(--chart-grid, var(--border))", stopOpacity: 0 }} />
-      <stop offset={0.1} style={{ stopColor: "var(--chart-grid, var(--border))" }} />
-      <stop offset={0.9} style={{ stopColor: "var(--chart-grid, var(--border))" }} />
-      <stop offset={1} style={{ stopColor: "var(--chart-grid, var(--border))", stopOpacity: 0 }} />
+      <stop offset={0} style={{ stopColor: color, stopOpacity: 0 }} />
+      <stop offset={0.1} style={{ stopColor: color }} />
+      <stop offset={0.9} style={{ stopColor: color }} />
+      <stop offset={1} style={{ stopColor: color, stopOpacity: 0 }} />
     </linearGradient>
   );
 }
@@ -1409,6 +1541,8 @@ function GridRow({
   y,
   width,
   stroke,
+  strokeOpacity,
+  strokeWidth,
   dasharray,
   gone,
   fresh,
@@ -1416,6 +1550,8 @@ function GridRow({
   y: number;
   width: number;
   stroke: string;
+  strokeOpacity: number;
+  strokeWidth: number;
   dasharray: string | undefined;
   gone: boolean;
   fresh: boolean;
@@ -1428,6 +1564,8 @@ function GridRow({
       y1={y}
       y2={y}
       stroke={stroke}
+      strokeOpacity={strokeOpacity}
+      strokeWidth={strokeWidth}
       strokeDasharray={dasharray}
       style={{
         opacity: gone || !armed ? 0 : 1,
@@ -1445,19 +1583,34 @@ function Grid({
   yAxisId = DEFAULT_Y_AXIS_ID,
   numTicksRows,
   numTicksColumns,
+  rowTickValues,
+  stroke = "var(--chart-grid, var(--border))",
+  strokeOpacity = 1,
+  strokeWidth = 1,
   strokeDasharray,
   highlightRowValues,
+  highlightRowStroke = "var(--chart-foreground-muted, var(--muted-foreground))",
+  highlightRowStrokeOpacity = 1,
+  highlightRowStrokeWidth = 1,
+  highlightRowStrokeDasharray,
   fadeEdges = false,
+  fadeHorizontal = fadeEdges,
+  fadeVertical = fadeEdges,
+  hideHorizontalEdgeLines = false,
+  hideVerticalEdgeLines = false,
   shimmer = true,
 }: GridProps) {
   const { yScales, yTargets, innerWidth, innerHeight, revealed, loading } = useChart();
   const fadeId = React.useId();
-  const across = fadeEdges ? `url(#${fadeId}-across)` : "var(--chart-grid, var(--border))";
-  const down = fadeEdges ? `url(#${fadeId}-down)` : "var(--chart-grid, var(--border))";
-  const columns = useXTicks(numTicksColumns, "data");
+  const across = fadeHorizontal ? `url(#${fadeId}-across)` : stroke;
+  const down = fadeVertical ? `url(#${fadeId}-down)` : stroke;
+  const columns = inner(useXTicks(numTicksColumns, "data"), hideVerticalEdgeLines);
   const domain = yTargets[yAxisId] ?? yTargets[DEFAULT_Y_AXIS_ID]!;
   const scale = yScales[yAxisId] ?? yScales[DEFAULT_Y_AXIS_ID]!;
-  const rows = yTicks(domain, numTicksRows ?? tickCount(innerHeight, 44));
+  const rows = inner(
+    rowTickValues ?? yTicks(domain, numTicksRows ?? tickCount(innerHeight, 44)),
+    hideHorizontalEdgeLines,
+  );
   // Lines of a rescaled axis fade out and in while they slide to their new places.
   const presence = useTickPresence(rows, revealed);
   const lines = [...rows, ...presence.leaving];
@@ -1469,10 +1622,10 @@ function Grid({
         shapeRendering="crispEdges"
         className={shimmer && loading ? "animate-pulse motion-reduce:animate-none" : undefined}
       >
-        {fadeEdges ? (
+        {fadeHorizontal || fadeVertical ? (
           <defs>
-            <FadeGradient id={`${fadeId}-across`} x2={innerWidth} />
-            <FadeGradient id={`${fadeId}-down`} y2={innerHeight} />
+            <FadeGradient id={`${fadeId}-across`} color={stroke} x2={innerWidth} />
+            <FadeGradient id={`${fadeId}-down`} color={stroke} y2={innerHeight} />
           </defs>
         ) : null}
         {horizontal
@@ -1482,6 +1635,8 @@ function Grid({
                 y={scale(tick)}
                 width={innerWidth}
                 stroke={across}
+                strokeOpacity={strokeOpacity}
+                strokeWidth={strokeWidth}
                 dasharray={strokeDasharray}
                 gone={!rows.includes(tick)}
                 fresh={presence.entering.includes(tick)}
@@ -1497,6 +1652,8 @@ function Grid({
                 y1={0}
                 y2={innerHeight}
                 stroke={down}
+                strokeOpacity={strokeOpacity}
+                strokeWidth={strokeWidth}
                 strokeDasharray={strokeDasharray}
               />
             ))
@@ -1504,11 +1661,15 @@ function Grid({
         {highlightRowValues?.map((tick) => (
           <line
             key={`h${tick}`}
+            data-slot="chart-grid-highlight"
             x1={0}
             x2={innerWidth}
             y1={scale(tick)}
             y2={scale(tick)}
-            stroke="var(--chart-crosshair, var(--border-strong))"
+            stroke={highlightRowStroke}
+            strokeOpacity={highlightRowStrokeOpacity}
+            strokeWidth={highlightRowStrokeWidth}
+            strokeDasharray={highlightRowStrokeDasharray}
           />
         ))}
       </g>
@@ -1549,20 +1710,48 @@ function ChartAnchor({
   );
 }
 
+/** A number of labels, or one for each width of the chart: `sm` from 640 pixels, `md` 768, `lg` 1024, `xl` 1280. */
+type ChartLabelCount =
+  | number
+  | { base?: number; sm?: number; md?: number; lg?: number; xl?: number };
+
+function labelCount(count: ChartLabelCount | undefined, width: number): number | undefined {
+  if (count === undefined || typeof count === "number") return count;
+  const steps = [
+    [1280, count.xl],
+    [1024, count.lg],
+    [768, count.md],
+    [640, count.sm],
+    [0, count.base],
+  ] as const;
+  return steps.find(([from, value]) => width >= from && value !== undefined)?.[1];
+}
+
 type XAxisProps = {
-  /** How many labels. By default as many as fit. */
-  numTicks?: number;
+  /** How many labels, or how many at each width of the chart. By default as many as fit. */
+  numTicks?: ChartLabelCount;
   /** `data` labels rows of the data, so a label is under a point. `domain` labels round values of a continuous axis. */
   tickMode?: "data" | "domain";
   /** How an x value is written on the axis. */
   format?: (value: XValue) => string;
+  /** A label for each row of the data, in place of the written x value. */
+  labels?: string[];
   /**
-   * How the labels react to the pointer. `fade` hides the ones under the date pill and fades them back in beside it;
-   * `none` leaves them. `auto` is `fade` while a tooltip draws a date pill.
+   * How the labels react to the pointer. `fade` hides the ones under the date pill and fades them back in beside it,
+   * `highlight` darkens the ones near the pointer, and `none` leaves them. `auto` is `fade` while a tooltip draws a
+   * date pill and `highlight` otherwise.
    */
-  hoverEffect?: "auto" | "fade" | "none";
-  /** Half the width of the date pill in pixels, the stretch where labels are hidden. It is 50 by default. */
-  pillHalfWidth?: number;
+  hoverEffect?: "auto" | "fade" | "highlight" | "none";
+  /** With `fade`, half the width of the date pill in pixels: the stretch where labels are hidden. It is 50 by default. */
+  tickerHalfWidth?: number;
+  /** With `highlight`, the color of the label of the active row. */
+  activeLabelColor?: string;
+  /** With `highlight`, the color labels near the pointer move toward. It follows `activeLabelColor`. */
+  nearbyLabelColor?: string;
+  /** With `highlight`, how far in pixels from the pointer the color reaches. It is 80 by default. */
+  highlightRadius?: number;
+  /** A class for each label. */
+  labelClassName?: string;
 };
 
 const X_AXIS_ROOM = 28;
@@ -1577,45 +1766,99 @@ function labelOpacity(x: number, crosshair: number | null, half = 50): number {
   return 1;
 }
 
+/** The color of a label near the pointer: full on the active row, mixed by its distance beside it. */
+function labelHighlight(
+  active: boolean,
+  x: number,
+  crosshair: number | null,
+  radius: number,
+  activeColor: string,
+  nearbyColor: string,
+): string | undefined {
+  if (crosshair === null) return undefined;
+  if (active) return activeColor;
+  if (radius <= 0) return undefined;
+  const strength = Math.round(Math.max(0, 1 - Math.abs(x - crosshair) / radius) * 100);
+  return strength > 0
+    ? `color-mix(in oklab, ${nearbyColor} ${strength}%, var(--chart-label, var(--muted-foreground)))`
+    : undefined;
+}
+
 /** The labels under the plot. They run from the start edge to the end edge, and are read in the language of the page. */
 function XAxis({
   numTicks,
-  tickMode,
+  tickMode = "data",
   format,
+  labels,
   hoverEffect = "auto",
-  pillHalfWidth = 50,
+  tickerHalfWidth = 50,
+  activeLabelColor = "var(--chart-foreground, var(--foreground))",
+  nearbyLabelColor = activeLabelColor,
+  highlightRadius = 80,
+  labelClassName,
 }: XAxisProps) {
-  const { registerInset, box, innerHeight, inline, xKind, xValues, ready, pill, positions } =
-    useChart();
+  const {
+    registerInset,
+    box,
+    width,
+    innerHeight,
+    inline,
+    xValues,
+    formatX,
+    ready,
+    pill,
+    positions,
+  } = useChart();
   const active = useChartActive();
   const crosshair = active ? (positions[active.index] ?? null) : null;
-  const fading = hoverEffect === "fade" || (hoverEffect === "auto" && pill);
+  const effect = hoverEffect === "auto" ? (pill ? "fade" : "highlight") : hoverEffect;
   const id = React.useId();
   React.useEffect(() => registerInset(id, "bottom", X_AXIS_ROOM), [registerInset, id]);
-  const mode = tickMode ?? (xKind === "time" ? "data" : "data");
-  const ticks = useXTicks(numTicks, mode);
+  const ticks = useXTicks(labelCount(numTicks, width), tickMode);
   if (!ready) return null;
+  const write = (index: number) =>
+    labels?.[index] ?? (format ? format(xValues[index]!) : formatX(xValues[index]!, "tick"));
+  const activeText = active ? write(active.index) : null;
   return (
     <ChartPortal slot="html">
       <div aria-hidden="true" data-slot="chart-x-axis">
-        {ticks.map((tick) => (
-          <ChartAnchor
-            key={`${tick.x}-${tick.label}`}
-            inline={inline(tick.x)}
-            top={box.y + innerHeight + 10}
-            align="center"
-          >
-            <bdi
-              className={AXIS_LABEL}
-              style={{
-                opacity: fading ? labelOpacity(tick.x, crosshair, pillHalfWidth) : 1,
-                transition: "opacity 0.4s ease-in-out",
-              }}
+        {ticks.map((tick) => {
+          const text =
+            tick.index !== undefined
+              ? write(tick.index)
+              : format && tick.value !== undefined
+                ? format(tick.value)
+                : tick.label;
+          return (
+            <ChartAnchor
+              key={`${tick.x}-${tick.label}`}
+              inline={inline(tick.x)}
+              top={box.y + innerHeight + 10}
+              align="center"
             >
-              {format && tick.index !== undefined ? format(xValues[tick.index]!) : tick.label}
-            </bdi>
-          </ChartAnchor>
-        ))}
+              <bdi
+                className={cn(AXIS_LABEL, labelClassName)}
+                style={{
+                  opacity: effect === "fade" ? labelOpacity(tick.x, crosshair, tickerHalfWidth) : 1,
+                  color:
+                    effect === "highlight"
+                      ? labelHighlight(
+                          text === activeText,
+                          tick.x,
+                          crosshair,
+                          highlightRadius,
+                          activeLabelColor,
+                          nearbyLabelColor,
+                        )
+                      : undefined,
+                  transition: "opacity 0.4s ease-in-out, color 0.2s ease-out",
+                }}
+              >
+                {text}
+              </bdi>
+            </ChartAnchor>
+          );
+        })}
       </div>
     </ChartPortal>
   );
@@ -1655,10 +1898,21 @@ type YAxisProps = {
   numTicks?: number;
   /** How a tick is written. */
   format?: (value: number) => string;
+  /** The same as `format`. */
+  formatValue?: (value: number) => string;
+  /** Writes large numbers short, such as 1.5K for 1500. On by default. */
+  formatLargeNumbers?: boolean;
 };
 
 /** The value labels beside the plot, at the start edge or the end edge. Two axes make a chart with two scales. */
-function YAxis({ yAxisId = DEFAULT_Y_AXIS_ID, orientation, numTicks, format }: YAxisProps) {
+function YAxis({
+  yAxisId = DEFAULT_Y_AXIS_ID,
+  orientation,
+  numTicks,
+  format,
+  formatValue,
+  formatLargeNumbers = true,
+}: YAxisProps) {
   const {
     registerInset,
     yScales,
@@ -1671,7 +1925,9 @@ function YAxis({ yAxisId = DEFAULT_Y_AXIS_ID, orientation, numTicks, format }: Y
     stackMode,
     allSeries,
     revealed,
+    tints,
   } = useChart();
+  const valuePill = useChartState((state) => state.valuePill);
   const id = React.useId();
   const side = orientation ?? (yAxisId === "end" ? "end" : "start");
   const domain = yTargets[yAxisId] ?? yTargets[DEFAULT_Y_AXIS_ID]!;
@@ -1679,7 +1935,22 @@ function YAxis({ yAxisId = DEFAULT_Y_AXIS_ID, orientation, numTicks, format }: Y
   const percent =
     stackMode === "percent" &&
     allSeries.some((entry) => entry.yAxisId === yAxisId && entry.stackId !== undefined);
-  const write = format ?? (percent ? formatters.percent : formatters.compact);
+  const write =
+    format ??
+    formatValue ??
+    (percent ? formatters.percent : formatLargeNumbers ? formatters.compact : formatters.number);
+  const tintOf = (tick: number) =>
+    tints.find(
+      (tint) =>
+        tint.yAxisId === yAxisId &&
+        tick >= (tint.low ?? Number.NEGATIVE_INFINITY) &&
+        tick <= (tint.high ?? Number.POSITIVE_INFINITY),
+    )?.color;
+  // A label hides under the value pill of a crosshair on this axis and fades back in beside it.
+  const clear = (tick: number) =>
+    valuePill?.yAxisId === yAxisId
+      ? Math.min(1, Math.max(0, (Math.abs(scale(tick) - valuePill.y) - 16) / 20))
+      : 1;
   const ticks = yTicks(domain, numTicks ?? tickCount(innerHeight, 44));
   // The labels of a rescaled axis: the old ones fade out where they slide to, the new ones cascade in.
   const presence = useTickPresence(ticks, revealed);
@@ -1705,7 +1976,15 @@ function YAxis({ yAxisId = DEFAULT_Y_AXIS_ID, orientation, numTicks, format }: Y
             align={side === "start" ? "end" : "start"}
           >
             <Fade show={!gone} animateIn={entering >= 0} delay={Math.max(0, entering) * 40}>
-              <bdi dir="ltr" className={AXIS_LABEL}>
+              <bdi
+                dir="ltr"
+                className={AXIS_LABEL}
+                style={{
+                  color: tintOf(tick),
+                  opacity: clear(tick),
+                  transition: "opacity 0.4s ease-in-out",
+                }}
+              >
                 {text}
               </bdi>
             </Fade>
@@ -1826,6 +2105,12 @@ function RollingText({ text, className }: { text: string; className?: string }) 
   );
 }
 
+/** A row you write yourself for the panel of a tooltip. */
+type ChartTooltipRow = { key?: string; color: string; label: string; value: string | number };
+
+/** How the date pill swells with speed: its growth, its extra stretch along the way, and the speed that counts as full. */
+type ChartPillVelocity = { scale?: number; stretch?: number; maxVelocity?: number };
+
 type ChartTooltipProps = {
   /** A vertical line at the active point. On by default. */
   showCrosshair?: boolean;
@@ -1837,31 +2122,82 @@ type ChartTooltipProps = {
   indicatorFadeEdges?: "both" | "top" | "bottom" | "none";
   /** How much of the crosshair the fade takes at each end, as a share of its height from 0 to 50. It is 25 by default. */
   indicatorFadeLength?: number;
-  /** The color of the crosshair. The strong border of the theme by default. */
-  indicatorColor?: string;
+  /** The color of the crosshair, or one for each point. The strong border of the theme by default. */
+  indicatorColor?: string | ((point: ChartPoint) => string);
   /** The color the crosshair ramps to at its bottom, from `indicatorColor` at the top. */
   indicatorEndColor?: string;
   /** A dash pattern for the crosshair, such as `"4 4"`. It is solid by default. */
   indicatorDasharray?: string;
   /** Where the crosshair ends: `plot` runs the full height, `point` stops at the lowest dot. */
   indicatorEnd?: "plot" | "point";
+  /** A filled `dot` with a soft ring round it, the default, or an outlined `ring`. */
+  dotVariant?: "dot" | "ring";
+  /** The radius of a dot, or half the side of a ring, in pixels. It is 4 by default. */
+  dotSize?: number;
+  /** Multiplies `dotSize`. */
+  dotScale?: number;
+  /** The radius of the soft ring round a dot, as a multiple of its size. It is 2.25 by default. */
+  dotHaloScale?: number;
   /** A soft ring round each dot. On by default. */
   showHalo?: boolean;
   /** Blurs the ring into a glow, in pixels. It is 0 by default. */
   dotHaloBlur?: number;
   /** The opacity of the ring, from 0 to 1. It is 0.18 by default. */
   dotHaloOpacity?: number;
-  /** The fill of a dot. The color of its series by default. */
-  dotColor?: string;
+  /** The corner radius of a `ring`, as a share of its side: 0 is a square and 0.5 a circle. It is 0.25 by default. */
+  dotRadiusFraction?: number;
+  /** The width of a `ring`, or of the outline round a `dot`. It is 1.5 for a ring and 2 for a dot. */
+  dotStrokeWidth?: number;
+  /** The fill of a dot, or one for each row. The color of its series by default. */
+  dotColor?: string | ((point: ChartPoint, row: ChartPointRow) => string);
   /** A pill on the x axis, under the active point, with its x value rolling as it moves. Off by default. */
   showDatePill?: boolean;
+  /** `roll` slides in the words and digits that change, and `static` swaps the text. A chart with more than 60 rows is `static`. */
+  datePillAnimation?: "roll" | "static";
+  /** `solid`, the default, or `glass`, which bends what is behind it. */
+  datePillVariant?: "solid" | "glass";
+  /** The pill grows and stretches as it moves fast, and settles when it stops. */
+  datePillVelocity?: boolean | ChartPillVelocity;
+  datePillClassName?: string;
+  datePillStyle?: React.CSSProperties;
+  /** Draws your own pill, still placed under the crosshair. */
+  datePill?: (props: { label: string; index: number; point: Datum }) => React.ReactNode;
+  /** A label for each row of the data, for the date pill. */
+  dateLabels?: string[];
+  /** The spring of the crosshair, the dots and the pill. */
+  springConfig?: ChartSpring;
+  /** The panel moves with the crosshair, on the same spring. It does so unless `damping` or `boxSpringConfig` is set. */
+  matchCrosshair?: boolean;
+  /** How much the panel trails the crosshair: from 0, which jumps, to 100, which is loose. */
+  damping?: number;
+  /** The spring of the panel. */
+  boxSpringConfig?: ChartSpring;
+  /** The panel fades out when the pointer leaves. On by default; reduced motion skips it. */
+  exit?: boolean;
+  /** The panel eases to its new size when what it holds changes. Off by default; reduced motion skips it. */
+  animateSize?: boolean;
   /** Pixels between the top of the plot and the panel. By default the panel clears the markers when there are any. */
   topOffset?: number;
+  /** A class for the panel. */
+  className?: string;
+  /** Inline styles for the panel. */
+  panelStyle?: React.CSSProperties;
+  /** The background of the panel. */
+  backgroundColor?: string;
   /** The label above the rows, in place of the x value written in full. */
   title?: (point: ChartPoint) => React.ReactNode;
+  /** The rows of the panel, in place of one for each series. */
+  rows?: (point: ChartPoint) => ChartTooltipRow[];
   /** Replaces the whole panel. */
   content?: (point: ChartPoint) => React.ReactNode;
+  /** Drawn under the rows. */
+  children?: React.ReactNode;
 };
+
+/** The first line of a tooltip panel, for a panel you draw with `content`. */
+function ChartTooltipHeader({ className, ...props }: React.ComponentProps<"span">) {
+  return <span {...props} className={cn(CHART_FLOAT_TEXT, "font-medium", className)} />;
+}
 
 // The title of a note without its last word, and that word. The arrow after the title stays with the last
 // word, so when the title wraps the arrow never lands alone on a line.
@@ -1897,100 +2233,268 @@ function TooltipDot({
   x,
   y,
   color,
-  halo,
+  variant,
+  size,
+  haloScale,
   blur,
   haloOpacity,
+  radiusFraction,
+  strokeWidth,
+  spring,
   reduced,
 }: {
   x: number;
   y: number;
   color: string;
-  halo: boolean;
+  variant: "dot" | "ring";
+  size: number;
+  /** 0 draws no ring round the dot. */
+  haloScale: number;
   blur: number;
   haloOpacity: number;
+  radiusFraction: number;
+  strokeWidth: number | undefined;
+  spring: ChartSpring | undefined;
   reduced: boolean;
 }) {
-  const sx = useSpringNumber(x, reduced);
-  const sy = useSpringNumber(y, reduced);
+  const sx = useSpringNumber(x, reduced, spring);
+  const sy = useSpringNumber(y, reduced, spring);
+  const corner = size * 2 * Math.max(0, Math.min(0.5, radiusFraction));
   return (
-    <g style={{ transform: `translate(${sx}px, ${sy}px)` }}>
-      {halo ? (
-        <circle
-          r={9}
-          fill={color}
-          opacity={haloOpacity}
-          style={blur > 0 ? { filter: `blur(${blur}px)` } : undefined}
+    <g data-slot="chart-dot" style={{ transform: `translate(${sx}px, ${sy}px)` }}>
+      {variant === "ring" ? (
+        <rect
+          x={-size}
+          y={-size}
+          width={size * 2}
+          height={size * 2}
+          rx={corner}
+          fill="transparent"
+          stroke={color}
+          strokeWidth={strokeWidth ?? 1.5}
         />
-      ) : null}
-      <circle r={4} fill={color} stroke="var(--background)" strokeWidth={2} />
+      ) : (
+        <>
+          {haloScale > 1 && haloOpacity > 0 ? (
+            <circle
+              r={size * haloScale}
+              fill={color}
+              opacity={haloOpacity}
+              style={blur > 0 ? { filter: `blur(${blur}px)` } : undefined}
+            />
+          ) : null}
+          <circle r={size} fill={color} stroke="var(--background)" strokeWidth={strokeWidth ?? 2} />
+        </>
+      )}
     </g>
   );
 }
 
+/** How much the date pill grows, from the speed it moves at. */
+function useSwell(
+  x: number,
+  velocity: boolean | ChartPillVelocity | undefined,
+  reduced: boolean,
+): { x: number; y: number } {
+  const on = Boolean(velocity) && !reduced;
+  const settings = typeof velocity === "object" ? velocity : {};
+  const { scale = 0.06, stretch = 0.08, maxVelocity = 1600 } = settings;
+  const [speed, setSpeed] = React.useState(0);
+  const last = React.useRef({ x, at: 0 });
+  React.useEffect(() => {
+    if (!on) return;
+    const now = performance.now();
+    const elapsed = now - last.current.at;
+    const moved = Math.abs(x - last.current.x);
+    last.current = { x, at: now };
+    if (moved > 0 && elapsed > 0 && elapsed < 100) setSpeed((moved / elapsed) * 1000);
+    const rest = setTimeout(() => setSpeed(0), 60);
+    return () => clearTimeout(rest);
+  }, [x, on]);
+  const t = on && maxVelocity > 0 ? Math.min(1, speed / maxVelocity) : 0;
+  const swell = useSpringNumber(t * (2 - t), reduced, PILL_SWELL);
+  return { x: 1 + swell * (scale + stretch), y: 1 + swell * scale };
+}
+
+/** The text of the date pill. With `roll`, each word that changes slides in, and so does each digit of a number in it. */
+function PillText({ text, roll }: { text: string; roll: boolean }) {
+  const reduced = usePrefersReducedMotion();
+  if (!roll) return <span>{text}</span>;
+  return (
+    <span data-slot="chart-roll" className="inline-flex">
+      {text.split(/(\s+)/).map((part, index) =>
+        /^\s*$/.test(part) ? (
+          <span key={index} className="whitespace-pre">
+            {part}
+          </span>
+        ) : /[0-9\u0660-\u0669]/.test(part) ? (
+          <RollingText key={index} text={part} />
+        ) : (
+          <RollCell key={index} char={part} reduced={reduced} />
+        ),
+      )}
+    </span>
+  );
+}
+
+// The panel eases from its last size to its new one. What it holds is measured at rest, so the place of the
+// panel is worked out from the size it is heading for.
+function useCardSize(animate: boolean) {
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const [size, setSize] = React.useState({ width: 0, height: 0 });
+  const animates = React.useRef(animate);
+  useIsoLayoutEffect(() => {
+    animates.current = animate;
+  });
+  useIsoLayoutEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    let natural = { width: 0, height: 0 };
+    let running: Animation | null = null;
+    const measure = () => {
+      if (running) return;
+      const next = { width: node.offsetWidth, height: node.offsetHeight };
+      if (next.width === natural.width && next.height === natural.height) return;
+      const from = natural;
+      natural = next;
+      setSize(next);
+      if (!animates.current || from.width === 0 || typeof node.animate !== "function") return;
+      node.style.overflow = "hidden";
+      running = node.animate(
+        [
+          { width: `${from.width}px`, height: `${from.height}px`, minWidth: 0 },
+          { width: `${next.width}px`, height: `${next.height}px`, minWidth: 0 },
+        ],
+        { duration: DURATION_MS.menu, easing: `cubic-bezier(${EASE_OUT.join(",")})` },
+      );
+      running.onfinish = () => {
+        running = null;
+        node.style.overflow = "";
+        measure();
+      };
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      running?.cancel();
+    };
+  }, []);
+  return [ref, size] as const;
+}
+
+const EXIT_MS = 100;
+/** How many notes of a point a tooltip lists before it counts the rest. */
+const TOOLTIP_NOTES = 2;
+
 /** The crosshair, the dots and the panel that follow the active point, whether it comes from the pointer, a touch or the keyboard. */
 function ChartTooltip(props: ChartTooltipProps) {
-  const { ready, registerPill } = useChart();
-  const point = useActivePoint();
+  const { ready, registerPill, pointAt } = useChart();
+  const active = useChartActive();
+  const reduced = usePrefersReducedMotion();
+  const fades = (props.exit ?? true) && !reduced;
+  // The point the panel was last on, which it fades out from after the pointer leaves.
+  const [kept, setKept] = React.useState<number | null>(null);
+  if (active && kept !== active.index) setKept(active.index);
+  const leaving = !active && kept !== null;
+  React.useEffect(() => {
+    if (!leaving) return;
+    const timer = setTimeout(() => setKept(null), fades ? EXIT_MS : 0);
+    return () => clearTimeout(timer);
+  }, [leaving, fades]);
   const withPill = props.showDatePill === true;
   React.useEffect(() => (withPill ? registerPill() : undefined), [withPill, registerPill]);
+  const index = active ? active.index : fades ? kept : null;
+  const point = index === null ? null : pointAt(index);
   if (!ready || !point) return null;
-  return <TooltipBody point={point} {...props} />;
+  return <TooltipBody point={point} leaving={!active} {...props} />;
 }
 
 function TooltipBody({
   point,
+  leaving,
   showCrosshair = true,
   showDots = true,
   fadeCrosshair = true,
   indicatorFadeEdges,
   indicatorFadeLength = 25,
-  indicatorColor = "var(--chart-indicator-color, var(--border-strong))",
+  indicatorColor: indicatorColorProp = "var(--chart-indicator-color, var(--border-strong))",
   indicatorEndColor,
   indicatorDasharray,
   indicatorEnd = "plot",
+  dotVariant = "dot",
+  dotSize = 4,
+  dotScale = 1,
+  dotHaloScale = 2.25,
   showHalo = true,
   dotHaloBlur = 0,
   dotHaloOpacity = 0.18,
+  dotRadiusFraction = 0.25,
+  dotStrokeWidth,
   dotColor,
   showDatePill = false,
+  datePillAnimation = "roll",
+  datePillVariant = "solid",
+  datePillVelocity,
+  datePillClassName,
+  datePillStyle,
+  datePill,
+  dateLabels,
+  springConfig,
+  matchCrosshair = false,
+  damping,
+  boxSpringConfig,
+  animateSize = false,
   topOffset,
+  className,
+  panelStyle,
+  backgroundColor,
   title,
+  rows: rowsOf,
   content,
-}: ChartTooltipProps & { point: ChartPoint }) {
-  const { width, height, innerHeight, innerWidth, inline, box, margin, rtl, noted } = useChart();
+  children,
+}: ChartTooltipProps & { point: ChartPoint; leaving: boolean }) {
+  const { data, width, height, innerHeight, innerWidth, inline, box, margin, rtl, noted } =
+    useChart();
+  const { formatValue } = useChart();
+  const messages = useMessages();
   const look = useFieldLook({}).variant;
+  const reduced = usePrefersReducedMotion();
   // The card wraps its text, so its size is only known once it is drawn: it is measured, and the card is
   // kept inside the chart, on the side of the crosshair it fits, whatever it holds.
-  const cardRef = React.useRef<HTMLSpanElement>(null);
-  const [cardSize, setCardSize] = React.useState({ width: 0, height: 0 });
+  const [cardRef, cardSize] = useCardSize(animateSize && !reduced && damping !== 0);
   const cardHeight = cardSize.height;
   const cardWidth = cardSize.width;
-  useIsoLayoutEffect(() => {
-    const node = cardRef.current;
-    if (!node) return;
-    const measure = () =>
-      setCardSize((prev) =>
-        prev.width === node.offsetWidth && prev.height === node.offsetHeight
-          ? prev
-          : { width: node.offsetWidth, height: node.offsetHeight },
-      );
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-  const reduced = usePrefersReducedMotion();
   const fadeId = React.useId();
-  const edges = indicatorFadeEdges ?? (fadeCrosshair ? "both" : "none");
+  const indicatorColor =
+    typeof indicatorColorProp === "function" ? indicatorColorProp(point) : indicatorColorProp;
+  const edges = indicatorFadeEdges ?? (fadeCrosshair && !indicatorDasharray ? "both" : "none");
   const fade = Math.min(50, Math.max(0, indicatorFadeLength)) / 100;
+  // A series has one dot, and each edge of a range that is not a series of its own has one too.
   const dots = point.rows.filter((row) => row.y !== null && row.kind !== "bar");
+  const taken = new Set(dots.map((row) => row.key));
+  for (const row of point.rows) {
+    for (const edge of row.edges ?? []) {
+      if (taken.has(edge.dataKey)) continue;
+      taken.add(edge.dataKey);
+      dots.push({ ...row, key: edge.dataKey, y: edge.y });
+    }
+  }
   const lowest = dots.reduce((most, row) => Math.max(most, row.y ?? 0), 0);
   const stop = indicatorEnd === "point" && dots.length > 0 ? lowest : innerHeight;
-  const x = useSpringNumber(point.x, reduced);
-  const bottom = useSpringNumber(stop, reduced);
-  const anchor = inline(x);
-  const edge = anchor - margin.start;
+  const x = useSpringNumber(point.x, reduced, springConfig);
+  const bottom = useSpringNumber(stop, reduced, springConfig);
+  // The panel follows the crosshair on its spring, unless it is asked to trail it.
+  const trails = !matchCrosshair && damping !== undefined;
+  const boxSpring =
+    boxSpringConfig ?? (trails && damping > 0 ? trailingSpring(damping) : springConfig);
+  const jumps = reduced || (trails && damping === 0 && !boxSpringConfig);
+  const boxX = useSpringNumber(point.x, jumps, boxSpring);
+  const pillAnchor = inline(x);
+  const anchor = inline(boxX);
+  const edge = pillAnchor - margin.start;
   const pillAlign = edge < PILL_HALF ? "start" : edge > innerWidth - PILL_HALF ? "end" : "center";
   const pointInline = inline(point.x);
   const pastMiddle = (pointInline - margin.start) / Math.max(1, innerWidth) > 0.5;
@@ -1999,7 +2503,7 @@ function TooltipBody({
   const nearEnd =
     cardWidth > 0 ? (pastMiddle ? fitsStart || !fitsEnd : !fitsEnd && fitsStart) : pastMiddle;
   // The panel sits beside the point and slides across it, by its own width, when the point passes the middle.
-  const side = useSpringNumber(nearEnd ? 1 : 0, reduced);
+  const side = useSpringNumber(nearEnd ? 1 : 0, reduced, boxSpring);
   const sign = rtl ? -1 : 1;
   const wantedTop = box.y + 4 + (topOffset ?? (noted ? NOTED_ROOM : 0));
   const top = Math.max(0, Math.min(wantedTop, height - cardHeight - 4));
@@ -2009,13 +2513,24 @@ function TooltipBody({
     cardWidth > 0
       ? Math.min(Math.max(cardStart, 0), Math.max(0, width - cardWidth)) - cardStart
       : 0;
-  const rows = point.rows.filter((row) => row.value !== null);
+  const rows: ChartTooltipRow[] = rowsOf
+    ? rowsOf(point)
+    : point.rows
+        .filter((row) => row.value !== null)
+        .map((row) => ({ key: row.key, color: row.color, label: row.label, value: row.text }));
   const headline = title ? title(point) : point.label;
+  const colorOfDot = (row: ChartPointRow, index: number) =>
+    (rowsOf ? rows[index]?.color : undefined) ??
+    (typeof dotColor === "function" ? dotColor(point, row) : dotColor) ??
+    row.color;
+  const pillText = dateLabels?.[point.index] ?? point.label;
+  const swell = useSwell(x, datePillVelocity, reduced || data.length > 60);
+  const PillSurface = datePillVariant === "glass" ? ChartGlass : "span";
   return (
     <>
       <ChartPortal slot="overlay">
         <g aria-hidden="true" data-slot="chart-crosshair" pointerEvents="none">
-          {showCrosshair ? (
+          {showCrosshair && !leaving ? (
             <g style={{ transform: `translateX(${x}px)` }}>
               <defs>
                 <linearGradient
@@ -2062,16 +2577,21 @@ function TooltipBody({
               />
             </g>
           ) : null}
-          {showDots
-            ? dots.map((row) => (
+          {showDots && !leaving
+            ? dots.map((row, index) => (
                 <TooltipDot
                   key={row.key}
                   x={point.x}
                   y={row.y ?? 0}
-                  color={dotColor ?? row.color}
-                  halo={showHalo}
+                  color={colorOfDot(row, index)}
+                  variant={dotVariant}
+                  size={dotSize * dotScale}
+                  haloScale={showHalo ? dotHaloScale : 0}
                   blur={dotHaloBlur}
                   haloOpacity={dotHaloOpacity}
+                  radiusFraction={dotRadiusFraction}
+                  strokeWidth={dotStrokeWidth}
+                  spring={springConfig}
                   reduced={reduced}
                 />
               ))
@@ -2082,29 +2602,38 @@ function TooltipBody({
         <span
           aria-hidden="true"
           data-slot="chart-tooltip"
-          ref={cardRef}
-          className="absolute z-20 flex w-max"
+          className="absolute z-20 flex w-max motion-reduce:transition-none"
           style={{
             insetInlineStart: anchor,
             top,
             transform: `translateX(calc(${sign * (12 - 24 * side + keep)}px - ${sign * side * 100}%))`,
+            opacity: leaving ? 0 : 1,
+            transition: `opacity ${EXIT_MS}ms ease-out`,
           }}
         >
           {content ? (
-            content(point)
+            <span ref={cardRef} className="flex w-max">
+              {content(point)}
+            </span>
           ) : (
             <span
+              ref={cardRef}
               className={cn(
                 CHART_FLOAT,
                 CHART_FLOAT_LOOK[look],
                 "flex w-max min-w-40 flex-col gap-2 px-3 py-2 text-xs",
+                className,
               )}
-              style={{ maxWidth: `min(24rem, calc(100vw - 2rem), ${width}px)` }}
+              style={{
+                maxWidth: `min(24rem, calc(100vw - 2rem), ${width}px)`,
+                backgroundColor,
+                ...panelStyle,
+              }}
             >
-              <span className={cn(CHART_FLOAT_TEXT, "font-medium")}>{headline}</span>
+              <ChartTooltipHeader>{headline}</ChartTooltipHeader>
               {rows.length > 0 ? <span className="-mx-3 h-px bg-foreground/10" /> : null}
               {rows.map((row) => (
-                <span key={row.key} className="flex items-center gap-2">
+                <span key={row.key ?? row.label} className="flex items-center gap-2">
                   <span
                     className="size-2 shrink-0 rounded-(--ok-radius-badge)"
                     style={{ backgroundColor: row.color }}
@@ -2118,57 +2647,90 @@ function TooltipBody({
                     {row.label}
                   </span>
                   <RollingText
-                    text={row.text}
+                    text={typeof row.value === "number" ? formatValue(row.value) : row.value}
                     className={cn(CHART_FLOAT_VALUE, "ms-auto ps-3 font-medium tabular-nums")}
                   />
                 </span>
               ))}
               {point.notes.length > 0 ? <span className="-mx-3 h-px bg-foreground/10" /> : null}
-              {point.notes.map((note, index) => (
+              {point.notes.slice(0, TOOLTIP_NOTES).map((note, index) => (
                 <span key={index} className="flex items-start gap-2">
                   {note.icon ? <span className="mt-px shrink-0">{note.icon}</span> : null}
-                  <span className="flex min-w-0 flex-col gap-0.5">
-                    <span className={cn(CHART_FLOAT_TEXT, "font-medium")}>
-                      {titleHead(note.title)}
-                      <span
-                        data-slot="chart-note-title-end"
-                        className="inline-flex items-center gap-1 whitespace-nowrap"
-                      >
-                        {titleTail(note.title)}
-                        <NoteArrow />
+                  {note.content ? (
+                    <span className="min-w-0">{note.content}</span>
+                  ) : (
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className={cn(CHART_FLOAT_TEXT, "font-medium")}>
+                        {titleHead(note.title)}
+                        <span
+                          data-slot="chart-note-title-end"
+                          className="inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                          {titleTail(note.title)}
+                          <NoteArrow />
+                        </span>
                       </span>
+                      {note.description ? (
+                        <span
+                          className={cn(
+                            CHART_FLOAT_TEXT,
+                            "text-(color:--chart-tooltip-muted,var(--muted-foreground))",
+                          )}
+                        >
+                          {note.description}
+                        </span>
+                      ) : null}
                     </span>
-                    {note.description ? (
-                      <span
-                        className={cn(
-                          CHART_FLOAT_TEXT,
-                          "text-(color:--chart-tooltip-muted,var(--muted-foreground))",
-                        )}
-                      >
-                        {note.description}
-                      </span>
-                    ) : null}
-                  </span>
+                  )}
                 </span>
               ))}
+              {point.notes.length > TOOLTIP_NOTES ? (
+                <span
+                  className={cn(
+                    CHART_FLOAT_TEXT,
+                    "text-(color:--chart-tooltip-muted,var(--muted-foreground))",
+                  )}
+                >
+                  {messages.chartMoreNotes(point.notes.length - TOOLTIP_NOTES)}
+                </span>
+              ) : null}
+              {children}
             </span>
           )}
         </span>
         {showDatePill ? (
           <ChartAnchor
-            inline={anchor}
+            inline={pillAnchor}
             top={box.y + innerHeight + 4}
             align={pillAlign}
             className="z-20"
           >
             <span
               data-slot="chart-date-pill"
-              className={cn(
-                CHART_CHIP,
-                "pointer-events-none z-20 px-2.5 py-1 text-[0.6875rem] leading-none font-medium whitespace-nowrap",
-              )}
+              className="pointer-events-none z-20 motion-reduce:transition-none"
+              style={{
+                opacity: leaving ? 0 : 1,
+                transition: `opacity ${EXIT_MS}ms ease-out`,
+                transform: datePillVelocity ? `scale(${swell.x}, ${swell.y})` : undefined,
+              }}
             >
-              <RollingText text={point.label} />
+              {datePill ? (
+                datePill({ label: pillText, index: point.index, point: point.datum })
+              ) : (
+                <PillSurface
+                  className={cn(
+                    datePillVariant === "glass" ? CHART_GLASS_CLASS : CHART_CHIP,
+                    "block px-2.5 py-1 text-[0.6875rem] leading-none font-medium whitespace-nowrap",
+                    datePillClassName,
+                  )}
+                  style={datePillStyle}
+                >
+                  <PillText
+                    text={pillText}
+                    roll={datePillAnimation === "roll" && data.length <= 60}
+                  />
+                </PillSurface>
+              )}
             </span>
           </ChartAnchor>
         ) : null}
@@ -2234,6 +2796,7 @@ export {
   ChartAnchor,
   ChartPortal,
   ChartTooltip,
+  ChartTooltipHeader,
   Grid,
   Legend,
   RollingText,
@@ -2244,21 +2807,27 @@ export {
   useChartActive,
   useChartExtent,
   useChartFocusKey,
+  useChartPointer,
   useChartSelection,
   useSeries,
   useXTicks,
 };
 export type {
   ActivePoint,
+  ChartAxisTint,
   ChartContextValue,
+  ChartLabelCount,
   ChartNote,
   ChartPoint,
   ChartPointRow,
   ChartProps,
+  ChartRange,
   ChartSelection,
   ChartSeries,
   ChartSlot,
   ChartTooltipProps,
+  ChartTooltipRow,
+  ChartPillVelocity,
   GridProps,
   LegendProps,
   Plotted,

@@ -1,0 +1,176 @@
+---
+title: النطاق
+description: "النطاق مدى مظلل بين قيمة عليا وقيمة دنيا في كل صف من المخطط، مثل الحدّ الأدنى والأقصى أو فاصل الثقة."
+kind: component
+group: components
+category: charts
+order: 8
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-band
+example: chart-band/band-overview
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+---
+
+## الاستخدام {/* #usage */}
+
+يملأ `Band` ما بين مفتاحين في كل صف. استعمله داخل `LineChart` أو `AreaChart`، وقبل الخطوط، فتُرسم فوقه.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { Band } from "@/components/okui/chart-band";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Grid />
+  <Band upperKey="valueUpper" lowerKey="valueLower" label="Range" />
+  <Line dataKey="value" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+يتسع محور y للحدّين، سواء وُجد `Line` أم لا. ويضيف `ChartTooltip` صفًّا لكل نطاق، يُكتب من الأدنى إلى الأعلى تحت `label`، مع نقطة على كل حدّ. والصف الذي لا رقم فيه عند أحد الحدّين يُوصَل عبره ولا ينقطع. ويظهر النطاق من حافة البداية مع الخطوط. وعند تغيّر البيانات ينزلق المحور إلى مداه الجديد، أما شكل النطاق فيتغير دفعة واحدة.
+
+## أمثلة {/* #examples */}
+
+### أساسي {/* #basic */}
+
+<ComponentPreview name="chart-band/band-overview" />
+
+### مخطط المدى {/* #range-area */}
+
+النطاق بلا خط هو مخطط مدى: هنا أدنى حرارة كل يوم وأعلاها. و`zeroBased={false}` يترك محور y يتبع القيم.
+
+<ComponentPreview name="chart-band/band-range" />
+
+### مدى مع خط {/* #range-and-line */}
+
+نطاق وخط لكل سلسلة بلون واحد. يسرد `Legend` الخطوط، و`strokeWidth={0}` يترك النطاق بلا حدود.
+
+<ComponentPreview name="chart-band/band-teams" />
+
+### نطاقات بولينجر {/* #bollinger */}
+
+تضيف `withBollingerBands` المتوسط المتحرك لسلسلة وعددًا من الانحرافات المعيارية على جانبيه. ويرسم نطاق ثانٍ بمفتاح واحد للحدّين المتوسطَ خطًا متقطعًا.
+
+```tsx
+import { withBollingerBands } from "@/components/okui/chart-band";
+
+// Adds priceUpper, priceLower and priceMiddle to each row.
+const rows = withBollingerBands(data, "price", { period: 10, multiplier: 2 });
+```
+
+<ComponentPreview name="chart-band/band-bollinger" />
+
+### أنواع التعبئة {/* #fill-types */}
+
+`fillType` إما `solid`، أو `gradient` من `fillOpacity` عند الحدّ الأعلى إلى `gradientToOpacity` عند الأدنى، أو `pattern`.
+
+<ComponentPreview name="chart-band/band-fill-types" />
+
+### الفارق بين خطين {/* #gap-fill */}
+
+وجّه `upperKey` و`lowerKey` إلى سلسلتين فيصير النطاق الفارق بينهما. ويلوّن `negativeFill` المقاطع التي تنزل فيها العليا تحت الدنيا، ويعمل مع كل `fillType`.
+
+<ComponentPreview name="chart-band/band-gap" />
+
+### حواف متلاشية {/* #faded-edges */}
+
+يخفّف `fadeEdges` التعبئة والحدّين، ويحدد `fadeSize` نسبة العرض أو الارتفاع التي يغطيها كل تلاشٍ.
+
+<ComponentPreview name="chart-band/band-faded-edges" />
+
+### خطوط الحدّين {/* #edge-strokes */}
+
+يشترك الحدّان في `stroke` و`strokeWidth` و`strokeDasharray` و`strokeOpacity`. ويغيّر `upperStroke` و`lowerStroke` حدًّا واحدًا، و`false` تخفيه.
+
+<ComponentPreview name="chart-band/band-edge-strokes" />
+
+## مرجع الواجهة {/* #api */}
+
+### Band {/* #api-band */}
+
+<PropsTable>
+
+| الخاصية              | النوع                                | الافتراضي             | الوصف                                                |
+| -------------------- | ------------------------------------ | --------------------- | ---------------------------------------------------- |
+| `upperKey`           | `string`                             | مطلوبة                | مفتاح الحدّ الأعلى في كل صف.                          |
+| `lowerKey`           | `string`                             | مطلوبة                | مفتاح الحدّ الأدنى في كل صف.                          |
+| `yAxisId`            | `string`                             | `"start"`             | محور y الذي تُقرأ عليه القيم.                         |
+| `curve`              | `CurveName \| CurveFactory`          | `"monotone"`          | الشكل بين الصفوف. طابقه مع منحنى الخطوط.             |
+| `label`              | `string`                             | مفتاحا الأدنى والأعلى | اسم المدى في التلميح.                                |
+| `showInTooltip`      | `boolean`                            | `true`                | يدرج المدى في التلميح وفيما تعلنه لوحة المفاتيح.     |
+| `fill`               | `string`                             | لون الخط الرئيسي      | لون النطاق، ولون علامته في التلميح.                  |
+| `fillType`           | `"solid" \| "gradient" \| "pattern"` | `"solid"`             | طريقة تعبئة النطاق.                                  |
+| `fillOpacity`        | `number`                             | `0.15`                | عتامة التعبئة المصمتة، أو التدرج عند الحدّ الأعلى.    |
+| `gradientToOpacity`  | `number`                             | `0`                   | عتامة التدرج عند الحدّ الأدنى.                        |
+| `pattern`            | `PatternPresetId`                    | `"diagonal-up"`       | نقش تعبئة `pattern`.                                 |
+| `patternColor`       | `string`                             | `fill`                | لون النقش.                                           |
+| `patternScale`       | `number`                             | بحسب النقش            | حجم بلاطة النقش.                                     |
+| `patternStrokeWidth` | `number`                             | بحسب النقش            | عرض خطوط النقش الخطي.                                |
+| `patternOpacity`     | `number`                             | `1`                   | عتامة التعبئة المنقوشة، بدل `fillOpacity`.           |
+| `negativeFill`       | `string`                             | لا شيء                | التعبئة حيث تكون القيمة العليا تحت الدنيا.           |
+| `stroke`             | `string`                             | `fill`                | لون الحدّين.                                          |
+| `strokeWidth`        | `number`                             | `1`                   | عرض الحدّين. و`0` لا يرسمهما.                         |
+| `strokeDasharray`    | `string`                             | متصل                  | تقطيع الحدّين.                                        |
+| `strokeOpacity`      | `number`                             | `1`                   | عتامة الحدّين.                                        |
+| `upperStroke`        | `BandEdgeStroke \| false`            | لا شيء                | خيارات الحدّ الأعلى وحده، أو `false` لإخفائه.         |
+| `lowerStroke`        | `BandEdgeStroke \| false`            | لا شيء                | خيارات الحدّ الأدنى وحده، أو `false` لإخفائه.         |
+| `fadeEdges`          | `BandFadeEdges`                      | `false`               | الجوانب التي تتلاشى.                                 |
+| `fadeSize`           | `number`                             | `0.15`                | نسبة العرض أو الارتفاع التي يغطيها كل تلاشٍ، حتى 0.5. |
+| `className`          | `string`                             | لا شيء                | صنف لمجموعة الأشكال.                                 |
+
+</PropsTable>
+
+الحقل المتروك في `upperStroke` أو `lowerStroke` يأخذ قيمة النطاق المشتركة للحدّين.
+
+```ts
+type BandEdgeStroke = {
+  stroke?: string;
+  strokeWidth?: number;
+  strokeDasharray?: string;
+  strokeOpacity?: number;
+};
+
+type BandFadeEdges =
+  | boolean
+  | "start"
+  | "end"
+  | "top"
+  | "bottom"
+  | { top?: boolean; end?: boolean; bottom?: boolean; start?: boolean };
+```
+
+`true` تخفّف البداية والنهاية. سمِّ جانبًا وحده، أو أعطِ كائنًا لأي خليط من الأربعة.
+
+### withBollingerBands {/* #api-bollinger */}
+
+تعيد `withBollingerBands(data, dataKey, options)` صفوفًا جديدة وتترك صفوفك كما هي. وتستعمل الانحراف المعياري للمجتمع. القيمة غير الرقمية تُستبعد من نافذتها، والصف الذي في نافذته أقل من `minPeriods` من الأرقام يأخذ `null` في المفاتيح الثلاثة.
+
+<PropsTable>
+
+| الخيار       | النوع    | الافتراضي          | الوصف                                                                       |
+| ------------ | -------- | ------------------ | --------------------------------------------------------------------------- |
+| `period`     | `number` | `20`               | عدد الصفوف في المتوسط المتحرك.                                              |
+| `multiplier` | `number` | `2`                | عدد الانحرافات المعيارية فوق المتوسط وتحته.                                 |
+| `deviations` | `number` | لا شيء             | اسم آخر لـ `multiplier`.                                                    |
+| `minPeriods` | `number` | `period`           | عدد الأرقام اللازمة في النافذة حتى يأخذ الصف قيمة. و`1` تبدأ من الصف الأول. |
+| `upperKey`   | `string` | `${dataKey}Upper`  | المفتاح المكتوب للحدّ الأعلى.                                                |
+| `lowerKey`   | `string` | `${dataKey}Lower`  | المفتاح المكتوب للحدّ الأدنى.                                                |
+| `middleKey`  | `string` | `${dataKey}Middle` | المفتاح المكتوب للمتوسط.                                                    |
+
+</PropsTable>
+
+## إمكانية الوصول {/* #accessibility */}
+
+- الرسم مخفي عن قارئ الشاشة. ومع `ChartTooltip` أو دونه، تُعلَن كل نقطة تبلغها لوحة المفاتيح مع أدنى النطاق وأعلاه، ما لم تكن `showInTooltip` هي `false`.
+- جدول البيانات المخفي في المخطط يسرد سلاسله فقط، لا حدود النطاق. والمخطط الذي فيه نطاقات بلا خط لا جدول له، فصفه في `description` المخطط أو اعرض القيم قربه.
+- اللون ليس العلامة الوحيدة: يمكن تقطيع الحدود، وتعبئة النطاق بنقش.
+
+## الكتابة من اليمين {/* #rtl */}
+
+- يتبع النطاق محور x، وهو يبدأ من اليمين في صفحة من اليمين إلى اليسار.
+- يستعمل `fadeEdges` القيمتين `start` و`end`، فيتبع التلاشي اتجاه القراءة. أما `top` و`bottom` فكما هما.

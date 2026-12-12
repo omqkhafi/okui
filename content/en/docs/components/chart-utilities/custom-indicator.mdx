@@ -1,0 +1,98 @@
+---
+title: Custom indicator
+description: "A custom indicator is a mark you draw for the active point of an OKUI chart in place of the built-in crosshair and dots."
+kind: component
+group: components
+category: charts
+order: 19
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/custom-indicator-usage
+related:
+  - /docs/components/bar-chart
+  - /docs/components/line-chart
+  - /docs/components/chart-utilities
+---
+
+## Usage {/* #usage */}
+
+The demo above is a grouped [Bar Chart](/docs/components/bar-chart), one series with a gradient and one with a diagonal pattern, where a line rises from the baseline over each bar of the active category. A Bar Chart hands its `overlay` prop the place of every bar and the active category, and you return SVG.
+
+```tsx
+<BarChart
+  data={data}
+  x="month"
+  series={series}
+  dots={false}
+  overlay={({ bars, activeIndex, height }) =>
+    bars.map((bar) => (
+      <rect
+        key={`${bar.dataKey}-${bar.index}`}
+        width={bar.width}
+        height={2}
+        fill="var(--foreground)"
+        className="transition-transform motion-reduce:transition-none"
+        style={{
+          transform: `translate(${bar.x}px, ${bar.index === activeIndex ? bar.y - 5 : height}px)`,
+        }}
+      />
+    ))
+  }
+  aria-label="Revenue and cost"
+/>
+```
+
+`dots={false}` removes the built-in dots. The line through the category is off unless you set `crosshair`. Keep every mark mounted and move it with a CSS `transform`, so it can ease in and out.
+
+On a chart built on the shared Chart shell, such as a [Line Chart](/docs/components/line-chart), write a part with [useChart](/docs/components/chart-utilities/use-chart) and set `showCrosshair` and `showDots` to `false` on its `ChartTooltip`.
+
+## Examples {/* #examples */}
+
+### On a line chart {/* #example-line */}
+
+A short line for each series rises from the baseline to the active point. `useActivePoint` gives the point, `series` the colors and `innerHeight` the baseline, and the panel stays.
+
+<ComponentPreview name="chart/custom-indicator-line" />
+
+## API reference {/* #api */}
+
+### BarChart overlay {/* #api-overlay */}
+
+`overlay` is `(plot: BarChartPlot) => ReactNode`. Lengths are pixels from the top left of the plot, already mirrored in RTL.
+
+<PropsTable>
+
+| Value             | Type                                                      | Description                                                      |
+| ----------------- | --------------------------------------------------------- | ---------------------------------------------------------------- |
+| `width`, `height` | `number`                                                  | The size of the plot.                                            |
+| `bars`            | `{ dataKey, index, value, color, x, y, width, height }[]` | Every bar: its series, its row, its value and color and its box. |
+| `activeIndex`     | `number \| null`                                          | The row of the pointer or the keyboard.                          |
+
+</PropsTable>
+
+### Values from useChart {/* #api-chart-values */}
+
+<PropsTable>
+
+| Value                       | Type                          | Description                                    |
+| --------------------------- | ----------------------------- | ---------------------------------------------- |
+| `useActivePoint()`          | `ChartPoint \| null`          | The active point: `x`, and a `y` for each row. |
+| `series`                    | `ChartSeries[]`               | The series shown, with their keys and colors.  |
+| `innerHeight`, `innerWidth` | `number`                      | The size of the plot.                          |
+| `yScales`                   | `Record<string, ScaleLinear>` | A value to a height, for each axis.            |
+
+</PropsTable>
+
+The built-in crosshair takes its color from `--chart-indicator-color`. Use the same variable, or a series color, so your mark follows the theme in light and dark.
+
+## Accessibility {/* #accessibility */}
+
+- An indicator is decoration. The chart itself announces the active point and keeps a table of every value, so the mark needs no text.
+- It follows the keyboard with no extra work, because `activeIndex` and `useActivePoint` cover both.
+- Do not show a value only in your mark.
+- Turn its transition off for less motion, as the examples do with `motion-reduce:transition-none`.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The bars and the points an indicator is placed by are already mirrored in a right-to-left page, so the first category is at the right and each mark stays on its bar.

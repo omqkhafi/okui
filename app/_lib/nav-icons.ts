@@ -80,6 +80,7 @@ import {
   UserCircleIcon,
   WaterfallDown01Icon,
   GridViewIcon,
+  Wrench01Icon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 
@@ -154,6 +155,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/funnel-chart": FunnelIcon,
   "/docs/components/heatmap-chart": GridViewIcon,
   "/docs/components/sunburst-chart": HierarchyCircle01Icon,
+  "/docs/components/chart-utilities": Wrench01Icon,
   // Feedback
   "/docs/components/skeleton": LayoutListIcon,
   "/docs/components/empty-state": InboxIcon,

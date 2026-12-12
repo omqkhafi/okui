@@ -122,6 +122,11 @@ jobs:
             label: sunburst-chart
             dev: "off"
             files: tests/e2e/sunburst-chart.e2e.ts
+          # chart-utilities (not yet timed)
+          - id: chart-utilities
+            label: chart-utilities
+            dev: "off"
+            files: tests/e2e/chart-utilities.e2e.ts
           # gauge-chart (not yet timed)
           - id: gauge-chart
             label: gauge-chart

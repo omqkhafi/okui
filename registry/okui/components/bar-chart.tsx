@@ -263,6 +263,26 @@ type BarTooltipContext = {
   items: BarTooltipItem[];
 };
 
+/** Where the bars are, for something you draw over them. Lengths are pixels from the top left of the plot. */
+type BarChartPlot = {
+  width: number;
+  height: number;
+  bars: Array<{
+    /** The key of the series. */
+    dataKey: string;
+    /** The row of the data. */
+    index: number;
+    value: number;
+    color: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  }>;
+  /** The row the pointer or the keyboard is on, or `null`. */
+  activeIndex: number | null;
+};
+
 type BarChartProps = {
   data: Row[];
   /** The key of the category of each row. */
@@ -321,6 +341,8 @@ type BarChartProps = {
   areas?: BarArea[];
   /** A line along the active category, drawn behind the bars. */
   crosshair?: boolean;
+  /** SVG drawn over the bars, such as an indicator of your own on the active category. */
+  overlay?: (plot: BarChartPlot) => React.ReactNode;
   /** The lines of the grid: dashed and fading at their ends by default, or an object to set that. */
   grid?: boolean | BarGrid;
   /** The names on each axis. All on by default; an object turns the category names and the value figures off one by one. */
@@ -1099,6 +1121,7 @@ function BarChart({
   deadline,
   areas = [],
   crosshair = false,
+  overlay,
   grid = true,
   axes = true,
   palette = "theme",
@@ -2819,6 +2842,21 @@ function BarChart({
                       {barNodes(geometry)}
                       {overlays(geometry)}
                       {valueLabelNodes(geometry)}
+                      {overlay?.({
+                        width: plotW,
+                        height: plotH,
+                        activeIndex: active,
+                        bars: geometry.items.map((item) => ({
+                          dataKey: series[item.series]!.key,
+                          index: item.row,
+                          value: item.value,
+                          color: item.color,
+                          x: item.rect.x,
+                          y: item.rect.y,
+                          width: item.rect.width,
+                          height: item.rect.height,
+                        })),
+                      })}
                       {dotsOn && live
                         ? geometry.items
                             .filter((item) => item.row === active)
@@ -3013,6 +3051,7 @@ function BarChartLoading({ bars = LOADING_BARS, ...props }: BarChartLoadingProps
 
 export { BarChart, BarChartLoading };
 export type {
+  BarChartPlot,
   BarArea,
   BarAxes,
   BarChartLoadingProps,

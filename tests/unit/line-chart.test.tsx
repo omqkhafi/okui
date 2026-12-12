@@ -232,7 +232,8 @@ describe("chart sources", () => {
     expect(chart).toContain("duration-[1100ms] ease-[cubic-bezier(0.85,0,0.15,1)]");
     expect(chart).toContain("motion-reduce:duration-0");
     expect(chart).toContain("motion-reduce:transition-none");
-    expect(chart).not.toMatch(/stiffness|damping/);
+    // Springs are options a reader may pass, never numbers written into the chart.
+    expect(chart).not.toMatch(/(stiffness|damping):\s*\d/);
   });
 });
 
@@ -293,13 +294,16 @@ describe("the motion of a chart", () => {
   test("the tooltip has a heading, a divider, a row for each series and the notes after them", () => {
     const chart = readFileSync("registry/okui/components/chart.tsx", "utf8");
     const panel = chart.slice(chart.indexOf("function TooltipBody"));
-    const order = ["const headline", "{headline}", "rows.map((row) => (", "point.notes.map("].map(
-      (needle) => panel.indexOf(needle),
-    );
+    const order = [
+      "const headline",
+      "{headline}",
+      "rows.map((row) => (",
+      "point.notes.slice(0, TOOLTIP_NOTES).map(",
+    ].map((needle) => panel.indexOf(needle));
     expect(order.every((index) => index >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     // A series with no value at the point has no row and no dot.
-    expect(panel).toContain("point.rows.filter((row) => row.value !== null)");
+    expect(panel).toMatch(/point\.rows\s*\.filter\(\(row\) => row\.value !== null\)/);
     expect(panel).toContain('row.y !== null && row.kind !== "bar"');
   });
 });

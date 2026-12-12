@@ -1,0 +1,142 @@
+---
+title: وسيلة الإيضاح
+description: "وسيلة الإيضاح تعرض سلاسل المخطط أو عناصره بألوانها وأسمائها، مفاتيحَ تبديل داخل المخطط أو قائمةً تركّبها بقيم وأشرطة تقدّم."
+kind: component
+group: components
+category: charts
+order: 5
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-legend
+example: chart-legend/legend-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/pie-chart
+  - /docs/components/ring-chart
+---
+
+## الاستخدام {/* #usage */}
+
+هناك وسيلتا إيضاح. `Legend` تأتي مع Chart، وتوضع داخل `LineChart` أو `AreaChart` فتعرض سلاسلهما من نفسها. و`ChartLegend`، وهي العنصر المثبّت هنا، قائمة تركّبها بنفسك: تأخذ `items`، وتقف في أي مكان من الصفحة، ويمكنها أن تتبع مخططًا دائريًا أو حلقيًا. وتثبيتها لا يثبّت Chart.
+
+```tsx
+import {
+  ChartLegend,
+  ChartLegendItem,
+  ChartLegendLabel,
+  ChartLegendMarker,
+  ChartLegendValue,
+} from "@/components/okui/chart-legend";
+
+const data = [
+  { label: "Organic", value: 4250, maxValue: 5000, color: "var(--chart-1)" },
+  { label: "Paid", value: 3120, maxValue: 5000, color: "var(--chart-2)" },
+];
+
+<ChartLegend items={data} title="Traffic Sources">
+  <ChartLegendItem>
+    <ChartLegendMarker />
+    <ChartLegendLabel />
+    <ChartLegendValue />
+  </ChartLegendItem>
+</ChartLegend>;
+```
+
+تأخذ وسيلة الإيضاح ابنًا واحدًا هو `ChartLegendItem`، وترسمه مرة لكل عنصر. والأسماء هي مفاتيح القائمة، فأعطِ كل عنصر اسمه. والصنف الذي تمرره إلى جزء يحل محل أصنافه الافتراضية.
+
+## الأمثلة {/* #examples */}
+
+### بسيطة {/* #simple */}
+
+<ComponentPreview name="chart-legend/legend-simple" />
+
+### مع أشرطة التقدّم {/* #progress */}
+
+يمتلئ `ChartLegendProgress` بمقدار `value` من `maxValue`، ويكتب `showPercentage` الحصة بجانب القيمة.
+
+<ComponentPreview name="chart-legend/legend-progress" />
+
+### في صف {/* #horizontal */}
+
+<ComponentPreview name="chart-legend/legend-horizontal" />
+
+### تنسيقك الخاص {/* #format */}
+
+<ComponentPreview name="chart-legend/legend-format" />
+
+### متزامنة مع مخطط {/* #synced */}
+
+أعطِ المخطط ووسيلة الإيضاح `hoveredIndex` و`onHoverChange` نفسيهما. الإشارة إلى حلقة تضيء صفها، والإشارة إلى صف تضيء حلقته.
+
+<ComponentPreview name="chart-legend/legend-synced" />
+
+### داخل المخطط {/* #in-chart */}
+
+لا تحتاج `Legend` إلى عناصر: كل سلسلة في المخطط تسجل نفسها. ويضعها `position` فوق مساحة الرسم أو تحتها.
+
+<ComponentPreview name="chart-legend/legend-chart" />
+
+## مرجع الواجهة {/* #api */}
+
+### ChartLegend {/* #api-chart-legend */}
+
+<PropsTable>
+
+| Prop             | Type                              | Default                   | Description                                                      |
+| ---------------- | --------------------------------- | ------------------------- | ---------------------------------------------------------------- |
+| `items`          | `ChartLegendItemData[]`           | none                      | العناصر: `{ label, value, maxValue?, color }`.                   |
+| `children`       | `ReactElement`                    | none                      | `ChartLegendItem` واحد، يُرسم لكل عنصر.                           |
+| `title`          | `string`                          | none                      | عنوان فوق القائمة، ويسمّي المجموعة أيضًا.                          |
+| `titleClassName` | `string`                          | `"text-sm font-semibold"` | أصناف العنوان.                                                   |
+| `className`      | `string`                          | `""`                      | أصناف الحاوية.                                                   |
+| `hoveredIndex`   | `number \| null`                  | none                      | العنصر المشار إليه، حين تتحكم به أنت.                            |
+| `onHoverChange`  | `(index: number \| null) => void` | none                      | يُستدعى حين يتغير العنصر المشار إليه، ومع ضبط `hoveredIndex` فقط. |
+| `locale`         | `string`                          | the page's                | لغة الأرقام.                                                     |
+
+</PropsTable>
+
+### الأجزاء {/* #api-parts */}
+
+<PropsTable>
+
+| Part                  | Props                                                                                             | Description                                                                                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ChartLegendItem`     | `className`, `children`                                                                           | غلاف العنصر الواحد. يأخذ خلفية خافتة حين يُشار إلى عنصره، ويحمل `data-hovered`.                                                                                                      |
+| `ChartLegendMarker`   | `className` (`"h-2.5 w-2.5"`)                                                                     | علامة مستديرة بلون العنصر.                                                                                                                                                          |
+| `ChartLegendLabel`    | `className` (`"text-sm font-medium"`)                                                             | الاسم.                                                                                                                                                                              |
+| `ChartLegendValue`    | `className`, `showPercentage` (`false`), `percentageClassName`, `formatValue`, `formatPercentage` | القيمة، وهي افتراضيًا رقم بلغة الصفحة. ومع `showPercentage` ووجود `maxValue` تظهر الحصة أيضًا نسبةً مئوية صحيحة. والأصناف افتراضيًا `"text-sm tabular-nums"` و`"text-xs tabular-nums"`. |
+| `ChartLegendProgress` | `height` (`"h-1.5"`), `trackClassName`, `indicatorClassName`                                      | شريط يمتلئ بمقدار `value` من `maxValue`. ولا يرسم شيئًا بغير `maxValue`.                                                                                                             |
+
+</PropsTable>
+
+تعطي `useChartLegend()` أي ابن `{ items, hoveredIndex, setHoveredIndex, locale }`، وتعطي `useChartLegendItem()` داخل العنصر `{ item, index, isHovered, isFaded, percentage }`.
+
+### Legend {/* #api-legend */}
+
+تُستورد من `@/components/okui/chart`. مفتاح تبديل لكل سلسلة: إطفاء أحدها يخفي السلسلة ويخرجها من مدى محورها. استعمل `hiddenSeries` و`onHiddenSeriesChange` على المخطط للتحكم بما يُخفى.
+
+<PropsTable>
+
+| Prop        | Type                | Default    | Description               |
+| ----------- | ------------------- | ---------- | ------------------------- |
+| `position`  | `"top" \| "bottom"` | `"bottom"` | فوق مساحة الرسم أو تحتها. |
+| `className` | `string`            | none       | أصناف صف مفاتيح التبديل.  |
+
+</PropsTable>
+
+### السمة {/* #theming */}
+
+تقرأ `ChartLegend` المتغيرات `--legend-foreground` و`--legend-muted-foreground` و`--legend-muted` للصف المشار إليه و`--legend-track` لمسار التقدّم. ويرجع كل منها إلى `--foreground` و`--muted-foreground` و`--muted` في السمة.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- `ChartLegend` مجموعة، يسمّيها `title` إن وُجد. وأسماؤها وقيمها نص، وعلاماتها مخفية عن قارئ الشاشة.
+- يحمل شريط التقدّم اسم عنصره.
+- صفوفها ليست أدوات تحكم: لا تدخل في ترتيب التنقل، والإشارة إليها للمؤشر وحده. فلا تضع في حالة الإشارة ما لا يُقرأ بدونها.
+- `Legend` مجموعة أزرار تبديل، مضغوطة ما دامت السلسلة ظاهرة. والسلسلة المخفية باهتة ومشطوبة، والتركيز على زر يقدّم سلسلته كما تفعل الإشارة.
+- اللون هو ما يربط الصف بعلامته. أعطِ المخطط علامات أو تقطيعًا أو نقوشًا أيضًا حين لا يكفي اللون.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+- تتبع الوسيلتان اتجاه الصفحة: العلامة عند حافة البداية من الصف والقيمة عند حافة النهاية، ويمتلئ شريط التقدّم من البداية.
+- تُكتب الأرقام والنسب بلغة الصفحة وبالأرقام الغربية. و`formatValue` الذي تكتبه يقرر بنفسه.

@@ -3,20 +3,47 @@
 
 import * as React from "react";
 
+import { renderPatternPreset } from "@/components/okui/chart-patterns";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { linePath, readNumber, resolveColor, type Datum } from "@/lib/okui/chart-core";
+import {
+  linePath,
+  nearestIndex,
+  readNumber,
+  readX,
+  resolveColor,
+  xNumber,
+  type Datum,
+} from "@/lib/okui/chart-core";
+import type { PatternPresetId } from "@/lib/okui/chart-fills";
 import { cn } from "@/lib/utils";
 
+/** A range of the x axis, as dates. */
+type ChartBrushSelection = { start: Date; end: Date };
+
 type ChartBrushProps = {
-  /** How many rows there are to pick a range from. */
-  length: number;
-  /** How a row is written, for the line that says the range. Give it the label of row `index`. */
-  formatLabel: (index: number) => string;
+  /** How many rows there are to pick a range from. The length of `data` by default. */
+  length?: number;
+  /** How a row is written, for the line that says the range. Give it the label of row `index`. Its number by default. */
+  formatLabel?: (index: number) => string;
   /** The range, first and last row. Use it with `onValueChange`. */
   value?: [number, number];
   /** The range at the start. The whole data by default. */
   defaultValue?: [number, number];
   onValueChange?: (range: [number, number]) => void;
+  /** The key of the date in each row of `data`, for the three props below. `date` by default. */
+  xKey?: string;
+  /** The range as dates, in place of `value`. */
+  selection?: ChartBrushSelection;
+  /** The range at the start, as dates. */
+  initialSelection?: ChartBrushSelection;
+  /** Called with the dates of the range as it changes. */
+  onSelectionChange?: (selection: ChartBrushSelection) => void;
+  /** How much what is outside the range is blurred, 0 to 5 pixels. It is 1.5 by default. */
+  blurPx?: number;
+  /** What is outside the range fades out toward the ends of the strip. On by default. */
+  fadeOuterEdges?: boolean;
+  /** A pattern inside the range, in place of the fine hatch. `preset: "none"` is a plain wash. */
+  selectionPattern?: { preset: PatternPresetId; color?: string };
   /** The rows, to draw a strip of one series above the handles. Without them the brush is the handles alone. */
   data?: Datum[];
   /** The key of the series the strip draws. */
@@ -62,13 +89,21 @@ type Drag =
  * resize, drag the selection to move it, drag outside it to pick a new range. The handles are sliders, so
  * they move with the arrow keys, Home, End and Page Up and Down. The strip runs from the start edge to the end edge
  * of the page, like the chart it drives. Slice the chart's data with the range, or give the chart `xDomain`.
+ * A double click picks the whole series again.
  */
 function ChartBrush({
-  length,
-  formatLabel,
+  length: count,
+  formatLabel = (index) => String(index + 1),
   value,
   defaultValue,
   onValueChange,
+  xKey = "date",
+  selection,
+  initialSelection,
+  onSelectionChange,
+  blurPx = 1.5,
+  fadeOuterEdges = true,
+  selectionPattern,
   data,
   dataKey,
   color,
@@ -77,9 +112,20 @@ function ChartBrush({
   "aria-label": ariaLabel,
 }: ChartBrushProps) {
   const messages = useMessages();
-  const last = Math.max(0, length - 1);
-  const [own, setOwn] = React.useState<[number, number]>(defaultValue ?? [0, last]);
-  const range = value ?? own;
+  const last = Math.max(0, (count ?? data?.length ?? 0) - 1);
+  const times = React.useMemo(
+    () => (data ?? []).map((row) => xNumber(readX(row, xKey))),
+    [data, xKey],
+  );
+  const rowsOf = (range: ChartBrushSelection): [number, number] => [
+    nearestIndex(times, range.start.getTime()),
+    nearestIndex(times, range.end.getTime()),
+  ];
+  const [own, setOwn] = React.useState<[number, number]>(
+    () => defaultValue ?? (initialSelection ? rowsOf(initialSelection) : [0, last]),
+  );
+  const range = value ?? (selection ? rowsOf(selection) : own);
+  const patternId = `${React.useId()}-pattern`;
   const from = Math.min(Math.max(range[0], 0), last);
   const to = Math.min(Math.max(range[1], from), last);
   const strip = data && dataKey && data.length > 1 ? sparkline(data, dataKey) : "";
@@ -98,6 +144,11 @@ function ChartBrush({
     if (pair[0] === from && pair[1] === to) return;
     setOwn(pair);
     onValueChange?.(pair);
+    const first = times[pair[0]];
+    const end = times[pair[1]];
+    if (first !== undefined && end !== undefined && Number.isFinite(first + end)) {
+      onSelectionChange?.({ start: new Date(first), end: new Date(end) });
+    }
   };
   // The row under the pointer: the strip runs from the start edge, so the share is measured from it.
   const rowAt = (clientX: number) => {
@@ -190,6 +241,7 @@ function ChartBrush({
         onPointerMove={onMove}
         onPointerUp={release}
         onPointerCancel={release}
+        onDoubleClick={() => commit([0, last])}
       >
         {strip ? (
           <svg
@@ -209,16 +261,24 @@ function ChartBrush({
           </svg>
         ) : null}
         {/* What is outside the selection steps back. */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 bg-background/60 backdrop-blur-[1px] transition-[inline-size] duration-(--ok-dur-hover) motion-reduce:transition-none"
-          style={{ insetInlineStart: 0, inlineSize: `${start}%` }}
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 bg-background/60 backdrop-blur-[1px] transition-[inline-size] duration-(--ok-dur-hover) motion-reduce:transition-none"
-          style={{ insetInlineEnd: 0, inlineSize: `${100 - end}%` }}
-        />
+        {(["start", "end"] as const).map((side) => (
+          <span
+            key={side}
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-y-0 bg-background/60 transition-[inline-size] duration-(--ok-dur-hover) motion-reduce:transition-none",
+              fadeOuterEdges &&
+                (side === "start"
+                  ? "[mask-image:linear-gradient(to_right,transparent,black_15%)] rtl:[mask-image:linear-gradient(to_left,transparent,black_15%)]"
+                  : "[mask-image:linear-gradient(to_left,transparent,black_15%)] rtl:[mask-image:linear-gradient(to_right,transparent,black_15%)]"),
+            )}
+            style={{
+              ...(side === "start" ? { insetInlineStart: 0 } : { insetInlineEnd: 0 }),
+              inlineSize: `${side === "start" ? start : 100 - end}%`,
+              backdropFilter: `blur(${Math.min(5, Math.max(0, blurPx))}px)`,
+            }}
+          />
+        ))}
         {/* The selection: hatched between the handles. */}
         <span
           aria-hidden="true"
@@ -227,9 +287,28 @@ function ChartBrush({
           style={{
             insetInlineStart: `${start}%`,
             inlineSize: `${Math.max(0, end - start)}%`,
-            backgroundImage: hatch(tone),
+            backgroundImage: selectionPattern ? undefined : hatch(tone),
           }}
-        />
+        >
+          {selectionPattern ? (
+            <svg className="size-full">
+              <defs>
+                {renderPatternPreset(selectionPattern.preset, patternId, {
+                  color: selectionPattern.color ?? tone,
+                })}
+              </defs>
+              <rect
+                width="100%"
+                height="100%"
+                fill={
+                  selectionPattern.preset === "none"
+                    ? `color-mix(in oklab, ${selectionPattern.color ?? tone} 12%, transparent)`
+                    : `url(#${patternId})`
+                }
+              />
+            </svg>
+          ) : null}
+        </span>
         {handle("start")}
         {handle("end")}
       </div>
@@ -240,5 +319,58 @@ function ChartBrush({
   );
 }
 
-export { ChartBrush };
-export type { ChartBrushProps };
+type ChartBrushLayoutState = {
+  /** The range of the x axis to show: keep the rows of the chart within it. `undefined` shows all of them. */
+  xDomain: [Date, Date] | undefined;
+  brushSelection: ChartBrushSelection | null;
+  onBrushSelectionChange: (selection: ChartBrushSelection) => void;
+};
+
+type ChartBrushLayoutProps = {
+  data: Datum[];
+  /** The key of the date in each row. `date` by default. */
+  xDataKey?: string;
+  /** With `false` the chart is drawn alone, showing everything. On by default. */
+  enabled?: boolean;
+  /** The height of the strip in pixels, given to `brushStrip`. It is 72 by default. */
+  height?: number;
+  /** The strip under the chart, such as a `ChartBrush`. */
+  brushStrip?: (layout: ChartBrushLayoutState & { height: number }) => React.ReactNode;
+  /** The chart. Give it the rows within `xDomain`. */
+  children: (layout: ChartBrushLayoutState) => React.ReactNode;
+  className?: string;
+};
+
+/** Keeps the range a brush picks, and gives it to the chart above it as `xDomain`. */
+function ChartBrushLayout({
+  data,
+  xDataKey = "date",
+  enabled = true,
+  height = 72,
+  brushStrip,
+  children,
+  className,
+}: ChartBrushLayoutProps) {
+  const [picked, setPicked] = React.useState<ChartBrushSelection | null>(null);
+  const times = data.map((row) => xNumber(readX(row, xDataKey))).filter(Number.isFinite);
+  const whole =
+    !picked ||
+    times.length === 0 ||
+    (picked.start.getTime() <= times[0]! && picked.end.getTime() >= times[times.length - 1]!);
+  const layout: ChartBrushLayoutState = {
+    // A range of one row has no width to draw, so the chart keeps showing everything.
+    xDomain:
+      enabled && !whole && picked.end > picked.start ? [picked.start, picked.end] : undefined,
+    brushSelection: picked,
+    onBrushSelectionChange: setPicked,
+  };
+  return (
+    <div data-slot="chart-brush-layout" className={cn("flex flex-col gap-3", className)}>
+      {children(layout)}
+      {enabled ? brushStrip?.({ ...layout, height }) : null}
+    </div>
+  );
+}
+
+export { ChartBrush, ChartBrushLayout };
+export type { ChartBrushLayoutProps, ChartBrushLayoutState, ChartBrushProps, ChartBrushSelection };

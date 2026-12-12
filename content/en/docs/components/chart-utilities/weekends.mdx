@@ -1,0 +1,92 @@
+---
+title: Weekends
+description: "Weekends shades the days off of a date axis behind the series of a chart."
+kind: component
+group: components
+category: charts
+order: 9
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-reference
+example: chart-reference/weekends-overview
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/bar-chart
+---
+
+## Usage {/* #usage */}
+
+`Weekends` draws a band over every weekend in view. Put it inside a `LineChart` or an `AreaChart` with a date axis. It is drawn behind the series, above the grid and the background.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { Weekends } from "@/components/okui/chart-reference";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Completed tasks">
+  <Grid />
+  <Weekends />
+  <Line dataKey="completed" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+- The days come from the language of the page: Friday and Saturday in Arabic, Saturday and Sunday in English. Pass `days`, with 0 for Sunday, to choose them.
+- A day begins and ends at midnight UTC.
+- Only the stretches inside the visible x range are drawn, and none when a day is narrower than `minDayWidth` pixels.
+- On a category axis the rows whose date is a weekend are shaded, and neighbors join into one band. The date is read from the x key, or from `dateKey`.
+
+## Examples {/* #examples */}
+
+### Basic {/* #basic */}
+
+<ComponentPreview name="chart-reference/weekends-overview" />
+
+### Brush zoom {/* #brush-zoom */}
+
+The bands are worked out from the days in view. Drag the handles of the [brush](/docs/components/chart-utilities/brush) to widen the range until the days are too narrow to shade, or to narrow it again. The data of the chart is cut to the range.
+
+<ComponentPreview name="chart-reference/weekends-brush" />
+
+### Bar chart columns {/* #bar-columns */}
+
+A `BarChart` takes `weekends` and `deadline` as props. Its weekend is Saturday and Sunday in every language unless `days` says otherwise.
+
+<ComponentPreview name="chart-reference/weekends-bars" />
+
+## API reference {/* #api */}
+
+`Weekends` is exported from `@/components/okui/chart-reference`.
+
+<PropsTable>
+
+| Prop                 | Type                                 | Default                      | Description                                                                                                                                                                         |
+| -------------------- | ------------------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `days`               | `number[]`                           | by language                  | The weekend days, 0 for Sunday to 6 for Saturday.                                                                                                                                   |
+| `weekendDays`        | `number[]`                           | none                         | Another name for `days`.                                                                                                                                                            |
+| `fillType`           | `"pattern" \| "solid"`               | `"pattern"`                  | Diagonal stripes or a plain wash.                                                                                                                                                   |
+| `fill`               | `string`                             | the muted text color         | The color of the stripes or the wash.                                                                                                                                               |
+| `fillOpacity`        | `number`                             | `0.22` pattern, `0.04` solid | The opacity of the shade.                                                                                                                                                           |
+| `pattern`            | `PatternPresetId`                    | `"diagonal-up"`              | The preset of a `pattern` fill.                                                                                                                                                     |
+| `patternScale`       | `number`                             | `1.5`                        | The size of the pattern tile.                                                                                                                                                       |
+| `patternStrokeWidth` | `number`                             | `1`                          | The width of a stripe.                                                                                                                                                              |
+| `align`              | `"auto" \| "calendar" \| "centered"` | `"auto"`                     | `calendar` shades from midnight to midnight and `centered` starts half a day earlier. `auto` is `calendar`, unless a part of your own registers a bar series with rows at midnight. |
+| `minDayWidth`        | `number`                             | `2`                          | Nothing is drawn when a day is narrower than this, in pixels.                                                                                                                       |
+| `dateKey`            | `string`                             | the x key                    | On a category axis, the key of the date in each row.                                                                                                                                |
+| `className`          | `string`                             | none                         | A class for the group of shapes.                                                                                                                                                    |
+
+</PropsTable>
+
+On a `BarChart`, the `weekends` prop is `true` or `{ days, key, utc, fill }`: `days` is `[6, 0]` by default, `key` names the date field when it is not the category, `utc` reads the dates as UTC, and `fill` is `pattern` or `solid`.
+
+## Accessibility {/* #accessibility */}
+
+- The shade is hidden from a screen reader. The dates themselves are read, in the data table and as the keyboard moves along the chart.
+- When the weekends change what the numbers mean, say so in the chart's `description`.
+
+## RTL {/* #rtl */}
+
+- The bands follow the date axis, which runs from the right in a right-to-left page.
+- On an Arabic page a chart shades Friday and Saturday without being told. A `BarChart` does not: pass `weekends={{ days: [5, 6] }}`.

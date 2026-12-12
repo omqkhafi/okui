@@ -1,0 +1,73 @@
+---
+title: المحور y
+description: "المحور y هو جزء من رسوم OKUI يكتب القيم بجانب منطقة الرسم، عند حافة البداية أو حافة النهاية أو كلتيهما لرسم بمقياسين."
+kind: component
+group: components
+category: charts
+order: 2
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/y-axis-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/chart-utilities
+---
+
+## الاستخدام {/* #usage */}
+
+يكتب `YAxis` قيم مقياس بجانب منطقة الرسم في أي رسم مبني على الهيكل المشترك Chart، مثل [الرسم البياني الخطي](/docs/components/line-chart) أو [الرسم المساحي](/docs/components/area-chart). وهو جزء من `chart.tsx`. أما [الرسم الشريطي](/docs/components/bar-chart) فيكتب أرقام قيمه بنفسه، وتُضبط بـ `axes` و`axisFormat`.
+
+```tsx
+import { ChartTooltip, XAxis, YAxis } from "@/components/okui/chart";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Line dataKey="visits" label="Visits" />
+  <YAxis />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+يقيس المحور أطول تسمية فيه ويأخذ من منطقة الرسم قدرها، فلا يحتاج الرسم إلى `margin` من أجله. وتُكتب الأعداد الكبيرة مختصرة، مثل 1.5 ألف بدل 1500. ويأتي المدى من السلاسل المرسومة على المحور، ومن `yDomain` و`zeroBased` على الرسم.
+
+ويستطيع [خط التقاطع](/docs/components/chart-utilities/tooltip#crosshair) أن يضع القيمة التي تحت المؤشر على المحور، فتتنحّى التسميات التي تحت شارتها.
+
+## أمثلة {/* #examples */}
+
+### محوران y {/* #example-two-axes */}
+
+أعطِ السلسلة ومحورها المعرّف `yAxisId` نفسه. المحور ذو المعرّف `start`، وهو الافتراضي، يقع عند حافة البداية، وذو المعرّف `end` عند حافة النهاية. ويقيس كل منهما على سلاسله.
+
+<ComponentPreview name="chart/y-axis-two-axes" />
+
+## مرجع الواجهة {/* #api */}
+
+### YAxis {/* #api-y-axis */}
+
+<PropsTable>
+
+| Prop                 | Type                | Default     | Description                                                                      |
+| -------------------- | ------------------- | ----------- | -------------------------------------------------------------------------------- |
+| `yAxisId`            | `string`            | `"start"`   | المقياس الذي يسمّيه: المعرّف الذي تذكره السلاسل في `yAxisId`.                      |
+| `orientation`        | `"start" \| "end"`  | بحسب المعرّف | الحافة التي يقع عندها: حافة النهاية للمحور ذي المعرّف `end`، وحافة البداية لغيره. |
+| `numTicks`           | `number`            | ما يتّسع     | إشارة إلى عدد التسميات. وهي تقع على قيم مقرَّبة، فقد يختلف العدد.                  |
+| `format`             | `(value) => string` | لا شيء      | كيف تُكتب العلامة. تتقدّم على `formatLargeNumbers`.                                |
+| `formatValue`        | `(value) => string` | لا شيء      | مثل `format`، وهي تتقدّم عليه إن أُعطيتا معًا.                                      |
+| `formatLargeNumbers` | `boolean`           | `true`      | يكتب الأعداد الكبيرة مختصرة. ومع `false` تُكتب كاملة.                             |
+
+</PropsTable>
+
+ويكتب محور السلاسل المكدَّسة بـ `stackMode="percent"` نسبًا مئوية. وتأخذ التسميات لونها من `--chart-label`، وما وقع منها داخل [منطقة مرجعية](/docs/components/chart-utilities/reference-area) أخذ لونها.
+
+## الإتاحة {/* #accessibility */}
+
+- التسميات مخفية عن قارئ الشاشة، الذي يحصل على كل قيمة من جدول البيانات المخفي ويسمع كل نقطة عند الوصول إليها.
+- وتلك يكتبها `formatValue` في الرسم لا المحور، فـ `format` هنا يغيّر المرئي وحده.
+- ومع مقياسين سمِّ كل سلسلة باسم تتضح منه وحدتها دون المحور: فالجدول والإعلانات يذكران اسم السلسلة وقيمتها.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+حافة البداية في صفحة من اليمين إلى اليسار هي اليمنى، فينتقل محور `start` إلى اليمين ومحور `end` إلى اليسار دون أن تضبط شيئًا. ويُقرأ كل رقم من اليسار إلى اليمين، فتبقى علامة السالب في موضعها، بالأرقام الغربية.

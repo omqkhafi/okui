@@ -1,0 +1,99 @@
+---
+title: الموعد النهائي
+description: "الموعد النهائي يعلّم تاريخ استحقاق على المخطط بخط ومدى بعده يتلاشى."
+kind: component
+group: components
+category: charts
+order: 10
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-reference
+example: chart-reference/deadline-overview
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/bar-chart
+---
+
+## الاستخدام {/* #usage */}
+
+يرسم `Deadline` خطًا عند `date` ويملأ المدى بعده، حتى `endDate` أو حافة نهاية مساحة الرسم. ضعه داخل `LineChart` أو `AreaChart` بمحور تاريخ. يُرسم خلف السلاسل.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { Deadline } from "@/components/okui/chart-reference";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Project progress">
+  <Grid />
+  <Deadline date={new Date(Date.UTC(2026, 9, 15))} label="Due Oct 15" />
+  <Line dataKey="scope" />
+  <Line dataKey="completed" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+لونه لون الخسارة في السمة. والتلاشي مرتبط بالمدى نفسه، فيبقى في مكانه حين يتغير المدى المرئي: يُرسم الخط ما دام التاريخ معروضًا، ويُرسم المدى ما دام منه شيء معروض. وعلى محور الفئات يقع الخط عند بداية أول صف تاريخه `date` أو بعده، مقروءًا من مفتاح x أو من `dateKey`.
+
+## أمثلة {/* #examples */}
+
+### أساسي {/* #basic */}
+
+<ComponentPreview name="chart-reference/deadline-overview" />
+
+### أنواع التعبئة {/* #fill-types */}
+
+`fillType` إما `pattern` أو `gradient` أو `solid`، و`none` يترك الخط وحده.
+
+<ComponentPreview name="chart-reference/deadline-fill-types" />
+
+### مخطط مساحي مع العطل {/* #area-and-weekends */}
+
+`Deadline` و[عطلة نهاية الأسبوع](/docs/components/chart-utilities/weekends) خلف مساحة. وللمخطط العمودي انظر مثال الأعمدة في تلك الصفحة.
+
+<ComponentPreview name="chart-reference/deadline-area" />
+
+## مرجع الواجهة {/* #api */}
+
+يُصدَّر `Deadline` من `@/components/okui/chart-reference`.
+
+<PropsTable>
+
+| الخاصية              | النوع                                          | الافتراضي                                  | الوصف                                                                             |
+| -------------------- | ---------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------- |
+| `date`               | `Date \| number`                               | مطلوبة                                     | تاريخ الاستحقاق.                                                                  |
+| `endDate`            | `Date \| number`                               | حافة النهاية                               | حيث ينتهي المدى.                                                                  |
+| `color`              | `string`                                       | لون الخسارة                                | لون الخط والمدى والتسمية.                                                         |
+| `fillType`           | `"pattern" \| "gradient" \| "solid" \| "none"` | `"pattern"`                                | طريقة تعبئة المدى.                                                                |
+| `fillOpacity`        | `number`                                       | `0.3` للنقش و`0.12` للتدرج و`0.06` للمصمتة | عتامة المدى.                                                                      |
+| `gradientToOpacity`  | `number`                                       | `0`                                        | عتامة التدرج عند طرفه البعيد.                                                     |
+| `pattern`            | `PatternPresetId`                              | `"diagonal-up"`                            | نقش تعبئة `pattern`.                                                              |
+| `patternScale`       | `number`                                       | `1.5`                                      | حجم بلاطة النقش.                                                                  |
+| `patternStrokeWidth` | `number`                                       | `1`                                        | عرض الخط المائل.                                                                  |
+| `fade`               | `boolean`                                      | `true`                                     | يخفّف المدى نحو نهايته.                                                            |
+| `fadeLength`         | `number`                                       | `0.5`                                      | نسبة المدى، من 0 إلى 1، التي يغطيها التلاشي.                                      |
+| `showLine`           | `boolean`                                      | `true`                                     | يرسم الخط عند التاريخ.                                                            |
+| `stroke`             | `string`                                       | `color`                                    | لون الخط.                                                                         |
+| `strokeWidth`        | `number`                                       | `1`                                        | عرض الخط.                                                                         |
+| `strokeDasharray`    | `string`                                       | متصل                                       | تقطيع الخط.                                                                       |
+| `strokeOpacity`      | `number`                                       | `0.5`                                      | عتامة الخط.                                                                       |
+| `label`              | `ReactNode`                                    | لا شيء                                     | اسم بجانب الخط. ينتقل إلى الجانب الآخر قرب حافة النهاية، ويظهر ما دام الخط ظاهرًا. |
+| `labelPosition`      | `"top" \| "bottom"`                            | `"top"`                                    | موضع التسمية.                                                                     |
+| `labelColor`         | `string`                                       | `color`                                    | لون التسمية.                                                                      |
+| `dateKey`            | `string`                                       | مفتاح x                                    | على محور الفئات، مفتاح التاريخ في كل صف.                                          |
+| `className`          | `string`                                       | لا شيء                                     | صنف لمجموعة الأشكال.                                                              |
+
+</PropsTable>
+
+أما `BarChart` فيأخذ خاصية `deadline`، وهي `{ date, label, key, utc }`: خط متقطع عند بداية عمود ذلك اليوم، دون مدى مملوء.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- الخط والمدى مخفيان عن قارئ الشاشة. أما `label` فنص حقيقي يُقرأ، فاكتب فيه ما المستحق ومتى.
+- تسمية الموعد في `BarChart` جزء من الرسم ولا تُقرأ: اذكر التاريخ في اسم المخطط أو في نص قريب.
+
+## الكتابة من اليمين {/* #rtl */}
+
+- يمتد المدى نحو حافة النهاية، وهي اليسار في صفحة من اليمين إلى اليسار، كما يمضي الزمن.
+- تقع `label` في جهة النهاية من الخط، وتنتقل إلى جهة البداية قرب حافة النهاية.

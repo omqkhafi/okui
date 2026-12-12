@@ -1,0 +1,142 @@
+---
+title: Legend
+description: "A legend lists the series or items of a chart by color and name, as toggles inside a chart or as a list you compose with values and progress bars."
+kind: component
+group: components
+category: charts
+order: 5
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-legend
+example: chart-legend/legend-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/pie-chart
+  - /docs/components/ring-chart
+---
+
+## Usage {/* #usage */}
+
+There are two legends. `Legend` comes with Chart, goes inside a `LineChart` or an `AreaChart` and lists their series by itself. `ChartLegend`, the item installed here, is a list you compose yourself: it takes `items`, stands anywhere on the page and can follow a pie or a ring chart. It does not install Chart.
+
+```tsx
+import {
+  ChartLegend,
+  ChartLegendItem,
+  ChartLegendLabel,
+  ChartLegendMarker,
+  ChartLegendValue,
+} from "@/components/okui/chart-legend";
+
+const data = [
+  { label: "Organic", value: 4250, maxValue: 5000, color: "var(--chart-1)" },
+  { label: "Paid", value: 3120, maxValue: 5000, color: "var(--chart-2)" },
+];
+
+<ChartLegend items={data} title="Traffic Sources">
+  <ChartLegendItem>
+    <ChartLegendMarker />
+    <ChartLegendLabel />
+    <ChartLegendValue />
+  </ChartLegendItem>
+</ChartLegend>;
+```
+
+The legend takes one child, a `ChartLegendItem`, and draws it once for each item. The labels are the keys of the list, so give each item its own. A class you pass to a part takes the place of that part's default classes.
+
+## Examples {/* #examples */}
+
+### Simple {/* #simple */}
+
+<ComponentPreview name="chart-legend/legend-simple" />
+
+### With progress bars {/* #progress */}
+
+`ChartLegendProgress` fills to `value` out of `maxValue`, and `showPercentage` writes the share beside the value.
+
+<ComponentPreview name="chart-legend/legend-progress" />
+
+### In a row {/* #horizontal */}
+
+<ComponentPreview name="chart-legend/legend-horizontal" />
+
+### Your own format {/* #format */}
+
+<ComponentPreview name="chart-legend/legend-format" />
+
+### Synced with a chart {/* #synced */}
+
+Give the chart and the legend the same `hoveredIndex` and `onHoverChange`. Pointing at a ring lights its row, and pointing at a row lights its ring.
+
+<ComponentPreview name="chart-legend/legend-synced" />
+
+### Inside a chart {/* #in-chart */}
+
+`Legend` needs no items: each series of the chart registers itself. `position` puts it above the plot or below it.
+
+<ComponentPreview name="chart-legend/legend-chart" />
+
+## API reference {/* #api */}
+
+### ChartLegend {/* #api-chart-legend */}
+
+<PropsTable>
+
+| Prop             | Type                              | Default                   | Description                                                                |
+| ---------------- | --------------------------------- | ------------------------- | -------------------------------------------------------------------------- |
+| `items`          | `ChartLegendItemData[]`           | none                      | The items: `{ label, value, maxValue?, color }`.                           |
+| `children`       | `ReactElement`                    | none                      | One `ChartLegendItem`, drawn for every item.                               |
+| `title`          | `string`                          | none                      | A title above the list, which also names the group.                        |
+| `titleClassName` | `string`                          | `"text-sm font-semibold"` | Classes for the title.                                                     |
+| `className`      | `string`                          | `""`                      | Classes for the container.                                                 |
+| `hoveredIndex`   | `number \| null`                  | none                      | The hovered item, when you control it.                                     |
+| `onHoverChange`  | `(index: number \| null) => void` | none                      | Called when the hovered item changes. Only called with `hoveredIndex` set. |
+| `locale`         | `string`                          | the page's                | The language of the numbers.                                               |
+
+</PropsTable>
+
+### Parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part                  | Props                                                                                             | Description                                                                                                                                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ChartLegendItem`     | `className`, `children`                                                                           | The wrapper of one item. It takes a muted background while its item is hovered, and has `data-hovered`.                                                                                                                  |
+| `ChartLegendMarker`   | `className` (`"h-2.5 w-2.5"`)                                                                     | A round mark in the color of the item.                                                                                                                                                                                   |
+| `ChartLegendLabel`    | `className` (`"text-sm font-medium"`)                                                             | The label.                                                                                                                                                                                                               |
+| `ChartLegendValue`    | `className`, `showPercentage` (`false`), `percentageClassName`, `formatValue`, `formatPercentage` | The value, a number in the language of the page by default. With `showPercentage` and a `maxValue`, the share too, as a whole percent. The classes are `"text-sm tabular-nums"` and `"text-xs tabular-nums"` by default. |
+| `ChartLegendProgress` | `height` (`"h-1.5"`), `trackClassName`, `indicatorClassName`                                      | A bar filled to `value` out of `maxValue`. It draws nothing without a `maxValue`.                                                                                                                                        |
+
+</PropsTable>
+
+`useChartLegend()` gives any child `{ items, hoveredIndex, setHoveredIndex, locale }`, and inside an item `useChartLegendItem()` gives `{ item, index, isHovered, isFaded, percentage }`.
+
+### Legend {/* #api-legend */}
+
+Imported from `@/components/okui/chart`. One toggle for each series: turning one off hides the series and drops it from the range of its axis. Use `hiddenSeries` and `onHiddenSeriesChange` on the chart to control which are hidden.
+
+<PropsTable>
+
+| Prop        | Type                | Default    | Description                     |
+| ----------- | ------------------- | ---------- | ------------------------------- |
+| `position`  | `"top" \| "bottom"` | `"bottom"` | Above the plot or below it.     |
+| `className` | `string`            | none       | Classes for the row of toggles. |
+
+</PropsTable>
+
+### Theming {/* #theming */}
+
+`ChartLegend` reads `--legend-foreground`, `--legend-muted-foreground`, `--legend-muted` for the hovered row and `--legend-track` for the progress track. Each falls back to the theme's own `--foreground`, `--muted-foreground` and `--muted`.
+
+## Accessibility {/* #accessibility */}
+
+- `ChartLegend` is a group, named by `title` when there is one. Its labels and values are text, and the marks are hidden from a screen reader.
+- A progress bar is named by the label of its item.
+- Its rows are not controls: they are not in the tab order, and hovering is for the pointer only. Do not put anything in the hover state that cannot be read without it.
+- `Legend` is a group of toggle buttons, pressed while the series is shown. A hidden series is dimmed and struck through, and focusing a toggle brings its series forward as pointing does.
+- Color is what ties a row to its mark. Give the chart markers, dashes or patterns as well when color is not enough.
+
+## RTL {/* #rtl */}
+
+- Both legends follow the direction of the page: the mark sits at the start edge of a row and the value at the end edge, and a progress bar fills from the start.
+- Numbers and percentages are written in the language of the page, with Western digits. Your own `formatValue` decides for itself.

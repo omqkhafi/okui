@@ -1,0 +1,102 @@
+---
+title: X axis
+description: "The X axis is the part of an OKUI chart that writes the dates, numbers or names of the data along the bottom of the plot and lets them react to the pointer."
+kind: component
+group: components
+category: charts
+order: 1
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/x-axis-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/chart-utilities
+---
+
+## Usage {/* #usage */}
+
+`XAxis` writes the labels under the plot of a chart built on the shared Chart shell, such as a [Line Chart](/docs/components/line-chart) or an [Area Chart](/docs/components/area-chart). It is part of `chart.tsx`, so it is installed with any of them. A [Bar Chart](/docs/components/bar-chart) draws its own category names, set with its `axes` prop.
+
+```tsx
+import { ChartTooltip, XAxis } from "@/components/okui/chart";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Line dataKey="visits" label="Visits" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+The axis reserves its own room under the plot, so the chart needs no `margin` for it. By default it labels as many rows as fit, spread evenly from the first to the last, so each label sits under a point and lines up with the crosshair. Set `numTicks` for a number of your own, or one for each width of the chart, and `tickMode="domain"` for round values of a continuous axis, such as even calendar steps.
+
+## Examples {/* #examples */}
+
+While the pointer or the keyboard is on a point, the labels react to it in one of three ways, set by `hoverEffect`:
+
+- `fade` hides the labels round the point and fades them back in beside it, so a date pill never covers text.
+- `highlight` keeps them and colors the label of the active row, with the ones within `highlightRadius` pixels blending toward `nearbyLabelColor`.
+- `none` leaves them as they are.
+
+The default, `auto`, is `fade` while a [Tooltip](/docs/components/chart-utilities/tooltip) draws its date pill (`showDatePill`) and `highlight` otherwise.
+
+### Highlight {/* #example-highlight */}
+
+With no date pill the label of the active row takes `activeLabelColor`. The active label is the one whose text matches the active row, so between two labels only the blend of the neighbors shows.
+
+<ComponentPreview name="chart/x-axis-highlight" />
+
+### Two tones {/* #example-two-tone */}
+
+`nearbyLabelColor` gives the neighbors a color of their own. They are mixed from the label color toward it by their distance.
+
+<ComponentPreview name="chart/x-axis-two-tone" />
+
+### Fade without a pill {/* #example-fade */}
+
+`tickerHalfWidth` is half the width of the stretch that is hidden.
+
+<ComponentPreview name="chart/x-axis-fade" />
+
+### Highlight with a pill {/* #example-pill-highlight */}
+
+<ComponentPreview name="chart/x-axis-pill-highlight" />
+
+### Static {/* #example-static */}
+
+<ComponentPreview name="chart/x-axis-static" />
+
+## API reference {/* #api */}
+
+### XAxis {/* #api-x-axis */}
+
+<PropsTable>
+
+| Prop               | Type                                        | Default                                      | Description                                                                                                              |
+| ------------------ | ------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `numTicks`         | `number \| { base?, sm?, md?, lg?, xl? }`   | as many as fit                               | How many labels, or how many at each width of the chart: `sm` from 640 pixels, `md` 768, `lg` 1024, `xl` 1280.           |
+| `tickMode`         | `"data" \| "domain"`                        | `"data"`                                     | `data` labels rows of the data. `domain` labels round values of a continuous axis.                                       |
+| `format`           | `(value) => string`                         | the chart's `formatX`                        | How an x value is written on the axis.                                                                                   |
+| `labels`           | `string[]`                                  | none                                         | A label for each row of the data, in place of the written x value. Used in `data` mode, and wins over `format`.          |
+| `hoverEffect`      | `"auto" \| "fade" \| "highlight" \| "none"` | `"auto"`                                     | How the labels react to the active point.                                                                                |
+| `tickerHalfWidth`  | `number`                                    | `50`                                         | With `fade`, half the width in pixels of the stretch where labels are hidden. Over the next 20 pixels they fade back in. |
+| `activeLabelColor` | `string`                                    | `var(--chart-foreground, var(--foreground))` | With `highlight`, the color of the label of the active row.                                                              |
+| `nearbyLabelColor` | `string`                                    | `activeLabelColor`                           | With `highlight`, the color the labels near the active point move toward.                                                |
+| `highlightRadius`  | `number`                                    | `80`                                         | With `highlight`, how far in pixels the color reaches. `0` colors the active label only.                                 |
+| `labelClassName`   | `string`                                    | none                                         | Classes for each label.                                                                                                  |
+
+</PropsTable>
+
+Labels are colored by `--chart-label`, the muted foreground of the theme by default. Change that variable, not a text class, and the `highlight` blend starts from the same color.
+
+## Accessibility {/* #accessibility */}
+
+- The labels are hidden from a screen reader. The x values reach it through the chart's summary, the announcement of each point and the hidden data table.
+- Those are written by the chart's `formatX`, not by the axis. `format` and `labels` change what is seen only, so set `formatX` on the chart to change both.
+- The reaction of the labels follows the keyboard as it follows the pointer.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the first row is at the right and time runs toward the left, and the labels and their reaction mirror with it. Dates and numbers are written in the language of the page, with Western digits.

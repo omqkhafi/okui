@@ -1,0 +1,131 @@
+---
+title: Patterns
+description: "Chart patterns are repeating tiles of lines, dots or shapes that fill a series, so it can be told apart without color."
+kind: component
+group: components
+category: charts
+order: 16
+status: beta
+parent: /docs/components/chart-utilities
+item: patterns
+example: patterns/patterns-usage
+related:
+  - /docs/components/area-chart
+  - /docs/components/pie-chart
+  - /docs/components/funnel-chart
+---
+
+## Usage {/* #usage */}
+
+Many parts take a preset by name, with nothing else to set up: `pattern` on an `Area`, on a series of a `BarChart`, on [Background](/docs/components/chart-utilities/background), [Reference area](/docs/components/chart-utilities/reference-area), [Weekends](/docs/components/chart-utilities/weekends), [Deadline](/docs/components/chart-utilities/deadline) and a [band](/docs/components/chart-utilities/band) with `fillType="pattern"`, and `selectionPattern` on a [brush](/docs/components/chart-utilities/brush).
+
+For a `fill` of its own, `PatternPreset` renders an SVG pattern definition. Give it an `id` and point a fill at `url(#id)`.
+
+```tsx
+import { PatternPreset } from "@/components/okui/chart-patterns";
+import { PieChart, PieSlice } from "@/components/okui/pie-chart";
+
+const data = [
+  { label: "Desktop", value: 48, fill: "url(#desktop-pattern)" },
+  { label: "Mobile", value: 52 },
+];
+
+<PieChart data={data} aria-label="Visits by device">
+  <PatternPreset id="desktop-pattern" preset="diagonal-up" color="var(--chart-1)" />
+  <PieSlice index={0} />
+  <PieSlice index={1} />
+</PieChart>;
+```
+
+The children of a `LineChart` or an `AreaChart` are not inside its SVG drawing, so there a definition goes through `ChartPortal`:
+
+```tsx
+import { ChartPortal } from "@/components/okui/chart";
+
+<ChartPortal slot="grid">
+  <PatternPreset id="stripes" preset="diagonal-up" />
+</ChartPortal>;
+```
+
+Pattern ids are global to the document. If the same chart can appear twice on a page, build the id with `useId()`.
+
+## Examples {/* #examples */}
+
+### All presets {/* #presets */}
+
+Every preset is painted in one color. A base name repeats every 6 pixels, a `-sparse` one is twice as wide and a `-dense` one half.
+
+<ComponentPreview name="patterns/patterns-presets" />
+
+### Options {/* #options */}
+
+<ComponentPreview name="patterns/patterns-options" />
+
+### Your own tiles {/* #custom */}
+
+`PatternTile` repeats artwork you draw.
+
+<ComponentPreview name="patterns/patterns-custom" />
+
+## API reference {/* #api */}
+
+### PatternPreset {/* #api-pattern-preset */}
+
+<PropsTable>
+
+| Prop             | Type              | Default             | Description                                               |
+| ---------------- | ----------------- | ------------------- | --------------------------------------------------------- |
+| `id`             | `string`          | none                | The id of the pattern.                                    |
+| `preset`         | `PatternPresetId` | `"diagonal-up"`     | The preset to draw. `none` draws nothing.                 |
+| `color`          | `string`          | `var(--foreground)` | The color of the artwork.                                 |
+| `scale`          | `number`          | `1`                 | Multiplies the size of a tile, and its lines with it.     |
+| `strokeWidth`    | `number`          | `1`                 | The width of the lines of a line preset, in tile units.   |
+| `opacity`        | `number`          | `1`                 | The opacity of the artwork, not of the tile's background. |
+| `tileBackground` | `string`          | none                | A solid fill under the artwork.                           |
+
+</PropsTable>
+
+`renderPatternPreset(preset, id, options)` returns the same definition as a value, with the same options, or `null` for `none`.
+
+### PatternTile {/* #api-pattern-tile */}
+
+<PropsTable>
+
+| Prop         | Type        | Default             | Description                                           |
+| ------------ | ----------- | ------------------- | ----------------------------------------------------- |
+| `id`         | `string`    | none                | The id of the pattern.                                |
+| `children`   | `ReactNode` | none                | The artwork of one tile, painted with `currentColor`. |
+| `size`       | `number`    | `48`                | The size of the artwork's own square.                 |
+| `scale`      | `number`    | `1`                 | Multiplies the size the tile is drawn at.             |
+| `color`      | `string`    | `var(--foreground)` | What `currentColor` is.                               |
+| `opacity`    | `number`    | `1`                 | The opacity of the artwork.                           |
+| `background` | `string`    | none                | A solid fill under the artwork.                       |
+
+</PropsTable>
+
+### Preset ids {/* #api-presets */}
+
+<PropsTable>
+
+| Family                  | Presets                                                                                                                                      |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lines                   | `vertical`, `vertical-dense`, `horizontal`, `horizontal-dense`, `diagonal-up`, `diagonal-up-sparse`, `diagonal-down`, `diagonal-down-sparse` |
+| Grids                   | `grid`                                                                                                                                       |
+| Dashed and dotted lines | `vertical-dashed`, `horizontal-dashed`, `horizontal-dashed-dense`, `grid-dashed`, `grid-dotted`                                              |
+| Dots                    | `dots`, `dots-sparse`, `diagonal-dots-up`, `diagonal-dots-up-sparse`, `diagonal-dots-down`, `diagonal-dots-down-sparse`                      |
+| Circles                 | `circles-dense`, `circles`, `circles-sparse`                                                                                                 |
+| Tiles                   | `blocks`, `checkerboard-xs`, `checkerboard-sm`, `checkerboard`, `checkerboard-lg`, `checkerboard-inset`                                      |
+
+</PropsTable>
+
+`@/lib/okui/chart-fills` exports `PATTERN_PRESET_IDS`, which starts with `none`, `PATTERN_PRESETS`, the `{ id, family, size }` of each preset for a picker of your own, and `resolvePatternPresetId`, which turns an unknown id into `none`.
+
+## Accessibility {/* #accessibility */}
+
+- A pattern tells series apart for readers who cannot tell their colors apart. It is part of the drawing, which a screen reader skips, so each series still needs its label.
+- Legends and tooltips mark a series by its color, not by its pattern. Name the parts near the chart when the pattern is what tells them apart.
+- Keep the pattern's color in contrast with the card behind it, and avoid a dense pattern under text.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The artwork of a pattern is not mirrored by the direction of the page. A pie chart mirrors its whole drawing, so a pattern inside it is mirrored with it.

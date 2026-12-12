@@ -91,6 +91,7 @@ describe("registry items", () => {
         "chart-tokens",
         "chart-core",
         "chart",
+        "chart-crosshair",
         "line-chart",
         "chart-selection",
         "chart-reference",

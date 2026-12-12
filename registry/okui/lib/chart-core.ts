@@ -549,28 +549,35 @@ function linearTrend(
 
 /**
  * Bands round a moving average: the average of the last `period` values and that average plus and
- * minus `deviations` standard deviations. The first `period - 1` rows have none.
+ * minus `deviations` standard deviations. A row has none until `minPeriods` of those values are numbers,
+ * which is all of them by default, so the first `period - 1` rows have none.
  */
 function movingBands(
   values: Array<number | null>,
   period = 20,
   deviations = 2,
+  minPeriods = period,
 ): { middle: Array<number | null>; upper: Array<number | null>; lower: Array<number | null> } {
   const middle: Array<number | null> = [];
   const upper: Array<number | null> = [];
   const lower: Array<number | null> = [];
+  const size = Math.max(1, Math.floor(period));
+  const needed = Math.min(
+    size,
+    Math.max(1, Number.isFinite(minPeriods) ? Math.floor(minPeriods) : size),
+  );
   for (let index = 0; index < values.length; index += 1) {
-    const window = values.slice(Math.max(0, index - period + 1), index + 1);
-    const full = window.length === period && window.every((value) => value !== null);
-    if (!full) {
+    const numbers = values
+      .slice(Math.max(0, index - size + 1), index + 1)
+      .filter((value): value is number => value !== null);
+    if (numbers.length < needed) {
       middle.push(null);
       upper.push(null);
       lower.push(null);
       continue;
     }
-    const numbers = window as number[];
-    const mean = numbers.reduce((sum, value) => sum + value, 0) / period;
-    const variance = numbers.reduce((sum, value) => sum + (value - mean) ** 2, 0) / period;
+    const mean = numbers.reduce((sum, value) => sum + value, 0) / numbers.length;
+    const variance = numbers.reduce((sum, value) => sum + (value - mean) ** 2, 0) / numbers.length;
     const spread = Math.sqrt(variance) * deviations;
     middle.push(mean);
     upper.push(mean + spread);
@@ -657,7 +664,13 @@ function projectSeries(
     dataKey: string;
     steps?: number;
     step?: number;
-    method?: "lastSegment" | "trend";
+    /**
+     * `lastSegment` carries the slope of the last two points on, `trend` runs the least-squares line of
+     * all of them from where that line is, and `linearRegression` takes its slope from the last value.
+     */
+    method?: "lastSegment" | "trend" | "linearRegression";
+    /** The row the projection starts from. The last one with a value by default. */
+    startIndex?: number;
     /** The value the projection reaches at the last step. */
     target?: number;
     /** The value at each step, one after the other. The count of steps is theirs. */
@@ -673,7 +686,7 @@ function projectSeries(
   const projectedKey = options.key ?? `${dataKey}Projected`;
   const xs = data.map((row) => xNumber(readX(row, xKey)));
   const ys = data.map((row) => readNumber(row, dataKey));
-  let lastIndex = ys.length - 1;
+  let lastIndex = Math.min(ys.length - 1, options.startIndex ?? ys.length - 1);
   while (lastIndex >= 0 && ys[lastIndex] === null) lastIndex -= 1;
   if (lastIndex < 1 || steps < 1) return data;
   const lastX = xs[lastIndex]!;
@@ -683,11 +696,11 @@ function projectSeries(
   let anchor = lastY;
   if (target !== undefined) {
     slope = (target - lastY) / (step * steps);
-  } else if (method === "trend") {
-    const fit = linearTrend(xs, ys);
+  } else if (method === "trend" || method === "linearRegression") {
+    const fit = linearTrend(xs.slice(0, lastIndex + 1), ys.slice(0, lastIndex + 1));
     if (!fit) return data;
     slope = fit.slope;
-    anchor = fit.slope * lastX + fit.intercept;
+    if (method === "trend") anchor = fit.slope * lastX + fit.intercept;
   } else {
     const before = ys[lastIndex - 1] ?? lastY;
     slope = (lastY - before) / (lastX - xs[lastIndex - 1]!);

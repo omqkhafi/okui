@@ -1,0 +1,84 @@
+---
+title: Background
+description: "A chart background is a pattern that fills the plot of a chart in place of grid lines, fading out at its edges."
+kind: component
+group: components
+category: charts
+order: 15
+status: beta
+parent: /docs/components/chart-utilities
+item: background
+example: background/background-diagonal-up
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+---
+
+## Usage {/* #usage */}
+
+Use `Background` instead of `Grid` when you want a textured plot and no reference lines. Put it inside a `LineChart` or an `AreaChart`; it draws behind the series. It installs Chart, [Patterns](/docs/components/chart-utilities/patterns) and the chart fills behind them.
+
+```tsx
+import { Background } from "@/components/okui/chart-background";
+import { ChartTooltip, XAxis } from "@/components/okui/chart";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Background pattern="diagonal-up" />
+  <Line dataKey="visits" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+Usually a plot has one of the two: `Grid` for reading values against lines, or `Background` for texture.
+
+## Examples {/* #examples */}
+
+### Diagonal lines {/* #diagonal-up */}
+
+<ComponentPreview name="background/background-diagonal-up" />
+
+### Dot grid {/* #dots */}
+
+<ComponentPreview name="background/background-dots" />
+
+### Grid {/* #grid */}
+
+<ComponentPreview name="background/background-grid" />
+
+### No edge fade {/* #no-fade */}
+
+<ComponentPreview name="background/background-no-fade" />
+
+## API reference {/* #api */}
+
+### Background {/* #api-background */}
+
+<PropsTable>
+
+| Prop               | Type              | Default         | Description                                                                    |
+| ------------------ | ----------------- | --------------- | ------------------------------------------------------------------------------ |
+| `pattern`          | `PatternPresetId` | `"diagonal-up"` | Any [preset](/docs/components/chart-utilities/patterns). `none` draws nothing. |
+| `color`            | `string`          | `var(--border)` | The color of the pattern.                                                      |
+| `scale`            | `number`          | `1`             | Multiplies the size of a tile.                                                 |
+| `strokeWidth`      | `number`          | `1`             | The width of the lines of a line preset.                                       |
+| `tileBackground`   | `string`          | none            | A fill under the pattern in each tile.                                         |
+| `showFill`         | `boolean`         | `true`          | Whether the plot is filled at all.                                             |
+| `opacity`          | `number`          | `1`             | The opacity of the whole fill.                                                 |
+| `fadeInline`       | `boolean`         | `true`          | Fades out at the start and end edges.                                          |
+| `fadeBlock`        | `boolean`         | `true`          | Fades out at the top and the bottom.                                           |
+| `fadeInlineLength` | `number`          | `10`            | The size of each side fade, a percent of the width, 0 to 45.                   |
+| `fadeBlockLength`  | `number`          | `10`            | The size of the top and bottom fades, a percent of the height, 0 to 45.        |
+
+</PropsTable>
+
+`BackgroundLayer` is the drawing on its own, for an SVG of your own. It takes the same props with a `width` and a `height` in pixels.
+
+## Accessibility {/* #accessibility */}
+
+The background is decoration: it carries no data, takes no pointer events and is hidden from a screen reader. Without a `Grid`, the axis labels and the tooltip carry the values, so keep them.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The fades are the same at both sides, and the artwork of a pattern is not mirrored.

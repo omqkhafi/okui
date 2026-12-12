@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: Apache-2.0
+import { ChartTooltip, Grid, XAxis, YAxis } from "@/components/okui/chart";
+import { Band, withBollingerBands } from "@/components/okui/chart-band";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+const days = Array.from({ length: 60 }, (_, index) => ({
+  date: new Date(Date.UTC(2026, 0, 1 + index)),
+  price: Math.round(120 + index * 0.6 + 14 * Math.sin(index / 6) + 6 * Math.sin(index / 1.8)),
+}));
+
+// Adds priceUpper, priceLower and priceMiddle to each row. The first nine rows have none.
+const rows = withBollingerBands(days, "price", { period: 10, multiplier: 2 });
+
+// A second band with one key for both edges draws the moving average as a dashed line.
+export default function BandBollingerExample() {
+  return (
+    <LineChart data={rows} zeroBased={false} aria-label="السعر مع نطاقات بولينجر">
+      <Grid />
+      <Band
+        upperKey="priceUpper"
+        lowerKey="priceLower"
+        label="بولينجر"
+        fill="var(--chart-1)"
+        fillOpacity={0.12}
+        strokeOpacity={0.5}
+      />
+      <Band
+        upperKey="priceMiddle"
+        lowerKey="priceMiddle"
+        label="المتوسط المتحرك"
+        fill="var(--chart-1)"
+        fillOpacity={0}
+        stroke="var(--chart-1)"
+        strokeDasharray="4 4"
+        strokeOpacity={0.8}
+        lowerStroke={false}
+      />
+      <Line dataKey="price" label="السعر" />
+      <XAxis />
+      <YAxis />
+      <ChartTooltip />
+    </LineChart>
+  );
+}

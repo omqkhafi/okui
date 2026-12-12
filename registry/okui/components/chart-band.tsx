@@ -4,6 +4,7 @@
 import * as React from "react";
 
 import { ChartPortal, useChart, useChartExtent } from "@/components/okui/chart";
+import { renderPatternPreset } from "@/components/okui/chart-patterns";
 import {
   DEFAULT_Y_AXIS_ID,
   areaPath,
@@ -14,6 +15,7 @@ import {
   type Curve,
   type Datum,
 } from "@/lib/okui/chart-core";
+import { fadeMaskStops, type PatternPresetId } from "@/lib/okui/chart-fills";
 
 type BandEdgeStroke = {
   stroke?: string;
@@ -22,6 +24,28 @@ type BandEdgeStroke = {
   strokeOpacity?: number;
 };
 
+/** Which sides a band fades at: `true` is the start and the end, and a side on its own can be named. */
+type BandFadeEdges =
+  | boolean
+  | "start"
+  | "end"
+  | "top"
+  | "bottom"
+  | { top?: boolean; end?: boolean; bottom?: boolean; start?: boolean };
+
+function fadeSides(edges: BandFadeEdges) {
+  if (typeof edges === "object") {
+    const { top = false, end = false, bottom = false, start = false } = edges;
+    return { top, end, bottom, start };
+  }
+  return {
+    start: edges === true || edges === "start",
+    end: edges === true || edges === "end",
+    top: edges === "top",
+    bottom: edges === "bottom",
+  };
+}
+
 type BandProps = {
   /** The key of the upper edge in each row. */
   upperKey: string;
@@ -29,10 +53,25 @@ type BandProps = {
   lowerKey: string;
   yAxisId?: string;
   curve?: Curve;
-  /** The fill. The color of the first line by default. */
+  /** A name for the range in the tooltip. The two keys by default. */
+  label?: string;
+  /** Lists the range in the tooltip as "low – high", with a dot on each edge. On by default. */
+  showInTooltip?: boolean;
+  /** The fill. The color of the main line by default. */
   fill?: string;
-  /** `solid`, or a `gradient` that fades from the opacity at the upper edge to `gradientToOpacity` at the lower. `solid` by default. */
-  fillType?: "solid" | "gradient";
+  /**
+   * `solid`, a `gradient` that fades from the opacity at the upper edge to `gradientToOpacity` at the lower,
+   * or a `pattern`. `solid` by default.
+   */
+  fillType?: "solid" | "gradient" | "pattern";
+  /** The preset drawn when `fillType` is `pattern`. `diagonal-up` by default. */
+  pattern?: PatternPresetId;
+  /** The color of the pattern. The fill by default. */
+  patternColor?: string;
+  patternScale?: number;
+  patternStrokeWidth?: number;
+  /** The opacity of the pattern, in place of `fillOpacity`. It is 1 by default. */
+  patternOpacity?: number;
   /** The opacity of the fill, or of the gradient at the upper edge. It is 0.15 by default. */
   fillOpacity?: number;
   /** The opacity of a gradient at the lower edge. It is 0 by default. */
@@ -50,10 +89,12 @@ type BandProps = {
   upperStroke?: BandEdgeStroke | false;
   /** The lower edge on its own: options for it, or `false` for none. */
   lowerStroke?: BandEdgeStroke | false;
-  /** Fades the fill and the edges out at the start edge, the end edge or both (`true`). Off by default. */
-  fadeEdges?: boolean | "start" | "end";
-  /** The share of the width each fade covers, 0 to 0.5. It is 0.15 by default. */
+  /** Fades the fill and the edges out. Off by default. */
+  fadeEdges?: BandFadeEdges;
+  /** The share of the width or the height each fade covers, 0 to 0.5. It is 0.15 by default. */
   fadeSize?: number;
+  /** A class for the shapes of the band. */
+  className?: string;
 };
 
 /**
@@ -65,8 +106,15 @@ function Band({
   lowerKey,
   yAxisId = DEFAULT_Y_AXIS_ID,
   curve,
-  fill,
+  label,
+  showInTooltip = true,
+  fill = "var(--chart-line-primary, var(--primary))",
   fillType = "solid",
+  pattern = "diagonal-up",
+  patternColor,
+  patternScale,
+  patternStrokeWidth,
+  patternOpacity = 1,
   fillOpacity = 0.15,
   gradientToOpacity = 0,
   negativeFill,
@@ -78,8 +126,10 @@ function Band({
   lowerStroke,
   fadeEdges = false,
   fadeSize = 0.15,
+  className,
 }: BandProps) {
-  const { data, positions, yScales, ready, allSeries, innerWidth, rtl } = useChart();
+  const { data, positions, yScales, ready, innerWidth, innerHeight, rtl, registerRange } =
+    useChart();
   const id = React.useId();
   const upper = React.useMemo(() => data.map((row) => readNumber(row, upperKey)), [data, upperKey]);
   const lower = React.useMemo(() => data.map((row) => readNumber(row, lowerKey)), [data, lowerKey]);
@@ -91,9 +141,15 @@ function Band({
       : null,
     yAxisId,
   );
+  const name = label ?? `${lowerKey} – ${upperKey}`;
+  React.useEffect(() => {
+    if (!showInTooltip) return;
+    registerRange(id, { lowerKey, upperKey, label: name, color: fill, yAxisId });
+    return () => registerRange(id, null);
+  }, [registerRange, id, showInTooltip, lowerKey, upperKey, name, fill, yAxisId]);
   const scale = yScales[yAxisId] ?? yScales[DEFAULT_Y_AXIS_ID];
   if (!ready || !scale) return null;
-  const color = fill ?? allSeries[0]?.color ?? "var(--foreground)";
+  const color = fill;
   const at = (value: number | null) => (value === null ? null : scale(value));
   // Pixels grow downward, so a row where the upper value is the lower one on screen has `y1` below `y0`.
   // The band is split in two at those rows: each part is flat (no thickness) where the other one runs.
@@ -132,16 +188,34 @@ function Band({
   const bottom = ys.length ? Math.max(...ys) : 0;
   const gradientId = `${id}-fill`;
   const negativeGradientId = `${id}-negative`;
-  const paint = (paintColor: string, paintId: string) =>
-    fillType === "gradient" && bottom > top ? `url(#${paintId})` : paintColor;
-  const ramp = (paintColor: string, paintId: string) => (
-    <linearGradient id={paintId} gradientUnits="userSpaceOnUse" x1={0} x2={0} y1={top} y2={bottom}>
-      <stop offset={0} style={{ stopColor: paintColor, stopOpacity: fillOpacity }} />
-      <stop offset={1} style={{ stopColor: paintColor, stopOpacity: gradientToOpacity }} />
-    </linearGradient>
-  );
   const gradient = fillType === "gradient" && bottom > top;
-  const fillAlpha = gradient ? 1 : fillOpacity;
+  const patterned = fillType === "pattern" && pattern !== "none";
+  const paint = (paintColor: string, paintId: string) =>
+    gradient || patterned ? `url(#${paintId})` : paintColor;
+  const define = (paintColor: string, paintId: string, own?: string) => {
+    if (patterned) {
+      return renderPatternPreset(pattern, paintId, {
+        color: own ?? paintColor,
+        scale: patternScale,
+        strokeWidth: patternStrokeWidth,
+      });
+    }
+    if (!gradient) return null;
+    return (
+      <linearGradient
+        id={paintId}
+        gradientUnits="userSpaceOnUse"
+        x1={0}
+        x2={0}
+        y1={top}
+        y2={bottom}
+      >
+        <stop offset={0} style={{ stopColor: paintColor, stopOpacity: fillOpacity }} />
+        <stop offset={1} style={{ stopColor: paintColor, stopOpacity: gradientToOpacity }} />
+      </linearGradient>
+    );
+  };
+  const fillAlpha = patterned ? patternOpacity : gradient ? 1 : fillOpacity;
   const resolve = (own: BandEdgeStroke | false | undefined) => {
     if (own === false) return null;
     const width = own?.strokeWidth ?? strokeWidth;
@@ -155,12 +229,38 @@ function Band({
   };
   const upperLook = resolve(upperStroke);
   const lowerLook = resolve(lowerStroke);
-  const fadeStart = fadeEdges === true || fadeEdges === "start";
-  const fadeEnd = fadeEdges === true || fadeEdges === "end";
-  const faded = fadeStart || fadeEnd;
-  const size = Math.min(0.5, Math.max(0, fadeSize));
+  const sides = fadeSides(fadeEdges);
+  const across = sides.start || sides.end;
+  const down = (sides.top || sides.bottom) && bottom > top;
+  const size = Math.min(0.5, Math.max(0, fadeSize)) * 100;
   const maskId = `${id}-fade`;
-  const drawn = (
+  const acrossId = `${maskId}-across`;
+  const downId = `${maskId}-down`;
+  // The mask reaches well past the plot, so an edge that runs out of it is not cut.
+  const region = { x: 0, y: -innerHeight, width: innerWidth, height: innerHeight * 3 };
+  const mask = (
+    maskName: string,
+    from: boolean,
+    to: boolean,
+    line: { x1: number; x2: number; y1: number; y2: number },
+  ) => (
+    <>
+      <linearGradient id={`${maskName}-ramp`} gradientUnits="userSpaceOnUse" {...line}>
+        {fadeMaskStops(size).map((stop, index, stops) => (
+          <stop
+            key={index}
+            offset={stop.offset}
+            style={{ stopColor: "var(--foreground)" }}
+            stopOpacity={(index < stops.length / 2 ? from : to) ? stop.opacity : 1}
+          />
+        ))}
+      </linearGradient>
+      <mask id={maskName} maskUnits="userSpaceOnUse" style={{ maskType: "alpha" }} {...region}>
+        <rect {...region} fill={`url(#${maskName}-ramp)`} />
+      </mask>
+    </>
+  );
+  let drawn = (
     <>
       <path d={area} fill={paint(color, gradientId)} fillOpacity={fillAlpha} />
       {negativeFill ? (
@@ -170,90 +270,73 @@ function Band({
       {lowerLook ? <path d={edge(lower)} fill="none" {...lowerLook} /> : null}
     </>
   );
+  if (across) drawn = <g mask={`url(#${acrossId})`}>{drawn}</g>;
+  if (down) drawn = <g mask={`url(#${downId})`}>{drawn}</g>;
   return (
     <ChartPortal slot="series">
-      <g aria-hidden="true" data-slot="chart-band">
+      <g aria-hidden="true" data-slot="chart-band" className={className}>
         <defs>
-          {gradient ? ramp(color, gradientId) : null}
-          {gradient && negativeFill ? ramp(negativeFill, negativeGradientId) : null}
-          {faded ? (
-            <>
-              <linearGradient
-                id={`${maskId}-ramp`}
-                gradientUnits="userSpaceOnUse"
-                x1={rtl ? innerWidth : 0}
-                x2={rtl ? 0 : innerWidth}
-                y1={0}
-                y2={0}
-              >
-                <stop
-                  offset={0}
-                  style={{ stopColor: "var(--foreground)" }}
-                  stopOpacity={fadeStart ? 0 : 1}
-                />
-                <stop
-                  offset={fadeStart ? size : 0}
-                  style={{ stopColor: "var(--foreground)" }}
-                  stopOpacity={1}
-                />
-                <stop
-                  offset={fadeEnd ? 1 - size : 1}
-                  style={{ stopColor: "var(--foreground)" }}
-                  stopOpacity={1}
-                />
-                <stop
-                  offset={1}
-                  style={{ stopColor: "var(--foreground)" }}
-                  stopOpacity={fadeEnd ? 0 : 1}
-                />
-              </linearGradient>
-              <mask
-                id={maskId}
-                maskUnits="userSpaceOnUse"
-                x={0}
-                y={-1000}
-                width={innerWidth}
-                height={3000}
-                style={{ maskType: "alpha" }}
-              >
-                <rect
-                  x={0}
-                  y={-1000}
-                  width={innerWidth}
-                  height={3000}
-                  fill={`url(#${maskId}-ramp)`}
-                />
-              </mask>
-            </>
-          ) : null}
+          {define(color, gradientId, patternColor)}
+          {negativeFill ? define(negativeFill, negativeGradientId) : null}
+          {across
+            ? mask(acrossId, sides.start, sides.end, {
+                x1: rtl ? innerWidth : 0,
+                x2: rtl ? 0 : innerWidth,
+                y1: 0,
+                y2: 0,
+              })
+            : null}
+          {down
+            ? mask(downId, sides.top, sides.bottom, { x1: 0, x2: 0, y1: top, y2: bottom })
+            : null}
         </defs>
-        {faded ? <g mask={`url(#${maskId})`}>{drawn}</g> : drawn}
+        {drawn}
       </g>
     </ChartPortal>
   );
 }
 
+type BollingerOptions = {
+  /** How many rows the moving average takes. It is 20 by default. */
+  period?: number;
+  /** How many standard deviations the edges sit from the average. It is 2 by default. */
+  multiplier?: number;
+  /** The same as `multiplier`. */
+  deviations?: number;
+  /** How many numbers a row needs behind it to have a value. All of `period` by default; 1 starts at the first row. */
+  minPeriods?: number;
+  upperKey?: string;
+  lowerKey?: string;
+  middleKey?: string;
+};
+
 /**
  * The data with three more keys, `${dataKey}Upper`, `${dataKey}Lower` and `${dataKey}Middle`: the
- * moving average of a series and the band `deviations` standard deviations either side of it.
+ * moving average of a series and the band `multiplier` standard deviations either side of it.
  */
 function withBollingerBands(
   data: Datum[],
   dataKey: string,
-  options: { period?: number; deviations?: number } = {},
+  options: BollingerOptions = {},
 ): Datum[] {
   const bands = movingBands(
     data.map((row) => readNumber(row, dataKey)),
     options.period,
-    options.deviations,
+    options.multiplier ?? options.deviations,
+    options.minPeriods,
   );
+  const {
+    upperKey = `${dataKey}Upper`,
+    lowerKey = `${dataKey}Lower`,
+    middleKey = `${dataKey}Middle`,
+  } = options;
   return data.map((row, index) => ({
     ...row,
-    [`${dataKey}Upper`]: bands.upper[index],
-    [`${dataKey}Lower`]: bands.lower[index],
-    [`${dataKey}Middle`]: bands.middle[index],
+    [upperKey]: bands.upper[index],
+    [lowerKey]: bands.lower[index],
+    [middleKey]: bands.middle[index],
   }));
 }
 
 export { Band, withBollingerBands };
-export type { BandProps };
+export type { BandFadeEdges, BandProps, BollingerOptions };

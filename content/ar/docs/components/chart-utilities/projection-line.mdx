@@ -1,0 +1,179 @@
+---
+title: خط التوقع
+description: "خط التوقع امتداد مرسوم من آخر قيمة في السلسلة إلى أفق قادم."
+kind: component
+group: components
+category: charts
+order: 12
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-projection
+example: chart-projection/projection-line-overview
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+---
+
+## الاستخدام {/* #usage */}
+
+للتوقع خطوتان. تضيف `projectSeries` صفوفًا بعد آخر صف في بياناتك وتكتب فيها التوقع تحت مفتاح خاص به. ويرسم `ProjectionLine` ذلك المفتاح، داخل `LineChart` أو `AreaChart`. ويضع `TerminalMarker` نقطة على آخر قيمة حقيقية، حيث يبدأ التوقع.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { ProjectionLine, TerminalMarker } from "@/components/okui/chart-projection";
+import { Line, LineChart } from "@/components/okui/line-chart";
+import { projectSeries } from "@/lib/okui/chart-core";
+
+// Six rows after the last one, holding the forecast under its own key.
+const rows = projectSeries(data, {
+  xKey: "date",
+  dataKey: "value",
+  steps: 6,
+  target: 301,
+  key: "forecast",
+});
+
+<LineChart data={rows} aria-label="Revenue and forecast">
+  <Grid />
+  <Line dataKey="value" />
+  <TerminalMarker dataKey="value" />
+  <ProjectionLine dataKey="forecast" label="Forecast" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+تمدّ الصفوف الجديدة محور x إلى الأفق. والتوقع سلسلة كغيرها، فهو في التلميح ومفتاح المخطط وجدول البيانات. ولا تستعمله على مخطط يُكبَّر بتحديد المدى.
+
+## أمثلة {/* #examples */}
+
+### أساسي {/* #basic */}
+
+توقع إلى `target` عند الأفق، على هيئة منحنى S (`curve: "bezier"`)، منقّط وبتدرج ونقطة عند كل طرف.
+
+<ComponentPreview name="chart-projection/projection-line-overview" />
+
+### توقع تلقائي {/* #auto-forecast */}
+
+`method: "linearRegression"` تأخذ ميل خط المربعات الصغرى عبر كل القيم الحقيقية.
+
+<ComponentPreview name="chart-projection/projection-line-auto" />
+
+### خط متدرج {/* #gradient-stroke */}
+
+`strokeStyle="gradient"` يمدّ الخط من `gradientStart` إلى `gradientEnd`.
+
+<ComponentPreview name="chart-projection/projection-line-gradient" />
+
+### المساحة والهدف {/* #area-and-goal */}
+
+`areaFill="pattern"` يهشّر ما تحت التوقع، و`target` يرسم خط هدف مع حلقة حيث يقطعه التوقع، و`showGuides` يضيف خطين رأسيين متقطعين، و`showEndLabel` يكتب القيمة الأخيرة.
+
+<ComponentPreview name="chart-projection/projection-line-goal" />
+
+### تعبئة متدرجة {/* #gradient-fill */}
+
+`areaFill="gradient"` يتلاشى نحو خط الأساس.
+
+<ComponentPreview name="chart-projection/projection-line-gradient-fill" />
+
+### تعبئة مصمتة {/* #solid-fill */}
+
+`areaFill="solid"` تعبئة مستوية.
+
+<ComponentPreview name="chart-projection/projection-line-solid-fill" />
+
+## مرجع الواجهة {/* #api */}
+
+### ProjectionLine {/* #api-projection-line */}
+
+يُصدَّر من `@/components/okui/chart-projection`. ويأخذ كذلك بقية خصائص [Line](/docs/components/line-chart)، ما عدا `curve` و`dashFromIndex` و`strokeGradient` و`strokeGradientSpan`.
+
+<PropsTable>
+
+| الخاصية               | النوع                                          | الافتراضي                                 | الوصف                                                     |
+| --------------------- | ---------------------------------------------- | ----------------------------------------- | --------------------------------------------------------- |
+| `dataKey`             | `string`                                       | مطلوبة                                    | المفتاح الذي يحمل التوقع.                                 |
+| `label`               | `string`                                       | المفتاح                                   | الاسم في مفتاح المخطط والتلميح والجدول.                   |
+| `color`               | `string`                                       | ألوان المجموعة                            | أي لون CSS.                                               |
+| `yAxisId`             | `string`                                       | `"start"`                                 | محور y للسلسلة.                                           |
+| `strokeWidth`         | `number`                                       | `2`                                       | عرض الخط.                                                 |
+| `strokeDasharray`     | `string`                                       | `"1 4"`                                   | التقطيع. و`"none"` خط متصل.                               |
+| `endColor`            | `string`                                       | لا شيء                                    | اللون الذي يتحول إليه الخط عند الأفق.                     |
+| `strokeStyle`         | `"solid" \| "gradient"`                        | `"solid"`                                 | خط عادي أو متدرج.                                         |
+| `gradientStart`       | `string`                                       | لون الخط                                  | اللون حيث يبدأ التدرج.                                    |
+| `gradientEnd`         | `string`                                       | لون المخططات الخامس                       | اللون حيث ينتهي التدرج.                                   |
+| `showEndMarker`       | `boolean`                                      | `true`                                    | نقطة عند الأفق.                                           |
+| `endMarkerRadius`     | `number`                                       | `4.25`                                    | نصف قطر تلك النقطة.                                       |
+| `endMarkerFill`       | `string`                                       | لون النهاية                               | تعبئة تلك النقطة. و`var(--background)` يجعلها مفرغة.      |
+| `areaFill`            | `"none" \| "solid" \| "gradient" \| "pattern"` | `"none"`                                  | تعبئة تحت التوقع حتى خط الأساس.                           |
+| `areaColor`           | `string`                                       | لون النهاية                               | لون تلك التعبئة.                                          |
+| `areaOpacity`         | `number`                                       | `0.12` للمصمتة و`0.3` للتدرج و`0.5` للنقش | عتامة تلك التعبئة.                                        |
+| `areaFadeBottom`      | `number`                                       | `100` للتدرج وإلا `0`                     | يخفّف التعبئة على هذه النسبة من ارتفاعها، من الأسفل.       |
+| `areaPattern`         | `PatternPresetId`                              | `"diagonal-up"`                           | نقش تعبئة `pattern`.                                      |
+| `areaPatternScale`    | `number`                                       | `1.5`                                     | حجم النقش.                                                |
+| `areaPatternTint`     | `number`                                       | `0`                                       | عتامة غسلة متلاشية تحت النقش.                             |
+| `target`              | `number`                                       | لا شيء                                    | هدف: خط يقطع مساحة الرسم عند هذه القيمة. ويتسع محور y له. |
+| `targetStroke`        | `string`                                       | لون النص الخافت                           | لون خط الهدف.                                             |
+| `targetDasharray`     | `string`                                       | `"4 4"`                                   | تقطيع خط الهدف.                                           |
+| `targetStrokeOpacity` | `number`                                       | `0.6`                                     | عتامة خط الهدف.                                           |
+| `showTargetMarker`    | `boolean`                                      | `true`                                    | حلقة حيث يقطع التوقع الهدف.                               |
+| `showGuides`          | `boolean`                                      | `false`                                   | خطان رأسيان متقطعان حيث يبدأ التوقع وحيث يقطع الهدف.      |
+| `guideStroke`         | `string`                                       | لون النص الخافت                           | لون الخطين الإرشاديين.                                    |
+| `guideStrokeOpacity`  | `number`                                       | `0.35`                                    | عتامة الخطين الإرشاديين.                                  |
+| `showEndLabel`        | `boolean`                                      | `false`                                   | يكتب القيمة عند الأفق فوق طرفه.                           |
+| `formatEndLabel`      | `(value: number) => string`                    | تنسيق الأرقام بلغة الصفحة                 | طريقة كتابة تلك القيمة.                                   |
+| `endLabelColor`       | `string`                                       | لون النهاية                               | لون تلك القيمة.                                           |
+
+</PropsTable>
+
+### projectSeries {/* #api-project-series */}
+
+تعيد `projectSeries(data, options)` من `@/lib/okui/chart-core` صفوفًا جديدة. وتعيد بياناتك كما هي حين لا توجد `steps`، أو حين يكون صف البداية هو الأول. ونداء ثانٍ بـ `key` آخر يملأ الصفوف الجديدة نفسها، لسيناريو ثانٍ.
+
+<PropsTable>
+
+| الخيار       | النوع                                            | الافتراضي             | الوصف                                                                                                                                         |
+| ------------ | ------------------------------------------------ | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `xKey`       | `string`                                         | مطلوبة                | مفتاح قيمة x.                                                                                                                                 |
+| `dataKey`    | `string`                                         | مطلوبة                | السلسلة المراد مدّها.                                                                                                                          |
+| `steps`      | `number`                                         | `0`                   | عدد الصفوف المضافة.                                                                                                                           |
+| `step`       | `number`                                         | آخر مسافة             | المسافة بين الصفوف الجديدة، بوحدات x، أو بالملي ثانية للتواريخ.                                                                               |
+| `method`     | `"lastSegment" \| "trend" \| "linearRegression"` | `"lastSegment"`       | `lastSegment` يمدّ ميل آخر قيمتين، و`trend` يتبع خط المربعات الصغرى للقيم كلها، و`linearRegression` يأخذ ميل ذلك الخط ويبدأ من القيمة الأخيرة. |
+| `target`     | `number`                                         | لا شيء                | القيمة التي يبلغها عند آخر خطوة، بدل `method`.                                                                                                |
+| `points`     | `number[]`                                       | لا شيء                | قيمة كل خطوة تعطيها أنت. وعددها هو عدد الخطوات.                                                                                               |
+| `startIndex` | `number`                                         | آخر قيمة              | الصف الذي يبدأ منه التوقع.                                                                                                                    |
+| `key`        | `string`                                         | `${dataKey}Projected` | المفتاح الذي يُكتب التوقع تحته.                                                                                                                |
+| `curve`      | `"linear" \| "bezier"`                           | `"linear"`            | `bezier` منحنى S يغادر ويصل مستويًا.                                                                                                           |
+
+</PropsTable>
+
+### TerminalMarker {/* #api-terminal-marker */}
+
+نقطة، ومع `ringGap` حلقة حولها، عند آخر قيمة في السلسلة.
+
+<PropsTable>
+
+| الخاصية       | النوع     | الافتراضي   | الوصف                                             |
+| ------------- | --------- | ----------- | ------------------------------------------------- |
+| `dataKey`     | `string`  | مطلوبة      | السلسلة التي تقع عليها.                           |
+| `yAxisId`     | `string`  | `"start"`   | محور y للسلسلة.                                   |
+| `radius`      | `number`  | `5`         | نصف قطر النقطة.                                   |
+| `ringGap`     | `number`  | `0`         | المسافة إلى حلقة حول النقطة. و`0` لا يرسم حلقة.   |
+| `strokeWidth` | `number`  | `1.5`       | عرض الحلقة.                                       |
+| `color`       | `string`  | لون السلسلة | لون النقطة والحلقة.                               |
+| `fill`        | `string`  | `color`     | تعبئة النقطة.                                     |
+| `pulse`       | `boolean` | `false`     | حلقة تنبض حول النقطة. وتقليل الحركة يبقيها ساكنة. |
+
+</PropsTable>
+
+## إمكانية الوصول {/* #accessibility */}
+
+- التوقع في جدول البيانات ويُعلَن مع تنقّل لوحة المفاتيح، تحت `label`. فأعطه تسمية تقول إنه توقع.
+- يميّزه الخط المنقّط عن القيم الحقيقية دون لون.
+- خط الهدف والخطان الإرشاديان والنقاط والقيمة عند الأفق مخفية عن قارئ الشاشة. اذكر الهدف في `description` المخطط.
+
+## الكتابة من اليمين {/* #rtl */}
+
+- في صفحة من اليمين إلى اليسار يمتد التوقع من آخر قيمة نحو اليسار، وهو حافة النهاية، بخطيه الإرشاديين ومساحته المملوءة.
+- تُكتب القيمة عند الأفق بالأرقام الغربية، كبقية أرقام المخطط.

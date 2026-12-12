@@ -2569,6 +2569,28 @@
           "path": "registry/okui/components/chart.tsx",
           "type": "registry:component",
           "target": "components/okui/chart.tsx"
+        },
+        {
+          "path": "registry/okui/components/chart-glass.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-glass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-crosshair",
+      "type": "registry:component",
+      "title": "Chart crosshair",
+      "description": "A crosshair for a chart of prices: a line across at the pointer with its value in a pill on the y axis, and a line down on the nearest row. The y axis labels step aside for the pill.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/chart", "@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-crosshair.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-crosshair.tsx"
         }
       ]
     },
@@ -2748,7 +2770,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "registryDependencies": ["@okui/foundation", "@okui/chart", "@okui/chart-core"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart",
+        "@okui/chart-core",
+        "@okui/patterns",
+        "@okui/chart-fills"
+      ],
       "files": [
         {
           "path": "registry/okui/components/chart-reference.tsx",
@@ -2765,7 +2793,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "registryDependencies": ["@okui/foundation", "@okui/chart", "@okui/chart-core"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart",
+        "@okui/chart-core",
+        "@okui/patterns",
+        "@okui/chart-fills"
+      ],
       "files": [
         {
           "path": "registry/okui/components/chart-band.tsx",
@@ -2803,7 +2837,9 @@
         "@okui/foundation",
         "@okui/chart",
         "@okui/line-chart",
-        "@okui/chart-core"
+        "@okui/chart-core",
+        "@okui/patterns",
+        "@okui/chart-fills"
       ],
       "files": [
         {
@@ -2843,7 +2879,12 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "registryDependencies": ["@okui/foundation", "@okui/chart-core"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart-core",
+        "@okui/patterns",
+        "@okui/chart-fills"
+      ],
       "files": [
         {
           "path": "registry/okui/components/chart-brush.tsx",

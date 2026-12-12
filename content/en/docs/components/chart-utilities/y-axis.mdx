@@ -1,0 +1,73 @@
+---
+title: Y axis
+description: "The Y axis is the part of an OKUI chart that writes the values beside the plot, at the start edge, the end edge or both for a chart with two scales."
+kind: component
+group: components
+category: charts
+order: 2
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/y-axis-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/chart-utilities
+---
+
+## Usage {/* #usage */}
+
+`YAxis` writes the values of a scale beside the plot of a chart built on the shared Chart shell, such as a [Line Chart](/docs/components/line-chart) or an [Area Chart](/docs/components/area-chart). It is part of `chart.tsx`. A [Bar Chart](/docs/components/bar-chart) draws its own value figures, set with `axes` and `axisFormat`.
+
+```tsx
+import { ChartTooltip, XAxis, YAxis } from "@/components/okui/chart";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Line dataKey="visits" label="Visits" />
+  <YAxis />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+The axis measures its longest label and takes that much room from the plot, so the chart needs no `margin` for it. Large numbers are written short, such as 1.5K for 1500. The range comes from the series on the axis, and from `yDomain` and `zeroBased` on the chart.
+
+A [crosshair](/docs/components/chart-utilities/tooltip#crosshair) can put the value under the pointer on the axis. The labels under that pill step aside.
+
+## Examples {/* #examples */}
+
+### Two y axes {/* #example-two-axes */}
+
+Give a series and its axis the same `yAxisId`. The axis with the id `start`, the default, sits at the start edge, and the one with the id `end` at the end edge. Each scales to its own series.
+
+<ComponentPreview name="chart/y-axis-two-axes" />
+
+## API reference {/* #api */}
+
+### YAxis {/* #api-y-axis */}
+
+<PropsTable>
+
+| Prop                 | Type                | Default        | Description                                                                                       |
+| -------------------- | ------------------- | -------------- | ------------------------------------------------------------------------------------------------- |
+| `yAxisId`            | `string`            | `"start"`      | The scale it labels: the id the series name in their own `yAxisId`.                               |
+| `orientation`        | `"start" \| "end"`  | by the id      | Which edge it sits at. The end edge for the axis with id `end`, and the start edge for any other. |
+| `numTicks`           | `number`            | as many as fit | A hint for the number of labels. They fall on round values, so the count may differ.              |
+| `format`             | `(value) => string` | none           | How a tick is written. Wins over `formatLargeNumbers`.                                            |
+| `formatValue`        | `(value) => string` | none           | The same as `format`, which wins when both are given.                                             |
+| `formatLargeNumbers` | `boolean`           | `true`         | Writes large numbers short. With `false` they are written in full.                                |
+
+</PropsTable>
+
+An axis of series stacked with `stackMode="percent"` writes percents. The labels take their color from `--chart-label`, and those inside a [Reference Area](/docs/components/chart-utilities/reference-area) take its tint.
+
+## Accessibility {/* #accessibility */}
+
+- The labels are hidden from a screen reader, which gets every value from the hidden data table and hears each point as it is reached.
+- Those are written by the chart's `formatValue`, not by the axis. `format` here changes what is seen only.
+- With two scales, name each series so its unit is clear without the axis: the table and the announcements say the series name and the value.
+
+## RTL {/* #rtl */}
+
+The start edge is the right one in a right-to-left page, so the `start` axis moves to the right and the `end` axis to the left, with nothing to set. Each figure reads left to right, so a minus sign stays in its place, with Western digits.

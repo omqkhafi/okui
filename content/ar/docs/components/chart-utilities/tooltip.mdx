@@ -1,0 +1,260 @@
+---
+title: التلميح
+description: "تلميح رسوم OKUI هو خط التقاطع والنقاط ولوحة القيم وشارة التاريخ الاختيارية التي تتبع النقطة النشطة للمؤشر أو اللمس أو لوحة المفاتيح."
+kind: component
+group: components
+category: charts
+order: 4
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/tooltip-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/chart-utilities
+---
+
+## الاستخدام {/* #usage */}
+
+يوضع `ChartTooltip` داخل أي رسم مبني على الهيكل المشترك Chart، مثل [الرسم البياني الخطي](/docs/components/line-chart) أو [الرسم المساحي](/docs/components/area-chart). وهو جزء من `chart.tsx`. أما [الرسم الشريطي](/docs/components/bar-chart) فيرسم تلميحه بنفسه، وتضبطه خاصية `tooltip`.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Grid />
+  <Line dataKey="visits" label="Visits" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+وله أربعة أجزاء، يُظهر كل منها أو يُخفى وحده:
+
+- خط التقاطع، وهو خط رأسي في منطقة الرسم عند النقطة النشطة (`showCrosshair`).
+- نقطة تحيط بها حلقة خفيفة على كل سلسلة هناك (`showDots`). والسلسلة التي لا قيمة لها عند النقطة لا نقطة لها ولا صف.
+- اللوحة، في أعلاها قيمة x ثم صف لكل سلسلة.
+- شارة التاريخ على المحور x، وهي مطفأة افتراضيًا (`showDatePill`).
+
+ولخط أفقي عبر الرسم وقيمته على المحور y أضف [خط التقاطع الأفقي](#crosshair).
+
+## أمثلة {/* #examples */}
+
+### خط التقاطع واللوحة {/* #example-panel */}
+
+#### كل الأجزاء {/* #example-default */}
+
+<ComponentPreview name="chart/tooltip-default" />
+
+#### خط تقاطع متصل {/* #example-solid */}
+
+<ComponentPreview name="chart/tooltip-solid-crosshair" />
+
+#### خفوت خط التقاطع {/* #example-fade */}
+
+تخفت `indicatorFadeEdges` الأعلى أو الأسفل أو كليهما أو لا شيء، على امتداد `indicatorFadeLength` بالمئة من الارتفاع.
+
+<ComponentPreview name="chart/tooltip-fade-crosshair" />
+
+#### خط تقاطع متقطع {/* #example-dashed */}
+
+لا يخفت الخط المتقطع ما لم تضبط `indicatorFadeEdges`.
+
+<ComponentPreview name="chart/tooltip-dashed-crosshair" />
+
+#### مطابقة خط التقاطع {/* #example-match */}
+
+تتحرك اللوحة مع خط التقاطع أصلًا حين لا تُضبط `damping` ولا `boxSpringConfig`. و`matchCrosshair` تبقيها كذلك حتى مع ضبط `damping`.
+
+<ComponentPreview name="chart/tooltip-match-crosshair" />
+
+#### تخميد اللوحة {/* #example-damping */}
+
+تجعل `damping` اللوحة تتأخر خلف خط التقاطع.
+
+<ComponentPreview name="chart/tooltip-damping" />
+
+#### خط التقاطع واللوحة فقط {/* #example-crosshair-only */}
+
+<ComponentPreview name="chart/tooltip-crosshair-only" />
+
+#### اللوحة وحدها {/* #example-panel-only */}
+
+<ComponentPreview name="chart/tooltip-panel-only" />
+
+#### صفوفك الخاصة {/* #example-rows */}
+
+تُرجع `rows` لونًا وتسمية وقيمة لكل صف. والعدد يكتبه `formatValue` في الرسم.
+
+<ComponentPreview name="chart/tooltip-rows" />
+
+#### على رسم شريطي {/* #example-bar */}
+
+لا يأخذ الرسم الشريطي `ChartTooltip`. فتسميته الخاصة تعرض الفئة والسلاسل، و`format` يكتب القيم، و`crosshair` يرسم خطًا عبر الفئة النشطة.
+
+<ComponentPreview name="chart/tooltip-bar" />
+
+#### لوحتك الخاصة {/* #example-content */}
+
+تحلّ `content` محل اللوحة كلها، سطحها معها. و`ChartTooltipHeader` هو السطر الأول في اللوحة المدمجة.
+
+<ComponentPreview name="chart/tooltip-content" />
+
+### شارة التاريخ {/* #example-date-pill */}
+
+تسير الشارة على المحور x تحت خط التقاطع حاملةً قيمة x للنقطة، ويخفي [XAxis](/docs/components/chart-utilities/x-axis) التسميات التي تغطيها.
+
+#### دون الشارة {/* #example-pill-off */}
+
+<ComponentPreview name="chart/tooltip-pill-off" />
+
+#### دون انزلاق {/* #example-pill-static */}
+
+تنزلق الكلمات والأرقام المتغيرة إلى موضعها افتراضيًا. والرسم الذي يزيد على 60 صفًا يبدّل النص دائمًا.
+
+<ComponentPreview name="chart/tooltip-pill-static" />
+
+#### تغيير المظهر {/* #example-pill-style */}
+
+استعمل `datePillClassName`، أو `datePillStyle` لقيم لا يعبّر عنها صنف.
+
+<ComponentPreview name="chart/tooltip-pill-style" />
+
+#### الانتفاخ مع السرعة {/* #example-pill-velocity */}
+
+تقبل `datePillVelocity` أيضًا `{ scale, stretch, maxVelocity }`، وقيمها الافتراضية 0.06 و0.08 و1600 بكسل في الثانية. وتتوقف عند تقليل الحركة وفوق 60 صفًا.
+
+<ComponentPreview name="chart/tooltip-pill-velocity" />
+
+#### الزجاج السائل {/* #example-pill-glass */}
+
+تحني متصفحات Chromium ما خلف الشارة، ويعرض غيرها ضبابية مصنفرة باللمعان نفسه.
+
+<ComponentPreview name="chart/tooltip-pill-glass" />
+
+#### نصك الخاص {/* #example-pill-labels */}
+
+تغيّر `dateLabels` الشارة وحدها. ولتغيير اللوحة ونص قارئ الشاشة أيضًا اضبط `formatX` على الرسم.
+
+<ComponentPreview name="chart/tooltip-pill-labels" />
+
+#### استبدالها {/* #example-pill-custom */}
+
+<ComponentPreview name="chart/tooltip-pill-custom" />
+
+### خط التقاطع الأفقي {/* #crosshair */}
+
+يضيف `ChartCrosshair` خطًا أفقيًا عند المؤشر، وقيمته في شارة على المحور y، وخطًا رأسيًا على أقرب صف. وهو جزء مستقل يُثبَّت باسم `@okui/chart-crosshair`:
+
+<InstallBlock item="chart-crosshair" manual={false} />
+
+ضعه بجانب `ChartTooltip` مع `showCrosshair={false}` كي لا يمر في الرسم إلا خط رأسي واحد. وتتنحّى للشارة تسميات [المحور y](/docs/components/chart-utilities/y-axis) الذي يحمل المعرّف نفسه.
+
+#### قيمة منزلقة {/* #example-crosshair-value */}
+
+<ComponentPreview name="chart/tooltip-crosshair-value" />
+
+#### على محور النهاية {/* #example-crosshair-price */}
+
+أعطِ `yAxisId` محور السلسلة. واترك `margin` في تلك الجهة، فالقيمة ذات الكسور أعرض من علامة المحور.
+
+<ComponentPreview name="chart/tooltip-crosshair-price" />
+
+## مرجع الواجهة {/* #api */}
+
+### ChartTooltip {/* #api-chart-tooltip */}
+
+<PropsTable>
+
+| Prop                  | Type                                            | Default              | Description                                                   |
+| --------------------- | ----------------------------------------------- | -------------------- | ------------------------------------------------------------- |
+| `showCrosshair`       | `boolean`                                       | `true`               | الخط الرأسي عند النقطة النشطة.                                |
+| `showDots`            | `boolean`                                       | `true`               | نقطة على كل سلسلة هناك.                                       |
+| `fadeCrosshair`       | `boolean`                                       | `true`               | يخفت خط التقاطع عند طرفيه. وتتقدّم عليه `indicatorFadeEdges`.  |
+| `indicatorFadeEdges`  | `"both" \| "top" \| "bottom" \| "none"`         | `"both"`             | الطرفان الخافتان. وتكون `none` حين تُضبط `indicatorDasharray`. |
+| `indicatorFadeLength` | `number`                                        | `25`                 | حصة كل خفوت من الارتفاع، من 0 إلى 50.                         |
+| `indicatorColor`      | `string \| (point) => string`                   | الحد القوي في السمة  | لون خط التقاطع.                                               |
+| `indicatorEndColor`   | `string`                                        | لا شيء               | اللون الذي يتدرج إليه الخط في أسفله.                          |
+| `indicatorDasharray`  | `string`                                        | لا شيء               | نمط تقطيع، مثل `"6 4"`.                                       |
+| `indicatorEnd`        | `"plot" \| "point"`                             | `"plot"`             | `point` توقف الخط عند أدنى نقطة.                              |
+| `dotVariant`          | `"dot" \| "ring"`                               | `"dot"`              | نقطة مملوءة أو حلقة محددة.                                    |
+| `dotSize`             | `number`                                        | `4`                  | نصف قطر النقطة، أو نصف ضلع الحلقة.                            |
+| `dotScale`            | `number`                                        | `1`                  | يضرب `dotSize`.                                               |
+| `showHalo`            | `boolean`                                       | `true`               | هالة خفيفة حول كل نقطة.                                       |
+| `dotHaloScale`        | `number`                                        | `2.25`               | نصف قطر الهالة مضاعفًا للنقطة.                                 |
+| `dotHaloOpacity`      | `number`                                        | `0.18`               | شفافيتها.                                                     |
+| `dotHaloBlur`         | `number`                                        | `0`                  | يضبّبها حتى تصير توهجًا، بالبكسل.                               |
+| `dotRadiusFraction`   | `number`                                        | `0.25`               | استدارة زوايا `ring` من ضلعها: 0 مربع و0.5 دائرة.             |
+| `dotStrokeWidth`      | `number`                                        | 1.5 للحلقة و2 للنقطة | عرض الحلقة، أو حدّ النقطة.                                     |
+| `dotColor`            | `string \| (point, row) => string`              | لون السلسلة          | لون ملء النقاط.                                               |
+| `showDatePill`        | `boolean`                                       | `false`              | الشارة على المحور x.                                          |
+| `datePillAnimation`   | `"roll" \| "static"`                            | `"roll"`             | يزلق النص المتغير أو يبدّله. وهو `static` دائمًا فوق 60 صفًا.    |
+| `datePillVariant`     | `"solid" \| "glass"`                            | `"solid"`            | سطح الشارة.                                                   |
+| `datePillVelocity`    | `boolean \| { scale?, stretch?, maxVelocity? }` | مطفأ                 | تنتفخ الشارة مع السرعة.                                       |
+| `datePillClassName`   | `string`                                        | لا شيء               | أصناف تُدمج فوق أصناف الشارة.                                  |
+| `datePillStyle`       | `CSSProperties`                                 | لا شيء               | أنماط مضمّنة للشارة.                                           |
+| `datePill`            | `({ label, index, point }) => ReactNode`        | لا شيء               | شارتك الخاصة، توضع تحت خط التقاطع.                            |
+| `dateLabels`          | `string[]`                                      | قيم x                | نص للشارة لكل صف.                                             |
+| `springConfig`        | `{ stiffness, damping, mass? }`                 | نابض الانزلاق        | نابض خط التقاطع والنقاط والشارة.                              |
+| `matchCrosshair`      | `boolean`                                       | `false`              | تتحرك اللوحة بنابض خط التقاطع حتى مع ضبط `damping`.           |
+| `damping`             | `number`                                        | لا شيء               | مقدار تأخر اللوحة، من 0 حيث تقفز إلى 100.                     |
+| `boxSpringConfig`     | `{ stiffness, damping, mass? }`                 | لا شيء               | نابض اللوحة.                                                  |
+| `exit`                | `boolean`                                       | `true`               | تخفت اللوحة حين يغادر المؤشر.                                 |
+| `animateSize`         | `boolean`                                       | `false`              | تنتقل اللوحة إلى حجمها الجديد بسلاسة.                         |
+| `topOffset`           | `number`                                        | 0، أو 44 مع العلامات | بكسلات إضافية بين أعلى منطقة الرسم واللوحة.                   |
+| `className`           | `string`                                        | لا شيء               | أصناف للوحة المدمجة.                                          |
+| `panelStyle`          | `CSSProperties`                                 | لا شيء               | أنماط مضمّنة للوحة المدمجة.                                    |
+| `backgroundColor`     | `string`                                        | لا شيء               | خلفية اللوحة المدمجة.                                         |
+| `title`               | `(point) => ReactNode`                          | قيمة x               | السطر فوق الصفوف.                                             |
+| `rows`                | `(point) => ChartTooltipRow[]`                  | صف لكل سلسلة         | صفوف اللوحة.                                                  |
+| `content`             | `(point) => ReactNode`                          | لا شيء               | يحلّ محل اللوحة كلها.                                          |
+| `children`            | `ReactNode`                                     | لا شيء               | يُرسم تحت الصفوف.                                              |
+
+</PropsTable>
+
+يحمل `point` الحقول `index` و`datum` (صف البيانات) و`xValue` و`label` (قيمة x مكتوبة كاملة) و`rows` (السلاسل وقيمها) و`notes`. و`ChartTooltipRow` هو `{ key?, color, label, value }`، و`value` عدد أو نص.
+
+### ChartCrosshair {/* #api-chart-crosshair */}
+
+من `@/components/okui/chart-crosshair`، ويُثبَّت باسم `@okui/chart-crosshair`.
+
+<PropsTable>
+
+| Prop              | Type                            | Default                        | Description                                                |
+| ----------------- | ------------------------------- | ------------------------------ | ---------------------------------------------------------- |
+| `horizontal`      | `boolean`                       | `true`                         | الخط الأفقي عند المؤشر.                                    |
+| `vertical`        | `boolean`                       | `true`                         | الخط الرأسي.                                               |
+| `snap`            | `boolean`                       | `true`                         | يبقى الخط الرأسي على أقرب صف. ومع `false` يتبع المؤشر.     |
+| `yAxisId`         | `string`                        | `"start"`                      | المحور y الذي تُقرأ منه القيمة.                             |
+| `side`            | `"start" \| "end"`              | بحسب المعرّف                    | حافة الشارة: `end` للمحور `end`، و`start` لغيره.           |
+| `showValueLabel`  | `boolean`                       | `true`                         | الشارة التي تحمل القيمة.                                   |
+| `rollDigits`      | `boolean`                       | `false`                        | تنزلق أرقام الشارة عند تغيّرها.                             |
+| `format`          | `Intl.NumberFormatOptions`      | `{ maximumFractionDigits: 2 }` | كيف تُكتب القيمة.                                           |
+| `prefix`          | `string`                        | `""`                           | نص قبل القيمة.                                             |
+| `suffix`          | `string`                        | `""`                           | نص بعد القيمة.                                             |
+| `formatValue`     | `(value) => string`             | لا شيء                         | تكتب القيمة بنفسك. تتقدّم على `format` و`prefix` و`suffix`. |
+| `stroke`          | `string`                        | الحد القوي في السمة            | لون الخطين.                                                |
+| `strokeDasharray` | `string`                        | `"3 3"`                        | نمط تقطيعهما.                                              |
+| `strokeWidth`     | `number`                        | `1`                            | عرضهما.                                                    |
+| `springConfig`    | `{ stiffness, damping, mass? }` | نابض الانزلاق                  | نابض الخطين والشارة.                                       |
+
+</PropsTable>
+
+### السمة {/* #api-theming */}
+
+تلبس اللوحة مظهر النافذة المنبثقة في السمة، بمظهر حقول الصفحة: محدد أو ناعم أو مجرد. تغيّرها `--chart-tooltip-background` و`--chart-tooltip-foreground` و`--chart-tooltip-muted`، ويغيّر `--chart-indicator-color` خط تقاطع التلميح، و`--chart-crosshair` خطوط `ChartCrosshair`. ولأنماطك الخاصة تحمل الأجزاء `data-slot`: `chart-crosshair` (خط التقاطع والنقاط) و`chart-dot` و`chart-tooltip` و`chart-date-pill` و`chart-axis-crosshair` و`chart-value-pill`.
+
+## الإتاحة {/* #accessibility */}
+
+- يتبع التلميح لوحة المفاتيح كما يتبع المؤشر: منطقة الرسم محطة Tab واحدة، ومفاتيح الأسهم تنقل بين النقاط.
+- اللوحة وخط التقاطع والشارتان مخفية عن قارئ الشاشة. وتُعلن كل نقطة يُوصل إليها بلوحة المفاتيح بموضعها وقيم سلاسل الرسم نفسها، وكل قيمة في جدول البيانات المخفي.
+- لذا تغيّر `rows` و`title` و`content` و`dateLabels` المرئي وحده. فأبقِ ما يلزم القارئ في البيانات أو تسميات السلاسل أو `formatX` أو `formatValue`.
+- ولا تستقبل اللوحة أحداث المؤشر، فلا تضع شيئًا قابلًا للضغط في `content` أو `children`.
+- ومع لوحة المفاتيح يرسم `ChartCrosshair` الخط الرأسي على الصف النشط دون شارة قيمة.
+- وعند تقليل الحركة تقفز الأجزاء إلى مواضعها، وتغادر اللوحة فورًا، ولا تنزلق الشارة ولا تنتفخ.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. في صفحة من اليمين إلى اليسار يتبع خط التقاطع والنقاط الصفوف من اليمين، وتنقلب اللوحة إلى جانب النقطة الذي تتسع له، ويُقرأ نصها باتجاه الصفحة. وتنزلق الكلمات العربية كاملة فتبقى حروفها متصلة، وتُقرأ الأعداد من اليسار إلى اليمين. وتستعمل شارة قيمة `ChartCrosshair` الأرقام الغربية، وتقع عند حافة البداية أو النهاية كمحورها.

@@ -23,13 +23,34 @@ function usePrefersReducedMotion(): boolean {
   );
 }
 
+/** How a spring pulls: its stiffness, its damping, and the mass it moves (1 by default). */
+type ChartSpring = { stiffness: number; damping: number; mass?: number };
+
+/** The spring of a tooltip panel that trails the crosshair by `damping`, from 1 to 100. */
+function trailingSpring(damping: number): ChartSpring {
+  const base = 100;
+  const rest = 20;
+  const stiffness =
+    damping < rest
+      ? base + ((rest - damping) / rest) * 400
+      : base - ((damping - rest) / (100 - rest)) * 85;
+  return { stiffness: Math.max(12, Math.round(stiffness)), damping };
+}
+
+/** The spring of a date pill that swells with the speed it moves at. */
+const PILL_SWELL: ChartSpring = { stiffness: 420, damping: 32, mass: 0.6 };
+
 /**
  * A number that follows `target` on a spring: the crosshair, the dots and the panel of a tooltip use it,
  * so they glide to the next point, never jump, and settle at once. It starts at rest on the first target.
  */
-function useSpringNumber(target: number, reduced = false): number {
+function useSpringNumber(target: number, reduced = false, spring?: ChartSpring): number {
   const [value, setValue] = React.useState(target);
   const run = React.useRef({ x: target, v: 0, target, raf: 0, last: 0 });
+  const pull = React.useRef<ChartSpring>(spring ?? SPRING_GLIDE);
+  React.useEffect(() => {
+    pull.current = spring ?? SPRING_GLIDE;
+  });
   React.useEffect(() => {
     const state = run.current;
     state.target = target;
@@ -43,7 +64,7 @@ function useSpringNumber(target: number, reduced = false): number {
     const step = (now: number) => {
       let remaining = Math.min(0.064, Math.max(0.001, (now - state.last) / 1000));
       state.last = now;
-      const { stiffness, damping, mass } = SPRING_GLIDE;
+      const { stiffness, damping, mass = 1 } = pull.current;
       // Small fixed steps keep the integration stable however long a frame took.
       while (remaining > 0) {
         const dt = Math.min(remaining, 1 / 240);
@@ -234,6 +255,9 @@ function useLoadPhase(loading: boolean, animate: boolean): LoadPhase {
 }
 
 export {
+  type ChartSpring,
+  PILL_SWELL,
+  trailingSpring,
   cubicBezier,
   easeData,
   easeInOut,

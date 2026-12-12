@@ -1,0 +1,86 @@
+---
+title: Callout
+description: "A callout is a label tied to one data point of a chart by a leader line, with a marker on the point."
+kind: component
+group: components
+category: charts
+order: 14
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-annotations
+example: chart-annotations/callout-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+---
+
+## Usage {/* #usage */}
+
+Use a callout to point at one value that matters: a launch, a record, the latest figure. Put `ChartCallout` inside a `LineChart` or an `AreaChart`. It comes with [Markers](/docs/components/chart-utilities/markers) in one item.
+
+```tsx
+import { Area, AreaChart } from "@/components/okui/area-chart";
+import { ChartCallout } from "@/components/okui/chart-annotations";
+
+<AreaChart data={data} margin={{ top: 48 }} aria-label="Deployments">
+  <Area dataKey="deployments" />
+  <ChartCallout x={new Date("2025-12-01")} dataKey="deployments" label="Dec 2025 · 61M" />
+</AreaChart>;
+```
+
+With `dataKey` the point takes the value of that series in the row with exactly this `x`, or give `y` to place it at any value. Labels can run past the plot, so leave room with `margin` for the ones that go up. With `flip`, on by default, a label that would pass the start or end edge turns to the other side.
+
+## Examples {/* #examples */}
+
+### Markers and directions {/* #markers */}
+
+`marker` is `square`, `circle`, `diamond` or `none`. `shelf` adds a level stretch before the label, `filled` fills the marker and `direction` turns the leader.
+
+<ComponentPreview name="chart-annotations/callout-markers" />
+
+### On a category axis {/* #category */}
+
+On an axis of categories `x` is the category itself. A callout works on the line and area charts; `BarChart` does not take it.
+
+<ComponentPreview name="chart-annotations/callout-category" />
+
+## API reference {/* #api */}
+
+### ChartCallout {/* #api-chart-callout */}
+
+<PropsTable>
+
+| Prop              | Type                                                                                         | Default                          | Description                                               |
+| ----------------- | -------------------------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------- |
+| `x`               | `Date \| number \| string`                                                                   | none                             | The x value of the point: a date, a number or a category. |
+| `label`           | `string`                                                                                     | none                             | The text of the label.                                    |
+| `dataKey`         | `string`                                                                                     | none                             | The series the point is on. Hidden with it.               |
+| `y`               | `number`                                                                                     | the value of `dataKey`           | The y value of the point.                                 |
+| `yAxisId`         | `string`                                                                                     | `"start"`                        | The y axis it is read on.                                 |
+| `direction`       | `"up-start" \| "up-end" \| "down-start" \| "down-end" \| "up" \| "down" \| "start" \| "end"` | `"up-start"`                     | Where the label sits. Start and end follow the page.      |
+| `flip`            | `boolean`                                                                                    | `true`                           | Turns sideways when the label would leave the plot.       |
+| `length`          | `number`                                                                                     | `28`                             | The length of the leader in pixels.                       |
+| `shelf`           | `number`                                                                                     | `0`                              | A level stretch before the label, in pixels.              |
+| `marker`          | `"square" \| "circle" \| "diamond" \| "none"`                                                | `"square"`                       | The shape on the point.                                   |
+| `markerSize`      | `number`                                                                                     | `7`                              | The size of the marker in pixels.                         |
+| `filled`          | `boolean`                                                                                    | `false`                          | Fills the marker with its color.                          |
+| `color`           | `string`                                                                                     | `var(--foreground)`              | The color of the marker, the leader and the label.        |
+| `labelColor`      | `string`                                                                                     | `color`                          | The color of the label alone.                             |
+| `fontSize`        | `number`                                                                                     | `11`                             | The size of the label.                                    |
+| `fontFamily`      | `string`                                                                                     | `var(--font-mono)`, or monospace | The font of the label.                                    |
+| `strokeDasharray` | `string`                                                                                     | none                             | A dash pattern for the leader.                            |
+| `className`       | `string`                                                                                     | none                             | Classes for the group.                                    |
+
+</PropsTable>
+
+The group has `data-slot="chart-callout"` and the text `data-slot="chart-callout-label"`.
+
+## Accessibility {/* #accessibility */}
+
+- The drawing is hidden from a screen reader, so the `label` is written once more as text a screen reader reaches. It is not tied to its point and is not in the table: write a label that makes sense on its own, such as one with the date and the value.
+- The marker and the leader point at the value without relying on color.
+- People who ask for less motion see it without its fade.
+
+## RTL {/* #rtl */}
+
+`start` and `end` in `direction` follow the page, so `up-start` runs up and to the right in a right-to-left page. The label is written from right to left. Write it in the language of the page.

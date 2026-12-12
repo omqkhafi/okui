@@ -1,0 +1,110 @@
+---
+title: Reference Area
+description: "A Reference Area is a shaded range behind the series of a chart, such as a target or a safe band."
+kind: component
+group: components
+category: charts
+order: 7
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-reference
+example: chart-reference/reference-area-dashed
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/bar-chart
+---
+
+## Usage {/* #usage */}
+
+`ReferenceArea` shades the space between two values of the y axis. Put it inside a `LineChart` or an `AreaChart`. It is drawn behind the series, above the grid and the background.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { ReferenceArea } from "@/components/okui/chart-reference";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Grid />
+  <ReferenceArea y1={160} y2={220} showMarkers />
+  <Line dataKey="visits" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+Leave out `y1` or `y2` and the range runs to the top or the bottom of the plot. `x1` and `x2` keep it to a part of the x axis. The range does not stretch the y axis, so choose values the axis already reaches.
+
+A [Bar Chart](/docs/components/bar-chart) does not take this part. It has an `areas` prop of its own, as the last example shows.
+
+## Examples {/* #examples */}
+
+### Dashed band with markers {/* #dashed */}
+
+Dashed edges, which are the default, and `showMarkers` for a small arrow on each edge that points into the range.
+
+<ComponentPreview name="chart-reference/reference-area-dashed" />
+
+### Pattern fill with axis labels {/* #pattern */}
+
+`pattern` draws a preset in place of the plain fill, and `axisLabelColor` colors the labels of the `YAxis` whose values are inside the range.
+
+<ComponentPreview name="chart-reference/reference-area-pattern" />
+
+### Colored markers {/* #markers */}
+
+`stroke` colors the edges and `markerColor` the arrows.
+
+<ComponentPreview name="chart-reference/reference-area-markers" />
+
+### On a bar chart {/* #bars */}
+
+`areas` of a `BarChart` takes `categories`, a first and a last one, and covers those bars whole. It takes `values` for a range of the value axis, and both may be given. When the categories are dates, `categories` takes a `Date`. On horizontal bars the roles stay the same: `values` makes a strip across the value axis, and `categories` a band of rows.
+
+<ComponentPreview name="chart-reference/reference-area-bars" />
+
+## API reference {/* #api */}
+
+`ReferenceArea` is exported from `@/components/okui/chart-reference`, beside `ReferenceLine`, `Weekends` and `Deadline`.
+
+<PropsTable>
+
+| Prop                    | Type                                 | Default                     | Description                                                                                                                                 |
+| ----------------------- | ------------------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `y1`, `y2`              | `number`                             | none                        | The two values of the y axis. A missing one is the edge of the plot.                                                                        |
+| `x1`, `x2`              | `Date \| number \| string`           | none                        | The part of the x axis it covers: values of a time or linear axis, or categories of a category axis. A missing one is the edge of the plot. |
+| `yAxisId`               | `string`                             | `"start"`                   | The y axis the values are read on.                                                                                                          |
+| `fill`                  | `string`                             | 12% of the muted text color | The fill when there is no pattern.                                                                                                          |
+| `fillOpacity`           | `number`                             | `1`                         | The opacity of the fill or the pattern.                                                                                                     |
+| `pattern`               | `PatternPresetId`                    | `"none"`                    | A pattern preset drawn in place of the fill, such as `diagonal-up`, `grid`, `dots` or `checkerboard`.                                       |
+| `patternColor`          | `string`                             | the muted text color        | The color of the pattern.                                                                                                                   |
+| `patternScale`          | `number`                             | `1`                         | The size of the pattern tile.                                                                                                               |
+| `patternStrokeWidth`    | `number`                             | by preset                   | The width of the lines of a line pattern.                                                                                                   |
+| `patternTileBackground` | `string`                             | none                        | A fill inside each tile, under the pattern.                                                                                                 |
+| `stroke`                | `string`                             | the muted text color        | The color of the two edge lines. `"none"` draws none.                                                                                       |
+| `strokeWidth`           | `number`                             | `1`                         | The width of the edge lines.                                                                                                                |
+| `strokeStyle`           | `"solid" \| "dashed"`                | `"dashed"`                  | The style of the edge lines.                                                                                                                |
+| `strokeDasharray`       | `string`                             | `"4 4"`                     | The dashes of a dashed edge.                                                                                                                |
+| `fadeEdges`             | `boolean`                            | `true`                      | Fades the fill and the edges out toward both sides.                                                                                         |
+| `fadeEdgesLength`       | `number`                             | `10`                        | The percent of the plot width each side fades over.                                                                                         |
+| `axisLabelColor`        | `string`                             | none                        | Colors the y axis labels inside the range.                                                                                                  |
+| `showMarkers`           | `boolean`                            | `false`                     | Arrows at the middle of both edges, pointing in.                                                                                            |
+| `markerColor`           | `string`                             | the first series color      | The color of the arrows.                                                                                                                    |
+| `markerSize`            | `number`                             | `6`                         | The size of the arrows, in pixels.                                                                                                          |
+| `ifOverflow`            | `"hidden" \| "visible" \| "discard"` | `"hidden"`                  | A range that reaches past the plot is cut to it, drawn whole, or left out.                                                                  |
+| `label`                 | `ReactNode`                          | none                        | A name written at the start edge of the band.                                                                                               |
+| `className`             | `string`                             | none                        | A class for the group of shapes.                                                                                                            |
+
+</PropsTable>
+
+## Accessibility {/* #accessibility */}
+
+- The shapes are hidden from a screen reader. A `label` is real text and is read, so give one when the range means something, or say what it is in the chart's `description`.
+- The arrows, the dashed edges and a pattern mark the range by shape, not by color alone.
+- The labels `areas` writes on a `BarChart` are part of the drawing and are not read: put that meaning in the name of the chart or in the text near it.
+
+## RTL {/* #rtl */}
+
+- `x1` and `x2` follow the direction of the x axis: in a right-to-left page `x1` is on the right of `x2`, and a missing bound runs to the matching edge.
+- The `label` sits at the start edge of the band, and the y axis with its colored labels is at the start edge of the chart.
+- A range across the whole plot, its fades and its arrows look the same in both directions.

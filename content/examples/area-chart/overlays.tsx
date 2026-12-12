@@ -27,7 +27,7 @@ export default function AreaChartOverlaysExample() {
       <Deadline date={new Date(Date.UTC(2026, 0, 22))} label="Due" />
       <Area dataKey="visits" label="Visits" />
       <TrendLine dataKey="visits" />
-      <ChartCallout dataKey="visits" at={29} atIndex label="Best day" />
+      <ChartCallout dataKey="visits" x={days[29]!.date} label="Best day" />
       <ChartMarkers items={markers} />
       <XAxis />
       <YAxis />

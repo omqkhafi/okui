@@ -1,0 +1,130 @@
+---
+title: Trend Line
+description: "A Trend Line is the straight line that fits a series best by least squares, drawn over the chart."
+kind: component
+group: components
+category: charts
+order: 11
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-trend
+example: chart-trend/trend-line-dashed
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/bar-chart
+---
+
+## Usage {/* #usage */}
+
+`TrendLine` fits a line through the series named by `dataKey` and draws it from its first value to its last. Put it inside a `LineChart` or an `AreaChart`, after the series, so it is drawn on top.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { TrendLine } from "@/components/okui/chart-trend";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Grid />
+  <Line dataKey="visits" />
+  <TrendLine dataKey="visits" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+The series has to be drawn by a `Line` or an `Area`. On a date or number axis the fit uses those values as x, and on a category axis the place of each category. Rows with no value are skipped, and a series with fewer than two values has no line. The line fades in once the chart has drawn, glides to its new place when the data changes, and hides when the legend hides its series.
+
+A [Bar Chart](/docs/components/bar-chart) does not take this part. It has a `trend` prop of its own, shown in the last two examples.
+
+## Examples {/* #examples */}
+
+### Dashed {/* #dashed */}
+
+The default style.
+
+<ComponentPreview name="chart-trend/trend-line-dashed" />
+
+### Solid {/* #solid */}
+
+`strokeStyle="solid"`, with `opacity` to set it back a little.
+
+<ComponentPreview name="chart-trend/trend-line-solid" />
+
+### Gradient {/* #gradient */}
+
+The color runs from `gradientStart` at the first value to `gradientEnd` at the last.
+
+<ComponentPreview name="chart-trend/trend-line-gradient" />
+
+### Faded edges {/* #fade-edges */}
+
+`fadeEdges` fades both ends, or one with `start` or `end`, over `fadeEdgesLength` percent of the line. It works with every style.
+
+<ComponentPreview name="chart-trend/trend-line-fade-edges" />
+
+### Area chart {/* #area-chart */}
+
+<ComponentPreview name="chart-trend/trend-line-area" />
+
+### Bar chart {/* #bar-chart */}
+
+`trend` of a `BarChart` runs the line through the middle of the bars, fitted to the place of each category.
+
+<ComponentPreview name="chart-trend/trend-line-bars" />
+
+### Horizontal bar chart {/* #horizontal-bar-chart */}
+
+On horizontal bars the line runs along the value axis.
+
+<ComponentPreview name="chart-trend/trend-line-horizontal-bars" />
+
+## API reference {/* #api */}
+
+### TrendLine {/* #api-trend-line */}
+
+<PropsTable>
+
+| Prop              | Type                                | Default                    | Description                                                                            |
+| ----------------- | ----------------------------------- | -------------------------- | -------------------------------------------------------------------------------------- |
+| `dataKey`         | `string`                            | required                   | The series to fit.                                                                     |
+| `yAxisId`         | `string`                            | `"start"`                  | The y axis of that series.                                                             |
+| `stroke`          | `string`                            | the color of the main line | The color of the line.                                                                 |
+| `strokeWidth`     | `number`                            | `2`                        | The width of the line.                                                                 |
+| `strokeStyle`     | `"solid" \| "dashed" \| "gradient"` | `"dashed"`                 | How the line is drawn.                                                                 |
+| `strokeDasharray` | `string`                            | `"6 4"`                    | The dashes of a dashed line.                                                           |
+| `gradientStart`   | `string`                            | `stroke`                   | The color at the first value of a gradient.                                            |
+| `gradientEnd`     | `string`                            | the fifth chart color      | The color at the last value of a gradient.                                             |
+| `fadeEdges`       | `boolean \| "start" \| "end"`       | `false`                    | Fades the ends of the line out.                                                        |
+| `fadeEdgesLength` | `number`                            | `15`                       | The percent of the line each fade covers, up to 50.                                    |
+| `opacity`         | `number`                            | `1`                        | The opacity of the line.                                                               |
+| `animate`         | `boolean`                           | `true`                     | Fades the line in and glides it when the data changes. Reduced motion skips the glide. |
+| `className`       | `string`                            | none                       | A class for the line.                                                                  |
+
+</PropsTable>
+
+### The trend prop of BarChart {/* #api-bar-trend */}
+
+`trend` is `true`, one object or a list of them, for bars that are not stacked.
+
+<PropsTable>
+
+| Field    | Type                                | Default                 | Description                                                      |
+| -------- | ----------------------------------- | ----------------------- | ---------------------------------------------------------------- |
+| `series` | `string`                            | the first series        | The key of the series to fit.                                    |
+| `style`  | `"solid" \| "dashed" \| "gradient"` | `"dashed"`              | How the line is drawn. `gradient` runs to the fifth chart color. |
+| `color`  | `string`                            | the color of the series | The color of the line.                                           |
+| `width`  | `number`                            | `2`                     | The width of the line.                                           |
+| `fade`   | `boolean`                           | `false`                 | Fades the ends of the line out.                                  |
+
+</PropsTable>
+
+## Accessibility {/* #accessibility */}
+
+- The line is hidden from a screen reader and is in neither the tooltip nor the data table. Say the trend in words in the chart's `description`, such as "visits rose over the month".
+- A trend line is told from its series by its dashes. With a solid style, give it a color and a width that stand apart.
+
+## RTL {/* #rtl */}
+
+- The fit is the same in both directions. In a right-to-left page the first value is at the right, and a rising trend rises toward the left.
+- `start` and `end` of `fadeEdges` are the first and the last value, so they follow the reading direction.
