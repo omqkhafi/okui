@@ -3015,6 +3015,46 @@
       ]
     },
     {
+      "name": "funnel-chart-core",
+      "type": "registry:lib",
+      "title": "Funnel chart core",
+      "description": "The maths of a funnel chart with no DOM: the path of a stage and the halo rings round it, where the stages, background bands and grid lines sit in a left-to-right or a right-to-left page, and the keys that move from stage to stage.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/lib/funnel-chart-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/funnel-chart-core.ts"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:component",
+      "title": "Funnel chart",
+      "description": "The stages of a flow, such as visits, sign-ups and purchases, as joined shapes as wide as each stage's share of the first, horizontal or vertical. Halo rings, a staggered reveal, a hover that grows one stage and dims the rest, curved or straight edges, gradients and patterns, spread or grouped labels, grid bands, one tab stop moved with the arrow keys and a data table for screen readers. It runs right to left in an Arabic page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart-core",
+        "@okui/polar-core",
+        "@okui/funnel-chart-core"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/funnel-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/funnel-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "heatmap",
       "type": "registry:component",
       "title": "Heatmap",

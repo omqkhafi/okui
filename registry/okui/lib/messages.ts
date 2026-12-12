@@ -797,6 +797,12 @@ export type Messages = {
   sankeyNodeValue: (formatted: string, count: number) => string;
   /** The name of a flow: where it leaves and where it enters, with an arrow that points along the reading direction. */
   sankeyLinkTitle: (source: string, target: string) => string;
+  funnelChartSummary: (stages: number) => string;
+  funnelChartHint: string;
+  funnelChartNeedsName: string;
+  funnelChartStage: string;
+  funnelChartValue: string;
+  funnelChartShare: string;
   dateBefore: (date: string) => string;
   dateAfter: (date: string) => string;
   timeBefore: (time: string) => string;
@@ -992,6 +998,15 @@ const arSessionsOf = (formatted: string, n: number) => {
   if (category === "two") return "جلستان";
   if (category === "few") return `${formatted} جلسات`;
   return `${formatted} جلسة`;
+};
+// The stages of a funnel chart.
+const enStages = (n: number) => `${enCount.format(n)} ${n === 1 ? "stage" : "stages"}`;
+const arStages = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "مرحلة واحدة";
+  if (category === "two") return "مرحلتان";
+  if (category === "few") return `${arCount.format(n)} مراحل`;
+  return `${arCount.format(n)} مرحلة`;
 };
 const enList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
 // Arabic joins with a comma and a conjunction that attaches to the last word. Intl.ListFormat adds
@@ -1553,6 +1568,13 @@ export const en: Messages = {
   sankeyFlow: "Flow",
   sankeyNodeValue: (formatted, count) => `${formatted} ${count === 1 ? "session" : "sessions"}`,
   sankeyLinkTitle: (source, target) => `${source} → ${target}`,
+  funnelChartSummary: (stages) => `Funnel chart with ${enStages(stages)}.`,
+  funnelChartHint:
+    "Use the arrow keys to move between the stages, Home and End for the first and last, and Escape to leave.",
+  funnelChartNeedsName: "A funnel chart needs a name: give it aria-label or aria-labelledby.",
+  funnelChartStage: "Stage",
+  funnelChartValue: "Value",
+  funnelChartShare: "Share",
   dateBefore: (date) => `Choose a date on or after ${date}.`,
   dateAfter: (date) => `Choose a date on or before ${date}.`,
   timeBefore: (time) => `Choose a time at or after ${time}.`,
@@ -2298,6 +2320,13 @@ export const ar: Messages = {
   sankeyFlow: "التدفق",
   sankeyNodeValue: (formatted, count) => arSessionsOf(formatted, count),
   sankeyLinkTitle: (source, target) => `${source} ← ${target}`,
+  funnelChartSummary: (stages) => `مخطط قمعي: ${arStages(stages)}.`,
+  funnelChartHint:
+    "انتقل بين المراحل بمفاتيح الأسهم، وإلى الأولى والأخيرة بمفتاحي Home وEnd، واخرج بمفتاح Escape.",
+  funnelChartNeedsName: "يحتاج المخطط القمعي إلى اسم: أعطه aria-label أو aria-labelledby.",
+  funnelChartStage: "المرحلة",
+  funnelChartValue: "القيمة",
+  funnelChartShare: "النسبة",
   dateBefore: (date) => `اختر تاريخًا في ${date} أو بعده.`,
   dateAfter: (date) => `اختر تاريخًا في ${date} أو قبله.`,
   timeBefore: (time) => `اختر وقتًا في ${time} أو بعده.`,

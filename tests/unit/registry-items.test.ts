@@ -76,6 +76,8 @@ describe("registry items", () => {
         "ring-chart",
         "sankey-chart-core",
         "sankey-chart",
+        "funnel-chart-core",
+        "funnel-chart",
         "background",
         "chart-fills",
         "patterns",

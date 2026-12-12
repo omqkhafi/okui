@@ -1,0 +1,265 @@
+---
+title: Funnel Chart
+description: A Funnel Chart shows how many people or things are left after each step of a flow, such as visits, sign-ups and purchases, as joined shapes as wide as each stage's share of the first, horizontal or vertical, with halo rings, a staggered reveal, a hover that grows one stage and dims the rest, gradients and patterns, and a data table and keyboard model for screen readers.
+kind: component
+group: components
+order: 39.482
+category: charts
+status: beta
+item: funnel-chart
+example: funnel-chart/overview
+related:
+  - /docs/components/sankey-chart
+  - /docs/components/bar-chart
+  - /docs/components/meter
+---
+
+## Usage {/* #usage */}
+
+A Funnel Chart shows how users drop off between the steps of a conversion flow, such as visits, sign-ups and purchases. Each stage is as wide as its share of the first one, horizontally, or as tall across the page in a vertical funnel. To show where a quantity splits and joins, use a [Sankey Chart](/docs/components/sankey-chart). To compare values across unrelated categories, use a [Bar Chart](/docs/components/bar-chart).
+
+Installing Funnel Chart also installs Foundation, Chart Core, Polar Core for the enter motion and Funnel Chart Core, a small `lib/okui/funnel-chart-core.ts` with the stage paths, and adds `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `funnel-chart.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { FunnelChart } from "@/components/okui/funnel-chart";
+
+const data = [
+  { label: "Visitors", value: 12400, displayValue: "12.4k" },
+  { label: "Leads", value: 6800, displayValue: "6.8k" },
+  { label: "Qualified", value: 3200, displayValue: "3.2k" },
+  { label: "Proposals", value: 1500, displayValue: "1.5k" },
+  { label: "Closed", value: 620, displayValue: "620" },
+];
+
+export default function SalesFunnel() {
+  return (
+    <FunnelChart
+      data={data}
+      color="var(--chart-1)"
+      layers={3}
+      aria-label="Sales pipeline from visitors to closed deals"
+    />
+  );
+}
+```
+
+The chart fills the width of its box, and its height follows its aspect ratio: `2.2 / 1` for a horizontal funnel and `1 / 1.8` for a vertical one. Hover a stage, or move to it with the keyboard, and it grows outward while the others fade.
+
+The colors follow the charts: `--ok-series-1` to `--ok-series-5` override them in CSS, and `chart-1` to `chart-5` or `var(--chart-N)` in a stage's color or gradient name those series, so they stay visible on a light and a dark page in every theme.
+
+## API reference {/* #api */}
+
+### FunnelChart {/* #api-funnel-chart */}
+
+<PropsTable>
+
+| Prop               | Type                                                                     | Default              | Description                                                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------ | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`             | `FunnelStage[]`                                                          | none                 | The stages, in order. The first one is 100% of the funnel.                                                                                                                 |
+| `aria-label`       | `string`                                                                 | none                 | The name of the chart. This or `aria-labelledby` is required.                                                                                                              |
+| `orientation`      | `"horizontal" \| "vertical"`                                             | `"horizontal"`       | `horizontal` runs along the reading direction, `vertical` from top to bottom.                                                                                              |
+| `color`            | `string`                                                                 | none                 | One color for every stage, any CSS color. `chart-1` to `chart-5` or `var(--chart-N)` are the series colors. The first series color by default. A stage's own `color` wins. |
+| `palette`          | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | none                 | Naming a palette gives each stage the color of its place in it.                                                                                                            |
+| `colors`           | `string[]`                                                               | none                 | Your own stage colors by place. They win over `palette`, and `color` wins over them.                                                                                       |
+| `layers`           | `number`                                                                 | `3`                  | The number of concentric halo rings of each stage.                                                                                                                         |
+| `edges`            | `"curved" \| "straight"`                                                 | `"curved"`           | The edges of the stages.                                                                                                                                                   |
+| `gap`              | `number`                                                                 | `4`                  | The space between stages, in pixels.                                                                                                                                       |
+| `staggerDelay`     | `number`                                                                 | `0.12`               | The delay between the reveals of two stages, in seconds.                                                                                                                   |
+| `enterTransition`  | `Transition`                                                             | a 1100 ms tween      | The transition of each stage's reveal, a spring or a tween on `cubic-bezier(0.85, 0, 0.15, 1)` by default.                                                                 |
+| `showPercentage`   | `boolean`                                                                | `true`               | Shows the share of each stage in a pill.                                                                                                                                   |
+| `showValues`       | `boolean`                                                                | `true`               | Shows the value of each stage.                                                                                                                                             |
+| `showLabels`       | `boolean`                                                                | `true`               | Shows the name of each stage.                                                                                                                                              |
+| `formatPercentage` | `(pct: number) => string`                                                | a rounded percentage | Writes a share, given from 0 to 100.                                                                                                                                       |
+| `formatValue`      | `(value: number) => string`                                              | a number             | Writes a value, in the language of the page by default.                                                                                                                    |
+| `labelLayout`      | `"spread" \| "grouped"`                                                  | `"spread"`           | `spread` puts the value, share and name apart; `grouped` keeps them together.                                                                                              |
+| `labelOrientation` | `"vertical" \| "horizontal"`                                             | auto                 | How a grouped label stacks: vertical in a horizontal funnel and horizontal in a vertical one.                                                                              |
+| `labelAlign`       | `"center" \| "start" \| "end"`                                           | `"center"`           | Where a grouped label sits in its stage. In a vertical funnel `start` is the start edge of the page.                                                                       |
+| `hoveredIndex`     | `number \| null`                                                         | none                 | The lit stage, for a chart you drive yourself, such as from a legend.                                                                                                      |
+| `onHoverChange`    | `(index: number \| null) => void`                                        | none                 | Called as the pointer or the keyboard moves between stages, when `hoveredIndex` is set.                                                                                    |
+| `grid`             | `boolean \| GridConfig`                                                  | `false`              | Background bands and grid lines. `true` draws both.                                                                                                                        |
+| `renderPattern`    | `(id: string, color: string) => ReactNode`                               | none                 | A pattern for the innermost ring of each stage, such as `PatternPreset` or `DitherPattern`, with the `id` it is given.                                                     |
+| `animate`          | `boolean`                                                                | `true`               | Plays the reveal. It does not run for people who ask for less motion.                                                                                                      |
+| `surface`          | `boolean`                                                                | `false`              | Gives the chart the look of a Card. Off by default, so the chart is transparent.                                                                                           |
+| `dir`              | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`             | Follows the page.                                                                                                                                                          |
+| `locale`           | `string`                                                                 | the page             | The language of the numbers and percentages.                                                                                                                               |
+| `className`        | `string`                                                                 | none                 | A class for the box the funnel is drawn in.                                                                                                                                |
+| `style`            | `CSSProperties`                                                          | none                 | Inline styles for that box. An `aspectRatio` here replaces the default, `2.2 / 1` across and `1 / 1.8` down.                                                               |
+
+</PropsTable>
+
+### FunnelStage {/* #api-funnel-stage */}
+
+<PropsTable>
+
+| Property       | Type                                            | Description                                         |
+| -------------- | ----------------------------------------------- | --------------------------------------------------- |
+| `label`        | `string`                                        | The name of the stage.                              |
+| `value`        | `number`                                        | The value. The first stage is treated as 100%.      |
+| `displayValue` | `string`                                        | What the stage says instead of the formatted value. |
+| `color`        | `string`                                        | Overrides the chart's color for this stage.         |
+| `gradient`     | `{ offset: string \| number; color: string }[]` | A linear gradient along this stage.                 |
+
+</PropsTable>
+
+### GridConfig {/* #api-grid-config */}
+
+When `grid` is an object, these options are read.
+
+<PropsTable>
+
+| Property      | Type      | Default               | Description                                 |
+| ------------- | --------- | --------------------- | ------------------------------------------- |
+| `bands`       | `boolean` | `true`                | Alternating bands behind every other stage. |
+| `bandColor`   | `string`  | `"var(--muted)"`      | The color of the bands.                     |
+| `lines`       | `boolean` | `true`                | A grid line in each gap.                    |
+| `lineColor`   | `string`  | `"var(--chart-grid)"` | The color of the lines.                     |
+| `lineOpacity` | `number`  | `1`                   | The opacity of the lines.                   |
+| `lineWidth`   | `number`  | `1`                   | The width of the lines, in pixels.          |
+
+</PropsTable>
+
+## Usage example {/* #usage-example */}
+
+The data of the usage section: five stages in one color with three rings.
+
+<ComponentPreview name="funnel-chart/usage" />
+
+## Funnel Chart {/* #legend */}
+
+Multi-layer halo rings, hover and a legend that shares the lit stage.
+
+<ComponentPreview name="funnel-chart/legend" />
+
+## Vertical {/* #vertical */}
+
+Vertical orientation: the flow runs from top to bottom.
+
+<ComponentPreview name="funnel-chart/vertical" />
+
+## Vertical straight with grid {/* #vertical-straight-grid */}
+
+Vertical orientation, straight edges and grid lines together.
+
+<ComponentPreview name="funnel-chart/vertical-straight-grid" />
+
+## Straight edges {/* #straight-edges */}
+
+Sharp geometric edges instead of smooth curves.
+
+<ComponentPreview name="funnel-chart/straight-edges" />
+
+## Per-segment colors {/* #segment-colors */}
+
+Each stage takes its own color from the chart colors.
+
+<ComponentPreview name="funnel-chart/segment-colors" />
+
+## Gradient segments {/* #gradients */}
+
+Linear gradients from one chart color to the next.
+
+<ComponentPreview name="funnel-chart/gradients" />
+
+## Pattern fill {/* #pattern */}
+
+A diagonal line pattern on the innermost ring through `renderPattern`.
+
+<ComponentPreview name="funnel-chart/pattern" />
+
+## Grouped labels {/* #grouped-labels */}
+
+Labels stacked together in a compact group.
+
+<ComponentPreview name="funnel-chart/grouped-labels" />
+
+## Grid background {/* #grid */}
+
+Alternating bands and grid lines for easier comparison.
+
+<ComponentPreview name="funnel-chart/grid" />
+
+## Dither {/* #dither */}
+
+Each stage's core ring as a flat dither tone in its own color, with solid halo rings. `renderPattern` gets each stage's id and color, and the pattern fills the innermost ring.
+
+<ComponentPreview name="funnel-chart/dither" />
+
+## Conversion {/* #conversion */}
+
+Only names and values: the values are formatted and the color comes from the theme.
+
+<ComponentPreview name="funnel-chart/conversion" />
+
+## Formatting {/* #formatting */}
+
+`formatValue` and `formatPercentage` write the figures your way.
+
+<ComponentPreview name="funnel-chart/formatting" />
+
+## Palette {/* #palette */}
+
+Naming a `palette` gives every stage the color of its place in it.
+
+<ComponentPreview name="funnel-chart/palette" />
+
+## Motion {/* #motion */}
+
+`enterTransition` takes a spring or a tween, and `staggerDelay` spaces the stages.
+
+<ComponentPreview name="funnel-chart/motion" />
+
+## Static {/* #static */}
+
+`animate={false}` draws the funnel at once. A funnel also draws at once for people who ask for less motion.
+
+<ComponentPreview name="funnel-chart/static" />
+
+## In a Card {/* #in-card */}
+
+The chart has no background, border or padding of its own, so in a card it takes the card's.
+
+<ComponentPreview name="funnel-chart/in-card" />
+
+## Surface {/* #surface */}
+
+`surface` gives the chart the look of a Card, in the look of the page's fields.
+
+<ComponentPreview name="funnel-chart/surface" />
+
+## Accessibility {/* #accessibility */}
+
+The chart is a group with the name you give it, and one tab stop. Its drawing is hidden from assistive technology and replaced by what a person needs: a sentence that says how many stages it holds, how to move with the keys, a polite announcement of each stage you land on with its place, value and share, and a table with a row for every stage. Reduced motion draws the funnel at once and grows a stage without a spring.
+
+| Key                       | Action                                                                                                                     |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                     | Moves into the chart, and lands on the first stage.                                                                        |
+| `ArrowRight`, `ArrowLeft` | The next and previous stage of a horizontal funnel. Next is right in a left-to-right page and left in a right-to-left one. |
+| `ArrowDown`, `ArrowUp`    | The next and previous stage of a vertical funnel.                                                                          |
+| `Home`, `End`             | The first and the last stage.                                                                                              |
+| `Escape`                  | Clears the focus.                                                                                                          |
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page a horizontal funnel starts at the right edge and narrows to the left, its stages, reveal, gradients, bands and grid lines mirrored, and the next arrow is the left one. A vertical funnel is symmetric, so only its labels change sides. Set `dir` to force a direction. Numbers and percentages are written in the language of the page, with Western digits.
+
+## FAQ {/* #faq */}
+
+### When should I use a Funnel Chart? {/* #faq-1 */}
+
+Use it when the same group passes through steps in order and you want to see where it shrinks: visits, sign-ups and purchases, or applications, interviews and hires. When the groups split into several paths, a Sankey Chart is clearer.
+
+### Which value is 100%? {/* #faq-2 */}
+
+The first one. Every other stage is drawn and labeled as its share of the first value, so give the stages in the order of the flow.
+
+### Does it work in Arabic? {/* #faq-3 */}
+
+Yes. In a right-to-left page a horizontal funnel runs from the right to the left, the labels and keyboard follow, and the numbers are written for the page's language.
+
+### Can I drive the hover from a legend? {/* #faq-4 */}
+
+Yes. Give the chart and a legend the same `hoveredIndex` and `onHoverChange`, as the Funnel Chart example with a legend does.
