@@ -787,6 +787,20 @@ export type Messages = {
   sankeyChartSummary: (nodes: number, links: number) => string;
   sankeyChartHint: string;
   sankeyChartNeedsName: string;
+  sunburstChartName: (root: string) => string;
+  sunburstChartSummary: (segments: number, rings: number, total: string) => string;
+  sunburstChartHint: string;
+  sunburstHintRoot: string;
+  sunburstHintZoomed: string;
+  sunburstDrillPath: (chart: string) => string;
+  sunburstShowing: (name: string) => string;
+  sunburstShare: (percent: string) => string;
+  sunburstLevel: (level: number) => string;
+  sunburstParts: (parts: number) => string;
+  sunburstTableSegment: string;
+  sunburstTableLevel: string;
+  sunburstTableValue: string;
+  sunburstTableShare: string;
   sankeyTableSource: string;
   sankeyTableTarget: string;
   sankeyTableValue: string;
@@ -996,6 +1010,27 @@ const arSessionsOf = (formatted: string, n: number) => {
 const enList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
 // Arabic joins with a comma and a conjunction that attaches to the last word. Intl.ListFormat adds
 // invisible direction marks around each item, which a plain string comparison would trip over.
+const arSunburstSegments = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "قطعة واحدة";
+  if (category === "two") return "قطعتان";
+  if (category === "few") return `${arCount.format(n)} قطع`;
+  return `${arCount.format(n)} قطعة`;
+};
+const arSunburstRings = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "حلقة واحدة";
+  if (category === "two") return "حلقتين";
+  if (category === "few") return `${arCount.format(n)} حلقات`;
+  return `${arCount.format(n)} حلقة`;
+};
+const arSunburstParts = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "جزء واحد";
+  if (category === "two") return "جزآن";
+  if (category === "few") return `${arCount.format(n)} أجزاء`;
+  return `${arCount.format(n)} جزءًا`;
+};
 const arList = (items: string[]) =>
   items.length < 2
     ? items.join("")
@@ -1546,6 +1581,23 @@ export const en: Messages = {
   sankeyChartHint:
     "Use Up and Down to move between the nodes of a column, the arrow along the flow to follow its biggest flow, the arrow against it to go back, Home and End to jump to the ends, and Escape to leave.",
   sankeyChartNeedsName: "A Sankey chart needs a name: give it aria-label or aria-labelledby.",
+  sunburstChartName: (root) => `Sunburst chart of ${root}`,
+  sunburstChartSummary: (segments, rings, total) =>
+    `Sunburst chart: ${enCount.format(segments)} ${segments === 1 ? "segment" : "segments"} in ${enCount.format(rings)} ${rings === 1 ? "ring" : "rings"}, total ${total}.`,
+  sunburstChartHint:
+    "Use the side arrow keys to move round a ring, Down and Up to step out to the parts and back, Home and End for the ends of a ring, Enter to zoom in and Escape to zoom out.",
+  sunburstHintRoot: "Click a segment to zoom in · hover to inspect",
+  sunburstHintZoomed: "Click the center to zoom out",
+  sunburstDrillPath: (chart) => `Drill-down path of ${chart}`,
+  sunburstShowing: (name) => `Showing ${name}.`,
+  sunburstShare: (percent) => `${percent} of the total`,
+  sunburstLevel: (level) => `level ${enCount.format(level)}`,
+  sunburstParts: (parts) =>
+    `${enCount.format(parts)} ${parts === 1 ? "part" : "parts"}, press Enter to zoom in`,
+  sunburstTableSegment: "Segment",
+  sunburstTableLevel: "Level",
+  sunburstTableValue: "Value",
+  sunburstTableShare: "Share of the total",
   sankeyTableSource: "From",
   sankeyTableTarget: "To",
   sankeyTableValue: "Value",
@@ -2291,6 +2343,22 @@ export const ar: Messages = {
   sankeyChartHint:
     "استخدم السهمين الأعلى والأسفل للتنقل بين عقد العمود، والسهم في اتجاه التدفق لاتباع أكبر تدفق، والسهم المعاكس للرجوع، وHome وEnd للانتقال إلى الطرفين، وEscape للخروج.",
   sankeyChartNeedsName: "يحتاج مخطط سانكي إلى اسم: أعطه aria-label أو aria-labelledby.",
+  sunburstChartName: (root) => `مخطط شمسي لبيانات ${root}`,
+  sunburstChartSummary: (segments, rings, total) =>
+    `مخطط شمسي: ${arSunburstSegments(segments)} في ${arSunburstRings(rings)}، والمجموع ${total}.`,
+  sunburstChartHint:
+    "استخدم السهمين الجانبيين للتنقل حول الحلقة، والأسفل والأعلى للانتقال إلى الأجزاء والعودة، وHome وEnd لطرفي الحلقة، وEnter للتكبير، وEscape للتصغير.",
+  sunburstHintRoot: "انقر على قطعة للتكبير · مرّر المؤشر للفحص",
+  sunburstHintZoomed: "انقر على المركز للتصغير",
+  sunburstDrillPath: (chart) => `مسار التفصيل: ${chart}`,
+  sunburstShowing: (name) => `يُعرض ${name}.`,
+  sunburstShare: (percent) => `${percent} من المجموع`,
+  sunburstLevel: (level) => `المستوى ${arCount.format(level)}`,
+  sunburstParts: (parts) => `${arSunburstParts(parts)}، اضغط Enter للتكبير`,
+  sunburstTableSegment: "القطعة",
+  sunburstTableLevel: "المستوى",
+  sunburstTableValue: "القيمة",
+  sunburstTableShare: "الحصة من المجموع",
   sankeyTableSource: "من",
   sankeyTableTarget: "إلى",
   sankeyTableValue: "القيمة",

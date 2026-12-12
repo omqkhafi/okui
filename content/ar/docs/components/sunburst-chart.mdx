@@ -1,0 +1,323 @@
+---
+title: الرسم الشمسي
+description: الرسم الشمسي يعرض شجرةً حلقاتٍ متحدة المركز يمكن التكبير فيها، مع مسار تنقّل ومركز للعودة وتسميات وتأشير يُكبّر المسار إلى القطعة وتنقّل بلوحة المفاتيح في الشجرة وجدول بيانات لقارئات الشاشة، وصورة معكوسة في الصفحة العربية.
+kind: component
+group: components
+order: 39.484
+category: charts
+status: beta
+item: sunburst-chart
+example: sunburst-chart/overview
+related:
+  - /docs/components/ring-chart
+  - /docs/components/sankey-chart
+  - /docs/components/tree
+---
+
+## الاستخدام {/* #usage */}
+
+يعرض الرسم الشمسي البيانات الهرمية حلقاتٍ: الإيرادات حسب الخط والمنتج، والمجلد حسب الحجم، والمؤسسة حسب الفريق. الجذر هو الكل، وأجزاؤه الحلقة الداخلية، وأجزاؤها الحلقة التالية، وعرض القطعة حصتها. انقر على قطعة للتكبير فيها، واستعمل مسار التنقّل أو المركز للتصغير. ولبضع قيم مقابل حدّها استعمل [الرسم الحلقي](/docs/components/ring-chart)، ولشجرة ملفات أو إعدادات يفتحها الناس ويختارون منها استعمل [الشجرة](/docs/components/tree).
+
+يثبّت تثبيت الرسم الشمسي معه الأساس (Foundation) ومسار التنقّل (Breadcrumb) ونواة الرسم (Chart Core) ونواة الدوائر (Polar Core) ونواة الرسم الشمسي (Sunburst Chart Core)، ويضيف `motion`. تحمل نواة الرسم الشمسي التخطيط: الأقواس، والحلقات تحت العقدة المركَّز عليها، ونمو التأشير، وتوقيت الدخول. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد هو `sunburst-chart.tsx`.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+يُبنى الرسم من أجزاء: ارسم `SunburstSegment` لكل قوس من التخطيط، ثم أضف التنقّل والتسميات.
+
+```tsx
+"use client";
+
+import {
+  buildArcs,
+  SunburstBreadcrumb,
+  SunburstCenter,
+  SunburstChart,
+  SunburstHint,
+  SunburstLabels,
+  SunburstSegment,
+} from "@/components/okui/sunburst-chart";
+
+const data = {
+  name: "Revenue",
+  children: [
+    {
+      name: "Product",
+      children: [
+        { name: "Enterprise", value: 198 },
+        { name: "Pro", value: 145 },
+      ],
+    },
+    {
+      name: "Services",
+      children: [
+        { name: "Consulting", value: 160 },
+        { name: "Support", value: 90 },
+      ],
+    },
+  ],
+};
+
+export function RevenueSunburst() {
+  const { arcs } = buildArcs(data);
+
+  return (
+    <SunburstChart data={data} size={440}>
+      <SunburstBreadcrumb>
+        <DrillBreadcrumb />
+      </SunburstBreadcrumb>
+      {arcs.map((arc) => (
+        <SunburstSegment index={arc.arcIndex} key={arc.id} />
+      ))}
+      <SunburstCenter />
+      <SunburstLabels />
+      <SunburstHint />
+    </SunburstChart>
+  );
+}
+```
+
+`DrillBreadcrumb` من صنعك، كما يبيّن القسم التالي.
+
+<ComponentPreview name="sunburst-chart/usage" />
+
+## تركيب مسار التنقّل {/* #breadcrumb */}
+
+`SunburstBreadcrumb` هو [مسار تنقّل](/docs/components/breadcrumb) يُرسم فوق الحلقات. ضع فيه قائمتك، واقرأ المسار بـ `useSunburstBreadcrumbItems()` الذي يعطي `items` و`zoomTo`.
+
+```tsx
+import { Fragment } from "react";
+
+import {
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/okui/breadcrumb";
+import { useSunburstBreadcrumbItems } from "@/components/okui/sunburst-chart";
+
+function DrillBreadcrumb() {
+  const { items, zoomTo } = useSunburstBreadcrumbItems();
+
+  return (
+    <BreadcrumbList>
+      {items.map((item, index) => (
+        <Fragment key={item.id}>
+          {index > 0 ? <BreadcrumbSeparator /> : null}
+          <BreadcrumbItem>
+            {item.isCurrent ? (
+              <BreadcrumbPage>{item.label}</BreadcrumbPage>
+            ) : (
+              <BreadcrumbLink onClick={() => zoomTo(item.id)}>{item.label}</BreadcrumbLink>
+            )}
+          </BreadcrumbItem>
+        </Fragment>
+      ))}
+    </BreadcrumbList>
+  );
+}
+```
+
+المثال التالي يحمل التركيز بنفسه عبر `focusId` و`onFocusChange`، ويبدأ من المستوى الأول.
+
+<ComponentPreview name="sunburst-chart/breadcrumb" />
+
+## مرجع الواجهة {/* #api */}
+
+### SunburstChart {/* #api-chart */}
+
+الجذر. يحسب التخطيط من `data`، ويحمل التركيز والتأشير، ويمرّرهما إلى أجزائه.
+
+<PropsTable>
+
+| الخاصية             | النوع                                                                    | الافتراضي            | الوصف                                                             |
+| ------------------- | ------------------------------------------------------------------------ | -------------------- | ----------------------------------------------------------------- |
+| `data`              | `SunburstNode`                                                           | لا شيء               | الشجرة. الجذر هو الكل ولا يُرسم.                                   |
+| `size`              | `number`                                                                 | `520`                | القطر بالبكسل. ويتقلّص ليلائم صندوقًا أضيق.                         |
+| `playKey`           | `number`                                                                 | `0`                  | غيّره لإعادة حركة الدخول.                                          |
+| `focusId`           | `string`                                                                 | لا شيء               | العقدة المركَّز عليها، لتركيز تحمله بنفسك. مع `onFocusChange`.      |
+| `onFocusChange`     | `(focusId: string) => void`                                              | لا شيء               | يُستدعى حين تغيّر قطعة أو المركز أو المسار أو مفتاحٌ التركيزَ.        |
+| `hoveredIndex`      | `number \| null`                                                         | لا شيء               | القوس النشط بموضعه في `buildArcs(data).arcs`، لتأشير تحمله بنفسك. |
+| `onHoverChange`     | `(index: number \| null) => void`                                        | لا شيء               | يُستدعى حين ينتقل المؤشر أو لوحة المفاتيح بين القطع.               |
+| `hoverPop`          | `number`                                                                 | `8`                  | مقدار نمو القطعة عند التأشير بالبكسل، مقسومًا على المسار إليها.    |
+| `padding`           | `number`                                                                 | من العمق و`hoverPop` | المساحة المحفوظة داخل الرسم للنمو.                                |
+| `enterTransition`   | `Transition`                                                             | انتقال 1.1 ثانية     | حركة دخول القطعة.                                                 |
+| `enterStaggerScale` | `number`                                                                 | `1`                  | يطيل التأخير بين القطع أو يقصّره.                                  |
+| `colors`            | `string[]`                                                               | لا شيء               | ألوانك حسب الفئة لعقد بلا `color`. تتقدّم على `palette`.           |
+| `palette`           | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`            | ألوان الفئات. `theme` هو ألوان الرسوم في السمة.                   |
+| `surface`           | `boolean`                                                                | `false`              | يمنح الرسم شكل البطاقة. وهو شفاف دونها.                           |
+| `dir`               | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`             | يتبع الصفحة. والرسم من اليمين إلى اليسار هو صورته المعكوسة.       |
+| `locale`            | `string`                                                                 | لغة الصفحة           | لغة الأرقام.                                                      |
+| `aria-label`        | `string`                                                                 | من اسم الجذر         | اسم الرسم. ويصح `aria-labelledby` أيضًا.                           |
+| `className`         | `string`                                                                 | لا شيء               | أصناف إضافية للحاوية.                                             |
+
+</PropsTable>
+
+### SunburstSegment {/* #api-segment */}
+
+قوس واحد: يدخل بمسح دائري، ويكبّر عند النقر إن كان له أجزاء، وينمو عند التأشير مع المسار إليه.
+
+<PropsTable>
+
+| الخاصية       | النوع    | الافتراضي             | الوصف                                 |
+| ------------- | -------- | --------------------- | ------------------------------------- |
+| `index`       | `number` | لا شيء                | موضع القوس في `buildArcs(data).arcs`. |
+| `color`       | `string` | من البيانات أو اللوحة | لون لهذه القطعة.                      |
+| `fill`        | `string` | لا شيء                | تعبئة لنمط أو تدرّج، مثل `url(#id)`.   |
+| `fillOpacity` | `number` | حسب العمق             | عتامة التعبئة.                        |
+
+</PropsTable>
+
+### SunburstCenter {/* #api-center */}
+
+المحور الظاهر بعد التكبير، بلون العقدة المركَّز عليها. النقر عليه يصغّر مستوى واحدًا.
+
+<PropsTable>
+
+| الخاصية     | النوع    | الافتراضي | الوصف          |
+| ----------- | -------- | --------- | -------------- |
+| `className` | `string` | لا شيء    | أصناف الدائرة. |
+
+</PropsTable>
+
+### SunburstBreadcrumb {/* #api-breadcrumb */}
+
+المسار فوق الرسم، وهو `Breadcrumb` يُسمّى باسم رسمه: «مسار التفصيل:» ثم اسم الرسم.
+
+<PropsTable>
+
+| الخاصية     | النوع       | الافتراضي | الوصف                  |
+| ----------- | ----------- | --------- | ---------------------- |
+| `className` | `string`    | `"mb-4"`  | أصناف عنصر التنقّل.     |
+| `children`  | `ReactNode` | لا شيء    | قائمتك من مسار التنقّل. |
+
+</PropsTable>
+
+### useSunburstBreadcrumbItems {/* #api-crumbs */}
+
+المسار لمسار تنقّل من صنعك، داخل `SunburstChart`.
+
+```tsx
+const { items, zoomTo } = useSunburstBreadcrumbItems();
+// items: { id, label, isCurrent }[]
+```
+
+### SunburstLabels {/* #api-labels */}
+
+اسم كل قطعة، مدارًا مع قوسها ومبقًى قائمًا. تظهر التسمية حيث تتسع القطعة فقط، وتتلاشى ظهورًا بعد وصول القطع.
+
+<PropsTable>
+
+| الخاصية       | النوع    | الافتراضي            | الوصف                     |
+| ------------- | -------- | -------------------- | ------------------------- |
+| `fontSize`    | `number` | `11`                 | حجم الخط.                 |
+| `fill`        | `string` | `--chart-label`      | لون النص.                 |
+| `stroke`      | `string` | `--chart-background` | الإطار الذي يبقيه مقروءًا. |
+| `strokeWidth` | `number` | `2.5`                | عرض الإطار، و`0` لإزالته. |
+| `className`   | `string` | لا شيء               | أصناف المجموعة.           |
+
+</PropsTable>
+
+### SunburstHint {/* #api-hint */}
+
+سطر تحت الرسم: المسار إلى القطعة المؤشَّر عليها، أو ما يُفعل تاليًا. أعطه أبناءً، أو دالة تستقبل `{ hintText, hoveredArc, focus }`.
+
+<PropsTable>
+
+| الخاصية     | النوع                                 | الافتراضي                                                  | الوصف           |
+| ----------- | ------------------------------------- | ---------------------------------------------------------- | --------------- |
+| `className` | `string`                              | `"mt-3 min-h-5 text-center text-muted-foreground text-sm"` | أصناف السطر.    |
+| `children`  | `ReactNode \| (context) => ReactNode` | نص التلميح                                                 | ما يقوله السطر. |
+
+</PropsTable>
+
+<ComponentPreview name="sunburst-chart/custom-hint" />
+
+### وسيلة الإيضاح {/* #legend */}
+
+يمكن لـ `ChartLegend`، كما يبيّن [الرسم الدائري](/docs/components/pie-chart)، أن يسرد أجزاء العقدة المركَّز عليها. احمل `focusId` و`hoveredIndex` بنفسك، وأعط الوسيلة الأقواس التي `parentId` لها هو التركيز، فيضيئان الجزء نفسه.
+
+<ComponentPreview name="sunburst-chart/legend" />
+
+## شكل البيانات {/* #data */}
+
+```tsx
+interface SunburstNode {
+  name: string;
+  value?: number; // The value of a leaf. A parent is the sum of its children
+  color?: string; // A color of its own, else the category's
+  fill?: string; // A fill for a pattern or a gradient
+  children?: SunburstNode[];
+}
+```
+
+يعطي `buildArcs(data)` قائمة `arcs` المسطّحة و`maxDepth` و`total` و`focusById`، لتركيز تحمله بنفسك أو لوسيلة إيضاح. وتُعرف العقدة بمسارها، مثل `Revenue / Product / Pro`، فيلزم لجزأين من عقدة واحدة اسمان مختلفان.
+
+## السمات {/* #theming */}
+
+تأخذ الفئة، وهي جزء من الجذر، لونها من أول ما يُضبط: لون العقدة `color`، ثم `colors` للرسم حسب الموضع، ثم لوحة `palette`، وهي `theme` افتراضًا، وقبلها `--ok-series-1` إلى `--ok-series-5` في CSS. وتأخذ أجزاؤها اللون نفسه. وأقرب حلقة ظاهرة مصمتة، وكل حلقة أبعد أشف بنسبة 15% حتى 45%. والخطوط بين القطع `--chart-background`، والتسميات `--chart-label`.
+
+<ComponentPreview name="sunburst-chart/colors" />
+
+## الحركة {/* #animation */}
+
+- **الدخول.** تنمو كل قطعة من المركز وتمسح على قوسها، حلقة بعد حلقة وقطعة بعد قطعة، في 1.1 ثانية لكل منها.
+- **التسميات.** تظهر بعد وصول آخر قطعة.
+- **التكبير.** تتحوّل القطع تحت التركيز الجديد إلى مواضعها في 0.75 ثانية، وينطوي الباقي إلى نقطة.
+- **التأشير.** ينمو المسار من الجذر إلى القطعة نحو الخارج، وتخفت قطع الفروع الأخرى إلى 25%.
+
+ومن يطلب تقليل الحركة يرى الرسم في حالته النهائية، ويكون التكبير فوريًا ولا ينمو شيء مع الوقت.
+
+## الاعتماديات {/* #dependencies */}
+
+يحتاج الرسم إلى `motion`. وتخطيطه خاص به دون حزمة أخرى. ولتعبئة الأنماط أضف `chart-patterns` وضع `PatternPreset` بين الأبناء.
+
+<ComponentPreview name="sunburst-chart/patterns" />
+
+## بسيط {/* #basic */}
+
+دون مسار تنقّل يكون المركز طريق العودة.
+
+<ComponentPreview name="sunburst-chart/basic" />
+
+## داخل بطاقة {/* #in-card */}
+
+الرسم شفاف فيأخذ خلفية البطاقة. ويضيف التلميح هنا قيمة القطعة المؤشَّر عليها، مكتوبة بلغة الصفحة.
+
+<ComponentPreview name="sunburst-chart/in-card" />
+
+## إتاحة الوصول {/* #accessibility */}
+
+- يُسمّى الرسم باسم جذره، أو بـ `aria-label` من عندك. والرسمة مخفية عن قارئ الشاشة، الذي يحصل بدلًا منها على سطر يلخّص الرسم وجدول بكل قطعة ومستواها وقيمتها وحصتها من المجموع.
+- الرسم محطة Tab واحدة. السهمان الجانبيان يدوران حول الحلقة، والسهم الأسفل ينزل إلى أجزاء القطعة والأعلى يعود، وHome وEnd لطرفي الحلقة، وEnter يكبّر وEscape يصغّر. وتُعلن كل قطعة وكل تكبير.
+- مسار التنقّل معلم تنقّل مسمّى من أزرار حقيقية، فيُغني عن المركز.
+- اللمس يعتمد أحداث المؤشر: النقرة تكبّر في قطعة لها أجزاء.
+- اللون ليس العلامة الوحيدة: التسميات تسمّي القطع، والأنماط متاحة، والجدول يحمل كل قيمة.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء يُضبط. في صفحة من اليمين إلى اليسار يكون الرسم صورته المعكوسة: تبدأ الحلقات عند الساعة 3 وتسير عكس عقارب الساعة، ويمسح الدخول في الاتجاه نفسه، وتتبعه مفاتيح الأسهم. وتبقى التسميات والتلميح قائمة باتجاهها، وتشير فواصل المسار في اتجاه القراءة. اضبط `dir` لفرض اتجاه. وتُكتب الأرقام بلغة الصفحة بالأرقام الغربية.
+
+## أسئلة شائعة {/* #faq */}
+
+### متى أستعمل الرسم الشمسي؟ {/* #faq-1 */}
+
+حين تكون البيانات شجرة وتهمّ حصة كل فرع، كالإيرادات حسب الخط والمنتج أو القرص حسب المجلد. أما مجموعة قيم مسطحة فيسهل قراءتها في رسم دائري أو أعمدة.
+
+### كيف أصغّر؟ {/* #faq-2 */}
+
+انقر على المحور في الوسط أو على خطوة في مسار التنقّل. ومن لوحة المفاتيح اضغط Escape.
+
+### كيف أتحكم بالتركيز من الخارج؟ {/* #faq-3 */}
+
+مرّر focusId وonFocusChange. وتأتي المعرّفات من buildArcs، وكل منها مسار الأسماء من الجذر.
+
+### هل يعمل بلوحة المفاتيح وقارئ الشاشة؟ {/* #faq-4 */}
+
+نعم. هو محطة Tab واحدة تتحرك بالأسهم، وتُعلن كل قطعة وكل تكبير، والشجرة كلها أيضًا جدول مخفي له عنوان وملخص من سطر.
+
+### كيف يعمل في صفحة عربية؟ {/* #faq-5 */}
+
+يقرأ الرسم اتجاه الصفحة ويرسم صورته المعكوسة من الساعة 3 عكس عقارب الساعة، مع تسميات قائمة وأرقام بلغة الصفحة.

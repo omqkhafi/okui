@@ -76,6 +76,8 @@ describe("registry items", () => {
         "ring-chart",
         "sankey-chart-core",
         "sankey-chart",
+        "sunburst-chart-core",
+        "sunburst-chart",
         "background",
         "chart-fills",
         "patterns",
