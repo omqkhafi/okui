@@ -238,7 +238,23 @@ export async function initShadcn(h: Host, opts: { allowFail?: boolean } = {}): P
   const base = h.def.base ? ["-b", h.def.base] : [];
   const result = await shadcn(h, ["init", "-d", "-y", "--no-monorepo", ...base], opts);
   if (result.code === 0 && h.def.stock.length > 0) await shadcn(h, ["add", ...h.def.stock, "-y"]);
+  // `init -b ui-sdk` takes the newest UI SDK, and an OKUI item then sets the version OKUI pins. The
+  // host starts on the pinned one, so what the CSS assertions measure is OKUI and not that change.
+  if (result.code === 0 && h.def.base === "ui-sdk") await pinUiSdk(h);
   return result;
+}
+
+async function pinUiSdk(h: Host): Promise<void> {
+  const own = await Bun.file(join(import.meta.dir, "../../../package.json")).json();
+  const specs = ["@ui-sdk/core", "@ui-sdk/react"].map(
+    (name) => `${name}@${own.dependencies[name]}`,
+  );
+  const added = await run(["bun", "add", "--exact", ...specs], {
+    cwd: h.dir,
+    log: h.log,
+    allowFail: true,
+  });
+  if (added.code !== 0) throw new Error(`pinning UI SDK failed:\n${added.output}`);
 }
 
 // What the docs ask a user to do once: point `@okui` at the registry.

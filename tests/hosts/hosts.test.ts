@@ -517,14 +517,19 @@ for (const def of selected(PROBES)) {
         expect(Object.keys(r.files ?? {})).toContain("lib/okui/messages.ts");
         expect(Object.keys(r.files ?? {})).not.toContain("app/lib/okui/messages.ts");
         expect(r.typecheck?.code).not.toBe(0);
-        // Every file that imports through the alias fails, and each failure is an unresolved module.
+        // Every file that imports through the alias fails to resolve it. The other errors in those files
+        // follow from that: what an unresolved import gives has no type.
         const errors = r.typecheck?.output.trim().split("\n") ?? [];
-        expect(errors.length).toBeGreaterThan(0);
         for (const error of errors) {
+          if (/^\s/.test(error)) continue;
           expect(error).toMatch(/^(hooks|components|lib)\/okui\//);
-          expect(error).toContain("TS2307");
         }
-        expect(errors.some((error) => error.includes("hooks/okui/use-messages.tsx"))).toBe(true);
+        const unresolved = errors.filter((error) => error.includes("TS2307"));
+        expect(unresolved.length).toBeGreaterThan(0);
+        for (const error of unresolved) expect(error).toContain("'@/");
+        expect(unresolved.some((error) => error.includes("hooks/okui/use-messages.tsx"))).toBe(
+          true,
+        );
       });
     }
     if (kind === "none") {
