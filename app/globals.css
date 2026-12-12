@@ -4397,8 +4397,8 @@
   }
   .icons-glyph {
     flex: none;
-    inline-size: var(--icons-size, 24px);
-    block-size: var(--icons-size, 24px);
+    inline-size: var(--icons-size, 32px);
+    block-size: var(--icons-size, 32px);
   }
   @media (min-width: 64rem) {
     .icons-main {

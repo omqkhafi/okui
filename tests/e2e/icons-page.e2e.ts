@@ -55,7 +55,7 @@ test.describe("the Icons page", () => {
 
     await page.getByRole("button", { name: "Reset" }).click();
     await expect.poll(() => new URL(page.url()).search).toBe("");
-    await expect(drawing(page, "arrow-up")).toHaveCSS("width", "24px");
+    await expect(drawing(page, "arrow-up")).toHaveCSS("width", "32px");
   });
 
   test("a category narrows the grid", async ({ page }) => {

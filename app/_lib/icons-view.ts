@@ -66,7 +66,7 @@ export const DEFAULT_VIEW: IconsView = {
   category: "",
   family: "rounded",
   variant: "stroke",
-  size: 24,
+  size: 32,
   stroke: DEFAULT_STROKE,
   color: "",
   secondary: "",
