@@ -63,7 +63,7 @@ export default function SunburstChartLegendExample() {
   const inLegend = parts.findIndex((arc) => arc.arcIndex === hovered);
 
   return (
-    <div className="flex w-full min-w-0 flex-col items-center justify-center gap-8 lg:flex-row lg:gap-12">
+    <div className="flex w-full min-w-0 flex-wrap items-center justify-center gap-8">
       <SunburstChart
         data={data}
         size={340}

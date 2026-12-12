@@ -60,6 +60,10 @@ describe("sunburst chart", () => {
     expect(render({ surface: true })).toContain("sunburst-surface");
   });
 
+  test("its size is a maximum, so a narrow parent can make it smaller", () => {
+    expect(render()).toContain("max-width:300px;width:100%");
+  });
+
   test("a forced direction is set on the container", () => {
     expect(render({ dir: "rtl" })).toContain('dir="rtl"');
   });

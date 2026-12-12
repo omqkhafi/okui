@@ -40,7 +40,7 @@ const data: SunburstNode = {
 
 const presets = ["diagonal-up", "dots", "diagonal-down"] as const;
 
-// One pattern for each category, so the branches differ without color.
+// One pattern over each category's color, so the branches differ without color too.
 export default function SunburstChartPatternsExample() {
   const { arcs } = buildArcs(data);
 
@@ -51,9 +51,9 @@ export default function SunburstChartPatternsExample() {
           key={preset}
           id={`sunburst-${preset}`}
           preset={preset}
-          color={resolveColor(undefined, index)}
-          tileBackground="var(--muted)"
-          strokeWidth={8}
+          color="var(--background)"
+          tileBackground={resolveColor(undefined, index)}
+          strokeWidth={2}
         />
       ))}
       {arcs.map((arc) => (

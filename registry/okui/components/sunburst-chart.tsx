@@ -724,7 +724,8 @@ const SunburstChartCore = React.memo(function SunburstChartCore({
       data-slot="sunburst-chart"
       dir={dirProp === "auto" ? undefined : dirProp}
       ref={containerRef}
-      style={{ maxWidth: "100%", width: size }}
+      // A percentage width lets a grid or flex parent make the chart narrower than `size`.
+      style={{ maxWidth: size, width: "100%" }}
     >
       {outsideChildren.filter((child) => componentDisplayName(child) === "SunburstBreadcrumb")}
       <div
@@ -768,27 +769,30 @@ const SunburstChartCore = React.memo(function SunburstChartCore({
         {announcement}
       </div>
       {arcs.length > 0 ? (
-        <table className="sr-only">
-          <caption>{messages.chartDataTableCaption}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{messages.sunburstTableSegment}</th>
-              <th scope="col">{messages.sunburstTableLevel}</th>
-              <th scope="col">{messages.sunburstTableValue}</th>
-              <th scope="col">{messages.sunburstTableShare}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {arcs.map((arc) => (
-              <tr key={arc.id}>
-                <th scope="row">{arc.trail.slice(1).join(TRAIL_SEPARATOR)}</th>
-                <td>{formatters.number(arc.depth)}</td>
-                <td>{formatters.number(arc.value)}</td>
-                <td>{formatters.percent(total > 0 ? arc.value / total : 0)}</td>
+        // A table does not shrink to 1px, so the hiding box is around it: else it widens the page.
+        <div className="sr-only">
+          <table>
+            <caption>{messages.chartDataTableCaption}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{messages.sunburstTableSegment}</th>
+                <th scope="col">{messages.sunburstTableLevel}</th>
+                <th scope="col">{messages.sunburstTableValue}</th>
+                <th scope="col">{messages.sunburstTableShare}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {arcs.map((arc) => (
+                <tr key={arc.id}>
+                  <th scope="row">{arc.trail.slice(1).join(TRAIL_SEPARATOR)}</th>
+                  <td>{formatters.number(arc.depth)}</td>
+                  <td>{formatters.number(arc.value)}</td>
+                  <td>{formatters.percent(total > 0 ? arc.value / total : 0)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
     </div>
   );
@@ -806,7 +810,7 @@ const SunburstChartCore = React.memo(function SunburstChartCore({
             )}
             data-slot="sunburst-surface"
             dir={dirProp === "auto" ? undefined : dirProp}
-            style={{ width: `calc(${size}px + 2rem + 2px)` }}
+            style={{ maxWidth: `calc(${size}px + 2rem + 2px)`, width: "100%" }}
           >
             {chart}
           </div>
