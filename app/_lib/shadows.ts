@@ -189,7 +189,6 @@ export const SHADOW_LEVELS: {
       { component: "date-picker", part: ["The calendar", "التقويم"], className: "shadow-md" },
       { component: "color-picker", part: ["The picker", "منتقي اللون"], className: "shadow-md" },
       { component: "tag-input", part: ["The suggestions", "الاقتراحات"], className: "shadow-md" },
-      { component: "heatmap", part: ["The tooltip", "التلميح"], className: "shadow-md" },
       { component: "card", part: ["The soft card", "البطاقة الناعمة"], className: "shadow-md" },
       {
         component: "float-button",

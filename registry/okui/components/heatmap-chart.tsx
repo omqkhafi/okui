@@ -16,24 +16,55 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 
 import { renderPatternPreset } from "@/components/okui/chart-patterns";
-import { useLocale, useMessages } from "@/hooks/okui/use-messages";
-import { createFormatters, type DirProp, type Direction, type Margin } from "@/lib/okui/chart-core";
-import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";
 import {
-  buildHeatmapColorScaleFromStyles,
-  buildHeatmapFillScale,
+  HeatmapContext,
+  type HeatmapContextValue,
+  HeatmapFocusContext,
+  HeatmapInteractionBoundary,
+  HeatmapInteractionProvider,
+  HeatmapInteractionRoot,
+  type HeatmapLayout,
+  HeatmapMarkPattern,
+  type HeatmapPhase,
+  type HeatmapInteractionContextValue,
+  type HeatmapRevealMode,
+  type HeatmapRowOpacity,
+  HeatmapScrollContext,
+  type HeatmapShape,
+  heatmapShapeRadius,
+  type HeatmapStatus,
+  type HeatmapTooltipData,
+  isDrawn,
+  useHeatmap,
+  useHeatmapInteraction,
+  useHeatmapInteractionOptional,
+  useHeatmapWords,
+  useSurface,
+} from "@/components/okui/heatmap-chart-context";
+import { HeatmapDayButtons } from "@/components/okui/heatmap-chart-days";
+import { HeatmapLegend } from "@/components/okui/heatmap-chart-legend";
+import { HeatmapTooltip } from "@/components/okui/heatmap-chart-tooltip";
+import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { type DirProp, type Direction, type Margin } from "@/lib/okui/chart-core";
+import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";
+import { heatColor, type HeatTone } from "@/lib/okui/heat";
+import {
+  buildHeatmapDayColumns,
   buildHeatmapSeparatorGradientStops,
   filterHeatmapColumns,
+  formatHeatmapDay,
   generateHeatmapSkeletonFromTarget,
   getHeatmapColumnMonthAnchor,
   getHeatmapColumnXOffset,
-  getHeatmapContributionLevel,
   getHeatmapDayLabels,
+  getHeatmapLevel,
   getHeatmapPlotInnerWidth,
   getHeatmapSeparatorCount,
   getHeatmapSeparatorLineY,
   getHeatmapSeparatorX,
+  getHeatmapShade,
   HEATMAP_DEFAULT_ENTER_DURATION_MS,
+  HEATMAP_DEFAULT_LEVEL_STYLES,
   HEATMAP_DEFAULT_LOADING_CELL_MAX_OPACITY,
   HEATMAP_DEFAULT_LOADING_CELL_RANDOMNESS,
   HEATMAP_LOADING_BASE_CELL_OPACITY,
@@ -42,15 +73,17 @@ import {
   type HeatmapBin,
   type HeatmapCellAt,
   type HeatmapColumn,
+  type HeatmapDayData,
   type HeatmapDisplayRange,
-  type HeatmapLevelColors,
   type HeatmapLevelStyles,
+  type HeatmapMark,
   type HeatmapRectCell,
   type HeatmapSeparatorGradient,
+  type HeatmapSeparatorParsedConfig,
   type HeatmapSeparatorGroupBy,
   type HeatmapSeparatorLayout,
-  type HeatmapSeparatorParsedConfig,
   type HeatmapSeparatorStrokeStyle,
+  type HeatmapSplit,
   type HeatmapWeekStartDay,
   type HeatmapYAxisLabelFormat,
   type HeatmapYAxisTickFilter,
@@ -61,13 +94,14 @@ import {
   heatmapRectCells,
   heatmapWaveDelayMs,
   isHeatmapCalendar,
+  isHeatmapDayData,
   isHeatmapGhostBin,
   isHeatmapHoverEffectEnabled,
   isHeatmapLevelPattern,
+  levelStylesFromColors,
   regroupHeatmapWeeks,
   resolveHeatmapDisplayRange,
   resolveHeatmapHoverStyle,
-  resolveHeatmapLevelStyles,
   resolveHeatmapRowOpacity,
   resolveHeatmapSeparatorLayout,
   resolveHeatmapSeparatorStrokeDasharray,
@@ -79,11 +113,16 @@ import {
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
-// A heatmap chart: a column for each week, a row for each weekday, and each day shaded by one of five
-// levels. It is built from a root, `HeatmapChart`, and parts that read it: `HeatmapCells`,
+// A heatmap chart: a column for each week, a row for each weekday, and each day shaded by its level.
+// Give it data alone and it draws a whole calendar; give it parts to compose one: `HeatmapCells`,
 // `HeatmapXAxis`, `HeatmapYAxis`, `HeatmapSeparator`, and `HeatmapTooltip` and `HeatmapLegend` from
 // their own files. The weeks run from the start edge to the end edge, so in an Arabic page the first
 // week is at the right.
+
+/** The fill of a day with nothing in it, on a scale that is not the theme's chart scale. */
+const EMPTY_DAY = "color-mix(in oklab, var(--foreground) 7%, transparent)";
+/** The size of a swatch in the key the chart draws itself. */
+const LEGEND_SWATCH = 12;
 
 const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 
@@ -103,11 +142,12 @@ function useElementSize(ref: React.RefObject<HTMLElement | null>, debounce = 300
     if (!element) return;
     const apply = () => {
       const style = getComputedStyle(element);
-      const width = Number.parseFloat(style.width);
-      const height = Number.parseFloat(style.height);
+      // A box that is not rendered reports its width as written, `100%`, which is not a size.
+      const px = (value: string, fallback: number) =>
+        value.endsWith("px") ? Number.parseFloat(value) : fallback;
       const next = {
-        width: Number.isFinite(width) ? width : element.clientWidth,
-        height: Number.isFinite(height) ? height : element.clientHeight,
+        width: px(style.width, element.clientWidth),
+        height: px(style.height, element.clientHeight),
       };
       setSize((was) => (was.width === next.width && was.height === next.height ? was : next));
     };
@@ -144,193 +184,6 @@ function useElementSize(ref: React.RefObject<HTMLElement | null>, debounce = 300
   }, [ref, debounce]);
   return size;
 }
-
-// --- Interaction -----------------------------------------------------------------------------------
-
-type HeatmapTooltipData = {
-  column: number;
-  row: number;
-  count: number;
-  date: Date;
-  /** The middle of the cell, from the start edge of the chart. */
-  x: number;
-  y: number;
-};
-
-type HeatmapInteractionContextValue = {
-  hoveredCell: HeatmapCellAt | null;
-  hoveredLegendLevel: number | null;
-  tooltipData: HeatmapTooltipData | null;
-  setHoveredCell: (cell: HeatmapCellAt | null) => void;
-  setHoveredLegendLevel: (level: number | null) => void;
-  setTooltipData: React.Dispatch<React.SetStateAction<HeatmapTooltipData | null>>;
-  clearInteraction: () => void;
-};
-
-const HeatmapInteractionContext = React.createContext<HeatmapInteractionContextValue | null>(null);
-
-/** Shares what is pointed at between a chart and a legend beside it. */
-function HeatmapInteractionProvider({ children }: { children: React.ReactNode }) {
-  const [hoveredCell, setHoveredCell] = React.useState<HeatmapCellAt | null>(null);
-  const [hoveredLegendLevel, setHoveredLegendLevel] = React.useState<number | null>(null);
-  const [tooltipData, setTooltipData] = React.useState<HeatmapTooltipData | null>(null);
-
-  const clearInteraction = React.useCallback(() => {
-    setHoveredCell(null);
-    setHoveredLegendLevel(null);
-    setTooltipData(null);
-  }, []);
-
-  const value = React.useMemo<HeatmapInteractionContextValue>(
-    () => ({
-      hoveredCell,
-      hoveredLegendLevel,
-      tooltipData,
-      setHoveredCell,
-      setHoveredLegendLevel,
-      setTooltipData,
-      clearInteraction,
-    }),
-    [clearInteraction, hoveredCell, hoveredLegendLevel, tooltipData],
-  );
-
-  return (
-    <HeatmapInteractionContext.Provider value={value}>
-      {children}
-    </HeatmapInteractionContext.Provider>
-  );
-}
-
-function useHeatmapInteraction(): HeatmapInteractionContextValue {
-  const context = React.useContext(HeatmapInteractionContext);
-  if (!context) {
-    throw new Error("useHeatmapInteraction must be used within a HeatmapInteractionProvider");
-  }
-  return context;
-}
-
-function useHeatmapInteractionOptional(): HeatmapInteractionContextValue | null {
-  return React.useContext(HeatmapInteractionContext);
-}
-
-/** Clears what is pointed at when the pointer leaves the chart and the legend. */
-function HeatmapInteractionBoundary({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const { clearInteraction } = useHeatmapInteraction();
-  return (
-    <div className={cn("size-full min-h-0 min-w-0", className)} onPointerLeave={clearInteraction}>
-      {children}
-    </div>
-  );
-}
-
-/** Adds a provider only when the chart is not already inside one. */
-function HeatmapInteractionRoot({ children }: { children: React.ReactNode }) {
-  const existing = React.useContext(HeatmapInteractionContext);
-  if (existing) return <>{children}</>;
-  return <HeatmapInteractionProvider>{children}</HeatmapInteractionProvider>;
-}
-
-// --- Context ---------------------------------------------------------------------------------------
-
-type HeatmapLayout = "fluid" | "fill";
-
-/** How cells come into view, on first mount or after loading. */
-type HeatmapRevealMode = "enter" | "fromLoading" | null;
-
-type HeatmapStatus = "loading" | "ready";
-
-type HeatmapPhase = "loading" | "exitingReady" | "revealing" | "ready";
-
-type HeatmapContextValue = {
-  /** The columns as drawn: filtered, and rotated or regrouped to the week start. */
-  data: HeatmapColumn[];
-  width: number;
-  height: number;
-  /** The width of the box the chart sits in, which is what a tooltip is placed in. */
-  surfaceWidth: number;
-  innerWidth: number;
-  innerHeight: number;
-  /** The space round the plot, in logical sides. */
-  margin: Margin;
-  /** The physical left of the plot. */
-  plotLeft: number;
-  binWidth: number;
-  binHeight: number;
-  gap: number;
-  weekStartDay: HeatmapWeekStartDay;
-  /** Where a column starts, from the start edge of the plot. */
-  xScale: (columnIndex: number) => number;
-  yScale: (rowIndex: number) => number;
-  separatorLayout: HeatmapSeparatorLayout | null;
-  /** The days outside it are not drawn. */
-  displayRange: HeatmapDisplayRange;
-  isReady: boolean;
-  dir: Direction;
-  rtl: boolean;
-  /** The language of the names and numbers. */
-  locale: string;
-  colorScale: (count: number | null | undefined) => string;
-  fillScale: (count: number | null | undefined) => string;
-  levelStyles: HeatmapLevelStyles;
-  /** A prefix for the ids the parts define in the document. */
-  idPrefix: string;
-  containerRef: React.RefObject<HTMLDivElement | null>;
-  chartStatus: HeatmapStatus;
-  chartPhase: HeatmapPhase;
-  isLoaded: boolean;
-  revealEpoch: number;
-  animationDuration: number;
-  enterTransition?: Transition;
-  enterStaggerScale: number;
-  animateCells: boolean;
-  loadingOpacity: number;
-  showLoadingCells: boolean;
-  loadingCellMaxOpacity: number;
-  loadingCellRandomness: number;
-  revealMode: HeatmapRevealMode;
-  loadingLabel?: string;
-  showLoadingLabel: boolean;
-};
-
-const HeatmapContext = React.createContext<HeatmapContextValue | null>(null);
-// The cell the keyboard is on changes apart from the layout, so only the cells read it.
-const HeatmapFocusContext = React.createContext<HeatmapCellAt | null>(null);
-
-function useHeatmap(): HeatmapContextValue {
-  const context = React.useContext(HeatmapContext);
-  if (!context) throw new Error("useHeatmap must be used within a HeatmapChart");
-  return context;
-}
-
-// --- Words -----------------------------------------------------------------------------------------
-
-/** How a date and a count are written in a language, on the Gregorian calendar with 0 to 9. */
-function useHeatmapWords(tag: string) {
-  const messages = useMessages();
-  return React.useMemo(() => {
-    const month = new Intl.DateTimeFormat(tag, { month: "long", calendar: "gregory" });
-    const weekday = new Intl.DateTimeFormat(tag, { weekday: "long", calendar: "gregory" });
-    const formatters = createFormatters(tag);
-    return {
-      number: formatters.number,
-      date: (date: Date) =>
-        messages.heatmapChartDate(month.format(date), date.getDate(), date.getFullYear()),
-      weekday: (date: Date) => weekday.format(date),
-      contributions: (count: number) =>
-        messages.heatmapChartContributions(formatters.number(count), count),
-    };
-  }, [messages, tag]);
-}
-
-/** A bin that is drawn: a day, inside the display window. */
-const isDrawn = (bin: HeatmapBin | undefined, range: HeatmapDisplayRange): bin is HeatmapBin =>
-  bin !== undefined && !bin.ghost && !isHeatmapGhostBin(bin, range);
 
 // --- Loading label ---------------------------------------------------------------------------------
 
@@ -397,33 +250,92 @@ function LoadingLabel({ text, exiting, rtl }: { text: string; exiting: boolean; 
 // --- Root ------------------------------------------------------------------------------------------
 
 type HeatmapChartProps = {
-  /** One entry for each week, or category, with its row bins inside. */
-  data: HeatmapColumn[];
+  /**
+   * Week columns, one for each week or category with its row bins inside, or a value for each day
+   * that has one: a list of `{ date, value }`, or an object by date.
+   */
+  data: HeatmapColumn[] | HeatmapDayData;
+  /** With a day list, shows that whole year. Without it the days span the data. */
+  year?: number;
+  /** With a day list, the first day shown, `"2026-01-01"`. With `to` it wins over `year`. */
+  from?: string;
+  /** With a day list, the last day shown. */
+  to?: string;
   /** The visible time range: the week columns that overlap it are drawn. */
   xDomain?: [Date, Date];
   /** The number of columns cells are sized for when `xDomain` is set, so a cell keeps its size while you scrub. */
   sizingColumnCount?: number;
   /** `fluid`: the width sets square cells and the height hugs the grid. `fill`: cells fill the parent. */
   layout?: HeatmapLayout;
-  /** The space round the plot, in logical sides: 28 above, 16 at the end, and 40 at the start, or 60 in Arabic. */
+  /** The space round the plot, in logical sides. */
   margin?: Partial<Margin>;
-  /** A fixed cell size in pixels. 0, the default, sizes square cells to fit. */
-  binSize?: number;
-  /** The space between cells in pixels. 2 by default. */
+  /** A fixed cell size in pixels: the grid keeps it and scrolls sideways when it is wider than its box. 0, the default, sizes cells to fit. */
+  cellSize?: number;
+  /** The space between cells in pixels. 3 for a chart with no parts, 2 with parts. */
   gap?: number;
-  /** Your own color for a count. */
+  /** The shape of a day: sharp, the theme's own small radius, or round. */
+  shape?: HeatmapShape;
+  /** How many shades there are, the empty one included, from 2 to 9. 5 by default; `colors` and `levelStyles` set it by their length. */
+  levels?: number;
+  /** The value that takes the darkest shade. The largest by default for a day list; week columns without it count levels. */
+  max?: number;
+  /** `diverging` colors a day above zero with `tone` and below it with `negativeTone`, as strong as its size from zero. */
+  scale?: "sequential" | "diverging";
+  /** A tone of the theme for the shades, in place of the chart scale. `teal` above zero when diverging. */
+  tone?: HeatTone;
+  /** With `diverging`, the color below zero. `rose` by default. */
+  negativeTone?: HeatTone;
+  /** Your own color for each shade after the empty one, any CSS color, light to dark. */
+  colors?: string[];
+  /** Your own color for a value. */
   colorScale?: (count: number | null | undefined) => string;
-  /** A color for each of the five levels. The theme's `--chart-scale-01` to `05` by default. */
-  levelColors?: HeatmapLevelColors;
-  /** A color and an optional pattern for each level. It wins over `levelColors`. */
+  /** A color and an optional pattern for each level, the empty one first. It wins over `colors` and `tone`. */
   levelStyles?: HeatmapLevelStyles;
+  /** Marks each shade with a pattern as well as a color: one kind for all, or a list with one for each shade after the empty one. */
+  pattern?: HeatmapMark | HeatmapMark[];
+  /** Writes the value in its day: every day, or those at or above the size you give. Set `cellSize` for room. */
+  showValues?: boolean | number;
+  /** How a value is written in the tooltip, the announcement and the table. */
+  format?: (value: number) => string;
+  /** How a value is written inside a cell. `format` by default. */
+  formatCell?: (value: number) => string;
+  /** Splits the weeks at each month or quarter. */
+  separators?: HeatmapSplit;
+  /** What shows at a split: more space only, or a line, solid or dashed. */
+  separator?: "gap" | "solid" | "dashed";
+  /** The line at a split fades out at its ends. */
+  separatorFade?: boolean;
+  /** With no parts, the day names down the side: all seven, Monday, Wednesday and Friday, or none. */
+  weekdays?: "all" | "alternate" | "none";
+  /** With no parts, the month names across the top. */
+  monthLabels?: boolean;
+  /** The Less to More key under the chart. With no parts it is `steps`, or none on a diverging scale. */
+  legend?: false | "steps" | "gradient";
+  /** The words at the two ends of that key. */
+  legendLabels?: [React.ReactNode, React.ReactNode];
+  /** With no parts, the label over the day pointed at. Give a function to write what it says. */
+  tooltip?: boolean | ((cell: { date: string; value: number | undefined }) => React.ReactNode);
+  /** How large the day pointed at grows. 1.2 with no parts, 1 with parts. */
+  activeScale?: number;
+  /** How strong the other days stay while one is pointed at. 1 with no parts, 0.3 with parts. */
+  inactiveOpacity?: number;
+  /** How strong rows are: one number, a number for each row from the top, or a rule by weekday, 0 for Sunday. */
+  rowOpacity?: HeatmapRowOpacity;
+  /** Makes the days buttons, one of which can be chosen. */
+  selectable?: boolean;
+  /** The chosen day, `"2026-03-14"`. */
+  value?: string | null;
+  /** The day chosen at the start. */
+  defaultValue?: string | null;
+  /** Called with the chosen day, or `null` when it is pressed again. */
+  onValueChange?: (value: string | null) => void;
   /** Width over height of the box, as in CSS. */
   aspectRatio?: string;
   className?: string;
   /** `loading` shows a placeholder grid. */
   status?: HeatmapStatus;
-  /** Words over the grid while loading. */
-  loadingLabel?: string;
+  /** Words over the grid while loading, and `false` for none. "Loading" for a chart with no parts. */
+  loadingLabel?: string | false;
   /** The sweep of the column wave in milliseconds, when there is no `enterTransition`. 1100 by default. */
   animationDuration?: number;
   /** The timing of the sweep: a tween gives its duration and curve, a spring its duration. */
@@ -442,19 +354,17 @@ type HeatmapChartProps = {
   loadingCellMaxOpacity?: number;
   /** The share of cells that pulse, 0 to 1. 1 by default. */
   loadingCellRandomness?: number;
-  /** Gaps between groups of columns. A `HeatmapSeparator` child wins over it. */
-  columnSeparators?: HeatmapSeparatorParsedConfig;
   /**
    * The first row of the grid, 0 for Sunday. Given, it rotates the rows of each column. Left out, the
    * grid starts on the first day of the page's language, and its weeks are regrouped to match.
    */
-  weekStartDay?: HeatmapWeekStartDay;
+  weekStartsOn?: HeatmapWeekStartDay;
   /** `auto` reads the direction of the page. */
   dir?: DirProp;
   /** The language of the names and numbers. It is the language of the page by default. */
   locale?: string;
-  /** The parts: `HeatmapCells`, `HeatmapXAxis`, `HeatmapYAxis`, `HeatmapSeparator` and `HeatmapTooltip`. */
-  children: React.ReactNode;
+  /** The parts. Without any, the chart draws a whole calendar. */
+  children?: React.ReactNode;
 } & (
   | { "aria-label": string; "aria-labelledby"?: string }
   | { "aria-labelledby": string; "aria-label"?: string }
@@ -532,141 +442,199 @@ const isSeparatorElement = (child: React.ReactElement) => {
   return type[SEPARATOR_MARKER] === true || type.displayName === "HeatmapSeparator";
 };
 
-/** The config of the first `HeatmapSeparator` child, or else of the `columnSeparators` prop. */
-function resolveSeparatorConfig(
-  children: React.ReactNode,
-  fallback?: HeatmapSeparatorParsedConfig | null,
-): HeatmapSeparatorParsedConfig | null {
-  let found: HeatmapSeparatorParsedConfig | null = null;
-  const read = (props: {
+/** The first `HeatmapSeparator` among the parts, or `null`. */
+function findSeparator(children: React.ReactNode): React.ReactElement | null {
+  let found: React.ReactElement | null = null;
+  React.Children.forEach(children, (child) => {
+    if (found || !React.isValidElement(child)) return;
+    if (isSeparatorElement(child)) found = child;
+    else found = findSeparator((child.props as { children?: React.ReactNode }).children);
+  });
+  return found;
+}
+
+const hasSeparator = (children: React.ReactNode) => findSeparator(children) !== null;
+
+/** The config of the first `HeatmapSeparator` child. */
+function resolveSeparatorConfig(children: React.ReactNode): HeatmapSeparatorParsedConfig | null {
+  const separator = findSeparator(children);
+  if (!separator) return null;
+  const props = separator.props as {
     every?: number;
     groupBy?: HeatmapSeparatorGroupBy;
     spacing?: number;
-  }): HeatmapSeparatorParsedConfig | null => {
-    if (props.groupBy === "quarter") return { groupBy: "quarter", spacing: props.spacing ?? 0 };
-    if (props.every == null || props.every <= 0) return null;
-    return { groupBy: "every", every: props.every, spacing: props.spacing ?? 0 };
   };
-  const visit = (node: React.ReactNode) => {
-    React.Children.forEach(node, (child) => {
-      if (found || !React.isValidElement(child)) return;
-      const props = child.props as Parameters<typeof read>[0] & { children?: React.ReactNode };
-      if (isSeparatorElement(child)) found = read(props);
-      else if (props.children) visit(props.children);
-    });
-  };
-  visit(children);
-  return found ?? (fallback ? read(fallback) : null);
+  const spacing = props.spacing ?? 0;
+  if (props.groupBy && props.groupBy !== "every") return { groupBy: props.groupBy, spacing };
+  if (props.every == null || props.every <= 0) return null;
+  return { groupBy: "every", every: props.every, spacing };
 }
 
+type ColumnsOptions = {
+  data: HeatmapColumn[] | HeatmapDayData;
+  xDomain: [Date, Date] | undefined;
+  weekStartsOnProp: HeatmapWeekStartDay | undefined;
+  locale: string;
+  year: number | undefined;
+  from: string | undefined;
+  to: string | undefined;
+  split: HeatmapSplit;
+};
+
+const subscribeNothing = () => () => undefined;
+
+/** False on the server and while the page hydrates, then true. */
+function useMounted() {
+  return React.useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  );
+}
+
+const NO_WINDOW: HeatmapDisplayRange = { start: null, end: null };
+
+/** The drawn columns, and what the grid hides. */
+function useHeatmapColumns({
+  data,
+  xDomain,
+  weekStartsOnProp,
+  locale,
+  year,
+  from,
+  to,
+  split,
+}: ColumnsOptions) {
+  const weekStartsOn = weekStartsOnProp ?? heatmapLocaleWeekStart(locale);
+  // A window that ends today depends on the day, which the page was not built on: it is read only
+  // once the page has hydrated, so the server and the browser first write the same days.
+  const mounted = useMounted();
+  return React.useMemo(() => {
+    if (isHeatmapDayData(data)) {
+      const { columns, groups } = buildHeatmapDayColumns({
+        data,
+        year,
+        from,
+        to,
+        weekStartsOn,
+        split,
+      });
+      return {
+        visible: filterHeatmapColumns(columns, xDomain),
+        weekStartsOn,
+        displayRange: NO_WINDOW,
+        dataStart: columns[0]?.bins.find((bin) => !bin.ghost)?.date ?? null,
+        // A time window moves the columns, so the blocks of a split no longer start where they did.
+        groups: xDomain ? [] : groups,
+        dayList: true,
+      };
+    }
+    const filtered = filterHeatmapColumns(data, xDomain);
+    // A chosen week start rotates the rows. The language's own start regroups real weeks.
+    const regroup = weekStartsOnProp === undefined;
+    const visible = regroup
+      ? regroupHeatmapWeeks(filtered, weekStartsOn)
+      : rotateHeatmapColumnBins(filtered, weekStartsOn);
+    // The window is read from the source when the days were regrouped, as the new first column no
+    // longer begins where a calendar grid does.
+    const regrouped = regroup && weekStartsOn !== 0 && isHeatmapCalendar(filtered);
+    const displayRange = mounted
+      ? resolveHeatmapDisplayRange(regrouped ? filtered : visible)
+      : NO_WINDOW;
+    const dataStart = regrouped ? (filtered[0]?.bins[0]?.date ?? null) : null;
+    return { visible, weekStartsOn, displayRange, dataStart, groups: [], dayList: false };
+  }, [data, xDomain, weekStartsOn, weekStartsOnProp, year, from, to, split, mounted]);
+}
+
+/** What the parts read that does not come from the size of the box. */
+type HeatmapSettings = Pick<
+  HeatmapContextValue,
+  | "colorScale"
+  | "fillScale"
+  | "levelStyles"
+  | "belowStyles"
+  | "levels"
+  | "levelOf"
+  | "valueText"
+  | "shape"
+  | "activeScale"
+  | "inactiveOpacity"
+  | "rowOpacity"
+  | "showFrom"
+  | "cellText"
+  | "selectable"
+  | "chosen"
+  | "choose"
+  | "cellSize"
+  | "idPrefix"
+  | "dir"
+  | "locale"
+  | "chartStatus"
+  | "chartPhase"
+  | "isLoaded"
+  | "revealEpoch"
+  | "animationDuration"
+  | "enterTransition"
+  | "enterStaggerScale"
+  | "animateCells"
+  | "loadingOpacity"
+  | "showLoadingCells"
+  | "loadingCellMaxOpacity"
+  | "loadingCellRandomness"
+  | "revealMode"
+  | "loadingLabel"
+  | "showLoadingLabel"
+>;
+
 type InnerProps = {
+  settings: HeatmapSettings;
+  columns: ReturnType<typeof useHeatmapColumns>;
   surfaceWidth: number;
   parentHeight: number;
-  data: HeatmapColumn[];
   xDomain?: [Date, Date];
   sizingColumnCount?: number;
   margin: Margin;
-  binSize: number;
   gap: number;
   layout: HeatmapLayout;
-  colorScale: (count: number | null | undefined) => string;
-  fillScale: (count: number | null | undefined) => string;
-  levelStyles: HeatmapLevelStyles;
-  idPrefix: string;
-  dir: Direction;
-  locale: string;
-  chartStatus: HeatmapStatus;
-  chartPhase: HeatmapPhase;
-  isLoaded: boolean;
-  revealEpoch: number;
-  animationDuration: number;
-  enterTransition?: Transition;
-  enterStaggerScale: number;
-  animateCells: boolean;
-  loadingOpacity: number;
-  showLoadingCells: boolean;
-  loadingCellMaxOpacity: number;
-  loadingCellRandomness: number;
-  revealMode: HeatmapRevealMode;
-  loadingLabel?: string;
-  showLoadingLabel: boolean;
-  columnSeparators?: HeatmapSeparatorParsedConfig;
-  weekStartDayProp?: HeatmapWeekStartDay;
+  separators: HeatmapSplit;
+  separatorSpacing: number;
   label?: string;
   labelledby?: string;
   describedby: string;
+  /** The separator the `separators` prop draws, when no child is one. */
+  separatorPart: React.ReactNode;
   children: React.ReactNode;
 };
 
-/** The drawn columns, and what the grid hides. */
-function useHeatmapColumns(
-  data: HeatmapColumn[],
-  xDomain: [Date, Date] | undefined,
-  weekStartDayProp: HeatmapWeekStartDay | undefined,
-  locale: string,
-) {
-  const weekStartDay = weekStartDayProp ?? heatmapLocaleWeekStart(locale);
-  return React.useMemo(() => {
-    const filtered = filterHeatmapColumns(data, xDomain);
-    // A chosen week start rotates the rows. The language's own start regroups real weeks.
-    const regroup = weekStartDayProp === undefined;
-    const visible = regroup
-      ? regroupHeatmapWeeks(filtered, weekStartDay)
-      : rotateHeatmapColumnBins(filtered, weekStartDay);
-    // The window is read from the source when the days were regrouped, as the new first column no
-    // longer begins where a calendar grid does.
-    const regrouped = regroup && weekStartDay !== 0 && isHeatmapCalendar(filtered);
-    const displayRange = resolveHeatmapDisplayRange(regrouped ? filtered : visible);
-    const dataStart = regrouped ? (filtered[0]?.bins[0]?.date ?? null) : null;
-    return { visible, weekStartDay, displayRange, dataStart };
-  }, [data, xDomain, weekStartDay, weekStartDayProp]);
-}
-
 function HeatmapChartInner({
+  settings,
+  columns,
   surfaceWidth,
   parentHeight,
-  data,
   xDomain,
   sizingColumnCount,
-  margin,
-  binSize,
+  margin: marginProp,
   gap,
   layout,
-  columnSeparators,
-  weekStartDayProp,
-  dir,
-  locale,
+  separators,
+  separatorSpacing,
   label,
   labelledby,
   describedby,
+  separatorPart,
   children,
-  colorScale,
-  fillScale,
-  levelStyles,
-  idPrefix,
-  chartStatus,
-  chartPhase,
-  isLoaded,
-  revealEpoch,
-  animationDuration,
-  enterTransition,
-  enterStaggerScale,
-  animateCells,
-  loadingOpacity,
-  showLoadingCells,
-  loadingCellMaxOpacity,
-  loadingCellRandomness,
-  revealMode,
-  loadingLabel,
-  showLoadingLabel,
 }: InnerProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const hostRef = React.useRef<HTMLDivElement>(null);
+  const [gutter, setGutter] = React.useState<HTMLDivElement | null>(null);
+  const { visible, weekStartsOn, displayRange, dataStart, groups } = columns;
+  const { cellSize, dir } = settings;
   const rtl = dir === "rtl";
-  const { visible, weekStartDay, displayRange, dataStart } = useHeatmapColumns(
-    data,
-    xDomain,
-    weekStartDayProp,
-    locale,
+  const scrolling = cellSize > 0;
+  // A grid that scrolls keeps the weekday names beside it, so the plot starts at its own edge.
+  const margin = React.useMemo(
+    () => (scrolling ? { ...marginProp, start: 0 } : marginProp),
+    [marginProp, scrolling],
   );
 
   const visibleColumnCount = Math.max(visible.length, 1);
@@ -674,15 +642,22 @@ function HeatmapChartInner({
     xDomain && sizingColumnCount != null ? Math.max(sizingColumnCount, 1) : visibleColumnCount;
   const rowCount = Math.max(visible[0]?.bins.length ?? 7, 1);
 
-  const separatorLayout = React.useMemo(
-    () =>
-      resolveHeatmapSeparatorLayout(
-        resolveSeparatorConfig(children, columnSeparators),
-        visible,
-        dataStart,
-      ),
-    [children, columnSeparators, visible, dataStart],
-  );
+  const separatorLayout = React.useMemo(() => {
+    const fromChild = resolveSeparatorConfig(children);
+    const spacing = fromChild?.spacing ?? separatorSpacing;
+    // A split day list has its blocks already.
+    if (groups.length > 0) {
+      return {
+        spacing,
+        atColumns: groups.map((group) => group.startColumnIndex).filter((index) => index > 0),
+        groups,
+      };
+    }
+    const config =
+      fromChild ??
+      (separators === "none" ? null : { groupBy: separators, spacing: separatorSpacing });
+    return resolveHeatmapSeparatorLayout(config, visible, dataStart);
+  }, [children, separators, separatorSpacing, groups, visible, dataStart]);
 
   const {
     binWidth,
@@ -697,7 +672,7 @@ function HeatmapChartInner({
     margin,
     columnCount,
     rowCount,
-    binSize,
+    binSize: cellSize,
     layout,
     separator: separatorLayout,
   });
@@ -710,32 +685,16 @@ function HeatmapChartInner({
   );
   const yScale = React.useCallback((rowIndex: number) => rowIndex * binHeight, [binHeight]);
 
+  // The box cells are placed in: the whole grid when it scrolls.
+  const boxWidth = scrolling ? chartWidth : surfaceWidth;
   // The same object while nothing in it changes, so a parent that re-renders does not stop the wave.
   const value = React.useMemo<HeatmapContextValue>(
     () => ({
-      colorScale,
-      fillScale,
-      levelStyles,
-      idPrefix,
-      chartStatus,
-      chartPhase,
-      isLoaded,
-      revealEpoch,
-      animationDuration,
-      enterTransition,
-      enterStaggerScale,
-      animateCells,
-      loadingOpacity,
-      showLoadingCells,
-      loadingCellMaxOpacity,
-      loadingCellRandomness,
-      revealMode,
-      loadingLabel,
-      showLoadingLabel,
+      ...settings,
       data: visible,
       width: chartWidth,
       height,
-      surfaceWidth,
+      surfaceWidth: boxWidth,
       innerWidth,
       innerHeight,
       margin,
@@ -743,41 +702,23 @@ function HeatmapChartInner({
       binWidth,
       binHeight,
       gap,
-      weekStartDay,
+      weekStartsOn,
       xScale,
       yScale,
       separatorLayout,
       displayRange,
       isReady: chartWidth >= 10 && height >= 10,
-      dir,
       rtl,
-      locale,
       containerRef,
+      hostRef,
+      gutter,
     }),
     [
-      colorScale,
-      fillScale,
-      levelStyles,
-      idPrefix,
-      chartStatus,
-      chartPhase,
-      isLoaded,
-      revealEpoch,
-      animationDuration,
-      enterTransition,
-      enterStaggerScale,
-      animateCells,
-      loadingOpacity,
-      showLoadingCells,
-      loadingCellMaxOpacity,
-      loadingCellRandomness,
-      revealMode,
-      loadingLabel,
-      showLoadingLabel,
+      settings,
       visible,
       chartWidth,
       height,
-      surfaceWidth,
+      boxWidth,
       innerWidth,
       innerHeight,
       margin,
@@ -785,32 +726,114 @@ function HeatmapChartInner({
       binWidth,
       binHeight,
       gap,
-      weekStartDay,
+      weekStartsOn,
       xScale,
       yScale,
       separatorLayout,
       displayRange,
-      dir,
       rtl,
-      locale,
+      gutter,
     ],
   );
 
-  if (chartWidth < 10 || height < 10) return null;
+  // Nothing is drawn before the box is measured, so the server writes the same as the first paint.
+  if (surfaceWidth < 10 || chartWidth < 10 || height < 10) return null;
+
+  const surface = (
+    <HeatmapChartSurface
+      describedby={describedby}
+      label={label}
+      labelledby={labelledby}
+      layout={layout}
+    >
+      {separatorPart}
+      {children}
+    </HeatmapChartSurface>
+  );
 
   return (
     <HeatmapContext.Provider value={value}>
-      <HeatmapInteractionRoot>
-        <HeatmapChartSurface
-          describedby={describedby}
-          label={label}
-          labelledby={labelledby}
-          layout={layout}
+      {scrolling ? (
+        <HeatmapScroller gutterRef={setGutter} gutterWidth={marginProp.start} hostRef={hostRef}>
+          {surface}
+        </HeatmapScroller>
+      ) : (
+        surface
+      )}
+    </HeatmapContext.Provider>
+  );
+}
+
+const EDGE_FADE = 28;
+
+/** The box a fixed cell size scrolls in, with the weekday names standing still at its start. */
+function HeatmapScroller({
+  gutterRef,
+  gutterWidth,
+  hostRef,
+  children,
+}: {
+  gutterRef: (element: HTMLDivElement | null) => void;
+  gutterWidth: number;
+  hostRef: React.RefObject<HTMLDivElement | null>;
+  children: React.ReactNode;
+}) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [scroll, setScroll] = React.useState({ moved: 0, start: 0, end: 0 });
+  const { width, rtl } = useHeatmap();
+
+  const measure = React.useCallback(() => {
+    const box = ref.current;
+    if (!box) return;
+    const moved = Math.abs(box.scrollLeft);
+    const rest = Math.max(0, box.scrollWidth - box.clientWidth - moved);
+    // The mask is drawn from the screen edges, so start and end swap in an RTL page.
+    const next = { moved, start: rtl ? rest : moved, end: rtl ? moved : rest };
+    setScroll((was) =>
+      was.moved === next.moved && was.start === next.start && was.end === next.end ? was : next,
+    );
+  }, [rtl]);
+
+  React.useEffect(() => {
+    measure();
+    const box = ref.current;
+    if (!box || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [measure, width]);
+
+  const edge = (hidden: number) => (hidden > 1 ? EDGE_FADE : 0);
+  const mask =
+    scroll.start > 1 || scroll.end > 1
+      ? `linear-gradient(to right, transparent, var(--foreground) ${edge(scroll.start)}px, var(--foreground) calc(100% - ${edge(scroll.end)}px), transparent)`
+      : undefined;
+
+  return (
+    <HeatmapScrollContext.Provider value={scroll.moved}>
+      <div
+        className="relative flex w-fit max-w-full"
+        data-slot="heatmap-chart-scroll"
+        ref={hostRef}
+      >
+        {gutterWidth > 0 ? (
+          <div
+            aria-hidden="true"
+            className="relative mt-0.5 shrink-0"
+            ref={gutterRef}
+            style={{ width: gutterWidth }}
+          />
+        ) : null}
+        <div
+          className="min-w-0 overflow-x-auto p-0.5 pb-2"
+          onScroll={measure}
+          ref={ref}
+          style={{ maskImage: mask, WebkitMaskImage: mask }}
         >
           {children}
-        </HeatmapChartSurface>
-      </HeatmapInteractionRoot>
-    </HeatmapContext.Provider>
+        </div>
+      </div>
+    </HeatmapScrollContext.Provider>
   );
 }
 
@@ -840,10 +863,14 @@ function HeatmapChartSurface({
     yScale,
     gap,
     displayRange,
-    levelStyles,
     idPrefix,
     rtl,
     locale,
+    levels,
+    levelOf,
+    valueText,
+    selectable,
+    cellSize,
     chartStatus,
     chartPhase,
     loadingOpacity,
@@ -860,6 +887,8 @@ function HeatmapChartSurface({
   const reducedOpacity =
     chartPhase === "loading" || chartPhase === "exitingReady" ? loadingOpacity : 1;
   const rowCount = data[0]?.bins.length ?? 7;
+  // Days that are buttons take the keyboard themselves.
+  const cursor = ready && !selectable;
 
   const drawn = (cell: HeatmapCellAt) => isDrawn(data[cell.column]?.bins[cell.row], displayRange);
 
@@ -879,6 +908,8 @@ function HeatmapChartSurface({
       row: cell.row,
       count: bin.count,
       date: bin.date,
+      level: levelOf(bin.count),
+      missing: bin.missing,
       x: margin.start + xScale(cell.column) + binWidth / 2,
       y: margin.top + yScale(cell.row) + gap + binHeight / 2,
     });
@@ -886,11 +917,19 @@ function HeatmapChartSurface({
       messages.heatmapChartAnnouncement(
         words.weekday(bin.date),
         words.date(bin.date),
-        words.contributions(bin.count),
-        messages.heatmapChartLevel(getHeatmapContributionLevel(bin.count)),
+        valueText(bin),
+        messages.heatmapChartLevel(levelOf(bin.count), levels - 1),
       ),
     );
   }
+
+  // A grid that scrolls follows the day the keyboard is on.
+  React.useEffect(() => {
+    if (!focus || cellSize <= 0) return;
+    containerRef.current
+      ?.querySelector("[data-slot=heatmap-chart-focus]")
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [focus, cellSize, containerRef]);
 
   const edgeCell = (last: boolean): HeatmapCellAt | null => {
     const columns = data.map((_, column) => column);
@@ -906,7 +945,7 @@ function HeatmapChartSurface({
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (!ready) return;
+    if (!cursor) return;
     if (event.key === "Escape") {
       if (!focus) return;
       event.preventDefault();
@@ -935,7 +974,7 @@ function HeatmapChartSurface({
 
   const onFocus = (event: React.FocusEvent<HTMLDivElement>) => {
     // Only a keyboard arrival picks a day: a click focuses the box too, and the pointer does the rest.
-    if (!ready || focus || event.target !== event.currentTarget) return;
+    if (!cursor || focus || event.target !== event.currentTarget) return;
     if (!event.currentTarget.matches(":focus-visible")) return;
     show(edgeCell(false));
   };
@@ -949,7 +988,7 @@ function HeatmapChartSurface({
     <div
       ref={containerRef}
       role="group"
-      tabIndex={ready ? 0 : -1}
+      tabIndex={cursor ? 0 : -1}
       aria-label={label}
       aria-labelledby={labelledby}
       aria-describedby={describedby}
@@ -965,7 +1004,7 @@ function HeatmapChartSurface({
       onKeyDown={onKeyDown}
       onFocus={onFocus}
       onBlur={onBlur}
-      style={{ opacity: reducedOpacity }}
+      style={{ opacity: reducedOpacity, width: cellSize > 0 ? width : undefined }}
     >
       <svg
         aria-hidden="true"
@@ -975,11 +1014,12 @@ function HeatmapChartSurface({
         style={{ direction: "ltr" }}
         width={width}
       >
-        <HeatmapPatternDefs idPrefix={idPrefix} levelStyles={levelStyles} />
+        <HeatmapPatternDefs idPrefix={idPrefix} />
         <g transform={`translate(${plotLeft},${margin.top})`}>
           <HeatmapFocusContext.Provider value={focus}>{children}</HeatmapFocusContext.Provider>
         </g>
       </svg>
+      {selectable && ready ? <HeatmapDayButtons /> : null}
       {showLoadingLabel && loadingLabel?.trim() ? (
         <div
           className="pointer-events-none absolute"
@@ -1000,19 +1040,32 @@ function HeatmapChartSurface({
   );
 }
 
-function HeatmapPatternDefs({
-  levelStyles,
-  idPrefix,
-}: {
-  levelStyles: HeatmapLevelStyles;
-  idPrefix: string;
-}) {
-  const nodes = levelStyles.flatMap((style, level) => {
-    if (!isHeatmapLevelPattern(style) || !style.pattern) return [];
-    const id = `${idPrefix}-level-${level}`;
-    const node = renderPatternPreset(style.pattern, id, heatmapLevelPatternRenderOptions(style));
-    return node ? [<React.Fragment key={id}>{node}</React.Fragment>] : [];
-  });
+/** The id of a level's pattern, above or below zero. */
+const patternId = (prefix: string, level: number, below: boolean) =>
+  `${prefix}-${below ? "below" : "level"}-${level}`;
+
+function HeatmapPatternDefs({ idPrefix }: { idPrefix: string }) {
+  const { levelStyles, belowStyles, levels } = useHeatmap();
+  const nodes = [false, true].flatMap((below) =>
+    (below ? (belowStyles ?? []) : levelStyles).flatMap((style, level) => {
+      const id = patternId(idPrefix, level, below);
+      if (style.mark && style.mark !== "none") {
+        return [
+          <HeatmapMarkPattern
+            empty={levelStyles[0]!.color}
+            id={id}
+            key={id}
+            level={level}
+            levels={levels}
+            style={style}
+          />,
+        ];
+      }
+      if (!isHeatmapLevelPattern(style) || !style.pattern) return [];
+      const node = renderPatternPreset(style.pattern, id, heatmapLevelPatternRenderOptions(style));
+      return node ? [<React.Fragment key={id}>{node}</React.Fragment>] : [];
+    }),
+  );
   return nodes.length === 0 ? null : <defs>{nodes}</defs>;
 }
 
@@ -1105,21 +1158,61 @@ function useHeatmapLifecycle({
   return { chartPhase, isLoaded, revealEpoch, revealMode };
 }
 
+/** The line a `separators` split draws, and the same line faded out at its ends. */
+const SPLIT_LINE = "color-mix(in oklab, var(--border-strong) 70%, transparent)";
+const SPLIT_FADE: HeatmapSeparatorGradient = {
+  from: SPLIT_LINE,
+  via: SPLIT_LINE,
+  to: SPLIT_LINE,
+  fromOpacity: 0,
+  toOpacity: 0,
+};
+/** The height of a row of quarter names, under the month names. */
+const QUARTER_ROW = 18;
+
 function HeatmapChart({
   data,
+  year,
+  from,
+  to,
   xDomain,
   sizingColumnCount,
   layout = "fluid",
   margin: marginProp,
-  binSize = 0,
-  gap = 2,
+  cellSize = 0,
+  gap: gapProp,
+  shape: shapeProp,
+  levels: levelsProp = 5,
+  max: maxProp,
+  scale = "sequential",
+  tone,
+  negativeTone = "rose",
+  colors,
   colorScale: colorScaleProp,
-  levelColors,
   levelStyles: levelStylesProp,
+  pattern = "none",
+  showValues = false,
+  format,
+  formatCell,
+  separators = "none",
+  separator = "gap",
+  separatorFade = false,
+  weekdays = "alternate",
+  monthLabels = true,
+  legend: legendProp,
+  legendLabels,
+  tooltip = true,
+  activeScale: activeScaleProp,
+  inactiveOpacity: inactiveOpacityProp,
+  rowOpacity,
+  selectable = false,
+  value,
+  defaultValue = null,
+  onValueChange,
   aspectRatio,
   className,
   status = "ready",
-  loadingLabel,
+  loadingLabel: loadingLabelProp,
   animationDuration = HEATMAP_DEFAULT_ENTER_DURATION_MS,
   enterTransition,
   revealSignature = "",
@@ -1129,8 +1222,7 @@ function HeatmapChart({
   showLoadingCells = true,
   loadingCellMaxOpacity = HEATMAP_DEFAULT_LOADING_CELL_MAX_OPACITY,
   loadingCellRandomness = HEATMAP_DEFAULT_LOADING_CELL_RANDOMNESS,
-  columnSeparators,
-  weekStartDay,
+  weekStartsOn,
   dir: dirProp = "auto",
   locale: localeProp,
   children,
@@ -1144,13 +1236,23 @@ function HeatmapChart({
   const reduced = usePrefersReducedMotion();
   const animateCells = animateProp && !reduced;
   const id = React.useId();
-  const rootRef = React.useRef<HTMLDivElement>(null);
-  const { width, height } = useElementSize(rootRef);
+  const measureRef = React.useRef<HTMLDivElement>(null);
+  const { width, height } = useElementSize(measureRef);
+  // With no parts given, the chart draws a whole calendar of its own.
+  const builtIn = React.Children.count(children) === 0;
+  const diverging = scale === "diverging";
+  const gap = gapProp ?? (builtIn ? 3 : 2);
+  const shape = shapeProp ?? (builtIn ? "rounded" : undefined);
+  const legend = legendProp ?? (builtIn && !diverging ? "steps" : false);
+  const loadingLabel =
+    loadingLabelProp === false
+      ? undefined
+      : (loadingLabelProp ?? (builtIn ? messages.heatmapLoading : undefined));
 
   const [autoDir, setAutoDir] = React.useState<Direction>("ltr");
   useIsoLayoutEffect(() => {
-    if (dirProp !== "auto" || !rootRef.current) return;
-    setAutoDir(getComputedStyle(rootRef.current).direction === "rtl" ? "rtl" : "ltr");
+    if (dirProp !== "auto" || !measureRef.current) return;
+    setAutoDir(getComputedStyle(measureRef.current).direction === "rtl" ? "rtl" : "ltr");
   }, [dirProp]);
   const dir: Direction = dirProp === "auto" ? autoDir : dirProp;
 
@@ -1159,32 +1261,145 @@ function HeatmapChart({
   }, [ariaLabel, ariaLabelledby]);
 
   // The same object while the sides are the same, so a re-render does not stop the wave.
-  const top = marginProp?.top ?? DEFAULT_MARGIN.top;
-  const end = marginProp?.end ?? DEFAULT_MARGIN.end;
-  const bottom = marginProp?.bottom ?? DEFAULT_MARGIN.bottom;
-  const start =
-    marginProp?.start ?? (locale.startsWith("ar") ? ARABIC_MARGIN_START : DEFAULT_MARGIN.start);
+  const arabic = locale.startsWith("ar");
+  const quarterRow = separators === "quarter" ? QUARTER_ROW : 0;
+  const base: Margin = builtIn
+    ? {
+        top: (monthLabels ? 20 : 4) + quarterRow,
+        end: 4,
+        bottom: 4,
+        // The shortest names take little room, and Arabic writes the others in full.
+        start: weekdays === "none" ? 0 : weekdays === "all" ? 24 : arabic ? 60 : 36,
+      }
+    : {
+        ...DEFAULT_MARGIN,
+        top: DEFAULT_MARGIN.top + quarterRow,
+        start: arabic ? ARABIC_MARGIN_START : DEFAULT_MARGIN.start,
+      };
+  const top = marginProp?.top ?? base.top;
+  const end = marginProp?.end ?? base.end;
+  const bottom = marginProp?.bottom ?? base.bottom;
+  const start = marginProp?.start ?? base.start;
   const margin = React.useMemo(() => ({ top, end, bottom, start }), [top, end, bottom, start]);
 
-  const levelStyles = React.useMemo(
-    () => resolveHeatmapLevelStyles(levelColors, levelStylesProp),
-    [levelColors, levelStylesProp],
+  const columns = useHeatmapColumns({
+    data,
+    xDomain,
+    weekStartsOnProp: weekStartsOn,
+    locale,
+    year,
+    from,
+    to,
+    split: separators,
+  });
+  const { visible, displayRange, dayList } = columns;
+  // Every drawn day, for the levels, the table and the summary.
+  const days = React.useMemo(
+    () =>
+      visible
+        .flatMap((column) => column.bins)
+        .filter((bin) => isDrawn(bin, displayRange))
+        .sort((a, b) => a.date.getTime() - b.date.getTime()),
+    [visible, displayRange],
   );
-  const colorScale = React.useMemo(
-    () => colorScaleProp ?? buildHeatmapColorScaleFromStyles(levelStyles),
-    [colorScaleProp, levelStyles],
+
+  // A day list, or a scale that goes both ways, is shaded by each value's share of the largest.
+  const max =
+    maxProp ??
+    (dayList || diverging
+      ? days.reduce(
+          (largest, bin) => Math.max(largest, diverging ? Math.abs(bin.count) : bin.count),
+          0,
+        )
+      : undefined);
+  const levels =
+    levelStylesProp?.length ??
+    (colors ? colors.length + 1 : Math.min(9, Math.max(2, Math.round(levelsProp))));
+  const levelOf = React.useCallback(
+    (amount: number) => getHeatmapLevel(diverging ? Math.abs(amount) : amount, levels, max),
+    [diverging, levels, max],
   );
-  const fillScale = React.useMemo(
-    () => buildHeatmapFillScale(levelStyles, (level) => `${id}-level-${level}`),
-    [levelStyles, id],
+
+  const { levelStyles, belowStyles } = React.useMemo(() => {
+    const marked = (styles: HeatmapLevelStyles): HeatmapLevelStyles =>
+      styles.map((style, level) => {
+        const mark = Array.isArray(pattern) ? (pattern[level - 1] ?? "none") : pattern;
+        return level === 0 || mark === "none" ? style : { ...style, mark: mark as HeatmapMark };
+      });
+    // The theme's tone, from the page's background up.
+    const ramp = (heat: HeatTone): HeatmapLevelStyles =>
+      Array.from({ length: levels }, (_, level) => ({
+        color: level === 0 ? EMPTY_DAY : heatColor(getHeatmapShade(level, levels), heat),
+      }));
+    const dither = Array.isArray(pattern) ? pattern.includes("dither") : pattern === "dither";
+    const own =
+      levelStylesProp ??
+      (colors
+        ? levelStylesFromColors([EMPTY_DAY, ...colors])
+        : tone || diverging || dither || levels !== 5
+          ? ramp(tone ?? (diverging ? "teal" : "accent"))
+          : HEATMAP_DEFAULT_LEVEL_STYLES);
+    return {
+      levelStyles: marked(own),
+      belowStyles: diverging ? marked(ramp(negativeTone)) : null,
+    };
+  }, [levelStylesProp, colors, tone, negativeTone, diverging, levels, pattern]);
+
+  const styleOf = React.useCallback(
+    (amount: number) => {
+      const below = diverging && amount < 0;
+      const level = levelOf(amount);
+      const styles = below ? belowStyles! : levelStyles;
+      return { style: styles[level] ?? styles[0]!, level, below };
+    },
+    [diverging, levelOf, belowStyles, levelStyles],
+  );
+  const colorScale = React.useCallback(
+    (count: number | null | undefined) =>
+      colorScaleProp ? colorScaleProp(count) : styleOf(count ?? 0).style.color,
+    [colorScaleProp, styleOf],
+  );
+  const fillScale = React.useCallback(
+    (count: number | null | undefined) => {
+      if (colorScaleProp) return colorScaleProp(count);
+      const { style, level, below } = styleOf(count ?? 0);
+      const marked = style.mark && style.mark !== "none";
+      return marked || isHeatmapLevelPattern(style)
+        ? `url(#${patternId(id, level, below)})`
+        : style.color;
+    },
+    [colorScaleProp, styleOf, id],
+  );
+
+  /** A number as the page writes it: the given `format`, or plain digits. */
+  const write = React.useCallback(
+    (amount: number) => (format ? format(amount) : words.number(amount)),
+    [format, words],
+  );
+  const valueText = React.useCallback(
+    (bin: Pick<HeatmapBin, "count" | "missing">) => {
+      if (bin.missing) return messages.heatmapNoData;
+      return format || dayList ? write(bin.count) : words.contributions(bin.count);
+    },
+    [messages, format, dayList, write, words],
+  );
+
+  const [ownValue, setOwnValue] = React.useState<string | null>(defaultValue);
+  const chosen = value !== undefined ? value : ownValue;
+  const choose = React.useCallback(
+    (day: string | null) => {
+      setOwnValue(day);
+      onValueChange?.(day);
+    },
+    [onValueChange],
   );
 
   const revealDurationMs = resolveHeatmapWaveTiming({
     animationDurationMs: animationDuration,
     enterTransition,
     enterStaggerScale,
-    columnCount: data.length,
-    rowCount: data[0]?.bins.length ?? 7,
+    columnCount: visible.length,
+    rowCount: visible[0]?.bins.length ?? 7,
   }).totalMs;
 
   const { chartPhase, isLoaded, revealEpoch, revealMode } = useHeatmapLifecycle({
@@ -1201,106 +1416,236 @@ function HeatmapChart({
     (chartPhase === "loading" || chartPhase === "exitingReady"),
   );
 
-  // Every drawn day, for the table and the summary.
-  const { visible, displayRange } = useHeatmapColumns(data, xDomain, weekStartDay, locale);
-  const days = React.useMemo(
-    () =>
-      visible
-        .flatMap((column) => column.bins)
-        .filter((bin) => isDrawn(bin, displayRange))
-        .sort((a, b) => a.date.getTime() - b.date.getTime()),
-    [visible, displayRange],
+  const settings = React.useMemo<HeatmapSettings>(
+    () => ({
+      colorScale,
+      fillScale,
+      levelStyles,
+      belowStyles,
+      levels,
+      levelOf,
+      valueText,
+      shape,
+      // A whole calendar grows the day pointed at, and leaves the others as strong.
+      activeScale: activeScaleProp ?? (builtIn ? 1.2 : undefined),
+      inactiveOpacity: inactiveOpacityProp ?? (builtIn ? 1 : undefined),
+      rowOpacity,
+      showFrom: showValues === true ? 0 : showValues === false ? Infinity : showValues,
+      cellText: formatCell ?? write,
+      selectable,
+      chosen,
+      choose,
+      cellSize,
+      idPrefix: id,
+      dir,
+      locale,
+      chartStatus: status,
+      chartPhase,
+      isLoaded,
+      revealEpoch,
+      animationDuration,
+      enterTransition,
+      enterStaggerScale,
+      animateCells,
+      loadingOpacity,
+      showLoadingCells,
+      loadingCellMaxOpacity,
+      loadingCellRandomness,
+      revealMode,
+      loadingLabel,
+      showLoadingLabel,
+    }),
+    [
+      colorScale,
+      fillScale,
+      levelStyles,
+      belowStyles,
+      levels,
+      levelOf,
+      valueText,
+      shape,
+      builtIn,
+      activeScaleProp,
+      inactiveOpacityProp,
+      rowOpacity,
+      showValues,
+      formatCell,
+      write,
+      selectable,
+      chosen,
+      choose,
+      cellSize,
+      id,
+      dir,
+      locale,
+      status,
+      chartPhase,
+      isLoaded,
+      revealEpoch,
+      animationDuration,
+      enterTransition,
+      enterStaggerScale,
+      animateCells,
+      loadingOpacity,
+      showLoadingCells,
+      loadingCellMaxOpacity,
+      loadingCellRandomness,
+      revealMode,
+      loadingLabel,
+      showLoadingLabel,
+    ],
   );
+
+  const parts = React.useMemo(
+    () =>
+      builtIn ? (
+        <>
+          <HeatmapCells />
+          {monthLabels ? <HeatmapXAxis /> : null}
+          {weekdays === "none" ? null : (
+            <HeatmapYAxis
+              labelFormat={weekdays === "all" ? "initial" : "full"}
+              tickFilter={weekdays === "all" ? "all" : "alternate"}
+            />
+          )}
+          {tooltip ? (
+            <HeatmapTooltip content={typeof tooltip === "function" ? tooltip : undefined} />
+          ) : null}
+        </>
+      ) : (
+        children
+      ),
+    [builtIn, monthLabels, weekdays, tooltip, children],
+  );
+
+  // More space than between two cells, and more again when a line is drawn in it.
+  const separatorSpacing = separators === "none" ? 0 : (separator === "gap" ? 4 : 12) + gap;
+  const separatorPart = React.useMemo(
+    () =>
+      separators === "none" || hasSeparator(children) ? null : (
+        <HeatmapSeparator
+          gradient={separatorFade ? SPLIT_FADE : undefined}
+          groupBy={separators}
+          labelOffset={-QUARTER_ROW}
+          showLabels={separators === "quarter"}
+          spacing={separatorSpacing}
+          stroke={SPLIT_LINE}
+          strokeStyle={separator === "dashed" ? "dashed" : "solid"}
+          strokeWidth={separator === "gap" ? 0 : 1}
+        />
+      ),
+    [separators, separator, separatorFade, separatorSpacing, children],
+  );
+
   const total = days.reduce((sum, bin) => sum + bin.count, 0);
   const summaryId = `${id}-summary`;
   const hintId = `${id}-hint`;
+  const radius = heatmapShapeRadius(shape, LEGEND_SWATCH);
 
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation}>
-        <div
-          ref={rootRef}
-          data-slot="heatmap-chart"
-          dir={dirProp === "auto" ? undefined : dirProp}
-          className={cn(
-            "ok-text relative w-full min-w-0 text-foreground",
-            layout === "fill" && "h-full min-h-0",
-            className,
-          )}
-          style={aspectRatio ? { aspectRatio } : undefined}
-        >
-          <HeatmapChartInner
-            animateCells={animateCells}
-            animationDuration={animationDuration}
-            binSize={binSize}
-            chartPhase={chartPhase}
-            chartStatus={status}
-            colorScale={colorScale}
-            columnSeparators={columnSeparators}
-            data={data}
-            describedby={`${summaryId} ${hintId}`}
-            dir={dir}
-            enterStaggerScale={enterStaggerScale}
-            enterTransition={enterTransition}
-            fillScale={fillScale}
-            gap={gap}
-            idPrefix={id}
-            isLoaded={isLoaded}
-            label={ariaLabel}
-            labelledby={ariaLabelledby}
-            layout={layout}
-            levelStyles={levelStyles}
-            loadingCellMaxOpacity={loadingCellMaxOpacity}
-            loadingCellRandomness={loadingCellRandomness}
-            loadingLabel={loadingLabel}
-            loadingOpacity={loadingOpacity}
-            locale={locale}
-            margin={margin}
-            parentHeight={height}
-            revealEpoch={revealEpoch}
-            revealMode={revealMode}
-            showLoadingCells={showLoadingCells}
-            showLoadingLabel={showLoadingLabel}
-            sizingColumnCount={sizingColumnCount}
-            surfaceWidth={width}
-            weekStartDayProp={weekStartDay}
-            xDomain={xDomain}
+        <HeatmapInteractionRoot>
+          <div
+            data-slot="heatmap-chart"
+            dir={dirProp === "auto" ? undefined : dirProp}
+            className={cn(
+              "ok-text relative w-full min-w-0 text-foreground",
+              layout === "fill" && "flex h-full min-h-0 flex-col",
+              className,
+            )}
+            style={aspectRatio ? { aspectRatio } : undefined}
           >
-            {children}
-          </HeatmapChartInner>
-          <p className="sr-only" id={summaryId} suppressHydrationWarning>
-            {status === "loading"
-              ? messages.heatmapLoading
-              : messages.heatmapChartSummary(days.length, words.contributions(total))}
-          </p>
-          <p className="sr-only" id={hintId}>
-            {messages.heatmapChartHint}
-          </p>
-          {status === "ready" && days.length > 0 ? (
-            // A table ignores a one pixel box, so the box around it is the one hidden.
-            <div className="sr-only">
-              <table>
-                <caption>{messages.chartDataTableCaption}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{messages.heatmapChartDateColumn}</th>
-                    <th scope="col">{messages.heatmapChartCountColumn}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {days.map((bin) => (
-                    <tr key={bin.date.getTime()}>
-                      <th scope="row" suppressHydrationWarning>
-                        {words.date(bin.date)}
-                      </th>
-                      <td>{words.number(bin.count)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            {/* A calendar that keeps its cell size is only as wide as its grid, its key under it. It
+                takes that width once the grid is drawn: before then there is nothing to fit, and a
+                box of no width would never be measured. */}
+            <div
+              className={cn(
+                cellSize > 0 && width >= 10 && "w-fit max-w-full",
+                layout === "fill" && "contents",
+              )}
+            >
+              <div
+                className={cn("w-full min-w-0", layout === "fill" && "min-h-0 flex-1")}
+                ref={measureRef}
+              >
+                <HeatmapChartInner
+                  columns={columns}
+                  describedby={`${summaryId} ${hintId}`}
+                  gap={gap}
+                  label={ariaLabel}
+                  labelledby={ariaLabelledby}
+                  layout={layout}
+                  margin={margin}
+                  parentHeight={height}
+                  separatorPart={separatorPart}
+                  separatorSpacing={separatorSpacing}
+                  separators={separators}
+                  settings={settings}
+                  sizingColumnCount={sizingColumnCount}
+                  surfaceWidth={width}
+                  xDomain={xDomain}
+                >
+                  {parts}
+                </HeatmapChartInner>
+              </div>
+              {legend && status === "ready" ? (
+                <HeatmapLegend
+                  align="center"
+                  cellSize={LEGEND_SWATCH}
+                  className="mt-3"
+                  cornerRadius={radius}
+                  gap={gap}
+                  lessLabel={legendLabels?.[0]}
+                  levelStyles={levelStyles}
+                  moreLabel={legendLabels?.[1]}
+                  variant={legend === "gradient" ? "gradient" : "swatches"}
+                />
+              ) : null}
             </div>
-          ) : null}
-        </div>
+            <p className="sr-only" id={summaryId} suppressHydrationWarning>
+              {status === "loading"
+                ? messages.heatmapLoading
+                : messages.heatmapChartSummary(
+                    days.length,
+                    format || dayList ? write(total) : words.contributions(total),
+                  )}
+            </p>
+            <p className="sr-only" id={hintId}>
+              {messages.heatmapChartHint}
+            </p>
+            {status === "ready" && days.length > 0 ? (
+              // A table ignores a one pixel box, so the box around it is the one hidden.
+              <div className="sr-only">
+                <table>
+                  <caption>{messages.chartDataTableCaption}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{messages.heatmapChartDateColumn}</th>
+                      <th scope="col">
+                        {dayList
+                          ? messages.heatmapChartValueColumn
+                          : messages.heatmapChartCountColumn}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {days.map((bin) => (
+                      <tr key={bin.date.getTime()}>
+                        <th scope="row" suppressHydrationWarning>
+                          {words.date(bin.date)}
+                        </th>
+                        <td suppressHydrationWarning>
+                          {bin.missing ? messages.heatmapNoData : write(bin.count)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
+          </div>
+        </HeatmapInteractionRoot>
       </LazyMotion>
     </MotionConfig>
   );
@@ -1336,21 +1681,21 @@ function computeHeatmapCellFaded(
   hoveredCell: HeatmapCellAt | null,
   hoveredLegendLevel: number | null,
   cell: HeatmapCellAt,
-  count: number,
+  level: number,
 ): { isHighlighted: boolean; isDimmed: boolean } {
   if (isCellHovering && hoveredCell) {
     const isHighlighted = hoveredCell.column === cell.column && hoveredCell.row === cell.row;
     return { isHighlighted, isDimmed: !isHighlighted };
   }
   if (isLevelHovering && hoveredLegendLevel !== null) {
-    const isHighlighted = getHeatmapContributionLevel(count) === hoveredLegendLevel;
+    const isHighlighted = level === hoveredLegendLevel;
     return { isHighlighted, isDimmed: !isHighlighted };
   }
   return { isHighlighted: false, isDimmed: false };
 }
 
 type HeatmapCellsProps = {
-  /** The radius of a cell's corners. 2 by default. */
+  /** The radius of a cell's corners, over the chart's `shape`. 2 with no shape. */
   cornerRadius?: number;
   /** Your own color for a count. */
   colorScale?: (count: number | null | undefined) => string;
@@ -1360,8 +1705,8 @@ type HeatmapCellsProps = {
   inactiveScale?: number;
   /** The size of the cell pointed at. 1 by default. */
   activeScale?: number;
-  /** The opacity of each row, 0 being the top one. */
-  rowOpacity?: number | readonly number[];
+  /** How strong rows are: one number, a number for each row from the top, or a rule by weekday. */
+  rowOpacity?: HeatmapRowOpacity;
   /** Pointer hover and dimming. On by default. */
   interactive?: boolean;
   /** Hides days outside the display window of a calendar grid. On by default. */
@@ -1373,13 +1718,17 @@ type MotionCellProps = {
   /** The physical left of the cell in the plot. */
   left: number;
   bin: HeatmapBin;
-  cornerRadius: number;
+  cornerRadius: number | string;
   fill: string;
+  level: number;
+  /** The value written in the day, if it has room for one. */
+  text: string | null;
   interactive: boolean;
   inactiveOpacity: number;
   inactiveScale: number;
   activeScale: number;
-  rowOpacity: number | readonly number[] | undefined;
+  /** How strong its row is. */
+  rowStrength: number;
   isHighlighted: boolean;
   isDimmed: boolean;
   onEnter: (cell: HeatmapRectCell, bin: HeatmapBin) => void;
@@ -1395,11 +1744,13 @@ const HeatmapMotionCell = React.memo(function HeatmapMotionCell({
   bin,
   cornerRadius,
   fill,
+  level,
+  text,
   interactive,
   inactiveOpacity,
   inactiveScale,
   activeScale,
-  rowOpacity,
+  rowStrength,
   isHighlighted,
   isDimmed,
   onEnter,
@@ -1419,12 +1770,12 @@ const HeatmapMotionCell = React.memo(function HeatmapMotionCell({
     loadingCellMaxOpacity,
     loadingCellRandomness,
     levelStyles,
-    fillScale,
+    belowStyles,
   } = useHeatmap();
 
-  const level = getHeatmapContributionLevel(bin.count ?? 0);
-  const levelStyle = levelStyles[level] ?? levelStyles[0];
-  const emptyFill = fillScale(0);
+  const styles = belowStyles && bin.count < 0 ? belowStyles : levelStyles;
+  const levelStyle = styles[level] ?? styles[0]!;
+  const emptyFill = levelStyles[0]!.color;
   const patternFillOpacity = heatmapLevelCellFillOpacity(levelStyle);
   const dataOpacity = useMotionValue(0);
   /** The loading base and the conceal. */
@@ -1460,7 +1811,6 @@ const HeatmapMotionCell = React.memo(function HeatmapMotionCell({
     inactiveScale,
     activeScale,
   });
-  const rowMultiplier = resolveHeatmapRowOpacity(cell.row, rowOpacity);
   const readyDataOpacity = hoverStyle.opacity;
   const readyScale = isReadyResting ? hoverStyle.scale : 1;
   const transformOrigin = `${left + cell.width / 2}px ${cell.y + cell.height / 2}px`;
@@ -1587,10 +1937,16 @@ const HeatmapMotionCell = React.memo(function HeatmapMotionCell({
     revealEpoch,
   ]);
 
+  // A radius of the theme is a CSS value, which the attribute cannot carry.
+  const corner = typeof cornerRadius === "number" ? cornerRadius : 2;
+  const cornerStyle =
+    typeof cornerRadius === "number"
+      ? undefined
+      : ({ rx: cornerRadius, ry: cornerRadius } as React.CSSProperties);
   const rectProps = {
     height: cell.height,
-    rx: cornerRadius,
-    ry: cornerRadius,
+    rx: corner,
+    ry: corner,
     width: cell.width,
     x: left,
     y: cell.y,
@@ -1615,27 +1971,50 @@ const HeatmapMotionCell = React.memo(function HeatmapMotionCell({
         data-column={cell.column}
         data-row={cell.row}
         data-level={level}
+        data-date={formatHeatmapDay(bin.date)}
+        data-missing={bin.missing ? "" : undefined}
         fill={fill}
-        fillOpacity={patternFillOpacity * rowMultiplier}
+        fillOpacity={patternFillOpacity * rowStrength}
         onPointerEnter={() => onEnter(cell, bin)}
         onPointerLeave={onLeave}
         ref={dataRectRef}
         // The centre in user space, not `transform-box: fill-box`, which makes Chrome measure the
         // box again on every frame of the enter.
-        style={{ cursor: interactive ? "pointer" : undefined, transformOrigin }}
+        style={{ cursor: interactive ? "pointer" : undefined, transformOrigin, ...cornerStyle }}
       />
-      <rect {...rectProps} fill={emptyFill} pointerEvents="none" ref={shimmerRectRef} />
+      <rect
+        {...rectProps}
+        fill={emptyFill}
+        pointerEvents="none"
+        ref={shimmerRectRef}
+        style={cornerStyle}
+      />
+      {text !== null && chartStatus === "ready" ? (
+        <text
+          // Outlined in the background, so it reads on the palest shade and on the darkest.
+          className="fill-foreground stroke-background text-[0.6875rem] font-medium tabular-nums transition-opacity duration-(--ok-dur-hover) [paint-order:stroke] [stroke-width:3px] motion-reduce:transition-none"
+          data-slot="heatmap-chart-value"
+          dominantBaseline="central"
+          pointerEvents="none"
+          style={{ opacity: hoverStyle.opacity * rowStrength }}
+          textAnchor="middle"
+          x={left + cell.width / 2}
+          y={cell.y + cell.height / 2}
+        >
+          {text}
+        </text>
+      ) : null}
     </g>
   );
 });
 
 const HeatmapCells = React.memo(function HeatmapCells({
-  cornerRadius = 2,
+  cornerRadius: cornerRadiusProp,
   colorScale: colorScaleProp,
-  inactiveOpacity = HEATMAP_INACTIVE_OPACITY,
+  inactiveOpacity: inactiveOpacityProp,
   inactiveScale = 1,
-  activeScale = 1,
-  rowOpacity,
+  activeScale: activeScaleProp,
+  rowOpacity: rowOpacityProp,
   interactive = true,
   hideGhostCells = true,
 }: HeatmapCellsProps) {
@@ -1655,7 +2034,21 @@ const HeatmapCells = React.memo(function HeatmapCells({
     animationDuration,
     enterTransition,
     enterStaggerScale,
+    levelOf,
+    shape,
+    weekStartsOn,
+    showFrom,
+    cellText,
+    selectable,
+    activeScale: rootActiveScale,
+    inactiveOpacity: rootInactiveOpacity,
+    rowOpacity: rootRowOpacity,
   } = useHeatmap();
+  const activeScale = activeScaleProp ?? rootActiveScale ?? 1;
+  const inactiveOpacity = inactiveOpacityProp ?? rootInactiveOpacity ?? HEATMAP_INACTIVE_OPACITY;
+  const rowOpacity = rowOpacityProp ?? rootRowOpacity;
+  const cornerRadius =
+    cornerRadiusProp ?? heatmapShapeRadius(shape, Math.min(binWidth, binHeight) - gap);
   const fillScale = colorScaleProp ?? contextFillScale;
   const cellsInteractive = interactive && chartStatus !== "loading";
   const { hoveredCell, hoveredLegendLevel, setHoveredCell, setHoveredLegendLevel, setTooltipData } =
@@ -1672,6 +2065,8 @@ const HeatmapCells = React.memo(function HeatmapCells({
         row: cell.row,
         count: bin.count,
         date: bin.date,
+        level: levelOf(bin.count),
+        missing: bin.missing,
         x: margin.start + cell.x + binWidth / 2,
         y: margin.top + cell.y + binHeight / 2,
       });
@@ -1680,6 +2075,7 @@ const HeatmapCells = React.memo(function HeatmapCells({
       binHeight,
       binWidth,
       cellsInteractive,
+      levelOf,
       margin.start,
       margin.top,
       setHoveredCell,
@@ -1700,7 +2096,9 @@ const HeatmapCells = React.memo(function HeatmapCells({
     activeScale,
   });
   const isCellHovering = cellsInteractive && hoveredCell !== null && hoverEnabled;
-  const isLevelHovering = cellsInteractive && hoveredLegendLevel !== null && hoverEnabled;
+  // A level of the key dims the others even where pointing at a day does not.
+  const isLevelHovering = cellsInteractive && !isCellHovering && hoveredLegendLevel !== null;
+  const levelOpacity = inactiveOpacity < 1 ? inactiveOpacity : HEATMAP_INACTIVE_OPACITY;
 
   // They change only with the layout and the data, so a hover reuses them.
   const cells = React.useMemo(
@@ -1731,17 +2129,24 @@ const HeatmapCells = React.memo(function HeatmapCells({
           const bin = data[cell.column]?.bins[cell.row];
           if (!bin || bin.ghost) return null;
           if (hideGhostCells && isHeatmapGhostBin(bin, displayRange)) return null;
+          const level = levelOf(bin.count);
           const hover = computeHeatmapCellFaded(
             isCellHovering,
             isLevelHovering,
             hoveredCell,
             hoveredLegendLevel,
             cell,
-            bin.count,
+            level,
           );
+          const rowStrength =
+            typeof rowOpacity === "function"
+              ? rowOpacity((weekStartsOn + cell.row) % 7)
+              : resolveHeatmapRowOpacity(cell.row, rowOpacity);
+          const written = !bin.missing && Math.abs(bin.count) >= showFrom;
           return (
             <HeatmapMotionCell
-              activeScale={activeScale}
+              // A day grows when it is pointed at, not with every day of its level.
+              activeScale={isLevelHovering ? (activeScaleProp ?? 1) : activeScale}
               bin={bin}
               cell={cell}
               cornerRadius={cornerRadius}
@@ -1749,16 +2154,18 @@ const HeatmapCells = React.memo(function HeatmapCells({
               enterFadeEasing={wave.fadeEasing}
               enterFadeMs={wave.fadeMs}
               fill={fillScale(bin.count)}
-              inactiveOpacity={inactiveOpacity}
+              inactiveOpacity={isLevelHovering ? levelOpacity : inactiveOpacity}
               inactiveScale={inactiveScale}
-              interactive={cellsInteractive}
+              interactive={cellsInteractive && !selectable}
               isDimmed={hover.isDimmed}
               isHighlighted={hover.isHighlighted}
               key={`${cell.column}-${cell.row}`}
               left={leftOf(cell)}
+              level={level}
               onEnter={handleCellEnter}
               onLeave={handleCellLeave}
-              rowOpacity={rowOpacity}
+              rowStrength={rowStrength}
+              text={written ? cellText(bin.count) : null}
             />
           );
         }),
@@ -1769,7 +2176,12 @@ const HeatmapCells = React.memo(function HeatmapCells({
           fill="none"
           height={focused.height + 2}
           pointerEvents="none"
-          rx={cornerRadius + 1}
+          rx={typeof cornerRadius === "number" ? cornerRadius + 1 : 3}
+          style={
+            typeof cornerRadius === "number"
+              ? undefined
+              : ({ rx: cornerRadius } as React.CSSProperties)
+          }
           stroke="var(--ring)"
           strokeWidth={2}
           width={focused.width + 2}
@@ -1788,15 +2200,6 @@ HeatmapCells.displayName = "HeatmapCells";
 // What the axes write in. A class given to a part wins over it.
 const AXIS_TEXT = "text-xs whitespace-nowrap text-(color:--chart-label,var(--muted-foreground))";
 
-/** The chart's box, once it is in the page: labels are HTML drawn over the plot. */
-function useSurface(ref: React.RefObject<HTMLDivElement | null>) {
-  const [surface, setSurface] = React.useState<HTMLDivElement | null>(null);
-  React.useEffect(() => {
-    setSurface(ref.current);
-  }, [ref]);
-  return surface;
-}
-
 type HeatmapXAxisProps = {
   /** A class for the labels. */
   className?: string;
@@ -1804,12 +2207,12 @@ type HeatmapXAxisProps = {
 
 /** The month names along the top, each at the column where its month starts. */
 const HeatmapXAxis = React.memo(function HeatmapXAxis({ className }: HeatmapXAxisProps) {
-  const { containerRef, data, margin, xScale, locale } = useHeatmap();
+  const { containerRef, data, margin, xScale, locale, rtl } = useHeatmap();
   const surface = useSurface(containerRef);
 
   const labels = React.useMemo(() => {
     const format = new Intl.DateTimeFormat(locale, { month: "short", calendar: "gregory" });
-    const ticks: { label: string; x: number; key: string }[] = [];
+    const ticks: { label: string; x: number; key: string; column: number }[] = [];
     let lastMonthKey = "";
     for (let columnIndex = 0; columnIndex < data.length; columnIndex++) {
       const column = data[columnIndex];
@@ -1821,11 +2224,32 @@ const HeatmapXAxis = React.memo(function HeatmapXAxis({ className }: HeatmapXAxi
         label: format.format(anchor),
         x: margin.start + xScale(columnIndex),
         key: monthKey,
+        column: columnIndex,
       });
       lastMonthKey = monthKey;
     }
-    return ticks;
+    // A name that would sit on the next one, a short first month, is left out.
+    return ticks.filter((tick, index) => {
+      const next = ticks[index + 1];
+      return !next || next.column - tick.column >= 3;
+    });
   }, [data, margin.start, xScale, locale]);
+
+  // A long name, as the Arabic months are, is moved along when it would run into the one before.
+  useIsoLayoutEffect(() => {
+    let edge = -Infinity;
+    const names = surface?.querySelectorAll<HTMLElement>(
+      "[data-slot=heatmap-chart-x-label] > span",
+    );
+    for (const name of names ?? []) {
+      name.style.marginInlineStart = "";
+      const box = name.getBoundingClientRect();
+      const [start, end] = rtl ? [-box.right, -box.left] : [box.left, box.right];
+      const push = Math.max(0, edge + 4 - start);
+      if (push > 0) name.style.marginInlineStart = `${push}px`;
+      edge = end + push;
+    }
+  }, [surface, labels, rtl]);
 
   if (!surface) return null;
   return createPortal(
@@ -1849,12 +2273,12 @@ HeatmapXAxis.displayName = "HeatmapXAxis";
 type HeatmapYAxisProps = {
   /** A class for the labels. */
   className?: string;
-  /** Which rows are named. `odd`, the default, names the second, fourth and sixth. */
+  /** Which rows are named. `odd`, the default, names the second, fourth and sixth; `alternate` names Monday, Wednesday and Friday. */
   tickFilter?: HeatmapYAxisTickFilter;
   /** `initial` writes the shortest name of a weekday. */
   labelFormat?: HeatmapYAxisLabelFormat;
   /** The opacity of each row's name, as given to `HeatmapCells`. */
-  rowOpacity?: number | readonly number[];
+  rowOpacity?: HeatmapRowOpacity;
 };
 
 /** The weekday names at the start of the rows. */
@@ -1862,34 +2286,59 @@ const HeatmapYAxis = React.memo(function HeatmapYAxis({
   className,
   tickFilter = "odd",
   labelFormat = "full",
-  rowOpacity,
+  rowOpacity: rowOpacityProp,
 }: HeatmapYAxisProps) {
-  const { containerRef, margin, binHeight, gap, yScale, weekStartDay, locale } = useHeatmap();
+  const {
+    containerRef,
+    margin,
+    binHeight,
+    gap,
+    yScale,
+    weekStartsOn,
+    locale,
+    gutter,
+    cellSize,
+    rowOpacity: rootRowOpacity,
+  } = useHeatmap();
   const surface = useSurface(containerRef);
+  // A grid that scrolls has the names in the column beside it.
+  const target = cellSize > 0 ? gutter : surface;
+  const rowOpacity = rowOpacityProp ?? rootRowOpacity;
 
-  if (!surface) return null;
-  const labels = getHeatmapDayLabels(locale, weekStartDay, labelFormat)
+  if (!target) return null;
+  const labels = getHeatmapDayLabels(locale, weekStartsOn, labelFormat)
     .map((label, row) => ({ row, label, y: margin.top + yScale(row) + (binHeight - gap) / 2 }))
-    .filter((tick) => shouldShowHeatmapYAxisTick(tick.row, tickFilter));
+    .filter((tick) => shouldShowHeatmapYAxisTick(tick.row, tickFilter, weekStartsOn));
 
   return createPortal(
     labels.map((tick) => (
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute start-1 flex -translate-y-1/2 items-center justify-end"
+        className={cn(
+          "pointer-events-none absolute flex -translate-y-1/2 items-center justify-end",
+          cellSize > 0 ? "start-0 end-2" : "start-1",
+        )}
         data-slot="heatmap-chart-y-label"
         key={tick.row}
-        style={{ top: tick.y, width: Math.max(margin.start - 12, 0) }}
+        style={{
+          top: tick.y,
+          width: cellSize > 0 ? undefined : Math.max(margin.start - 12, 0),
+        }}
       >
         <span
           className={cn(AXIS_TEXT, className)}
-          style={{ opacity: resolveHeatmapRowOpacity(tick.row, rowOpacity) }}
+          style={{
+            opacity:
+              typeof rowOpacity === "function"
+                ? rowOpacity((weekStartsOn + tick.row) % 7)
+                : resolveHeatmapRowOpacity(tick.row, rowOpacity),
+          }}
         >
           {tick.label}
         </span>
       </div>
     )),
-    surface,
+    target,
   );
 });
 
@@ -1900,8 +2349,8 @@ HeatmapYAxis.displayName = "HeatmapYAxis";
 type HeatmapSeparatorProps = {
   /** A line before every Nth column, with `groupBy="every"`. */
   every?: number;
-  /** Group columns by a fixed number (`every`) or by calendar quarter. `every` by default. */
-  groupBy?: "every" | "quarter";
+  /** Group columns by a fixed number (`every`), by calendar month or by calendar quarter. `every` by default. */
+  groupBy?: HeatmapSeparatorGroupBy;
   /** A class for each line's group. */
   className?: string;
   /** Extra space between groups in pixels, which moves the cells apart. 0 by default. */
@@ -1935,6 +2384,7 @@ type HeatmapSeparatorProps = {
 };
 
 const HeatmapSeparator = React.memo(function HeatmapSeparator({
+  groupBy,
   className,
   paddingX = 0,
   paddingY = 0,
@@ -1950,8 +2400,17 @@ const HeatmapSeparator = React.memo(function HeatmapSeparator({
   strokeWidth = 1,
   strokeOpacity = 1,
 }: HeatmapSeparatorProps) {
-  const { gap, innerHeight, innerWidth, margin, separatorLayout, xScale, containerRef, rtl } =
-    useHeatmap();
+  const {
+    gap,
+    innerHeight,
+    innerWidth,
+    margin,
+    separatorLayout,
+    xScale,
+    containerRef,
+    rtl,
+    locale,
+  } = useHeatmap();
   const messages = useMessages();
   const surface = useSurface(containerRef);
   const gradientId = `${React.useId()}-separator`;
@@ -1970,7 +2429,11 @@ const HeatmapSeparator = React.memo(function HeatmapSeparator({
   });
   const labelTop = (startOffset ?? margin.top) + labelOffset;
   const stops = gradient ? buildHeatmapSeparatorGradientStops(gradient, strokeOpacity) : null;
-  const name = labelFormat ?? ((quarter: number) => messages.heatmapQuarter(quarter));
+  const month = new Intl.DateTimeFormat(locale, { month: "short", calendar: "gregory" });
+  const name =
+    labelFormat ??
+    ((quarter: number, startDate: Date) =>
+      groupBy === "month" ? month.format(startDate) : messages.heatmapQuarter(quarter));
 
   const labels =
     showLabels && surface && separatorLayout.groups.length > 0
@@ -2018,7 +2481,7 @@ const HeatmapSeparator = React.memo(function HeatmapSeparator({
           </linearGradient>
         </defs>
       ) : null}
-      {lines.map((line) => (
+      {(strokeWidth > 0 ? lines : []).map((line) => (
         <g
           className={className}
           data-slot="heatmap-chart-separator"
@@ -2118,7 +2581,9 @@ export type {
   HeatmapContextValue,
   HeatmapInteractionContextValue,
   HeatmapLayout,
+  HeatmapRowOpacity,
   HeatmapSeparatorProps,
+  HeatmapShape,
   HeatmapStatus,
   HeatmapTooltipData,
   HeatmapXAxisProps,
@@ -2138,7 +2603,11 @@ export {
 export type {
   HeatmapBin,
   HeatmapColumn,
+  HeatmapDatum,
+  HeatmapDayData,
   HeatmapLevelStyle,
   HeatmapLevelStyles,
+  HeatmapMark,
+  HeatmapSplit,
   HeatmapWeekStartDay,
 } from "@/lib/okui/heatmap-chart-core";

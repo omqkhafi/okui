@@ -49,19 +49,17 @@ export default function HeatmapChartGalleryExample() {
           </div>
         </HeatmapInteractionBoundary>
       </HeatmapInteractionProvider>
-      <div className="overflow-x-auto">
-        <HeatmapChart
-          data={data}
-          binSize={10}
-          gap={3}
-          aria-label="المساهمات في مجموعات من ثلاثة عشر أسبوعًا"
-        >
-          <HeatmapCells cornerRadius={5} />
-          <HeatmapSeparator every={13} spacing={8} stroke="transparent" />
-          <HeatmapXAxis />
-          <HeatmapTooltip />
-        </HeatmapChart>
-      </div>
+      <HeatmapChart
+        data={data}
+        cellSize={10}
+        gap={3}
+        aria-label="المساهمات في مجموعات من ثلاثة عشر أسبوعًا"
+      >
+        <HeatmapCells cornerRadius={5} />
+        <HeatmapSeparator every={13} spacing={8} stroke="transparent" />
+        <HeatmapXAxis />
+        <HeatmapTooltip />
+      </HeatmapChart>
     </div>
   );
 }

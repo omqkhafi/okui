@@ -10,13 +10,13 @@ item: bar-chart
 example: bar-chart/overview
 related:
   - /docs/components/line-chart
-  - /docs/components/heatmap
+  - /docs/components/heatmap-chart
   - /docs/components/meter
 ---
 
 ## الاستخدام {/* #usage */}
 
-يقارن الرسم البياني بالأعمدة القيم بين الفئات: المبيعات في كل منطقة، والتذاكر عند كل فريق، ودرجة كل شهر. استعمله حين يهمّ كل رقم وللفئات أسماء. ولعرض تغيّر قيمة عبر الزمن استعمل [الرسم البياني الخطي](/docs/components/line-chart). ولعرض حصة من كلّ استعمل [العدّاد](/docs/components/meter). ولشبكة قيم مظلَّلة بحجمها استعمل [الخريطة الحرارية](/docs/components/heatmap).
+يقارن الرسم البياني بالأعمدة القيم بين الفئات: المبيعات في كل منطقة، والتذاكر عند كل فريق، ودرجة كل شهر. استعمله حين يهمّ كل رقم وللفئات أسماء. ولعرض تغيّر قيمة عبر الزمن استعمل [الرسم البياني الخطي](/docs/components/line-chart). ولعرض حصة من كلّ استعمل [العدّاد](/docs/components/meter). ولشبكة قيم مظلَّلة بحجمها استعمل [مخطط الخريطة الحرارية](/docs/components/heatmap-chart).
 
 يثبّت تثبيت الرسم البياني بالأعمدة معه الأساس (Foundation) ونواة الرسم (Chart Core) وتعبئات الرسم (Chart Fills) والأنماط (Patterns) ونواة الأعمدة (Bar Chart Core)، وهي ملف صغير `lib/okui/bar-chart-core.ts` يحسب موضع كل عمود، ويضيف `d3-scale` و`motion`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد هو `bar-chart.tsx`.
 

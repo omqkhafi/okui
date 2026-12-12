@@ -1,6 +1,6 @@
 ---
 title: Heatmap Chart
-description: A Heatmap Chart draws day-by-day activity as a grid of week columns that sweeps in, with configurable level colors and patterns, a tooltip that follows the pointer, a legend that dims the other levels and a data table and keyboard model for screen readers.
+description: A Heatmap Chart shows a value for each day as a color in a grid of weeks, like a contribution graph, drawn whole from a list of days or composed from parts, with a tooltip, a legend, tones, shapes, patterns, a scale above and below zero, days that can be chosen and a keyboard model for screen readers.
 kind: component
 group: components
 order: 39.483
@@ -9,22 +9,35 @@ status: beta
 item: heatmap-chart
 example: heatmap-chart/overview
 related:
-  - /docs/components/heatmap
+  - /docs/components/matrix-chart
+  - /docs/components/calendar
   - /docs/components/bar-chart
   - /docs/components/line-chart
 ---
 
 ## Usage {/* #usage */}
 
-A Heatmap Chart is for contribution calendars and other day-by-day activity: one column for each week, one square for each day, and a color for how much happened. Cells sweep in week by week, a tooltip follows the pointer, and pointing at a level of the legend lets the other days step back.
+A Heatmap Chart shows a value for each day as a color, so patterns show before any number is read: activity, orders, visits, workouts. It draws one column for each week and one square for each day, the way a contribution graph does. Cells sweep in week by week, a tooltip follows the pointer, and pointing at a level of the legend lets the other days step back. For a grid of rows and columns, such as months across years, use a [Matrix Chart](/docs/components/matrix-chart). To show one figure, use a [Badge](/docs/components/badge) or text. To choose a date, use [Calendar](/docs/components/calendar).
 
-Installing Heatmap Chart also installs Foundation, Chart Core, Chart Patterns and Heatmap Chart Core, a small `lib/okui/heatmap-chart-core.ts` with the calendar and animation math, and adds `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is three files: `heatmap-chart.tsx`, `heatmap-chart-tooltip.tsx` and `heatmap-chart-legend.tsx`.
+Installing Heatmap Chart also installs Foundation, Chart Core, Chart Patterns, Feedback, Heat and Heatmap Chart Core, a small `lib/okui/heatmap-chart-core.ts` with the calendar and animation math, and adds `motion`, `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is five files: `heatmap-chart.tsx`, `heatmap-chart-context.tsx`, `heatmap-chart-days.tsx`, `heatmap-chart-tooltip.tsx` and `heatmap-chart-legend.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.
 </Callout>
 
-It is built from parts. Wrap the chart and the legend in `HeatmapInteractionProvider`, so hovering dims both and the tooltip stays in step:
+Give it a value for each day and a name, and it draws a whole calendar: the days, the month and weekday names, the label under the pointer and the Less to More key.
+
+```tsx
+import { HeatmapChart } from "@/components/okui/heatmap-chart";
+
+const data = { "2026-03-14": 4, "2026-03-15": 9 };
+
+<HeatmapChart data={data} year={2026} aria-label="Contributions" />;
+```
+
+`data` is an object by date, `"2026-03-14"`, or a list of `{ date, value }`. The days shown are the whole `year`, or the range from `from` to `to`, or the span of the data, up to ten years. A day with no value reads "No data" and takes no shade. `data` can also be week columns that you build yourself, as [Data format](#data) shows.
+
+To choose the parts, give them as children. Wrap the chart and a legend in `HeatmapInteractionProvider`, so hovering dims both and the tooltip stays in step:
 
 ```tsx
 import {
@@ -38,21 +51,9 @@ import {
 import { HeatmapLegend } from "@/components/okui/heatmap-chart-legend";
 import { HeatmapTooltip } from "@/components/okui/heatmap-chart-tooltip";
 
-const data = [
-  {
-    bin: 0,
-    bins: [
-      { bin: 0, count: 2, date: new Date(2024, 0, 1) },
-      { bin: 1, count: 0, date: new Date(2024, 0, 2) },
-      // one week column has 7 day bins
-    ],
-  },
-  // one column for each week
-];
-
 <HeatmapInteractionProvider>
   <HeatmapInteractionBoundary>
-    <HeatmapChart data={data} layout="fluid" aria-label="Contributions over the year">
+    <HeatmapChart data={data} year={2026} aria-label="Contributions over the year">
       <HeatmapCells />
       <HeatmapXAxis />
       <HeatmapYAxis />
@@ -63,86 +64,162 @@ const data = [
 </HeatmapInteractionProvider>;
 ```
 
-The chart reads the direction and the language of the page. In an Arabic page the first week is at the right and time runs to the left, the weekday names sit on the right, the tooltip flips, the arrows follow the reading direction and dates and numbers are written in Arabic with Western digits. When you do not set `weekStartDay`, the grid starts on the first day of the week in the page's language, and data that is a real calendar is regrouped into real weeks.
+A chart with no children and a chart with parts start from different looks. Each of these is a prop, so either can take the other's.
+
+| Look                     | No children           | With parts                           |
+| ------------------------ | --------------------- | ------------------------------------ |
+| Space between cells      | 3 pixels              | 2 pixels                             |
+| Corners                  | `shape="rounded"`     | 2 pixels                             |
+| The day pointed at       | grows to 1.2          | stays its size                       |
+| The other days           | stay as strong        | fade to 0.3                          |
+| Legend and loading words | under the grid, shown | your `HeatmapLegend`, `loadingLabel` |
+
+The chart reads the direction and the language of the page. In an Arabic page the first week is at the right and time runs to the left, the weekday names sit on the right, the tooltip flips, the arrows follow the reading direction and dates and numbers are written in Arabic with Western digits. When you do not set `weekStartsOn`, the grid starts on the first day of the week in the page's language, and data that is a real calendar is regrouped into real weeks.
 
 The grid is one tab stop. Up and Down move from day to day, Left and Right from week to week, Home and End jump to the first and last day, and Escape leaves. The day you land on is shown in the tooltip and read out with its level, and a table of every day stays in the page for a screen reader.
 
-## Heatmap or Heatmap Chart {/* #difference */}
+## A contribution calendar {/* #calendar */}
 
-Both draw contribution calendars. [Heatmap](/docs/components/heatmap) takes a plain list of `{ date, value }` days and draws a CSS grid with month separators, its own legend and tooltip, color tones, shapes and patterns, a diverging scale and days you can select. Heatmap Chart takes week columns, draws an SVG you compose from parts, and adds the column wave, the spring tooltip, the legend that dims the other levels, a loading placeholder and calendar quarter separators. Use Heatmap for a compact calendar or one a person picks days in, and Heatmap Chart when the grid is a chart beside your other charts.
+Round days, a block for each quarter, all seven weekday names, the label under the pointer and the Less to More key, with no children.
+
+<ComponentPreview name="heatmap-chart/calendar" />
+
+## A year {/* #year */}
+
+With nothing set, the weeks run on without a break, Monday, Wednesday and Friday are named, and the cells are rounded squares that share the width.
+
+<ComponentPreview name="heatmap-chart/year" />
 
 ## API reference {/* #api */}
 
 ### HeatmapChart {/* #api-heatmap-chart */}
 
-The root. It sizes the grid, builds the colors and provides them to the parts.
+The root. It reads the data, sizes the grid, builds the colors and provides them to the parts.
+
+#### The data {/* #api-data */}
 
 <PropsTable>
 
-| Prop                    | Type                                   | Default                                      | Description                                                                                                               |
-| ----------------------- | -------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `data`                  | `HeatmapColumn[]`                      | none                                         | One column for each week or category, with its row bins inside.                                                           |
-| `aria-label`            | `string`                               | none                                         | The name of the chart. This or `aria-labelledby` is required.                                                             |
-| `xDomain`               | `[Date, Date]`                         | none                                         | The visible time range. Week columns that overlap it are drawn.                                                           |
-| `sizingColumnCount`     | `number`                               | none                                         | The number of columns the cells are sized for when `xDomain` is set, so a cell keeps its size while you scrub.            |
-| `layout`                | `"fluid" \| "fill"`                    | `"fluid"`                                    | `fluid` keeps the height of the grid. `fill` sizes cells to the parent.                                                   |
-| `margin`                | `Partial<{ top, end, bottom, start }>` | `{ top: 28, end: 16, bottom: 0, start: 40 }` | The space round the plot, in logical sides. In an Arabic page `start` is 60, as the weekday names are written in full.    |
-| `binSize`               | `number`                               | `0`                                          | A fixed cell size in pixels. 0 sizes cells to fit.                                                                        |
-| `gap`                   | `number`                               | `2`                                          | The space between cells, in pixels.                                                                                       |
-| `colorScale`            | `(count) => string`                    | none                                         | Your own color for a count.                                                                                               |
-| `levelColors`           | five colors                            | `--chart-scale-01` to `05`                   | The colors of the empty level and the four activity levels.                                                               |
-| `levelStyles`           | five styles                            | none                                         | A color and an optional pattern for each level. It wins over `levelColors`.                                               |
-| `aspectRatio`           | `string`                               | none                                         | The width over the height of the box, as in CSS.                                                                          |
-| `status`                | `"loading" \| "ready"`                 | `"ready"`                                    | `loading` shows a placeholder grid.                                                                                       |
-| `loadingLabel`          | `string`                               | none                                         | Words over the grid while loading.                                                                                        |
-| `animationDuration`     | `number`                               | `1100`                                       | The sweep of the column wave in milliseconds when there is no `enterTransition`. Each cell fades and settles over 450 ms. |
-| `enterTransition`       | `Transition`                           | a 1100 ms tween                              | The timing of the sweep: a tween gives its duration and curve, a spring its duration.                                     |
-| `enterStaggerScale`     | `number`                               | `1`                                          | Scales the sweep.                                                                                                         |
-| `revealSignature`       | `string`                               | `""`                                         | Plays the reveal again when it changes.                                                                                   |
-| `animate`               | `boolean`                              | `true`                                       | Plays the reveal and the loading pulse. Neither runs for people who ask for less motion.                                  |
-| `loadingOpacity`        | `number`                               | `1`                                          | The opacity of the grid while loading.                                                                                    |
-| `showLoadingCells`      | `boolean`                              | `true`                                       | Pulses the cells while loading.                                                                                           |
-| `loadingCellMaxOpacity` | `number`                               | `0.85`                                       | The strongest a loading cell pulses to.                                                                                   |
-| `loadingCellRandomness` | `number`                               | `1`                                          | The share of cells that pulse, from 0 to 1.                                                                               |
-| `columnSeparators`      | `HeatmapSeparatorParsedConfig`         | none                                         | Gaps between groups of columns without a `HeatmapSeparator` child.                                                        |
-| `weekStartDay`          | `0` to `6`                             | the page's language                          | The first row of the grid, 0 for Sunday. When given, it rotates the rows of each column.                                  |
-| `dir`                   | `"auto" \| "ltr" \| "rtl"`             | `"auto"`                                     | Follows the page.                                                                                                         |
-| `locale`                | `string`                               | the page                                     | The language of the names and numbers.                                                                                    |
-| `className`             | `string`                               | none                                         | A class for the box the chart is in.                                                                                      |
+| Prop                            | Type                                          | Default             | Description                                                                                                                                     |
+| ------------------------------- | --------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`                          | `HeatmapColumn[] \| HeatmapDatum[] \| Record` | none                | A value for each day that has one, or one column for each week with its row bins.                                                               |
+| `aria-label`, `aria-labelledby` | `string`                                      | none                | The name of the chart. One of them is required.                                                                                                 |
+| `year`                          | `number`                                      | none                | With a day list, shows that whole year.                                                                                                         |
+| `from`, `to`                    | `string`                                      | the span of data    | With a day list, the first and last day shown, `"2026-01-01"`. They win over `year`.                                                            |
+| `max`                           | `number`                                      | the largest         | The value that takes the darkest shade. Set it to compare two charts on one scale. Week columns without it count levels, as `Data format` says. |
+| `format`                        | `(value) => string`                           | a number            | How a value is written in the tooltip, the announcement and the table. Week columns without it are written as contributions.                    |
+| `weekStartsOn`                  | `0` to `6`                                    | the page's language | The first row of the grid, 0 for Sunday. Given, it rotates the rows of each week column.                                                        |
+| `xDomain`                       | `[Date, Date]`                                | none                | The visible time range. Week columns that overlap it are drawn.                                                                                 |
+| `sizingColumnCount`             | `number`                                      | none                | The number of columns the cells are sized for when `xDomain` is set, so a cell keeps its size while you scrub.                                  |
+| `locale`                        | `string`                                      | the page            | The language of the names, dates and numbers.                                                                                                   |
+| `dir`                           | `"auto" \| "ltr" \| "rtl"`                    | `"auto"`            | Follows the page.                                                                                                                               |
+
+</PropsTable>
+
+#### The look {/* #api-look */}
+
+<PropsTable>
+
+| Prop           | Type                                                 | Default                      | Description                                                                                                                                                                               |
+| -------------- | ---------------------------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `levels`       | `number`                                             | `5`                          | How many shades there are, the empty one included, from 2 to 9.                                                                                                                           |
+| `scale`        | `"sequential" \| "diverging"`                        | `"sequential"`               | `sequential` shades by the value. `diverging` colors above zero with `tone` and below it with `negativeTone`, as strong as its size from zero.                                            |
+| `tone`         | `HeatTone`                                           | the chart scale              | A tone of the theme in place of the chart scale: `accent`, `teal`, `rose`, `success`, `info`, `warning`, `destructive` or `neutral`. `teal` above zero when diverging.                    |
+| `negativeTone` | `HeatTone`                                           | `"rose"`                     | With `diverging`, the color below zero.                                                                                                                                                   |
+| `colors`       | `string[]`                                           | none                         | Your own color for each shade after the empty one, any CSS color, light to dark. It replaces `tone` and sets `levels` by its length.                                                      |
+| `levelStyles`  | one style for each level                             | none                         | A color and an optional pattern for each level, the empty one first. It wins over `colors` and `tone`.                                                                                    |
+| `colorScale`   | `(value) => string`                                  | none                         | Your own color for a value.                                                                                                                                                               |
+| `pattern`      | `"none" \| "dots" \| "stripes" \| "dither"`, or list | `"none"`                     | Marks each shade with a pattern as well as a color: one kind for all, or a list with one for each shade after the empty one. `dither` draws the shades as flat dots of the color.         |
+| `shape`        | `"square" \| "rounded" \| "circle"`                  | `"rounded"`, or 2px of parts | The shape of a day: sharp corners, the theme's own small radius, or fully round.                                                                                                          |
+| `gap`          | `number`                                             | `3`, or `2` with parts       | The space between cells, in pixels.                                                                                                                                                       |
+| `cellSize`     | `number`                                             | `0`                          | A fixed cell size in pixels: the grid keeps it and scrolls sideways when it is wider than its box, with the weekday names in place. 0 sizes cells to fit.                                 |
+| `showValues`   | `boolean \| number`                                  | `false`                      | Writes the value in its day: every day with `true`, or those at or above the size you give. The days must be large enough, so set `cellSize`.                                             |
+| `formatCell`   | `(value) => string`                                  | `format`                     | How a value is written inside a cell.                                                                                                                                                     |
+| `rowOpacity`   | `number \| number[] \| (weekday) => number`          | `1`                          | How strong rows are: every row, a number for each row from the top, or a rule given the weekday with 0 for Sunday.                                                                        |
+| `layout`       | `"fluid" \| "fill"`                                  | `"fluid"`                    | `fluid` keeps the height of the grid. `fill` sizes cells to the parent.                                                                                                                   |
+| `margin`       | `Partial<{ top, end, bottom, start }>`               | room for the names           | The space round the plot, in logical sides. With parts it is `{ top: 28, end: 16, bottom: 0, start: 40 }`, and in an Arabic page `start` is 60, as the weekday names are written in full. |
+| `aspectRatio`  | `string`                                             | none                         | The width over the height of the box, as in CSS.                                                                                                                                          |
+| `className`    | `string`                                             | none                         | A class for the box the chart is in.                                                                                                                                                      |
+
+</PropsTable>
+
+#### Splits and what is around the grid {/* #api-around */}
+
+`separators`, `separator` and `separatorFade` work with and without children. `weekdays`, `monthLabels` and `tooltip` shape the drawing the chart makes when it has no children: with parts, you add the axes and the tooltip yourself.
+
+<PropsTable>
+
+| Prop            | Type                             | Default                                      | Description                                                                                                |
+| --------------- | -------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `separators`    | `"none" \| "month" \| "quarter"` | `"none"`                                     | Splits the weeks at each month or quarter, and names a quarter. A day list gives each block its own weeks. |
+| `separator`     | `"gap" \| "solid" \| "dashed"`   | `"gap"`                                      | What shows at a split: more space only, or a line.                                                         |
+| `separatorFade` | `boolean`                        | `false`                                      | The line at a split fades out at its ends.                                                                 |
+| `weekdays`      | `"all" \| "alternate" \| "none"` | `"alternate"`                                | The day names down the side: all seven, Monday, Wednesday and Friday, or none.                             |
+| `monthLabels`   | `boolean`                        | `true`                                       | The month names across the top.                                                                            |
+| `tooltip`       | `boolean`, or a function         | `true`                                       | The label over the day pointed at. A function is given `{ date, value }` and writes what it says.          |
+| `legend`        | `false \| "steps" \| "gradient"` | `"steps"` with no children and not diverging | The Less to More key under the chart. Give it with parts too, in place of your own `HeatmapLegend`.        |
+| `legendLabels`  | `[ReactNode, ReactNode]`         | Less, More                                   | The words at the two ends of that key.                                                                     |
+
+</PropsTable>
+
+#### Choosing, pointing and motion {/* #api-behavior */}
+
+<PropsTable>
+
+| Prop                    | Type                   | Default                    | Description                                                                                                               |
+| ----------------------- | ---------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `selectable`            | `boolean`              | `false`                    | Makes the days buttons, one of which can be chosen.                                                                       |
+| `value`                 | `string \| null`       | none                       | The chosen day, `"2026-03-14"`. Use it with `onValueChange`.                                                              |
+| `defaultValue`          | `string \| null`       | `null`                     | The day chosen at the start.                                                                                              |
+| `onValueChange`         | `(value) => void`      | none                       | Called with the chosen day, or `null` when it is pressed again.                                                           |
+| `activeScale`           | `number`               | `1.2`, or `1` with parts   | How much the day pointed at grows.                                                                                        |
+| `inactiveOpacity`       | `number`               | `1`, or `0.3` with parts   | How strong the other days stay while one is pointed at.                                                                   |
+| `status`                | `"loading" \| "ready"` | `"ready"`                  | `loading` shows a placeholder grid and marks the chart busy.                                                              |
+| `loadingLabel`          | `string \| false`      | "Loading" with no children | Words over the grid while loading, and `false` for none.                                                                  |
+| `animationDuration`     | `number`               | `1100`                     | The sweep of the column wave in milliseconds when there is no `enterTransition`. Each cell fades and settles over 450 ms. |
+| `enterTransition`       | `Transition`           | a 1100 ms tween            | The timing of the sweep: a tween gives its duration and curve, a spring its duration.                                     |
+| `enterStaggerScale`     | `number`               | `1`                        | Scales the sweep.                                                                                                         |
+| `revealSignature`       | `string`               | `""`                       | Plays the reveal again when it changes.                                                                                   |
+| `animate`               | `boolean`              | `true`                     | Plays the reveal and the loading pulse. Neither runs for people who ask for less motion.                                  |
+| `loadingOpacity`        | `number`               | `1`                        | The opacity of the grid while loading.                                                                                    |
+| `showLoadingCells`      | `boolean`              | `true`                     | Pulses the cells while loading.                                                                                           |
+| `loadingCellMaxOpacity` | `number`               | `0.85`                     | The strongest a loading cell pulses to.                                                                                   |
+| `loadingCellRandomness` | `number`               | `1`                        | The share of cells that pulse, from 0 to 1.                                                                               |
+| `children`              | the parts              | a whole calendar           | `HeatmapCells`, the axes, `HeatmapSeparator` and `HeatmapTooltip`.                                                        |
 
 </PropsTable>
 
 ### HeatmapCells {/* #api-heatmap-cells */}
 
-Draws the grid with its reveal and its hover dimming.
+Draws the grid with its reveal and its hover dimming. A prop left out takes the chart's.
 
 <PropsTable>
 
-| Prop              | Type                 | Default | Description                                                                          |
-| ----------------- | -------------------- | ------- | ------------------------------------------------------------------------------------ |
-| `cornerRadius`    | `number`             | `2`     | The radius of a cell's corners.                                                      |
-| `colorScale`      | `(count) => string`  | none    | Your own color for a count, over the chart's.                                        |
-| `inactiveOpacity` | `number`             | `0.3`   | The opacity of the other cells while one is pointed at.                              |
-| `inactiveScale`   | `number`             | `1`     | The size of the other cells while one is pointed at.                                 |
-| `activeScale`     | `number`             | `1`     | The size of the cell pointed at. With all three at 1, hover dimming is off.          |
-| `rowOpacity`      | `number \| number[]` | `1`     | The opacity of each row, by its place from the top. See [Row opacity](#row-opacity). |
-| `interactive`     | `boolean`            | `true`  | Pointer hover and dimming.                                                           |
-| `hideGhostCells`  | `boolean`            | `true`  | Hides the days of a calendar grid that fall outside its window.                      |
+| Prop              | Type                                        | Default            | Description                                                                  |
+| ----------------- | ------------------------------------------- | ------------------ | ---------------------------------------------------------------------------- |
+| `cornerRadius`    | `number`                                    | by `shape`, or `2` | The radius of a cell's corners.                                              |
+| `colorScale`      | `(value) => string`                         | none               | Your own color for a value, over the chart's.                                |
+| `inactiveOpacity` | `number`                                    | `0.3`              | The opacity of the other cells while one is pointed at.                      |
+| `inactiveScale`   | `number`                                    | `1`                | The size of the other cells while one is pointed at.                         |
+| `activeScale`     | `number`                                    | `1`                | The size of the cell pointed at. With all three at 1, pointing dims nothing. |
+| `rowOpacity`      | `number \| number[] \| (weekday) => number` | `1`                | The opacity of each row. See [Row opacity](#row-opacity).                    |
+| `interactive`     | `boolean`                                   | `true`             | Pointer hover and dimming.                                                   |
+| `hideGhostCells`  | `boolean`                                   | `true`             | Hides the days of a calendar grid that fall outside its window.              |
 
 </PropsTable>
 
 ### HeatmapXAxis and HeatmapYAxis {/* #api-axes */}
 
-The names of the months above the grid and of the weekdays at its start. The weekday names follow `weekStartDay`.
+The names of the months above the grid and of the weekdays at its start. The weekday names follow `weekStartsOn`.
 
 <PropsTable>
 
-| Prop          | Type                       | Default  | Description                                                                  |
-| ------------- | -------------------------- | -------- | ---------------------------------------------------------------------------- |
-| `tickFilter`  | `"all" \| "odd" \| "even"` | `"odd"`  | Which rows are named. `HeatmapYAxis` only.                                   |
-| `labelFormat` | `"full" \| "initial"`      | `"full"` | The name, or the shortest name of the day. `HeatmapYAxis` only.              |
-| `rowOpacity`  | `number \| number[]`       | none     | The opacity of each row's name. Give it the value of `HeatmapCells`. Y only. |
-| `className`   | `string`                   | none     | A class for the labels.                                                      |
+| Prop          | Type                                        | Default  | Description                                                                             |
+| ------------- | ------------------------------------------- | -------- | --------------------------------------------------------------------------------------- |
+| `tickFilter`  | `"all" \| "odd" \| "even" \| "alternate"`   | `"odd"`  | Which rows are named. `alternate` is Monday, Wednesday and Friday. `HeatmapYAxis` only. |
+| `labelFormat` | `"full" \| "initial"`                       | `"full"` | The name, or the shortest name of the day. `HeatmapYAxis` only.                         |
+| `rowOpacity`  | `number \| number[] \| (weekday) => number` | none     | The opacity of each row's name. `HeatmapYAxis` only.                                    |
+| `className`   | `string`                                    | none     | A class for the labels.                                                                 |
 
 </PropsTable>
 
@@ -152,65 +229,66 @@ The Less to More key. Give it the same `levelStyles` as the chart.
 
 <PropsTable>
 
-| Prop              | Type                           | Default      | Description                                             |
-| ----------------- | ------------------------------ | ------------ | ------------------------------------------------------- |
-| `lessLabel`       | `ReactNode`                    | "Less"       | The words before the swatches, in the page's language.  |
-| `moreLabel`       | `ReactNode`                    | "More"       | The words after the swatches.                           |
-| `cellSize`        | `number`                       | `11`         | The size of a swatch in pixels.                         |
-| `gap`             | `number`                       | `2`          | The space between swatches.                             |
-| `cornerRadius`    | `number`                       | `2`          | The radius of a swatch's corners.                       |
-| `variant`         | `"swatches" \| "gradient"`     | `"swatches"` | Separate squares, or one continuous bar (solid colors). |
-| `gradientSpan`    | `number`                       | `5`          | The width of the bar in swatches.                       |
-| `fontSize`        | `number`                       | none         | The size of the words in pixels.                        |
-| `labelClassName`  | `string`                       | none         | A class for the words.                                  |
-| `align`           | `"start" \| "center" \| "end"` | `"end"`      | Where the key sits in its row.                          |
-| `levelStyles`     | five styles                    | none         | The levels' colors and patterns.                        |
-| `colorScale`      | `(count) => string`            | none         | Your own colors, without `levelStyles`.                 |
-| `inactiveOpacity` | `number`                       | `0.3`        | The opacity of the other levels while one is active.    |
-| `inactiveScale`   | `number`                       | `1`          | The size of the other levels.                           |
-| `activeScale`     | `number`                       | `1`          | The size of the active level.                           |
-| `interactive`     | `boolean`                      | automatic    | Dims with the chart. On inside the provider.            |
-| `className`       | `string`                       | none         | A class for the row.                                    |
+| Prop              | Type                           | Default      | Description                                              |
+| ----------------- | ------------------------------ | ------------ | -------------------------------------------------------- |
+| `lessLabel`       | `ReactNode`                    | "Less"       | The words before the swatches, in the page's language.   |
+| `moreLabel`       | `ReactNode`                    | "More"       | The words after the swatches.                            |
+| `cellSize`        | `number`                       | `11`         | The size of a swatch in pixels.                          |
+| `gap`             | `number`                       | `2`          | The space between swatches.                              |
+| `cornerRadius`    | `number \| string`             | `2`          | The radius of a swatch's corners.                        |
+| `variant`         | `"swatches" \| "gradient"`     | `"swatches"` | Separate squares, or one continuous bar (solid colors).  |
+| `gradientSpan`    | `number`                       | `5`          | The width of the bar in swatches.                        |
+| `fontSize`        | `number`                       | none         | The size of the words in pixels.                         |
+| `labelClassName`  | `string`                       | none         | A class for the words.                                   |
+| `align`           | `"start" \| "center" \| "end"` | `"end"`      | Where the key sits in its row.                           |
+| `levelStyles`     | one style for each level       | none         | The levels' colors and patterns, as many as the chart's. |
+| `colorScale`      | `(value) => string`            | none         | Your own colors, without `levelStyles`.                  |
+| `inactiveOpacity` | `number`                       | `0.3`        | The opacity of the other levels while one is active.     |
+| `inactiveScale`   | `number`                       | `1`          | The size of the other levels.                            |
+| `activeScale`     | `number`                       | `1`          | The size of the active level.                            |
+| `interactive`     | `boolean`                      | automatic    | Dims with the chart. On inside the provider.             |
+| `className`       | `string`                       | none         | A class for the row.                                     |
 
 </PropsTable>
 
 ### HeatmapSeparator {/* #api-heatmap-separator */}
 
-Lines between groups of week columns, with optional quarter names.
+Lines between groups of week columns, with optional names.
 
 <PropsTable>
 
-| Prop              | Type                             | Default         | Description                                                  |
-| ----------------- | -------------------------------- | --------------- | ------------------------------------------------------------ |
-| `groupBy`         | `"every" \| "quarter"`           | `"every"`       | Group columns by a number or by calendar quarter.            |
-| `every`           | `number`                         | none            | A line before every Nth column, with `groupBy="every"`.      |
-| `spacing`         | `number`                         | `0`             | Extra space between groups, which moves the cells apart.     |
-| `startOffset`     | `number`                         | top of the plot | Where a line starts, from the top of the chart.              |
-| `labelOffset`     | `number`                         | `0`             | How far below the line's top a quarter's name sits.          |
-| `showLabels`      | `boolean`                        | `false`         | Writes the quarter names.                                    |
-| `labelFormat`     | `(quarter, startDate) => string` | "Q1"            | A quarter's name.                                            |
-| `labelClassName`  | `string`                         | none            | A class for the quarter names.                               |
-| `stroke`          | `string`                         | `var(--border)` | The color of the line without a `gradient`.                  |
-| `strokeStyle`     | `"solid" \| "dashed"`            | `"solid"`       | The style of the line.                                       |
-| `strokeDasharray` | `string`                         | `"4,4"`         | The dashes of a dashed line.                                 |
-| `strokeWidth`     | `number`                         | `1`             | The width of the line.                                       |
-| `strokeOpacity`   | `number`                         | `1`             | Multiplies the opacity of the line or of each gradient stop. |
-| `gradient`        | `HeatmapSeparatorGradient`       | none            | A vertical fade along each line.                             |
-| `paddingX`        | `number`                         | `0`             | Half the width of the band the line sits in.                 |
-| `paddingY`        | `number`                         | `0`             | Space left under the line.                                   |
-| `className`       | `string`                         | none            | A class for each line's group.                               |
+| Prop              | Type                              | Default         | Description                                                  |
+| ----------------- | --------------------------------- | --------------- | ------------------------------------------------------------ |
+| `groupBy`         | `"every" \| "month" \| "quarter"` | `"every"`       | Group columns by a number, a calendar month or a quarter.    |
+| `every`           | `number`                          | none            | A line before every Nth column, with `groupBy="every"`.      |
+| `spacing`         | `number`                          | `0`             | Extra space between groups, which moves the cells apart.     |
+| `startOffset`     | `number`                          | top of the plot | Where a line starts, from the top of the chart.              |
+| `labelOffset`     | `number`                          | `0`             | How far below the line's top a name sits.                    |
+| `showLabels`      | `boolean`                         | `false`         | Writes the names of the months or quarters.                  |
+| `labelFormat`     | `(quarter, startDate) => string`  | "Q1", or "Jan"  | A group's name.                                              |
+| `labelClassName`  | `string`                          | none            | A class for the names.                                       |
+| `stroke`          | `string`                          | `var(--border)` | The color of the line without a `gradient`.                  |
+| `strokeStyle`     | `"solid" \| "dashed"`             | `"solid"`       | The style of the line.                                       |
+| `strokeDasharray` | `string`                          | `"4,4"`         | The dashes of a dashed line.                                 |
+| `strokeWidth`     | `number`                          | `1`             | The width of the line, and 0 for none.                       |
+| `strokeOpacity`   | `number`                          | `1`             | Multiplies the opacity of the line or of each gradient stop. |
+| `gradient`        | `HeatmapSeparatorGradient`        | none            | A vertical fade along each line.                             |
+| `paddingX`        | `number`                          | `0`             | Half the width of the band the line sits in.                 |
+| `paddingY`        | `number`                          | `0`             | Space left under the line.                                   |
+| `className`       | `string`                          | none            | A class for each line's group.                               |
 
 </PropsTable>
 
 ### HeatmapTooltip {/* #api-heatmap-tooltip */}
 
-The date, the weekday and the count of the day pointed at. It fades in, springs from cell to cell, flips before it leaves the chart, and fades out. Under reduced motion it jumps and does not scale.
+The date, the weekday and the value of the day pointed at. It fades in, springs from cell to cell, flips before it leaves the chart, and fades out. Under reduced motion it jumps and does not scale.
 
 <PropsTable>
 
 | Prop              | Type                         | Default                      | Description                                                                          |
 | ----------------- | ---------------------------- | ---------------------------- | ------------------------------------------------------------------------------------ |
-| `formatLabel`     | `(count, date) => ReactNode` | "3 contributions"            | The line under the date.                                                             |
+| `formatLabel`     | `(value, date) => ReactNode` | "3 contributions"            | The line under the date.                                                             |
+| `content`         | `({ date, value }) => Node`  | none                         | Everything the panel says, in place of the date and the line.                        |
 | `showDelay`       | `number`                     | `0`                          | The delay before it first shows, in milliseconds. A move between cells is immediate. |
 | `hideDelay`       | `number`                     | `120`                        | The grace before it hides, which bridges the gap between cells.                      |
 | `instant`         | `boolean`                    | `false`                      | Appears, moves and leaves with no motion.                                            |
@@ -226,15 +304,99 @@ The date, the weekday and the count of the day pointed at. It fades in, springs 
 
 A placeholder grid on its own, for while you do not yet have the data to give `HeatmapChart`. Give it columns with the weeks to come, their counts are ignored. It takes `data`, `label`, `xDomain`, `margin`, `gap`, `cornerRadius`, `className` and `aria-label`.
 
-## Usage example {/* #usage-example */}
+## From parts {/* #usage-example */}
 
-The two weeks of the usage section.
+The two weeks of a data set of week columns, with each part named.
 
 <ComponentPreview name="heatmap-chart/usage" />
 
+## Shapes {/* #shapes */}
+
+`shape` is `square`, with sharp corners, `rounded`, the theme's own small radius, or `circle`, fully round. `gap` sets the space between cells.
+
+### Square {/* #shape-square */}
+
+<ComponentPreview name="heatmap-chart/shape-square" />
+
+### Rounded {/* #shape-rounded */}
+
+<ComponentPreview name="heatmap-chart/shape-rounded" />
+
+### Circle {/* #shape-circle */}
+
+<ComponentPreview name="heatmap-chart/shape-circle" />
+
+## Colors and shades {/* #tones */}
+
+`tone` is a tone of the theme for the shades and `levels` how many there are. With no `tone` the shades are the theme's chart scale, which follows the accent, so the chart changes with the theme and with light and dark. `accent` mixes the accent into the background of the page, `neutral` is gray and the other tones are fixed hues.
+
+<ComponentPreview name="heatmap-chart/tones" />
+
+## Your own colors {/* #colors */}
+
+`colors` is a scale of your own, light to dark, so it can run through several hues, and the gradient key follows it. `legendLabels` renames the two ends of the key.
+
+<ComponentPreview name="heatmap-chart/colors" />
+
+## Level styles {/* #level-styles */}
+
+`levelStyles` takes one entry for each level, the empty one first, and styles both the cells and the legend. Each level is solid or uses a pattern preset (`"diagonal-up"` by default). Leave out `patternColor` to take it from the level's color, or set `var(--chart-scale-pattern-color)` for the theme's. A pattern also tells levels apart without color.
+
+<ComponentPreview name="heatmap-chart/level-styles" />
+
+`levelStyles` takes any colors, and `lessLabel` and `moreLabel` name the two ends of the legend.
+
+<ComponentPreview name="heatmap-chart/custom-scale" />
+
+## Patterns {/* #pattern */}
+
+`pattern` marks each shade with dots, stripes or a dither as well as its color, so the shades can be told apart without color. Dots and stripes get finer as the shade gets darker. A dither draws the shades as flat dots of one color. A list gives each shade its own pattern.
+
+### Dots {/* #pattern-dots */}
+
+<ComponentPreview name="heatmap-chart/pattern-dots" />
+
+### Stripes {/* #pattern-stripes */}
+
+<ComponentPreview name="heatmap-chart/pattern-stripes" />
+
+### Dither {/* #pattern-dither */}
+
+<ComponentPreview name="heatmap-chart/pattern-dither" />
+
+### One for each shade {/* #pattern-levels */}
+
+<ComponentPreview name="heatmap-chart/pattern-levels" />
+
+### A dither of your own {/* #dither */}
+
+Give a level a `url(#id)` color and put a `DitherPattern` with that id in the chart. `HeatmapLegend` cannot paint one, so leave it out.
+
+<ComponentPreview name="heatmap-chart/dither" />
+
+## Splitting the weeks {/* #splits */}
+
+`separators` splits the weeks at each month or each quarter, and a quarter gets its name. `separator` says what shows at a split: more space, a solid line or a dashed one, and `separatorFade` fades a line out at its ends.
+
+### Space {/* #split-space */}
+
+<ComponentPreview name="heatmap-chart/split-space" />
+
+### Solid line {/* #split-solid */}
+
+<ComponentPreview name="heatmap-chart/split-solid" />
+
+### Dashed line {/* #split-dashed */}
+
+<ComponentPreview name="heatmap-chart/split-dashed" />
+
+### Fading line {/* #split-fade */}
+
+<ComponentPreview name="heatmap-chart/split-fade" />
+
 ## Separators {/* #separators */}
 
-`HeatmapSeparator` draws a line between groups of weeks. Quarter names sit at the top of their line, so these examples raise the top margin and set `startOffset` to give them a row above the grid. A solid line, with no `gradient`:
+With parts, `HeatmapSeparator` draws a line between groups of weeks and you set how it looks. Quarter names sit at the top of their line, so these examples raise the top margin and set `startOffset` to give them a row above the grid. A solid line, with no `gradient`:
 
 <ComponentPreview name="heatmap-chart/separator-solid" />
 
@@ -242,44 +404,41 @@ A gradient softens the top and bottom of each line:
 
 <ComponentPreview name="heatmap-chart/separator-gradient" />
 
-## Dashed separators {/* #separator-dashed */}
-
-`strokeStyle="dashed"` with `strokeDasharray`, a fade along each line and no `HeatmapYAxis`.
+`strokeStyle="dashed"` with `strokeDasharray`, a fade along each line and no `HeatmapYAxis`:
 
 <ComponentPreview name="heatmap-chart/separator-dashed" />
 
-## Contributions calendar {/* #contributions */}
+## Above and below zero {/* #diverging */}
 
-Round days, quarter dividers that fade at both ends, the shortest name of every weekday and a legend that dims with the grid.
+`scale="diverging"` colors a day above zero with `tone`, teal, and a day below it with `negativeTone`, rose, as strong as its size from zero. Use it for a figure that can go either way, such as profit and loss. It has no key unless you ask for one with `legend`.
 
-<ComponentPreview name="heatmap-chart/contributions" />
+<ComponentPreview name="heatmap-chart/diverging" />
 
-## Level styles and patterns {/* #level-styles */}
+## Values in the days {/* #values */}
 
-`levelStyles` takes five entries, the empty level and levels 1 to 4, and styles both the cells and the legend. Each level is solid or uses a pattern preset (`"diagonal-up"` by default). Leave out `patternColor` to take it from the level's color, or set `var(--chart-scale-pattern-color)` for the theme's. A pattern also tells levels apart without color.
+`showValues` writes the value in its day: `true` for every day, or a number to write only those at or above it. Give the cells room with `cellSize`, so the numbers fit. `formatCell` writes them differently from the label.
 
-<ComponentPreview name="heatmap-chart/level-styles" />
+<ComponentPreview name="heatmap-chart/values" />
 
-## Data format {/* #data */}
+## First day of the week {/* #week-start */}
 
-```tsx
-interface HeatmapBin {
-  bin: number; // row index, 0 to 6 for the days of a week
-  count: number; // activity level 0 to 4
-  date: Date;
-}
+The week starts on the day of the language. `weekStartsOn` sets it, and the rows and the names follow. With week columns the data can stay Sunday first: the rows drawn are rotated without reshaping it.
 
-interface HeatmapColumn {
-  bin: number; // column index, the week number
-  bins: HeatmapBin[];
-}
-```
+<ComponentPreview name="heatmap-chart/week-start" />
 
-Counts map to five levels: 0 is empty and 1 to 4 are rising activity, and higher counts stay in the fourth. `getHeatmapContributionLevel(count)` gives the level of a count.
+## Monday first with faded weekends {/* #monday-first */}
+
+<ComponentPreview name="heatmap-chart/monday-first" />
+
+## Fading a weekday {/* #weekend */}
+
+`rowOpacity` as a rule is given each weekday, 0 for Sunday, and returns how strong its cells are. Use it to fade the weekend.
+
+<ComponentPreview name="heatmap-chart/weekend" />
 
 ## Row opacity {/* #row-opacity */}
 
-`rowOpacity` on `HeatmapCells` and `HeatmapYAxis` sets the opacity of each row as drawn, after `weekStartDay`, with 0 at the top. Give both the same value so a faded row and its name stay together. With `weekStartDay={1}`, rows 5 and 6 are Saturday and Sunday.
+`rowOpacity` also takes one number, or a number for each row as drawn, after `weekStartsOn`, with 0 at the top. With parts, give `HeatmapCells` and `HeatmapYAxis` the same value, or set it on `HeatmapChart`, so a faded row and its name stay together. With `weekStartsOn={1}`, rows 5 and 6 are Saturday and Sunday.
 
 ```tsx
 const rowOpacity = [1, 1, 1, 1, 1, 0.35, 0.35]; // one entry for each row
@@ -295,11 +454,55 @@ buildHeatmapRowOpacity((row) => row < 2, 0.5); // the first two rows
 
 <ComponentPreview name="heatmap-chart/row-opacity" />
 
-## Monday first with faded weekends {/* #monday-first */}
+## Focus {/* #focus */}
 
-The data can stay Sunday first: `weekStartDay` rotates the rows drawn without reshaping it.
+`activeScale` sets how much the day under the pointer grows, and `inactiveOpacity` how strong the others stay.
 
-<ComponentPreview name="heatmap-chart/monday-first" />
+<ComponentPreview name="heatmap-chart/focus" />
+
+## The label {/* #tooltip */}
+
+The label is on in a chart with no children. Give `tooltip` a function to write what it says, or `false` to remove it.
+
+<ComponentPreview name="heatmap-chart/tooltip-content" />
+
+With parts, `formatLabel` on `HeatmapTooltip` writes the line under the date, and `activeScale` makes the day pointed at grow.
+
+<ComponentPreview name="heatmap-chart/tooltip" />
+
+## The key {/* #legend */}
+
+`legend="steps"` is a row of the shades. Point at a step and only the days with that shade stay clear. `legend="gradient"` is one bar, and `legend={false}` removes it.
+
+<ComponentPreview name="heatmap-chart/legend" />
+
+With parts, `HeatmapLegend variant="gradient"` draws the bar, mirrored in a right-to-left page.
+
+<ComponentPreview name="heatmap-chart/gradient-legend" />
+
+## Scrolling {/* #scroll */}
+
+`cellSize` keeps each cell at a size. A calendar wider than its box scrolls sideways: the weekday names stay in view, the month names go with their weeks, and the sides fade where there is more to see.
+
+<ComponentPreview name="heatmap-chart/scroll" />
+
+## Loading {/* #loading */}
+
+`status="loading"` shows a placeholder grid whose cells pulse, with `loadingLabel` shimmering over it, and marks the chart busy for a screen reader. When the data arrives, the pulse fades and the weeks sweep in.
+
+<ComponentPreview name="heatmap-chart/loading" />
+
+## Choosing a day {/* #selectable */}
+
+`selectable` makes the days buttons. One can be chosen, and pressing it again clears the choice. The calendar is one Tab stop: Up and Down move a day, Left and Right a week, Home and End to the first and last day.
+
+<ComponentPreview name="heatmap-chart/selectable" />
+
+## Contributions calendar {/* #contributions */}
+
+Round days, quarter dividers that fade at both ends, the shortest name of every weekday and a legend that dims with the grid.
+
+<ComponentPreview name="heatmap-chart/contributions" />
 
 ## Gallery {/* #gallery */}
 
@@ -307,59 +510,46 @@ A pattern for each level, and round cells in groups of thirteen weeks.
 
 <ComponentPreview name="heatmap-chart/gallery" />
 
-## Loading {/* #loading */}
-
-`status="loading"` shows a placeholder grid whose cells pulse, with `loadingLabel` shimmering over it. When the data arrives, the pulse fades and the weeks sweep in.
-
-<ComponentPreview name="heatmap-chart/loading" />
-
-## Gradient legend {/* #gradient-legend */}
-
-`variant="gradient"` draws one continuous bar, mirrored in a right-to-left page.
-
-<ComponentPreview name="heatmap-chart/gradient-legend" />
-
-## Your own scale and words {/* #custom-scale */}
-
-`levelStyles` takes any colors, and `lessLabel` and `moreLabel` name the two ends of the legend.
-
-<ComponentPreview name="heatmap-chart/custom-scale" />
-
-## Dithered levels {/* #dither */}
-
-Give a level a `url(#id)` color and put a `DitherPattern` with that id in the chart. `HeatmapLegend` cannot paint one, so leave it out.
-
-<ComponentPreview name="heatmap-chart/dither" />
-
-## Horizontal scroll {/* #scroll */}
-
-A year in a box that shows six months at a time. The grid scrolls in a `ScrollArea`, and a small part of the chart draws the weekday names beside it with `useHeatmap`.
-
-<ComponentPreview name="heatmap-chart/scroll" />
-
-## Your own tooltip line {/* #tooltip */}
-
-`formatLabel` writes the line under the date, and `activeScale` makes the day pointed at grow.
-
-<ComponentPreview name="heatmap-chart/tooltip" />
-
 ## In a Card {/* #in-card */}
 
 The chart has no background, border or padding of its own, so in a card it takes the card's.
 
 <ComponentPreview name="heatmap-chart/in-card" />
 
+A total and a switch of years above, and the chosen day written out below.
+
+<ComponentPreview name="heatmap-chart/context" />
+
+## Data format {/* #data */}
+
+A day list is an object by date or a list of `{ date, value }`. Week columns are for a grid you shape yourself:
+
+```tsx
+interface HeatmapBin {
+  bin: number; // row index, 0 to 6 for the days of a week
+  count: number; // activity level 0 to 4
+  date: Date;
+}
+
+interface HeatmapColumn {
+  bin: number; // column index, the week number
+  bins: HeatmapBin[];
+}
+```
+
+With week columns and no `max`, a count is its own level: 0 is empty and 1 to 4 are rising activity, and higher counts stay in the last. `getHeatmapContributionLevel(count)` gives the level of a count. A day list is divided by the largest value, or `max`, into the number of levels.
+
 ## Theming {/* #theming */}
 
-The default levels are `--chart-scale-01` to `--chart-scale-05`, which follow the accent of the theme in light and dark. Change the variables to change every chart that reads them, or set `levelColors` for one chart.
+The default levels are `--chart-scale-01` to `--chart-scale-05`, which follow the accent of the theme in light and dark. Change the variables to change every chart that reads them, or set `colors`, `tone` or `levelStyles` for one chart. The corners of `shape="rounded"` follow the theme's radius.
 
 ## Accessibility {/* #accessibility */}
 
-The chart is a group with the name you give it, and one tab stop. Its drawing is hidden from assistive technology and replaced by what a person needs: a sentence that sums up the total and the number of days, how to move with the keys, a polite announcement of each day with its date, count and level, and a table with a row for every day. The level is always said, and patterns are there for when color alone is not enough. Reduced motion draws the grid at once, keeps the loading cells still and jumps the tooltip.
+The chart is a group with the name you give it, and one tab stop. Its drawing is hidden from assistive technology and replaced by what a person needs: a sentence that sums up the total and the number of days, how to move with the keys, a polite announcement of each day with its date, value and level, and a table with a row for every day. The level is always said, and patterns are there for when color alone is not enough. With `selectable`, each day is a toggle button named by its date and value, with `aria-pressed`. `status="loading"` sets `aria-busy`. Reduced motion draws the grid at once, keeps the loading cells still and jumps the tooltip.
 
 | Key                       | Action                                                                                     |
 | ------------------------- | ------------------------------------------------------------------------------------------ |
-| `Tab`                     | Moves into the chart, and lands on the first day.                                          |
+| `Tab`                     | Moves into the chart, and lands on the first day, or on the chosen one.                    |
 | `ArrowUp`, `ArrowDown`    | The day before or after, up and down the week.                                             |
 | `ArrowRight`, `ArrowLeft` | The next or previous week, in the direction of reading (mirrored in a right-to-left page). |
 | `Home`, `End`             | The first and the last day.                                                                |
@@ -373,16 +563,28 @@ Nothing to set. In a right-to-left page the first week is at the right edge and 
 
 ### When should I use a Heatmap Chart? {/* #faq-1 */}
 
-Use it for activity by day over months, such as commits, lessons or workouts, where the pattern of busy and quiet days matters more than any one value. To compare values across categories, use a Bar Chart.
+Use it for values by day over months, such as commits, lessons, workouts or profit, where the pattern of busy and quiet days matters more than any one value. To compare values across categories, use a Bar Chart.
 
-### Where does the first day of the week come from? {/* #faq-2 */}
+### How do I show the last twelve months instead of a calendar year? {/* #faq-2 */}
 
-From the language of the page, so an Arabic page can start on a different day from an English one. Set `weekStartDay` to choose it yourself, for example 1 for Monday.
+Pass from and to, one a year apart, such as the day after today a year ago and today. They win over year.
 
-### Does it work in Arabic? {/* #faq-3 */}
+### How are the shades chosen? {/* #faq-3 */}
+
+With a day list, a value is divided by max, the largest in the range unless you set it, into the number of levels. A day with no value, or zero, takes the empty shade. With week columns and no max, the count is the level.
+
+### Where does the first day of the week come from? {/* #faq-4 */}
+
+From the language of the page, so an Arabic page can start on a different day from an English one. Set weekStartsOn to choose it yourself, for example 1 for Monday.
+
+### How do I let people pick a day? {/* #faq-5 */}
+
+Pass selectable. The days become buttons, one is chosen at a time, and onValueChange receives the date.
+
+### How do I make the shades readable without color? {/* #faq-6 */}
+
+Pass pattern with dots or stripes. Each shade gets a finer pattern as it gets darker, in addition to its color.
+
+### Does it work in Arabic? {/* #faq-7 */}
 
 Yes. The grid runs from right to left, the names and dates are in Arabic with Western digits, and the tooltip, legend and keyboard follow the reading direction.
-
-### Can a person pick a day? {/* #faq-4 */}
-
-Heatmap Chart shows days and does not select them. For days a person selects, use the Heatmap component.

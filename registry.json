@@ -3146,14 +3146,20 @@
       "name": "heatmap-chart",
       "type": "registry:component",
       "title": "Heatmap chart",
-      "description": "A contribution calendar drawn as an SVG of week columns, from parts you compose: cells, month and weekday axes, quarter or every-N-week separators, a tooltip that follows the pointer and a Less to More legend. A column wave reveals it, a shimmering skeleton stands in while it loads, levels take colors or patterns, the arrow keys move day by day in reading direction and a data table holds the same numbers.",
+      "description": "A calendar of days shaded by value, like a contribution graph, drawn from a list of days or from week columns, whole or from parts you compose: cells, month and weekday names, splits by month, quarter or every few weeks, a tooltip that follows the pointer and a Less to More legend. Tones, shapes, patterns, a scale above and below zero, values in the days and days that can be chosen. A column wave reveals it, the arrow keys move day by day in reading direction and a data table holds the same numbers.",
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.1"],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24",
+        "motion@15.0.1"
+      ],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/chart-core",
+        "@okui/feedback",
+        "@okui/heat",
         "@okui/heatmap-chart-core",
         "@okui/patterns"
       ],
@@ -3172,6 +3178,16 @@
           "path": "registry/okui/components/heatmap-chart-legend.tsx",
           "type": "registry:component",
           "target": "components/okui/heatmap-chart-legend.tsx"
+        },
+        {
+          "path": "registry/okui/components/heatmap-chart-context.tsx",
+          "type": "registry:component",
+          "target": "components/okui/heatmap-chart-context.tsx"
+        },
+        {
+          "path": "registry/okui/components/heatmap-chart-days.tsx",
+          "type": "registry:component",
+          "target": "components/okui/heatmap-chart-days.tsx"
         }
       ]
     },
@@ -3404,24 +3420,6 @@
           "path": "registry/okui/hooks/use-choropleth-zoom.ts",
           "type": "registry:hook",
           "target": "hooks/okui/use-choropleth-zoom.ts"
-        }
-      ]
-    },
-    {
-      "name": "heatmap",
-      "type": "registry:component",
-      "title": "Heatmap",
-      "description": "A year of days as a grid of weeks, like a contribution graph. Each day takes its color from the size of its value, with a scale that tells above zero from below it, shapes, patterns, a Less-to-More legend, splits by month or quarter, a loading state and days that can be chosen with the arrow keys.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
-      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/heat"],
-      "files": [
-        {
-          "path": "registry/okui/components/heatmap.tsx",
-          "type": "registry:component",
-          "target": "components/okui/heatmap.tsx"
         }
       ]
     },

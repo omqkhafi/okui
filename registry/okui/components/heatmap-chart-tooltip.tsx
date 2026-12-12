@@ -18,14 +18,19 @@ import * as m from "motion/react-m";
 import * as React from "react";
 import { createPortal, flushSync } from "react-dom";
 
-import { useHeatmap, useHeatmapInteraction } from "@/components/okui/heatmap-chart";
+import {
+  HeatmapScrollContext,
+  useHeatmap,
+  useHeatmapInteraction,
+} from "@/components/okui/heatmap-chart-context";
 import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { CHART_FLOAT, CHART_FLOAT_LOOK, CHART_FLOAT_TEXT } from "@/lib/okui/chart-core";
 import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";
+import { formatHeatmapDay } from "@/lib/okui/heatmap-chart-core";
 import { cn } from "@/lib/utils";
 
-// The tooltip of a Heatmap chart: the date, the weekday and the count of the day pointed at, in a panel
+// The tooltip of a Heatmap chart: the date, the weekday and the value of the day pointed at, in a panel
 // that springs from cell to cell and flips before it would leave the chart.
 
 const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
@@ -560,8 +565,10 @@ function TipBox({
 // --- Tooltip ---------------------------------------------------------------------------------------
 
 type HeatmapTooltipProps = {
-  /** The line under the date. "3 contributions" in the language of the page by default. */
+  /** The line under the date. "3 contributions", or a day list's value, by default. */
   formatLabel?: (count: number, date: Date) => React.ReactNode;
+  /** Everything the panel says, in place of the date and the line, given the day as `"2026-03-14"`. */
+  content?: (cell: { date: string; value: number | undefined }) => React.ReactNode;
   /** A class for the box the panel sits in. */
   className?: string;
   /** Inline styles for the panel. */
@@ -591,6 +598,7 @@ function usePortalContainer(ref: React.RefObject<HTMLDivElement | null>): HTMLDi
 
 const HeatmapTooltip = React.memo(function HeatmapTooltip({
   formatLabel,
+  content,
   className,
   panelStyle,
   backgroundColor,
@@ -600,13 +608,28 @@ const HeatmapTooltip = React.memo(function HeatmapTooltip({
   damping,
   springConfig,
 }: HeatmapTooltipProps) {
-  const { containerRef, width, surfaceWidth, height, rtl, locale } = useHeatmap();
+  const {
+    containerRef,
+    hostRef,
+    cellSize,
+    width,
+    surfaceWidth,
+    height,
+    rtl,
+    locale,
+    valueText,
+    levelStyles,
+    belowStyles,
+  } = useHeatmap();
+  const scrolled = React.useContext(HeatmapScrollContext);
   const { tooltipData } = useHeatmapInteraction();
   const messages = useMessages();
   const { variant: look, depth } = useFieldLook({});
   const reduced = usePrefersReducedMotion();
   const shown = useDelayedTooltipData(tooltipData, showDelay, hideDelay);
-  const container = usePortalContainer(containerRef);
+  // A grid that scrolls would cut the panel off, so it is placed in the box round the scroller.
+  const scrolling = cellSize > 0;
+  const container = usePortalContainer(scrolling ? hostRef : containerRef);
 
   const follow = React.useMemo(() => {
     if (springConfig) return { animate: true, spring: springConfig };
@@ -623,47 +646,89 @@ const HeatmapTooltip = React.memo(function HeatmapTooltip({
       weekday: (date: Date) => weekday.format(date),
     };
   }, [locale, messages]);
-  const numbers = React.useMemo(() => new Intl.NumberFormat(`${locale}-u-nu-latn`), [locale]);
+
+  // Where the grid sits in the box the panel is placed in, read again as it scrolls.
+  const [shift, setShift] = React.useState<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } | null>(null);
+  useIsoLayoutEffect(() => {
+    const surface = containerRef.current;
+    if (!scrolling || !shown || !surface || !container) return;
+    const from = container.getBoundingClientRect();
+    const to = surface.getBoundingClientRect();
+    setShift({
+      x: to.left - from.left,
+      y: to.top - from.top,
+      width: container.offsetWidth,
+      height: container.offsetHeight,
+    });
+  }, [scrolling, shown, scrolled, container, containerRef]);
 
   if (!container) return null;
 
-  const inner = shown ? (
-    <TipBox
-      animated={!instant && follow.animate}
-      className={className}
-      containerHeight={height}
-      containerWidth={rtl ? surfaceWidth : width}
-      entrance={!instant}
-      key="tip"
-      panelClassName={cn(
-        CHART_FLOAT,
-        CHART_FLOAT_LOOK[look],
-        depth && LIT_EDGE[look],
-        "relative min-w-40 backdrop-blur-md",
-      )}
-      panelStyle={{ ...(backgroundColor ? { backgroundColor } : null), ...panelStyle }}
-      reduced={reduced}
-      rtl={rtl}
-      spring={follow.spring}
-      // The cell's place counts from the start edge, and the panel is placed from the left.
-      x={rtl ? surfaceWidth - shown.x : shown.x}
-      y={shown.y}
-    >
-      <div
-        className={cn(CHART_FLOAT_TEXT, "border-b border-foreground/10 px-3.5 py-2.5 text-start")}
+  const inner =
+    shown && (!scrolling || shift) ? (
+      <TipBox
+        animated={!instant && follow.animate}
+        className={className}
+        containerHeight={shift?.height ?? height}
+        containerWidth={shift?.width ?? (rtl ? surfaceWidth : width)}
+        entrance={!instant}
+        key="tip"
+        panelClassName={cn(
+          CHART_FLOAT,
+          CHART_FLOAT_LOOK[look],
+          depth && LIT_EDGE[look],
+          "relative min-w-40 backdrop-blur-md",
+        )}
+        panelStyle={{ ...(backgroundColor ? { backgroundColor } : null), ...panelStyle }}
+        reduced={reduced}
+        rtl={rtl}
+        spring={follow.spring}
+        // The cell's place counts from the start edge, and the panel is placed from the left.
+        x={(shift?.x ?? 0) + (rtl ? surfaceWidth - shown.x : shown.x)}
+        y={(shift?.y ?? 0) + shown.y}
       >
-        <div className="text-sm font-medium">{words.date(shown.date)}</div>
-        <div className="mt-0.5 text-xs text-(color:--chart-tooltip-muted,var(--muted-foreground))">
-          {words.weekday(shown.date)}
-        </div>
-      </div>
-      <div className={cn(CHART_FLOAT_TEXT, "px-3.5 py-3 text-start text-sm")}>
-        {formatLabel
-          ? formatLabel(shown.count, shown.date)
-          : messages.heatmapChartContributions(numbers.format(shown.count), shown.count)}
-      </div>
-    </TipBox>
-  ) : null;
+        {content ? (
+          <div className={cn(CHART_FLOAT_TEXT, "px-3.5 py-2.5 text-start text-sm")}>
+            {content({
+              date: formatHeatmapDay(shown.date),
+              value: shown.missing ? undefined : shown.count,
+            })}
+          </div>
+        ) : (
+          <>
+            <div
+              className={cn(
+                CHART_FLOAT_TEXT,
+                "border-b border-foreground/10 px-3.5 py-2.5 text-start",
+              )}
+            >
+              <div className="text-sm font-medium">{words.date(shown.date)}</div>
+              <div className="mt-0.5 text-xs text-(color:--chart-tooltip-muted,var(--muted-foreground))">
+                {words.weekday(shown.date)}
+              </div>
+            </div>
+            <div
+              className={cn(CHART_FLOAT_TEXT, "px-3.5 py-3 text-start text-sm")}
+              // A scale that goes both ways says which way in the color of the value.
+              style={
+                belowStyles && !shown.missing && shown.count !== 0
+                  ? { color: (shown.count < 0 ? belowStyles : levelStyles).at(-1)!.color }
+                  : undefined
+              }
+            >
+              {formatLabel
+                ? formatLabel(shown.count, shown.date)
+                : valueText({ count: shown.count, missing: shown.missing })}
+            </div>
+          </>
+        )}
+      </TipBox>
+    ) : null;
 
   // Always mounted, so the panel can fade out.
   return createPortal(

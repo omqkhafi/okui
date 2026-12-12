@@ -2407,7 +2407,7 @@
   .stage-canvas > [data-slot="matrix"] {
     max-inline-size: 36rem;
   }
-  .stage-canvas > [data-slot="heatmap"] {
+  .stage-canvas > [data-slot="heatmap-chart"] {
     max-inline-size: 52rem;
   }
   /* A Field, a set or a form is w-full by design, but what it holds is often narrower (a select, a

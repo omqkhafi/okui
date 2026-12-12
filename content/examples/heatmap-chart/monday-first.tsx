@@ -19,12 +19,12 @@ const data = Array.from({ length: 52 }, (_, week) => ({
 
 const weekendOpacity = buildHeatmapRowOpacity((row) => row >= 5, 0.35);
 
-// The data stays Sunday first; weekStartDay rotates the rows that are drawn.
+// The data stays Sunday first; weekStartsOn rotates the rows that are drawn.
 export default function HeatmapChartMondayFirstExample() {
   return (
     <HeatmapChart
       data={data}
-      weekStartDay={1}
+      weekStartsOn={1}
       aria-label="Contributions, Monday first, weekends faded"
     >
       <HeatmapCells rowOpacity={weekendOpacity} />

@@ -17,7 +17,22 @@ type HeatmapBin = {
   date: Date;
   /** A slot with no day of data in it, which is never drawn. The chart adds them to regroup weeks. */
   ghost?: boolean;
+  /** A day of the range that the data says nothing about, which reads "No data" and takes no shade. */
+  missing?: boolean;
 };
+
+/** One day of a day list: `{ date: "2026-03-14", value: 4 }`. */
+type HeatmapDatum = {
+  /** A day, written year-month-day. */
+  date: string;
+  value: number;
+};
+
+/** A value for each day that has one: a list, or an object by date. */
+type HeatmapDayData = readonly HeatmapDatum[] | Readonly<Record<string, number>>;
+
+/** Where the weeks are split: at each month, at each quarter, or not at all. */
+type HeatmapSplit = "none" | "month" | "quarter";
 
 type HeatmapColumn = {
   /** The place of the column, the number of the week. */
@@ -259,10 +274,143 @@ function regroupHeatmapWeeks(
   }));
 }
 
+// --- Day lists -------------------------------------------------------------------------------------
+
+/** The longest range a day list draws: ten years. */
+const HEATMAP_MAX_DAYS = 3660;
+
+/** Whether the data is a list of days, rather than week columns. */
+function isHeatmapDayData(data: readonly HeatmapColumn[] | HeatmapDayData): data is HeatmapDayData {
+  if (!Array.isArray(data)) return true;
+  const first = data[0] as { bins?: unknown } | undefined;
+  return first?.bins === undefined;
+}
+
+/** `2026-03-14` as a local day. */
+function parseHeatmapDay(date: string): Date {
+  const [year, month, day] = date.split("-").map(Number) as [number, number, number];
+  return new Date(year, month - 1, day);
+}
+
+/** A local day written as `2026-03-14`. */
+function formatHeatmapDay(date: Date): string {
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+}
+
+type HeatmapDayColumnsOptions = {
+  data: HeatmapDayData;
+  /** Shows that whole year. */
+  year?: number;
+  /** The first day shown. With `to` it wins over `year`. */
+  from?: string;
+  to?: string;
+  weekStartsOn: HeatmapWeekStartDay;
+  /** Starts a new column at each month or quarter, so a block holds only its own days. */
+  split?: HeatmapSplit;
+};
+
+/**
+ * The week columns of a day list: the days of `from` to `to`, or of `year`, or the span of the data.
+ * A slot outside the range is a ghost, and a day with no value is `missing`. When split, `groups`
+ * holds where each block of months or quarters begins.
+ */
+function buildHeatmapDayColumns({
+  data,
+  year,
+  from,
+  to,
+  weekStartsOn,
+  split = "none",
+}: HeatmapDayColumnsOptions): { columns: HeatmapColumn[]; groups: HeatmapSeparatorGroup[] } {
+  const values = new Map<string, number>(
+    Array.isArray(data)
+      ? (data as readonly HeatmapDatum[]).map((item) => [item.date, item.value])
+      : Object.entries(data as Record<string, number>),
+  );
+
+  let start: Date;
+  let end: Date;
+  if (from && to) {
+    start = parseHeatmapDay(from);
+    end = parseHeatmapDay(to);
+  } else if (year !== undefined) {
+    start = new Date(year, 0, 1);
+    end = new Date(year, 11, 31);
+  } else {
+    const days = [...values.keys()].sort();
+    if (days.length === 0) return { columns: [], groups: [] };
+    start = parseHeatmapDay(days[0]!);
+    end = parseHeatmapDay(days.at(-1)!);
+  }
+
+  const total = Math.min(
+    HEATMAP_MAX_DAYS,
+    Math.round((end.getTime() - start.getTime()) / MS_PER_DAY) + 1,
+  );
+  const columns: HeatmapColumn[] = [];
+  const groups: HeatmapSeparatorGroup[] = [];
+  let block: number | null = null;
+  let column: (HeatmapBin | undefined)[] | null = null;
+  let weekStart: Date | null = null;
+
+  const finish = () => {
+    if (!column || !weekStart) return;
+    const first = weekStart;
+    columns.push({
+      bin: columns.length,
+      bins: column.map(
+        (bin, row) =>
+          bin ?? {
+            bin: row,
+            count: 0,
+            ghost: true,
+            date: new Date(first.getFullYear(), first.getMonth(), first.getDate() + row),
+          },
+      ),
+    });
+    column = null;
+  };
+
+  for (let index = 0; index < total; index += 1) {
+    const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + index);
+    const row = (date.getDay() - weekStartsOn + 7) % 7;
+    const month = date.getFullYear() * 12 + date.getMonth();
+    const key = split === "none" ? 0 : split === "month" ? month : Math.floor(month / 3);
+    const splits = key !== block;
+    if (splits || row === 0) finish();
+    if (!column) {
+      column = Array.from({ length: 7 }, () => undefined);
+      weekStart = new Date(date.getFullYear(), date.getMonth(), date.getDate() - row);
+    }
+    if (splits) {
+      block = key;
+      if (split !== "none") {
+        groups.push({
+          startColumnIndex: columns.length,
+          quarter: getCalendarQuarter(date),
+          year: date.getFullYear(),
+          startDate: date,
+        });
+      }
+    }
+    const value = values.get(formatHeatmapDay(date));
+    column[row] = {
+      bin: row,
+      count: value ?? 0,
+      date,
+      ...(value === undefined ? { missing: true } : null),
+    };
+  }
+  finish();
+
+  return { columns, groups };
+}
+
 // --- Y axis ----------------------------------------------------------------------------------------
 
 /** Which rows the weekday axis names. */
-type HeatmapYAxisTickFilter = "all" | "odd" | "even";
+type HeatmapYAxisTickFilter = "all" | "odd" | "even" | "alternate";
 
 /** `initial` writes the shortest name of a weekday (Mon as M). */
 type HeatmapYAxisLabelFormat = "full" | "initial";
@@ -282,15 +430,21 @@ function getHeatmapDayLabels(
   );
 }
 
-function shouldShowHeatmapYAxisTick(row: number, tickFilter: HeatmapYAxisTickFilter): boolean {
+function shouldShowHeatmapYAxisTick(
+  row: number,
+  tickFilter: HeatmapYAxisTickFilter,
+  weekStartDay: HeatmapWeekStartDay = 0,
+): boolean {
   if (tickFilter === "all") return true;
+  // Monday, Wednesday and Friday, wherever the week starts.
+  if (tickFilter === "alternate") return [1, 3, 5].includes((weekStartDay + row) % 7);
   if (tickFilter === "even") return row % 2 === 0;
   return row % 2 === 1;
 }
 
 // --- Separators ------------------------------------------------------------------------------------
 
-type HeatmapSeparatorGroupBy = "every" | "quarter";
+type HeatmapSeparatorGroupBy = "every" | "month" | "quarter";
 
 /** Separator config from props, resolved to column indices once the data is known. */
 type HeatmapSeparatorParsedConfig = {
@@ -379,6 +533,17 @@ function getCalendarQuarterStartDatesBetween(gridStart: Date, gridEnd: Date): Da
     }
   }
 
+  return dates;
+}
+
+/** The month starts strictly after `gridStart` and on or before `gridEnd`. */
+function getCalendarMonthStartDatesBetween(gridStart: Date, gridEnd: Date): Date[] {
+  const dates: Date[] = [];
+  let date = new Date(gridStart.getFullYear(), gridStart.getMonth() + 1, 1);
+  while (date.getTime() <= gridEnd.getTime()) {
+    dates.push(date);
+    date = new Date(date.getFullYear(), date.getMonth() + 1, 1);
+  }
   return dates;
 }
 
@@ -472,6 +637,8 @@ function buildHeatmapQuarterSeparatorGroups(
   columns: HeatmapColumn[],
   /** The first day of the data, for a grid whose first column starts before it. */
   dataStart?: Date | null,
+  /** 3 for quarters, 1 for months. */
+  months: 1 | 3 = 3,
 ): HeatmapSeparatorGroup[] {
   const extent = getHeatmapTimeExtent(columns);
   if (!extent) return [];
@@ -494,7 +661,11 @@ function buildHeatmapQuarterSeparatorGroups(
   ];
 
   const usedColumns = new Set<number>([0]);
-  for (const quarterStart of getCalendarQuarterStartDatesBetween(quarterRangeStart, gridEnd)) {
+  const starts =
+    months === 3
+      ? getCalendarQuarterStartDatesBetween(quarterRangeStart, gridEnd)
+      : getCalendarMonthStartDatesBetween(quarterRangeStart, gridEnd);
+  for (const quarterStart of starts) {
     const columnIndex = findHeatmapColumnIndexForDate(columns, quarterStart);
     if (columnIndex == null || columnIndex === 0 || usedColumns.has(columnIndex)) continue;
 
@@ -518,8 +689,12 @@ function resolveHeatmapSeparatorLayout(
 ): HeatmapSeparatorLayout | null {
   if (!config) return null;
 
-  if (config.groupBy === "quarter") {
-    const groups = buildHeatmapQuarterSeparatorGroups(columns, dataStart);
+  if (config.groupBy !== "every") {
+    const groups = buildHeatmapQuarterSeparatorGroups(
+      columns,
+      dataStart,
+      config.groupBy === "month" ? 1 : 3,
+    );
     if (groups.length === 0) return null;
 
     return {
@@ -601,6 +776,25 @@ function getHeatmapContributionLevel(count: number): number {
   return 4;
 }
 
+/**
+ * The level of a value from 0 to `levels - 1`. Without a `max` the value is the level itself, and
+ * with one it is the value's share of it, so the largest takes the darkest.
+ */
+function getHeatmapLevel(value: number, levels = 5, max?: number): number {
+  if (max === undefined) {
+    if (value <= 0) return 0;
+    if (levels === 5) return getHeatmapContributionLevel(value);
+    return Math.min(levels - 1, Math.max(1, Math.ceil(value)));
+  }
+  if (value <= 0 || max <= 0) return 0;
+  return Math.min(levels - 1, Math.max(1, Math.ceil((value / max) * (levels - 1))));
+}
+
+/** How far along the color ramp a level is, 0 for the empty one. */
+function getHeatmapShade(level: number, levels = 5): number {
+  return level <= 0 ? 0 : 0.18 + 0.82 * (level / (levels - 1));
+}
+
 /** The five steps of the theme's chart scale, lowest first. */
 const HEATMAP_DEFAULT_LEVEL_COLORS = [
   "var(--chart-scale-01)",
@@ -610,7 +804,7 @@ const HEATMAP_DEFAULT_LEVEL_COLORS = [
   "var(--chart-scale-05)",
 ] as const;
 
-type HeatmapLevelColors = readonly [string, string, string, string, string];
+type HeatmapLevelColors = readonly string[];
 
 type HeatmapLevelFillMode = "solid" | "pattern";
 
@@ -623,34 +817,23 @@ type HeatmapLevelStyle = {
   patternStrokeWidth?: number;
   patternTileBackground?: string;
   patternOpacity?: number;
+  /**
+   * A mark that tells the level apart without color: dots or stripes over the color, finer as the
+   * level rises, or a `dither` of flat dots of the color, denser as the level rises.
+   */
+  mark?: HeatmapMark;
 };
 
-type HeatmapLevelStyles = readonly [
-  HeatmapLevelStyle,
-  HeatmapLevelStyle,
-  HeatmapLevelStyle,
-  HeatmapLevelStyle,
-  HeatmapLevelStyle,
-];
+type HeatmapMark = "none" | "dots" | "stripes" | "dither";
+
+/** One style for each level, the empty one first: five by default. */
+type HeatmapLevelStyles = readonly HeatmapLevelStyle[];
 
 function levelStylesFromColors(levelColors: HeatmapLevelColors): HeatmapLevelStyles {
-  return levelColors.map((color) => ({
-    color,
-    fillMode: "solid",
-    pattern: "none",
-  })) as unknown as HeatmapLevelStyles;
+  return levelColors.map((color) => ({ color, fillMode: "solid", pattern: "none" }));
 }
 
 const HEATMAP_DEFAULT_LEVEL_STYLES = levelStylesFromColors(HEATMAP_DEFAULT_LEVEL_COLORS);
-
-function resolveHeatmapLevelStyles(
-  levelColors?: HeatmapLevelColors,
-  levelStyles?: HeatmapLevelStyles,
-): HeatmapLevelStyles {
-  if (levelStyles) return levelStyles;
-  if (levelColors) return levelStylesFromColors(levelColors);
-  return HEATMAP_DEFAULT_LEVEL_STYLES;
-}
 
 function isHeatmapLevelPattern(style: HeatmapLevelStyle): boolean {
   return style.fillMode === "pattern" && style.pattern != null && style.pattern !== "none";
@@ -675,24 +858,12 @@ function buildHeatmapColorScaleFromStyles(
 ): (count: number | null | undefined) => string {
   return (count) => {
     const level = getHeatmapContributionLevel(count ?? 0);
-    return levelStyles[level]?.color ?? levelStyles[0].color;
+    return levelStyles[level]?.color ?? levelStyles[0]!.color;
   };
 }
 
 function buildHeatmapColorScale(levelColors: HeatmapLevelColors) {
   return buildHeatmapColorScaleFromStyles(levelStylesFromColors(levelColors));
-}
-
-/** What a cell is filled with: the level's color, or the pattern defined under `patternId(level)`. */
-function buildHeatmapFillScale(
-  levelStyles: HeatmapLevelStyles,
-  patternId: (level: number) => string,
-): (count: number | null | undefined) => string {
-  return (count) => {
-    const level = getHeatmapContributionLevel(count ?? 0);
-    const style = levelStyles[level] ?? levelStyles[0];
-    return isHeatmapLevelPattern(style) ? `url(#${patternId(level)})` : style.color;
-  };
 }
 
 type HeatmapHoverStyleParams = {
@@ -980,13 +1151,14 @@ export {
   HEATMAP_LOADING_BASE_CELL_OPACITY,
   HEATMAP_LOADING_CHART_OPACITY,
   HEATMAP_LOADING_CONCEAL_MS,
+  HEATMAP_MAX_DAYS,
   HEATMAP_MONTHS_ONE_YEAR,
   HEATMAP_MONTHS_SIX,
   HEATMAP_WAVE_ROW_LEAN_MS,
   HEATMAP_WEEKS_ONE_YEAR,
   buildHeatmapColorScale,
   buildHeatmapColorScaleFromStyles,
-  buildHeatmapFillScale,
+  buildHeatmapDayColumns,
   buildHeatmapLegendGradient,
   buildHeatmapQuarterSeparatorGroups,
   buildHeatmapRowOpacity,
@@ -994,6 +1166,7 @@ export {
   countHeatmapWeekDaysOnOrAfter,
   filterHeatmapColumns,
   findHeatmapColumnIndexForDate,
+  formatHeatmapDay,
   generateHeatmapSkeletonFromTarget,
   getCalendarQuarter,
   getCalendarQuarterStartDatesBetween,
@@ -1002,11 +1175,13 @@ export {
   getHeatmapColumnXOffset,
   getHeatmapContributionLevel,
   getHeatmapDayLabels,
+  getHeatmapLevel,
   getHeatmapPlotInnerWidth,
   getHeatmapSeparatorColumnIndices,
   getHeatmapSeparatorCount,
   getHeatmapSeparatorLineY,
   getHeatmapSeparatorX,
+  getHeatmapShade,
   getHeatmapTimeExtent,
   getHeatmapWeekCount,
   getHeatmapWeekStartAlignedToRange,
@@ -1021,14 +1196,15 @@ export {
   heatmapWaveDelayMs,
   inferHeatmapCalendarRangeStart,
   isHeatmapCalendar,
+  isHeatmapDayData,
   isHeatmapGhostBin,
   isHeatmapHoverEffectEnabled,
   isHeatmapLevelPattern,
   levelStylesFromColors,
+  parseHeatmapDay,
   regroupHeatmapWeeks,
   resolveHeatmapDisplayRange,
   resolveHeatmapHoverStyle,
-  resolveHeatmapLevelStyles,
   resolveHeatmapRowOpacity,
   resolveHeatmapSeparatorLayout,
   resolveHeatmapSeparatorStrokeDasharray,
@@ -1042,12 +1218,16 @@ export type {
   HeatmapBin,
   HeatmapCellAt,
   HeatmapColumn,
+  HeatmapDatum,
+  HeatmapDayColumnsOptions,
+  HeatmapDayData,
   HeatmapDisplayRange,
   HeatmapHoverStyleParams,
   HeatmapLevelColors,
   HeatmapLevelFillMode,
   HeatmapLevelStyle,
   HeatmapLevelStyles,
+  HeatmapMark,
   HeatmapRectCell,
   HeatmapSeparatorGradient,
   HeatmapSeparatorGradientStop,
@@ -1056,6 +1236,7 @@ export type {
   HeatmapSeparatorLayout,
   HeatmapSeparatorParsedConfig,
   HeatmapSeparatorStrokeStyle,
+  HeatmapSplit,
   HeatmapWaveTiming,
   HeatmapWeekRange,
   HeatmapWeekStartDay,

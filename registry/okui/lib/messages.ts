@@ -839,7 +839,7 @@ export type Messages = {
   heatmapChartHint: string;
   heatmapChartNeedsName: string;
   /** The color step of a day, from 0 to 4, said so that color is never the only signal. */
-  heatmapChartLevel: (level: number) => string;
+  heatmapChartLevel: (level: number, top: number) => string;
   heatmapChartAnnouncement: (
     weekday: string,
     date: string,
@@ -848,6 +848,7 @@ export type Messages = {
   ) => string;
   heatmapChartDateColumn: string;
   heatmapChartCountColumn: string;
+  heatmapChartValueColumn: string;
   /** Choropleth chart: the words of the map, its controls, its tooltip and what is read out. */
   choroplethChartRoleDescription: string;
   choroplethChartSummary: (count: number, formatted: string) => string;
@@ -1764,11 +1765,12 @@ export const en: Messages = {
   heatmapChartHint:
     "Use the arrow keys to move from day to day, Home and End to jump to the first and last day, and Escape to leave.",
   heatmapChartNeedsName: "A Heatmap chart needs a name: give it aria-label or aria-labelledby.",
-  heatmapChartLevel: (level) => `level ${enCount.format(level)} of 4`,
+  heatmapChartLevel: (level, top) => `level ${enCount.format(level)} of ${enCount.format(top)}`,
   heatmapChartAnnouncement: (weekday, date, contributions, level) =>
     `${weekday}, ${date}: ${contributions}, ${level}`,
   heatmapChartDateColumn: "Date",
   heatmapChartCountColumn: "Contributions",
+  heatmapChartValueColumn: "Value",
   ganttChartNeedsName: "A Gantt chart needs a name: give it aria-label or aria-labelledby.",
   ganttToday: "Today",
   ganttTodayBack: (label) => `${label}, back to today`,
@@ -2615,11 +2617,12 @@ export const ar: Messages = {
   heatmapChartHint:
     "استخدم مفاتيح الأسهم للتنقل من يوم إلى يوم، وHome وEnd للانتقال إلى اليوم الأول والأخير، وEscape للخروج.",
   heatmapChartNeedsName: "يحتاج مخطط الخريطة الحرارية إلى اسم: أعطه aria-label أو aria-labelledby.",
-  heatmapChartLevel: (level) => `المستوى ${arCount.format(level)} من 4`,
+  heatmapChartLevel: (level, top) => `المستوى ${arCount.format(level)} من ${arCount.format(top)}`,
   heatmapChartAnnouncement: (weekday, date, contributions, level) =>
     `${weekday}، ${date}: ${contributions}، ${level}`,
   heatmapChartDateColumn: "التاريخ",
   heatmapChartCountColumn: "المساهمات",
+  heatmapChartValueColumn: "القيمة",
   ganttChartNeedsName: "يحتاج مخطط جانت إلى اسم: أعطه aria-label أو aria-labelledby.",
   ganttToday: "اليوم",
   ganttTodayBack: (label) => `${label}، العودة إلى اليوم`,

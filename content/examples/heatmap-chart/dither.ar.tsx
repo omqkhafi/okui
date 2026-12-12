@@ -25,7 +25,7 @@ const data = Array.from({ length: 26 }, (_, week) => ({
 const tones = [0.25, 0.5, 0.75, 1];
 
 const levelStyles: HeatmapLevelStyles = [
-  HEATMAP_DEFAULT_LEVEL_STYLES[0],
+  HEATMAP_DEFAULT_LEVEL_STYLES[0]!,
   { color: "url(#heatmap-chart-dither-0)" },
   { color: "url(#heatmap-chart-dither-1)" },
   { color: "url(#heatmap-chart-dither-2)" },

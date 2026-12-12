@@ -6,12 +6,14 @@ import * as m from "motion/react-m";
 import * as React from "react";
 
 import { renderPatternPreset } from "@/components/okui/chart-patterns";
-import { useHeatmapInteractionOptional } from "@/components/okui/heatmap-chart";
+import {
+  HeatmapMarkPattern,
+  useHeatmapInteractionOptional,
+} from "@/components/okui/heatmap-chart-context";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   buildHeatmapColorScale,
   buildHeatmapLegendGradient,
-  getHeatmapContributionLevel,
   HEATMAP_DEFAULT_LEVEL_COLORS,
   type HeatmapLevelStyle,
   type HeatmapLevelStyles,
@@ -34,20 +36,31 @@ const defaultColorScale = buildHeatmapColorScale(HEATMAP_DEFAULT_LEVEL_COLORS);
 
 function HeatmapLegendSwatch({
   level,
+  levels = 5,
   style,
+  empty = style.color,
   cellSize,
   cornerRadius,
 }: {
   level: number;
+  /** How many levels the key has. */
+  levels?: number;
   style: HeatmapLevelStyle;
+  /** The color of the empty level, which a dither is drawn over. */
+  empty?: string;
   cellSize: number;
-  cornerRadius: number;
+  cornerRadius: number | string;
 }) {
   const id = `${React.useId()}-swatch-${level}`;
   const shell = { width: cellSize, height: cellSize, borderRadius: cornerRadius };
+  const marked = style.mark !== undefined && style.mark !== "none";
 
-  if (isHeatmapLevelPattern(style) && style.pattern) {
-    const pattern = renderPatternPreset(style.pattern, id, heatmapLevelPatternRenderOptions(style));
+  if (marked || (isHeatmapLevelPattern(style) && style.pattern)) {
+    const pattern = marked ? (
+      <HeatmapMarkPattern empty={empty} id={id} level={level} levels={levels} style={style} />
+    ) : (
+      renderPatternPreset(style.pattern!, id, heatmapLevelPatternRenderOptions(style))
+    );
     return (
       <span
         aria-hidden="true"
@@ -56,13 +69,7 @@ function HeatmapLegendSwatch({
       >
         <svg aria-hidden="true" className="block size-full" viewBox={`0 0 ${cellSize} ${cellSize}`}>
           {pattern ? <defs>{pattern}</defs> : null}
-          <rect
-            fill={pattern ? `url(#${id})` : style.color}
-            height={cellSize}
-            rx={cornerRadius}
-            ry={cornerRadius}
-            width={cellSize}
-          />
+          <rect fill={pattern ? `url(#${id})` : style.color} height={cellSize} width={cellSize} />
         </svg>
       </span>
     );
@@ -86,7 +93,7 @@ type SharedProps = {
   levelStyles: HeatmapLevelStyles;
   cellSize: number;
   gap: number;
-  cornerRadius: number;
+  cornerRadius: number | string;
   highlightedLevel: number | null;
   isDimming: boolean;
   inactiveOpacity: number;
@@ -114,8 +121,9 @@ function HeatmapLegendGradient({
   onLeave,
 }: SharedProps & { gradientSpan: number }) {
   const barWidth = gradientSpan * cellSize + (gradientSpan - 1) * gap;
-  const segmentWidth = barWidth / HEATMAP_LEGEND_LEVELS.length;
-  const radius = Math.min(cornerRadius, cellSize / 2);
+  const segmentWidth = barWidth / levelStyles.length;
+  const radius =
+    typeof cornerRadius === "number" ? Math.min(cornerRadius, cellSize / 2) : cornerRadius;
 
   return (
     <div
@@ -134,7 +142,7 @@ function HeatmapLegendGradient({
         style={{ borderRadius: radius, background: buildHeatmapLegendGradient(levelStyles) }}
         transition={HEATMAP_INACTIVE_TRANSITION}
       />
-      {HEATMAP_LEGEND_LEVELS.map((level, index) => {
+      {levelStyles.map((_, level) => {
         const isHighlighted = highlightedLevel === level;
         const hover = resolveHeatmapHoverStyle(isHighlighted, isDimming && !isHighlighted, {
           inactiveOpacity,
@@ -152,7 +160,7 @@ function HeatmapLegendGradient({
             onPointerEnter={() => onEnter(level)}
             onPointerLeave={onLeave}
             style={{
-              insetInlineStart: index * segmentWidth,
+              insetInlineStart: level * segmentWidth,
               width: segmentWidth,
               height: cellSize,
               cursor: isInteractive ? "pointer" : undefined,
@@ -175,8 +183,8 @@ type HeatmapLegendProps = {
   cellSize?: number;
   /** The space between swatches. 2 by default. */
   gap?: number;
-  /** The radius of a swatch's corners. 2 by default. */
-  cornerRadius?: number;
+  /** The radius of a swatch's corners: pixels, or a CSS length. 2 by default. */
+  cornerRadius?: number | string;
   /** Where it sits in its row. `end` by default. */
   align?: "start" | "center" | "end";
   /** Separate swatches, or one gradient bar. */
@@ -226,16 +234,11 @@ const HeatmapLegend = React.memo(function HeatmapLegend({
   const isInteractive = interactive ?? interaction != null;
   const levelStyles =
     levelStylesProp ??
-    levelStylesFromColors(
-      HEATMAP_LEGEND_LEVELS.map((level) => colorScale(level)) as unknown as Parameters<
-        typeof levelStylesFromColors
-      >[0],
-    );
+    levelStylesFromColors(HEATMAP_LEGEND_LEVELS.map((level) => colorScale(level)));
 
   const hovered = interaction?.hoveredLegendLevel ?? null;
   const tooltipData = interaction?.tooltipData ?? null;
-  const highlightedLevel =
-    hovered ?? (tooltipData ? getHeatmapContributionLevel(tooltipData.count) : null);
+  const highlightedLevel = hovered ?? tooltipData?.level ?? null;
   const hoverParams = { inactiveOpacity, inactiveScale, activeScale };
   const isDimming =
     isInteractive && highlightedLevel !== null && isHeatmapHoverEffectEnabled(hoverParams);
@@ -284,7 +287,7 @@ const HeatmapLegend = React.memo(function HeatmapLegend({
             <HeatmapLegendGradient {...shared} gradientSpan={gradientSpan} />
           ) : (
             <div className="flex items-center" style={{ gap }}>
-              {HEATMAP_LEGEND_LEVELS.map((level) => {
+              {levelStyles.map((style, level) => {
                 const isHighlighted = highlightedLevel === level;
                 const hover = resolveHeatmapHoverStyle(
                   isHighlighted,
@@ -307,8 +310,10 @@ const HeatmapLegend = React.memo(function HeatmapLegend({
                     <HeatmapLegendSwatch
                       cellSize={cellSize}
                       cornerRadius={cornerRadius}
+                      empty={levelStyles[0]!.color}
                       level={level}
-                      style={levelStyles[level]}
+                      levels={levelStyles.length}
+                      style={style}
                     />
                   </m.span>
                 );

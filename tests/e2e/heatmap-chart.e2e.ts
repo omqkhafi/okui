@@ -182,3 +182,108 @@ for (const locale of ["en", "ar"] as const) {
     });
   });
 }
+
+// A chart given a list of days and no children: each example is found by the file its code shows.
+for (const locale of ["en", "ar"] as const) {
+  const t = PAGES[locale];
+  const example = (page: Page, file: string) => {
+    const name = locale === "ar" ? `${file}.ar.tsx` : `${file}.tsx`;
+    return page.locator(".stage").filter({ has: page.locator(`[aria-label$=": ${name}"]`) });
+  };
+  const show = async (page: Page, file: string) => {
+    const stage = example(page, file);
+    await stage.scrollIntoViewIfNeeded();
+    const chart = stage.locator("[data-slot=heatmap-chart]").first();
+    await expect(cellsOf(chart).first()).toBeVisible();
+    return chart;
+  };
+
+  test.describe(`heatmap chart calendar (${locale})`, () => {
+    test.beforeEach(async ({ page }) => {
+      await page.clock.setFixedTime(new Date(2027, 0, 15));
+      await open(page, t.url);
+    });
+
+    test("with no children it draws the days, their names, the label and the key", async ({
+      page,
+    }) => {
+      const chart = await show(page, "calendar");
+      await expect(cellsOf(chart)).toHaveCount(365);
+      await expect(chart.locator("[data-slot=heatmap-chart-y-label]")).toHaveCount(7);
+      await expect(chart.locator("[data-slot=heatmap-chart-quarter]")).toHaveCount(4);
+      await expect(chart.locator("[data-slot=heatmap-chart-legend] [data-level]")).toHaveCount(5);
+      await chart.locator("[data-date='2026-03-18']").hover();
+      await expect(chart.locator("[data-slot=heatmap-chart-tooltip]")).toContainText("2026");
+    });
+
+    test("selectable days are buttons with one tab stop, moved between with the arrows", async ({
+      page,
+    }) => {
+      const chart = await show(page, "selectable");
+      const days = chart.locator("[data-slot=heatmap-chart-days] > [data-date]");
+      await expect(days).toHaveCount(181);
+      await expect(chart.locator("[data-slot=heatmap-chart-days] > [tabindex='0']")).toHaveCount(1);
+      const day = (date: string) =>
+        chart.locator(`[data-slot=heatmap-chart-days] > [data-date='${date}']`);
+      await day("2026-03-11").click();
+      await expect(day("2026-03-11")).toHaveAttribute("aria-pressed", "true");
+      await page.keyboard.press("ArrowDown");
+      await expect(day("2026-03-12")).toBeFocused();
+      await page.keyboard.press(locale === "ar" ? "ArrowLeft" : "ArrowRight");
+      await expect(day("2026-03-19")).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(day("2026-03-19")).toHaveAttribute("aria-pressed", "true");
+      await expect(day("2026-03-11")).toHaveAttribute("aria-pressed", "false");
+      await page.keyboard.press("Enter");
+      await expect(day("2026-03-19")).toHaveAttribute("aria-pressed", "false");
+      await page.keyboard.press("End");
+      await expect(day("2026-06-30")).toBeFocused();
+    });
+
+    test("a fixed cell size scrolls, and the weekday names stay where they are", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 600, height: 900 });
+      const chart = await show(page, "scroll");
+      const box = chart.locator("[data-slot=heatmap-chart-scroll] > .overflow-x-auto");
+      expect(await box.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeGreaterThan(
+        100,
+      );
+      const name = chart.locator("[data-slot=heatmap-chart-y-label]").first();
+      const before = (await name.boundingBox())!;
+      await box.evaluate((node, rtl) => node.scrollBy({ left: rtl ? -200 : 200 }), locale === "ar");
+      await expect
+        .poll(() => box.evaluate((node) => Math.abs(node.scrollLeft)))
+        .toBeGreaterThan(100);
+      expect((await name.boundingBox())!.x).toBeCloseTo(before.x, 0);
+    });
+
+    test("values are written in their days, and a function writes the label", async ({ page }) => {
+      const values = await show(page, "values");
+      await expect(values.locator("[data-slot=heatmap-chart-value]").first()).not.toBeEmpty();
+      const custom = await show(page, "tooltip-content");
+      await custom.locator("[data-date='2026-03-18']").hover();
+      await expect(custom.locator("[data-slot=heatmap-chart-tooltip]")).toBeVisible();
+    });
+
+    test("a diverging calendar colors the two sides apart and has no key", async ({ page }) => {
+      const chart = await show(page, "diverging");
+      const hues = await cellsOf(chart).evaluateAll(
+        (cells) => new Set(cells.map((cell) => getComputedStyle(cell).fill)).size,
+      );
+      expect(hues).toBeGreaterThan(5);
+      await expect(chart.locator("[data-slot=heatmap-chart-legend]")).toHaveCount(0);
+    });
+
+    test("it hydrates cleanly on a day the server did not build it", async ({ page }) => {
+      const problems: string[] = [];
+      page.on("pageerror", (error) => problems.push(error.message));
+      page.on("console", (message) => {
+        if (message.type() === "error") problems.push(message.text());
+      });
+      await open(page, t.url);
+      await show(page, "calendar");
+      expect(problems.filter((text) => /hydrat|#418|did not match/i.test(text))).toEqual([]);
+    });
+  });
+}

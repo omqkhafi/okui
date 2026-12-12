@@ -25,7 +25,7 @@ import { WorksWith } from "./works-with";
 // The examples on the wall, in order, each with the page it comes from, how many of the twelve
 // columns it takes and whether it is two rows tall. They are the files the docs run.
 const WALL: [name: string, path: string, span: WallCell["span"], tall?: boolean][] = [
-  ["heatmap/overview", "/docs/components/heatmap", 8],
+  ["heatmap-chart/calendar", "/docs/components/heatmap-chart", 8],
   ["calendar/basic", "/docs/components/calendar", 4, true],
   ["confirm-morph/overview", "/docs/components/confirm-morph", 4],
   ["slider/overview-wave", "/docs/components/slider", 4],

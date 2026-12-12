@@ -9,14 +9,14 @@ status: beta
 item: matrix-chart
 example: matrix-chart/overview
 related:
-  - /docs/components/heatmap
+  - /docs/components/heatmap-chart
   - /docs/components/card
   - /docs/components/badge
 ---
 
 ## Usage {/* #usage */}
 
-A Matrix Chart shows a value for each cell as a color, so patterns show before any number is read. It draws a grid of rows and columns: the months of a fund across the years, orders by weekday and week, a score by hour. The last column can hold a total for each row, and the row and the column under the pointer stay clear while the rest dim. Use it when the shape of the data matters more than each figure. For a year of days drawn as weeks, use a [Heatmap](/docs/components/heatmap). To show one figure, use a [Badge](/docs/components/badge) or text.
+A Matrix Chart shows a value for each cell as a color, so patterns show before any number is read. It draws a grid of rows and columns: the months of a fund across the years, orders by weekday and week, a score by hour. The last column can hold a total for each row, and the row and the column under the pointer stay clear while the rest dim. Use it when the shape of the data matters more than each figure. For a year of days drawn as weeks, use a [Heatmap Chart](/docs/components/heatmap-chart). To show one figure, use a [Badge](/docs/components/badge) or text.
 
 Installing Matrix Chart also installs Foundation, Feedback and Heat, a small `lib/okui/heat.ts` that works out the colors, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `matrix.tsx`.
 
@@ -57,21 +57,21 @@ The props of Matrix Chart.
 | `negativeTone`    | `HeatTone`                                | `"rose"`                             | With `diverging`, the color below zero.                                                                                                            |
 | `shape`           | `"square" \| "rounded" \| "circle"`       | `"rounded"`                          | The shape of a cell: sharp corners, the theme's own small radius, or fully round.                                                                  |
 | `gap`             | `number`                                  | `4`                                  | The space between cells, in pixels.                                                                                                                |
-| `max`             | `number`                                  | the largest                          | The size that takes the darkest shade. Set it to compare two heatmaps on one scale.                                                                |
+| `max`             | `number`                                  | the largest                          | The size that takes the darkest shade. Set it to compare two charts on one scale.                                                                  |
 | `showValues`      | `boolean \| number`                       | `false`                              | Writes the value in its cell: every cell with `true`, or those at or above the size you give.                                                      |
 | `format`          | `(value) => string`                       | a number                             | How a value is written in a cell's name and in the label.                                                                                          |
 | `formatCell`      | `(value) => string`                       | `format`                             | How a value is written inside a cell.                                                                                                              |
 | `tooltip`         | `boolean`                                 | `true`                               | A label above the cell under the pointer or focus.                                                                                                 |
 | `activeScale`     | `number`                                  | `1.1`                                | How much the cell under the pointer grows, 1 for not at all.                                                                                       |
 | `inactiveOpacity` | `number`                                  | `0.35`                               | How faint the other cells go while one is under the pointer or focus. The row and column under the pointer stay clear.                             |
-| `loading`         | `boolean`                                 | `false`                              | Shows a pulsing placeholder in place of the data and marks the heatmap busy.                                                                       |
+| `loading`         | `boolean`                                 | `false`                              | Shows a pulsing placeholder in place of the data and marks the chart busy.                                                                         |
 | `loadingLabel`    | `ReactNode \| false`                      | Loading                              | What the placeholder says over the grid, and `false` for nothing.                                                                                  |
 | `selectable`      | `boolean`                                 | `false`                              | Makes the cells buttons, one of which can be chosen.                                                                                               |
 | `value`           | `{ row: string; column: number } \| null` | none                                 | The chosen cell. Use it with `onValueChange`.                                                                                                      |
 | `defaultValue`    | `{ row: string; column: number } \| null` | `null`                               | The cell chosen at the start.                                                                                                                      |
 | `onValueChange`   | `(value) => void`                         | none                                 | Called with the chosen cell, or `null` when it is pressed again.                                                                                   |
 | `locale`          | `string`                                  | the page's                           | The language of the names, the dates and the numbers.                                                                                              |
-| `aria-label`      | `string`                                  | none                                 | Names the heatmap. Give it, or `aria-labelledby`, so a screen reader knows what it shows.                                                          |
+| `aria-label`      | `string`                                  | none                                 | Names the chart. Give it, or `aria-labelledby`, so a screen reader knows what it shows.                                                            |
 | `className`       | `string`                                  | none                                 | Classes for the root.                                                                                                                              |
 
 </PropsTable>
@@ -166,6 +166,6 @@ Pass showValues. True writes every cell, and a number writes only the cells at o
 
 Pass selectable. The cells become buttons, one is chosen at a time, and onValueChange receives the row id and the column index.
 
-### Should I use a Matrix Chart or a Heatmap? {/* #faq-6 */}
+### Should I use a Matrix Chart or a Heatmap Chart? {/* #faq-6 */}
 
-Use a Heatmap for days: a year of activity drawn as weeks. Use a Matrix Chart for any other grid of values, such as returns by month and year or activity by hour and weekday.
+Use a Heatmap Chart for days: a year of activity drawn as weeks. Use a Matrix Chart for any other grid of values, such as returns by month and year or activity by hour and weekday.

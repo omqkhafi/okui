@@ -19,12 +19,12 @@ const data = Array.from({ length: 52 }, (_, week) => ({
 
 const weekendOpacity = buildHeatmapRowOpacity((row) => row >= 5, 0.35);
 
-// تبقى البيانات تبدأ بالأحد، وweekStartDay يدوّر الصفوف المرسومة.
+// تبقى البيانات تبدأ بالأحد، وweekStartsOn يدوّر الصفوف المرسومة.
 export default function HeatmapChartMondayFirstExample() {
   return (
     <HeatmapChart
       data={data}
-      weekStartDay={1}
+      weekStartsOn={1}
       aria-label="المساهمات من الاثنين مع تخفيف نهاية الأسبوع"
     >
       <HeatmapCells rowOpacity={weekendOpacity} />
