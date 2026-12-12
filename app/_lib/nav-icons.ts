@@ -27,6 +27,7 @@ import {
   Download01Icon,
   FileUploadIcon,
   FlowConnectionIcon,
+  GaugeIcon,
   FolderTreeIcon,
   ChartColumnIcon,
   PieChart01Icon,
@@ -145,6 +146,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/radar-chart": ChartRadarIcon,
   "/docs/components/radial-chart": ChartRoseIcon,
   "/docs/components/ring-chart": ChartRingIcon,
+  "/docs/components/gauge-chart": GaugeIcon,
   "/docs/components/sankey-chart": FlowConnectionIcon,
   // Feedback
   "/docs/components/skeleton": LayoutListIcon,

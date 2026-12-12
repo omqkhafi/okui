@@ -108,6 +108,11 @@ jobs:
             label: radial-chart, ring-chart
             dev: "off"
             files: tests/e2e/radial-chart.e2e.ts tests/e2e/ring-chart.e2e.ts
+          # gauge-chart (not yet timed)
+          - id: gauge-chart
+            label: gauge-chart
+            dev: "off"
+            files: tests/e2e/gauge-chart.e2e.ts
           # tooltip 251, avatar 74, badge 47, loader 35
           - id: tooltip-avatar
             label: tooltip, avatar
