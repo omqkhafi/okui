@@ -4,8 +4,10 @@
 import * as React from "react";
 
 import { ChartPortal, useChart, useChartExtent } from "@/components/okui/chart";
+import { renderPatternPreset } from "@/components/okui/chart-patterns";
 import { Line, type LineProps } from "@/components/okui/line-chart";
 import { areaPath, DEFAULT_Y_AXIS_ID } from "@/lib/okui/chart-core";
+import type { PatternPresetId } from "@/lib/okui/chart-fills";
 import { useArmed, usePrefersReducedMotion } from "@/lib/okui/chart-motion";
 
 type TerminalMarkerProps = {
@@ -101,6 +103,12 @@ type ProjectionLineProps = Omit<
   strokeDasharray?: string;
   /** The color the forecast turns into as it runs to the horizon, with the dot there. The line keeps its color without it. */
   endColor?: string;
+  /** `gradient` runs the line from `gradientStart` to `gradientEnd`, as `endColor` does from the line's color. */
+  strokeStyle?: "solid" | "gradient";
+  /** The color where a gradient starts. The color of the line by default. */
+  gradientStart?: string;
+  /** The color where a gradient ends. */
+  gradientEnd?: string;
   /** A dot where the forecast ends, at the horizon. On by default. */
   showEndMarker?: boolean;
   /** The radius of that dot. It is 4.25 by default. */
@@ -115,6 +123,10 @@ type ProjectionLineProps = Omit<
   areaOpacity?: number;
   /** Fades the fill out over the bottom share of its height, 0 to 100. It is 100 for `gradient` and 0 otherwise. */
   areaFadeBottom?: number;
+  /** The preset of a `pattern` fill. `diagonal-up` by default. */
+  areaPattern?: PatternPresetId;
+  /** How large the pattern is drawn. It is 1.5 by default. */
+  areaPatternScale?: number;
   /** The opacity of a wash that fades out under a `pattern`. It is 0 by default. */
   areaPatternTint?: number;
   /** A goal: a dashed line across the plot at this value, and a ring where the forecast crosses it. The y axis grows to hold it. */
@@ -129,6 +141,10 @@ type ProjectionLineProps = Omit<
   showTargetMarker?: boolean;
   /** Dashed vertical guides at the hand-off and at the crossing of the goal. Off by default. */
   showGuides?: boolean;
+  /** The color of the guides. The muted text color by default. */
+  guideStroke?: string;
+  /** The opacity of the guides. It is 0.35 by default. */
+  guideStrokeOpacity?: number;
   /** Writes the value at the horizon above the end dot. Off by default. */
   showEndLabel?: boolean;
   /** How that value is written. The chart's number format by default. */
@@ -150,6 +166,8 @@ function ProjectionExtras({
   areaColor,
   areaOpacity,
   areaFadeBottom,
+  areaPattern = "diagonal-up",
+  areaPatternScale = 1.5,
   areaPatternTint = 0,
   target,
   targetStroke = "var(--muted-foreground)",
@@ -157,6 +175,8 @@ function ProjectionExtras({
   targetStrokeOpacity = 0.6,
   showTargetMarker = true,
   showGuides = false,
+  guideStroke = "var(--muted-foreground)",
+  guideStrokeOpacity = 0.35,
   showEndLabel = false,
   formatEndLabel,
   endLabelColor,
@@ -166,6 +186,8 @@ function ProjectionExtras({
   | "areaColor"
   | "areaOpacity"
   | "areaFadeBottom"
+  | "areaPattern"
+  | "areaPatternScale"
   | "areaPatternTint"
   | "target"
   | "targetStroke"
@@ -173,6 +195,8 @@ function ProjectionExtras({
   | "targetStrokeOpacity"
   | "showTargetMarker"
   | "showGuides"
+  | "guideStroke"
+  | "guideStrokeOpacity"
   | "showEndLabel"
   | "formatEndLabel"
   | "endLabelColor"
@@ -218,8 +242,8 @@ function ProjectionExtras({
   );
   const label = showEndLabel ? (formatEndLabel ?? formatters.number)(rows.at(-1)!.value) : null;
   const guide = {
-    stroke: "var(--muted-foreground)",
-    strokeOpacity: 0.35,
+    stroke: guideStroke,
+    strokeOpacity: guideStrokeOpacity,
     strokeDasharray: "3 3",
   } as const;
   const fadeId = `${id}-fade`;
@@ -254,15 +278,10 @@ function ProjectionExtras({
           ) : null}
           {areaFill === "pattern" ? (
             <>
-              <pattern
-                id={patternId}
-                width={6}
-                height={6}
-                patternUnits="userSpaceOnUse"
-                patternTransform="rotate(45)"
-              >
-                <line x1={0} y1={0} x2={0} y2={6} stroke={paint} strokeWidth={1} />
-              </pattern>
+              {renderPatternPreset(areaPattern, patternId, {
+                color: paint,
+                scale: areaPatternScale,
+              })}
               {areaPatternTint > 0 ? (
                 <linearGradient
                   id={`${fillId}-tint`}
@@ -373,7 +392,10 @@ function ProjectionExtras({
 function ProjectionLine({
   strokeDasharray = "1 4",
   strokeWidth = 2,
-  endColor,
+  endColor: endColorProp,
+  strokeStyle = "solid",
+  gradientStart,
+  gradientEnd,
   showEndMarker = true,
   endMarkerRadius = 4.25,
   endMarkerFill,
@@ -381,6 +403,8 @@ function ProjectionLine({
   areaColor,
   areaOpacity,
   areaFadeBottom,
+  areaPattern,
+  areaPatternScale,
   areaPatternTint,
   target,
   targetStroke,
@@ -388,11 +412,18 @@ function ProjectionLine({
   targetStrokeOpacity,
   showTargetMarker,
   showGuides,
+  guideStroke,
+  guideStrokeOpacity,
   showEndLabel,
   formatEndLabel,
   endLabelColor,
   ...line
 }: ProjectionLineProps) {
+  const endColor =
+    endColorProp ??
+    (strokeStyle === "gradient"
+      ? (gradientEnd ?? "var(--ok-series-5, var(--chart-5))")
+      : undefined);
   const extras =
     (areaFill && areaFill !== "none") || target !== undefined || showGuides || showEndLabel;
   return (
@@ -406,6 +437,8 @@ function ProjectionLine({
           areaColor={areaColor}
           areaOpacity={areaOpacity}
           areaFadeBottom={areaFadeBottom}
+          areaPattern={areaPattern}
+          areaPatternScale={areaPatternScale}
           areaPatternTint={areaPatternTint}
           target={target}
           targetStroke={targetStroke}
@@ -413,6 +446,8 @@ function ProjectionLine({
           targetStrokeOpacity={targetStrokeOpacity}
           showTargetMarker={showTargetMarker}
           showGuides={showGuides}
+          guideStroke={guideStroke}
+          guideStrokeOpacity={guideStrokeOpacity}
           showEndLabel={showEndLabel}
           formatEndLabel={formatEndLabel}
           endLabelColor={endLabelColor}
@@ -423,7 +458,7 @@ function ProjectionLine({
         curve="linear"
         strokeWidth={strokeWidth}
         strokeDasharray={strokeDasharray === "none" ? undefined : strokeDasharray}
-        strokeGradient={endColor ? ["", endColor] : undefined}
+        strokeGradient={endColor ? [gradientStart ?? "", endColor] : undefined}
         strokeGradientSpan="series"
       />
       {showEndMarker ? (

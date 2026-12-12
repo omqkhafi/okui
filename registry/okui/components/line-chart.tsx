@@ -56,6 +56,8 @@ type LineProps = {
   /** The y axis it is drawn on, as for a chart with two scales. `start` by default. */
   yAxisId?: string;
   strokeWidth?: number;
+  /** The opacity of the line, from 0 to 1. */
+  strokeOpacity?: number;
   /** The shape between points: a name, or any d3 curve. `monotone` by default. */
   curve?: Curve;
   /** Joins across a row that has no value. With `false` the line is broken there. On by default. */
@@ -132,6 +134,7 @@ function Line({
   color,
   yAxisId = DEFAULT_Y_AXIS_ID,
   strokeWidth = 2,
+  strokeOpacity,
   curve,
   connectNulls = true,
   strokeDasharray,
@@ -329,6 +332,7 @@ function Line({
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeDasharray={strokeDasharray}
+            strokeOpacity={strokeOpacity}
           />
           {dashed ? (
             <path
@@ -339,6 +343,7 @@ function Line({
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeDasharray={dashArray}
+              strokeOpacity={strokeOpacity}
             />
           ) : null}
         </g>

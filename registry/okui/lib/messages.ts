@@ -710,6 +710,8 @@ export type Messages = {
   /** What a chart says when it has no rows. */
   chartNoData: string;
   /** What a chart says for a point that has no value. */
+  /** Under the first notes of a tooltip, when there are more. */
+  chartMoreNotes: (count: number) => string;
   chartNoValue: string;
   /** The word that names a chart to a screen reader, as its role description. */
   chartRoleDescription: string;
@@ -1577,6 +1579,7 @@ export const en: Messages = {
   chartLoading: "Loading the chart",
   chartNoData: "No data to show",
   chartNoValue: "No value",
+  chartMoreNotes: (count) => `+${count} more`,
   chartRoleDescription: "chart",
   chartDataTableCaption: "The data of this chart",
   chartSummary: (name, series, points, from, to) =>
@@ -2358,6 +2361,7 @@ export const ar: Messages = {
   chartLoading: "جارٍ تحميل الرسم البياني",
   chartNoData: "لا بيانات للعرض",
   chartNoValue: "لا قيمة",
+  chartMoreNotes: (count) => `+${count} أخرى`,
   chartRoleDescription: "رسم بياني",
   chartDataTableCaption: "بيانات هذا الرسم البياني",
   chartSummary: (name, series, points, from, to) =>

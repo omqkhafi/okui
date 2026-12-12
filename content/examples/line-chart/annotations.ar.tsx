@@ -28,7 +28,7 @@ export default function LineChartAnnotationsExample() {
     <LineChart data={days} aria-label="حركة الزيارات">
       <Grid />
       <Line dataKey="visits" label="الزيارات" />
-      <ChartCallout dataKey="visits" at={29} atIndex label="أفضل يوم" />
+      <ChartCallout dataKey="visits" x={days[29]!.date} label="أفضل يوم" />
       <ChartMarkers items={markers} />
       <XAxis />
       <YAxis />
