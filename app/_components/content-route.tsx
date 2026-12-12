@@ -13,6 +13,7 @@ import { alternateLanguages, routeOf } from "../_lib/routes";
 import { ServerLook } from "../_lib/server-look";
 import { REPO_URL } from "../_lib/site";
 import { HomePage } from "./home/home-page";
+import { ServedScript } from "./served-script";
 import { DocPage } from "./layout/doc-page";
 import { SearchTrigger } from "./layout/search";
 import { SiteFrame } from "./layout/site-frame";
@@ -56,7 +57,7 @@ export async function ContentRoute({ locale, params }: RouteProps & { locale: Lo
   if (!look) return view;
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: servedScript(look) }} />
+      <ServedScript code={servedScript(look)} />
       <ServerLook look={look}>{view}</ServerLook>
     </>
   );
