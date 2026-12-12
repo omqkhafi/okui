@@ -230,18 +230,37 @@ describe("source rules", () => {
     expect(soft).toContain('data-look="soft"');
     expect(soft).toContain("bg-muted");
     expect(soft).toContain("border-transparent");
-    expect(soft).not.toContain("shadow-xs");
+    // A soft surface has no edge, but it is lifted and lit like every soft surface.
+    expect(soft).toContain("shadow-xs");
+    expect(soft).toContain("inset-shadow-lit");
+    expect(soft).not.toContain("inset-shadow-lit-bordered");
     const bare = under("bare", "outline");
     expect(bare).toContain("bg-transparent");
     expect(bare).not.toContain("bg-card");
+    expect(bare).not.toContain("inset-shadow-lit");
     expect(under("soft", "default")).not.toContain("data-look");
     expect(under("soft", "default")).toContain("bg-primary");
   });
 
-  test("the outline variant is the outline look of a field: hairline, card fill, light shadow", () => {
+  test("the outline variant is the outline look of a field: hairline, card fill, and flat", () => {
     const html = renderToStaticMarkup(<Button variant="outline">Save</Button>);
-    for (const name of ["border-border", "bg-card", "shadow-xs"]) expect(html).toContain(name);
+    for (const name of ["border-border", "bg-card"]) expect(html).toContain(name);
+    expect(html).not.toContain("shadow-xs");
+    expect(html).not.toContain("inset-shadow-lit");
     expect(html).not.toContain("border-strong");
+  });
+
+  test("a filled button has depth with the soft look, or when the look asks for it", () => {
+    const filled = (variant: "outline" | "soft", depth?: boolean) =>
+      renderToStaticMarkup(
+        <FieldLookProvider variant={variant} depth={depth}>
+          <Button>Save</Button>
+        </FieldLookProvider>,
+      );
+    expect(filled("soft")).toContain("shadow-xs inset-shadow-lit");
+    expect(filled("outline")).not.toContain("inset-shadow-lit");
+    expect(filled("outline", true)).toContain("shadow-xs inset-shadow-lit");
+    expect(filled("soft", false)).not.toContain("inset-shadow-lit");
   });
 
   test("starts with SPDX and keeps the adapted MIT notice", () => {

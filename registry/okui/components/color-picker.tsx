@@ -32,7 +32,7 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { fieldClass, inputGroupVariants, GROUP_VARIANT } from "@/components/okui/input";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { BARE_CONTROL, GROUP_FOCUS } from "@/lib/okui/control";
 import { cn } from "@/lib/utils";
@@ -825,7 +825,7 @@ function ColorPicker({
   ...props
 }: ColorPickerProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const name = ariaLabel ?? label ?? messages.colorPicker;
   const [own] = React.useState(() => createColorPickerController());
   const picker = controller ?? own;
@@ -1144,7 +1144,7 @@ function ColorPicker({
             sideOffset={side === "top" || side === "bottom" ? -(head + 2) : 8}
             collisionPadding={8}
             aria-label={name}
-            className={cn(POPUP, POPUP_VARIANT[variant], SIZE[size])}
+            className={cn(POPUP, POPUP_VARIANT[variant], depth && LIT_EDGE[variant], SIZE[size])}
           >
             {panel}
           </PopoverContent>

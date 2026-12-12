@@ -66,6 +66,8 @@ function initLook(a: InitArgs) {
     const variant =
       a.variants.indexOf(s.variant as string) >= 0 ? (s.variant as string) : a.defaults.variant;
     const ring = s.ring === true;
+    const depth = typeof s.depth === "boolean" ? s.depth : variant === "soft";
+    const flipped = depth !== (variant === "soft");
     let base = a.bases.indexOf(s.base as string) >= 0 ? (s.base as string) : a.defaults.base;
     const accent = a.accents.indexOf(s.accent as string) >= 0 ? (s.accent as string) : "";
     let tint = "";
@@ -96,6 +98,7 @@ function initLook(a: InitArgs) {
       radius !== a.defaults.radius ||
       variant !== a.defaults.variant ||
       ring ||
+      flipped ||
       colors;
 
     const d = root.dataset;
@@ -103,15 +106,16 @@ function initLook(a: InitArgs) {
     d.pvRadius = radius === a.defaults.radius ? "" : String(a.radii[radius]);
     d.pvVariant = variant;
     d.pvRing = ring ? "" : "off";
+    d.pvDepth = depth && variant !== "bare" ? "" : "off";
     if (colors) d.pvColors = "";
     if (mode) d.pvMode = mode;
     if (dir) d.pvDir = dir;
     if (stale || mode || dir) d.pvApply = "";
-    // What the server has to draw: the field variant and the focus ring. `want` is the stored look's
+    // What the server has to draw: the field variant, the focus ring and the depth. `want` is the stored look's
     // code, `data-pv-stale` says the page was drawn in another one (see `resolveServed`). The
     // look-keyed pages (look-cookie.ts) are drawn from the cookie, so keep it in step with the
     // storage for a reader whose cookie is missing or old.
-    const want = variant + "." + (ring ? 1 : 0);
+    const want = variant + "." + (ring ? 1 : 0) + (flipped ? "." + (depth ? 1 : 0) : "");
     d.pvWant = want;
     if (want !== a.defaultCode) d.pvStale = "";
     const cm = document.cookie.match(new RegExp("(?:^|; )" + a.cookie + "=([^;]*)"));
@@ -124,6 +128,7 @@ function initLook(a: InitArgs) {
     const words = [shape, variant];
     if (radius !== a.defaults.radius) words.push(radius);
     if (ring) words.push("ring");
+    if (flipped) words.push(depth ? "depth" : "flat");
     const hue = accent || (tint || color ? "custom" : base !== a.defaults.base ? base : "");
     if (hue) words.push(hue);
     d.pvLook = words.join(", ");
@@ -162,9 +167,11 @@ function patchLook() {
       for (let j = 0; j < roles.length; j++) {
         const role = roles[j];
         if (role === "shape" && d.pvShape) el.setAttribute("data-ok-shape", d.pvShape);
-        else if (role === "variant" && d.pvVariant)
+        else if (role === "variant" && d.pvVariant) {
           el.setAttribute("data-look-variant", d.pvVariant);
-        else if (role === "radius" && d.pvRadius) {
+          if (d.pvDepth === "") el.setAttribute("data-look-depth", "");
+          else el.removeAttribute("data-look-depth");
+        } else if (role === "radius" && d.pvRadius) {
           el.style.setProperty("--ok-radius", d.pvRadius + "rem");
         } else if (role === "colors" && d.pvColors !== undefined)
           el.setAttribute("data-ok-colors", "");

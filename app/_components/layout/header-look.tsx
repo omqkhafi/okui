@@ -3,7 +3,12 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-import { DEFAULT_RADIUS, RADIUS_REM, usePreviewSettings } from "../../_lib/preview-settings";
+import {
+  DEFAULT_RADIUS,
+  RADIUS_REM,
+  depthAttr,
+  usePreviewSettings,
+} from "../../_lib/preview-settings";
 
 // How far the page must move before the header lets go of the top edge, in px. The guard below is
 // this tall, so the header floats the moment the guard is no longer in view.
@@ -57,6 +62,7 @@ export function HeaderLook({ children }: { children: ReactNode }) {
         data-pv="shape variant radius"
         data-ok-shape={settings.shape}
         data-look-variant={settings.variant}
+        data-look-depth={depthAttr(settings.variant, settings.depth)}
         suppressHydrationWarning
         style={
           settings.radius === DEFAULT_RADIUS

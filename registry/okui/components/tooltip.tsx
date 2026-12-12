@@ -130,7 +130,7 @@ function TooltipContent({
       sideOffset={sideOffset}
       collisionPadding={collisionPadding}
       className={cn(
-        "ok-popup ok-text m-0 w-fit max-w-xs overflow-visible rounded-(--ok-radius-surface) border-0 bg-foreground px-3 py-1.5 text-xs text-balance text-background",
+        "ok-popup ok-text m-0 w-fit max-w-xs overflow-visible rounded-(--ok-radius-surface) border-0 bg-foreground px-3 py-1.5 text-xs text-balance text-background shadow-sm",
         className,
       )}
     >

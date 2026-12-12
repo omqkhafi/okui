@@ -23,7 +23,12 @@ import * as React from "react";
 import { Button, buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
-import { SURFACE_LOOK, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import {
+  SURFACE_LOOK,
+  useFieldLook,
+  type FieldVariant,
+  SURFACE_DEPTH,
+} from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import type { CalendarSystemName } from "@/lib/okui/calendar-system";
 import { SIZE, SelectionGlide, dayMarks, type CalendarSize } from "@/lib/okui/calendar-look";
@@ -304,9 +309,9 @@ function Calendar({
   ...props
 }: CalendarProps) {
   const language = useLocale();
-  const look = useFieldLook({ variant }).variant;
+  const { variant: look, depth } = useFieldLook({ variant });
   const [own] = React.useState(() => createCalendarController());
-  const surface = bare ? undefined : cn(SURFACE, SURFACE_LOOK[look]);
+  const surface = bare ? undefined : cn(SURFACE, SURFACE_LOOK[look], depth && SURFACE_DEPTH[look]);
   // Choosing a day answers with a sound if the page has a provider.
   const handleValueChange = useSelectFeedback(
     props.onValueChange as ((...args: unknown[]) => unknown) | undefined,

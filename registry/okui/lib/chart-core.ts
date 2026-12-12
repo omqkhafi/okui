@@ -872,7 +872,7 @@ function seriesDash(index: number): string | undefined {
 // Everything a chart floats above its plot (the tooltip card, a callout, a marker's note) wears one
 // surface, the one of the library's Popover and Menu: the popover fill and text, the corner of the
 // theme's surfaces and the strong edge, then the look of the page's fields on top. `soft` drops the
-// edge for a deeper shadow with the lit rim `ok-lit` adds in dark, and `bare` keeps the fill and
+// edge for a deeper shadow and the lit edges of a soft surface, and `bare` keeps the fill and
 // drops the edge and the shadow. Colors are tokens only, so mode, accent and Preview settings reach
 // it. Written out in full here, once: Tailwind reads the source.
 // The card takes the width of its text up to 24rem (and never past the viewport), then the text goes
@@ -885,7 +885,7 @@ const CHART_FLOAT_TEXT = "min-w-0 text-pretty [overflow-wrap:anywhere]";
 const CHART_FLOAT_VALUE = "shrink-0 whitespace-nowrap";
 const CHART_FLOAT_LOOK = {
   outline: "border-(--ok-edge) bg-(color:--chart-tooltip-background,var(--popover)) shadow-md",
-  soft: "ok-lit border-transparent bg-(color:--chart-tooltip-background,var(--popover)) shadow-lg",
+  soft: "border-transparent bg-(color:--chart-tooltip-background,var(--popover)) shadow-lg",
   bare: "border-transparent bg-(color:--chart-tooltip-background,var(--popover)) shadow-none",
 } as const;
 // The chip a chart sets on an axis (the date under the crosshair): the inverse pair of the theme, as

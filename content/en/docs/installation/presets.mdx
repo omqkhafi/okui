@@ -10,7 +10,7 @@ related:
   - /docs/themes
 ---
 
-Preview settings on this site let you try a look on every page: the shape, the radius, the look of the text fields, the focus ring, and the base and accent colors. A preset is those choices as one short code. Give the code to `init` and a project starts with the same look. The color mode and the direction are also in Preview settings, but they are not part of a preset: they are how you view the site, and your project sets them itself.
+Preview settings on this site let you try a look on every page: the shape, the radius, the look of the text fields, the focus ring, the depth, and the base and accent colors. A preset is those choices as one short code. Give the code to `init` and a project starts with the same look. The color mode and the direction are also in Preview settings, but they are not part of a preset: they are how you view the site, and your project sets them itself.
 
 ## What a preset holds {/* #contents */}
 
@@ -22,6 +22,7 @@ Preview settings on this site let you try a look on every page: the shape, the r
 | Radius     | small, medium, large, extra large                                | `--ok-radius`, in your global CSS                       |
 | Variant    | outline, soft, bare                                              | the default look of the text fields, `lib/okui/look.ts` |
 | Focus ring | off, on                                                          | the same file                                           |
+| Depth      | on, off; by itself only `soft` has it                            | the same file                                           |
 | Base       | one of nine bases, or a tint of your own                         | the base theme                                          |
 | Accent     | one of seventeen accents, the base's own, or a color of your own | the accent theme                                        |
 
@@ -64,7 +65,7 @@ The look of a single field can still be set on the field with `variant` and `foc
 
 A code is a version digit, the choices packed into a few letters and digits, and a check character at the end. The defaults are `10003k`, six characters. A tint of your own adds three characters and a color of your own adds five, so a code is never longer than fourteen. The check character catches a mistyped character, and a code that fails it, or has a version this site does not know, is refused with the reason, in the settings and by the address (a 400 answer).
 
-The version is the first digit. A new option never changes the meaning of an existing code: it gets a new version, and the old codes keep working.
+The version is the first digit. A new option never changes the meaning of an existing code: it gets a new version, and the old codes keep working. A code starts with `2` when its depth is not the variant's own, and the rest of it reads as in version `1`.
 
 ## FAQ {/* #faq */}
 

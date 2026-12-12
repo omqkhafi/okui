@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The look the Create page builds, as one short code and as the address of the page. The code is
 // what `shadcn init` takes as `--preset`, so it holds only the choices about how OKUI looks:
-// variant, shape, radius, focus ring, base and accent (a list color or one of your own). The color
+// variant, shape, radius, focus ring, depth, base and accent (a list color or one of your own). The color
 // mode and the direction only change how the preview is shown, so they are not in it: they are
 // view state, with the width, and live in the address beside the code (`?mode=dark&dir=rtl`). A
 // code made before that split may still carry them; the preset module ignores them. Nothing here
@@ -27,14 +27,14 @@ import {
 
 export type CreateLook = Pick<
   PreviewSettings,
-  "variant" | "shape" | "radius" | "ring" | "base" | "accent" | "tint" | "color"
+  "variant" | "shape" | "radius" | "ring" | "depth" | "base" | "accent" | "tint" | "color"
 >;
 
 export const SHAPES: readonly Shape[] = ["sharp", "rounded", "pill"];
 
 export function lookOf(settings: PreviewSettings): CreateLook {
-  const { variant, shape, radius, ring, base, accent, tint, color } = settings;
-  return { variant, shape, radius, ring, base, accent, tint, color };
+  const { variant, shape, radius, ring, depth, base, accent, tint, color } = settings;
+  return { variant, shape, radius, ring, depth, base, accent, tint, color };
 }
 
 export const DEFAULT_LOOK: CreateLook = lookOf(DEFAULT_SETTINGS);

@@ -27,6 +27,7 @@ import {
   type ListData,
   type SelectVariant,
 } from "@/components/okui/select";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import type { FieldSize } from "@/lib/okui/date-field";
 import { useFeedback, useOpenFeedback } from "@/lib/okui/feedback";
@@ -139,7 +140,7 @@ const ROOT = [
   "[--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px]",
   "overflow-visible p-0",
   "data-[presentation=popover]:w-[max(var(--anchor-width),min(var(--morph-panel,17rem),calc(100vw-2rem)))]",
-  "data-[presentation=popover]:rounded-none data-[presentation=popover]:border-0 data-[presentation=popover]:bg-transparent data-[presentation=popover]:shadow-none data-[presentation=popover]:outline-none",
+  "data-[presentation=popover]:rounded-none data-[presentation=popover]:border-0 data-[presentation=popover]:bg-transparent data-[presentation=popover]:shadow-none data-[presentation=popover]:inset-shadow-none data-[presentation=popover]:outline-none",
   "data-ending-style:opacity-0",
   "[--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-hw:100%] [--m-hp:var(--morph-pad)] [--m-r:var(--ok-radius-surface)]",
   "[&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--morph-r)] [&:is([data-starting-style],[data-ending-style])]:[--m-hw:var(--anchor-width)]",
@@ -451,6 +452,7 @@ function MorphSelect({
   className,
   emptyLabel,
 }: MorphSelectProps) {
+  const { depth } = useFieldLook({ variant });
   const messages = useMessages();
   const model = React.useMemo(() => buildModel(items), [items]);
   const search = searchable === "auto" ? model.options.length > PAGE : searchable;
@@ -596,6 +598,7 @@ function MorphSelect({
                 className={cn(ROOT, SIZE[size])}
               >
                 <Panel
+                  depth={depth}
                   size={size}
                   search={search}
                   searchPlaceholder={searchPlaceholder ?? model.byValue.get(current ?? "")?.label}
@@ -630,6 +633,7 @@ type PanelProps = {
   byValue: Map<string, MorphSelectOption>;
   onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void;
   close: () => void;
+  depth: boolean;
 };
 
 // What is in the popup: the skin that grows, and over it the header and the list, clipped to it.
@@ -644,6 +648,7 @@ function Panel({
   byValue,
   onKeyDown,
   close,
+  depth,
 }: PanelProps) {
   const messages = useMessages();
   const list = React.useRef<HTMLDivElement>(null);
@@ -651,7 +656,11 @@ function Panel({
   const empty = placeholder ?? messages.selectPlaceholder;
   return (
     <>
-      <span aria-hidden="true" data-slot="morph-select-skin" className={SKIN} />
+      <span
+        aria-hidden="true"
+        data-slot="morph-select-skin"
+        className={cn(SKIN, depth && "inset-shadow-lit-bordered")}
+      />
       <div data-slot="morph-select-panel" className={PANEL}>
         <div
           data-slot="morph-select-head"

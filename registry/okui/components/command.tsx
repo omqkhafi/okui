@@ -33,7 +33,7 @@ import * as React from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/okui/dialog";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS } from "@/lib/okui/control";
 import { useActionFeedback } from "@/lib/okui/feedback";
@@ -806,7 +806,7 @@ function CommandDialog({
   ...props
 }: CommandDialogProps) {
   const messages = useMessages();
-  const { variant } = useFieldLook({ variant: ownVariant });
+  const { variant, depth } = useFieldLook({ variant: ownVariant });
   const [inner, setInner] = React.useState(defaultOpen);
   const controlled = open !== undefined;
   const current = controlled ? open : inner;
@@ -855,7 +855,7 @@ function CommandDialog({
       <DialogContent
         ref={panel}
         size={size}
-        className={cn(PANEL, PANEL_VARIANT[variant], className)}
+        className={cn(PANEL, PANEL_VARIANT[variant], depth && LIT_EDGE[variant], className)}
       >
         <DialogTitle className="sr-only">{title ?? messages.commandPalette}</DialogTitle>
         {description ? (

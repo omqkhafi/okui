@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // The OKUI preset code: the look chosen in the Preview settings sheet (variant, shape, radius, focus
-// ring, base color, accent color) as a short, versioned string that can be saved, shared and applied
+// ring, depth, base color, accent color) as a short, versioned string that can be saved, shared and applied
 // to a project with `shadcn init`. The color mode and the direction are controls of the sheet, not
 // part of a look: a new code never carries them, and the first version's digits for them stay in
 // the format, read and ignored, so every code made before still decodes.
@@ -14,9 +14,15 @@
 // character. A preset of the library's own palettes is six characters: `10003k` is the default. The
 // tables are frozen: an option added later is a new version, so a code made today decodes the same
 // for good. tests/unit/preset-code.test.ts holds them equal to what the sheet offers today.
+//
+// Version 2 adds depth. It is version 1 with `2` in front, and says that the depth is the opposite of
+// the variant's own (only soft has it). A look that keeps the variant's own depth is still written as
+// version 1, so no earlier code changes.
 import { SITE_URL } from "./site";
 
 export const PRESET_VERSION = 1;
+/** The version of a code whose depth is not the variant's own. */
+export const DEPTH_VERSION = 2;
 
 export type PresetShape = "rounded" | "sharp" | "pill";
 export type PresetRadius = "small" | "medium" | "large" | "xlarge";
@@ -31,6 +37,8 @@ export type PresetLook = {
   radius: PresetRadius;
   variant: PresetVariant;
   ring: boolean;
+  /** `null` takes the variant's own: only soft has depth. */
+  depth: boolean | null;
   base: string;
   /** `null` takes the base's own accent. */
   accent: string | null;
@@ -110,6 +118,7 @@ export const DEFAULT_PRESET: PresetChoice = {
   radius: "medium",
   variant: "outline",
   ring: false,
+  depth: null,
   theme: null,
   dir: null,
   base: "neutral",
@@ -153,7 +162,9 @@ export function encodePreset(choice: PresetLook): string {
   ];
   let core = 0;
   for (let i = digits.length - 1; i >= 0; i--) core = core * CORE_RADICES[i]! + digits[i]!;
-  let body = `${PRESET_VERSION}${toDigits(core, CORE_LENGTH)}`;
+  const soft = V1.variant[index(V1.variant, choice.variant)] === "soft";
+  const version = (choice.depth ?? soft) === soft ? PRESET_VERSION : DEPTH_VERSION;
+  let body = `${version}${toDigits(core, CORE_LENGTH)}`;
   if (choice.tint) {
     const hue = Math.min(Math.max(Math.round(choice.tint.hue), 0), 360);
     const chroma = Math.min(Math.max(Math.round(choice.tint.chroma * 1000), 0), 40);
@@ -177,7 +188,10 @@ export function decodePreset(input: string): DecodeResult {
     return fail("not an OKUI preset code");
   }
   if (!/^[0-9a-z]+$/.test(code)) return fail("not an OKUI preset code");
-  if (code[0] !== String(PRESET_VERSION)) return fail(`unsupported preset version "${code[0]}"`);
+  const version = Number(code[0]);
+  if (version !== PRESET_VERSION && version !== DEPTH_VERSION) {
+    return fail(`unsupported preset version "${code[0]}"`);
+  }
   const body = code.slice(0, -1);
   if (checkChar(body) !== code.at(-1)) return fail("the check character does not match");
 
@@ -226,6 +240,7 @@ export function decodePreset(input: string): DecodeResult {
       radius: V1.radius[radius]!,
       variant: V1.variant[variant]!,
       ring: V1.ring[ring]!,
+      depth: version === DEPTH_VERSION ? V1.variant[variant] !== "soft" : null,
       theme: null,
       dir: null,
       base: tint ? DEFAULT_PRESET.base : V1.base[baseIndex]!,

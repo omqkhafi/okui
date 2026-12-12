@@ -70,7 +70,7 @@ import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
@@ -665,6 +665,7 @@ function SelectContent({
 }: SelectContentProps) {
   const { shell, items, combobox, variant: inherited } = useSelectState();
   const variant = own ?? inherited;
+  const { depth } = useFieldLook({ variant });
   const messages = useMessages();
   const P = partsOf(combobox);
   // A combobox types in its field, so the popup has no search row, and it has no scroll arrows.
@@ -690,6 +691,7 @@ function SelectContent({
       className={cn(
         POPUP,
         POPUP_VARIANT[variant],
+        depth && LIT_EDGE[variant],
         listed ? "flex flex-col overflow-hidden p-0" : "overflow-y-auto overscroll-contain p-1",
         className as string | undefined,
       )}

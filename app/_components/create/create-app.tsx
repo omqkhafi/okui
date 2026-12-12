@@ -36,7 +36,7 @@ import {
 } from "../../_lib/create-state";
 import { localePath, otherLocale, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
-import { DEFAULT_RADIUS, RADIUS_REM, hasCustomColors } from "../../_lib/preview-settings";
+import { DEFAULT_RADIUS, RADIUS_REM, depthOf, hasCustomColors } from "../../_lib/preview-settings";
 import { usePreviewThemeCss } from "../../_lib/preview-theme";
 import { SITE_URL } from "../../_lib/site";
 import { usePageTheme } from "../../_lib/use-theme";
@@ -330,7 +330,12 @@ export function CreateApp({ locale }: { locale: Locale }) {
             <div {...canvas} data-testid="create-canvas">
               {/* The components' own words (Previous, Next, Show password) follow the preview's language. */}
               <MessagesProvider lang={lang}>
-                <FieldLookProvider variant={look.variant} focusRing={look.ring}>
+                <FieldLookProvider
+                  variant={look.variant}
+                  focusRing={look.ring}
+                  // Always named: left out, it would be inherited from the site's own look around.
+                  depth={depthOf(look.variant, look.depth)}
+                >
                   <CreateScene scene={scene} lang={lang} />
                 </FieldLookProvider>
               </MessagesProvider>

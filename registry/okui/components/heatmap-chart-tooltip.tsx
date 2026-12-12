@@ -19,7 +19,7 @@ import * as React from "react";
 import { createPortal, flushSync } from "react-dom";
 
 import { useHeatmap, useHeatmapInteraction } from "@/components/okui/heatmap-chart";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { CHART_FLOAT, CHART_FLOAT_LOOK, CHART_FLOAT_TEXT } from "@/lib/okui/chart-core";
 import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";
@@ -603,7 +603,7 @@ const HeatmapTooltip = React.memo(function HeatmapTooltip({
   const { containerRef, width, surfaceWidth, height, rtl, locale } = useHeatmap();
   const { tooltipData } = useHeatmapInteraction();
   const messages = useMessages();
-  const look = useFieldLook({}).variant;
+  const { variant: look, depth } = useFieldLook({});
   const reduced = usePrefersReducedMotion();
   const shown = useDelayedTooltipData(tooltipData, showDelay, hideDelay);
   const container = usePortalContainer(containerRef);
@@ -635,7 +635,12 @@ const HeatmapTooltip = React.memo(function HeatmapTooltip({
       containerWidth={rtl ? surfaceWidth : width}
       entrance={!instant}
       key="tip"
-      panelClassName={cn(CHART_FLOAT, CHART_FLOAT_LOOK[look], "relative min-w-40 backdrop-blur-md")}
+      panelClassName={cn(
+        CHART_FLOAT,
+        CHART_FLOAT_LOOK[look],
+        depth && LIT_EDGE[look],
+        "relative min-w-40 backdrop-blur-md",
+      )}
       panelStyle={{ ...(backgroundColor ? { backgroundColor } : null), ...panelStyle }}
       reduced={reduced}
       rtl={rtl}

@@ -44,7 +44,7 @@ import {
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   useActionFeedback,
@@ -263,6 +263,7 @@ function Popup<Payload = unknown>({
   const inherited = React.useContext(LookContext);
   const items = React.useContext(ItemsContext);
   const variant = own ?? inherited ?? "outline";
+  const { depth } = useFieldLook({ variant });
   // A menu given `items` and a content with nothing in it draws the items with these parts.
   const body = children ?? (items ? <MenuItems items={items} /> : children);
   const wrapped = (state?: MenuContentState<Payload>) => (
@@ -288,7 +289,13 @@ function Popup<Payload = unknown>({
       collisionPadding={collisionPadding}
       arrowPadding={arrowPadding}
       {...props}
-      className={cn(POPUP, POPUP_VARIANT[variant], arrow && NO_CLIP, className)}
+      className={cn(
+        POPUP,
+        POPUP_VARIANT[variant],
+        depth && LIT_EDGE[variant],
+        arrow && NO_CLIP,
+        className,
+      )}
     >
       {typeof body === "function"
         ? (state: MenuContentState<Payload>) => wrapped(state)
@@ -810,7 +817,7 @@ function NavigationMenu<T extends string = string>({
 }: NavigationMenuProps<T>) {
   const parent = React.useContext(NavContext);
   const messages = useMessages();
-  const { variant } = useFieldLook({ variant: own ?? parent?.variant });
+  const { variant, depth } = useFieldLook({ variant: own ?? parent?.variant });
   const nested = parent !== null;
   const withViewport = viewport === undefined ? !nested : viewport !== false;
   const placement = typeof viewport === "object" ? viewport : undefined;
@@ -838,7 +845,13 @@ function NavigationMenu<T extends string = string>({
           collisionPadding={8}
           {...placement}
           data-variant={variant}
-          className={cn(NAV_VIEWPORT, NAV_PAD, NAV_HL, POPUP_VARIANT[variant])}
+          className={cn(
+            NAV_VIEWPORT,
+            NAV_PAD,
+            NAV_HL,
+            POPUP_VARIANT[variant],
+            depth && LIT_EDGE[variant],
+          )}
         />
       ) : null}
     </>

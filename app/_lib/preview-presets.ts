@@ -8,7 +8,7 @@ import { FIELD_VARIANTS, RADII, sanitizeSettings, type PreviewSettings } from ".
 /** What a preset keeps: how the examples look. The color mode and the direction are not part of it. */
 export type PresetSettings = Pick<
   PreviewSettings,
-  "shape" | "radius" | "base" | "accent" | "tint" | "color" | "variant" | "ring"
+  "shape" | "radius" | "base" | "accent" | "tint" | "color" | "variant" | "ring" | "depth"
 >;
 export type Preset = { id: string; name: string; settings: PresetSettings };
 
@@ -26,8 +26,8 @@ export function settingsOfChoice(choice: PresetLook): PresetSettings {
 }
 
 export function presetOf(settings: PreviewSettings): PresetSettings {
-  const { shape, radius, base, accent, tint, color, variant, ring } = settings;
-  return { shape, radius, base, accent, tint, color, variant, ring };
+  const { shape, radius, base, accent, tint, color, variant, ring, depth } = settings;
+  return { shape, radius, base, accent, tint, color, variant, ring, depth };
 }
 
 /** A random look: shape, radius, base, accent, field variant and ring. The color mode and the direction stay as the reader set them. */
@@ -46,6 +46,8 @@ export function shuffled(random: () => number = Math.random): PresetSettings {
     color: null,
     variant: pick(FIELD_VARIANTS),
     ring: random() < 0.5,
+    // Depth stays with the variant: a random look keeps the rule that only soft is raised.
+    depth: null,
   };
 }
 

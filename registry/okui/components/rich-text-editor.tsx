@@ -71,7 +71,7 @@ import {
   TooltipShortcut,
   TooltipTrigger,
 } from "@/components/okui/tooltip";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { FieldLookProvider, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { CONTROL_SURFACE } from "@/lib/okui/control";
 import type { EngineState, Editor, TableAction } from "@/lib/okui/rich-text-engine";
@@ -377,7 +377,7 @@ function RichTextEditor({
 }: RichTextEditorProps) {
   const messages = useMessages();
   const text = messages.richText;
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const field = useFieldControl();
   const scope = `okui-rte-${React.useId()}`;
   const editable = !readOnly && !disabled;
@@ -740,178 +740,181 @@ function RichTextEditor({
     toolEnabled(tool, stableFeatures),
   );
 
+  // The bar and its panels have the depth of the editor's own look, not of the one around it.
   return (
-    <div
-      ref={rootRef}
-      data-slot="rich-text-editor"
-      data-variant={variant}
-      data-size={size}
-      data-filled={!empty ? "" : undefined}
-      data-readonly={readOnly ? "" : undefined}
-      data-disabled={disabled ? "" : undefined}
-      data-invalid={invalid ? "" : undefined}
-      data-focused={focused ? "" : undefined}
-      aria-busy={editor ? undefined : true}
-      aria-disabled={disabled ? true : undefined}
-      onFocus={() => {
-        setScope(true);
-        setFocused(true);
-      }}
-      onBlur={leave}
-      className={cn(
-        CONTROL_SURFACE,
-        "ok-rte relative flex w-full min-w-0 flex-col overflow-hidden",
-        VARIANT[variant],
-        FOCUS_EDGE[variant],
-        focusRing && FOCUS_HALO,
-        fill && "h-full",
-        className,
-      )}
-    >
-      {shown ? (
+    <FieldLookProvider depth={depth}>
+      <div
+        ref={rootRef}
+        data-slot="rich-text-editor"
+        data-variant={variant}
+        data-size={size}
+        data-filled={!empty ? "" : undefined}
+        data-readonly={readOnly ? "" : undefined}
+        data-disabled={disabled ? "" : undefined}
+        data-invalid={invalid ? "" : undefined}
+        data-focused={focused ? "" : undefined}
+        aria-busy={editor ? undefined : true}
+        aria-disabled={disabled ? true : undefined}
+        onFocus={() => {
+          setScope(true);
+          setFocused(true);
+        }}
+        onBlur={leave}
+        className={cn(
+          CONTROL_SURFACE,
+          "ok-rte relative flex w-full min-w-0 flex-col overflow-hidden",
+          VARIANT[variant],
+          FOCUS_EDGE[variant],
+          focusRing && FOCUS_HALO,
+          fill && "h-full",
+          className,
+        )}
+      >
+        {shown ? (
+          <div
+            data-slot="rich-text-editor-toolbar"
+            className={cn(
+              "shrink-0 border-b border-(--ok-edge)/25",
+              variant === "bare" && "border-(--ok-edge)",
+            )}
+            // A press on a tool must not take the focus from the text, or the selection it acts on
+            // would blur. Keyboard use is unchanged: the focus stays on the tool.
+            onMouseDownCapture={(event) => {
+              if ((event.target as HTMLElement).closest("button, [role=menuitem], [role=button]")) {
+                event.preventDefault();
+              }
+            }}
+            onKeyDownCapture={(event) => {
+              if (editor && escapesToText(event)) editor.commands.focus();
+            }}
+          >
+            <Toolbar
+              aria-label={text.toolbar}
+              controller={controller}
+              surface="bare"
+              size={size}
+              overflow="wrap"
+              spacing={0.5}
+              className="w-full max-w-full p-1"
+            >
+              <ToolbarItems items={items} host="fixed" {...common} />
+            </Toolbar>
+          </div>
+        ) : null}
         <div
-          data-slot="rich-text-editor-toolbar"
-          className={cn(
-            "shrink-0 border-b border-(--ok-edge)/25",
-            variant === "bare" && "border-(--ok-edge)",
-          )}
-          // A press on a tool must not take the focus from the text, or the selection it acts on
-          // would blur. Keyboard use is unchanged: the focus stays on the tool.
-          onMouseDownCapture={(event) => {
-            if ((event.target as HTMLElement).closest("button, [role=menuitem], [role=button]")) {
+          data-slot="rich-text-editor-scroll"
+          className={cn("min-h-0 min-w-0 overflow-y-auto", TEXT[size], CONTENT, fill && "flex-1")}
+          style={
+            fill
+              ? undefined
+              : {
+                  minHeight: length(minHeight) ?? "calc(var(--ok-textarea-min) * 2)",
+                  maxHeight: length(maxHeight) ?? "calc(var(--ok-textarea-max) * 2)",
+                }
+          }
+          // A click below the last line puts the caret there, as in a textarea.
+          onMouseDown={(event) => {
+            if (editor && editable && event.target === event.currentTarget) {
               event.preventDefault();
+              editor.commands.focus("end");
             }
           }}
-          onKeyDownCapture={(event) => {
-            if (editor && escapesToText(event)) editor.commands.focus();
-          }}
         >
-          <Toolbar
-            aria-label={text.toolbar}
-            controller={controller}
-            surface="bare"
-            size={size}
-            overflow="wrap"
-            spacing={0.5}
-            className="w-full max-w-full p-1"
-          >
-            <ToolbarItems items={items} host="fixed" {...common} />
-          </Toolbar>
-        </div>
-      ) : null}
-      <div
-        data-slot="rich-text-editor-scroll"
-        className={cn("min-h-0 min-w-0 overflow-y-auto", TEXT[size], CONTENT, fill && "flex-1")}
-        style={
-          fill
-            ? undefined
-            : {
-                minHeight: length(minHeight) ?? "calc(var(--ok-textarea-min) * 2)",
-                maxHeight: length(maxHeight) ?? "calc(var(--ok-textarea-max) * 2)",
-              }
-        }
-        // A click below the last line puts the caret there, as in a textarea.
-        onMouseDown={(event) => {
-          if (editor && editable && event.target === event.currentTarget) {
-            event.preventDefault();
-            editor.commands.focus("end");
-          }
-        }}
-      >
-        <div ref={mountRef} data-slot="rich-text-editor-content" className="min-h-full" />
-        {!editor ? (
-          <p
-            className="pointer-events-none px-3 py-2.5 text-muted-foreground"
-            style={{ marginBlockStart: "-0.0625rem" }}
-          >
-            {placeholder ?? text.placeholder}
-          </p>
-        ) : null}
-      </div>
-      {showFooter ? (
-        <div
-          data-slot="rich-text-editor-footer"
-          className="flex shrink-0 items-center justify-between gap-3 border-t border-(--ok-edge)/25 px-3 py-1.5 text-xs text-muted-foreground tabular-nums"
-        >
-          <span>
-            {text.words(counts.words)} · {text.characters(counts.characters)}
-          </span>
-          {maxLength !== undefined ? (
-            <span className={cn(counts.characters >= maxLength && "text-destructive")}>
-              {text.limit(counts.characters, maxLength)}
-            </span>
+          <div ref={mountRef} data-slot="rich-text-editor-content" className="min-h-full" />
+          {!editor ? (
+            <p
+              className="pointer-events-none px-3 py-2.5 text-muted-foreground"
+              style={{ marginBlockStart: "-0.0625rem" }}
+            >
+              {placeholder ?? text.placeholder}
+            </p>
           ) : null}
         </div>
-      ) : null}
-      {name || required ? (
-        // The form's copy of the document. A text input rather than a hidden one, so `required` is
-        // checked by the browser and a Field reads it; it takes no focus of its own.
-        <input
-          type="text"
-          name={name}
-          value={serialized}
-          required={required}
-          tabIndex={-1}
-          aria-hidden="true"
-          disabled={disabled}
-          form={undefined}
-          onChange={() => undefined}
-          onFocus={() => editor?.commands.focus("end")}
-          ref={(node) => assignRef((fieldProps as { ref?: unknown } | undefined)?.ref, node)}
-          id={(fieldProps?.id as string | undefined) ?? undefined}
-          className="pointer-events-none absolute size-px overflow-hidden border-0 p-0 opacity-0"
-        />
-      ) : null}
-      {floatingItems.length > 0 ? (
-        <FloatingLayer
-          open={floatingShown}
-          editor={editor}
-          layerRef={floatingRef}
-          anchorKey={`${state?.hasSelection}:${counts.characters}:${panel?.tool ?? ""}`}
-          onEscape={() => editor?.commands.focus()}
-        >
-          <Toolbar
-            aria-label={text.selectionToolbar}
-            controller={floatingController}
-            surface="bare"
-            size={size}
-            spacing={0.5}
-            className="p-1"
+        {showFooter ? (
+          <div
+            data-slot="rich-text-editor-footer"
+            className="flex shrink-0 items-center justify-between gap-3 border-t border-(--ok-edge)/25 px-3 py-1.5 text-xs text-muted-foreground tabular-nums"
           >
-            <ToolbarItems items={floatingItems} host="floating" {...common} />
-          </Toolbar>
-        </FloatingLayer>
-      ) : null}
-      {editor && loadedEngine && editable && slashMenu && slashItems.length > 0 ? (
-        <SlashMenu
-          editor={editor}
-          engine={loadedEngine}
-          blocks={slashItems}
-          label={text.slash.label}
-        />
-      ) : null}
-      <span role="status" aria-live="polite" className="sr-only">
-        {status}
-      </span>
-      {editor ? (
-        <>
-          {enabledTools.map((tool) => (
-            <ToolShortcut
-              key={tool}
-              tool={tool}
-              scope={scope}
-              act={act}
-              active={() => editable && panel === null}
-            />
-          ))}
-          <ToolbarShortcut
-            scope={scope}
-            active={() => (shown || floatingShown) && panel === null}
-            focus={() => (floatingShown ? floatingController.focus() : controller.focus())}
+            <span>
+              {text.words(counts.words)} · {text.characters(counts.characters)}
+            </span>
+            {maxLength !== undefined ? (
+              <span className={cn(counts.characters >= maxLength && "text-destructive")}>
+                {text.limit(counts.characters, maxLength)}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+        {name || required ? (
+          // The form's copy of the document. A text input rather than a hidden one, so `required` is
+          // checked by the browser and a Field reads it; it takes no focus of its own.
+          <input
+            type="text"
+            name={name}
+            value={serialized}
+            required={required}
+            tabIndex={-1}
+            aria-hidden="true"
+            disabled={disabled}
+            form={undefined}
+            onChange={() => undefined}
+            onFocus={() => editor?.commands.focus("end")}
+            ref={(node) => assignRef((fieldProps as { ref?: unknown } | undefined)?.ref, node)}
+            id={(fieldProps?.id as string | undefined) ?? undefined}
+            className="pointer-events-none absolute size-px overflow-hidden border-0 p-0 opacity-0"
           />
-        </>
-      ) : null}
-    </div>
+        ) : null}
+        {floatingItems.length > 0 ? (
+          <FloatingLayer
+            open={floatingShown}
+            editor={editor}
+            layerRef={floatingRef}
+            anchorKey={`${state?.hasSelection}:${counts.characters}:${panel?.tool ?? ""}`}
+            onEscape={() => editor?.commands.focus()}
+          >
+            <Toolbar
+              aria-label={text.selectionToolbar}
+              controller={floatingController}
+              surface="bare"
+              size={size}
+              spacing={0.5}
+              className="p-1"
+            >
+              <ToolbarItems items={floatingItems} host="floating" {...common} />
+            </Toolbar>
+          </FloatingLayer>
+        ) : null}
+        {editor && loadedEngine && editable && slashMenu && slashItems.length > 0 ? (
+          <SlashMenu
+            editor={editor}
+            engine={loadedEngine}
+            blocks={slashItems}
+            label={text.slash.label}
+          />
+        ) : null}
+        <span role="status" aria-live="polite" className="sr-only">
+          {status}
+        </span>
+        {editor ? (
+          <>
+            {enabledTools.map((tool) => (
+              <ToolShortcut
+                key={tool}
+                tool={tool}
+                scope={scope}
+                act={act}
+                active={() => editable && panel === null}
+              />
+            ))}
+            <ToolbarShortcut
+              scope={scope}
+              active={() => (shown || floatingShown) && panel === null}
+              focus={() => (floatingShown ? floatingController.focus() : controller.focus())}
+            />
+          </>
+        ) : null}
+      </div>
+    </FieldLookProvider>
   );
 }
 

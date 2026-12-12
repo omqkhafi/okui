@@ -115,7 +115,7 @@ describe("encodePreset and decodePreset", () => {
     expect(bad("abc")).toContain("not an OKUI preset code");
     expect(bad("10003k10003k10003k")).toContain("not an OKUI preset code");
     expect(bad("1000-v")).toContain("not an OKUI preset code");
-    expect(bad("20003v")).toContain("version");
+    expect(bad("30003v")).toContain("version");
     expect(bad("10003j")).toContain("check");
     // The choices past the last combination, with a check character that is right.
     const body = "1zzzz";
@@ -165,5 +165,24 @@ describe("the command", () => {
     expect(extractCode("https://ui.omqkhafi.dev/r/preset/11nhky.json?base=base")).toBe("11nhky");
     expect(extractCode("two words")).toBeNull();
     expect(extractCode("")).toBeNull();
+  });
+});
+
+describe("depth in a preset", () => {
+  test("a depth that is the variant's own is a code of version 1, the same as before", () => {
+    expect(encodePreset(choice({ depth: false }))).toBe("10003k");
+    const soft = choice({ variant: "soft" });
+    expect(encodePreset({ ...soft, depth: true })).toBe(encodePreset(soft));
+    expect(encodePreset(soft).startsWith("1")).toBe(true);
+  });
+
+  test("any other depth is version 2, and comes back", () => {
+    for (const variant of V1.variant) {
+      const flipped = choice({ variant, depth: variant !== "soft" });
+      const code = encodePreset(flipped);
+      expect(code.startsWith("2")).toBe(true);
+      expect(decodePreset(code)).toEqual({ ok: true, choice: flipped });
+      expect(samePreset(flipped, choice({ variant }))).toBe(false);
+    }
   });
 });

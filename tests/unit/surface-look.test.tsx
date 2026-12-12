@@ -4,17 +4,21 @@ import { renderToString } from "react-dom/server";
 
 import { Calendar } from "../../registry/okui/components/calendar";
 import { Card } from "../../registry/okui/components/card";
-import { FieldLookProvider, SURFACE_LOOK } from "../../registry/okui/hooks/use-field-look";
+import {
+  FieldLookProvider,
+  SURFACE_DEPTH,
+  SURFACE_LOOK,
+} from "../../registry/okui/hooks/use-field-look";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 
 const page = (node: React.ReactElement) =>
   renderToString(<MessagesProvider lang="en">{node}</MessagesProvider>);
 
 describe("a raised surface follows the look", () => {
-  test("soft has no edge and takes a shadow in its place, bare has neither", () => {
+  test("soft has no edge and takes its depth from a shadow, bare has neither", () => {
     expect(SURFACE_LOOK.outline).toContain("border-border");
     expect(SURFACE_LOOK.soft).toContain("border-transparent");
-    expect(SURFACE_LOOK.soft).toContain("shadow-md");
+    expect(SURFACE_DEPTH.soft).toContain("shadow-md");
     expect(SURFACE_LOOK.bare).toContain("shadow-none");
     expect(SURFACE_LOOK.bare).toContain("bg-transparent");
   });
@@ -42,6 +46,27 @@ describe("a raised surface follows the look", () => {
       </FieldLookProvider>,
     );
     expect(own).toContain('data-variant="default"');
+  });
+
+  test("only soft has depth by itself, and `depth` gives it to a look or takes it away", () => {
+    const card = (variant: "outline" | "soft", depth?: boolean) =>
+      page(
+        <FieldLookProvider variant={variant} depth={depth}>
+          <Card>x</Card>
+        </FieldLookProvider>,
+      );
+    expect(page(<Card>x</Card>)).not.toContain("inset-shadow-lit");
+    expect(card("outline")).not.toMatch(/shadow-xs|inset-shadow-lit/);
+    expect(card("outline", true)).toContain("shadow-xs inset-shadow-lit-bordered");
+    expect(card("soft")).toContain("shadow-md inset-shadow-lit");
+    expect(card("soft", false)).not.toMatch(/shadow-md|inset-shadow-lit/);
+    // A card that names its own look has the depth of that look, not of the one around it.
+    const named = page(
+      <FieldLookProvider variant="outline">
+        <Card variant="soft">x</Card>
+      </FieldLookProvider>,
+    );
+    expect(named).toContain("shadow-md inset-shadow-lit");
   });
 
   test("a Calendar card follows the look, and an explicit variant wins", () => {

@@ -8,6 +8,7 @@ import {
   ColorsIcon,
   ComputerIcon,
   FocusPointIcon,
+  Layers01Icon,
   InputCursorTextIcon,
   Moon02Icon,
   RefreshIcon,
@@ -59,6 +60,7 @@ import {
   type PreviewAccent,
   type PreviewBase,
   type Shape,
+  depthOf,
 } from "../../_lib/preview-settings";
 
 import { encodePreset } from "../../_lib/preset-code";
@@ -137,11 +139,12 @@ function Cards<T extends string>({
 const shapeGlyph = (shape: Shape) => (
   <i className="glyph-shape" data-shape={shape} aria-hidden="true" />
 );
-const fieldGlyph = (variant: FieldVariant, ring = false) => (
+const fieldGlyph = (variant: FieldVariant, ring = false, depth = false) => (
   <i
     className="glyph-field"
     data-variant={variant}
     data-ring={ring || undefined}
+    data-depth={depth || undefined}
     aria-hidden="true"
   />
 );
@@ -282,6 +285,23 @@ export default function PreviewSettingsPanel({
             label: m.variants[variant],
             glyph: fieldGlyph(variant),
           }))}
+        />
+
+        <Cards<"on" | "off">
+          legend={m.depth}
+          icon={Layers01Icon}
+          name="settings-depth"
+          value={depthOf(settings.variant, settings.depth) ? "on" : "off"}
+          // The variant's own depth is not stored, so it keeps following the variant.
+          onChange={(value) =>
+            setPreviewSettings({
+              depth: (value === "on") === depthOf(settings.variant, null) ? null : value === "on",
+            })
+          }
+          options={[
+            { value: "off", label: m.depthOff, glyph: fieldGlyph("soft") },
+            { value: "on", label: m.depthOn, glyph: fieldGlyph("soft", false, true) },
+          ]}
         />
 
         <Cards<Shape>

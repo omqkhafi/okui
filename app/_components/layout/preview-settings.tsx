@@ -8,7 +8,7 @@ import { Icon } from "@/components/okui/icon";
 
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
-import { setPreviewSettings, usePreviewSettings } from "../../_lib/preview-settings";
+import { setPreviewSettings, usePreviewSettings, depthAttr } from "../../_lib/preview-settings";
 import { CONTROL_ICON } from "../control";
 import { PreviewThemeStyle } from "./preview-theme-style";
 
@@ -58,6 +58,7 @@ export function PreviewSettingsMenu({
         aria-label={m.previewControls}
         className="sheet settings-sheet"
         data-look-variant={settings.variant}
+        data-look-depth={depthAttr(settings.variant, settings.depth)}
         suppressHydrationWarning
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current?.close();

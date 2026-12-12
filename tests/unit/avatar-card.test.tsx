@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToString } from "react-dom/server";
 
+import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import {
   Avatar,
   AvatarBadge,
@@ -503,7 +504,13 @@ describe("Card on the server", () => {
   });
 
   test("interactive: hover edge and shadow, press from the surface scale, never focusable", () => {
-    const html = server(<Card interactive />);
+    // The rise is depth, so the card is drawn in the look that has it.
+    const html = server(
+      <FieldLookProvider depth>
+        <Card interactive />
+      </FieldLookProvider>,
+    );
+    expect(server(<Card interactive />)).not.toContain("hover:shadow-md");
     expect(html).toContain("data-interactive");
     expect(html).toContain("ok-press");
     expect(html).toContain("[--ok-press-scale:var(--ok-press-scale-surface)]");

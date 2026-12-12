@@ -32,6 +32,7 @@ import * as React from "react";
 
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useFeedback, type FeedbackEvent } from "@/lib/okui/feedback";
 import { cn } from "@/lib/utils";
@@ -156,11 +157,12 @@ function hidden(state: ToastState) {
  * be. Its parts are `ToastTitle`, `ToastDescription`, `ToastAction` and `ToastClose`.
  */
 function Toast({ className, render, ...props }: ToastProps) {
+  const { depth } = useFieldLook({});
   return (
     <ToastPrimitive
       {...props}
       render={render ?? ((element, state) => <li {...element} inert={hidden(state)} />)}
-      className={cn(TOAST, className)}
+      className={cn(TOAST, depth && "inset-shadow-lit-bordered", className)}
     />
   );
 }

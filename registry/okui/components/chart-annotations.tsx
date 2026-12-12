@@ -5,7 +5,7 @@ import * as React from "react";
 
 import { Button } from "@/components/okui/button";
 import { ChartAnchor, ChartPortal, useChart } from "@/components/okui/chart";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import {
   CHART_FLOAT,
   CHART_FLOAT_LOOK,
@@ -51,7 +51,7 @@ const CALLOUT_ROOM = 96;
 function ChartMarkers({ items, showLines = true }: ChartMarkersProps) {
   const { xScale, xValues, innerWidth, innerHeight, inline, box, ready, registerNotes } =
     useChart();
-  const look = useFieldLook({}).variant;
+  const { variant: look, depth } = useFieldLook({});
   const id = React.useId();
   const numbers = React.useMemo(() => xValues.map((value) => xNumber(value)), [xValues]);
   const rows = React.useMemo(
@@ -144,6 +144,7 @@ function ChartMarkers({ items, showLines = true }: ChartMarkersProps) {
                   className={cn(
                     CHART_FLOAT,
                     CHART_FLOAT_LOOK[look],
+                    depth && LIT_EDGE[look],
                     "pointer-events-none absolute top-full z-30 mt-1 flex w-max max-w-[min(14rem,calc(100vw-2rem))] -translate-x-1/2 flex-col gap-0.5 px-2.5 py-1.5 text-xs opacity-0 transition-opacity duration-(--ok-dur-hover) group-hover/marker:opacity-100 motion-reduce:transition-none rtl:translate-x-1/2",
                   )}
                 >
@@ -191,7 +192,7 @@ function ChartCallout({
 }: ChartCalloutProps) {
   const { positions, xValues, plotted, yScales, rtl, inline, box, ready, hiddenKeys, innerWidth } =
     useChart();
-  const look = useFieldLook({}).variant;
+  const { variant: look, depth } = useFieldLook({});
   if (!ready || hiddenKeys.has(dataKey)) return null;
   const index = atIndex
     ? Math.round(xNumber(at))
@@ -259,6 +260,7 @@ function ChartCallout({
             className={cn(
               CHART_FLOAT,
               CHART_FLOAT_LOOK[look],
+              depth && LIT_EDGE[look],
               "w-max px-2 py-1 text-xs",
               CHART_FLOAT_TEXT,
             )}
