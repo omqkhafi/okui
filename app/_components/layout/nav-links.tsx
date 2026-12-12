@@ -32,6 +32,8 @@ export type NavItem = {
   /** Names the item for the menu. */
   id: string;
   label: string;
+  /** Drawn before the label, in two tones. */
+  icon: IconData;
   /** The reader is on one of its pages. */
   within: boolean;
 } & (
@@ -50,6 +52,11 @@ export type NavItem = {
 // A trigger of the bar is smaller than the library's own, to sit with the header's controls.
 const TRIGGER =
   "h-8 gap-1 px-2.5 [&_svg]:size-3.5 hover:bg-(--nav-hover) data-open:bg-(--nav-hover)";
+
+// The item's own icon, a size above the trigger's arrow so its second tone still reads.
+function ItemIcon({ icon }: { icon: IconData }) {
+  return <Icon icon={icon} variant="twotone" className="me-0.5 size-4!" />;
+}
 
 // The section the reader is in. Its fill and shadow are variables of the header (globals.css): it
 // stands on the page under a flat header and is a well in a floating one, in every field look. The
@@ -82,6 +89,7 @@ export function NavLinks({ label, items }: { label: string; items: NavItem[] }) 
                   current={item.within}
                   className={item.within ? `${TRIGGER} ${WITHIN}` : TRIGGER}
                 >
+                  <ItemIcon icon={item.icon} />
                   {item.label}
                 </NavigationMenuLink>
               </NavigationMenuItem>
@@ -91,6 +99,7 @@ export function NavLinks({ label, items }: { label: string; items: NavItem[] }) 
                   data-active={item.within ? "" : undefined}
                   className={item.within ? `${TRIGGER} ${WITHIN}` : TRIGGER}
                 >
+                  <ItemIcon icon={item.icon} />
                   {item.label}
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
