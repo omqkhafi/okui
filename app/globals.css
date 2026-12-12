@@ -4274,23 +4274,7 @@
     flex: 0 1 11rem;
   }
   .icons-range {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.875rem;
-  }
-  .icons-range-label {
-    font-weight: 500;
-  }
-  .icons-range-track {
-    inline-size: 7rem;
-  }
-  /* Room for the widest value, so the bar does not move as it changes. */
-  .icons-range-value {
-    min-inline-size: 4ch;
-    color: var(--muted-foreground);
-    font-variant-numeric: tabular-nums;
-    text-align: start;
+    inline-size: 9.5rem;
   }
   .icons-swatch {
     flex: none;

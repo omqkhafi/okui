@@ -100,30 +100,21 @@ function RangeControl({
   onChange: (value: number) => void;
 }) {
   return (
-    // The stepped look writes nothing in its track, so the name and the value stand beside it. They
-    // are for the eye: the slider has both already.
+    // The slider fills its box: a width on the slider itself would lose to its own classes.
     <div className="icons-range">
-      <span aria-hidden="true" className="icons-range-label">
-        {label}
-      </span>
-      {/* The slider fills its box: a width on the slider itself would lose to its own classes. */}
-      <div className="icons-range-track">
-        <Slider
-          variant="stepped"
-          size="sm"
-          // As tall as the other controls of the bar, and round like them.
-          className="[--ok-radius-control:var(--ok-radius-control-sm)] [--ok-slider-track:var(--ok-control-sm)]"
-          aria-label={label}
-          min={range.min}
-          max={range.max}
-          step={range.step}
-          value={value}
-          onValueChange={(next) => onChange(next as number)}
-        />
-      </div>
-      <span aria-hidden="true" dir="ltr" className="icons-range-value">
-        {value}
-      </span>
+      <Slider
+        variant="inline"
+        size="sm"
+        // As tall as the other controls of the bar, and round like them.
+        className="[--ok-radius-control:var(--ok-radius-control-sm)] [--ok-slider-track:var(--ok-control-sm)]"
+        label={label}
+        aria-label={label}
+        min={range.min}
+        max={range.max}
+        step={range.step}
+        value={value}
+        onValueChange={(next) => onChange(next as number)}
+      />
     </div>
   );
 }
