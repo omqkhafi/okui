@@ -127,6 +127,11 @@ jobs:
             label: chart-utilities
             dev: "off"
             files: tests/e2e/chart-utilities.e2e.ts
+          # gantt-chart (not yet timed)
+          - id: gantt-chart
+            label: gantt-chart
+            dev: "off"
+            files: tests/e2e/gantt-chart.e2e.ts
           # gauge-chart (not yet timed)
           - id: gauge-chart
             label: gauge-chart

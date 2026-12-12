@@ -355,6 +355,7 @@ describe("navigation and search", () => {
         "/docs/components/funnel-chart",
         "/docs/components/heatmap-chart",
         "/docs/components/sunburst-chart",
+        "/docs/components/gantt-chart",
         "/docs/components/chart-utilities",
         "/docs/components/chart-utilities/x-axis",
         "/docs/components/chart-utilities/y-axis",

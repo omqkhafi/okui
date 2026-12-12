@@ -2519,7 +2519,7 @@
             "--chart-brush-border": "var(--border-strong, var(--border))",
             "--chart-segment-line": "var(--border-strong, var(--border))",
             "--chart-link": "var(--muted-foreground)",
-            "--chart-link-active": "var(--foreground)",
+            "--chart-link-active": "var(--danger)",
             "--chart-scale-01": "color-mix(in oklab, var(--primary) 12%, var(--background))",
             "--chart-scale-02": "color-mix(in oklab, var(--primary) 30%, var(--background))",
             "--chart-scale-03": "color-mix(in oklab, var(--primary) 50%, var(--background))",
@@ -3158,6 +3158,103 @@
           "path": "registry/okui/components/heatmap-chart-legend.tsx",
           "type": "registry:component",
           "target": "components/okui/heatmap-chart-legend.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gantt-chart-core",
+      "type": "registry:lib",
+      "title": "Gantt chart core",
+      "description": "The rows, day scales, time-axis tiers, dependency link geometry and pan and pinch limits of the Gantt chart, with no React.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "files": [
+        {
+          "path": "registry/okui/lib/gantt-chart-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/gantt-chart-core.ts"
+        }
+      ]
+    },
+    {
+      "name": "gantt-chart",
+      "type": "registry:component",
+      "title": "Gantt chart",
+      "description": "Rows of dated bars on a time axis that runs from the start edge, composed of parts: labels, week and month scales, a Today chip that reveals the past, gridlines, weekend and deadline bands, progress, dependency lines you can draw by dragging, and a hover tooltip. It pans and pinches, its rows can be virtualized, the arrow keys move from bar to bar and a data table holds the same dates.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "motion@15.0.1",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart",
+        "@okui/chart-core",
+        "@okui/chart-fills",
+        "@okui/chart-legend",
+        "@okui/patterns",
+        "@okui/segmented",
+        "@okui/gantt-chart-core"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/gantt-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/gantt-chart.tsx"
+        },
+        {
+          "path": "registry/okui/components/gantt-chart-axis.tsx",
+          "type": "registry:component",
+          "target": "components/okui/gantt-chart-axis.tsx"
+        },
+        {
+          "path": "registry/okui/components/gantt-chart-bars.tsx",
+          "type": "registry:component",
+          "target": "components/okui/gantt-chart-bars.tsx"
+        },
+        {
+          "path": "registry/okui/components/gantt-chart-connect.tsx",
+          "type": "registry:component",
+          "target": "components/okui/gantt-chart-connect.tsx"
+        },
+        {
+          "path": "registry/okui/components/gantt-chart-context.tsx",
+          "type": "registry:component",
+          "target": "components/okui/gantt-chart-context.tsx"
+        },
+        {
+          "path": "registry/okui/components/gantt-chart-dependencies.tsx",
+          "type": "registry:component",
+          "target": "components/okui/gantt-chart-dependencies.tsx"
+        },
+        {
+          "path": "registry/okui/components/gantt-chart-fill.tsx",
+          "type": "registry:component",
+          "target": "components/okui/gantt-chart-fill.tsx"
+        },
+        {
+          "path": "registry/okui/components/gantt-chart-labels.tsx",
+          "type": "registry:component",
+          "target": "components/okui/gantt-chart-labels.tsx"
+        },
+        {
+          "path": "registry/okui/components/gantt-chart-overlays.tsx",
+          "type": "registry:component",
+          "target": "components/okui/gantt-chart-overlays.tsx"
+        },
+        {
+          "path": "registry/okui/components/gantt-chart-tooltip.tsx",
+          "type": "registry:component",
+          "target": "components/okui/gantt-chart-tooltip.tsx"
+        },
+        {
+          "path": "registry/okui/hooks/use-gantt-pan.ts",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-gantt-pan.ts"
         }
       ]
     },

@@ -924,6 +924,44 @@ export type Messages = {
   fieldOptional: string;
   fileDropzone: FileDropzoneMessages;
   fieldErrors: FieldErrors;
+  /** The words of the Gantt chart. */
+  ganttChartNeedsName: string;
+  ganttToday: string;
+  ganttTodayBack: (label: string) => string;
+  ganttTodayShow: (label: string, period: string) => string;
+  ganttTodayHide: (label: string, period: string) => string;
+  ganttPreviousWeek: string;
+  ganttScaleLabel: string;
+  ganttWeek: string;
+  ganttMonth: string;
+  ganttRange: (from: string, to: string) => string;
+  ganttFrom: (date: string) => string;
+  ganttDay: (day: string, month: string) => string;
+  ganttWeekday: (weekday: string, date: string) => string;
+  ganttWeekdayDay: (weekday: string, day: string) => string;
+  ganttActive: string;
+  ganttOpenEnded: string;
+  ganttPercent: (percent: number) => string;
+  ganttRemoveDependency: string;
+  ganttDragDependency: string;
+  ganttTaskColumn: string;
+  ganttStatusColumn: string;
+  ganttStartColumn: string;
+  ganttEndColumn: string;
+  ganttProgressColumn: string;
+  ganttDependsColumn: string;
+  ganttSummary: (tasks: number, from: string, to: string) => string;
+  ganttKeyboardHint: string;
+  ganttAnnouncement: (
+    name: string,
+    kind: string,
+    start: string,
+    end: string | null,
+    percent: number | null,
+    selected: boolean,
+  ) => string;
+  ganttSelected: (name: string) => string;
+  ganttTableWindow: (from: number, to: number, total: number) => string;
 };
 
 export type MessageKey = keyof Messages;
@@ -942,6 +980,16 @@ const count = (locale: "ar" | "en") => {
 
 const arCount = count("ar");
 const enCount = count("en");
+
+// "1 task", "3 tasks", with the Arabic forms of one, two, three to ten, and eleven and more.
+const enTasks = (n: number) => `${enCount.format(n)} ${n === 1 ? "task" : "tasks"}`;
+const arTasks = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "مهمة واحدة";
+  if (category === "two") return "مهمتان";
+  if (category === "few") return `${arCount.format(n)} مهام`;
+  return `${arCount.format(n)} مهمة`;
+};
 
 // "1 file", "3 files". The Arabic noun has a form for one, for two, for three to ten, and for
 // eleven and more.
@@ -1700,6 +1748,47 @@ export const en: Messages = {
     `${weekday}, ${date}: ${contributions}, ${level}`,
   heatmapChartDateColumn: "Date",
   heatmapChartCountColumn: "Contributions",
+  ganttChartNeedsName: "A Gantt chart needs a name: give it aria-label or aria-labelledby.",
+  ganttToday: "Today",
+  ganttTodayBack: (label) => `${label}, back to today`,
+  ganttTodayShow: (label, period) => `${label}, show ${period}`,
+  ganttTodayHide: (label, period) => `${label}, hide ${period}`,
+  ganttPreviousWeek: "previous week",
+  ganttScaleLabel: "Time scale",
+  ganttWeek: "Week",
+  ganttMonth: "Month",
+  ganttRange: (from, to) => `${from} to ${to}`,
+  ganttFrom: (date) => `From ${date}`,
+  ganttDay: (day, month) => `${month} ${day}`,
+  ganttWeekday: (weekday, date) => `${weekday}, ${date}`,
+  ganttWeekdayDay: (weekday, day) => `${weekday} ${day}`,
+  ganttActive: "Active",
+  ganttOpenEnded: "Open-ended",
+  ganttPercent: (percent) => `${enCount.format(percent)}%`,
+  ganttRemoveDependency: "Remove dependency",
+  ganttDragDependency: "Drag to add dependency",
+  ganttTaskColumn: "Task",
+  ganttStatusColumn: "Status",
+  ganttStartColumn: "Start",
+  ganttEndColumn: "End",
+  ganttProgressColumn: "Progress",
+  ganttDependsColumn: "Depends on",
+  ganttSummary: (tasks, from, to) => `${enTasks(tasks)}, from ${from} to ${to}.`,
+  ganttKeyboardHint:
+    "Use the up and down arrow keys to move between tasks, the left and right arrow keys between the bars of a task, Home and End to jump to the first and last task, Enter to select a bar, and Escape to leave.",
+  ganttAnnouncement: (name, kind, start, end, percent, selected) =>
+    [
+      name,
+      kind,
+      end === null ? `from ${start}, open-ended` : `${start} to ${end}`,
+      percent === null ? null : `${enCount.format(percent)}% done`,
+      selected ? "selected" : null,
+    ]
+      .filter(Boolean)
+      .join(", "),
+  ganttSelected: (name) => `${name} selected`,
+  ganttTableWindow: (from, to, total) =>
+    `The tasks of rows ${enCount.format(from)} to ${enCount.format(to)} of ${enCount.format(total)}`,
   dateBefore: (date) => `Choose a date on or after ${date}.`,
   dateAfter: (date) => `Choose a date on or before ${date}.`,
   timeBefore: (time) => `Choose a time at or after ${time}.`,
@@ -2488,6 +2577,47 @@ export const ar: Messages = {
     `${weekday}، ${date}: ${contributions}، ${level}`,
   heatmapChartDateColumn: "التاريخ",
   heatmapChartCountColumn: "المساهمات",
+  ganttChartNeedsName: "يحتاج مخطط جانت إلى اسم: أعطه aria-label أو aria-labelledby.",
+  ganttToday: "اليوم",
+  ganttTodayBack: (label) => `${label}، العودة إلى اليوم`,
+  ganttTodayShow: (label, period) => `${label}، إظهار ${period}`,
+  ganttTodayHide: (label, period) => `${label}، إخفاء ${period}`,
+  ganttPreviousWeek: "الأسبوع السابق",
+  ganttScaleLabel: "مقياس الزمن",
+  ganttWeek: "أسبوع",
+  ganttMonth: "شهر",
+  ganttRange: (from, to) => `من ${from} إلى ${to}`,
+  ganttFrom: (date) => `من ${date}`,
+  ganttDay: (day, month) => `${day} ${month}`,
+  ganttWeekday: (weekday, date) => `${weekday}، ${date}`,
+  ganttWeekdayDay: (weekday, day) => `${weekday} ${day}`,
+  ganttActive: "نشط",
+  ganttOpenEnded: "بلا نهاية",
+  ganttPercent: (percent) => `${arCount.format(percent)}%`,
+  ganttRemoveDependency: "إزالة الاعتمادية",
+  ganttDragDependency: "اسحب لإضافة اعتمادية",
+  ganttTaskColumn: "المهمة",
+  ganttStatusColumn: "الحالة",
+  ganttStartColumn: "البداية",
+  ganttEndColumn: "النهاية",
+  ganttProgressColumn: "التقدم",
+  ganttDependsColumn: "يعتمد على",
+  ganttSummary: (tasks, from, to) => `${arTasks(tasks)}، من ${from} إلى ${to}.`,
+  ganttKeyboardHint:
+    "استخدم سهمي الأعلى والأسفل للتنقل بين المهام، وسهمي اليمين واليسار بين أشرطة المهمة، وHome وEnd للانتقال إلى المهمة الأولى والأخيرة، وEnter لتحديد شريط، وEscape للخروج.",
+  ganttAnnouncement: (name, kind, start, end, percent, selected) =>
+    [
+      name,
+      kind,
+      end === null ? `من ${start}، بلا نهاية` : `من ${start} إلى ${end}`,
+      percent === null ? null : `أُنجز ${arCount.format(percent)}%`,
+      selected ? "محدد" : null,
+    ]
+      .filter(Boolean)
+      .join("، "),
+  ganttSelected: (name) => `تم تحديد ${name}`,
+  ganttTableWindow: (from, to, total) =>
+    `مهام الصفوف من ${arCount.format(from)} إلى ${arCount.format(to)} من أصل ${arCount.format(total)}`,
   dateBefore: (date) => `اختر تاريخًا في ${date} أو بعده.`,
   dateAfter: (date) => `اختر تاريخًا في ${date} أو قبله.`,
   timeBefore: (time) => `اختر وقتًا في ${time} أو بعده.`,

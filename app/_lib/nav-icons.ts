@@ -31,6 +31,7 @@ import {
   GaugeIcon,
   FolderTreeIcon,
   ChartColumnIcon,
+  ChartGanttIcon,
   PieChart01Icon,
   ChartRadarIcon,
   ChartAreaIcon,
@@ -155,6 +156,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/funnel-chart": FunnelIcon,
   "/docs/components/heatmap-chart": GridViewIcon,
   "/docs/components/sunburst-chart": HierarchyCircle01Icon,
+  "/docs/components/gantt-chart": ChartGanttIcon,
   "/docs/components/chart-utilities": Wrench01Icon,
   // Feedback
   "/docs/components/skeleton": LayoutListIcon,

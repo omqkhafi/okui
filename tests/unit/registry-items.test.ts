@@ -84,6 +84,8 @@ describe("registry items", () => {
         "heatmap-chart",
         "sunburst-chart-core",
         "sunburst-chart",
+        "gantt-chart-core",
+        "gantt-chart",
         "background",
         "chart-fills",
         "patterns",

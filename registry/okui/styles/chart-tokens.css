@@ -20,7 +20,7 @@
     --chart-brush-border: var(--border-strong, var(--border));
     --chart-segment-line: var(--border-strong, var(--border));
     --chart-link: var(--muted-foreground);
-    --chart-link-active: var(--foreground);
+    --chart-link-active: var(--danger);
     --chart-scale-01: color-mix(in oklab, var(--primary) 12%, var(--background));
     --chart-scale-02: color-mix(in oklab, var(--primary) 30%, var(--background));
     --chart-scale-03: color-mix(in oklab, var(--primary) 50%, var(--background));
