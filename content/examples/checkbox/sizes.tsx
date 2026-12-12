@@ -1,19 +1,32 @@
 import { Checkbox } from "@/components/okui/checkbox";
 import { Label } from "@/components/okui/label";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function CheckboxSizesExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="flex flex-wrap items-center gap-6">
       <Label>
-        <Checkbox size="sm" defaultChecked />
+        <Checkbox
+          onCheckedChange={(value) => outcome(value, "checkbox")} // @outcome
+          size="sm"
+          defaultChecked
+        />
         Small
       </Label>
       <Label>
-        <Checkbox defaultChecked />
+        <Checkbox
+          onCheckedChange={(value) => outcome(value, "checkbox 2")} // @outcome
+          defaultChecked
+        />
         Default
       </Label>
       <Label>
-        <Checkbox size="lg" defaultChecked />
+        <Checkbox
+          onCheckedChange={(value) => outcome(value, "checkbox 3")} // @outcome
+          size="lg"
+          defaultChecked
+        />
         Large
       </Label>
     </div>

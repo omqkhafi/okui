@@ -1,0 +1,64 @@
+---
+title: Focus, press and hover
+nav: Interaction
+description: The utilities that give every control a visible focus ring, weight under a press and a quiet hover, and the tokens behind them.
+kind: doc
+group: introduction
+order: 10
+parent: /docs/foundation
+related:
+  - /docs/foundation/motion
+  - /docs/foundation/accessibility
+  - /docs/components/button
+---
+
+Three small utilities decide how every control answers a keyboard and a hand. They are Tailwind utilities from Foundation, and each component uses them, so a control of your own that uses them too feels like the shipped ones.
+
+## Utilities {/* #utilities */}
+
+<PropsTable>
+
+| Utility         | Effect                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------- |
+| `ok-focus-ring` | A visible focus ring on `:focus-visible`.                                                               |
+| `ok-press`      | Scales down while pressed, with the press duration and easing.                                          |
+| `ok-hover`      | A subtle overlay on hover, only on devices that can hover.                                              |
+| `ok-text`       | Rules for Arabic and Latin text, described in [Language and direction](/docs/foundation/language#text). |
+
+</PropsTable>
+
+Foundation also reads two attributes. `data-ok-icon` applies the icon stroke token to an SVG. `data-ok-shape` sets the shape of everything inside an element, as [Shape and size](/docs/foundation/shape#shapes) shows. And `data-ok-mirror`, which flips an element in right-to-left, is in [Language and direction](/docs/foundation/language#direction).
+
+## Focus {/* #focus */}
+
+`ok-focus-ring` draws a ring on `:focus-visible`: 3px wide, 2px away from the control, in the `ring` color of your theme. It shows for the keyboard and stays away for a mouse click. The ring color has at least 3:1 contrast on every surface in every OKUI theme.
+
+<ComponentPreview name="foundation/focus-ring" />
+
+The ring also answers the person's settings:
+
+- With `prefers-contrast: more` it is 4px wide and 3px away.
+- In forced colors, where the browser replaces every color, it takes the system's `Highlight` color.
+
+## Press and hover {/* #press */}
+
+`ok-press` gives a control weight under the finger, and `ok-hover` a faint overlay under the pointer. The overlay is only for devices that can hover, so a touch screen never keeps a hover state after a tap.
+
+<ComponentPreview name="foundation/press-hover" />
+
+How long a press takes is a motion token, `--ok-dur-press`, listed with the others in [Motion principles](/docs/foundation/motion#timing). Under `prefers-reduced-motion` the press scales become 1.
+
+## Tokens {/* #tokens */}
+
+<PropsTable>
+
+| Token                      | Default | Use                                          |
+| -------------------------- | ------- | -------------------------------------------- |
+| `--ok-press-scale`         | `0.97`  | Scale of a control while pressed.            |
+| `--ok-press-scale-surface` | `0.985` | Scale of a surface that is pressed.          |
+| `--ok-ring-width`          | `3px`   | Width of the focus ring.                     |
+| `--ok-ring-offset`         | `2px`   | Distance between the control and its ring.   |
+| `--ok-hit-min`             | `44px`  | The smallest touch target on a touch screen. |
+| `--ok-icon-stroke`         | `1.5`   | Stroke width of an icon.                     |
+
+</PropsTable>

@@ -82,6 +82,9 @@ describe("Switch on the server", () => {
     );
     expect(html.match(/data-slot="switch-thumb"/g)).toHaveLength(1);
     expect(html).toContain('data-testid="spinner"');
+    // The thumb centers what it holds on both axes. As a block it left a spinner on the baseline,
+    // below the middle of the thumb.
+    expect(html).toMatch(/class="[^"]*\bflex items-center justify-center\b/);
   });
 
   test("has no label or description of its own: they come from Field", () => {
@@ -136,6 +139,20 @@ describe("Toggle on the server", () => {
     expect(html).toContain("h-(--ok-control-lg)");
     expect(html).toContain('data-variant="outline"');
     expect(html).toContain('data-size="lg"');
+  });
+
+  test("soft has a fill at rest, and solid fills with the primary color when pressed", () => {
+    const html = server(
+      <>
+        <Toggle aria-label="a" variant="soft" />
+        <Toggle aria-label="b" variant="solid" />
+      </>,
+    );
+    expect(html).toContain('data-variant="soft"');
+    expect(html).toContain("bg-muted");
+    expect(html).toContain('data-variant="solid"');
+    expect(html).toContain("data-pressed:bg-primary");
+    expect(html).toContain("data-pressed:text-primary-foreground");
   });
 
   test("styles the pressed state from data-pressed, and not from a state attribute of shadcn", () => {

@@ -1,9 +1,17 @@
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputTypeUrlExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <Input type="url" aria-label="Website" placeholder="https://example.com" />
+      <Input
+        onValueChange={outcome} // @outcome
+        fullWidth
+        type="url"
+        aria-label="Website"
+        placeholder="https://example.com"
+      />
     </div>
   );
 }

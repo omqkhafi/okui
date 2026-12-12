@@ -1,9 +1,13 @@
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputSizeDefaultExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <div className="w-full max-w-xs">
-      <Input aria-label="Name" placeholder="Default" />
-    </div>
+    <Input
+      onValueChange={outcome} // @outcome
+      aria-label="Name"
+      placeholder="Default"
+    />
   );
 }

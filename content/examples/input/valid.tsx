@@ -1,9 +1,18 @@
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputValidExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <Input aria-label="Email" type="email" data-valid="" defaultValue="name@example.com" />
+      <Input
+        onValueChange={outcome} // @outcome
+        fullWidth
+        aria-label="Email"
+        type="email"
+        data-valid=""
+        defaultValue="name@example.com"
+      />
     </div>
   );
 }

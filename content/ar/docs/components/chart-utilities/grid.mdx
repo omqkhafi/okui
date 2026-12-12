@@ -1,0 +1,124 @@
+---
+title: الشبكة
+description: "الشبكة هي الخطوط الأفقية والرأسية التي ترسمها رسوم OKUI خلف السلاسل لتعين العين على قراءة القيم والتواريخ."
+kind: component
+group: components
+category: charts
+order: 3
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/grid-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/chart-utilities
+---
+
+## الاستخدام {/* #usage */}
+
+`Grid` جزء من `chart.tsx`، ويوضع داخل أي رسم مبني على الهيكل المشترك Chart، مثل [الرسم البياني الخطي](/docs/components/line-chart) أو [الرسم المساحي](/docs/components/area-chart). وتُرسم خطوطه خلف السلاسل أينما كتبته. أما [الرسم الشريطي](/docs/components/bar-chart) فله خاصية `grid` بدلًا منه.
+
+```tsx
+import { Grid } from "@/components/okui/chart";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Grid />
+  <Line dataKey="visits" label="Visits" />
+</LineChart>;
+```
+
+وهو يرسم افتراضيًا خطوطًا أفقية متصلة، من الحافة إلى الحافة، عند علامات محور `start`. اضبط `yAxisId` ليتبع محورًا آخر، و`vertical` لإضافة خطوط عند صفوف من المحور x.
+
+## أمثلة {/* #examples */}
+
+### الاتجاهات {/* #example-directions */}
+
+#### أفقية فقط {/* #example-horizontal */}
+
+<ComponentPreview name="chart/grid-horizontal" />
+
+#### رأسية فقط {/* #example-vertical */}
+
+تبيّن الخطوط الرأسية خطوات الزمن أو الفئات.
+
+<ComponentPreview name="chart/grid-vertical" />
+
+#### الاثنتان {/* #example-both */}
+
+<ComponentPreview name="chart/grid-both" />
+
+### الخطوط {/* #example-lines */}
+
+#### متصلة أو متقطعة {/* #example-dashed */}
+
+الخطوط متصلة ما لم تعطِ `strokeDasharray`.
+
+<ComponentPreview name="chart/grid-dashed" />
+
+#### خفوت الأطراف {/* #example-fade */}
+
+تنتهي الخطوط بحدّ قاطع ما لم تطلب `fadeEdges`، أو `fadeHorizontal` أو `fadeVertical` وحدها.
+
+<ComponentPreview name="chart/grid-fade" />
+
+#### إخفاء خطوط الأطراف {/* #example-edge-lines */}
+
+لرسم تؤطّره بطاقته أو حدّه أصلًا. و`hideVerticalEdgeLines` تفعل ذلك بالأعمدة.
+
+<ComponentPreview name="chart/grid-edge-lines" />
+
+#### كثيفة {/* #example-dense */}
+
+تطلب `numTicksRows` و`numTicksColumns` خطوطًا أكثر أو أقل.
+
+<ComponentPreview name="chart/grid-dense" />
+
+#### مظهرك الخاص {/* #example-custom */}
+
+<ComponentPreview name="chart/grid-custom" />
+
+## مرجع الواجهة {/* #api */}
+
+### Grid {/* #api-grid */}
+
+<PropsTable>
+
+| Prop                          | Type       | Default                                                  | Description                                                               |
+| ----------------------------- | ---------- | -------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `horizontal`                  | `boolean`  | `true`                                                   | خطوط أفقية عند علامات المحور y.                                           |
+| `vertical`                    | `boolean`  | `false`                                                  | خطوط رأسية عند صفوف من المحور x.                                          |
+| `yAxisId`                     | `string`   | `"start"`                                                | المحور الذي تتبعه الخطوط الأفقية.                                         |
+| `numTicksRows`                | `number`   | ما يتّسع                                                  | إشارة إلى عدد الخطوط الأفقية.                                             |
+| `numTicksColumns`             | `number`   | ما يتّسع                                                  | أكبر عدد من الخطوط الرأسية، موزّعة بالتساوي على الصفوف.                    |
+| `rowTickValues`               | `number[]` | لا شيء                                                   | قيم y للخطوط الأفقية. تتقدّم على `numTicksRows`.                           |
+| `stroke`                      | `string`   | `var(--chart-grid, var(--border))`                       | لون الخطوط.                                                               |
+| `strokeOpacity`               | `number`   | `1`                                                      | شفافية الخطوط.                                                            |
+| `strokeWidth`                 | `number`   | `1`                                                      | عرض الخطوط.                                                               |
+| `strokeDasharray`             | `string`   | لا شيء                                                   | نمط تقطيع، مثل `"4 4"`. ودونه تكون متصلة.                                 |
+| `shimmer`                     | `boolean`  | `true`                                                   | تنبض الخطوط أثناء تحميل الرسم.                                            |
+| `highlightRowValues`          | `number[]` | لا شيء                                                   | قيم على المحور y تُرسم أقوى، مثل `[0]`. وتُرسم حتى مع `horizontal={false}`. |
+| `highlightRowStroke`          | `string`   | `var(--chart-foreground-muted, var(--muted-foreground))` | لون تلك الخطوط.                                                           |
+| `highlightRowStrokeOpacity`   | `number`   | `1`                                                      | شفافيتها.                                                                 |
+| `highlightRowStrokeWidth`     | `number`   | `1`                                                      | عرضها.                                                                    |
+| `highlightRowStrokeDasharray` | `string`   | لا شيء                                                   | نمط تقطيعها.                                                              |
+| `fadeEdges`                   | `boolean`  | `false`                                                  | تخفت الخطوط نحو طرفيها.                                                   |
+| `fadeHorizontal`              | `boolean`  | `fadeEdges`                                              | تخفت الخطوط الأفقية.                                                      |
+| `fadeVertical`                | `boolean`  | `fadeEdges`                                              | تخفت الخطوط الرأسية.                                                      |
+| `hideHorizontalEdgeLines`     | `boolean`  | `false`                                                  | يحذف أول خط أفقي وآخره.                                                   |
+| `hideVerticalEdgeLines`       | `boolean`  | `false`                                                  | يحذف أول خط رأسي وآخره.                                                   |
+
+</PropsTable>
+
+تأخذ الخطوط `--chart-grid`، وهو لون الحدود في السمة افتراضيًا، فيلوّنها ما تختاره من قاعدة أو لون مميز في الفاتح والداكن. وعند تغيّر مدى y تخفت الخطوط الراحلة وتظهر الجديدة بالتدريج.
+
+## الإتاحة {/* #accessibility */}
+
+- الشبكة زخرفية ومخفية عن قارئ الشاشة، الذي يأخذ القيم من جدول البيانات المخفي.
+- لا تعتمد على خط مبرز وحده لإيصال معنى: سمِّه بخط من [المنطقة المرجعية](/docs/components/chart-utilities/reference-area) أو في `description` الرسم.
+- ولا يعمل خفوت الخطوط عند تغيّر المقياس ولا نبض التحميل لمن يطلب تقليل الحركة.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. تبدو الخطوط الأفقية واحدة في الاتجاهين، وتتبع الخطوط الرأسية الصفوف التي تجري من اليمين في صفحة من اليمين إلى اليسار.

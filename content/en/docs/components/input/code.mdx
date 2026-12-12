@@ -1,0 +1,186 @@
+---
+title: Code input
+nav: Code
+description: "A one-time code in one field or a box for each character, with its length and groups, the characters it takes, pasting, completion, masking and states."
+kind: component
+group: components
+category: forms
+order: 8
+status: beta
+parent: /docs/components/input
+item: input
+example: input/type-code
+related:
+  - /docs/components/input
+---
+
+## Usage {/* #usage */}
+
+A one-time code, a PIN or a recovery code is `CodeInput`. It is installed with Input, and it is not an `Input`: it is one box for each character, over one real field.
+
+```tsx
+import { CodeInput } from "@/components/okui/code-input";
+
+<CodeInput aria-label="Verification code" length={6} onComplete={(code) => verify(code)} />;
+```
+
+A one-time code, a PIN or a recovery code is `CodeInput`, from `@/components/okui/code-input`. It is one box for each character, over one real field, so a code that is pasted or filled in by a phone fills every box at once, and the selection, undo and forms behave as they do in any field. It is built on the OTP Input of UI SDK. It reads left to right in every language, because a code is made of digits. It is not an `Input`, so it takes its own options, below. A code in a single field is an `Input` with `inputMode="numeric"` or `autoComplete="one-time-code"`, which make it left-to-right, and `maxLength`.
+
+## API reference {/* #api */}
+
+### CodeInput {/* #api-code-input */}
+
+A one-time code, from `@/components/okui/code-input`: one box for each character over one real field. It is not an `Input` and takes only the props below.
+
+<PropsTable>
+
+| Prop            | Type                                                  | Default           | Description                                                                                               |
+| --------------- | ----------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------- |
+| `length`        | `number`                                              | `6`               | How many characters the code has, one box each.                                                           |
+| `groups`        | `number[]`                                            | none              | The sizes of the groups the boxes are in, with a dash between them. They must add up to `length`.         |
+| `pattern`       | `"digits" \| "letters" \| "alphanumeric" \| RegExp`   | `"digits"`        | Which characters it takes. Anything else typed or pasted is ignored.                                      |
+| `uppercase`     | `boolean`                                             | `false`           | Writes letters in capitals, and keeps them so in the value.                                               |
+| `value`         | `string`                                              | none              | The code, when you hold it. Use it with `onValueChange`.                                                  |
+| `defaultValue`  | `string`                                              | none              | The code before anything is typed. A form reset returns to it.                                            |
+| `onValueChange` | `(value: string) => void`                             | none              | Called with the code as it is typed, pasted or filled in.                                                 |
+| `onComplete`    | `(value: string) => void`                             | none              | Called with the whole code when every box is full, and again if a full code is changed.                   |
+| `autoSubmit`    | `boolean`                                             | `false`           | Submits the form the field is in when the code is full.                                                   |
+| `autoFocus`     | `boolean`                                             | `false`           | Puts the caret in the first box.                                                                          |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`  | `"default"`       | The size of the boxes.                                                                                    |
+| `focusRing`     | `boolean`                                             | `false`           | A soft halo around the edge that shows where typing goes, as on an `Input`.                               |
+| `variant`       | `"outline" \| "soft" \| "bare"`                       | `"outline"`       | The look: an edge and a light fill, a fill with no edge, or no box at all. The same three on every field. |
+| `mask`          | `boolean`                                             | `false`           | A dot in place of each character, with the one just typed shown for a moment. On the screen only.         |
+| `invalid`       | `boolean`                                             | on with `error`   | Marks the code wrong: the boxes turn red and shake, and `aria-invalid` is set.                            |
+| `success`       | `boolean`                                             | `false`           | The boxes take the color of success.                                                                      |
+| `loading`       | `boolean`                                             | `false`           | A spinner beside the boxes, and `aria-busy`, while the code is checked.                                   |
+| `error`         | `ReactNode`                                           | none              | Why the code is wrong, under the boxes, tied to the field and read out as an alert.                       |
+| `resendAfter`   | `number`                                              | none              | Seconds before the code can be sent again. A countdown shows, then a button.                              |
+| `onResend`      | `() => void`                                          | none              | Called when the button that sends the code again is pressed. The countdown starts again.                  |
+| `name`          | `string`                                              | none              | The name the form sends the code under.                                                                   |
+| `form`          | `string`                                              | none              | The id of the form to belong to, when the field is outside it.                                            |
+| `required`      | `boolean`                                             | `false`           | A code is needed before the form is sent. A part of a code is too short.                                  |
+| `disabled`      | `boolean`                                             | `false`           | It cannot be focused or changed, and is not sent.                                                         |
+| `readOnly`      | `boolean`                                             | `false`           | It cannot be changed, but can be focused and is sent.                                                     |
+| `inputMode`     | `"decimal" \| "none" \| "numeric" \| "tel" \| "text"` | by the pattern    | The keyboard a phone shows.                                                                               |
+| `autoComplete`  | `string`                                              | `"one-time-code"` | So a phone offers the code from a message, and a password manager fills it.                               |
+
+</PropsTable>
+
+## Examples {/* #examples */}
+
+### One field {/* #code-field */}
+
+<ComponentPreview name="input/code-field" />
+
+### Length and groups {/* #code-length */}
+
+`length` is how many characters the code has, 6 by default, and each has a box. `groups` splits the boxes into groups with a dash between them: `[3, 3]` is `123 – 456`. The groups must add up to `length`, or the code is one group. Typing moves from box to box, the arrow keys move back, and a full code is retyped box by box.
+
+#### Four characters {/* #code-length-four */}
+
+<ComponentPreview name="input/code-length" />
+
+#### Groups {/* #code-groups */}
+
+<ComponentPreview name="input/code-groups" />
+
+### Which characters {/* #code-pattern */}
+
+`pattern` is `"digits"` (the default), `"letters"`, `"alphanumeric"`, or a regular expression that each character must match, like `/[0-9A-F]/i`. Anything else that is typed or pasted is ignored. It chooses the keyboard on a phone too: digits ask for a number pad. `inputMode` chooses it on its own. `uppercase` writes letters in capitals and keeps them so in the value.
+
+#### Letters and digits {/* #code-pattern-alphanumeric */}
+
+<ComponentPreview name="input/code-alphanumeric" />
+
+#### Your own {/* #code-pattern-own */}
+
+<ComponentPreview name="input/code-hex" />
+
+### Pasting and filling in {/* #code-paste */}
+
+A pasted code fills every box, wherever the caret was. Spaces and dashes in it go, so `123-456` and `123 456` are the same code, and digits of another numeral system become Western ones. Text that has anything else in it, like a whole message, is ignored rather than half pasted. `autoComplete="one-time-code"` is set, so a phone offers the code from a message it just received, and a password manager can fill it. Typing a whole code without waiting fills it too.
+
+### When it is full {/* #code-complete */}
+
+`onComplete` is called with the whole code when every box is full, from typing, pasting and filling in alike, and again when a full code is changed. `onValueChange` is called as it changes. `autoSubmit` also submits the form the field is in, and the form is checked as for any submit. It is off by default: a code with one wrong digit would be sent without a press, and people expect to press the button. `autoFocus` puts the caret in the first box.
+
+#### Complete {/* #code-complete-callback */}
+
+<ComponentPreview name="input/code-complete" />
+
+#### Submit {/* #code-auto-submit */}
+
+<ComponentPreview name="input/code-auto-submit" />
+
+### Masking {/* #code-mask */}
+
+`mask` shows a dot in place of each character, and the one just typed stays for a moment so a typo can be seen. It is for a PIN. It hides the characters on the screen only: the field still holds them, and a screen reader reads them aloud.
+
+<ComponentPreview name="input/code-mask" />
+
+### States {/* #code-states */}
+
+`error` says why the code is wrong, under the boxes. The boxes turn red and shake once, `aria-invalid` is set, and the message is tied to the field with `aria-errormessage` and read out as an alert. `invalid` marks the code wrong without a message, and it is on while there is an `error`. `success` gives the boxes the color of success. `loading` puts a spinner beside the boxes and sets `aria-busy`, while the code is checked. `disabled` and `readOnly` work as they do on any field: a disabled code is not sent.
+
+#### Wrong {/* #code-states-invalid */}
+
+<ComponentPreview name="input/code-invalid" />
+
+#### Right {/* #code-states-success */}
+
+<ComponentPreview name="input/code-success" />
+
+#### Checking {/* #code-states-loading */}
+
+<ComponentPreview name="input/code-loading" />
+
+#### Read-only {/* #code-states-readonly */}
+
+<ComponentPreview name="input/code-readonly" />
+
+#### Disabled {/* #code-states-disabled */}
+
+<ComponentPreview name="input/code-disabled" />
+
+### Focus and motion {/* #code-focus */}
+
+The box typing goes to is marked by an edge in the ring color that glides from box to box as the person types, or moves with the arrow keys or a click, and the characters roll in: each rises into its place as it is typed. A code that is there when the page loads does not roll in, only one that is typed. Under reduced motion the edge jumps and the characters appear where they are. `focusRing` adds a soft halo around the edge, as it does on an `Input`. It is off by default.
+
+<ComponentPreview name="input/code-focus-ring" />
+
+### Sending it again {/* #code-resend */}
+
+`resendAfter` is the seconds before the code can be sent again. A countdown, `Resend code in 0:30`, shows, and when it ends it becomes a button. `onResend` is called when the button is pressed, and the countdown starts again. The text is in the language of the page.
+
+<ComponentPreview name="input/code-resend" />
+
+### Sizes {/* #code-sizes */}
+
+`size` is `xs`, `sm`, `default`, `lg`, `xl` or `2xl`. The boxes are wider than a text field of the same size, because a code is read one character at a time.
+
+<ComponentPreview name="input/code-sizes" />
+
+### Forms {/* #code-form */}
+
+`name` sends the code with the form, `required` stops an empty one, and a part of a code is too short to send. `form` ties a field outside the form to it by its id, and a form reset puts the code back to `defaultValue`. The field has the name `aria-label`, or `aria-labelledby`, and "Verification code" when it has neither.
+
+## Accessibility {/* #accessibility */}
+
+- It is one real field, so a code that is pasted or filled in by a phone, the selection, undo and forms behave as in any field.
+- `error` is read out as an alert and tied to the field with `aria-errormessage`, and `aria-invalid` is set.
+- `mask` hides the characters on the screen only: a screen reader still reads them aloud.
+
+## RTL {/* #rtl */}
+
+- A code reads left to right in every language, because it is made of digits: the first box is at the left in a right-to-left page too.
+- The countdown, `Resend code in 0:30`, and the messages are in the language of the page.
+
+## FAQ {/* #faq */}
+
+### Does a code pasted from a message fill every box? {/* #faq-1 */}
+
+Yes, wherever the caret was. Spaces and dashes go, so `123-456` and `123 456` are the same code. Text that has anything else in it, like a whole message, is ignored.
+
+### How do I act when the last character is typed? {/* #faq-2 */}
+
+`onComplete` is called with the whole code when every box is full, from typing, pasting and filling in alike. `autoSubmit` also submits the form the field is in.

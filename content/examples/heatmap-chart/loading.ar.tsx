@@ -1,0 +1,45 @@
+"use client";
+
+import * as React from "react";
+
+import { Button } from "@/components/okui/button";
+import {
+  HeatmapCells,
+  HeatmapChart,
+  HeatmapXAxis,
+  HeatmapYAxis,
+} from "@/components/okui/heatmap-chart";
+import { HeatmapTooltip } from "@/components/okui/heatmap-chart-tooltip";
+
+// سنة من أعمدة الأسابيع تبدأ بالأحد. ضع بياناتك هنا.
+const data = Array.from({ length: 52 }, (_, week) => ({
+  bin: week,
+  bins: Array.from({ length: 7 }, (_, day) => {
+    const noise = Math.abs(Math.sin((week * 7 + day + 1) * 12.9898) * 43758.5453) % 1;
+    const count = noise < 0.35 ? 0 : Math.ceil((noise - 0.35) * 6);
+    return { bin: day, count, date: new Date(2026, 0, 4 + week * 7 + day) };
+  }),
+}));
+
+// يحل عنصر نائب لامع محل البيانات أثناء التحميل، ثم تنساب الأسابيع.
+export default function HeatmapChartLoadingExample() {
+  const [loading, setLoading] = React.useState(true);
+  return (
+    <div className="flex w-full flex-col items-start gap-4">
+      <Button onClick={() => setLoading((was) => !was)} variant="outline">
+        {loading ? "اعرض البيانات" : "حمّل من جديد"}
+      </Button>
+      <HeatmapChart
+        data={data}
+        status={loading ? "loading" : "ready"}
+        loadingLabel="جارٍ جلب النشاط"
+        aria-label="المساهمات خلال السنة"
+      >
+        <HeatmapCells />
+        <HeatmapXAxis />
+        <HeatmapYAxis />
+        <HeatmapTooltip />
+      </HeatmapChart>
+    </div>
+  );
+}

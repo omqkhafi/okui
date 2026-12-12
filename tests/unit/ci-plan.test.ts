@@ -44,10 +44,21 @@ describe("the plan for changed files", () => {
     }
   });
 
-  test("a tooltip component change: the tooltip, a11y and site groups, all hosts", () => {
+  // The specs whose pages show a tooltip: its own page, Button, Sunburst, the chart utilities, Create, Colors.
+  const tooltipShownIn = ["tooltip", "button", "sunburst-chart", "chart-utilities", "create"];
+  const tooltipGroups = [
+    "a11y-field",
+    "sunburst-chart",
+    "chart-utilities",
+    "tooltip-avatar",
+    "button-badge-animated",
+    "switch-toggle-input",
+  ];
+
+  test("a tooltip component change: the groups of the specs that show it, all hosts", () => {
     const files = ["registry/okui/components/tooltip.tsx"];
-    expect(idsOf(files).sort()).toEqual(groupIdsOf("tooltip", ...ALWAYS_SPECS).sort());
-    expect(idsOf(files)).toEqual(["a11y-field", "tooltip-avatar", "switch-toggle-input"]);
+    expect(idsOf(files).sort()).toEqual(groupIdsOf(...tooltipShownIn, ...ALWAYS_SPECS).sort());
+    expect(idsOf(files)).toEqual(tooltipGroups);
     expect(hostsOf(files)).toEqual(ALL_HOSTS);
   });
 
@@ -83,7 +94,7 @@ describe("the plan for changed files", () => {
   test("a mixed list is the union", () => {
     expect(
       idsOf(["AGENTS.md", "registry/okui/components/tooltip.tsx", "tests/e2e/avatar.e2e.ts"]),
-    ).toEqual(["a11y-field", "tooltip-avatar", "switch-toggle-input"]);
+    ).toEqual(tooltipGroups);
     expect(idsOf(["AGENTS.md", "app/page.tsx", "registry/okui/components/tooltip.tsx"])).toEqual(
       ALL_E2E,
     );

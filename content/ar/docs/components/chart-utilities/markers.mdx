@@ -1,0 +1,120 @@
+---
+title: العلامات
+description: "علامات المخطط شارات مستديرة مثبتة عند تواريخ على المخطط، لكل منها أيقونة وعنوان يعرضه التلميح."
+kind: component
+group: components
+category: charts
+order: 13
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-annotations
+example: chart-annotations/markers-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+---
+
+## الاستخدام {/* #usage */}
+
+يضع `ChartMarkers` شارة في أعلى مساحة الرسم فوق `date` كل علامة، مع خط متقطع نازل إلى المحور. ضعه داخل `LineChart` أو `AreaChart` بمحور تواريخ أو أرقام. ويأتي مع [وسم النقطة](/docs/components/chart-utilities/callout) في عنصر واحد، يثبّت Chart وButton.
+
+```tsx
+import { ChartTooltip } from "@/components/okui/chart";
+import { ChartMarkers, type ChartMarker } from "@/components/okui/chart-annotations";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+const markers: ChartMarker[] = [
+  {
+    date: new Date("2026-01-04"),
+    icon: "1",
+    title: "v2.0 Launch",
+    description: "Major release with new features",
+    href: "https://example.com/releases",
+    target: "_blank",
+  },
+];
+
+<LineChart data={data} aria-label="Visits">
+  <Line dataKey="visits" />
+  <ChartMarkers items={markers} />
+  <ChartTooltip />
+</LineChart>;
+```
+
+يعرض `ChartTooltip` تحت القيم علامات النقطة التي هو عليها: الأولى والثانية ثم عدد الباقي. وعلامات اليوم الواحد، بتوقيت UTC، تتشارك شارة واحدة عليها عددها، وتنشرها في قوس تحت المؤشر.
+
+ولجزء من التلميح ترسمه بنفسك، تعيد `useActiveMarkers(markers)` علامات اليوم النشط، أو قائمة فارغة.
+
+```tsx
+function MarkerCount() {
+  const active = useActiveMarkers(markers);
+  return active.length > 0 ? <span>{active.length}</span> : null;
+}
+
+<ChartTooltip>
+  <MarkerCount />
+</ChartTooltip>;
+```
+
+## الأمثلة {/* #examples */}
+
+### علامات متراكمة ورابط ولون {/* #rich */}
+
+ثلاث علامات في يوم واحد، فتعرض شارتها العدد وتنتشر. والشارة الأولى تذهب إلى عنوان، وللأخيرة `color` خاص.
+
+<ComponentPreview name="chart-annotations/markers-rich" />
+
+### شارات صغيرة من غير خطوط {/* #compact */}
+
+<ComponentPreview name="chart-annotations/markers-compact" />
+
+### علامة من صنعك {/* #custom */}
+
+يرسم `ChartMarkers` شارة مستديرة دائمًا. ولشكل آخر اكتب طبقة بـ`useChart`، وارسمها عبر `ChartPortal`، وثبّت عناوينها على الصفوف بـ`registerNotes`، فيعرضها التلميح وتُقرأ. و`y` السالبة تقع في الهامش العلوي. انظر [useChart](/docs/components/chart-utilities/use-chart).
+
+<ComponentPreview name="chart-annotations/markers-custom" />
+
+## مرجع الواجهة {/* #api */}
+
+### ChartMarkers {/* #api-chart-markers */}
+
+<PropsTable>
+
+| Prop        | Type            | Default | Description                                        |
+| ----------- | --------------- | ------- | -------------------------------------------------- |
+| `items`     | `ChartMarker[]` | none    | العلامات. وعلامات اليوم الواحد تتشارك شارة.        |
+| `size`      | `number`        | `28`    | عرض الشارة بالبكسل.                                |
+| `showLines` | `boolean`       | `true`  | خط متقطع من كل شارة نازل إلى المحور.               |
+| `animate`   | `boolean`       | `true`  | تظهر الشارات وتكبر واحدة بعد أخرى، بعد رسم المخطط. |
+
+</PropsTable>
+
+### ChartMarker {/* #api-chart-marker */}
+
+<PropsTable>
+
+| Field         | Type                  | Description                                           |
+| ------------- | --------------------- | ----------------------------------------------------- |
+| `date`        | `Date \| number`      | الموضع على المحور الأفقي. وينسبه التلميح إلى أقرب صف. |
+| `icon`        | `ReactNode`           | ما تعرضه الشارة.                                      |
+| `title`       | `string`              | اسم العلامة، يعرضه التلميح ويُقرأ.                     |
+| `description` | `string`              | سطر ثانٍ في التلميح.                                   |
+| `content`     | `ReactNode`           | يُرسم بدل العنوان والوصف.                              |
+| `color`       | `string`              | خلفية الشارة.                                         |
+| `count`       | `number`              | عدد على شارة علامة تمثل أشياء عدة.                    |
+| `onClick`     | `() => void`          | يعمل عند ضغط الشارة، أو مفتاح Enter على نقطتها.       |
+| `href`        | `string`              | وجهة الشارة حين لا يوجد `onClick`.                    |
+| `target`      | `"_blank" \| "_self"` | مع `_blank` يفتح `href` في لسان جديد.                 |
+
+</PropsTable>
+
+## إمكانية الوصول {/* #accessibility */}
+
+- لا تضيف العلامات موضع تنقل. الانتقال بالأسهم إلى نقطة العلامة يعرضها في `ChartTooltip` ويقرأ عنوانها ووصفها بعد القيم، ويشغّل مفتاح Enter الـ`onClick` أو `href` لعلامات تلك النقطة.
+- الشارات مخفية عن قارئ الشاشة ولا يصلها التركيز. ولا يسرد الجدول المخفي العلامات.
+- ينفتح القوس تحت المؤشر فقط. وتصل لوحة المفاتيح إلى العلامات نفسها عبر نقطتها.
+- من يطلب تقليل الحركة يرى الشارات من غير دخول متحرك ولا انتقالات في القوس.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+في صفحة من اليمين إلى اليسار تتبع العلامات تواريخها، والزمن يبدأ من اليمين. وينعكس القوس، ويقع العدد في ركن النهاية من الشارة. اكتب العناوين والأوصاف بلغة الصفحة.

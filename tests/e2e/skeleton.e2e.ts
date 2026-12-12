@@ -62,7 +62,7 @@ test.describe("skeleton: the box", () => {
     const box = await tid(page, "skeleton-shimmer").boundingBox();
     expect(box?.width).toBe(256);
     expect(box?.height).toBe(32);
-    await expect(tid(page, "skeleton-shimmer")).toHaveCSS("border-top-left-radius", "12px");
+    await expect(tid(page, "skeleton-shimmer")).toHaveCSS("border-top-left-radius", "8px");
     // rounded-full is a very large radius, so the box is a circle whatever number the engine writes.
     const circle = await tid(page, "skeleton-circle").evaluate((el) =>
       Number.parseFloat(getComputedStyle(el).borderTopLeftRadius),

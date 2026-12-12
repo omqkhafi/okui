@@ -1,0 +1,129 @@
+---
+title: تحديد المدى
+description: "أداة تحديد المدى شريط تحت المخطط فيه مقبضان يختاران الجزء الذي يعرضه المخطط من البيانات."
+kind: component
+group: components
+category: charts
+order: 6
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-brush
+example: chart-brush/brush-usage
+related:
+  - /docs/components/area-chart
+  - /docs/components/line-chart
+---
+
+## الاستخدام {/* #usage */}
+
+`ChartBrush` هو الشريط نفسه: أعطه `data` و`dataKey` فيرسم السلسلة كلها، والمدى المختار بين مقبضين. ولا يحتاج إلى مخطط داخله. و`ChartBrushLayout` يحفظ المدى المختار عنك ويسلمه إلى المخطط فوقه.
+
+```tsx
+import { Area, AreaChart } from "@/components/okui/area-chart";
+import { ChartBrush, ChartBrushLayout } from "@/components/okui/chart-brush";
+
+<ChartBrushLayout
+  data={data}
+  brushStrip={({ brushSelection, height, onBrushSelectionChange }) => (
+    <ChartBrush
+      data={data}
+      dataKey="value"
+      height={height}
+      initialSelection={brushSelection ?? undefined}
+      onSelectionChange={onBrushSelectionChange}
+    />
+  )}
+>
+  {({ xDomain }) => (
+    <AreaChart
+      data={xDomain ? data.filter((row) => row.date >= xDomain[0] && row.date <= xDomain[1]) : data}
+      aria-label="Visits"
+    >
+      <Area dataKey="value" />
+    </AreaChart>
+  )}
+</ChartBrushLayout>;
+```
+
+صفِّ الصفوف بالمدى كما في الأعلى، ليتسع المحوران لما يُعرض. فخاصية `xDomain` في المخطط تضبط مدى المحور الأفقي وحده: يبقى المحور الرأسي على كل الصفوف، ولا تُقص السلاسل عند حافتي مساحة الرسم. وحين تتغير البيانات ينتقل المخطط إلى المدى الجديد، ولا يُعاد تشغيل دخوله.
+
+اسحب مقبضًا لتغيير عرض المدى، أو اسحب المدى لتحريكه، أو اسحب خارجه لاختيار مدى جديد. والنقر المزدوج يختار الكل من جديد.
+
+## الأمثلة {/* #examples */}
+
+### خيارات الشريط {/* #options */}
+
+تغير `height` و`blurPx` و`fadeOuterEdges` و`selectionPattern` مظهر الشريط. والمدى هنا تحفظه الصفحة بـ`value` و`onValueChange`، بأول صف وآخره.
+
+<ComponentPreview name="chart-brush/brush-options" />
+
+## مرجع الواجهة {/* #api */}
+
+### ChartBrush {/* #api-chart-brush */}
+
+<PropsTable>
+
+| Prop                | Type                                              | Default           | Description                                                                                       |
+| ------------------- | ------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------- |
+| `data`              | `Record<string, unknown>[]`                       | none              | الصفوف. مع `dataKey` يرسم الشريط السلسلة، ومنها تأتي التواريخ.                                    |
+| `dataKey`           | `string \| string[]`                              | none              | السلسلة التي يرسمها الشريط. والمصفوفة ترسم خطًا لكل مفتاح.                                         |
+| `xKey`              | `string`                                          | `"date"`          | مفتاح التاريخ في كل صف.                                                                           |
+| `length`            | `number`                                          | `data.length`     | عدد الصفوف التي يُختار منها، حين لا تعطي `data`.                                                   |
+| `value`             | `[number, number]`                                | none              | المدى بأول صف وآخره، حين تتحكم به أنت.                                                            |
+| `defaultValue`      | `[number, number]`                                | all the rows      | المدى عند البدء.                                                                                  |
+| `onValueChange`     | `(range: [number, number]) => void`               | none              | يُستدعى بالصفوف حين يتغير المدى.                                                                   |
+| `selection`         | `{ start: Date; end: Date }`                      | none              | المدى تواريخَ، بدل `value`.                                                                        |
+| `initialSelection`  | `{ start: Date; end: Date }`                      | none              | المدى عند البدء، تواريخَ.                                                                          |
+| `onSelectionChange` | `(selection: { start: Date; end: Date }) => void` | none              | يُستدعى بتاريخي المدى. ويحتاج إلى `data`.                                                          |
+| `formatLabel`       | `(index: number) => string`                       | the row number    | كيف يُقرأ الصف.                                                                                    |
+| `height`            | `number`                                          | `72`              | ارتفاع الشريط بالبكسل.                                                                            |
+| `color`             | `string`                                          | first theme color | لون الخط والتهشير.                                                                                |
+| `blurPx`            | `number`                                          | `1.5`             | مقدار ضبابية ما خارج المدى، من 0 إلى 5 بكسلات.                                                    |
+| `fadeOuterEdges`    | `boolean`                                         | `true`            | يذيب ما خارج المدى نحو طرفي الشريط.                                                               |
+| `selectionPattern`  | `{ preset: PatternPresetId; color?: string }`     | a fine hatch      | [نقش](/docs/components/chart-utilities/patterns) داخل المدى. ومع `preset: "none"` طبقة لون خفيفة. |
+| `aria-label`        | `string`                                          | `"Visible range"` | اسم الشريط، وهو افتراضيًا بلغة الصفحة.                                                             |
+| `className`         | `string`                                          | none              | أصناف الأداة.                                                                                     |
+
+</PropsTable>
+
+### ChartBrushLayout {/* #api-chart-brush-layout */}
+
+<PropsTable>
+
+| Prop         | Type                        | Default  | Description                                    |
+| ------------ | --------------------------- | -------- | ---------------------------------------------- |
+| `data`       | `Record<string, unknown>[]` | none     | كل الصفوف.                                     |
+| `xDataKey`   | `string`                    | `"date"` | مفتاح التاريخ في كل صف.                        |
+| `enabled`    | `boolean`                   | `true`   | مع `false` يُرسم المخطط وحده ويعرض الكل.        |
+| `height`     | `number`                    | `72`     | الارتفاع المسلَّم إلى `brushStrip`.              |
+| `brushStrip` | `(layout) => ReactNode`     | none     | الشريط تحت المخطط. وفي `layout` أيضًا `height`. |
+| `children`   | `(layout) => ReactNode`     | none     | المخطط.                                        |
+| `className`  | `string`                    | none     | أصناف الغلاف.                                  |
+
+</PropsTable>
+
+ويحمل `layout` المسلَّم إليهما ما يلي:
+
+<PropsTable>
+
+| Field                    | Type                                 | Description                                   |
+| ------------------------ | ------------------------------------ | --------------------------------------------- |
+| `xDomain`                | `[Date, Date] \| undefined`          | المدى المختار، و`undefined` للكل أو لصف واحد. |
+| `brushSelection`         | `{ start: Date; end: Date } \| null` | المدى كما أعطاه الشريط آخر مرة.               |
+| `onBrushSelectionChange` | `(selection) => void`                | مرره إلى `onSelectionChange` في الأداة.       |
+
+</PropsTable>
+
+ويأخذ المقبضان `--chart-brush-border`، وهو يرجع إلى الحد القوي في السمة.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- كل مقبض منزلق في ترتيب التنقل، اسمه بداية المدى أو نهايته، ويُقرأ بالنص الذي يعطيه `formatLabel` لصفه.
+- تحرك الأسهم المقبض صفًا واحدًا، ومفتاحا Page Up وPage Down عُشر الصفوف، وHome وEnd إلى الطرفين. ولا يتخطى مقبض الآخر.
+- الشريط مجموعة مسماة، ويُعلن المدى الجديد بهدوء.
+- الخط في الشريط زخرفة. والقيم في المخطط وجدوله المخفي، للصفوف التي يُعطاها المخطط.
+- من يطلب تقليل الحركة لا يرى انتقالات في المقبضين والأجزاء الباهتة.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+في صفحة من اليمين إلى اليسار يبدأ الشريط من اليمين، كالمخطط الذي يقوده، وينعكس الخط فيه. ويحرك السهم الأيسر المقبض نحو النهاية. ويُسمى المقبضان والمدى بلغة الصفحة، فاكتب `formatLabel` بها أيضًا.

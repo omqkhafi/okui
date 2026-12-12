@@ -58,21 +58,36 @@ const FieldContext = React.createContext<FieldContextValue>({
 
 // The distance a field keeps between its parts. An error that appears takes this space with it,
 // and gives it back when it leaves, so nothing is left behind when it is gone.
-const fieldVariants = cva("group/field flex w-full gap-3", {
-  variants: {
-    orientation: {
-      vertical: "flex-col",
-      // The control comes first in the markup, so it sits at the inline-start in both directions.
-      horizontal:
-        "flex-row items-center *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:items-start",
-      // A column, and a row once the group around it is wide enough: it follows the form, not the
-      // viewport. It needs a FieldGroup, which is the container.
-      responsive:
-        "flex-col @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:data-[slot=field-label]:flex-auto @md/field-group:has-[>[data-slot=field-content]]:items-start",
+// `--ok-field-line` is the height of one line of the label, which a control beside it centers on.
+// Arabic text sets its own taller line (`ok-text`), so there the variable follows it.
+const fieldVariants = cva(
+  "group/field flex w-full gap-3 [--ok-field-line:1.25rem] [&:lang(ar)]:[--ok-field-line:calc(0.875rem*var(--ok-leading-ar))]",
+  {
+    variants: {
+      orientation: {
+        vertical: "flex-col",
+        // The control comes first in the markup, so it sits at the inline-start in both directions.
+        // With text beside it (a label and a description), the control sits on the first line of the
+        // text, centered on it, whatever its size: the margin is half of what the line has over it.
+        horizontal: [
+          "flex-row items-center *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:items-start",
+          "has-[>[data-slot=field-content]]:*:data-[slot=checkbox]:mt-[max(0px,calc((var(--ok-field-line)-var(--ok-choice-size,var(--ok-choice-size-md)))/2))]",
+          "has-[>[data-slot=field-content]]:*:data-[slot=radio]:mt-[max(0px,calc((var(--ok-field-line)-var(--ok-choice-size,var(--ok-choice-size-md)))/2))]",
+          "has-[>[data-slot=field-content]]:*:data-[slot=switch]:mt-[max(0px,calc((var(--ok-field-line)-var(--ok-switch-height))/2))]",
+        ].join(" "),
+        // A column, and a row once the group around it is wide enough: it follows the form, not the
+        // viewport. It needs a FieldGroup, which is the container.
+        responsive: [
+          "flex-col @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:data-[slot=field-label]:flex-auto @md/field-group:has-[>[data-slot=field-content]]:items-start",
+          "@md/field-group:has-[>[data-slot=field-content]]:*:data-[slot=checkbox]:mt-[max(0px,calc((var(--ok-field-line)-var(--ok-choice-size,var(--ok-choice-size-md)))/2))]",
+          "@md/field-group:has-[>[data-slot=field-content]]:*:data-[slot=radio]:mt-[max(0px,calc((var(--ok-field-line)-var(--ok-choice-size,var(--ok-choice-size-md)))/2))]",
+          "@md/field-group:has-[>[data-slot=field-content]]:*:data-[slot=switch]:mt-[max(0px,calc((var(--ok-field-line)-var(--ok-switch-height))/2))]",
+        ].join(" "),
+      },
     },
+    defaultVariants: { orientation: "vertical" },
   },
-  defaultVariants: { orientation: "vertical" },
-});
+);
 
 type Orientation = NonNullable<VariantProps<typeof fieldVariants>["orientation"]>;
 
@@ -156,7 +171,10 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="field-content"
-      className={cn("group/field-content flex flex-1 flex-col gap-1.5", className)}
+      className={cn(
+        "group/field-content flex flex-1 flex-col gap-1 *:data-[slot=field-description]:text-[0.8125rem] *:data-[slot=field-description]:leading-[1.125rem]",
+        className,
+      )}
       {...props}
     />
   );
@@ -178,7 +196,11 @@ function FieldLabel({ className, optional, children, ...props }: FieldLabelProps
   const messages = useMessages();
   return (
     <FieldLabelPrimitive
-      className={cn(labelClassName, "leading-snug data-invalid:text-destructive", className)}
+      className={cn(
+        labelClassName,
+        "leading-(--ok-field-line,1.25rem) data-invalid:text-destructive",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -198,7 +220,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-title"
       className={cn(
-        "ok-text flex w-fit items-center gap-2 text-sm leading-snug font-medium",
+        "ok-text flex w-fit items-center gap-2 text-sm leading-(--ok-field-line,1.25rem) font-medium",
         className,
       )}
       {...props}

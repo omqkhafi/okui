@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import {
   addRegistry,
   build,
   createHost,
+  initOkui,
   initShadcn,
   install,
+  shadcn,
   AFTER_FIELD,
   ITEMS,
   WITH_FIELD,
@@ -16,6 +18,7 @@ import {
   type Host,
   type HostDef,
 } from "./hosts";
+import { encodePreset, type PresetChoice } from "../../../app/_lib/preset-code";
 import { compiledCss, diffSnapshots, snapshot, type Snapshot } from "./inspect";
 import type { ServedRegistry } from "./registry";
 import type { RunResult } from "./run";
@@ -112,4 +115,134 @@ export async function runProbe(
   for (const item of ITEMS) await install(h, registry, item);
   if (def.alias?.kind === "tilde") await writeProbePage(h);
   return { host: h, init, typecheck: await typecheck(h), files: await snapshot(h.dir) };
+}
+
+// A look that moves every choice the preset carries away from its default.
+export const INIT_CHOICE: PresetChoice = {
+  shape: "pill",
+  radius: "large",
+  variant: "soft",
+  ring: true,
+  depth: null,
+  theme: null,
+  dir: null,
+  base: "taupe",
+  accent: "blue",
+  tint: null,
+  color: null,
+};
+
+type InitStage = {
+  init: RunResult;
+  files: Snapshot;
+  globals: string;
+  config: {
+    registries?: Record<string, string>;
+    rtl?: boolean;
+    iconLibrary?: string;
+    style?: string;
+  } & {
+    tailwind: { css: string; baseColor: string };
+    aliases: Record<string, string>;
+  };
+  look: string;
+};
+
+export type InitReport = {
+  host: Host;
+  baseline: Snapshot;
+  // The components.json `shadcn init` wrote before OKUI's init, on a host that had run it.
+  baselineConfig?: {
+    style?: string;
+    tailwind?: { baseColor?: string };
+    aliases?: Record<string, string>;
+  };
+  // On a host that had run `shadcn init`: after `shadcn registry add @okui=<template>`, before OKUI's init.
+  registryAdd?: { run: RunResult; config: Record<string, unknown>; files: Snapshot };
+  // After `shadcn init --preset <the static init item>`, on an app that never ran shadcn init.
+  plain: InitStage;
+  // After the same command run a second time.
+  rerun: InitStage;
+  // After Button and Input from the registry the init wrote into components.json, and a probe page.
+  items: { files: Snapshot; probe: string; typecheck: RunResult; build: RunResult };
+  // After `shadcn init --preset <a preset code>` over the first run.
+  custom: InitStage & { code: string; typecheck: RunResult; build: RunResult };
+};
+
+async function initStage(h: Host, init: RunResult): Promise<InitStage> {
+  const config = JSON.parse(await readFile(join(h.dir, "components.json"), "utf8"));
+  return {
+    init,
+    files: await snapshot(h.dir),
+    globals: await readFile(join(h.dir, config.tailwind.css), "utf8"),
+    config,
+    look: await readFile(join(h.dir, `${h.src}lib/okui/look.ts`), "utf8"),
+  };
+}
+
+// The first run of a user with a new project: init, add two items, build; then init again with a
+// preset of their own over it.
+export async function runInit(
+  def: HostDef,
+  root: string,
+  registry: ServedRegistry,
+): Promise<InitReport> {
+  const h = await createHost(def, root);
+  // A project that already ran `shadcn init` has a components.json, which init only replaces with `--force`.
+  if (def.base) await initShadcn(h);
+  const baseline = await snapshot(h.dir);
+  const baselineConfig = def.base
+    ? JSON.parse(await readFile(join(h.dir, "components.json"), "utf8"))
+    : undefined;
+
+  // The way for a project that already ran `shadcn init`: one command adds the registry entry.
+  let registryAdd: InitReport["registryAdd"];
+  if (def.base) {
+    const added = await shadcn(h, ["registry", "add", `@okui=${registry.template}`]);
+    const config = JSON.parse(await readFile(join(h.dir, "components.json"), "utf8"));
+    registryAdd = { run: added, config, files: await snapshot(h.dir) };
+  }
+
+  const plain = await initStage(h, await initOkui(h, registry.initUrl, { force: !!def.base }));
+  // Running the same command again is safe: the CSS, the config and the files come out the same.
+  const rerun = await initStage(h, await initOkui(h, registry.initUrl, { force: true }));
+
+  await shadcn(h, ["add", "@okui/button", "@okui/input", "-y"]);
+  const probe = `${h.src}app/okui-probe/page.tsx`;
+  await mkdir(join(h.dir, `${h.src}app/okui-probe`), { recursive: true });
+  await writeFile(
+    join(h.dir, probe),
+    `"use client";
+
+import { Button } from "${h.alias}components/okui/button";
+import { Input } from "${h.alias}components/okui/input";
+
+export default function Probe() {
+  return (
+    <div>
+      <Button>Save</Button>
+      <Input aria-label="Name" />
+    </div>
+  );
+}
+`,
+  );
+  const tsc = await typecheck(h);
+  const built = await build(h);
+  const items = { files: await snapshot(h.dir), probe, typecheck: tsc, build: built };
+
+  const code = encodePreset(INIT_CHOICE);
+  const second = await initStage(h, await initOkui(h, registry.presetUrl(code), { force: true }));
+  const customTsc = await typecheck(h);
+  const customBuild = await build(h);
+  return {
+    host: h,
+    baseline,
+    baselineConfig,
+    registryAdd,
+    plain,
+    rerun,
+    items,
+    custom: { ...second, code, typecheck: customTsc, build: customBuild },
+  };
 }

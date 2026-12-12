@@ -1,0 +1,124 @@
+---
+title: Grid
+description: "The Grid is the set of horizontal and vertical lines an OKUI chart draws behind its series to help the eye read values and dates."
+kind: component
+group: components
+category: charts
+order: 3
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/grid-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/chart-utilities
+---
+
+## Usage {/* #usage */}
+
+`Grid` is part of `chart.tsx` and goes inside a chart built on the shared Chart shell, such as a [Line Chart](/docs/components/line-chart) or an [Area Chart](/docs/components/area-chart). Its lines are drawn behind the series wherever you write it. A [Bar Chart](/docs/components/bar-chart) has a `grid` prop instead.
+
+```tsx
+import { Grid } from "@/components/okui/chart";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Grid />
+  <Line dataKey="visits" label="Visits" />
+</LineChart>;
+```
+
+By default it draws solid horizontal lines, edge to edge, at the ticks of the `start` axis. Set `yAxisId` to follow another axis, and `vertical` to add lines at rows of the x axis.
+
+## Examples {/* #examples */}
+
+### Directions {/* #example-directions */}
+
+#### Horizontal only {/* #example-horizontal */}
+
+<ComponentPreview name="chart/grid-horizontal" />
+
+#### Vertical only {/* #example-vertical */}
+
+Vertical lines mark steps of time or the categories.
+
+<ComponentPreview name="chart/grid-vertical" />
+
+#### Both {/* #example-both */}
+
+<ComponentPreview name="chart/grid-both" />
+
+### Lines {/* #example-lines */}
+
+#### Solid or dashed {/* #example-dashed */}
+
+Lines are solid unless you give `strokeDasharray`.
+
+<ComponentPreview name="chart/grid-dashed" />
+
+#### Edge fade {/* #example-fade */}
+
+Lines end sharply unless you ask for `fadeEdges`, or for `fadeHorizontal` or `fadeVertical` alone.
+
+<ComponentPreview name="chart/grid-fade" />
+
+#### Hidden edge lines {/* #example-edge-lines */}
+
+For a chart whose card or border already frames it. `hideVerticalEdgeLines` does the same for the columns.
+
+<ComponentPreview name="chart/grid-edge-lines" />
+
+#### Dense {/* #example-dense */}
+
+`numTicksRows` and `numTicksColumns` ask for more or fewer lines.
+
+<ComponentPreview name="chart/grid-dense" />
+
+#### Your own style {/* #example-custom */}
+
+<ComponentPreview name="chart/grid-custom" />
+
+## API reference {/* #api */}
+
+### Grid {/* #api-grid */}
+
+<PropsTable>
+
+| Prop                          | Type       | Default                                                  | Description                                                                                 |
+| ----------------------------- | ---------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `horizontal`                  | `boolean`  | `true`                                                   | Lines across at the ticks of the y axis.                                                    |
+| `vertical`                    | `boolean`  | `false`                                                  | Lines down at rows of the x axis.                                                           |
+| `yAxisId`                     | `string`   | `"start"`                                                | The axis the horizontal lines follow.                                                       |
+| `numTicksRows`                | `number`   | as many as fit                                           | A hint for the number of horizontal lines.                                                  |
+| `numTicksColumns`             | `number`   | as many as fit                                           | The most vertical lines, spread evenly over the rows.                                       |
+| `rowTickValues`               | `number[]` | none                                                     | The y values of the horizontal lines. Wins over `numTicksRows`.                             |
+| `stroke`                      | `string`   | `var(--chart-grid, var(--border))`                       | The color of the lines.                                                                     |
+| `strokeOpacity`               | `number`   | `1`                                                      | The opacity of the lines.                                                                   |
+| `strokeWidth`                 | `number`   | `1`                                                      | The width of the lines.                                                                     |
+| `strokeDasharray`             | `string`   | none                                                     | A dash pattern, such as `"4 4"`. Solid without it.                                          |
+| `shimmer`                     | `boolean`  | `true`                                                   | The lines pulse while the chart is loading.                                                 |
+| `highlightRowValues`          | `number[]` | none                                                     | Values on the y axis to draw stronger, such as `[0]`. Drawn even with `horizontal={false}`. |
+| `highlightRowStroke`          | `string`   | `var(--chart-foreground-muted, var(--muted-foreground))` | The color of those lines.                                                                   |
+| `highlightRowStrokeOpacity`   | `number`   | `1`                                                      | Their opacity.                                                                              |
+| `highlightRowStrokeWidth`     | `number`   | `1`                                                      | Their width.                                                                                |
+| `highlightRowStrokeDasharray` | `string`   | none                                                     | Their dash pattern.                                                                         |
+| `fadeEdges`                   | `boolean`  | `false`                                                  | The lines fade out toward both ends.                                                        |
+| `fadeHorizontal`              | `boolean`  | `fadeEdges`                                              | The horizontal lines fade.                                                                  |
+| `fadeVertical`                | `boolean`  | `fadeEdges`                                              | The vertical lines fade.                                                                    |
+| `hideHorizontalEdgeLines`     | `boolean`  | `false`                                                  | Leaves out the first and the last horizontal line.                                          |
+| `hideVerticalEdgeLines`       | `boolean`  | `false`                                                  | Leaves out the first and the last vertical line.                                            |
+
+</PropsTable>
+
+The lines take `--chart-grid`, the border color of the theme by default, so a base or an accent colors them in light and dark. A change of the y range fades the lines that leave and the new ones in.
+
+## Accessibility {/* #accessibility */}
+
+- The grid is decoration and is hidden from a screen reader, which gets the values from the hidden data table.
+- Do not rely on a highlighted line alone to say something: name it with a [Reference Area](/docs/components/chart-utilities/reference-area) line or in the chart's `description`.
+- The fade of rescaled lines and the loading pulse do not run for people who ask for less motion.
+
+## RTL {/* #rtl */}
+
+Nothing to set. Horizontal lines look the same in both directions, and vertical lines follow the rows, which run from the right in a right-to-left page.

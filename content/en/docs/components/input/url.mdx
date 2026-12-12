@@ -1,0 +1,150 @@
+---
+title: URL input
+nav: URL
+description: "A link field with a protocol, allowed protocols, tidying of what is typed, a link icon, an open button and a fixed start."
+kind: component
+group: components
+category: forms
+order: 4
+status: beta
+parent: /docs/components/input
+item: input
+example: input/type-url
+related:
+  - /docs/components/input
+---
+
+## Usage {/* #usage */}
+
+A link field is an `Input` with `type="url"`. It is installed with Input, and completes and checks the link when the person leaves it.
+
+```tsx
+import { Input } from "@/components/okui/input";
+
+<Input type="url" aria-label="Website" openable onValueChange={setUrl} />;
+```
+
+A link field is completed and checked when the person leaves it, with no option to turn on. `example.com` is held as `https://example.com`, a link that is not one the field accepts is marked invalid, and the field has a link icon. Every option of a text field works on it, and the options below are for links.
+
+## API reference {/* #api */}
+
+These props come on top of the props of [Input](/docs/components/input#api), which this field also takes.
+
+<PropsTable>
+
+| Prop            | Type                              | Default                                     | Description                                                                                                  |
+| --------------- | --------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `protocol`      | `string \| false`                 | `https` if accepted, else `http`, else none | For `type="url"`: written in front of a link that has none once the field is left. `false` writes none.      |
+| `protocols`     | `string[] \| "web" \| "database"` | `["https", "http"]`                         | For `type="url"`: the protocols the field accepts. Another one makes it invalid when it is left.             |
+| `normalize`     | `boolean`                         | `true`                                      | For `type="url"`: trims the link and writes its protocol and host in lower case when the field is left.      |
+| `openable`      | `boolean`                         | `false`                                     | For `type="url"`: a button at the end that opens the link in a new tab, once it is a link the field accepts. |
+| `openProtocols` | `string[]`                        | `["https", "http", "mailto", "tel"]`        | For `type="url"`: the protocols the button of `openable` opens. A database link gets no button.              |
+
+</PropsTable>
+
+## Examples {/* #examples */}
+
+### Protocol {/* #url-protocol */}
+
+`protocol` is written in front of a link that has none, once the person leaves the field. An address with a port, like `localhost:3000`, is not taken for one that has a protocol, and a link that already has one is left as it is. Left out, it is `https` if the field accepts it, else `http`, else none: a field for databases does not guess one for a bare host.
+
+#### https {/* #url-protocol-https */}
+
+The default.
+
+<ComponentPreview name="input/url-protocol" />
+
+#### http {/* #url-protocol-http */}
+
+<ComponentPreview name="input/url-protocol-http" />
+
+#### None {/* #url-protocol-none */}
+
+`protocol={false}` writes nothing, and what is typed is held as it is.
+
+<ComponentPreview name="input/url-protocol-off" />
+
+#### Another name {/* #url-protocol-redis */}
+
+`protocol` can be any name, and the field writes it. Type `localhost:6379` and leave the field.
+
+<ComponentPreview name="input/url-redis" />
+
+### Allowed protocols {/* #url-protocols */}
+
+`protocols` is what the field accepts: `["https", "http"]` unless it is told others. It takes a list of your own, or the name of one, `"web"` or `"database"`. A link with another protocol, such as `javascript:` or `ftp://`, makes the field invalid when it is left: `aria-invalid` is set, and the form is told with the message "Enter a valid link". The field does not stop the typing, so the person sees what was wrong.
+
+#### Web only {/* #url-protocols-web */}
+
+This one takes only `https`. Try `http://example.com`.
+
+<ComponentPreview name="input/url-protocols" />
+
+#### Databases {/* #url-database */}
+
+`"database"` accepts `postgres`, `postgresql`, `mysql`, `mariadb`, `mongodb`, `mongodb+srv`, `redis`, `rediss`, `amqp` and `amqps`, with a user, a password, a port and a query in them. A connection string may name several hosts, as `mongodb://a:27017,b:27017/db` does, and each is checked. `redis://` with nothing after it names no server and is invalid.
+
+A connection string often holds a password, and a link field shows what is typed. Use it where that is fine, or keep the password out of the string.
+
+<ComponentPreview name="input/url-database" />
+
+### Tidying {/* #url-normalize */}
+
+`normalize` trims the link and writes its protocol and host in lower case, and drops a lone trailing slash. The user, the password and the path are left as typed, because only the protocol and the host ignore case. `normalize={false}` leaves what was typed, and the protocol is still written.
+
+#### Tidied {/* #url-normalize-on */}
+
+Type `  Example.COM/  ` and leave the field.
+
+<ComponentPreview name="input/url-normalize" />
+
+#### As typed {/* #url-normalize-off */}
+
+<ComponentPreview name="input/url-normalize-off" />
+
+### Link icon {/* #url-icon */}
+
+A link field has a link icon in its start edge. `icon` takes your own, and `icon={false}` takes it away.
+
+#### Your own icon {/* #url-icon-custom */}
+
+<ComponentPreview name="input/url-icon-custom" />
+
+#### Hidden {/* #url-icon-off */}
+
+<ComponentPreview name="input/url-icon-off" />
+
+### Open button {/* #url-open */}
+
+`openable` adds a button at the end that opens the link in a new tab. It shows once the text is a link the field accepts, and it opens it with `rel="noopener noreferrer"`. It is named from the messages, like the clear button.
+
+It opens `https`, `http`, `mailto` and `tel` links. A database link is for a client, not for a tab, so it gets no button. `openProtocols` says which protocols open, if you want others.
+
+<ComponentPreview name="input/url-open" />
+
+### Fixed start {/* #url-prefix */}
+
+A `prefix` of `https://` is the start of the link. The person types the rest, and the link is the prefix and what is typed, so the protocol is not written again and the open button opens the whole link. As for any prefix, the value the form gets is only what was typed.
+
+<ComponentPreview name="input/url-prefix" />
+
+## Accessibility {/* #accessibility */}
+
+- A link the field does not accept sets `aria-invalid` when the person leaves it, and the form is told with a message.
+- The open button of `openable` is a real button with a name from the messages. It opens a new tab with `rel="noopener noreferrer"`.
+- The link icon is decoration, so the field still needs its own name.
+
+## RTL {/* #rtl */}
+
+- A link reads left to right and stays at the left in every page. The link icon is at the start edge and the open button at the end edge.
+- A `prefix` such as `https://` is the start of the link, so it comes first in the text in both directions.
+
+## FAQ {/* #faq */}
+
+### Does the field add https for me? {/* #faq-1 */}
+
+Yes, once the person leaves it. `example.com` is held as `https://example.com`. `protocol` sets another one, and `protocol={false}` writes nothing.
+
+### Which links does the field accept? {/* #faq-2 */}
+
+`https` and `http` unless it is told others. `protocols` takes a list of your own, or `"web"` or `"database"`. A link with another protocol, such as `javascript:`, makes the field invalid.

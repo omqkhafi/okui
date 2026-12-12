@@ -3,6 +3,8 @@
 import ExampleBasic from "./basic";
 import ExampleChoiceCheckbox from "./choice-checkbox";
 import ExampleChoiceRadio from "./choice-radio";
+import ExampleContextCheckout from "./context-checkout";
+import ExampleContextEmpty from "./context-empty";
 import ExampleFooter from "./footer";
 import ExampleHeaderAction from "./header-action";
 import ExampleHeading from "./heading";
@@ -12,12 +14,15 @@ import ExampleSelected from "./selected";
 import ExampleSettings from "./settings";
 import ExampleSizeDefault from "./size-default";
 import ExampleSizeSm from "./size-sm";
+import ExampleVariantDefault from "./variant-default";
 import ExampleVariantMuted from "./variant-muted";
 
 export const examples = {
   basic: ExampleBasic,
   "choice-checkbox": ExampleChoiceCheckbox,
   "choice-radio": ExampleChoiceRadio,
+  "context-checkout": ExampleContextCheckout,
+  "context-empty": ExampleContextEmpty,
   footer: ExampleFooter,
   "header-action": ExampleHeaderAction,
   heading: ExampleHeading,
@@ -27,5 +32,6 @@ export const examples = {
   settings: ExampleSettings,
   "size-default": ExampleSizeDefault,
   "size-sm": ExampleSizeSm,
+  "variant-default": ExampleVariantDefault,
   "variant-muted": ExampleVariantMuted,
 } as const;

@@ -1,0 +1,120 @@
+---
+title: Markers
+description: "Chart markers are round badges pinned to dates on a chart, each with an icon and a title that the tooltip lists."
+kind: component
+group: components
+category: charts
+order: 13
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-annotations
+example: chart-annotations/markers-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+---
+
+## Usage {/* #usage */}
+
+`ChartMarkers` puts a badge at the top of the plot above each marker's `date`, with a dashed line down to the axis. Put it inside a `LineChart` or an `AreaChart` with a date or number axis. It comes with [Callout](/docs/components/chart-utilities/callout) in one item, which installs Chart and Button.
+
+```tsx
+import { ChartTooltip } from "@/components/okui/chart";
+import { ChartMarkers, type ChartMarker } from "@/components/okui/chart-annotations";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+const markers: ChartMarker[] = [
+  {
+    date: new Date("2026-01-04"),
+    icon: "1",
+    title: "v2.0 Launch",
+    description: "Major release with new features",
+    href: "https://example.com/releases",
+    target: "_blank",
+  },
+];
+
+<LineChart data={data} aria-label="Visits">
+  <Line dataKey="visits" />
+  <ChartMarkers items={markers} />
+  <ChartTooltip />
+</LineChart>;
+```
+
+`ChartTooltip` lists the markers of the point it is on under the values: the first two, then a count of the rest. Markers of one day, in UTC, share one badge with their number, which fans them out in an arc under the pointer.
+
+For a part of a tooltip that you draw yourself, `useActiveMarkers(markers)` returns the markers of the active day, or an empty list.
+
+```tsx
+function MarkerCount() {
+  const active = useActiveMarkers(markers);
+  return active.length > 0 ? <span>{active.length}</span> : null;
+}
+
+<ChartTooltip>
+  <MarkerCount />
+</ChartTooltip>;
+```
+
+## Examples {/* #examples */}
+
+### Stacked markers, a link and a color {/* #rich */}
+
+Three markers share a day, so their badge shows a count and fans out. The first badge goes to an address, and the last has its own `color`.
+
+<ComponentPreview name="chart-annotations/markers-rich" />
+
+### Small badges without lines {/* #compact */}
+
+<ComponentPreview name="chart-annotations/markers-compact" />
+
+### Your own marker {/* #custom */}
+
+`ChartMarkers` always draws a round badge. For another shape, write a layer with `useChart`, draw it through `ChartPortal`, and pin its titles to the rows with `registerNotes`, so the tooltip lists them and they are read out. The negative `y` sits in the top margin. See [useChart](/docs/components/chart-utilities/use-chart).
+
+<ComponentPreview name="chart-annotations/markers-custom" />
+
+## API reference {/* #api */}
+
+### ChartMarkers {/* #api-chart-markers */}
+
+<PropsTable>
+
+| Prop        | Type            | Default | Description                                                             |
+| ----------- | --------------- | ------- | ----------------------------------------------------------------------- |
+| `items`     | `ChartMarker[]` | none    | The markers. Those of one day share a badge.                            |
+| `size`      | `number`        | `28`    | The width of a badge in pixels.                                         |
+| `showLines` | `boolean`       | `true`  | A dashed line from each badge down to the axis.                         |
+| `animate`   | `boolean`       | `true`  | The badges fade and grow in one after another, once the chart is drawn. |
+
+</PropsTable>
+
+### ChartMarker {/* #api-chart-marker */}
+
+<PropsTable>
+
+| Field         | Type                  | Description                                                       |
+| ------------- | --------------------- | ----------------------------------------------------------------- |
+| `date`        | `Date \| number`      | The place on the x axis. The tooltip takes it to the nearest row. |
+| `icon`        | `ReactNode`           | What the badge shows.                                             |
+| `title`       | `string`              | The name of the marker, listed in the tooltip and read out.       |
+| `description` | `string`              | A second line in the tooltip.                                     |
+| `content`     | `ReactNode`           | Drawn in place of the title and the description.                  |
+| `color`       | `string`              | The background of the badge.                                      |
+| `count`       | `number`              | A count on the badge of a marker that stands for several things.  |
+| `onClick`     | `() => void`          | Runs on a press of the badge, or Enter on its point.              |
+| `href`        | `string`              | Where the badge goes when there is no `onClick`.                  |
+| `target`      | `"_blank" \| "_self"` | With `_blank`, `href` opens in a new tab.                         |
+
+</PropsTable>
+
+## Accessibility {/* #accessibility */}
+
+- Markers add no tab stop. Moving to a marker's point with the arrow keys shows it in the `ChartTooltip` and reads out its title and description after the values, and Enter runs the `onClick` or `href` of the markers there.
+- The badges are hidden from a screen reader and are not focused. The hidden table does not list markers.
+- The fan opens under the pointer only. The keyboard reaches the same markers through their point.
+- People who ask for less motion get the badges without their entrance and fan transitions.
+
+## RTL {/* #rtl */}
+
+In a right-to-left page the markers follow their dates, with time running from the right. The fan is mirrored and the count sits at the end corner of the badge. Write titles and descriptions in the language of the page.

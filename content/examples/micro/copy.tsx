@@ -1,0 +1,38 @@
+"use client";
+
+import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { AnimatePresence, LazyMotion, domAnimation } from "motion/react";
+import * as m from "motion/react-m";
+
+import { Button } from "@/components/okui/button";
+import { Icon } from "@/components/okui/icon";
+import { useCopy } from "@/hooks/okui/use-micro-interaction";
+import { swapMotion } from "@/lib/okui/micro";
+
+// A copy button is two things: the icon is swapped for a check in place (`swapMotion`, the same
+// swap a Button uses for loading and done), and the word is spoken, since the icon alone says
+// nothing to a screen reader. `useCopy` says when to show them and when to put them back.
+export default function MicroCopyExample() {
+  const { copied, failed, copy } = useCopy();
+  return (
+    <LazyMotion features={domAnimation}>
+      <Button variant="outline" onClick={() => copy("var(--ok-dur-flash)")}>
+        <span className="relative grid size-4 place-items-center" aria-hidden="true">
+          <AnimatePresence initial={false} mode="popLayout">
+            <m.span
+              key={copied ? "done" : "copy"}
+              className="col-start-1 row-start-1 inline-flex"
+              {...swapMotion({ reduced: false })}
+            >
+              <Icon icon={copied ? Tick02Icon : Copy01Icon} />
+            </m.span>
+          </AnimatePresence>
+        </span>
+        {failed ? "Could not copy" : copied ? "Copied" : "Copy token"}
+      </Button>
+      <span role="status" className="sr-only">
+        {copied ? "Copied" : ""}
+      </span>
+    </LazyMotion>
+  );
+}

@@ -1,0 +1,253 @@
+---
+title: حقل الإدخال
+description: عنصر input أصلي بأحجام تساوي ارتفاع الزر، واتجاه يتبع ما يُكتب، ومجموعة إدخال للأيقونات والبادئات واللواحق وزر المسح ومنطقة نص برأس أو تذييل.
+kind: component
+group: components
+order: 7
+category: forms
+status: beta
+item: input
+example: input/basic
+related:
+  - /docs/components/label
+  - /docs/components/textarea
+  - /docs/components/button
+---
+
+## الاستخدام {/* #usage */}
+
+حقل الإدخال سطر نص واحد. استخدمه لقيمة قصيرة يكتبها الشخص: اسم أو بريد إلكتروني أو بحث أو رمز. ولعدة أسطر استخدم [منطقة النص](/docs/components/textarea)، ولاختيار من قائمة استخدم [قائمة الاختيار](/docs/components/select)، ولاختيار تاريخ استخدم [منتقي التاريخ](/docs/components/date-picker).
+
+ولا تستخدمه لتشغيل شيء أو إيقافه، ولا لاختيار واحد من بضعة خيارات معروفة: فتلك مهمة [المفتاح](/docs/components/switch) أو [خانة الاختيار](/docs/components/checkbox) أو [الراديو](/docs/components/radio).
+
+يثبّت تثبيت حقل الإدخال معه الأساس والتغذية الراجعة والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`@hugeicons/core-free-icons` و`class-variance-authority`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. ولا يعتمد على الزر ولا على منطقة النص.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، وأن يلفّ التطبيق شجرته بـ`MessagesProvider` ليُسمّى
+  زر المسح بلغة الصفحة. وتبيّن صفحة التثبيت الأمرين.
+</Callout>
+
+```tsx
+import { Input } from "@/components/okui/input";
+import { Label } from "@/components/okui/label";
+
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
+```
+
+حقل الإدخال مبني على Input من UI SDK ويعرض عنصر `input` أصليًا. استخدمه كما في HTML: تعمل `value` و`defaultValue` و`onChange` و`name` و`type` و`placeholder` و`required` و`disabled` و`form`. ويحدّد `variant` شكله.
+
+يحتاج حقل الإدخال إلى تسمية ظاهرة أو `aria-label`. وفي التطوير، تُسجَّل رسالة تحذير عند غياب الاسم خارج الحقل.
+
+## مرجع الواجهة {/* #api */}
+
+### حقل الإدخال Input {/* #api-input */}
+
+<PropsTable>
+
+| الخاصية         | النوع                                                | الافتراضي                                               | الوصف                                                                                                                                |
+| --------------- | ---------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `variant`       | `"outline" \| "soft" \| "bare"`                      | `"outline"`                                             | الشكل: حدّ وتعبئة خفيفة، أو تعبئة بلا حدّ، أو بلا صندوق إطلاقًا.                                                                        |
+| `alwaysLeft`    | `boolean`                                            | مفعّل للبريد والرابط والهاتف والرقم وكلمة المرور والرموز | يُبقي الحقل يُقرأ من اليسار إلى اليمين وعند اليسار مهما كانت لغة الصفحة أو لغة ما يُكتب. و`false` يجعل أحد الحقول التلقائية يتبع اللغة. |
+| `focusRing`     | `boolean`                                            | `false`                                                 | يُظهر هالة التركيز الخفيفة. معطّلة في كل الأشكال، ومن أرادها فعّلها.                                                                    |
+| `fullWidth`     | `boolean`                                            | `false`                                                 | يملأ عرض حاويته. وبدونها يكون العرض `20rem`.                                                                                         |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`                                             | الارتفاع من رموز `--ok-control-*`: ‏28 أو 32 أو 36 بكسل.                                                                             |
+| `type`          | `string`                                             | `"text"`                                                | نوع `input` أصلي. ويحدد الاتجاه أيضًا.                                                                                                |
+| `dir`           | `"ltr" \| "rtl" \| "auto"`                           | بحسب النوع                                              | `auto` للنص والبحث، و`ltr` لأنواع الهوية. اضبطها للتجاوز.                                                                            |
+| `onValueChange` | `(value: string) => void`                            | لا شيء                                                  | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML.                                                                             |
+
+</PropsTable>
+
+الخصائص التي تخص نوعًا واحدًا في صفحته مع أمثلتها: [حقل نص](/docs/components/input/text) لـ`clearable` و`icon` و`loading` و`shortcut` و`prefix` و`suffix` و`affixConflict` و`characters` و`symbols` و`script` و`numerals`؛ و[حقل بحث](/docs/components/input/search) لـ`onSearch` و`debounce`؛ و[حقل بريد إلكتروني](/docs/components/input/email) لـ`domains` و`addDomains` و`excludeDomains`؛ و[حقل رابط](/docs/components/input/url) لـ`protocol` و`protocols` و`normalize` و`openable` و`openProtocols`.
+
+وتُمرَّر بقية خصائص `input` الأصلي كما هي. ويُدمَج `className` أخيرًا.
+
+## أساسي {/* #basic */}
+
+حقل إدخال بسيط بتسمية، يُستخدم كما في HTML.
+
+### فارغ {/* #basic-empty */}
+
+<ComponentPreview name="input/basic" />
+
+### معبّأ {/* #filled */}
+
+لحقل الإدخال الذي فيه نص خلفية أقوى قليلًا.
+
+<ComponentPreview name="input/filled" />
+
+## الأشكال {/* #variants */}
+
+`outline` حقل بحدّ وتعبئة خفيفة. و`soft` بلا حدّ وله تعبئة فقط، ويعود الحدّ عند عدم صلاحية الحقل فقط. و`bare` حقل النص وحده بلا حدّ ولا تعبئة ولا استدارة ولا حشوة أفقية، لحاوية من عندك، فعلى الحاوية إظهار التركيز. ولا يرسم التمرير ولا التركيز حدًّا ولا هالة على `soft` أو `bare`. وهالة التركيز الخفيفة معطّلة في الثلاثة، ويفعّلها `focusRing`. وحقل `outline` بدونها يأخذ لون الحلقة على حدّه عند التركيز. ويأخذ الحقل المجرد مع الهالة صندوقًا مستديرًا وحشوته الأفقية المعتادة كي لا يلامسها النص. والخيار الثاني بجانب التبويبات أدناه يعرض كلًّا منها مع الهالة وبدونها.
+
+كل الحقول تشترك في هذين الخيارين بالاسمين نفسيهما والقيم الافتراضية نفسها: Input وأنواعه، وTextarea، وSelect، وDate input، وTime input، وDate picker، وCode input، وInput group. ولضبطهما لشجرة كاملة دفعة واحدة غلّفها بـ `FieldLookProvider` من `@/hooks/okui/use-field-look`: `FieldLookProvider` with `variant="soft"` and `focusRing`. ويتغلّب `variant` و`focusRing` على الحقل نفسه على ما في المزوّد. ولوحة إعدادات هذا الموقع تستخدمه، فيسري اختيار النوع وحلقة التركيز على كل الأمثلة.
+
+### محدّد {/* #variant-outline */}
+
+<ComponentPreview name="input/variant-outline-plain" group="حلقة التركيز" option="طبيعي" />
+<ComponentPreview name="input/variant-outline-ring" group="حلقة التركيز" option="مع حلقة" />
+
+### ناعم {/* #variant-soft */}
+
+<ComponentPreview name="input/variant-soft-plain" group="حلقة التركيز" option="طبيعي" />
+<ComponentPreview name="input/variant-soft-ring" group="حلقة التركيز" option="مع حلقة" />
+
+### مجرد {/* #variant-bare */}
+
+<ComponentPreview name="input/variant-bare-plain" group="حلقة التركيز" option="طبيعي" />
+<ComponentPreview name="input/variant-bare-ring" group="حلقة التركيز" option="مع حلقة" />
+
+## الأحجام {/* #sizes */}
+
+تأتي الارتفاعات من رموز `--ok-control-*`، فيتساوى ارتفاع الحقل والزر من الحجم نفسه: 24 بكسل لـ`xs`، و28 لـ`sm`، و32 افتراضيًا، و36 لـ`lg`، و40 لـ`xl`، و48 لـ`2xl`. ويتدرج نصف القطر مع الحجم من `--ok-radius-control-xs` إلى `--ok-radius-control-2xl`. والنص `text-base` دون نقطة التوقف `md` حتى لا تكبّر متصفحات الجوال الصفحة عند التركيز، و`text-sm` فوقها. وعرض حقل الإدخال `20rem`، و`fullWidth` يجعله يملأ حاويته، والخيار الثاني بجانب التبويبات يعرض كل حجم بالطريقتين. وتأخذ منطقة النص ومجموعة الإدخال الخاصية نفسها.
+
+### صغير جدًا {/* #size-xs */}
+
+<ComponentPreview name="input/size-xs" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-xs-full" group="العرض" option="عرض كامل" />
+
+### صغير {/* #size-sm */}
+
+<ComponentPreview name="input/size-sm" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-sm-full" group="العرض" option="عرض كامل" />
+
+### الافتراضي {/* #size-default */}
+
+<ComponentPreview name="input/size-default" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-default-full" group="العرض" option="عرض كامل" />
+
+### كبير {/* #size-lg */}
+
+<ComponentPreview name="input/size-lg" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-lg-full" group="العرض" option="عرض كامل" />
+
+### كبير جدًا {/* #size-xl */}
+
+<ComponentPreview name="input/size-xl" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-xl-full" group="العرض" option="عرض كامل" />
+
+### ضخم {/* #size-2xl */}
+
+<ComponentPreview name="input/size-2xl" group="العرض" option="طبيعي" />
+<ComponentPreview name="input/size-2xl-full" group="العرض" option="عرض كامل" />
+
+## الحالات {/* #states */}
+
+يُغمِّق التمرير الحافة، ويرسم التركيز من لوحة المفاتيح الحلقة. وكلاهما يتلاشى على مدى `--ok-dur-hover`.
+
+### معطّل {/* #disabled */}
+
+الحقل المعطّل يخرج من ترتيب Tab ويُعتَّم.
+
+<ComponentPreview name="input/disabled" />
+
+### للقراءة فقط {/* #read-only */}
+
+يبقى الحقل للقراءة فقط قابلًا للتركيز، ونصّه بالتباين الكامل، وبلا خلفية إدخال.
+
+<ComponentPreview name="input/read-only" />
+
+### غير صالح {/* #invalid */}
+
+تعطي `aria-invalid` الحافة والحلقة الإتلافيتين، ويهتزّ الحقل مرة واحدة. ويوقف تقليل الحركة الاهتزاز. وحقل الإدخال ينسّق الحالة فقط: ويقرّر الحقل Field متى تُطبَّق.
+
+<ComponentPreview name="input/invalid" />
+
+### صالح {/* #valid */}
+
+<ComponentPreview name="input/valid" />
+
+## مضبوط {/* #controlled */}
+
+مرّر `value` وحدّثها في `onChange` لتملك النص، أو استمع بـ`onValueChange` التي تعطي النص الجديد بدل الحدث.
+
+### مع value {/* #controlled-value */}
+
+<ComponentPreview name="input/controlled" />
+
+### مع onValueChange {/* #on-value-change */}
+
+`onValueChange` إضافة تعطي النص الجديد بدل الحدث. وتعمل `onChange` كما في HTML.
+
+<ComponentPreview name="input/on-value-change" />
+
+## داخل نموذج {/* #form */}
+
+يُرسَل الحقل مع نموذجه، ويعود إلى قيمته الافتراضية عند إعادة التعيين.
+
+<ComponentPreview name="input/form" />
+
+## الأنواع والاتجاه {/* #types */}
+
+النص الحر، أي `text` و`search`، له `dir="auto"` ويتبع أول حرف قوي يُكتب. وقيم الهوية، أي `email` و`url` و`tel` و`number` وكلمات المرور والرموز، لها `dir="ltr"` وتبقى عند اليسار في كل صفحة (انظر `alwaysLeft`)، فيبدأ عنوان إنجليزي في نموذج عربي من اليسار أيضًا. أما `date` و`time` فأصليان ويتبعان المتصفح.
+
+<ComponentPreview name="input/direction" />
+
+لكل نوع صفحته، بخصائصه وأمثلته:
+
+- [حقل نص](/docs/components/input/text)
+- [حقل بحث](/docs/components/input/search)
+- [حقل بريد إلكتروني](/docs/components/input/email)
+- [حقل رابط](/docs/components/input/url)
+- [حقل هاتف](/docs/components/input/telephone)
+- [حقل رقم](/docs/components/input/number)
+- [حقل كلمة مرور](/docs/components/input/password)
+- [حقل رمز](/docs/components/input/code)
+- [حقل تاريخ](/docs/components/input/date)
+- [حقل وقت](/docs/components/input/time)
+- [مجموعة الإدخال](/docs/components/input/group): حقل بأيقونات وبادئات ولواحق وأزرار داخل حافة واحدة.
+
+## في السياق {/* #context */}
+
+ثلاثة نماذج من منتج حقيقي، مبنية من حقل الإدخال والمكوّنات حوله.
+
+### إعدادات الملف الشخصي {/* #context-profile */}
+
+اسم بزر مسح، ومعرّف خلف بادئة ثابتة، وبريد إلكتروني، ونبذة في منطقة نص، كلها في بطاقة واحدة.
+
+<ComponentPreview name="input/context-profile" />
+
+### الدفع بالبطاقة {/* #context-payment */}
+
+حقلا الأرقام فقط لرقم البطاقة والرمز يُبقيان لوحة الأرقام على الهاتف، وقيم الهوية تُقرأ في اتجاه واحد في كل صفحة.
+
+<ComponentPreview name="input/context-payment" />
+
+### تسجيل الدخول {/* #context-sign-in */}
+
+بريد إلكتروني، وكلمة مرور بزر إظهار، وخادم يرفض الخاطئة منها: يهتز الحقل مرة ويقول السبب. جرّب `okui-2026`.
+
+<ComponentPreview name="input/context-sign-in" />
+
+## تغذية الضغط والصوت {/* #feedback */}
+
+يرسل `InputClear` حدث `press` عبر مسار التغذية الراجعة مرة واحدة لكل تفعيل، كالزر. وبلا مزوّد لا يفعل شيئًا.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- اسم الحقل هو تسميته أو `aria-label`. وغير المسمّى يُسجِّل تحذيرًا في التطوير.
+- الحقل المعطّل يخرج من ترتيب Tab، والحقل للقراءة فقط يبقى فيه.
+- النص والنص البديل وحافة الحقل تستوفي التباين في كل حالة وفي الوضعين. وتستخدم الحافة `--border-strong` لأن `--border` الأخف لا يبلغ 3:1.
+- المجموعة التي فيها حقل غير صالح تعلّم حافتها، وتظهر الحلقة على المجموعة عند التركيز من لوحة المفاتيح فقط.
+- `InputClear` زر حقيقي له اسم. وEscape في حقل معبّأ يمسحه أولًا.
+- تحت `pointer: coarse` تتسع منطقة الضغط لزر المسح إلى 24 بكسل على الأقل دون تغيير حجمه.
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+- تستخدم الحشوات والمسافات والإضافات خصائص منطقية. و`inline-start` هي اليمين في الاتجاه من اليمين إلى اليسار.
+- تُقرأ أنواع الهوية من اليسار إلى اليمين وتبقى عند اليسار، كما يقرّر `alwaysLeft`. ولا يحتاج ذلك إلى قاعدة فيزيائية لأن بداية الحقل نفسه هي اليسار: تقع البادئة والأيقونة قبل النص وزر المسح بعده، حتى في صفحة من اليمين إلى اليسار.
+- تُكتب الأرقام كما أُدخلت. ويكتبها `numerals` بنظام واحد، وهي `latin` لأرقام الهاتف.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### في أي اتجاه يتبع النص المكتوب في Input؟ {/* #faq-direction */}
+
+النص الحر، أي `text` و`search`، له `dir="auto"` ويتبع أول حرف قوي يُكتب. وقيم الهوية مثل `email` و`url` و`tel` و`number` وكلمات المرور والرموز لها `dir="ltr"` وتبقى عند اليسار في كل صفحة.
+
+### هل يعرض Input أرقامًا عربية أم غربية؟ {/* #faq-digits */}
+
+الأرقام التي كتبها الشخص. ويكتب `numerals` كل رقم يُكتب أو يُلصق بنظام واحد، `latin` للغربية أو `arabic` لـ٠-٩، وهي `latin` افتراضيًا لـ`type="tel"`.
+
+### هل يحتاج Input إلى تسمية؟ {/* #faq-label */}
+
+نعم. يحتاج Input إلى Label ظاهرة أو `aria-label`. وفي التطوير، تُسجَّل رسالة تحذير عند غياب الاسم خارج Field.

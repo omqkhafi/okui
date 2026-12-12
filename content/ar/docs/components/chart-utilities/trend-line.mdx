@@ -1,0 +1,130 @@
+---
+title: خط الاتجاه
+description: "خط الاتجاه هو الخط المستقيم الأقرب إلى السلسلة بطريقة المربعات الصغرى، مرسومًا على المخطط."
+kind: component
+group: components
+category: charts
+order: 11
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-trend
+example: chart-trend/trend-line-dashed
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/bar-chart
+---
+
+## الاستخدام {/* #usage */}
+
+يحسب `TrendLine` خطًا عبر السلسلة المسماة في `dataKey` ويرسمه من قيمتها الأولى إلى الأخيرة. ضعه داخل `LineChart` أو `AreaChart`، بعد السلسلة، ليُرسم فوقها.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { TrendLine } from "@/components/okui/chart-trend";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Grid />
+  <Line dataKey="visits" />
+  <TrendLine dataKey="visits" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+يجب أن يرسم السلسلةَ `Line` أو `Area`. على محور التاريخ أو الأرقام يستعمل الحساب تلك القيم مكان x، وعلى محور الفئات موضع كل فئة. وتُتخطى الصفوف التي لا قيمة فيها، والسلسلة التي فيها أقل من قيمتين لا خط لها. ويظهر الخط تدريجيًا بعد رسم المخطط، وينزلق إلى موضعه الجديد عند تغيّر البيانات، ويختفي حين يخفي مفتاح التبديل سلسلته.
+
+و[المخطط العمودي](/docs/components/bar-chart) لا يأخذ هذا الجزء. له خاصية `trend` خاصة به، كما في المثالين الأخيرين.
+
+## أمثلة {/* #examples */}
+
+### متقطع {/* #dashed */}
+
+الشكل الافتراضي.
+
+<ComponentPreview name="chart-trend/trend-line-dashed" />
+
+### متصل {/* #solid */}
+
+`strokeStyle="solid"` مع `opacity` لإبعاده قليلًا.
+
+<ComponentPreview name="chart-trend/trend-line-solid" />
+
+### متدرج {/* #gradient */}
+
+يمتد اللون من `gradientStart` عند القيمة الأولى إلى `gradientEnd` عند الأخيرة.
+
+<ComponentPreview name="chart-trend/trend-line-gradient" />
+
+### حواف متلاشية {/* #fade-edges */}
+
+يخفّف `fadeEdges` الطرفين، أو أحدهما بـ `start` أو `end`، على `fadeEdgesLength` بالمئة من الخط. ويعمل مع كل شكل.
+
+<ComponentPreview name="chart-trend/trend-line-fade-edges" />
+
+### المخطط المساحي {/* #area-chart */}
+
+<ComponentPreview name="chart-trend/trend-line-area" />
+
+### المخطط العمودي {/* #bar-chart */}
+
+تمرّر `trend` في `BarChart` الخط عبر منتصف الأعمدة، محسوبًا على موضع كل فئة.
+
+<ComponentPreview name="chart-trend/trend-line-bars" />
+
+### الأعمدة الأفقية {/* #horizontal-bar-chart */}
+
+في الأعمدة الأفقية يمتد الخط على محور القيم.
+
+<ComponentPreview name="chart-trend/trend-line-horizontal-bars" />
+
+## مرجع الواجهة {/* #api */}
+
+### TrendLine {/* #api-trend-line */}
+
+<PropsTable>
+
+| الخاصية           | النوع                               | الافتراضي           | الوصف                                                                       |
+| ----------------- | ----------------------------------- | ------------------- | --------------------------------------------------------------------------- |
+| `dataKey`         | `string`                            | مطلوبة              | السلسلة المراد حساب خطها.                                                   |
+| `yAxisId`         | `string`                            | `"start"`           | محور y لتلك السلسلة.                                                        |
+| `stroke`          | `string`                            | لون الخط الرئيسي    | لون الخط.                                                                   |
+| `strokeWidth`     | `number`                            | `2`                 | عرض الخط.                                                                   |
+| `strokeStyle`     | `"solid" \| "dashed" \| "gradient"` | `"dashed"`          | طريقة رسم الخط.                                                             |
+| `strokeDasharray` | `string`                            | `"6 4"`             | تقطيع الخط المتقطع.                                                         |
+| `gradientStart`   | `string`                            | `stroke`            | لون التدرج عند القيمة الأولى.                                               |
+| `gradientEnd`     | `string`                            | لون المخططات الخامس | لون التدرج عند القيمة الأخيرة.                                              |
+| `fadeEdges`       | `boolean \| "start" \| "end"`       | `false`             | يخفّف طرفي الخط.                                                             |
+| `fadeEdgesLength` | `number`                            | `15`                | النسبة من الخط التي يغطيها كل تلاشٍ، حتى 50.                                 |
+| `opacity`         | `number`                            | `1`                 | عتامة الخط.                                                                 |
+| `animate`         | `boolean`                           | `true`              | يُظهر الخط تدريجيًا وينزلق به عند تغيّر البيانات. وتقليل الحركة يلغي الانزلاق. |
+| `className`       | `string`                            | لا شيء              | صنف للخط.                                                                   |
+
+</PropsTable>
+
+### خاصية trend في BarChart {/* #api-bar-trend */}
+
+تكون `trend` إما `true` أو كائنًا واحدًا أو قائمة كائنات، لأعمدة غير مكدسة.
+
+<PropsTable>
+
+| الحقل    | النوع                               | الافتراضي      | الوصف                                                     |
+| -------- | ----------------------------------- | -------------- | --------------------------------------------------------- |
+| `series` | `string`                            | السلسلة الأولى | مفتاح السلسلة المراد حساب خطها.                           |
+| `style`  | `"solid" \| "dashed" \| "gradient"` | `"dashed"`     | طريقة رسم الخط. و`gradient` يمتد إلى لون المخططات الخامس. |
+| `color`  | `string`                            | لون السلسلة    | لون الخط.                                                 |
+| `width`  | `number`                            | `2`            | عرض الخط.                                                 |
+| `fade`   | `boolean`                           | `false`        | يخفّف طرفي الخط.                                           |
+
+</PropsTable>
+
+## إمكانية الوصول {/* #accessibility */}
+
+- الخط مخفي عن قارئ الشاشة، وليس في التلميح ولا في جدول البيانات. اذكر الاتجاه بالكلمات في `description` المخطط، مثل "ارتفعت الزيارات خلال الشهر".
+- يتميز خط الاتجاه عن سلسلته بتقطيعه. ومع الشكل المتصل أعطه لونًا وعرضًا يميّزانه.
+
+## الكتابة من اليمين {/* #rtl */}
+
+- الحساب واحد في الاتجاهين. في صفحة من اليمين إلى اليسار تكون القيمة الأولى على اليمين، والاتجاه الصاعد يصعد نحو اليسار.
+- `start` و`end` في `fadeEdges` هما القيمة الأولى والأخيرة، فيتبعان اتجاه القراءة.

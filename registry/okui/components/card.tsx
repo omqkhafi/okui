@@ -23,9 +23,12 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
+"use client";
+
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { cn } from "@/lib/utils";
 
 // Class names are written out in full: Tailwind finds classes by reading the source.
@@ -36,10 +39,10 @@ import { cn } from "@/lib/utils";
 const cardVariants = cva(
   [
     "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing)",
-    "ok-text rounded-(--ok-radius-surface) border text-sm text-card-foreground",
+    "ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground",
     // An AvatarBadge ring is in the color of what the avatar sits on.
     "[--ok-avatar-ring:var(--card)]",
-    "transition-[transform,border-color,box-shadow,background-color,color] duration-200 ease-(--ok-ease-out) motion-reduce:transition-none",
+    "transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
   ],
   {
     variants: {
@@ -48,21 +51,33 @@ const cardVariants = cva(
         sm: "[--card-spacing:1rem]",
       },
       variant: {
-        default: "border-border bg-card shadow-xs",
+        default: "border-border bg-card",
         muted: "border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
+        soft: "border-transparent bg-card",
+        bare: "border-transparent bg-transparent shadow-none",
       },
       // Hover and press belong to a card the whole card answers to. The card is never focusable:
       // the control inside it is, and the card shows the ring while that control has keyboard focus.
       interactive: {
         true: [
           "ok-press [--ok-press-scale:var(--ok-press-scale-surface)]",
-          "hover:shadow-md",
           "has-focus-visible:outline-(length:--ok-ring-width) has-focus-visible:outline-solid has-focus-visible:outline-(--ok-ring-color) has-focus-visible:outline-offset-(--ok-ring-offset)",
         ].join(" "),
         false: "",
       },
+      /** The lit edge and the resting shadow. `Card` sets it from the look. */
+      depth: { true: "", false: "" },
     },
-    defaultVariants: { size: "default", variant: "default", interactive: false },
+    // With depth a card that answers to a hover rises one step above where it rests: an outline card
+    // from xs to md, a soft one from md to lg, and a bare one stays flat, as it has no box to raise.
+    compoundVariants: [
+      { variant: "default", depth: true, className: "shadow-xs inset-shadow-lit-bordered" },
+      { variant: "soft", depth: true, className: "shadow-md inset-shadow-lit" },
+      { variant: "default", depth: true, interactive: true, className: "hover:shadow-md" },
+      { variant: "muted", depth: true, interactive: true, className: "hover:shadow-sm" },
+      { variant: "soft", depth: true, interactive: true, className: "hover:shadow-lg" },
+    ],
+    defaultVariants: { size: "default", variant: "default", interactive: false, depth: false },
   },
 );
 
@@ -83,7 +98,11 @@ type CardProps = Omit<React.ComponentProps<"div">, "className"> & {
   className?: string;
   /** `default` pads with 24 px, `sm` with 16 px: the `--card-spacing` of the card. */
   size?: NonNullable<CardVariants["size"]>;
-  /** `muted` is a quiet fill with no edge. */
+  /**
+   * `default` has an edge and a light shadow, `muted` is a quiet fill with no edge, `soft` has no
+   * edge and a deeper shadow in its place, and `bare` has no box at all. Left out, the card takes
+   * the look the nearest `FieldLookProvider` sets (`outline` is `default`).
+   */
   variant?: NonNullable<CardVariants["variant"]>;
   /**
    * The whole card answers to the pointer: a stronger edge and a shadow on hover, and a small
@@ -107,11 +126,15 @@ type CardProps = Omit<React.ComponentProps<"div">, "className"> & {
 function Card({
   className,
   size = "default",
-  variant = "default",
+  variant: own,
   interactive = false,
   selected,
   ...props
 }: CardProps) {
+  // A card that names its own look has the depth of that look, not of the one around it.
+  const named = own === "default" ? "outline" : own === "muted" ? undefined : own;
+  const { variant: look, depth } = useFieldLook({ variant: named });
+  const variant = own ?? (look === "outline" ? "default" : look);
   return (
     <div
       data-slot="card"
@@ -120,7 +143,7 @@ function Card({
       data-interactive={interactive ? "" : undefined}
       data-selected={selected === true ? "" : undefined}
       className={cn(
-        cardVariants({ size, variant, interactive }),
+        cardVariants({ size, variant, interactive, depth }),
         interactive && !selected && HOVER_EDGE,
         interactive && selected === "auto" && HOVER_EDGE_UNLESS_CHECKED,
         selected === true && SELECTED,

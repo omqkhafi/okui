@@ -1,0 +1,278 @@
+---
+title: منطقة التمرير
+nav: منطقة التمرير
+description: تضع منطقة التمرير (Scroll Area) المحتوى في إطار خاص به يتمرّر تمريرًا أصليًا، بأشرطة تتبع السمة على محور واحد أو على المحورين، تظهر عند المرور أو عند التمرير أو كلما فاض المحتوى أو دائمًا، مع تلاشٍ أو ظل على الحواف التي يمتد المحتوى بعدها، ووضع يتبع النهاية مع زر يعيد إليها للمحادثات والسجلات، ومتحكّم، واستدعاءات عند البداية والنهاية، وبداية وشريط يتبعان اتجاه الصفحة.
+kind: component
+group: components
+order: 26
+category: layout
+status: beta
+item: scroll-area
+example: scroll-area/overview
+related:
+  - /docs/components/separator
+  - /docs/components/card
+  - /docs/components/carousel
+---
+
+## الاستخدام {/* #usage */}
+
+تعطي منطقة التمرير جزءًا من الصفحة ارتفاعًا أو عرضًا خاصًا به وتدع ما بداخله يتمرّر، بأشرطة تطابق السمة. ولا يزال المتصفح هو من يمرّر، فتعمل العجلة واللمس ولوحة المفاتيح والبحث في الصفحة كالمعتاد؛ والمكوّن يرسم الأشرطة فقط، ويتتبع الحواف، ويتبع النهاية.
+
+- **تحتاج إلى حجم.** منطقة العرض تملأ الجذر، فأعطِ الجذر ارتفاعًا (`className="h-72"`)، أو عرضًا لمنطقة أفقية، أو كليهما. وبلا حجم يزداد المحتوى طولًا فقط.
+- **هي مُمرِّر واحد.** لصفحة كاملة استعمل تمرير الصفحة نفسها. ولصف بطاقات تتنقل بينها استعمل [الدوّار](/docs/components/carousel).
+- **سمِّها إذا كان يُراد العثور عليها.** `label` يسمّي منطقة العرض ويجعلها معلمًا. ومنطقة عرض تتمرّر ولا تحوي شيئًا قابلًا للتركيز هي نقطة توقف في Tab، فيصل إليها مستخدم لوحة المفاتيح ويمرّرها بالأسهم.
+
+يثبّت تثبيت Scroll Area معه Foundation وIcon وButton، ويضيف `@ui-sdk/react` و`@ui-sdk/core` وحزمة Hugeicons المجانية. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. والعنصر ملف واحد هو `scroll-area.tsx`.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import { ScrollArea } from "@/components/okui/scroll-area";
+
+<ScrollArea label="Tags" bordered className="h-72 w-56">
+  {tags.map((tag) => (
+    <div key={tag}>{tag}</div>
+  ))}
+</ScrollArea>;
+```
+
+ولترتيبها بنفسك استعمل الجذر والأجزاء.
+
+```tsx
+import {
+  ScrollAreaContent,
+  ScrollAreaCorner,
+  ScrollAreaRoot,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+} from "@/components/okui/scroll-area";
+
+<ScrollAreaRoot className="h-72">
+  <ScrollAreaViewport role="region" aria-label="Tags">
+    <ScrollAreaContent>{children}</ScrollAreaContent>
+  </ScrollAreaViewport>
+  <ScrollAreaScrollbar orientation="vertical">
+    <ScrollAreaThumb />
+  </ScrollAreaScrollbar>
+  <ScrollAreaScrollbar orientation="horizontal">
+    <ScrollAreaThumb />
+  </ScrollAreaScrollbar>
+  <ScrollAreaCorner />
+</ScrollAreaRoot>;
+```
+
+## مرجع الواجهة {/* #api */}
+
+### ScrollArea {/* #api-scroll-area */}
+
+خصائص ScrollArea. ويأخذ أيضًا خيارات منطقة التمرير في UI SDK وخصائص `div`، وتذهب إلى الجذر.
+
+<PropsTable>
+
+| Prop                | Type                                        | Default      | Description                                                                                                                |
+| ------------------- | ------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `orientation`       | `"vertical" \| "horizontal" \| "both"`      | `"vertical"` | المحاور التي تتمرّر، والأشرطة المرسومة. و`both` يرسم الزاوية أيضًا.                                                          |
+| `type`              | `"hover" \| "scroll" \| "auto" \| "always"` | `"hover"`    | متى يظهر الشريط: أثناء مرور المؤشر على المنطقة أو تمريرها، أو أثناء التمرير فقط، أو كلما فاض المحتوى، أو دائمًا.            |
+| `scrollHideDelay`   | `number`                                    | `600`        | كم يبقى الشريط بعد توقف التمرير أو مغادرة المؤشر، بالمللي ثانية، مع `hover` و`scroll`.                                     |
+| `size`              | `"sm" \| "default" \| "lg"`                 | `"default"`  | سماكة الأشرطة: 10 أو 12 أو 16 بكسل مع حشوتها. ويبقى المقبض رفيعًا حتى يمرّ المؤشر على شريطه.                                 |
+| `edges`             | `"none" \| "fade" \| "shadow"`              | `"none"`     | ما يدل على حافة يمتد المحتوى بعدها: تلاشٍ للمحتوى، أو ظل فوقه. وكلاهما ينمو عند ابتعاد العرض عن الحافة.                     |
+| `edgeSize`          | `number \| string`                          | بلا          | مدى التلاشي أو الظل: الرقم بكسل، والنص أي طول CSS. و2rem لـ `fade` و0.75rem لـ `shadow`.                                   |
+| `maxHeight`         | `number \| string`                          | بلا          | أقصى ارتفاع تنمو إليه المنطقة قبل أن تتمرّر. لمنطقة بلا ارتفاع خاص بها.                                                     |
+| `snap`              | `CSSProperties["scrollSnapType"]`           | بلا          | قيمة scroll-snap-type لمنطقة العرض، مثل `"x mandatory"`. ويضع الأبناء `snap-start` بأنفسهم.                                |
+| `wheelToHorizontal` | `boolean`                                   | `true`       | يحوّل العجلة العمودية إلى تمرير أفقي فوق منطقة أفقية. ويتركها عند أي طرف فتواصل الصفحة تمريرها.                             |
+| `bordered`          | `boolean`                                   | `false`      | يرسم حدًّا وزوايا سطح حول المنطقة.                                                                                           |
+| `native`            | `boolean`                                   | `false`      | يُبقي أشرطة المتصفح نفسها. وتعمل الحالة والحواف والالتصاق بالنهاية والمتحكّم.                                                |
+| `label`             | `string`                                    | بلا          | يسمّي منطقة العرض ويجعلها معلمًا (`role="region"`).                                                                          |
+| `labelledBy`        | `string`                                    | بلا          | معرّف عنصر يسمّي منطقة العرض بدل `label`.                                                                                    |
+| `stickToEnd`        | `boolean`                                   | `false`      | يبدأ من النهاية ويبقيها في العرض بينما ينمو المحتوى، إلى أن يمرّر المستخدم نحو البداية؛ والعودة إلى النهاية تتبعها من جديد. |
+| `scrollToEndButton` | `boolean`                                   | `false`      | يرسم زرًّا يعيد إلى النهاية ما دام العرض بعيدًا عنها.                                                                         |
+| `controller`        | `ScrollAreaController`                      | بلا          | يمرّر المنطقة من أي مكان ويقرأ موضعها. أنشئه بـ `createScrollAreaController()`.                                             |
+| `onScroll`          | `(event) => void`                           | بلا          | يُستدعى حين تتمرّر منطقة العرض، سواء مرّرها المستخدم أو المتحكّم.                                                              |
+| `onEdgeChange`      | `(edges) => void`                           | بلا          | يُستدعى عند التركيب وكلما بدأ المحتوى أو توقف عن الامتداد بعد حافة، بـ `{ top, bottom, start, end }`.                       |
+| `onReachStart`      | `() => void`                                | بلا          | يُستدعى مرة واحدة حين يصل العرض إلى البداية (الأعلى، أو بداية السطر).                                                       |
+| `onReachEnd`        | `() => void`                                | بلا          | يُستدعى مرة واحدة حين يصل العرض إلى النهاية (الأسفل، أو نهاية السطر). حمّل الصفحة التالية هنا.                               |
+| `viewportRef`       | `ref`                                       | بلا          | مرجع منطقة العرض، العنصر الذي يتمرّر.                                                                                       |
+| `viewportClassName` | `string`                                    | بلا          | يُضاف إلى منطقة العرض.                                                                                                      |
+| `viewportProps`     | props of the viewport                       | بلا          | أي خاصية أخرى لمنطقة العرض، مثل `role="log"`.                                                                              |
+| `contentClassName`  | `string`                                    | بلا          | يُضاف إلى الغلاف حول الأبناء، مثل الحشوة.                                                                                   |
+| `className`         | `string`                                    | بلا          | يُضاف إلى الجذر الذي يحتاج إلى حجم. ويضبط الجذر `--ok-scrollbar` ومع `edges` أيضًا `--ok-fade`.                              |
+
+</PropsTable>
+
+### الأجزاء {/* #api-parts */}
+
+<PropsTable>
+
+| Part                    | Takes                      | What it is                                                                        |
+| ----------------------- | -------------------------- | --------------------------------------------------------------------------------- |
+| `ScrollAreaRoot`        | the options of the root    | الإطار. يقصّ ويحمل الحالة ومتغيرات CSS، وتجلس الأشرطة فوق حوافه.                   |
+| `ScrollAreaViewport`    | `className`                | العنصر الذي يتمرّر. يملأ الجذر ويأخذ زواياه؛ وحلقة لوحة المفاتيح تُرسم داخل حافته.  |
+| `ScrollAreaContent`     | `className`                | يلفّ ما يتمرّر ليقيسه الـ SDK.                                                      |
+| `ScrollAreaScrollbar`   | `orientation`, `className` | شريط لمحور واحد، `vertical` افتراضيًا. يحمل مقبضًا، ويرسم واحدًا إن لم يكن له أبناء. |
+| `ScrollAreaThumb`       | `className`                | المقبض. يحدّد حجمه ومكانه بنفسه، ويأخذ شكل السمة.                                  |
+| `ScrollAreaCorner`      | `className`                | يملأ المربع الذي يلتقي عنده الشريطان.                                             |
+| `ScrollAreaScrollToEnd` | `className`, `children`    | زر يعيد إلى النهاية، يظهر ما دام العرض بعيدًا عنها. واسمه بلغة الصفحة.             |
+
+</PropsTable>
+
+ويأخذ كل جزء أيضًا خصائص جزء UI SDK الذي بُني عليه، و`className` نصًّا عاديًا. ويُصدَّر `createScrollAreaController` من الملف نفسه.
+
+### المتحكّم {/* #api-controller */}
+
+<PropsTable>
+
+| Member                 | Description                                                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `scrollToStart(opts?)` | يمرّر إلى الأعلى، أو إلى بداية السطر إذا كان المحور الأفقي وحده هو الذي يفيض. و`opts.behavior` هو `"smooth"` أو `"instant"`. |
+| `scrollToEnd(opts?)`   | يمرّر إلى الأسفل، أو إلى نهاية السطر. ومع `stickToEnd` يلتصق بالنهاية من جديد. و`smooth` فوري عند تقليل الحركة.              |
+| `isAtStart()`          | هل العرض عند البداية الآن، حتى داخل حدث التمرير.                                                                            |
+| `isAtEnd()`            | هل العرض عند النهاية الآن.                                                                                                  |
+| `isSticking()`         | هل يتبع العرض النهاية بينما ينمو المحتوى.                                                                                   |
+
+</PropsTable>
+
+### التنسيق {/* #api-styling */}
+
+يضبط الجذر `--ok-scrollbar`، وهو سماكة الشريط مع حشوته، ومع `edges` أيضًا `--ok-fade`، وهو مدى التلاشي أو الظل. اضبط أيًّا منهما بصنف على الجذر، `className="[--ok-scrollbar:1.25rem]"`. ويتلاشى الشريط بحسب `data-visible`، ويغمق المقبض بحسب `data-dragging`، ويأخذ المقبض ومنطقة العرض انحناء السمة، فيصلهما إعداد الشكل.
+
+ويكتب UI SDK على الجذر مدى امتداد المحتوى بعد كل حافة، `--scroll-area-overflow-y-start` و`-y-end` و`-x-start` و`-x-end` بالبكسل، ومدى تقدم العرض، `--scroll-area-progress-y` و`-x` من 0 إلى 1. وهي لا تُورَّث، فلا يعيد التمرير تنسيق المحتوى؛ والعنصر داخل الجذر الذي يقرأ أحدها يأخذه بـ `[--scroll-area-progress-y:inherit]`. والحالة أيضًا في سمات على الجذر: `data-overflow-x` و`data-overflow-y` و`data-at-start` و`data-at-end` و`data-at-x-start` و`data-at-x-end` و`data-at-y-start` و`data-at-y-end` و`data-scrolling` و`data-hovering` و`data-sticking`.
+
+## نظرة عامة {/* #overview */}
+
+قائمة في إطار خاص بها. يظهر الشريط أثناء مرور المؤشر على القائمة أو تمريرها، و`bordered` يرسم الإطار.
+
+<ComponentPreview name="scroll-area/overview" />
+
+## أفقية {/* #horizontal */}
+
+`orientation="horizontal"` تمرّر محور السطر، فينمو المحتوى بعرضه المطلوب بدل أن يلتف: أعطه `w-max`. ويبدأ الصف من بداية الصفحة، وهي اليمين في العربية. وتحرّكه العجلة العمودية أيضًا (`wheelToHorizontal`) وتتركه عند أي طرف فتواصل الصفحة تمريرها.
+
+<ComponentPreview name="scroll-area/horizontal" />
+
+## المحوران معًا {/* #both-axes */}
+
+`orientation="both"` ترسم الشريطين، يقف كل منهما قبل الزاوية التي يلتقيان عندها، وترسم الزاوية نفسها. ويبقى الترويس اللاصق في العرض بينما تتمرّر الصفوف تحته.
+
+<ComponentPreview name="scroll-area/both-axes" />
+
+## متى تظهر الأشرطة {/* #type */}
+
+يحدد `type` متى يظهر الشريط: `hover` (الافتراضي) أثناء مرور المؤشر على المنطقة أو تمريرها، و`scroll` أثناء تمرير محوره وحده، و`auto` كلما فاض المحتوى، و`always` حتى لو اتسع، بلا مقبض حينها. والشريط المخفي يترك الضغطات تمرّ إلى المحتوى تحته.
+
+<ComponentPreview name="scroll-area/type" />
+
+### مهلة الإخفاء {/* #hide-delay */}
+
+مع `hover` و`scroll` يُبقي `scrollHideDelay` الشريط مدة بعد توقف التمرير أو مغادرة المؤشر، بالمللي ثانية.
+
+<ComponentPreview name="scroll-area/hide-delay" />
+
+## أقصى ارتفاع {/* #max-height */}
+
+المنطقة التي بلا ارتفاع خاص بها تنمو مع محتواها. يوقفها `maxHeight` عند ارتفاع ويبدأ التمرير منه، فتبقى القائمة القصيرة قصيرة وتُحدّ الطويلة. وصنف `max-h-*` على الجذر يفعل الشيء نفسه.
+
+<ComponentPreview name="scroll-area/max-height" />
+
+## الأحجام {/* #sizes */}
+
+يحدد `size` سماكة الأشرطة: `sm` أو `default` أو `lg`.
+
+<ComponentPreview name="scroll-area/sizes" />
+
+## الحواف {/* #edges */}
+
+يدل `edges` على الجهات التي يمتد المحتوى بعدها، فلا تبدو قائمة مقطوعة وكأنها اكتملت. `fade` تجعل المحتوى شفافًا نحو الحافة بلا لون يُطابَق مع الخلفية، و`shadow` تضع ظلًّا ناعمًا فوقه. وكلاهما ينمو عند ابتعاد العرض عن حافة ويزول عند وصوله إلى الطرف الآخر.
+
+<ComponentPreview name="scroll-area/edges" />
+
+### حواف أفقية {/* #edges-horizontal */}
+
+على محور السطر تتبع الحواف اتجاه الصفحة.
+
+<ComponentPreview name="scroll-area/edges-horizontal" />
+
+## الالتصاق بنقاط {/* #snap */}
+
+يضبط `snap` قيمة scroll-snap-type لمنطقة العرض، مثل `"x mandatory"`، ويضع كل ابن `snap-start` الخاص به، فيستقر شريط البطاقات وإحداها عند البداية. ويتوقف الالتصاق أثناء سحب المقبض.
+
+<ComponentPreview name="scroll-area/snap" />
+
+## أشرطة المتصفح {/* #native */}
+
+`native` يُبقي أشرطة المتصفح نفسها مع كل ما عداها: الحواف والحالة والالتصاق بالنهاية والمتحكّم.
+
+<ComponentPreview name="scroll-area/native" />
+
+## المتحكّم {/* #controller */}
+
+متحكّم من `createScrollAreaController()` يمرّر المنطقة من أي مكان ويقرأ موضعها. مرّره في `controller`. و`scrollToEnd` و`scrollToStart` يأخذان `behavior: "smooth"` أو `"instant"`؛ و`smooth` فوري إذا فضّل المستخدم تقليل الحركة.
+
+<ComponentPreview name="scroll-area/controller" />
+
+## الأحداث {/* #events */}
+
+يعمل `onScroll` عند كل تمرير لمنطقة العرض. ويعمل `onReachStart` و`onReachEnd` مرة واحدة حين يصل العرض إلى حافة، ومرة أخرى في المرة التالية التي يصل فيها بعد أن يغادرها: والنهاية هي حيث تُحمَّل الصفحة التالية.
+
+<ComponentPreview name="scroll-area/events" />
+
+### إشارات الحواف {/* #edge-change */}
+
+يعمل `onEdgeChange` عند التركيب وكلما بدأ المحتوى أو توقف عن الامتداد بعد حافة، بـ `{ top, bottom, start, end }`. و`start` و`end` يتبعان اتجاه الصفحة. وهو الإشارة لتلميح «المزيد تحت».
+
+<ComponentPreview name="scroll-area/edge-change" />
+
+## الالتصاق بالنهاية {/* #stick-to-end */}
+
+للمحادثات والسجلات يبدأ `stickToEnd` من الأسفل ويُبقي المحتوى الجديد في العرض إلى أن يمرّر المستخدم نحو البداية. والعودة إلى النهاية تتبعها من جديد، و`scrollToEndButton` يعيد العرض من أي مكان بينهما. أعطِ منطقة العرض `role="log"` عبر `viewportProps` ليقرأ قارئ الشاشة ما يصل.
+
+<ComponentPreview name="scroll-area/stick-to-end" />
+
+## تخطيطك الخاص {/* #compose */}
+
+استعمل `ScrollAreaRoot` والأجزاء، واقرأ متغيرات الجذر: هنا يتسع شريط للقراءة مع التقدم، ويُعاد تنسيق الشريط ومقبضه.
+
+<ComponentPreview name="scroll-area/compose" />
+
+## في سياق {/* #context */}
+
+### بطاقة فيها قائمة {/* #context-notifications */}
+
+بطاقة يبقى ترويسها في مكانه بينما تتمرّر قائمتها، ويدل تلاشٍ على أن هناك المزيد تحتها.
+
+<ComponentPreview name="scroll-area/context-notifications" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- منطقة العرض مُمرِّر أصلي، فتمرّرها الأسهم وPage Up وDown وHome وEnd وSpace متى كان التركيز داخلها.
+- منطقة عرض تتمرّر ولا تحوي شيئًا قابلًا للتركيز هي نقطة توقف في Tab، بحلقة تركيز مرسومة داخل حافتها. وما فيها روابط أو حقول ليست كذلك: يصل Tab إليها وهي تمرّرها.
+- `label` أو `labelledBy` يجعل منطقة العرض معلمًا مسمّى؛ وأعطِ المحادثة `role="log"` عبر `viewportProps`.
+- الأشرطة والزاوية وظلال الحواف مخفية عن قارئ الشاشة الذي يمرّر منطقة العرض بنفسه.
+- الضغط على شريط لا ينقل التركيز أبدًا. وسحب المقبض ثم Escape يعيد المحتوى إلى حيث بدأ السحب.
+- اسم زر العودة إلى النهاية بلغة الصفحة، ومع تقليل الحركة يتغير الشريط والزر بلا تلاشٍ ويصير التمرير الناعم فوريًا.
+- اللون ليس العلامة الوحيدة: المقبض بلون الحد القوي على الخلفية بنسبة 3:1، وفي الألوان القسرية يُرسم بلون النص.
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. في صفحة من اليمين إلى اليسار يكون الشريط العمودي عند الحافة اليسرى، وتبدأ المنطقة الأفقية من اليمين، وتوضع الحواف والظلال عند بداية السطر ونهايته، ويقع زر العودة إلى النهاية عند نهاية السطر.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### لماذا لا تتمرّر منطقة التمرير عندي؟ {/* #faq-1 */}
+
+ليس لها حجم. منطقة العرض تملأ الجذر، فيحتاج الجذر إلى ارتفاع (أو عرض لمنطقة أفقية)، مثل `className="h-72"`. وفي عمود flex أعطه `min-h-0 flex-1`.
+
+### كيف أحمّل المزيد حين يصل المستخدم إلى النهاية؟ {/* #faq-2 */}
+
+مرّر `onReachEnd`. يعمل مرة واحدة حين يصل العرض إلى النهاية، ومرة أخرى بعد أن ينمو المحتوى ويصل العرض إلى النهاية الجديدة.
+
+### كيف أُبقي المحادثة على أحدث رسالة؟ {/* #faq-3 */}
+
+استعمل `stickToEnd`. تبدأ المنطقة من الأسفل وتتبع المحتوى الجديد إلى أن يمرّر المستخدم للأعلى، و`scrollToEndButton` يعيده.
+
+### هل يمكنني إبقاء أشرطة المتصفح نفسها؟ {/* #faq-4 */}
+
+نعم، بـ `native`. وتعمل الحواف والحالة والالتصاق بالنهاية والمتحكّم.

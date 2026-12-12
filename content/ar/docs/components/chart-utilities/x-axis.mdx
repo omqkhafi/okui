@@ -1,0 +1,102 @@
+---
+title: المحور x
+description: "المحور x هو جزء من رسوم OKUI يكتب تواريخ البيانات أو أرقامها أو أسماءها أسفل منطقة الرسم ويجعلها تستجيب للمؤشر."
+kind: component
+group: components
+category: charts
+order: 1
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/x-axis-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/chart-utilities
+---
+
+## الاستخدام {/* #usage */}
+
+يكتب `XAxis` التسميات أسفل منطقة الرسم في أي رسم مبني على الهيكل المشترك Chart، مثل [الرسم البياني الخطي](/docs/components/line-chart) أو [الرسم المساحي](/docs/components/area-chart). وهو جزء من `chart.tsx`، فيُثبَّت مع أي منها. أما [الرسم الشريطي](/docs/components/bar-chart) فيكتب أسماء فئاته بنفسه، وتُضبط بخاصية `axes`.
+
+```tsx
+import { ChartTooltip, XAxis } from "@/components/okui/chart";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Line dataKey="visits" label="Visits" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+يحجز المحور مساحته أسفل منطقة الرسم بنفسه، فلا يحتاج الرسم إلى `margin` من أجله. وهو يسمّي افتراضيًا أكبر عدد من الصفوف يتّسع له العرض، موزَّعةً بالتساوي من أولها إلى آخرها، فتقع كل تسمية تحت نقطة وتحاذي خط التقاطع. اضبط `numTicks` لعدد من اختيارك، أو لعدد لكل عرض من عروض الرسم، و`tickMode="domain"` لقيم مقرَّبة من محور متصل، مثل خطوات متساوية في التقويم.
+
+## أمثلة {/* #examples */}
+
+حين يكون المؤشر أو لوحة المفاتيح على نقطة، تستجيب التسميات بإحدى ثلاث طرق تضبطها `hoverEffect`:
+
+- `fade` تخفي التسميات حول النقطة ثم تظهرها بالتدريج بجانبها، فلا تغطي شارة التاريخ نصًا.
+- `highlight` تُبقيها وتلوّن تسمية الصف النشط، وتمزج ما يقع ضمن `highlightRadius` من البكسلات نحو `nearbyLabelColor`.
+- `none` تتركها كما هي.
+
+والقيمة الافتراضية `auto` تكون `fade` حين يرسم [التلميح](/docs/components/chart-utilities/tooltip) شارة التاريخ (`showDatePill`)، وتكون `highlight` فيما سوى ذلك.
+
+### الإبراز {/* #example-highlight */}
+
+دون شارة تاريخ تأخذ تسمية الصف النشط لون `activeLabelColor`. والتسمية النشطة هي التي يطابق نصها الصف النشط، فإذا وقعت النقطة بين تسميتين لم يظهر إلا مزج الجيران.
+
+<ComponentPreview name="chart/x-axis-highlight" />
+
+### لونان {/* #example-two-tone */}
+
+تعطي `nearbyLabelColor` الجيران لونًا خاصًا بهم، ويُمزج من لون التسمية نحوه بقدر قربهم.
+
+<ComponentPreview name="chart/x-axis-two-tone" />
+
+### الخفوت دون شارة {/* #example-fade */}
+
+`tickerHalfWidth` هو نصف عرض المسافة المخفية.
+
+<ComponentPreview name="chart/x-axis-fade" />
+
+### الإبراز مع شارة {/* #example-pill-highlight */}
+
+<ComponentPreview name="chart/x-axis-pill-highlight" />
+
+### ثابت {/* #example-static */}
+
+<ComponentPreview name="chart/x-axis-static" />
+
+## مرجع الواجهة {/* #api */}
+
+### XAxis {/* #api-x-axis */}
+
+<PropsTable>
+
+| Prop               | Type                                        | Default                                      | Description                                                                                                 |
+| ------------------ | ------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `numTicks`         | `number \| { base?, sm?, md?, lg?, xl? }`   | ما يتّسع                                      | عدد التسميات، أو عددها لكل عرض من عروض الرسم: `sm` من 640 بكسل، و`md` من 768، و`lg` من 1024، و`xl` من 1280. |
+| `tickMode`         | `"data" \| "domain"`                        | `"data"`                                     | `data` تسمّي صفوف البيانات. و`domain` تسمّي قيمًا مقرَّبة من محور متصل.                                          |
+| `format`           | `(value) => string`                         | `formatX` الرسم                              | كيف تُكتب قيمة x على المحور.                                                                                 |
+| `labels`           | `string[]`                                  | لا شيء                                       | تسمية لكل صف من البيانات بدل قيمة x المكتوبة. تُستعمل في وضع `data`، وتتقدّم على `format`.                    |
+| `hoverEffect`      | `"auto" \| "fade" \| "highlight" \| "none"` | `"auto"`                                     | كيف تستجيب التسميات للنقطة النشطة.                                                                          |
+| `tickerHalfWidth`  | `number`                                    | `50`                                         | مع `fade`، نصف عرض المسافة التي تُخفى فيها التسميات بالبكسل. ثم تعود بالتدريج على مدى 20 بكسل.               |
+| `activeLabelColor` | `string`                                    | `var(--chart-foreground, var(--foreground))` | مع `highlight`، لون تسمية الصف النشط.                                                                       |
+| `nearbyLabelColor` | `string`                                    | `activeLabelColor`                           | مع `highlight`، اللون الذي تتجه إليه التسميات القريبة من النقطة النشطة.                                     |
+| `highlightRadius`  | `number`                                    | `80`                                         | مع `highlight`، المسافة التي يصل إليها اللون بالبكسل. و`0` تلوّن التسمية النشطة وحدها.                       |
+| `labelClassName`   | `string`                                    | لا شيء                                       | أصناف لكل تسمية.                                                                                            |
+
+</PropsTable>
+
+تأخذ التسميات لونها من `--chart-label`، وهو لون النص الخافت في السمة افتراضيًا. غيّر هذا المتغير لا صنف النص، فيبدأ مزج `highlight` من اللون نفسه.
+
+## الإتاحة {/* #accessibility */}
+
+- التسميات مخفية عن قارئ الشاشة، وتصله قيم x من ملخص الرسم وإعلان كل نقطة وجدول البيانات المخفي.
+- وتلك يكتبها `formatX` في الرسم لا المحور. أما `format` و`labels` فيغيّران المرئي وحده، فاضبط `formatX` على الرسم لتغيير الاثنين.
+- واستجابة التسميات تتبع لوحة المفاتيح كما تتبع المؤشر.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. في صفحة من اليمين إلى اليسار يكون أول صف على اليمين ويجري الزمن نحو اليسار، وتنعكس معه التسميات واستجابتها. وتُكتب التواريخ والأرقام بلغة الصفحة، بالأرقام الغربية.

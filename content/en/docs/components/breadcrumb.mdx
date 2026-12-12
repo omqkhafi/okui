@@ -1,0 +1,255 @@
+---
+title: Breadcrumb
+description: Breadcrumb shows where a page sits in a hierarchy as a named navigation landmark with an ordered list of steps whose last one is the current page and never a link, from a short list of items or from parts of your own, with icons, links through your router or buttons, a long path folded into a gap that opens the hidden steps as a menu, cut labels with a tooltip, wrapping or scrolling, three sizes, plain, soft and outlined looks, and arrows that turn with the page direction.
+kind: component
+group: components
+order: 23.3
+category: navigation
+status: beta
+item: breadcrumb
+example: breadcrumb/overview
+related:
+  - /docs/components/pagination
+  - /docs/components/menu
+  - /docs/components/button
+  - /docs/components/tooltip
+---
+
+## Usage {/* #usage */}
+
+A breadcrumb tells a person where the page they are on sits in the site and gives them a way back up: Workspace, Settings, Billing. It is a path from the root to the current page, each step a link to its page, and the last step the page itself.
+
+- Use a **Breadcrumb** for a hierarchy that is as deep as it is wide: documentation, a settings area, a catalog, a folder tree.
+- Use [Pagination](/docs/components/pagination) to move through the pages of one list, which is sideways and not up.
+- Use a [NavigationMenu](/docs/components/menu#navigation-menu) for the main links of a site, which are always the same whatever page you are on. A breadcrumb changes with the page, and complements it.
+
+Installing Breadcrumb also installs Foundation, Button, Icon, Menu and Tooltip, and adds the free Hugeicons pack. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `breadcrumb.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Breadcrumb } from "@/components/okui/breadcrumb";
+
+<Breadcrumb
+  items={[
+    { label: "Workspace", href: "/" },
+    { label: "Settings", href: "/settings" },
+    { label: "Billing" },
+  ]}
+/>;
+```
+
+Give it `items`, from the root to the page you are on. The last one is always the current page: it is never a link, even when it has an `href`. Name it with `aria-label` when a page has more than one; without one it is named "Breadcrumb" in the language of the page.
+
+To lay it out yourself, put the parts in it instead.
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/okui/breadcrumb";
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Workspace</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Settings</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>;
+```
+
+## API reference {/* #api */}
+
+### Breadcrumb {/* #api-breadcrumb */}
+
+The props of Breadcrumb. It also takes the attributes of a `nav`.
+
+<PropsTable>
+
+| Prop                  | Type                                         | Default     | Description                                                                                                                          |
+| --------------------- | -------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `items`               | `BreadcrumbItemData[]`                       | none        | The path as data, from the root to the current page. Or pass the parts as `children`.                                                |
+| `separator`           | `"chevron" \| "slash" \| "dot" \| ReactNode` | `"chevron"` | What sits between the steps. The chevron turns with the page direction.                                                              |
+| `size`                | `"sm" \| "md" \| "lg"`                       | `"md"`      | The text, the icons and the height of the steps.                                                                                     |
+| `variant`             | `"text" \| "soft" \| "outline"`              | `"text"`    | `text` is plain, `soft` gives each step a background, `outline` gives it an edge.                                                    |
+| `shape`               | `"rounded" \| "pill"`                        | `"rounded"` | `rounded` follows the radius of the theme, `pill` is fully round.                                                                    |
+| `tone`                | `"muted" \| "primary"`                       | `"muted"`   | `muted` keeps the links quiet, `primary` colors them.                                                                                |
+| `overflow`            | `"wrap" \| "scroll"`                         | `"wrap"`    | A long path wraps onto more lines, or scrolls along one line that opens on its end.                                                  |
+| `maxItems`            | `number`                                     | none        | The path folds when it has more steps than this. Without it the path never folds.                                                    |
+| `itemsBeforeCollapse` | `number`                                     | `1`         | Steps kept at the start of a folded path.                                                                                            |
+| `itemsAfterCollapse`  | `number`                                     | `2`         | Steps kept at the end of a folded path.                                                                                              |
+| `truncate`            | `boolean \| string`                          | `false`     | Cuts a long step with an ellipsis, `12rem` wide for `true` or as wide as the string. A tooltip shows the whole text while it is cut. |
+| `renderLink`          | `(item) => ReactElement`                     | none        | Draws every link of `items` with your router's link.                                                                                 |
+| `aria-label`          | `string`                                     | see below   | The name of the landmark. "Breadcrumb" in the language of the page without one.                                                      |
+| `className`           | `string`                                     | none        | Classes for the root.                                                                                                                |
+
+</PropsTable>
+
+### The items {/* #api-items */}
+
+Each entry of `items` takes these fields.
+
+<PropsTable>
+
+| Field      | Type              | Description                                                                                         |
+| ---------- | ----------------- | --------------------------------------------------------------------------------------------------- |
+| `label`    | `ReactNode`       | What the step is called.                                                                            |
+| `href`     | `string`          | Where it goes. A step with neither `href` nor `onClick` is plain text.                              |
+| `onClick`  | `(event) => void` | For a path that is not made of pages, such as a file browser: the step is a button.                 |
+| `icon`     | `IconSvgElement`  | A Hugeicons icon before the label.                                                                  |
+| `target`   | `string`          | `_blank` adds `rel="noopener noreferrer"`.                                                          |
+| `rel`      | `string`          | Joined with the protection above, never replaced by it.                                             |
+| `render`   | `ReactElement`    | Your router's link for this step, such as the `Link` of Next.js, which gets the `href` of the step. |
+| `disabled` | `boolean`         | Turns the step off.                                                                                 |
+| `tooltip`  | `string`          | The text of the tooltip of a cut label, when the label is not a string.                             |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+The parts read the options of the root, so a size or a variant is set once.
+
+<PropsTable>
+
+| Part                  | Props                                        | Description                                                                                                                                                                  |
+| --------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BreadcrumbList`      | `className`                                  | The ordered list. It wraps or scrolls as the root says.                                                                                                                      |
+| `BreadcrumbItem`      | `className`                                  | One entry of the list, around a link, the page, a gap or text.                                                                                                               |
+| `BreadcrumbLink`      | `href`, `target`, `rel`, `render`, `tooltip` | A step that goes somewhere. It is a [Button](/docs/components/button) drawn as a link, so `render` takes your router's link, and `onClick` without `href` makes it a button. |
+| `BreadcrumbPage`      | `tooltip`, `className`                       | The page you are on. Not a link, and marked `aria-current="page"`.                                                                                                           |
+| `BreadcrumbText`      | `tooltip`, `className`                       | A step with no page of its own, such as a section: text as quiet as a link, doing nothing.                                                                                   |
+| `BreadcrumbSeparator` | `children`, `className`                      | What sits between two steps, hidden from assistive technology. Its children replace the separator of the root.                                                               |
+| `BreadcrumbEllipsis`  | `items`, `label`, `className`                | The gap of a folded path. With `items`, or menu items as `children`, it is a button that opens them in a menu. Without either it is only a mark.                             |
+
+</PropsTable>
+
+### Styling {/* #api-styling */}
+
+Parts are styled through the attributes they render: `aria-current="page"` on the page, and a `data-slot` on each part (`breadcrumb-link`, `breadcrumb-page`, `breadcrumb-separator`, `breadcrumb-ellipsis`…). The root sets `data-overflow`. Every corner comes from the radius tokens of the theme, and every color from its color tokens.
+
+## Overview {/* #overview */}
+
+The path as data. Each step but the last is a link, with an icon if it has one, and the last is the page you are on. Press a link, or Tab to one and press Enter.
+
+<ComponentPreview name="breadcrumb/overview" />
+
+## Your own layout {/* #compose */}
+
+The parts in a layout of your own: a section that has no page of its own, a link through `render`, and a separator that differs from the others.
+
+<ComponentPreview name="breadcrumb/compose" />
+
+## Separators {/* #separators */}
+
+`separator` is a chevron by default. It is a direction icon, so it turns in a right-to-left page and always points the way the path goes. A slash and a dot are the same in both directions, and any element of your own fits too. Separators are hidden from assistive technology, since the list already says how many steps there are.
+
+<ComponentPreview name="breadcrumb/separators" />
+
+## Icons {/* #icons */}
+
+An `icon` goes before the label, sized from the size of the breadcrumb and hidden from screen readers.
+
+<ComponentPreview name="breadcrumb/icons" />
+
+## Sizes {/* #sizes */}
+
+`size` sets the text, the icons and the height of the steps. The height comes from the control tokens, so a breadcrumb sits level with the buttons of its size.
+
+<ComponentPreview name="breadcrumb/sizes" />
+
+## Variants and shapes {/* #variants */}
+
+`variant` is `text`, `soft` or `outline`. `shape="pill"` makes every step fully round; a `rounded` one takes its radius from the theme, and every corner comes from a radius token, never a fixed value.
+
+<ComponentPreview name="breadcrumb/variants" />
+
+## Tones {/* #tones */}
+
+`tone="muted"` keeps the links quiet so the page you are on stands out. `tone="primary"` colors them for a breadcrumb that is a main way around.
+
+<ComponentPreview name="breadcrumb/tones" />
+
+## Collapsing a long path {/* #collapse */}
+
+Past `maxItems` the middle of the path goes behind a gap. The gap is a button named "Show hidden path" that opens the hidden steps as a [Menu](/docs/components/menu): the arrow keys move through them, Enter follows one, and Escape closes the menu and returns focus to the button. On a small touch screen the menu is a bottom sheet.
+
+<ComponentPreview name="breadcrumb/collapse" />
+
+## Steps kept at each end {/* #collapse-range */}
+
+`itemsBeforeCollapse` and `itemsAfterCollapse` choose how many steps stay at each end, 1 and 2 by default: the root, and the parent and the page. A fold always hides at least two steps, since a gap that hides one takes the room of the step it hides, so with fewer every step shows.
+
+<ComponentPreview name="breadcrumb/collapse-range" />
+
+## Long labels {/* #truncate */}
+
+`truncate` cuts a long step with an ellipsis, `12rem` wide by default, or as wide as the string you pass. While a label is cut, a [Tooltip](/docs/components/tooltip) shows all of it, on hover and on keyboard focus. A label that fits has no tooltip. The text is whole in the page, so a screen reader reads all of it.
+
+<ComponentPreview name="breadcrumb/truncate" />
+
+## Wrapping and scrolling {/* #overflow */}
+
+A long path wraps onto more lines by default, and no step wraps inside itself. `overflow="scroll"` keeps one line and scrolls along it, opening on the end where the page you are on is, in either direction.
+
+<ComponentPreview name="breadcrumb/overflow" />
+
+## Links and routers {/* #links */}
+
+A step with an `href` is a link, drawn through [Button](/docs/components/button) so it has the same focus ring and press feedback. A step with only `onClick` is a button. A link to another site, and any link with `target="_blank"`, gets `rel="noopener noreferrer"`, joined with a `rel` you give.
+
+<ComponentPreview name="breadcrumb/links" />
+
+To use your router's link, pass it to `renderLink` for every step, or to `render` for one. The `href` is put on the element.
+
+```tsx
+import Link from "next/link";
+
+<Breadcrumb renderLink={(item) => <Link href={item.href!} />} items={items} />;
+```
+
+## Client-side paths {/* #file-browser */}
+
+A path that is not made of pages, such as a file browser, uses `onClick` and no `href`: each step is a button that goes up to that folder.
+
+<ComponentPreview name="breadcrumb/file-browser" />
+
+## Accessibility {/* #accessibility */}
+
+- It is a `navigation` landmark named by `aria-label`, or "Breadcrumb" in the language of the page, with an ordered list of steps, so a screen reader says how many there are.
+- The last step is the current page: it is a plain element with `aria-current="page"` and is never a link.
+- Separators are `aria-hidden` and sit in a `li` with `role="presentation"`, so they are not read or counted.
+- The gap of a folded path is a button named "Show hidden path", and a menu opens from it. Arrow keys, Home and End move through the hidden steps, Enter follows one, and Escape closes the menu and gives focus back.
+- Tab reaches every link in the order of the page. A cut label shows its tooltip on keyboard focus too, and the text itself is whole in the page.
+- Text and links have 4.5:1 contrast and the focus ring 3:1, in the light and the dark theme. The current page is also bolder and, in the filled looks, solid, so color is never the only sign.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The list starts at the side the page starts on, and the order of the steps follows the direction of the page without any reordering. The chevron is a direction icon, so it turns and points toward the next step in either direction. A path that scrolls opens on its end, which is the other edge in a right-to-left page.
+
+## FAQ {/* #faq */}
+
+### Should the current page be a link? {/* #faq-1 */}
+
+No. A link to the page you are already on does nothing useful, and a screen reader should hear that it is the current page. The last step is a plain element with `aria-current="page"`.
+
+### How do I shorten a very long path? {/* #faq-2 */}
+
+Set `maxItems`. The middle of the path goes into a menu behind a gap, and the root, the parent and the page stay in view. On a narrow screen you can also use `overflow="scroll"`, or `truncate` for long labels.
+
+### How do I use Next.js links? {/* #faq-3 */}
+
+Pass your router's link to `renderLink`, a function that takes a step and returns the link element with its `href`, for every step of `items`, or to `render` on a `BreadcrumbLink` for one.
+
+### Is it a Breadcrumb or a NavigationMenu? {/* #faq-4 */}
+
+A Breadcrumb shows where the current page sits and is different on every page. A NavigationMenu holds the main links of the site and is the same everywhere. Many sites have both.

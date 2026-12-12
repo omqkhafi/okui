@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { ArrowLeft01Icon, ArrowRight01Icon, Edit02Icon } from "@hugeicons/core-free-icons";
-import Link from "next/link";
+import { IntentLink as Link } from "./intent-link";
 
 import { Icon } from "@/components/okui/icon";
 
@@ -11,6 +11,7 @@ import { siteMessages } from "../../_lib/messages";
 import { pageJsonLd } from "../../_lib/jsonld";
 import { getNeighbours } from "../../_lib/nav";
 import { REPO_BRANCH, REPO_URL } from "../../_lib/site";
+import { CONTROL_ICON } from "../control";
 import { CopyButton } from "../copy-button";
 import { JsonLd } from "../json-ld";
 import { PageContent } from "../mdx/page-content";
@@ -25,31 +26,62 @@ export function DocPage({ page }: { page: Page }) {
   const { locale } = page;
   const m = siteMessages[locale];
   const { previous, next } = getNeighbours(locale, page.path);
+  // One element, drawn in the column and in the header's drawer, so it is sent to the browser once.
+  const nav = <SidebarNav locale={locale} current={page.path} label={m.docsNav} />;
   return (
-    <SiteFrame locale={locale} current={page.path}>
+    <SiteFrame locale={locale} current={page.path} nav={nav}>
       <JsonLd data={pageJsonLd(page)} />
       <div className="docs">
         <div className="docs-sidebar">
-          <ScrollKeeper className="docs-sidebar-scroll">
-            <SidebarNav locale={locale} current={page.path} label={m.docsNav} />
-          </ScrollKeeper>
+          <ScrollKeeper className="docs-sidebar-scroll">{nav}</ScrollKeeper>
         </div>
 
         <article className="docs-content">
           <header className="page-header">
-            <div className="page-title">
-              <h1 className="ok-text">{page.title}</h1>
-              {page.status ? <StatusBadge locale={locale} status={page.status} /> : null}
+            <div className="page-heading">
+              <div className="page-title">
+                <h1 className="ok-text">{page.title}</h1>
+                {page.status ? <StatusBadge locale={locale} status={page.status} /> : null}
+              </div>
+              <p className="page-lead">{page.description}</p>
+            </div>
+            <div className="page-actions">
               <CopyButton
                 text={pageToMarkdown(page)}
                 label={m.copyPage}
                 done={m.copiedPage}
                 failed={m.copyFailed}
                 variant="text"
-                className="page-copy"
               />
+              <a
+                className={CONTROL_ICON}
+                href={`${REPO_URL}/edit/${REPO_BRANCH}/${page.file}`}
+                aria-label={m.editOnGithub}
+                title={m.editOnGithub}
+              >
+                <Icon icon={Edit02Icon} />
+              </a>
+              {previous ? (
+                <Link
+                  href={localePath(locale, previous.path)}
+                  className={CONTROL_ICON}
+                  aria-label={`${m.previous}: ${previous.title}`}
+                  title={previous.title}
+                >
+                  <Icon icon={ArrowLeft01Icon} className="rtl-flip" />
+                </Link>
+              ) : null}
+              {next ? (
+                <Link
+                  href={localePath(locale, next.path)}
+                  className={CONTROL_ICON}
+                  aria-label={`${m.next}: ${next.title}`}
+                  title={next.title}
+                >
+                  <Icon icon={ArrowRight01Icon} className="rtl-flip" />
+                </Link>
+              ) : null}
             </div>
-            <p className="page-lead">{page.description}</p>
           </header>
 
           <div className="prose ok-text">
@@ -57,13 +89,6 @@ export function DocPage({ page }: { page: Page }) {
           </div>
 
           <footer className="page-footer">
-            <a
-              className="link-quiet ok-focus-ring inline-flex items-center gap-2"
-              href={`${REPO_URL}/edit/${REPO_BRANCH}/${page.file}`}
-            >
-              <Icon icon={Edit02Icon} size={16} />
-              {m.editOnGithub}
-            </a>
             <nav aria-label={m.pagination} className="pager">
               {previous ? (
                 <Link

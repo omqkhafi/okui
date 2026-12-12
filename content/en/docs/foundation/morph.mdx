@@ -1,0 +1,139 @@
+---
+title: Morph behavior
+nav: Morph
+description: How one element changes shape, such as a button that becomes a question, so that it reads as one thing changing.
+kind: doc
+group: introduction
+order: 9
+status: beta
+parent: /docs/foundation
+related:
+  - /docs/foundation
+  - /docs/foundation/motion
+  - /docs/foundation/micro-interactions
+  - /docs/components/confirm-morph
+  - /docs/components/select/morph-select
+  - /docs/components/input/expanding-search
+---
+
+A morph is one element that changes shape. A button turns into a bar that asks if you are sure, an icon opens into a field, a pill grows into a panel, and a person watching never sees an element disappear and another appear. They see the thing they pressed become the next thing. That is what makes an interface feel like a place and not a slide show, and it is cheap to get wrong: a fade between two boxes of different sizes is not a morph, it is two things taking turns.
+
+This page is the method OKUI's morphing components share: [Confirm Morph](/docs/components/confirm-morph), [Morph Select](/docs/components/select/morph-select), [Expanding Search](/docs/components/input/expanding-search), [Expanding Button](/docs/components/button/expanding) and the result states of a [Button](/docs/components/button). The pieces ship with the foundation, so a component of your own can use them in a few lines.
+
+## Try them {/* #try */}
+
+Three morphs built from the shared tools, and below them the order their parts move in. The quarter-speed button stretches every time of the morph, and the reduce button does what the system setting does: the sizes change at once and the faces cross-fade.
+
+<MorphLab />
+
+## Five principles {/* #principles */}
+
+**1. It keeps its identity.** The surface that was pressed is the one that grows. It stays in the same place, it keeps its border and its fill, and what changes is its size, its corners and what is in it. A morph that starts from a new box has lost the thread.
+
+**2. The frame moves as one.** Width, height, corner radius and fill change together, on one curve and in one time, so that the shape reads as a single move. They are not tuned one by one. In OKUI the time is `--ok-dur-morph`, `280ms`, and growing is a touch slower than shrinking (`240ms`): a surface that gives something up has less to do.
+
+**3. The content follows the frame.** The frame leads and the content comes after it. What arrives waits `--ok-dur-morph-delay`, `30ms`, then settles from a `2px` blur in `180ms`; what leaves clears first, in `--ok-dur-morph-out`, `100ms`. On closing, the content goes before the frame, so nothing is left hanging outside a shape that has already shrunk.
+
+<MorphSequence />
+
+**4. The target is measured, then moved to.** The size it is going to is read before it moves, so there is no jump when it arrives and no layout shift around it. The face is laid out at its natural size against the start edge, measured, and the surface animates to that number. If the face changes size by itself, such as a label that is translated, the reading follows it.
+
+**5. A spring, not a clock.** A size that can be interrupted is a spring: it keeps the speed it has when its target changes, so closing halfway bends into the way back and never jumps. The springs are written as the time they take, with no overshoot: a surface that wobbles is a toy. They settle in under `300ms`.
+
+## Choosing the technique {/* #technique */}
+
+The morphs in the library use three techniques, and each has a job. A new one picks by what it needs.
+
+<MorphUses />
+
+- **A measured size on a spring** is the default, for anything whose size comes from what is in it. It is what `useMorph` does. The size is animated, which asks for a layout each frame, so it is for one small surface at a time, clipped, with nothing that reflows around it: a pill, a field, a label.
+- **Insets and a clip** is for a popup that grows out of its trigger, such as Morph Select. The content is laid out once at its final size and clipped by a frame that grows, so nothing inside it is laid out again while it moves.
+- **A shared layout** is for one surface that moves between siblings, such as the pill of Segmented or the thumb of a Switch. Motion's `layout` and `layoutId` move it with `transform`, and correct the stretch.
+- **FLIP** is the same idea written by hand: put the element in its last place, then play the inverse of the change away. `flipDelta` does the arithmetic for it, with no side of the screen in it, and `counterRadius` keeps a corner round under a scale. No shipped component needs it yet, because a measured size is simpler wherever the size is the thing changing; reach for it when something moves from one place to another.
+- **View transitions** are not used. They snapshot the document, so while one plays the page under it is a picture and a press lands on a snapshot; they cannot be reversed from the middle; and they cannot be scoped to a single component. A morph has to be interruptible.
+
+## Interrupting {/* #interrupt */}
+
+A morph can be stopped and reversed at any moment, and it has to look right when it is.
+
+- The surface is on a spring, so a press halfway turns it around with the speed it has.
+- The faces are keyed by their state. A face that is leaving is not re-entered; a new one starts and the old one finishes clearing.
+- The leaving face is `inert`, so a second press cannot land on a button that is going away.
+- Handlers read the state when the press happens, not when they were made, so a press in the same frame as another sees the first.
+
+Press the lab above twice, quickly. The frame turns round and the content never shows two faces at full strength.
+
+## Reduced motion {/* #reduced */}
+
+- **The size changes at once.** `morphTransition` returns no transition, and `--ok-dur-morph` is `1ms` for the CSS ones.
+- **The faces cross-fade.** There is no blur and no delay, only a short fade of `0.12s` in and `0.08s` out, so the order is kept and the travel is gone.
+- **The end state is the same.** Focus moves, the status is spoken, and the leaving face is still out of reach.
+
+## Accessibility {/* #accessibility */}
+
+A morph changes what is on the page, so it has to tell the people who cannot see it change.
+
+- **Focus goes with it.** Pressing a trigger that becomes a question moves focus to the safest button in the new face, and closing returns it to the trigger. A focus left on an element that has gone inert falls to the page.
+- **The new state is spoken.** A status region, `role="status"`, says what the surface became: "Confirmation shown", "Search open". The faces themselves are not live regions, because two of them exist for a moment.
+- **Hidden is not tabbable.** The face that is not shown, or is leaving, is `inert`, so it is out of the tab order and out of the reading order and cannot be pressed.
+- **Escape closes.** Anything that opened can be closed from the keyboard without a pointer.
+- **Names stay.** A trigger that is only an icon has an `aria-label`, and the one it becomes has its own.
+
+## Using them {/* #tools */}
+
+The tools are the foundation's: `lib/okui/morph.ts` for the numbers and the pure functions, and `hooks/okui/use-morph.ts` for the measuring.
+
+<InstallBlock item="foundation" />
+
+<MorphTokens />
+
+**A button into a question.** `useMorph` measures the face; `faceMotion` gives each face its arrival and its exit; the surface animates its width on the spring of the direction it moved.
+
+<ComponentPreview name="morph/confirm" />
+
+**An icon into a field.** The same, with `partMotion` for the parts of the field, a beat after the frame, and the focus handed over.
+
+<ComponentPreview name="morph/search" />
+
+**A pill into a panel.** `axis: "both"` measures the height too, so the panel is known before it moves.
+
+<ComponentPreview name="morph/panel" />
+
+**Without an animation library.** `ok-morph` is a surface that transitions its size, corners and fill on `--ok-dur-morph`; `ok-morph-part` is the content, which arrives late and leaves first. `useMorph` gives the measured size as the two variables the class reads.
+
+<ComponentPreview name="morph/css" />
+
+```ts
+import { MORPH, faceMotion, morphOrder, morphTransition, settle } from "@/lib/okui/morph";
+
+settle(0.28); // a spring that arrives in 280 ms and never overshoots
+morphOrder("open"); // { frame: 0, content: 0.03 }, in seconds
+morphOrder("close"); // { frame: 0.05, content: 0 }
+```
+
+## Making your own {/* #own */}
+
+1. **Is it one element?** If the thing the person pressed is not the thing that grows, it is not a morph. Use a popup.
+2. **Give both faces a natural size.** Lay each out at its width, against the start edge, and measure it.
+3. **Put the surface on a spring.** `useMorph` and `morphTransition`, not a number of your own.
+4. **Order the parts.** The frame first on the way out, the content first on the way in.
+5. **Make the leaving face `inert`,** move the focus, and say the new state in a status region.
+6. **Test it three ways.** Interrupted halfway, with reduced motion on, and in Arabic.
+
+## FAQ {/* #faq */}
+
+### When is a popup a morph and when is it not? {/* #faq-1 */}
+
+When it grows out of the very thing that was pressed and takes its look with it. A Select that opens a list below its field is a popup: it comes from its trigger but it is another surface. Morph Select is a morph because the field itself grows into the list.
+
+### Why measure instead of animating to auto? {/* #faq-2 */}
+
+A browser cannot animate to `auto`, so the target is unknown until it is already there, and the surface jumps. Measuring the face at its natural size gives a number to move to, before it moves.
+
+### Does a morph work in a right-to-left page? {/* #faq-3 */}
+
+Yes, and nothing in it is a side of the screen. A face sits against the start edge, so the surface grows toward the end in either language. The numbers of a FLIP are the shift of a center, which mirror with the page.
+
+### Why is there a blur on the content? {/* #faq-4 */}
+
+A `2px` blur hides the moment when two states overlap and tells the eye that the two are one thing changing. It is on content only, never on a frame, and it is gone under reduced motion.

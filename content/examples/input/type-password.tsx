@@ -1,9 +1,16 @@
-import { Input } from "@/components/okui/input";
+import { PasswordInput } from "@/components/okui/password-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputTypePasswordExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <Input type="password" aria-label="Password" placeholder="Password" />
+      <PasswordInput
+        onValueChange={outcome} // @outcome
+        fullWidth
+        aria-label="Password"
+        placeholder="Password"
+      />
     </div>
   );
 }

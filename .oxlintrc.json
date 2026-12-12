@@ -4,5 +4,5 @@
   "categories": {
     "correctness": "error"
   },
-  "ignorePatterns": ["public/r", ".next", "node_modules", ".agents", ".claude"]
+  "ignorePatterns": ["public/r", ".next", "node_modules", ".agents", ".claude", "research"]
 }

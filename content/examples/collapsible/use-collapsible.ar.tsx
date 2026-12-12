@@ -1,0 +1,49 @@
+"use client";
+
+import { Button } from "@/components/okui/button";
+import {
+  Collapsible,
+  CollapsibleIndicator,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+  useCollapsible,
+} from "@/components/okui/collapsible";
+import { useOutcome } from "@/docs/outcome"; // @outcome
+
+// useCollapsible reads the state of the collapsible around it and changes it, from any part inside:
+// here the trigger text follows `open`, and a button in the panel closes it. `render` makes the
+// trigger a Button, and CollapsibleIndicator places the chevron inside it.
+function Details() {
+  const { open, setOpen } = useCollapsible();
+
+  return (
+    <>
+      <div className="flex items-center justify-between gap-4 px-(--ok-co-x) py-(--ok-co-y)">
+        <span className="text-sm font-medium">معلومات إضافية</span>
+        <CollapsibleTrigger render={<Button variant="ghost" size="sm" />} indicator={false}>
+          {open ? "إخفاء التفاصيل" : "إظهار التفاصيل"}
+          <CollapsibleIndicator />
+        </CollapsibleTrigger>
+      </div>
+      <CollapsiblePanel className="flex flex-col items-start gap-3 pt-3 text-sm">
+        <p>أبقِ المعلومات الإضافية مطوية حتى تحتاج إليها.</p>
+        <Button variant="outline" size="sm" onClick={() => setOpen(false)}>
+          إغلاق التفاصيل
+        </Button>
+      </CollapsiblePanel>
+    </>
+  );
+}
+
+export default function CollapsibleUseCollapsibleExample() {
+  const outcome = useOutcome(); // @outcome
+  return (
+    <Collapsible
+      onOpenChange={outcome} // @outcome
+      variant="outline"
+      className="w-full max-w-sm"
+    >
+      <Details />
+    </Collapsible>
+  );
+}

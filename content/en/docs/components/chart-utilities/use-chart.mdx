@@ -1,0 +1,151 @@
+---
+title: useChart
+description: "useChart is the hook that gives a part you write inside an OKUI chart its data, scales, size, direction and series."
+kind: component
+group: components
+category: charts
+order: 18
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/use-chart-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/chart-utilities
+---
+
+## Usage {/* #usage */}
+
+A part of a chart is a component you put among its children. `useChart` reads what the chart worked out, and `ChartPortal` draws into one of its layers. Both come from `chart.tsx`.
+
+```tsx
+import { ChartPortal, useChart } from "@/components/okui/chart";
+
+function TargetLine({ value }: { value: number }) {
+  const { yScales, innerWidth, ready } = useChart();
+  if (!ready) return null;
+  const y = yScales["start"]!(value);
+  return (
+    <ChartPortal slot="overlay">
+      <line x1={0} x2={innerWidth} y1={y} y2={y} stroke="var(--foreground)" />
+    </ChartPortal>
+  );
+}
+```
+
+It works inside `Chart` and the charts built on it, such as a [Line Chart](/docs/components/line-chart) and an [Area Chart](/docs/components/area-chart). Outside one it throws `useChart must be used inside a chart.` A [Bar Chart](/docs/components/bar-chart) is not built on it: draw over it with its `overlay` prop.
+
+What `useChart` returns does not change as the pointer moves, so a part is not drawn again on every move. Read the active point with `useActivePoint` or `useChartActive`, only where it is drawn.
+
+## Examples {/* #examples */}
+
+### Reading the active point {/* #example-hover */}
+
+`useActivePoint` gives the point of the pointer or the keyboard, with its place and its rows. `inline` turns its x into an offset along the inline axis for the HTML layer.
+
+<ComponentPreview name="chart/use-chart-hover" />
+
+### Bar positions {/* #example-bars */}
+
+A Bar Chart passes the place of every bar and the active category to `overlay`.
+
+<ComponentPreview name="chart/use-chart-bars" />
+
+### Scales {/* #example-scales */}
+
+`xScale` and `yScales` turn a date and a value into pixels of the plot. `useChartExtent` asks the axis to reach the value.
+
+<ComponentPreview name="chart/use-chart-scales" />
+
+## API reference {/* #api */}
+
+### Data and series {/* #api-data */}
+
+<PropsTable>
+
+| Value                        | Type                                                 | Description                                                                                                                                       |
+| ---------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`                       | `Record<string, unknown>[]`                          | The rows of the chart.                                                                                                                            |
+| `xKey`, `xKind`, `xValues`   | `string`, `"time" \| "linear" \| "band"`, `XValue[]` | The key of the x value, the kind of axis and the value of each row.                                                                               |
+| `series`, `allSeries`        | `ChartSeries[]`                                      | The series shown, and every series with the hidden ones. Each has `dataKey`, `label`, `color`, `kind`, `yAxisId`, `stackId`, `marker` and `dash`. |
+| `hiddenKeys`, `toggleSeries` | `ReadonlySet<string>`, `(dataKey, visible?) => void` | The hidden series, and hides or shows one.                                                                                                        |
+| `columns`                    | `Record<string, (number \| null)[]>`                 | The values of each series.                                                                                                                        |
+| `plotted`, `stackMode`       | `Record<string, { top, base }>`, `StackMode`         | What each series is drawn from, with stacks worked out.                                                                                           |
+| `pointAt`                    | `(index) => ChartPoint \| null`                      | A row as a point, with its rows of values.                                                                                                        |
+
+</PropsTable>
+
+### Size and scales {/* #api-size */}
+
+<PropsTable>
+
+| Value                       | Type                               | Description                                                                 |
+| --------------------------- | ---------------------------------- | --------------------------------------------------------------------------- |
+| `width`, `height`           | `number`                           | The size of the chart in pixels.                                            |
+| `innerWidth`, `innerHeight` | `number`                           | The size of the plot.                                                       |
+| `margin`                    | `{ top, end, bottom, start }`      | The room round the plot, in logical sides, with what the axes took.         |
+| `box`                       | `{ x, y }`                         | The left and top of the plot in the chart, in physical pixels.              |
+| `positions`                 | `number[]`                         | The x of each row, from the left edge of the plot, already mirrored in RTL. |
+| `xScale`                    | `ScaleTime \| ScaleLinear \| null` | The scale of a continuous x axis, `null` for categories.                    |
+| `band`, `bandwidth`         | `ScaleBand \| null`, `number`      | The slots of a category axis.                                               |
+| `yScales`                   | `Record<string, ScaleLinear>`      | One scale for each axis id, such as `start` and `end`.                      |
+| `yDomains`, `yTargets`      | `Record<string, [number, number]>` | The range each scale shows now, and the one it is moving to.                |
+| `xSpan`                     | `number`                           | The length of a continuous x axis, in milliseconds or units.                |
+
+</PropsTable>
+
+### Direction, text and state {/* #api-state */}
+
+<PropsTable>
+
+| Value                        | Type                                    | Description                                                              |
+| ---------------------------- | --------------------------------------- | ------------------------------------------------------------------------ |
+| `dir`, `rtl`                 | `"ltr" \| "rtl"`, `boolean`             | The direction the chart runs in.                                         |
+| `inline`                     | `(x) => number`                         | A physical x in the plot to an `inset-inline-start` offset in the chart. |
+| `formatX`                    | `(value, "tick" \| "label") => string`  | An x value as the chart writes it.                                       |
+| `formatValue`                | `(value, dataKey?) => string`           | A value as the chart writes it.                                          |
+| `tag`, `formatters`          | `string`, `Formatters`                  | The language tag and the number, date and list formatters.               |
+| `palette`, `colors`          | `ChartPalette`, `string[] \| undefined` | Where default series colors come from.                                   |
+| `ready`                      | `boolean`                               | There are rows and the chart is not loading.                             |
+| `status`, `loading`, `phase` | `string`, `boolean`, `LoadPhase`        | Where the chart is between loading and ready.                            |
+| `animate`, `revealed`        | `boolean`                               | Whether the series draw in, and whether they have started to.            |
+| `slots`                      | `object`                                | The layer element of each `ChartSlot`. `ChartPortal` uses them for you.  |
+
+</PropsTable>
+
+The context also holds what the built-in parts use to tell the chart about themselves (`registerSeries`, `registerExtent`, `registerInset`, `registerPill`, `registerTint`, `registerRange`, `registerNotes` and `store`). Prefer the hooks below.
+
+### Other hooks {/* #api-hooks */}
+
+<PropsTable>
+
+| Hook                               | Returns                     | Description                                                                       |
+| ---------------------------------- | --------------------------- | --------------------------------------------------------------------------------- |
+| `useActivePoint()`                 | `ChartPoint \| null`        | The active point with its rows.                                                   |
+| `useChartActive()`                 | `{ index, source } \| null` | The active row, from the pointer or the keyboard.                                 |
+| `useChartPointer()`                | `{ x, y } \| null`          | The pointer in pixels from the left and top of the plot.                          |
+| `useChartSelection()`              | `ChartSelection \| null`    | The range picked on a `selectable` chart.                                         |
+| `useChartFocusKey()`               | `string \| null`            | The series a legend item is pointing out.                                         |
+| `useSeries(input)`                 | `ChartSeries \| null`       | Registers a series, so it has a color, an axis, a legend item and a table column. |
+| `useChartExtent(extent, yAxisId?)` | `void`                      | Asks a y axis to reach `{ low, high }`.                                           |
+| `useXTicks(count?, mode?)`         | `{ x, label, index? }[]`    | The places the x axis labels.                                                     |
+
+</PropsTable>
+
+### ChartPortal and ChartAnchor {/* #api-layers */}
+
+`ChartPortal` takes a `slot`. `grid`, `series` and `overlay` are SVG groups with their origin at the top left of the plot, drawn in that order, and `series` is revealed by the entrance. `html` is a layer over the whole chart, placed with `inline()` and `box.y`, and `legend-top` and `legend-bottom` are outside the plot. The SVG layers take no pointer events. Put something pressable in `html` with `pointer-events-auto`.
+
+`ChartAnchor` places a label in the HTML layer by `inline`, `top` and `align` (`start`, `center` or `end`), so it grows the right way in both directions.
+
+## Accessibility {/* #accessibility */}
+
+- A part you draw is invisible to a screen reader unless you give it text of its own, and the SVG layers sit inside a drawing hidden with `aria-hidden`.
+- Mark an indicator that repeats the active point `aria-hidden`: the chart already announces that point.
+- Say anything new, such as a target, in the chart's `description` or in the data, so it reaches the summary and the table.
+- If your part animates, stop it for people who ask for less motion.
+
+## RTL {/* #rtl */}
+
+`positions`, the scales and the pointer are physical pixels that are already mirrored, so SVG drawn from them needs nothing. In the HTML layer place things with `inline()` and `inset-inline-start`, or with `ChartAnchor`, and use logical classes for spacing.

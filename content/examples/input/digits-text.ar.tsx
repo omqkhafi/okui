@@ -1,9 +1,17 @@
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputDigitsTextExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <Input normalizeDigits aria-label="المبلغ" placeholder="اكتب ٠١٢٣ أو 0123" />
+      <Input
+        onValueChange={outcome} // @outcome
+        fullWidth
+        numerals="latin"
+        aria-label="المبلغ"
+        placeholder="اكتب ٠١٢٣ أو 0123"
+      />
     </div>
   );
 }

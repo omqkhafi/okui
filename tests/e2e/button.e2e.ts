@@ -481,8 +481,8 @@ test("the hit area grows to 44px for touch without changing the visible size", a
   const icon = await hit("Add item", -5);
   expect(icon.height).toBe(32);
   expect(icon.hit).toBe(true);
-  // Extra small keeps its 24px target and does not grow into its neighbors.
-  const xs = await hit("Extra small", -5);
+  // Tiny keeps its 24px target and does not grow into its neighbors.
+  const xs = await hit("Tiny", -5);
   expect(xs.height).toBe(24);
   expect(xs.hit).toBe(false);
   await touch.close();
@@ -518,7 +518,7 @@ test("without a provider, feedback is a no-op", async ({ page }) => {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  await open(page, "/en/components/button");
+  await open(page, "/en/docs/components/button");
   const stage = page
     .locator("#variant-default")
     .locator("xpath=following::*[@data-testid='preview'][1]");
@@ -612,11 +612,20 @@ test.describe("accessibility and rendering", () => {
 
   for (const locale of ["en", "ar"] as const) {
     for (const theme of ["light", "dark"] as const) {
-      test(`axe: the Button page in ${locale}, ${theme}`, async ({ page }) => {
-        await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
-        await open(page, `/${locale}/components/button`);
-        expect(await violations(page)).toEqual([]);
-      });
+      for (const sub of [
+        "button",
+        "button/icon",
+        "button/stateful",
+        "button/group",
+        "button/float",
+        "float",
+      ]) {
+        test(`axe: the ${sub} page in ${locale}, ${theme}`, async ({ page }) => {
+          await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
+          await open(page, `/${locale}/docs/components/${sub}`);
+          expect(await violations(page)).toEqual([]);
+        });
+      }
     }
   }
 
@@ -638,7 +647,11 @@ test.describe("accessibility and rendering", () => {
     }
   }
 
-  for (const route of ["/en/components/button", "/ar/components/button", "/lab/harness"]) {
+  for (const route of [
+    "/en/docs/components/button",
+    "/ar/docs/components/button",
+    "/lab/harness",
+  ]) {
     test(`${route} renders on the server and hydrates without errors`, async ({ page }) => {
       const problems: string[] = [];
       page.on("pageerror", (error) => problems.push(error.message));

@@ -7,8 +7,10 @@ import {
   FieldSet,
 } from "@/components/okui/field";
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function FieldLegendVariantsExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="flex w-full max-w-sm flex-col gap-8">
       <FieldSet>
@@ -17,7 +19,11 @@ export default function FieldLegendVariantsExample() {
         <FieldGroup>
           <Field name="street">
             <FieldLabel>Street</FieldLabel>
-            <Input autoComplete="street-address" />
+            <Input
+              onValueChange={(value) => outcome(value, "input")} // @outcome
+              fullWidth
+              autoComplete="street-address"
+            />
           </Field>
         </FieldGroup>
       </FieldSet>
@@ -27,7 +33,11 @@ export default function FieldLegendVariantsExample() {
         <FieldGroup>
           <Field name="billing-street">
             <FieldLabel>Street</FieldLabel>
-            <Input autoComplete="billing street-address" />
+            <Input
+              onValueChange={(value) => outcome(value, "input 2")} // @outcome
+              fullWidth
+              autoComplete="billing street-address"
+            />
           </Field>
         </FieldGroup>
       </FieldSet>

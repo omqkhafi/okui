@@ -37,26 +37,132 @@ export const PROBES: HostDef[] = [
   { name: "alias-none", src: false, stock: [], alias: { kind: "none" } },
 ];
 
+// Fresh Next apps that never ran `shadcn init`: `shadcn init --preset <OKUI item>` is the first and only
+// setup, so it has to create components.json, the aliases' files, the CSS and the registry entry itself.
+// A host with a `base` has already run `shadcn init`, so OKUI's init runs over a components.json, with `--force`.
+export const INITS: HostDef[] = [
+  { name: "init-fresh", src: false, stock: [] },
+  { name: "init-src", src: true, stock: [] },
+  { name: "init-shadcn", src: false, base: "radix", stock: [] },
+];
+
 export const ITEMS = [
   "foundation",
   "icon",
   "feedback",
   "button",
+  "float",
+  "float-button",
   "label",
   "field",
   "input",
   "textarea",
   "checkbox",
-  "radio-group",
+  "radio",
   "switch",
   "toggle",
+  "confirm-morph",
+  "segmented",
+  "toolbar",
+  "expanding-button-group",
+  "calendar",
+  "date-picker",
+  "slot-picker",
+  "heat",
+  "matrix-chart",
+  "chart-tokens",
+  "chart-core",
+  "chart",
+  "chart-crosshair",
+  "line-chart",
+  "chart-selection",
+  "chart-reference",
+  "chart-band",
+  "chart-trend",
+  "chart-projection",
+  "chart-annotations",
+  "chart-brush",
+  "chart-profit-loss",
+  "chart-particle-line",
+  "bar-chart-core",
+  "bar-chart",
+  "pie-chart-core",
+  "pie-chart",
+  "chart-legend",
+  "radar-chart-core",
+  "radar-chart",
+  "polar-core",
+  "polar-stat",
+  "radial-chart-core",
+  "radial-chart",
+  "ring-chart",
+  "gauge-chart-core",
+  "gauge-chart",
+  "sankey-chart-core",
+  "sankey-chart",
+  "funnel-chart-core",
+  "funnel-chart",
+  "heatmap-chart-core",
+  "heatmap-chart",
+  "choropleth-chart-core",
+  "choropleth-chart",
+  "sunburst-chart-core",
+  "sunburst-chart",
+  "gantt-chart-core",
+  "gantt-chart",
+  "chart-fills",
+  "patterns",
+  "dither",
+  "background",
+  "area-chart-core",
+  "area-chart",
+  "carousel",
+  "pagination",
+  "breadcrumb",
+  "slider",
+  "scrub-input",
+  "meter",
+  "countdown",
+  "rating",
+  "timeline",
+  "scroll-area",
+  "resizable",
+  "color-picker",
+  "image-cropper",
+  "file-dropzone",
+  "signature-pad",
+  "select",
+  "morph-select",
+  "tag-input",
+  "inline-edit",
+  "rich-text-editor",
   "separator",
   "badge",
   "avatar",
   "card",
+  "collapsible",
+  "accordion",
+  "tree",
+  "waterfall",
   "skeleton",
   "loader",
   "tooltip",
+  "popover",
+  "menu",
+  "dialog",
+  "command",
+  "expanding-search",
+  "trigger-menu",
+  "mention-input",
+  "alert",
+  "empty-state",
+  "kbd",
+  "toast",
+  "undo-toast",
+  "announcement-bar",
+  "marquee",
+  "drawer",
+  "sounds",
 ] as const;
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
@@ -106,7 +212,8 @@ export async function createHost(def: HostDef, root: string): Promise<Host> {
       "--disable-git",
       "--import-alias",
       `${h.alias}*`,
-      ...(def.src ? ["--src-dir"] : []),
+      // `create-next-app@latest` may default to a src directory, so say which the host is.
+      def.src ? "--src-dir" : "--no-src-dir",
     ],
     { cwd: root, log: h.log },
   );
@@ -137,7 +244,23 @@ export async function initShadcn(h: Host, opts: { allowFail?: boolean } = {}): P
   const base = h.def.base ? ["-b", h.def.base] : [];
   const result = await shadcn(h, ["init", "-d", "-y", "--no-monorepo", ...base], opts);
   if (result.code === 0 && h.def.stock.length > 0) await shadcn(h, ["add", ...h.def.stock, "-y"]);
+  // `init -b ui-sdk` takes the newest UI SDK, and an OKUI item then sets the version OKUI pins. The
+  // host starts on the pinned one, so what the CSS assertions measure is OKUI and not that change.
+  if (result.code === 0 && h.def.base === "ui-sdk") await pinUiSdk(h);
   return result;
+}
+
+async function pinUiSdk(h: Host): Promise<void> {
+  const own = await Bun.file(join(import.meta.dir, "../../../package.json")).json();
+  const specs = ["@ui-sdk/core", "@ui-sdk/react"].map(
+    (name) => `${name}@${own.dependencies[name]}`,
+  );
+  const added = await run(["bun", "add", "--exact", ...specs], {
+    cwd: h.dir,
+    log: h.log,
+    allowFail: true,
+  });
+  if (added.code !== 0) throw new Error(`pinning UI SDK failed:\n${added.output}`);
 }
 
 // What the docs ask a user to do once: point `@okui` at the registry.
@@ -146,6 +269,17 @@ export async function addRegistry(h: Host, registry: ServedRegistry): Promise<vo
   const config = JSON.parse(await readFile(path, "utf8"));
   config.registries = { ...config.registries, "@okui": registry.template };
   await writeFile(path, `${JSON.stringify(config, null, 2)}\n`);
+}
+
+// What the docs ask a reader to run in a project with no components.json: `init` with an OKUI preset
+// (a URL, because the CLI takes no bare code of ours). `force` is for a second run over the first.
+export function initOkui(
+  h: Host,
+  presetUrl: string,
+  opts: { force?: boolean; allowFail?: boolean } = {},
+): Promise<RunResult> {
+  const again = opts.force ? ["--force", "--no-reinstall"] : [];
+  return shadcn(h, ["init", "--preset", presetUrl, "--no-monorepo", ...again], opts);
 }
 
 // One helper installs an item: the same `shadcn add <url>` a user runs, one invocation per item.
@@ -202,20 +336,54 @@ import {
 } from "${h.alias}components/okui/field";
 import { Checkbox, CheckboxGroup } from "${h.alias}components/okui/checkbox";
 import { Label } from "${h.alias}components/okui/label";
-import { RadioGroup, RadioGroupItem } from "${h.alias}components/okui/radio-group";
+import { Radio, RadioItem } from "${h.alias}components/okui/radio";
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "${h.alias}components/okui/avatar";
 import { Badge } from "${h.alias}components/okui/badge";
+import { Float } from "${h.alias}components/okui/float";
+import { FloatButton } from "${h.alias}components/okui/float-button";
 import { Card, CardContent, CardHeader, CardTitle, cardTargetClass } from "${h.alias}components/okui/card";
+import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "${h.alias}components/okui/accordion";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "${h.alias}components/okui/collapsible";
+import { Tree } from "${h.alias}components/okui/tree";
+import { Waterfall } from "${h.alias}components/okui/waterfall";
 import { Loader } from "${h.alias}components/okui/loader";
-import { Skeleton } from "${h.alias}components/okui/skeleton";
+import { Skeleton, SkeletonText } from "${h.alias}components/okui/skeleton";
+import { SkeletonRegion } from "${h.alias}components/okui/skeleton-region";
 import { Separator } from "${h.alias}components/okui/separator";
 import { Switch } from "${h.alias}components/okui/switch";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigger } from "${h.alias}components/okui/tooltip";
+import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "${h.alias}components/okui/popover";
+import { Menu, MenuCheckboxItem, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger, Menubar } from "${h.alias}components/okui/menu";
+import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "${h.alias}components/okui/command";
+import { ExpandingSearch } from "${h.alias}components/okui/expanding-search";
+import { TriggerMenu, TriggerMenuInput } from "${h.alias}components/okui/trigger-menu";
+import { MentionInput } from "${h.alias}components/okui/mention-input";
+import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
+import { Toaster, toast } from "${h.alias}components/okui/toast";
+import { UndoToaster, undoToast } from "${h.alias}components/okui/undo-toast";
+import { EmptyState } from "${h.alias}components/okui/empty-state";
+import { MorphSelect } from "${h.alias}components/okui/morph-select";
+import { TagInput } from "${h.alias}components/okui/tag-input";
+import { ScrubInput } from "${h.alias}components/okui/scrub-input";
+import { InlineEdit } from "${h.alias}components/okui/inline-edit";
+import { RichTextEditor } from "${h.alias}components/okui/rich-text-editor";
+import { AnnouncementBar } from "${h.alias}components/okui/announcement-bar";
+import { Marquee } from "${h.alias}components/okui/marquee";
+import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "${h.alias}components/okui/drawer";
+import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components/okui/resizable";
+import { ImageCropper } from "${h.alias}components/okui/image-cropper";
+import { FileDropzone } from "${h.alias}components/okui/file-dropzone";
+import { SignaturePad } from "${h.alias}components/okui/signature-pad";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
+import { ConfirmMorph } from "${h.alias}components/okui/confirm-morph";
+import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "${h.alias}components/okui/toolbar";
+import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button-group";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
 import { EASE_OUT } from "${h.alias}lib/okui/motion";
+import { SoundProvider } from "${h.alias}lib/okui/sound";
+import { sounds } from "${h.alias}lib/okui/sounds";
 
 const handlers = {};
 
@@ -291,10 +459,10 @@ function Probe() {
             </CheckboxGroup>
           </Field>
           <Field name="plan">
-            <RadioGroup defaultValue="free" size="lg" className="flex gap-6" required readOnly>
-              <RadioGroupItem value="free" aria-label="Free" />
-              <RadioGroupItem value="pro" size="sm" aria-label="Pro" />
-            </RadioGroup>
+            <Radio defaultValue="free" size="lg" className="flex gap-6" required readOnly>
+              <RadioItem value="free" aria-label="Free" />
+              <RadioItem value="pro" size="sm" aria-label="Pro" />
+            </Radio>
           </Field>
         </FieldGroup>
         <FieldGroup>
@@ -310,15 +478,38 @@ function Probe() {
         </FieldGroup>
       </form>
       <Toggle variant="outline" size="sm" aria-label="Pin" />
+      <ConfirmMorph label="Delete" prompt="Delete this?" variant="destructive" onConfirm={() => {}} />
+      <Float anchor="container" aria-label="Float">
+        <FloatButton aria-label="Add" />
+      </Float>
       <ToggleGroup aria-label="Formatting" multiple spacing={0} variant="outline">
         <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
         <ToggleGroupItem value="italic" disabled>
           Italic
         </ToggleGroupItem>
       </ToggleGroup>
+      <Toolbar aria-label="Editor">
+        <ToolbarButton>Undo</ToolbarButton>
+        <ToolbarSeparator />
+        <ToolbarToggleGroup aria-label="Style" multiple>
+          <ToolbarToggleItem value="bold">Bold</ToolbarToggleItem>
+        </ToolbarToggleGroup>
+      </Toolbar>
+      <ExpandingButtonGroup
+        aria-label="Actions"
+        items={[
+          { id: "reply", label: "Reply", icon: <span aria-hidden>R</span> },
+          { id: "archive", label: "Archive", doneLabel: "Archived", icon: <span aria-hidden>A</span> },
+        ]}
+      />
       <Separator />
       <Skeleton className="h-4 w-24" />
       <Skeleton animation="pulse" className="size-8 rounded-full" />
+      <Skeleton shape="circle" size="lg" speed={1.2} />
+      <SkeletonText lines={2} />
+      <SkeletonRegion avatar lines={2} loading={false}>
+        Loaded
+      </SkeletonRegion>
       <Loader />
       <Loader variant="dots" delay={200} speed={1.2} />
       <Loader variant="bars" size="sm" aria-hidden="true" />
@@ -330,6 +521,123 @@ function Probe() {
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
+      <Popover>
+        <PopoverTrigger render={<Button />}>Share</PopoverTrigger>
+        <PopoverContent arrow showClose>
+          <PopoverTitle>Share</PopoverTitle>
+          <PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+          <PopoverClose render={<Button size="sm" />}>Done</PopoverClose>
+        </PopoverContent>
+      </Popover>
+      <Menu>
+        <MenuTrigger render={<Button />}>Actions</MenuTrigger>
+        <MenuContent arrow>
+          <MenuItem value="rename" shortcut="mod+r">Rename</MenuItem>
+          <MenuCheckboxItem value="pin">Pin</MenuCheckboxItem>
+          <MenuSeparator />
+          <MenuSub>
+            <MenuSubTrigger>Move to</MenuSubTrigger>
+            <MenuSubContent>
+              <MenuItem value="inbox">Inbox</MenuItem>
+            </MenuSubContent>
+          </MenuSub>
+          <MenuItem value="delete" destructive>Delete</MenuItem>
+        </MenuContent>
+      </Menu>
+      <Menubar aria-label="Probe bar">
+        <Menu>
+          <MenuTrigger>File</MenuTrigger>
+          <MenuContent>
+            <MenuItem value="new">New</MenuItem>
+          </MenuContent>
+        </Menu>
+      </Menubar>
+      <Dialog>
+        <DialogTrigger render={<Button />}>Edit</DialogTrigger>
+        <DialogContent showClose>
+          <DialogTitle>Edit</DialogTitle>
+          <DialogDescription>Make changes here.</DialogDescription>
+          <DialogClose render={<Button size="sm" />}>Done</DialogClose>
+        </DialogContent>
+      </Dialog>
+      <Command className="max-w-sm">
+        <CommandInput />
+        <CommandEmpty />
+        <CommandList>
+          <CommandItem value="new" shortcut="mod+n">New file</CommandItem>
+          <CommandItem value="open">Open</CommandItem>
+        </CommandList>
+      </Command>
+      <ExpandingSearch label="Search docs" items={[{ id: "a", title: "Alpha", group: "Docs" }]} />
+      <TriggerMenu triggers={[{ char: "@", items: ["Aisha", "Omar"] }]}>
+        <TriggerMenuInput aria-label="Message" />
+      </TriggerMenu>
+      <MentionInput aria-label="Comment" name="comment" triggers={[{ char: "@", type: "person", items: [{ value: "a", label: "Aisha" }] }]} />
+      <Drawer side="end">
+        <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
+        <DrawerContent showClose>
+          <DrawerHeader>
+            <DrawerTitle>Filters</DrawerTitle>
+            <DrawerDescription>Narrow down the results.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody>Choose what to show.</DrawerBody>
+          <DrawerFooter>
+            <DrawerClose render={<Button size="sm" />}>Done</DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+      <Dialog alert>
+        <DialogTrigger render={<Button variant="destructive" />}>Delete</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Delete this?</DialogTitle>
+          <DialogDescription>It cannot be undone.</DialogDescription>
+          <DialogCancel>Cancel</DialogCancel>
+          <DialogAction destructive>Delete</DialogAction>
+        </DialogContent>
+      </Dialog>
+      <Button onClick={() => toast.success("Saved", { description: "Your changes are in." })}>Save</Button>
+      <Toaster position="bottom-end" closeButton />
+      <Button onClick={() => undoToast.push({ key: "row", item: null })}>Delete row</Button>
+      <UndoToaster position="bottom-start" />
+      <EmptyState preset="no-results" size="sm" variant="dashed" />
+      <MorphSelect label="Status" items={[{ value: "todo", label: "Todo" }, { value: "done", label: "Done" }]} defaultValue="todo" name="status" />
+      <TagInput aria-label="Tags" defaultValue={["a", "b"]} suggestions={["alpha", "beta"]} name="tags" />
+      <ScrubInput label="W" aria-label="Width" defaultValue={24} min={0} max={100} unit="px" name="width" />
+      <InlineEdit label="Name" defaultValue="Atlas" onSave={() => {}} />
+      <RichTextEditor aria-label="Notes" defaultValue="<p>Hello</p>" name="notes" />
+      <AnnouncementBar
+        tone="info"
+        messages={[
+          { id: "a", message: "Version 2 is out.", action: { label: "Read more", href: "#" } },
+          { id: "b", message: "Maintenance on Friday." },
+        ]}
+        controls
+        storageKey="host-probe"
+      />
+      <Marquee label="Logos" controls>
+        <span>Atlas</span>
+        <span>Beacon</span>
+      </Marquee>
+      <SoundProvider volume={0.5}>
+        <Button onClick={() => sounds.success.play()}>Play</Button>
+      </SoundProvider>
+      <div style={{ height: 80 }}>
+        <Resizable>
+          <ResizablePanel defaultSize={30} minSize={20} collapsible>
+            Files
+          </ResizablePanel>
+          <ResizableHandle withHandle aria-label="Resize files" />
+          <ResizablePanel>Editor</ResizablePanel>
+        </Resizable>
+      </div>
+      <ImageCropper
+        aria-label="Probe photo"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48'%3E%3Crect width='64' height='48' fill='%23ccc'/%3E%3C/svg%3E"
+        ratios
+        onSave={() => {}}
+      />
+      <FileDropzone aria-label="Probe files" accept={["image/*", ".pdf"]} maxFiles={3} onUpload={async () => {}} name="probe-files" />
+      <SignaturePad aria-label="Probe signature" size="sm" penControls typedFallback />
       <Separator orientation="vertical" decorative={false} />
       <AvatarGroup aria-label="Team">
         <Avatar name="Ada Lovelace">
@@ -350,6 +658,32 @@ function Probe() {
         </CardHeader>
         <CardContent>Content</CardContent>
       </Card>
+      <Collapsible variant="outline">
+        <CollapsibleTrigger>Details</CollapsibleTrigger>
+        <CollapsiblePanel keepMounted>More</CollapsiblePanel>
+      </Collapsible>
+      <Accordion variant="cards" motion="bouncy" defaultValue={["one"]}>
+        <AccordionItem value="one">
+          <AccordionHeader>
+            <AccordionTrigger>One</AccordionTrigger>
+          </AccordionHeader>
+          <AccordionPanel>First</AccordionPanel>
+        </AccordionItem>
+      </Accordion>
+      <Tree
+        aria-label="Probe files"
+        items={[{ value: "src", label: "src", children: [{ value: "src/a.ts", label: "a.ts" }] }]}
+        defaultExpanded={["src"]}
+        icons
+        checkable
+      />
+      <Waterfall
+        aria-label="Probe trace"
+        items={[
+          { value: "a", label: "a", start: 0, duration: 100, children: [{ value: "b", label: "b", start: 10, duration: 40 }] },
+        ]}
+        defaultExpanded={["a"]}
+      />
       <Badge variant="success">Ready</Badge>
       <Badge animated contentKey="draft" variant="warning">
         Draft

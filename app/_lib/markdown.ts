@@ -13,7 +13,25 @@ import { plannedItems } from "./planned";
 import { getInstallPlan } from "./registry-files";
 import { getReadingOrder } from "./nav";
 import { siteMessages } from "./messages";
-import { INSTALL_COMMAND, installToken } from "./site";
+import { INSTALL_COMMAND, installToken, SHADCN_RUN } from "./site";
+import { partNames, type ColorsPart } from "./colors-page";
+import { TAILWIND_STEPS, paletteScale, type PaletteGroup } from "./palettes";
+import { toOklchString } from "./color";
+import { DEFAULT_CHOICE, generateTheme } from "./theme-gen";
+import { SOUND_GROUPS, SOUND_LABELS, SOUND_PAGE } from "./sound-labels";
+import {
+  LIT_TOKENS,
+  SHADOW_LEVELS,
+  SHADOW_PAGE,
+  SHADOW_RUNGS,
+  layerSummary,
+  shadowLayers,
+} from "./shadows";
+import { TOKEN_GROUPS } from "./theme-token-groups";
+import { MICRO_LABELS, MICRO_PAGE, MICRO_USES, MORPH_TOKENS, MORPH_USES, pick } from "./micro-page";
+import { curveLabel, foundationToken } from "./micro-tokens";
+import { MICRO } from "@/lib/okui/micro";
+import { sounds } from "@/lib/okui/sounds";
 
 function attribute(node: MdxJsxFlowElement, name: string): string {
   const found = node.attributes.find(
@@ -39,6 +57,17 @@ const list = (items: Block[][]): RootContent => ({
   ordered: false,
   spread: false,
   children: items.map((children) => ({ type: "listItem", spread: false, children })),
+});
+const table = (rows: string[][]): RootContent => ({
+  type: "table",
+  align: rows[0]!.map(() => null),
+  children: rows.map((cells) => ({
+    type: "tableRow",
+    children: cells.map((value) => ({
+      type: "tableCell",
+      children: [{ type: "text", value }],
+    })),
+  })),
 });
 const link = (label: string, url: string, tail = ""): Block[] => [
   {
@@ -75,6 +104,8 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
         list(plan.files.map((file) => [text(`${file.target} (${file.lines} ${m.lines})`)])),
       ];
     }
+    case "CommandBlock":
+      return [code(`${SHADCN_RUN} ${attribute(node, "command")}`, "bash")];
     case "FileList":
       return [
         list(
@@ -110,6 +141,155 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
     case "Steps":
     case "PropsTable":
       return node.children as RootContent[];
+    // Interactive: the page's own text says what it does, and the data is in the tables.
+    case "ColorPalettes": {
+      const names = partNames(attribute(node, "group") as ColorsPart | PaletteGroup);
+      return [
+        table([
+          ["", ...TAILWIND_STEPS.map(String)],
+          ...names.map((name) => [
+            name,
+            ...TAILWIND_STEPS.map((step) => toOklchString(paletteScale(name)[step])),
+          ]),
+        ]),
+      ];
+    }
+    case "ThemeTokens": {
+      const group = attribute(node, "group") as keyof typeof TOKEN_GROUPS;
+      const theme = generateTheme(DEFAULT_CHOICE);
+      const uses = m.themes.tokens.uses as Record<string, string>;
+      return [
+        table([
+          [m.themes.tokens.token, m.themes.tokens.light, m.themes.tokens.dark, m.themes.tokens.use],
+          ...TOKEN_GROUPS[group].map((name) => [
+            name,
+            theme.light[name] ?? "",
+            theme.dark[name] ?? "",
+            uses[name] ?? "",
+          ]),
+        ]),
+      ];
+    }
+    case "SoundLibrary": {
+      // The cards play sounds, which a text twin cannot: it lists each one with its code.
+      const index = locale === "ar" ? 1 : 0;
+      return SOUND_GROUPS.flatMap((group) => [
+        {
+          type: "heading" as const,
+          depth: 3 as const,
+          children: [{ type: "text" as const, value: group.title[index] }],
+        },
+        table([
+          [...SOUND_PAGE[locale].columns],
+          ...group.sounds.map((name) => [
+            SOUND_LABELS[name].name[index],
+            `sounds.${name}.play()`,
+            SOUND_LABELS[name].use[index],
+            `${Math.round(sounds[name].duration * 1000)} ms`,
+          ]),
+        ]),
+      ]);
+    }
+    // The labs are things to try; the tables beside them say the same in words.
+    case "MicroLab":
+    case "MorphLab":
+    case "MorphSequence":
+      return [];
+    case "MicroTable": {
+      const t = MICRO_PAGE[locale];
+      return [
+        table([
+          [t.name, t.use, t.length, t.curve, t.reduced, t.direction],
+          ...MICRO.map((entry) => {
+            const curve = curveLabel(entry.curve);
+            return [
+              `${entry.name} (${pick(MICRO_LABELS[entry.name].name, locale)})`,
+              entry.use,
+              `${entry.band === "instant" ? 0 : entry.ms} ms${entry.token === "none" ? "" : `, ${entry.token}`}`,
+              curve.token ?? curve.word ?? "-",
+              pick(MICRO_LABELS[entry.name].reduced, locale),
+              entry.direction === "along-the-line" ? t.flips : t.fixed,
+            ];
+          }),
+        ]),
+      ];
+    }
+    case "MicroUses": {
+      const t = MICRO_PAGE[locale];
+      return [
+        table([
+          [t.behavior, t.components],
+          ...MICRO_USES.map((row) => [
+            row.behavior,
+            row.uses.map((use) => `${use.component}: ${pick(use.part, locale)}`).join("; ") || "-",
+          ]),
+        ]),
+      ];
+    }
+    case "MorphTokens": {
+      const t = MICRO_PAGE[locale];
+      return [
+        table([
+          [t.token, t.value, t.use],
+          ...MORPH_TOKENS.map((row) => [
+            row.token,
+            foundationToken(row.token),
+            pick(row.use, locale),
+          ]),
+        ]),
+      ];
+    }
+    case "MorphUses": {
+      const t = MICRO_PAGE[locale];
+      return [
+        table([
+          [t.components, t.behavior, t.use],
+          ...MORPH_USES.map((row) => [
+            row.component,
+            pick(row.change, locale),
+            pick(row.made, locale),
+          ]),
+        ]),
+      ];
+    }
+    // The live scale and the layer by layer view are pictures; the tables beside them say the same.
+    case "ShadowScale":
+    case "ShadowLayers":
+      return [];
+    case "ShadowTokens": {
+      const t = SHADOW_PAGE[locale];
+      return [
+        table([
+          [t.token, t.class, t.layers],
+          ...SHADOW_RUNGS.map((rung) => [
+            `--ok-shadow-${rung}`,
+            `shadow-${rung}`,
+            shadowLayers(rung)
+              .map((layer) => layerSummary(layer))
+              .join("; "),
+          ]),
+          ...LIT_TOKENS.map((lit) => [
+            lit.token,
+            lit.className,
+            lit.layers[locale === "ar" ? 1 : 0],
+          ]),
+        ]),
+      ];
+    }
+    case "ShadowUses": {
+      const t = SHADOW_PAGE[locale];
+      const index = locale === "ar" ? 1 : 0;
+      return [
+        table([
+          [t.level, t.use, t.components],
+          ...SHADOW_LEVELS.map((level) => [
+            `shadow-${level.rung} (${level.name[index]})`,
+            level.use[index],
+            level.uses.map((use) => `${use.component}: ${use.part[index]}`).join("; ") || "-",
+          ]),
+        ]),
+      ];
+    }
     case "SectionPages":
       return [
         list(
@@ -123,6 +303,7 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
     case "PlannedList":
       return [list(plannedItems(locale).map((item) => [text(item.title)]))];
     case "Related":
+    case "ObjectCards":
       return [
         list(
           attribute(node, "to")

@@ -11,20 +11,26 @@ import { SiteHeader } from "./site-header";
 export function SiteFrame({
   locale,
   current,
+  nav,
+  footer = true,
   children,
 }: {
   locale: Locale;
   current?: string;
+  /** The navigation element the page also draws itself, so the drawer shares it (see SiteHeader). */
+  nav?: ReactNode;
+  /** A tool page that fills the window, such as Create, has no footer. */
+  footer?: boolean;
   children: ReactNode;
 }) {
   return (
     <>
-      <SiteHeader locale={locale} current={current} />
+      <SiteHeader locale={locale} current={current} nav={nav} />
       <SearchHost locale={locale} />
       <main id="main" tabIndex={-1} className="site-main">
         {children}
       </main>
-      <SiteFooter locale={locale} current={current} />
+      {footer ? <SiteFooter locale={locale} current={current} /> : null}
     </>
   );
 }

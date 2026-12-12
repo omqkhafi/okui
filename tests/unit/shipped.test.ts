@@ -79,13 +79,13 @@ describe("physical-class lint", () => {
     }
   });
 
-  // Identity text (an email, a phone number) keeps its own direction and lines up with the start
-  // edge of an RTL page. That is one physical rule, in Foundation, and the only one.
-  test("the one exemption in shipped files is the identity-text rule in foundation.css", () => {
+  // Identity text (an email, a phone number) reads left to right, so its own `start` is the left
+  // and no physical rule is needed. There are no exemptions in shipped files.
+  test("no shipped file needs an exemption", () => {
     const counts = files
       .map((file) => ({ file: rel(file), count: countExemptions(readFileSync(file, "utf8")) }))
       .filter((entry) => entry.count > 0);
-    expect(counts).toEqual([{ file: "registry/okui/styles/foundation.css", count: 1 }]);
+    expect(counts).toEqual([]);
   });
 });
 
@@ -112,13 +112,20 @@ describe("shipped-file hygiene", () => {
     }
   });
 
-  test("shipped sources import only react, hugeicons, UI SDK, cva, motion and install-time @/ paths", () => {
-    // The project's own `cn` is the one non-okui @/ path: it is not shipped, the host provides it.
+  test("shipped sources import only react, hugeicons, UI SDK, DayPicker, cva, motion and install-time @/ paths", () => {
+    // The project's own `cn` is the one non-okui @/ path: components do not ship it, the host provides it.
+    // Only `lib/utils.ts`, which `init` installs for a project that has none, may import its two packages.
     const allowed =
-      /^(react|react-dom|@hugeicons\/(react|core-free-icons)|@ui-sdk\/react\/(button|primitive|input|textarea|label|field|checkbox|radio|switch|toggle|separator|avatar|tooltip)|class-variance-authority|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/;
+      /^(react|react-dom|@hugeicons\/(react|core-free-icons)|@ui-sdk\/core|@tiptap\/(core|pm\/(state|view)|starter-kit|extensions|extension-(list|link|image|table|subscript|superscript))|@ui-sdk\/react\/(button|primitive|async-options|input|number-input|autocomplete|combobox|select|otp-input|date-input|time-input|calendar|date-picker|textarea|label|field|checkbox|radio|switch|toggle|separator|avatar|tooltip|collapsible|accordion|carousel|pagination|slider|meter|rating|image-cropper|image|file-input|progress|timeline|color|color-picker|popover|hover-card|menu|menubar|navigation-menu|drawer|dialog|alert-dialog|command|trigger-menu|token-input|shortcuts|resizable|segmented-control|scroll-area|tree|toast|toolbar|waterfall)|@daypicker\/(react|hijri|persian|buddhist|ethiopic|hebrew)|class-variance-authority|d3-(shape|scale|array|sankey|geo)|geojson|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/;
     for (const file of files.filter((f) => /\.tsx?$/.test(f))) {
       const source = readFileSync(file, "utf8");
       for (const match of source.matchAll(/from\s+["']([^"']+)["']/g)) {
+        if (
+          rel(file) === "registry/okui/lib/utils.ts" &&
+          /^(clsx|tailwind-merge)$/.test(match[1]!)
+        ) {
+          continue;
+        }
         expect({ file: rel(file), specifier: match[1] }).toEqual({
           file: rel(file),
           specifier: expect.stringMatching(allowed),
@@ -129,23 +136,36 @@ describe("shipped-file hygiene", () => {
 
   test("foundation.css defines only --ok-* properties", () => {
     const source = readFileSync(`${shippedRoot}/styles/foundation.css`, "utf8");
+    const s = source;
     const props = [...source.matchAll(/(^|[\s;{])(--[\w-]+)\s*:/g)].map((match) => match[2]);
     expect(props.length).toBeGreaterThan(0);
-    for (const prop of props) expect(prop).toStartWith("--ok-");
+    // The Tailwind names of the shadow scale (@theme inline) are the one exception: they are what
+    // makes shadow-md read the scale, and they only ever point at --ok-shadow-*.
+    const tailwind = s.match(/@theme inline \{[^}]*\}/)?.[0] ?? "";
+    const own = props.filter((prop) => !tailwind.includes(`${prop}:`));
+    for (const prop of own) expect(prop).toStartWith("--ok-");
+    for (const match of tailwind.matchAll(/(--shadow-[\w-]+):\s*var\((--ok-shadow-[\w-]+)\)/g)) {
+      expect(match[1]).toBe(match[2]!.replace("--ok-", "--"));
+    }
   });
 
   test("foundation.css utilities are exactly the ok-* set", () => {
     const source = readFileSync(`${shippedRoot}/styles/foundation.css`, "utf8");
     const names = [...source.matchAll(/@utility\s+([\w-]+)/g)].map((match) => match[1]);
     expect(names.sort()).toEqual([
+      "ok-flash",
+      "ok-focus-field",
       "ok-focus-ring",
       "ok-focus-ring-group",
       "ok-loader",
       "ok-loader-bars",
       "ok-loader-dots",
+      "ok-morph",
+      "ok-morph-part",
       "ok-popup",
       "ok-press",
       "ok-skeleton",
+      "ok-skeleton-region",
       "ok-spinner",
       "ok-text",
     ]);
@@ -177,7 +197,7 @@ describe("shipped-file hygiene", () => {
     expect(selectors.length).toBeGreaterThan(0);
     for (const selector of selectors) {
       expect(selector).toMatch(
-        /^(\[[a-z-]+(="[a-z]+")?\]|:where\(:root\)|:where\(\.dark\)|\.ok-[a-z-]+)/,
+        /^(\[[a-z-]+(="[a-z]+")?\]|:where\(:root\)|:where\(\.(dark|light)\)|:where\(:root, \.dark, \.light(, \[data-ok-scope\](, \.ok-lit)?)?\)|\.ok-[a-z-]+)/,
       );
     }
   });

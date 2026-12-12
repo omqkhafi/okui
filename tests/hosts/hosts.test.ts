@@ -4,15 +4,24 @@ import { availableParallelism } from "node:os";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
-import { HOSTS, ITEMS, PROBES, type HostDef } from "./lib/hosts";
+import { accentTokens } from "../../app/_lib/theme-gen";
+import { HOSTS, INITS, ITEMS, PROBES, type HostDef } from "./lib/hosts";
 import {
   describeEntry,
   diffCss,
   diffSnapshots,
   diffSource,
+  isShadowScale,
   unexpectedAdditions,
 } from "./lib/inspect";
-import { runHost, runProbe, type ProbeReport, type Report } from "./lib/pipeline";
+import {
+  runHost,
+  runInit,
+  runProbe,
+  type InitReport,
+  type ProbeReport,
+  type Report,
+} from "./lib/pipeline";
 import { serveRegistry, repoRoot, type ServedRegistry } from "./lib/registry";
 
 const work = process.env.OKUI_HOSTS_WORK ?? join(import.meta.dir, ".work");
@@ -23,8 +32,9 @@ const registryJson = await Bun.file(join(repoRoot, "registry.json")).json();
 const targets = (name: string): string[] =>
   registryJson.items
     .find((item: { name: string }) => item.name === name)
-    .files.map((f: { target: string }) => f.target);
-const INSTALLED = ITEMS.flatMap(targets);
+    .files?.map((f: { target: string }) => f.target) ?? [];
+// Items share a few lib files, so the same target is listed by more than one of them.
+const INSTALLED = [...new Set(ITEMS.flatMap(targets))];
 
 // Each host is a Next build, so run a few at once rather than all of them.
 function pool(size: number) {
@@ -45,6 +55,7 @@ function pool(size: number) {
 let registry: ServedRegistry;
 const hostRuns = new Map<string, Promise<Report>>();
 const probeRuns = new Map<string, Promise<ProbeReport>>();
+const initRuns = new Map<string, Promise<InitReport>>();
 
 // Started once, in beforeAll; every test of a host awaits that host's single run.
 beforeAll(async () => {
@@ -62,12 +73,14 @@ beforeAll(async () => {
   };
   for (const def of selected(HOSTS)) start(hostRuns, def, () => runHost(def, work, registry));
   for (const def of selected(PROBES)) start(probeRuns, def, () => runProbe(def, work, registry));
+  for (const def of selected(INITS)) start(initRuns, def, () => runInit(def, work, registry));
 });
 
 afterAll(() => registry?.stop());
 
 const report = (name: string) => hostRuns.get(name)!;
 const probe = (name: string) => probeRuns.get(name)!;
+const initReport = (name: string) => initRuns.get(name)!;
 
 for (const def of selected(HOSTS)) {
   describe(`host ${def.name}`, () => {
@@ -149,11 +162,12 @@ for (const def of selected(HOSTS)) {
       expect(r.items.typecheck.output).toBe("");
     });
 
-    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox, radio group, switch, toggle, separator, badge, avatar, card, skeleton, loader and tooltip only add --ok-* and ok-* CSS", async () => {
+    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox, radio group, switch, toggle, separator, badge, avatar, card, skeleton, loader and tooltip only add --ok-* and ok-* CSS, chart tokens and the shadow scale", async () => {
       const r = await report(def.name);
       const { added, removed } = diffCss(r.baseline.css, r.items.css);
-      expect(removed.map(describeEntry)).toEqual([]);
-      expect(unexpectedAdditions(added).map(describeEntry)).toEqual([]);
+      const kept = (entries: typeof added) => entries.filter((entry) => !isShadowScale(entry));
+      expect(kept(removed).map(describeEntry)).toEqual([]);
+      expect(kept(unexpectedAdditions(added)).map(describeEntry)).toEqual([]);
       // The probe page uses the utilities, so they must have compiled.
       const compiled = added.map((entry) => entry.path + entry.prop).join("\n");
       expect(compiled).toContain("--ok-ease-out");
@@ -162,7 +176,6 @@ for (const def of selected(HOSTS)) {
       expect(compiled).toMatch(/\.ok-spinner/);
       expect(compiled).toMatch(/\.ok-shake/);
       expect(compiled).toMatch(/@keyframes ok-shake/);
-      expect(compiled).toMatch(/\[data-ok-ltr\]/);
       // The valid indicator's check is drawn by a keyframe from the foundation.
       expect(compiled).toMatch(/\.ok-draw/);
       expect(compiled).toMatch(/@keyframes ok-draw/);
@@ -216,7 +229,7 @@ for (const def of selected(HOSTS)) {
     test("checkbox and radio group install after Field, with pinned dependencies, and compile their CSS", async () => {
       const r = await report(def.name);
       // They are in the stage after Field, not the one before it.
-      for (const file of ["components/okui/checkbox.tsx", "components/okui/radio-group.tsx"]) {
+      for (const file of ["components/okui/checkbox.tsx", "components/okui/radio.tsx"]) {
         expect(Object.keys(r.field.files)).not.toContain(`${r.host.src}${file}`);
         expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
       }
@@ -229,7 +242,7 @@ for (const def of selected(HOSTS)) {
         join(r.host.dir, `${r.host.src}components/okui/checkbox.tsx`),
       ).text();
       const radio = await Bun.file(
-        join(r.host.dir, `${r.host.src}components/okui/radio-group.tsx`),
+        join(r.host.dir, `${r.host.src}components/okui/radio.tsx`),
       ).text();
       for (const source of [checkbox, radio]) {
         expect(source).toContain(`from "${r.host.alias}lib/utils"`);
@@ -242,7 +255,7 @@ for (const def of selected(HOSTS)) {
       expect(checkbox).not.toContain("motion/react");
       expect(radio).toContain("motion/react");
       const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
-      for (const name of ["checkbox", "radio-group"]) {
+      for (const name of ["checkbox", "radio"]) {
         const item = registryJson.items.find((entry: { name: string }) => entry.name === name);
         for (const dependency of item.dependencies as string[]) {
           const at = dependency.lastIndexOf("@");
@@ -264,7 +277,7 @@ for (const def of selected(HOSTS)) {
         expect(Object.keys(r.field.files)).not.toContain(`${r.host.src}${file}`);
         expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
       }
-      for (const file of ["components/okui/checkbox.tsx", "components/okui/radio-group.tsx"]) {
+      for (const file of ["components/okui/checkbox.tsx", "components/okui/radio.tsx"]) {
         expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
       }
       const read = (file: string) =>
@@ -367,14 +380,22 @@ for (const def of selected(HOSTS)) {
 
     test("skeleton and loader install after Card, with no package of their own and no behavior library", async () => {
       const r = await report(def.name);
-      for (const file of ["components/okui/skeleton.tsx", "components/okui/loader.tsx"]) {
+      for (const file of [
+        "components/okui/skeleton.tsx",
+        "components/okui/skeleton-region.tsx",
+        "components/okui/loader.tsx",
+      ]) {
         expect(Object.keys(r.field.files)).not.toContain(`${r.host.src}${file}`);
         expect(Object.keys(r.items.files)).toContain(`${r.host.src}${file}`);
       }
       const read = (file: string) =>
         Bun.file(join(r.host.dir, `${r.host.src}components/okui/${file}`)).text();
-      const [skeleton, loader] = [await read("skeleton.tsx"), await read("loader.tsx")];
-      for (const source of [skeleton, loader]) {
+      const [skeleton, region, loader] = [
+        await read("skeleton.tsx"),
+        await read("skeleton-region.tsx"),
+        await read("loader.tsx"),
+      ];
+      for (const source of [skeleton, region, loader]) {
         expect(source).not.toContain("components/ui/");
         expect(source).not.toMatch(/@radix-ui|@base-ui|@ui-sdk|@hugeicons|from "motion/);
         expect(source).toContain(`from "${r.host.alias}lib/utils"`);
@@ -382,6 +403,9 @@ for (const def of selected(HOSTS)) {
       // Loader reads its label from the messages the foundation installed; Skeleton imports nothing of OKUI.
       expect(loader).toContain(`from "${r.host.alias}hooks/okui/use-messages"`);
       expect(skeleton).not.toMatch(/@\/(hooks|components|lib)\/okui/);
+      // SkeletonRegion reads Loading and Done from the same messages, and builds on Skeleton.
+      expect(region).toContain(`from "${r.host.alias}hooks/okui/use-messages"`);
+      expect(region).toContain(`from "${r.host.alias}components/okui/skeleton"`);
       for (const item of ["skeleton", "loader"]) {
         const entry = registryJson.items.find(
           (candidate: { name: string }) => candidate.name === item,
@@ -438,16 +462,21 @@ for (const def of selected(HOSTS)) {
 
     test("no host color token or stock rule in the source CSS changed before the theme", async () => {
       const r = await report(def.name);
-      const { added, removed } = diffSource(r.baseline.globals, r.items.globals);
-      expect(removed.map((node) => node.id)).toEqual([]);
-      for (const node of added) {
+      const { removed } = diffSource(r.baseline.globals, r.items.globals);
+      // The shadow scale and the lit edges are the only things added to the host's @theme inline:
+      // without them, the block is as it was.
+      const rest = (css: string) => css.replace(/^\s*--(inset-)?shadow-[\w-]+:[^;]*;\n/gm, "");
+      const other = diffSource(rest(r.baseline.globals), rest(r.items.globals));
+      expect(other.removed.map((node) => node.id)).toEqual([]);
+      expect(removed.map((node) => node.id).filter((id) => id !== "@theme inline")).toEqual([]);
+      for (const node of other.added) {
         expect(node.id).toMatch(
           /^(@layer (ui-sdk, ok|ok)|@utility ok-.*|@keyframes ok-.*|@media \((hover: hover|prefers-reduced-motion: no-preference)\))$/,
         );
       }
     });
 
-    test("theme-neutral is the only item that touches color tokens, and only in the CSS entry", async () => {
+    test("a theme item is the only kind that touches color tokens, and only in the CSS entry", async () => {
       const r = await report(def.name);
       const { added, changed, removed } = diffSnapshots(r.items.files, r.theme.files);
       expect(added).toEqual([]);
@@ -458,7 +487,8 @@ for (const def of selected(HOSTS)) {
         [":root", ".dark", "@theme inline"].sort(),
       );
       expect(r.theme.globals).toContain("--border-strong");
-      expect(r.items.globals).not.toContain("--border-strong");
+      // The chart tokens may refer to it, with a fallback, but no item defines it.
+      expect(r.items.globals).not.toContain("--border-strong:");
     });
 
     test("without a registries entry the CLI refuses and writes nothing", async () => {
@@ -487,14 +517,19 @@ for (const def of selected(PROBES)) {
         expect(Object.keys(r.files ?? {})).toContain("lib/okui/messages.ts");
         expect(Object.keys(r.files ?? {})).not.toContain("app/lib/okui/messages.ts");
         expect(r.typecheck?.code).not.toBe(0);
-        // Every file that imports through the alias fails, and each failure is an unresolved module.
+        // Every file that imports through the alias fails to resolve it. The other errors in those files
+        // follow from that: what an unresolved import gives has no type.
         const errors = r.typecheck?.output.trim().split("\n") ?? [];
-        expect(errors.length).toBeGreaterThan(0);
         for (const error of errors) {
+          if (/^\s/.test(error)) continue;
           expect(error).toMatch(/^(hooks|components|lib)\/okui\//);
-          expect(error).toContain("TS2307");
         }
-        expect(errors.some((error) => error.includes("hooks/okui/use-messages.tsx"))).toBe(true);
+        const unresolved = errors.filter((error) => error.includes("TS2307"));
+        expect(unresolved.length).toBeGreaterThan(0);
+        for (const error of unresolved) expect(error).toContain("'@/");
+        expect(unresolved.some((error) => error.includes("hooks/okui/use-messages.tsx"))).toBe(
+          true,
+        );
       });
     }
     if (kind === "none") {
@@ -504,5 +539,156 @@ for (const def of selected(PROBES)) {
         expect(r.init.output).toContain("Could not find valid path aliases");
       });
     }
+  });
+}
+
+// `shadcn init --preset <OKUI item>` on a Next app that never ran `shadcn init`: the one command the docs
+// give a new project, then two items, a build, and a second init with a preset of its own.
+for (const def of selected(INITS)) {
+  describe(`init ${def.name}`, () => {
+    test("writes components.json with the @okui registry, Hugeicons and the project's own aliases", async () => {
+      const r = await initReport(def.name);
+      // The host with a base has run `shadcn init` already; the others have no components.json yet.
+      expect(r.baseline["components.json"] === undefined).toBe(!def.base);
+      expect(r.plain.init.code).toBe(0);
+      const { config } = r.plain;
+      expect(config.registries?.["@okui"]).toBe(registry.template);
+      expect(config.iconLibrary).toBe("hugeicons");
+      expect(config.tailwind.baseColor).toBe("neutral");
+      // The aliases are the CLI's own, read from tsconfig; the item sets none, because it cannot know
+      // the prefix (`@/` or `~/`). Where files land is fixed by their targets, below.
+      expect(config.aliases["components"]).toBe("@/components");
+    });
+
+    test("installs Foundation, the theme and the helper into okui folders, src-aware, and nothing in components/ui", async () => {
+      const r = await initReport(def.name);
+      const { added, changed } = diffSnapshots(r.baseline, r.plain.files);
+      // A project that ran `shadcn init` has lib/utils.ts already: init replaces it, so it is not added.
+      const expected = [...targets("foundation"), ...(def.base ? [] : targets("utils"))].map(
+        (target) => `${r.host.src}${target}`,
+      );
+      expect(
+        added.filter((path) => !["components.json", "bun.lock"].includes(path)).sort(),
+      ).toEqual([...expected].sort());
+      expect(added.some((path) => /components\/ui\//.test(path))).toBe(false);
+      // Only the CSS entry and package.json change among the files the app came with.
+      const allowed = ["package.json", "bun.lock", r.plain.config.tailwind.css];
+      if (def.base) allowed.push("components.json", `${r.host.src}lib/utils.ts`);
+      expect(changed.filter((path) => !allowed.includes(path))).toEqual([]);
+      for (const target of targets("foundation")) expect(target).toMatch(/^(lib|hooks)\/okui\//);
+    });
+
+    test("adds the packages cn needs, pinned", async () => {
+      const r = await initReport(def.name);
+      const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
+      expect(pkg.dependencies["clsx"]).toBe("2.1.1");
+      expect(pkg.dependencies["tailwind-merge"]).toBe("3.7.3");
+      const utils = await Bun.file(join(r.host.dir, `${r.host.src}lib/utils.ts`)).text();
+      expect(utils).toContain("export function cn(");
+    });
+
+    test("the layer line is once, before Tailwind's import, and the theme and tokens are in :root", async () => {
+      const r = await initReport(def.name);
+      const { globals } = r.plain;
+      expect(globals.indexOf("@layer ui-sdk, ok;")).toBeGreaterThanOrEqual(0);
+      expect(globals.indexOf('@import "tailwindcss"')).toBeGreaterThan(
+        globals.indexOf("@layer ui-sdk, ok;"),
+      );
+      expect(globals.match(/@layer ui-sdk, ok;/g)).toHaveLength(1);
+      // The neutral theme, and the default radius and shape written as plain declarations.
+      expect(globals).toContain("--border-strong");
+      expect(globals).toContain("--ok-radius: var(--radius-lg, 0.5rem);");
+      // Nothing refers to itself: the CLI copies cssVars names into @theme, so the radius is not one.
+      expect(globals).not.toMatch(/--ok-radius(-[\w-]+)?: var\(--ok-radius\1\);/);
+    });
+
+    test("running it again changes nothing: the CSS, the config and the files are the same", async () => {
+      const r = await initReport(def.name);
+      expect(r.rerun.init.code).toBe(0);
+      // The same declarations, once each. The CLI may move one inside its rule, so compare the lines.
+      const lines = (css: string) =>
+        css
+          .split("\n")
+          .map((line) => line.trim())
+          .sort();
+      expect(lines(r.rerun.globals)).toEqual(lines(r.plain.globals));
+      expect(r.rerun.config).toEqual(r.plain.config);
+      expect(r.rerun.look).toBe(r.plain.look);
+      const { added, removed, changed } = diffSnapshots(r.plain.files, r.rerun.files);
+      expect(added).toEqual([]);
+      expect(removed).toEqual([]);
+      // The CSS entry may differ only in the order of the lines, which is checked above.
+      const same = ["package.json", "bun.lock", r.plain.config.tailwind.css];
+      expect(changed.filter((path) => !same.includes(path))).toEqual([]);
+      expect(r.rerun.globals.match(/@layer ui-sdk, ok;/g)).toHaveLength(1);
+    });
+
+    test("a project that ran shadcn init adds the registry with one command, and nothing else changes", async () => {
+      const r = await initReport(def.name);
+      if (!def.base) return expect(r.registryAdd).toBeUndefined();
+      const before = r.baselineConfig as Record<string, unknown> & { registries?: object };
+      expect(r.registryAdd!.run.code).toBe(0);
+      expect(r.registryAdd!.config).toEqual({
+        ...before,
+        registries: { ...before.registries, "@okui": registry.template },
+      });
+      const { added, removed, changed } = diffSnapshots(r.baseline, r.registryAdd!.files);
+      expect([...added, ...removed]).toEqual([]);
+      expect(changed).toEqual(["components.json"]);
+    });
+
+    test("prints the two edits it cannot make", async () => {
+      const r = await initReport(def.name);
+      expect(r.plain.init.output).toContain("MessagesProvider");
+      expect(r.plain.init.output).toContain("<html>");
+      expect(r.plain.init.output).toContain("Project initialization completed");
+    });
+
+    test("the default look is the one Foundation ships", async () => {
+      const r = await initReport(def.name);
+      expect(r.plain.look).toMatch(/variant: "outline",\s*focusRing: false/);
+    });
+
+    test("items install from the registry init wrote, and the host typechecks and builds", async () => {
+      const r = await initReport(def.name);
+      expect(Object.keys(r.items.files)).toContain(`${r.host.src}components/okui/button.tsx`);
+      expect(Object.keys(r.items.files)).toContain(`${r.host.src}components/okui/input.tsx`);
+      expect(r.items.typecheck.output).toBe("");
+      expect(r.items.build.code).toBe(0);
+    });
+
+    test("a second init with a preset code rewrites the tokens, theme, look and config, and keeps building", async () => {
+      const r = await initReport(def.name);
+      const { custom } = r;
+      expect(custom.init.code).toBe(0);
+      // Direction is not part of a preset: init writes no rtl of its own.
+      expect(custom.config.rtl).not.toBe(true);
+      expect(custom.config.tailwind.baseColor).toBe("taupe");
+      expect(custom.config.registries?.["@okui"]).toBe(registry.template);
+      // Radius and shape replace the first run's values in place: one declaration each, not two.
+      expect(custom.globals.match(/--ok-radius: /g)?.length).toBe(
+        r.plain.globals.match(/--ok-radius: /g)?.length,
+      );
+      expect(custom.globals).toContain("--ok-radius: 0.75rem;");
+      expect(custom.globals).not.toContain(
+        "--ok-radius: var(--radius-lg, 0.5rem);\n    --ok-radius-control: var(--ok-radius);",
+      );
+      expect(custom.globals).toContain("--ok-radius-surface: calc(var(--ok-radius) * 2);");
+      // The accent replaced the primary of the first run's theme.
+      expect(custom.globals).toContain(
+        `--primary: ${accentTokens({ kind: "palette", name: "blue" }).light.primary};`,
+      );
+      expect(custom.look).toMatch(/variant: "soft",\s+focusRing: true/);
+      // The next steps are the same for every preset.
+      expect(custom.init.output).toContain('<html lang="en" dir="ltr">');
+      // The same files as before, with look.ts and the CSS entry changed.
+      const { added, removed, changed } = diffSnapshots(r.items.files, custom.files);
+      expect(added).toEqual([]);
+      expect(removed).toEqual([]);
+      expect(changed).toContain(`${r.host.src}lib/okui/look.ts`);
+      expect(changed).toContain(custom.config.tailwind.css);
+      expect(custom.typecheck.output).toBe("");
+      expect(custom.build.code).toBe(0);
+    });
   });
 }

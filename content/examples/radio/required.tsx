@@ -1,0 +1,32 @@
+import { Button } from "@/components/okui/button";
+import { Field, FieldError, FieldLabel } from "@/components/okui/field";
+import { Label } from "@/components/okui/label";
+import { Radio, RadioItem } from "@/components/okui/radio";
+import { useOutcome } from "@/docs/outcome"; // @outcome
+
+// Press Send with nothing chosen: the error appears and focus moves to the group.
+export default function RadioRequiredExample() {
+  const outcome = useOutcome(); // @outcome
+  return (
+    <form className="flex w-full max-w-sm flex-col gap-4">
+      <Field name="delivery">
+        <FieldLabel>Delivery</FieldLabel>
+        <Radio
+          onValueChange={outcome} // @outcome
+          required
+        >
+          <Label>
+            <RadioItem value="standard" />
+            Standard
+          </Label>
+          <Label>
+            <RadioItem value="express" />
+            Express
+          </Label>
+        </Radio>
+        <FieldError match="valueMissing" />
+      </Field>
+      <Button type="submit">Send</Button>
+    </form>
+  );
+}

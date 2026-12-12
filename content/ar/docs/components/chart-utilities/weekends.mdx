@@ -1,0 +1,92 @@
+---
+title: عطلة نهاية الأسبوع
+description: "عطلة نهاية الأسبوع جزء يظلّل أيام العطلة على محور التاريخ خلف سلاسل المخطط."
+kind: component
+group: components
+category: charts
+order: 9
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-reference
+example: chart-reference/weekends-overview
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/bar-chart
+---
+
+## الاستخدام {/* #usage */}
+
+يرسم `Weekends` نطاقًا على كل عطلة نهاية أسبوع داخل المدى المرئي. ضعه داخل `LineChart` أو `AreaChart` بمحور تاريخ. يُرسم خلف السلاسل، وفوق الشبكة والخلفية.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { Weekends } from "@/components/okui/chart-reference";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Completed tasks">
+  <Grid />
+  <Weekends />
+  <Line dataKey="completed" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+- تأتي الأيام من لغة الصفحة: الجمعة والسبت بالعربية، والسبت والأحد بالإنجليزية. ومرّر `days`، حيث 0 للأحد، لتختارها.
+- يبدأ اليوم وينتهي عند منتصف الليل بتوقيت UTC.
+- لا يُرسم إلا ما داخل مدى x المرئي، ولا شيء حين يكون اليوم أضيق من `minDayWidth` بكسل.
+- على محور الفئات تُظلَّل الصفوف التي تاريخها عطلة، وتلتحم المتجاورة في نطاق واحد. ويُقرأ التاريخ من مفتاح x أو من `dateKey`.
+
+## أمثلة {/* #examples */}
+
+### أساسي {/* #basic */}
+
+<ComponentPreview name="chart-reference/weekends-overview" />
+
+### التكبير بتحديد المدى {/* #brush-zoom */}
+
+تُحسب النطاقات من الأيام المعروضة. اسحب مقبضي [تحديد المدى](/docs/components/chart-utilities/brush) لتوسّع المدى حتى تضيق الأيام فلا تُظلَّل، أو لتضيّقه من جديد. وبيانات المخطط مقصوصة على المدى.
+
+<ComponentPreview name="chart-reference/weekends-brush" />
+
+### أعمدة المخطط العمودي {/* #bar-columns */}
+
+يأخذ `BarChart` الخاصيتين `weekends` و`deadline`. وعطلته السبت والأحد في كل لغة ما لم تقل `days` غير ذلك.
+
+<ComponentPreview name="chart-reference/weekends-bars" />
+
+## مرجع الواجهة {/* #api */}
+
+يُصدَّر `Weekends` من `@/components/okui/chart-reference`.
+
+<PropsTable>
+
+| الخاصية              | النوع                                | الافتراضي                    | الوصف                                                                                                                                                                 |
+| -------------------- | ------------------------------------ | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `days`               | `number[]`                           | بحسب اللغة                   | أيام العطلة، من 0 للأحد إلى 6 للسبت.                                                                                                                                  |
+| `weekendDays`        | `number[]`                           | لا شيء                       | اسم آخر لـ `days`.                                                                                                                                                    |
+| `fillType`           | `"pattern" \| "solid"`               | `"pattern"`                  | خطوط مائلة أو تعبئة مصمتة خفيفة.                                                                                                                                      |
+| `fill`               | `string`                             | لون النص الخافت              | لون الخطوط أو التعبئة.                                                                                                                                                |
+| `fillOpacity`        | `number`                             | `0.22` للنقش و`0.04` للمصمتة | عتامة التظليل.                                                                                                                                                        |
+| `pattern`            | `PatternPresetId`                    | `"diagonal-up"`              | نقش تعبئة `pattern`.                                                                                                                                                  |
+| `patternScale`       | `number`                             | `1.5`                        | حجم بلاطة النقش.                                                                                                                                                      |
+| `patternStrokeWidth` | `number`                             | `1`                          | عرض الخط المائل.                                                                                                                                                      |
+| `align`              | `"auto" \| "calendar" \| "centered"` | `"auto"`                     | `calendar` يظلّل من منتصف الليل إلى منتصف الليل، و`centered` يبدأ قبل ذلك بنصف يوم. و`auto` هو `calendar`، إلا إذا سجّل جزء من صنعك سلسلة أعمدة صفوفها عند منتصف الليل. |
+| `minDayWidth`        | `number`                             | `2`                          | لا يُرسم شيء حين يكون اليوم أضيق من هذا، بالبكسل.                                                                                                                      |
+| `dateKey`            | `string`                             | مفتاح x                      | على محور الفئات، مفتاح التاريخ في كل صف.                                                                                                                              |
+| `className`          | `string`                             | لا شيء                       | صنف لمجموعة الأشكال.                                                                                                                                                  |
+
+</PropsTable>
+
+وفي `BarChart` تكون الخاصية `weekends` إما `true` أو `{ days, key, utc, fill }`: `days` هي `[6, 0]` افتراضيًا، و`key` يسمي حقل التاريخ حين لا يكون هو الفئة، و`utc` يقرأ التواريخ بتوقيت UTC، و`fill` إما `pattern` أو `solid`.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- التظليل مخفي عن قارئ الشاشة. أما التواريخ نفسها فتُقرأ، في جدول البيانات ومع تنقّل لوحة المفاتيح على المخطط.
+- حين تغيّر العطل معنى الأرقام فاذكر ذلك في `description` المخطط.
+
+## الكتابة من اليمين {/* #rtl */}
+
+- تتبع النطاقات محور التاريخ، وهو يبدأ من اليمين في صفحة من اليمين إلى اليسار.
+- في الصفحة العربية يظلّل المخطط الجمعة والسبت دون أن يُطلب منه. أما `BarChart` فلا: مرّر `weekends={{ days: [5, 6] }}`.

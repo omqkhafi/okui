@@ -1,0 +1,179 @@
+---
+title: Projection Line
+description: "A Projection Line is a forecast drawn on from the last value of a series to a horizon."
+kind: component
+group: components
+category: charts
+order: 12
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-projection
+example: chart-projection/projection-line-overview
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+---
+
+## Usage {/* #usage */}
+
+A forecast takes two steps. `projectSeries` adds rows after the last one of your data and writes the forecast in them under a key of its own. `ProjectionLine` draws that key, inside a `LineChart` or an `AreaChart`. `TerminalMarker` puts a dot on the last real value, where the forecast starts.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { ProjectionLine, TerminalMarker } from "@/components/okui/chart-projection";
+import { Line, LineChart } from "@/components/okui/line-chart";
+import { projectSeries } from "@/lib/okui/chart-core";
+
+// Six rows after the last one, holding the forecast under its own key.
+const rows = projectSeries(data, {
+  xKey: "date",
+  dataKey: "value",
+  steps: 6,
+  target: 301,
+  key: "forecast",
+});
+
+<LineChart data={rows} aria-label="Revenue and forecast">
+  <Grid />
+  <Line dataKey="value" />
+  <TerminalMarker dataKey="value" />
+  <ProjectionLine dataKey="forecast" label="Forecast" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+The new rows stretch the x axis to the horizon. A forecast is a series like any other, so it is in the tooltip, the legend and the data table. Do not use it on a chart that is zoomed with a brush.
+
+## Examples {/* #examples */}
+
+### Basic {/* #basic */}
+
+A forecast to a `target` at the horizon, as an S curve (`curve: "bezier"`), dotted, with a gradient and a dot at each end.
+
+<ComponentPreview name="chart-projection/projection-line-overview" />
+
+### Auto forecast {/* #auto-forecast */}
+
+`method: "linearRegression"` takes the slope of the least-squares line through every real value.
+
+<ComponentPreview name="chart-projection/projection-line-auto" />
+
+### Gradient stroke {/* #gradient-stroke */}
+
+`strokeStyle="gradient"` runs the line from `gradientStart` to `gradientEnd`.
+
+<ComponentPreview name="chart-projection/projection-line-gradient" />
+
+### Area and goal {/* #area-and-goal */}
+
+`areaFill="pattern"` hatches the space under the forecast, `target` draws a goal line with a ring where the forecast crosses it, `showGuides` adds two dashed verticals and `showEndLabel` writes the last value.
+
+<ComponentPreview name="chart-projection/projection-line-goal" />
+
+### Gradient fill {/* #gradient-fill */}
+
+`areaFill="gradient"` fades down to the baseline.
+
+<ComponentPreview name="chart-projection/projection-line-gradient-fill" />
+
+### Solid fill {/* #solid-fill */}
+
+`areaFill="solid"` is flat.
+
+<ComponentPreview name="chart-projection/projection-line-solid-fill" />
+
+## API reference {/* #api */}
+
+### ProjectionLine {/* #api-projection-line */}
+
+Exported from `@/components/okui/chart-projection`. It also takes the other props of a [Line](/docs/components/line-chart), except `curve`, `dashFromIndex`, `strokeGradient` and `strokeGradientSpan`.
+
+<PropsTable>
+
+| Prop                  | Type                                           | Default                                     | Description                                                                |
+| --------------------- | ---------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------- |
+| `dataKey`             | `string`                                       | required                                    | The key that holds the forecast.                                           |
+| `label`               | `string`                                       | the key                                     | The name in the legend, the tooltip and the table.                         |
+| `color`               | `string`                                       | the palette                                 | Any CSS color.                                                             |
+| `yAxisId`             | `string`                                       | `"start"`                                   | The y axis of the series.                                                  |
+| `strokeWidth`         | `number`                                       | `2`                                         | The width of the line.                                                     |
+| `strokeDasharray`     | `string`                                       | `"1 4"`                                     | The dashes. `"none"` is a solid line.                                      |
+| `endColor`            | `string`                                       | none                                        | The color the line turns into by the horizon.                              |
+| `strokeStyle`         | `"solid" \| "gradient"`                        | `"solid"`                                   | A plain line or a gradient.                                                |
+| `gradientStart`       | `string`                                       | the color of the line                       | The color where a gradient starts.                                         |
+| `gradientEnd`         | `string`                                       | the fifth chart color                       | The color where a gradient ends.                                           |
+| `showEndMarker`       | `boolean`                                      | `true`                                      | A dot at the horizon.                                                      |
+| `endMarkerRadius`     | `number`                                       | `4.25`                                      | The radius of that dot.                                                    |
+| `endMarkerFill`       | `string`                                       | the end color                               | The fill of that dot. `var(--background)` makes it hollow.                 |
+| `areaFill`            | `"none" \| "solid" \| "gradient" \| "pattern"` | `"none"`                                    | Fills under the forecast, down to the baseline.                            |
+| `areaColor`           | `string`                                       | the end color                               | The color of that fill.                                                    |
+| `areaOpacity`         | `number`                                       | `0.12` solid, `0.3` gradient, `0.5` pattern | The opacity of that fill.                                                  |
+| `areaFadeBottom`      | `number`                                       | `100` gradient, else `0`                    | Fades the fill out over this percent of its height, from the bottom.       |
+| `areaPattern`         | `PatternPresetId`                              | `"diagonal-up"`                             | The preset of a `pattern` fill.                                            |
+| `areaPatternScale`    | `number`                                       | `1.5`                                       | The size of the pattern.                                                   |
+| `areaPatternTint`     | `number`                                       | `0`                                         | The opacity of a fading wash under a pattern.                              |
+| `target`              | `number`                                       | none                                        | A goal: a line across the plot at this value. The y axis grows to hold it. |
+| `targetStroke`        | `string`                                       | the muted text color                        | The color of the goal line.                                                |
+| `targetDasharray`     | `string`                                       | `"4 4"`                                     | The dashes of the goal line.                                               |
+| `targetStrokeOpacity` | `number`                                       | `0.6`                                       | The opacity of the goal line.                                              |
+| `showTargetMarker`    | `boolean`                                      | `true`                                      | A ring where the forecast crosses the goal.                                |
+| `showGuides`          | `boolean`                                      | `false`                                     | Dashed verticals where the forecast starts and where it crosses the goal.  |
+| `guideStroke`         | `string`                                       | the muted text color                        | The color of the guides.                                                   |
+| `guideStrokeOpacity`  | `number`                                       | `0.35`                                      | The opacity of the guides.                                                 |
+| `showEndLabel`        | `boolean`                                      | `false`                                     | Writes the value at the horizon above its end.                             |
+| `formatEndLabel`      | `(value: number) => string`                    | the language's number format                | How that value is written.                                                 |
+| `endLabelColor`       | `string`                                       | the end color                               | The color of that value.                                                   |
+
+</PropsTable>
+
+### projectSeries {/* #api-project-series */}
+
+`projectSeries(data, options)` from `@/lib/okui/chart-core` returns new rows. It returns your data unchanged when there are no `steps`, or when the start row is the first one. A second call with another `key` fills the same new rows, for a second scenario.
+
+<PropsTable>
+
+| Option       | Type                                             | Default               | Description                                                                                                                                                                                      |
+| ------------ | ------------------------------------------------ | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `xKey`       | `string`                                         | required              | The key of the x value.                                                                                                                                                                          |
+| `dataKey`    | `string`                                         | required              | The series to carry on.                                                                                                                                                                          |
+| `steps`      | `number`                                         | `0`                   | How many rows to add.                                                                                                                                                                            |
+| `step`       | `number`                                         | the last gap          | The distance between new rows, in the units of x, or milliseconds for dates.                                                                                                                     |
+| `method`     | `"lastSegment" \| "trend" \| "linearRegression"` | `"lastSegment"`       | `lastSegment` carries on the slope of the last two values, `trend` follows the least-squares line of them all, and `linearRegression` takes the slope of that line and starts at the last value. |
+| `target`     | `number`                                         | none                  | The value reached at the last step, in place of `method`.                                                                                                                                        |
+| `points`     | `number[]`                                       | none                  | The value of each step, given by you. Their count is the number of steps.                                                                                                                        |
+| `startIndex` | `number`                                         | the last value        | The row the forecast starts from.                                                                                                                                                                |
+| `key`        | `string`                                         | `${dataKey}Projected` | The key the forecast is written under.                                                                                                                                                           |
+| `curve`      | `"linear" \| "bezier"`                           | `"linear"`            | `bezier` is an S curve that leaves and arrives flat.                                                                                                                                             |
+
+</PropsTable>
+
+### TerminalMarker {/* #api-terminal-marker */}
+
+A dot, and with `ringGap` a ring round it, at the last value of a series.
+
+<PropsTable>
+
+| Prop          | Type      | Default                 | Description                                                        |
+| ------------- | --------- | ----------------------- | ------------------------------------------------------------------ |
+| `dataKey`     | `string`  | required                | The series it sits on.                                             |
+| `yAxisId`     | `string`  | `"start"`               | The y axis of the series.                                          |
+| `radius`      | `number`  | `5`                     | The radius of the dot.                                             |
+| `ringGap`     | `number`  | `0`                     | The gap to a ring round the dot. `0` draws no ring.                |
+| `strokeWidth` | `number`  | `1.5`                   | The width of the ring.                                             |
+| `color`       | `string`  | the color of the series | The color of the dot and the ring.                                 |
+| `fill`        | `string`  | `color`                 | The fill of the dot.                                               |
+| `pulse`       | `boolean` | `false`                 | A ring that breathes round the dot. Reduced motion keeps it still. |
+
+</PropsTable>
+
+## Accessibility {/* #accessibility */}
+
+- The forecast is in the data table and is announced as the keyboard moves, under its `label`. Give it a label that says it is a forecast.
+- The dotted stroke tells it from the real values without color.
+- The goal line, the guides, the dots and the value at the horizon are hidden from a screen reader. Say the goal in the chart's `description`.
+
+## RTL {/* #rtl */}
+
+- In a right-to-left page the forecast runs from the last value toward the left, the end edge, with its guides and filled area.
+- The value at the horizon is written with Western digits, as the other numbers of the chart are.

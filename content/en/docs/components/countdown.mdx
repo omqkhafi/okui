@@ -1,0 +1,254 @@
+---
+title: Countdown
+description: A Countdown counts down to a moment or for a length of time and shows it as boxed digits, a clock line or words, with the units you choose, plural forms in Arabic and English, either set of numerals, a controller to start, pause, resume and reset it, overtime, a clock that follows your server, digits that slide or flip, and a screen reader that hears the time left only at a few moments.
+kind: component
+group: components
+order: 36.5
+category: display
+status: beta
+item: countdown
+example: countdown/overview
+related:
+  - /docs/components/badge
+  - /docs/components/card
+  - /docs/components/meter
+---
+
+## Usage {/* #usage */}
+
+A Countdown shows how long is left until a moment, such as a launch or the end of a sale, or for a length of time, such as a break or a one-time code. It reads the clock each time it updates instead of taking a second away, so it stays right in a tab that was asleep, and it reads the clock again the moment the tab is visible. It is the same on the server and in the first render in the browser, then starts once it has mounted, so the page hydrates without a mismatch.
+
+Installing Countdown also installs Foundation and adds `motion`, which loads only when a countdown that animates its digits is running in the browser. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is `countdown.tsx` with `countdown-animated.tsx` (the turning digits), the `useCountdown` hook, `lib/okui/countdown.ts` (the clock and the time maths, with no React in it) and `lib/okui/digits.ts`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Countdown } from "@/components/okui/countdown";
+
+<Countdown to="2030-01-01T00:00:00+03:00" label="The new year starts in" />;
+```
+
+Give it a `to`, a moment, or a `duration` in seconds. Give a text moment an offset, as above, or a `timeZone`, so every visitor counts to the same instant; text with neither is read in the visitor's own zone.
+
+To start, pause, resume and reset it from your own buttons, make the clock with `useCountdown` and pass it as `controller`. The same clock can drive more than one display.
+
+```tsx
+import { Countdown } from "@/components/okui/countdown";
+import { useCountdown } from "@/hooks/okui/use-countdown";
+
+const countdown = useCountdown({ duration: 120, autoStart: false });
+
+<Countdown controller={countdown} units={["minutes", "seconds"]} label="Break timer" />;
+<button onClick={countdown.start}>Start</button>;
+```
+
+## API reference {/* #api */}
+
+### Countdown {/* #api-countdown */}
+
+The props of Countdown, from `@/components/okui/countdown`. It renders a `div` and takes its props. With a `controller`, the clock options (`to`, `timeZone`, `duration`, `autoStart`, `overtime`, `now`, `onTick`, `onComplete`) belong to `useCountdown`, which made it, and are ignored here.
+
+<PropsTable>
+
+| Prop               | Type                                                                                                    | Default                             | Description                                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `to`               | `Date \| number \| string`                                                                              | none                                | The moment to count to. A number is epoch milliseconds. Text with `Z` or an offset is exact; text without one is a wall time in `timeZone`, or the device's.       |
+| `timeZone`         | `string`                                                                                                | the device's                        | The IANA zone, such as `Asia/Riyadh`, that `to` text with no offset is written in. Daylight saving is resolved for the date of the target.                         |
+| `duration`         | `number`                                                                                                | none                                | Seconds to count, from the moment it starts, when there is no `to`.                                                                                                |
+| `autoStart`        | `boolean`                                                                                               | `true`                              | Starts when it mounts. With `false` it shows the whole time and waits for `start()` from the controller.                                                           |
+| `overtime`         | `boolean`                                                                                               | `false`                             | At zero, keeps going: says it is overdue and counts the time since.                                                                                                |
+| `now`              | `() => number`                                                                                          | `Date.now`                          | The clock, in epoch milliseconds. Give one that follows your server when the device's clock cannot be trusted; see `serverClock`.                                  |
+| `onTick`           | `(seconds: number) => void`                                                                             | none                                | Called with the new value each time it changes: whole seconds of the smallest unit shown, negative past zero.                                                      |
+| `onComplete`       | `() => void`                                                                                            | none                                | Called once when it reaches zero while it is running. It is not called for a moment that had already passed when it started.                                       |
+| `controller`       | `CountdownController`                                                                                   | none                                | The clock to draw, from `useCountdown`.                                                                                                                            |
+| `units`            | `("days" \| "hours" \| "minutes" \| "seconds")[]`                                                       | all four                            | The units to show, in any order; they are shown largest first. The largest takes the time above it, so with no days hours can pass 24. The smallest sets the pace. |
+| `hideLeadingZeros` | `boolean`                                                                                               | `false`                             | Hides the units at the start that are zero, such as days when less than a day is left. The smallest unit always stays.                                             |
+| `format`           | `"digits" \| "clock" \| "text"`                                                                         | `"digits"`                          | Boxes with a name under each unit, one line such as `02:03:04`, or words such as "3 hours and 4 minutes".                                                          |
+| `variant`          | `"default" \| "secondary" \| "outline" \| "ghost" \| "success" \| "warning" \| "destructive" \| "info"` | `"secondary"`                       | The color of the boxes or the pill, with the names of a Badge. The text format has none.                                                                           |
+| `size`             | `"sm" \| "default" \| "lg" \| "xl"`                                                                     | `"default"`                         | The size of the digits. The two large ones follow the width of their parent, so four units fit a phone.                                                            |
+| `separator`        | `ReactNode`                                                                                             | `":"`                               | What goes between the units. `false` for nothing.                                                                                                                  |
+| `labels`           | `"long" \| "short" \| false`                                                                            | `"long"` for digits, none for clock | The name of each unit: "Hours" or "h". The text format always says the unit.                                                                                       |
+| `minDigits`        | `number`                                                                                                | `2`                                 | The least digits of a unit, so 4 is `04`.                                                                                                                          |
+| `numerals`         | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali"`                                         | `"latin"`                           | The digits to write in. Western digits are the default in both languages, like every number in OKUI.                                                               |
+| `animation`        | `"slide" \| "flip" \| false`                                                                            | `"slide"`                           | How a digit changes. Under reduced motion it is replaced at once.                                                                                                  |
+| `label`            | `string`                                                                                                | "Time remaining"                    | The accessible name of the timer, such as "Sale ends in". The default is in the language of the page.                                                              |
+| `completed`        | `"message" \| "zero" \| "hide"`                                                                         | `"message"`                         | What it does at zero: show `completeLabel` in place of the digits, stay at zero, or leave the page. It is ignored with `overtime`.                                 |
+| `completeLabel`    | `ReactNode`                                                                                             | "Time's up"                         | What `message` shows. The default is in the language of the page.                                                                                                  |
+| `urgentBelow`      | `number`                                                                                                | none                                | Switches to `urgentVariant` when this many seconds or fewer are left.                                                                                              |
+| `urgentVariant`    | the same names as `variant`                                                                             | `"destructive"`                     | The look under `urgentBelow`, and while overdue.                                                                                                                   |
+| `announceAt`       | `number[] \| false`                                                                                     | 1 h, 10 min, 1 min, 30 s, 10 s      | The seconds left at which a screen reader is told how long is left, politely, once. The end is always said. `false` says only the end.                             |
+| `className`        | `string`                                                                                                | none                                | Added to the root. The digits take their size from `--ok-cd-font` on the root.                                                                                     |
+
+</PropsTable>
+
+### useCountdown {/* #api-use-countdown */}
+
+The clock, from `@/hooks/okui/use-countdown`. It takes `to`, `timeZone`, `duration`, `autoStart`, `overtime`, `now`, `onTick` and `onComplete` as above, and one more.
+
+<PropsTable>
+
+| Option        | Type                                          | Default     | Description                                                                                                                                                   |
+| ------------- | --------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `granularity` | `"days" \| "hours" \| "minutes" \| "seconds"` | `"seconds"` | The smallest unit you show. The clock wakes, and `onTick` is called, once for each change of that unit, so a countdown in minutes does not wake every second. |
+
+</PropsTable>
+
+It returns the controller.
+
+<PropsTable>
+
+| Member        | Type                                            | Description                                                                                                                                                       |
+| ------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `status`      | `"idle" \| "running" \| "paused" \| "complete"` | `idle` before it starts, then `running`, `paused`, and `complete` at zero.                                                                                        |
+| `seconds`     | `number \| undefined`                           | What the clock shows, in whole seconds of the smallest unit: the time remaining, negative once past zero with `overtime`. `undefined` until a moment can be read. |
+| `ready`       | `boolean`                                       | True once it is running in the browser. False on the server and while hydrating.                                                                                  |
+| `complete`    | `boolean`                                       | It has reached zero.                                                                                                                                              |
+| `late`        | `boolean`                                       | It is past zero and counting up.                                                                                                                                  |
+| `start()`     | `() => void`                                    | Starts it, or continues a paused one.                                                                                                                             |
+| `pause()`     | `() => void`                                    | Stops the clock where it is. A count to a moment ends later by as long as it stays paused.                                                                        |
+| `resume()`    | `() => void`                                    | Continues a paused count.                                                                                                                                         |
+| `reset()`     | `() => void`                                    | Back to the start, not counting. It shows the whole duration, or the time until the moment.                                                                       |
+| `restart()`   | `() => void`                                    | Back to the start, counting.                                                                                                                                      |
+| `remaining()` | `() => number`                                  | Milliseconds left right now, to the millisecond, negative past zero.                                                                                              |
+
+</PropsTable>
+
+### Helpers {/* #api-helpers */}
+
+From `@/lib/okui/countdown`. They have no React in them and work anywhere.
+
+<PropsTable>
+
+| Function                                 | What it does                                                                                                          |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `serverClock(serverNow, received?)`      | A function for `now` that follows the server: give it the server's time as it was when the page was made.             |
+| `toEpoch(target, timeZone?)`             | A moment as epoch milliseconds, read the way `to` is. `NaN` when it cannot be read.                                   |
+| `splitSeconds(total, units?)`            | A time as its units, largest first: `[{ unit: "hours", value: 2 }, …]`. The largest unit takes the time above it.     |
+| `trimLeadingZeros(parts)`                | The parts without the leading ones that are zero.                                                                     |
+| `formatClock(parts, separator?, width?)` | The parts as `02:03:04`.                                                                                              |
+| `toDuration(seconds)`                    | An ISO 8601 duration, such as `PT2H3M4S`.                                                                             |
+| `CountdownEngine`                        | The clock itself, with `subscribe` and `getSnapshot`, for another framework or for tests that bring their own timers. |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+A moment and a name. The digits are boxed by unit with the name of each under it, in the language of the page, and they turn as they change.
+
+<ComponentPreview name="countdown/overview" />
+
+## Controller {/* #controller */}
+
+`useCountdown` makes the clock and returns its controller, which you pass to the countdown. `start()` also continues a paused count, `reset()` goes back to the start without counting, and `restart()` goes back and counts. With `autoStart: false` it waits for you.
+
+<ComponentPreview name="countdown/controller" />
+
+A count to a moment (`to`) that is paused ends later by as long as it stayed paused. A count of a `duration` just continues where it stopped.
+
+## Formats {/* #formats */}
+
+`format` is how the time is written: `digits`, boxed by unit with a name under each; `clock`, one line such as `02:03:04` in a pill; or `text`, words in the language of the page, such as "3 hours and 4 minutes". Words use the plural forms of the language, including the dual in Arabic, and leave out the units that are zero.
+
+<ComponentPreview name="countdown/formats" />
+
+## Units {/* #units */}
+
+`units` picks which units show, and the largest takes the time above it, so a countdown of hours and minutes goes past 24 hours instead of showing days. The smallest sets how often it updates. `hideLeadingZeros` drops the units at the start that are zero.
+
+<ComponentPreview name="countdown/units" />
+
+## Sizes {/* #sizes */}
+
+`size` sets the size of the digits: `sm`, `default`, `lg` or `xl`. The two large sizes follow the width of their parent, so four boxed units fit a phone; they take the whole width of the parent for that, and the boxes stay at the start of it.
+
+<ComponentPreview name="countdown/sizes" />
+
+## Variants {/* #variants */}
+
+`variant` is the color of the boxes or the pill, and has the names a Badge has, so a countdown sits among badges and cards. The shape follows the theme: the boxes take the radius of a control and the pill the radius of a badge.
+
+<ComponentPreview name="countdown/variants" />
+
+## Numerals {/* #numerals */}
+
+Digits are Western (0-9) in both languages, like every number in OKUI. `numerals` writes another system in the digits and in the words.
+
+<ComponentPreview name="countdown/numerals" />
+
+## Animation {/* #animation */}
+
+`animation` is how a digit changes: it slides up out of its box and the next comes in from below, or it turns about its horizontal axis. `false` has none. The cell keeps the width of a digit, so nothing moves while it turns. Under reduced motion a digit is replaced at once. The motion library loads once a countdown that animates is running in the browser.
+
+<ComponentPreview name="countdown/animation" />
+
+## At zero {/* #complete */}
+
+At zero the digits give way to `completeLabel`, or to "Time's up" in the language of the page. `completed="zero"` keeps the digits at zero, and `completed="hide"` removes the countdown from the page. `onComplete` runs once, when it reaches zero while it is running; a moment that was already past when it started is complete from the first render, and does not call it, so a handler that refreshes the page cannot loop.
+
+<ComponentPreview name="countdown/complete" />
+
+## Overtime {/* #overtime */}
+
+With `overtime` it does not stop at zero. It says it is overdue, with the look of `urgentVariant`, and counts the time since: the digits keep their place, and a screen reader hears "Overdue by 2 minutes".
+
+<ComponentPreview name="countdown/overtime" />
+
+## Urgency {/* #urgent */}
+
+`urgentBelow` changes to `urgentVariant` when that many seconds or fewer are left, so the last stretch stands out. The color is never the only sign: the digits are the time, and a screen reader is told how long is left at `announceAt`.
+
+<ComponentPreview name="countdown/urgent" />
+
+## Time zone {/* #time-zone */}
+
+Text with no offset is a wall time, and the zone it is written in is `timeZone`. Daylight saving is resolved for the date of the target, so the same text is the same moment for every visitor.
+
+<ComponentPreview name="countdown/time-zone" />
+
+## Server clock {/* #server-clock */}
+
+A countdown that must end for everyone at once cannot trust the device's clock. `serverClock` takes the time the server said it was and returns a `now` that adds the difference between the two clocks.
+
+<ComponentPreview name="countdown/server-clock" />
+
+## In another component {/* #in-card */}
+
+A countdown is inline and its look comes from the theme, so it fits where a badge or a line of text would: in a card, a table cell, a banner. The clock behind it is the hook, so any component can read `seconds` and draw its own.
+
+<ComponentPreview name="countdown/in-card" />
+
+## Accessibility {/* #accessibility */}
+
+- The root has the `timer` role, with `aria-live="off"` and a name from `label`, so a screen reader never announces it every second. The digits are hidden from it.
+- A hidden `time` element holds the time in words, such as "2 hours and 3 minutes remaining". The seconds are left out while a minute or more is left, so the words change once a minute, and they are there for anyone who moves to the timer. Its `datetime` is the moment counted to, or the time left when there is none.
+- A separate polite region says how long is left once at each of `announceAt`, by default at one hour, ten minutes, a minute, 30 seconds and ten seconds, and says the end. It is cleared a few seconds later.
+- Color is never the only sign: the digits and the words carry the time, and the message at zero is text.
+- Under reduced motion the digits are replaced at once. In forced colors the boxes keep their border.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The units follow the direction of the page: in Arabic the largest is at the start, on the right. The digits of one unit keep their reading order, so 12 is never shown as 21, and the colon does not flip. Names and words come in Arabic, with the right plural for each number: one, two, a few and many.
+
+## FAQ {/* #faq */}
+
+### Why does it not count by taking a second away each time? {/* #faq-1 */}
+
+A timer that takes one away on each tick drifts: tabs that are in the background wake up late, and the time is lost. A Countdown reads the clock each time it wakes, and compares it with the moment it counts to, so it is right however late the wake-up was and shows the right time as soon as the tab is visible again.
+
+### What does it render on the server? {/* #faq-2 */}
+
+With a `duration` the whole duration; with a `to`, dashes, since the server's clock is not the visitor's. The first render in the browser is the same, and the count starts once it has mounted, so the page hydrates without a mismatch.
+
+### Does the completion callback fire in a hidden tab? {/* #faq-3 */}
+
+Yes. While the tab is hidden it sleeps in one timer until the end, so it completes on time, within what the browser allows a hidden tab, and it reads the clock again as soon as the tab is visible.
+
+### How do I make every visitor count to the same moment? {/* #faq-4 */}
+
+Give `to` text an offset, such as `+03:00`, or a `timeZone`, never the visitor's own zone. If the device's clock may be wrong, pass `now={serverClock(serverTime)}`.
+
+### How do I count up? {/* #faq-5 */}
+
+A Countdown counts down. With `overtime` it keeps going past zero and counts the time since, which suits a task that is overdue. For time elapsed from a start with no end, keep your own clock and format it with `splitSeconds`.

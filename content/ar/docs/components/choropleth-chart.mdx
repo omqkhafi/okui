@@ -1,0 +1,356 @@
+---
+title: مخطط الخريطة اللونية
+description: يرسم مخطط الخريطة اللونية خريطة من بيانات GeoJSON التي تعطيها ويلوّن كل منطقة بحسب قيمتها، مع تكبير وتحريك وكاميرا تنتقل إلى المنطقة وعلامات وتلميح وجدول بيانات ونموذج لوحة مفاتيح لقارئات الشاشة.
+kind: component
+group: components
+order: 39.485
+category: charts
+status: beta
+item: choropleth-chart
+example: choropleth-chart/overview
+related:
+  - /docs/components/heatmap-chart
+  - /docs/components/bar-chart
+  - /docs/components/sankey-chart
+---
+
+## الاستخدام {/* #usage */}
+
+مخطط الخريطة اللونية للقيم التي تخص أماكن: الزوار حسب الدولة، والمبيعات حسب الحي، ونسبة المشاركة حسب المحافظة. يرسم المناطق التي تعطيها بإسقاط ميركاتور، ويلوّن كل منطقة، ويسميها في تلميح يتبع المؤشر.
+
+تثبيت المخطط يثبّت معه Foundation وButton وIcon وChart Core وChart Background وPolar Core وChoropleth Chart Core، وهو ملف صغير `lib/okui/choropleth-chart-core.ts` فيه حسابات الإسقاط والكاميرا، ويضيف `motion` و`d3-geo` وأنواعهما. العنصر هو المخطط وأجزاؤه وخطّاف واحد هو `hooks/okui/use-choropleth-zoom.ts`. يستورد `cn` من ملف `@/lib/utils` في مشروعك، وهو لا يُشحن معه.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json` كما تبيّن صفحة التثبيت.
+</Callout>
+
+**لا يأتي المخطط بخريطة.** تعطيه `FeatureCollection` بصيغة GeoJSON، فتكون الحدود والأسماء ودقة التفاصيل من بياناتك. كثير من الخرائط المتاحة بصيغة TopoJSON، وتحوّلها `topojson-client` إلى GeoJSON:
+
+```tsx
+import {
+  ChoroplethChart,
+  ChoroplethFeature,
+  ChoroplethGraticule,
+  ChoroplethTooltip,
+} from "@/components/okui/choropleth-chart";
+import { feature } from "topojson-client";
+
+const countries = feature(topology, topology.objects.countries);
+
+<ChoroplethChart data={countries} aspectRatio="16 / 9" aria-label="Visitors by country">
+  <ChoroplethGraticule />
+  <ChoroplethFeature fill="var(--chart-scale-03)" />
+  <ChoroplethTooltip />
+</ChoroplethChart>;
+```
+
+<ComponentPreview name="choropleth-chart/usage" />
+
+<Callout type="note" title="الحدود في خرائط الأمثلة">
+  خرائط العالم في هذه الصفحة وفق خرائط الأمم المتحدة، ولا تعني الحدود والأسماء الظاهرة فيها تأييدًا
+  لها ولا قبولًا. تشكّلها الأمثلة بملف مساعد خاص بهذه الوثائق هو `un-world.ts` يعيد صياغة بيانات
+  `world-atlas`. وليس جزءًا من المكوّن، فهو يرسم ما تعطيه من GeoJSON.
+</Callout>
+
+الخريطة جغرافيا فلا تُعكس أبدًا. في الصفحة العربية يُفتح التلميح نحو طرف البداية، وتنتقل أزرار التكبير إلى الزاوية الأخرى، وتُكتب الأعداد بالأرقام الغربية، وتُسمى الدول بالعربية متى عرف المخطط رمزها. تأخذ المنطقة رمزها من خاصية `iso_a2` أو من `id` رقمي بثلاث خانات، وهكذا تُفهرس خرائط العالم الشائعة. ولقراءته من مكان آخر أعطِ `getFeatureCode`. والمنطقة التي لا رمز لها يظهر اسمها من `properties.name`.
+
+الألوان من بياناتك ومن السمة لا من المخطط: أعد لونًا لكل منطقة عبر `getFeatureColor`، أو لوّنها كلها بـ `fill`.
+
+## مرجع الواجهة {/* #api */}
+
+### ChoroplethChart {/* #api-choropleth-chart */}
+
+الجذر. يقيس الخريطة ويبني الإسقاط والكاميرا ويقدّمها للأجزاء.
+
+<PropsTable>
+
+| الخاصية             | النوع                                  | الافتراضي                  | الوصف                                                                                  |
+| ------------------- | -------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------- |
+| `data`              | `FeatureCollection`                    | لا شيء                     | المناطق المرسومة، بصيغة GeoJSON.                                                       |
+| `aria-label`        | `string`                               | لا شيء                     | اسم المخطط. هذه أو `aria-labelledby` مطلوبة.                                           |
+| `margin`            | `Partial<{ top, end, bottom, start }>` | كلها `0`                   | المسافة حول الخريطة بأطراف منطقية.                                                     |
+| `aspectRatio`       | `string`                               | `"16 / 9"`                 | العرض على الارتفاع كما في CSS.                                                         |
+| `scale`             | `number`                               | يلائم الخريطة              | مقياس الإسقاط. دون `scale` و`center` و`translate` تظهر الخريطة كاملة ملائمة للمساحة.   |
+| `center`            | `[number, number]`                     | `[0, 20]`                  | خط الطول ودائرة العرض في الوسط، لخريطة تؤطّرها بنفسك.                                   |
+| `translate`         | `[number, number]`                     | الوسط                      | موضع `center` بالبكسل.                                                                 |
+| `animationDuration` | `number`                               | `800`                      | مدة الظهور بالملّي ثانية.                                                               |
+| `enterTransition`   | `Transition`                           | انتقال مدته 1100 ملّي ثانية | توقيت الظهور.                                                                          |
+| `revealSignature`   | `string`                               | `""`                       | يعيد الظهور عند تغيّره.                                                                 |
+| `zoomEnabled`       | `boolean`                              | `false`                    | السحب والعجلة والقرص ومفتاحا الزائد والناقص تكبّر وتحرّك.                                |
+| `zoomMin`           | `number`                               | `0.5`                      | أقل تكبير.                                                                             |
+| `zoomMax`           | `number`                               | `4`                        | أقصى تكبير.                                                                            |
+| `initialZoom`       | `TransformMatrix`                      | بلا تغيير                  | التكبير الذي تبدأ به الخريطة.                                                          |
+| `clickToZoom`       | `boolean`                              | `false`                    | انقر منطقة أو علامة للانتقال إليها. انقرها ثانية أو انقر الفراغ أو اضغط Escape للعودة. |
+| `focusMaxZoom`      | `number`                               | `6`                        | أقصى تكبير للكاميرا عند التركيز على منطقة.                                             |
+| `zoomTransition`    | `{ duration?, ease? }`                 | 700 ملّي ثانية              | توقيت الانتقال وتغيّر زاوية الكاميرا.                                                   |
+| `perspective`       | `ChoroplethPerspective`                | لا شيء                     | كاميرا ثلاثية الأبعاد، انظر [الكاميرا والمنظور](#camera).                              |
+| `getFeatureCode`    | `(feature) => string \| undefined`     | `iso_a2` أو `id` رقمي      | رمز ISO 3166-1 من حرفين للمنطقة، ومنه اسمها بلغة الصفحة.                               |
+| `dir`               | `"auto" \| "ltr" \| "rtl"`             | `"auto"`                   | يتبع الصفحة.                                                                           |
+| `locale`            | `string`                               | لغة الصفحة                 | لغة الأسماء والأعداد.                                                                  |
+| `className`         | `string`                               | لا شيء                     | صنف لصندوق المخطط.                                                                     |
+
+</PropsTable>
+
+### ChoroplethFeature {/* #api-choropleth-feature */}
+
+المناطق الملوّنة. تظهر تدريجيًا، ثم تخفت من حول المنطقة المشار إليها. ويُصدَّر أيضًا باسم `ChoroplethFeatureComponent`.
+
+<PropsTable>
+
+| الخاصية             | النوع                                | الافتراضي           | الوصف                                                     |
+| ------------------- | ------------------------------------ | ------------------- | --------------------------------------------------------- |
+| `fill`              | `string`                             | لا شيء              | لون واحد لكل المناطق، ويغلب على `getFeatureColor`.        |
+| `getFeatureColor`   | `(feature, index) => string`         | السلم بالتناوب      | لون لكل منطقة.                                            |
+| `stroke`            | `string`                             | `var(--background)` | لون الحدود.                                               |
+| `strokeWidth`       | `number`                             | `0.5`               | سماكة الحدود.                                             |
+| `fadedOpacity`      | `number`                             | `0.4`               | شفافية المناطق الأخرى أثناء الإشارة إلى إحداها.           |
+| `patterns`          | `ReactNode`                          | لا شيء              | تعريفات أنماط SVG مثل `PatternPreset` أو `DitherPattern`. |
+| `getFeaturePattern` | `(feature, index) => string \| null` | لا شيء              | معرّف النمط الذي تُملأ به المنطقة.                          |
+
+</PropsTable>
+
+### ChoroplethGraticule {/* #api-choropleth-graticule */}
+
+<PropsTable>
+
+| الخاصية       | النوع              | الافتراضي           | الوصف                                       |
+| ------------- | ------------------ | ------------------- | ------------------------------------------- |
+| `stroke`      | `string`           | `var(--chart-grid)` | لون الخطوط.                                 |
+| `strokeWidth` | `number`           | `0.5`               | سماكة الخطوط.                               |
+| `step`        | `[number, number]` | `[10, 10]`          | الدرجات بين الخطوط: الطول ثم العرض.         |
+| `hideOnFocus` | `boolean`          | `true`              | تخفت الخطوط أثناء تركيز الكاميرا على منطقة. |
+
+</PropsTable>
+
+### ChoroplethTooltip {/* #api-choropleth-tooltip */}
+
+اسم المنطقة المشار إليها وقيمتها. يتبع المؤشر، وينقلب قبل أن يخرج من المخطط، ويتدرّج إلى مقاسه الجديد. ما تعطيه في `getFeatureName` و`getFeatureValue` هو أيضًا ما يقوله جدول البيانات والإعلانات.
+
+<PropsTable>
+
+| الخاصية           | النوع                                     | الافتراضي                    | الوصف                                                      |
+| ----------------- | ----------------------------------------- | ---------------------------- | ---------------------------------------------------------- |
+| `getFeatureValue` | `(feature, index) => number \| undefined` | لا شيء                       | قيمة المنطقة.                                              |
+| `valueLabel`      | `string`                                  | «القيمة»                     | تسمية سطر القيمة.                                          |
+| `formatValue`     | `(value) => string`                       | تنسيق أعداد الصفحة           | يكتب القيمة.                                               |
+| `getFeatureName`  | `(feature, index) => string`              | الاسم بلغة الصفحة            | اسم المنطقة.                                               |
+| `content`         | `({ feature, index }) => ReactNode`       | لا شيء                       | محتواك الخاص. يحافظ `ChoroplethTooltipContent` على المظهر. |
+| `hideDelay`       | `number`                                  | `120`                        | مهلة قبل الإخفاء تعبر بها الحدود.                          |
+| `exit`            | `boolean`                                 | `true`                       | يتلاشى عند مغادرة المؤشر.                                  |
+| `backgroundColor` | `string`                                  | `--chart-tooltip-background` | خلفية اللوحة.                                              |
+| `panelStyle`      | `CSSProperties`                           | لا شيء                       | أنماط مباشرة للوحة.                                        |
+| `className`       | `string`                                  | لا شيء                       | صنف للصندوق الذي تجلس فيه اللوحة.                          |
+
+</PropsTable>
+
+### ChoroplethZoomControls {/* #api-choropleth-zoom-controls */}
+
+زرا التكبير والتصغير في الزاوية السفلى عند طرف النهاية، لمخطط فيه `zoomEnabled`. تضيف `showReset` زرًّا يعيد الخريطة، و`className` ينقلهما.
+
+### ChoroplethDotGrid {/* #api-choropleth-dot-grid */}
+
+يرسم الخريطة شبكة نقاط واحدة بدل المناطق الملوّنة. استخدمه مكان `ChoroplethFeature`. تتبع النقطة المنطقة التي يقع مركزها فيها وتُرسم كاملة، فلا تقطعها السواحل ولا الحدود.
+
+<PropsTable>
+
+| الخاصية            | النوع                        | الافتراضي               | الوصف                                           |
+| ------------------ | ---------------------------- | ----------------------- | ----------------------------------------------- |
+| `gap`              | `number`                     | `7`                     | المسافة بين مراكز النقاط بالبكسل.               |
+| `dotSize`          | `number`                     | `0.7`                   | قطر النقطة كنسبة من `gap`.                      |
+| `zoomDotSize`      | `number`                     | `0.9`                   | القطر عند `focusMaxZoom`.                       |
+| `lattice`          | `"hex" \| "square"`          | `"hex"`                 | `hex` يزيح كل صف بعد صف.                        |
+| `showOcean`        | `boolean`                    | `true`                  | تمتد الشبكة فوق المحيطات.                       |
+| `oceanColor`       | `string`                     | `var(--chart-scale-01)` | لون نقاط المحيط.                                |
+| `oceanOpacity`     | `number`                     | `0.55`                  | شفافية نقاط المحيط.                             |
+| `oceanDotScale`    | `number`                     | `0.55`                  | مقاس نقطة المحيط مقارنة بنقطة اليابسة.          |
+| `hideOceanOnFocus` | `boolean`                    | `true`                  | تخفت نقاط المحيط أثناء التركيز.                 |
+| `edgeFade`         | `number`                     | `12`                    | تلاشي الشبكة نحو الحواف، نسبة لكل طرف.          |
+| `fill`             | `string`                     | لا شيء                  | لون واحد لكل النقاط.                            |
+| `getFeatureColor`  | `(feature, index) => string` | السلم بالتناوب          | لون لنقاط كل منطقة.                             |
+| `fadedOpacity`     | `number`                     | `0.4`                   | شفافية المناطق الأخرى أثناء الإشارة إلى إحداها. |
+
+</PropsTable>
+
+### ChoroplethMarker {/* #api-choropleth-marker */}
+
+نقطة عند `[خط الطول, دائرة العرض]`. تحافظ على مقاسها عند التكبير، وتسمّي نفسها في التلميح، وتنقل الكاميرا إليها مع `clickToZoom`. وتصل إليها أسهم لوحة المفاتيح كما تصل إلى المنطقة.
+
+```tsx
+<ChoroplethMarker coordinates={[-0.13, 51.51]} label="London" shape="pin" pulse="always" glow={6} />
+```
+
+<PropsTable>
+
+| الخاصية       | النوع                                                      | الافتراضي           | الوصف                                  |
+| ------------- | ---------------------------------------------------------- | ------------------- | -------------------------------------- |
+| `coordinates` | `[number, number]`                                         | لا شيء              | خط الطول ودائرة العرض.                 |
+| `label`       | `string`                                                   | لا شيء              | الاسم في التلميح. اجعل لكل علامة اسمًا. |
+| `shape`       | `"circle" \| "triangle" \| "square" \| "diamond" \| "pin"` | `"circle"`          | الدبوس يضع رأسه على المكان.            |
+| `size`        | `number`                                                   | `9`                 | المقاس بالبكسل.                        |
+| `color`       | `string`                                                   | `var(--foreground)` | لون التعبئة.                           |
+| `stroke`      | `string`                                                   | لا شيء              | الإطار.                                |
+| `strokeWidth` | `number`                                                   | `1.5`               | سماكة الإطار.                          |
+| `pulse`       | `"none" \| "hover" \| "always"`                            | `"hover"`           | حلقة تموّج، وتسكن مع تقليل الحركة.      |
+| `glow`        | `number`                                                   | `0`                 | توهج خفيف بمقدار تمويه بالبكسل.        |
+| `showLabel`   | `boolean`                                                  | `false`             | يكتب الاسم بجانب العلامة.              |
+| `className`   | `string`                                                   | لا شيء              | صنف للعلامة.                           |
+
+</PropsTable>
+
+### ChoroplethBackground {/* #api-choropleth-background */}
+
+نمط خلف الخريطة بخيارات Background في المخططات الأخرى: `pattern` و`color` (الافتراضي `--chart-grid`) و`opacity` و`fadeInline` و`fadeBlock` وطولاهما. لا يتكبّر ولا يتحرك ولا يميل مع الكاميرا. و`hideOnFocus` تخفته أثناء التركيز.
+
+## الكاميرا والمنظور {/* #camera */}
+
+مع `clickToZoom` يؤطّر النقر على منطقة أكبر قطعة يابسة فيها، فتؤطَّر فرنسا دون غويانا الفرنسية، والنقر على علامة يوسّطها. وأثناء التقريب لا يستجيب للمؤشر إلا المكان المركَّز عليه، ويبقى غيره قابلًا للنقر فتنتقل إليه.
+
+تميل `perspective` بالخريطة في ثلاثة أبعاد، بمنظور للخريطة كلها وآخر للمكان المركَّز عليه. تتحرك الزاويتان مع انتقال التكبير نفسه.
+
+```tsx
+<ChoroplethChart
+  clickToZoom
+  data={countries}
+  aria-label="Countries"
+  perspective={{
+    overview: { view: "pointer", yaw: 14, tilt: 18 },
+    focus: { view: "auto", tilt: 28 },
+  }}
+>
+  <ChoroplethFeature />
+</ChoroplethChart>
+```
+
+<PropsTable>
+
+| الحقل           | النوع                                     | الافتراضي     | الوصف                                                                |
+| --------------- | ----------------------------------------- | ------------- | -------------------------------------------------------------------- |
+| `overview.view` | `"flat" \| "west" \| "east" \| "pointer"` | `"flat"`      | منظور الخريطة كلها. `pointer` يميل من الغرب إلى الشرق مع المؤشر.     |
+| `overview.yaw`  | `number`                                  | `18`          | الدوران الجانبي بالدرجات.                                            |
+| `overview.tilt` | `number`                                  | `0`           | الميل إلى الخلف بالدرجات.                                            |
+| `focus.view`    | `"flat" \| "west" \| "east" \| "auto"`    | منظور الخريطة | منظور المكان المركَّز عليه. `auto` ينظر من الجهة التي يقع فيها المكان. |
+| `focus.yaw`     | `number`                                  | دوران الخريطة | الدوران الجانبي عند التركيز.                                         |
+| `focus.tilt`    | `number`                                  | ميل الخريطة   | الميل إلى الخلف عند التركيز.                                         |
+| `depth`         | `number`                                  | `1600`        | مسافة المنظور في CSS بالبكسل. كلما قلّت زادت الحدة.                   |
+| `edgeFade`      | `number`                                  | `0`           | تلاشي الخريطة نحو الحواف، نسبة لكل طرف.                              |
+
+</PropsTable>
+
+يقرأ `useChoroplethCamera()` الكاميرا ويقودها من أجزائك داخل المخطط: `focusFeature` و`focusPoint` و`reset` و`focusedKey`. ولمن يطلب تقليل الحركة تقفز الكاميرا بدل أن تطير ولا تتبع المؤشر.
+
+## صيغة البيانات {/* #data */}
+
+```tsx
+interface FeatureCollection {
+  type: "FeatureCollection";
+  features: Array<{
+    type: "Feature";
+    id?: string | number; // "250" is read as France
+    geometry: Geometry; // Polygon, MultiPolygon and so on
+    properties: {
+      name?: string;
+      iso_a2?: string;
+      [key: string]: unknown;
+    };
+  }>;
+}
+```
+
+يقرأ الإسقاط الحلقات كما يقرأ الكرة: تدور الحلقة الخارجية للمضلع مع عقارب الساعة. وخرائط الويب تفعل ذلك سلفًا. فإن ملأت منطقة واحدة الخريطة كلها فاعكس حلقاتها.
+
+تختلف الحدود والأسماء بين المصادر، وبعض الأماكن متنازع عليها. تأكد أن الخريطة التي تشحنها ترسمها كما ينتظر قرّاؤك.
+
+## السمة {/* #theming */}
+
+بلا ألوان منك تتناوب المناطق على `--chart-scale-01` حتى `--chart-scale-05`، وهي تتبع لون التمييز في السمة الفاتحة والداكنة. وللقيم أعطِ كل فئة درجة من السلم عبر `getFeatureColor`، وأبقِ `--chart-scale-01` لغياب البيانات كي تبقى تلك المناطق ظاهرة.
+
+## التحليلات {/* #analytics */}
+
+درجة من السلم لكل فئة من الزوار.
+
+<ComponentPreview name="choropleth-chart/analytics" />
+
+## التفاعلي {/* #interactive */}
+
+خريطة أعرض وتحتها الاتجاه مكتوبًا.
+
+<ComponentPreview name="choropleth-chart/interactive" />
+
+## لون واحد {/* #single-color */}
+
+<ComponentPreview name="choropleth-chart/single-color" />
+
+## خطوط الطول والعرض {/* #graticule */}
+
+<ComponentPreview name="choropleth-chart/graticule" />
+
+## الأنماط {/* #patterns */}
+
+نقش لكل جزء من العالم يميّزها دون لون. ويسمي التلميح وجدول البيانات الجزء أيضًا.
+
+<ComponentPreview name="choropleth-chart/patterns" />
+
+## انقر للتقريب {/* #click-to-zoom */}
+
+<ComponentPreview name="choropleth-chart/click-to-zoom" />
+
+## شبكة النقاط {/* #dot-grid */}
+
+<ComponentPreview name="choropleth-chart/dot-grid" />
+
+## كاميرا المؤشر {/* #pointer-camera */}
+
+<ComponentPreview name="choropleth-chart/pointer-camera" />
+
+## التنقيط {/* #dither */}
+
+القيمة بكثافة تنقيط منتظم، عبر `DitherPattern` من العنصر `@okui/dither`.
+
+<ComponentPreview name="choropleth-chart/dither" />
+
+## خريطتك أنت {/* #custom-geojson */}
+
+أي GeoJSON يصلح: أحياء أو طوابق أو مناطق بيع.
+
+<ComponentPreview name="choropleth-chart/custom-geojson" />
+
+## داخل بطاقة {/* #in-card */}
+
+ليس للمخطط خلفية ولا إطار ولا حشو خاص، فيأخذ ما للبطاقة. والمفتاح تحته يقول معنى كل درجة.
+
+<ComponentPreview name="choropleth-chart/in-card" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+المخطط مجموعة بالاسم الذي تعطيه، ونقطة تنقل واحدة. يُخفى رسمه عن التقنيات المساعدة ويُستبدل بما يحتاجه الشخص: جملة تعدّ المناطق، وشرح الحركة بالمفاتيح، وإعلان هادئ لكل مكان مع قيمته، وجدول بكل منطقة وعلامة. والمكان الذي عليه لوحة المفاتيح محدَّد بإطار ويظهر في التلميح. ومع تقليل الحركة تُرسم الخريطة فورًا وتقفز الكاميرا.
+
+| المفتاح                                           | الفعل                                                      |
+| ------------------------------------------------- | ---------------------------------------------------------- |
+| `Tab`                                             | يدخل المخطط، ثم أزرار التكبير إن وُجدت.                     |
+| `ArrowUp` و`ArrowDown` و`ArrowLeft` و`ArrowRight` | المكان التالي على الخريطة في ذلك الاتجاه. الخريطة لا تُعكس. |
+| `Home` و`End`                                     | أول مكان وآخره بحسب الاسم.                                 |
+| `Enter` و`Space`                                  | مع `clickToZoom` ينتقل إلى المكان أو يعود.                 |
+| `Escape`                                          | يعود، ثم يلغي تحديد المكان.                                |
+| `+` و`-` و`0`                                     | مع `zoomEnabled` يكبّر ويصغّر ويعيد الخريطة.                 |
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء يُضبط. تبقي الخريطة الغرب على اليسار لأنها جغرافيا. يُفتح التلميح نحو طرف البداية، وتجلس أزرار التكبير في زاوية النهاية، وتُكتب أسماء الدول بالعربية متى كان للمنطقة رمز، والأعداد بالأرقام الغربية. تتحرك الأسهم إلى حيث تشير على الخريطة. استخدم `dir` لفرض اتجاه.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### هل يتضمن المخطط خريطة للعالم؟ {/* #faq-1 */}
+
+لا. تعطيه GeoJSON، فتختار الحدود والأسماء والدقة، ولا تُرسل إلى قرّائك إلا الخرائط التي تستخدمها.
+
+### متى أستخدم مخطط الخريطة اللونية؟ {/* #faq-2 */}
+
+حين يهم مكان القيمة قدر ما يهم حجمها. ولترتيب الأماكن أو مقارنتها بدقة استخدم المخطط العمودي، لأن العين تقرأ الطول أفضل من درجة اللون.
+
+### لماذا لم تُلوَّن إحدى دولي؟ {/* #faq-3 */}
+
+الاسم الذي تبحث به يختلف عن الاسم في خريطتك، مثل United States في بياناتك وUnited States of America في الخريطة. وحّد الأسماء، أو ابحث عن القيم بمعرّف المنطقة.
+
+### هل يعمل بالعربية؟ {/* #faq-4 */}
+
+نعم. تُسمى الدول ذات رمز ISO بالعربية، وتُكتب الأعداد بالأرقام الغربية، ويتبع التلميح والأزرار اتجاه القراءة. أما الخريطة نفسها فلا تُعكس.

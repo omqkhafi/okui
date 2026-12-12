@@ -1,0 +1,153 @@
+---
+title: Stateful button
+nav: Stateful
+description: "A button that stays pending while a Promise runs and can swap its label for loading, success and error texts."
+kind: component
+group: components
+category: actions
+order: 2
+status: beta
+parent: /docs/components/button
+item: button
+example: button/stateful-overview
+related:
+  - /docs/components/button
+---
+
+## Usage {/* #usage */}
+
+A stateful button shows what is happening to its action. It is installed with Button, and the spinner, check and cross come with it.
+
+There are two levels, and you take only the one you need:
+
+- **Pending** is built in and needs nothing from you. Return a Promise from `onClick` and the button waits for it: it shows a spinner, keeps focus and ignores further presses.
+- **Result states** are opt-in. Give the button `loadingText`, `successText`, `errorText`, `labels` or a controlled `state`, and the whole label swaps with a short rise and fade, the button width follows the new label with a spring, and a spinner, check or cross takes the icon slot.
+
+Without `successText` and `errorText`, and without a controlled `state`, a settled Promise returns silently to idle. An ordinary async button never flashes "Done".
+
+```tsx
+import { Button } from "@/components/okui/button";
+
+// Pending only.
+<Button onClick={save}>Save</Button>;
+
+// Pending, then a result.
+<Button onClick={save} loadingText="Saving" successText="Saved" errorText="Try again">
+  Save changes
+</Button>;
+```
+
+## API reference {/* #api */}
+
+These props come on top of the props of [Button](/docs/components/button#api), which a stateful button also takes.
+
+<PropsTable>
+
+| Prop          | Type                                                     | Default | Description                                                                    |
+| ------------- | -------------------------------------------------------- | ------- | ------------------------------------------------------------------------------ |
+| `state`       | `"idle" \| "loading" \| "success" \| "error"`            | none    | Controls the result state. When set, it always wins.                           |
+| `loadingText` | `string`                                                 | none    | Replaces the label while loading.                                              |
+| `successText` | `string`                                                 | none    | Shown for about 1.5 seconds after the returned Promise resolves.               |
+| `errorText`   | `string`                                                 | none    | Shown after the returned Promise rejects, until the next press.                |
+| `labels`      | `{ loading?: string; success?: string; error?: string }` | none    | Overrides the default texts for this button. Defaults come from the messages.  |
+| `onClick`     | `(event, { source }) => unknown`                         | none    | Return a Promise to make the button pending. `source` says how it was pressed. |
+
+</PropsTable>
+
+A Promise returned from `onClick` is enough to make a button pending. `state` is only for a button whose state you keep yourself.
+
+## Pending {/* #pending-section */}
+
+Return a Promise from `onClick` and the button stays pending until it settles. It keeps focus, ignores further presses, sets `aria-busy` and `aria-disabled`, and shows a spinner on its own. After a second it announces "Loading" in the page language.
+
+### Pending {/* #pending */}
+
+<ComponentPreview name="button/pending" />
+
+### With a loading text {/* #stateful-loading-text */}
+
+`loadingText` replaces the label while the Promise runs, so the person reads what is happening. The text announces itself, so nothing is said twice.
+
+<ComponentPreview name="button/stateful-loading-text" />
+
+### No double submit {/* #stateful-double-press */}
+
+Press it twice in a row. The second press is ignored while the first is pending, so the action runs once.
+
+<ComponentPreview name="button/stateful-double-press" />
+
+## Results {/* #results */}
+
+With no `state`, the button follows the Promise that `onClick` returns. A resolved Promise shows the success text for about 1.5 seconds. A rejected one shows the error text until the next press, so the person can try again.
+
+### Success and error {/* #state-result */}
+
+Every second press of this one fails, so both results can be seen.
+
+<ComponentPreview name="button/state-result" />
+
+### One object of labels {/* #stateful-labels */}
+
+`labels` holds the three texts in one prop, which suits texts that come from a translation. `loadingText`, `successText` and `errorText` win over it when both are set.
+
+<ComponentPreview name="button/stateful-labels" />
+
+## Controlled state {/* #controlled */}
+
+`state` is `"idle"`, `"loading"`, `"success"` or `"error"`. When it is set it always wins, and the button no longer follows the Promise. A controlled `"loading"` button ignores presses and is marked busy. Without your own texts, the default ones come from the messages, in the page language.
+
+### Controlled state {/* #state-controlled */}
+
+<ComponentPreview name="button/state-controlled" />
+
+### The four states {/* #stateful-states */}
+
+The same button in each state, with the default texts.
+
+<ComponentPreview name="button/stateful-states" />
+
+## In context {/* #in-context */}
+
+### Form submit {/* #stateful-form */}
+
+A submit button that waits for the request and then confirms. The input stays editable, and the button ignores a second press.
+
+<ComponentPreview name="button/stateful-form" />
+
+### Destructive action {/* #stateful-destructive */}
+
+A destructive button keeps `data-agent-confirm`, so a person still confirms a press made by an agent. Its texts say what is being done and what was done.
+
+<ComponentPreview name="button/stateful-destructive" />
+
+## Accessibility {/* #accessibility */}
+
+- A pending button sets `aria-busy` and `aria-disabled` and keeps focus, so a keyboard user is not thrown out of the page. After a second it announces "Loading" politely, in the page language. With `loadingText`, the label announces itself and the extra announcement is switched off, so nothing is said twice.
+- The label of a result-state button is a polite live region. Each text is announced once.
+- A controlled `"loading"` button ignores presses and is marked busy.
+- Write the texts as short phrases that stand alone, such as "Saving" and "Saved", because a screen reader may read them without the original label.
+- Reduced motion keeps the swap of the text, and drops the movement and the fade.
+
+## RTL {/* #rtl */}
+
+- The width change of a result-state button grows from the inline-start edge, which is the right edge in right-to-left.
+- The spinner, check and cross take the icon slot at the start of the label in both directions.
+- The default texts come from the messages in the page language, so a controlled state reads in Arabic on an Arabic page.
+
+## FAQ {/* #faq */}
+
+### How do I stop a button from being pressed twice while it saves? {/* #faq-pending */}
+
+Return a Promise from `onClick`. The button stays pending until the Promise settles: it keeps focus, ignores further presses, sets `aria-busy` and `aria-disabled`, and shows a spinner on its own.
+
+### Does an ordinary async button flash a success text? {/* #faq-1 */}
+
+No. Without `successText` and `errorText`, and without a controlled `state`, a settled Promise returns silently to idle. The success and error texts appear only when you give the button one of them.
+
+### When should I use state instead of a Promise? {/* #faq-2 */}
+
+When the state lives outside the button, for example in a form library or a store. A Promise from `onClick` is enough in every other case, and the button keeps its own state.
+
+### How long does the success text stay? {/* #faq-3 */}
+
+About 1.5 seconds, and then the button returns to idle. The error text stays until the next press.

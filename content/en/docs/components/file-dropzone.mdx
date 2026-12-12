@@ -1,0 +1,304 @@
+---
+title: File Dropzone
+description: A place to drop files, paste them or choose them, with a list of what was added, built on the UI SDK File Input, with limits on type, size, count, total size and duplicates that explain every refusal in Arabic or English, thumbnails, uploads with progress, retry, cancel and a cap on how many run at once, a full or a compact zone, folders, paste, a page-wide drop, three looks and six states, form and Field support, and a drag state that never relies on color alone.
+kind: component
+group: components
+order: 17.2
+category: forms
+status: beta
+item: file-dropzone
+example: file-dropzone/basic
+related:
+  - /docs/components/input
+  - /docs/components/image-cropper
+  - /docs/components/field
+  - /docs/components/button
+  - /docs/components/empty-state
+---
+
+## Usage {/* #usage */}
+
+A File Dropzone is how a person gives a page one or more files: dragging them onto it, pasting a screenshot, or pressing it to open the file picker. It checks every file against your limits, lists what it took with a thumbnail, a size and a status, says why it left a file out, and can send the files to your server while it shows the progress.
+
+- **Use a File Dropzone for attachments, uploads and imports.** Several files, a list the person can review, limits to explain, or an upload that takes time.
+- **Use `<input type="file">` through a plain [Input](/docs/components/input) when a native picker with no list is enough.** One file in a small form, where the browser's own button and file name are all the person needs.
+- **Use an [Image Cropper](/docs/components/image-cropper) when the picture has to be framed.** It takes a picture you already have. A File Dropzone is the step before it: it takes the picture from the person, and you hand the file to the cropper.
+- **Use an [Empty State](/docs/components/empty-state) for a page that has nothing yet.** A File Dropzone can sit in one, as its action, but it is a field and not a screen.
+
+Installing File Dropzone also installs Foundation, Icon and Button, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is two files: `file-dropzone.tsx` and `lib/okui/file-dropzone.ts`, which holds the checks, the size and type text, and the upload queue.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. The text
+  of the zone comes from the messages table of OKUI, in the language of the page.
+</Callout>
+
+```tsx
+import { FileDropzone } from "@/components/okui/file-dropzone";
+
+<FileDropzone
+  aria-label="Attachments"
+  accept={["image/*", ".pdf"]}
+  maxFiles={5}
+  maxSize={5 * 1024 * 1024}
+  onFilesAccepted={(files) => console.log(files)}
+/>;
+```
+
+File Dropzone is built on the UI SDK File Input. The SDK gives it the picker, the drop and the paste, the `accept`, `maxFiles`, `minSize` and `maxSize` checks, folders, the camera on phones, a native hidden input so the files submit with a form, the Field connection, the list with its arrow-key navigation and the spoken changes. OKUI adds what a product needs on top: a total size, duplicates and an extension check, the reasons in words, thumbnails, the upload queue with its states, the looks, the compact bar and the page-wide drop.
+
+The zone is a box with one control in it: a real `button`, stretched over the whole box, so a press anywhere opens the picker. Dragging is never the only way in: the press, Enter and Space always work, and so does pasting.
+
+## API reference {/* #api */}
+
+### FileDropzone {/* #api-file-dropzone */}
+
+<PropsTable>
+
+| Prop                   | Type                                                            | Default      | Description                                                                                                                                                                                                            |
+| ---------------------- | --------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`                | `File[]`                                                        | none         | The files, to control the zone. Use it with `onValueChange`.                                                                                                                                                           |
+| `defaultValue`         | `File[]`                                                        | `[]`         | The files at first, when you do not control them. A form reset returns to them.                                                                                                                                        |
+| `onValueChange`        | `(files, details) => void`                                      | none         | Called when files are added or removed. `details` has `reason` (`picker`, `drop`, `paste`, `remove-press`, `reset`, `imperative`), `added`, `removed` and `rejected`. `details.cancel()` keeps the files as they were. |
+| `onFilesAccepted`      | `(files: File[]) => void`                                       | none         | The files a drop, a paste or the picker added, after every check.                                                                                                                                                      |
+| `onFilesRejected`      | `(rejected: FileRejection[]) => void`                           | none         | The files left out, each as `{ file, reasons }`.                                                                                                                                                                       |
+| `accept`               | `string \| string[]`                                            | any file     | Types taken: MIME types (`image/png`), wildcards (`image/*`) and extensions (`.pdf`), as on a native input.                                                                                                            |
+| `multiple`             | `boolean`                                                       | `true`       | Whether it holds several files. Without it a new file replaces the current one, and a file that is refused leaves it alone.                                                                                            |
+| `maxFiles`             | `number`                                                        | none         | The most files it holds, counting the ones it has. The first files that pass are taken, and the rest are refused.                                                                                                      |
+| `maxSize`, `minSize`   | `number`                                                        | none         | The largest and smallest a file may be, in bytes.                                                                                                                                                                      |
+| `maxTotalSize`         | `number`                                                        | none         | The most the files may weigh together, in bytes.                                                                                                                                                                       |
+| `allowDuplicates`      | `boolean`                                                       | `false`      | Whether a file with the same name, size and last change can be added twice.                                                                                                                                            |
+| `validate`             | `(file, { accepted }) => string \| void`                        | none         | A check of your own. Return a reason to leave the file out; the reason is shown as you wrote it. It runs after the built-in ones.                                                                                      |
+| `directory`            | `boolean`                                                       | `false`      | Picks a whole folder, and reads a folder dropped on the zone, up to 1000 files. Rows show the path inside the folder.                                                                                                  |
+| `capture`              | `boolean \| "user" \| "environment"`                            | none         | Opens the camera on phones.                                                                                                                                                                                            |
+| `name`, `form`         | `string`                                                        | none         | The name the files submit under, and the id of a form to belong to when the zone is not inside it.                                                                                                                     |
+| `required`             | `boolean`                                                       | `false`      | Blocks a form from being submitted with no file.                                                                                                                                                                       |
+| `disabled`             | `boolean`                                                       | `false`      | Takes no drop, paste or press, and submits nothing.                                                                                                                                                                    |
+| `invalid`              | `boolean`                                                       | `false`      | Marks the zone wrong: the edge turns red and `aria-invalid` is set. A Field sets it for you.                                                                                                                           |
+| `layout`               | `"full" \| "compact"`                                           | `"full"`     | A zone with an icon and a prompt, or a bar with a button and the name of the file.                                                                                                                                     |
+| `compactAt`            | `number`                                                        | none         | Once the list holds this many files, a full zone folds into the bar.                                                                                                                                                   |
+| `size`                 | `"sm" \| "default" \| "lg"`                                     | `"default"`  | The padding, the icon and the text of a full zone, or the height of the bar.                                                                                                                                           |
+| `variant`              | `"outline" \| "soft" \| "bare"`                                 | `"outline"`  | The look: a dashed edge with a light fill, a fill with no edge, or no box. Follows `FieldLookProvider`.                                                                                                                |
+| `focusRing`            | `boolean`                                                       | `false`      | Adds the soft focus halo, as on every field. The edge takes the ring color on focus either way.                                                                                                                        |
+| `label`, `description` | `ReactNode`                                                     | built in     | The prompt, and the line under it. Without `description` the line is built from the limits.                                                                                                                            |
+| `dropLabel`            | `string`                                                        | built in     | The prompt while files that will be taken are over the zone.                                                                                                                                                           |
+| `icon`                 | `IconSvgElement`                                                | upload cloud | The icon of a full zone.                                                                                                                                                                                               |
+| `listPlacement`        | `"below" \| "inside"`                                           | `"below"`    | Whether the list is under the zone or inside its box.                                                                                                                                                                  |
+| `previews`             | `boolean`                                                       | `true`       | Whether a picture gets a thumbnail.                                                                                                                                                                                    |
+| `onUpload`             | `(item, { onProgress, signal }) => Promise<unknown>`            | none         | Sends one file. Report progress, resolve when it is stored, reject with an `Error` whose message says why not. Removing the row aborts `signal`.                                                                       |
+| `autoUpload`           | `boolean`                                                       | `true`       | Whether files are sent as soon as they are added. Off, call `apiRef.current.start()`.                                                                                                                                  |
+| `maxConcurrent`        | `number`                                                        | `3`          | How many files are sent at once.                                                                                                                                                                                       |
+| `defaultItems`         | `FileDropzoneItem[]`                                            | none         | Rows that are there already, such as earlier uploads. They are not part of the files and do not submit.                                                                                                                |
+| `onRemoveItem`         | `(item) => void`                                                | none         | Called when a row of `defaultItems` is removed.                                                                                                                                                                        |
+| `onItemsChange`        | `(items) => void`                                               | none         | Every row, in order, whenever one changes: its status, its progress, its error.                                                                                                                                        |
+| `paste`                | `boolean \| "document"`                                         | `true`       | Takes files pasted while the focus is in the zone, anywhere on the page with `"document"`, or none with `false`.                                                                                                       |
+| `fullPage`             | `boolean`                                                       | `false`      | Takes files dropped anywhere on the page, with an overlay while a drag is over it.                                                                                                                                     |
+| `numerals`             | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali"` | `latin`      | The digits sizes, counts and percents are written in.                                                                                                                                                                  |
+| `controller`           | `FileInputController`                                           | own          | A controller from `createFileInputController()`, to add and remove files from anywhere.                                                                                                                                |
+| `apiRef`               | `{ current: FileDropzoneApi }`                                  | none         | A handle with `open()`, `start()`, `clear()`, `focus()` and `getFiles()`.                                                                                                                                              |
+| `aria-label`           | `string`                                                        | none         | The name of the zone when there is no Field label.                                                                                                                                                                     |
+| `className`            | `string`                                                        | none         | The class of the root, which holds the zone, the messages and the list.                                                                                                                                                |
+
+</PropsTable>
+
+### FileDropzoneItem {/* #api-item */}
+
+A row of the list, as `onUpload`, `onItemsChange` and `defaultItems` see it.
+
+<PropsTable>
+
+| Property       | Type                                            | Description                                                           |
+| -------------- | ----------------------------------------------- | --------------------------------------------------------------------- |
+| `id`           | `string`                                        | A stable id.                                                          |
+| `name`, `size` | `string`, `number`                              | The file name and its size in bytes.                                  |
+| `status`       | `"pending" \| "uploading" \| "done" \| "error"` | Where the upload is. Empty when there is no `onUpload`.               |
+| `progress`     | `number`                                        | The upload so far, from 0 to 100.                                     |
+| `error`        | `string`                                        | Why it failed, from the `Error` the upload rejected with.             |
+| `file`         | `File`                                          | The file, for a row the person added.                                 |
+| `preview`      | `string`                                        | A thumbnail address, for a row from `defaultItems` that is a picture. |
+| `retryable`    | `boolean`                                       | Whether a failed row offers Retry. Always true for a row with a file. |
+
+</PropsTable>
+
+### Helpers {/* #api-helpers */}
+
+`lib/okui/file-dropzone.ts` also exports what you may want beside the zone.
+
+| Export                                         | What it does                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `xhrUpload(url, file, options)`                | Sends a file as `multipart/form-data` with an `XMLHttpRequest`, which is what reports upload progress. Pass `onProgress` and `signal` from `onUpload`; it also takes `method`, `field`, `fields`, `headers` and `withCredentials`. It rejects on a network error or a status outside 2xx with an error that has `status` and no text of its own, so the row shows the wording of the page. |
+| `formatBytes(bytes, locale, units, numerals?)` | A size for people: `1.5 MB`, with the unit in the language of the page.                                                                                                                                                                                                                                                                                                                    |
+| `extensionAgrees(file, accept)`                | The extension check described under [Security](#security).                                                                                                                                                                                                                                                                                                                                 |
+| `createUploadQueue(options)`                   | The queue behind `onUpload`, with a cap on how many run at once, retry and abort. It is a store for `useSyncExternalStore`.                                                                                                                                                                                                                                                                |
+
+## Basic {/* #basic */}
+
+Give the zone an `accept` list and limits, and it builds the line under the prompt from them: the types, the largest size and the number of files, in the language of the page. Drop a file, press the zone to choose one, or focus it and paste a screenshot.
+
+<ComponentPreview name="file-dropzone/basic" />
+
+## One file {/* #single */}
+
+Without `multiple`, a new file replaces the one there, and a file that is refused leaves the current one alone. Use it for a resume, a logo, an import.
+
+<ComponentPreview name="file-dropzone/single" />
+
+## Compact {/* #compact */}
+
+`layout="compact"` is a bar as tall as a field: a button, and beside it the name of the file or the line about the limits. With one file, the row of the file takes the place of the line, with its thumbnail, its progress and its remove button. The bar still takes a drop, and it takes the drag states in the same words. `compactAt` folds a full zone into this bar once the list is long enough.
+
+<ComponentPreview name="file-dropzone/compact" />
+
+## Limits and reasons {/* #limits */}
+
+Every file is checked against `accept`, `minSize`, `maxSize`, `maxFiles`, `maxTotalSize`, duplicates and your own `validate`. A file that fails never joins the list. The zone shows a line for each one in an alert, with its name and every reason in words: `Larger than 1 MB`, `This type of file isn't allowed`, `Already added`, `Only 3 files allowed`. The list stays until it is dismissed or the next files arrive.
+
+| Reason                             | When                                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------------------- |
+| `file-type`                        | The type or the extension is not in `accept`, or the extension disagrees with the type.     |
+| `file-too-large`, `file-too-small` | The file is over `maxSize` or under `minSize`.                                              |
+| `too-many-files`                   | More files than `maxFiles` (or than one, without `multiple`) came.                          |
+| `duplicate`                        | A file with the same name, size and last change is there already, or came in the same drop. |
+| `total-too-large`                  | The files together would pass `maxTotalSize`.                                               |
+| your own string                    | What `validate` returned, shown as written.                                                 |
+
+<ComponentPreview name="file-dropzone/limits" />
+
+## Uploads {/* #upload */}
+
+Give `onUpload` and every file is sent when it is added. The row shows the three states a person cares about: waiting its turn, a bar with the percent, and done or failed. At most `maxConcurrent` files go at once; the rest wait as `pending`. A failed row keeps its reason and offers Retry, which sends the file again from the start. Removing a row aborts its `signal`, so the cancel button is the remove button, named for what it does while the file is going (`Cancel the upload of photo.png`).
+
+<ComponentPreview name="file-dropzone/upload" />
+
+`onUpload` is where your code goes. It gets the row and two things: `onProgress(percent)`, and a `signal` that aborts when the row is removed. Resolve when the file is stored, reject with an `Error` whose message becomes the reason on the row. `xhrUpload` does the common case with progress:
+
+```tsx
+import { FileDropzone } from "@/components/okui/file-dropzone";
+import { xhrUpload } from "@/lib/okui/file-dropzone";
+
+<FileDropzone
+  aria-label="Attachments"
+  onUpload={(item, { onProgress, signal }) =>
+    xhrUpload("/api/uploads", item.file, { onProgress, signal, fields: { folder: "invoices" } })
+  }
+/>;
+```
+
+Use `fetch` when you do not need progress, and pass `signal` to it. `autoUpload={false}` holds the files until `apiRef.current.start()`, for a form that sends them with its Save button. Validate again on your server: everything the zone checks is a courtesy, and anyone can send a request without it.
+
+## Form and Field {/* #form */}
+
+With a `name`, the files are submitted with the form through a native file input, so a plain `multipart/form-data` post works, even before the page has hydrated. Rejected files never submit, `disabled` leaves them out, and a form reset returns to `defaultValue`. Inside a [Field](/docs/components/field), the label names the zone and pressing it opens the picker, `required` blocks the submit, and `FieldError match="valueMissing"` shows your message.
+
+<ComponentPreview name="file-dropzone/form" />
+
+## Controlled {/* #controlled */}
+
+Pass `value` and update it in `onValueChange` to own the files. `apiRef` gives a handle to open the picker, start the uploads and clear the files from a button of your own, and `onItemsChange` reports every row as its status changes, for a "3 of 5 uploaded" line or a Save button that waits.
+
+<ComponentPreview name="file-dropzone/controlled" />
+
+## Looks {/* #looks */}
+
+`variant` is the same as on every field. `outline` is a dashed edge in the strong border color with a light fill, `soft` is a tint of the text color with no edge, and `bare` is the content alone. `focusRing` adds the soft halo; without it the edge takes the ring color on focus. `FieldLookProvider` sets both for a whole form.
+
+<ComponentPreview name="file-dropzone/looks" />
+
+## Sizes {/* #sizes */}
+
+`sm`, `default` and `lg` set the padding, the icon box and the text of a full zone from one set of tokens. A compact bar is as tall as a field of the same size, with its button the same distance from every edge and its corners the field's less that distance.
+
+<ComponentPreview name="file-dropzone/sizes" />
+
+## States {/* #states */}
+
+A zone is idle, has a drag over it that would be taken or refused, has the focus, is disabled, is invalid, or is filled. `data-filled` and `data-full` (the limit was reached) are on the box, and the SDK sets `data-dragging`, `data-drag-accept` and `data-drag-reject`. `defaultItems` shows rows that are there already, such as earlier uploads.
+
+<ComponentPreview name="file-dropzone/states" />
+
+## Folders {/* #folder */}
+
+`directory` picks a whole folder, and a folder dropped on the zone is read recursively, up to 1000 files, skipping system files such as `.DS_Store`. Each row shows the path of the file inside the folder.
+
+<ComponentPreview name="file-dropzone/folder" />
+
+## List inside the box {/* #inside */}
+
+`listPlacement="inside"` puts the list in the box under the prompt, so zone and files read as one block. With `compactAt` the prompt folds into the bar once there are enough files, and the list takes the room.
+
+<ComponentPreview name="file-dropzone/inside" />
+
+## Paste and the whole page {/* #page */}
+
+Files are pasted into the zone while the focus is in it, and `paste` changes that: `"document"` takes a paste anywhere on the page, `false` turns it off. Text pastes are never touched. `fullPage` takes a file dropped anywhere on the page and covers it with an overlay while a drag is over it; a drop on a zone stays with that zone. The overlay is drawn in the document body, so no parent can clip it. Dropping a file outside every zone does not make the browser open it while a zone is mounted.
+
+<ComponentPreview name="file-dropzone/page" />
+
+## Numerals {/* #numerals */}
+
+Sizes, counts and percents use Western digits in both languages, as the rest of OKUI does. `numerals="arabic"` writes them in the Arabic-Indic digits an Arabic page uses, in the zone, the reasons, the list and what is spoken.
+
+<ComponentPreview name="file-dropzone/numerals" />
+
+## Security {/* #security */}
+
+A file is only ever read for its name, its type and its size. Nothing in its content is run, parsed or shown as markup.
+
+- **The type is not trusted alone.** A type is what the operating system guessed from the name, or what a script set. A file that reports `image/png` and is called `photo.exe` is refused, a program (`.exe`, `.bat`, `.sh`, `.msi`, `.jar` and others) is never let in by a type, and a file whose extension is plainly of another kind than its type is refused. An `accept` list that names an extension (`.exe`) lets that extension in.
+- **The name is text.** File names are rendered as React text, never as HTML, and shown in a `bdi` so a name in one direction cannot rearrange the text around it.
+- **Thumbnails are images.** A picture is shown with an `img` from an object URL, which the browser draws and never runs, and the URL is revoked when the row goes. SVG is drawn as an image, so its scripts do not run.
+- **The server decides.** `accept`, `maxSize` and the rest are for the person. Check type, size and content again where the file lands.
+
+## Keyboard and pointer {/* #keyboard */}
+
+| Key                   | Where    | What it does                                                                                    |
+| --------------------- | -------- | ----------------------------------------------------------------------------------------------- |
+| Tab                   | the page | The zone is one stop: its button. The list is another, and a Retry button is a stop of its own. |
+| Enter, Space          | the zone | Opens the file picker.                                                                          |
+| Ctrl or ⌘ + V         | the zone | Pastes files from the clipboard, such as a screenshot. Text is left alone.                      |
+| Arrow keys, Home, End | the list | Move between rows.                                                                              |
+| Delete, Backspace     | a row    | Removes the file, and aborts its upload.                                                        |
+
+The remove buttons are named for their file and stay out of the Tab order, so a list of twenty files is one stop; the row's Delete key is the keyboard way to remove, and the pointer and a screen reader's cursor reach the buttons.
+
+## Announcements {/* #live */}
+
+Changes are said politely, with the number and the first names, shortened to fit: `3 files added: photo.png and 2 more.` Files that were left out are an alert with the reasons, since the person is waiting for the answer. When an upload run ends the zone says how it went: `All 4 files uploaded.`, `3 files uploaded, 1 failed.`, or the name and the reason of the one that failed. All of it is in the language of the page, and `MessagesProvider` replaces any line, using the `fileDropzone` entries.
+
+## Accessibility {/* #accessibility */}
+
+- The zone is a native `button`, named by its prompt or by a Field label, and described by the line about the limits through `aria-describedby`. The hidden file input is out of the Tab order and the accessibility tree.
+- Dragging is never the only way: the press, Enter, Space and the paste work always.
+- A drag is said by the edge turning solid, a stronger fill, the icon and the words, not by color alone: `Release to add` when the files will be taken, `These files can't be added` when they will not.
+- A row's progress bar is a `progressbar` named for its file, and the percent is text beside it. The status words are text.
+- The text is at 4.5:1 or more, and the edge and the focus color at 3:1 or more against the page, in light and dark, in every state. The motion is a short lift of the icon, and under reduced motion nothing moves.
+- Every control has a name: the remove button says `Remove photo.png`, or `Cancel the upload of photo.png` while it is going, and Retry says which file.
+
+## RTL {/* #rtl */}
+
+Everything uses logical properties. The compact bar puts its button at the inline-start, the row's actions are at the inline-end, the thumbnail is at the inline-start, and the text is in Arabic on an Arabic page. File names are isolated with `bdi`, so a Latin name in an Arabic list keeps its own direction. The icons never need to mirror. Switch the direction in the toolbar to see it.
+
+## FAQ {/* #faq */}
+
+### When do I use a File Dropzone and when an Input? {/* #faq-1 */}
+
+Use an Input with `type="file"` when one file is chosen in a small form and the browser's button is enough. Use a File Dropzone when there are several files, a list to review, limits to explain, a drop target, or an upload that takes time.
+
+### How do I upload the files? {/* #faq-2 */}
+
+Give `onUpload`. It gets each file with `onProgress` and an `AbortSignal`, and the zone shows the states, the progress, Retry and the cancel. `xhrUpload` sends a file with progress, and `fetch` works when you do not need it. Or leave `onUpload` out and read the files from `onValueChange` or from the form.
+
+### Why was a file refused when its type is right? {/* #faq-3 */}
+
+The name and the type disagreed, or a limit failed. The row in the alert says which, in words. A file called `photo.exe` that reports `image/png` is refused, because a type can be set by anything.
+
+### Does it work without dragging? {/* #faq-4 */}
+
+Yes. The zone is a button: press it, or focus it and press Enter or Space, and the picker opens. Pasting works too.
+
+### How do I change the wording? {/* #faq-5 */}
+
+Use `label` and `description` for the prompt and the line under it, or replace any line for your whole product with the `messages` of `MessagesProvider`, using the `fileDropzone` entries.
+
+### Can it crop the picture it takes? {/* #faq-6 */}
+
+Not by itself. Pass the accepted file to an [Image Cropper](/docs/components/image-cropper) in `onFilesAccepted`, and upload the cropped result.

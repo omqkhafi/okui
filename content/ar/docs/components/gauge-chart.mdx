@@ -1,0 +1,392 @@
+---
+title: رسم المقياس
+description: رسم المقياس يعرض قيمة واحدة مقابل مدى، على قرص من شرائح أو قوس متصل أو قطاع، أو على مسار خطي، مع مسطرة وإبرة ونطاقات وحلقة تقدّم ونقاط وتوهّج ورقم في الوسط، وتقرؤه قارئات الشاشة عدّادًا، ويجري في الاتجاه المعاكس في الصفحة العربية.
+kind: component
+group: components
+order: 39.481
+category: charts
+status: beta
+item: gauge-chart
+example: gauge-chart/overview
+related:
+  - /docs/components/ring-chart
+  - /docs/components/radial-chart
+  - /docs/components/meter
+---
+
+## الاستخدام {/* #usage */}
+
+يعرض رسم المقياس قيمة واحدة مقابل مدى: درجة أو حصة أو سرعة. ويرسم شرائح حول قوس (الافتراضي) أو على مسار أفقي (`orientation="linear"`). ولشريط بسيط بتسمية وقيمة فإن [العدّاد](/docs/components/meter) أخف، ولعدة قيم لكل منها حدّها الأقصى استعمل [الرسم الحلقي](/docs/components/ring-chart).
+
+يثبّت تثبيت رسم المقياس معه الأساس (Foundation) ونواة الرسم (Chart Core) ونواة المقياس (Gauge Chart Core) ونواة الدوائر (Polar Core) ورقم المركز (Polar Stat)، ويضيف `motion`. نواة المقياس هي هندسة الشرائح والطبقات، ورقم المركز هو الرقم الذي تدور أرقامه. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import { Gauge } from "@/components/okui/gauge-chart";
+
+export function RevenueGauge() {
+  return (
+    <Gauge
+      value={66}
+      centerValue={428_000}
+      spacing={25}
+      inactiveFillOpacity={0.4}
+      defaultLabel="ARR run rate"
+      formatOptions={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+    />
+  );
+}
+```
+
+`value` هي مستوى التعبئة من 0 إلى 100. و`centerValue` هي الرقم في التسمية، وغالبًا هي القصة نفسها أو قصة قريبة منها، وبدونها يكون المقياس مسارًا فقط. وبلا `width` و`height` يملأ المقياس صندوقه: عرض القرص 300 بكسل على الأقل افتراضيًا (`minWidth`) بنسبة 21 إلى 16 حتى 560 بكسل، والمقياس الخطي بعرض صندوقه وارتفاع `linearHeight` (24 بكسل).
+
+### المقياس الخطي {/* #linear */}
+
+مسار بلا تسمية:
+
+<ComponentPreview name="gauge-chart/linear" />
+
+ومع الرقم أسفله في الوسط. `labelPlacement` تضعه في `top` (الافتراضي) أو `bottom` أو `start` أو `end`، و`labelAlign` تضعه على طول المسار عند `start` أو `center` أو `end`. ويرسم المقياس الخطي شرائح مستطيلة افتراضيًا، ومرّر `uniformWidth={false}` لشرائح مستدقة.
+
+<ComponentPreview name="gauge-chart/linear-label" />
+
+## ميزات القرص {/* #dial */}
+
+كل ما يلي للقرص وحده، ويتجاهله المقياس الخطي. والطبقات تتركب بحرية: فالحلقات وأشرطة النطاقات والمسطرة الخارجية تأخذ مكانها من الخارج إلى الداخل ويصغر المسار ليفسح لها، فتجمعها دون ضبط أنصاف الأقطار بيدك.
+
+### الحركة {/* #animation */}
+
+عند الظهور يتلاشى المسار (والمسطرة) دخولًا، ثم تجري التعبئة من 0 إلى `value` بنابض بلا ارتداد: تضيء الشرائح بالترتيب مع مرور الجريان، وتلمع علامات المسطرة، وتركب الإبرة والقطاع والحلقة والنقاط قيمة الحركة نفسها. وحين تتغير `value` يواصل الجريان من حيث هو محتفظًا بسرعته، لا من الصفر. ولمن يطلب حركة أقل يُرسم المقياس عند قيمته فورًا.
+
+- `enterTransition`: أي `Transition` من motion للجريان. والافتراضي `{ type: "spring", visualDuration: 0.9, bounce: 0 }`.
+- `enterStaggerScale`: يضبط المهلة القصيرة قبل بدء الجريان (محصورة بين 0.25 و2.5).
+- إعادة الحركة: غيّر `key` المقياس ليُركَّب من جديد ويعيد الدخول.
+
+<ComponentPreview name="gauge-chart/animation" />
+
+### أساليب القوس {/* #arc-styles */}
+
+`arcStyle` تختار رسم المسار: شرائح منفصلة `notches` (الافتراضي)، أو خط واحد مستدير الطرفين `solid` سماكته `arcThickness` كسرًا من الحجم (الافتراضي `0.035`)، أو `none` فيحمل القطاع أو حلقة التقدم أو النقاط القيمة. ومع `solid` يلوّن `activeFill` و`inactiveFill` التعبئة والمسار، ويرسم `useGradient` تدرجًا من البداية إلى النهاية (`activeGradient`، أو من اللون الأول إلى الخامس في اللوحة).
+
+<ComponentPreview name="gauge-chart/arc-styles" />
+
+### المسطرة {/* #ruler */}
+
+`ruler` تضيف سلّمًا. `true` ترسم 50 فترة بعلامة كبيرة كل 5 داخل المسار، وتلمع العلامات مع مرور التعبئة (`highlightActive`). ومرّر كائنًا لنقلها إلى الخارج وتغيير أعداد العلامات وأطوالها والفجوة واللون، أو لإضافة تسميات: `true` أو `"majors"` تسمّي كل علامة كبيرة، و`"ends"` الأولى والأخيرة فقط، والكائن يضبط مجال التسميات (`min` و`max`، من 0 إلى 100 افتراضيًا) ودالة `format` و`color`.
+
+<ComponentPreview name="gauge-chart/ruler" />
+
+`value` دائمًا من 0 إلى 100. وإن كانت لقراءتك وحدات حقيقية فحوّلها، مثل `value={(reading / max) * 100}`، وأعطِ التسميات المجال الحقيقي.
+
+### الإبر {/* #needles */}
+
+`needle` تضيف مؤشرًا يجري مع التعبئة. `true` هي الإبرة المتدرجة، ومرّر اسم الشكل لغيرها، أو كائنًا للتحكم الكامل: `color` و`width` (سماكة الخط في `line` و`gradient`، وعرض القاعدة في `triangle` و`polygon`) و`length` (كسر من المدى، والافتراضي `0.55` يبقي الإبرة بعيدة عن الرقم، و`1` تبدأ من المركز) و`pivot` لرسم غطاء في المركز.
+
+<ComponentPreview name="gauge-chart/needles" />
+
+`tip` تحدد أين تنتهي الإبرة: داخل المسار مباشرة (`inner`، الافتراضي)، أو عند حافته الخارجية (`outer`)، أو بعد أبعد طبقة، حلقة أو نطاق أو مسطرة خارجية (`edge`).
+
+<ComponentPreview name="gauge-chart/needle-tip" />
+
+### النطاقات {/* #zones */}
+
+`zones` تعلّم مديات ملونة على السلّم من 0 إلى 100 (`{ from, to, color }[]`، واللاحق يغلب حيث تتداخل). و`zoneDisplay` تختار رسمها: `band` (الافتراضي) قوس رفيع حول المسار، أو `fill` فتأخذ الشرائح المضيئة أو التعبئة المتصلة لون النطاق، أو `both`. وتسمع قارئة الشاشة المديات، وأيها يضم القيمة.
+
+<ComponentPreview name="gauge-chart/zones" />
+
+### القطاعات {/* #sectors */}
+
+`sector` تملأ القطاع من زاوية البداية إلى القيمة. التدرج الافتراضي `conic` يزداد سطوعًا نحو الحافة المتقدمة (طبقة CSS `conic-gradient` خلف الرسم)، و`radial` يسطع نحو الحافة الخارجية، و`none` يصبغ `color` مسطحًا، وقد يكون أي طلاء SVG مثل `url(#id)` من ابن `PatternPreset`. و`opacity` أقصى عتامة (الافتراضي `0.85`)، و`innerRadius` كسر من نصف قطر القطاع يفرّغ الوسط. ومع `centerDisc` يبدأ القطاع عند حافة القرص.
+
+<ComponentPreview name="gauge-chart/sectors" />
+
+معرّفات الأنماط مشتركة في الصفحة كلها: ابنِ معرّفًا لكل مقياس بـ`useId()` إن ظهر المقياس نفسه مرتين. والنقش من عنصر Patterns (`@okui/patterns`).
+
+### حلقة التقدم {/* #progress-ring */}
+
+`progressRing` ترسم حلقة رفيعة خارج المسار: القيمة بلون `color` (لون السلسلة الأولى افتراضيًا)، والباقي بلون `trackColor` بعتامة `trackOpacity`. و`width` و`gap` كسور من الحجم.
+
+<ComponentPreview name="gauge-chart/progress-ring" />
+
+### نقاط التقدم {/* #dots */}
+
+`dots` تملأ داخل القرص بحلقات نقاط متحدة المركز تضيء حتى القيمة. اضبط `rings` و`spacing` (كسر من الحجم، وهو أيضًا الفجوة بين الحلقات) ونصف قطر النقطة `radius` بالبكسل و`color` و`dimOpacity` و`litOpacity` و`fadeInward` التي تخفت الحلقات نحو المركز.
+
+<ComponentPreview name="gauge-chart/dots" />
+
+### التوهّج {/* #glow */}
+
+`glow` تضيف هالة ناعمة حول التعبئة: الشرائح المضيئة والقوس المتصل وحلقة التقدم. `blur` نصف القطر بالبكسل (الافتراضي `6`) و`intensity` القوة من 0 إلى 1 (الافتراضي `0.8`). ويظهر أفضل على الأسطح الداكنة مع `activeFill` مشبع.
+
+<ComponentPreview name="gauge-chart/glow" />
+
+### قرص المركز {/* #center-disc */}
+
+`centerDisc` يرسم قرصًا بحلقة خلف الرقم: `radius` (كسر من الحجم، الافتراضي `0.19`) و`fill` (خلفية الصفحة) و`stroke` و`strokeOpacity` و`strokeWidth` بالبكسل. ويقع فوق القطاعات والإبر، فالإبرة القصيرة تختفي تحته والقطاع يبدأ من حافته.
+
+<ComponentPreview name="gauge-chart/center-disc" />
+
+## الشرائح والطلاء {/* #notches */}
+
+ما يمكن أن تبدو عليه الشرائح والقطاع.
+
+### زوايا الشرائح {/* #notch-corners */}
+
+`notchCornerRadius` من تدوير خفيف إلى شريحة شبه دائرية، و`notchLengthPercent` يحدد عمق الشرائح.
+
+<ComponentPreview name="gauge-chart/notch-corners" />
+
+### امتداد القوس {/* #sweeps */}
+
+شرائح قليلة متباعدة على نصف دائرة، في ثلاثة اتجاهات بـ`startAngle` و`endAngle`.
+
+<ComponentPreview name="gauge-chart/sweeps" />
+
+### تدرجان {/* #dual-gradients */}
+
+`activeGradient` و`inactiveGradient` يعطيان الشرائح المضيئة والمسار تدرجًا لكل منهما، مع `useGradient`.
+
+<ComponentPreview name="gauge-chart/dual-gradients" />
+
+### تعبئة بنمط {/* #pattern-fill */}
+
+نمط جاهز في `activeFill` فوق مسار مصمت خافت.
+
+<ComponentPreview name="gauge-chart/pattern-fill" />
+
+### التنقيط {/* #dither */}
+
+درجة منقطة ثابتة طلاءً للقطاع. يرسم المقياس حول منتصف صندوقه، فاستخدم درجة ثابتة لا تدرجًا شعاعيًا.
+
+<ComponentPreview name="gauge-chart/dither" />
+
+## وصفات {/* #recipes */}
+
+بطاقات لوحة تحكم بقرص يجمع الطبقات معًا.
+
+### قرص لوحة التحكم {/* #dashboard-dial */}
+
+شرائح دقيقة بمسطرة داخلية وإبرة خطية؛ وتضيء العلامات خلف التعبئة.
+
+<ComponentPreview name="gauge-chart/dashboard-dial" />
+
+### دورة المروحة {/* #fan-duty */}
+
+قوس متصل ومسطرة خارجية بتسمية الطرفين وشريط نطاق أحمر وإبرة خطية قصيرة داخل المسار.
+
+<ComponentPreview name="gauge-chart/fan-duty" />
+
+### عداد السرعة {/* #speedometer */}
+
+شرائح متوهجة كثيفة تحمرّ بعد النطاق، ومسطرة خارجية تبقى خافتة (`highlightActive: false`)، ونقاط تقدم خلف التعبئة. والقراءة بالكيلومتر في الساعة محوّلة إلى 0 حتى 100.
+
+<ComponentPreview name="gauge-chart/speedometer" />
+
+### قرص الإنتاجية {/* #throughput */}
+
+بلا مسار: قطاع مخروطي وحلقة تقدم رفيعة ومسطرة داخلية بوحدات حقيقية (0 إلى 800 طن) وإبرة مثلثة تبلغ الحافة الخارجية وقرص يؤطر القراءة.
+
+<ComponentPreview name="gauge-chart/throughput" />
+
+### نقاط التقدم {/* #uptime */}
+
+دون شرائح: سبع حلقات من النقاط تضيء حتى النتيجة داخل حلقة تقدم رفيعة.
+
+<ComponentPreview name="gauge-chart/uptime" />
+
+### قرص الحمل المباشر {/* #live-load */}
+
+قوس متصل بنطاقات كإشارة المرور. وكل قراءة جديدة تتحرك من موضع القرص الحالي.
+
+<ComponentPreview name="gauge-chart/live-load" />
+
+## موضع التسمية {/* #label-placement */}
+
+رقم المقياس الخطي على كل جانب من مساره. و`start` و`end` يتبعان اتجاه الصفحة.
+
+<ComponentPreview name="gauge-chart/label-placement" />
+
+## الألوان {/* #colors */}
+
+يأخذ المقياس لون السلسلة الأولى: `colors` بالموضع، ثم `palette` الخاصة به، `theme` افتراضيًا، و`--ok-series-1` في CSS قبل اللوحة. ويجري `useGradient` إلى اللون الخامس. و`activeFill` و`inactiveFill` يضبطان أي لون أو طلاء، و`activeGradient` و`inactiveGradient` زوجان من ألوان `#rrggbb` موزعان على الشرائح.
+
+<ComponentPreview name="gauge-chart/colors" />
+
+## السطح {/* #surface */}
+
+المقياس شفاف ويأخذ ما خلفه من الصفحة. و`surface` تعطيه شكل البطاقة، بمظهر حقول الصفحة.
+
+<ComponentPreview name="gauge-chart/surface" />
+
+## مرجع الواجهة {/* #api */}
+
+### Gauge {/* #api-gauge */}
+
+<PropsTable>
+
+| Prop                                       | Type                                                                     | Default                     | Description                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------------ | --------------------------- | ----------------------------------------------------------- |
+| `value`                                    | `number`                                                                 | لا يوجد                     | مستوى التعبئة من 0 إلى 100.                                 |
+| `orientation`                              | `"arc" \| "linear"`                                                      | `"arc"`                     | قرص، أو مسار شرائح أفقي.                                    |
+| `centerValue`                              | `number`                                                                 | لا يوجد                     | الرقم في التسمية، وبدونه لا تسمية.                          |
+| `defaultLabel`                             | `string`                                                                 | `"المجموع"`                 | الكلمات تحت الرقم.                                          |
+| `formatOptions`                            | `ChartStatFlowFormat`                                                    | بلا كسور                    | تنسيق الرقم.                                                |
+| `prefix`, `suffix`                         | `string`                                                                 | لا يوجد                     | نص قبل الرقم وبعده.                                         |
+| `labelPlacement`                           | `"top" \| "bottom" \| "start" \| "end"`                                  | `"top"`                     | موضع تسمية المقياس الخطي. والقرص يكتب في الوسط.             |
+| `labelAlign`                               | `"start" \| "center" \| "end"`                                           | `"start"`                   | موضع التسمية على طول المسار.                                |
+| `totalNotches`                             | `number`                                                                 | `40`                        | عدد الشرائح.                                                |
+| `spacing`                                  | `number`                                                                 | `25`                        | النسبة المئوية للفجوات من المسار.                           |
+| `notchLengthPercent`                       | `number`                                                                 | `100`                       | عمق الشريحة من 5 إلى 100.                                   |
+| `notchWidthPercent`                        | `number`                                                                 | `80`                        | للخطي: عرض الشريحة من نصيبها.                               |
+| `notchCornerRadius`                        | `number`                                                                 | `0`                         | تدوير زوايا الشريحة بالبكسل، والكبير يجعلها كبسولة.         |
+| `uniformWidth`                             | `boolean`                                                                | القرص `false`، الخطي `true` | شرائح مستطيلة لا مستدقة.                                    |
+| `startAngle`, `endAngle`                   | `number`                                                                 | `135`، `405`                | مدى القرص بالدرجات، مع عقارب الساعة من الساعة 3.            |
+| `linearHeight`                             | `number`                                                                 | `24`                        | ارتفاع المسار الخطي بالبكسل.                                |
+| `useGradient`                              | `boolean`                                                                | `false`                     | تدرج لوني عبر الشرائح أو على القوس المتصل.                  |
+| `activeGradient`                           | `[string, string]`                                                       | تدرج اللوحة                 | ألوان `#rrggbb` للشرائح المضيئة مع `useGradient`.           |
+| `inactiveGradient`                         | `[string, string]`                                                       | مثل `activeGradient`        | ألوان `#rrggbb` لبقية الشرائح.                              |
+| `activeFill`, `inactiveFill`               | `string`                                                                 | لون السلسلة، لون الشبكة     | لون أو `chart-1` إلى `chart-5` أو `url(#id)`.               |
+| `activeFillOpacity`, `inactiveFillOpacity` | `number`                                                                 | `1`، `0.8`                  | عتامة الشرائح المضيئة وغيرها.                               |
+| `arcStyle`                                 | `"notches" \| "solid" \| "none"`                                         | `"notches"`                 | رسم مسار القرص.                                             |
+| `arcThickness`                             | `number`                                                                 | `0.035`                     | سماكة القوس المتصل كسرًا من الحجم.                           |
+| `ruler`                                    | `boolean \| GaugeRulerOptions`                                           | لا يوجد                     | علامات السلّم وتسمياته.                                      |
+| `needle`                                   | `boolean \| GaugeNeedleVariant \| GaugeNeedleOptions`                    | لا يوجد                     | مؤشر، و`true` هي `"gradient"`.                              |
+| `zones`                                    | `GaugeZone[]`                                                            | لا يوجد                     | مديات ملونة على السلّم.                                      |
+| `zoneDisplay`                              | `"band" \| "fill" \| "both"`                                             | `"band"`                    | رسم النطاقات.                                               |
+| `sector`                                   | `boolean \| GaugeSectorOptions`                                          | لا يوجد                     | قطاع من البداية إلى القيمة.                                 |
+| `progressRing`                             | `boolean \| GaugeProgressRingOptions`                                    | لا يوجد                     | حلقة قيمة رفيعة حول المسار.                                 |
+| `dots`                                     | `boolean \| GaugeDotsOptions`                                            | لا يوجد                     | حلقات نقاط تضيء حتى القيمة.                                 |
+| `glow`                                     | `boolean \| GaugeGlowOptions`                                            | لا يوجد                     | توهّج ناعم على التعبئة.                                      |
+| `centerDisc`                               | `boolean \| GaugeCenterDiscOptions`                                      | لا يوجد                     | قرص بحلقة خلف الرقم.                                        |
+| `enterTransition`                          | `Transition`                                                             | نابض بلا ارتداد             | حركة الجريان.                                               |
+| `enterStaggerScale`                        | `number`                                                                 | `1`                         | يضبط المهلة قبل الجريان.                                    |
+| `colors`                                   | `string[]`                                                               | لا يوجد                     | ألوانك بالموضع، وأولها يملأ المقياس، وتغلب `palette`.       |
+| `palette`                                  | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`                   | ألوان المقياس بلا `colors` أو `activeFill`.                 |
+| `dir`                                      | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`                    | يتبع الصفحة. والمقياس من اليمين إلى اليسار صورة المرآة.     |
+| `locale`                                   | `string`                                                                 | لغة الصفحة                  | لغة الأرقام.                                                |
+| `surface`                                  | `boolean`                                                                | `false`                     | شكل البطاقة حول المقياس.                                    |
+| `aria-label`                               | `string`                                                                 | التسمية                     | اسم العدّاد. هو أو `aria-labelledby` أو `centerValue` يسمّيه. |
+| `width`, `height`                          | `number`                                                                 | الصندوق                     | حجم ثابت بالبكسل.                                           |
+| `minWidth`                                 | `number`                                                                 | القرص `300`، الخطي `200`    | أقل عرض لمقياس يملأ صندوقه.                                 |
+| `className`                                | `string`                                                                 | لا يوجد                     | أصناف للجذر.                                                |
+| `children`                                 | `ReactNode`                                                              | لا يوجد                     | تعريفات للرسم، كنقش أو `linearGradient`.                    |
+
+</PropsTable>
+
+الأحجام المعطاة كسرًا من الحجم هي من أصغر عرض المقياس وارتفاعه، فيتدرج القرص بنظافة. وكل أنواع الخيارات مصدّرة من ملف المكوّن.
+
+### GaugeRulerOptions {/* #api-ruler */}
+
+<PropsTable>
+
+| Option                       | Type                                                      | Default         | Description                   |
+| ---------------------------- | --------------------------------------------------------- | --------------- | ----------------------------- |
+| `position`                   | `"inside" \| "outside"`                                   | `"inside"`      | داخل المسار أو حوله.          |
+| `ticks`                      | `number`                                                  | `50`            | الفترات على المدى.            |
+| `majorEvery`                 | `number`                                                  | `5`             | كل علامة نونية كبيرة.         |
+| `color`                      | `string`                                                  | لون النص        | لون العلامات.                 |
+| `majorLength`, `minorLength` | `number`                                                  | `0.05`، `0.028` | أطوال العلامات كسرًا من الحجم. |
+| `gap`                        | `number`                                                  | `0.028`         | الفجوة عن المسار.             |
+| `highlightActive`            | `boolean`                                                 | `true`          | إبراز العلامات حتى القيمة.    |
+| `labels`                     | `boolean \| "majors" \| "ends" \| GaugeRulerLabelOptions` | لا يوجد         | أرقام، و`true` هي `"majors"`. |
+
+</PropsTable>
+
+وفي `GaugeRulerLabelOptions` ‏`show` (`"majors"` أو `"ends"`) و`min` و`max` (المجال، 0 و100) و`format` (`(value: number) => string`) و`color` (لون النص بنسبة 72%).
+
+### GaugeNeedleOptions {/* #api-needle */}
+
+<PropsTable>
+
+| Option    | Type                                              | Default            | Description                                     |
+| --------- | ------------------------------------------------- | ------------------ | ----------------------------------------------- |
+| `variant` | `"line" \| "gradient" \| "triangle" \| "polygon"` | `"gradient"`       | خط مستدير، أو خط يتلاشى، أو مثلث، أو معين رشيق. |
+| `color`   | `string`                                          | لون النص           | لون الإبرة.                                     |
+| `width`   | `number`                                          | `2.5` `4` `10` `8` | العرض بالبكسل لكل شكل، بالترتيب أعلاه.          |
+| `length`  | `number`                                          | `0.55`             | كسر من المدى، و`1` تبدأ من المركز.              |
+| `pivot`   | `boolean`                                         | `false`            | غطاء في المركز.                                 |
+| `tip`     | `"inner" \| "outer" \| "edge"`                    | `"inner"`          | أين ينتهي الطرف.                                |
+
+</PropsTable>
+
+### النطاقات والقطاع والحلقة والنقاط والتوهج والقرص {/* #api-layers */}
+
+```tsx
+type GaugeZone = { from: number; to: number; color: string };
+type GaugeSectorOptions = {
+  gradient?: "conic" | "radial" | "none"; // "conic"
+  color?: string; // the series color
+  opacity?: number; // 0.85
+  innerRadius?: number; // 0
+};
+type GaugeProgressRingOptions = {
+  color?: string; // the series color
+  trackColor?: string; // muted text
+  trackOpacity?: number; // 0.35
+  width?: number; // 0.01 of the size
+  gap?: number; // 0.022 of the size
+};
+type GaugeDotsOptions = {
+  rings?: number; // 5
+  spacing?: number; // 0.03 of the size
+  radius?: number; // 1.6 px
+  color?: string; // the series color
+  dimOpacity?: number; // 0.12
+  litOpacity?: number; // 0.9
+  fadeInward?: boolean; // true
+};
+type GaugeGlowOptions = { blur?: number; intensity?: number }; // 6 px, 0.8
+type GaugeCenterDiscOptions = {
+  radius?: number; // 0.19 of the size
+  fill?: string; // page background
+  stroke?: string; // text color
+  strokeOpacity?: number; // 0.75
+  strokeWidth?: number; // 3 px
+};
+```
+
+## السمة {/* #theming */}
+
+المسار غير المضيء يأخذ لون شبكة الرسم `--chart-grid`، وهو `--border` افتراضيًا. والتعبئة والقطاعات والحلقات والنقاط تأخذ لون السلسلة الأولى `--ok-series-1`، وهو مشتق من `--chart-1` في السمة افتراضيًا، فيلوّن الأساس أو اللون المميّز المقياس. والمسطرة والإبرة وحلقة القرص تأخذ `--chart-foreground`، وتعبئة القرص `--chart-background`، فيتبع القرص الفاتح والداكن.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- المقياس عدّاد (meter): تسمع قارئة الشاشة اسمه وقيمته من 0 إلى 100 والرقم مع كلماته، ومع النطاقات النطاق الذي فيه القيمة. والرسم مخفي عنها.
+- الاسم `aria-label` أو `aria-labelledby`، وإلا فالتسمية تحت الرقم. والمقياس بلا شيء من ذلك يسمى «مقياس» ويحذّر في التطوير.
+- حين تتغير القيمة تُعلن بلطف.
+- ليس في المقياس ما يُضغط أو يُحرَّك، فلا يأخذ موضعًا في ترتيب Tab.
+- لا يعمل الجريان وتلاشي المسار ودوران الأرقام لمن يطلب حركة أقل.
+- ألوان النطاقات ليست العلامة الوحيدة: المديات مكتوبة لقارئة الشاشة. ولمن يرى، سمِّ المسطرة أو أضف مفتاحًا.
+
+## الاتجاه من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء يلزم ضبطه. ففي الصفحة من اليمين إلى اليسار ينعكس الرسم: يبدأ القرص أسفل اليمين ويجري عكس عقارب الساعة، وتدور إبرته معه، وتعدّ تسميات المسطرة من اليمين، ويمتلئ المسار الخطي من اليمين، ويتبادل `start` و`end` موضعيهما. ويبقى النص قائمًا، والأرقام مكتوبة بلغة الصفحة بالأرقام الغربية. واضبط `dir` لفرض اتجاه.
+
+## أسئلة شائعة {/* #faq */}
+
+### متى أستعمل رسم المقياس؟ {/* #faq-1 */}
+
+حين تستحق قراءة واحدة مقابل مدى صورة خاصة بها، كدرجة أو حصة أو سرعة. ولشريط بسيط بتسمية فإن العدّاد أخف، ولعدة قيم لكل منها حدّ أقصى فالرسم الحلقي أوضح.
+
+### كيف أعرض قيمة ليست من 0 إلى 100؟ {/* #faq-2 */}
+
+حوّلها إلى 0 حتى 100 للقيمة، ومرّر الرقم الحقيقي رقمَ المركز، وأعطِ تسميات المسطرة حدًا أدنى وأقصى بوحداتك.
+
+### كيف أعيد حركة الدخول؟ {/* #faq-3 */}
+
+غيّر مفتاح المقياس فيُركَّب من جديد ويجري من الصفر. وتغيير القيمة وحدها يواصل من حيث المقياس.
+
+### هل يعمل مع قارئة الشاشة؟ {/* #faq-4 */}
+
+نعم. هو عدّاد له اسم وقيمة، ونطاقاته مكتوبة، ويُعلن تغير القيمة.
+
+### كيف يعمل في صفحة عربية؟ {/* #faq-5 */}
+
+ينعكس الرسم فيجري المسار والإبرة في اتجاه القراءة، وتبقى التسميات والرقم قائمة.
+
+### كيف أغيّر الألوان؟ {/* #faq-6 */}
+
+مرّر ألوانًا أو لوحة لتغيير لون السلسلة، أو تعبئة للمضيء وغير المضيء بأي لون أو تدرج أو نقش من عندك.

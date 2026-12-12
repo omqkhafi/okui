@@ -29,7 +29,7 @@ export default function Page() {
           <Button variant="outline" data-testid={`button-outline-${i}`}>
             {text}
           </Button>
-          <Input defaultValue={text} data-testid={`input-${i}`} className="w-48" />
+          <Input fullWidth defaultValue={text} data-testid={`input-${i}`} className="w-48" />
           <Toggle variant="outline" data-testid={`toggle-${i}`}>
             {text}
           </Toggle>

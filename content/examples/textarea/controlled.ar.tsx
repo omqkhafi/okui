@@ -9,6 +9,7 @@ export default function TextareaControlledExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
       <Textarea
+        fullWidth
         aria-label="النبذة"
         placeholder="عرّفنا بنفسك"
         value={value}

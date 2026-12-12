@@ -13,6 +13,7 @@ import {
   buttonGroupVariants,
   buttonVariants,
 } from "../../registry/okui/components/button";
+import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import { ar, en } from "../../registry/okui/lib/messages";
 import { over, rgbContrast, toRgb, type Rgb } from "./helpers/color";
 import { readStyle, root } from "./helpers/files";
@@ -29,8 +30,21 @@ const modes = {
 };
 
 const VARIANTS = ["default", "outline", "secondary", "ghost", "destructive", "link"] as const;
-const SIZES = ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"] as const;
-const HEIGHT = { default: "md", xs: "xs", sm: "sm", lg: "lg" } as const;
+const SIZES = [
+  "default",
+  "xs",
+  "sm",
+  "lg",
+  "xl",
+  "2xl",
+  "icon",
+  "icon-xs",
+  "icon-sm",
+  "icon-lg",
+  "icon-xl",
+  "icon-2xl",
+] as const;
+const HEIGHT = { default: "md", xs: "xs", sm: "sm", lg: "lg", xl: "xl", "2xl": "2xl" } as const;
 
 describe("variant and size mapping", () => {
   test("every variant is a distinct set of classes", () => {
@@ -50,7 +64,14 @@ describe("variant and size mapping", () => {
   });
 
   test("icon sizes are squares from the same tokens", () => {
-    const squares = { icon: "md", "icon-xs": "xs", "icon-sm": "sm", "icon-lg": "lg" } as const;
+    const squares = {
+      icon: "md",
+      "icon-xs": "xs",
+      "icon-sm": "sm",
+      "icon-lg": "lg",
+      "icon-xl": "xl",
+      "icon-2xl": "2xl",
+    } as const;
     for (const [size, token] of Object.entries(squares)) {
       const classes = buttonVariants({ size: size as keyof typeof squares }).split(" ");
       expect(classes).toContain(`size-(--ok-control-${token})`);
@@ -67,8 +88,21 @@ describe("variant and size mapping", () => {
   });
 
   test("the radius is the control token, never a literal", () => {
-    expect(buttonVariants()).toContain("rounded-(--ok-radius-control)");
-    for (const size of SIZES) expect(buttonVariants({ size })).not.toMatch(/\brounded-(?!\()/);
+    // The radius is the control token, or the one of the size when the size has its own.
+    expect(buttonVariants()).toContain("rounded-[var(--ok-radius-self,var(--ok-radius-control))]");
+    for (const size of SIZES) expect(buttonVariants({ size })).not.toMatch(/\brounded-(?![([])/);
+    for (const [size, token] of [
+      ["xs", "xs"],
+      ["sm", "sm"],
+      ["lg", "lg"],
+      ["icon-xs", "xs"],
+      ["icon-sm", "sm"],
+      ["icon-lg", "lg"],
+    ] as const) {
+      expect(buttonVariants({ size })).toContain(
+        `[--ok-radius-self:var(--ok-radius-control-${token})]`,
+      );
+    }
   });
 
   test("press, hover and focus come from the CSS utilities; the link is plain text", () => {
@@ -125,7 +159,7 @@ describe("touch hit area", () => {
 type Fill = { token: string; alpha: number } | null;
 const PAINT: Record<(typeof VARIANTS)[number], { text: string; fill: Fill }> = {
   default: { text: "primary-foreground", fill: { token: "primary", alpha: 1 } },
-  outline: { text: "foreground", fill: { token: "background", alpha: 1 } },
+  outline: { text: "foreground", fill: { token: "card", alpha: 1 } },
   secondary: { text: "secondary-foreground", fill: { token: "secondary", alpha: 1 } },
   ghost: { text: "foreground", fill: null },
   destructive: { text: "destructive", fill: { token: "destructive", alpha: 0 } },
@@ -134,6 +168,7 @@ const PAINT: Record<(typeof VARIANTS)[number], { text: string; fill: Fill }> = {
 const TINT = 0.1;
 const HOVER = 0.08;
 const RIPPLE = Number(foundation["--ok-ripple-opacity"]);
+const RIPPLE_DESTRUCTIVE = Number(foundation["--ok-ripple-opacity-destructive"]);
 
 function paint(mode: "light" | "dark", variant: (typeof VARIANTS)[number], page: string) {
   const tokens = modes[mode];
@@ -157,7 +192,11 @@ describe("contrast, computed from the tokens", () => {
           const hovered = over(text, background, HOVER);
           expect(rgbContrast(text, hovered)).toBeGreaterThanOrEqual(4.5);
           // A ripple is the text color at its token opacity, on top of the hover state.
-          const rippled = over(text, hovered, RIPPLE);
+          const rippled = over(
+            text,
+            hovered,
+            variant === "destructive" ? RIPPLE_DESTRUCTIVE : RIPPLE,
+          );
           expect(rgbContrast(text, rippled)).toBeGreaterThanOrEqual(4.5);
         });
       }
@@ -169,22 +208,61 @@ describe("contrast, computed from the tokens", () => {
         expect(rgbContrast(ring, toRgb(modes[mode][`--${page}`] ?? ""))).toBeGreaterThanOrEqual(3);
       }
     });
-
-    test(`${mode}: the outline border is at least 3:1 against the page`, () => {
-      const border = toRgb(modes[mode]["--border-strong"] ?? "");
-      expect(rgbContrast(border, toRgb(modes[mode]["--background"] ?? ""))).toBeGreaterThanOrEqual(
-        3,
-      );
-    });
   }
 
   test("the ripple token is a light touch", () => {
     expect(RIPPLE).toBeGreaterThan(0);
     expect(RIPPLE).toBeLessThanOrEqual(0.15);
+    expect(RIPPLE_DESTRUCTIVE).toBeGreaterThan(0);
+    expect(RIPPLE_DESTRUCTIVE).toBeLessThanOrEqual(RIPPLE);
   });
 });
 
 describe("source rules", () => {
+  test("an outline button follows the look of the fields around it, and no other variant does", () => {
+    const under = (look: "soft" | "bare", variant: "outline" | "default") =>
+      renderToStaticMarkup(
+        <FieldLookProvider variant={look}>
+          <Button variant={variant}>Save</Button>
+        </FieldLookProvider>,
+      );
+    const soft = under("soft", "outline");
+    expect(soft).toContain('data-look="soft"');
+    expect(soft).toContain("bg-muted");
+    expect(soft).toContain("border-transparent");
+    // A soft surface has no edge, but it is lifted and lit like every soft surface.
+    expect(soft).toContain("shadow-xs");
+    expect(soft).toContain("inset-shadow-lit");
+    expect(soft).not.toContain("inset-shadow-lit-bordered");
+    const bare = under("bare", "outline");
+    expect(bare).toContain("bg-transparent");
+    expect(bare).not.toContain("bg-card");
+    expect(bare).not.toContain("inset-shadow-lit");
+    expect(under("soft", "default")).not.toContain("data-look");
+    expect(under("soft", "default")).toContain("bg-primary");
+  });
+
+  test("the outline variant is the outline look of a field: hairline, card fill, and flat", () => {
+    const html = renderToStaticMarkup(<Button variant="outline">Save</Button>);
+    for (const name of ["border-border", "bg-card"]) expect(html).toContain(name);
+    expect(html).not.toContain("shadow-xs");
+    expect(html).not.toContain("inset-shadow-lit");
+    expect(html).not.toContain("border-strong");
+  });
+
+  test("a filled button has depth with the soft look, or when the look asks for it", () => {
+    const filled = (variant: "outline" | "soft", depth?: boolean) =>
+      renderToStaticMarkup(
+        <FieldLookProvider variant={variant} depth={depth}>
+          <Button>Save</Button>
+        </FieldLookProvider>,
+      );
+    expect(filled("soft")).toContain("shadow-xs inset-shadow-lit");
+    expect(filled("outline")).not.toContain("inset-shadow-lit");
+    expect(filled("outline", true)).toContain("shadow-xs inset-shadow-lit");
+    expect(filled("soft", false)).not.toContain("inset-shadow-lit");
+  });
+
   test("starts with SPDX and keeps the adapted MIT notice", () => {
     expect(source.startsWith("// SPDX-License-Identifier: Apache-2.0\n")).toBe(true);
     expect(source).toContain("Copyright (c) 2023 shadcn");

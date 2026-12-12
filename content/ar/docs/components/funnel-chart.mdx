@@ -1,0 +1,265 @@
+---
+title: المخطط القمعي
+description: يعرض المخطط القمعي كم يبقى من الأشخاص أو الأشياء بعد كل خطوة في مسار، كالزيارات والاشتراكات والمشتريات، أشكالًا متصلة بعرض نصيب كل مرحلة من الأولى، أفقيًا أو رأسيًا، مع حلقات هالة وظهور متتابع وتمرير يكبّر مرحلة ويخفت غيرها وتدرجات وأنماط، وجدول بيانات ونموذج لوحة مفاتيح لقارئات الشاشة.
+kind: component
+group: components
+order: 39.482
+category: charts
+status: beta
+item: funnel-chart
+example: funnel-chart/overview
+related:
+  - /docs/components/sankey-chart
+  - /docs/components/bar-chart
+  - /docs/components/meter
+---
+
+## الاستخدام {/* #usage */}
+
+يعرض المخطط القمعي كيف يتسرّب المستخدمون بين خطوات مسار التحويل، كالزيارات والاشتراكات والمشتريات. عرض كل مرحلة، أو ارتفاعها في القمع الرأسي، بنصيبها من الأولى. ولمعرفة أين تنقسم الكمية وتلتقي استعمل [مخطط سانكي](/docs/components/sankey-chart). ولمقارنة قيم فئات لا صلة بينها استعمل [الرسم البياني بالأعمدة](/docs/components/bar-chart).
+
+يثبّت تثبيت المخطط القمعي معه الأساس (Foundation) ونواة الرسم (Chart Core) ونواة الأقطاب (Polar Core) لحركة الظهور ونواة المخطط القمعي (Funnel Chart Core)، وهي ملف صغير `lib/okui/funnel-chart-core.ts` فيه مسارات المراحل، ويضيف `motion`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد هو `funnel-chart.tsx`.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import { FunnelChart } from "@/components/okui/funnel-chart";
+
+const data = [
+  { label: "Visitors", value: 12400, displayValue: "12.4k" },
+  { label: "Leads", value: 6800, displayValue: "6.8k" },
+  { label: "Qualified", value: 3200, displayValue: "3.2k" },
+  { label: "Proposals", value: 1500, displayValue: "1.5k" },
+  { label: "Closed", value: 620, displayValue: "620" },
+];
+
+export default function SalesFunnel() {
+  return (
+    <FunnelChart
+      data={data}
+      color="var(--chart-1)"
+      layers={3}
+      aria-label="Sales pipeline from visitors to closed deals"
+    />
+  );
+}
+```
+
+يملأ المخطط عرض صندوقه، ويتبع ارتفاعه نسبة العرض إلى الارتفاع: `2.2 / 1` للقمع الأفقي و`1 / 1.8` للرأسي. مرّر فوق مرحلة أو انتقل إليها بلوحة المفاتيح فتكبر وتخفت البقية.
+
+وتتبع الألوان بقية المخططات: يغلبها `--ok-series-1` إلى `--ok-series-5` في CSS، و`chart-1` إلى `chart-5` أو `var(--chart-N)` في لون مرحلة أو تدرّجها تسمّي تلك السلاسل، فتبقى ظاهرة في الصفحة الفاتحة والداكنة في كل سمة.
+
+## مرجع الواجهة {/* #api */}
+
+### FunnelChart {/* #api-funnel-chart */}
+
+<PropsTable>
+
+| الخاصية            | النوع                                                                    | الافتراضي                   | الوصف                                                                                                                                                   |
+| ------------------ | ------------------------------------------------------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`             | `FunnelStage[]`                                                          | لا شيء                      | المراحل بالترتيب. الأولى هي 100% من القمع.                                                                                                              |
+| `aria-label`       | `string`                                                                 | لا شيء                      | اسم المخطط. هذه أو `aria-labelledby` مطلوبة.                                                                                                            |
+| `orientation`      | `"horizontal" \| "vertical"`                                             | `"horizontal"`              | `horizontal` يجري مع اتجاه القراءة، و`vertical` من أعلى إلى أسفل.                                                                                       |
+| `color`            | `string`                                                                 | لا شيء                      | لون واحد لكل المراحل، أي لون CSS. و`chart-1` إلى `chart-5` أو `var(--chart-N)` هي ألوان السلاسل. الافتراضي أول ألوان السلاسل. ولون المرحلة نفسها يغلبه. |
+| `palette`          | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | لا شيء                      | تسمية لوحة ألوان تعطي كل مرحلة لون موضعها فيها.                                                                                                         |
+| `colors`           | `string[]`                                                               | لا شيء                      | ألوانك للمراحل حسب الموضع. تغلب `palette`، ويغلبها `color`.                                                                                             |
+| `layers`           | `number`                                                                 | `3`                         | عدد حلقات الهالة المتحدة المركز في كل مرحلة.                                                                                                            |
+| `edges`            | `"curved" \| "straight"`                                                 | `"curved"`                  | حواف المراحل.                                                                                                                                           |
+| `gap`              | `number`                                                                 | `4`                         | المسافة بين المراحل بالبكسل.                                                                                                                            |
+| `staggerDelay`     | `number`                                                                 | `0.12`                      | الفاصل بين ظهور مرحلتين بالثواني.                                                                                                                       |
+| `enterTransition`  | `Transition`                                                             | انتقال مدته 1100 مللي ثانية | انتقال ظهور كل مرحلة، نابض أو انتقال زمني على `cubic-bezier(0.85, 0, 0.15, 1)` افتراضيًا.                                                                |
+| `showPercentage`   | `boolean`                                                                | `true`                      | تُظهر نصيب كل مرحلة في حبّة.                                                                                                                              |
+| `showValues`       | `boolean`                                                                | `true`                      | تُظهر قيمة كل مرحلة.                                                                                                                                     |
+| `showLabels`       | `boolean`                                                                | `true`                      | تُظهر اسم كل مرحلة.                                                                                                                                      |
+| `formatPercentage` | `(pct: number) => string`                                                | نسبة مقرّبة                  | تكتب النصيب، ويأتيها من 0 إلى 100.                                                                                                                      |
+| `formatValue`      | `(value: number) => string`                                              | عدد                         | تكتب القيمة، وافتراضيًا بلغة الصفحة.                                                                                                                     |
+| `labelLayout`      | `"spread" \| "grouped"`                                                  | `"spread"`                  | `spread` يباعد بين القيمة والنسبة والاسم، و`grouped` يجمعها.                                                                                            |
+| `labelOrientation` | `"vertical" \| "horizontal"`                                             | تلقائي                      | طريقة تراصّ التسمية المجموعة: رأسية في القمع الأفقي وأفقية في الرأسي.                                                                                    |
+| `labelAlign`       | `"center" \| "start" \| "end"`                                           | `"center"`                  | موضع التسمية المجموعة في مرحلتها. في القمع الرأسي `start` هو حافة البداية من الصفحة.                                                                    |
+| `hoveredIndex`     | `number \| null`                                                         | لا شيء                      | المرحلة المضاءة، حين تقود المخطط بنفسك كما من وسيلة إيضاح.                                                                                              |
+| `onHoverChange`    | `(index: number \| null) => void`                                        | لا شيء                      | تُستدعى حين يتنقّل المؤشر أو لوحة المفاتيح بين المراحل، إذا ضُبطت `hoveredIndex`.                                                                          |
+| `grid`             | `boolean \| GridConfig`                                                  | `false`                     | أشرطة خلفية وخطوط شبكة. `true` يرسم الاثنين.                                                                                                            |
+| `renderPattern`    | `(id: string, color: string) => ReactNode`                               | لا شيء                      | نمط للحلقة الداخلية لكل مرحلة، مثل `PatternPreset` أو `DitherPattern`، بالمعرّف `id` المعطى.                                                             |
+| `animate`          | `boolean`                                                                | `true`                      | تشغّل الظهور. ولا يعمل لمن يطلب تقليل الحركة.                                                                                                            |
+| `surface`          | `boolean`                                                                | `false`                     | تعطي المخطط مظهر البطاقة. مطفأة افتراضيًا فيكون المخطط شفافًا.                                                                                            |
+| `dir`              | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`                    | تتبع الصفحة.                                                                                                                                            |
+| `locale`           | `string`                                                                 | الصفحة                      | لغة الأعداد والنسب.                                                                                                                                     |
+| `className`        | `string`                                                                 | لا شيء                      | فئة للصندوق الذي يُرسم فيه القمع.                                                                                                                        |
+| `style`            | `CSSProperties`                                                          | لا شيء                      | أنماط لذلك الصندوق. و`aspectRatio` هنا تحل محل الافتراضية: `2.2 / 1` أفقيًا و`1 / 1.8` رأسيًا.                                                            |
+
+</PropsTable>
+
+### FunnelStage {/* #api-funnel-stage */}
+
+<PropsTable>
+
+| الخاصية        | النوع                                           | الوصف                                |
+| -------------- | ----------------------------------------------- | ------------------------------------ |
+| `label`        | `string`                                        | اسم المرحلة.                         |
+| `value`        | `number`                                        | القيمة. تُعدّ المرحلة الأولى 100%.     |
+| `displayValue` | `string`                                        | ما تقوله المرحلة بدل القيمة المنسّقة. |
+| `color`        | `string`                                        | يغلب لون المخطط في هذه المرحلة.      |
+| `gradient`     | `{ offset: string \| number; color: string }[]` | تدرّج خطي على امتداد هذه المرحلة.     |
+
+</PropsTable>
+
+### GridConfig {/* #api-grid-config */}
+
+حين تكون `grid` كائنًا تُقرأ هذه الخيارات.
+
+<PropsTable>
+
+| الخاصية       | النوع     | الافتراضي             | الوصف                             |
+| ------------- | --------- | --------------------- | --------------------------------- |
+| `bands`       | `boolean` | `true`                | أشرطة متناوبة خلف كل مرحلة ثانية. |
+| `bandColor`   | `string`  | `"var(--muted)"`      | لون الأشرطة.                      |
+| `lines`       | `boolean` | `true`                | خط شبكة في كل فراغ.               |
+| `lineColor`   | `string`  | `"var(--chart-grid)"` | لون الخطوط.                       |
+| `lineOpacity` | `number`  | `1`                   | عتمة الخطوط.                      |
+| `lineWidth`   | `number`  | `1`                   | عرض الخطوط بالبكسل.               |
+
+</PropsTable>
+
+## مثال الاستخدام {/* #usage-example */}
+
+بيانات قسم الاستخدام: خمس مراحل بلون واحد وثلاث حلقات.
+
+<ComponentPreview name="funnel-chart/usage" />
+
+## المخطط القمعي {/* #legend */}
+
+حلقات هالة متعددة وتمرير ووسيلة إيضاح تشارك المرحلة المضاءة.
+
+<ComponentPreview name="funnel-chart/legend" />
+
+## رأسي {/* #vertical */}
+
+الاتجاه الرأسي: يجري المسار من أعلى إلى أسفل.
+
+<ComponentPreview name="funnel-chart/vertical" />
+
+## رأسي بحواف مستقيمة وشبكة {/* #vertical-straight-grid */}
+
+اتجاه رأسي وحواف مستقيمة وخطوط شبكة معًا.
+
+<ComponentPreview name="funnel-chart/vertical-straight-grid" />
+
+## حواف مستقيمة {/* #straight-edges */}
+
+حواف هندسية حادة بدل المنحنيات الناعمة.
+
+<ComponentPreview name="funnel-chart/straight-edges" />
+
+## لون لكل مرحلة {/* #segment-colors */}
+
+تأخذ كل مرحلة لونها من ألوان المخطط.
+
+<ComponentPreview name="funnel-chart/segment-colors" />
+
+## مراحل متدرّجة {/* #gradients */}
+
+تدرجات خطية من لون إلى الذي يليه.
+
+<ComponentPreview name="funnel-chart/gradients" />
+
+## تعبئة بنمط {/* #pattern */}
+
+نمط خطوط مائلة على الحلقة الداخلية عبر `renderPattern`.
+
+<ComponentPreview name="funnel-chart/pattern" />
+
+## تسميات مجموعة {/* #grouped-labels */}
+
+تسميات متراصّة في مجموعة واحدة.
+
+<ComponentPreview name="funnel-chart/grouped-labels" />
+
+## خلفية بشبكة {/* #grid */}
+
+أشرطة متناوبة وخطوط شبكة لمقارنة أسهل.
+
+<ComponentPreview name="funnel-chart/grid" />
+
+## تنقيط {/* #dither */}
+
+لب كل مرحلة نقش تنقيط مسطح بلونها، مع حلقات خارجية مصمتة. تأخذ `renderPattern` معرّف كل مرحلة ولونها، ويملأ النمط الحلقة الداخلية.
+
+<ComponentPreview name="funnel-chart/dither" />
+
+## التحويل {/* #conversion */}
+
+أسماء وقيم فقط: تُنسَّق القيم ويأتي اللون من السمة.
+
+<ComponentPreview name="funnel-chart/conversion" />
+
+## التنسيق {/* #formatting */}
+
+تكتب `formatValue` و`formatPercentage` الأرقام بطريقتك.
+
+<ComponentPreview name="funnel-chart/formatting" />
+
+## لوحة الألوان {/* #palette */}
+
+تسمية `palette` تعطي كل مرحلة لون موضعها فيها.
+
+<ComponentPreview name="funnel-chart/palette" />
+
+## الحركة {/* #motion */}
+
+تقبل `enterTransition` نابضًا أو انتقالًا زمنيًا، وتباعد `staggerDelay` بين المراحل.
+
+<ComponentPreview name="funnel-chart/motion" />
+
+## ثابت {/* #static */}
+
+ترسم `animate={false}` القمع دفعة واحدة. ويُرسم دفعة واحدة أيضًا لمن يطلب تقليل الحركة.
+
+<ComponentPreview name="funnel-chart/static" />
+
+## داخل بطاقة {/* #in-card */}
+
+لا خلفية للمخطط ولا حد ولا حشو خاص به، فيأخذ ما في البطاقة.
+
+<ComponentPreview name="funnel-chart/in-card" />
+
+## السطح {/* #surface */}
+
+تعطي `surface` المخطط مظهر البطاقة بمظهر حقول الصفحة.
+
+<ComponentPreview name="funnel-chart/surface" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+المخطط مجموعة بالاسم الذي تعطيه، وفيه محطة تنقّل واحدة. رسمه مخفيّ عن التقنيات المساعدة ويحلّ محلّه ما يحتاجه الشخص: جملة تقول كم مرحلة فيه، وكيف يتحرك بالمفاتيح، وإعلان مهذّب عن كل مرحلة يصل إليها بموضعها وقيمتها ونصيبها، وجدول بصف لكل مرحلة. ومع تقليل الحركة يُرسم القمع دفعة واحدة وتكبر المرحلة بلا نابض.
+
+| المفتاح                   | الفعل                                                                                                    |
+| ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `Tab`                     | يدخل المخطط ويقف على المرحلة الأولى.                                                                     |
+| `ArrowRight`, `ArrowLeft` | المرحلة التالية والسابقة في القمع الأفقي. التالية هي اليسرى في الصفحة من اليمين لليسار واليمنى في غيرها. |
+| `ArrowDown`, `ArrowUp`    | المرحلة التالية والسابقة في القمع الرأسي.                                                                |
+| `Home`, `End`             | المرحلة الأولى والأخيرة.                                                                                 |
+| `Escape`                  | يمسح التركيز.                                                                                            |
+
+## الاتجاه من اليمين لليسار {/* #rtl */}
+
+لا شيء تضبطه. في الصفحة من اليمين لليسار يبدأ القمع الأفقي من الحافة اليمنى ويضيق نحو اليسار، وتنعكس مراحله وظهوره وتدرجاته وأشرطته وخطوط شبكته، ويكون سهم التالي هو الأيسر. والقمع الرأسي متماثل فتتبدّل جهة تسمياته فقط. اضبط `dir` لفرض اتجاه. وتُكتب الأعداد والنسب بلغة الصفحة بالأرقام الغربية.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### متى أستعمل المخطط القمعي؟ {/* #faq-1 */}
+
+استعمله حين تمرّ المجموعة نفسها بخطوات مرتبة وتريد أن ترى أين تتقلّص: زيارات ثم اشتراكات ثم مشتريات، أو طلبات ثم مقابلات ثم تعيينات. وإذا انقسمت المجموعات على عدة مسارات فمخطط سانكي أوضح.
+
+### أي قيمة هي 100%؟ {/* #faq-2 */}
+
+الأولى. تُرسم كل مرحلة أخرى وتُسمّى بنصيبها من القيمة الأولى، فأعط المراحل بترتيب المسار.
+
+### هل يعمل بالعربية؟ {/* #faq-3 */}
+
+نعم. في الصفحة من اليمين لليسار يجري القمع الأفقي من اليمين إلى اليسار، وتتبعه التسميات ولوحة المفاتيح، وتُكتب الأعداد بلغة الصفحة.
+
+### هل أستطيع قيادة التمرير من وسيلة إيضاح؟ {/* #faq-4 */}
+
+نعم. أعط المخطط ووسيلة الإيضاح `hoveredIndex` و`onHoverChange` نفسيهما، كما يفعل مثال المخطط القمعي مع وسيلة الإيضاح.

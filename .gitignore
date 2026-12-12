@@ -165,3 +165,6 @@ test-results
 
 # P02 install harness: generated host projects
 /tests/hosts/.work
+
+# Reference material captured while porting charts: local only, never shipped
+/research/

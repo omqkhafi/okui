@@ -18,6 +18,7 @@
       "@/lib/okui/*": ["./registry/okui/lib/*"],
       "@/components/okui/*": ["./registry/okui/components/*"],
       "@/hooks/okui/*": ["./registry/okui/hooks/*"],
+      "@/docs/outcome": ["./app/_components/mdx/outcome.tsx"],
       "@/lib/utils": ["./app/_lib/utils.ts"]
     },
     "types": ["bun"],
@@ -34,5 +35,5 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "public/r", ".next", "tests/hosts/.work"]
+  "exclude": ["node_modules", "public/r", ".next", "tests/hosts/.work", "research"]
 }

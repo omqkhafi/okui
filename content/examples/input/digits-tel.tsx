@@ -1,9 +1,17 @@
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputDigitsTelExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <Input type="tel" aria-label="Phone" placeholder="Type ٠١٢٣ or 0123" />
+      <Input
+        onValueChange={outcome} // @outcome
+        fullWidth
+        type="tel"
+        aria-label="Phone"
+        placeholder="Type ٠١٢٣ or 0123"
+      />
     </div>
   );
 }

@@ -1,0 +1,392 @@
+---
+title: Gauge Chart
+description: A Gauge Chart shows one value against a range as a dial of notches, a solid arc or a wedge, or as a linear track, with a ruler, needle, zones, progress ring, dots, glow and a figure in the middle, is read as a meter by screen readers, and sweeps the other way round in an Arabic page.
+kind: component
+group: components
+order: 39.481
+category: charts
+status: beta
+item: gauge-chart
+example: gauge-chart/overview
+related:
+  - /docs/components/ring-chart
+  - /docs/components/radial-chart
+  - /docs/components/meter
+---
+
+## Usage {/* #usage */}
+
+A Gauge Chart shows a single value against a range: a score, a quota, a speed. It draws notches round an arc (the default) or along a horizontal track (`orientation="linear"`). For a plain bar with a label and a value, a [Meter](/docs/components/meter) is lighter; for several values that each have a maximum, use a [Ring Chart](/docs/components/ring-chart).
+
+Installing Gauge Chart also installs Foundation, Chart Core, Gauge Chart Core, Polar Core and Polar Stat, and adds `motion`. Gauge Chart Core is the geometry of the notches and the layers, and Polar Stat is the figure whose digits roll. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Gauge } from "@/components/okui/gauge-chart";
+
+export function RevenueGauge() {
+  return (
+    <Gauge
+      value={66}
+      centerValue={428_000}
+      spacing={25}
+      inactiveFillOpacity={0.4}
+      defaultLabel="ARR run rate"
+      formatOptions={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+    />
+  );
+}
+```
+
+`value` is the fill level, from 0 to 100. `centerValue` is the figure in the label, often the same story or a related one; without it the gauge is a track only. Without `width` and `height` a gauge fills its box: a dial is at least 300 px wide by default (`minWidth`) and keeps a 21 by 16 shape up to 560 px, and a linear gauge is as wide as its box and `linearHeight` (24 px) high.
+
+### Linear gauge {/* #linear */}
+
+A track with no label:
+
+<ComponentPreview name="gauge-chart/linear" />
+
+With the figure below, in the middle. `labelPlacement` puts it at the `top` (default), the `bottom`, the `start` or the `end`, and `labelAlign` places it along the track at `start`, `center` or `end`. A linear gauge draws rectangular notches by default; pass `uniformWidth={false}` for tapered ticks.
+
+<ComponentPreview name="gauge-chart/linear-label" />
+
+## Dial features {/* #dial */}
+
+Everything below belongs to the dial: a linear gauge ignores these props. The layers compose freely. Rings, zone bands and an outside ruler claim space from the outside in and the track shrinks to make room, so you can stack them without tuning radii by hand.
+
+### Animation {/* #animation */}
+
+On mount the track (and ruler) fades in, then the fill sweeps from 0 to `value` on a spring with no bounce: the notches light up in order as the sweep passes them, the ruler ticks brighten, and the needle, sector, ring and dots ride the same motion value. When `value` changes the sweep goes on from where it is, keeping its speed, instead of starting again from zero. For people who ask for less motion the gauge is drawn at its value at once.
+
+- `enterTransition`: any motion `Transition` for the sweep. The default is `{ type: "spring", visualDuration: 0.9, bounce: 0 }`.
+- `enterStaggerScale`: scales the short delay before the sweep starts (held between 0.25 and 2.5).
+- Replay: change the gauge's `key` to mount it again and play the entrance once more.
+
+<ComponentPreview name="gauge-chart/animation" />
+
+### Arc styles {/* #arc-styles */}
+
+`arcStyle` picks how the track is drawn: separate `notches` (default), one rounded `solid` stroke, thickness set by `arcThickness` as a fraction of the size (default `0.035`), or `none`, which lets a sector, progress ring or dots carry the value. With `solid`, `activeFill` and `inactiveFill` color the fill and track, and `useGradient` paints a ramp from the start to the end (`activeGradient`, or the first to the fifth color of the palette).
+
+<ComponentPreview name="gauge-chart/arc-styles" />
+
+### Ruler {/* #ruler */}
+
+`ruler` adds a scale. `true` draws 50 intervals with a major tick every 5 inside the track, and the ticks brighten as the fill passes them (`highlightActive`). Pass an object to move it outside, change the tick counts, lengths, gap and color, or add labels: `true` or `"majors"` labels every major tick, `"ends"` only the first and last, and an object sets the domain of the labels (`min` and `max`, 0 to 100 by default), a `format` function and a `color`.
+
+<ComponentPreview name="gauge-chart/ruler" />
+
+`value` is always 0 to 100. When your reading has real units, map it, as `value={(reading / max) * 100}`, and give the labels the real domain.
+
+### Needles {/* #needles */}
+
+`needle` adds a pointer that sweeps with the fill. `true` is the gradient needle; pass a variant name for the others, or an object for full control: `color`, `width` (stroke width for `line` and `gradient`, base width for `triangle` and `polygon`), `length` (a fraction of the reach; the default `0.55` floats the needle clear of the figure, `1` runs from the center) and `pivot` to draw a cap at the center.
+
+<ComponentPreview name="gauge-chart/needles" />
+
+`tip` sets where the needle ends: just inside the track (`inner`, default), at the track's outer edge (`outer`), or past the outermost layer, ring, zone band or outside ruler (`edge`).
+
+<ComponentPreview name="gauge-chart/needle-tip" />
+
+### Zones {/* #zones */}
+
+`zones` marks colored ranges on the 0 to 100 scale (`{ from, to, color }[]`, later zones win where they overlap). `zoneDisplay` chooses how they are drawn: `band` (default), a thin arc round the track; `fill`, where the lit notches or solid fill take the zone's color; or `both`. A screen reader hears the ranges, and which one the value is in.
+
+<ComponentPreview name="gauge-chart/zones" />
+
+### Sectors {/* #sectors */}
+
+`sector` fills the wedge from the start angle to the value. The default `conic` gradient brightens toward the leading edge (drawn as a CSS `conic-gradient` layer behind the SVG), `radial` brightens toward the rim, and `none` paints a flat `color`, which can be any SVG paint, such as `url(#id)` from a `PatternPreset` child. `opacity` is the peak opacity (default `0.85`) and `innerRadius`, a fraction of the sector's radius, hollows the middle. With `centerDisc` the sector starts at the edge of the disc.
+
+<ComponentPreview name="gauge-chart/sectors" />
+
+The ids of patterns are shared by the whole page: build one for each gauge with `useId()` when the same gauge can appear twice. The pattern comes from the Patterns item (`@okui/patterns`).
+
+### Progress ring {/* #progress-ring */}
+
+`progressRing` draws a thin ring just outside the track: the value in `color` (the first series color by default) and the rest in `trackColor` at `trackOpacity`. `width` and `gap` are fractions of the size.
+
+<ComponentPreview name="gauge-chart/progress-ring" />
+
+### Progress dots {/* #dots */}
+
+`dots` fills the inside of the dial with concentric rings of dots that light up to the value. Set `rings`, `spacing` (a fraction of the size, also the gap between rings), the dot `radius` in px, `color`, `dimOpacity` and `litOpacity`, and `fadeInward`, which fades the rings toward the center.
+
+<ComponentPreview name="gauge-chart/dots" />
+
+### Glow {/* #glow */}
+
+`glow` adds a soft bloom round the fill: the lit notches, the solid arc and the progress ring. `blur` is the radius in px (default `6`) and `intensity` the strength from 0 to 1 (default `0.8`). It reads best on dark surfaces with a saturated `activeFill`.
+
+<ComponentPreview name="gauge-chart/glow" />
+
+### Center disc {/* #center-disc */}
+
+`centerDisc` draws a ringed disc behind the figure: `radius` (a fraction of the size, default `0.19`), `fill` (the page background), `stroke`, `strokeOpacity` and `strokeWidth` in px. It sits above the sectors and needles, so a short needle goes under it and a sector starts at its edge.
+
+<ComponentPreview name="gauge-chart/center-disc" />
+
+## Notches and paints {/* #notches */}
+
+What the notches and the sector can look like.
+
+### Notch corners {/* #notch-corners */}
+
+`notchCornerRadius` runs from a light fillet to an almost round notch, and `notchLengthPercent` sets how deep the notches are.
+
+<ComponentPreview name="gauge-chart/notch-corners" />
+
+### Sweeps {/* #sweeps */}
+
+A few wide-set notches on half a circle, turned three ways with `startAngle` and `endAngle`.
+
+<ComponentPreview name="gauge-chart/sweeps" />
+
+### Two gradients {/* #dual-gradients */}
+
+`activeGradient` and `inactiveGradient` give the lit notches and the track a ramp each, with `useGradient`.
+
+<ComponentPreview name="gauge-chart/dual-gradients" />
+
+### Patterned fill {/* #pattern-fill */}
+
+A pattern preset as `activeFill` over a dim, solid track.
+
+<ComponentPreview name="gauge-chart/pattern-fill" />
+
+### Dither {/* #dither */}
+
+A flat dithered tone as the paint of the sector. A gauge draws around the middle of its box, so use a flat tone here rather than a radial ramp.
+
+<ComponentPreview name="gauge-chart/dither" />
+
+## Recipes {/* #recipes */}
+
+Dashboard cards with a dial that puts the layers together.
+
+### Dashboard dial {/* #dashboard-dial */}
+
+Fine notches with a scale inside them and a line needle; the ticks light up behind the fill.
+
+<ComponentPreview name="gauge-chart/dashboard-dial" />
+
+### Fan duty {/* #fan-duty */}
+
+A solid arc, an outside ruler with labels at the ends, a red zone band and a short line needle just inside the track.
+
+<ComponentPreview name="gauge-chart/fan-duty" />
+
+### Speedometer {/* #speedometer */}
+
+Dense glowing notches that turn red past the zone, an outside ruler that stays dim (`highlightActive: false`) and progress dots behind the fill. The reading in km/h is mapped onto 0 to 100.
+
+<ComponentPreview name="gauge-chart/speedometer" />
+
+### Throughput dial {/* #throughput */}
+
+No track: a conic sector, a thin progress ring, a ruler inside labelled in real units (0 to 800 tonnes), a triangle needle reaching the outer edge and a disc round the reading.
+
+<ComponentPreview name="gauge-chart/throughput" />
+
+### Progress dots {/* #uptime */}
+
+No notches: seven rings of dots light up to the score inside a thin progress ring.
+
+<ComponentPreview name="gauge-chart/uptime" />
+
+### Live load dial {/* #live-load */}
+
+A solid arc with traffic-light zones. Each new sample sweeps on from where the dial is.
+
+<ComponentPreview name="gauge-chart/live-load" />
+
+## Label placement {/* #label-placement */}
+
+The figure of a linear gauge on each side of its track. `start` and `end` follow the direction of the page.
+
+<ComponentPreview name="gauge-chart/label-placement" />
+
+## Colors {/* #colors */}
+
+A gauge takes the first series color: the chart's `colors` by place, then its `palette`, `theme` by default, with `--ok-series-1` in CSS before the palette. `useGradient` runs to the fifth color. `activeFill` and `inactiveFill` set any color or paint, and `activeGradient` and `inactiveGradient` are pairs of `#rrggbb` colors spread along the notches.
+
+<ComponentPreview name="gauge-chart/colors" />
+
+## Surface {/* #surface */}
+
+A gauge is transparent and takes the page behind it. `surface` gives it the look of a Card, in the look of the page's fields.
+
+<ComponentPreview name="gauge-chart/surface" />
+
+## API reference {/* #api */}
+
+### Gauge {/* #api-gauge */}
+
+<PropsTable>
+
+| Prop                                       | Type                                                                     | Default                     | Description                                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------------ | --------------------------- | --------------------------------------------------------------------------- |
+| `value`                                    | `number`                                                                 | none                        | The fill level, 0 to 100.                                                   |
+| `orientation`                              | `"arc" \| "linear"`                                                      | `"arc"`                     | A dial, or a horizontal track of notches.                                   |
+| `centerValue`                              | `number`                                                                 | none                        | The figure in the label. Without it there is no label.                      |
+| `defaultLabel`                             | `string`                                                                 | `"Total"`                   | The words under the figure.                                                 |
+| `formatOptions`                            | `ChartStatFlowFormat`                                                    | no decimals                 | The number format of the figure.                                            |
+| `prefix`, `suffix`                         | `string`                                                                 | none                        | Text before and after the figure.                                           |
+| `labelPlacement`                           | `"top" \| "bottom" \| "start" \| "end"`                                  | `"top"`                     | Where the label of a linear gauge goes. A dial writes in the middle.        |
+| `labelAlign`                               | `"start" \| "center" \| "end"`                                           | `"start"`                   | The label's place along a linear track.                                     |
+| `totalNotches`                             | `number`                                                                 | `40`                        | The number of notches.                                                      |
+| `spacing`                                  | `number`                                                                 | `25`                        | The percentage of the track that is gaps.                                   |
+| `notchLengthPercent`                       | `number`                                                                 | `100`                       | The depth of a notch, from 5 to 100.                                        |
+| `notchWidthPercent`                        | `number`                                                                 | `80`                        | Linear only: the width of a notch as a share of its slot.                   |
+| `notchCornerRadius`                        | `number`                                                                 | `0`                         | The fillet of a notch's corners in px; a large one makes a capsule.         |
+| `uniformWidth`                             | `boolean`                                                                | dial `false`, linear `true` | Rectangular notches, not tapered ones.                                      |
+| `startAngle`, `endAngle`                   | `number`                                                                 | `135`, `405`                | The sweep of a dial in degrees, clockwise from 3 o'clock.                   |
+| `linearHeight`                             | `number`                                                                 | `24`                        | The height of a linear track in px.                                         |
+| `useGradient`                              | `boolean`                                                                | `false`                     | A color ramp across the notches, or along a solid arc.                      |
+| `activeGradient`                           | `[string, string]`                                                       | the palette's ramp          | `#rrggbb` colors for the lit notches when `useGradient` is set.             |
+| `inactiveGradient`                         | `[string, string]`                                                       | as `activeGradient`         | `#rrggbb` colors for the other notches.                                     |
+| `activeFill`, `inactiveFill`               | `string`                                                                 | series color, grid color    | A color, `chart-1` to `chart-5`, or `url(#id)`.                             |
+| `activeFillOpacity`, `inactiveFillOpacity` | `number`                                                                 | `1`, `0.8`                  | The opacity of the lit and the other notches.                               |
+| `arcStyle`                                 | `"notches" \| "solid" \| "none"`                                         | `"notches"`                 | How the track of a dial is drawn.                                           |
+| `arcThickness`                             | `number`                                                                 | `0.035`                     | The thickness of a solid arc as a fraction of the size.                     |
+| `ruler`                                    | `boolean \| GaugeRulerOptions`                                           | none                        | Scale ticks and labels.                                                     |
+| `needle`                                   | `boolean \| GaugeNeedleVariant \| GaugeNeedleOptions`                    | none                        | A pointer; `true` is `"gradient"`.                                          |
+| `zones`                                    | `GaugeZone[]`                                                            | none                        | Colored ranges on the scale.                                                |
+| `zoneDisplay`                              | `"band" \| "fill" \| "both"`                                             | `"band"`                    | How the zones are drawn.                                                    |
+| `sector`                                   | `boolean \| GaugeSectorOptions`                                          | none                        | A wedge from the start to the value.                                        |
+| `progressRing`                             | `boolean \| GaugeProgressRingOptions`                                    | none                        | A thin value ring round the track.                                          |
+| `dots`                                     | `boolean \| GaugeDotsOptions`                                            | none                        | Rings of dots that light up to the value.                                   |
+| `glow`                                     | `boolean \| GaugeGlowOptions`                                            | none                        | A soft glow on the fill.                                                    |
+| `centerDisc`                               | `boolean \| GaugeCenterDiscOptions`                                      | none                        | A ringed disc behind the figure.                                            |
+| `enterTransition`                          | `Transition`                                                             | spring, no bounce           | The motion of the sweep.                                                    |
+| `enterStaggerScale`                        | `number`                                                                 | `1`                         | Scales the delay before the sweep.                                          |
+| `colors`                                   | `string[]`                                                               | none                        | Your colors by place; the first fills the gauge. They win over `palette`.   |
+| `palette`                                  | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`                   | The colors of a gauge without `colors` or `activeFill`.                     |
+| `dir`                                      | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`                    | Follows the page. A right-to-left gauge is the mirror image.                |
+| `locale`                                   | `string`                                                                 | the page                    | The language of the numbers.                                                |
+| `surface`                                  | `boolean`                                                                | `false`                     | The look of a Card round the gauge.                                         |
+| `aria-label`                               | `string`                                                                 | the label                   | The name of the meter. This, `aria-labelledby` or a `centerValue` names it. |
+| `width`, `height`                          | `number`                                                                 | the box                     | A fixed size in px.                                                         |
+| `minWidth`                                 | `number`                                                                 | dial `300`, linear `200`    | The least width of a gauge that fills its box.                              |
+| `className`                                | `string`                                                                 | none                        | Classes for the root.                                                       |
+| `children`                                 | `ReactNode`                                                              | none                        | Definitions for the drawing, such as a pattern or a `linearGradient`.       |
+
+</PropsTable>
+
+Sizes given as a fraction of the size are of the smaller of the gauge's width and height, so a dial scales cleanly. Every option type is exported from the component's file.
+
+### GaugeRulerOptions {/* #api-ruler */}
+
+<PropsTable>
+
+| Option                       | Type                                                      | Default         | Description                            |
+| ---------------------------- | --------------------------------------------------------- | --------------- | -------------------------------------- |
+| `position`                   | `"inside" \| "outside"`                                   | `"inside"`      | Inside the track, or round it.         |
+| `ticks`                      | `number`                                                  | `50`            | Intervals along the sweep.             |
+| `majorEvery`                 | `number`                                                  | `5`             | Every Nth tick is a major one.         |
+| `color`                      | `string`                                                  | text color      | The color of the ticks.                |
+| `majorLength`, `minorLength` | `number`                                                  | `0.05`, `0.028` | Tick lengths as fractions of the size. |
+| `gap`                        | `number`                                                  | `0.028`         | The gap to the track.                  |
+| `highlightActive`            | `boolean`                                                 | `true`          | Brighten ticks up to the value.        |
+| `labels`                     | `boolean \| "majors" \| "ends" \| GaugeRulerLabelOptions` | none            | Numbers; `true` is `"majors"`.         |
+
+</PropsTable>
+
+`GaugeRulerLabelOptions` has `show` (`"majors"` or `"ends"`), `min` and `max` (the domain, 0 and 100), `format` (`(value: number) => string`) and `color` (the text color at 72%).
+
+### GaugeNeedleOptions {/* #api-needle */}
+
+<PropsTable>
+
+| Option    | Type                                              | Default            | Description                                                         |
+| --------- | ------------------------------------------------- | ------------------ | ------------------------------------------------------------------- |
+| `variant` | `"line" \| "gradient" \| "triangle" \| "polygon"` | `"gradient"`       | A rounded stroke, a stroke fading in, a triangle or a slim diamond. |
+| `color`   | `string`                                          | text color         | The color of the needle.                                            |
+| `width`   | `number`                                          | `2.5` `4` `10` `8` | The width in px for each variant, in the order above.               |
+| `length`  | `number`                                          | `0.55`             | A fraction of the reach; `1` runs from the center.                  |
+| `pivot`   | `boolean`                                         | `false`            | A cap at the center.                                                |
+| `tip`     | `"inner" \| "outer" \| "edge"`                    | `"inner"`          | Where the tip ends.                                                 |
+
+</PropsTable>
+
+### Zones, sector, ring, dots, glow and disc {/* #api-layers */}
+
+```tsx
+type GaugeZone = { from: number; to: number; color: string };
+type GaugeSectorOptions = {
+  gradient?: "conic" | "radial" | "none"; // "conic"
+  color?: string; // the series color
+  opacity?: number; // 0.85
+  innerRadius?: number; // 0
+};
+type GaugeProgressRingOptions = {
+  color?: string; // the series color
+  trackColor?: string; // muted text
+  trackOpacity?: number; // 0.35
+  width?: number; // 0.01 of the size
+  gap?: number; // 0.022 of the size
+};
+type GaugeDotsOptions = {
+  rings?: number; // 5
+  spacing?: number; // 0.03 of the size
+  radius?: number; // 1.6 px
+  color?: string; // the series color
+  dimOpacity?: number; // 0.12
+  litOpacity?: number; // 0.9
+  fadeInward?: boolean; // true
+};
+type GaugeGlowOptions = { blur?: number; intensity?: number }; // 6 px, 0.8
+type GaugeCenterDiscOptions = {
+  radius?: number; // 0.19 of the size
+  fill?: string; // page background
+  stroke?: string; // text color
+  strokeOpacity?: number; // 0.75
+  strokeWidth?: number; // 3 px
+};
+```
+
+## Theming {/* #theming */}
+
+The track that is not lit takes the grid color of the chart, `--chart-grid`, which is `--border` by default. The fill, sectors, rings and dots take the first series color, `--ok-series-1`, which is mixed from the theme's `--chart-1` by default, so a base or an accent you chose colors the gauge. The ruler, the needle and the disc ring take `--chart-foreground` and the disc fill `--chart-background`, so a dial follows light and dark.
+
+## Accessibility {/* #accessibility */}
+
+- The gauge is a meter: a screen reader hears its name, its value from 0 to 100, the figure with its words and, with zones, the zone the value is in. The drawing is hidden from it.
+- The name is `aria-label` or `aria-labelledby`, else the label under the figure. A gauge with none of these is called "Gauge" and warns in development.
+- When the value changes, it is announced politely.
+- A gauge has nothing to press or move, so it takes no Tab stop.
+- The sweep, the track's fade and the roll of the digits do not run for people who ask for less motion.
+- Zone colors are not the only mark: the ranges are written out for a screen reader. For sighted readers, label the ruler or add your own key.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the drawing is mirrored: the dial starts at the lower right and sweeps counter-clockwise, its needle turns with it, the ruler labels count from the right, a linear track fills from the right and `start` and `end` of its label swap sides. Text stays upright, and numbers are written in the language of the page, with Western digits. Set `dir` to force a direction.
+
+## FAQ {/* #faq */}
+
+### When should I use a Gauge Chart? {/* #faq-1 */}
+
+When one reading against a range deserves a picture of its own, such as a score, a quota or a speed. For a plain bar with a label, a Meter is lighter, and for several values with their own maximum a Ring Chart reads better.
+
+### How do I show a value that is not from 0 to 100? {/* #faq-2 */}
+
+Map it to 0 to 100 for the value, pass the real figure as the center value, and give the ruler labels a minimum and a maximum in your own units.
+
+### How do I replay the entrance? {/* #faq-3 */}
+
+Change the key of the gauge. It mounts again and sweeps from zero. Changing only the value sweeps on from where the gauge is.
+
+### Does it work with a screen reader? {/* #faq-4 */}
+
+Yes. It is a meter with a name and a value, its zones are written out, and a change of value is announced.
+
+### How does it work in an Arabic page? {/* #faq-5 */}
+
+The drawing is mirrored, so the sweep and the needle run in the reading direction. The labels and the figure stay upright.
+
+### How do I change the colors? {/* #faq-6 */}
+
+Pass colors or a palette to change the series color, or active and inactive fills for any color, gradient or pattern of your own.

@@ -14,19 +14,19 @@ Components install into the user's project at `components/okui/<name>.tsx`, neve
 
 One Next.js app (App Router, run on Bun) that is both the docs site and the registry host. No monorepo.
 
-| Path                                           | Purpose                                                                           |
-| ---------------------------------------------- | --------------------------------------------------------------------------------- |
-| `registry.json`                                | Registry index (shadcn schema). Valid with zero items.                            |
-| `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                          |
-| `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                        |
-| `app/`                                         | The Next.js app (docs site + registry host).                                      |
-| `content/<locale>/`, `content/examples/`       | Docs pages as MDX (`en`, `ar`, same structure) and live example TSX files.        |
-| `docs/`                                        | Design documents. Do not edit unless the step says so.                            |
-| `scripts/`, `scripts/ci/`                      | Repo tooling run by Bun (`registry:sync`); `scripts/ci/` plans CI. Never shipped. |
-| `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below).        |
-| `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.            |
-| `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited.        |
-| `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.            |
+| Path                                           | Purpose                                                                                                             |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `registry.json`                                | Registry index (shadcn schema). Valid with zero items.                                                              |
+| `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                                                            |
+| `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                                                          |
+| `app/`                                         | The Next.js app (docs site + registry host).                                                                        |
+| `content/<locale>/`, `content/examples/`       | The home page (`index.mdx`), the docs as MDX under `docs/` (`en`, `ar`, same structure) and live example TSX files. |
+| `docs/`                                        | Design documents. Do not edit unless the step says so.                                                              |
+| `scripts/`, `scripts/ci/`                      | Repo tooling run by Bun (`registry:sync`); `scripts/ci/` plans CI. Never shipped.                                   |
+| `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below).                                          |
+| `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.                                              |
+| `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited.                                          |
+| `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.                                              |
 
 `public/r/` is git-ignored: it is derived from `registry.json` and `registry/`, so committing it would add generated diffs and stale-output risk to every PR. `bun run build` runs `registry:build` first, so every deploy and CI run produces it fresh.
 
@@ -36,22 +36,23 @@ Bun only: `bun install`, `bun run`, `bunx`. No npm, pnpm or yarn in scripts, CI 
 
 TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 
-| Script                   | What it does                                                                                               | Used by                                                    |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `bun run dev`            | Next dev server                                                                                            | Playwright, humans                                         |
-| `bun run build`          | `registry:build` then `next build`                                                                         | CI                                                         |
-| `bun run typecheck`      | `tsc --noEmit`                                                                                             | `verify`                                                   |
-| `bun run lint`           | oxlint                                                                                                     | `verify`                                                   |
-| `bun run format`         | oxfmt, writes files                                                                                        | humans                                                     |
-| `bun run format:check`   | oxfmt `--check`                                                                                            | `verify`                                                   |
-| `bun run test`           | `bun test ./tests/unit`                                                                                    | `verify`                                                   |
-| `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them; CI runs one group of hosts per job | CI jobs `hosts (<hosts>)`, gated by `hosts` (not required) |
-| `bun run test:e2e`       | Playwright with axe (builds and starts the production server); CI runs one group of spec files per job     | CI jobs `e2e (<files>)`, gated by `e2e` (not required)     |
-| `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)                                         | humans                                                     |
-| `bun run registry:sync`  | Copies `registry/okui/styles/*.css` into `registry.json` (CSS and theme)                                   | humans, after editing a style                              |
-| `bun run examples:sync`  | Writes `content/examples/<item>/index.ts`, the list pages load from                                        | humans, after adding examples                              |
-| `bun run registry:build` | `shadcn build` into `public/r/`                                                                            | `verify`, `build`                                          |
-| `bun run verify`         | typecheck, lint, format:check, test, registry:build                                                        | CI                                                         |
+| Script                   | What it does                                                                                                          | Used by                                                    |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `bun run dev`            | Next dev server                                                                                                       | Playwright, humans                                         |
+| `bun run build`          | `registry:build` then `next build`                                                                                    | CI                                                         |
+| `bun run typecheck`      | `tsc --noEmit`                                                                                                        | `verify`                                                   |
+| `bun run lint`           | oxlint                                                                                                                | `verify`                                                   |
+| `bun run format`         | oxfmt, writes files                                                                                                   | humans                                                     |
+| `bun run format:check`   | oxfmt `--check`                                                                                                       | `verify`                                                   |
+| `bun run test`           | `bun test ./tests/unit`                                                                                               | `verify`                                                   |
+| `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them; CI runs one group of hosts per job            | CI jobs `hosts (<hosts>)`, gated by `hosts` (not required) |
+| `bun run test:e2e`       | Playwright with axe (builds and starts the production server); CI runs one group of spec files per job                | CI jobs `e2e (<files>)`, gated by `e2e` (not required)     |
+| `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)                                                    | humans                                                     |
+| `bun run registry:sync`  | Copies the foundation CSS into `registry.json` and writes every theme item and `theme-neutral.css` from the generator | humans, after editing a style or the generator             |
+| `bun run colors:sync`    | Writes `app/_lib/tailwind-colors.ts` from Tailwind's `theme.css`                                                      | humans, after a Tailwind upgrade                           |
+| `bun run examples:sync`  | Writes `content/examples/<item>/index.ts`, the list pages load from                                                   | humans, after adding examples                              |
+| `bun run registry:build` | `shadcn build` into `public/r/`                                                                                       | `verify`, `build`                                          |
+| `bun run verify`         | typecheck, lint, format:check, test, registry:build                                                                   | CI                                                         |
 
 ### CI runs what a change affects
 
@@ -97,6 +98,7 @@ English only in code, docs and commits. Arabic appears only inside product strin
 - Strings come from `lib/okui/messages.ts` (`ar`, `en`), never inline English.
 - Icons: Hugeicons free pack only.
 - UI SDK is pinned to an exact version.
+- Every text field (Input and its types, Textarea, Select, date and time inputs, Date picker, Code input, Input group) takes `variant` (`outline`, `soft`, `bare`) and `focusRing` (off by default) with the same names, resolved through `useFieldLook` in `hooks/okui/use-field-look.tsx`. `tests/unit/field-look.test.tsx` lists them; a new field goes in that list.
 - No registry file path or target may contain `components/ui/` (enforced by `tests/unit/registry.test.ts`).
 
 ## Agent skills
@@ -120,11 +122,29 @@ OKUI rules win over the `shadcn` skill wherever they differ:
 - Strings come from `lib/okui/messages.ts`, never inline English.
 - Run the shadcn CLI with `bunx --bun shadcn@latest`, never `npx` or `pnpm dlx`, even where the skill says so. This repo is a registry source, not a consumer project, so the skill's project-context commands (`shadcn info`) have no `components.json` to read here.
 
+## Init and presets
+
+`shadcn init` can set a project up for OKUI. Both forms go through a registry item of type `registry:base` (`extends: "none"`, so the CLI does not install shadcn's own style):
+
+- `init` is the static item `/r/init.json`, written into `registry.json` by `bun run registry:sync` from `presetItem(DEFAULT_PRESET, { withLook: false })` (`app/_lib/preset-item.ts`). It depends on `utils` (the shadcn `cn`, the one shipped file allowed to import `clsx` and `tailwind-merge`), `foundation` and `theme-neutral`, and sets `config` (the `@okui` registry, Hugeicons) and the printed `docs`.
+- A preset is `/r/preset/<code>.json` (`app/r/preset/[code]/route.ts`), the same item built from a code and refused with 400 when the code is invalid. The CLI cannot take a bare third-party code, so the command is `init --preset <that URL>`; `@okui/init` does not resolve on a fresh project because `@okui` is not in shadcn's index.
+- The code is `app/_lib/preset-code.ts`: a version digit, a mixed-radix number, an optional tint and color part, a check character. Version `2` is version `1` with the depth opposite to the variant's own. The tables of `V1` are frozen: a new option is a new version, and `tests/unit/preset-code.test.ts` compares the tables with the Preview settings sheet so a change there fails until a version is added.
+- A preset holds the look only: shape, radius, variant, focus ring, depth, base and accent. Color mode and direction are controls of the Preview settings, not part of a preset: new codes carry 0 in their digits, older codes decode with them ignored, and Reset and Shuffle leave them alone.
+- Shape and radius go in the item's `css` field, never in `cssVars`: the CLI copies every `cssVars` key into `@theme inline` as `--key: var(--key)`. The default look of the fields is `lib/okui/look.ts` (`DEFAULT_LOOK`, read by `useFieldLook`); a preset overwrites it.
+- The item sets no `aliases`: the files carry explicit targets, and a project's own alias prefix is not known.
+- The Preview settings sheet encodes, copies and loads codes (`preset-share.tsx`); its strings are in `messages.ts`.
+- `init` replaces what `shadcn init` chose (`--force` rebuilds components.json from the CLI's defaults, so the style and menu settings reset), so the docs send a project that already ran `shadcn init` to `shadcn registry add "@okui=<template>"` instead. The short form `init @okui/init` resolves only when `@okui` is in `components.json`, `package.json` or shadcn's registry directory; it is not listed there, so the docs use the item's address.
+- The install harness has `init-fresh`, `init-src` and `init-shadcn` hosts (`INITS` in `tests/hosts/lib/hosts.ts`; the last runs over a project that ran `shadcn init`), in the CI hosts groups. They check that running init twice changes nothing but the order of CSS lines. After editing the codec or the item, run `bun run registry:sync`.
+
 ## Install harness
 
 `bun run test:hosts` builds the registry, serves `public/r` from the test process, generates Next hosts (fresh, default base, UI SDK base, Radix, each with and without `src/`, plus alias probes) into `tests/hosts/.work/` (git-ignored), runs `bunx --bun shadcn@latest add <local url>` per item, and builds each host with `bun --bun run build`. It needs network access for npm and the shadcn registry, and takes minutes. A host must declare `"@okui": "<registry>/{name}.json"` under `registries` in `components.json`, because `icon` depends on `@okui/foundation`; the harness does the same.
 
 Helpers: `lib/registry.ts` serves, `lib/hosts.ts` generates and installs, `lib/inspect.ts` snapshots and diffs files and CSS, `hosts.test.ts` holds every assertion. Env: `OKUI_HOSTS_ONLY=fresh,shadcn-base` runs a subset, `OKUI_HOSTS_CONCURRENCY` sets parallel hosts, `OKUI_HOSTS_SHADCN` and `OKUI_HOSTS_CREATE_NEXT_APP` pin tool versions (default `latest`).
+
+## Themes
+
+Themes are generated, not hand-written. `app/_lib/theme-gen.ts` builds a theme from a base (Tailwind's neutral and its tinted grays, or a tint of your own) and an accent (a Tailwind color or your own): each role keeps the lightness it has in the neutral theme, takes chroma and hue from the base, and is nudged until text has 4.5:1 and the ring and `border-strong` 3:1. The registry holds nine base items (`theme-<name>`, the full token set) and seventeen accent items (`theme-accent-<name>`, only the eleven tokens an accent owns, so a base then an accent equals what the generator shows). `registry/okui/styles/theme-neutral.css` is the generator's neutral output, which `app/globals.css` imports; `tests/unit/theme-gen.test.ts` checks the file, every base with every accent, and colors of your own. A choice that is not a preset is served by the route `app/r/theme/route.ts` from a query. Change a role in the generator, then run `bun run registry:sync`; never edit a theme item or `theme-neutral.css` by hand.
 
 ## Agent operability
 
@@ -142,14 +162,36 @@ The agent contract test that enforces these comes in a later step.
 How the docs are read by answer engines and by coding agents. All of it is generated at build time from `content/`; nothing is written per page.
 
 - `app/_lib/site.ts` holds the base URL (`https://ui.omqkhafi.dev`), the name, the description and `SAME_AS`. Everything below reads it. `SAME_AS` holds only what is certain; the owner adds other profiles by hand.
-- Markdown twins: `/<locale>/<path>.md` (`/en/components/button.md`, `/en.md`), and `Accept: text/markdown` on the page URL. `app/_lib/markdown.ts` is the only converter, shared with "Copy page". `next.config.ts` rewrites the suffix and `proxy.ts` rewrites by Accept, both to the static route `app/twin/`. Paths with an extension still skip the proxy. Negotiation by Accept is best effort for shared caches: Next keeps `Vary: Accept` on the Markdown response but drops it from prerendered HTML, so the `.md` URL and the `<link rel="alternate" type="text/markdown">` are the dependable channel.
+- Markdown twins: `/<locale>/<path>.md` (`/en/docs/components/button.md`, `/en.md`), and `Accept: text/markdown` on the page URL. `app/_lib/markdown.ts` is the only converter, shared with "Copy page". `next.config.ts` rewrites the suffix and `proxy.ts` rewrites by Accept, both to the static route `app/twin/`. Paths with an extension still skip the proxy. Negotiation by Accept is best effort for shared caches: Next keeps `Vary: Accept` on the Markdown response but drops it from prerendered HTML, so the `.md` URL and the `<link rel="alternate" type="text/markdown">` are the dependable channel.
 - `app/_lib/llms.ts` builds `/llms.txt`, `/<locale>/llms.txt` and the `llms-full.txt` files. A page with an `item` gets its install token and command on its line.
 - `app/_lib/jsonld.ts` builds the JSON-LD: WebSite and Organization on the home page, BreadcrumbList and TechArticle on every other page, FAQPage when the page has a FAQ.
 - A page may end with `## FAQ {/* #faq */}`: each `###` is a question and the text under it the answer, with no components. It renders as plain headings and feeds the JSON-LD (`app/_lib/faq.ts`). Do not put inline code in a question.
 - A page's frontmatter `description` is its one-sentence definition. It is the meta description, the `llms.txt` line and the `TechArticle` description, and `tests/unit/aeo.test.ts` fails with the page name when it is missing or is more than one sentence.
 - `app/_lib/crawlers.ts` is the one list of crawlers `robots.txt` names. `/lab/` is disallowed.
-- `tests/support/aeo.ts` lists the library names no generated file may contain. Radix and Base UI are not in it, because the corrections page must say OKUI is not built on them.
+- `tests/support/aeo.ts` lists the library names no generated file may contain. Radix and Base UI are not in it, so a page may say OKUI is not built on them.
+- A page can sit below another in the sidebar: give it `parent: /docs/components/input` in its frontmatter (a `kind: doc` page, in a folder named like the parent, such as `content/en/docs/components/input/text.mdx`). The sidebar always lists it under the parent, and reading order puts it right after it. Input's types and its Input Group, and Button's icon, stateful, group and float pages, Toggle's group page, are pages of this kind. Foundation is a hub of this kind: its page shows every page below it as a card, in groups (`<ObjectCards to="…" />`, icons in `app/_components/mdx/object-cards.tsx`), and `tests/unit/site.test.ts` fails when a page below it is missing from the cards or listed twice. A new page below Foundation goes in a group there, with an icon, and its `order` places it in the sidebar. Such a page may add `nav: Icon` in its frontmatter, a shorter name for the sidebar that drops the word the parent already says; its title stays the heading and the search result.
+- Every docs page lives under `/docs` (`content/<locale>/docs/`, `/en/docs/components/button`); only the home page is outside it. The addresses from before the move (`/en/components/button`, `/en/installation`, their `.md` twins) are permanent redirects in `next.config.ts`; a new top-level docs section needs no redirect.
+- Create (`/<locale>/create`) and Colors (`/<locale>/colors`) are app pages, not docs pages: their routes are `app/<locale>/create/` and `app/<locale>/colors/`, and their words live in `content/<locale>/create.mdx` and `colors.mdx` with `kind: app`. That kind lists the page in the sitemap, search, `llms.txt`, JSON-LD (FAQ included) and its Markdown twin, and keeps it out of the sidebar and the reading order. The Colors page draws the MDX body itself, with its own `ColorFormat` and `ColorPalettes`, so a new colors section is written in the MDX. Their old docs addresses (`/docs/themes/generator`, `/docs/themes/colors`) are redirects in `next.config.ts`.
 - A new docs page needs no AEO work: it gets its twin, its `llms.txt` line, its JSON-LD, its hreflang links and its sitemap entry from the content.
+
+## Site performance
+
+What keeps the docs site fast, so a change does not undo it.
+
+- Every docs page and the home page are one route (`app/<locale>/[[...slug]]`), so a client component imported by a server component in that graph lands in the script list of every page. A client component that only some pages draw (a lab, a generator, the home studio, the Marquee) is loaded through a client file that calls `next/dynamic` (`app/_components/mdx/lazy-labs.tsx`, `app/_components/home/studio-lazy.tsx`, `band-lazy.tsx`). It still renders on the server. Check with `bun run build && bun run report:js` (the same list for every page is expected; compare the totals).
+- Links on the site are `IntentLink` (`app/_components/layout/intent-link.tsx`), which prefetches on pointer, focus or touch and never when scrolled into view. The sidebar lists every page, and the default prefetch fetched the full data of a screenful of them on each page view.
+- The sidebar element is made once per page and passed to both the column and the header's drawer (`nav` on `SiteFrame`), so it is serialized once.
+- In development `getPages` is cached against file modification times (`app/_lib/content.ts`); a page asks for the list many times, and parsing every MDX file on each call made a request take half a minute. Do not read `content/` per call.
+
+## Look on first paint
+
+The docs site lets a reader change the look at runtime, and the field variant and the focus ring reach every component as a class string chosen in JavaScript (`useFieldLook`), so the static HTML cannot be drawn in the stored look by CSS. The server draws it instead, with no per-component work.
+
+- `app/_lib/look-cookie.ts`: the first-party cookie `ok-look` (`soft.1`: variant, focus ring; a third part when the depth is not the variant's own), written by `setPreviewSettings` and by the head script (`preview-init.ts`) for a reader who only has localStorage. The default look is never a cookie value.
+- `proxy.ts` rewrites the home page and `/docs/**` of a request that carries a valid cookie to `/<locale>/~soft-1/...`, the same `[[...slug]]` page with the look as its first segment. `ContentRoute` strips it, wraps the page in `ServerLook` (`app/_lib/server-look.tsx`: the look provider and the server snapshot of `usePreviewSettings` follow the cookie while React hydrates) and starts it with `servedScript`. Those pages are generated on demand and cached (`dynamicParams`), not at build: the build, its output and the default pages are unchanged. Create, Colors, Markdown twins and requests without a cookie (crawlers) are never rewritten.
+- Next drops `Vary` and our `Cache-Control` from prerendered responses, so a CDN in front of the site must bypass its cache for requests with an `ok-look` cookie.
+- Shape, radius, colors, mode and direction stay CSS and attributes (`data-pv` markers, the body script). The placeholder machinery (`data-pv-stale`, `.stage-loading`, the rolling line, the 4 s reveal) is now only the fallback for a reader whose page was drawn in another look than the stored one (no cookie yet, a cookie that disagrees, cookies blocked) and for custom colors whose sheet is not cached yet.
+- A new component needs nothing: `tests/e2e/site.e2e.ts` ("the stored look on the first paint") compares whole subtrees.
 
 ## Pull requests
 

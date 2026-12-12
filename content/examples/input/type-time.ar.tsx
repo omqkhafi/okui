@@ -1,9 +1,12 @@
-import { Input } from "@/components/okui/input";
+import { TimeInput } from "@/components/okui/date-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputTypeTimeExample() {
+  const outcome = useOutcome(); // @outcome
   return (
-    <div className="w-full max-w-xs">
-      <Input type="time" aria-label="الوقت" />
-    </div>
+    <TimeInput
+      onValueChange={outcome} // @outcome
+      aria-label="الوقت"
+    />
   );
 }

@@ -1,0 +1,84 @@
+---
+title: Foundation
+description: The tokens, shapes, motion values, messages and themes that every other OKUI item builds on, and the pages that explain each of them.
+kind: doc
+group: introduction
+order: 2
+status: beta
+item: foundation
+---
+
+Foundation is the layer every other item stands on. It is not a component. It is the set of decisions that makes a button, a dialog and a date picker look and behave like one family: how round they are, how long a press takes, how a focused field is outlined, which language the labels speak, which color a surface has. Each decision is a token, a utility or a message, so changing it once changes everything that reads it.
+
+It is for two kinds of reader. If you **use** OKUI, this is where you change something for the whole project: a radius, a theme, a duration. If you **build** on OKUI, this is what to read before writing a component of your own, so that it rounds, moves, focuses and speaks the way the shipped ones do.
+
+The card below is a plain OKUI card. Everything about it that is not its content comes from Foundation, and the settings button in the header changes the shape, radius, direction and theme it reads.
+
+<ComponentPreview name="foundation/overview" />
+
+## Main objects {/* #objects */}
+
+Foundation is eleven pages in five groups. Each page owns one subject, so pick by what you want to change.
+
+### Theming {/* #theming */}
+
+Color is a theme: a base of grays and an accent, installed on top of the components. Start here to pick one, make your own, or read what every token means. Tailwind's whole palette is on the [Colors](/colors) page, which is a page of its own.
+
+<ObjectCards to="/docs/themes,/docs/themes/tokens" />
+
+### Shape and depth {/* #shape-depth */}
+
+How round things are, how tall controls are, and how far a surface lifts from the page.
+
+<ObjectCards to="/docs/foundation/shape,/docs/foundation/shadows" />
+
+### Motion {/* #motion */}
+
+How long things take, how they move, and how one thing becomes another. Read Motion first: the other two build on its tokens.
+
+<ObjectCards to="/docs/foundation/motion,/docs/foundation/micro-interactions,/docs/foundation/morph" />
+
+### Feedback {/* #feedback */}
+
+What the interface says back to a hand: a ring on the focused control, weight under a press, a sound when something is saved.
+
+<ObjectCards to="/docs/foundation/interaction,/docs/foundation/sounds" />
+
+### Language and access {/* #language-access */}
+
+What the interface says, which way it reads, and the standards it is held to.
+
+<ObjectCards to="/docs/foundation/language,/docs/foundation/accessibility" />
+
+## Start here {/* #start */}
+
+You do not need all eleven pages. This is the order most projects take.
+
+1. **Pick a color.** Install a [theme](/docs/themes), or build one on the [Create](/create) page.
+2. **Choose how round it is.** One radius, or one of three [shape presets](/docs/foundation/shape#shapes).
+3. **Set the language.** Wrap the app in `MessagesProvider` and set `lang` and `dir` on `html`, as [Language and direction](/docs/foundation/language) shows.
+4. **Learn the motion values** in [Motion principles](/docs/foundation/motion) before you write an animation of your own. You will rarely need a number.
+
+Everything else, from the sounds to the shadows, is there when you want it and silent when you do not.
+
+## Install {/* #installation */}
+
+Foundation adds its tokens, shape presets and utilities to your global CSS, and three files to your project: `lib/okui/messages.ts`, `lib/okui/motion.ts` and `hooks/okui/use-messages.tsx`. Every other item depends on it, so the first item you install brings it along and you rarely install it by hand.
+
+<InstallBlock item="foundation" />
+
+The tokens are CSS variables on `:root`, in the `ok` layer, so your own CSS can override them without a fight over specificity.
+
+## FAQ {/* #faq */}
+
+### Do I need to install Foundation myself? {/* #faq-1 */}
+
+Usually not. Every component depends on it, so installing any one of them installs Foundation too. Install it by hand when you want the tokens, the shape presets and the messages in a project before you add a component.
+
+### Where do I change one value for the whole project? {/* #faq-2 */}
+
+On `:root`, in your own CSS. The radius is `--ok-radius`, a duration is one of the `--ok-dur-*` tokens, and a color is a token of your theme. Shape, Motion and Themes each list the tokens they own.
+
+### Does Foundation change the styles I already have? {/* #faq-3 */}
+
+It adds variables and a few `ok-` utilities, and it does not restyle elements. A component reads the variables, so only OKUI components change when a token does.

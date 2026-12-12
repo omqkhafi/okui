@@ -1,0 +1,105 @@
+---
+title: Search input
+nav: Search
+description: "A search field with a magnifier, a searching state and a clear button."
+kind: component
+group: components
+category: forms
+order: 2
+status: beta
+parent: /docs/components/input
+item: input
+example: input/type-search
+related:
+  - /docs/components/input
+---
+
+## Usage {/* #usage */}
+
+A search field is an `Input` with `type="search"`. It is installed with Input, and takes every option of a text field.
+
+```tsx
+import { Input } from "@/components/okui/input";
+
+<Input
+  type="search"
+  aria-label="Search"
+  clearable
+  shortcut="/"
+  onSearch={(query) => search(query)}
+/>;
+```
+
+A search field has a magnifier in its start edge and a Search key on a phone keyboard. `icon` hides or replaces the magnifier (see Magnifier). The X some browsers draw in a search field is never shown: `clearable` adds ours. Every option of a text field works on it, and they work together.
+
+## API reference {/* #api */}
+
+These props come on top of the props of [Input](/docs/components/input#api), which this field also takes.
+
+<PropsTable>
+
+| Prop       | Type                      | Default | Description                                                                                                                    |
+| ---------- | ------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `onSearch` | `(query: string) => void` | none    | For `type="search"`: called with the trimmed text on Enter, on a press of the icon, and, with `debounce`, after typing pauses. |
+| `debounce` | `number`                  | none    | For `type="search"`: milliseconds of quiet after typing before `onSearch` is called.                                           |
+
+</PropsTable>
+
+## Examples {/* #examples */}
+
+### Magnifier {/* #search-icon */}
+
+The magnifier is `icon`, like the icon of any text field. `icon={false}` hides it and the text moves back to the edge. An icon of your own takes its place, in the same size and colour, and with `onSearch` it is the button that searches.
+
+#### Default {/* #search-icon-default */}
+
+<ComponentPreview name="input/search-icon-default" />
+
+#### Hidden {/* #search-icon-off */}
+
+<ComponentPreview name="input/search-icon-off" />
+
+#### Your own icon {/* #search-icon-custom */}
+
+<ComponentPreview name="input/search-icon-custom" />
+
+### Searching {/* #search-searching */}
+
+`onSearch` is called with the trimmed text. With it the magnifier becomes a button, named from the messages, and Enter searches too. Inside a form Enter still submits the form, as it does in any search field.
+
+#### On Enter {/* #search-on-search */}
+
+<ComponentPreview name="input/search-on-search" />
+
+#### While typing {/* #search-debounce */}
+
+`debounce` is the quiet time, in milliseconds, after typing before `onSearch` is called. A pending call is dropped when Enter searches first, and clearing the field searches an empty text at once, so results reset right away.
+
+<ComponentPreview name="input/search-debounce" />
+
+### Together {/* #search-all */}
+
+`clearable`, `shortcut`, `loading`, `debounce` and `onSearch` on one field. The X, the key cap and the magnifier each keep their own place, and the spinner takes the magnifier's.
+
+<ComponentPreview name="input/search-all" />
+
+## Accessibility {/* #accessibility */}
+
+- With `onSearch`, the magnifier becomes a real button named from the messages, and Enter searches as well.
+- The X some browsers draw in a search field is never shown, so there is one clear button and it has a name.
+- The phone keyboard shows a Search key for the field.
+
+## RTL {/* #rtl */}
+
+- A search field is free text, so it follows the first strong letter typed. The magnifier is at the start edge: the right in a right-to-left page.
+- The clear button and the key cap of `shortcut` are at the end edge.
+
+## FAQ {/* #faq */}
+
+### How do I search when the person presses Enter? {/* #faq-1 */}
+
+Give the field `onSearch`. It is called with the trimmed text on Enter and on a press of the magnifier, which becomes a button. Inside a form, Enter still submits the form.
+
+### How do I wait until the person stops typing? {/* #faq-2 */}
+
+Set `debounce` to the quiet time in milliseconds. A pending call is dropped when Enter searches first, and clearing the field searches an empty text at once, so results reset right away.

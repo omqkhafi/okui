@@ -1,0 +1,25 @@
+import { Button } from "@/components/okui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/okui/popover";
+
+export default function PopoverSideEndExample() {
+  return (
+    <div className="flex justify-center px-24 py-24">
+      <Popover>
+        <PopoverTrigger render={<Button variant="outline" />}>Inline end</PopoverTrigger>
+        <PopoverContent side="inline-end">
+          <PopoverHeader>
+            <PopoverTitle>Delivery window</PopoverTitle>
+            <PopoverDescription>Arrives Tuesday between 9 AM and noon.</PopoverDescription>
+          </PopoverHeader>
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}

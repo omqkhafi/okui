@@ -20,7 +20,7 @@ const config: NextConfig = {
     ],
   },
   async rewrites() {
-    // `/en/components/button.md` is the Markdown twin of `/en/components/button`; the route that
+    // `/en/docs/components/button.md` is the Markdown twin of `/en/docs/components/button`; the route that
     // serves it lives under /twin. `Accept: text/markdown` reaches the same route from proxy.ts.
     return {
       beforeFiles: [
@@ -28,6 +28,54 @@ const config: NextConfig = {
         { source: "/:locale(en|ar)/:path+.md", destination: "/twin/:locale/:path+" },
       ],
     };
+  },
+  async redirects() {
+    // The docs moved under /docs. The addresses they had before still answer, with the page's new
+    // address: `/en/components/button` and its Markdown twin `/en/components/button.md`.
+    const sections = "installation|components|themes|foundation";
+    return [
+      // The Corrections page was removed, at every address it had. Each answers with the docs home.
+      ...["/:locale(en|ar)/docs/corrections", "/:locale(en|ar)/corrections"].flatMap((source) => [
+        { source, destination: "/:locale/docs", permanent: true },
+        { source: `${source}.md`, destination: "/:locale/docs.md", permanent: true },
+      ]),
+      ...["/docs/corrections", "/corrections"].map((source) => ({
+        source,
+        destination: "/docs",
+        permanent: true,
+      })),
+      // The theme generator became the Create page, at every address it ever had (before and after
+      // the docs moved under /docs). The query comes along, and Create reads the generator's own
+      // parameters (base, accent, hue, tint, color), so a shared link still opens its look.
+      ...["/:locale(en|ar)/docs/themes/generator", "/:locale(en|ar)/themes/generator"].flatMap(
+        (source) => [
+          { source, destination: "/:locale/create", permanent: true },
+          { source: `${source}.md`, destination: "/:locale/create.md", permanent: true },
+        ],
+      ),
+      // Colors left the docs and became a page of its own, at every address it had.
+      ...["/:locale(en|ar)/docs/themes/colors", "/:locale(en|ar)/themes/colors"].flatMap(
+        (source) => [
+          { source, destination: "/:locale/colors", permanent: true },
+          { source: `${source}.md`, destination: "/:locale/colors.md", permanent: true },
+        ],
+      ),
+      {
+        source: `/:locale(en|ar)/:section(${sections})/:path*`,
+        destination: "/:locale/docs/:section/:path*",
+        permanent: true,
+      },
+      {
+        source: `/:locale(en|ar)/:section(${sections}).md`,
+        destination: "/:locale/docs/:section.md",
+        permanent: true,
+      },
+      {
+        source: `/:section(${sections})/:path*`,
+        destination: "/docs/:section/:path*",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

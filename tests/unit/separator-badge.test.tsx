@@ -4,7 +4,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToString } from "react-dom/server";
 
-import { Badge, BadgeCount, badgeVariants } from "../../registry/okui/components/badge";
+import {
+  Badge,
+  BadgeAnchor,
+  BadgeCount,
+  BadgeOverlay,
+  badgeVariants,
+} from "../../registry/okui/components/badge";
 import { Separator, SEPARATOR_DECORATIVE } from "../../registry/okui/components/separator";
 import { ar, en } from "../../registry/okui/lib/messages";
 import { root } from "./helpers/files";
@@ -83,6 +89,61 @@ describe("Separator on the server", () => {
   });
 });
 
+describe("Separator additions", () => {
+  test("the default markup does not change", () => {
+    const html = server(<Separator />);
+    expect(html).not.toContain("separator-label");
+    expect(html).not.toContain("border-dashed");
+    expect(html).not.toContain("border-strong");
+  });
+
+  test("a dashed or dotted line is a border with no fill, in either orientation", () => {
+    const dashed = server(<Separator variant="dashed" />);
+    expect(dashed).toContain("border-dashed");
+    expect(dashed).toContain("border-t");
+    expect(dashed).toContain("bg-transparent");
+    expect(dashed).not.toContain("h-px");
+    const dotted = server(<Separator variant="dotted" orientation="vertical" />);
+    expect(dotted).toContain("border-dotted");
+    expect(dotted).toContain("border-s");
+    expect(dotted).not.toContain("border-l");
+  });
+
+  test("strong takes the strong border color with the border color as the fallback", () => {
+    const html = server(<Separator strong />);
+    expect(html).toContain("var(--border-strong,var(--border))");
+  });
+
+  test("a label makes a row of two lines around the words, which are text", () => {
+    const html = server(<Separator label="or" />);
+    expect(html).toContain('data-slot="separator-label"');
+    expect(html.match(/data-slot="separator"/g)).toHaveLength(2);
+    expect(html).toContain("<span");
+    expect(html).toContain(">or<");
+    expect(html.match(/role="none"/g)).toHaveLength(2);
+  });
+
+  test("a label can sit at the start or the end, with a short line on that side", () => {
+    const start = server(<Separator label="x" labelAlign="start" />);
+    expect(start.indexOf("w-6")).toBeGreaterThan(-1);
+    expect(start.indexOf("w-6")).toBeLessThan(start.indexOf(">x<"));
+    const end = server(<Separator label="x" labelAlign="end" />);
+    expect(end.indexOf("w-6")).toBeGreaterThan(end.indexOf(">x<"));
+  });
+
+  test("a vertical separator ignores the label, and className lands on the row", () => {
+    const vertical = server(<Separator orientation="vertical" label="x" />);
+    expect(vertical).not.toContain("separator-label");
+    const row = server(<Separator label="x" className="my-6" />);
+    expect(row.match(/my-6/g)).toHaveLength(1);
+    expect(row.indexOf("my-6")).toBeLessThan(row.indexOf('data-slot="separator"'));
+  });
+
+  test("the code keeps to logical sides", () => {
+    expect(strip(separatorSource)).not.toMatch(/border-l|border-r|\bml-|\bmr-|text-left/);
+  });
+});
+
 describe("Badge on the server", () => {
   test("is a span with the slot, the variant and the size", () => {
     const html = server(<Badge>New</Badge>);
@@ -94,7 +155,7 @@ describe("Badge on the server", () => {
     expect(html).not.toContain("aria-live");
   });
 
-  test("has nine variants, and the sizes are 20 and 24 px", () => {
+  test("has nine variants, and the sizes are 16, 20, 24 and 28 px", () => {
     for (const variant of [
       "default",
       "secondary",
@@ -108,17 +169,25 @@ describe("Badge on the server", () => {
     ] as const) {
       expect(server(<Badge variant={variant}>x</Badge>)).toContain(`data-variant="${variant}"`);
     }
+    expect(badgeVariants({ size: "sm" })).toContain("h-4");
     expect(badgeVariants({ size: "default" })).toContain("h-5");
     expect(badgeVariants({ size: "lg" })).toContain("h-6");
-    // There is no small size yet.
-    expect(badgeVariants({ size: "sm" as never })).not.toMatch(/h-4|h-3/);
+    expect(badgeVariants({ size: "xl" })).toContain("h-7");
   });
 
   test("the statuses use the status token pairs, and destructive uses the danger pair", () => {
-    expect(badgeVariants({ variant: "success" })).toContain("bg-success text-success-foreground");
-    expect(badgeVariants({ variant: "warning" })).toContain("bg-warning text-warning-foreground");
-    expect(badgeVariants({ variant: "info" })).toContain("bg-info text-info-foreground");
-    expect(badgeVariants({ variant: "destructive" })).toContain("bg-danger text-danger-foreground");
+    const pair = (variant: "success" | "warning" | "info" | "destructive", token: string) => {
+      const classes = badgeVariants({ variant });
+      expect(classes).toContain(`[--ok-badge-tone:var(--${token})]`);
+      expect(classes).toContain(`[--ok-badge-on:var(--${token}-foreground)]`);
+      // The solid look is the tone as a fill with its paired text on it.
+      expect(classes).toContain("bg-(color:--ok-badge-tone)");
+      expect(classes).toContain("text-(color:--ok-badge-on)");
+    };
+    pair("success", "success");
+    pair("warning", "warning");
+    pair("info", "info");
+    pair("destructive", "danger");
   });
 
   test("the radius is the badge token, and a className radius replaces it", () => {
@@ -199,6 +268,186 @@ describe("Badge on the server", () => {
   });
 });
 
+describe("Badge looks, colors, dot, count and remove", () => {
+  const TONES = ["default", "destructive", "success", "warning", "info"] as const;
+
+  test("solid is the default look and the markup of a plain badge keeps its attributes", () => {
+    const html = server(<Badge variant="success">Paid</Badge>);
+    expect(html).toContain('data-variant="success"');
+    expect(html).toContain('data-size="default"');
+    expect(html).not.toContain("data-color");
+    expect(html).not.toContain('data-slot="badge-dot"');
+    expect(html).not.toContain('data-slot="badge-remove"');
+  });
+
+  test("soft and outline redraw the five tones from the tone, and the rest ignore them", () => {
+    for (const variant of TONES) {
+      const soft = badgeVariants({ variant, look: "soft" });
+      expect(soft).toContain("color-mix(in_oklab,var(--ok-badge-tone)_14%,var(--background))");
+      expect(soft).toContain("text-(color:--ok-badge-ink)");
+      expect(soft).toContain("[--ok-badge-dot:var(--ok-badge-tone)]");
+      const outline = badgeVariants({ variant, look: "outline" });
+      expect(outline).toContain("border-(color:--ok-badge-tone)");
+      expect(outline).toContain("bg-transparent");
+    }
+    for (const variant of ["secondary", "outline", "ghost", "link"] as const) {
+      expect(badgeVariants({ variant, look: "soft" })).toBe(badgeVariants({ variant }));
+    }
+  });
+
+  test("a categorical color replaces the tone, from the info pair, in every look", () => {
+    for (const color of ["teal", "sky", "violet", "orchid", "rose", "amber"] as const) {
+      const html = server(
+        <Badge color={color} look="soft">
+          x
+        </Badge>,
+      );
+      expect(html).toContain(`data-color="${color}"`);
+      expect(html).toContain("[--ok-badge-tone:oklch(from_var(--info)_l_c_");
+      // The color wins over the tone of the variant it replaces.
+      expect(html.match(/--ok-badge-tone:/g)).toHaveLength(1);
+    }
+  });
+
+  test("a dot is a round mark that the tone colors, and pulse adds a ring that motion can still", () => {
+    const html = server(
+      <Badge dot pulse variant="success">
+        Online
+      </Badge>,
+    );
+    expect(html).toContain('data-slot="badge-dot"');
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain("rounded-(--ok-radius-full)");
+    expect(html).toContain('data-slot="badge-pulse"');
+    expect(html).toContain("motion-reduce:animate-none");
+    expect(server(<Badge dot>x</Badge>)).not.toContain('data-slot="badge-pulse"');
+  });
+
+  test("a dot with no text is the whole badge, a circle with the tone as its fill", () => {
+    const html = server(<Badge dot pulse variant="warning" aria-label="Delayed" />);
+    expect(html).toContain("rounded-(--ok-radius-full)");
+    expect(html).toContain("bg-(color:--ok-badge-tone)");
+    expect(html).toContain('data-slot="badge-pulse"');
+    expect(html).not.toContain('data-slot="badge-dot"');
+    expect(html).toContain('aria-label="Delayed"');
+  });
+
+  test("icon and iconEnd sit at the edges, hidden from assistive technology", () => {
+    const html = server(
+      <Badge icon={<i data-own="a" />} iconEnd={<i data-own="b" />}>
+        Text
+      </Badge>,
+    );
+    expect(html.indexOf('data-icon="inline-start"')).toBeLessThan(html.indexOf("Text"));
+    expect(html.indexOf("Text")).toBeLessThan(html.indexOf('data-icon="inline-end"'));
+    expect(html.match(/data-icon="inline-(start|end)" aria-hidden="true"/g)).toHaveLength(2);
+  });
+
+  test("count shows the number, reads 99+ past max, and renders nothing at zero", () => {
+    expect(server(<Badge count={8} />)).toContain(">8</bdi>");
+    expect(server(<Badge count={99} />)).toContain(">99</bdi>");
+    expect(server(<Badge count={100} />)).toContain(">99+</bdi>");
+    expect(server(<Badge count={12} max={9} />)).toContain(">9+</bdi>");
+    expect(server(<Badge count={0} />)).toBe("");
+    expect(server(<Badge count={0} showZero />)).toContain(">0</bdi>");
+    // The count replaces the children, and it is wrapped as left-to-right text.
+    expect(server(<Badge count={3}>ignored</Badge>)).not.toContain("ignored");
+    expect(server(<Badge count={3} />)).toContain('<bdi dir="ltr" data-slot="badge-count"');
+  });
+
+  test("count writes the digits of the numerals it is given", () => {
+    expect(server(<Badge count={12} numerals="arabic" />)).toContain(">١٢</bdi>");
+    expect(server(<Badge count={150} numerals="arabic" />)).toContain(">٩٩+</bdi>");
+    expect(server(<Badge count={12} numerals="persian" />)).toContain(">۱۲</bdi>");
+    expect(server(<Badge count={12} numerals="latin" />)).toContain(">12</bdi>");
+  });
+
+  test("onRemove adds a real button named by the badge, and a link badge gets none", () => {
+    const html = server(
+      <Badge onRemove={() => {}} variant="secondary">
+        Design
+      </Badge>,
+    );
+    expect(html).toContain('<button type="button"');
+    expect(html).toContain('data-slot="badge-remove"');
+    // Named "Remove" and then the text, through the button itself and the label.
+    expect(html).toMatch(/aria-label="Remove"/);
+    expect(html).toMatch(/aria-labelledby="([^ ]+) ([^"]+)"/);
+    const [, button, label] = html.match(/aria-labelledby="([^ ]+) ([^"]+)"/)!;
+    expect(html).toContain(`id="${button}"`);
+    expect(html).toContain(`id="${label}"`);
+    expect(
+      server(
+        <Badge onRemove={() => {}} removeLabel="Clear filter">
+          x
+        </Badge>,
+      ),
+    ).toContain('aria-label="Clear filter"');
+    expect(
+      server(
+        <Badge onRemove={() => {}} render={<a href="#x" />}>
+          x
+        </Badge>,
+      ),
+    ).not.toContain("<button");
+    expect(server(<Badge>x</Badge>)).not.toContain("<button");
+  });
+
+  test("the remove button is named in Arabic on an Arabic page", () => {
+    expect(en.badgeRemove).toBe("Remove");
+    expect(ar.badgeRemove).toBe("إزالة");
+  });
+
+  test("truncate makes the label shrink and end in an ellipsis", () => {
+    const html = server(<Badge truncate>A long label</Badge>);
+    expect(html).toContain('data-slot="badge-label"');
+    expect(html).toContain("truncate");
+    expect(html).toContain("min-w-0");
+    expect(server(<Badge>A long label</Badge>)).not.toContain("badge-label");
+  });
+
+  test("BadgeAnchor and BadgeOverlay place a badge on a corner that follows the page's direction", () => {
+    for (const placement of ["top-end", "top-start", "bottom-end", "bottom-start"] as const) {
+      const html = server(
+        <BadgeAnchor>
+          <span>x</span>
+          <BadgeOverlay placement={placement}>
+            <Badge count={1} />
+          </BadgeOverlay>
+        </BadgeAnchor>,
+      );
+      expect(html).toContain('data-slot="badge-anchor"');
+      expect(html).toContain(`data-placement="${placement}"`);
+      expect(html).toMatch(/(start|end)-0/);
+      expect(html).toContain("rtl:");
+    }
+    expect(server(<BadgeOverlay>{null}</BadgeOverlay>)).toContain('data-placement="top-end"');
+  });
+
+  test("a zero count leaves nothing in the overlay", () => {
+    const html = server(
+      <BadgeOverlay>
+        <Badge count={0} />
+      </BadgeOverlay>,
+    );
+    expect(html).not.toContain('data-slot="badge"');
+  });
+
+  test("the new parts keep to logical sides and the radius tokens", () => {
+    const code = strip(badgeSource);
+    expect(code).not.toMatch(/\b(ml|mr|pl|pr)-\d/);
+    expect(code).not.toMatch(/text-(left|right)|rounded-[lr]-|border-[lr]-/);
+    expect(code).not.toMatch(/\b(left|right)-\d|-(left|right)-/);
+    for (const rounded of code.match(/rounded-[^\s"'`]+/g) ?? []) {
+      expect([
+        "rounded-(--ok-radius-badge)",
+        "rounded-(--ok-radius-full)",
+        "rounded-[inherit]",
+      ]).toContain(rounded);
+    }
+  });
+});
+
 describe("Badge source", () => {
   test("the static file does not import motion, and loads the animated file on demand", () => {
     const code = strip(badgeSource);
@@ -237,7 +486,10 @@ describe("Badge source", () => {
 });
 
 describe("Badge messages", () => {
-  test("the two warnings exist in both languages", () => {
+  test("the warnings and the remove name exist in both languages", () => {
+    expect(en.badgeRemoveInLink).toContain("onRemove");
+    expect(ar.badgeRemoveInLink).toContain("onRemove");
+    expect(/\p{Script=Arabic}/u.test(ar.badgeRemove)).toBe(true);
     expect(en.badgeNeedsLabel).toContain("aria-label");
     expect(en.badgeStatusNeedsText).toContain("visible text");
     expect(ar.badgeNeedsLabel).toContain("aria-label");

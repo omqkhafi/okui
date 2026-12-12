@@ -1,0 +1,200 @@
+---
+title: Shadows
+description: A scale of seven layered shadows, taken from the theme, that lifts a card, a popup or a dialog the way a real surface is lifted.
+kind: doc
+group: introduction
+order: 6
+status: beta
+parent: /docs/foundation
+related:
+  - /docs/foundation
+  - /docs/foundation/motion
+  - /docs/components/card
+  - /docs/components/popover
+  - /docs/components/dialog
+---
+
+A shadow is information. It says how far a surface is from the one under it, and so which one is in front, what can be pressed down and what will go away when you press outside it. OKUI gives that information the same shape everywhere: one scale of rungs, named, each made of the same few layers, read by every component and by Tailwind's `shadow-*` classes.
+
+## The shadow of a real thing {/* #principle */}
+
+A default CSS shadow is one gray smear, and it looks like one. A real object casts something different, and the scale copies it.
+
+- **The light is above.** The sun and the ceiling are over the page, so every shadow falls straight down: an offset on the vertical axis, none on the horizontal one. The one exception is a shadow you choose to cast sideways yourself.
+- **There are layers.** Where a thing touches the surface, its shadow is small, dark and sharp. Further away it is softer, and far below it is a wide, faint haze. One blur cannot be all three, so a rung has three layers: the contact, the body and the far one.
+- **Offset and blur grow together.** A thing that is higher casts a longer and softer shadow. In each layer the offset is about half the blur, and from one rung to the next every number grows, never shrinks.
+- **The far layer is pulled in.** Its spread is negative, so the haze stays under the thing and never reaches out past its sides, as it would not in daylight.
+- **The shadow is a darker patch of what it falls on.** It is not black. It is cast in `--shadow-ink`, a dark that the theme takes from its own base, so a shadow on a warm page is warm and on a cool one it is cool. The strength is a percentage of that dark, and a low one.
+
+<ShadowLayers />
+
+The four cards are one shadow, `md`, with a layer added each time. The first three are the shadow itself. The fourth is the light on the surface, along its top edge.
+
+## Light and dark {/* #modes */}
+
+On a dark page a shadow is hard to see: the surface under it is already nearly black. Making it blacker does nothing, so the scale does two things. It makes every shadow stronger on a dark page, 2.4 times, and it leans on the light: the light along the top edge of a raised surface is what lifts it there. On a light page the shadow does the work.
+
+## The light on the surface {/* #light */}
+
+A shadow says how high a surface is. The light on the surface itself says that it is a solid thing: its top edge catches it. The light is soft and melts into the corners, so it never reads as a drawn line, and nothing runs along the sides or the foot, so a surface with no border still has none.
+
+It is not part of a rung. A surface asks for it, on itself, so it never reaches what is inside:
+
+- `inset-shadow-lit` for a raised surface with no border: a filled button, a soft card, the chosen item of a Segmented, the thumb of a Switch.
+- `inset-shadow-lit-bordered` for one that has its own border: an outline button or card, a popover, a dialog. The border already draws the edge, so the light is quieter.
+
+<ComponentPreview name="shadows/light" />
+
+## Which looks have depth {/* #depth */}
+
+Depth is the resting shadow and the light together, and by itself only the `soft` look has it. A `soft` surface has no border, so depth is what draws it. `outline` already has its border and is flat, and `bare` has no box at all.
+
+You can give depth to any look, or take it from `soft`, with `depth`. It works like `variant` and `focusRing`: on a `FieldLookProvider` for part of a page, or in `lib/okui/look.ts` for the whole project. On this site it is the Depth choice of Preview settings, and a preset carries it.
+
+```tsx title="components/panel.tsx"
+<FieldLookProvider variant="outline" depth>
+  <Card>Outline, with depth</Card>
+</FieldLookProvider>
+```
+
+```ts title="lib/okui/look.ts"
+export const DEFAULT_LOOK: Required<FieldLook> & { depth?: boolean } = {
+  variant: "outline",
+  focusRing: false,
+  depth: true,
+};
+```
+
+A popup, a dialog and a toast keep their drop shadow in every look: they float above the page, and without it they would merge with what is under them. `depth` adds the light to them.
+
+<ComponentPreview name="shadows/depth" />
+
+Text areas, table rows and fields do not wear it: a lit, raised look says that a thing can be pressed or sits above the page, and a field is where one writes. It is also left off anything with no box, and off a `bare` surface.
+
+<ShadowScale />
+
+Seven rungs, `shadow-2xs` to `shadow-2xl`, each on a card that sits on the page of its own mode. Both pages are drawn at once, whatever mode this site is in.
+
+## Install {/* #installation */}
+
+The scale is part of Foundation and ships with every other item.
+
+<InstallBlock item="foundation" />
+
+It adds the `--ok-shadow-*` and `--ok-lit` tokens to your global stylesheet, and maps them to Tailwind: after it, `shadow-xs` to `shadow-2xl` are these shadows and not Tailwind's own, so the classes you already write look better without changing, and `inset-shadow-lit` and `inset-shadow-lit-bordered` exist. A theme from [Create](/create) adds the dark that the shadows are cast in, as `--shadow-ink`.
+
+## The scale {/* #scale */}
+
+<ShadowTokens />
+
+Each row has two copy buttons: one for the token, `var(--ok-shadow-md)`, for your own CSS, and one for the class, `shadow-md`. The strength is in light, as a percent of `--shadow-ink`; in dark it is multiplied by 2.4. `inset` is a well, such as the track of a slider or a pressed field: the light is blocked along the top edge. `pressed` is a raised thing under a finger, which has sunk until only its contact is left.
+
+```css
+--ok-shadow-md:
+  0 1px 3px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent),
+  0 4px 8px -2px
+    color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent),
+  0 8px 20px -6px
+    color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent);
+
+--ok-lit: inset 0 1px 1px -0.5px
+  color-mix(in oklab, var(--ok-lit-glow) var(--ok-lit-top-a), transparent);
+```
+
+`--ok-shadow-k` is 1 in light and 2.4 in dark. The light has its own numbers: `--ok-lit-glow` is white in light and the text color in dark, and `--ok-lit-top-a` is how much of it (30% and 16%). It shows on a dark fill and hardly at all on a pale one.
+
+## Which component wears which rung {/* #elevation */}
+
+Each rung has a meaning, and every component has the one that fits what it is. A surface does not pick its own number: it takes the rung of the level it is on.
+
+<ShadowUses />
+
+A soft surface has no edge, so it takes one rung more than the outline one: a popup is `md` with an edge and `lg` without. A card that answers to the pointer rises one rung on hover. With depth, raised surfaces also wear the light: filled, secondary and destructive buttons, outline buttons, cards, popups, dialogs, toasts, the chosen item of a Segmented and a pressed Toggle, the thumbs of a Switch and a Slider, and the icon box of an Empty state. Ghost and link buttons, fields and table rows do not.
+
+## Outline, soft and bare {/* #looks */}
+
+A surface takes the look of the fields on it. `outline` is the edge, and flat. `soft` has no edge: a shadow and the light draw the surface in its place. `bare` has none of these. The classes are in `SURFACE_LOOK`, the depth in `SURFACE_DEPTH`, and a Card, a Calendar and the popups follow them.
+
+<ComponentPreview name="shadows/looks" />
+
+## Rising and sinking {/* #hover */}
+
+A shadow that changes is the answer to a touch. A card that is a link rises one rung on hover, and a button sinks to `shadow-pressed` while it is pressed. Every rung has the same three layers, in the same order, so the browser can move one shadow into the other: there is no jump. The pace comes from `--ok-dur-hover` and `--ok-ease-out`, and under reduced motion the duration is 1ms.
+
+<ComponentPreview name="shadows/hover" />
+
+A popup and a modal are two levels apart: the first is lifted off the page, and the second takes it over.
+
+<ComponentPreview name="shadows/popups" />
+
+## Use it in your project {/* #usage */}
+
+In a project with Tailwind, use the classes. They are checked against the scale, and `hover:`, `active:` and the rest work as they always do.
+
+<ComponentPreview name="shadows/own" />
+
+```tsx title="components/promo.tsx"
+export function Promo() {
+  return (
+    <div className="rounded-xl bg-card p-4 shadow-sm transition-shadow duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:shadow-md motion-reduce:transition-none">
+      Today only
+    </div>
+  );
+}
+```
+
+In your own CSS, read the token.
+
+```css title="app/globals.css"
+.promo {
+  box-shadow: var(--ok-shadow-md);
+}
+```
+
+Do not write a shadow by hand next to these. A `0 4px 6px rgb(0 0 0 / 0.1)` is black, one layer, and the same on a dark page, and it will look like what it is beside the rest. If a surface needs more, take the next rung.
+
+### A shadow in your own color {/* #ink */}
+
+`--shadow-ink` is the dark the shadows are cast in. It comes from the theme, so a theme that is tinted casts tinted shadows. To cast one in another color for a part of the page, set it on an element and mark that element with `data-ok-scope`, so that the scale is worked out again there.
+
+```tsx title="components/brand-card.tsx"
+<div data-ok-scope="" style={{ "--shadow-ink": "oklch(0.32 0.14 262)" }} className="shadow-lg">
+  A shadow cast in blue
+</div>
+```
+
+The same goes for a part of the page that wears its own theme: add `data-ok-scope` to it. A part that is in the other mode needs only the `dark` or `light` class.
+
+## Accessibility {/* #accessibility */}
+
+<Callout type="warning" title="A shadow carries nothing on its own">
+  Never use a shadow as the only sign of anything: that a card is selected, that a field has an
+  error, that a button can be pressed. A person with low vision, a person on a washed-out screen and
+  a person in forced colors may not see it. Say it with text, an icon, a border or a color.
+</Callout>
+
+- **Contrast.** A shadow is decoration and is not held to a contrast ratio. What a surface needs, an edge a person can see, comes from its border, which stays at 3:1 against the page. A `soft` surface trades that border for a shadow, so keep it for places where the surface is also set apart by its content and its spacing.
+- **More contrast.** When a person asks for more contrast, every shadow is made stronger, 1.6 times in light and 3 times in dark, and the light with it.
+- **Forced colors.** The browser draws no shadows in forced colors, and the scale says so too: every rung and the light become none. A surface keeps its border, and the transparent border of a `soft` surface is drawn in the system's color, so the surface keeps its outline.
+- **Reduced transparency.** The light is see-through, so it is turned off for a person who asks for less transparency. The fill and the shadow still set a surface apart.
+- **Text contrast.** The light is one pixel at the edge of a surface, away from its text, so it changes no contrast.
+- **Reduced motion.** A change of rung is a transition of `--ok-dur-hover`, which is 1ms when the person has asked for less motion, so the shadow changes at once.
+- **Pressing.** Rising and sinking is a second signal next to the one that matters, which is the focus ring and the pressed state a component announces. It is never the first.
+
+## FAQ {/* #faq */}
+
+### Why does my shadow look different from Tailwind's? {/* #faq-1 */}
+
+After Foundation is installed, `shadow-xs` to `shadow-2xl` are the scale on this page and not Tailwind's own. They have three layers, they are cast in the dark of your theme, and they are stronger on a dark page. Your classes are the same.
+
+### Why is there no shadow on my dark page? {/* #faq-2 */}
+
+In `outline` and `bare` there is none unless you turn `depth` on. In `soft` there is, but it is faint, and that is what a dark page does to a shadow: the light of `inset-shadow-lit` is what lifts it there. If a surface seems flat, check that it has the `dark` class on it or above it, since the scale reads the mode from it.
+
+### How do I make a shadow lighter or heavier for my whole project? {/* #faq-3 */}
+
+Set `--ok-shadow-k` on your root. It scales every layer of every rung: `0.7` is quieter and `1.3` is heavier. Do it in the `:root` rule of your stylesheet, and in the `.dark` rule for the dark page.
+
+### Can I use a shadow in a color? {/* #faq-4 */}
+
+Yes, set `--shadow-ink` on the element and add `data-ok-scope` to it. Keep it a dark color: a bright one makes a glow, which is a different thing.

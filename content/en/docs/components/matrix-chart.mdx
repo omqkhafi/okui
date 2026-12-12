@@ -1,0 +1,171 @@
+---
+title: Matrix Chart
+description: A Matrix Chart shows values as colors in a grid of rows and columns, like months across years or hours across weekdays, with each cell shaded by the size of its value, a scale that tells above zero from below it, values in the cells, a total for each row and cells that can be chosen with the arrow keys.
+kind: component
+group: components
+order: 39.4835
+category: charts
+status: beta
+item: matrix-chart
+example: matrix-chart/overview
+related:
+  - /docs/components/heatmap-chart
+  - /docs/components/card
+  - /docs/components/badge
+---
+
+## Usage {/* #usage */}
+
+A Matrix Chart shows a value for each cell as a color, so patterns show before any number is read. It draws a grid of rows and columns: the months of a fund across the years, orders by weekday and week, a score by hour. The last column can hold a total for each row, and the row and the column under the pointer stay clear while the rest dim. Use it when the shape of the data matters more than each figure. For a year of days drawn as weeks, use a [Heatmap Chart](/docs/components/heatmap-chart). To show one figure, use a [Badge](/docs/components/badge) or text.
+
+Installing Matrix Chart also installs Foundation, Feedback and Heat, a small `lib/okui/heat.ts` that works out the colors, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `matrix.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { MatrixChart } from "@/components/okui/matrix-chart";
+
+<MatrixChart
+  rows={[{ id: "2025", label: "2025", values: [1.2, -0.8, 3, 0.4], total: 6 }]}
+  totalLabel="Year"
+  aria-label="Monthly returns"
+/>;
+```
+
+Give `rows`, each with a label and one value per column. The columns are the twelve months in the language of the page unless you name them with `columns`.
+
+Cells are shaded from the background of the page toward a mid tone of the color, so the colors follow the theme and read in light and dark. With the `diverging` scale, the default, a value above zero takes the tone, teal by default, and one below it takes `negativeTone`, rose by default: a quieter pair than green and red, which sit better in a calm theme.
+
+## API reference {/* #api */}
+
+### Matrix Chart {/* #api-matrix */}
+
+The props of Matrix Chart.
+
+<PropsTable>
+
+| Prop              | Type                                      | Default                              | Description                                                                                                                                        |
+| ----------------- | ----------------------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rows`            | `MatrixChartRow[]`                        | none                                 | The rows, each with a label and one value per column.                                                                                              |
+| `columns`         | `string[]`                                | the months                           | The headers of the columns. The twelve months, narrow, in the language of the page by default.                                                     |
+| `columnNames`     | `string[]`                                | the months                           | What a screen reader says for each column, in full. It follows `columns` when you give them.                                                       |
+| `totalLabel`      | `string`                                  | none                                 | The header of the last column. It is drawn when any row has a `total`.                                                                             |
+| `scale`           | `"sequential" \| "diverging"`             | `"diverging"`                        | `sequential` shades by size alone. `diverging` colors above zero with `tone` and below it with `negativeTone`.                                     |
+| `tone`            | `HeatTone`                                | `"teal"`, `"accent"` when sequential | The color of the shades: `accent`, `teal`, `rose`, `success`, `info`, `warning`, `destructive` or `neutral`. `accent` is the accent of your theme. |
+| `negativeTone`    | `HeatTone`                                | `"rose"`                             | With `diverging`, the color below zero.                                                                                                            |
+| `shape`           | `"square" \| "rounded" \| "circle"`       | `"rounded"`                          | The shape of a cell: sharp corners, the theme's own small radius, or fully round.                                                                  |
+| `gap`             | `number`                                  | `4`                                  | The space between cells, in pixels.                                                                                                                |
+| `max`             | `number`                                  | the largest                          | The size that takes the darkest shade. Set it to compare two charts on one scale.                                                                  |
+| `showValues`      | `boolean \| number`                       | `false`                              | Writes the value in its cell: every cell with `true`, or those at or above the size you give.                                                      |
+| `format`          | `(value) => string`                       | a number                             | How a value is written in a cell's name and in the label.                                                                                          |
+| `formatCell`      | `(value) => string`                       | `format`                             | How a value is written inside a cell.                                                                                                              |
+| `tooltip`         | `boolean`                                 | `true`                               | A label above the cell under the pointer or focus.                                                                                                 |
+| `activeScale`     | `number`                                  | `1.1`                                | How much the cell under the pointer grows, 1 for not at all.                                                                                       |
+| `inactiveOpacity` | `number`                                  | `0.35`                               | How faint the other cells go while one is under the pointer or focus. The row and column under the pointer stay clear.                             |
+| `loading`         | `boolean`                                 | `false`                              | Shows a pulsing placeholder in place of the data and marks the chart busy.                                                                         |
+| `loadingLabel`    | `ReactNode \| false`                      | Loading                              | What the placeholder says over the grid, and `false` for nothing.                                                                                  |
+| `selectable`      | `boolean`                                 | `false`                              | Makes the cells buttons, one of which can be chosen.                                                                                               |
+| `value`           | `{ row: string; column: number } \| null` | none                                 | The chosen cell. Use it with `onValueChange`.                                                                                                      |
+| `defaultValue`    | `{ row: string; column: number } \| null` | `null`                               | The cell chosen at the start.                                                                                                                      |
+| `onValueChange`   | `(value) => void`                         | none                                 | Called with the chosen cell, or `null` when it is pressed again.                                                                                   |
+| `locale`          | `string`                                  | the page's                           | The language of the names, the dates and the numbers.                                                                                              |
+| `aria-label`      | `string`                                  | none                                 | Names the chart. Give it, or `aria-labelledby`, so a screen reader knows what it shows.                                                            |
+| `className`       | `string`                                  | none                                 | Classes for the root.                                                                                                                              |
+
+</PropsTable>
+
+### MatrixChartRow {/* #api-row */}
+
+<PropsTable>
+
+| Prop     | Type                 | Default | Description                                                                      |
+| -------- | -------------------- | ------- | -------------------------------------------------------------------------------- |
+| `id`     | `string`             | none    | Names the row in `value`.                                                        |
+| `label`  | `string`             | none    | What the row header shows: a year, a name.                                       |
+| `values` | `(number \| null)[]` | none    | One value per column. A missing or `null` value is an empty cell.                |
+| `total`  | `number \| null`     | none    | The figure for the whole row, shown in the last column in the color of its sign. |
+
+</PropsTable>
+
+## Months and years {/* #overview */}
+
+Teal above zero and rose below it, as strong as the value is large. The last column is the year. Point at a cell and it grows, a label above it gives its month, year and value, its row and column stay clear while the rest dim, and their headers turn to the text color.
+
+<ComponentPreview name="matrix-chart/overview" />
+
+## Values in the cells {/* #values */}
+
+`showValues` writes the value in its cell: `true` for every cell, or a number to write only those at or above it, which keeps the grid quiet and lets the large values speak. `formatCell` writes it differently from the totals.
+
+<ComponentPreview name="matrix-chart/values" />
+
+## Shading by size {/* #sequential */}
+
+With nothing to tell apart above and below zero, `scale="sequential"` shades every cell by size alone, in the accent of your theme. `columns` names the columns when they are not months.
+
+<ComponentPreview name="matrix-chart/sequential" />
+
+## Empty cells {/* #empty */}
+
+A missing value is an empty cell. It takes no color, and a screen reader says there is no data.
+
+<ComponentPreview name="matrix-chart/empty" />
+
+## Choosing a cell {/* #selectable */}
+
+`selectable` makes the cells buttons. One can be chosen, and pressing it again clears the choice. The grid is one Tab stop, and the arrow keys move between the cells that have a value, Home and End to the ends of the row.
+
+<ComponentPreview name="matrix-chart/selectable" />
+
+## Controlled {/* #controlled */}
+
+Hold the chosen cell in your own state with `value` and `onValueChange`. The cell is `{ row, column }`, the id of the row and the index of the column.
+
+<ComponentPreview name="matrix-chart/controlled" />
+
+## In context {/* #context */}
+
+In a card, with a title that says what the colors mean.
+
+<ComponentPreview name="matrix-chart/fund" />
+
+## Accessibility {/* #accessibility */}
+
+- Matrix Chart is a real table: the columns are headers with `scope="col"`, each row has a row header, and a screen reader moves through it cell by cell.
+- Each cell is named by its row, its column and its value, "2021, January: +1.1%", or "No data" when it has none. Color is never the only mark.
+- When `selectable`, each cell is a toggle button with `aria-pressed`. The grid has one Tab stop, which is the chosen cell or the first with a value, and the arrow keys move between cells.
+- The dimming under the pointer is only a visual aid: nothing depends on it. It follows the keyboard focus too, and it does not animate for people who ask for less motion.
+- Name the grid with `aria-label` or `aria-labelledby`, so a screen reader knows what it shows.
+- `loading` sets `aria-busy` on the grid.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the first column is on the right, the row headers sit at the right edge, and the arrow keys follow the order on the screen: Right Arrow moves to the cell on the right, which is the one before. The names of the months and the digits are the language's.
+
+## FAQ {/* #faq */}
+
+### What is a Matrix Chart for? {/* #faq-1 */}
+
+For showing patterns in a grid of values, such as returns by month and year, activity by hour and weekday, or scores by team and week, where the color tells the shape of the data before any number is read.
+
+### How are the colors chosen? {/* #faq-2 */}
+
+Above zero a cell takes teal and below it rose, mixed into the page by how large its value is compared with max, so they follow light and dark. Pass tone and negativeTone to use other colors, such as success and destructive, which come from your theme. With the sequential scale every cell takes the accent of your theme.
+
+### Can the columns be something other than months? {/* #faq-3 */}
+
+Yes. Pass columns with a header for each, and columnNames with the full names if the headers are short, such as letters.
+
+### How do I show the value inside a cell? {/* #faq-4 */}
+
+Pass showValues. True writes every cell, and a number writes only the cells at or above it. formatCell changes how the value is written.
+
+### How do I let people pick a cell? {/* #faq-5 */}
+
+Pass selectable. The cells become buttons, one is chosen at a time, and onValueChange receives the row id and the column index.
+
+### Should I use a Matrix Chart or a Heatmap Chart? {/* #faq-6 */}
+
+Use a Heatmap Chart for days: a year of activity drawn as weeks. Use a Matrix Chart for any other grid of values, such as returns by month and year or activity by hour and weekday.

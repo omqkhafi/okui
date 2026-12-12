@@ -134,10 +134,10 @@ test.describe("Markdown twins", () => {
       "*/*",
       "text/html, text/markdown;q=0.5",
     ]) {
-      const response = await get(request, "/en/installation", { Accept: accept });
+      const response = await get(request, "/en/docs/installation", { Accept: accept });
       expect(response.headers()["content-type"], accept).toContain("text/html");
     }
-    const none = await request.get("/en/installation", { headers: { Accept: "" } });
+    const none = await request.get("/en/docs/installation", { headers: { Accept: "" } });
     expect(none.headers()["content-type"]).toContain("text/html");
   });
 
@@ -147,12 +147,12 @@ test.describe("Markdown twins", () => {
   });
 
   test("the locale redirect still works, with or without Accept", async ({ request }) => {
-    const ar = await get(request, "/components/button", { "Accept-Language": "ar,en;q=0.5" });
+    const ar = await get(request, "/docs/components/button", { "Accept-Language": "ar,en;q=0.5" });
     expect(ar.status()).toBe(307);
-    expect(ar.headers().location).toBe("/ar/components/button");
-    const en = await get(request, "/components/button", { Accept: "text/markdown" });
+    expect(ar.headers().location).toBe("/ar/docs/components/button");
+    const en = await get(request, "/docs/components/button", { Accept: "text/markdown" });
     expect(en.status()).toBe(307);
-    expect(en.headers().location).toBe("/en/components/button");
+    expect(en.headers().location).toBe("/en/docs/components/button");
     const root = await get(request, "/", { "Accept-Language": "ar" });
     expect(root.headers().location).toMatch(/\/ar$/);
   });
@@ -164,7 +164,7 @@ test.describe("Markdown twins", () => {
       expect((await get(request, path)).status(), path).toBe(200);
     }
     // No locale and an extension: nothing redirects it, so it is simply not a page.
-    expect((await get(request, "/installation.md")).status()).toBe(404);
+    expect((await get(request, "/docs/installation.md")).status()).toBe(404);
   });
 });
 

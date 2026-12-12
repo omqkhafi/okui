@@ -65,13 +65,19 @@ export function Fixtures() {
             <FieldGroup>
               <Field name="email">
                 <FieldLabel>Email</FieldLabel>
-                <Input type="email" required autoComplete="email" />
+                <Input fullWidth type="email" required autoComplete="email" />
                 <FieldDescription>We only use it to sign you in.</FieldDescription>
                 <FieldError />
               </Field>
               <Field name="password">
                 <FieldLabel>Password</FieldLabel>
-                <Input type="password" required minLength={8} autoComplete="current-password" />
+                <Input
+                  fullWidth
+                  type="password"
+                  required
+                  minLength={8}
+                  autoComplete="current-password"
+                />
                 <FieldError />
               </Field>
             </FieldGroup>
@@ -86,47 +92,47 @@ export function Fixtures() {
             <FieldGroup>
               <Field name="name">
                 <FieldLabel>Name</FieldLabel>
-                <Input required />
+                <Input fullWidth required />
                 <FieldError match="valueMissing" />
               </Field>
               <Field name="bio">
                 <FieldLabel>Bio</FieldLabel>
-                <Textarea required minLength={10} />
+                <Textarea fullWidth required minLength={10} />
                 <FieldError />
               </Field>
               <Field name="website">
                 <FieldLabel>Website</FieldLabel>
-                <Input type="url" />
+                <Input fullWidth type="url" />
                 <FieldError />
               </Field>
               <Field name="code">
                 <FieldLabel>Code</FieldLabel>
-                <Input pattern="[A-Z]{3}" />
+                <Input fullWidth pattern="[A-Z]{3}" />
                 <FieldError />
               </Field>
               <Field name="plate">
                 <FieldLabel>Plate</FieldLabel>
-                <Input pattern="[A-Z]{3}" title="three capital letters" />
+                <Input fullWidth pattern="[A-Z]{3}" title="three capital letters" />
                 <FieldError />
               </Field>
               <Field name="age">
                 <FieldLabel>Age</FieldLabel>
-                <Input type="number" min={18} max={65} />
+                <Input fullWidth type="number" min={18} max={65} />
                 <FieldError />
               </Field>
               <Field name="steps">
                 <FieldLabel>Steps</FieldLabel>
-                <Input type="number" min={0} max={100} step={5} />
+                <Input fullWidth type="number" min={0} max={100} step={5} />
                 <FieldError />
               </Field>
               <Field name="when">
                 <FieldLabel>Date</FieldLabel>
-                <Input type="date" min="2025-03-01" />
+                <Input fullWidth type="date" min="2025-03-01" />
                 <FieldError />
               </Field>
               <Field name="answer">
                 <FieldLabel>Answer</FieldLabel>
-                <Input type="number" />
+                <Input fullWidth type="number" />
                 <FieldError />
               </Field>
             </FieldGroup>
@@ -141,12 +147,12 @@ export function Fixtures() {
             <FieldGroup>
               <Field name="own">
                 <FieldLabel>Own text</FieldLabel>
-                <Input required />
+                <Input fullWidth required />
                 <FieldError>We need this one.</FieldError>
               </Field>
               <Field name="listed" invalid={errors.length ? true : undefined}>
                 <FieldLabel>From a library</FieldLabel>
-                <Input />
+                <Input fullWidth />
                 <FieldError errors={errors} />
               </Field>
             </FieldGroup>
@@ -197,6 +203,7 @@ export function Fixtures() {
             <Field name="handle" invalid={server ? true : undefined}>
               <FieldLabel>Handle</FieldLabel>
               <Input
+                fullWidth
                 required
                 onValueChange={() => {
                   latest.current += 1;
@@ -223,11 +230,11 @@ export function Fixtures() {
               <FieldGroup>
                 <Field name="street">
                   <FieldLabel>Street</FieldLabel>
-                  <Input required defaultValue="Main" />
+                  <Input fullWidth required defaultValue="Main" />
                 </Field>
                 <Field name="city">
                   <FieldLabel>City</FieldLabel>
-                  <Input defaultValue="Riyadh" />
+                  <Input fullWidth defaultValue="Riyadh" />
                 </Field>
               </FieldGroup>
             </FieldSet>
@@ -249,7 +256,11 @@ export function Fixtures() {
             <FieldGroup>
               {(["vertical", "horizontal", "responsive"] as const).map((orientation) => (
                 <Field key={orientation} orientation={orientation} data-testid={`o-${orientation}`}>
-                  <Input aria-label={`Control ${orientation}`} data-testid={`c-${orientation}`} />
+                  <Input
+                    fullWidth
+                    aria-label={`Control ${orientation}`}
+                    data-testid={`c-${orientation}`}
+                  />
                   <FieldContent>
                     <FieldLabel>Label {orientation}</FieldLabel>
                     <FieldDescription>About {orientation}</FieldDescription>
@@ -270,21 +281,21 @@ export function Fixtures() {
           <FieldGroup>
             <Field name="req">
               <FieldLabel data-testid="req-label">Required one</FieldLabel>
-              <Input required data-testid="req-input" />
+              <Input fullWidth required data-testid="req-input" />
             </Field>
             <Field name="opt">
               <FieldLabel optional data-testid="opt-label">
                 Optional one
               </FieldLabel>
-              <Input />
+              <Input fullWidth />
             </Field>
             <Field name="plain">
               <FieldLabel data-testid="plain-label">Plain one</FieldLabel>
-              <Input />
+              <Input fullWidth />
             </Field>
             <Field name="off" disabled>
               <FieldLabel>Disabled one</FieldLabel>
-              <Input />
+              <Input fullWidth />
               <FieldDescription>Not available</FieldDescription>
             </Field>
           </FieldGroup>
@@ -294,7 +305,7 @@ export function Fixtures() {
           <form id="fx-valid" className="flex flex-col gap-4" onSubmit={record}>
             <Field name="mail">
               <FieldLabel>Valid mail</FieldLabel>
-              <InputGroup data-testid="valid-group">
+              <InputGroup fullWidth data-testid="valid-group">
                 <InputGroupInput type="email" required />
                 <InputGroupAddon align="inline-end">
                   <FieldValidIndicator />

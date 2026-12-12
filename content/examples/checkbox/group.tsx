@@ -1,5 +1,6 @@
 import { Checkbox, CheckboxGroup } from "@/components/okui/checkbox";
 import { Label } from "@/components/okui/label";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const topics = [
   { value: "design", label: "Design" },
@@ -9,15 +10,20 @@ const topics = [
 
 // `allValues` lets the parent checkbox be right on the server, before anything is hydrated.
 export default function CheckboxGroupExample() {
+  const outcome = useOutcome(); // @outcome
   return (
     <CheckboxGroup
+      onValueChange={(value) => outcome(value, "topics")} // @outcome
       aria-label="Topics"
       name="topics"
       defaultValue={["design"]}
       allValues={topics.map((topic) => topic.value)}
     >
       <Label>
-        <Checkbox parent />
+        <Checkbox
+          onCheckedChange={(value) => outcome(value, "checkbox")} // @outcome
+          parent
+        />
         Select all
       </Label>
       <div className="flex flex-col gap-3 ps-6">

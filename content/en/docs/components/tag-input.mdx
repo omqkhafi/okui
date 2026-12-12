@@ -1,0 +1,238 @@
+---
+title: Tag Input
+description: A field that turns typed text into removable tags, with Enter, commas and Arabic commas to end a tag, paste, Backspace and arrow keys, duplicates and limits, validation, suggestions from an array or a server, tags as text or as objects, a clear button, collapsing, three looks and six sizes, spoken status, and form support.
+kind: component
+group: components
+order: 9.5
+category: forms
+status: beta
+item: tag-input
+example: tag-input/basic
+related:
+  - /docs/components/select
+  - /docs/components/input
+  - /docs/components/field
+  - /docs/components/badge
+---
+
+## Usage {/* #usage */}
+
+A Tag Input collects a list of short free values: topics, keywords, email addresses, skills. People type a value and end it with Enter or a comma, and it turns into a tag they can remove. Use it when the values are the person's own words. When they come from a fixed list, a [Select](/docs/components/select) with `combobox` and `multiple` is the better field, and for one value an [Input](/docs/components/input) is enough.
+
+Installing Tag Input also installs Foundation, Input, Icon and Loader, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `tag-input.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { TagInput } from "@/components/okui/tag-input";
+
+<TagInput
+  aria-label="Topics"
+  defaultValue={["design"]}
+  onValueChange={(topics) => console.log(topics)}
+/>;
+```
+
+Tag Input is built on the UI SDK Combobox with `multiple`, so the behavior is the SDK's: the text field is a combobox, the tags are chips that the arrow keys move between, Backspace removes one, and the suggestions are a listbox that the arrow keys walk through with `aria-activedescendant`. The field needs a name, from a Field label or from `aria-label`.
+
+## API reference {/* #api */}
+
+### TagInput {/* #api-tag-input */}
+
+<PropsTable>
+
+| Prop                                          | Type                                                 | Default                     | Description                                                                                                                                                                             |
+| --------------------------------------------- | ---------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`                                       | `string[]` or `{ value, label? }[]`                  | none                        | The tags. Use it with `onValueChange`. Tags are strings, or objects when the text a person reads differs from the value you keep.                                                       |
+| `defaultValue`                                | same as `value`                                      | `[]`                        | The tags before any are added, when you do not control them.                                                                                                                            |
+| `onValueChange`                               | `(value, details) => void`                           | none                        | Called with the whole list after every add, remove and clear. `details.reason` is `enter`, `delimiter`, `paste`, `blur`, `suggestion`, `remove` or `clear`, with `added` and `removed`. |
+| `inputValue`, `onInputValueChange`            | `string`, `(text) => void`                           | none                        | The text being typed, to own it.                                                                                                                                                        |
+| `delimiters`                                  | `string[]`                                           | `[",", "\u060C", "\u061B"]` | Characters that end a tag as they are typed or pasted, besides Enter. Several characters long are allowed. `[]` leaves only Enter.                                                      |
+| `addOnEnter`                                  | `boolean`                                            | `true`                      | Whether Enter adds the text as a tag.                                                                                                                                                   |
+| `addOnBlur`                                   | `boolean`                                            | `true`                      | Whether leaving the field adds what is typed, so it is not lost.                                                                                                                        |
+| `allowDuplicates`                             | `boolean`                                            | `false`                     | Whether the same tag can be added twice. Tags are the same when they read the same, ignoring case and the space around them.                                                            |
+| `max`                                         | `number`                                             | none                        | The most tags the field holds. A tag past it is refused, and the field says so.                                                                                                         |
+| `minLength`, `maxLength`                      | `number`                                             | none                        | The fewest and most characters of a tag. `maxLength` also stops the typing, and a longer paste is invalid.                                                                              |
+| `pattern`                                     | `RegExp \| string`                                   | none                        | What a tag matches to be valid.                                                                                                                                                         |
+| `validate`                                    | `(tag) => boolean \| string \| void`                 | none                        | Your own check: `false` or a message is invalid, and a message is shown on the tag. It runs after the three checks above.                                                               |
+| `rejectInvalid`                               | `boolean`                                            | `false`                     | Refuse an invalid tag, which stays in the field as text, instead of adding it in the error look.                                                                                        |
+| `suggestions`                                 | `(string \| { value, label?, disabled? })[]`         | none                        | A list that opens under the field. Tags already added are left out of it.                                                                                                               |
+| `loadSuggestions`                             | `(query, { signal }) => Promise<items>`              | none                        | Suggestions from a server, through the UI SDK `useAsyncOptions`. A request that a newer text replaces is aborted through `signal`.                                                      |
+| `suggestionDelay`, `suggestionMinLength`      | `number`                                             | `250`, `0`                  | How long typing pauses before `loadSuggestions` runs, and how many characters it needs.                                                                                                 |
+| `creatable`                                   | `boolean`                                            | `true`                      | Whether text that is not a suggestion becomes a tag. The list then ends with a row that says so. Off, tags come only from the list.                                                     |
+| `size`                                        | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`                 | The height of the field and of its tags, from the control tokens.                                                                                                                       |
+| `variant`                                     | `"outline" \| "soft" \| "bare"`                      | `"outline"`                 | The look: an edge and a light fill, a fill with no edge, or no box. A `FieldLookProvider` sets it for every field below it.                                                             |
+| `focusRing`                                   | `boolean`                                            | `false`                     | Draws the soft halo around the edge while the field has the keyboard focus.                                                                                                             |
+| `fullWidth`                                   | `boolean`                                            | `false`                     | Fills the width of its container. The field is `20rem` wide otherwise.                                                                                                                  |
+| `invalid`                                     | `boolean`                                            | `false`                     | Marks the field wrong. A Field sets it for you, and an invalid tag marks the field too.                                                                                                 |
+| `loading`                                     | `boolean`                                            | `false`                     | A spinner at the end. It shows by itself while `loadSuggestions` is running.                                                                                                            |
+| `clearable`                                   | `boolean`                                            | `false`                     | A button that removes every tag, shown while there is one.                                                                                                                              |
+| `showCount`                                   | `boolean`                                            | `false`                     | With `max`, shows how many tags there are of how many.                                                                                                                                  |
+| `maxVisible`                                  | `number`                                             | none                        | How many tags show while the field does not have the focus. The others become a `+N` that opens them.                                                                                   |
+| `startContent`, `endContent`                  | `ReactNode`                                          | none                        | Something before the tags, such as an icon, and after the buttons.                                                                                                                      |
+| `numerals`                                    | `"latin" \| "arabic" \| "persian" \| ...`            | none                        | The digits tags, the count and the status are written in. The values are not changed.                                                                                                   |
+| `placeholder`                                 | `string`                                             | "Add a tag"                 | What shows while there are no tags.                                                                                                                                                     |
+| `readOnly`, `disabled`                        | `boolean`                                            | `false`                     | Read-only tags can be tabbed to and read but not changed. Disabled ones are not submitted.                                                                                              |
+| `name`, `submitSeparator`, `form`, `required` | `string`, `string`, `string`, `boolean`              | none                        | Form support. `name` sends one entry per tag, `submitSeparator` one entry with the tags joined, and `required` blocks an empty submit.                                                  |
+| `id`, `aria-label`                            | `string`                                             | none                        | The id of the text field, and the name of the field and its group.                                                                                                                      |
+
+</PropsTable>
+
+The types `TagItem`, `TagValue`, `TagChangeReason` and `TagChangeDetails` are exported with the component.
+
+## Adding tags {/* #adding */}
+
+### Controlled {/* #controlled */}
+
+`value` with `onValueChange` holds the list in your state. The callback gets the whole list, then details that say why it changed and which tags came and went.
+
+<ComponentPreview name="tag-input/basic" />
+
+### Uncontrolled {/* #uncontrolled */}
+
+`defaultValue` starts the list and the field keeps it afterwards. `onValueChange` still reports every change.
+
+<ComponentPreview name="tag-input/uncontrolled" />
+
+### Delimiters and paste {/* #delimiters */}
+
+Enter always ends a tag. `delimiters` adds characters that do too, and the default list has the comma, the Arabic comma (`\u060C`) and the Arabic semicolon (`\u061B`), so the same field works in both languages. Pasting text that holds a delimiter or a line break adds each piece as its own tag. Leaving the field adds what is typed, so a person who types a word and clicks away does not lose it; `addOnBlur={false}` turns that off.
+
+<ComponentPreview name="tag-input/delimiters" />
+
+## Removing tags {/* #removing */}
+
+Each tag has a remove button named after it, such as "Remove design". With the keyboard, Backspace in an empty field selects the last tag, and Backspace or Delete on a selected tag removes it and selects the one before it. The arrow keys move between tags and back to the text; they follow the reading direction, so in a right-to-left page the right arrow goes to the previous tag. `clearable` adds a button that removes them all.
+
+## Duplicates and limits {/* #limits */}
+
+### Duplicates {/* #duplicates */}
+
+A duplicate is refused, and the tag that is already there nudges so the person sees where it is. `allowDuplicates` accepts them.
+
+<ComponentPreview name="tag-input/duplicates" />
+
+### How many and how long {/* #max */}
+
+`max` caps the number of tags. The field says when the limit is reached and refuses a tag past it, keeping what was typed. `maxLength` stops the typing at that many characters, and `showCount` writes how many there are of how many, in the digits `numerals` names.
+
+<ComponentPreview name="tag-input/limits" />
+
+## Validation {/* #validation */}
+
+`minLength`, `maxLength`, `pattern` and `validate` check each tag. A tag that fails is added in the error look, with a red tag and field edge, and an announcement that names it; the person fixes it or removes it. The field is then `aria-invalid`.
+
+<ComponentPreview name="tag-input/validation" />
+
+`rejectInvalid` turns that around: the tag is not added, it stays in the field as text, and the field nudges. `validate` may return a string, which is the message of that tag.
+
+<ComponentPreview name="tag-input/reject-invalid" />
+
+## Suggestions {/* #suggestions */}
+
+### From an array {/* #suggestions-array */}
+
+`suggestions` opens a list under the field as people type, or with the arrow keys. Choosing one adds it. Tags already in the field are left out, and a row at the end offers the typed text as a new tag.
+
+<ComponentPreview name="tag-input/suggestions" />
+
+### Only from the list {/* #suggestions-list-only */}
+
+`creatable={false}` takes tags only from the list: Enter adds the highlighted suggestion, the first match is highlighted as you type, and other text is refused with a message.
+
+<ComponentPreview name="tag-input/list-only" />
+
+### From a server {/* #async */}
+
+`loadSuggestions` gets the text and a signal, and returns the suggestions. It runs through the UI SDK `useAsyncOptions`, so it waits for typing to pause, aborts a request a newer text replaced, and keeps the old list on screen until the new one arrives. The spinner shows while it runs.
+
+<ComponentPreview name="tag-input/async" />
+
+## Tags as objects {/* #objects */}
+
+When the text a person reads differs from the value you keep, such as a name and an id, use `{ value, label }` for the tags and the suggestions. The list you get back has the same shape, and the form sends the `value`. A tag you did not list, from typed text, is `{ value }` with the text as its label.
+
+<ComponentPreview name="tag-input/objects" />
+
+## Looks {/* #variants */}
+
+`variant` and `focusRing` have the same names and meaning as on the other fields, and a `FieldLookProvider` sets them for a whole form.
+
+<ComponentPreview name="tag-input/looks" />
+
+## Sizes {/* #sizes */}
+
+Six sizes from the control tokens. The tags and the text grow with the field, and the space between a tag and the edge is the same on every side.
+
+<ComponentPreview name="tag-input/sizes" />
+
+## States {/* #states */}
+
+<ComponentPreview name="tag-input/states" />
+
+## Many tags {/* #collapse */}
+
+Tags wrap onto new rows, so the field never scrolls sideways. `maxVisible` keeps the field short: it shows that many tags and a `+N` while the field rests, and all of them on focus.
+
+<ComponentPreview name="tag-input/collapse" />
+
+## Before and after {/* #slots */}
+
+`startContent` and `endContent` put an icon or a hint inside the box, before the tags and after the buttons.
+
+<ComponentPreview name="tag-input/slots" />
+
+## In a form {/* #form */}
+
+With a `name`, each tag is sent as its own entry under it, which `FormData.getAll` reads back as a list. `submitSeparator=","` sends one entry with the tags joined instead. `required` blocks the submit while there are no tags, with the browser's own message, and a Field label, description and error are wired to the text field.
+
+<ComponentPreview name="tag-input/form" />
+
+## Keyboard {/* #keyboard */}
+
+| Key                                                               | Does                                                                  |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `Enter`                                                           | Adds the text as a tag, or the highlighted suggestion.                |
+| `,`, the Arabic comma, the Arabic semicolon and your `delimiters` | End a tag as they are typed.                                          |
+| `Backspace` in an empty field                                     | Selects the last tag. Again, it removes it.                           |
+| `Backspace` or `Delete` on a tag                                  | Removes it and selects the previous one.                              |
+| `←` `→`                                                           | Move between the tags and the text, reversed in a right-to-left page. |
+| `Home`                                                            | At the start of the text, selects the first tag.                      |
+| `↓` `↑`                                                           | Open the suggestions and move through them.                           |
+| `Escape`                                                          | Closes the suggestions, or returns from a tag to the text.            |
+
+## Accessibility {/* #accessibility */}
+
+- The text field is a combobox with list autocomplete: `aria-expanded`, `aria-controls` and `aria-activedescendant` point at the highlighted suggestion. The tags and the field are a group named by `aria-label`.
+- Every tag can be reached with the keyboard and has a remove button named "Remove" and its text, in the language of the page.
+- A polite status says what happened: "Added tag design", "Removed tag motion", "Added 3 tags", "All tags removed", "You reached the limit of 5 tags", and why a tag was refused. The count of suggestions is said once typing pauses.
+- An invalid tag is named as invalid by its text and is red, so color is never the only mark.
+- Tag text is 4.5:1 against its background and the edge is 3:1, in light and dark.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The tags start from the right in a right-to-left page, the remove button is at their left edge, the arrow keys are reversed, and the default delimiters already include the Arabic comma and semicolon. Digits can be written as Arabic-Indic with `numerals="arabic"`.
+
+## FAQ {/* #faq */}
+
+### When should I use a Tag Input and when a Select? {/* #faq-1 */}
+
+Use a Tag Input when people write the values themselves, like keywords or email addresses. Use a Select with combobox and multiple when the values come from a list they must choose from. A Tag Input with `suggestions` and `creatable={false}` behaves like that, and is lighter when the list is short.
+
+### How do I let people paste a list? {/* #faq-2 */}
+
+Nothing to do. A paste that holds a comma, an Arabic comma, a semicolon or a line break adds each piece as its own tag, and the pieces that fail the checks are reported.
+
+### How do I keep only valid tags? {/* #faq-3 */}
+
+Set `rejectInvalid` with `pattern` or `validate`. The tag then stays in the field as text and is not added. Without it the tag is added in red so the person can fix it.
+
+### How do I get the tags in a form? {/* #faq-4 */}
+
+Give the field a `name`. Each tag is sent as its own entry under it, or as one joined entry with `submitSeparator`. `required` blocks an empty submit.
+
+### Can a tag show something other than what it stores? {/* #faq-5 */}
+
+Yes. Use `{ value, label }` objects for the tags and the suggestions. The tag shows the label and the form sends the value.

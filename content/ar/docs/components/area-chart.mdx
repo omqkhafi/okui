@@ -1,0 +1,397 @@
+---
+title: الرسم البياني المساحي
+description: الرسم البياني المساحي يرسم سلسلة أو أكثر من القيم مساحاتٍ مملوءة عبر الزمن أو عبر رقم، من حافة البداية إلى حافة النهاية في الصفحة، مع تعبئة بتدرّج أو نقش أو تنقيط، وتكديس عادي ونسبي، وفجوات وذيل متقطع وعلامات وقيم مكتوبة وحالة تحميل وجدول بيانات ونموذج لوحة مفاتيح لقارئات الشاشة.
+kind: component
+group: components
+order: 39.3
+category: charts
+status: beta
+item: area-chart
+example: area-chart/overview
+related:
+  - /docs/components/line-chart
+  - /docs/components/heatmap-chart
+  - /docs/components/meter
+---
+
+## الاستخدام {/* #usage */}
+
+يعرض الرسم البياني المساحي كيف تتغير القيم على محور، وغالبًا الزمن، وكم مقدارها: الزيارات يومًا بيوم، والإيرادات شهرًا بشهر، والحِمل ساعةً بساعة. تعطي التعبئة للتغيّر ثقلًا، ويُظهر التكديس كيف يتكوّن المجموع من أجزاء. استعمله حين يهمّ الحجم بقدر ما يهمّ الشكل. وحين يهمّ الشكل وحده استعمل [الرسم البياني الخطي](/docs/components/line-chart). ولعرض حصة من كلّ استعمل [العدّاد](/docs/components/meter).
+
+يثبّت تثبيت الرسم البياني المساحي معه الرسم (Chart)، وهو الهيكل الذي تُبنى عليه كل رسوم OKUI، ونواة الرسم (Chart Core) وتعبئات الرسم (Chart Fills) والنقوش (Patterns)، ويضيف `d3-array` و`d3-scale` و`d3-shape` و`motion` و`@ui-sdk/react` و`@ui-sdk/core`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import { Area, AreaChart } from "@/components/okui/area-chart";
+import { ChartTooltip, Grid, XAxis, YAxis } from "@/components/okui/chart";
+
+const data = [
+  { date: new Date("2026-01-01"), visits: 1200 },
+  { date: new Date("2026-01-02"), visits: 1350 },
+];
+
+<AreaChart data={data} aria-label="Visits">
+  <Grid />
+  <Area dataKey="visits" label="Visits" />
+  <XAxis />
+  <YAxis />
+  <ChartTooltip />
+</AreaChart>;
+```
+
+يُبنى الرسم من أجزاء. `AreaChart` يحمل البيانات ويقيس نفسه، و`Area` يرسم سلسلة واحدة، و`Grid` و`XAxis` و`YAxis` و`ChartTooltip` و`Legend` مشتركة مع بقية الرسوم. وكل `Area` يسجّل نفسه عند الرسم، فيقيس المحاور على ما يُرسم، ويدرجه في المفتاح والجدول، ويكدّسه حين يكون الرسم `stacked`، ويخفيه حين يُطفأ مفتاح تبديله.
+
+`data` قائمة صفوف. وقيمة x في الصف تحت `xKey`، وهو `date` افتراضيًا: `Date` يصنع محور زمن، ورقم يصنع محورًا خطيًا، ونص يصنع قائمة فئات. والقيمة الناقصة، `null` أو `undefined` أو `NaN`، يُوصَل عبرها أو تترك فجوة بحسب `connectNulls`. وتُكتب التواريخ بمنطقة `timeZone`، وهي UTC افتراضيًا، فيقرأ الجميع التاريخ نفسه.
+
+وألوان المساحات تتبع السمة: تأخذ المساحات ألوان الرسوم في السمة نفسها، مقروءة على البطاقة في الفاتح والداكن، فيلوّنها الأساس أو اللون المميز الذي اخترته. أعطِ الرسم `palette` لمجموعة ملوّنة، أو `colors` لألوانك، أو المساحة `color` لأي لون CSS، أو `chart-1` إلى `chart-5` لألوان الرسوم في السمة. واللون ليس العلامة الوحيدة: `pattern` يملأ المساحة بخطوط أو نقاط، و`dither` ببكسلات، و`markerShape="series"` يعطي كل مساحة علامتها.
+
+في صفحة عربية، أو مع `dir="rtl"`، يجري الزمن من اليمين: أقدم نقطة عند حافة البداية، وتنعكس المساحة، ويتقدّم السهم الأيسر إلى النقطة التالية، ويكون `start` في `fadeEdges` و`margin` هو اليمين.
+
+## مرجع الواجهة {/* #api */}
+
+### AreaChart {/* #api-area-chart */}
+
+الجذر. يأخذ خصائص Chart، الهيكل المشترك بين كل الرسوم، وثلاثًا من عنده.
+
+<PropsTable>
+
+| Prop                  | Type                                                                     | Default                 | Description                                                                                                            |
+| --------------------- | ------------------------------------------------------------------------ | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `stacked`             | `boolean`                                                                | `false`                 | يكدّس المساحات بالترتيب الذي كُتبت به، والأولى في الأسفل. والقيم تحت الصفر تتكدّس نزولًا من الصفر، والقيمة الناقصة تُحسب 0. |
+| `stackOffset`         | `"none" \| "expand"`                                                     | `"none"`                | مع `stacked`، يجعل `expand` كل صف يملأ المدى من 0 إلى 1: رسم مساحي نسبي. ويُقرأ المحور حينها بالنسبة المئوية.           |
+| `loadingStyle`        | `"pulse" \| "sweep"`                                                     | `"pulse"`               | كيف يتحرك العنصر البديل والحالة `loading`: ينبض، أو يعبره شريط ناعم. والحركة المخفّضة تُبقيه ساكنًا.                      |
+| `data`                | `Record<string, unknown>[]`                                              | لا شيء                  | الصفوف.                                                                                                                |
+| `xKey`                | `string`                                                                 | `"date"`                | مفتاح قيمة x في كل صف.                                                                                                 |
+| `xType`               | `"time" \| "linear" \| "band"`                                           | من البيانات             | يفرض نوع المحور x. وبالافتراض يتبع الصف الأول.                                                                         |
+| `xDomain`             | `[Date \| number, Date \| number]`                                       | البيانات                | المدى المرئي للمحور x، كما في عرض مكبَّر.                                                                                |
+| `yDomain`             | `[min?, max?]`, or an object by axis id                                  | البيانات                | يثبّت أحد طرفي المحور y أو كليهما.                                                                                      |
+| `zeroBased`           | `boolean`                                                                | `true`                  | يبدأ المحور y من الصفر حين تكون كل القيم فوقه.                                                                         |
+| `margin`              | `Partial<{ top, end, bottom, start }>`                                   | `8` لكل جهة             | مسافة حول الرسم بالجهات المنطقية. وتضيف المحاور المساحة التي تأخذها تسمياتها.                                          |
+| `aspectRatio`         | `number`                                                                 | `2`                     | نسبة عرض الرسم إلى ارتفاعه.                                                                                            |
+| `height`              | `number`                                                                 | من النسبة               | ارتفاع ثابت بالبكسل.                                                                                                   |
+| `dir`                 | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`                | الاتجاه الذي يجري عليه الرسم. و`auto` يقرأ اتجاه الصفحة.                                                               |
+| `status`              | `"loading" \| "ready"`                                                   | `"ready"`               | `loading` يعرض عنصرًا بديلًا مكان البيانات. والعودة إلى `ready` تعيد الدخول.                                             |
+| `loadingLabel`        | `ReactNode \| false`                                                     | جارٍ تحميل الرسم البياني | ما يقوله العنصر البديل.                                                                                                |
+| `emptyLabel`          | `ReactNode`                                                              | لا بيانات للعرض         | ما يقوله رسم بلا صفوف.                                                                                                 |
+| `animate`             | `boolean`                                                                | `true`                  | يُدخل المساحات من حافة البداية. والحركة المخفّضة تتخطاه.                                                                 |
+| `formatX`             | `(value, mode) => string`                                                | لغة الصفحة              | كيف تُكتب قيمة x، على المحور (`tick`) أو كاملةً (`label`).                                                               |
+| `formatValue`         | `(value, dataKey) => string`                                             | رقم                     | كيف تُكتب القيمة في المحاور والتلميح والجدول.                                                                           |
+| `palette`             | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`               | الألوان التي تأخذها مساحة بلا `color`. و`theme` ألوان الرسوم في السمة.                                                 |
+| `colors`              | `string[]`                                                               | لا شيء                  | ألوان مساحاتك بحسب الموضع. وهي تغلب `palette`.                                                                         |
+| `locale`, `timeZone`  | `string`                                                                 | الصفحة، `UTC`           | لغة الأرقام والتواريخ ومنطقتها الزمنية.                                                                                |
+| `selectable`          | `boolean`                                                                | `false`                 | يسمح بتحديد مدى بالسحب، أو بتحريكه بـ Shift والأسهم.                                                                   |
+| `onSelectionChange`   | `({ from, to } \| null) => void`                                         | لا شيء                  | أول صف في التحديد وآخره، كفهرسين في `data`.                                                                            |
+| `onActiveChange`      | `(index \| null) => void`                                                | لا شيء                  | الصف تحت المؤشر أو التركيز.                                                                                            |
+| `hiddenSeries`        | `string[]`                                                               | ما يحدده المفتاح        | السلاسل المخفية بمفاتيحها. استعمله مع `onHiddenSeriesChange`.                                                          |
+| `name`, `description` | `string`                                                                 | رسم بياني مساحي، لا شيء | نوع الرسم وجملة عنه في الملخص الذي تسمعه قارئة الشاشة.                                                                 |
+| `aria-label`          | `string`                                                                 | لا شيء                  | يسمّي الرسم. أعطه أو `aria-labelledby`: هو مطلوب.                                                                       |
+
+</PropsTable>
+
+### Area {/* #api-area */}
+
+<PropsTable>
+
+| Prop                   | Type                                                                                | Default             | Description                                                                                                            |
+| ---------------------- | ----------------------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `dataKey`              | `string`                                                                            | لا شيء              | مفتاح القيمة في كل صف.                                                                                                 |
+| `label`                | `string`                                                                            | المفتاح             | الاسم في المفتاح والتلميح والجدول.                                                                                     |
+| `color`                | `string`                                                                            | اللوحة              | أي لون CSS، أو `chart-1` إلى `chart-5`.                                                                                |
+| `yAxisId`              | `string`                                                                            | `"start"`           | المحور الذي تُرسم عليه. والمساحات على محورين مختلفين تتكدّس منفصلة. استعمل `end` و`YAxis` بهذا المعرّف لمقياس ثانٍ.        |
+| `fillOpacity`          | `number`                                                                            | `0.4`               | قوة التعبئة في أعلى المساحة، من 0 إلى 1.                                                                               |
+| `gradientToOpacity`    | `number`                                                                            | `0`                 | قوة التعبئة في أسفل التدرّج.                                                                                            |
+| `gradientSpan`         | `number`                                                                            | `1`                 | إلى أي مدى ينزل التدرّج في المساحة، من 0 إلى 1.                                                                         |
+| `fadeBottom`           | `number`                                                                            | لا شيء              | يُخفت التعبئة على الجزء الأسفل من المساحة، نسبة من ارتفاعها من 0 إلى 100. ويحلّ محل `gradientToOpacity` و`gradientSpan`. |
+| `fadeEdges`            | `boolean \| "start" \| "end" \| { start?, end? }`                                   | `false`             | يُخفت التعبئة والخط عند طرفي الرسم. الكائن يعطي كل جهة بنسبة من عرض الرسم، من 0 إلى 50؛ و`true` واسم الجهة يستعملان 15. |
+| `pattern`              | `PatternPresetId \| { preset, color, scale, strokeWidth, opacity, tileBackground }` | لا شيء              | يملأ المساحة بنقش إضافة إلى التدرّج. اضبط `fillOpacity={0}` للنقش وحده.                                                 |
+| `dither`               | `boolean \| { color, cell, gap, gamma, matrix, tint, relative }`                    | لا شيء              | يملأ المساحة بتنقيط مرتَّب. انظر «التنقيط» أدناه.                                                                        |
+| `stroke`               | `string`                                                                            | لون المساحة         | لون الخط على الحافة العليا وعلاماته وعلامته الأخيرة.                                                                   |
+| `strokeWidth`          | `number`                                                                            | `2`                 | عرض الخط على الحافة العليا.                                                                                            |
+| `showLine`             | `boolean`                                                                           | `true`              | يرسم الخط على الحافة العليا.                                                                                           |
+| `showHighlight`        | `boolean`                                                                           | `true`              | يخفّت المساحات عند مرور المؤشر على الرسم، ويضيء مقطع الخط حول النقطة النشطة.                                            |
+| `loadingStroke`        | `string`                                                                            | `var(--foreground)` | لون خط العنصر المؤقت أثناء التحميل.                                                                                    |
+| `loadingStrokeOpacity` | `number`                                                                            | `0.5`               | قوة خط العنصر المؤقت أثناء التحميل.                                                                                    |
+| `loadingStyle`         | `"pulse" \| "sweep"`                                                                | حسب الرسم           | حركة العنصر المؤقت لهذه المساحة أثناء التحميل.                                                                         |
+| `strokeDasharray`      | `string`                                                                            | لا شيء              | نمط تقطيع للخط كله.                                                                                                    |
+| `dashFromIndex`        | `number`                                                                            | لا شيء              | متصل حتى هذا الصف، ومتقطع منه إلى النهاية. والصف نفسه داخل.                                                            |
+| `dashArray`            | `string`                                                                            | `"6 4"`             | نمط الذيل المتقطع.                                                                                                     |
+| `curve`                | `CurveName \| CurveFactory`                                                         | `"monotone"`        | `linear` و`monotone` و`natural` و`step` و`stepAfter` و`stepBefore` و`basis` و`cardinal` و`catmullRom` و`bump`.         |
+| `connectNulls`         | `boolean`                                                                           | `true`              | يوصل عبر صف بلا قيمة. ومع `false` تكون في المساحة فجوة هناك.                                                           |
+| `terminalMarker`       | `boolean`                                                                           | `false`             | يحلّق آخر نقطة لها قيمة: نقطة بلون الصفحة وحلقة بلون الخط. لنهاية المعلوم قبل التوقع.                                   |
+| `showMarkers`          | `boolean`                                                                           | `false`             | علامة على كل نقطة.                                                                                                     |
+| `markerShape`          | `"circle" \| "square" \| "diamond" \| "triangle" \| "series"`                       | `"circle"`          | شكل العلامة. و`series` يعطي كل مساحة شكلها.                                                                            |
+| `markerSize`           | `number`                                                                            | `3.5`               | نصف قطر العلامة.                                                                                                       |
+| `markerRing`           | `boolean \| { gap, width }`                                                         | `false`             | فراغ وحلقة بلون السلسلة حول كل علامة لتُقرأ فوق النمط. وتكبر النشطة. و`gap` و`width` قيمتهما 2.                         |
+| `showValue`            | `boolean`                                                                           | `false`             | يكتب القيمة فوق بعض النقاط.                                                                                            |
+| `valueLabelMinCount`   | `number`                                                                            | `2`                 | أقل عدد تفضّله من القيم المكتوبة. والمساحة والتصادمات قد تخفضه.                                                         |
+| `valueLabelMaxCount`   | `number`                                                                            | بقدر ما يتسع        | أكبر عدد. و0 يخفيها كلها.                                                                                              |
+| `valueLabelFormatter`  | `(value) => string`                                                                 | مختصر               | كيف تُكتب القيمة في التسمية، وبلغة الصفحة افتراضيًا.                                                                     |
+| `valueLabelColor`      | `string`                                                                            | لون المساحة         | لون التسميات.                                                                                                          |
+| `fadeValueLabels`      | `boolean`                                                                           | `false`             | يُخفت التسميات مع `fadeEdges`.                                                                                          |
+
+</PropsTable>
+
+### أجزاء مشتركة مع الرسوم الأخرى {/* #api-parts */}
+
+`Grid` و`XAxis` و`YAxis` و`ChartTooltip` و`Legend` تأتي من `@/components/okui/chart` وهي موصوفة في صفحة [الرسم البياني الخطي](/docs/components/line-chart). وفي رسم مكدَّس تقع نقاط التلميح على الحافة العليا لكل طبقة، وتعطي صفوفه والجدول قيمة كل طبقة هي نفسها.
+
+### Background {/* #api-background */}
+
+نقش للرسم بدل `Grid`. يقع خلف المساحات ويخفت عند أطرافه. ويأتي من `@/components/okui/chart-background`.
+
+<PropsTable>
+
+| Prop                                  | Type              | Default         | Description                                                       |
+| ------------------------------------- | ----------------- | --------------- | ----------------------------------------------------------------- |
+| `pattern`                             | `PatternPresetId` | `"diagonal-up"` | أي نقش جاهز. و`none` لا يرسم شيئًا.                                |
+| `color`                               | `string`          | لون الحدود      | لون النقش.                                                        |
+| `scale`                               | `number`          | `1`             | يضرب حجم البلاطة. وعرض الخط ينمو معه.                             |
+| `strokeWidth`                         | `number`          | `1`             | عرض خطوط النقوش الخطية، بوحدات البلاطة.                           |
+| `opacity`                             | `number`          | `1`             | عتامة النقش.                                                      |
+| `tileBackground`                      | `string`          | لا شيء          | تعبئة صلبة تحت النقش في كل بلاطة.                                 |
+| `showFill`                            | `boolean`         | `true`          | يرسم النقش أصلًا.                                                  |
+| `fadeInline`, `fadeBlock`             | `boolean`         | `true`          | يُخفت النقش عند حافتي البداية والنهاية، وعند الأعلى والأسفل.       |
+| `fadeInlineLength`, `fadeBlockLength` | `number`          | `10`            | حجم كل إخفاء، نسبة من عرض الرسم أو ارتفاعه لكل حافة، من 0 إلى 45. |
+
+</PropsTable>
+
+## نظرة عامة {/* #overview */}
+
+سلسلتان، وشبكة، والمحوران، وتلميح يتبع المؤشر وأسهم لوحة المفاتيح، ومفتاح.
+
+<ComponentPreview name="area-chart/overview" />
+
+## التحديد والمنحنيات {/* #interactive */}
+
+الإيرادات مقابل التكاليف، مع التحديد بالسحب واختيار `curve`.
+
+<ComponentPreview name="area-chart/interactive" />
+
+## الدرج ومن دون خط {/* #step */}
+
+يُبقي `curve="step"` كل قيمة حتى التالية. ويترك `showLine={false}` التعبئة وحدها.
+
+<ComponentPreview name="area-chart/step" />
+
+<ComponentPreview name="area-chart/no-line" />
+
+## توهج متدرّج {/* #gradient-glow */}
+
+من دون شبكة، بـ `fillOpacity` قوية تنتهي إلى `gradientToOpacity={0}`، و`fadeEdges` عند الطرفين.
+
+<ComponentPreview name="area-chart/gradient-glow" />
+
+## النقوش {/* #patterns */}
+
+النقش يعلّم المساحة بغير اللون، فيمكن التمييز بين المساحات حين لا تنفع الألوان. يأخذ `pattern` اسم نقش جاهز، أو نقشًا مع خيارات. وكل نقش يُرسم بلون واحد هو لون المساحة. والأسماء الأساسية تتكرر كل 6 بكسلات، و`-sparse` يضاعف ذلك و`-dense` يقسمه نصفين.
+
+<ComponentPreview name="area-chart/patterns" />
+
+<PropsTable>
+
+| Family        | Presets                                                                                                                                      |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| خطوط          | `vertical`, `vertical-dense`, `horizontal`, `horizontal-dense`, `diagonal-up`, `diagonal-up-sparse`, `diagonal-down`, `diagonal-down-sparse` |
+| شبكات         | `grid`                                                                                                                                       |
+| متقطعة ومنقّطة | `vertical-dashed`, `horizontal-dashed`, `horizontal-dashed-dense`, `grid-dashed`, `grid-dotted`                                              |
+| نقاط          | `dots`, `dots-sparse`, `diagonal-dots-up`, `diagonal-dots-up-sparse`, `diagonal-dots-down`, `diagonal-dots-down-sparse`                      |
+| دوائر         | `circles-dense`, `circles`, `circles-sparse`                                                                                                 |
+| بلاطات        | `blocks`, `checkerboard-xs`, `checkerboard-sm`, `checkerboard`, `checkerboard-lg`, `checkerboard-inset`                                      |
+
+</PropsTable>
+
+القائمة مصدَّرة باسم `PATTERN_PRESET_IDS` وفي أولها `none`، و`PATTERN_PRESETS` وفيها عائلة كل نقش وحجم بلاطته، من `@/lib/okui/chart-fills`، لبناء منتقٍ. و`PatternPreset` و`PatternTile` و`renderPatternPreset` من `@/components/okui/chart-patterns` ترسم تعريف نقش لأي SVG آخر، و`PatternTile` يأخذ رسمًا من عندك بـ `currentColor`. ومعرّفات النقوش عامة في الصفحة، فابنِ المعرّف بـ `useId()` حين قد يظهر الرسم مرتين.
+
+## مكدَّس {/* #stacked */}
+
+`stacked` يكدّس المساحات بالترتيب الذي كُتبت به، والأولى في الأسفل. والقيم تحت الصفر تتكدّس نزولًا من الصفر. ويعطي التلميح وقارئة الشاشة قيمة كل طبقة هي نفسها، لا المجموع الجاري.
+
+<ComponentPreview name="area-chart/stacked" />
+
+### نسبي {/* #percent */}
+
+`stackOffset="expand"` يجعل كل صف يملأ الارتفاع كله: حصصًا لا أحجامًا. ويُقرأ محور القيم بالنسبة المئوية. والمساحات على `yAxisId` مختلفة تتكدّس منفصلة.
+
+<ComponentPreview name="area-chart/percent" />
+
+## التنقيط {/* #dither */}
+
+`dither` يملأ المساحة بتنقيط مرتَّب: خلايا مربعة تُضاء أو تُطفأ بحسب مصفوفة Bayer. تحت الخط تكون كثيفة فتبدو المساحة صلبة، وتخفّ نحو خط الأساس حتى تصير بكسلات مفردة، كتدرّج ببتّ واحد. وهو يعمل على المساحات المكدَّسة، ومع `relative: 1` تكون كل طبقة صلبة تحت حافتها مباشرة.
+
+<ComponentPreview name="area-chart/dither" />
+
+<PropsTable>
+
+| Option     | Type     | Default     | Description                                                                                          |
+| ---------- | -------- | ----------- | ---------------------------------------------------------------------------------------------------- |
+| `color`    | `string` | لون المساحة | الحبر.                                                                                               |
+| `cell`     | `number` | `3`         | خطوة الخلية بالبكسل. أبقِها 2 أو أكثر في رسم عريض: كل خلية مربع في مسار واحد.                         |
+| `gap`      | `number` | `0`         | الفراغ بين الخلايا بالبكسل.                                                                          |
+| `gamma`    | `number` | `1`         | أُسّ على الكثافة: فوق 1 يُخفّف التنقيط، وتحته يكثّفه.                                                     |
+| `matrix`   | `4 \| 8` | `8`         | حجم مصفوفة Bayer: 8 يعطي تدرّجًا أنعم، و4 شبكة أخشن.                                                   |
+| `tint`     | `number` | `0.1`       | قوة الصبغة الصلبة تحت التنقيط، من 0 إلى 1. وتحلّ محل `fillOpacity`.                                   |
+| `relative` | `number` | `0.35`      | عند 0 تتبع الكثافة الارتفاع في الرسم، فالمرتفع كثيف والذيل المنخفض خفيف. وعند 1 تتبع العمق تحت الخط. |
+
+</PropsTable>
+
+التنقيط زينة، ومناطقه الخفيفة يصعب قراءتها، فأبقِ التلميح أو القيم المكتوبة للأرقام. و`DitherPattern` من `@/components/okui/chart-dither` يرسم التعبئة نفسها تعريفَ نقش لأي شكل آخر: `kind` هو `flat` أو `linear` أو `radial` أو `angular`، و`colors` يعطي نقشًا لكل لون.
+
+## القيم الناقصة {/* #gaps */}
+
+الصف بلا قيمة يُوصَل عبره افتراضيًا. و`connectNulls={false}` يترك فجوة، ولا يعرض التلميح صفًا للمساحة التي لا قيمة لها عند النقطة.
+
+<ComponentPreview name="area-chart/gaps" />
+
+## الطبقات الإضافية {/* #overlays */}
+
+تعمل الطبقات الإضافية للرسم الخطي داخل الرسم المساحي كما هي: `Weekends` و`Deadline` و`ReferenceArea` من `chart-reference`، و`Band` من `chart-band`، و`TrendLine` من `chart-trend`، و`ChartMarkers` و`ChartCallout` من `chart-annotations`، و`ChartBrush` من `chart-brush`. كل منها عنصر مستقل، فلا يثبّت الرسم إلا ما يرسمه.
+
+<ComponentPreview name="area-chart/overlays" />
+
+## المنطقة المرجعية {/* #reference */}
+
+تظلّل `ReferenceArea` مدى من القيم: بحواف متقطعة وأقواس `showMarkers`، أو مخططة بـ `pattern`، ويلوّن `axisLabelColor` أرقام المحور داخلها.
+
+<ComponentPreview name="area-chart/reference" />
+
+<ComponentPreview name="area-chart/reference-pattern" />
+
+## خط الاتجاه {/* #trend */}
+
+يمرّر `TrendLine` خطًا عبر السلسلة. ويدرّجه `strokeStyle="gradient"` بين لونين.
+
+<ComponentPreview name="area-chart/trend-gradient" />
+
+## رقم في بطاقة {/* #deployments */}
+
+رقم بارز فوق مساحة منقّطة، على بطاقة داكنة دائمًا، مع `ChartCallout` يسمّي نقاط التحوّل، وخط عند بداية السنة مرسوم عبر `ChartPortal`.
+
+<ComponentPreview name="area-chart/deployments" />
+
+## التوقع {/* #projection */}
+
+تضيف `projectSeries` صفوفًا نحو هدف (`target`) أو على امتداد اتجاه، وعمودًا ثانيًا يبدأ من آخر صف حقيقي. ويرسم `ProjectionLine` التوقع مع مساحة تحته (`areaFill`) والهدف (`target`) وخطوطًا إرشادية عند التسليم وعند الالتقاء (`showGuides`) وقيمة نهايته (`showEndLabel`)، ويحلّق `TerminalMarker` آخر نقطة معلومة. ويتسع المحور الرأسي ليسع الهدف والأفق. والصفوف تمدّ المحور الأفقي، فلا يجتمع التوقع مع الفرشاة.
+
+<ComponentPreview name="area-chart/projection" />
+
+## الفرشاة {/* #brush */}
+
+`ChartBrush` شريط هو أداة التحكم نفسها: التحديد مخطّط بخطوط مائلة بين مقبضين على شكل حبّتين، وما خارجه يتراجع. اسحب مقبضًا لتغيير الحجم، أو التحديد لنقله، أو خارجه لاختيار مدى جديد. قصّ بيانات الرسم بمداه فيتبع محور القيم الجزء المعروض. والمقبضان منزلقان يتحركان بالأسهم و Home وEnd وPage Up وPage Down، ويجريان من حافة البداية مثل الرسم.
+
+<ComponentPreview name="area-chart/brush" />
+
+## التحميل {/* #loading */}
+
+`status="loading"` يعلّم الرسم مشغولًا ويعرض عنصرًا مؤقتًا مكان البيانات. مع `loadingStyle="pulse"`، وهو الافتراضي، ينمو خط من حافة البداية إلى حافة النهاية ثم يغادر ويبدأ من جديد. ومع `"sweep"` يعبر شريط ناعم شكل مساحة بزاوية، ويتغيّر الشكل بين المرّات. وكلاهما يجري من حافة البداية، فينعكس في الصفحة العربية. اضبط `loadingStroke` و`loadingStrokeOpacity` على `Area` لتغيير الخط. والعودة إلى `ready` تعيد الدخول، والحركة المخفّضة تُبقي العنصر المؤقت ساكنًا.
+
+<ComponentPreview name="area-chart/loading" />
+
+## ذيل متقطع {/* #dashed-tail */}
+
+`dashFromIndex` يرسم الخط متصلًا حتى صف ثم متقطعًا منه إلى النهاية، لفترة أخيرة لم تنتهِ. والجزءان مسار واحد، فالوصلة ناعمة كالمنحنى.
+
+<ComponentPreview name="area-chart/dashed-tail" />
+
+## العلامات {/* #markers */}
+
+`showMarkers` يضع علامة على كل نقطة، و`markerShape="series"` يعطي كل مساحة شكلها.
+
+<ComponentPreview name="area-chart/markers" />
+
+## تحديد مدى {/* #segment */}
+
+`SegmentBackground` و`SegmentLine` يظلّلان المدى المحدد في رسم `selectable` ويعلّمانه.
+
+<ComponentPreview name="area-chart/segment" />
+
+## القيم المكتوبة {/* #value-labels */}
+
+`showValue` يكتب القيمة فوق بعض النقاط، بأرقام لغة الصفحة. تبقى التسميات داخل الرسم، وتتشارك مساحة واحدة فلا يتداخل منها شيء، وتُترك حيث تزدحم، فكل قيمة تبقى في التلميح والجدول. وكل المساحات التي تُظهر قيمًا تُظهر العدد نفسه منها، فتصطف.
+
+<ComponentPreview name="area-chart/value-labels" />
+
+## الخلفية {/* #background */}
+
+`Background` يملأ الرسم بنقش بدل خطوط الشبكة، ويخفت عند أطرافه. استعمل أحدهما لا كليهما.
+
+<ComponentPreview name="area-chart/background" />
+
+خطوط مائلة، وحقل نقاط مع علامة بحلقة على كل نقطة (`markerRing`)، وعطلة نهاية الأسبوع مخططة بـ `Weekends` مع `fade`.
+
+<ComponentPreview name="area-chart/backdrop" />
+
+<ComponentPreview name="area-chart/dot-matrix" />
+
+<ComponentPreview name="area-chart/weekend-stripes" />
+
+## الإخفات {/* #fades */}
+
+`fadeBottom` يُخفت التعبئة على الجزء الأسفل من المساحة، و`fadeEdges` يُخفت التعبئة والخط عند الطرفين. و`start` هو حيث يبدأ الزمن: اليسار في صفحة إنجليزية واليمين في صفحة عربية.
+
+<ComponentPreview name="area-chart/fades" />
+
+## محوران للقيم {/* #dual-axis */}
+
+أعطِ كل مساحة `yAxisId` محورها. والمحور بالمعرّف `end` عند حافة النهاية. والمساحات على محورين مختلفين تتكدّس منفصلة.
+
+<ComponentPreview name="area-chart/dual-axis" />
+
+## التكبير {/* #zoom */}
+
+`selectable` يسمح بتحديد مدى بالسحب، أو بتحريكه بـ Shift والأسهم، و`onSelectionChange` يعطي أول صف فيه وآخره. اجعل المدى `xDomain` فيكبّر الرسم عليه ويتبعه محور القيم.
+
+<ComponentPreview name="area-chart/zoom" />
+
+## الألوان {/* #palette */}
+
+تأخذ المساحة أول ما هو مضبوط من هذه:
+
+1. `color` الخاص بها، أي لون CSS أو `chart-1` إلى `chart-5`؛
+2. `colors` الرسم، قائمتك بحسب موضع المساحة؛
+3. `palette` الرسم. وهي افتراضيًا `theme`، أي ألوان الرسوم في السمة، فيلوّن الرسوم الأساس أو اللون المميز الذي اخترته؛
+4. وفي كل حال، `--ok-series-1` إلى `--ok-series-5` في CSS قبل ألوان اللوحة، لتغيير لون واحد لصفحة أو لرسم.
+
+`palette` واحدة من: `theme`، و`default` (النيلي والعنبري والأزرق المخضر والوردي والبنفسجي)، و`ocean` (الأزرق والسماوي)، و`sunset` (الأحمر والبرتقالي والأرجواني)، و`grove` (الأخضر والزيتوني)، أو `monochrome` (لون النص ودرجاته). تأخذ المساحة الأولى اللون الأول، وتعود السادسة إلى البداية. والتدرّج والنقش والتنقيط والخط والعلامات كلها تتبع لون المساحة.
+
+<ComponentPreview name="area-chart/palette" />
+
+## حبر واحد {/* #monochrome */}
+
+بلون النص للفترة الحالية ولونه الخافت للسابقة، يناسب الرسم أي سطح من دون صبغة.
+
+<ComponentPreview name="area-chart/monochrome" />
+
+## الخط المصغّر {/* #sparkline */}
+
+من دون `Grid` والمحاور، وبارتفاع `height` وهامش `margin` صغيرين، يناسب الرسم بطاقة أو صف جدول.
+
+<ComponentPreview name="area-chart/sparkline" />
+
+## مؤشرك الخاص {/* #indicator */}
+
+يعطي `useActivePoint` النقطة النشطة، فترسم علامتك في إحدى طبقات الرسم بـ `ChartPortal`، و`showCrosshair={false}` يوقف خط التقاطع.
+
+<ComponentPreview name="area-chart/custom-indicator" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+الرسم محطة تبويب واحدة. تنقل الأسهم بين النقاط، والسهم الذي يشير إلى حافة النهاية يتقدّم، فهو في صفحة عربية السهم الأيسر. و Home وEnd يذهبان إلى أول نقطة وآخرها، و Shift مع الأسهم يحدد مدى في رسم `selectable`، و Escape يمسح التحديد ثم النقطة النشطة. وتُعلَن النقطة النشطة بقيمة كل سلسلة هي نفسها، ويتبعها خط تقاطع ونقاط ولوحة من المؤشر أو اللمس أو لوحة المفاتيح. والرسم مخفي عن التقنيات المساعدة. وبدلًا منه ملخص وتلميح لوحة المفاتيح وجدول بكل قيمة، فلا تتوقف قيمة على رؤية الرسم.
+
+سمِّ الرسم بـ `aria-label` أو `aria-labelledby`. والتعبئة لا تحمل قيمة وحدها: النقوش والتنقيط والعلامات تميّز المساحات بغير اللون، والمفتاح والتلميح والجدول تعطي الأرقام.
+
+## RTL {/* #rtl */}
+
+لا شيء تضبطه. في صفحة من اليمين إلى اليسار يجري الزمن من اليمين: النقطة الأولى عند حافة البداية، وتنعكس المحاور والشبكة والتعبئة وخط التقاطع والتلميح، والسهم الذي يشير نحو حافة النهاية، أي السهم الأيسر، ينقل إلى النقطة التالية، ويُقرأ المؤشر من اليمين. ويتبع إخفات الحواف والذيل المتقطع الاتجاه نفسه. اضبط `dir` لفرض اتجاه. وتُكتب التواريخ والأرقام بلغة الصفحة بأرقام لاتينية.
+
+## FAQ {/* #faq */}
+
+### كيف أكدّس المساحات؟ {/* #faq-1 */}
+
+اضبط `stacked` على AreaChart. فتستقر كل مساحة فوق التي تحتها، ويحوّل `stackOffset="expand"` الكومة إلى نِسَب من الكل.
+
+### كيف أميّز المساحات بغير اللون؟ {/* #faq-2 */}
+
+أعطِ كل مساحة `pattern` أو `dither`، أو فعّل علاماتها. فاللون ليس العلامة الوحيدة.

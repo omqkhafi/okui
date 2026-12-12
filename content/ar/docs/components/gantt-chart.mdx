@@ -1,0 +1,501 @@
+---
+title: مخطط جانت
+description: يضع مخطط جانت المهام على خط زمني مع نسبة الإنجاز والاعتماديات وعلامة لليوم، ويتنقل في الزمن بالسحب وتكبير الإصبعين، ولا يرسم من الخطط الكبيرة إلا الصفوف الظاهرة.
+kind: component
+group: components
+order: 39.486
+category: charts
+status: beta
+item: gantt-chart
+example: gantt-chart/overview
+related:
+  - /docs/components/bar-chart
+  - /docs/components/heatmap-chart
+  - /docs/components/timeline
+---
+
+## الاستخدام {/* #usage */}
+
+يُظهر مخطط جانت ما يجري ومتى: صف لكل مهمة أو حساب، وشريط لكل مرحلة من مراحله، على محور زمني واحد. تعرض الأشرطة نسبة الإنجاز والاعتماديات، ويمكن سحب العرض وتكبيره بإصبعين، وتحفظ علامة «اليوم» موضعك.
+
+يثبّت تثبيت مخطط جانت معه الأساس (Foundation) والمخطط (Chart) ونواة الرسم (Chart Core) وتعبئات الرسم (Chart Fills) ومفتاح الألوان (Chart Legend) وأنماط الرسم (Chart Patterns) وSegmented ونواة مخطط جانت، وهي ملف صغير `lib/okui/gantt-chart-core.ts` فيه حساب التواريخ والتخطيط والاعتماديات، ويضيف `motion` وUI SDK. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+`GanttChart` مبني من أجزاء: جذر يملك البيانات والمدى الظاهر، وأجزاء تقرأ منه. اترك أي جزء لا تحتاج إليه.
+
+```tsx
+import { GanttChart } from "@/components/okui/gantt-chart";
+import { GanttAxis, GanttGrid, GanttToday } from "@/components/okui/gantt-chart-axis";
+import { GanttBars } from "@/components/okui/gantt-chart-bars";
+import { GanttLabels } from "@/components/okui/gantt-chart-labels";
+import { GanttTooltip } from "@/components/okui/gantt-chart-tooltip";
+
+const data = [
+  {
+    id: "relay",
+    name: "Relay Systems",
+    segments: [
+      { kind: "trial", start: "2026-11-16", end: "2026-11-30" },
+      { kind: "active", start: "2026-11-30", end: null }, // null = still running
+    ],
+  },
+  { id: "coral", name: "Coral Labs", start: "2026-11-19", end: "2026-12-20" },
+];
+
+const config = {
+  trial: { label: "Trialing", pattern: "diagonal-up" },
+  active: { label: "Active", color: "var(--chart-1)" },
+};
+
+<GanttChart aria-label="Subscriptions" config={config} data={data}>
+  <GanttLabels title="Customer" />
+  <GanttAxis position="top" />
+  <GanttToday />
+  <GanttGrid />
+  <GanttBars />
+  <GanttAxis position="bottom" />
+  <GanttTooltip />
+</GanttChart>;
+```
+
+<ComponentPreview name="gantt-chart/usage" />
+
+## البيانات {/* #data */}
+
+الصفوف كائنات بسيطة. الصف إما شريط واحد (`start` و`end`) وإما عدة مراحل (`segments`). وتكون التواريخ كائنات `Date` أو نصوص ISO (يُقرأ `"2026-12-01"` تاريخًا محليًا) أو طوابع زمنية. و`end` غير داخل في المدة: المرحلة من 1 إلى 3 ديسمبر تغطي اليومين الأول والثاني، والمرحلة التي تبدأ وتنتهي في يوم واحد تغطيه، و`end: null` تعني أنها مفتوحة، فيتجاوز الشريط نهاية العرض.
+
+```tsx
+interface Row {
+  id: string;
+  name: string;
+  start?: Date | string | number;
+  end?: Date | string | number | null;
+  // wins over start and end
+  segments?: { start: Date; end: Date | null; kind?: string; progress?: number }[];
+  progress?: number; // 0 to 1, spread over the row's span
+  dependencies?: Array<string | { id: string; type?: "FS" | "SS" | "FF" | "SF" }>;
+  // any fields your labels or tooltip need, available as row.datum
+}
+```
+
+أسماء حقولك مختلفة؟ اربطها بـ`idKey` و`nameKey` و`startKey` و`endKey` و`segmentsKey` و`progressKey` و`dependenciesKey`.
+
+## الاعتماديات والإنجاز {/* #dependencies */}
+
+<ComponentPreview name="gantt-chart/dependencies" />
+
+تسمّي `dependencies` في الصف المهام السابقة له بمعرّفاتها `id`. النص وحده يعني نهاية إلى بداية. ومرّر `{ id, type }` لبداية إلى بداية (`"SS"`) أو نهاية إلى نهاية (`"FF"`) أو بداية إلى نهاية (`"SF"`). ويرسمها `GanttDependencies` مسارات SVG تُحسب من جديد في كل إطار من إطارات التكبير دون إعادة رسم الصفوف. ضعه قبل `GanttBars` لتمر الوصلات خلف أشرطة الصفوف الأخرى. والإشارة إلى صف تُبرز وصلاته وتخفّت الباقي.
+
+```tsx
+// Step links, with rounded, angled or square corners.
+<GanttDependencies corner="round" cornerRadius={6} />
+<GanttDependencies corner="bevel" />
+<GanttDependencies corner="miter" />
+// Smooth S-curves.
+<GanttDependencies curve="bump" />
+// Dashed links (the selected ones flow), and links without arrowheads.
+<GanttDependencies strokeDasharray="4 4" />
+<GanttDependencies markerEnd="none" />
+```
+
+### التحديد والربط {/* #selecting */}
+
+انقر شريطًا لتحديده. كل مرحلة شريط مستقل، فالصف ذو المراحل الثلاث فيه ثلاثة أشرطة تُحدَّد. يأخذ الشريط المحدد إطارًا، وتأخذ الوصلات المتصلة به لون التفعيل. والوصلات المتقطعة تنساب أيضًا: تسير شرطاتها نحو الشريط المتصل بها. والنقر على فراغ الرسم أو ضغط Escape يلغي التحديد. التحديد غير محكوم افتراضيًا، وتحكمه بـ`selected` و`onSelectedChange` (‏`{ rowId, segment } | null`)، أو تعطّله بـ`selectable={false}`.
+
+مرّر `onConnect` إلى `GanttDependencies` ليرسم الناس الاعتماديات. يظهر عند الاقتراب من بداية شريط مقبض صغير قبلها، والسحب منه إلى شريط آخر يجعل ذلك الشريط سابقًا له (نهاية إلى بداية). والمخطط لا يغيّر بياناتك، فأضف الاعتمادية في الدالة:
+
+```tsx
+const [tasks, setTasks] = useState(initialTasks);
+
+<GanttDependencies
+  onConnect={({ source, target }) =>
+    setTasks((all) =>
+      all.map((task) =>
+        task.id === target
+          ? { ...task, dependencies: [...(task.dependencies ?? []), source] }
+          : task,
+      ),
+    )
+  }
+/>;
+```
+
+ومع `onDisconnect` يظهر لوصلات الشريط المحدد زر إزالة صغير في منتصف كل خط، وتتلقى الدالة الوصلة المطلوب حذفها من بياناتك.
+
+رسم الوصلة يحتاج إلى سحب بالمؤشر. فإن كان من مستخدميك من يعتمد على لوحة المفاتيح أو لا يستطيع السحب، فوفّر له طريقة أخرى لإضافة اعتمادية، كنموذج.
+
+ألوان الوصلات من متغيّرين في CSS، فيعيد المظهر تلوينها دون خصائص:
+
+```css
+:root {
+  --chart-link: oklch(0.55 0.01 260); /* resting links */
+  --chart-link-active: var(--danger); /* selected links and the remove button */
+}
+```
+
+`progress` (من 0 إلى 1) على الصف يُوزَّع على امتداده، و`progress` الخاصة بالمرحلة تغلبها. يبقى الجزء المنجز بتعبئته ويخفت الباقي إلى `progressRemainingOpacity`، مع مسحة عند ظهور المخطط. وتتلقى `segmentLabel` الصف، فعلامة الصح أو النسبة المئوية سطر واحد.
+
+## عطلة الأسبوع والمواعيد النهائية والشبكة {/* #weekends */}
+
+يوضع `GanttWeekends` و`GanttDeadline` في أيام المخطط نفسه، فينزلقان مع التكبير وكشف اليوم. ودون `weekendDays` تكون العطلة عطلة لغة الصفحة. وتتلاشى أشرطة العطلة إذا صار اليوم أضيق من `minDayWidth`.
+
+يرسم `GanttGrid` خطوط الشهر والأسبوع واليوم، وتظهر خطوط الأسبوع واليوم تدريجيًا حين يتسع لها المكان. `fadeVertical` (‏`true` أو `"top"` أو `"bottom"`) تخفّتها نحو الأطراف، و`strokeDasharray` (‏`"3 3"`) تجعلها متقطعة، و`horizontal` تضيف فواصل الصفوف، و`stroke` تغيّر لون كل خط.
+
+```tsx
+<GanttWeekends fillType="pattern" pattern="diagonal-up" />
+<GanttGrid fadeVertical strokeDasharray="3 3" />
+<GanttDeadline date={freeze} fillType="gradient" label="Code freeze" />
+```
+
+## تعبئة الأشرطة {/* #bar-fills */}
+
+تبحث `kind` لكل مرحلة عن مظهرها في `config`. يكون النوع لونًا مصمتًا أو تدرجًا أو نمطًا أو إطارًا أو خليطًا منها. تُرسم الطبقات: التعبئة ثم النمط ثم الإطار. وتُرسم الأنماط بوحدات المخطط، فلا تتمدد مع الشريط.
+
+```tsx
+const config = {
+  trial: { label: "Trialing", pattern: "diagonal-up" },
+  active: {
+    label: "Active",
+    color: "color-mix(in oklab, var(--chart-foreground-muted) 38%, transparent)",
+  },
+  upgrade: { label: "Upgraded", gradient: { from: "var(--chart-2)", to: "var(--chart-1)" } },
+  scheduled: { label: "Scheduled", stroke: "var(--chart-foreground-muted)", strokeStyle: "dashed" },
+  tentative: {
+    label: "Tentative",
+    pattern: "diagonal-down",
+    patternColor: "var(--chart-1)",
+    stroke: "var(--chart-1)",
+    strokeStyle: "dashed",
+  },
+  default: { color: "var(--chart-1)" }, // segments with no kind
+} satisfies GanttConfig;
+```
+
+<ComponentPreview name="gantt-chart/bar-fills" />
+
+<PropsTable>
+
+| المفتاح              | النوع                            | الوصف                                                          |
+| -------------------- | -------------------------------- | -------------------------------------------------------------- |
+| `label`              | `string`                         | الاسم في مفتاح الألوان والأداة المنبثقة. مفتاح النوع افتراضيًا. |
+| `color`              | `string`                         | تعبئة مصمتة. ومع النمط تصير غسلة خفيفة تحته.                   |
+| `gradient`           | `{ from, to, angle? } \| string` | تعبئة بتدرج خطي، وتغلب `color`. ويقبل أيضًا تدرج CSS.           |
+| `opacity`            | `number`                         | عتامة التعبئة.                                                 |
+| `pattern`            | `PatternPresetId`                | نمط جاهز يُرسم فوق التعبئة.                                     |
+| `patternColor`       | `string`                         | لون النمط. `color`، وإلا لون النص الخافت.                      |
+| `patternScale`       | `number`                         | حجم بلاطة النمط.                                               |
+| `patternStrokeWidth` | `number`                         | عرض خط الأنماط الخطية. 1.25 افتراضيًا.                          |
+| `stroke`             | `string`                         | إطار بعرض بكسل.                                                |
+| `strokeStyle`        | `"solid" \| "dashed"`            | أسلوب الإطار.                                                  |
+| `className`          | `string`                         | صنف لعنصر المرحلة.                                             |
+
+</PropsTable>
+
+## اليوم والمقاييس والتكبير {/* #scales */}
+
+يضع `GanttToday` رقاقة على صف الأشهر («اليوم · 1 ديسمبر»). الضغط عليها يُظهر المدة السابقة: الأسبوع السابق في مقياس `week`، أو العودة إلى أول يوم من الشهر الماضي في مقياس `month`. ويبقى الطرف البعيد في مكانه. وما دام الماضي ظاهرًا تكون الرقاقة حبة مصمتة على خط لليوم يمتد متصلًا عبر كل الصفوف.
+
+يبدّل `GanttScaleToggle` بين `week` (14 يومًا) و`month` (28 يومًا). كلاهما يحرّك المدى الظاهر ويمكن أن يقطع أحدهما الآخر: كشف اليوم في 450 مللي ثانية والتكبير في 300 مللي ثانية بتباطؤ قوي في نهايته. لا تُستبدل العلامات أبدًا بل تنزلق، ويظهر كل مستوى (شهر وأسبوع ويوم) بقدر ما تأخذ وحدته من البكسلات.
+
+وكلاهما محكوم أو غير محكوم:
+
+| الحالة        | محكوم      | غير محكوم                    | التغيير            |
+| ------------- | ---------- | ---------------------------- | ------------------ |
+| مقياس التكبير | `scale`    | `defaultScale` (‏`"month"`)  | `onScaleChange`    |
+| كشف اليوم     | `revealed` | `defaultRevealed` (‏`false`) | `onRevealedChange` |
+
+ضع شريط أدواتك خارج المخطط بالتحكم في كليهما:
+
+<ComponentPreview name="gantt-chart/controlled" />
+
+```tsx
+const [scale, setScale] = useState<GanttScaleName>("week");
+const [revealed, setRevealed] = useState(false);
+
+<GanttScaleToggle value={scale} onValueChange={setScale} />
+<GanttChart scale={scale} onScaleChange={setScale} revealed={revealed} onRevealedChange={setRevealed} />
+```
+
+## عمود الأسماء {/* #labels */}
+
+`GanttLabels` عمود اختياري لعناوين الصفوف. يبقى بمحاذاة الصفوف، ويظهر معها من الضبابية، ويخفت مع الصف المشار إليه. ومحتواه لك: المثال الأول يعرض العميل وخطته. تتلقى دالة محتواه الصف بعد تسويته، وكائنك الأصلي في `row.datum`.
+
+```tsx
+<GanttLabels<Customer> title="Customer" width={232}>
+  {(row) => (
+    <>
+      <GanttLabel>{row.name}</GanttLabel>
+      <GanttLabelDescription>{row.datum.plan}</GanttLabelDescription>
+    </>
+  )}
+</GanttLabels>
+```
+
+### الرسم وحده {/* #plot-only */}
+
+دون عمود أسماء يمكن أن تكتب `segmentLabel` الاسم على كل شريط.
+
+<ComponentPreview name="gantt-chart/plot-only" />
+
+## مفتاح الألوان {/* #legend */}
+
+استخدم `ChartLegend` مع `ganttLegendItems(config)`، و`GanttLegendMarker` ليرسم التعبئة الفعلية لكل نوع. واربطه بالمخطط بـ`highlightedKind` التي تخفّت كل نوع سواه:
+
+```tsx
+const items = ganttLegendItems(config);
+const [hovered, setHovered] = useState<number | null>(null);
+
+<ChartLegend hoveredIndex={hovered} items={items} onHoverChange={setHovered}>
+  <ChartLegendItem className="flex items-center gap-1.5">
+    <GanttLegendMarker config={config} />
+    <ChartLegendLabel />
+  </ChartLegendItem>
+</ChartLegend>
+
+<GanttChart highlightedKind={hovered === null ? null : items[hovered].kind} />
+```
+
+أو ابنِ ما تشاء من الخطافات في `gantt-chart-context`. يعطي `useGantt()`:
+
+- البيانات: `config` و`rows` و`visibleRows` و`today` و`dayToDate`
+- العرض: `scale` و`setScale` و`scales` و`revealed` و`setRevealed` و`horizon` (أوسع مدى يعرضه أي مقياس)
+- قيم حركة العرض، بالأيام من اليوم: `t0` و`t1` و`reveal` و`pan`
+- التنقل: `panDirection` (الجهة التي ابتعد إليها العرض عن اليوم) و`viewAdjusted` و`resetPan`
+- المقاسات بالبكسل: `rowHeight` و`barHeight` و`plotWidth`
+- التحديد واللغة: `selected` و`setSelected` و`rtl` و`locale` و`formatters`
+
+ويعطي `useGanttHover()` الصف واليوم المشار إليهما و`x` (بالبكسل من طرف البداية)، أو `null`. ويرسم `GanttSwatch` تعبئة أي نوع وحدها.
+
+## الإشارة بالمؤشر {/* #hover */}
+
+`GanttTooltip` خط على اليوم المشار إليه، وحبة تاريخ على المحور السفلي، ولوحة بجانب الصف المشار إليه. تتلاشى علامات المحور السفلي قرب الحبة. أوقف الحبة بـ`showDatePill={false}` فيضيء المحور علامة اليوم المشار إليه بدلًا منها، كما في مثال الرسم وحده. وأوقف اللوحة بـ`showBubble={false}`، ومرّر `content` لمحتواك:
+
+```tsx
+<GanttTooltip<Customer>
+  content={({ row, segment, date }) => (
+    <>
+      <GanttTooltipHeader>{row.name}</GanttTooltipHeader>
+      <p>{segment?.kind}</p>
+    </>
+  )}
+/>
+```
+
+## السحب والتكبير {/* #panning */}
+
+مرّر أفقيًا على لوحة اللمس، أو اضغط Shift مع التمرير، أو اسحب الرسم لتتنقل في الزمن. ويستمر السحب بالقصور الذاتي، ويتوقف التنقل بعد أسبوع من أول الأشرطة وآخرها. وإذا خرج اليوم من العرض التصقت رقاقة «اليوم» بالطرف وسهمها يشير إلى الخلف، وضغطها يعود بانسياب إلى اليوم. والشريط الخارج عن العرض يترك حبة صغيرة على طرف الرسم بتاريخيه، فتعرف دائمًا أن في الجهتين المزيد.
+
+قرّب وبعّد بإصبعين: قرص لوحة اللمس (أو Ctrl مع التمرير)، أو إيماءة Safari، أو إصبعان على شاشة لمس، توسّع المدى الظاهر أو تضيّقه حول النقطة بين إصبعيك، من نحو أسبوع إلى نحو ستة أشهر. واختيار مقياس في المبدّل يعيد ضبط التكبير. وبعد أي سحب أو تكبير تعود أول ضغطة على رقاقة «اليوم» إلى عرض اليوم، والتالية تُظهر الماضي كالمعتاد.
+
+لا تُرسم العلامات وخطوط الشبكة وأشرطة العطلة إلا حول المدى الظاهر، فيكلّف خط زمني لسنوات ما يكلّفه شهر واحد. مرّر `pannable={false}` لعرض ثابت.
+
+## البيانات الكبيرة {/* #large-data */}
+
+<ComponentPreview name="gantt-chart/large-data" />
+
+تحدد `bodyHeight` أقصى ارتفاع للصفوف، فتمر تحت المحورين الثابتين وخط اليوم. وتخبر `rowWindow` المخطط بالصفوف التي يرسمها، ويبقى الرسم بحجم كل الصفوف، فيكون شريط التمرير صحيحًا. ولا يتضمن المخطط مكتبة للعرض الافتراضي. المثال أعلاه يحسب الصفوف من موضع تمرير `bodyRef`، ومكتبة مثل TanStack Virtual تفعل ذلك وعنصر تمريرها جسم المخطط:
+
+```tsx
+const bodyRef = useRef<HTMLDivElement>(null);
+const virtualizer = useVirtualizer({
+  count: tasks.length,
+  getScrollElement: () => bodyRef.current,
+  estimateSize: () => 36, // = rowHeight
+  overscan: 8,
+});
+const items = virtualizer.getVirtualItems();
+const rowWindow = items.length
+  ? { start: items[0].index, end: items.at(-1).index + 1 }
+  : { start: 0, end: 16 }; // before the first measure
+
+<GanttChart
+  aria-label="Tasks"
+  data={tasks}
+  rowHeight={36}
+  bodyHeight={480}
+  bodyRef={bodyRef}
+  rowWindow={rowWindow}
+/>;
+```
+
+لا ترسم الأشرطة والأسماء وفواصل الصفوف إلا للصفوف داخل النافذة. وتُرسم وصلات الاعتماديات حين تقطع النافذة. تعمل حركة الظهور للصفوف الظاهرة أولًا، وتظهر الصفوف التي تصل بالتمرير دونها.
+
+## التحديد المحكوم {/* #selection */}
+
+تربط `selected` و`onSelectedChange` المخطط ببقية صفحتك.
+
+<ComponentPreview name="gantt-chart/selection" />
+
+## داخل بطاقة {/* #in-card */}
+
+المخطط بلا خلفية ولا حدود ولا حشوة من عنده، فيأخذ في البطاقة ما لها. و`GanttHeader` صف أدوات داخل المخطط، وفيه هنا مبدّل المقياس.
+
+<ComponentPreview name="gantt-chart/in-card" />
+
+## مرجع الواجهة {/* #api */}
+
+### GanttChart {/* #api-gantt-chart */}
+
+<PropsTable>
+
+| الخاصية            | النوع                        | الافتراضي    | الوصف                                                                                                  |
+| ------------------ | ---------------------------- | ------------ | ------------------------------------------------------------------------------------------------------ |
+| `data`             | `T[]`                        | لا يوجد      | الصفوف.                                                                                                |
+| `aria-label`       | `string`                     | لا يوجد      | اسم المخطط. هذه أو `aria-labelledby` مطلوبة.                                                           |
+| `config`           | `GanttConfig`                | `{}`         | تعبئة كل نوع من المراحل وتسميته.                                                                       |
+| `today`            | `Date \| string \| number`   | يوم القارئ   | دونها يرسم الخادم موضعًا محجوزًا ويظهر المخطط حين يعرف المتصفح يومه. مرّر تاريخًا ليُرسم على الخادم.        |
+| `scale`            | `"week" \| "month"`          | لا يوجد      | مقياس التكبير محكومًا.                                                                                  |
+| `defaultScale`     | `"week" \| "month"`          | `"month"`    | المقياس الأول.                                                                                         |
+| `onScaleChange`    | `(scale) => void`            | لا يوجد      | تُستدعى عند تغيّر المقياس.                                                                               |
+| `scales`           | `GanttScaleName[]`           | كلاهما       | المقاييس التي يعرضها المبدّل.                                                                           |
+| `revealed`         | `boolean`                    | لا يوجد      | كشف اليوم محكومًا.                                                                                      |
+| `defaultRevealed`  | `boolean`                    | `false`      | الكشف الأول.                                                                                           |
+| `onRevealedChange` | `(revealed) => void`         | لا يوجد      | تُستدعى عند تغيّر الكشف.                                                                                 |
+| `rowHeight`        | `number`                     | `44`         | ارتفاع الصف بالبكسل.                                                                                   |
+| `barHeight`        | `number`                     | `20`         | ارتفاع الشريط بالبكسل.                                                                                 |
+| `highlightedKind`  | `string \| null`             | `null`       | تخفّت كل نوع سواه.                                                                                      |
+| `selected`         | `{ rowId, segment } \| null` | لا يوجد      | الشريط المحدد محكومًا.                                                                                  |
+| `defaultSelected`  | `{ rowId, segment } \| null` | `null`       | التحديد الأول.                                                                                         |
+| `onSelectedChange` | `(selection) => void`        | لا يوجد      | تُستدعى عند تغيّر التحديد.                                                                               |
+| `selectable`       | `boolean`                    | `true`       | النقرة أو Enter تحدد شريطًا.                                                                            |
+| `animate`          | `boolean`                    | `true`       | تشغّل حركة الظهور صفًا بعد صف. ولا تعمل لمن يطلب تقليل الحركة.                                           |
+| `pannable`         | `boolean`                    | `true`       | السحب باللوحة وShift مع العجلة وبالمؤشر مع القصور الذاتي، والتكبير بإصبعين.                            |
+| `bodyHeight`       | `number`                     | لا يوجد      | أقصى ارتفاع للصفوف، فتمر تحت المحورين الثابتين.                                                        |
+| `bodyRef`          | `React.Ref`                  | لا يوجد      | العنصر الذي تمر فيه الصفوف.                                                                            |
+| `rowWindow`        | `{ start, end }`             | كل الصفوف    | ترسم الصفوف من `start` إلى ما قبل `end` فقط.                                                           |
+| `idKey` وأخواتها   | `string`                     | أسماء الحقول | اربط حقولك: `idKey` و`nameKey` و`startKey` و`endKey` و`segmentsKey` و`progressKey` و`dependenciesKey`. |
+| `dir`              | `"auto" \| "ltr" \| "rtl"`   | `"auto"`     | اتجاه سير الزمن. يتبع الصفحة.                                                                          |
+| `locale`           | `string`                     | لغة الصفحة   | لغة التواريخ والأرقام.                                                                                 |
+
+</PropsTable>
+
+وتمر خصائص `div` الأخرى، مثل `className` و`style`، إلى الجذر.
+
+### GanttBars {/* #api-gantt-bars */}
+
+<PropsTable>
+
+| الخاصية                    | النوع                           | الافتراضي | الوصف                                   |
+| -------------------------- | ------------------------------- | --------- | --------------------------------------- |
+| `track`                    | `boolean`                       | `true`    | مسار مستدير خلف أشرطة كل صف.            |
+| `trackPadding`             | `number`                        | `4`       | المسافة بين المسار والأشرطة.            |
+| `radius`                   | `number`                        | `5`       | نصف قطر زاوية المرحلة.                  |
+| `gap`                      | `number`                        | `3`       | المسافة بين المراحل المتجاورة.          |
+| `dimOnHover`               | `boolean`                       | `true`    | تخفّت بقية الصفوف عند الإشارة إلى أحدها. |
+| `startLabel`               | `boolean \| (row) => ReactNode` | `true`    | تسمية قبل الشريط، وهي تاريخ البداية.    |
+| `endLabel`                 | `boolean \| (row) => ReactNode` | لا يوجد   | تسمية بعد الشريط.                       |
+| `segmentLabel`             | `(segment, row) => ReactNode`   | لا يوجد   | محتوى داخل المرحلة.                     |
+| `notches`                  | `(row) => Date[]`               | لا يوجد   | حزوز رفيعة داخل المراحل، كالتجديدات.    |
+| `showProgress`             | `boolean`                       | `true`    | ترسم نسبة الإنجاز من البيانات.          |
+| `progressRemainingOpacity` | `number`                        | `0.35`    | عتامة الجزء غير المنجز.                 |
+
+</PropsTable>
+
+### GanttDependencies {/* #api-gantt-dependencies */}
+
+<PropsTable>
+
+| الخاصية                 | النوع                                | الافتراضي                  | الوصف                                             |
+| ----------------------- | ------------------------------------ | -------------------------- | ------------------------------------------------- |
+| `curve`                 | `"step" \| "bump"`                   | `"step"`                   | خطوط مستقيمة، أو منحنى واحد ناعم.                 |
+| `corner`                | `"round" \| "bevel" \| "miter"`      | `"round"`                  | شكل زاوية الوصلة المدرّجة.                         |
+| `cornerRadius`          | `number`                             | `6`                        | مقدار قص كل زاوية.                                |
+| `stub`                  | `number`                             | `10`                       | طول الخروج من الشريط والدخول إليه قبل الانعطاف.   |
+| `stroke`                | `string`                             | `var(--chart-link)`        | لون الخطوط والعلامات.                             |
+| `strokeWidth`           | `number`                             | `1.5`                      | عرض الخط.                                         |
+| `strokeOpacity`         | `number`                             | `0.5`                      | وتصير 1 على وصلات الصف المشار إليه أو المحدد.     |
+| `strokeDasharray`       | `string`                             | متصل                       | الشرطات، مثل `"4 3"`.                             |
+| `strokeLinecap`         | `"butt" \| "round" \| "square"`      | `"round"`                  | نهايتا الخط.                                      |
+| `markerStart`           | `"dot" \| "none"`                    | `"none"`                   | العلامة عند السابق.                               |
+| `markerEnd`             | `"arrow" \| "dot" \| "none"`         | `"arrow"`                  | العلامة عند اللاحق.                               |
+| `markerSize`            | `number`                             | `6`                        | حجم العلامة.                                      |
+| `gap`                   | `number`                             | `3`                        | طابق `gap` في `GanttBars` لتلتقي الوصلات بالحواف. |
+| `highlightOnHover`      | `boolean`                            | `true`                     | تُبرز وصلات الصف المشار إليه وتخفّت الباقي.         |
+| `activeStroke`          | `string`                             | `var(--chart-link-active)` | وصلات الشريط المحدد.                              |
+| `activeStrokeDasharray` | `string`                             | `strokeDasharray`          | شرطات وصلات الشريط المحدد.                        |
+| `flow`                  | `boolean`                            | `true`                     | تنساب شرطات الوصلة المحددة نحو اللاحق.            |
+| `onConnect`             | `({ source, target, type }) => void` | لا يوجد                    | تُظهر مقبض الربط، وتُستدعى حين ينتهي السحب بشريط.   |
+| `onDisconnect`          | `({ source, target, type }) => void` | لا يوجد                    | تُظهر زر إزالة على وصلات الشريط المحدد.            |
+
+</PropsTable>
+
+### GanttAxis {/* #api-gantt-axis */}
+
+<PropsTable>
+
+| الخاصية            | النوع                                       | الافتراضي             | الوصف                                                                |
+| ------------------ | ------------------------------------------- | --------------------- | -------------------------------------------------------------------- |
+| `position`         | `"top" \| "bottom"`                         | `"bottom"`            | في الأعلى صف الأشهر ورقاقة «اليوم».                                  |
+| `tiers`            | `("month" \| "week" \| "day")[]`            | حسب الموضع            | العلامات المرسومة: الأشهر في الأعلى، والأسابيع والأيام في الأسفل.    |
+| `formatLabel`      | `(date, tier) => string`                    | لا يوجد               | نص العلامة من عندك.                                                  |
+| `hoverEffect`      | `"auto" \| "fade" \| "highlight" \| "none"` | `"auto"`              | `fade` تخفي ما قرب حبة التاريخ، و`highlight` تضيء اليوم المشار إليه. |
+| `tickerHalfWidth`  | `number`                                    | `50` (‏`96` بالعربية) | مع `fade`، نصف عرض الحبة.                                            |
+| `activeLabelColor` | `string`                                    | لون مقدمة المخطط      | مع `highlight`، لون التسمية المشار إليها.                            |
+| `nearbyLabelColor` | `string`                                    | `activeLabelColor`    | مع `highlight`، اللون الذي تمتزج نحوه التسميات القريبة.              |
+| `highlightRadius`  | `number`                                    | `80`                  | مع `highlight`، مسافة الامتزاج.                                      |
+
+</PropsTable>
+
+### بقية الأجزاء {/* #api-parts */}
+
+<PropsTable>
+
+| الجزء              | الخصائص                                                                                                                                                   |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GanttGrid`        | `tiers` (الثلاثة كلها)، `fadeVertical`، `strokeDasharray`، `stroke`، `horizontal`                                                                         |
+| `GanttWeekends`    | `weekendDays`، `fillType`، `fill`، `fillOpacity`، `pattern`، `patternScale`، `patternStrokeWidth`، `minDayWidth`                                          |
+| `GanttDeadline`    | `date`، `endDate`، `color`، `fillType`، `fillOpacity`، `pattern`، `fade`، `fadeLength`، `showLine`، `stroke`، `strokeDasharray`، `label`، `labelPosition` |
+| `GanttToday`       | `label` («اليوم» بلغة الصفحة)، `showDate` (‏`true`)                                                                                                       |
+| `GanttScaleToggle` | `value`، `onValueChange` (مقياس المخطط افتراضيًا)، `scales`، `formatLabel`                                                                                 |
+| `GanttTooltip`     | `content`، `showCrosshair`، `showDatePill`، `showBubble`، `animate` (‏`false` تنقل الخط والحبة إلى كل يوم دفعة واحدة)                                     |
+| `GanttLabels`      | `title`، `width` (‏232)، ودالة محتوى تتلقى الصف                                                                                                           |
+| `GanttHeader`      | صف أدوات داخل المخطط.                                                                                                                                     |
+
+</PropsTable>
+
+والحسابات مُصدَّرة من `@/lib/okui/gantt-chart-core` لأجزائك واختباراتك: `GANTT_SCALES` و`ganttScaleViewport` و`ganttTierTicks` و`ganttTierOpacity` و`ganttZoomRange` و`normalizeGanttRows` و`ganttLinkPath` و`ganttElbowPath` و`ganttSegmentProgress` و`ganttWeekendRuns`.
+
+## المظهر {/* #theming */}
+
+تقبل أنواع الإعدادات أي لون CSS، وتتبع `--chart-1` إلى `--chart-5` لون المظهر المميّز في الفاتح والداكن. وتقرأ أشرطة العطلة والمواعيد النهائية `--chart-foreground-muted` و`--chart-negative`، وتقرأ الوصلات `--chart-link` و`--chart-link-active`. وتقرأ أمثلة هذه الصفحة `--ok-series-N` أولاً، فيصلها مبدّل ألوان المعاينة.
+
+## إمكانية الوصول {/* #accessibility */}
+
+المخطط مجموعة بالاسم الذي تعطيه. والرسم محطة Tab واحدة. رسمه مخفي عن التقنيات المساعدة، ويحل محله ما يحتاج إليه الإنسان: جملة تلخص المهام والتواريخ، وكيفية التنقل بالمفاتيح، وإعلان هادئ لكل شريط بمهمته ونوعه وتاريخيه ونسبة إنجازه، وجدول فيه صف لكل مهمة وحالتها وتاريخيها وإنجازها وما تعتمد عليه. وحين تُرسم الصفوف بنافذة يسرد الجدول الصفوف المرسومة ويذكر أيها هي.
+
+رقاقة «اليوم» وزر إزالة الوصلة أزرار لها أسماؤها، ومبدّل المقياس مجموعة اختيار واحد. ولا تدل الألوان وحدها على الحالة إذا كان للنوع نمط أو إطار، والأداة المنبثقة تسمّيها. ومع تقليل الحركة تُتخطى حركة الظهور ويقفز كل تغيير في العرض.
+
+| المفتاح                   | الفعل                                                        |
+| ------------------------- | ------------------------------------------------------------ |
+| `Tab`                     | يدخل إلى الرسم.                                              |
+| `ArrowUp`, `ArrowDown`    | الصف الأعلى أو الأسفل.                                       |
+| `ArrowRight`, `ArrowLeft` | الشريط التالي أو السابق في الصف (معكوسين في صفحة من اليمين). |
+| `Home`, `End`             | أول صف وآخر صف.                                              |
+| `PageUp`, `PageDown`      | عشرة صفوف دفعة.                                              |
+| `Enter`, `Space`          | يحدد الشريط أو يلغي تحديده.                                  |
+| `Escape`                  | يغادر الشريط ويلغي التحديد.                                  |
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. في صفحة من اليمين إلى اليسار يكون عمود الأسماء على اليمين ويسير الزمن نحو اليسار، وتنعكس الأشرطة والشبكة ووصلات الاعتماديات ورؤوس أسهمها، وتنقلب الأداة المنبثقة، وتتبع مفاتيح الأسهم اتجاه القراءة، وتُكتب التواريخ والأرقام بالعربية بأرقام غربية. اضبط `dir` لفرض اتجاه.
+
+## أسئلة شائعة {/* #faq */}
+
+### متى أستخدم مخطط جانت؟ {/* #faq-1 */}
+
+استخدمه لتبيّن متى تجري الأمور وكيف تتداخل أو يعتمد بعضها على بعض، كخطة مشروع أو خريطة طريق أو مراحل اشتراكات العملاء. ولمقارنة قيمة واحدة بين فئات استخدم مخطط الأعمدة.
+
+### هل يعرض آلاف الصفوف؟ {/* #faq-2 */}
+
+نعم. أعطه `bodyHeight` و`rowWindow`، فلا تُرسم إلا الصفوف الظاهرة.
+
+### هل ينقل مهامي إذا سحبتها؟ {/* #faq-3 */}
+
+لا. سحب الرسم ينقلك في الزمن، والسحب من المقبض يرسم اعتمادية. ومواضع الأشرطة من بياناتك.
+
+### هل يعمل بالعربية؟ {/* #faq-4 */}
+
+نعم. يسير الزمن من اليمين إلى اليسار، والتواريخ والأسماء بالعربية بأرقام غربية، والأداة المنبثقة ومفتاح الألوان ولوحة المفاتيح تتبع اتجاه القراءة.

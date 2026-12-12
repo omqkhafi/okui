@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* In the ok layer, so a project's own unlayered :root or .dark wins and its CSS is left as it was. */
+@layer ok {
+  :root,
+  .dark {
+    --chart-line-primary: var(--primary);
+    --chart-line-secondary: var(--muted-foreground);
+    --chart-positive: var(--success);
+    --chart-negative: var(--danger);
+    --chart-grid: var(--border);
+    --chart-label: var(--muted-foreground);
+    --chart-foreground: var(--foreground);
+    --chart-foreground-muted: var(--muted-foreground);
+    --chart-background: var(--background);
+    --chart-crosshair: var(--border-strong, var(--border));
+    --chart-indicator-color: var(--border-strong, var(--border));
+    --chart-tooltip-background: var(--popover);
+    --chart-tooltip-foreground: var(--popover-foreground);
+    --chart-tooltip-muted: var(--muted-foreground);
+    --chart-brush-border: var(--border-strong, var(--border));
+    --chart-segment-line: var(--border-strong, var(--border));
+    --chart-link: var(--muted-foreground);
+    --chart-link-active: var(--danger);
+    --chart-scale-01: color-mix(in oklab, var(--primary) 12%, var(--background));
+    --chart-scale-02: color-mix(in oklab, var(--primary) 30%, var(--background));
+    --chart-scale-03: color-mix(in oklab, var(--primary) 50%, var(--background));
+    --chart-scale-04: color-mix(in oklab, var(--primary) 72%, var(--background));
+    --chart-scale-05: var(--primary);
+    --chart-scale-mix: oklab;
+    --chart-scale-pattern-color: var(--foreground);
+  }
+}

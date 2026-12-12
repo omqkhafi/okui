@@ -3,6 +3,9 @@
 import ExampleBesideButton from "./beside-button";
 import ExampleButton from "./button";
 import ExampleColor from "./color";
+import ExampleContextCheckout from "./context-checkout";
+import ExampleContextImport from "./context-import";
+import ExampleContextSearch from "./context-search";
 import ExampleDelay from "./delay";
 import ExampleLabel from "./label";
 import ExampleReducedMotion from "./reduced-motion";
@@ -19,6 +22,9 @@ export const examples = {
   "beside-button": ExampleBesideButton,
   button: ExampleButton,
   color: ExampleColor,
+  "context-checkout": ExampleContextCheckout,
+  "context-import": ExampleContextImport,
+  "context-search": ExampleContextSearch,
   delay: ExampleDelay,
   label: ExampleLabel,
   "reduced-motion": ExampleReducedMotion,

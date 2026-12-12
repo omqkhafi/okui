@@ -1,0 +1,188 @@
+---
+title: Kbd
+description: A key cap for one key or a whole keyboard shortcut, drawn for the platform of the reader with the keys of the UI SDK, in three sizes and four looks, that follows the text around it, is read key by key or by a name of your own, and keeps the order of the keys in a right-to-left page.
+kind: component
+group: components
+order: 34.5
+category: display
+status: beta
+item: kbd
+example: kbd/basic
+related:
+  - /docs/components/button
+  - /docs/components/tooltip
+  - /docs/components/menu
+  - /docs/components/command
+  - /docs/components/input
+---
+
+## Usage {/* #usage */}
+
+A Kbd is a key cap: a small framed label for a key or for the keys of a shortcut. Put it beside the thing the shortcut does: in a button, a menu row, a tooltip, a search field, or in a sentence that teaches it.
+
+- **Use a Kbd to draw keys yourself.** In a sentence, in documentation, in a help sheet, or in a control you built, where you choose the place and the look.
+- **Use the `shortcut` prop where a part has one.** A `Menu` item, a `Tooltip`, a `Command`, a `Dialog` trigger and an `Input` take `shortcut="mod+k"` and draw the keys for you, set `aria-keyshortcuts` and keep them in the layout of the part. Reach for a Kbd when you need more than that part draws, or a cap of another size or look.
+- **Use a [Badge](/docs/components/badge) for a label that is not a key.** A count, a status or a tag.
+
+Installing Kbd also installs Foundation, and adds `@ui-sdk/react`, `@ui-sdk/core` and `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `kbd.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. The colors
+  are the background, foreground, muted and strong-border colors of the theme.
+</Callout>
+
+```tsx
+import { Kbd } from "@/components/okui/kbd";
+
+<Kbd keys="mod+k" />;
+```
+
+A cap is a `kbd` element with `data-slot="kbd"`. A combination is a `kbd` with `data-slot="kbd-group"` that holds one `kbd` for each key, which is how HTML marks up keys that are pressed together.
+
+## API reference {/* #api */}
+
+### Kbd {/* #api-kbd */}
+
+<PropsTable>
+
+| Prop         | Type                                          | Default     | Description                                                                                                                                                          |
+| ------------ | --------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `keys`       | `string \| readonly string[]`                 | none        | A shortcut in the syntax of the UI SDK: `"mod+shift+k"`. `"g then i"` is a sequence. An array is the keys of one shortcut. Without `keys`, the children are one cap. |
+| `size`       | `"sm" \| "md" \| "lg" \| "inherit"`           | `"md"`      | 18, 22 or 28 px high. `inherit` scales with the text around it.                                                                                                      |
+| `variant`    | `"outline" \| "soft" \| "solid" \| "inherit"` | `"outline"` | A face with a strong edge, a wash, the inverted cap, or the color of the container.                                                                                  |
+| `separator`  | `"none" \| "plus"`                            | `"none"`    | Between the caps of one shortcut.                                                                                                                                    |
+| `platform`   | `"auto" \| "mac" \| "pc"`                     | `"auto"`    | Which symbols to draw. `auto` is the platform of the reader.                                                                                                         |
+| `pressed`    | `boolean`                                     | `false`     | Draws the cap down: the face moves onto its ledge.                                                                                                                   |
+| `label`      | `string`                                      | none        | What a screen reader says in place of the keys.                                                                                                                      |
+| `decorative` | `boolean`                                     | `false`     | Hides the cap from assistive technology.                                                                                                                             |
+| `className`  | `string`                                      | none        | Merged last.                                                                                                                                                         |
+
+</PropsTable>
+
+Other props of a `kbd` pass through. `aria-hidden` you set wins over `decorative`.
+
+### KbdGroup {/* #api-group */}
+
+<PropsTable>
+
+| Prop              | Type                         | Default                               | Description                                                         |
+| ----------------- | ---------------------------- | ------------------------------------- | ------------------------------------------------------------------- |
+| `separator`       | `"none" \| "plus" \| "then"` | `"none"`                              | Put between the caps: nothing, a plus, or the word for a sequence.  |
+| `size`, `variant` | as `Kbd`                     | by the group above, else the defaults | Inherited by every `Kbd` inside that does not set its own.          |
+| `pressed`         | `boolean`                    | `false`                               | Every cap inside is down.                                           |
+| `label`           | `string`                     | none                                  | What a screen reader says for the whole group; its caps are silent. |
+| `decorative`      | `boolean`                    | `false`                               | Hides the group from assistive technology.                          |
+
+</PropsTable>
+
+`useKbdPlatform(platform?)` returns `"mac"` or `"pc"` for the platform of the reader, with no mismatch on hydration, so a menu and its hints can make one choice. `kbdVariants` and `resolveKbdKeys` are exported for a part of your own.
+
+## Keys {/* #keys */}
+
+`keys` uses the syntax of the UI SDK, the same you pass to `useShortcut`, so what is drawn is what the page listens for. Names are not case sensitive. `mod` is Command on Apple platforms and Control elsewhere. `cmd`, `ctrl`, `alt` or `option`, `shift`, `enter`, `esc`, `tab`, `space`, `backspace`, `delete`, `up`, `down`, `left`, `right`, `pageup`, `pagedown`, `home`, `end`, `capslock`, function keys, letters, digits and any single character are keys. On Apple platforms the modifiers are written in the order Apple writes them, so `mod+shift+k` is ⇧⌘K.
+
+<ComponentPreview name="kbd/keys" />
+
+If a shortcut has alternatives separated by a space, as `useShortcut("mod+shift+z mod+y")` has, the first is drawn.
+
+## Platform {/* #platform */}
+
+`mod` and the legends of the modifiers follow the platform of the reader: ⌘ ⇧ ⌥ ⌃ ↵ ⌫ on Apple, and Ctrl, Shift, Alt and Enter elsewhere. The server draws the elsewhere form and a Mac corrects it right after the page loads, so hydration never mismatches. Pass `platform="mac"` or `platform="pc"` to draw one form whatever the reader has, for documentation of both.
+
+<ComponentPreview name="kbd/platform" />
+
+```tsx
+import { Kbd, useKbdPlatform } from "@/components/okui/kbd";
+
+function Hint() {
+  const platform = useKbdPlatform();
+  return platform === "mac" ? <Kbd keys="cmd+k" /> : <Kbd keys="ctrl+k" />;
+}
+```
+
+## Sizes {/* #sizes */}
+
+`sm` is for running text, `md` for menus and lists, `lg` for a hint that is the point of the screen. `inherit` sizes the cap from the font size around it, so one cap suits a button, a paragraph and a heading.
+
+<ComponentPreview name="kbd/sizes" />
+
+## Variants {/* #variants */}
+
+`outline` is the page's face with an edge in the strong border color and a ledge under it. `soft` is a wash with no edge. `solid` is the inverted cap. `inherit` has no color of its own: its edge and its press come from the text color of the container, so it reads on a primary button, a tooltip or a selected row whatever the fill.
+
+<ComponentPreview name="kbd/variants" />
+
+## Combinations {/* #combination */}
+
+A shortcut with several keys is a group of caps. `separator="plus"` writes a plus between them. A sequence, keys pressed one after another, is `"g then i"`, with the word for "then" between the steps, from the messages table in the language of the page.
+
+To lay out caps of your own, put `Kbd` in a `KbdGroup`: the group gives its size, look and press to every cap inside, and puts the separator between them.
+
+<ComponentPreview name="kbd/combination" />
+
+## Pressed {/* #pressed */}
+
+`pressed` draws the cap down: it moves onto its ledge and the face darkens a step, in 100 ms, and not at all under reduced motion except for the color. Set it while a key is held, or for a moment after a click runs the same action. Kbd does not listen to the keyboard; bind the keys with `useShortcut` from `@ui-sdk/react/shortcuts`.
+
+<ComponentPreview name="kbd/pressed" />
+
+## In text {/* #in-text */}
+
+A cap sits on the baseline of the line and does not wrap inside a combination, so it flows in a paragraph. Use `sm`, or `inherit` to follow a larger text.
+
+<ComponentPreview name="kbd/in-text" />
+
+## In controls {/* #in-controls */}
+
+Put a Kbd inside the control it describes. Use `variant="inherit"` so the cap takes the text color of the control, and `size="sm"`. Mark it `decorative` and give the control `aria-keyshortcuts`, as the UI SDK's hints do, so a screen reader says the shortcut once. A Kbd is not focusable and has no role.
+
+```tsx
+import { useShortcut } from "@ui-sdk/react/shortcuts";
+
+import { Button } from "@/components/okui/button";
+import { Kbd } from "@/components/okui/kbd";
+
+function SaveButton({ onSave }: { onSave: () => void }) {
+  useShortcut("mod+s", onSave, { description: "Save" });
+  return (
+    <Button onClick={onSave} aria-keyshortcuts="Control+S Meta+S">
+      Save
+      <Kbd keys="mod+s" variant="inherit" size="sm" decorative />
+    </Button>
+  );
+}
+```
+
+<ComponentPreview name="kbd/in-controls" />
+
+## Accessibility {/* #accessibility */}
+
+- A cap is a native `kbd`, and a combination is a `kbd` of `kbd`s. It is not focusable and adds no role.
+- The symbols are hidden from assistive technology, and each cap carries its name for a screen reader, from the messages table in the language of the page: "Command Shift K", or "Control Shift K" on a PC, and "G then I" for a sequence.
+- `label` replaces the keys with a name of your own. `decorative` hides the cap, for one inside a control that already has the shortcut in `aria-keyshortcuts`, so it is not said twice.
+- The text of every look but `inherit` is at 4.5:1 or more, and the edge of `outline` is at 3:1 or more, in light and dark. A test computes them from the theme. `inherit` takes the contrast of the container.
+- A shortcut is not listened to by Kbd. Whoever binds the keys owns the handler.
+
+<ComponentPreview name="kbd/accessibility" />
+
+## RTL {/* #rtl */}
+
+Keys are laid out as on a keyboard in every language, so a group is isolated left to right: `⌘K` stays `⌘K` and "g then i" stays in the order it is typed. The group itself sits in the line by the direction of the page, at the inline-start or inline-end of its container like any other element. Arrows are characters and do not turn around. Free text in a single cap follows the page. Switch the direction in the toolbar to see it.
+
+## FAQ {/* #faq */}
+
+### When do I use a Kbd and when a shortcut prop? {/* #faq-1 */}
+
+Use the `shortcut` prop of a Menu item, Tooltip, Command, Dialog trigger or Input where it exists: it draws the keys in the right place and sets `aria-keyshortcuts`. Use a Kbd for keys in a sentence or a help screen, or in a control that has no `shortcut` prop, such as a Button.
+
+### Why do the keys differ between my Mac and the server? {/* #faq-2 */}
+
+The server cannot know the platform, so it draws the form for PCs and a Mac corrects it right after hydration. That keeps the markup of the two renders the same, so React never reports a mismatch. Use `platform` to draw one form always.
+
+### How do I show a key that is not listed? {/* #faq-3 */}
+
+Give a Kbd the legend as its children, such as the text `Fn`, or use any single character in `keys`.
+
+### Does Kbd run the shortcut? {/* #faq-4 */}
+
+No. Bind the keys with `useShortcut`, which skips text fields for plain keys and pauses under a modal, and draw them with Kbd.

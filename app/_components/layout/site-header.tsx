@@ -1,71 +1,104 @@
 // SPDX-License-Identifier: Apache-2.0
-import { GithubIcon } from "@hugeicons/core-free-icons";
-import Link from "next/link";
+import type { ReactNode } from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { IntentLink as Link } from "./intent-link";
 
 import { localePath, otherLocale, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
-import { REPO_URL } from "../../_lib/site";
-import { CONTROL, CONTROL_ICON } from "../control";
+import { getNav } from "../../_lib/nav";
+import { NAV_ICONS } from "../../_lib/nav-icons";
+import { Logo } from "../logo";
+import { HEADER_ICON } from "../control";
+import { HeaderLook } from "./header-look";
+import { HeaderTools } from "./header-tools";
 import { MobileNav } from "./mobile-nav";
-import { SearchTrigger } from "./search";
+import { NavLinks, type NavItem } from "./nav-links";
 import { SidebarNav } from "./sidebar";
-import { ThemeToggle } from "./theme-toggle";
 
-const NAV = ["installation", "components", "themes"] as const;
+// The docs are the one section of the site. Its panel lists the pages a reader starts from: the
+// introduction pages, then the overview of each other group under the group's name. The rest is
+// in the sidebar.
+function mainNav(locale: Locale, current?: string): NavItem[] {
+  const m = siteMessages[locale];
+  const links = getNav(locale).flatMap((group) => {
+    const pages = group.entries.filter((entry) => entry.type === "page");
+    const start = group.id === "introduction" ? pages : pages.slice(0, 1);
+    return start.map((entry) => ({
+      href: localePath(locale, entry.page.path),
+      label: group.id === "introduction" ? entry.label : group.label,
+      hint: entry.page.description,
+      icon: NAV_ICONS[entry.page.path],
+      current: entry.page.path === current,
+    }));
+  });
+  return [
+    {
+      id: "docs",
+      label: m.nav.docs,
+      within: current === "/docs" || Boolean(current?.startsWith("/docs/")),
+      links,
+    },
+    // Create is a page of its own, outside the docs: a link and not a panel.
+    {
+      id: "create",
+      label: m.nav.create,
+      within: current === "/create",
+      href: localePath(locale, "/create"),
+    },
+    {
+      id: "colors",
+      label: m.nav.colors,
+      within: current === "/colors",
+      href: localePath(locale, "/colors"),
+    },
+  ];
+}
 
-/** `current` is the locale-free path of the page, so the header knows where the reader is. */
-export function SiteHeader({ locale, current }: { locale: Locale; current?: string }) {
+/**
+ * The header is the same on every page: the logo and the main links at the start, search and the
+ * tools at the end, all inside the width of the page. At the top it is a flat bar edge to edge; once
+ * the page has moved it shrinks to that width and floats (see HeaderLook). It wears the look of the
+ * preview settings.
+ * `current` is the locale-free path of the page, so the header knows where the reader is.
+ */
+export function SiteHeader({
+  locale,
+  current,
+  nav,
+}: {
+  locale: Locale;
+  current?: string;
+  /**
+   * The navigation the drawer holds. A page that draws the same navigation in its own column
+   * passes the one element to both places: the server sends an element used twice once.
+   */
+  nav?: ReactNode;
+}) {
   const m = siteMessages[locale];
   const other = otherLocale(locale);
   return (
-    <header className="site-header">
+    <HeaderLook>
       <a href="#main" className="skip-link ok-focus-ring">
         {m.skipToContent}
       </a>
       <div className="site-header-bar">
-        <MobileNav label={m.menu} closeLabel={m.closeMenu}>
-          <SidebarNav locale={locale} current={current} label={m.docsNav} />
-        </MobileNav>
-        <Link href={localePath(locale, "/")} className="site-logo ok-focus-ring">
-          {m.siteName}
-        </Link>
-        <nav aria-label={m.mainNav} className="site-nav">
-          {NAV.map((name) => {
-            const path = `/${name}`;
-            const within = current === path || current?.startsWith(`${path}/`);
-            return (
-              <Link
-                key={name}
-                href={localePath(locale, path)}
-                aria-current={current === path ? "page" : undefined}
-                data-active={within ? "" : undefined}
-                className="site-nav-link ok-focus-ring"
-              >
-                {m.nav[name]}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="site-actions">
-          <SearchTrigger label={m.search} className="max-md:hidden" />
-          <SearchTrigger label={m.search} compact className="md:hidden" />
+        <div className="site-header-inner">
+          <MobileNav label={m.menu} closeLabel={m.closeMenu} className={HEADER_ICON}>
+            {nav ?? <SidebarNav locale={locale} current={current} label={m.docsNav} />}
+          </MobileNav>
           <Link
-            href={localePath(other, current ?? "/")}
-            hrefLang={other}
-            lang={other}
-            title={m.switchLanguage}
-            className={CONTROL}
+            href={localePath(locale, "/")}
+            aria-label={m.siteName}
+            className="site-logo ok-focus-ring"
           >
-            {m.languageName}
+            <Logo className="site-logo-mark" />
           </Link>
-          <ThemeToggle label={m.darkTheme} />
-          <a href={REPO_URL} className={`${CONTROL_ICON} max-sm:hidden`} aria-label={m.repository}>
-            <Icon icon={GithubIcon} />
-          </a>
+          <NavLinks label={m.mainNav} items={mainNav(locale, current)} />
+          <div className="site-actions">
+            <HeaderTools locale={locale} languageHref={localePath(other, current ?? "/")} />
+          </div>
         </div>
       </div>
-    </header>
+    </HeaderLook>
   );
 }

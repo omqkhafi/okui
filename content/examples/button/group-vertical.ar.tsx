@@ -1,11 +1,17 @@
+import { Add01Icon, MinusSignIcon } from "@hugeicons/core-free-icons";
+
 import { Button, ButtonGroup } from "@/components/okui/button";
+import { Icon } from "@/components/okui/icon";
 
 export default function ButtonGroupVerticalExample() {
   return (
-    <ButtonGroup orientation="vertical" aria-label="النطاق">
-      <Button variant="outline">يوم</Button>
-      <Button variant="outline">أسبوع</Button>
-      <Button variant="outline">شهر</Button>
+    <ButtonGroup orientation="vertical" aria-label="التكبير">
+      <Button variant="outline" size="icon" aria-label="تكبير">
+        <Icon icon={Add01Icon} />
+      </Button>
+      <Button variant="outline" size="icon" aria-label="تصغير">
+        <Icon icon={MinusSignIcon} />
+      </Button>
     </ButtonGroup>
   );
 }

@@ -12,8 +12,10 @@ import {
   FieldSet,
 } from "@/components/okui/field";
 import { Input } from "@/components/okui/input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function FieldFieldsetDisabledExample() {
+  const outcome = useOutcome(); // @outcome
   const [locked, setLocked] = useState(false);
   return (
     <form
@@ -26,11 +28,19 @@ export default function FieldFieldsetDisabledExample() {
         <FieldGroup>
           <Field name="street">
             <FieldLabel>الشارع</FieldLabel>
-            <Input defaultValue="طريق الملك فهد" />
+            <Input
+              onValueChange={(value) => outcome(value, "input")} // @outcome
+              fullWidth
+              defaultValue="طريق الملك فهد"
+            />
           </Field>
           <Field name="city">
             <FieldLabel>المدينة</FieldLabel>
-            <Input defaultValue="الرياض" />
+            <Input
+              onValueChange={(value) => outcome(value, "input 2")} // @outcome
+              fullWidth
+              defaultValue="الرياض"
+            />
           </Field>
         </FieldGroup>
       </FieldSet>

@@ -37,6 +37,19 @@ function CliInstall({ items, locale }: { items: string[]; locale: Locale }) {
   );
 }
 
+/**
+ * Any shadcn command in the four package managers, for the pages that are not an install, such as
+ * `init`. `command` is what follows the runner: `init https://…`.
+ */
+export function CommandBlock({ command, locale }: { command: string; locale: Locale }) {
+  const m = siteMessages[locale];
+  return (
+    <div className="install-block">
+      {managerTabs(m.packageManager, locale, (manager) => `${manager.run} ${command}`)}
+    </div>
+  );
+}
+
 // CLI or Manual. The CLI tab is four package-manager tabs with a copy button. The Manual tab is the
 // dependencies command and the list of files, both built from the registry. `manual={false}` gives
 // the CLI alone.
@@ -79,6 +92,7 @@ export function InstallBlock({
   );
   return (
     <div className="install-block">
+      <p className="install-lead">{m.installLead}</p>
       <Tabs
         label={m.installMethod}
         variant="pill"

@@ -1,0 +1,414 @@
+---
+title: الرسم الدائري
+description: الرسم الدائري يعرض الأجزاء من كلّ شرائحَ في دائرة أو حلقة، مع رقم في الوسط وحلقة من الخطوط الصغيرة وأنماط وتدرجات وتعبئات منقّطة ومفتاح يتحرك معه وجدول بيانات ونموذج لوحة مفاتيح لقارئات الشاشة.
+kind: component
+group: components
+order: 39.41
+category: charts
+status: beta
+item: pie-chart
+example: pie-chart/overview
+related:
+  - /docs/components/bar-chart
+  - /docs/components/meter
+  - /docs/components/heatmap-chart
+---
+
+## الاستخدام {/* #usage */}
+
+يعرض الرسم الدائري الأجزاء من كلّ: المبيعات حسب الفئة، والزيارات حسب المصدر، وحصة من حصّة مقرّرة. استعمله حين تكون الأجزاء قليلة ويريد القارئ أن يرى حجم كل جزء بجانب غيره. ولمقارنة قيم كثيرة، أو قيم ليست أجزاءً من كلّ واحد، استعمل [الرسم البياني بالأعمدة](/docs/components/bar-chart). ولعرض قراءة واحدة داخل مدى استعمل [العدّاد](/docs/components/meter).
+
+يثبّت تثبيت الرسم الدائري معه الأساس (Foundation) ونواة الرسم (Chart Core) ونواة الرسم الدائري (Pie Chart Core)، وهي ملف صغير `lib/okui/pie-chart-core.ts` يحسب الأقواس، ويضيف `d3-shape` و`motion`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد هو `pie-chart.tsx`. أما المفتاح والتنقيط والأنماط فعناصر مستقلة تثبّتها حين تستعملها.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+الرسم الدائري مبنيّ من أجزاء تركّبها معًا:
+
+```tsx
+import { PieChart, PieSlice } from "@/components/okui/pie-chart";
+
+const data = [
+  { label: "Electronics", value: 4250, color: "#0ea5e9" },
+  { label: "Clothing", value: 3120, color: "#a855f7" },
+  { label: "Food", value: 2100, color: "#f59e0b" },
+];
+
+export default function SalesChart() {
+  return (
+    <PieChart data={data} size={280} aria-label="Sales by category">
+      {data.map((_, index) => (
+        <PieSlice key={index} index={index} />
+      ))}
+    </PieChart>
+  );
+}
+```
+
+يأخذ `PieChart` البيانات ويعطي أبناءه الهندسة. ويرسم كل `PieSlice` الصف عند `index`. اضبط `innerRadius` ليصير الرسم حلقة، وضع رقمًا في الثقب بـ `PieCenter`، وارسم حلقة من الخطوط الصغيرة بـ `PieTicks` بدل الشرائح، وأبقِ المفتاح متزامنًا مع الرسم بـ `hoveredIndex` و`onHoverChange`. تبدأ الشرائح من حافة البداية في الرسم، عند الساعة التاسعة، وتجري مع عقارب الساعة، فتبدأ في صفحة عربية من اليمين وتجري عكسها.
+
+الشريحة بلا `color` تأخذ مكانها في `palette` الرسم، وهي `theme` افتراضيًا، أي ألوان الرسوم في السمة نفسها، فيلوّن الرسمَ أي أساس أو لون مميّز اخترته. و`color` يقبل أي لون CSS أو `chart-1` إلى `chart-5`.
+
+يحتاج الرسم إلى اسم: `aria-label` أو `aria-labelledby`.
+
+## المكوّنات {/* #api */}
+
+### PieChart {/* #api-pie-chart */}
+
+المكوّن الجذر. يعطي سياقه لكل أبنائه.
+
+<PropsTable>
+
+| Prop                | Type                                                                     | Default       | Description                                                                                                              |
+| ------------------- | ------------------------------------------------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `data`              | `PieData[]`                                                              | none          | البيانات، عنصر لكل شريحة.                                                                                                |
+| `aria-label`        | `string`                                                                 | none          | اسم الرسم. هذا أو `aria-labelledby` مطلوب.                                                                               |
+| `size`              | `number`                                                                 | الأب          | حجم ثابت بالبكسل. بدونه يأخذ الرسم عرض أبيه ويبقى مربعًا.                                                                 |
+| `innerRadius`       | `number`                                                                 | `0`           | نصف القطر الداخلي بالبكسل، للحلقة. 0 رسم دائري مصمت.                                                                     |
+| `padAngle`          | `number`                                                                 | `0`           | زاوية الفراغ بين الشرائح بالراديان.                                                                                      |
+| `cornerRadius`      | `number`                                                                 | `0`           | استدارة زوايا الشرائح بالبكسل.                                                                                           |
+| `startAngle`        | `number`                                                                 | `-PI/2`       | زاوية البداية بالراديان، والصفر في الأعلى. وافتراضيها -PI/2، أي حافة البداية. وفي صفحة من اليمين إلى اليسار ينعكس الرسم. |
+| `endAngle`          | `number`                                                                 | `3*PI/2`      | زاوية النهاية بالراديان. دائرة كاملة افتراضيًا.                                                                           |
+| `hoveredIndex`      | `number \| null`                                                         | none          | حالة التمرير التي تقودها بنفسك: فهرس الشريحة النشطة.                                                                     |
+| `onHoverChange`     | `(index: number \| null) => void`                                        | none          | يُستدعى حين تتغير الشريحة تحت المؤشر، مع `hoveredIndex` المضبوط.                                                          |
+| `hoverOffset`       | `number`                                                                 | `10`          | إزاحة التمرير بالبكسل. وهي أيضًا المساحة حول الرسم حتى لا تُقصّ الشريحة النشطة.                                             |
+| `enterTransition`   | `Transition`                                                             | تدرّج          | انتقال الحركة لدخول الشرائح.                                                                                             |
+| `enterStaggerScale` | `number`                                                                 | `1`           | يضرب الفاصل بين شريحة والتي تليها عند الدخول.                                                                            |
+| `palette`           | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`     | الألوان التي تأخذها الشريحة حين لا يكون لها `color`.                                                                     |
+| `colors`            | `string[]`                                                               | none          | ألوان الشرائح التي تحددها بنفسك بحسب المكان، أي لون CSS أو `chart-1` إلى `chart-5`. وهي تتقدّم على `palette`.             |
+| `format`            | `(value: number) => string`                                              | رقم           | كيف تُكتب القيمة في الجدول وفيما يُعلَن.                                                                                    |
+| `name`              | `string`                                                                 | دائري أو حلقة | ما يُسمّى به الرسم في الجملة الملخِّصة التي تسمعها قارئة الشاشة.                                                             |
+| `dir`               | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`      | يتبع الصفحة.                                                                                                             |
+| `locale`            | `string`                                                                 | الصفحة        | لغة الأرقام.                                                                                                             |
+| `className`         | `string`                                                                 | `""`          | صنف إضافي للحاوية.                                                                                                       |
+
+</PropsTable>
+
+### PieSlice {/* #api-pie-slice */}
+
+شريحة واحدة بقوسها المتحرك وأثر التمرير.
+
+<PropsTable>
+
+| Prop          | Type                              | Default               | Description                                                                         |
+| ------------- | --------------------------------- | --------------------- | ----------------------------------------------------------------------------------- |
+| `index`       | `number`                          | none                  | فهرس الشريحة في مصفوفة البيانات.                                                    |
+| `color`       | `string`                          | من البيانات أو اللوحة | لون الشريحة. أي لون CSS أو `chart-1` إلى `chart-5`.                                 |
+| `fill`        | `string`                          | none                  | تعبئة للأنماط والتدرجات مثل `url(#patternId)`، ومنها التنقيط.                       |
+| `animate`     | `boolean`                         | `true`                | يشغّل حركة الدخول عند التركيب.                                                       |
+| `showGlow`    | `boolean`                         | `false`               | وهج بلون الشريحة ما دام المؤشر عليها.                                               |
+| `hoverEffect` | `"translate" \| "grow" \| "none"` | `"translate"`         | كيف تستجيب الشريحة: تتحرك للخارج على محورها، أو يكبر نصف قطرها، أو تخفّت البقية فقط. |
+| `hoverOffset` | `number`                          | `10`                  | مسافة أثر التمرير بالبكسل. وهي افتراضيًا `hoverOffset` الرسم.                        |
+
+</PropsTable>
+
+### PieCenter {/* #api-pie-center */}
+
+يعرض محتوى في وسط الحلقة. يُرسم فقط حين يكون `innerRadius` أكبر من 0، وهو HTML فوق الرسم لا جزء منه.
+
+<PropsTable>
+
+| Prop                               | Type                   | Default   | Description                                                                                                                            |
+| ---------------------------------- | ---------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `defaultLabel`                     | `string`               | `"Total"` | الاسم المعروض حين لا تكون شريحة تحت المؤشر. بلغة الصفحة افتراضيًا.                                                                      |
+| `formatOptions`                    | `PieStatFormat`        | عادي      | خيارات `Intl.NumberFormat` للرقم.                                                                                                      |
+| `prefix`                           | `string`               | none      | بادئة قبل القيمة مثل `$`.                                                                                                              |
+| `suffix`                           | `string`               | none      | لاحقة بعد القيمة مثل `%`. و`%` حين يكون `valueDisplay` هو `percent`.                                                                   |
+| `valueDisplay`                     | `"value" \| "percent"` | `"value"` | `percent` تعرض حصة الشريحة تحت المؤشر، و100 في السكون: قراءة بشكل مؤشر.                                                                |
+| `children`                         | `(state) => ReactNode` | none      | دالة تكتب الوسط بنفسك، وتُعطى `{ value, label, isHovered, data }`. تُستدعى في السكون بالمجموع و`defaultLabel`، وأثناء التمرير على شريحة. |
+| `className`                        | `string`               | `""`      | صنف إضافي للحاوية.                                                                                                                     |
+| `valueClassName`, `labelClassName` | `string`               | يتدرّج     | صنفان للقيمة والاسم. يتدرّجان بحجم الوسط عبر استعلامات الحاوية.                                                                         |
+
+</PropsTable>
+
+يدور الرقم إلى قيمته الجديدة رقمًا رقمًا، ويثبت لمن يطلب حركة أقل.
+
+### PieTicks {/* #api-pie-ticks */}
+
+يرسم الرسم كله حلقةً من خطوط شعاعية صغيرة بدل الشرائح المصمتة: استعمله مكان `PieSlice`. تأخذ كل شريحة حصة من الخطوط بنسبة قيمتها، مع خانة فارغة بين الشرائح. وعند التركيب تضيء الخطوط واحدًا بعد الآخر حول الحلقة كمقياس يمتلئ.
+
+للتمرير نمطان:
+
+- `"slice"`، وهو الافتراضي: تمتد خطوط الشريحة كلها إلى الخارج وتخفّت بقية الشرائح.
+- `"tick"`: ينطلق الخط تحت المؤشر إلى الخارج ويزداد سُمكه ويرفع جيرانه قليلًا ثم يعود ببطء، فيترك المرور على الحلقة أثرًا. وتظل شريحته تقود `PieCenter` وتخفّت الباقي.
+
+<ComponentPreview name="pie-chart/ticks" />
+
+```tsx
+<PieChart data={data} innerRadius={78}>
+  <PieTicks />
+  <PieCenter defaultLabel="Traffic" valueDisplay="percent" />
+</PieChart>
+
+<PieChart data={data} innerRadius={78}>
+  <PieTicks hoverEffect="tick" />
+  <PieCenter defaultLabel="Traffic" valueDisplay="percent" />
+</PieChart>
+```
+
+<PropsTable>
+
+| Prop              | Type                | Default             | Description                                        |
+| ----------------- | ------------------- | ------------------- | -------------------------------------------------- |
+| `count`           | `number`            | `96`                | عدد الخطوط حول المدى كله، موزّعة على الشرائح.       |
+| `strokeWidth`     | `number`            | `2.5`               | سُمك الخط بالبكسل.                                  |
+| `lineCap`         | `"round" \| "butt"` | `"round"`           | طرفا الخط.                                         |
+| `sliceGap`        | `number`            | `1`                 | الخانات الفارغة بين الشرائح.                       |
+| `hoverEffect`     | `"slice" \| "tick"` | `"slice"`           | يكبّر الشريحة كلها أو الخط تحت المؤشر فقط.          |
+| `hoverOffset`     | `number`            | الرسم               | مقدار امتداد خطوط الشريحة تحت المؤشر بالبكسل.      |
+| `tickHoverOffset` | `number`            | 2.2 × `hoverOffset` | مع `tick`، مقدار انطلاق الخط تحت المؤشر بالبكسل.   |
+| `fadedOpacity`    | `number`            | `0.3`               | شفافية بقية الشرائح حين تكون شريحة تحت المؤشر.     |
+| `enterTransition` | `Transition`        | الرسم أو 1.4 ث      | مسح الحلقة عند التركيب.                            |
+| `animate`         | `boolean`           | `true`              | يشغّل المسح عند التركيب. لا يعمل لمن يطلب حركة أقل. |
+| `className`       | `string`            | none                | صنف على مجموعة الخطوط.                             |
+
+</PropsTable>
+
+### PieCenterShell {/* #api-pie-center-shell */}
+
+وسط الحلقة بلا شرائح، لرقم واسم وحدهما. يأخذ `centerValue` و`contextSize` (حجم الرسم الذي يمثّله) و`innerRadiusPx` وخصائص `PieCenter`. ومع `animateEntrance`، وهو مفعّل افتراضيًا، يعدّ من 0 عند التركيب.
+
+### المفتاح {/* #api-legend */}
+
+مفتاح الرسم الدائري، أو أي رسم، عنصر مستقل هو Chart Legend. ركّب `ChartLegendItem` من علامة واسم وقيمة وشريط تقدّم، فيُرسم لكل عنصر. وانظر أمثلة [المفتاح](#legend) أدناه.
+
+<PropsTable>
+
+| Prop            | Type                              | Default | Description                                    |
+| --------------- | --------------------------------- | ------- | ---------------------------------------------- |
+| `items`         | `ChartLegendItemData[]`           | none    | العناصر: `{ label, value, maxValue?, color }`. |
+| `hoveredIndex`  | `number \| null`                  | none    | حالة التمرير التي تقودها بنفسك.                |
+| `onHoverChange` | `(index: number \| null) => void` | none    | يُستدعى حين يتغير العنصر تحت المؤشر.            |
+| `title`         | `string`                          | none    | عنوان فوق المفتاح.                             |
+| `className`     | `string`                          | `""`    | صنف للحاوية.                                   |
+
+</PropsTable>
+
+تأخذ `ChartLegendMarker` و`ChartLegendLabel` و`ChartLegendValue` و`ChartLegendProgress` خاصية `className` تحلّ محل صنفها الافتراضي. وتأخذ `ChartLegendValue` أيضًا `showPercentage` و`formatValue` و`formatPercentage`. وتقرأ `useChartLegend` و`useChartLegendItem` المفتاح والعنصر الحالي من أي ابن.
+
+## شكل البيانات {/* #data-shape */}
+
+```tsx
+interface PieData {
+  label: string; // The label of the slice
+  value: number; // The value, which sets the size of the slice
+  color?: string; // A color, otherwise the palette
+  fill?: string; // A fill for patterns and gradients
+}
+
+interface ChartLegendItemData {
+  label: string;
+  value: number;
+  maxValue?: number;
+  color: string;
+}
+```
+
+تحوّل `pieLegendItems(data, palette?, colors?)` من `lib/okui/pie-chart-core` بيانات الرسم الدائري إلى عناصر مفتاح بالألوان التي يعطيها الرسم لشرائحه.
+
+## نظرة عامة {/* #overview */}
+
+رسم دائري مع مفتاح. يبقيهما `hoveredIndex` و`onHoverChange` متزامنين: أشِر إلى شريحة فيضيء صفّها، وأشِر إلى صف فتبرز شريحته وتخفّت البقية.
+
+<ComponentPreview name="pie-chart/overview" />
+
+## الاستخدام الأساسي {/* #basic */}
+
+أصغر رسم دائري: الرسم، وشريحة لكل صف في البيانات.
+
+<ComponentPreview name="pie-chart/usage" />
+
+## التنقيط {/* #dither */}
+
+وجّه تعبئات الشرائح إلى `DitherPattern kind="radial"` لتتفتت كل شريحة إلى بكسلات، متباعدة عند المركز ومصمتة عند الحافة. و`colors` تصنع نمطًا لكل شريحة. يقرأ النمط نصف القطر من الرسم.
+
+<ComponentPreview name="pie-chart/dither" />
+
+## التنسيق بالألوان {/* #theming */}
+
+تأخذ الشرائح افتراضيًا ألوان الرسوم في السمة، من `--chart-1` إلى `--chart-5`، وهي تُشتق من الأساس واللون المميّز اللذين تختارهما، في الفاتح والداكن. ويغيّر المشروع لون شريحة بـ CSS عادي بـ `--ok-series-1` إلى `--ok-series-5`، ويختار `palette` البدائل:
+
+```css
+:root {
+  --ok-series-1: oklch(0.646 0.222 41.116);
+  --ok-series-2: oklch(0.6 0.118 184.704);
+}
+```
+
+يقرأ الوسط `--chart-foreground` للقيمة و`--chart-label` للاسم، ويعود كل منهما إلى `--foreground` و`--muted-foreground` في السمة. ولا خلفية للرسم ولا حدّ ولا حشو: ضعه في بطاقة ليأخذ ما لها.
+
+## الحركة {/* #animation */}
+
+يتحرك الرسم عند التركيب وعند التمرير:
+
+- ظهور الشرائح: تنطلق الشرائح من زاوية البداية واحدة بعد أخرى بفاصل بينها.
+- أثر التمرير: تتحرك الشريحة للخارج على محورها، أو يكبر نصف قطرها، وقد تتوهج.
+- الخفوت: تخفت الشرائح التي ليست تحت المؤشر إلى 40% ما دامت أخرى كذلك.
+- محتوى الوسط: يدور الرقم إلى قيمة الشريحة تحت المؤشر.
+
+يستعمل التمرير نابضًا بصلابة 400 وتخميد 25. ولا شيء يتحرك لمن يطلب حركة أقل: تُرسم الشرائح دفعة واحدة ويغيّرها التمرير بلا انتقال.
+
+## الاعتماديات {/* #dependencies */}
+
+يحتاج الرسم الدائري إلى `d3-shape` و`motion` ويضيفهما العنصر. ويكتب رقمَ الوسط دوّارُ الأرقام في المكتبة نفسها، فلا يحتاج حزمة لتحريك الأرقام.
+
+## التنقيط: حلقة {/* #dither-donut */}
+
+في الحلقة يبدأ التدرج من نصف القطر الداخلي. اعكس `from` و`to` لتصير الحافة الداخلية مصمتة.
+
+<ComponentPreview name="pie-chart/dither-donut" />
+
+## التنقيط: درجات ثابتة {/* #dither-flat */}
+
+`kind="flat"` تضع كثافة واحدة في كل مكان. استعمل منها عدة كثافات، بقيم `from` مختلفة، للوحة بلون واحد.
+
+<ComponentPreview name="pie-chart/dither-flat" />
+
+## الحلقة {/* #donut */}
+
+`innerRadius` يصنع حلقة، و`padAngle` يترك فراغًا بين الشرائح، و`cornerRadius` يدوّرها. يعرض الوسط المجموع، ثم رقم الشريحة تحت المؤشر واسمها ما دامت كذلك.
+
+<ComponentPreview name="pie-chart/donut" />
+
+## أثر التمرير {/* #hover-effects */}
+
+`hoverEffect` هو كيف تستجيب الشريحة تحت المؤشر. و`showGlow` يضيف وهجًا ناعمًا بلون الشريحة.
+
+<ComponentPreview name="pie-chart/hover-effects" />
+
+## نصف حلقة {/* #half-donut */}
+
+`startAngle` و`endAngle` يقصّران المدى. وفي صفحة من اليمين إلى اليسار ينعكس المدى فيبدأ من اليمين.
+
+<ComponentPreview name="pie-chart/half-donut" />
+
+## الوسط {/* #center */}
+
+`valueDisplay="percent"` تقرأ حصة الشريحة تحت المؤشر. ودالة كابن لـ `PieCenter` تكتب الوسط بنفسك.
+
+<ComponentPreview name="pie-chart/center" />
+
+## غلاف الوسط {/* #center-shell */}
+
+`PieCenterShell` وسط الحلقة وحده: رقم واسم يدوران إلى قيمة جديدة.
+
+<ComponentPreview name="pie-chart/center-shell" />
+
+## الأنماط {/* #patterns */}
+
+يمكن أن تكون `fill` نمطًا من أنماط الرسوم، فتتميّز الشرائح بلا لون.
+
+<ComponentPreview name="pie-chart/patterns" />
+
+## التدرجات {/* #gradients */}
+
+يمكن أن تكون `fill` تدرجًا ترسمه ابنًا للرسم.
+
+<ComponentPreview name="pie-chart/gradients" />
+
+## تدرجات شعاعية {/* #radial-gradients */}
+
+عنصر `<radialGradient>` لكل شريحة يشير إليه `fill` في صفها.
+
+<ComponentPreview name="pie-chart/radial-gradients" />
+
+## المفتاح {/* #legend */}
+
+مفتاح بشريط تقدّم ونسبة مئوية لكل عنصر، متزامن مع الرسم. يأخذ المفتاح ألوانه من `pieLegendItems`، فتطابق الشرائح أيًّا كانت اللوحة.
+
+<ComponentPreview name="pie-chart/legend-progress" />
+
+## تخطيطات المفتاح {/* #legend-variants */}
+
+المفتاح مركّب، فيمكن وضعه في صف وكتابة القيمة بطريقتك.
+
+<ComponentPreview name="pie-chart/legend-variants" />
+
+## بقيادتك {/* #controlled */}
+
+`hoveredIndex` و`onHoverChange` يتيحان لك قيادة الشريحة النشطة بنفسك، مثلًا من أزرار بجانب الرسم. وتحرّكها لوحة المفاتيح أيضًا.
+
+<ComponentPreview name="pie-chart/controlled" />
+
+## تحديث البيانات {/* #update */}
+
+الصفوف الجديدة تحرّك الشرائح إلى زواياها الجديدة، ويدور الرقم في الوسط إلى المجموع الجديد. ولا تُعاد حركة الدخول.
+
+<ComponentPreview name="pie-chart/update" />
+
+## داخل بطاقة {/* #in-card */}
+
+بلا `size` يأخذ الرسم عرض صندوقه ويبقى مربعًا، فيناسب بطاقة بأي عرض.
+
+<ComponentPreview name="pie-chart/in-card" />
+
+## وصفات {/* #recipes */}
+
+أشكال مكتملة جاهزة للنسخ.
+
+### شرائح مخططة {/* #patterned-slices */}
+
+لكل شريحة خطوط باتجاه مختلف، دائرةً مرة وحلقةً مرة، فتُقرأ دون اللون.
+
+<ComponentPreview name="pie-chart/patterned-slices" />
+
+### مفتاح مرتبط {/* #linked-legend */}
+
+مفتاح بجانب الحلقة يشاركها حالة التمرير: أشر إلى أي منهما فيضيء الاثنان.
+
+<ComponentPreview name="pie-chart/linked-legend" />
+
+### حلقة العلامات {/* #tick-ring */}
+
+حلقة من العلامات بلون واحد، لكل شريحة درجة من لون النص؛ ويترك التمرير أثرًا من العلامات المرتفعة.
+
+<ComponentPreview name="pie-chart/tick-ring" />
+
+### حلقة بالبكسل {/* #pixel-donut */}
+
+كل شريحة تتدرج بالتنقيط من حافة مصمتة إلى مربعات متفرقة عند الفتحة.
+
+<ComponentPreview name="pie-chart/pixel-donut" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- يحتاج الرسم إلى اسم: `aria-label` أو `aria-labelledby` مطلوب، ويُسجَّل تحذير أثناء التطوير بدونه. والرسم مخفي عن قارئة الشاشة، وتُعطى بدله جملة تلخّصه وجدولًا بكل شريحة وقيمتها وحصتها.
+- الرسم محطة Tab واحدة. تنقل مفاتيح الأسهم بين الشرائح في اتجاه الصفحة، ويقفز Home وEnd إلى الطرفين ويخرج Escape. تُعلَن كل شريحة بتؤدة بمكانها وقيمتها وحصتها، ويتبع الوسط وبقية الشرائح التركيز كما تتبع المؤشر.
+- التمرير متاح أيضًا بالمؤشر على المفتاح: الإشارة إلى صف تضيء شريحته.
+- تتميّز شرائح الرسم الدائري بالألوان. فلمن لا يميّزون الألوان استعمل الأنماط أو التنقيط، ويسمّي المفتاح كل شريحة.
+- لا يعمل الدخول ولا آثار التمرير ولا مسح الخطوط ولا دوران الرقم لمن يطلب حركة أقل.
+
+## اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. في صفحة من اليمين إلى اليسار ينعكس الرسم: تبدأ الشرائح من اليمين وتجري عكس عقارب الساعة، وتبرز الشريحة تحت المؤشر في اتجاهها، ويمسح الخطوط الاتجاه نفسه، ويحرّك السهم المشير إلى حافة النهاية إلى الشريحة التالية. ويُقرأ الوسط بلغة الصفحة، وتُكتب الأرقام بالأرقام الغربية. اضبط `dir` لفرض اتجاه.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### كيف أصنع رسمًا حلقيًا؟ {/* #faq-1 */}
+
+اضبط innerRadius على PieChart، وأضف PieCenter لتكتب رقمًا في الثقب.
+
+### كيف أُبقي المفتاح متزامنًا مع الرسم؟ {/* #faq-2 */}
+
+احفظ الفهرس تحت المؤشر في حالتك ومرّره إلى الاثنين باسم hoveredIndex، مع setHovered باسم onHoverChange. الإشارة إلى شريحة تضيء صفّها، والإشارة إلى صف تُبرز شريحته.
+
+### كيف أميّز الشرائح بغير اللون؟ {/* #faq-3 */}
+
+أعطِ الشريحة fill يشير إلى نمط من أنماط الرسوم أو إلى تنقيط، وأبقِ المفتاح الذي يسمّي كل شريحة.
+
+### هل أستطيع رسم نصف حلقة أو مقياس؟ {/* #faq-4 */}
+
+نعم. اضبط startAngle وendAngle لتقصير المدى، واستعمل PieTicks مع PieCenter بقيمة percent لحلقة بشكل مقياس.
+
+### هل يعمل بلوحة المفاتيح وقارئة الشاشة؟ {/* #faq-5 */}
+
+نعم. الرسم محطة Tab واحدة تتحرك بمفاتيح الأسهم، وتُعلَن كل شريحة بقيمتها وحصتها، والرسم كله متاح أيضًا جدولًا مخفيًا بعنوان وجملة تلخيص.
+
+### كيف يعمل في صفحة عربية؟ {/* #faq-6 */}
+
+يقرأ الرسم اتجاه الصفحة. تبدأ الشرائح من اليمين وتجري عكس عقارب الساعة، وتتبع الأسهم الشاشة، وتُكتب الأرقام بلغة الصفحة.
+
+### كيف أغيّر الألوان؟ {/* #faq-7 */}
+
+مرّر color في صف من البيانات: أي لون CSS، أو chart-1 إلى chart-5 لألوان الرسوم في السمة. وبدونه تأخذ كل شريحة مكانها في ألوان الرسم أو لوحته، وتُقرأ في الفاتح والداكن.

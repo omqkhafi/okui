@@ -581,7 +581,7 @@ test.describe("accessibility and rendering", () => {
     });
   }
 
-  for (const route of ["/lab/inputs", "/en/components/input", "/ar/components/input"]) {
+  for (const route of ["/lab/inputs", "/en/docs/components/input", "/ar/docs/components/input"]) {
     test(`${route} renders on the server and hydrates without errors`, async ({ page }) => {
       const problems: string[] = [];
       page.on("pageerror", (error) => problems.push(error.message));

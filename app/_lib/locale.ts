@@ -29,7 +29,7 @@ export function preferredLocale(acceptLanguage: string | null | undefined): Loca
   return quality.ar > quality.en ? "ar" : DEFAULT_LOCALE;
 }
 
-// Prefixes a site-internal path ("/installation") with the locale. Anything else is left alone.
+// Prefixes a site-internal path ("/docs/installation") with the locale. Anything else is left alone.
 export function localePath(locale: Locale, path: string): string {
   if (!path.startsWith("/") || path.startsWith("//") || path.startsWith("/r/")) return path;
   return path === "/" ? `/${locale}` : `/${locale}${path}`;

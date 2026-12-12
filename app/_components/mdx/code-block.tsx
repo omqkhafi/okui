@@ -24,7 +24,13 @@ export async function CodeBlock({
   const m = siteMessages[locale];
   const html = await highlight(code, lang, lines ? lines.split(",").map(Number) : []);
   const copy = (
-    <CopyButton closest=".code-block" label={m.copyCode} done={m.copied} failed={m.copyFailed} />
+    <CopyButton
+      closest=".code-block"
+      label={m.copyCode}
+      done={m.copied}
+      failed={m.copyFailed}
+      className="size-8! min-h-8!"
+    />
   );
   return (
     <figure dir="ltr" className={`code-block ${className ?? ""}`} data-lang={lang}>

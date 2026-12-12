@@ -1,0 +1,590 @@
+---
+title: Menu
+description: A list of actions and settings opened from a button or by a right-click, with checkboxes, radio choices, groups, shortcut hints, submenus to any depth and typeahead, plus the Menubar, a row of such menus with arrow keys between them, and the NavigationMenu, the main links of a site in panels that open from a row of triggers; opens as a bottom sheet on touch screens and moves with a fade and scale that is only a fade under reduced motion.
+kind: component
+group: components
+order: 21
+category: navigation
+status: beta
+item: menu
+example: menu/basic
+related:
+  - /docs/components/popover
+  - /docs/components/button
+  - /docs/components/select
+  - /docs/foundation
+---
+
+## Usage {/* #usage */}
+
+A Menu is a list of things to do: a button opens it, the arrow keys move through it, typing a letter jumps to an item, Enter or a click runs one, and Escape or a press outside closes it with focus back on the button. Use it for commands (Rename, Duplicate, Delete) and for settings that belong to one thing (View options, Sort by).
+
+- **It is for commands, not for choosing a value.** To pick a value for a form, use a [Select](/docs/components/select), which has a selected state, a form value and a label. A menu runs an action and goes away; its checkbox and radio items are settings that act at once.
+- **It holds items, not controls.** A text field, a slider or a form belongs in a [Popover](/docs/components/popover): inside a menu the pointer moves focus from item to item, so a field would not keep it.
+- **For links to pages, use the [NavigationMenu](#navigation-menu).** A menu holds actions; the main navigation of a site, with panels of links to places, is a different pattern with its own parts, below.
+- **It is one component with two shapes.** The same parts make a menu opened from a button, a context menu opened at the pointer, and, inside a `Menubar`, one menu of a row of them. Everything below works in all three.
+
+Installing Menu also installs Foundation and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It adds no motion library: the enter and exit are CSS. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `menu.tsx`, which holds the Menubar and the NavigationMenu too.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Button } from "@/components/okui/button";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu";
+
+<Menu onAction={(value) => run(value)}>
+  <MenuTrigger render={<Button variant="outline" />}>Actions</MenuTrigger>
+  <MenuContent>
+    <MenuItem value="rename">Rename</MenuItem>
+    <MenuItem value="duplicate">Duplicate</MenuItem>
+  </MenuContent>
+</Menu>;
+```
+
+Menu is built on the UI SDK Menu and Menubar. The trigger is any element you give to `render`, usually a [Button](/docs/components/button); there is no `asChild`. The exports are `Menu`, `MenuTrigger`, `MenuContextTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuItemIcon`, `MenuItemIndicator`, `MenuGroup`, `MenuGroupLabel` (also exported as `MenuLabel`), `MenuSeparator`, `MenuSub`, `MenuSubTrigger`, `MenuSubContent`, `MenuItems`, `Menubar`, `NavigationMenu` with its parts (see [Navigation menu](#navigation-menu)), `createMenuController` and `createMenubarController`.
+
+## API reference {/* #api */}
+
+### Menu {/* #api-menu */}
+
+<PropsTable>
+
+| Prop                   | Type                                  | Default     | Description                                                                                                      |
+| ---------------------- | ------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| `open`                 | `boolean`                             | none        | Controls it.                                                                                                     |
+| `defaultOpen`          | `boolean`                             | `false`     | Starts it open.                                                                                                  |
+| `onOpenChange`         | `(open, details) => void`             | none        | `details.reason` says why, and `details.cancel()` stops it.                                                      |
+| `onOpenChangeComplete` | `(open) => void`                      | none        | Runs once it has finished opening or closing, after the animation.                                               |
+| `onAction`             | `(value, details) => unknown`         | none        | Runs for every plain item, submenus included. Return a promise to keep the item [pending](#pending).             |
+| `onCheckedChange`      | `(checked, details) => void`          | none        | Runs when any checkbox item toggles, with its `value` in `details.value`.                                        |
+| `onValueChange`        | `(value, details) => void`            | none        | Runs when any radio group changes, with its name in `details.group`.                                             |
+| `items`                | `MenuData`                            | none        | The menu as data: actions, groups, checkboxes, radio groups and submenus. Its shortcuts work while it is closed. |
+| `itemShortcuts`        | `boolean`                             | `true`      | Whether a data menu runs its items' shortcuts while closed.                                                      |
+| `variant`              | `"outline" \| "soft" \| "bare"`       | `"outline"` | The look of the popup, the same three as a field. A `FieldLookProvider` sets it for a whole tree.                |
+| `presentation`         | `"popover" \| "sheet" \| "auto"`      | `"auto"`    | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens. A context menu never does.    |
+| `modal`                | `"pointer" \| boolean`                | `"pointer"` | `"pointer"` only closes on a press outside, `true` also makes the page inert, `false` lets the press through.    |
+| `loop`                 | `boolean`                             | `true`      | Whether the arrow keys wrap from the last item to the first.                                                     |
+| `delay`                | `number`                              | `100`       | Milliseconds the pointer rests on a submenu trigger before it opens. A `MenuSub` can set its own.                |
+| `pendingAnnouncement`  | `string`                              | built in    | What a screen reader hears once an item has been pending for a second, in the page's language.                   |
+| `dismissible`          | `boolean`                             | `true`      | Whether Escape, a press outside, focus leaving and a swipe can close it.                                         |
+| `onDismissAttempt`     | `({ reason, event }) => void`         | none        | Runs when `dismissible` refused a dismissal made on purpose.                                                     |
+| `onPayloadChange`      | `(payload, details) => void`          | none        | Runs when a trigger with another payload takes over the open menu.                                               |
+| `controller`           | `MenuController`                      | none        | Opens, closes and inspects it from anywhere, and connects triggers outside it.                                   |
+| `container`            | `Element \| DocumentFragment \| null` | in place    | Renders the popup into this element instead.                                                                     |
+
+</PropsTable>
+
+### MenuTrigger {/* #api-trigger */}
+
+<PropsTable>
+
+| Prop                    | Type             | Default | Description                                                                                      |
+| ----------------------- | ---------------- | ------- | ------------------------------------------------------------------------------------------------ |
+| `render`                | element          | button  | The element to use, such as a Button. Its props merge with the trigger's.                        |
+| `disabled`              | `boolean`        | `false` | Stops it from opening the menu. A native button cannot be focused then.                          |
+| `focusableWhenDisabled` | `boolean`        | `false` | Keeps a disabled trigger in the tab order with `aria-disabled`.                                  |
+| `shortcut`              | `string`         | none    | A keyboard shortcut that opens the menu from anywhere, like `"mod+j"`. Sets `aria-keyshortcuts`. |
+| `payload`               | `unknown`        | none    | Data for the content when this trigger opens it, such as the row it belongs to.                  |
+| `controller`            | `MenuController` | none    | Connects a trigger outside the Menu.                                                             |
+
+</PropsTable>
+
+Outside a Menubar the trigger has no style of its own: pass a Button to `render`. It has `data-open` while its menu is open from it, and `aria-expanded`. In a Menubar it is a flat button that fills while its menu is open.
+
+### MenuContextTrigger {/* #api-context-trigger */}
+
+An area that opens the menu at the pointer on a right-click or a long press, and on Shift+F10 or the context-menu key while it has focus, so give it a `tabIndex`. It takes `disabled` (the browser's own menu shows instead), `payload` and `controller`, and has no style of its own.
+
+### MenuContent {/* #api-content */}
+
+<PropsTable>
+
+| Prop               | Type                                                                                           | Default                   | Description                                                                             |
+| ------------------ | ---------------------------------------------------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------- |
+| `side`             | `"top" \| "bottom" \| "left" \| "right" \| "start" \| "end" \| "inline-start" \| "inline-end"` | `"bottom"`                | Where it opens. It flips when there is no room. Exposed as `data-side`.                 |
+| `align`            | `"start" \| "center" \| "end"`                                                                 | `"start"`                 | Along the side. `start` and `end` follow the reading direction.                         |
+| `sideOffset`       | `number`                                                                                       | `6`, or `12` with `arrow` | Gap to the trigger, in pixels.                                                          |
+| `alignOffset`      | `number`                                                                                       | `0`                       | Shift along the trigger, in pixels.                                                     |
+| `collisionPadding` | `number`                                                                                       | `8`                       | Space kept from the edges of the window.                                                |
+| `arrow`            | `boolean`                                                                                      | `false`                   | A pointer toward the trigger. The panel then stops clipping, so its rows scroll inside. |
+| `arrowPadding`     | `number`                                                                                       | `12`                      | Space kept between the arrow and the corners of the panel.                              |
+| `variant`          | `"outline" \| "soft" \| "bare"`                                                                | the Menu's                | The look of this popup.                                                                 |
+| `anchor`           | `string \| Element \| { x, y } \| { getBoundingClientRect }`                                   | the trigger               | Positions it against this instead.                                                      |
+| `finalFocus`       | `"none" \| string \| Element \| () => Element`                                                 | the trigger               | Where focus goes when it closes while focus is inside it.                               |
+| `keepMounted`      | `boolean`                                                                                      | `false`                   | Keeps the closed menu in the page, hidden, with its state.                              |
+| `container`        | `Element \| DocumentFragment \| null`                                                          | in place                  | Renders it into this element instead. Submenus stay inside their parent.                |
+| `className`        | `string`                                                                                       | none                      | Merged after the defaults.                                                              |
+
+</PropsTable>
+
+With `items` on the Menu, an empty `MenuContent` draws them. `children` may be a function that receives the state, whose `payload` is the one of the trigger that opened it. `data-presentation` says how it presents (`popover` or `sheet`), `data-nested` marks a submenu, and `data-has-icons` is present while any item holds an icon.
+
+### Items {/* #api-items */}
+
+<PropsTable>
+
+| Part               | Prop            | Type                 | Description                                                                                                                                 |
+| ------------------ | --------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MenuItem`         | `value`         | `string`             | Passed to `onAction` when the item runs.                                                                                                    |
+| `MenuItem`         | `onSelect`      | `(event) => unknown` | Runs before the menu closes. `event.preventDefault()` keeps it open and skips `onAction`.                                                   |
+| `MenuItem`         | `shortcut`      | `string`             | A shortcut like `"mod+n"`. Shows `⌘N` or `Ctrl+N` for the platform and sets `aria-keyshortcuts`.                                            |
+| `MenuItem`         | `destructive`   | `boolean`            | Red, and marked `data-agent-confirm`.                                                                                                       |
+| `MenuItem`         | `label`         | `string`             | The text typeahead matches, when the content is not plain text. `aria-label` is the name.                                                   |
+| `MenuItem`         | `closeOnSelect` | `boolean`            | Whether running it closes the menu. `true` for an item, `false` for a checkbox or radio item.                                               |
+| `MenuItem`         | `disabled`      | `boolean`            | Stays focusable but cannot run. Sets `data-disabled` and `aria-disabled`.                                                                   |
+| every item         | `inset`         | `boolean`            | Lines the row up with rows that have an icon or a check.                                                                                    |
+| `MenuCheckboxItem` | `checked`       | `boolean`            | Controls it. `defaultChecked` leaves it to the item, and `onCheckedChange` hears the change.                                                |
+| `MenuRadioGroup`   | `value`         | `string`             | Controls the chosen value. `defaultValue` and `onValueChange` work as on a field, and `name` names the group in the menu's `onValueChange`. |
+| `MenuRadioItem`    | `value`         | `string`             | Chosen in its group when the item is.                                                                                                       |
+| `MenuSub`          | `open`          | `boolean`            | Controls the submenu. `defaultOpen`, `onOpenChange`, `delay`, `loop` and `controller` work as on a Menu.                                    |
+
+</PropsTable>
+
+### The other parts {/* #api-parts */}
+
+- **MenuGroup** and **MenuGroupLabel** (also `MenuLabel`) group items under a heading that names the group. The label is not an item and the arrow keys skip it.
+- **MenuSeparator** is a line between items or groups, skipped by the arrow keys.
+- **MenuItemIcon** holds an icon. Screen readers and typeahead skip it, `mirror` flips it in right-to-left text, and a menu with icons in some items lines the others up.
+- **MenuItemIndicator** is the check or dot. `MenuCheckboxItem` and `MenuRadioItem` draw theirs; use this only for a row you lay out yourself.
+- **MenuSub**, **MenuSubTrigger** and **MenuSubContent** make a submenu, to any depth. The trigger draws the arrow, mirrored in right-to-left text. `MenuSubContent` takes the props of `MenuContent`, without `arrow`.
+- **MenuItems** draws a `MenuData` array with these parts; a `MenuContent` with no children does it for you.
+- **createMenuController** and **createMenubarController** are the UI SDK's, re-exported.
+
+| Token              | Default | What it is                                                                       |
+| ------------------ | ------- | -------------------------------------------------------------------------------- |
+| `--ok-dur-menu`    | `200ms` | The duration of the enter. The exit takes `--ok-popup-exit-ratio` of it.         |
+| `--ok-popup-scale` | `0.96`  | The scale it grows from and shrinks to.                                          |
+| `--ok-popup-slide` | `4px`   | How far it slides in from its side.                                              |
+| `--ok-popup-fade`  | `100ms` | The fade under reduced motion, which has no duration token of its own to borrow. |
+
+## Anatomy {/* #anatomy */}
+
+A Menu, its trigger and its content. The trigger is a Button; `onAction` hears the `value` of whichever item runs.
+
+<ComponentPreview name="menu/basic" />
+
+## Items {/* #items */}
+
+### Groups and separators {/* #groups */}
+
+A `MenuGroupLabel` names the group around it, and a `MenuSeparator` divides groups. Neither is a stop for the arrow keys.
+
+<ComponentPreview name="menu/groups" />
+
+### Icons {/* #icons */}
+
+Put an icon in a `MenuItemIcon`. It is left out of the item's name and of typeahead. When some items have an icon the ones without line up with the text of the others, as Report a problem does here. [Icon](/docs/components/icon) flips the arrows that point a way, such as the reply arrow, in right-to-left text; for another directional icon, pass `mirror` to `MenuItemIcon`.
+
+<ComponentPreview name="menu/icons" />
+
+### Checkboxes {/* #checkboxes */}
+
+Checkbox items toggle on their own and keep the menu open, so several settings can change in one visit. The Menu's `onCheckedChange` reports each with its `value`; give an item `checked` and `onCheckedChange` to control it, or `defaultChecked` to start it on.
+
+<ComponentPreview name="menu/checkboxes" />
+
+### Radio groups {/* #radio-group */}
+
+Radio items choose one value in their group and keep the menu open. Give the group a `name` when it should identify itself in the menu's `onValueChange`.
+
+<ComponentPreview name="menu/radio-group" />
+
+### Disabled {/* #disabled */}
+
+A disabled item stays focusable, so it can be found with the arrow keys, but it cannot run, toggle or open a submenu. A disabled trigger is a native disabled button; `focusableWhenDisabled` keeps it in the tab order so it can carry a tooltip that says why.
+
+<ComponentPreview name="menu/disabled" />
+
+### Destructive {/* #destructive */}
+
+`destructive` colors an item red and marks it `data-agent-confirm`, so an agent that drives the page asks a person before pressing it. Put destructive items last, after a separator.
+
+<ComponentPreview name="menu/destructive" />
+
+### Links {/* #links */}
+
+Render an item as a link with `render`. Enter follows it like a click, with the link's own target and modifier keys.
+
+<ComponentPreview name="menu/links" />
+
+### Rich items and typeahead {/* #rich-items */}
+
+Typing finds an item by the start of its name. When an item holds more than plain text, set `label` to the text typeahead should match; `aria-label` stays the name a screen reader hears. `loop={false}` makes the arrow keys stop at the ends.
+
+<ComponentPreview name="menu/rich-items" />
+
+## Shortcuts {/* #shortcuts */}
+
+An item's `shortcut` shows the keys for the platform and sets `aria-keyshortcuts`. `mod+s` reads as `⌘S` on Apple platforms and `Ctrl+S` elsewhere. The keys keep their own left-to-right direction and Western digits in every language, at the end of the row.
+
+In markup the shortcut is a hint, and your app owns the key handler. A menu given as data runs them for you.
+
+<ComponentPreview name="menu/shortcuts" />
+
+### A menu as data {/* #data */}
+
+`items` takes the menu as data: actions, groups, checkboxes, radio groups and submenus, where a string is an item whose label and value match. A menu given as data registers its shortcuts while it is closed, so pressing one runs the action without opening anything (letters and digits match the physical key, so they work on any layout). An empty `MenuContent` draws the items; set `itemShortcuts={false}` to leave the keys alone.
+
+<ComponentPreview name="menu/data-shortcuts" />
+
+### A shortcut that opens the menu {/* #trigger-shortcut */}
+
+`shortcut` on the trigger opens its menu from anywhere on the page.
+
+<ComponentPreview name="menu/trigger-shortcut" />
+
+## Submenus {/* #submenus */}
+
+A `MenuSub` holds a `MenuSubTrigger` and a `MenuSubContent`, and can nest to any depth. The submenu opens toward the end of the line, which is the other way in right-to-left text, with the arrow on the trigger mirrored. The arrow key toward it enters it and the one back, or Escape, leaves it and returns focus to its trigger. Hovering opens it after `delay`, and the pointer can cross diagonally into it without choosing what it passes over.
+
+<ComponentPreview name="menu/submenus" />
+
+## Context menu {/* #context-menu */}
+
+A `MenuContextTrigger` opens the menu where the pointer is, on a right-click or a long press on touch. Give the area a `tabIndex` and Shift+F10 or the context-menu key opens it from the keyboard; right-clicking elsewhere in the area moves an open menu. `disabled` leaves the browser's own menu. A context menu is always a popup, never a sheet.
+
+<ComponentPreview name="menu/context-menu" />
+
+## Keep it open {/* #keep-open */}
+
+Plain items close the menu; checkbox and radio items keep it open. `closeOnSelect` changes either, and `onSelect` can call `event.preventDefault()` to keep it open for one action.
+
+<ComponentPreview name="menu/keep-open" />
+
+## Waiting on an action {/* #pending */}
+
+Return a promise from `onAction` or an item's `onSelect` and the item is pending until it settles: it dims and gets `data-pending`, `aria-busy` and `aria-disabled`, the menu stays open, and choosing it again does nothing. After a second a screen reader hears `pendingAnnouncement`, which defaults to a message in the page's language. The menu closes when the promise resolves; a rejection keeps it open and puts the reason in the item's `error` state until the next try.
+
+<ComponentPreview name="menu/pending" />
+
+## Placement {/* #placement */}
+
+### Sides {/* #sides */}
+
+`side` is `bottom` by default. It flips to the other side when there is no room and shifts along the trigger to stay on screen. Use the logical `inline-start` and `inline-end`, which follow the page direction.
+
+<ComponentPreview name="menu/sides" />
+
+### Align {/* #align */}
+
+`align` lines the menu up with the `start`, `center` or `end` of the trigger. `start` and `end` follow the reading direction.
+
+<ComponentPreview name="menu/align" />
+
+### Offsets {/* #offsets */}
+
+`sideOffset` sets the gap to the trigger, `alignOffset` shifts the menu along it, and `collisionPadding` sets the room kept from the edges of the window. All three are pixels. `--anchor-width` and `--available-height` are on the content, so it can match the trigger's width and scroll when a long list does not fit; it already scrolls itself past `--available-height`.
+
+<ComponentPreview name="menu/offsets" />
+
+### Arrow {/* #arrow */}
+
+`arrow` adds a small pointer toward the trigger. It follows the side the menu landed on, even after a flip, and points at the middle of the trigger even when `align` moves the menu. With an arrow the default `sideOffset` is 12, and the panel cannot clip, so its rows scroll in an element inside it. A sheet and a submenu have no arrow.
+
+<ComponentPreview name="menu/arrow" />
+
+## Looks {/* #looks */}
+
+The popup follows the look of the fields: `outline` has the edge, `soft` a fill and no edge, and `bare` no box and no shadow. Set `variant` on the Menu, or on one `MenuContent`; a `FieldLookProvider` sets it for a tree, and a Menubar passes its own to its menus.
+
+<ComponentPreview name="menu/variants" />
+
+### Shape presets {/* #presets */}
+
+The popup takes its corners from `--ok-radius-surface`, and each row's corner is the popup's minus its padding, so the rows follow the same curve inside. `data-ok-shape` on the page or on a container reshapes them with the cards.
+
+<ComponentPreview name="menu/presets" />
+
+## A sheet on touch screens {/* #presentation */}
+
+`presentation="sheet"` slides the menu up from the bottom with a handle, rows tall enough for a finger and a swipe down to close. It keeps the roles and keys of the menu. A submenu replaces the level it came from, and Escape or the arrow back returns to it. A sheet is modal unless `modal` is `false`, and `--sheet-backdrop` sets the color the page dims to.
+
+<ComponentPreview name="menu/sheet" />
+
+`presentation="auto"` is the default: a popup on a desktop and a sheet on a small touch screen, decided each time it opens. The server renders the popup.
+
+<ComponentPreview name="menu/sheet-auto" />
+
+## Open from code {/* #open */}
+
+`open` with `onOpenChange` controls the menu. Every change carries a `reason` (`trigger-press`, `item-press`, `escape-key`, `outside-press`, `focus-out`, `window-blur`, `submenu-switch`, `shortcut`, `back`, `swipe`, `anchor-hidden` or `imperative`), which `details.cancel()` can stop.
+
+<ComponentPreview name="menu/controlled" />
+
+### One menu for a list {/* #controller */}
+
+Connect the triggers and the menu to one controller from `createMenuController`. Each trigger passes its row as `payload`, and the content reads the active row from its state. Only the active trigger is expanded and receives focus back. `controller.open({ payload, anchor })` opens it from code and returns a promise with the reason it closed.
+
+<ComponentPreview name="menu/controller" />
+
+## Menubar {/* #menubar */}
+
+A `Menubar` is a row of menus like the one of a desktop application. It is the same menu in another place: put a `Menu` for each entry inside, with its trigger and content, and everything above works in each, so a menu in a bar can have shortcuts, checkboxes, radio groups, icons, groups and submenus. Menus in a bar are always popups.
+
+- **One tab stop.** Tab enters the bar on its first trigger and comes back to the trigger used last. Tab inside an open menu closes it and leaves the bar.
+- **Arrow keys.** Along the bar they move between the triggers and, while a menu is open, from menu to menu. They are reversed in right-to-left text. Down and Up open a menu at its first or last item, Home and End go to the first and last trigger, and a letter finds a trigger by name. On an ordinary item the arrow toward the next menu moves to it, and on a submenu trigger it enters the submenu.
+- **Pointing.** Once a menu is open, pointing at another trigger opens that one instead, unless the pointer is only crossing it on the way into the open menu. Pointing at a disabled trigger closes the open menu and opens nothing.
+- **A name.** The bar is named by `aria-label`, and by "Menu bar" in the page's language when you give none.
+
+<ComponentPreview name="menu/menubar" />
+
+### Menubar options {/* #menubar-options */}
+
+<PropsTable>
+
+| Prop          | Type                            | Default        | Description                                                                                  |
+| ------------- | ------------------------------- | -------------- | -------------------------------------------------------------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"`    | `"horizontal"` | Which arrow keys move between the menus. A vertical bar opens its menus to the side.         |
+| `loop`        | `boolean`                       | `true`         | Whether the arrow keys wrap from the last menu to the first.                                 |
+| `disabled`    | `boolean`                       | `false`        | Stops every menu from opening. The triggers stay focusable with `aria-disabled`.             |
+| `modal`       | `"pointer" \| boolean`          | `"pointer"`    | The `modal` setting of every menu in the bar that has none of its own. The bar stays usable. |
+| `variant`     | `"outline" \| "soft" \| "bare"` | `"outline"`    | The look of the bar, passed on to its menus.                                                 |
+| `controller`  | `MenubarController`             | none           | Focuses the bar and closes its open menu from anywhere.                                      |
+
+</PropsTable>
+
+The bar has `data-open` while one of its menus is open, `data-disabled`, and `data-orientation`.
+
+<ComponentPreview name="menu/menubar-options" />
+
+### Vertical {/* #menubar-vertical */}
+
+<ComponentPreview name="menu/menubar-vertical" />
+
+### Looks {/* #menubar-variants */}
+
+<ComponentPreview name="menu/menubar-variants" />
+
+### A controller {/* #menubar-controller */}
+
+`createMenubarController` moves focus into the bar with `focus()` and closes its open menu with `close()`. Connect `focus()` to a shortcut such as Alt+M, as an application does for its menus.
+
+<ComponentPreview name="menu/menubar-controller" />
+
+## Navigation menu {/* #navigation-menu */}
+
+A `NavigationMenu` is the main navigation of a site: a row of triggers, each opening a panel of links, as in a header. It is in this file because it is the same family as the Menu, with the same popup, nested radius and looks, but it is a different thing: its panels hold **links to places**, not actions, so it is a `<nav>` of disclosure buttons, not a `role="menu"`.
+
+- **Use a Menu for actions, a NavigationMenu for places.** Rename and Delete are a Menu; Guides and Components are a NavigationMenu. Its panels are ordinary lists of links, so Tab walks through them like any links on a page, and the arrow keys only add to that.
+- **It follows the disclosure navigation pattern.** A landmark with a list of buttons that show and hide groups of links. Name it with `aria-label`; it has "Main navigation" in the page's language when you give none.
+- **One viewport by default.** Every panel opens in one popup that resizes to the open panel and moves to its trigger, and the panels slide past each other. `viewport={false}` gives each panel a popup of its own.
+
+The exports are `NavigationMenu`, `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger`, `NavigationMenuContent`, `NavigationMenuLink`, `NavigationMenuLinkIcon` and `createNavigationMenuController`. The viewport and the indicator are drawn by `NavigationMenu` itself, from its `viewport` and `indicator` props.
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/okui/menu";
+
+<NavigationMenu aria-label="Main">
+  <NavigationMenuList>
+    <NavigationMenuItem value="guides">
+      <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="/docs">Introduction</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/docs/components">Components</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>;
+```
+
+<ComponentPreview name="menu/navigation-menu" />
+
+A link has a title and, in a `data-slot="hint"` element, a hint under it. A panel is any markup: a list, a grid with the classes you give it, or a nested menu. Give each panel a width of its own, such as `w-[22rem]`, because the viewport takes the size of the open panel.
+
+### Props of NavigationMenu {/* #nav-api */}
+
+<PropsTable>
+
+| Prop                   | Type                            | Default           | Description                                                                                                                                                                                          |
+| ---------------------- | ------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `aria-label`           | `string`                        | "Main navigation" | Names the landmark. A nested menu renders no landmark.                                                                                                                                               |
+| `value`                | `string \| null`                | none              | The open item's `value`, or `null` while every panel is closed. Controls it.                                                                                                                         |
+| `defaultValue`         | `string \| null`                | `null`            | The item open at first.                                                                                                                                                                              |
+| `onValueChange`        | `(value, details) => void`      | none              | `details.reason` says why (`trigger-hover`, `trigger-press`, `link-press`, `outside-press`, `escape-key`...), and `details.cancel()` stops it.                                                       |
+| `onOpenChangeComplete` | `(open) => void`                | none              | Runs once it has finished opening or closing, after the animation. Switching items does not count.                                                                                                   |
+| `delay`                | `number`                        | `50`              | Milliseconds the pointer rests on a trigger before its panel opens. Moving to another trigger while one is open switches at once.                                                                    |
+| `closeDelay`           | `number`                        | `50`              | Milliseconds before the open panel closes once the pointer leaves the trigger and the panel.                                                                                                         |
+| `openOnHover`          | `boolean`                       | `true`            | `false` makes a click-only menu. A press, the keyboard and touch always open.                                                                                                                        |
+| `closeOnSelect`        | `boolean`                       | `true`            | Whether pressing a link closes the menu. A link's own `closeOnSelect` wins.                                                                                                                          |
+| `orientation`          | `"horizontal" \| "vertical"`    | `"horizontal"`    | Which arrow keys move between the items, and the side the panels open on: below a bar, beside a sidebar.                                                                                             |
+| `variant`              | `"outline" \| "soft" \| "bare"` | `"outline"`       | The look of the panels, as the popup of a Menu has.                                                                                                                                                  |
+| `viewport`             | `boolean \| placement`          | `true`            | One viewport for every panel. `false` gives each its own popup. An object sets its `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding` and `anchor`. A nested menu has none by default. |
+| `indicator`            | `boolean \| { followHover }`    | `false`           | A line under the open trigger or the current link. `followHover` also follows the pointer.                                                                                                           |
+| `glide`                | `boolean`                       | `true`            | One highlight that glides between the links of a panel as the pointer or the keyboard moves, and fades out when it leaves. `false` gives each link a plain background.                               |
+| `controller`           | `NavigationMenuController`      | none              | Opens, closes and focuses the menu from anywhere.                                                                                                                                                    |
+| `container`            | `Element`                       | in place          | Renders the panels somewhere else, for an iframe or a shadow root.                                                                                                                                   |
+
+</PropsTable>
+
+The other parts:
+
+- **NavigationMenuList** is the row of items, and `data-orientation` says which way it goes. **NavigationMenuItem** holds a trigger and its panel, or a link; `value` names it, and one is made when you leave it out.
+- **NavigationMenuTrigger** opens its item's panel: pointing, a press, Enter, Space and the arrow key down, which also moves into it. It draws an arrow at the end, down in a bar and toward the panel in a sidebar, that turns while the panel is open; `chevron={false}` removes it. `disabled` stops it opening.
+- **NavigationMenuContent** is the panel. It takes `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding` and `anchor` when there is no viewport, `keepMounted` and `hiddenUntilFound` to keep its links in the page, and `container`.
+- **NavigationMenuLink** is a link. `current` marks the page you are on with `aria-current="page"`, `closeOnSelect` overrides the menu's, and `render` takes your router's link. In a panel it is a row; at the top of the bar it is an item like a trigger.
+- **NavigationMenuLinkIcon** holds an icon, before the text. Screen readers skip it, `mirror` flips it in right-to-left text, and a panel with an icon in some links lines the others up.
+
+### Links and the current page {/* #nav-link-component */}
+
+Render your router's link with `render`, and mark the page with `current`. A router calls `preventDefault()` on the click to navigate without a page load; the menu listens on the link itself, so it still closes after a client-side route change. A press with a modifier key, or the middle button, opens the link elsewhere and leaves the menu open.
+
+<ComponentPreview name="menu/nav-link-component" />
+
+### A link that opens a panel {/* #nav-link-and-panel */}
+
+A top-level item can go to its page and open a panel too. Put the link and a small trigger next to each other in the item: the link goes to the page, and the trigger opens the panel by pointing, the keyboard or a tap. Tab and the arrow keys reach both, and the trigger needs a name of its own, since it shows only an arrow.
+
+<ComponentPreview name="menu/nav-link-and-panel" />
+
+### Vertical {/* #nav-vertical */}
+
+`orientation="vertical"` is for a sidebar: Up and Down move between the items, and panels open beside the menu, at the end of the line, which is the left in Arabic.
+
+<ComponentPreview name="menu/nav-vertical" />
+
+### Click only {/* #nav-click-only */}
+
+With `openOnHover={false}` resting the pointer opens nothing, and a press opens and closes a panel. Keyboard and touch work the same either way.
+
+<ComponentPreview name="menu/nav-click-only" />
+
+### Delay {/* #nav-delay */}
+
+`delay` is the rest before a panel opens and `closeDelay` the time it stays once the pointer leaves. The pointer can cross the gap between a trigger and its panel without closing it, and once one panel is open, moving to another trigger switches at once.
+
+<ComponentPreview name="menu/nav-delay" />
+
+### Nested {/* #nav-nested */}
+
+A `NavigationMenu` inside a panel is a submenu. It renders no second landmark and no viewport, its panels open beside its triggers, Escape closes the inner panel first, and pressing a link closes every menu. Give it `orientation="vertical"` to read as a list.
+
+<ComponentPreview name="menu/nav-nested" />
+
+### Placement {/* #nav-placement */}
+
+The viewport opens below the open trigger, lined up with its start, and flips and shifts to stay on screen. `viewport` takes its placement; `anchor` can be an element, a selector, a point or anything with `getBoundingClientRect()`, and anchoring it to the whole bar gives one dropdown that stays put while its contents change.
+
+<ComponentPreview name="menu/nav-viewport-placement" />
+
+### Without a viewport {/* #nav-no-viewport */}
+
+`viewport={false}` makes every panel a popup against its own trigger, with the placement props of `NavigationMenuContent`. Panels switch without resizing.
+
+<ComponentPreview name="menu/nav-no-viewport" />
+
+### Indicator {/* #nav-indicator */}
+
+`indicator` is a line under the open trigger, or under the link with `current` while every panel is closed. With `followHover` it follows the pointer along the bar and goes back when the pointer leaves the list.
+
+<ComponentPreview name="menu/nav-indicator" />
+
+### Gliding highlight {/* #nav-glide */}
+
+Pointing at a link in a panel, or moving the keyboard focus to it, highlights it. The highlight is one surface that glides from link to link, taking the height of each (a link with a hint is taller), fades in where the first link is and fades out when the pointer and the focus both leave the panel. The pointer and the keyboard share it: the one that moved last decides where it is. The link of the current page keeps a lighter fill of its own, so it still reads while another link is highlighted. `glide={false}` turns it off and gives each link its plain background; so does `prefers-reduced-motion: reduce`.
+
+<ComponentPreview name="menu/nav-glide" />
+
+### Controlled {/* #nav-controlled */}
+
+`value` with `onValueChange` controls which item is open. Every change carries a reason, and `details.cancel()` refuses it.
+
+<ComponentPreview name="menu/nav-controlled" />
+
+### Open from code {/* #nav-controller */}
+
+`createNavigationMenuController()` gives a controller you pass as `controller`: `setValue(value)` opens an item, `close()` closes the open panel, `focus(value?)` moves focus to a trigger, and `getValue()` and `isOpen()` read it. Each write takes `{ reason, event }` and returns `false` when `onValueChange` refused it.
+
+<ComponentPreview name="menu/nav-controller" />
+
+### Keep the links in the page {/* #nav-keep-mounted */}
+
+A closed panel leaves the page by default. `keepMounted` keeps it there, hidden, so the server's HTML and crawlers have every link, and `hiddenUntilFound` also lets find in page reach it: a match opens its item with the `find-in-page` reason.
+
+<ComponentPreview name="menu/nav-keep-mounted" />
+
+### Close on select {/* #nav-close-on-select */}
+
+Pressing a link closes the menu. `closeOnSelect={false}` on the menu keeps it open, and a link's own `closeOnSelect` wins over it.
+
+<ComponentPreview name="menu/nav-close-on-select" />
+
+### Looks {/* #nav-variants */}
+
+The panels follow `variant`, as the popup of a Menu does.
+
+<ComponentPreview name="menu/nav-variants" />
+
+### How it moves and what it reads {/* #nav-motion */}
+
+The viewport grows from its trigger with the popup's scale and fade over `--ok-dur-menu`, and transitions its width, height and place as it follows the open item. A panel that gives way to another slides out the way the other comes in, 3rem along the line, and `--ok-dir` turns that around in right-to-left pages. Under reduced motion `--ok-dur-menu` is 1ms, so panels switch and close at once.
+
+The highlight of a panel travels on the same `--ok-dur-menu` and `--ok-ease-out`, as a translate and a size, so it is measured from layout and a panel that is scaling or sliding in does not throw it off; its inline position is mirrored in right-to-left pages. Under reduced motion it is not drawn, and each link shows its own plain background. Its color is the text color at 9%, the same in the light and the dark theme and in every `variant`, because `accent` is the panel's own fill in the soft look.
+
+Tab moves through the triggers and links in order. Enter or Space on a trigger opens its panel and leaves focus on the trigger, and Tab from an open trigger moves into the panel, wherever it renders. Escape closes the panel and returns focus to its trigger, and focus leaving the navigation closes it. Along the bar the arrow keys move between the items (Up and Down in a vertical menu), reversed in right-to-left text; Home and End go to the first and last, and Down opens a trigger's panel and moves into it. In a panel the arrow keys move between the links. Touch screens have no hover: a tap opens a panel and another tap closes it.
+
+## Motion {/* #motion */}
+
+The popup grows out of its trigger: it scales from 0.96 to 1, slides 4px in from the side it landed on, and fades, over `--ok-dur-menu` (200 ms). It leaves faster, in 65% of that time. These are the `ok-popup` utility from Foundation, which the Popover and the other popups use as well; a sheet keeps its own movement.
+
+Under `prefers-reduced-motion: reduce` there is no scale and no slide. The fade stays, for `--ok-popup-fade` (100 ms).
+
+## Accessibility {/* #accessibility */}
+
+- **Roles.** The trigger is a button with `aria-haspopup="menu"` and `aria-expanded`. The popup has the `menu` role and the items have `menuitem`, `menuitemcheckbox` or `menuitemradio` with `aria-checked`. A Menubar has the `menubar` role and its triggers are menu items that open menus.
+- **Focus.** Opening with Enter, Space or Down focuses the first item, and Up the last; a click focuses the popup. Closing returns focus to the trigger, or to `finalFocus`.
+- **Keys.** Down and Up move between items, skipping separators and labels, and wrap unless `loop` is `false`. Home and End go to the first and last. A letter, or several typed quickly, moves to the next item that starts with them. Enter and Space run the focused item. The arrow toward a submenu opens it, the one back and Escape close it. Tab closes the menu and moves on.
+- **Disabled items** are focusable and announced as disabled, so people can discover them.
+- **Shortcuts** are advertised through `aria-keyshortcuts` and spoken by screen readers; the keys shown are hidden from them so they are not read twice.
+- **Pending** items are `aria-busy` and `aria-disabled`, with a spoken message after a second.
+- An icon-only trigger needs an `aria-label`, and so does an icon-only item.
+- A NavigationMenu is a `<nav>` landmark with buttons that disclose lists of links, not a `menu` role; see [its keys](#nav-motion).
+- The popup is `text-popover-foreground` on `bg-popover` with the border-strong edge, the same pair the cards use, in light and in dark.
+
+## RTL {/* #rtl */}
+
+`side` and `align` follow the page direction when you use `inline-start`, `inline-end`, `start` and `end`; UI SDK resolves them, so there is no mapping in OKUI. Submenus open toward the end of the line and the arrow keys swap with it: in Arabic the left arrow enters a submenu and the right arrow leaves it, and along a Menubar they are reversed the same way. The submenu arrow is mirrored, and the check or dot sits at the start of the row. Shortcuts keep their left-to-right direction and Western digits at the end of the row. The arrow of the popup keeps its own left-to-right direction so its offset is the edge's whatever the page is. Arabic text in the menu has no letter spacing and a taller line height, as in the other components.
+
+## FAQ {/* #faq */}
+
+### What is the difference between a menu and a select? {/* #faq-1 */}
+
+A select picks a value: it shows the chosen option, belongs to a form and is labeled like a field. A menu runs commands: choosing an item does something and the menu goes away, and its checkbox and radio items are settings that apply at once. Use a select for a value and a menu for actions.
+
+### Is the Menubar a separate component? {/* #faq-2 */}
+
+No. It is the same menu in another place, in the same menu.tsx file and the same registry item. A Menubar is a row of Menu parts that share one tab stop, so everything a Menu has, from shortcuts to submenus, works inside it.
+
+### How do I open a menu with a right-click? {/* #faq-3 */}
+
+Use a MenuContextTrigger in place of a MenuTrigger. It opens the menu at the pointer on a right-click or a long press, and from the keyboard with Shift and F10 when the area has a tabIndex. The content and items are the same.
+
+### How do I keep the menu open after choosing an item? {/* #faq-4 */}
+
+Set closeOnSelect to false on the item, or call preventDefault on the event that onSelect receives. Checkbox and radio items already keep it open.
+
+### Why does a destructive item carry data-agent-confirm? {/* #faq-5 */}
+
+So that an agent driving the page asks a person before it presses an action that cannot be undone, such as Delete. The item is also red, and it is a good habit to put it last, after a separator.
+
+### How do I make it a bottom sheet on a phone? {/* #faq-6 */}
+
+Nothing: presentation is auto by default, so a menu is a popup on a desktop and a bottom sheet on a small touch screen, decided each time it opens. Set presentation to sheet to always show a sheet.
+
+### Which side should I use so it works in Arabic? {/* #faq-7 */}
+
+Use the logical values inline-start and inline-end for the side, and start and end for the alignment. UI SDK resolves them from the page direction, so one value is right in English and in Arabic, and submenus and the arrow keys already follow it.
+
+### What is the difference between a Menu and a NavigationMenu? {/* #faq-8 */}
+
+A Menu runs actions, such as Rename or Delete, and closes after one. A NavigationMenu is the main navigation of a site: a row of triggers that open panels of links to pages, as a `<nav>` of disclosure buttons that you move through with Tab like any links. Use a Menu for commands and a NavigationMenu for places.

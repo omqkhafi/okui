@@ -34,6 +34,7 @@ import * as React from "react";
 
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
+import { CONTROL_DEPTH, useFieldLook } from "@/hooks/okui/use-field-look";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -41,14 +42,14 @@ import { cn } from "@/lib/utils";
 // The touch target of a size: the hit minimum, laid over the button as an invisible layer.
 const HIT = "pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)";
 
-// UI SDK marks a pressed toggle with `data-pressed`. The pressed fill is the accent, and the edge
+// UI SDK marks a pressed toggle with `data-pressed`. The pressed fill is the accent (the primary color for solid), and the edge
 // that comes with it is the strong border token, which keeps it above 3:1 against the page: a
 // tint alone would not show the state to everyone. The edge is an inset ring, so it takes no
 // space and a joined group draws it the same in both directions.
 const toggleVariants = cva(
   [
     "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap",
-    "rounded-(--ok-radius-control) border border-transparent bg-clip-padding text-sm font-medium outline-transparent",
+    "rounded-[var(--ok-radius-self,var(--ok-radius-control))] border border-transparent bg-clip-padding text-sm font-medium outline-transparent",
     "[--ok-edge:var(--border-strong,var(--border))]",
     "transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -61,18 +62,32 @@ const toggleVariants = cva(
       variant: {
         default: "bg-transparent text-foreground",
         outline: "border-(--ok-edge) bg-transparent text-foreground",
+        // A soft fill at rest, so the control reads as a button before it is pressed.
+        soft: "bg-muted text-foreground",
+        // Pressed is the strongest fill, the primary one, for a state that must not be missed.
+        solid:
+          "bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground data-pressed:[--ok-edge:var(--primary)]",
       },
       size: {
-        sm: `h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] ${HIT}`,
+        sm: `[--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] ${HIT}`,
         default: `h-(--ok-control-md) min-w-(--ok-control-md) px-2 ${HIT}`,
-        lg: `h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 ${HIT}`,
+        lg: `[--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 ${HIT}`,
       },
+      /** Fills the width of its container. */
+      fullWidth: { true: "w-full", false: "" },
+      /** The lit edge of a pressed toggle and of the soft one. `Toggle` sets it from the look. */
+      depth: { true: "data-pressed:inset-shadow-lit-bordered", false: "" },
     },
-    defaultVariants: { variant: "default", size: "default" },
+    compoundVariants: [
+      { variant: "soft", depth: true, class: CONTROL_DEPTH },
+      { variant: "solid", depth: true, class: "data-pressed:inset-shadow-lit" },
+    ],
+    defaultVariants: { variant: "default", size: "default", fullWidth: false, depth: false },
   },
 );
 
-type ToggleVariants = VariantProps<typeof toggleVariants>;
+// `depth` is the look's to set, not a prop: see `FieldLookProvider`.
+type ToggleVariants = Omit<VariantProps<typeof toggleVariants>, "depth">;
 
 // What a toggle takes from the group around it: its look, and the fact that the group, not the
 // toggle, reports a change.
@@ -106,11 +121,22 @@ type ToggleProps = Omit<React.ComponentProps<typeof TogglePrimitive>, "className
  * the same in both states: a screen reader says whether it is pressed. In a `ToggleGroup` it takes
  * `variant` and `size` from the group, and the group decides whether it is pressed.
  */
-function Toggle({ className, variant, size, ref, onPressedChange, ...props }: ToggleProps) {
+function Toggle({
+  className,
+  variant,
+  size,
+  fullWidth,
+  ref,
+  onPressedChange,
+  ...props
+}: ToggleProps) {
   const group = React.useContext(GroupContext);
   const emit = useFeedback();
   const blocked = useBlockedPress();
   const composed = useComposedRefs(ref, blocked, warnWhenToggleUnnamed);
+  // A soft toggle has the depth of the soft look, whatever the look around it is.
+  const own = (variant ?? group?.variant) === "soft" ? "soft" : undefined;
+  const { depth } = useFieldLook({ variant: own });
 
   const handlePressedChange: NonNullable<ToggleProps["onPressedChange"]> = (pressed, details) => {
     onPressedChange?.(pressed, details);
@@ -128,7 +154,12 @@ function Toggle({ className, variant, size, ref, onPressedChange, ...props }: To
       data-variant={variant ?? group?.variant ?? "default"}
       data-size={size ?? group?.size ?? "default"}
       className={cn(
-        toggleVariants({ variant: variant ?? group?.variant, size: size ?? group?.size }),
+        toggleVariants({
+          variant: variant ?? group?.variant,
+          size: size ?? group?.size,
+          fullWidth,
+          depth,
+        }),
         className,
       )}
       onPressedChange={handlePressedChange}
@@ -164,6 +195,8 @@ type ToggleGroupProps<T extends string = string> = Omit<
     className?: string;
     /** The space between items, in steps of 0.25rem. `0` joins them into one bar. */
     spacing?: number;
+    /** Fills the width of its container, and its items share it equally in a row. */
+    fullWidth?: boolean;
   };
 
 /**
@@ -177,6 +210,7 @@ function ToggleGroup<T extends string = string>({
   variant = "default",
   size = "default",
   spacing = 1,
+  fullWidth = false,
   multiple,
   value,
   defaultValue,
@@ -202,7 +236,7 @@ function ToggleGroup<T extends string = string>({
     const source = feedbackSource(details.source);
     if (!source || details.canceled) return;
     if (multiple) emit("toggle", { source, on: next.length > before.length });
-    // One at a time is a choice, as in a Radio Group. Clearing it is the one press that chooses
+    // One at a time is a choice, as in a Radio. Clearing it is the one press that chooses
     // nothing, so it is the toggle going off.
     else if (next.length > 0) emit("select", { source });
     else emit("toggle", { source, on: false });
@@ -216,7 +250,11 @@ function ToggleGroup<T extends string = string>({
         data-size={size}
         data-joined={spacing === 0 ? "" : undefined}
         style={(state) => ({ ...gap, ...(typeof style === "function" ? style(state) : style) })}
-        className={cn(GROUP, className)}
+        className={cn(
+          GROUP,
+          fullWidth && "w-full data-[orientation=horizontal]:*:flex-1",
+          className,
+        )}
         multiple={multiple}
         value={value}
         defaultValue={defaultValue}

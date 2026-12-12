@@ -13,10 +13,13 @@ import { CONTROL_ICON } from "../control";
 export function MobileNav({
   label,
   closeLabel,
+  className = CONTROL_ICON,
   children,
 }: {
   label: string;
   closeLabel: string;
+  /** The look of the button that opens the drawer. */
+  className?: string;
   children: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -24,7 +27,7 @@ export function MobileNav({
     <>
       <button
         type="button"
-        className={`${CONTROL_ICON} lg:hidden`}
+        className={`${className} lg:hidden`}
         aria-label={label}
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}

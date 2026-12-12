@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { declarations, findRule } from "../../scripts/css";
 import { buttonVariants } from "../../registry/okui/components/button";
 import {
+  EMAIL_DOMAINS,
   Input,
   InputGroup,
   InputGroupAddon,
@@ -42,9 +43,12 @@ const modes = {
 
 describe("sizes are level with Button", () => {
   const pairs = [
+    ["xs", "xs"],
     ["sm", "sm"],
     ["default", "default"],
     ["lg", "lg"],
+    ["xl", "xl"],
+    ["2xl", "2xl"],
   ] as const;
   const height = (classes: string) => /(?:^|\s)h-\(--ok-control-(\w+)\)(?:\s|$)/.exec(classes)?.[1];
 
@@ -58,9 +62,12 @@ describe("sizes are level with Button", () => {
 
   test("a group takes its height from the same tokens", () => {
     for (const [size, token] of [
+      ["xs", "xs"],
       ["sm", "sm"],
       ["default", "md"],
       ["lg", "lg"],
+      ["xl", "xl"],
+      ["2xl", "2xl"],
     ] as const) {
       const html = renderToStaticMarkup(
         <InputGroup size={size}>
@@ -269,6 +276,35 @@ describe("motion", () => {
   });
 });
 
+describe("Textarea looks", () => {
+  const html = (props: React.ComponentProps<typeof Textarea>) =>
+    renderToStaticMarkup(<Textarea aria-label="Notes" {...props} />);
+
+  test("outline and the default size are what it was before", () => {
+    const area = html({});
+    expect(area).toContain('data-variant="outline"');
+    expect(area).toContain("min-h-(--ok-textarea-min)");
+    expect(area).toContain("max-h-(--ok-textarea-max)");
+  });
+
+  test("soft has a fill and no edge, and bare has no box at all", () => {
+    expect(html({ variant: "soft" })).toContain("border-transparent");
+    const bare = html({ variant: "bare" });
+    expect(bare).toContain("border-0");
+    expect(bare).toContain("rounded-none");
+    expect(bare).toContain('data-variant="bare"');
+  });
+
+  test("the size scales the minimum height, the radius and the text, and never the maximum", () => {
+    expect(html({ size: "xs" })).toContain("calc(var(--ok-textarea-min)*0.75)");
+    expect(html({ size: "xs" })).toContain("rounded-(--ok-radius-control-xs)");
+    const large = html({ size: "2xl" });
+    expect(large).toContain("calc(var(--ok-textarea-min)*1.75)");
+    expect(large).toContain("text-lg");
+    expect(large).toContain("max-h-(--ok-textarea-max)");
+  });
+});
+
 describe("source rules", () => {
   for (const [name, source] of Object.entries(sources)) {
     test(`${name}: SPDX header, logical CSS, no asChild or Radix`, () => {
@@ -334,14 +370,30 @@ describe("registry items", () => {
     expect(item("input").files.map((file) => file.target)).toEqual([
       "components/okui/input.tsx",
       "lib/okui/digits.ts",
+      "lib/okui/text-rules.ts",
+      "lib/okui/url.ts",
+      "components/okui/phone-input.tsx",
+      "lib/okui/countries.ts",
+      "lib/okui/phone.ts",
+      "components/okui/number-input.tsx",
+      "lib/okui/number.ts",
+      "lib/okui/inset.ts",
+      "components/okui/password-input.tsx",
+      "lib/okui/password.ts",
+      "components/okui/code-input.tsx",
+      "lib/okui/code.ts",
+      "components/okui/date-input.tsx",
+      "lib/okui/date.ts",
+      "lib/okui/date-field.ts",
     ]);
   });
 
-  test("input depends on foundation, feedback and icon, and not on button or textarea", () => {
+  test("input depends on foundation, feedback, icon and loader, and not on button or textarea", () => {
     expect(item("input").registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/feedback",
       "@okui/icon",
+      "@okui/loader",
     ]);
     expect(item("label").registryDependencies).toEqual(["@okui/foundation"]);
     expect(item("textarea").registryDependencies).toEqual(["@okui/foundation"]);
@@ -361,5 +413,79 @@ describe("registry items", () => {
         expect(dependency).toMatch(/^@?[^@]+@\d+\.\d+\.\d+(-[\w.]+)?$/);
       expect(item(name).dependencies).toContain("@ui-sdk/react@0.1.0-beta.24");
     }
+  });
+});
+
+describe("an email Input", () => {
+  test("is an email field that reads left to right and is a combobox for the list", () => {
+    const html = renderToStaticMarkup(<Input type="email" aria-label="Email" />);
+    expect(html).toContain('type="email"');
+    expect(html).toContain('dir="ltr"');
+    expect(html).toContain("data-ok-ltr");
+    expect(html).toContain('inputMode="email"');
+    expect(html).toContain('role="combobox"');
+  });
+
+  test("keeps the text it is given and submits it under its name", () => {
+    const html = renderToStaticMarkup(
+      <Input type="email" aria-label="Email" name="email" defaultValue="ada@example.com" />,
+    );
+    expect(html).toContain('value="ada@example.com"');
+    expect(html).toContain('name="email"');
+  });
+
+  const isCombobox = (props: Record<string, unknown>) =>
+    renderToStaticMarkup(<Input aria-label="x" {...props} />).includes('role="combobox"');
+
+  test("is told by its type, by autoComplete, or by a name that is just the word", () => {
+    expect(isCombobox({ type: "email" })).toBe(true);
+    expect(isCombobox({ autoComplete: "email" })).toBe(true);
+    for (const name of ["Email", "E-mail", "email address", "البريد الإلكتروني", "البريد"])
+      expect(isCombobox({ "aria-label": name })).toBe(true);
+  });
+
+  test("a name that only mentions email, or another type, is a plain field", () => {
+    expect(isCombobox({ "aria-label": "Email subject" })).toBe(false);
+    expect(isCombobox({ "aria-label": "Email", type: "search" })).toBe(false);
+    expect(isCombobox({ "aria-label": "Name" })).toBe(false);
+    expect(isCombobox({})).toBe(false);
+  });
+
+  test("empty domains turns suggestions off and leaves a plain email field", () => {
+    const html = renderToStaticMarkup(<Input type="email" aria-label="Email" domains={[]} />);
+    expect(html).toContain('type="email"');
+    expect(html).not.toContain('role="combobox"');
+  });
+
+  test("looks like an Input: same size, variant and width classes", () => {
+    const html = renderToStaticMarkup(
+      <Input type="email" aria-label="Email" size="lg" variant="soft" fullWidth />,
+    );
+    expect(html).toContain("h-(--ok-control-lg)");
+    expect(html).toContain('data-variant="soft"');
+    expect(html).toContain("w-full");
+  });
+
+  test("offers the common providers, most common first, and the list is exported", () => {
+    expect(EMAIL_DOMAINS[0]).toBe("gmail.com");
+    expect(new Set(EMAIL_DOMAINS).size).toBe(EMAIL_DOMAINS.length);
+  });
+
+  test("the list is named in both languages", () => {
+    expect(en.emailSuggestions.length).toBeGreaterThan(0);
+    expect(ar.emailSuggestions).not.toBe(en.emailSuggestions);
+  });
+});
+
+describe("a Textarea with alwaysLeft", () => {
+  test("reads left to right, and follows what is typed without it", () => {
+    expect(renderToStaticMarkup(<Textarea aria-label="x" alwaysLeft />)).toContain('dir="ltr"');
+    expect(renderToStaticMarkup(<Textarea aria-label="x" />)).toContain('dir="auto"');
+    expect(renderToStaticMarkup(<Textarea aria-label="x" alwaysLeft dir="rtl" />)).toContain(
+      'dir="rtl"',
+    );
+    expect(renderToStaticMarkup(<Textarea aria-label="x" alwaysLeft />)).not.toContain(
+      "alwaysLeft",
+    );
   });
 });

@@ -27,9 +27,16 @@ async function fixtures(page: Page, dir: Dir = "ltr", theme: Theme = "light", la
     ([d, l]) => {
       document.documentElement.dir = d!;
       document.documentElement.lang = l!;
+      window.__badges?.language?.(l!);
     },
     [dir, lang],
   );
+}
+
+declare global {
+  interface Window {
+    __badges?: { language?: (lang: string) => void };
+  }
 }
 
 const badge = (page: Page, testId: string) => page.getByTestId(testId);
@@ -362,6 +369,237 @@ test.describe("badge: link", () => {
       expect(await style(link, "overflow")).toBe("visible");
     });
   }
+});
+
+const TONES = ["default", "destructive", "success", "warning", "info"] as const;
+const LOOKS = ["solid", "soft", "outline"] as const;
+const COLORS = ["teal", "sky", "violet", "orchid", "rose", "amber"] as const;
+
+test.describe("badge: looks and colors", () => {
+  for (const theme of ["light", "dark"] as const) {
+    test(`every tone and color in every look has text of 4.5:1 and an edge of 3:1, in ${theme}`, async ({
+      page,
+    }) => {
+      await fixtures(page, "ltr", theme);
+      const ids = [
+        ...LOOKS.flatMap((look) => TONES.map((tone) => `look-${look}-${tone}`)),
+        ...LOOKS.flatMap((look) => COLORS.map((color) => `color-${look}-${color}`)),
+      ];
+      const pageFill = await toRgba(
+        page,
+        await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
+      );
+      for (const id of ids) {
+        const target = badge(page, id);
+        const text = await toRgba(page, await style(target, "color"));
+        const ratio = contrast(text, await fillOf(page, target));
+        expect({ id, theme, ok: ratio >= 4.5, ratio: ratio.toFixed(2) }).toMatchObject({
+          ok: true,
+        });
+        if (id.includes("-outline-")) {
+          const edge = await toRgba(page, await style(target, "border-top-color"));
+          const edgeRatio = contrast(over(edge, pageFill), pageFill);
+          expect({ id, theme, ok: edgeRatio >= 3 }).toMatchObject({ ok: true });
+        }
+      }
+    });
+  }
+
+  test("a soft badge is a wash, an outline badge has no fill, and a solid one is unchanged", async ({
+    page,
+  }) => {
+    await fixtures(page);
+    const solid = await fillOf(page, badge(page, "look-solid-success"));
+    const soft = await fillOf(page, badge(page, "look-soft-success"));
+    expect(soft).not.toEqual(solid);
+    // The wash is much lighter than the fill in a light page.
+    expect(soft[0]! + soft[1]! + soft[2]!).toBeGreaterThan(solid[0]! + solid[1]! + solid[2]!);
+    expect(await style(badge(page, "look-outline-success"), "background-color")).toBe(
+      "rgba(0, 0, 0, 0)",
+    );
+    expect(await px(badge(page, "look-outline-success"), "border-top-width")).toBe(1);
+  });
+
+  test("a color is a different hue on the same lightness as the info pair", async ({ page }) => {
+    await fixtures(page);
+    const colors = new Set<string>();
+    for (const color of COLORS) {
+      colors.add(await style(badge(page, `color-solid-${color}`), "background-color"));
+    }
+    expect(colors.size).toBe(COLORS.length);
+  });
+});
+
+test.describe("badge: sizes, dot, count, remove, truncate and overlay", () => {
+  test("the small badge is 16 px and the extra large one is 28 px, in Latin and in Arabic", async ({
+    page,
+  }) => {
+    await fixtures(page);
+    expect((await rect(badge(page, "size-sm"))).height).toBe(16);
+    expect((await rect(badge(page, "size-xl"))).height).toBe(28);
+    expect((await rect(badge(page, "size-sm-ar"))).height).toBe(16);
+    expect((await rect(badge(page, "size-xl-ar"))).height).toBe(28);
+    await expect(badge(page, "size-xl")).toHaveAttribute("data-size", "xl");
+  });
+
+  test("a dot is a circle in the tone, with a label that makes it an image", async ({ page }) => {
+    await fixtures(page);
+    const dot = badge(page, "dot-only");
+    const box = await rect(dot);
+    expect(box.width).toBe(8);
+    expect(box.height).toBe(8);
+    expect(await style(dot, "border-top-left-radius")).toBe("9999px");
+    await expect(dot).toHaveAttribute("role", "img");
+    await expect(dot).toHaveAttribute("aria-label", "Online");
+    expect(await style(dot, "background-color")).toBe(
+      await style(badge(page, "dot-soft").locator("[data-slot=badge-dot]"), "background-color"),
+    );
+    expect((await rect(badge(page, "dot-only-sm"))).width).toBe(7);
+    expect((await rect(badge(page, "dot-only-xl"))).width).toBe(10);
+    // The dot beside text is 6 px, hidden from assistive technology.
+    const inner = badge(page, "dot-soft").locator("[data-slot=badge-dot]");
+    expect((await rect(inner)).width).toBe(6);
+    await expect(inner).toHaveAttribute("aria-hidden", "true");
+  });
+
+  test("the pulse ring animates, and stops under reduced motion", async ({ page }) => {
+    await fixtures(page);
+    const ring = badge(page, "dot-pulse").locator("[data-slot=badge-pulse]");
+    expect(await style(ring, "animation-name")).toBe("ping");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    expect(await style(ring, "animation-name")).toBe("none");
+    expect(
+      await style(
+        badge(page, "dot-only-pulse").locator("[data-slot=badge-pulse]"),
+        "animation-name",
+      ),
+    ).toBe("none");
+  });
+
+  test("the icon props sit at the edges with the padding of the page's flow", async ({ page }) => {
+    for (const dir of ["ltr", "rtl"] as const) {
+      await fixtures(page, dir);
+      const start = badge(page, "icon-prop-start");
+      const end = badge(page, "icon-prop-end");
+      const [startIcon, startBox] = [
+        await rect(start.locator("[data-icon=inline-start]")),
+        await rect(start),
+      ];
+      const [endIcon, endBox] = [
+        await rect(end.locator("[data-icon=inline-end]")),
+        await rect(end),
+      ];
+      // 6 px of padding and the 1 px edge, on the side the flow of the page names.
+      const before =
+        dir === "ltr" ? startIcon.left - startBox.left : startBox.right - startIcon.right;
+      const after = dir === "ltr" ? endBox.right - endIcon.right : endIcon.left - endBox.left;
+      expect(Math.round(before)).toBe(7);
+      expect(Math.round(after)).toBe(7);
+    }
+  });
+
+  test("count shows the number, 99+ past the maximum, nothing at zero, and the digits asked for", async ({
+    page,
+  }) => {
+    await fixtures(page);
+    await expect(badge(page, "count-prop")).toHaveText("8");
+    await expect(badge(page, "count-prop-max")).toHaveText("99+");
+    await expect(badge(page, "count-prop-max-9")).toHaveText("9+");
+    await expect(badge(page, "count-prop-zero")).toHaveCount(0);
+    await expect(badge(page, "count-prop-show-zero")).toHaveText("0");
+    await expect(badge(page, "count-prop-arabic")).toHaveText("١٢");
+    await expect(badge(page, "count-prop-arabic-max")).toHaveText("٩٩+");
+  });
+
+  for (const dir of ["ltr", "rtl"] as const) {
+    test(`a remove button removes the badge it belongs to, by pointer and keyboard, in ${dir}`, async ({
+      page,
+    }) => {
+      await fixtures(page, dir, "light", dir === "rtl" ? "ar" : "en");
+      const name = dir === "rtl" ? "إزالة Design" : "Remove Design";
+      const button = page.getByRole("button", { name });
+      await expect(button).toHaveCount(1);
+      // 24 px to hit, with a focus ring when it takes focus by keyboard.
+      const hit = await button.evaluate((el) => {
+        const after = getComputedStyle(el, "::before");
+        return { w: Number.parseFloat(after.width), h: Number.parseFloat(after.height) };
+      });
+      expect(hit.w).toBeGreaterThanOrEqual(24);
+      expect(hit.h).toBeGreaterThanOrEqual(24);
+      // The ring is for the keyboard: it shows when focus arrives by Tab.
+      await button.focus();
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Tab");
+      await expect(button).toBeFocused();
+      expect(await style(button, "outline-style")).toBe("solid");
+      expect(await px(button, "outline-width")).toBe(3);
+      await page.keyboard.press("Enter");
+      await expect(badge(page, "remove-Design")).toHaveCount(0);
+      await expect(page.getByTestId("removed")).toHaveText("Design");
+      // The next one by pointer, and the others stay.
+      await page
+        .getByRole("button", { name: dir === "rtl" ? "إزالة Billing" : "Remove Billing" })
+        .click();
+      await expect(badge(page, "remove-Billing")).toHaveCount(0);
+      await expect(badge(page, "remove-الفواتير")).toHaveCount(1);
+      await page
+        .getByRole("button", { name: dir === "rtl" ? "إزالة الفواتير" : "Remove الفواتير" })
+        .press("Space");
+      await expect(badge(page, "remove-الفواتير")).toHaveCount(0);
+    });
+  }
+
+  test("removeLabel replaces the name, and the button sits at the inline-end", async ({ page }) => {
+    for (const dir of ["ltr", "rtl"] as const) {
+      await fixtures(page, dir);
+      const own = badge(page, "remove-own");
+      const button = own.getByRole("button", { name: "Clear filter" });
+      await expect(button).toHaveCount(1);
+      const [box, mark] = [await rect(own), await rect(button)];
+      if (dir === "ltr") expect(mark.x).toBeGreaterThan(box.x);
+      else expect(mark.x).toBeLessThan(box.x);
+      expect(box.height).toBe(20);
+    }
+  });
+
+  test("truncate ends the label in an ellipsis inside its box, and without it the badge overflows", async ({
+    page,
+  }) => {
+    await fixtures(page);
+    const box = await rect(page.getByTestId("truncate-box"));
+    const cut = badge(page, "truncate");
+    expect((await rect(cut)).width).toBeLessThanOrEqual(box.width);
+    const label = cut.locator("[data-slot=badge-label]");
+    expect(await label.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    expect(await style(label, "text-overflow")).toBe("ellipsis");
+    const loose = await rect(badge(page, "no-truncate"));
+    expect(loose.width).toBeGreaterThan((await rect(page.getByTestId("no-truncate-box"))).width);
+  });
+
+  test("a corner overlay centers on the corner, and swaps sides in right-to-left", async ({
+    page,
+  }) => {
+    for (const dir of ["ltr", "rtl"] as const) {
+      await fixtures(page, dir);
+      const sides = {
+        "top-end": [dir === "ltr" ? "right" : "left", "top"],
+        "top-start": [dir === "ltr" ? "left" : "right", "top"],
+        "bottom-end": [dir === "ltr" ? "right" : "left", "bottom"],
+        "bottom-start": [dir === "ltr" ? "left" : "right", "bottom"],
+      } as const;
+      for (const [placement, [x, y]] of Object.entries(sides)) {
+        const anchor = await rect(page.getByTestId(`anchor-${placement}`));
+        const mark = await rect(badge(page, "overlay-" + placement).locator("[data-slot=badge]"));
+        expect(Math.abs(mark.x - (x === "left" ? anchor.left : anchor.right))).toBeLessThan(1.5);
+        expect(Math.abs(mark.y - (y === "top" ? anchor.top : anchor.bottom))).toBeLessThan(1.5);
+      }
+    }
+  });
+
+  test("a zero count leaves the corner empty", async ({ page }) => {
+    await fixtures(page);
+    await expect(page.getByTestId("anchor-zero").locator("[data-slot=badge]")).toHaveCount(0);
+  });
 });
 
 test.describe("badge: accessibility", () => {

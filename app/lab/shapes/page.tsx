@@ -15,13 +15,18 @@ function Samples({ id }: { id: string }) {
   return (
     <div id={id} className="flex flex-wrap items-center gap-4 p-4">
       <Button data-testid="button">Button</Button>
-      <Input aria-label="Name" data-testid="input" className="w-40" />
+      <Input fullWidth aria-label="Name" data-testid="input" className="w-40" />
       <Badge data-testid="badge">Badge</Badge>
       <Checkbox aria-label="Agree" data-testid="checkbox" />
       <Button data-testid="button-class" className="rounded-[3px]">
         Class
       </Button>
-      <Input aria-label="Class" data-testid="input-class" className="w-40 rounded-[3px]" />
+      <Input
+        fullWidth
+        aria-label="Class"
+        data-testid="input-class"
+        className="w-40 rounded-[3px]"
+      />
       <Badge data-testid="badge-class" className="rounded-[3px]">
         Class
       </Badge>

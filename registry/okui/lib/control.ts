@@ -37,3 +37,24 @@ export const GROUP_SURFACE = [
 /** A control inside a group: the group draws the edge, the fill and the ring. */
 export const BARE_CONTROL =
   "min-w-0 flex-1 rounded-none border-0 bg-transparent shadow-none outline-none focus-visible:outline-none";
+
+// What a field that wraps its control does on focus, by variant: the same two states a bare `Input`
+// has. `quiet` is the default: the edge takes the ring color and nothing is drawn around it (soft
+// and bare keep no edge). `ring` adds the soft halo, and gives a bare field a box to draw it on.
+// The focused part is the text control or the trigger inside, so a clear button keeps its own ring.
+export const GROUP_FOCUS = {
+  outline: {
+    quiet:
+      "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-ring-color) [&:has(:is(input,textarea):focus-visible)]:outline-none!",
+    ring: "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-ring-color) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
+  },
+  soft: {
+    quiet:
+      "[&:has(:is(input,textarea):focus-visible)]:outline-none! [&:has(:is(input,textarea):focus-visible):not(:has([aria-invalid=true],[data-invalid]))]:border-transparent!",
+    ring: "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-ring-color) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
+  },
+  bare: {
+    quiet: "[&:has(:is(input,textarea):focus-visible)]:outline-none!",
+    ring: "rounded-(--ok-radius-control) px-2.5 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-ring-color) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
+  },
+} as const;

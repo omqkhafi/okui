@@ -1,0 +1,129 @@
+---
+title: Brush
+description: "A brush is a strip under a chart with two handles that pick the part of the data the chart shows."
+kind: component
+group: components
+category: charts
+order: 6
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-brush
+example: chart-brush/brush-usage
+related:
+  - /docs/components/area-chart
+  - /docs/components/line-chart
+---
+
+## Usage {/* #usage */}
+
+`ChartBrush` is the strip itself: give it `data` and `dataKey` and it draws the whole series, with the selected range between two handles. It needs no chart inside it. `ChartBrushLayout` holds the picked range for you and hands it to the chart above.
+
+```tsx
+import { Area, AreaChart } from "@/components/okui/area-chart";
+import { ChartBrush, ChartBrushLayout } from "@/components/okui/chart-brush";
+
+<ChartBrushLayout
+  data={data}
+  brushStrip={({ brushSelection, height, onBrushSelectionChange }) => (
+    <ChartBrush
+      data={data}
+      dataKey="value"
+      height={height}
+      initialSelection={brushSelection ?? undefined}
+      onSelectionChange={onBrushSelectionChange}
+    />
+  )}
+>
+  {({ xDomain }) => (
+    <AreaChart
+      data={xDomain ? data.filter((row) => row.date >= xDomain[0] && row.date <= xDomain[1]) : data}
+      aria-label="Visits"
+    >
+      <Area dataKey="value" />
+    </AreaChart>
+  )}
+</ChartBrushLayout>;
+```
+
+Filter the rows with the range, as above, so both axes fit what is shown. The `xDomain` prop of a chart sets the range of its x axis only: its y axis still covers every row and the series are not cut at the edges of the plot. When the data changes the chart moves to the new range, and its entrance does not play again.
+
+Drag a handle to resize the range, drag the selection to move it, or drag outside it to pick a new one. A double click picks everything again.
+
+## Examples {/* #examples */}
+
+### Strip options {/* #options */}
+
+`height`, `blurPx`, `fadeOuterEdges` and `selectionPattern` change how the strip looks. Here the range is held by the page with `value` and `onValueChange`, as the first and last row.
+
+<ComponentPreview name="chart-brush/brush-options" />
+
+## API reference {/* #api */}
+
+### ChartBrush {/* #api-chart-brush */}
+
+<PropsTable>
+
+| Prop                | Type                                              | Default           | Description                                                                                                   |
+| ------------------- | ------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| `data`              | `Record<string, unknown>[]`                       | none              | The rows. With `dataKey` the strip draws the series; dates come from here too.                                |
+| `dataKey`           | `string \| string[]`                              | none              | The series the strip draws. An array draws one line for each.                                                 |
+| `xKey`              | `string`                                          | `"date"`          | The key of the date in each row.                                                                              |
+| `length`            | `number`                                          | `data.length`     | How many rows there are to pick from, when you give no `data`.                                                |
+| `value`             | `[number, number]`                                | none              | The range as first and last row, when you control it.                                                         |
+| `defaultValue`      | `[number, number]`                                | all the rows      | The range at the start.                                                                                       |
+| `onValueChange`     | `(range: [number, number]) => void`               | none              | Called with the rows as the range changes.                                                                    |
+| `selection`         | `{ start: Date; end: Date }`                      | none              | The range as dates, in place of `value`.                                                                      |
+| `initialSelection`  | `{ start: Date; end: Date }`                      | none              | The range at the start, as dates.                                                                             |
+| `onSelectionChange` | `(selection: { start: Date; end: Date }) => void` | none              | Called with the dates of the range. It needs `data`.                                                          |
+| `formatLabel`       | `(index: number) => string`                       | the row number    | How a row is read out.                                                                                        |
+| `height`            | `number`                                          | `72`              | The height of the strip in pixels.                                                                            |
+| `color`             | `string`                                          | first theme color | The color of the line and the hatch.                                                                          |
+| `blurPx`            | `number`                                          | `1.5`             | How much what is outside the range is blurred, 0 to 5 pixels.                                                 |
+| `fadeOuterEdges`    | `boolean`                                         | `true`            | Fades what is outside the range toward the ends of the strip.                                                 |
+| `selectionPattern`  | `{ preset: PatternPresetId; color?: string }`     | a fine hatch      | A [pattern](/docs/components/chart-utilities/patterns) inside the range. With `preset: "none"`, a plain wash. |
+| `aria-label`        | `string`                                          | `"Visible range"` | The name of the strip, in the language of the page by default.                                                |
+| `className`         | `string`                                          | none              | Classes for the brush.                                                                                        |
+
+</PropsTable>
+
+### ChartBrushLayout {/* #api-chart-brush-layout */}
+
+<PropsTable>
+
+| Prop         | Type                        | Default  | Description                                           |
+| ------------ | --------------------------- | -------- | ----------------------------------------------------- |
+| `data`       | `Record<string, unknown>[]` | none     | All the rows.                                         |
+| `xDataKey`   | `string`                    | `"date"` | The key of the date in each row.                      |
+| `enabled`    | `boolean`                   | `true`   | With `false` the chart is drawn alone, showing all.   |
+| `height`     | `number`                    | `72`     | The height given to `brushStrip`.                     |
+| `brushStrip` | `(layout) => ReactNode`     | none     | The strip under the chart. `layout` has `height` too. |
+| `children`   | `(layout) => ReactNode`     | none     | The chart.                                            |
+| `className`  | `string`                    | none     | Classes for the wrapper.                              |
+
+</PropsTable>
+
+The `layout` given to both holds these:
+
+<PropsTable>
+
+| Field                    | Type                                 | Description                                                  |
+| ------------------------ | ------------------------------------ | ------------------------------------------------------------ |
+| `xDomain`                | `[Date, Date] \| undefined`          | The picked range, `undefined` for all of it or a single row. |
+| `brushSelection`         | `{ start: Date; end: Date } \| null` | The range as the strip last gave it.                         |
+| `onBrushSelectionChange` | `(selection) => void`                | Pass it to `onSelectionChange` of the brush.                 |
+
+</PropsTable>
+
+The handles take `--chart-brush-border`, which falls back to the strong border of the theme.
+
+## Accessibility {/* #accessibility */}
+
+- Each handle is a slider in the tab order, named as the start or the end of the range, and read with the text `formatLabel` gives its row.
+- The arrow keys move a handle by one row, Page Up and Page Down by a tenth of the rows, and Home and End to the ends. A handle does not pass the other.
+- The strip is a named group, and the new range is announced politely.
+- The line in the strip is decoration. The values are in the chart and its hidden table, for the rows the chart is given.
+- People who ask for less motion get no transitions on the handles and the dimmed parts.
+
+## RTL {/* #rtl */}
+
+In a right-to-left page the strip starts at the right, like the chart it drives, and the line in it is mirrored. The Left arrow moves a handle toward the end. The handles and the range are named in the language of the page; write `formatLabel` in it too.

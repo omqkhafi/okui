@@ -1,0 +1,528 @@
+---
+title: Radial Chart
+description: A Radial Chart draws values round a circle, a day as a clock, a year, categories or concentric rings, as dots, bars, ring segments, lines and bands over a full turn or part of one, with a scrubber, a centre readout, a legend, a data table and keyboard model for screen readers, and a disc that mirrors in an Arabic page.
+kind: component
+group: components
+order: 39.46
+category: charts
+status: beta
+item: radial-chart
+example: radial-chart/overview
+related:
+  - /docs/components/ring-chart
+  - /docs/components/bar-chart
+  - /docs/components/meter
+---
+
+## Usage {/* #usage */}
+
+A Radial Chart puts values round a circle. Use it when the circle means something: the 24 hours of a day, the months of a year, a ring of categories, or rings that fill like progress. To compare categories on a straight axis, use a [Bar Chart](/docs/components/bar-chart). For a few rings that each show a share of a maximum, use a [Ring Chart](/docs/components/ring-chart). For one value against its limit, use a [Meter](/docs/components/meter).
+
+Installing Radial Chart also installs Foundation, Chart Core, Chart Fills, Patterns, Polar Core, Polar Stat and Radial Chart Core, and adds `d3-scale`, `d3-shape` and `motion`. Polar Core holds what the round charts share, such as the arc paths and the entrance timing, and Polar Stat is the figure in the middle, whose digits roll. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `radial-chart.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import {
+  RadialAxis,
+  RadialCenter,
+  RadialChart,
+  RadialDotBar,
+  RadialLegend,
+  RadialScrubber,
+} from "@/components/okui/radial-chart";
+
+const series = [
+  { dataKey: "merged", label: "Merged", color: "chart-1" },
+  { dataKey: "ready", label: "Ready for merge", color: "chart-2" },
+  { dataKey: "draft", label: "Draft", color: "chart-3", emphasize: true },
+];
+
+// 96 bins of 15 minutes, clockwise from 00:00. Bins after "now" have null counts.
+const chartData = [
+  { time: "00:00", merged: 41, ready: 0, draft: 0, yesterday: 52 },
+  // …
+  { time: "14:30", merged: null, ready: null, draft: null, yesterday: 917 },
+];
+
+export function PullRequestClock() {
+  return (
+    <RadialChart
+      data={chartData}
+      xDataKey="time"
+      series={series}
+      aria-label="Pull requests by time of day"
+    >
+      <RadialAxis />
+      <RadialDotBar ghostDataKey="yesterday" />
+      <RadialScrubber />
+      <RadialCenter />
+      <RadialLegend />
+    </RadialChart>
+  );
+}
+```
+
+`RadialChart` is the shell. It measures itself, owns the geometry and the value scale, follows the pointer and the keyboard and shares the state of the chart with its layers. Each layer draws one thing and reads what it needs from there. SVG layers are drawn in the order you give them, `RadialCenter` is HTML in the hole and `RadialLegend` sits under the chart. Place those two as direct children of `RadialChart`.
+
+A series without a `color` takes its place in the chart's `colors`, then in its `palette`: the theme's chart colors by default, so a base or an accent you chose colors the chart. `color` takes any CSS color or `chart-1` to `chart-5`.
+
+## Angle, orientation and arcs {/* #angle */}
+
+Three props decide what the circle means.
+
+`angleType` is what the angle encodes.
+
+| Value     | A bin is                                                          | Axis labels                            | Tracks "now" |
+| --------- | ----------------------------------------------------------------- | -------------------------------------- | ------------ |
+| `"clock"` | A time slot of one day, such as 24 hours or 96 bins of 15 minutes | 00, 06, 12 and 18                      | Yes          |
+| `"band"`  | A category: `datum[xDataKey]` is its name                         | Every category, turned along its spoke | No           |
+| `"time"`  | An evenly spaced date: a `Date`, milliseconds or an ISO string    | Time ticks, such as months             | No           |
+
+When a chart tracks "now" (`trackNow`, on for clock charts), the bins where no series has a value are future bins. Dot, bar and area layers draw the comparison from `ghostDataKey` there, the totals skip them and the scrubber rests on the boundary.
+
+`orientation` is `"radial"` by default: the bins go round the angle and the value runs outward. `"angular"` turns each bin into a concentric ring, the first innermost, whose value sweeps along the angle, for progress rings and gauges. Draw an angular chart with `RadialRingBar`.
+
+`startAngle` and `endAngle` give the arc in degrees, where 0 is 12 o'clock and the angle grows clockwise. The default is the full turn. A partial arc, such as -90 to 90 for a semicircle or -120 to 120 for a horseshoe, is cropped to its bounding box with `fitArc`, so a semicircle is about twice as wide as it is tall.
+
+By default every layer scales itself. Pass `maxValue` to share one scale, and to give `RadialAxis` its value rings: a number, `"auto"` for the largest single value of any series or `valueKeys` key, or `"stacked"` for the largest sum of a bin. `minValue` is the value at the base of the band, and `"auto"` is the smallest value, which suits temperatures. An automatic domain is rounded to round ticks unless `niceValues={false}`. An angular chart always shares one scale and defaults to `"stacked"`.
+
+## API reference {/* #api */}
+
+### RadialChart {/* #api-radial-chart */}
+
+The root. It measures itself, owns the geometry and the value scale, follows the pointer and the keyboard from bin to bin and hands what the layers need through context. Its children are routed by kind: SVG layers (`RadialAxis`, `RadialDotBar`, `RadialBar`, `RadialRingBar`, `RadialLine`, `RadialArea`, `RadialScrubber`) are drawn in order in a group at the centre, `RadialCenter` is HTML in the hole and `RadialLegend` sits under the chart. Put the last two directly in `RadialChart` so they are routed.
+
+<PropsTable>
+
+| Prop            | Type                                                                     | Default                | Description                                                                                                                                                                                                |
+| --------------- | ------------------------------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`          | `Record<string, unknown>[]`                                              | none                   | One datum per bin, clockwise from the start angle.                                                                                                                                                         |
+| `series`        | `RadialSeries[]`                                                         | none                   | The series. The first is innermost, and the first stacked.                                                                                                                                                 |
+| `aria-label`    | `string`                                                                 | none                   | The name of the chart. This or `aria-labelledby` is required.                                                                                                                                              |
+| `xDataKey`      | `string`                                                                 | `"time"`               | The key of each datum's bin label, category or time.                                                                                                                                                       |
+| `angleType`     | `"clock" \| "band" \| "time"`                                            | `"clock"`              | What the angle means: the hours of a day, categories, or evenly spaced dates.                                                                                                                              |
+| `orientation`   | `"radial" \| "angular"`                                                  | `"radial"`             | Bins around the angle with the value running outward, or each bin as a concentric ring whose value sweeps along the arc.                                                                                   |
+| `startAngle`    | `number`                                                                 | `0`                    | Where the arc starts, in degrees. 0 is 12 o'clock and the angle grows clockwise.                                                                                                                           |
+| `endAngle`      | `number`                                                                 | `startAngle + 360`     | Where the arc ends, in degrees.                                                                                                                                                                            |
+| `fitArc`        | `boolean`                                                                | `true`                 | Crops the stage to the bounding box of a partial arc.                                                                                                                                                      |
+| `trackNow`      | `boolean`                                                                | `true` for clock       | Treats the bins after the last bin with data as future bins: they take ghost data, the totals skip them and the scrubber rests at the boundary.                                                            |
+| `nowIndex`      | `number`                                                                 | the last bin with data | The bin the resting scrubber points at.                                                                                                                                                                    |
+| `maxValue`      | `number \| "auto" \| "stacked"`                                          | none                   | One value scale for every layer without its own, and the value rings of `RadialAxis`. `auto` is the largest single value and `stacked` the largest sum of a bin. An angular chart is `stacked` by default. |
+| `minValue`      | `number \| "auto"`                                                       | `0`                    | The value at the base of the band. `auto` is the smallest value.                                                                                                                                           |
+| `valueKeys`     | `string[]`                                                               | none                   | Keys that are not series but belong in the automatic domain, such as a comparison.                                                                                                                         |
+| `niceValues`    | `boolean`                                                                | `true`                 | Rounds an automatic domain to round tick values.                                                                                                                                                           |
+| `ringGap`       | `number`                                                                 | `0.3`                  | Angular chart: the gap between rings, as a share of a ring's step.                                                                                                                                         |
+| `layout`        | `RadialLayout` (partial)                                                 | the default layout     | The radii of the rings, as shares of the chart's radius.                                                                                                                                                   |
+| `colors`        | `string[]`                                                               | none                   | Your own series colors by place, any CSS color or `chart-1` to `chart-5`. They win over `palette`.                                                                                                         |
+| `palette`       | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`              | The colors a series takes when it has no `color`. `theme` is the theme's chart colors.                                                                                                                     |
+| `surface`       | `boolean`                                                                | `false`                | Gives the chart the look of a Card: its background, border, corners and padding. Off by default, so the chart is transparent.                                                                              |
+| `animate`       | `boolean`                                                                | `true`                 | Plays the entrance. It does not run for people who ask for less motion.                                                                                                                                    |
+| `hoveredIndex`  | `number \| null`                                                         | none                   | The active bin, for a chart you drive yourself. Pair it with `onHoverChange`.                                                                                                                              |
+| `onHoverChange` | `(index: number \| null) => void`                                        | none                   | Called as the pointer or the keyboard moves between bins.                                                                                                                                                  |
+| `maxWidth`      | `number`                                                                 | `640`                  | The widest the chart grows, in pixels.                                                                                                                                                                     |
+| `dir`           | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`               | Follows the page. In a right-to-left chart the whole disc mirrors.                                                                                                                                         |
+| `locale`        | `string`                                                                 | the page               | The language of the numbers and dates.                                                                                                                                                                     |
+| `className`     | `string`                                                                 | none                   | Extra classes for the wrapper.                                                                                                                                                                             |
+
+</PropsTable>
+
+### RadialSeries {/* #api-series */}
+
+One entry of `series`.
+
+<PropsTable>
+
+| Field       | Type      | Default     | Description                                                             |
+| ----------- | --------- | ----------- | ----------------------------------------------------------------------- |
+| `dataKey`   | `string`  | none        | The key of the series' value in each datum.                             |
+| `label`     | `string`  | `dataKey`   | The name in the legend, the centre and the table.                       |
+| `color`     | `string`  | the palette | The fill and stroke, any CSS color or `chart-1` to `chart-5`.           |
+| `opacity`   | `number`  | `1`         | The base opacity of the series' marks.                                  |
+| `rampFrom`  | `number`  | `1`         | The opacity at the base of the band, rising to full toward the outside. |
+| `emphasize` | `boolean` | `false`     | Tints the series' total in the legend with its color.                   |
+
+</PropsTable>
+
+### RadialAxis {/* #api-axis */}
+
+The chrome of the axis: the centre circle, the tick ring, the angle labels (the hours of a clock, the categories turned along their spoke, or time ticks), optional value rings with their figures, and on an angular chart the value ticks along the arc with each ring's name at its start. Draw it after the data layers to put the value rings and the labels on top.
+
+<PropsTable>
+
+| Prop                | Type                                       | Default                                  | Description                                                              |
+| ------------------- | ------------------------------------------ | ---------------------------------------- | ------------------------------------------------------------------------ |
+| `showCircle`        | `boolean`                                  | `true`                                   | The circle round the centre.                                             |
+| `centerGradient`    | `boolean`                                  | `false`                                  | A faint radial gradient inside the circle.                               |
+| `tickCount`         | `number`                                   | 24 for clock, else 0                     | The ticks just outside the circle.                                       |
+| `majorTickEvery`    | `number`                                   | `6`                                      | Every nth tick is long.                                                  |
+| `labels`            | `string[] \| false`                        | by `angleType`                           | The labels, spread evenly from the start angle, or `false` to hide them. |
+| `labelColor`        | `string`                                   | muted text                               | The label color.                                                         |
+| `stroke`            | `string`                                   | text color                               | The color of the circle, the ticks and the grid.                         |
+| `labelOrientation`  | `"horizontal" \| "radial" \| "tangential"` | `"radial"` for band, else `"horizontal"` | How the labels turn.                                                     |
+| `labelRadius`       | `number`                                   | the layout's `axisLabel`                 | The radius of the labels, as a share of the chart's.                     |
+| `labelEvery`        | `number`                                   | `1`                                      | Band charts: label every nth category.                                   |
+| `labelFormat`       | `(value, index) => string`                 | the value                                | Band charts: how a category is written.                                  |
+| `timeTicks`         | `number \| (Date \| number)[]`             | `12`                                     | Time charts: a count to aim at, or the times of the ticks.               |
+| `timeTickFormat`    | `(date: Date) => string`                   | the month                                | Time charts: how a tick is written.                                      |
+| `timeLabelPosition` | `"tick" \| "between"`                      | `"between"`                              | Time charts: the label at its tick, or centred between two ticks.        |
+| `angleGrid`         | `boolean`                                  | true for time and angular                | Spokes across the band at every angle tick.                              |
+| `valueTicks`        | `number \| number[]`                       | none (radial), 5 (angular)               | The value grid: a count to aim at, or the values.                        |
+| `valueTickFormat`   | `(value: number) => string`                | the number format of the language        | How a value tick is written.                                             |
+| `showValueLabels`   | `boolean`                                  | `true`                                   | The figures on the value grid.                                           |
+| `valueLabelAngle`   | `number`                                   | the start angle                          | Radial charts: the angle of the value labels, in degrees.                |
+| `showRingLabels`    | `boolean`                                  | `true`                                   | Angular charts: the category's name at the start of each ring.           |
+| `gridOpacity`       | `number`                                   | `0.12`                                   | The opacity of the grid rings and spokes.                                |
+
+</PropsTable>
+
+### RadialDotBar {/* #api-dot-bar */}
+
+Each bin is a column of dots on concentric rows, the first series innermost. A radial scale keeps the number of dots in step with the value. `layout="grid"` keeps the density even, so the outer rows hold more dots, and `"columns"` lines the dots up in strict radial columns. The dots cascade outward round the circle as the chart comes in. This layer always draws a full turn.
+
+<PropsTable>
+
+| Prop           | Type                                                  | Default                    | Description                                                          |
+| -------------- | ----------------------------------------------------- | -------------------------- | -------------------------------------------------------------------- |
+| `ghostDataKey` | `string`                                              | none                       | A comparison value drawn as ghost dots in the future bins.           |
+| `ghostColor`   | `string`                                              | text color                 | The color of the ghost dots.                                         |
+| `ghostOpacity` | `number`                                              | `0.22`                     | The opacity of the ghost dots.                                       |
+| `ghostDotSize` | `number`                                              | `0.26`                     | The diameter of a ghost dot as a share of the row spacing.           |
+| `maxValue`     | `number`                                              | the largest stack or ghost | The value at the outermost row.                                      |
+| `rows`         | `number`                                              | `14`                       | The concentric rows across the band.                                 |
+| `layout`       | `"grid" \| "columns"`                                 | `"grid"`                   | Even dot density, or strict radial columns.                          |
+| `dotSize`      | `number`                                              | `0.44`                     | The diameter of a dot as a share of the row spacing.                 |
+| `rampExtent`   | `number`                                              | `0.5`                      | The share of rows over which `rampFrom` series reach full opacity.   |
+| `annotations`  | `{ index, label, color? }[]`                          | none                       | Callout labels outside the tip of a bin.                             |
+| `fadedOpacity` | `number`                                              | `0.2`                      | The opacity of the other series while a legend item is pointed at.   |
+| `patterns`     | `Record<string, PatternPresetId \| RadialDotPattern>` | none                       | Pattern fills by series `dataKey`, and `"ghost"` for the ghost dots. |
+
+</PropsTable>
+
+### RadialBar {/* #api-bar */}
+
+Stacked arc bars, one for each bin, the first series innermost. A radial scale makes a segment's area follow its value. It works on clock, band and time charts and on partial arcs, and a clock chart draws a dim ghost bar from `ghostDataKey` in the future bins.
+
+<PropsTable>
+
+| Prop                 | Type     | Default                                   | Description                                                                             |
+| -------------------- | -------- | ----------------------------------------- | --------------------------------------------------------------------------------------- |
+| `ghostDataKey`       | `string` | none                                      | A comparison value drawn as a dim ghost bar in the future bins.                         |
+| `ghostColor`         | `string` | text color                                | The color of the ghost bar.                                                             |
+| `ghostOpacity`       | `number` | `0.12`                                    | The opacity of the ghost bar.                                                           |
+| `maxValue`           | `number` | the chart's scale, else the largest stack | The value at the top of the band.                                                       |
+| `padAngle`           | `number` | 18% of a bin's angle                      | The gap between bars in radians, constant outward.                                      |
+| `cornerRadius`       | `number` | `0`                                       | The corner radius in pixels.                                                            |
+| `stackGap`           | `number` | `0`                                       | The radial gap between segments in pixels. Above 0 every segment is rounded on its own. |
+| `rampExtent`         | `number` | `0.6`                                     | The share of the band over which `rampFrom` series reach full opacity.                  |
+| `fadedOpacity`       | `number` | `0.35`                                    | The opacity of the other bins while one is active.                                      |
+| `seriesFadedOpacity` | `number` | `0.2`                                     | The opacity of the other series while a legend item is pointed at.                      |
+
+</PropsTable>
+
+### RadialRingBar {/* #api-ring-bar */}
+
+The layer of an `orientation="angular"` chart: each bin is a ring, the first innermost, and its series stack end to end along the arc over a faint track of the full arc. The rings sweep in one after another, and pointing at one dims the others.
+
+<PropsTable>
+
+| Prop                 | Type                | Default            | Description                                                                   |
+| -------------------- | ------------------- | ------------------ | ----------------------------------------------------------------------------- |
+| `maxValue`           | `number`            | the chart's domain | The value at the end of the arc.                                              |
+| `cornerRadius`       | `number \| "round"` | `0`                | The corner radius in pixels, or `"round"` for fully rounded ends.             |
+| `segmentGap`         | `number`            | `0`                | The gap between stacked segments in pixels, constant across the ring's width. |
+| `track`              | `boolean`           | `true`             | A faint track of the full arc behind every ring.                              |
+| `trackColor`         | `string`            | text color         | The color of the track.                                                       |
+| `trackOpacity`       | `number`            | `0.06`             | The opacity of the track.                                                     |
+| `fadedOpacity`       | `number`            | `0.35`             | The opacity of the other rings while one is active.                           |
+| `seriesFadedOpacity` | `number`            | `0.2`              | The opacity of the other series while a legend item is pointed at.            |
+
+</PropsTable>
+
+### RadialLine {/* #api-line */}
+
+A smooth line through the centres of the bins, drawn round the circle as the chart comes in. When `dataKey` is a series the line takes its color and dims with the legend, and any other key, such as yesterday, draws a comparison line. An open line ends in a pulsing "now" marker, and a line with a value in every bin of a full circle closes. Without a `maxValue` on the chart, give every line the same one so they share a scale. The marker of the active bin is locked to the crosshair: it moves at the scrubber's animated angle and its radius follows the curve.
+
+<PropsTable>
+
+| Prop            | Type                                | Default                                   | Description                                                                           |
+| --------------- | ----------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------- |
+| `dataKey`       | `string`                            | none                                      | The key of the datum this line plots.                                                 |
+| `stroke`        | `string`                            | the series color, else text color         | The stroke color.                                                                     |
+| `strokeWidth`   | `number`                            | `2`                                       | The stroke width in pixels.                                                           |
+| `strokeOpacity` | `number`                            | the series' opacity, else 1               | The stroke opacity.                                                                   |
+| `dash`          | `boolean \| string`                 | solid                                     | `true` for dashes with gaps three times as long, or any `stroke-dasharray`.           |
+| `curve`         | `CurveFactory`                      | a Catmull-Rom curve                       | The d3 curve.                                                                         |
+| `closed`        | `boolean`                           | true when every bin has a value           | Joins the last bin back to the first.                                                 |
+| `maxValue`      | `number`                            | the chart's scale, else the largest value | The value at the top of the band. Give every line the same one so they share a scale. |
+| `showMarkers`   | `boolean`                           | `true`                                    | A point on the active bin that rides the line.                                        |
+| `markerMotion`  | `"crosshair" \| "spring" \| "none"` | `"crosshair"`                             | The marker is locked to the crosshair, has a spring of its own, or snaps to the bin.  |
+| `markerSpring`  | `SpringOptions`                     | `{ stiffness: 240, damping: 24 }`         | With `markerMotion="spring"`, the marker's spring.                                    |
+| `showNowMarker` | `boolean`                           | true for open lines                       | A marker at the last value, "now".                                                    |
+| `pulse`         | `boolean`                           | `true`                                    | A soft pulse round the "now" marker. Off for people who ask for less motion.          |
+| `markerRadius`  | `number`                            | scales with the chart                     | The radius of a marker in pixels.                                                     |
+| `fadedOpacity`  | `number`                            | `0.2`                                     | The opacity while another series is pointed at in the legend.                         |
+| `enterDelay`    | `number`                            | `0`                                       | The wait before the draw starts, in seconds.                                          |
+
+</PropsTable>
+
+### RadialArea {/* #api-area */}
+
+A filled area with a gradient that rises from the base of the band to the outer edge. Without `dataKey` it draws every series, stacked outward by default, and with one it draws a single area. `baseDataKey` makes it a band, such as a low to high range, and `fill={false}` leaves an outline.
+
+<PropsTable>
+
+| Prop              | Type                                  | Default                                   | Description                                                                       |
+| ----------------- | ------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------- |
+| `dataKey`         | `string`                              | none                                      | Draws one area for this key. Leave it out to draw every series.                   |
+| `baseDataKey`     | `string`                              | the band base                             | The inner edge of a single area, for a band such as a low to high range.          |
+| `stacked`         | `boolean`                             | `true`                                    | Series mode: stacked outward, or overlaid from the base.                          |
+| `color`           | `string`                              | the series color                          | The fill and stroke of a single area.                                             |
+| `fill`            | `boolean`                             | `true`                                    | Draws the fill. `false` is an outline.                                            |
+| `fillOpacity`     | `number`                              | `0.32`                                    | The fill's opacity at the outer edge.                                             |
+| `rampFrom`        | `number`                              | the series', else 0.25                    | The share of `fillOpacity` at the base.                                           |
+| `stroke`          | `"outer" \| "both" \| "none"`         | `"outer"`                                 | Which edges are stroked.                                                          |
+| `strokeWidth`     | `number`                              | `1.5`                                     | The stroke width in pixels.                                                       |
+| `strokeOpacity`   | `number`                              | `1`                                       | The stroke opacity.                                                               |
+| `strokeDasharray` | `string`                              | none                                      | A dash pattern such as `"4 4"`.                                                   |
+| `curve`           | `"catmullRom" \| "basis" \| "linear"` | `"catmullRom"`                            | The curve through the bins' centres. It closes when every bin has a value.        |
+| `ghostDataKey`    | `string`                              | none                                      | A comparison value drawn as a dim area with a dashed edge in the future bins.     |
+| `ghostColor`      | `string`                              | text color                                | The color of the ghost.                                                           |
+| `ghostOpacity`    | `number`                              | `0.1`                                     | The ghost fill's opacity. Its stroke is twice as strong.                          |
+| `maxValue`        | `number`                              | the chart's scale, else the largest value | The value at the outer radius.                                                    |
+| `activeDot`       | `boolean`                             | `true`                                    | A dot on the outer edge of the active bin that rides the edge.                    |
+| `activeDotMotion` | `"crosshair" \| "spring" \| "none"`   | `"crosshair"`                             | The dot is locked to the crosshair, has a spring of its own, or snaps to the bin. |
+| `activeDotSpring` | `SpringOptions`                       | `{ stiffness: 240, damping: 24 }`         | With `activeDotMotion="spring"`, the dot's spring.                                |
+| `fadedOpacity`    | `number`                              | `0.2`                                     | The opacity of the other series while a legend item is pointed at.                |
+
+</PropsTable>
+
+### RadialScrubber {/* #api-scrubber */}
+
+A line from the centre circle outward: solid or dashed with a dot at the end, or a gradient that fades in toward the rim with no dot. It springs to the active bin, and at rest marks "now" on a clock chart and is hidden elsewhere. An angular chart does not draw it.
+
+<PropsTable>
+
+| Prop          | Type                                | Default                                    | Description                                                                            |
+| ------------- | ----------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------- |
+| `variant`     | `"solid" \| "dashed" \| "gradient"` | `"solid"`                                  | The line style. A gradient is clear at the centre circle and full at the outer end.    |
+| `dashArray`   | `string`                            | `"4 4"`                                    | Dashed only: the `stroke-dasharray`.                                                   |
+| `showDot`     | `boolean`                           | true for solid and dashed                  | The dot at the end.                                                                    |
+| `color`       | `string`                            | text color                                 | The color of the line and the dot.                                                     |
+| `lineOpacity` | `number`                            | `0.7`                                      | The line's opacity.                                                                    |
+| `strokeWidth` | `number`                            | `1.5`                                      | The line's width.                                                                      |
+| `dotRadius`   | `number`                            | scales with the chart                      | The radius of the end dot in pixels.                                                   |
+| `rest`        | `"now" \| "hidden"`                 | `"now"` when tracking now, else `"hidden"` | Where it rests.                                                                        |
+| `spring`      | `SpringOptions`                     | `{ stiffness: 420, damping: 42 }`          | The spring toward the active bin. The dots that are locked to the crosshair follow it. |
+
+</PropsTable>
+
+### RadialCenter {/* #api-center */}
+
+The figure in the hole. At rest it shows the sum of the series' totals and while a bin is active, that bin's sum, with the digits rolling to the new number. Give it a function for your own content. The function gets `{ index, datum, label, isFuture, totals, values }`: the active bin and its label (`null` at rest), whether it is a future bin, the totals of each series over the bins that are not future, and the active bin's value for each series.
+
+<PropsTable>
+
+| Prop             | Type                                      | Default   | Description                        |
+| ---------------- | ----------------------------------------- | --------- | ---------------------------------- |
+| `defaultLabel`   | `string`                                  | `"Total"` | The label under the value at rest. |
+| `formatOptions`  | `ChartStatFlowFormat`                     | none      | The number format of the value.    |
+| `prefix`         | `string`                                  | none      | Text before the value.             |
+| `suffix`         | `string`                                  | none      | Text after the value.              |
+| `className`      | `string`                                  | none      | Classes for the container.         |
+| `valueClassName` | `string`                                  | none      | Classes for the value.             |
+| `labelClassName` | `string`                                  | none      | Classes for the label.             |
+| `children`       | `(state: RadialCenterState) => ReactNode` | none      | Full control over the content.     |
+
+</PropsTable>
+
+### RadialLegend {/* #api-legend */}
+
+A dot, a muted name and the total of each series. A series with `emphasize` tints its total. Pointing at an item dims the other series in every layer.
+
+<PropsTable>
+
+| Prop          | Type                        | Default                           | Description                                                                                          |
+| ------------- | --------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `formatValue` | `(value: number) => string` | the number format of the language | How the totals are written.                                                                          |
+| `showValues`  | `boolean`                   | `true`                            | The total after each label. Turn it off when sums mean nothing, such as temperatures or percentages. |
+| `className`   | `string`                    | none                              | Classes for the wrapper.                                                                             |
+
+</PropsTable>
+
+### RadialDotPattern {/* #api-dot-pattern */}
+
+`patterns` on `RadialDotBar` fills the dots of a series with a pattern preset, such as `"diagonal-up"`, `"horizontal"`, `"grid"`, `"dots"` or `"checkerboard"`, keyed by `dataKey`, and by `"ghost"` for the ghost dots. Pass a preset id for the defaults or a `RadialDotPattern`.
+
+<PropsTable>
+
+| Field         | Type               | Default              | Description                                                                                       |
+| ------------- | ------------------ | -------------------- | ------------------------------------------------------------------------------------------------- |
+| `preset`      | `PatternPresetId`  | `"diagonal-up"`      | The pattern preset.                                                                               |
+| `fill`        | `string`           | none                 | A fill of your own such as `url(#my-pattern)`. It ignores `preset`, `color`, `scale` and `units`. |
+| `color`       | `string`           | the series color     | The color of the stripes or dots.                                                                 |
+| `scale`       | `number`           | `1`                  | The scale of the tile.                                                                            |
+| `strokeWidth` | `number`           | the preset's × scale | The width of a stripe in pixels.                                                                  |
+| `background`  | `string`           | clear                | The tile's background behind the stripes.                                                         |
+| `stroke`      | `string`           | `color`              | A ring round each dot so patterned dots read as circles. `"none"` hides it.                       |
+| `ringWidth`   | `number`           | `1`                  | The width of the ring in pixels.                                                                  |
+| `units`       | `"dot" \| "chart"` | `"dot"`              | The tile fits each dot, or one texture runs across the chart.                                     |
+
+</PropsTable>
+
+`RadialLayout` holds the radii of the rings as shares of the chart's radius: `center` `0.37` (the hole), `tickInner` `0.38`, `tickMinorOuter` `0.393`, `tickMajorOuter` `0.405`, `bandInner` `0.408` (the base of the value), `bandOuter` `0.83` (its top), `scrubberOuter` `0.895` and `axisLabel` `0.955`.
+
+### useRadialChart {/* #api-use-radial-chart */}
+
+`useRadialChart` gives a layer of your own what `RadialChart` shares: the geometry (`radius`, `innerRadius`, `outerRadius`, `centerRadius`, `layout`), the angles (`binAngle`, `binStartAngle`, `angleToBin`, `fractionToAngle`, `timeToAngle`), the value scale (`valueDomain`, `valueScale`, `valueToAngle`, `ringBand`), the state (`hoveredIndex`, `hoveredSeries`, `futureBins`, `nowIndex`, `totals`), the direction (`dir`, `rtl`, `sign`) and whether the entrance has played (`revealed`).
+
+```tsx
+import { polarToCartesian, radialNumberAt, useRadialChart } from "@/components/okui/radial-chart";
+
+function PeakMarkers({ dataKey }: { dataKey: string }) {
+  const { data, binAngle, valueScale, revealed } = useRadialChart();
+  return (
+    <g opacity={revealed ? 1 : 0}>
+      {data.map((d, i) => {
+        const value = radialNumberAt(d, dataKey);
+        if (value === null) return null;
+        const { x, y } = polarToCartesian(binAngle(i), valueScale(value));
+        return <circle key={i} cx={x} cy={y} r={2} fill="currentColor" />;
+      })}
+    </g>
+  );
+}
+```
+
+## Pull requests by time of day {/* #pull-requests */}
+
+`RadialDotBar` stacks each series as dots in its 15-minute bin, with yesterday drawn as a ghost behind today and an annotation on the draft spike. `RadialCenter` takes a function for a custom readout, here the merged pull requests and the change against yesterday at the same time. The examples use three scrubbers: `"solid"`, the default, a line that ends in a dot, `"dashed"` for the patterned dots and `"gradient"`, a line that fades in toward the rim with no dot.
+
+<ComponentPreview name="radial-chart/pull-requests" />
+
+## Today vs yesterday {/* #today-vs-yesterday */}
+
+`RadialLine` draws a smooth line round the clock. A key that is not a series, here yesterday's merged pull requests, draws a dashed comparison line for the whole day, and both lines get one `maxValue` so they share a scale. Today's line ends at "now".
+
+<ComponentPreview name="radial-chart/today-vs-yesterday" />
+
+## Time axis {/* #time-axis */}
+
+With `angleType="time"`, `datum[xDataKey]` is a date for each evenly spaced bin and `RadialAxis` draws the time ticks with the names of the months between them. A year of temperatures shares one scale: `valueKeys` pulls the record extremes into the domain, `minValue="auto"` maps the coldest record to the base of the band, and two banded `RadialArea`s draw the record and normal ranges for the whole year. This year's daily mean is the series: it is `null` after today, so `trackNow` rests the scrubber on today and the `RadialLine` ends in a pulsing "now" marker.
+
+<ComponentPreview name="radial-chart/time-axis" />
+
+## Categories {/* #categories */}
+
+With `angleType="band"` every bin is a category and `RadialAxis` labels each one, turned along its spoke. `maxValue="stacked"` gives the chart one scale, so the axis can draw value rings, and drawing `RadialAxis` after `RadialBar` keeps the rings and the labels on top. Series without a color take `chart-1` to `chart-5` by place.
+
+<ComponentPreview name="radial-chart/categories" />
+
+## Angular rings and partial arcs {/* #angular-rings */}
+
+`orientation="angular"` turns each datum into a ring and sweeps its value along the arc. `startAngle={-90}` and `endAngle={90}` make a semicircle, and the stage is cropped to the half disc. `RadialRingBar` stacks each device's kinds of content end to end, and on an angular chart `RadialAxis` puts the value ticks along the arc and a name at the start of each ring. The hole sits at the centre of the arc, so `RadialCenter` is lifted into the half disc with a class.
+
+<ComponentPreview name="radial-chart/angular-rings" />
+
+## Patterned dots {/* #patterned-dots */}
+
+`patterns` fills a series' dots with a pattern preset keyed by `dataKey`, and `"ghost"` is the key of the ghost layer, for a striped forecast. Large dots in `layout="columns"` read best.
+
+<ComponentPreview name="radial-chart/patterned-dots" />
+
+## Months {/* #months */}
+
+Twelve bars round a circle with the two series stacked. The centre shows the total, or the figures of the month under the pointer, and the arrows move between months.
+
+<ComponentPreview name="radial-chart/overview" />
+
+## Surface {/* #surface */}
+
+A chart is transparent and takes the page behind it. `surface` gives it the look of a Card, in the look of the page's fields: its background, border, corners and padding.
+
+<ComponentPreview name="radial-chart/surface" />
+
+## Colors {/* #colors */}
+
+A series takes its color from the first of these that is set: its own `color`, the chart's `colors` by place, then the chart's `palette`, `theme` by default. In every case `--ok-series-1` to `--ok-series-5` in CSS come before the palette, to change one for a page or a chart.
+
+<ComponentPreview name="radial-chart/colors" />
+
+## Controlled {/* #controlled */}
+
+`hoveredIndex` and `onHoverChange` let you drive the active bin yourself, for instance to show its figures beside the chart.
+
+<ComponentPreview name="radial-chart/controlled" />
+
+## Dither {/* #dither */}
+
+Stacked bars dithered from sparse at the hub to solid at the rim. The chart draws around its own middle, so a part of your own reads `innerRadius` and `outerRadius` from `useRadialChart` and hands them to `DitherPattern`. A `url()` color does not paint a legend swatch, so there is no legend.
+
+<ComponentPreview name="radial-chart/dither" />
+
+## Recipes {/* #recipes */}
+
+Dashboard cards built on the chart.
+
+### 24-hour activity card {/* #activity-card */}
+
+A dot clock beside its numbers: point at an hour and the figures follow. The hours still to come are `null`.
+
+<ComponentPreview name="radial-chart/activity-card" />
+
+### Storage usage card {/* #storage-card */}
+
+A half circle for a storage plan: the kinds of content stacked along the arc and the free space left as the track.
+
+<ComponentPreview name="radial-chart/storage-card" />
+
+### Seasonal temperature card {/* #temperature-card */}
+
+A year of temperatures wrapped into a loop, with the normals and records of the hovered day beside it. The data is a stand-in.
+
+<ComponentPreview name="radial-chart/temperature-card" />
+
+## Accessibility {/* #accessibility */}
+
+- A chart needs a name: `aria-label` or `aria-labelledby` is required, and a warning is logged in development without one. The drawing is hidden from a screen reader, which instead gets one line that sums the chart up and a table of every value.
+- The chart is one Tab stop. Left and Right, or Up and Down, move between bins, in the direction the chart runs. Home and End jump to the first and last bin, Page Up and Page Down move by a larger step and Escape leaves. Each bin is announced politely with its place and its values, and the centre follows the focus as it follows the pointer.
+- The legend is for the eye and the pointer. The table has every value.
+- Touch uses pointer events: a tap selects a bin and it stays until the next tap.
+- The entrance, the roll of the digits, the pulse of the "now" marker and the glide of the scrubber do not run for people who ask for less motion.
+- Color is not the only mark: `patterns` fills the dots of a series, and the legend names each series.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the whole disc mirrors: an arc runs counter-clockwise from its start angle, so a clock, a year or a row of categories reads in the direction of the page. The ticks, the bars, the lines, the scrubber, the value labels and the arrow keys follow, and the labels, the hours and the figures in the centre stay upright and keep their own direction. Set `dir` to force a direction. Numbers are written in the language of the page, with Western digits.
+
+## FAQ {/* #faq */}
+
+### When should I use a Radial Chart instead of a Bar Chart? {/* #faq-1 */}
+
+When the circle means something. A day on a clock, a year of months and rings that fill like progress read well round a circle. To compare categories precisely, a bar chart on a straight axis is easier to read.
+
+### How do I show a partial circle? {/* #faq-2 */}
+
+Set startAngle and endAngle in degrees, where 0 is 12 o'clock and the angle grows clockwise. For a semicircle use -90 and 90. The stage is cropped to the arc, so a semicircle is about twice as wide as it is tall.
+
+### How do I compare today with yesterday? {/* #faq-3 */}
+
+Give each bin a key for yesterday and pass it as ghostDataKey to a dot bar, a bar or an area, so it shows behind the future bins of today. Or draw it as a dashed RadialLine for the whole day, with the same maxValue on both lines.
+
+### How do I make rings that fill like progress? {/* #faq-4 */}
+
+Set orientation to angular and draw the chart with RadialRingBar. Each datum is a ring, the first innermost, and its series stack end to end along the arc. For a few rings that each show a share of a maximum, a Ring Chart is simpler.
+
+### Is it usable with a keyboard and a screen reader? {/* #faq-5 */}
+
+Yes. The chart is one Tab stop moved with the arrow keys, each bin is announced, and the whole chart is also available as a hidden table with a caption and a one-line summary.
+
+### How does it work in an Arabic page? {/* #faq-6 */}
+
+The chart reads the direction of the page and mirrors the whole disc, so an arc runs counter-clockwise, the arrows follow the screen, and the labels stay upright. Numbers and dates are written in the language of the page.
+
+### How do I change the colors? {/* #faq-7 */}
+
+Pass color to a series: any CSS color, or chart-1 to chart-5 for the theme's chart colors. Without it a series takes its place in the chart's colors or its palette, which reads in light and dark.

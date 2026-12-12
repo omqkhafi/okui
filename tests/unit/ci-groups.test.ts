@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 import { E2E_GROUPS, HOSTS_GROUPS, specFile } from "../../scripts/ci/groups";
 import { outputs, planEverything } from "../../scripts/ci/plan";
-import { HOSTS, PROBES } from "../hosts/lib/hosts";
+import { HOSTS, INITS, PROBES } from "../hosts/lib/hosts";
 
 // The CI jobs `e2e` and `hosts` run groups that `scripts/ci/plan.ts` picks from `scripts/ci/groups.ts`. A spec
 // or host in no group would silently never run in CI, so this test reads the data and the real workflow file
@@ -86,7 +86,7 @@ describe("e2e groups in scripts/ci/groups.ts", () => {
 describe("hosts groups in scripts/ci/groups.ts", () => {
   const listed = HOSTS_GROUPS.map((group) => group.hosts);
   // OKUI_HOSTS_ONLY filters the hosts and the alias probes by name, so both must be covered.
-  const names = [...HOSTS, ...PROBES].map((def) => def.name);
+  const names = [...HOSTS, ...INITS, ...PROBES].map((def) => def.name);
 
   test("there are groups and each has a unique label and hosts", () => {
     expect(HOSTS_GROUPS.length).toBeGreaterThan(0);

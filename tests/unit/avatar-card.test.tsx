@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToString } from "react-dom/server";
 
+import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import {
   Avatar,
   AvatarBadge,
@@ -489,10 +490,10 @@ describe("Card on the server", () => {
   });
 
   test("the radius is the surface token, and a className radius replaces it", () => {
-    expect(server(<Card />)).toContain("rounded-(--ok-radius-surface)");
+    expect(server(<Card />)).toContain("rounded-(--ok-radius-surface-lg)");
     const own = server(<Card className="rounded-sm" />);
     expect(own).toContain("rounded-sm");
-    expect(own).not.toContain("rounded-(--ok-radius-surface)");
+    expect(own).not.toContain("rounded-(--ok-radius-surface-lg)");
   });
 
   test("the muted variant is a quiet fill with no edge", () => {
@@ -503,14 +504,20 @@ describe("Card on the server", () => {
   });
 
   test("interactive: hover edge and shadow, press from the surface scale, never focusable", () => {
-    const html = server(<Card interactive />);
+    // The rise is depth, so the card is drawn in the look that has it.
+    const html = server(
+      <FieldLookProvider depth>
+        <Card interactive />
+      </FieldLookProvider>,
+    );
+    expect(server(<Card interactive />)).not.toContain("hover:shadow-md");
     expect(html).toContain("data-interactive");
     expect(html).toContain("ok-press");
     expect(html).toContain("[--ok-press-scale:var(--ok-press-scale-surface)]");
     expect(html).toContain("hover:shadow-md");
     expect(html).toContain("hover:border-");
     expect(html).toContain("has-focus-visible:outline-solid");
-    expect(html).toContain("duration-200");
+    expect(html).toContain("duration-(--ok-dur-hover)");
     expect(html).toContain("motion-reduce:transition-none");
     expect(html).not.toContain("tabindex");
     expect(html).not.toContain("role=");

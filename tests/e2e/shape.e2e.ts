@@ -10,7 +10,7 @@ const FOLLOWS = {
   badge: "badge",
   checkbox: "check",
   avatar: "avatar",
-  card: "surface",
+  card: "surface-lg",
   skeleton: "control",
 } as const;
 const COMPONENTS = Object.keys(FOLLOWS) as (keyof typeof FOLLOWS)[];
@@ -63,20 +63,49 @@ const setShape = (page: Page, selector: string, preset: Preset | null) =>
 // What each preset should look like, so "follows" cannot pass by both sides being the same default.
 const EXPECTED: Record<
   Preset,
-  { control: string; badge: string; check: string; avatar: string; surface: string }
+  {
+    control: string;
+    badge: string;
+    check: string;
+    avatar: string;
+    surface: string;
+    "surface-lg": string;
+  }
 > = {
-  sharp: { control: "0px", badge: "0px", check: "0px", avatar: "0px", surface: "0px" },
-  rounded: { control: "12px", badge: "6px", check: "4px", avatar: "12px", surface: "12px" },
-  pill: { control: "9999px", badge: "9999px", check: "6px", avatar: "9999px", surface: "24px" },
+  sharp: {
+    control: "0px",
+    badge: "0px",
+    check: "0px",
+    avatar: "0px",
+    surface: "0px",
+    "surface-lg": "0px",
+  },
+  rounded: {
+    control: "8px",
+    badge: "4px",
+    check: "2.66667px",
+    avatar: "8px",
+    surface: "8px",
+    "surface-lg": "12px",
+  },
+  pill: {
+    control: "9999px",
+    badge: "9999px",
+    check: "4px",
+    avatar: "9999px",
+    surface: "16px",
+    "surface-lg": "24px",
+  },
 };
 
-// With no preset: controls and surfaces at radius-xl, the badge a pill, the check at radius-sm.
+// With no preset: controls and surfaces at radius-lg, the badge a pill, the check a third of it.
 const DEFAULT = {
-  control: "12px",
+  control: "8px",
   badge: "9999px",
-  check: "4px",
+  check: "2.66667px",
   avatar: "9999px",
-  surface: "12px",
+  surface: "8px",
+  "surface-lg": "12px",
 } as const;
 
 test.describe("shape presets", () => {

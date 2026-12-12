@@ -1,0 +1,28 @@
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+
+import { Icon } from "@/components/okui/icon";
+import { Toggle } from "@/components/okui/toggle";
+import { useOutcome } from "@/docs/outcome"; // @outcome
+
+// Icon flips a directional icon in RTL on its own, so the arrow points the way the page reads.
+export default function ToggleIconDirectionalExample() {
+  const outcome = useOutcome(); // @outcome
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Toggle
+        onPressedChange={(value) => outcome(value, "Next")} // @outcome
+        variant="outline"
+        aria-label="Next"
+      >
+        <Icon icon={ArrowRight01Icon} />
+      </Toggle>
+      <Toggle
+        onPressedChange={(value) => outcome(value, "toggle")} // @outcome
+        variant="outline"
+      >
+        Next
+        <Icon icon={ArrowRight01Icon} />
+      </Toggle>
+    </div>
+  );
+}

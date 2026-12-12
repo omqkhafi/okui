@@ -5,9 +5,12 @@
 @import "tailwindcss";
 @import "../registry/okui/styles/foundation.css";
 @import "../registry/okui/styles/theme-neutral.css";
+@import "../registry/okui/styles/chart-tokens.css";
 
 /* Estedad (SIL OFL 1.1), self-hosted from public/fonts. It is the font of the docs site and the first
-   name of the foundation's --ok-font-sans. A project that wants it loads it the same way. */
+   name of the foundation's --ok-font-sans. A project that wants it loads it the same way.
+   The Latin faces carry a metrics override: Estedad's Latin caps sit about 1.3px above the middle of a
+   line box, so a label in a fixed-height control looks high. The Arabic face is left as designed. */
 @font-face {
   font-family: "Estedad";
   font-style: normal;
@@ -24,6 +27,8 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/estedad-latin-ext.woff2") format("woff2");
+  ascent-override: 100%;
+  descent-override: 30%;
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
     U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
@@ -35,6 +40,8 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/estedad-latin.woff2") format("woff2");
+  ascent-override: 100%;
+  descent-override: 30%;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -47,6 +54,8 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -64,33 +73,32 @@
     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-/* Colors of highlighted code. The build-time highlighter writes these variable names, so one
-   output serves both themes. Every pair keeps at least 4.5:1 against the code background. */
+/* Highlighted code is colored per token by the two GitHub high-contrast themes (see highlight.ts):
+   a token carries --shiki-light and --shiki-dark, and the rules in the code section pick one. */
 :root {
   --header-h: 3.5rem;
+  /* The site spans the viewport: the header, the footer, the home sections and the docs shell all
+     read this. Prose keeps its own reading width inside it (see `.prose`). */
+  --site-max: 100%;
+  --page-max: var(--site-max);
+  /* The outer side padding of the page shell, the home sections and the footer. */
+  --site-gutter: 1rem;
   --code-foreground: oklch(0.27 0 0);
   --code-background: var(--muted);
-  --code-token-comment: oklch(0.47 0 0);
-  --code-token-punctuation: oklch(0.42 0 0);
-  --code-token-keyword: oklch(0.44 0.15 305);
-  --code-token-function: oklch(0.43 0.13 250);
-  --code-token-constant: oklch(0.45 0.12 45);
-  --code-token-string: oklch(0.42 0.1 150);
-  --code-token-string-expression: oklch(0.42 0.1 150);
-  --code-token-parameter: oklch(0.34 0 0);
-  --code-token-link: oklch(0.43 0.13 250);
 }
+/* The site's own dark ground, a touch lighter than the shipped neutral theme: the page and the
+   examples sit on one level, and a card or a frame is one step above it. The library theme is not
+   touched. */
 .dark {
+  --background: oklch(0.196 0 0);
+  --card: oklch(0.226 0 0);
+  --popover: oklch(0.226 0 0);
+  /* A field fill is a step above the card, the popover and the sheet (0.226), not level with them:
+     a soft field on any of those surfaces has to read as a field. The library's own dark value
+     steps the same way (0.269 over a 0.205 card); this keeps that step over the lighter ground. */
+  --muted: oklch(0.285 0 0);
+  --sidebar: oklch(0.196 0 0);
   --code-foreground: oklch(0.92 0 0);
-  --code-token-comment: oklch(0.72 0 0);
-  --code-token-punctuation: oklch(0.78 0 0);
-  --code-token-keyword: oklch(0.8 0.11 305);
-  --code-token-function: oklch(0.8 0.1 245);
-  --code-token-constant: oklch(0.82 0.1 60);
-  --code-token-string: oklch(0.8 0.1 150);
-  --code-token-string-expression: oklch(0.8 0.1 150);
-  --code-token-parameter: oklch(0.86 0 0);
-  --code-token-link: oklch(0.8 0.1 245);
 }
 
 @layer base {
@@ -122,25 +130,104 @@
 
 @layer components {
   /* ---------- Frame: header, main, footer ---------- */
+  /* The header has two states, told by data-floating (set from an observer, see HeaderLook).
+     At the top the bar is flat: as wide as the page, no radius, no edge, no shadow, the page's own
+     ground. Once the page has moved it shrinks to the width of the site and floats: a gap
+     above, the radius of the shape, an edge, a shadow of the scale and a blurred, mostly opaque
+     ground. The header itself is a fixed --header-h tall and sticky in both states, and only the bar
+     inside it changes, so nothing under it moves. --header-h is also where the sidebar and the
+     scroll offsets start. The edge of the floating bar follows the field look: outline draws a line,
+     soft trades it for a stronger shadow, bare has neither. */
+  .site-header-guard {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    pointer-events: none;
+    visibility: hidden;
+  }
   .site-header {
+    --header-gap: 0.5rem;
+    --header-radius: var(--ok-radius-surface-lg);
+    --header-ground: var(--card);
     position: sticky;
     inset-block-start: 0;
     z-index: 40;
-    border-block-end: 1px solid var(--border);
-    background: color-mix(in oklab, var(--background) 88%, transparent);
-    backdrop-filter: blur(10px);
+    block-size: var(--header-h);
+    display: flow-root;
+    /* Only the bar takes the pointer: the gap above it and the sides of a floating bar stay the
+       page's. */
+    pointer-events: none;
   }
-  .site-header-bar,
-  .site-footer-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    max-inline-size: 84rem;
-    margin-inline: auto;
-    padding-inline: clamp(1rem, 3vw, 2rem);
+  .site-header[data-ok-shape="pill"] {
+    --header-radius: calc(var(--header-h) / 2);
   }
   .site-header-bar {
+    box-sizing: border-box;
     block-size: var(--header-h);
+    max-inline-size: 100%;
+    margin-inline: auto;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: color-mix(in oklab, var(--header-ground) 0%, transparent);
+    backdrop-filter: blur(0px) saturate(1);
+    pointer-events: auto;
+  }
+  .site-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    block-size: 100%;
+    max-inline-size: var(--site-max);
+    margin-inline: auto;
+    /* Equal to the space above and below the 2.25rem controls (less the bar's 1px border), so the
+       bar is padded evenly. */
+    padding-inline: calc((var(--header-h) - 2.25rem) / 2 - 1px);
+  }
+  .site-header[data-floating] .site-header-bar {
+    block-size: calc(var(--header-h) - var(--header-gap));
+    max-inline-size: min(100% - 1rem, var(--site-max));
+    margin-block-start: var(--header-gap);
+    border-color: var(--border);
+    border-radius: var(--header-radius);
+    background: color-mix(in oklab, var(--header-ground) 88%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: var(--shadow-md);
+  }
+  .site-header[data-look-depth][data-floating] .site-header-bar {
+    box-shadow: var(--shadow-md), var(--ok-lit-bordered);
+  }
+  .site-header[data-look-variant="soft"][data-floating] .site-header-bar {
+    border-color: transparent;
+    box-shadow: var(--shadow-lg);
+  }
+  .site-header[data-look-variant="soft"][data-look-depth][data-floating] .site-header-bar {
+    box-shadow: var(--shadow-lg), var(--ok-lit);
+  }
+  .site-header[data-look-variant="bare"][data-floating] .site-header-bar {
+    border-color: transparent;
+    box-shadow: none;
+  }
+  /* The change between the two states moves with the tokens of the library's motion, and only once
+     the first state is set (data-ready), so a page that loads already scrolled does not animate. */
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header[data-ready] .site-header-bar {
+      transition-property:
+        max-inline-size, block-size, margin-block-start, border-color, border-radius,
+        background-color, backdrop-filter, box-shadow;
+      transition-duration: var(--ok-dur-modal);
+      transition-timing-function: var(--ok-ease-out);
+    }
+  }
+  /* The bordered controls of the site (CONTROL in control.ts) follow the field variant: outline is
+     the edge, soft a fill with no edge, bare neither. */
+  [data-look-variant="soft"] {
+    --control-edge: transparent;
+    --control-fill: var(--muted);
+  }
+  [data-look-variant="bare"] {
+    --control-edge: transparent;
+    --control-fill: transparent;
   }
   .skip-link {
     position: absolute;
@@ -153,39 +240,51 @@
     border: 1px solid var(--border-strong);
     padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
+    pointer-events: auto;
   }
   .skip-link:focus {
     translate: 0 0;
   }
   .site-logo {
-    margin-inline-end: 0.75rem;
-    border-radius: 0.375rem;
-    font-size: 1.0625rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    block-size: 2.25rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--ok-radius-control);
+  }
+  .site-logo-mark {
+    block-size: 0.875rem;
+    inline-size: auto;
+    aspect-ratio: 304 / 72;
+    transition: scale var(--ok-dur-menu) var(--ok-ease-out);
+  }
+  .site-logo:hover .site-logo-mark {
+    scale: 1.06;
   }
   .site-nav {
+    position: relative;
     display: none;
-    gap: 0.25rem;
+    align-items: center;
+    /* No rule between the logo and the menu: the menu's trigger is a surface of its own, and the
+       gap, with the logo's own padding, is the space between two things in the bar. */
+    margin-inline-start: 0.25rem;
   }
   @media (min-width: 48rem) {
     .site-nav {
       display: flex;
     }
   }
-  .site-nav-link {
-    border-radius: var(--ok-radius-control);
-    padding: 0.4rem 0.75rem;
-    font-size: 0.875rem;
-    color: var(--muted-foreground);
-    transition: color var(--ok-dur-hover) var(--ok-ease-out);
+  /* The item of the bar the reader is in is the strongest surface of the header: the far end of the
+     scale in each mode, darker than the dark header and whiter than the light one, with a hairline
+     of the text color so its edge reads where the fill and the header are close (see WITHIN in
+     nav-links.tsx). The two variables are the whole of it; the component names no color. */
+  .site-nav {
+    --nav-active-fill: color-mix(in oklab, var(--card), white);
+    --nav-active-ring: color-mix(in oklab, var(--foreground) 16%, transparent);
   }
-  .site-nav-link:hover,
-  .site-nav-link[data-active] {
-    color: var(--foreground);
-  }
-  .site-nav-link[data-active] {
-    font-weight: 600;
+  .dark .site-nav {
+    --nav-active-fill: color-mix(in oklab, var(--background) 25%, black);
+    --nav-active-ring: color-mix(in oklab, var(--foreground) 22%, transparent);
   }
   .site-actions {
     display: flex;
@@ -193,35 +292,242 @@
     gap: 0.5rem;
     margin-inline-start: auto;
   }
+  /* A visitor whose stored look is not the default (the head script sets data-pv-stale): the field
+     variant and the focus ring come from React, so the examples cannot be drawn in the stored look
+     until it has hydrated (data-pv-ready, set by SiteLook). Until then the stage shows a quiet
+     placeholder bar where the control will be, and the real example fades in once it is ready.
+     The box, its shape, radius and colors are already the stored ones, so nothing moves. If
+     hydration is slow or never comes, the animations below reveal the example as drawn (the default
+     look) after 4 seconds: an empty box is never left behind. */
+  .stage-loading {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    display: none;
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-loading {
+    display: block;
+  }
+  /* The status line: four sentences stacked in one place, each visible for a quarter of a 6.4 s
+     loop (1.6 s each) and rolling up out of the way for the next. Reduced motion keeps the first. */
+  .stage-line {
+    display: none;
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-line {
+    display: block;
+    position: absolute;
+    inset-inline: 0.5rem;
+    inset-block-start: calc(50% + 1.5rem);
+    block-size: 1.25rem;
+    overflow: hidden;
+    text-align: center;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    pointer-events: none;
+    z-index: 1;
+    animation: pv-gone 0s 4s forwards;
+  }
+  .stage-look::after {
+    content: attr(data-look);
+  }
+  .stage-line > span {
+    position: absolute;
+    inset-inline: 0;
+    opacity: 0;
+    animation: pv-roll 6.4s ease-in-out infinite backwards;
+  }
+  .stage-line > span:nth-child(2) {
+    animation-delay: 1.6s;
+  }
+  .stage-line > span:nth-child(3) {
+    animation-delay: 3.2s;
+  }
+  .stage-line > span:nth-child(4) {
+    animation-delay: 4.8s;
+  }
+  @keyframes pv-roll {
+    0% {
+      opacity: 0;
+      translate: 0 60%;
+    }
+    3%,
+    22% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    25%,
+    100% {
+      opacity: 0;
+      translate: 0 -60%;
+    }
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-canvas > * {
+    visibility: hidden;
+    animation: pv-reveal 0s 4s forwards;
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-canvas::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(50% - 0.5rem);
+    inset-inline: 0;
+    margin-inline: auto;
+    translate: 0 -50%;
+    inline-size: min(9rem, 60%);
+    block-size: 2.25rem;
+    border-radius: var(--ok-radius-control);
+    background: color-mix(in oklab, var(--foreground) 9%, transparent);
+    animation:
+      pv-pulse 1.2s ease-in-out infinite,
+      pv-gone 0s 4s forwards;
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-canvas[data-skeleton="pill"]::after {
+    inline-size: 2.75rem;
+    block-size: 1.5rem;
+    border-radius: 999px;
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-canvas[data-skeleton="list"]::after {
+    inline-size: min(14rem, 70%);
+    block-size: 4.25rem;
+    border-radius: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--foreground) 9%, transparent) 0 1rem,
+      transparent 1rem 1.625rem
+    );
+    mask: linear-gradient(#000 0 0);
+  }
+  html[data-pv-stale][data-pv-ready] .stage-canvas > * {
+    animation: pv-in 120ms var(--ok-ease-out);
+  }
+  @keyframes pv-reveal {
+    to {
+      visibility: visible;
+    }
+  }
+  @keyframes pv-gone {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes pv-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes pv-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-pv-stale]:not([data-pv-ready]) .stage-canvas::after {
+      animation: pv-gone 0s 4s forwards;
+    }
+    .stage-line > span {
+      animation: none;
+    }
+    .stage-line > span:first-child {
+      opacity: 1;
+    }
+    html[data-pv-stale][data-pv-ready] .stage-canvas > * {
+      animation: none;
+    }
+  }
+  .site-tools {
+    display: flex;
+    align-items: center;
+  }
   .site-main {
     min-block-size: calc(100dvh - var(--header-h) - 12rem);
     outline: none;
   }
   .site-footer {
-    margin-block-start: 5rem;
+    position: relative;
+    margin-block-start: clamp(4rem, 10vw, 7rem);
     border-block-start: 1px solid var(--border);
+    overflow: hidden;
   }
   .site-footer-bar {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-    padding-block: 2rem;
+    display: grid;
+    gap: 2.5rem 3rem;
+    max-inline-size: var(--site-max);
+    margin-inline: auto;
+    padding: clamp(2.5rem, 6vw, 4rem) var(--site-gutter) 0;
     font-size: 0.875rem;
     color: var(--muted-foreground);
   }
+  @media (min-width: 48rem) {
+    .site-footer-bar {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+  }
   .site-footer-brand {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-inline-size: 26rem;
   }
-  .site-footer-brand strong {
+  .site-footer-logo {
+    display: inline-flex;
+    border-radius: 0.375rem;
     color: var(--foreground);
+  }
+  .site-footer-logo svg {
+    block-size: 1.125rem;
+    inline-size: auto;
+    aspect-ratio: 304 / 72;
+  }
+  .site-footer-brand p {
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .site-footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .site-footer-title {
+    margin-block-end: 0.875rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--foreground);
+  }
+  .site-footer-title:lang(ar) {
+    font-size: 0.8125rem;
+    letter-spacing: 0;
   }
   .site-footer-links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+  .site-footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.25rem;
+    transition: color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .site-footer-link:hover {
+    color: var(--foreground);
+  }
+  /* The wordmark closes the page: as wide as the footer, sunk below its edge and fading into it. */
+  .site-footer-mark {
+    display: block;
+    inline-size: min(100% - 2rem, var(--site-max));
+    block-size: auto;
+    margin: clamp(2.5rem, 6vw, 4rem) auto -6%;
+    color: color-mix(in oklab, var(--foreground) 9%, transparent);
+    mask-image: linear-gradient(to bottom, black 20%, transparent 95%);
   }
   .link-quiet {
     border-radius: 0.25rem;
@@ -257,10 +563,24 @@
     color: var(--muted-foreground);
     vertical-align: middle;
   }
+  /* A status is a faint tint and a hairline, not a filled pill that outshouts the page. Each has
+     one hue, and the colors follow the light and dark page. */
+  .badge[data-status] {
+    border-color: oklch(0.6 0.14 var(--badge-hue) / 0.35);
+    background: oklch(0.6 0.14 var(--badge-hue) / 0.12);
+    color: oklch(0.4 0.12 var(--badge-hue));
+  }
+  .dark .badge[data-status] {
+    color: oklch(0.86 0.13 var(--badge-hue));
+  }
   .badge[data-status="new"] {
-    border-color: transparent;
-    background: var(--primary);
-    color: var(--primary-foreground);
+    --badge-hue: 155;
+  }
+  .badge[data-status="beta"] {
+    --badge-hue: 75;
+  }
+  .badge[data-status="stable"] {
+    --badge-hue: 250;
   }
 
   /* ---------- Search palette and mobile drawer (native dialogs) ---------- */
@@ -375,12 +695,18 @@
       translate: calc(-100% * var(--ok-dir)) 0;
     }
   }
+  .drawer {
+    /* Where the list's own pinned parts (the filter, the headings) stop: below the bar. */
+    --pin-top: 3.75rem;
+  }
   .drawer-bar {
     position: sticky;
     inset-block-start: 0;
+    z-index: 5;
     display: flex;
+    align-items: center;
     justify-content: flex-end;
-    padding-block: 0.75rem;
+    block-size: var(--pin-top);
     background: var(--popover);
   }
 
@@ -390,9 +716,9 @@
     grid-template-columns: minmax(0, 1fr);
     justify-content: center;
     gap: 0 3rem;
-    max-inline-size: 84rem;
+    max-inline-size: var(--page-max);
     margin-inline: auto;
-    padding-inline: clamp(1rem, 3vw, 2rem);
+    padding-inline: var(--site-gutter);
   }
   .docs-sidebar,
   .docs-toc {
@@ -400,7 +726,7 @@
   }
   @media (min-width: 64rem) {
     .docs {
-      grid-template-columns: 15rem minmax(0, 46rem);
+      grid-template-columns: 15rem minmax(0, 1fr);
     }
     .docs-sidebar {
       display: block;
@@ -408,7 +734,7 @@
   }
   @media (min-width: 80rem) {
     .docs {
-      grid-template-columns: 15rem minmax(0, 46rem) 15rem;
+      grid-template-columns: 15rem minmax(0, 1fr) 15rem;
     }
     .docs-toc {
       display: block;
@@ -424,7 +750,8 @@
   .docs-sidebar-scroll {
     block-size: 100%;
     overflow-y: auto;
-    padding-block: 1.75rem 3rem;
+    /* No padding above: a pinned part would stop that far below the top edge. */
+    padding-block: 0 3rem;
     padding-inline-end: 0.5rem;
     overscroll-behavior: contain;
   }
@@ -432,24 +759,89 @@
     overflow-y: auto;
     padding-block: 2.25rem 3rem;
   }
+  /* Both scroll with wheel, touch and keys; the bar itself is not drawn. */
+  .docs-sidebar-scroll,
+  .docs-toc {
+    scrollbar-width: none;
+  }
+  .docs-sidebar-scroll::-webkit-scrollbar,
+  .docs-toc::-webkit-scrollbar {
+    display: none;
+  }
   .docs-content {
     min-inline-size: 0;
     padding-block: 2.5rem 2rem;
   }
 
+  /* The filter and the headings stay at the top of whatever scrolls the list (the sidebar column
+     or the drawer) while their part of it is in view, one below the other: the field, then the
+     group's heading, then the sub-heading. Each sits on the page's own color, so the rows that pass
+     under it do not show. */
+  .sidebar {
+    --search-h: 3.25rem;
+    --head-h: 2.25rem;
+    --sidebar-bg: var(--background);
+    --sidebar-pill: var(--card);
+  }
+  .dark .sidebar {
+    --sidebar-pill: color-mix(in oklab, var(--foreground) 8%, transparent);
+  }
+  .drawer .sidebar {
+    --sidebar-bg: var(--popover);
+  }
+  .sidebar-search {
+    position: sticky;
+    inset-block-start: var(--pin-top, 0px);
+    z-index: 4;
+    block-size: var(--search-h);
+    padding-block: 0.75rem 0.5rem;
+    /* The field is bare, so its magnifier and text start where the rows' icons and the group
+       headings do (0.5rem in), and not at the column's edge. */
+    padding-inline: calc(0.5rem + 2px) 2px;
+    margin-inline: -2px;
+    background: var(--sidebar-bg);
+  }
+  /* The magnifier is muted at rest and takes full contrast while the field has focus. The icon's
+     color comes from a utility (which beats this layer), so the variable it reads is what changes.
+     The clear button is not touched: it keeps its own colors and shows whenever there is text. */
+  .sidebar-search [data-slot="input-start"] > [aria-hidden] {
+    transition: color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .sidebar-search:focus-within [data-slot="input-start"] > [aria-hidden] {
+    --muted-foreground: var(--foreground);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar-search [data-slot="input-start"] > [aria-hidden] {
+      transition: none;
+    }
+  }
+  .sidebar-empty {
+    padding: 1rem 0.5rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
   .sidebar-nav {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
     font-size: 0.875rem;
   }
+  /* The row Enter goes to while the field has text. */
+  .sidebar[data-filtering] a[data-first] {
+    background: color-mix(in oklab, var(--foreground) 8%, transparent);
+    border-start-end-radius: 0.375rem;
+    border-end-end-radius: 0.375rem;
+  }
   .sidebar-group summary {
+    position: sticky;
+    inset-block-start: calc(var(--pin-top, 0px) + var(--search-h));
+    z-index: 3;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-block-end: 0.375rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.375rem;
+    block-size: var(--head-h);
+    padding: 0 0.5rem 0.25rem;
+    background: var(--sidebar-bg);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -486,34 +878,146 @@
   .sidebar-group summary:focus-visible {
     outline: var(--ok-ring-width) solid var(--ok-ring-color);
   }
+  /* There is no line on the list itself: each row draws its own segment, so the line can step
+     inward beside the pages listed below a page, as the page outline does. */
   .sidebar-group ul {
     display: flex;
     flex-direction: column;
-    gap: 1px;
-    border-inline-start: 1px solid var(--border);
     margin-inline-start: 0.5rem;
+  }
+  .sidebar-group ul.sidebar-children {
+    --step: 16px;
+    position: relative;
+    margin-inline: var(--step) 0;
+    padding-block: 8px;
+  }
+  /* The curves where the line steps in before the pages and out again after them. */
+  .sidebar-children::before,
+  .sidebar-children::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--step) * -1);
+    inline-size: calc(var(--step) + 1px);
+    block-size: 8px;
+    background: var(--border);
+    -webkit-mask: var(--curve) center / 100% 100% no-repeat;
+    mask: var(--curve) center / 100% 100% no-repeat;
+  }
+  .sidebar-children::before {
+    inset-block-start: 0;
+    --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 17 8'%3E%3Cpath d='M.5 0C.5 4 16.5 4 16.5 8' fill='none' stroke='%23000' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+  .sidebar-children::after {
+    inset-block-end: 0;
+    --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 17 8'%3E%3Cpath d='M16.5 0C16.5 4 .5 4 .5 8' fill='none' stroke='%23000' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+  .sidebar-children:dir(rtl)::before,
+  .sidebar-children:dir(rtl)::after {
+    scale: -1 1;
+  }
+  .sidebar-group .sidebar-children li > a {
+    padding-block: 0.25rem;
+    font-size: 0.8125rem;
+  }
+  /* A sub-heading and its pages are one box, so the heading is pinned only while its pages are in
+     view and the next one takes its place. */
+  .sidebar-section {
+    margin-block-start: 0.625rem;
+  }
+  .sidebar-group .sidebar-section > ul {
+    margin-inline-start: 0;
+  }
+  .sidebar-subhead {
+    position: sticky;
+    inset-block-start: calc(var(--pin-top, 0px) + var(--search-h) + var(--head-h));
+    z-index: 2;
+    display: block;
+    padding: 0.375rem 0.75rem 0.25rem;
+    background: var(--sidebar-bg);
+    border-inline-start: 1px solid var(--border);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .sidebar-subhead:lang(ar) {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.75rem;
   }
   .sidebar-group li > a,
   .sidebar-soon {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-inline-start: -1px;
-    padding: 0.375rem 0.75rem;
-    border-inline-start: 1px solid transparent;
+    padding-block: 0.375rem;
+    padding-inline: 1rem 0.625rem;
+    border-inline-start: 1px solid var(--border);
     color: var(--muted-foreground);
   }
   .sidebar-group li > a {
     transition: color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  /* The icon sits before the name and takes its color, so it dims and brightens with it. The
+     pages listed below a page have no icon. */
+  .sidebar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-inline-size: 0;
+  }
+  .sidebar-icon {
+    flex: none;
+    opacity: 0.8;
+  }
+  .sidebar-group li > a[aria-current="page"] .sidebar-icon,
+  .sidebar-group li > a:hover .sidebar-icon {
+    opacity: 1;
   }
   .sidebar-group li > a:hover {
     color: var(--foreground);
     border-inline-start-color: var(--border-strong);
   }
   .sidebar-group li > a[aria-current="page"] {
+    position: relative;
+    isolation: isolate;
     border-inline-start-color: var(--foreground);
     color: var(--foreground);
     font-weight: 600;
+  }
+  /* The page the reader is on is also a pill beside the guide line. The line stays where it is.
+     It has a hairline and is flat; with `soft` it has no edge and takes the depth of the
+     library's raised surfaces, and with `bare` there is no box. */
+  .sidebar-group li > a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: 1px;
+    inset-inline: 0.375rem 0;
+    border-radius: var(--ok-radius-control);
+    background: var(--sidebar-pill);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  [data-look-depth] .sidebar-group li > a[aria-current="page"]::before {
+    box-shadow:
+      inset 0 0 0 1px var(--border),
+      var(--ok-shadow-xs),
+      var(--ok-lit-bordered);
+  }
+  [data-look-variant="soft"] .sidebar-group li > a[aria-current="page"]::before {
+    box-shadow: none;
+  }
+  [data-look-variant="soft"][data-look-depth] .sidebar-group li > a[aria-current="page"]::before {
+    box-shadow: var(--ok-shadow-xs), var(--ok-lit);
+  }
+  [data-look-variant="bare"] .sidebar-group li > a[aria-current="page"]::before {
+    content: none;
+  }
+  @media (forced-colors: active) {
+    .sidebar-group li > a[aria-current="page"]::before {
+      content: none;
+    }
   }
   .sidebar-soon {
     cursor: not-allowed;
@@ -525,35 +1029,130 @@
   }
 
   .toc-title {
-    margin-block-end: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-end: 0.5rem;
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 500;
+    color: var(--muted-foreground);
   }
   .toc ul {
-    border-inline-start: 1px solid var(--border);
+    position: relative;
     font-size: 0.8125rem;
   }
-  .toc a {
+  .toc-track {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    pointer-events: none;
+  }
+  .toc-track svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+  [dir="rtl"] .toc-track {
+    transform: scaleX(-1);
+  }
+  /* The dot rides a path drawn for a left-to-right track, inside the mirrored one. It starts at the
+     left edge of that track, which in a right-to-left page is its inline end. */
+  [dir="rtl"] .toc-dot {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+  .toc-line {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+  /* The bright stretch is the same line, shown through a window that slides to the headings in view. */
+  .toc-active {
+    clip-path: polygon(
+      0 var(--track-top, 0),
+      100% var(--track-top, 0),
+      100% var(--track-bottom, 0),
+      0 var(--track-bottom, 0)
+    );
+    transition: clip-path 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .toc-line-active {
+    stroke: var(--foreground);
+  }
+  .toc-dot {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 0.25rem;
+    block-size: 0.25rem;
+    border-radius: 9999px;
+    background: var(--foreground);
+    offset-distance: var(--offset-distance, 0px);
+    transition: offset-distance 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .toc-active,
+    .toc-dot {
+      transition: none;
+    }
+  }
+  .toc li:not(.toc-track) a {
     display: block;
-    margin-inline-start: -1px;
-    padding: 0.25rem 0.75rem;
-    border-inline-start: 1px solid transparent;
+    padding: 0.3125rem 0.75rem;
+    padding-inline-start: 1.875rem;
     color: var(--muted-foreground);
     line-height: 1.5;
   }
   .toc li[data-depth="3"] a {
-    padding-inline-start: 1.5rem;
+    padding-inline-start: 2.375rem;
   }
-  .toc a:hover {
+  .toc a:hover,
+  .toc li[data-active] a {
     color: var(--foreground);
   }
-  .toc a[aria-current="location"] {
-    border-inline-start-color: var(--foreground);
-    color: var(--foreground);
-    font-weight: 500;
+  .toc a {
+    transition: color 0.2s;
   }
 
   /* ---------- Page header and footer ---------- */
+  .page-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem 1.5rem;
+  }
+  /* The lead sits under the title and the actions, across the whole header, so it never wraps
+     in the column the actions leave and leaves the space beside it empty. */
+  .page-heading {
+    display: contents;
+  }
+  .page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  @media (min-width: 40rem) {
+    .page-header {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .page-header .page-title {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .page-header .page-actions {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .page-header .page-lead {
+      grid-column: 1 / -1;
+    }
+  }
+  [dir="rtl"] .rtl-flip {
+    scale: -1 1;
+  }
   .page-title {
     display: flex;
     flex-wrap: wrap;
@@ -569,8 +1168,9 @@
   .page-title .badge {
     margin-inline-start: 0;
   }
-  .page-copy {
-    margin-inline-start: auto;
+  .page-header .page-lead {
+    max-inline-size: none !important;
+    margin-block-start: 0;
   }
   .page-lead {
     margin-block-start: 0.75rem;
@@ -590,7 +1190,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
-    margin-block-start: 1.5rem;
+    margin-block-start: 0;
   }
   .pager-link {
     display: flex;
@@ -627,23 +1227,39 @@
   .prose > * + * {
     margin-block-start: 1rem;
   }
-  .prose h2 {
-    margin-block-start: 3rem;
-    padding-block-end: 0.5rem;
-    border-block-end: 1px solid var(--border);
-    font-size: 1.5rem;
+  /* The docs column spans the room between the sidebar and the contents, but a line of text does
+     not: paragraphs and lists keep a reading width, while examples, tables and code use the column. */
+  .prose > :is(p, blockquote),
+  .prose > :is(ul, ol):not(.cards, .related-cards, .planned) {
+    max-inline-size: 52rem;
+  }
+  /* Anything inside an example (`.stage`) is the example's own, so the page's prose does not reach it:
+     a heading inside a calendar, the content of a rich text editor. */
+  .prose h2:not([data-slot], .stage *) {
+    margin-block-start: 3.5rem;
+    padding-block-start: 2rem;
+    border-block-start: 1px solid var(--border);
+    font-size: 1.375rem;
     font-weight: 650;
     line-height: 1.3;
     letter-spacing: -0.01em;
   }
-  .prose h3 {
+  .prose h3:not([data-slot], .stage *) {
     margin-block-start: 2rem;
     font-size: 1.1875rem;
     font-weight: 650;
     line-height: 1.4;
   }
-  .prose h2 + *,
-  .prose h3 + * {
+  /* The component names under API reference read as code. */
+  .prose h3[id^="api-"]:not(.stage *) {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    direction: ltr;
+    text-align: start;
+  }
+  .prose h2:not([data-slot], .stage *) + *,
+  .prose h3:not([data-slot], .stage *) + * {
     margin-block-start: 1rem;
   }
   .prose .anchor {
@@ -662,32 +1278,32 @@
   .prose .anchor:focus-visible::after {
     opacity: 1;
   }
-  .prose a:not(.anchor, .card) {
+  .prose a:not(.anchor, .card, .related-card, [data-slot], .stage *) {
     text-decoration: underline;
     text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
     text-underline-offset: 3px;
     font-weight: 500;
   }
-  .prose a:not(.anchor, .card):hover {
+  .prose a:not(.anchor, .card, .related-card, [data-slot], .stage *):hover {
     text-decoration-color: currentColor;
   }
-  .prose ul:not(.cards, .planned),
-  .prose ol {
+  .prose ul:not(.cards, .related-cards, .planned, [data-slot], .stage *),
+  .prose ol:not([data-slot], .stage *) {
     padding-inline-start: 1.5rem;
   }
-  .prose ul:not(.cards, .planned) {
+  .prose ul:not(.cards, .related-cards, .planned, [data-slot], .stage *) {
     list-style: disc;
   }
-  .prose ol {
+  .prose ol:not([data-slot], .stage *) {
     list-style: decimal;
   }
-  .prose li + li {
+  .prose li:not([data-slot], .stage *) + li:not([data-slot], .stage *) {
     margin-block-start: 0.375rem;
   }
-  .prose li::marker {
+  .prose li:not(.stage *)::marker {
     color: var(--muted-foreground);
   }
-  .prose :not(pre) > code {
+  .prose :not(pre) > code:not(.stage *) {
     border: 1px solid var(--border);
     border-radius: 0.375rem;
     background-color: var(--muted);
@@ -697,7 +1313,7 @@
     direction: ltr;
     unicode-bidi: isolate;
   }
-  .prose strong {
+  .prose strong:not(.stage *) {
     font-weight: 650;
   }
 
@@ -735,6 +1351,114 @@
     white-space: nowrap;
   }
 
+  /* A props table is a card: the column labels on the card, the rows in a panel inside it. Each row
+     is the prop, then its type with the description under it, then its default. */
+  .table-props {
+    padding: 0.5rem;
+    border: 0;
+    border-radius: calc(var(--ok-radius-surface) + 0.5rem);
+    background: var(--muted);
+    overflow-x: visible;
+  }
+  .table-props table,
+  .table-props thead,
+  .table-props tbody {
+    display: block;
+  }
+  .table-props tr {
+    display: grid;
+    grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr) minmax(3rem, auto);
+    grid-template-areas:
+      "prop type default"
+      "prop description default";
+    column-gap: 1rem;
+    align-items: start;
+  }
+  .table-props th,
+  .table-props td {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .table-props th:nth-child(1),
+  .table-props td:nth-child(1) {
+    grid-area: prop;
+  }
+  .table-props th:nth-child(2),
+  .table-props td:nth-child(2) {
+    grid-area: type;
+  }
+  .table-props th:nth-child(3),
+  .table-props td:nth-child(3) {
+    grid-area: default;
+    justify-self: end;
+    text-align: end;
+  }
+  .table-props th:nth-child(4),
+  .table-props td:nth-child(4) {
+    grid-area: description;
+    color: var(--muted-foreground);
+  }
+  .table-props thead tr {
+    padding: 0.375rem 1.25rem 0.625rem;
+    grid-template-areas: "prop type default";
+  }
+  .table-props th {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  /* The description column has a label for screen readers, and no room on screen. */
+  .table-props th:nth-child(4) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table-props tbody {
+    border-radius: var(--ok-radius-surface);
+    background: var(--background);
+    overflow: hidden;
+  }
+  .table-props tbody tr {
+    padding: 1rem 1.25rem;
+    row-gap: 0.375rem;
+  }
+  .table-props tbody tr + tr {
+    border-block-start: 1px solid var(--border);
+  }
+  .table-wrap.table-props tr + tr td {
+    border-block-start: 0;
+  }
+  .table-props code {
+    padding: 0.125rem 0.5rem;
+    border-radius: calc(var(--ok-radius-control) / 2);
+    background: var(--muted);
+    font-size: 0.75rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .table-wrap.table-props td:nth-child(2) code {
+    white-space: normal;
+  }
+  .table-props td:nth-child(1) code,
+  .table-props td:nth-child(3) code {
+    white-space: nowrap;
+  }
+  @media (max-width: 40rem) {
+    .table-props tr {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "prop default"
+        "type type"
+        "description description";
+    }
+    .table-props thead {
+      display: none;
+    }
+  }
+
   /* ---------- Code ---------- */
   .code-block {
     position: relative;
@@ -768,6 +1492,11 @@
     border-color: transparent;
     color: var(--muted-foreground);
   }
+  .code-block .code-copy button svg,
+  .code-block figcaption button svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
   .code-block .code-copy button:hover,
   .code-block figcaption button:hover {
     color: var(--foreground);
@@ -776,6 +1505,12 @@
     overflow-x: auto;
     padding-block: 0.875rem;
     outline-offset: -3px;
+  }
+  .code-block pre span[style] {
+    color: var(--shiki-light);
+  }
+  .dark .code-block pre span[style] {
+    color: var(--shiki-dark);
   }
   .code-block pre {
     margin: 0;
@@ -815,8 +1550,35 @@
     gap: 0.5rem 1rem;
   }
   .tabs-list {
+    position: relative;
     display: flex;
     gap: 0.25rem;
+  }
+  /* The selected tab's background, one element that slides to the tab that is picked. It is placed
+     from the measured box, from the start edge, and only drawn once measured, so the server markup
+     and no-script pages keep the tab's own background. */
+  .tabs-indicator {
+    position: absolute;
+    inset-block-start: var(--i-y);
+    inset-inline-start: var(--i-x);
+    inline-size: var(--i-w);
+    block-size: var(--i-h);
+    border-radius: var(--ok-radius-control);
+    background: var(--background);
+    pointer-events: none;
+  }
+  .tabs-list[data-slide="on"] .tabs-indicator {
+    transition:
+      inset-block-start var(--ok-dur-menu) var(--ok-ease-out),
+      inset-inline-start var(--ok-dur-menu) var(--ok-ease-out),
+      inline-size var(--ok-dur-menu) var(--ok-ease-out),
+      block-size var(--ok-dur-menu) var(--ok-ease-out);
+  }
+  .tabs[data-variant="line"] .tabs-indicator {
+    inset-block-start: calc(var(--i-y) + var(--i-h) - 2px);
+    block-size: 2px;
+    border-radius: 0;
+    background: var(--foreground);
   }
   .tabs-tab {
     font-size: 0.875rem;
@@ -826,7 +1588,7 @@
   .tabs-tab:hover {
     color: var(--foreground);
   }
-  .tabs-tab[aria-selected="true"] {
+  .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
     color: var(--foreground);
     font-weight: 600;
   }
@@ -842,43 +1604,126 @@
     padding: 0.625rem 0.75rem;
     border-block-end: 2px solid transparent;
   }
-  .tabs[data-variant="line"] .tabs-tab[aria-selected="true"] {
+  .tabs[data-variant="line"] .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
     border-block-end-color: var(--foreground);
   }
   .tabs[data-variant="pill"] > .tabs-bar {
     justify-content: flex-start;
-    margin-block-end: 1rem;
+    margin-block-end: 0.75rem;
   }
   .tabs[data-variant="pill"] > .tabs-bar .tabs-list {
-    padding: 0.1875rem;
-    border-radius: var(--ok-radius-control);
+    padding: 0.25rem;
+    border-radius: calc(var(--ok-radius-control) + 0.25rem);
     background: var(--muted);
   }
   .tabs[data-variant="pill"] .tabs-tab {
     min-block-size: 2rem;
     padding-inline: 1rem;
-    border-radius: calc(var(--ok-radius-control) - 2px);
+    border-radius: var(--ok-radius-control);
   }
-  .tabs[data-variant="pill"] .tabs-tab[aria-selected="true"] {
+  .tabs[data-variant="pill"] .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
     background: var(--background);
-    box-shadow: 0 0 0 1px var(--border);
+  }
+
+  /* A group of examples as tabs. The part's own h3 or h4 stays for anchors and screen readers. */
+  .example-tabs {
+    margin-block: 1.25rem;
+  }
+  .example-tabs > .tabs-bar .tabs-list {
+    flex-wrap: wrap;
+  }
+  .example-tabs .tabs-panel > :is(h3, h4):first-child {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .example-tabs .tabs-panel > :is(h3, h4) + .stage {
+    margin-block-start: 0;
+  }
+  .example-tabs .tabs-panel > :not(h3, h4) + .stage {
+    margin-block-start: 1rem;
   }
 
   /* ---------- Install block ---------- */
   .install-block {
     margin-block: 1.25rem;
   }
-  .install-block .tabs[data-variant="line"] {
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-surface);
-    overflow: hidden;
+  .install-lead {
+    margin-block-end: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--muted-foreground);
   }
-  .install-block .tabs[data-variant="line"] > .tabs-bar {
+  /* The command is one card: package manager pills on top, the command in a panel under them,
+     and Copy in the corner of the pill row. */
+  .install-block .tabs[data-variant="line"] {
+    position: relative;
+    padding: 0.5rem;
+    border-radius: calc(var(--ok-radius-surface) + 0.5rem);
     background: var(--muted);
   }
-  .install-block .tabs[data-variant="line"] .code-block {
+  .install-block .tabs[data-variant="line"] > .tabs-bar {
+    margin-block-end: 0.5rem;
+    padding: 0;
+    padding-inline-end: 2.75rem;
     border: 0;
-    border-radius: 0;
+    gap: 0.25rem;
+  }
+  .install-block .tabs[data-variant="line"] .tabs-tab {
+    margin: 0;
+    padding: 0.375rem 0.875rem;
+    border: 0;
+    border-radius: var(--ok-radius-control);
+    font-weight: 500;
+  }
+  .install-block
+    .tabs[data-variant="line"]
+    .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
+    background: var(--background);
+    font-weight: 500;
+  }
+  .install-block .tabs[data-variant="line"] .code-block {
+    position: static;
+    border: 0;
+    border-radius: var(--ok-radius-surface);
+    background: var(--background);
+  }
+  .install-block .tabs[data-variant="line"] .code-copy {
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+  }
+  /* The code block is always left to right, and so is the corner it puts Copy in. The pill row is
+     not: on a right-to-left page it starts at the right, and the room kept for Copy is at its end,
+     on the left. So Copy takes the direction of the page, and sits in that corner. */
+  .install-block .tabs[data-variant="line"] .code-copy:lang(ar) {
+    direction: rtl;
+  }
+  .install-block .tabs[data-variant="line"] .code-copy button {
+    border-color: var(--border);
+    border-radius: var(--ok-radius-control);
+  }
+  .install-block .tabs[data-variant="line"] .tabs-indicator {
+    inset-block-start: var(--i-y);
+    block-size: var(--i-h);
+    border-radius: var(--ok-radius-control);
+    background: var(--background);
+  }
+  /* Once the indicator is placed it is the background, so the tab itself is bare. */
+  .tabs .tabs-list[data-slide] > .tabs-tab {
+    position: relative;
+    z-index: 1;
+  }
+  .tabs .tabs-list[data-slide] > .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
+    background: transparent;
+    border-block-end-color: transparent;
+  }
+  /* A shell prompt before each command line. It is drawn, so Copy never takes it. */
+  .install-block .code-block[data-lang="bash"] [data-line]::before {
+    content: "$ ";
+    color: var(--muted-foreground);
+    user-select: none;
   }
   .install-step {
     margin-block: 1.5rem 0.75rem;
@@ -915,104 +1760,808 @@
   }
 
   /* ---------- Preview stage ---------- */
+  /* The whole block is one card: the example and its source are two rounded panels inside it. */
   .stage {
     margin-block: 2rem 0;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: calc(var(--ok-radius-surface) + 0.5rem);
+    background: var(--muted);
+  }
+  .stage-frame {
+    position: relative;
+  }
+  .stage-tools {
+    position: absolute;
+    inset-block-start: 0.875rem;
+    inset-inline-end: 0.875rem;
+    z-index: 1;
+    display: flex;
+    gap: 0.375rem;
+  }
+  .stage-tool {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--ok-radius-control);
+    background: color-mix(in oklab, var(--background) 70%, transparent);
+    color: var(--muted-foreground);
+    cursor: pointer;
+  }
+  /* The colors toggle of a chart stage: the size and the resting look of the other tools. Pressed
+     (Custom) is the accent fill with the strong edge, as a pressed Toggle is. */
+  .stage-tool-toggle {
+    inline-size: 2rem;
+    block-size: 2rem;
+    min-inline-size: 2rem;
+    padding: 0;
+    /* The Toggle's own utilities are in a later layer, so the stage's colors need to insist. */
+    background: color-mix(in oklab, var(--background) 70%, transparent) !important;
+    color: var(--muted-foreground) !important;
+  }
+  .stage-tool-toggle:hover {
+    background: var(--accent) !important;
+    color: var(--foreground) !important;
+  }
+  .stage-tool-toggle[data-pressed] {
+    background: var(--accent) !important;
+    color: var(--accent-foreground) !important;
+    box-shadow: inset 0 0 0 1px var(--border-strong, var(--border));
+  }
+  .stage-tool:hover {
+    background: var(--accent);
+    color: var(--foreground);
+  }
+  .stage-full {
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    inline-size: 100vw;
+    max-inline-size: none !important;
+    block-size: 100dvh;
+    max-block-size: none;
+    background: var(--background);
+    color: var(--foreground);
+  }
+  .stage-full[open] {
+    display: block;
+  }
+  /* No backdrop: the layer itself grows out of the example, over the page. */
+  .stage-full::backdrop {
+    background: transparent;
+  }
+  /* After .stage-canvas, with the dialog in front, so the full-screen canvas wins on size. */
+  .stage-full .stage-canvas {
+    min-block-size: 100dvh;
+    border-radius: 0;
+  }
+  .stage-full .stage-tools {
+    z-index: 2;
+  }
+  /* The settings side sheet: a modal dialog that slides in from the inline end. */
+  .sheet {
+    margin: 0;
+    margin-inline-start: auto;
+    inset-block: 0;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    inline-size: min(22rem, 92vw);
+    padding: 0 1.25rem 2rem;
+    border: 0;
+    border-inline-start: 1px solid var(--border);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    overflow-y: auto;
+  }
+  .sheet::backdrop {
+    background: color-mix(in oklab, oklch(0 0 0) 35%, transparent);
+  }
+  .sheet[open] {
+    display: grid;
+    align-content: start;
+    gap: 1.125rem;
+    animation: sheet-in var(--ok-dur-modal) var(--ok-ease-drawer);
+  }
+  @keyframes sheet-in {
+    from {
+      translate: calc(100% * var(--ok-dir)) 0;
+    }
+  }
+  .sheet.settings-sheet {
+    inline-size: min(27rem, 94vw);
+    padding: 0;
     overflow: hidden;
   }
-  .stage > .tabs > .tabs-bar {
-    background: var(--muted);
-    padding-block: 0.25rem;
-    padding-inline: 0.5rem 0.75rem;
+  .sheet.settings-sheet[open] {
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-content: stretch;
+    gap: 0;
   }
-  .stage-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
-    padding-block: 0.375rem;
-  }
-  .choice {
-    display: flex;
+  .settings-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-block-end: 1px solid var(--border);
+  }
+  /* With a description under the title the icon sits at the top, level with the title; a title
+     alone is centered with the icon. */
+  .settings-head:has(.settings-note) > svg:first-child {
+    align-self: start;
+    margin-block-start: 0.125rem;
+  }
+  /* The group sits at the end of the header row. An open label makes it wider and the title block
+     gives way: the note clamps to one line with an ellipsis, so nothing overlaps or wraps. */
+  /* The actions are a row of their own under the header, with their own rule. The group opens its
+     labels inside the row, so they never push or cover the title. It is empty until the panel loads. */
+  .settings-actions {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 1.25rem;
+    border-block-end: 1px solid var(--border);
+  }
+  /* One line: the legend at the start, the group at the end. A legend cannot be a flex item, so it
+     is placed over the row's start side; the group sits at the end and its open label grows toward
+     the legend, which has room for it. */
+  .settings-actions > .setting {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    inline-size: 100%;
+    min-block-size: 2.25rem;
+  }
+  .settings-actions > .setting > legend {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 0;
+    margin: 0;
+    align-items: center;
+  }
+  .settings-actions:empty {
+    display: none;
+  }
+  .settings-heading .settings-note {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .settings-heading {
+    display: grid;
+    gap: 0.125rem;
     min-inline-size: 0;
   }
-  .choice legend {
-    float: inline-start;
-    margin-inline-end: 0.5rem;
+  .settings-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .settings-note {
     font-size: 0.75rem;
     color: var(--muted-foreground);
   }
-  .choice-options {
-    display: flex;
-    padding: 2px;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-control);
-    background: var(--background);
+  .settings-body {
+    display: grid;
+    align-content: start;
+    padding: 1rem 1.25rem 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
-  .choice label {
+  /* Spacing is a margin, not a grid gap, so a folded group can give its share back. */
+  .settings-body.settings-body > * + * {
+    margin-block-start: 1.25rem;
+  }
+  .setting {
+    display: grid;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  /* Radius folds away under Sharp: the row collapses to nothing (its flex gap too), then leaves
+     the accessibility tree. Without motion it just switches. */
+  .setting-fold {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  .setting-fold-inner {
+    min-block-size: 0;
+    overflow: hidden;
+    /* room for the focus ring of the cards, so the fold does not clip it */
+    padding: 3px;
+    margin: -3px;
+  }
+  .setting-fold[data-collapsed] {
+    grid-template-rows: 0fr;
+    margin-block-start: 0;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .setting-fold[data-collapsed] .setting-fold-inner {
+    padding-block: 0;
+    margin-block: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .setting-fold {
+      transition:
+        grid-template-rows var(--ok-dur-modal) var(--ok-ease-out),
+        margin-block-start var(--ok-dur-modal) var(--ok-ease-out),
+        opacity var(--ok-dur-menu) var(--ok-ease-out),
+        visibility 0s;
+    }
+    .setting-fold[data-collapsed] {
+      transition:
+        grid-template-rows var(--ok-dur-modal) var(--ok-ease-out),
+        margin-block-start var(--ok-dur-modal) var(--ok-ease-out),
+        opacity var(--ok-dur-menu) var(--ok-ease-out),
+        visibility 0s var(--ok-dur-modal);
+    }
+  }
+  .setting legend {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-block-end: 0.5rem;
+    padding: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  .color-card {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: var(--ok-radius-surface);
+    background: color-mix(in oklab, var(--muted) 45%, transparent);
+  }
+  .color-card-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+  .shade-strip {
+    display: flex;
+    block-size: 0.625rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 12%, transparent);
+  }
+  .shade-strip > i {
+    flex: 1;
+  }
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+  .opt {
     position: relative;
     cursor: pointer;
   }
-  .choice input {
+  .opt input {
     position: absolute;
     inset: 0;
     opacity: 0;
     margin: 0;
     cursor: pointer;
   }
-  .choice span {
-    display: block;
-    padding: 0.2rem 0.625rem;
-    border-radius: calc(var(--ok-radius-control) - 2px);
+  .opt-face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    block-size: 100%;
+    padding: 0.75rem 0.25rem 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: var(--ok-radius-control);
     font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
     color: var(--muted-foreground);
-    white-space: nowrap;
+    transition:
+      border-color var(--ok-dur-hover) var(--ok-ease-out),
+      background-color var(--ok-dur-hover) var(--ok-ease-out),
+      color var(--ok-dur-hover) var(--ok-ease-out);
   }
-  .choice input:checked + span {
+  .opt:hover .opt-face {
+    border-color: var(--border-strong, var(--border));
+    color: var(--foreground);
+  }
+  .opt input:checked + .opt-face {
+    border-color: var(--foreground);
     background: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--foreground);
     color: var(--foreground);
     font-weight: 600;
   }
-  .choice input:focus-visible + span {
+  /* The cards and the color boxes wear the field variant chosen here, as the fields do: outline is
+     the edge, soft a fill with no edge, bare neither. A chosen card keeps its mark in all three. */
+  .settings-sheet[data-look-variant="soft"] .opt-face {
+    border-color: transparent;
+    background: var(--muted);
+  }
+  .settings-sheet[data-look-variant="soft"] .opt:hover .opt-face {
+    border-color: transparent;
+    background: color-mix(in oklab, var(--muted), var(--foreground) 5%);
+  }
+  .settings-sheet[data-look-variant="bare"] .opt-face,
+  .settings-sheet[data-look-variant="soft"] .color-card,
+  .settings-sheet[data-look-variant="bare"] .color-card {
+    border-color: transparent;
+    background: transparent;
+  }
+  .settings-sheet[data-look-variant="bare"] .opt:hover .opt-face {
+    border-color: transparent;
+    background: var(--muted);
+  }
+  .settings-sheet[data-look-variant] .opt input:checked + .opt-face {
+    border-color: var(--foreground);
+    background: var(--accent);
+  }
+  .opt input:focus-visible + .opt-face {
     outline: var(--ok-ring-width) solid var(--ok-ring-color);
+    outline-offset: 2px;
+  }
+  .glyph-shape {
+    display: block;
+    inline-size: 1.75rem;
+    block-size: 1.25rem;
+    border: 2px solid currentColor;
+  }
+  .glyph-shape[data-shape="sharp"] {
+    border-radius: 0;
+  }
+  .glyph-shape[data-shape="rounded"] {
+    border-radius: 0.375rem;
+  }
+  .glyph-shape[data-shape="pill"] {
+    border-radius: 9999px;
+  }
+  .glyph-field {
+    display: block;
+    inline-size: 1.75rem;
+    block-size: 1.125rem;
+    border: 2px solid currentColor;
+    border-radius: 0.3125rem;
+  }
+  .glyph-field[data-variant="soft"] {
+    border-color: transparent;
+    background: color-mix(in oklab, currentColor 22%, transparent);
+  }
+  .glyph-field[data-variant="bare"] {
+    border-color: transparent;
+    border-block-end-color: currentColor;
+    border-radius: 0;
+  }
+  .glyph-field[data-depth] {
+    box-shadow: 0 4px 6px -1px color-mix(in oklab, currentColor 55%, transparent);
+  }
+  .glyph-field[data-ring] {
+    outline: 2px solid color-mix(in oklab, currentColor 30%, transparent);
     outline-offset: 1px;
   }
-  .stage-reset {
+  .glyph-corner {
+    display: block;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-block-start: 2px solid currentColor;
+    border-inline-start: 2px solid currentColor;
+    border-start-start-radius: var(--r);
+  }
+  /* The presets section: the load row, the saved list and the empty line are one stack, with the
+     same gap as the other groups. A row wears the field look chosen in the sheet, as the option
+     cards do: outline is the edge, soft a fill with no edge, bare neither. */
+  .presets {
+    gap: 0.5rem;
+    /* A rule under the section, edge to edge like the one under the actions: the section reaches
+       the sheet's sides, takes its own padding back, and keeps the same space above and below it
+       (the next group's margin is the space below). */
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    padding-block-end: 1.25rem;
+    border-block-end: 1px solid var(--border);
+  }
+  .preset-list {
+    display: grid;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .preset {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-inline-end: 0.25rem;
+    border: 1px solid var(--border);
     border-radius: var(--ok-radius-control);
-    padding: 0.25rem 0.625rem;
+    background: color-mix(in oklab, var(--input) 30%, transparent);
+    font-size: 0.8125rem;
+    transition:
+      border-color var(--ok-dur-hover) var(--ok-ease-out),
+      background-color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .preset:hover {
+    border-color: var(--border-strong, var(--border));
+  }
+  .preset[data-current] {
+    border-color: var(--foreground);
+    background: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--foreground);
+  }
+  .preset-apply {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.625rem;
+    min-inline-size: 0;
+    min-block-size: 2.5rem;
+    padding-block: 0.375rem;
+    padding-inline: 0.625rem 0.25rem;
+    border-radius: inherit;
+    color: var(--foreground);
+    text-align: start;
+    cursor: pointer;
+  }
+  .preset-dots {
+    display: inline-flex;
+    gap: 0.25rem;
+  }
+  .preset-text {
+    display: grid;
+    flex: 1;
+    min-inline-size: 0;
+    line-height: 1.25;
+  }
+  .preset-name,
+  .preset-meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .preset-name {
+    font-weight: 500;
+  }
+  .preset-meta {
+    font-size: 0.6875rem;
+    color: var(--muted-foreground);
+  }
+  .preset-mark {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+  .preset-actions {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+  .preset-empty {
+    margin: 0;
+    padding: 0.625rem 0.75rem;
+    border: 1px dashed var(--border);
+    border-radius: var(--ok-radius-control);
     font-size: 0.75rem;
     color: var(--muted-foreground);
   }
-  .stage-reset:not(:disabled):hover {
-    color: var(--foreground);
-    text-decoration: underline;
+  .preset-undo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
   }
-  .stage-reset:disabled {
-    opacity: 0.5;
+  .settings-sheet[data-look-variant="soft"] .preset {
+    border-color: transparent;
+    background: var(--muted);
+  }
+  .settings-sheet[data-look-variant="bare"] .preset {
+    border-color: transparent;
+    background: transparent;
+  }
+  .settings-sheet[data-look-variant="soft"] .preset:hover,
+  .settings-sheet[data-look-variant="bare"] .preset:hover {
+    border-color: transparent;
+    background: color-mix(in oklab, var(--muted), var(--foreground) 5%);
+  }
+  .settings-sheet[data-look-variant] .preset[data-current] {
+    border-color: var(--foreground);
+    background: var(--accent);
+  }
+  .settings-sheet[data-look-variant="soft"] .preset-empty,
+  .settings-sheet[data-look-variant="bare"] .preset-empty {
+    border-color: transparent;
+    background: var(--muted);
+  }
+  .settings-sheet[data-look-variant="bare"] .preset-empty {
+    background: transparent;
+  }
+  .preset-result {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--ok-radius-surface);
+    background: var(--card);
+    font-size: 0.8125rem;
+  }
+  .preset-result-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .preset-result-head p {
+    flex: 1;
+    margin: 0;
+  }
+  .preset-result code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .preset-command {
+    margin: 0;
+    padding: 0.5rem 0.625rem;
+    overflow-x: auto;
+    border-radius: var(--ok-radius-control);
+    background: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .preset-result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .preset-load {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .preset-load-message {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .preset-load-message[data-kind="error"] {
+    color: var(--destructive);
+  }
+  .preset-form {
+    position: sticky;
+    inset-block-start: -1rem;
+    z-index: 1;
+    margin: -1rem -1.25rem 0;
+    padding: 0.75rem 1.25rem;
+    border-block-end: 1px solid var(--border);
+    background: var(--popover);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.375rem;
   }
   .stage-canvas {
+    position: relative;
     display: grid;
     place-items: center;
+    overflow: hidden;
+    border-radius: var(--ok-radius-surface);
     min-block-size: 20rem;
     padding: 3rem 1.5rem;
-    background-color: var(--background);
-    background-image: radial-gradient(
-      circle at 1px 1px,
-      color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
-      transparent 0
-    );
-    background-size: 20px 20px;
+    /* A solid ground, the same as the source panel below it. */
+    background: var(--background);
     color: var(--foreground);
+  }
+  /* A sky or a map is the whole picture, so it reaches the canvas's edges. */
+  .stage-canvas[data-full-view] {
+    padding: 0;
+  }
+  /* The System | Custom switch of a chart preview: the series colors the chart reads (`--ok-series-N`),
+     set on the canvas. System is the theme's chart colors and Custom the colorful `default` palette;
+     tests/unit/chart-preview-colors.test.ts keeps both equal to chart-core's tables. */
+  .stage-canvas[data-chart-colors="system"] {
+    --ok-series-1: color-mix(in oklab, var(--chart-1) 62%, var(--foreground));
+    --ok-series-2: color-mix(in oklab, var(--chart-2) 66%, var(--foreground));
+    --ok-series-3: color-mix(in oklab, var(--chart-3) 74%, var(--foreground));
+    --ok-series-4: color-mix(in oklab, var(--chart-4) 74%, var(--foreground));
+    --ok-series-5: color-mix(in oklab, var(--chart-5) 62%, var(--foreground));
+  }
+  .stage-canvas[data-chart-colors="custom"] {
+    --ok-series-1: oklch(0.55 0.2 277);
+    --ok-series-2: oklch(0.66 0.125 75);
+    --ok-series-3: oklch(0.6 0.105 185);
+    --ok-series-4: oklch(0.6 0.2 15);
+    --ok-series-5: oklch(0.56 0.2 305);
+  }
+  /* A Field, a group of them or a form is full width by design. In the preview it takes a readable
+     width and sits in the middle, like the examples that set their own max width. */
+  .stage-canvas > :is([data-slot="field"], [data-slot="field-group"], fieldset, form) {
+    inline-size: 100%;
+    max-inline-size: 24rem;
+  }
+  /* A calendar fills its box by default. In the preview the box is the whole canvas, so it takes a
+     readable width, and two months side by side take twice that. */
+  .stage-canvas > [data-slot="calendar"] {
+    max-inline-size: 24rem;
+  }
+  .stage-canvas > [data-slot="calendar"]:has(table + table) {
+    max-inline-size: 44rem;
+  }
+  .stage-canvas > [data-slot="slot-picker"] {
+    max-inline-size: 40rem;
+  }
+  .stage-canvas > [data-slot="matrix"] {
+    max-inline-size: 36rem;
+  }
+  .stage-canvas > [data-slot="heatmap-chart"] {
+    max-inline-size: 52rem;
+  }
+  /* A Field, a set or a form is w-full by design, but what it holds is often narrower (a select, a
+     checkbox and its label, a short list of options). It shrinks to that, so the controls and their
+     text, not the empty space beside them, are what sit in the middle. A textarea fills its Field,
+     and a description sits in a column that has no width of its own (it only grows into the room
+     there is), so shrinking would wrap it word by word: those keep the readable width above. */
+  .stage-canvas
+    > :is([data-slot="field"], [data-slot="field-group"], fieldset, form):not(
+      :has(
+        textarea:not([aria-hidden="true"]),
+        [data-slot="field-description"],
+        [data-slot="slot-picker"]
+      )
+    ) {
+    inline-size: fit-content !important;
   }
   .stage-code {
     position: relative;
+    border-radius: var(--ok-radius-surface);
+    background: var(--background);
+    overflow: hidden;
+  }
+  .stage-code-bar {
+    display: flex;
+    align-items: center;
+    min-block-size: 3rem;
+    padding: 0.5rem;
+    padding-inline-end: 3.5rem;
+  }
+  .stage-code-chip {
+    padding: 0.3125rem 0.875rem;
+    border-radius: var(--ok-radius-control);
+    background: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  /* The third panel of a stage: the value the example holds, as JSON, under its source. */
+  .stage-outcome {
+    border-radius: var(--ok-radius-surface);
+    background: var(--background);
+    overflow: hidden;
+  }
+  /* The bar of the source: the file name and Copy sit together at the start, and the fold button
+     at the end. Copy belongs to the block below, so the block and the bar give up their boxes and
+     the parts take the cells of one grid. */
+  .stage-code {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+  }
+  .stage-code-bar,
+  .stage-code .code-block {
+    display: contents;
+  }
+  .stage-code-chip {
+    grid-area: 1 / 1;
+    margin: 0.5rem;
+  }
+  .stage-code .code-copy {
+    position: static;
+    grid-area: 1 / 2;
+  }
+  .stage-code .code-scroll {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .stage-code-toggle {
+    grid-area: 1 / 4;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    margin: 0.5rem;
+    border-radius: var(--ok-radius-control);
+    cursor: pointer;
+    color: var(--muted-foreground);
+  }
+  .stage-code-toggle:hover {
+    color: var(--foreground);
+    background: var(--muted);
+  }
+  .stage-code:not([data-folded]) .stage-outcome-chevron {
+    rotate: 180deg;
+  }
+  /* Folded, the panel is its bar: the source is out of sight. */
+  .stage-code[data-folded] :is(.code-scroll, .stage-expand),
+  .stage-code[data-folded]::after {
+    display: none;
+  }
+  /* The bar of the Outcome block is the bar of the source: the same name, the same fold button. */
+  .stage-outcome-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 3rem;
+  }
+  .stage-outcome-chevron {
+    transition: rotate var(--ok-dur-hover, 150ms) var(--ok-ease-out, ease-out);
+  }
+  .stage-outcome[data-open] .stage-outcome-chevron {
+    rotate: 180deg;
+  }
+  .stage-outcome-value {
+    display: block;
+    padding: 0.25rem 1rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+  /* The colors of the JSON are those of the code blocks (github high-contrast, light and dark). */
+  .json-key {
+    color: #024c1a;
+  }
+  .json-string {
+    color: #032563;
+  }
+  .json-literal {
+    color: #023b95;
+  }
+  .dark .json-key {
+    color: #72f088;
+  }
+  .dark .json-string {
+    color: #addcff;
+  }
+  .dark .json-literal {
+    color: #91cbff;
+  }
+  .stage-outcome-value[data-empty] {
+    font-family: inherit;
+    color: var(--muted-foreground);
   }
   .stage-code .code-block {
+    position: static;
     border: 0;
     border-radius: 0;
+    background: transparent;
+  }
+  /* Same as in the install block: the bar starts at the right on a right-to-left page and keeps
+     room for Copy at its end, so Copy takes the direction of the page. */
+  .stage-code .code-copy:lang(ar) {
+    direction: rtl;
+  }
+  .stage-code .code-copy button {
+    background: var(--muted);
+    border-radius: var(--ok-radius-control);
+  }
+  .stage-code .code-scroll {
+    padding-block-start: 0.25rem;
   }
   .stage-code[data-collapsible]:not([data-expanded]) .code-scroll {
     max-block-size: 17rem;
@@ -1025,7 +2574,7 @@
     inset-block-end: 0;
     block-size: 6rem;
     pointer-events: none;
-    background: linear-gradient(transparent, var(--code-background));
+    background: linear-gradient(transparent, var(--background));
   }
   .stage-expand {
     position: absolute;
@@ -1040,6 +2589,8 @@
     font-size: 0.8125rem;
   }
   .stage-code[data-expanded] .stage-expand {
+    grid-column: 1 / -1;
+    justify-self: center;
     position: static;
     translate: none;
     display: block;
@@ -1159,6 +2710,80 @@
     line-height: 1.6;
     color: var(--muted-foreground);
   }
+  /* Six columns, so the cards can share the width in any way a row needs: one card takes the whole
+     row, two or three share it equally, four make two rows of two, and from five on there are
+     three in a row, with the last row's one card filling it and its two cards halving it. */
+  .related-cards {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .related-cards > li {
+    grid-column: span 6;
+  }
+  @media (min-width: 40rem) {
+    .related-cards > li {
+      grid-column: span 2;
+    }
+    .related-cards[data-count="1"] > li {
+      grid-column: span 6;
+    }
+    .related-cards[data-count="2"] > li,
+    .related-cards[data-count="4"] > li {
+      grid-column: span 3;
+    }
+    .related-cards:not([data-count="1"], [data-count="4"]) > li:last-child:nth-child(3n + 1) {
+      grid-column: span 6;
+    }
+    .related-cards > li:nth-last-child(2):nth-child(3n + 1),
+    .related-cards > li:last-child:nth-child(3n + 2) {
+      grid-column: span 3;
+    }
+  }
+  .prose .related-cards > li {
+    margin: 0;
+  }
+  /* A card with its title on top and its words in a panel set into it, which takes the page's own
+     background. The radius of the panel is three quarters of the card's, so the corners
+     follow the theme's shape: sharp, rounded or pill. */
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 10rem;
+    padding: 0.5rem;
+    border-radius: var(--ok-radius-surface);
+    background: var(--card);
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  .related-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .related-card-text {
+    flex: 1;
+    padding: 0.875rem 1rem;
+    border-radius: calc(var(--ok-radius-surface) * 0.75);
+    background: var(--background);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+    transition: background-color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .related-card-text > span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .related-card:hover .related-card-text {
+    background: color-mix(in oklab, var(--background) 80%, transparent);
+  }
   .planned {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
@@ -1181,43 +2806,112 @@
 
   /* ---------- Home ---------- */
   .hero {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
-    padding: clamp(3.5rem, 8vw, 6rem) clamp(1rem, 3vw, 2rem) clamp(2.5rem, 6vw, 4rem);
+    gap: clamp(1.75rem, 4vw, 2.75rem);
+    padding: clamp(1.75rem, 4vw, 3rem) var(--site-gutter) clamp(2.5rem, 6vw, 4rem);
     text-align: center;
-    background: radial-gradient(
-      55% 70% at 50% 0%,
-      color-mix(in oklab, var(--foreground) 7%, transparent),
-      transparent
-    );
+    isolation: isolate;
   }
+  /* A grid of dots that fades out from the top. A second, stronger copy shows only around the
+     pointer, through a mask that follows --mx and --my. */
+  .hero-grid,
+  .hero-grid::after {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklab, var(--foreground) var(--dot, 14%), transparent) 1px,
+      transparent 0
+    );
+    background-size: 24px 24px;
+    background-position: center top;
+  }
+  .hero-grid {
+    inset-block-start: calc(var(--header-h) * -1);
+    z-index: -1;
+    mask-image: radial-gradient(75% 60% at 50% 0%, black, transparent);
+  }
+  .hero-grid::after {
+    content: "";
+    --dot: 60%;
+    opacity: 0;
+    mask-image: radial-gradient(15rem circle at var(--mx, 50%) var(--my, 0%), black, transparent);
+    transition: opacity 400ms var(--ok-ease-out);
+  }
+  .hero-grid[data-lit]::after {
+    opacity: 1;
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    /* The corner outside is the chip's corner plus the gap around it, so the two stay concentric. */
+    border-radius: calc(var(--ok-radius-badge) + 0.25rem);
+    background: color-mix(in oklab, var(--card) 80%, transparent);
+    backdrop-filter: blur(8px);
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    transition:
+      color var(--ok-dur-hover) var(--ok-ease-out),
+      border-color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .hero-badge:hover {
+    border-color: var(--border-strong);
+    color: var(--foreground);
+  }
+  .hero-badge svg {
+    transition: translate var(--ok-dur-menu) var(--ok-ease-out);
+  }
+  .hero-badge:hover svg {
+    translate: calc(3px * var(--ok-dir)) 0;
+  }
+  /* The count is a tinted chip in the info color, with a fine edge of it: a note, not an action. */
+  .hero-badge-count {
+    padding: 0.0625rem 0.5rem;
+    border-radius: var(--ok-radius-badge);
+    background: color-mix(in oklab, var(--info) 18%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--info) 35%, transparent);
+    color: color-mix(in oklab, var(--info) 55%, var(--foreground));
+    font-size: 0.75rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The title is one face at two weights: the claim heavy, its second half light. */
   .hero-title {
-    max-inline-size: 22ch;
-    font-size: clamp(2.25rem, 6vw, 3.75rem);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.25rem, 5.6vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
     text-wrap: balance;
   }
+  .hero-title-tail {
+    display: block;
+    font-weight: 250;
+    color: var(--muted-foreground);
+  }
   .hero-title:lang(ar) {
+    font-size: clamp(2rem, 5vw, 3.75rem);
     line-height: 1.35;
+    letter-spacing: 0;
   }
   .hero-lead {
-    max-inline-size: 38rem;
+    max-inline-size: 42rem;
     font-size: clamp(1rem, 2vw, 1.1875rem);
     line-height: 1.65;
     color: var(--muted-foreground);
     text-wrap: pretty;
-  }
-  .hero-install {
-    inline-size: min(100%, 36rem);
-  }
-  .hero-install p {
-    margin-block-start: 0.5rem;
-    font-size: 0.8125rem;
-    color: var(--muted-foreground);
   }
   .hero-actions {
     display: flex;
@@ -1231,183 +2925,295 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem 1rem;
-    margin-block-start: 0.5rem;
     font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+  .hero-works-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+  .hero-works-item svg {
+    flex: none;
     color: var(--muted-foreground);
   }
   .hero-works-list {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    color: var(--foreground);
-    font-weight: 500;
-  }
-  .home-section {
-    max-inline-size: 84rem;
-    margin-inline: auto;
-    padding-block: 3rem 0;
-    padding-inline: clamp(1rem, 3vw, 2rem);
-  }
-  .home-prose {
-    max-inline-size: 46rem;
-  }
-  .home-heading {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .home-lead {
-    margin-block: 0.5rem 1.5rem;
-    max-inline-size: 40rem;
-    color: var(--muted-foreground);
-  }
-  .tiles {
-    display: grid;
-    gap: 1rem;
-  }
-  @media (min-width: 40rem) {
-    .tiles {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 64rem) {
-    .tiles {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .tile {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-surface);
-    overflow: hidden;
-  }
-  .tile-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    border-block-end: 1px solid var(--border);
-    background: var(--muted);
-  }
-  .tile-head h3 {
-    font-size: 0.9375rem;
-    font-weight: 650;
-  }
-  .tile-stage {
-    display: grid;
-    flex: 1;
-    place-items: center;
-    min-block-size: 11rem;
-    padding: 1.5rem 1rem;
-    background-image: radial-gradient(
-      circle at 1px 1px,
-      color-mix(in oklab, var(--foreground) 12%, transparent) 1px,
-      transparent 0
-    );
-    background-size: 20px 20px;
-  }
-  .tile-caption {
-    padding: 0.75rem 1rem;
-    border-block-start: 1px solid var(--border);
-    font-size: 0.8125rem;
-    line-height: 1.6;
-    color: var(--muted-foreground);
-  }
-  .segmented {
-    display: inline-flex;
-    padding: 2px;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-control);
-    background: var(--background);
-  }
-  .segmented-wrap {
-    flex-wrap: wrap;
     justify-content: center;
-  }
-  .segmented button {
-    padding: 0.2rem 0.625rem;
-    border-radius: calc(var(--ok-radius-control) - 2px);
-    font-size: 0.75rem;
-    color: var(--muted-foreground);
-  }
-  .segmented button[aria-pressed="true"] {
-    background: var(--accent);
+    gap: 0.625rem 1.5rem;
     color: var(--foreground);
-    font-weight: 600;
-  }
-  .demo-control,
-  .demo-press {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: var(--ok-control-lg);
-    padding-inline: 1rem;
-    border-radius: var(--ok-radius-control);
-    background: var(--primary);
-    color: var(--primary-foreground);
-    font-size: 0.875rem;
     font-weight: 500;
-  }
-  .demo-press {
-    min-block-size: 2.75rem;
-    padding-inline: 1.5rem;
-    cursor: pointer;
-  }
-  .demo-surface {
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--ok-radius-surface);
-    background: var(--card);
-    font-size: 0.875rem;
-  }
-  .demo-badge {
-    padding: 0.125rem 0.75rem;
-    border-radius: var(--ok-radius-badge);
-    background: var(--muted);
-    border: 1px solid var(--border);
-    font-size: 0.75rem;
-    font-weight: 500;
-  }
-  .demo-type {
-    font-size: 1.125rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    line-height: 1.5;
-  }
-  .demo-tokens {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-surface);
-    background: var(--background);
-    color: var(--foreground);
-  }
-  .demo-track {
-    position: relative;
-    block-size: 2.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-badge);
-    background: var(--background);
-  }
-  .demo-dot {
-    position: absolute;
-    inset-block: 3px;
-    inset-inline-start: 3px;
-    inline-size: calc(2.25rem - 8px);
-    border-radius: 9999px;
-    background: var(--primary);
-    transition-property: inset-inline-start, translate;
-  }
-  .demo-dot[data-moved] {
-    inset-inline-start: calc(100% - 3px);
-    translate: calc(-100% * var(--ok-dir)) 0;
   }
 
+  /* ---------- Home: the page wears the theme ---------- */
+  /* The home page sits in one box that carries the chosen colors, shape and radius, header and
+     footer included, so the box paints the page's own background. */
+  .site-look {
+    min-block-size: 100dvh;
+    background-color: var(--background);
+    color: var(--foreground);
+    transition:
+      background-color 0.35s var(--ok-ease-out),
+      color 0.35s var(--ok-ease-out);
+  }
+  /* A chosen accent shows in the header's mark and a wash of it sits behind the hero. */
+  .site-look[data-ok-colors] .site-logo {
+    color: var(--primary);
+  }
+  .site-look .hero::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(var(--header-h) * -1);
+    inset-inline: 0;
+    block-size: 38rem;
+    z-index: -2;
+    background:
+      radial-gradient(
+        50% 60% at 30% 0%,
+        color-mix(in oklab, var(--primary) 16%, transparent),
+        transparent
+      ),
+      radial-gradient(
+        40% 50% at 75% 10%,
+        color-mix(in oklab, var(--ring) 14%, transparent),
+        transparent
+      );
+    opacity: 0;
+    transition: opacity 0.6s var(--ok-ease-out);
+    pointer-events: none;
+  }
+  .site-look[data-ok-colors] .hero::before {
+    opacity: 1;
+  }
+
+  /* ---------- Home: the wall ---------- */
+  /* Real components on the page's own surface, in twelve columns on a wide screen. */
+  .wall {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, var(--site-max));
+    text-align: start;
+  }
+  @media (min-width: 40rem) {
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wall-cell[data-span="8"] {
+      grid-column: span 2;
+    }
+  }
+  @media (min-width: 72rem) {
+    .wall {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-flow: dense;
+    }
+    .wall-cell {
+      grid-column: span 4;
+    }
+    .wall-cell[data-span="3"] {
+      grid-column: span 3;
+    }
+    .wall-cell[data-span="8"] {
+      grid-column: span 8;
+    }
+    .wall-cell[data-tall] {
+      grid-row: span 2;
+    }
+  }
+  .wall-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--ok-radius-surface) * 2);
+    background: var(--card);
+    animation: wall-rise 0.6s var(--ok-ease-out) backwards;
+    animation-delay: calc(var(--i) * 45ms);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  }
+  /* In the dark theme the card color is close to the tint of a soft field, so the cell sits a
+     step under it and a tinted track stays visible on it. */
+  .dark .wall-cell {
+    background: color-mix(in oklab, var(--card) 45%, var(--background));
+  }
+  /* The surface follows the field look: an outline draws its edge, soft has none, and bare is a
+     tint with neither edge nor shadow. Depth lifts the cell on a shadow. */
+  .site-look[data-look-variant="soft"] .wall-cell {
+    border-color: transparent;
+  }
+  .site-look[data-look-depth] .wall-cell {
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.06),
+      0 12px 32px -14px rgb(0 0 0 / 0.2);
+  }
+  .dark .site-look[data-look-depth] .wall-cell {
+    box-shadow:
+      var(--ok-lit),
+      0 1px 2px rgb(0 0 0 / 0.4),
+      0 18px 36px -16px rgb(0 0 0 / 0.9);
+  }
+  .site-look[data-look-variant="bare"] .wall-cell {
+    border-color: transparent;
+    background: color-mix(in oklab, var(--muted) 45%, transparent);
+    box-shadow: none;
+  }
+  /* A column of the cell's width, not of the example's, so an example with a width of its own
+     shrinks on a narrow phone. */
+  .wall-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    flex: 1;
+    min-block-size: 12rem;
+    padding: 2rem 1.25rem 1rem;
+  }
+  .wall-name {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.375rem;
+    margin: 0 0.75rem 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--ok-radius-control-sm);
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+  .wall-name:hover {
+    color: var(--foreground);
+  }
+  .wall-name svg {
+    transition: translate var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .wall-name:dir(rtl) svg {
+    scale: -1 1;
+  }
+  @keyframes wall-rise {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+
+  /* ---------- Home: the closing block ---------- */
+  /* The page's own heading and paragraph, centered, then one line to copy and two ways on. */
+  .home-section.home-prose {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    max-inline-size: 46rem;
+    text-align: center;
+  }
+  .home-prose .prose > h2 {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .home-prose .prose > h2:lang(ar) {
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+  .home-prose .prose > p {
+    margin: 0;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
+  .install-line {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-inline-size: 100%;
+    padding-block: 0.375rem;
+    padding-inline: 1rem 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: var(--ok-radius-surface);
+    background: var(--card);
+    text-align: start;
+  }
+  .install-line code {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.8125rem;
+  }
+  .install-copy {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--ok-radius-control-sm);
+    color: var(--muted-foreground);
+    cursor: pointer;
+  }
+  .install-copy:hover {
+    color: var(--foreground);
+  }
+
+  /* ---------- Home: sections ---------- */
+  /* The chips close the wall: the same width as its grid, with no rules around them. */
+  .home-band {
+    inline-size: min(100%, var(--site-max));
+    margin-inline: auto;
+    overflow: hidden;
+  }
+  .home-chip {
+    display: inline-flex;
+    align-items: center;
+    block-size: 2.5rem;
+    padding-inline: 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: var(--ok-radius-badge);
+    background: var(--card);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    transition:
+      color var(--ok-dur-hover) var(--ok-ease-out),
+      border-color var(--ok-dur-hover) var(--ok-ease-out),
+      background-color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .home-chip:hover {
+    border-color: var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .home-section {
+    max-inline-size: var(--site-max);
+    margin-inline: auto;
+    padding-block: clamp(3.5rem, 8vw, 6rem) 0;
+    padding-inline: var(--site-gutter);
+  }
+  .home-heading {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .home-heading:lang(ar) {
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+  .home-lead {
+    margin-block: 0.75rem 2rem;
+    max-inline-size: 40rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
   /* ---------- Not found ---------- */
   .not-found {
     display: flex;
@@ -1441,5 +3247,939 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem 1.5rem;
+  }
+
+  /* ---------- Create ---------- */
+  /* One system for the page. Surfaces: the page, then the frame of the preview (an edge, and the
+     canvas inside it); the choices sit on the page itself with one hairline between them and the
+     preview. Controls: the library's own, at its small height (--ok-control-sm) in the bars, and
+     one radius for each kind (--ok-radius-control-sm, --ok-radius-surface). Type: 1rem for the
+     title, 0.875rem for body, 0.75rem for labels and notes. Space: 0.5, 1, 1.5rem. A chosen option
+     is drawn one way, a dark edge on the accent fill, for cards and colors alike. */
+  .create {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: calc(100dvh - var(--header-h));
+  }
+  /* The Customize bar is the docked bar of the Colors page (.docked-bar, shared), with the choices
+     of the look in one row. Below the bar's breakpoint it is replaced by the sheet the Customize
+     button opens, which is the same surface drawn upright. */
+  .create {
+    --create-radius: var(--ok-radius-surface-lg);
+  }
+  :root:has(.site-header[data-ok-shape="pill"]) .create {
+    --create-radius: calc(var(--header-h) / 2);
+  }
+  .create .create-dock {
+    display: none;
+    column-gap: 0.5rem;
+  }
+  @media (min-width: 64rem) {
+    .create .create-dock {
+      display: flex;
+    }
+  }
+  .sheet.create-sheet {
+    box-sizing: border-box;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: color-mix(in oklab, var(--card) 92%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: var(--shadow-md);
+    margin-inline: 0.5rem auto;
+    margin-block: 0.5rem;
+    inline-size: min(22rem, calc(100vw - 1rem));
+    block-size: calc(100dvh - 1rem);
+    max-block-size: none;
+    padding: 0;
+    border-radius: var(--create-radius);
+  }
+  .sheet.create-sheet[open] {
+    display: flex;
+    animation-name: sheet-in-start;
+  }
+  @keyframes sheet-in-start {
+    from {
+      translate: calc(-100% * var(--ok-dir)) 0;
+    }
+  }
+  /* The groups of the bar: each is one compact control, with a short rule between groups like the
+     one between the families of the Colors toolbar. The radius folds away under Sharp. */
+  /* Where the row has no room for all of it, it scrolls sideways, like the Colors toolbar on a phone. */
+  @media (max-width: 89.999rem) {
+    .create .create-dock {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .create .create-dock > * {
+      flex: none;
+    }
+  }
+  .dock-group {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .dock-group + .dock-group {
+    padding-inline-start: 0.5rem;
+    border-inline-start: 1px solid var(--border);
+  }
+  .dock-group [role="radiogroup"] {
+    inline-size: auto;
+  }
+  .dock-mark {
+    display: inline-flex;
+    color: var(--muted-foreground);
+  }
+  /* The radius folds away under Sharp by animating its width from its full size, which is far more
+     than the four steps need, so the fold never clips a step. */
+  .dock-fold {
+    overflow: clip;
+    max-inline-size: 20rem;
+    white-space: nowrap;
+  }
+  .dock-fold[data-collapsed] {
+    max-inline-size: 0;
+    padding-inline-start: 0;
+    border-inline-start-width: 0;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .dock-fold[data-collapsed] + .dock-group {
+    border-inline-start-width: 0;
+    padding-inline-start: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dock-fold {
+      transition:
+        max-inline-size var(--ok-dur-modal) var(--ok-ease-out),
+        opacity var(--ok-dur-menu) var(--ok-ease-out),
+        visibility 0s;
+    }
+    .dock-fold[data-collapsed] {
+      transition:
+        max-inline-size var(--ok-dur-modal) var(--ok-ease-out),
+        opacity var(--ok-dur-menu) var(--ok-ease-out),
+        visibility 0s var(--ok-dur-modal);
+    }
+  }
+  .dock-end {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.125rem;
+    margin-inline-start: auto;
+  }
+  /* A color of the bar: a combobox with its edit button beside it while the color is your own. */
+  .dock-combo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+  }
+  .cp-own {
+    display: grid;
+    gap: 0.75rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--border);
+  }
+  .cp-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0.5rem 0.5rem 1rem;
+  }
+  .cp-title {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .cp-title .settings-note {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .cp-scroll {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.5rem 1rem 1.5rem;
+    border-block-start: 1px solid var(--border);
+  }
+  .cp-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .cp-body > .setting-fold[data-collapsed] {
+    margin-block-start: -1.25rem;
+  }
+  .cp-group {
+    display: grid;
+    gap: 0.5rem;
+    min-inline-size: 0;
+  }
+  /* The row of a group: quiet. Its reset button is there only while the choice differs, and the
+     row keeps its height, so nothing moves when it comes and goes. */
+  .cp-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--ok-control-xs);
+  }
+  .cp-label h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  /* The pictures sit small inside the compact segmented controls: one icon box, 14 by 12px, for
+     the variant, the shape and the radius, in the bar and in the sheet. */
+  :is(.cp-group, .dock-group) {
+    --seg-icon-w: 0.875rem;
+    --seg-icon-h: 0.75rem;
+  }
+  :is(.cp-group, .dock-group) .glyph-shape,
+  :is(.cp-group, .dock-group) .glyph-field {
+    inline-size: var(--seg-icon-w);
+    block-size: var(--seg-icon-h);
+    border-width: 1.5px;
+    margin-inline-end: 0.375rem;
+  }
+  :is(.cp-group, .dock-group) .glyph-shape[data-shape="rounded"] {
+    border-radius: 0.25rem;
+  }
+  :is(.cp-group, .dock-group) .glyph-field {
+    border-radius: 0.1875rem;
+  }
+  :is(.cp-group, .dock-group) .glyph-field[data-variant="soft"] {
+    border-color: transparent;
+  }
+  :is(.cp-group, .dock-group) .glyph-field[data-variant="bare"] {
+    border-radius: 0;
+  }
+  :is(.cp-group, .dock-group) .glyph-corner {
+    inline-size: var(--seg-icon-w);
+    block-size: var(--seg-icon-h);
+    border-width: 1.5px;
+    border-start-start-radius: calc(var(--r) * 0.43);
+  }
+  /* The colors: dot chips of the toolbar's families, wrapping rows, the chosen one drawn the way the
+     toolbar draws its current family. */
+  .cp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .cp-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-block-size: var(--ok-control-sm);
+    padding-inline: 0.5rem;
+    border-radius: var(--ok-radius-control);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .cp-chip:hover {
+    color: var(--foreground);
+  }
+  .cp-chip[data-checked] {
+    background: var(--accent);
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .cp-chip input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .cp-chip:has(input:focus-visible) {
+    outline: var(--ok-ring-width) solid var(--ok-ring-color);
+    outline-offset: 1px;
+  }
+  .cp-dot {
+    flex: none;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 14%, transparent);
+  }
+  .dock-combo-dot {
+    position: absolute;
+    inset-inline-start: 0.625rem;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .cp-popover {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: 16rem;
+  }
+  .create-foot {
+    margin-block-start: 1.25rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--border);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+  .own-color-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+  .own-field {
+    display: grid;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+  .own-grow {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .create-hue,
+  .create-amount {
+    appearance: none;
+    inline-size: 100%;
+    block-size: 0.5rem;
+    margin-block: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--muted);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 14%, transparent);
+    cursor: pointer;
+  }
+  .create-hue::-webkit-slider-thumb,
+  .create-amount::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border: 2px solid var(--foreground);
+    border-radius: 9999px;
+    background: var(--background);
+  }
+  .create-hue::-moz-range-thumb,
+  .create-amount::-moz-range-thumb {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border: 2px solid var(--foreground);
+    border-radius: 9999px;
+    background: var(--background);
+  }
+  .create-picker {
+    inline-size: 4rem;
+    block-size: 2.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--ok-radius-control);
+    background: transparent;
+    cursor: pointer;
+  }
+  .create-note {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+  .create-note[hidden] {
+    display: none;
+  }
+  /* Whatever the page scrolls to (the preview, a focused control) stops below both docked bars. */
+  .create-main,
+  .create-main :where(a, button, input, select, textarea, [id], [tabindex]) {
+    scroll-margin-block-start: calc(var(--dock-2-bottom, var(--header-h)) + 1rem);
+  }
+  .create-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    /* A touch screen grows each button's hit area past its edge; that is not page width. */
+    overflow-x: clip;
+    gap: 1rem;
+    min-inline-size: 0;
+    padding: 0.5rem clamp(1rem, 3vw, 2.5rem) 2rem;
+    outline: none;
+  }
+  @media (max-width: 47.999rem) {
+    .create-main {
+      padding: 0.5rem 0.75rem 1.5rem;
+    }
+  }
+  /* The preview never grows past the width of the bar, and sits in the middle of the room. */
+  .create-main > * {
+    inline-size: 100%;
+    max-inline-size: 100rem;
+    margin-inline: auto;
+  }
+  /* The bar above the frame: the title, the preset code, the install command and the actions, in
+     one row that wraps when the room is short. */
+  .create-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .create-title {
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+  .create-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+  }
+  .create-bar-command {
+    flex: 1 1 24rem;
+  }
+  .create-actions {
+    margin-inline-start: auto;
+  }
+  /* Where the Customize bar is gone, its button comes first after the title, so it is in reach
+     without scrolling the row sideways. */
+  @media (max-width: 63.999rem) {
+    .create-bar .create-title {
+      order: -2;
+    }
+    .create-bar .create-actions {
+      order: -1;
+      margin-inline-start: 0;
+    }
+  }
+  .create-chip {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--ok-control-sm);
+    padding-inline: 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: var(--ok-radius-control-sm);
+    background: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .create-command {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  /* The frame is the hero: its own bar on the top edge (the screen, and how it is shown), and the
+     canvas under it. On a wide window the canvas fills the frame; for a tablet or a phone it is a
+     screen of that width in the middle of a quiet tray. */
+  .create-frame {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--ok-radius-surface);
+    background: var(--background);
+  }
+  .create-frame[data-ready="false"] {
+    opacity: 0;
+  }
+  .create-frame-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-block-end: 1px solid var(--border);
+  }
+  .create-scenes {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .create-switches {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .create-widths {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .create-widths {
+      display: flex;
+    }
+  }
+  .create-canvas {
+    container-type: inline-size;
+    inline-size: 100%;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  @media (min-width: 64rem) {
+    .create-stage:not([data-device="desktop"]) {
+      padding: 1.5rem;
+      background: var(--muted);
+    }
+    .create-stage:not([data-device="desktop"]) .create-canvas {
+      margin-inline: auto;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--ok-radius-surface);
+    }
+    .create-stage[data-device="tablet"] .create-canvas {
+      max-inline-size: 48rem;
+    }
+    .create-stage[data-device="mobile"] .create-canvas {
+      max-inline-size: 24rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .create-canvas {
+      transition: max-inline-size var(--ok-dur-modal) var(--ok-ease-out);
+    }
+  }
+  .create-loading {
+    min-block-size: 46rem;
+  }
+}
+
+/* ---------- Colors: the palette of Tailwind as a page of its own ---------- */
+/* The page has the header of Create (a title and one line), then one toolbar, then two parts (the
+   neutrals, the colors) with one palette to a row. The toolbar is the plain toolbar of the page at
+   the top; once it sticks it docks under the floating site header: the same width and inset, a
+   radius on its bottom corners only, its top edge tucked behind the header's, a shadow below it,
+   and a layer under the header's (z-index). Spacing is on one scale (0.5, 1, 1.5, 2rem); the type
+   is 1.125rem for the title, 0.875rem for a name and 0.75rem for notes, so it reads with Create. */
+@layer components {
+  .colors {
+    --colors-gutter: clamp(1rem, 3vw, 2.5rem);
+    --colors-radius: var(--ok-radius-surface-lg);
+    padding-block: 1.5rem 3rem;
+  }
+  /* A pill header has a pill's radius, and the toolbar under it follows it. */
+  :root:has(.site-header[data-ok-shape="pill"]) .colors {
+    --colors-radius: calc(var(--header-h) / 2);
+  }
+  .colors-header,
+  .colors-main {
+    max-inline-size: 100rem;
+    margin-inline: auto;
+    padding-inline: var(--colors-gutter);
+  }
+  .colors-header {
+    display: grid;
+    gap: 0.25rem;
+    padding-block-end: 1rem;
+  }
+  .colors-title {
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+  .colors-note {
+    max-inline-size: 46rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+  .colors-main.prose {
+    margin-block-start: 0;
+  }
+  /* A part is a heading, one line, then its palettes. The one rule between parts is the heading's. */
+  .colors-main.prose h2:not([data-slot]) {
+    margin-block-start: 2.5rem;
+    padding-block-start: 1.5rem;
+    font-size: 1.125rem;
+  }
+  .colors-main.prose > h2:first-child {
+    margin-block-start: 1rem;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+  .colors-main.prose h2 + p {
+    margin-block-start: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+  .colors-main.prose h2 + p + .colors-grid {
+    margin-block-start: 1.5rem;
+  }
+
+  /* The docked bar, shared by the toolbar of the Colors page and the Customize bar of the Create
+     page: one row of controls (wrapping, and on a phone scrolling sideways). At rest it is as wide
+     as the page's content with no ground; stuck, it is the width of the header bar and hangs from
+     under it. */
+  .docked-bar {
+    --dock-gutter: clamp(1rem, 3vw, 2.5rem);
+    --dock-radius: var(--ok-radius-surface-lg);
+    --dock-tuck: var(--dock-radius);
+    position: sticky;
+    inset-block-start: calc(var(--header-h) - var(--dock-tuck));
+    z-index: 30;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    inline-size: 100%;
+    max-inline-size: min(100%, 100rem);
+    margin-inline: auto;
+    padding-block: 0.5rem;
+    padding-inline: var(--dock-gutter);
+    border: 1px solid transparent;
+    border-block-start-width: 0;
+    border-radius: 0;
+    background: color-mix(in oklab, var(--card) 0%, transparent);
+    backdrop-filter: blur(0px) saturate(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  :root:has(.site-header[data-ok-shape="pill"]) .docked-bar {
+    --dock-radius: calc(var(--header-h) / 2);
+  }
+  .docked-bar[data-stuck] {
+    max-inline-size: min(100% - 1rem, var(--site-max));
+    padding-block-start: calc(var(--dock-tuck) + 0.5rem);
+    padding-inline: 0.75rem;
+    /* The extra height is the part behind the header, so nothing below it moves. */
+    margin-block-end: calc(var(--dock-tuck) * -1);
+    border-color: var(--border);
+    border-block-start-width: 0;
+    border-end-start-radius: var(--dock-radius);
+    border-end-end-radius: var(--dock-radius);
+    background: color-mix(in oklab, var(--card) 92%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: var(--shadow-md);
+  }
+  /* A second bar docks under the first: it sticks at the lower edge of the first bar (the page sets
+     --dock-1-bottom from its measured height), a few pixels narrower each side, a step lower in
+     elevation with a softer shadow, and behind it, so the first bar's lower edge hides its top. The
+     header, the first bar and this one read as three decks, front to back. */
+  .docked-bar[data-layer="2"] {
+    inset-block-start: calc(var(--dock-1-bottom, var(--header-h)) - var(--dock-tuck));
+    z-index: 29;
+  }
+  .docked-bar[data-layer="2"][data-stuck] {
+    max-inline-size: min(100% - 1.5rem, var(--site-max));
+    padding-inline: 1rem;
+    background: color-mix(in oklab, var(--card) 80%, var(--background));
+    box-shadow: var(--shadow-sm);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .docked-bar {
+      transition-property:
+        max-inline-size, padding-block-start, padding-inline, margin-block-end, border-color,
+        border-radius, background-color, backdrop-filter, box-shadow;
+      transition-duration: var(--ok-dur-modal);
+      transition-timing-function: var(--ok-ease-out);
+    }
+  }
+  @media (max-width: 39.999rem) {
+    .docked-bar {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .docked-bar > * {
+      flex: none;
+    }
+    .colors-bar .colors-jump {
+      flex: none;
+    }
+    .colors-bar .colors-jump-scroll {
+      overflow: visible;
+      inline-size: max-content;
+    }
+  }
+  .colors-formats {
+    flex: none;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+  .colors-hint {
+    flex: none;
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+  @media (max-width: 99.999rem) {
+    .colors-hint {
+      display: none;
+    }
+  }
+
+  /* The families: a row that scrolls on its own, inside the toolbar. */
+  .colors-jump {
+    display: flex;
+    flex: 1 1 18rem;
+    min-inline-size: 0;
+  }
+  .colors-jump-scroll {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    inline-size: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .colors-jump-group {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Between the groups there is a short rule, not a heading: the families name themselves. */
+  .colors-jump-group + .colors-jump-group {
+    padding-inline-start: 0.75rem;
+    border-inline-start: 1px solid var(--border);
+  }
+  .colors-jump-link {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-block-size: var(--ok-control-sm);
+    padding-inline: 0.5rem;
+    border-radius: var(--ok-radius-control);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .colors-jump-link:hover,
+  .colors-jump-link[aria-current] {
+    color: var(--foreground);
+  }
+  .colors-jump-link[aria-current] {
+    background: var(--accent);
+    font-weight: 600;
+  }
+  .colors-jump-dot {
+    flex: none;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 14%, transparent);
+  }
+
+  .colors-toast {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 1.5rem;
+    z-index: 60;
+    inline-size: fit-content;
+    max-inline-size: calc(100vw - 2rem);
+    margin-inline: auto;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.875rem;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    translate: 0 0.5rem;
+    transition:
+      opacity var(--ok-dur-hover) var(--ok-ease-out),
+      translate var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .colors-toast[data-open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .colors-toast[data-ok="false"] {
+    background: var(--danger);
+    color: var(--background);
+  }
+
+  /* The palettes: one to a row, full width, parted by a hairline. */
+  .colors-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .colors-palette {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    padding-block: 1rem;
+    border-block-end: 1px solid var(--border);
+    scroll-margin-block-start: calc(var(--header-h) + 4.5rem);
+  }
+  .colors-palette:last-child {
+    border-block-end: 0;
+  }
+  /* The name and its copy button are one row, side by side. */
+  .colors-main .colors-palette-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .colors-main .colors-palette-head > *,
+  .colors-main .colors-palette-head h3 {
+    margin: 0 !important;
+  }
+  .colors-main .colors-palette-head h3 {
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+  .colors-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-block-size: var(--ok-control-sm);
+    padding-inline: 0.5rem;
+    border-radius: var(--ok-radius-control);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    cursor: pointer;
+  }
+  .colors-copy:hover {
+    color: var(--foreground);
+  }
+  .colors-main ul.colors-swatches {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.5rem 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* The prose's own spacing between list items does not apply to a grid of swatches. */
+  .colors-main ul.colors-swatches > li,
+  .colors-main ul.colors-swatches > li + li {
+    margin: 0 !important;
+    padding: 0;
+  }
+  @media (min-width: 40rem) {
+    .colors-main ul.colors-swatches {
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+  }
+  /* A swatch is a tile with its step under it, so the number never sits on the color. */
+  .colors-swatch {
+    display: grid;
+    gap: 0.25rem;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .colors-chip {
+    display: grid;
+    place-items: center;
+    block-size: 3rem;
+    border-radius: var(--ok-radius-control);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 12%, transparent);
+    transition: scale var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .colors-chip[data-text="white"] {
+    color: oklch(1 0 0);
+  }
+  .colors-chip[data-text="black"] {
+    color: oklch(0 0 0);
+  }
+  .colors-step {
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-align: center;
+    color: var(--muted-foreground);
+  }
+  .colors-swatch:hover .colors-chip {
+    scale: 1.06;
+  }
+  .colors-swatch:active .colors-chip {
+    scale: 0.96;
+  }
+  .colors-swatch[data-active] .colors-step {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .colors-swatch[data-copied] .colors-chip {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+  /* The readout is one row of a fixed height: the name and the value at the start, the two WCAG
+     badges at the end. On a narrow width the badges drop to a second row, together, and the height
+     is that of two rows, so a color that reads longer moves nothing. */
+  .colors-readout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    min-block-size: 3.25rem;
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+  @media (min-width: 48rem) {
+    .colors-readout {
+      flex-wrap: nowrap;
+      block-size: 1.75rem;
+      min-block-size: 0;
+    }
+  }
+  .colors-readout-text {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .colors-readout-name {
+    flex: none;
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+  .colors-readout-value {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--font-mono);
+  }
+  .colors-readout-badges {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
+  }
+  .colors-badge {
+    gap: 0.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .colors-chip,
+    .colors-toast {
+      transition: none;
+    }
+    .colors-swatch:hover .colors-chip,
+    .colors-swatch:active .colors-chip {
+      scale: 1;
+    }
   }
 }

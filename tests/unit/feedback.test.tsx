@@ -25,11 +25,12 @@ function capture(wrap: (probe: React.ReactElement) => React.ReactElement): EmitF
 }
 
 describe("feedback", () => {
-  test("the ten events", () => {
+  test("the eleven events", () => {
     expect([...FEEDBACK_EVENTS]).toEqual([
       "press",
       "toggle",
       "select",
+      "drag",
       "open",
       "close",
       "success",

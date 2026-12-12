@@ -1,0 +1,151 @@
+---
+title: useChart
+description: "useChart هو الخطّاف الذي يمنح جزءًا تكتبه داخل رسم OKUI بياناته ومقاييسه وحجمه واتجاهه وسلاسله."
+kind: component
+group: components
+category: charts
+order: 18
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/use-chart-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/chart-utilities
+---
+
+## الاستخدام {/* #usage */}
+
+جزء الرسم مكوّن تضعه بين أبنائه. يقرأ `useChart` ما حسبه الرسم، ويرسم `ChartPortal` في إحدى طبقاته. وكلاهما من `chart.tsx`.
+
+```tsx
+import { ChartPortal, useChart } from "@/components/okui/chart";
+
+function TargetLine({ value }: { value: number }) {
+  const { yScales, innerWidth, ready } = useChart();
+  if (!ready) return null;
+  const y = yScales["start"]!(value);
+  return (
+    <ChartPortal slot="overlay">
+      <line x1={0} x2={innerWidth} y1={y} y2={y} stroke="var(--foreground)" />
+    </ChartPortal>
+  );
+}
+```
+
+ويعمل داخل `Chart` والرسوم المبنية عليه، مثل [الرسم البياني الخطي](/docs/components/line-chart) و[الرسم المساحي](/docs/components/area-chart). وخارجها يرمي الخطأ `useChart must be used inside a chart.`. أما [الرسم الشريطي](/docs/components/bar-chart) فليس مبنيًا عليه: ارسم فوقه بخاصية `overlay`.
+
+وما يُرجعه `useChart` لا يتغير مع حركة المؤشر، فلا يُعاد رسم الجزء مع كل حركة. اقرأ النقطة النشطة بـ `useActivePoint` أو `useChartActive`، وفي موضع رسمها وحده.
+
+## أمثلة {/* #examples */}
+
+### قراءة النقطة النشطة {/* #example-hover */}
+
+يعطي `useActivePoint` نقطة المؤشر أو لوحة المفاتيح، بموضعها وصفوفها. ويحوّل `inline` قيمة x فيها إلى إزاحة على المحور المنطقي لطبقة HTML.
+
+<ComponentPreview name="chart/use-chart-hover" />
+
+### مواضع الأشرطة {/* #example-bars */}
+
+يمرّر الرسم الشريطي إلى `overlay` موضع كل شريط والفئة النشطة.
+
+<ComponentPreview name="chart/use-chart-bars" />
+
+### المقاييس {/* #example-scales */}
+
+يحوّل `xScale` و`yScales` التاريخ والقيمة إلى بكسلات في منطقة الرسم. ويطلب `useChartExtent` أن يبلغ المحور القيمة.
+
+<ComponentPreview name="chart/use-chart-scales" />
+
+## مرجع الواجهة {/* #api */}
+
+### البيانات والسلاسل {/* #api-data */}
+
+<PropsTable>
+
+| Value                        | Type                                                 | Description                                                                                                                     |
+| ---------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `data`                       | `Record<string, unknown>[]`                          | صفوف الرسم.                                                                                                                     |
+| `xKey`, `xKind`, `xValues`   | `string`, `"time" \| "linear" \| "band"`, `XValue[]` | مفتاح قيمة x ونوع المحور وقيمة كل صف.                                                                                           |
+| `series`, `allSeries`        | `ChartSeries[]`                                      | السلاسل الظاهرة، وكل السلاسل مع المخفية. ولكل منها `dataKey` و`label` و`color` و`kind` و`yAxisId` و`stackId` و`marker` و`dash`. |
+| `hiddenKeys`, `toggleSeries` | `ReadonlySet<string>`, `(dataKey, visible?) => void` | السلاسل المخفية، وإخفاء إحداها أو إظهارها.                                                                                      |
+| `columns`                    | `Record<string, (number \| null)[]>`                 | قيم كل سلسلة.                                                                                                                   |
+| `plotted`, `stackMode`       | `Record<string, { top, base }>`, `StackMode`         | ما تُرسم منه كل سلسلة بعد حساب التكديس.                                                                                          |
+| `pointAt`                    | `(index) => ChartPoint \| null`                      | صف بوصفه نقطة، مع صفوف قيمه.                                                                                                    |
+
+</PropsTable>
+
+### الحجم والمقاييس {/* #api-size */}
+
+<PropsTable>
+
+| Value                       | Type                               | Description                                                                        |
+| --------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------- |
+| `width`, `height`           | `number`                           | حجم الرسم بالبكسل.                                                                 |
+| `innerWidth`, `innerHeight` | `number`                           | حجم منطقة الرسم.                                                                   |
+| `margin`                    | `{ top, end, bottom, start }`      | المسافة حول منطقة الرسم بالجهات المنطقية، مع ما أخذته المحاور.                     |
+| `box`                       | `{ x, y }`                         | يسار منطقة الرسم وأعلاها داخل الرسم، بالبكسل الفعلي.                               |
+| `positions`                 | `number[]`                         | قيمة x لكل صف من الحافة اليسرى لمنطقة الرسم، وهي معكوسة أصلًا في الاتجاه من اليمين. |
+| `xScale`                    | `ScaleTime \| ScaleLinear \| null` | مقياس محور x المتصل، و`null` للفئات.                                               |
+| `band`, `bandwidth`         | `ScaleBand \| null`, `number`      | خانات محور الفئات.                                                                 |
+| `yScales`                   | `Record<string, ScaleLinear>`      | مقياس لكل معرّف محور، مثل `start` و`end`.                                           |
+| `yDomains`, `yTargets`      | `Record<string, [number, number]>` | المدى الذي يعرضه كل مقياس الآن، والمدى الذي ينتقل إليه.                            |
+| `xSpan`                     | `number`                           | طول محور x المتصل، بالمللي ثانية أو الوحدات.                                       |
+
+</PropsTable>
+
+### الاتجاه والنص والحالة {/* #api-state */}
+
+<PropsTable>
+
+| Value                        | Type                                    | Description                                                            |
+| ---------------------------- | --------------------------------------- | ---------------------------------------------------------------------- |
+| `dir`, `rtl`                 | `"ltr" \| "rtl"`, `boolean`             | اتجاه جريان الرسم.                                                     |
+| `inline`                     | `(x) => number`                         | تحوّل x فعلية في منطقة الرسم إلى إزاحة `inset-inline-start` داخل الرسم. |
+| `formatX`                    | `(value, "tick" \| "label") => string`  | قيمة x كما يكتبها الرسم.                                               |
+| `formatValue`                | `(value, dataKey?) => string`           | القيمة كما يكتبها الرسم.                                               |
+| `tag`, `formatters`          | `string`, `Formatters`                  | وسم اللغة ومنسّقات الأعداد والتواريخ والقوائم.                          |
+| `palette`, `colors`          | `ChartPalette`, `string[] \| undefined` | مصدر ألوان السلاسل الافتراضية.                                         |
+| `ready`                      | `boolean`                               | توجد صفوف والرسم ليس قيد التحميل.                                      |
+| `status`, `loading`, `phase` | `string`, `boolean`, `LoadPhase`        | موضع الرسم بين التحميل والجاهزية.                                      |
+| `animate`, `revealed`        | `boolean`                               | هل تدخل السلاسل بحركة، وهل بدأت.                                       |
+| `slots`                      | `object`                                | عنصر الطبقة لكل `ChartSlot`. ويستعملها `ChartPortal` عنك.              |
+
+</PropsTable>
+
+ويحمل السياق أيضًا ما تستعمله الأجزاء المدمجة لتعريف الرسم بنفسها (`registerSeries` و`registerExtent` و`registerInset` و`registerPill` و`registerTint` و`registerRange` و`registerNotes` و`store`). والأولى أن تستعمل الخطافات أدناه.
+
+### خطافات أخرى {/* #api-hooks */}
+
+<PropsTable>
+
+| Hook                               | Returns                     | Description                                                       |
+| ---------------------------------- | --------------------------- | ----------------------------------------------------------------- |
+| `useActivePoint()`                 | `ChartPoint \| null`        | النقطة النشطة وصفوفها.                                            |
+| `useChartActive()`                 | `{ index, source } \| null` | الصف النشط، من المؤشر أو لوحة المفاتيح.                           |
+| `useChartPointer()`                | `{ x, y } \| null`          | موضع المؤشر بالبكسل من يسار منطقة الرسم وأعلاها.                  |
+| `useChartSelection()`              | `ChartSelection \| null`    | المدى المحدد في رسم `selectable`.                                 |
+| `useChartFocusKey()`               | `string \| null`            | السلسلة التي يبرزها عنصر المفتاح.                                 |
+| `useSeries(input)`                 | `ChartSeries \| null`       | يسجّل سلسلة، فيكون لها لون ومحور وعنصر في المفتاح وعمود في الجدول. |
+| `useChartExtent(extent, yAxisId?)` | `void`                      | يطلب أن يبلغ المحور y المدى `{ low, high }`.                      |
+| `useXTicks(count?, mode?)`         | `{ x, label, index? }[]`    | المواضع التي يسمّيها المحور x.                                     |
+
+</PropsTable>
+
+### ChartPortal و ChartAnchor {/* #api-layers */}
+
+يأخذ `ChartPortal` خاصية `slot`. و`grid` و`series` و`overlay` مجموعات SVG أصلها أعلى يسار منطقة الرسم، وتُرسم بهذا الترتيب، وتكشف حركة الدخول طبقة `series`. أما `html` فطبقة فوق الرسم كله، توضع فيها العناصر بـ `inline()` و`box.y`، و`legend-top` و`legend-bottom` خارج منطقة الرسم. ولا تستقبل طبقات SVG أحداث المؤشر، فضع ما يُضغط في `html` مع `pointer-events-auto`.
+
+ويضع `ChartAnchor` تسمية في طبقة HTML بـ `inline` و`top` و`align` (`start` أو `center` أو `end`)، فتتمدد في الجهة الصحيحة في الاتجاهين.
+
+## الإتاحة {/* #accessibility */}
+
+- الجزء الذي ترسمه لا يراه قارئ الشاشة ما لم تعطه نصًا خاصًا، وطبقات SVG داخل رسم مخفي بـ `aria-hidden`.
+- علّم المؤشر الذي يكرر النقطة النشطة بـ `aria-hidden`، فالرسم يعلن تلك النقطة أصلًا.
+- واذكر أي معلومة جديدة، مثل هدف، في `description` الرسم أو في البيانات لتصل إلى الملخص والجدول.
+- وإذا كان لجزئك حركة فأوقفها لمن يطلب تقليلها.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+`positions` والمقاييس وموضع المؤشر بكسلات فعلية معكوسة أصلًا، فلا يحتاج رسم SVG المبني عليها إلى شيء. وفي طبقة HTML ضع العناصر بـ `inline()` و`inset-inline-start` أو بـ `ChartAnchor`، واستعمل الأصناف المنطقية للتباعد.

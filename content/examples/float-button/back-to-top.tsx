@@ -1,0 +1,37 @@
+"use client";
+
+import { ArrowUp01Icon } from "@hugeicons/core-free-icons";
+import { useRef } from "react";
+
+import { FloatButton } from "@/components/okui/float-button";
+import { Icon } from "@/components/okui/icon";
+import { useFloatScroll } from "@/hooks/okui/use-float-scroll";
+
+// useFloatScroll answers whether the element has scrolled past 80px, so the button shows only then.
+export default function ButtonFloatBackToTopExample() {
+  const scroller = useRef<HTMLDivElement>(null);
+  const scrolled = useFloatScroll(scroller);
+
+  return (
+    <div className="relative h-72 w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
+      <div ref={scroller} className="h-full overflow-auto p-4">
+        <div className="flex flex-col gap-4">
+          {Array.from({ length: 24 }, (_, index) => (
+            <p key={index} className="text-sm text-muted-foreground">
+              Paragraph {index + 1}
+            </p>
+          ))}
+        </div>
+      </div>
+      <FloatButton
+        anchor="container"
+        variant="outline"
+        visible={scrolled}
+        aria-label="Back to top"
+        onClick={() => scroller.current?.scrollTo({ top: 0, behavior: "smooth" })}
+      >
+        <Icon icon={ArrowUp01Icon} />
+      </FloatButton>
+    </div>
+  );
+}

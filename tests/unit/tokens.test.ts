@@ -51,6 +51,11 @@ describe("motion parity: CSS tokens equal motion.ts", () => {
     expect(ms("draw")).toBe(DURATION_MS.draw);
     expect(ms("nudge")).toBe(DURATION_MS.nudge);
     expect(ms("switch")).toBe(DURATION_MS.switch);
+    expect(ms("check")).toBe(DURATION_MS.check);
+    expect(ms("flash")).toBe(DURATION_MS.flash);
+    expect(ms("morph")).toBe(DURATION_MS.morph);
+    expect(ms("morph-out")).toBe(DURATION_MS.morphOut);
+    expect(ms("morph-delay")).toBe(DURATION_MS.morphDelay);
   });
 
   test("every duration is exported in both milliseconds and seconds", () => {
@@ -83,10 +88,12 @@ describe("motion parity: CSS tokens equal motion.ts", () => {
 
 describe("foundation tokens", () => {
   test("geometry", () => {
-    expect(tokens["--ok-control-xs"]).toBe("24px");
-    expect(tokens["--ok-control-sm"]).toBe("28px");
-    expect(tokens["--ok-control-md"]).toBe("32px");
-    expect(tokens["--ok-control-lg"]).toBe("36px");
+    expect(tokens["--ok-control-xs"]).toBe("1.5rem");
+    expect(tokens["--ok-control-sm"]).toBe("1.75rem");
+    expect(tokens["--ok-control-md"]).toBe("2rem");
+    expect(tokens["--ok-control-lg"]).toBe("2.25rem");
+    expect(tokens["--ok-control-xl"]).toBe("2.5rem");
+    expect(tokens["--ok-control-2xl"]).toBe("3rem");
     expect(tokens["--ok-choice-size-sm"]).toBe("14px");
     expect(tokens["--ok-choice-size-md"]).toBe("16px");
     expect(tokens["--ok-choice-size-lg"]).toBe("20px");
@@ -133,16 +140,38 @@ describe("foundation tokens", () => {
 });
 
 describe("radius family and shape presets", () => {
-  const family = ["control", "surface", "badge", "avatar", "check"].map(
-    (name) => `--ok-radius-${name}`,
-  );
+  const family = [
+    "control",
+    "surface",
+    "badge",
+    "avatar",
+    "check",
+    "control-xs",
+    "control-sm",
+    "control-lg",
+    "control-xl",
+    "control-2xl",
+    "surface-lg",
+  ].map((name) => `--ok-radius-${name}`);
 
   test("defaults define the whole family", () => {
     for (const name of family) expect(tokens[name]).toBeDefined();
-    expect(tokens["--ok-radius-control"]).toStartWith("var(--radius-xl");
-    expect(tokens["--ok-radius-surface"]).toStartWith("var(--radius-xl");
+    // One base token sets how round a project is; the family derives from it.
+    expect(tokens["--ok-radius"]).toStartWith("var(--radius-lg");
+    expect(tokens["--ok-radius-control"]).toBe("var(--ok-radius)");
+    expect(tokens["--ok-radius-surface"]).toBe("var(--ok-radius)");
     expect(tokens["--ok-radius-badge"]).toBe("var(--ok-radius-full)");
     expect(tokens["--ok-radius-avatar"]).toBe("var(--ok-radius-full)");
+  });
+
+  test("rounded and pill derive from --ok-radius, so one token rescales every component", () => {
+    for (const shape of ["rounded", "pill"]) {
+      const preset = declarations(findRule(layer, `[data-ok-shape="${shape}"]`));
+      const derived = Object.values(preset).filter((value) => value.includes("var(--ok-radius)"));
+      expect(derived.length).toBeGreaterThan(0);
+      // No fixed scale step is left to ignore the base.
+      for (const value of Object.values(preset)) expect(value).not.toContain("--radius-");
+    }
   });
 
   for (const shape of ["sharp", "rounded", "pill"]) {
