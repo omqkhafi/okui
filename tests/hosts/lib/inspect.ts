@@ -100,10 +100,17 @@ export function diffCss(before: string, after: string) {
   };
 }
 
-// What foundation, icon and feedback may add to a host's compiled CSS: --ok-* properties, ok-* rules and
+// The shadow scale foundation sets on purpose: Tailwind's --shadow-* tokens and the utilities built on
+// them. It is the one place where an install changes how a host's existing classes look.
+export const isShadowScale = (entry: CssEntry) =>
+  entry.prop.startsWith("--shadow-") ||
+  /^@layer utilities \| (?:[^|]*\| )?\.shadow-/.test(entry.path);
+
+// What the items may add to a host's compiled CSS: --ok-* properties, the chart tokens, ok-* rules and
 // the layer order statement.
 export function isOkEntry(entry: CssEntry): boolean {
   if (entry.prop.startsWith("--ok-")) return true;
+  if (entry.prop.startsWith("--chart-") && entry.path.startsWith("@layer ok")) return true;
   if (/^@layer\s+(ui-sdk|ok)(\s*,\s*(ui-sdk|ok))*$/.test(entry.prop)) return true;
   return /\.ok-|\[data-ok-|@keyframes ok-/.test(entry.path);
 }
@@ -112,6 +119,12 @@ export function isOkEntry(entry: CssEntry): boolean {
 // the packages the item installs. A utility is scoped to a class name that nothing in the host uses
 // yet, so it changes no existing pixel.
 const isUtility = (entry: CssEntry) => entry.path.startsWith("@layer utilities | ");
+
+// What Tailwind writes beside a utility so that it works: the registrations of its own --tw-*
+// properties and the keyframes of its animate-* utilities. Nothing reads them until the class is used.
+const isUtilitySupport = (entry: CssEntry) =>
+  entry.path.startsWith("@layer properties | ") ||
+  /^@property --tw-|^@keyframes (spin|ping|pulse|bounce)( \||$)/.test(entry.path);
 
 // Tailwind also emits a theme variable once CSS refers to it with var(). The ok block refers to
 // --radius-sm/xl/3xl, and a utility to its own color or spacing, so those host theme variables
@@ -126,6 +139,7 @@ export function unexpectedAdditions(added: CssEntry[]): CssEntry[] {
     (entry) =>
       !isOkEntry(entry) &&
       !isUtility(entry) &&
+      !isUtilitySupport(entry) &&
       !(
         /^@layer theme \| (@supports [^|]+ \| )?:(root|host)$/.test(entry.path) &&
         referenced.has(entry.prop)

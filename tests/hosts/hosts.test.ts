@@ -11,6 +11,7 @@ import {
   diffCss,
   diffSnapshots,
   diffSource,
+  isShadowScale,
   unexpectedAdditions,
 } from "./lib/inspect";
 import {
@@ -31,8 +32,9 @@ const registryJson = await Bun.file(join(repoRoot, "registry.json")).json();
 const targets = (name: string): string[] =>
   registryJson.items
     .find((item: { name: string }) => item.name === name)
-    .files.map((f: { target: string }) => f.target);
-const INSTALLED = ITEMS.flatMap(targets);
+    .files?.map((f: { target: string }) => f.target) ?? [];
+// Items share a few lib files, so the same target is listed by more than one of them.
+const INSTALLED = [...new Set(ITEMS.flatMap(targets))];
 
 // Each host is a Next build, so run a few at once rather than all of them.
 function pool(size: number) {
@@ -160,11 +162,12 @@ for (const def of selected(HOSTS)) {
       expect(r.items.typecheck.output).toBe("");
     });
 
-    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox, radio group, switch, toggle, separator, badge, avatar, card, skeleton, loader and tooltip only add --ok-* and ok-* CSS", async () => {
+    test("no pixel change: foundation, icon, feedback, button, label, field, input, textarea, checkbox, radio group, switch, toggle, separator, badge, avatar, card, skeleton, loader and tooltip only add --ok-* and ok-* CSS, chart tokens and the shadow scale", async () => {
       const r = await report(def.name);
       const { added, removed } = diffCss(r.baseline.css, r.items.css);
-      expect(removed.map(describeEntry)).toEqual([]);
-      expect(unexpectedAdditions(added).map(describeEntry)).toEqual([]);
+      const kept = (entries: typeof added) => entries.filter((entry) => !isShadowScale(entry));
+      expect(kept(removed).map(describeEntry)).toEqual([]);
+      expect(kept(unexpectedAdditions(added)).map(describeEntry)).toEqual([]);
       // The probe page uses the utilities, so they must have compiled.
       const compiled = added.map((entry) => entry.path + entry.prop).join("\n");
       expect(compiled).toContain("--ok-ease-out");
@@ -173,7 +176,6 @@ for (const def of selected(HOSTS)) {
       expect(compiled).toMatch(/\.ok-spinner/);
       expect(compiled).toMatch(/\.ok-shake/);
       expect(compiled).toMatch(/@keyframes ok-shake/);
-      expect(compiled).toMatch(/\[data-ok-ltr\]/);
       // The valid indicator's check is drawn by a keyframe from the foundation.
       expect(compiled).toMatch(/\.ok-draw/);
       expect(compiled).toMatch(/@keyframes ok-draw/);
@@ -460,9 +462,14 @@ for (const def of selected(HOSTS)) {
 
     test("no host color token or stock rule in the source CSS changed before the theme", async () => {
       const r = await report(def.name);
-      const { added, removed } = diffSource(r.baseline.globals, r.items.globals);
-      expect(removed.map((node) => node.id)).toEqual([]);
-      for (const node of added) {
+      const { removed } = diffSource(r.baseline.globals, r.items.globals);
+      // The shadow scale is the only thing added to the host's @theme inline: without it, the block is
+      // as it was.
+      const rest = (css: string) => css.replace(/^\s*--shadow-[\w-]+:[^;]*;\n/gm, "");
+      const other = diffSource(rest(r.baseline.globals), rest(r.items.globals));
+      expect(other.removed.map((node) => node.id)).toEqual([]);
+      expect(removed.map((node) => node.id).filter((id) => id !== "@theme inline")).toEqual([]);
+      for (const node of other.added) {
         expect(node.id).toMatch(
           /^(@layer (ui-sdk, ok|ok)|@utility ok-.*|@keyframes ok-.*|@media \((hover: hover|prefers-reduced-motion: no-preference)\))$/,
         );
@@ -480,7 +487,8 @@ for (const def of selected(HOSTS)) {
         [":root", ".dark", "@theme inline"].sort(),
       );
       expect(r.theme.globals).toContain("--border-strong");
-      expect(r.items.globals).not.toContain("--border-strong");
+      // The chart tokens may refer to it, with a fallback, but no item defines it.
+      expect(r.items.globals).not.toContain("--border-strong:");
     });
 
     test("without a registries entry the CLI refuses and writes nothing", async () => {

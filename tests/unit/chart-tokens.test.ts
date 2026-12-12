@@ -39,11 +39,13 @@ const NAMES = [
 ];
 
 async function tokens() {
-  return declarations(findRule(await readStyle("chart-tokens.css"), ":root"));
+  const layer = findRule(await readStyle("chart-tokens.css"), "@layer ok");
+  return declarations(findRule(layer, ":root, .dark"));
 }
 
-// A token that is a plain `var(--theme-token)` resolves to that token of the theme.
-const target = (value: string) => value.match(/^var\((--[\w-]+)\)$/)?.[1]?.slice(2) ?? null;
+// A token that is a `var(--theme-token)`, with or without a fallback, resolves to that token of the theme.
+const target = (value: string) =>
+  value.match(/^var\((--[\w-]+)(?:, var\(--[\w-]+\))?\)$/)?.[1]?.slice(2) ?? null;
 
 describe("chart tokens", () => {
   test("every name is defined once, and the registry item holds the same values", async () => {
@@ -58,15 +60,14 @@ describe("chart tokens", () => {
         name: string;
         type: string;
         cssVars?: Record<string, Record<string, string>>;
+        css?: Record<string, Record<string, Record<string, string>>>;
       }>;
     };
     const item = registry.items.find((entry) => entry.name === "chart-tokens")!;
     expect(item.type).toBe("registry:style");
-    const expected = Object.fromEntries(
-      Object.entries(css).map(([name, value]) => [name.slice(2), value]),
-    );
-    expect(item.cssVars!.light).toEqual(expected);
-    expect(item.cssVars!.dark).toEqual(expected);
+    // In `css`, not `cssVars`, so the installer leaves the host's own :root and .dark alone.
+    expect(item.cssVars).toBeUndefined();
+    expect(item.css!["@layer ok"]![":root, .dark"]).toEqual(css);
     const core = registry.items.find((entry) => entry.name === "chart-core") as unknown as {
       registryDependencies: string[];
     };
