@@ -1090,9 +1090,12 @@ function Inline({
           // thumb stops at its neighbour rather than passing it.
           const list = latest.current.slice();
           const { low, high } = limits(active.index, list);
-          const asked = between(stops, raw, "x", "value");
+          // The value keeps to `step` while it is dragged, as it does at rest.
+          const asked = snap(between(stops, raw, "x", "value"), min, max, step);
           const allowed = low <= high ? clamp(asked, low, high) : list[active.index]!;
-          const x = asked === allowed ? raw : between(stops, allowed, "value", "x");
+          // With a stop for every step the thumb goes from stop to stop, else it follows the hand.
+          const stepped = (max - min) / step <= STOP_COUNT - 1 + 1e-6;
+          const x = !stepped && asked === allowed ? raw : between(stops, allowed, "value", "x");
           active.x = x;
           handles[active.index]!.set(x);
           list[active.index] = allowed;
