@@ -104,6 +104,8 @@ export const ITEMS = [
   "heatmap-chart",
   "sunburst-chart-core",
   "sunburst-chart",
+  "gantt-chart-core",
+  "gantt-chart",
   "chart-fills",
   "patterns",
   "dither",
