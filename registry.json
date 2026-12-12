@@ -2615,6 +2615,60 @@
       ]
     },
     {
+      "name": "pie-chart-core",
+      "type": "registry:lib",
+      "title": "Pie chart core",
+      "description": "The maths of a pie or donut chart with no DOM: the slices between two angles, the path of an arc, where a slice pops out to, how the ticks of a ring are shared out by value, and the legend items in the colors the chart gives its slices.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["d3-shape@3.2.1"],
+      "registryDependencies": ["@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/lib/pie-chart-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/pie-chart-core.ts"
+        }
+      ]
+    },
+    {
+      "name": "chart-legend",
+      "type": "registry:component",
+      "title": "Chart legend",
+      "description": "A legend for a chart, composed of parts: a marker, a label, a value with its percentage and a progress bar for each item. Pointing at an item can light the matching slice of a chart, and the other way round, through a shared hover index. Numbers are written in the language of the page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation", "@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-legend.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-legend.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart",
+      "type": "registry:component",
+      "title": "Pie chart",
+      "description": "A pie or donut chart composed of parts: slices that sweep in from the top and pop out or grow on hover, a figure in the center that rolls to the hovered slice, a ring of radial ticks, rounded and padded slices, patterns, gradients and dither fills, and a legend that can be kept in step with it. It sweeps in the direction of reading, so an Arabic page runs it counterclockwise, and it is one tab stop moved with the arrow keys with a data table for screen readers.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1", "d3-shape@3.2.1"],
+      "registryDependencies": ["@okui/foundation", "@okui/chart-core", "@okui/pie-chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/pie-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/pie-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-chart-core",
       "type": "registry:lib",
       "title": "Bar chart core",

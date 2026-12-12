@@ -728,6 +728,16 @@ export type Messages = {
   ) => string;
   /** The name of the group of toggles that show and hide the series of a chart. */
   chartLegendLabel: string;
+  /** Pie chart: the name of a pie and of a donut, the one-line summary, how to move with the keyboard, the words of its data table and the label of the total in the center. */
+  pieChartName: string;
+  donutChartName: string;
+  pieChartSummary: (name: string, slices: number, total: string) => string;
+  pieChartHint: string;
+  pieChartSlice: string;
+  pieChartValue: string;
+  pieChartShare: string;
+  pieChartTotal: string;
+  pieChartNeedsName: string;
   /** What is announced when a range of points is selected. */
   chartSelectionAnnouncement: (from: string, to: string) => string;
   /** What is announced when the selected range is cleared. */
@@ -910,6 +920,13 @@ const arSeries = (n: number) => {
   if (category === "two") return "سلسلتان";
   if (category === "few") return `${arCount.format(n)} سلاسل`;
   return `${arCount.format(n)} سلسلة`;
+};
+const arSlices = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "شريحة واحدة";
+  if (category === "two") return "شريحتان";
+  if (category === "few") return `${arCount.format(n)} شرائح`;
+  return `${arCount.format(n)} شريحة`;
 };
 const enList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
 // Arabic joins with a comma and a conjunction that attaches to the last word. Intl.ListFormat adds
@@ -1405,6 +1422,17 @@ export const en: Messages = {
   chartPointAnnouncement: (label, position, total, values) =>
     `${label}, ${enCount.format(position)} of ${enCount.format(total)}: ${values}`,
   chartLegendLabel: "Series",
+  pieChartName: "Pie chart",
+  donutChartName: "Donut chart",
+  pieChartSummary: (name, slices, total) =>
+    `${name}: ${enCount.format(slices)} ${slices === 1 ? "slice" : "slices"}, ${total} in total.`,
+  pieChartHint:
+    "Use the arrow keys to move between slices, Home and End to jump to the ends, and Escape to leave.",
+  pieChartSlice: "Slice",
+  pieChartValue: "Value",
+  pieChartShare: "Share",
+  pieChartTotal: "Total",
+  pieChartNeedsName: "A pie chart needs a name: give it aria-label or aria-labelledby.",
   chartSelectionAnnouncement: (from, to) => `Selected from ${from} to ${to}`,
   chartSelectionCleared: "Selection cleared",
   chartBrushLabel: "Visible range",
@@ -2096,6 +2124,16 @@ export const ar: Messages = {
   chartPointAnnouncement: (label, position, total, values) =>
     `${label}، ${arCount.format(position)} من ${arCount.format(total)}: ${values}`,
   chartLegendLabel: "السلاسل",
+  pieChartName: "رسم دائري",
+  donutChartName: "رسم حلقي",
+  pieChartSummary: (name, slices, total) => `${name}: ${arSlices(slices)}، والمجموع ${total}.`,
+  pieChartHint:
+    "استخدم مفاتيح الأسهم للتنقل بين الشرائح، وHome وEnd للانتقال إلى الطرفين، وEscape للخروج.",
+  pieChartSlice: "الشريحة",
+  pieChartValue: "القيمة",
+  pieChartShare: "الحصة",
+  pieChartTotal: "المجموع",
+  pieChartNeedsName: "يحتاج الرسم الدائري إلى اسم: أعطه aria-label أو aria-labelledby.",
   chartSelectionAnnouncement: (from, to) => `تم تحديد المدى من ${from} إلى ${to}`,
   chartSelectionCleared: "تم مسح التحديد",
   chartBrushLabel: "المدى المعروض",
