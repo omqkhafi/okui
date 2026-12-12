@@ -34,21 +34,21 @@ import { iconVars } from "./icons-vars";
 
 const COMMON_SIZES = [16, 24, 32, 48] as const;
 /** The corner of the template's shapes in each shape of the set. */
-const KEYLINE_RADIUS = { rounded: 3.5, standard: 1.5, sharp: 0 } as const;
+const KEYLINE_RADIUS = { rounded: 2, standard: 1, sharp: 0 } as const;
 
 /**
- * The keyline grid: the diagonals, the circle large bodies are sized by and its half, and the
- * square, the tall and the wide rectangle, in the sizes the set draws them at.
+ * The keyline grid, over the live area of 2 to 22: the diagonals, the large circle and its half,
+ * and the square, the tall and the wide rectangle, each one unit apart.
  */
 function Keylines({ radius }: { radius: number }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className="icons-keylines">
       <path d="M0 0L24 24M24 0L0 24" />
-      <circle cx="12" cy="12" r="9.25" />
-      <circle cx="12" cy="12" r="4.625" />
-      <rect x="3.5" y="3.5" width="17" height="17" rx={radius} />
-      <rect x="4.75" y="2.75" width="14.5" height="18.5" rx={radius} />
-      <rect x="2.75" y="4.75" width="18.5" height="14.5" rx={radius} />
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="5" />
+      <rect x="3" y="3" width="18" height="18" rx={radius} />
+      <rect x="4" y="2" width="16" height="20" rx={radius} />
+      <rect x="2" y="4" width="20" height="16" rx={radius} />
     </svg>
   );
 }
@@ -139,17 +139,6 @@ export const IconDetails = memo(function IconDetails({
           <Keylines radius={KEYLINE_RADIUS[view.family]} />
           <Icon icon={data} family={view.family} variant={view.variant} className="icons-drawing" />
         </div>
-        <span className="icons-badge" data-at="grid">
-          <bdi dir="ltr">24 × 24</bdi>
-        </span>
-        <span className="icons-badge" data-at="look">
-          {m.styles[view.variant]} · {m.shapes[view.family]}
-        </span>
-        {icon.rtl === "mirror" ? (
-          <span className="icons-badge" data-at="mirror">
-            {m.mirrors}
-          </span>
-        ) : null}
       </div>
 
       <div className="icons-details-head">
@@ -158,6 +147,10 @@ export const IconDetails = memo(function IconDetails({
             {name}
           </Title>
           <p>{category}</p>
+          <p className="icons-look">
+            {m.styles[view.variant]} · {m.shapes[view.family]} · <bdi dir="ltr">24 × 24</bdi>
+            {icon.rtl === "mirror" ? ` · ${m.mirrors}` : null}
+          </p>
         </div>
         <CopyButton
           text={name}
