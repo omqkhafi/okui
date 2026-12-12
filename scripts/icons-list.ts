@@ -154,6 +154,7 @@ export const ICON_LIST: readonly string[] = [
   "music",
   "package",
   "package-check",
+  "paint-bucket",
   "palette",
   "panel-bottom",
   "paragraph",

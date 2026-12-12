@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { AppsIcon } from "@/lib/okui/icons/apps";
 import { BookIcon } from "@/lib/okui/icons/book";
 import { MagicWandIcon } from "@/lib/okui/icons/magic-wand";
-import { PaletteIcon } from "@/lib/okui/icons/palette";
+import { PaintBucketIcon } from "@/lib/okui/icons/paint-bucket";
 
 import { IntentLink as Link } from "./intent-link";
 
@@ -55,7 +55,7 @@ function mainNav(locale: Locale, current?: string): NavItem[] {
     {
       id: "colors",
       label: m.nav.colors,
-      icon: PaletteIcon,
+      icon: PaintBucketIcon,
       within: current === "/colors",
       href: localePath(locale, "/colors"),
     },
