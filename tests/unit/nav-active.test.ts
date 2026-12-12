@@ -20,9 +20,13 @@ describe("the active item of the header", () => {
 
   test("each mode has its own depth: white with a cast shadow in light, lit in dark", () => {
     // Standing.
-    expect(css).toMatch(
-      /  \.site-header\[data-look-depth\] \.site-nav\s*\{\s*--nav-fill:[^;]*white\);\s*--nav-depth:[^;]*--ok-shadow-md/,
-    );
+    const raised =
+      /  \.site-header\[data-look-depth\] \.site-nav\s*\{\s*--nav-fill:[^;]*white\);\s*--nav-depth:([^;]*);/.exec(
+        css,
+      )?.[1];
+    expect(raised).toContain("var(--ok-shadow-ink)");
+    // Shadows only: a line around the item reads as a border, not as height.
+    expect(raised).not.toMatch(/inset|0 0 0 1px/);
     expect(css).toMatch(
       /\.dark \.site-header\[data-look-depth\] \.site-nav\s*\{[^}]*--nav-depth: var\(--ok-shadow-sm\), var\(--ok-lit\);/,
     );

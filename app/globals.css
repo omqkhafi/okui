@@ -279,9 +279,10 @@
      is a well in it. Both kinds of item (the one that opens a panel and the plain link) read these,
      and the field look decides the rest: outline adds a hairline, depth a shadow (cast when it
      stands, held inside when it is sunk), bare neither a box nor a shadow (see nav-links.tsx).
-     The two modes make depth differently. On a light page a raised thing is white, edged and casts
-     a shadow, and a well is a faint tint with one soft shade under its top edge, and no rim. On a dark one a raised thing is lighter than
-     the page and lit from above, and a well is darker, with the light on its lower lip. */
+     The two modes make depth differently. On a light page a raised thing is white and casts a
+     shadow, and a well is a faint tint shaded under its top edge, neither with a line around it.
+     On a dark one a raised thing is lighter than the page and lit from above, and a well is darker,
+     with the light on its lower lip. */
   .site-nav {
     --nav-fill: var(--accent);
     --nav-hover: var(--accent);
@@ -297,8 +298,8 @@
   .site-header[data-look-depth] .site-nav {
     --nav-fill: color-mix(in oklab, var(--card), white);
     --nav-depth:
-      0 0 0 1px color-mix(in oklab, var(--foreground) 9%, transparent),
-      inset 0 -1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent), var(--ok-shadow-md);
+      0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) 14%, transparent),
+      0 4px 10px -2px color-mix(in oklab, var(--ok-shadow-ink) 14%, transparent);
   }
   .dark .site-header[data-look-depth] .site-nav {
     --nav-fill: var(--accent);
