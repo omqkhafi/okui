@@ -9,33 +9,38 @@ const nav = readFileSync(join(root, "app/_components/layout/nav-links.tsx"), "ut
 const css = readFileSync(join(root, "app/globals.css"), "utf8");
 
 describe("the active item of the header", () => {
-  test("its fill and hairline are two variables set per color mode, and the component names no color", () => {
-    expect(css).toMatch(/\.site-nav\s*\{[^}]*--nav-active-fill:[^;]*white/);
-    expect(css).toMatch(/\.dark \.site-nav\s*\{[^}]*--nav-active-fill:[^;]*black/);
-    expect(css).toMatch(/\.site-nav\s*\{[^}]*--nav-active-ring:/);
-    expect(nav).toContain("[--nav-fill:var(--nav-active-fill)]");
-    expect(nav).toContain("inset-ring-(--nav-active-ring)");
-    expect(nav).not.toMatch(/var\(--(card|muted)\)/);
+  test("it stands on the page under a flat header and is a well in a floating one", () => {
+    expect(css).toMatch(/\.site-nav\s*\{[^}]*--nav-fill: var\(--accent\);/);
+    expect(css).toMatch(/\.site-header\[data-floating\] \.site-nav\s*\{[^}]*--nav-fill:[^;]*black/);
+    expect(css).toMatch(
+      /\.dark \.site-header\[data-floating\] \.site-nav\s*\{[^}]*--nav-fill:[^;]*black/,
+    );
+    expect(css).toMatch(
+      /\.site-header\[data-floating\]\[data-look-depth\] \.site-nav\s*\{[^}]*--ok-shadow-inset/,
+    );
+    expect(nav).not.toMatch(/var\(--(card|muted|accent)\)/);
   });
 
-  test("only soft has depth; outline is flat with a hairline", () => {
-    expect(nav).toMatch(/text-foreground inset-ring inset-ring-\(--nav-active-ring\)/);
-    expect(nav).not.toMatch(/shadow-\[/);
-    // No shadow and no light on the base: they come with depth alone, which soft has by itself.
+  test("shadows come with depth alone; outline adds a hairline", () => {
+    expect(css).toMatch(
+      /\.site-header\[data-look-variant="outline"\] \.site-nav\s*\{\s*--nav-shadow: inset 0 0 0 1px/,
+    );
+    expect(css).toMatch(
+      /\.site-header\[data-look-depth\] \.site-nav\s*\{\s*--nav-shadow: var\(--ok-shadow-sm\)/,
+    );
+    expect(nav).toContain("[box-shadow:var(--nav-shadow)]");
     expect(nav).not.toMatch(/[ "](shadow-sm|inset-shadow-lit(-bordered)?)[ "]/);
-    expect(nav).toContain("in-data-[look-variant=soft]:inset-ring-transparent");
-    expect(nav).toContain("in-data-[look-depth]:shadow-sm");
-    expect(nav).toContain("in-data-[look-depth]:inset-shadow-lit");
-    expect(nav).toContain("in-data-[look-variant=bare]:inset-ring-transparent");
-    expect(nav).not.toContain("in-data-[look-variant=soft]:underline");
-    expect(nav).not.toContain("in-data-[look-variant=soft]:[--nav-fill:transparent]");
   });
 
-  test("it is the same fill at rest, pointed at and open; bare has no box and underlines instead", () => {
-    expect(nav).toContain("hover:bg-(--nav-fill)");
-    expect(nav).toContain("data-open:bg-(--nav-fill)");
-    expect(nav).toContain("in-data-[look-variant=bare]:[--nav-fill:transparent]");
+  test("both kinds of item keep one fill in every state; bare has no box and underlines", () => {
+    for (const state of ["", "hover:", "data-open:", "data-current:"]) {
+      expect(nav).toContain(`${state}bg-(--nav-fill)`);
+    }
+    expect(css).toMatch(
+      /\.site-header\[data-look-variant="bare"\]\[data-look-variant\] \.site-nav\s*\{[^}]*--nav-fill: transparent;/,
+    );
     expect(nav).toContain("in-data-[look-variant=bare]:underline");
+    expect(nav).not.toContain("in-data-[look-variant=soft]:underline");
     expect(nav).toContain("font-semibold");
   });
 });

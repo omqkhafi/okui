@@ -48,21 +48,18 @@ export type NavItem = {
 );
 
 // A trigger of the bar is smaller than the library's own, to sit with the header's controls.
-const TRIGGER = "h-8 gap-1 px-2.5 [&_svg]:size-3.5";
+const TRIGGER =
+  "h-8 gap-1 px-2.5 [&_svg]:size-3.5 hover:bg-(--nav-hover) data-open:bg-(--nav-hover)";
 
-// The section the reader is in is the strongest surface of the header, in the field variant of the
-// preview settings, which the header carries as an attribute. Every look has the extreme fill of
-// the mode (--nav-active-fill, set in globals.css). Outline adds a hairline, as a bordered control
-// has, and stays flat. Soft has no edge at all, and it is the look with depth: the library's own
-// shadow and the lit edge. Bare has no box, so its strength is the heavier text and an underline.
-// The fill is a variable, so it stays the same at rest, pointed at and open.
+// The section the reader is in. Its fill and shadow are variables of the header (globals.css): it
+// stands on the page under a flat header and is a well in a floating one, in every field look. The
+// fill stays the same at rest, pointed at, open and current, over the library's own states, so the
+// item that opens a panel and the plain link look alike. Bare has no box, so its strength is the
+// heavier text and an underline.
 const WITHIN = [
-  "[--nav-fill:var(--nav-active-fill)] in-data-[look-variant=bare]:[--nav-fill:transparent]",
-  "bg-(--nav-fill) font-semibold text-foreground inset-ring inset-ring-(--nav-active-ring)",
+  "bg-(--nav-fill) font-semibold text-foreground [box-shadow:var(--nav-shadow)]",
   "hover:bg-(--nav-fill) hover:text-foreground data-open:bg-(--nav-fill) data-open:text-foreground",
-  "in-data-[look-variant=soft]:inset-ring-transparent",
-  "in-data-[look-depth]:shadow-sm in-data-[look-depth]:inset-shadow-lit",
-  "in-data-[look-variant=bare]:inset-ring-transparent",
+  "data-current:bg-(--nav-fill) data-current:text-foreground",
   "in-data-[look-variant=bare]:underline in-data-[look-variant=bare]:decoration-2 in-data-[look-variant=bare]:underline-offset-8",
 ].join(" ");
 
