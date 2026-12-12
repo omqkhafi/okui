@@ -4,6 +4,8 @@
 import * as React from "react";
 
 import {
+  ChartHighlight,
+  highlightBounds,
   Chart,
   ChartPortal,
   useChart,
@@ -42,7 +44,7 @@ type LineHighlight = {
   dimOpacity?: number;
   /** Blooms the highlighted stretch like `glow` does the line. */
   glow?: boolean | LineGlow;
-  /** Softens the ends of the stretch, as a share of its width at each end from 0 to 50. Hard edges (0) by default. */
+  /** Softens the ends of the stretch, as a share of its width at each end from 0 to 50. It is 30 by default. */
   fadeLength?: number;
 };
 
@@ -183,13 +185,15 @@ function Line({
   const stretch =
     lit === null
       ? null
-      : linePath(points.slice(Math.max(0, lit - span), lit + span + 1), curve, connectNulls);
+      : highlightBounds(
+          points.map((point) => point.x),
+          lit,
+          span,
+        );
   const backed = focusKey !== null && focusKey !== dataKey;
   const opacity = backed ? 0.25 : lit !== null && stretch ? dim : 1;
   const highlightGlow = glowOf(options?.glow, options?.strokeWidth ?? strokeWidth + 0.5);
-  const lit0 = lit === null ? [] : points.slice(Math.max(0, lit - span), lit + span + 1);
-  const softness = Math.min(50, Math.max(0, options?.fadeLength ?? 0)) / 100;
-  const soft = stretch !== null && softness > 0 && lit0.length > 1;
+  const softness = Math.min(50, Math.max(0, options?.fadeLength ?? 30)) / 100;
 
   const fadeStart = fadeEdges === true || fadeEdges === "start";
   const fadeEnd = fadeEdges === true || fadeEdges === "end";
@@ -276,40 +280,6 @@ function Line({
               </mask>
             </>
           ) : null}
-          {soft ? (
-            <>
-              <linearGradient
-                id={`${maskId}-ramp`}
-                gradientUnits="userSpaceOnUse"
-                x1={lit0[0]!.x}
-                x2={lit0[lit0.length - 1]!.x}
-                y1={0}
-                y2={0}
-              >
-                <stop offset={0} style={{ stopColor: "var(--foreground)", stopOpacity: 0 }} />
-                <stop offset={softness} style={{ stopColor: "var(--foreground)" }} />
-                <stop offset={1 - softness} style={{ stopColor: "var(--foreground)" }} />
-                <stop offset={1} style={{ stopColor: "var(--foreground)", stopOpacity: 0 }} />
-              </linearGradient>
-              <mask
-                id={`${maskId}-soft`}
-                style={{ maskType: "alpha" }}
-                maskUnits="userSpaceOnUse"
-                x={-12}
-                y={-12}
-                width={innerWidth + 24}
-                height={innerHeight + 24}
-              >
-                <rect
-                  x={-12}
-                  y={-12}
-                  width={innerWidth + 24}
-                  height={innerHeight + 24}
-                  fill={`url(#${maskId}-ramp)`}
-                />
-              </mask>
-            </>
-          ) : null}
         </defs>
         <g mask={faded ? `url(#${maskId})` : undefined} className={tween} opacity={opacity}>
           {glowing ? (
@@ -349,28 +319,19 @@ function Line({
         </g>
         {stretch ? (
           <g mask={faded ? `url(#${maskId})` : undefined}>
-            <g mask={soft ? `url(#${maskId}-soft)` : undefined}>
-              {highlightGlow ? (
-                <path
-                  d={stretch}
-                  fill="none"
-                  stroke={paint}
-                  strokeWidth={highlightGlow.width}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  opacity={highlightGlow.opacity}
-                  style={{ filter: `blur(${highlightGlow.blur}px)` }}
-                />
-              ) : null}
-              <path
-                d={stretch}
-                fill="none"
-                stroke={paint}
-                strokeWidth={options?.strokeWidth ?? strokeWidth + 0.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </g>
+            <ChartHighlight
+              slot="line-highlight"
+              d={solid}
+              dasharray={strokeDasharray}
+              tail={dashed ? { d: dashed, dasharray: dashArray } : null}
+              stroke={paint}
+              strokeWidth={options?.strokeWidth ?? strokeWidth + 0.5}
+              height={innerHeight}
+              x={stretch.x}
+              width={stretch.width}
+              softness={softness}
+              glow={highlightGlow}
+            />
           </g>
         ) : null}
         {showMarkers ? (

@@ -13,6 +13,7 @@ import {
   useArmed,
   useLoadPhase,
   usePrefersReducedMotion,
+  SPRING_HIGHLIGHT,
   useSpringNumber,
   useTickPresence,
   useTween,
@@ -2230,6 +2231,105 @@ function NoteArrow() {
   );
 }
 
+/** The least the lit stretch reaches each side of the active point, in pixels, so it shows on dense data. */
+const HIGHLIGHT_REACH = 56;
+
+/** The band that is lit round a point: `span` points each side of it, and never less than the reach. */
+function highlightBounds(
+  xs: readonly number[],
+  index: number,
+  span: number,
+): { x: number; width: number } | null {
+  const at = xs[index];
+  if (at === undefined) return null;
+  const before = xs[Math.max(0, index - span)]!;
+  const after = xs[Math.min(xs.length - 1, index + span)]!;
+  const half = Math.max(Math.abs(before - at), Math.abs(after - at), HIGHLIGHT_REACH);
+  return { x: at - half, width: half * 2 };
+}
+
+/**
+ * A line drawn again on top and shown only inside a band that springs to the active point, so the lit
+ * stretch slides along the line's own curve instead of jumping from point to point. `softness` fades the
+ * band in and out, as a share of its width at each end.
+ */
+function ChartHighlight({
+  d,
+  stroke,
+  strokeWidth,
+  height,
+  x,
+  width,
+  softness = 0.25,
+  glow,
+  slot,
+  dasharray,
+  tail,
+}: {
+  d: string;
+  stroke: string;
+  strokeWidth: number;
+  height: number;
+  x: number;
+  width: number;
+  softness?: number;
+  glow?: { blur: number; opacity: number; width: number } | null;
+  slot: string;
+  /** The dash pattern of the line, so a dotted line stays dotted where it is lit. */
+  dasharray?: string;
+  /** A dashed end of the line, drawn as its own path. */
+  tail?: { d: string; dasharray: string } | null;
+}) {
+  const id = React.useId().replaceAll(":", "");
+  const reduced = usePrefersReducedMotion();
+  const from = useSpringNumber(x, reduced, SPRING_HIGHLIGHT);
+  const size = Math.max(0, useSpringNumber(width, reduced, SPRING_HIGHLIGHT));
+  const bleed = glow ? glow.blur * 2 + glow.width : strokeWidth * 2;
+  const band = { x: from, y: -bleed, width: size, height: height + bleed * 2 };
+  const line = {
+    fill: "none",
+    stroke,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+  } as const;
+  return (
+    <g data-slot={slot} pointerEvents="none">
+      <defs>
+        <linearGradient id={`ok-lit-ramp-${id}`}>
+          <stop offset={0} style={{ stopColor: "var(--foreground)", stopOpacity: 0 }} />
+          <stop offset={softness} style={{ stopColor: "var(--foreground)" }} />
+          <stop offset={1 - softness} style={{ stopColor: "var(--foreground)" }} />
+          <stop offset={1} style={{ stopColor: "var(--foreground)", stopOpacity: 0 }} />
+        </linearGradient>
+        <mask
+          id={`ok-lit-${id}`}
+          style={{ maskType: "alpha" }}
+          maskUnits="userSpaceOnUse"
+          {...band}
+        >
+          <rect {...band} fill={`url(#ok-lit-ramp-${id})`} />
+        </mask>
+      </defs>
+      <g mask={`url(#ok-lit-${id})`}>
+        {[{ d, dasharray }, ...(tail ? [tail] : [])].map((part, index) => (
+          <React.Fragment key={index}>
+            {glow ? (
+              <path
+                {...line}
+                d={part.d}
+                strokeWidth={glow.width}
+                opacity={glow.opacity}
+                style={{ filter: `blur(${glow.blur}px)` }}
+              />
+            ) : null}
+            <path {...line} d={part.d} strokeWidth={strokeWidth} strokeDasharray={part.dasharray} />
+          </React.Fragment>
+        ))}
+      </g>
+    </g>
+  );
+}
+
 function TooltipDot({
   x,
   y,
@@ -2813,6 +2913,8 @@ export {
   useChartSelection,
   useSeries,
   useXTicks,
+  ChartHighlight,
+  highlightBounds,
 };
 export type {
   ActivePoint,

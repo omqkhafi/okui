@@ -7,13 +7,14 @@ import {
   LazyMotion,
   useMotionValue,
   useReducedMotion,
-  useSpring,
   useTransform,
 } from "motion/react";
 import * as m from "motion/react-m";
 import * as React from "react";
 
 import {
+  ChartHighlight,
+  highlightBounds,
   Chart,
   ChartPortal,
   useChart,
@@ -489,117 +490,124 @@ function AreaLayers({
 
   return (
     <ChartPortal slot="series">
-      <g
-        data-slot="chart-area"
-        data-series={dataKey}
-        className="transition-opacity duration-400 ease-in-out motion-reduce:transition-none"
-        opacity={dimmed ? 0.6 : 1}
-      >
-        <defs>
-          {showGradient ? (
-            <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-              {gradientStops.map((stop) => (
-                <stop
-                  key={stop.offset}
-                  offset={stop.offset}
-                  style={{ stopColor: color }}
-                  stopOpacity={stop.opacity}
-                />
-              ))}
-            </linearGradient>
-          ) : null}
-          {hasPattern && patternSpec
-            ? renderPatternPreset(patternSpec.preset, patternId, {
-                color,
-                ...("preset" in patternSpec ? patternSpec : {}),
-              })
-            : null}
-          {hasPattern && verticalFade ? (
-            <>
-              <linearGradient id={`${maskId}-g`} x1="0" x2="0" y1="0" y2="1">
-                {verticalFadeStops({ topOpacity: 1, fadeBottom }).map((stop) => (
+      <g data-slot="chart-area" data-series={dataKey}>
+        <g
+          className="transition-opacity duration-400 ease-in-out motion-reduce:transition-none"
+          opacity={dimmed ? 0.6 : 1}
+        >
+          <defs>
+            {showGradient ? (
+              <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
+                {gradientStops.map((stop) => (
                   <stop
                     key={stop.offset}
                     offset={stop.offset}
-                    style={{ stopColor: "var(--foreground)" }}
+                    style={{ stopColor: color }}
                     stopOpacity={stop.opacity}
                   />
                 ))}
               </linearGradient>
-              <mask id={maskId} maskContentUnits="objectBoundingBox" style={{ maskType: "alpha" }}>
-                <rect fill={`url(#${maskId}-g)`} height="1" width="1" />
-              </mask>
-            </>
-          ) : null}
-          {fade.any ? (
-            <>
-              <linearGradient
-                id={`${edgeId}-g`}
-                gradientUnits="userSpaceOnUse"
-                x1={0}
-                x2={innerWidth}
-                y1={0}
-                y2={0}
-              >
-                {edgeStops.map((stop) => (
-                  <stop
-                    key={stop.offset}
-                    offset={stop.offset}
-                    style={{ stopColor: "var(--foreground)" }}
-                    stopOpacity={stop.opacity}
-                  />
-                ))}
-              </linearGradient>
-              <mask
-                id={edgeId}
-                style={{ maskType: "alpha" }}
-                maskUnits="userSpaceOnUse"
-                x={-overflow}
-                y={-overflow}
-                width={innerWidth + overflow * 2}
-                height={innerHeight + overflow * 2}
-              >
-                <rect
-                  fill={`url(#${edgeId}-g)`}
+            ) : null}
+            {hasPattern && patternSpec
+              ? renderPatternPreset(patternSpec.preset, patternId, {
+                  color,
+                  ...("preset" in patternSpec ? patternSpec : {}),
+                })
+              : null}
+            {hasPattern && verticalFade ? (
+              <>
+                <linearGradient id={`${maskId}-g`} x1="0" x2="0" y1="0" y2="1">
+                  {verticalFadeStops({ topOpacity: 1, fadeBottom }).map((stop) => (
+                    <stop
+                      key={stop.offset}
+                      offset={stop.offset}
+                      style={{ stopColor: "var(--foreground)" }}
+                      stopOpacity={stop.opacity}
+                    />
+                  ))}
+                </linearGradient>
+                <mask
+                  id={maskId}
+                  maskContentUnits="objectBoundingBox"
+                  style={{ maskType: "alpha" }}
+                >
+                  <rect fill={`url(#${maskId}-g)`} height="1" width="1" />
+                </mask>
+              </>
+            ) : null}
+            {fade.any ? (
+              <>
+                <linearGradient
+                  id={`${edgeId}-g`}
+                  gradientUnits="userSpaceOnUse"
+                  x1={0}
+                  x2={innerWidth}
+                  y1={0}
+                  y2={0}
+                >
+                  {edgeStops.map((stop) => (
+                    <stop
+                      key={stop.offset}
+                      offset={stop.offset}
+                      style={{ stopColor: "var(--foreground)" }}
+                      stopOpacity={stop.opacity}
+                    />
+                  ))}
+                </linearGradient>
+                <mask
+                  id={edgeId}
+                  style={{ maskType: "alpha" }}
+                  maskUnits="userSpaceOnUse"
                   x={-overflow}
                   y={-overflow}
                   width={innerWidth + overflow * 2}
                   height={innerHeight + overflow * 2}
-                />
-              </mask>
-            </>
-          ) : null}
-          {clips ? (
-            <>
-              <clipPath id={solidId}>
-                <rect
-                  x={clips.solid.x}
-                  y={-overflow}
-                  width={clips.solid.width}
-                  height={innerHeight + overflow * 2}
-                />
-              </clipPath>
-              <clipPath id={dashId}>
-                <rect
-                  x={clips.dashed.x}
-                  y={-overflow}
-                  width={clips.dashed.width}
-                  height={innerHeight + overflow * 2}
-                />
-              </clipPath>
-            </>
-          ) : null}
-        </defs>
-        {fade.any ? <g mask={`url(#${edgeId})`}>{content}</g> : content}
+                >
+                  <rect
+                    fill={`url(#${edgeId}-g)`}
+                    x={-overflow}
+                    y={-overflow}
+                    width={innerWidth + overflow * 2}
+                    height={innerHeight + overflow * 2}
+                  />
+                </mask>
+              </>
+            ) : null}
+            {clips ? (
+              <>
+                <clipPath id={solidId}>
+                  <rect
+                    x={clips.solid.x}
+                    y={-overflow}
+                    width={clips.solid.width}
+                    height={innerHeight + overflow * 2}
+                  />
+                </clipPath>
+                <clipPath id={dashId}>
+                  <rect
+                    x={clips.dashed.x}
+                    y={-overflow}
+                    width={clips.dashed.width}
+                    height={innerHeight + overflow * 2}
+                  />
+                </clipPath>
+              </>
+            ) : null}
+          </defs>
+          {fade.any ? <g mask={`url(#${edgeId})`}>{content}</g> : content}
+        </g>
         {lit ? (
           <g mask={fade.any ? `url(#${edgeId})` : undefined}>
-            <HighlightBand
+            <ChartHighlight
+              slot="area-highlight"
               d={lineD}
               stroke={lineColor}
-              strokeWidth={strokeWidth}
+              strokeWidth={strokeWidth + 1}
               height={innerHeight}
-              from={lit.x}
+              x={lit.x}
               width={lit.width}
+              softness={lit.softness}
+              glow={{ blur: 4, opacity: 0.7, width: strokeWidth * 3 }}
             />
           </g>
         ) : null}
@@ -608,87 +616,19 @@ function AreaLayers({
   );
 }
 
-/** How many points either side of the active one the highlighted stretch covers. */
-const HIGHLIGHT_SPAN = 1;
-/** The spring of the highlighted stretch as it follows the pointer. */
-const HIGHLIGHT_SPRING = { stiffness: 180, damping: 28 } as const;
-
-/**
- * The stretch of the line that lights up: a point either side of the active one, or the whole of
- * a selection while one is dragged. In pixels from the left of the plot.
- */
+/** The lit band of a line: round the active point, or the whole of a selection while one is dragged. */
 function band(
   positions: number[],
   index: number | null,
   selection: { from: number; to: number } | null,
-): { x: number; width: number } | null {
-  if (positions.length === 0) return null;
+): { x: number; width: number; softness?: number } | null {
   if (selection) {
     const a = positions[selection.from];
     const b = positions[selection.to];
     if (a === undefined || b === undefined) return null;
-    return { x: Math.min(a, b), width: Math.abs(b - a) };
+    return { x: Math.min(a, b), width: Math.abs(b - a), softness: 0 };
   }
-  if (index === null) return null;
-  const a = positions[Math.max(0, index - HIGHLIGHT_SPAN)];
-  const b = positions[Math.min(positions.length - 1, index + HIGHLIGHT_SPAN)];
-  if (a === undefined || b === undefined) return null;
-  return { x: Math.min(a, b), width: Math.abs(b - a) };
-}
-
-/**
- * The line drawn again on top, clipped to a band that springs to the active point, so only the
- * stretch around it shows stronger.
- */
-function HighlightBand({
-  d,
-  stroke,
-  strokeWidth,
-  height,
-  from,
-  width,
-}: {
-  d: string;
-  stroke: string;
-  strokeWidth: number;
-  height: number;
-  from: number;
-  width: number;
-}) {
-  const id = React.useId().replaceAll(":", "");
-  const reduced = useReducedMotion();
-  const x = useSpring(from, HIGHLIGHT_SPRING);
-  const w = useSpring(width, HIGHLIGHT_SPRING);
-  React.useEffect(() => {
-    if (reduced) {
-      x.jump(from);
-      w.jump(width);
-    } else {
-      x.set(from);
-      w.set(width);
-    }
-  }, [from, width, reduced, x, w]);
-  const bleed = strokeWidth;
-  return (
-    <LazyMotion features={domAnimation}>
-      <defs>
-        <clipPath id={`ok-area-h-${id}`}>
-          <m.rect height={height + bleed * 2} width={w} x={x} y={-bleed} />
-        </clipPath>
-      </defs>
-      <path
-        data-slot="area-highlight"
-        d={d}
-        fill="none"
-        stroke={stroke}
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        clipPath={`url(#ok-area-h-${id})`}
-        pointerEvents="none"
-      />
-    </LazyMotion>
-  );
+  return index === null ? null : highlightBounds(positions, index, 1);
 }
 
 /** A marker on a point. The shapes differ by series, so a series can be told apart without its color. */

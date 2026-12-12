@@ -37,6 +37,9 @@ function trailingSpring(damping: number): ChartSpring {
   return { stiffness: Math.max(12, Math.round(stiffness)), damping };
 }
 
+/** The spring of the lit stretch of a line as it follows the pointer. */
+const SPRING_HIGHLIGHT: ChartSpring = { stiffness: 180, damping: 28 };
+
 /** The spring of a date pill that swells with the speed it moves at. */
 const PILL_SWELL: ChartSpring = { stiffness: 420, damping: 32, mass: 0.6 };
 
@@ -268,5 +271,6 @@ export {
   useSpringNumber,
   useTickPresence,
   useTween,
+  SPRING_HIGHLIGHT,
 };
 export type { LoadPhase };

@@ -95,26 +95,26 @@ const data = [
 
 <PropsTable>
 
-| Prop                 | Type                                                             | Default      | Description                                                                                                    |
-| -------------------- | ---------------------------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------- |
-| `dataKey`            | `string`                                                         | لا شيء       | مفتاح القيمة في كل صف.                                                                                         |
-| `label`              | `string`                                                         | المفتاح      | الاسم في المفتاح والتلميح والجدول.                                                                             |
-| `color`              | `string`                                                         | اللوحة       | أي لون CSS، أو `chart-1` إلى `chart-5`.                                                                        |
-| `yAxisId`            | `string`                                                         | `"start"`    | المحور y الذي يُرسم عليه. استعمل `end` و`YAxis` بهذا المعرّف لمقياس ثانٍ.                                         |
-| `strokeWidth`        | `number`                                                         | `2`          | عرض الخط.                                                                                                      |
-| `curve`              | `CurveName \| CurveFactory`                                      | `"monotone"` | `linear`, `monotone`, `natural`, `step`, `stepAfter`, `stepBefore`, `basis`, `cardinal`, `catmullRom`, `bump`. |
-| `connectNulls`       | `boolean`                                                        | `true`       | يصل عبر صف بلا قيمة. ومع `false` ينقطع الخط هناك.                                                              |
-| `strokeDasharray`    | `string`                                                         | لا شيء       | نمط تقطيع للخط كله.                                                                                            |
-| `dashFromIndex`      | `number`                                                         | لا شيء       | متصل حتى هذا الصف، ومتقطع منه إلى النهاية.                                                                     |
-| `dashArray`          | `string`                                                         | `"6 4"`      | نمط الذيل المتقطع.                                                                                             |
-| `strokeGradient`     | `string[]`                                                       | لا شيء       | تدرّج لوني من بداية الخط إلى نهايته. المدخل الفارغ هو لون السلسلة.                                              |
-| `strokeGradientSpan` | `"plot" \| "series"`                                             | `"plot"`     | هل يمتد التدرّج على المخطط كله أم على المقطع المرسوم من الخط فقط.                                               |
-| `glow`               | `boolean \| { blur, opacity, strokeWidth }`                      | `false`      | نسخة ضبابية من الخط خلفه.                                                                                      |
-| `fadeEdges`          | `boolean \| "start" \| "end"`                                    | `false`      | يُخفت الخط عند طرفيه.                                                                                           |
-| `showMarkers`        | `boolean`                                                        | `false`      | علامة على كل نقطة.                                                                                             |
-| `markerShape`        | `"circle" \| "square" \| "diamond" \| "triangle" \| "series"`    | `"circle"`   | شكل العلامة. و`series` يعطي كل خط شكله.                                                                        |
-| `markerSize`         | `number`                                                         | `3.5`        | نصف قطر العلامة.                                                                                               |
-| `highlight`          | `boolean \| { span, strokeWidth, dimOpacity, glow, fadeLength }` | `true`       | يبرز المقطع حول النقطة النشطة ويتراجع الباقي. و`fadeLength` (0 إلى 50) يليّن طرفيه.                             |
+| Prop                 | Type                                                             | Default      | Description                                                                                                      |
+| -------------------- | ---------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `dataKey`            | `string`                                                         | لا شيء       | مفتاح القيمة في كل صف.                                                                                           |
+| `label`              | `string`                                                         | المفتاح      | الاسم في المفتاح والتلميح والجدول.                                                                               |
+| `color`              | `string`                                                         | اللوحة       | أي لون CSS، أو `chart-1` إلى `chart-5`.                                                                          |
+| `yAxisId`            | `string`                                                         | `"start"`    | المحور y الذي يُرسم عليه. استعمل `end` و`YAxis` بهذا المعرّف لمقياس ثانٍ.                                           |
+| `strokeWidth`        | `number`                                                         | `2`          | عرض الخط.                                                                                                        |
+| `curve`              | `CurveName \| CurveFactory`                                      | `"monotone"` | `linear`, `monotone`, `natural`, `step`, `stepAfter`, `stepBefore`, `basis`, `cardinal`, `catmullRom`, `bump`.   |
+| `connectNulls`       | `boolean`                                                        | `true`       | يصل عبر صف بلا قيمة. ومع `false` ينقطع الخط هناك.                                                                |
+| `strokeDasharray`    | `string`                                                         | لا شيء       | نمط تقطيع للخط كله.                                                                                              |
+| `dashFromIndex`      | `number`                                                         | لا شيء       | متصل حتى هذا الصف، ومتقطع منه إلى النهاية.                                                                       |
+| `dashArray`          | `string`                                                         | `"6 4"`      | نمط الذيل المتقطع.                                                                                               |
+| `strokeGradient`     | `string[]`                                                       | لا شيء       | تدرّج لوني من بداية الخط إلى نهايته. المدخل الفارغ هو لون السلسلة.                                                |
+| `strokeGradientSpan` | `"plot" \| "series"`                                             | `"plot"`     | هل يمتد التدرّج على المخطط كله أم على المقطع المرسوم من الخط فقط.                                                 |
+| `glow`               | `boolean \| { blur, opacity, strokeWidth }`                      | `false`      | نسخة ضبابية من الخط خلفه.                                                                                        |
+| `fadeEdges`          | `boolean \| "start" \| "end"`                                    | `false`      | يُخفت الخط عند طرفيه.                                                                                             |
+| `showMarkers`        | `boolean`                                                        | `false`      | علامة على كل نقطة.                                                                                               |
+| `markerShape`        | `"circle" \| "square" \| "diamond" \| "triangle" \| "series"`    | `"circle"`   | شكل العلامة. و`series` يعطي كل خط شكله.                                                                          |
+| `markerSize`         | `number`                                                         | `3.5`        | نصف قطر العلامة.                                                                                                 |
+| `highlight`          | `boolean \| { span, strokeWidth, dimOpacity, glow, fadeLength }` | `true`       | يبرز المقطع حول النقطة النشطة وينزلق معها ويتراجع الباقي. و`fadeLength` (من 0 إلى 50، والافتراضي 30) يليّن طرفيه. |
 
 </PropsTable>
 
