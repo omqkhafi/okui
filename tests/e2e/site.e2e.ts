@@ -419,8 +419,8 @@ test.describe("preview stage", () => {
 
   test("the code panel shows the example file, and long code expands", async ({ page }) => {
     await open(page, "/en/docs/foundation");
-    const code = page.getByRole("region", { name: "Code", exact: true });
-    await expect(code).toContainText("export default function FoundationExample");
+    const code = page.getByRole("group", { name: /^Code: / });
+    await expect(code).toContainText("export default function FoundationOverviewExample");
     const toggle = code.getByRole("button", { name: "Expand code" });
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await toggle.click();

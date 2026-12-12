@@ -380,8 +380,9 @@ export function PreviewStage({
         </dialog>
         <div
           className="stage-code"
-          role="region"
-          aria-label={m.code}
+          // A group, not a region: a page has many of these, and landmarks must be told apart by name.
+          role="group"
+          aria-label={`${m.code}: ${title}`}
           data-expanded={expanded ? "" : undefined}
           data-collapsible={collapsible ? "" : undefined}
           data-folded={codeOpen ? undefined : ""}
@@ -414,8 +415,8 @@ export function PreviewStage({
         {outcome ? (
           <div
             className="stage-outcome"
-            role="region"
-            aria-label={m.outcome}
+            role="group"
+            aria-label={`${m.outcome}: ${title}`}
             data-open={outcomeOpen ? "" : undefined}
           >
             <div className="stage-outcome-bar">
