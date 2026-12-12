@@ -1,0 +1,47 @@
+{
+  "name": "refund",
+  "category": "commerce",
+  "subcategory": "retail-operations",
+  "tags": { "en": ["refund"], "ar": ["استرداد"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4.6 8.6a8.25 8.25 0 1 1-.85 4.9M3.75 4.25V8.75h4.5", "role": "out" },
+          {
+            "d": "M8.25 12a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M12 10.5v3", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4.6 8.6a8.25 8.25 0 1 1-.85 4.9M3.75 4.25V8.75h4.5", "role": "out" },
+          {
+            "d": "M8.25 12a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M12 10.5v3", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.6 8.6a8.25 8.25 0 1 1-.85 4.9M3.75 4.25V8.75h4.5", "role": "out" },
+          {
+            "d": "M8.25 12a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M12 10.5v3", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

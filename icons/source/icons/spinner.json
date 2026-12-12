@@ -1,0 +1,53 @@
+{
+  "name": "spinner",
+  "category": "navigation",
+  "subcategory": "status-feedback",
+  "tags": { "en": ["spinner"], "ar": ["مؤشر تحميل"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 6.75L12 3", "role": "out" },
+          { "d": "M15.71 8.29L18.36 5.64", "role": "out", "sec": true },
+          { "d": "M17.25 12L21 12", "role": "out" },
+          { "d": "M15.71 15.71L18.36 18.36", "role": "out", "sec": true },
+          { "d": "M12 17.25L12 21", "role": "out" },
+          { "d": "M8.29 15.71L5.64 18.36", "role": "out", "sec": true },
+          { "d": "M6.75 12L3 12", "role": "out" },
+          { "d": "M8.29 8.29L5.64 5.64", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 6.75L12 3", "role": "out" },
+          { "d": "M15.71 8.29L18.36 5.64", "role": "out", "sec": true },
+          { "d": "M17.25 12L21 12", "role": "out" },
+          { "d": "M15.71 15.71L18.36 18.36", "role": "out", "sec": true },
+          { "d": "M12 17.25L12 21", "role": "out" },
+          { "d": "M8.29 15.71L5.64 18.36", "role": "out", "sec": true },
+          { "d": "M6.75 12L3 12", "role": "out" },
+          { "d": "M8.29 8.29L5.64 5.64", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 6.75L12 3", "role": "out" },
+          { "d": "M15.71 8.29L18.36 5.64", "role": "out", "sec": true },
+          { "d": "M17.25 12L21 12", "role": "out" },
+          { "d": "M15.71 15.71L18.36 18.36", "role": "out", "sec": true },
+          { "d": "M12 17.25L12 21", "role": "out" },
+          { "d": "M8.29 15.71L5.64 18.36", "role": "out", "sec": true },
+          { "d": "M6.75 12L3 12", "role": "out" },
+          { "d": "M8.29 8.29L5.64 5.64", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

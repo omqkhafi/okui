@@ -1,0 +1,35 @@
+{
+  "name": "coffee",
+  "category": "food",
+  "subcategory": "food-restaurant",
+  "tags": { "en": ["coffee"], "ar": ["قهوة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8 3v2.5M12 3v2.5", "role": "out", "sec": true },
+          { "d": "M4.5 8.5h12V14a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8.5Z", "role": "shape" },
+          { "d": "M16.5 10h1.25a2.75 2.75 0 0 1 0 5.5H16", "role": "out" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8 3v2.5M12 3v2.5", "role": "out", "sec": true },
+          { "d": "M4.5 8.5h12V14a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8.5Z", "role": "shape" },
+          { "d": "M16.5 10h1.25a2.75 2.75 0 0 1 0 5.5H16", "role": "out" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8 3v2.5M12 3v2.5", "role": "out", "sec": true },
+          { "d": "M4.5 8.5h12V14a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8.5Z", "role": "shape" },
+          { "d": "M16.5 10h1.25a2.75 2.75 0 0 1 0 5.5H16", "role": "out" }
+        ]
+      }
+    ]
+  }
+}

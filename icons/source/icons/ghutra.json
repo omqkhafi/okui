@@ -1,0 +1,49 @@
+{
+  "name": "ghutra",
+  "category": "events",
+  "subcategory": "fashion-beauty",
+  "tags": { "en": ["ghutra"], "ar": ["غترة"] },
+  "status": "review",
+  "note": "reads poorly",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M5.5 11a6.5 6.5 0 0 1 13 0v4.5l2 5.25h-17l2-5.25Z", "role": "shape" },
+          {
+            "d": "M8.6 12.5a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z",
+            "role": "hole",
+            "sec": true
+          },
+          { "d": "M6.6 8.4c1.5-.8 3.4-1.2 5.4-1.2s3.9.4 5.4 1.2", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M5.5 11a6.5 6.5 0 0 1 13 0v4.5l2 5.25h-17l2-5.25Z", "role": "shape" },
+          {
+            "d": "M8.6 12.5a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z",
+            "role": "hole",
+            "sec": true
+          },
+          { "d": "M6.6 8.4c1.5-.8 3.4-1.2 5.4-1.2s3.9.4 5.4 1.2", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5.5 11a6.5 6.5 0 0 1 13 0v4.5l2 5.25h-17l2-5.25Z", "role": "shape" },
+          {
+            "d": "M8.6 12.5a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z",
+            "role": "hole",
+            "sec": true
+          },
+          { "d": "M6.6 8.4c1.5-.8 3.4-1.2 5.4-1.2s3.9.4 5.4 1.2", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

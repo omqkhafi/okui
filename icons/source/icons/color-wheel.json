@@ -1,0 +1,35 @@
+{
+  "name": "color-wheel",
+  "category": "media",
+  "subcategory": "design-creative-tools",
+  "tags": { "en": ["color", "wheel"], "ar": ["لون", "عجلة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M12 2.750v18.500M4 7.400l16 9.200M4 16.600l16-9.200", "role": "in", "sec": true },
+          { "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "hole" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M12 2.750v18.500M4 7.400l16 9.200M4 16.600l16-9.200", "role": "in", "sec": true },
+          { "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "hole" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M12 2.750v18.500M4 7.400l16 9.200M4 16.600l16-9.200", "role": "in", "sec": true },
+          { "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "hole" }
+        ]
+      }
+    ]
+  }
+}

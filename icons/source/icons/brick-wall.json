@@ -1,0 +1,50 @@
+{
+  "name": "brick-wall",
+  "category": "industry",
+  "subcategory": "construction-real-estate",
+  "tags": { "en": ["brick", "wall"], "ar": ["طوب", "جدار"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M3.75 4.5h16.5a1 1 0 0 1 1 1v13a1 1 0 0 1 -1 1h-16.5a1 1 0 0 1 -1 -1v-13a1 1 0 0 1 1 -1Z",
+            "role": "shape"
+          },
+          {
+            "d": "M2.75 9.5h18.5M2.75 14.5h18.5M9 4.5v5M15 4.5v5M6 9.5v5M12 9.5v5M18 9.5v5M9 14.5v5M15 14.5v5",
+            "role": "in",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.2 4.5h17.6a0.45 0.45 0 0 1 0.45 0.45v14.1a0.45 0.45 0 0 1 -0.45 0.45h-17.6a0.45 0.45 0 0 1 -0.45 -0.45v-14.1a0.45 0.45 0 0 1 0.45 -0.45Z",
+            "role": "shape"
+          },
+          {
+            "d": "M2.75 9.5h18.5M2.75 14.5h18.5M9 4.5v5M15 4.5v5M6 9.5v5M12 9.5v5M18 9.5v5M9 14.5v5M15 14.5v5",
+            "role": "in",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 4.5h18.5v15h-18.5Z", "role": "shape" },
+          {
+            "d": "M2.75 9.5h18.5M2.75 14.5h18.5M9 4.5v5M15 4.5v5M6 9.5v5M12 9.5v5M18 9.5v5M9 14.5v5M15 14.5v5",
+            "role": "in",
+            "sec": true
+          }
+        ]
+      }
+    ]
+  }
+}

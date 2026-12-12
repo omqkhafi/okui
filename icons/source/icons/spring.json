@@ -1,0 +1,35 @@
+{
+  "name": "spring",
+  "category": "industry",
+  "subcategory": "manufacturing",
+  "tags": { "en": ["spring"], "ar": ["نابض"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M6 3.5h12M6 20.5h12", "role": "out" },
+          { "d": "M18 3.5 6 7.75l12 4.25-12 4.25 12 4.25", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M6 3.5h12M6 20.5h12", "role": "out" },
+          { "d": "M18 3.5 6 7.75l12 4.25-12 4.25 12 4.25", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6 3.5h12M6 20.5h12", "role": "out" },
+          { "d": "M18 3.5 6 7.75l12 4.25-12 4.25 12 4.25", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "seedling",
+  "category": "food",
+  "subcategory": "agriculture",
+  "tags": { "en": ["seedling"], "ar": ["شتلة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 21v-8", "role": "out" },
+          { "d": "M12 13c0-3.5-2.5-6-7-6.5 0 4 2.5 6.5 7 6.5Z", "role": "shape" },
+          {
+            "d": "M12 10.5c0-3 2.25-5.25 6.5-5.5 0 3.5-2.25 5.5-6.5 5.5Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M6 21h12", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 21v-8", "role": "out" },
+          { "d": "M12 13c0-3.5-2.5-6-7-6.5 0 4 2.5 6.5 7 6.5Z", "role": "shape" },
+          {
+            "d": "M12 10.5c0-3 2.25-5.25 6.5-5.5 0 3.5-2.25 5.5-6.5 5.5Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M6 21h12", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 21v-8", "role": "out" },
+          { "d": "M12 13c0-3.5-2.5-6-7-6.5 0 4 2.5 6.5 7 6.5Z", "role": "shape" },
+          {
+            "d": "M12 10.5c0-3 2.25-5.25 6.5-5.5 0 3.5-2.25 5.5-6.5 5.5Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M6 21h12", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

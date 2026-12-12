@@ -1,0 +1,35 @@
+{
+  "name": "zoom-in",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["zoom", "in"], "ar": ["تكبير"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.75 11a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0Z", "role": "shape" },
+          { "d": "M16.3 16.3 20.75 20.75", "role": "out", "sec": true },
+          { "d": "M11 8v6M8 11h6", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.75 11a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0Z", "role": "shape" },
+          { "d": "M16.3 16.3 20.75 20.75", "role": "out", "sec": true },
+          { "d": "M11 8v6M8 11h6", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.75 11a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0Z", "role": "shape" },
+          { "d": "M16.3 16.3 20.75 20.75", "role": "out", "sec": true },
+          { "d": "M11 8v6M8 11h6", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

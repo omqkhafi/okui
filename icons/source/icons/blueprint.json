@@ -1,0 +1,41 @@
+{
+  "name": "blueprint",
+  "category": "industry",
+  "subcategory": "construction-real-estate",
+  "tags": { "en": ["blueprint"], "ar": ["مخطط هندسي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M4.25 4.5h15.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1 -1.5 1.5h-15.5a1.5 1.5 0 0 1 -1.5 -1.5v-12a1.5 1.5 0 0 1 1.5 -1.5Z",
+            "role": "shape"
+          },
+          { "d": "M8 15v-4l4-3 4 3v4Z", "role": "in" },
+          { "d": "M5.5 7.5h2M5.5 17.5h13", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.43 4.5h17.14a0.68 0.68 0 0 1 0.68 0.68v13.64a0.68 0.68 0 0 1 -0.68 0.68h-17.14a0.68 0.68 0 0 1 -0.68 -0.68v-13.64a0.68 0.68 0 0 1 0.68 -0.68Z",
+            "role": "shape"
+          },
+          { "d": "M8 15v-4l4-3 4 3v4Z", "role": "in" },
+          { "d": "M5.5 7.5h2M5.5 17.5h13", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 4.5h18.5v15h-18.5Z", "role": "shape" },
+          { "d": "M8 15v-4l4-3 4 3v4Z", "role": "in" },
+          { "d": "M5.5 7.5h2M5.5 17.5h13", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

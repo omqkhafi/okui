@@ -1,0 +1,49 @@
+{
+  "name": "invitation",
+  "category": "events",
+  "subcategory": "events-ticketing",
+  "tags": { "en": ["invitation"], "ar": ["دعوة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M6.5 11.9L6.5 4A1 1 0 0 1 7.5 3L16.5 3A1 1 0 0 1 17.5 4L17.5 11.9",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M9.5 6.5h5M9.5 9.5h3", "role": "out", "sec": true },
+          {
+            "d": "M2.75 9.75L12 15L21.25 9.75L21.25 19A2 2 0 0 1 19.25 21L4.75 21A2 2 0 0 1 2.75 19Z",
+            "role": "shape"
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M6.5 11.9L6.5 3.45A0.45 0.45 0 0 1 6.95 3L17.05 3A0.45 0.45 0 0 1 17.5 3.45L17.5 11.9",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M9.5 6.5h5M9.5 9.5h3", "role": "out", "sec": true },
+          {
+            "d": "M2.75 9.75L12 15L21.25 9.75L21.25 20.1A0.9 0.9 0 0 1 20.35 21L3.65 21A0.9 0.9 0 0 1 2.75 20.1Z",
+            "role": "shape"
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6.5 11.9L6.5 3L17.5 3L17.5 11.9", "role": "shape", "sec": true },
+          { "d": "M9.5 6.5h5M9.5 9.5h3", "role": "out", "sec": true },
+          { "d": "M2.75 9.75L12 15L21.25 9.75L21.25 21L2.75 21Z", "role": "shape" }
+        ]
+      }
+    ]
+  }
+}

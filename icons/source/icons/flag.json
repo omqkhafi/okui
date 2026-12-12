@@ -1,0 +1,40 @@
+{
+  "name": "flag",
+  "category": "navigation",
+  "subcategory": "status-feedback",
+  "tags": { "en": ["flag"], "ar": ["علم"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M5 21V3.5", "role": "out" },
+          {
+            "d": "M5 4.5L17.52 4.5A1 1 0 0 1 18.33 6.09L16 9.25L18.33 12.41A1 1 0 0 1 17.52 14L5 14Z",
+            "role": "shape",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M5 21V3.5", "role": "out" },
+          {
+            "d": "M5 4.5L18.61 4.5A0.45 0.45 0 0 1 18.97 5.22L16 9.25L18.97 13.28A0.45 0.45 0 0 1 18.61 14L5 14Z",
+            "role": "shape",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5 21V3.5", "role": "out" },
+          { "d": "M5 4.5L19.5 4.5L16 9.25L19.5 14L5 14Z", "role": "shape", "sec": true }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "card-clock",
+  "category": "finance",
+  "subcategory": "finance",
+  "tags": { "en": ["card", "clock"], "ar": ["بطاقة", "ساعة"] },
+  "base": "card",
+  "modifier": "clock",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M5.4 4.2h9.2a2.8 2.8 0 0 1 2.8 2.8v6a2.8 2.8 0 0 1 -2.8 2.8h-9.2a2.8 2.8 0 0 1 -2.8 -2.8v-6a2.8 2.8 0 0 1 2.8 -2.8Z",
+            "role": "shape"
+          },
+          { "d": "M2.6 8.2h14.8", "role": "in" },
+          { "d": "M5.6 12.4H8.4", "role": "in", "sec": true }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [
+          {
+            "d": "M20.9 18a2.9 2.9 0 1 1 -5.8 0a2.9 2.9 0 0 1 5.8 0ZM18 16.55V18h1.3",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.8 4.2h12.4a1.2 1.2 0 0 1 1.2 1.2v9.2a1.2 1.2 0 0 1 -1.2 1.2h-12.4a1.2 1.2 0 0 1 -1.2 -1.2v-9.2a1.2 1.2 0 0 1 1.2 -1.2Z",
+            "role": "shape"
+          },
+          { "d": "M2.6 8.2h14.8", "role": "in" },
+          { "d": "M5.6 12.4H8.4", "role": "in", "sec": true }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [
+          {
+            "d": "M20.9 18a2.9 2.9 0 1 1 -5.8 0a2.9 2.9 0 0 1 5.8 0ZM18 16.55V18h1.3",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.6 4.2h14.8v11.6h-14.8Z", "role": "shape" },
+          { "d": "M2.6 8.2h14.8", "role": "in" },
+          { "d": "M5.6 12.4H8.4", "role": "in", "sec": true }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [
+          {
+            "d": "M20.9 18a2.9 2.9 0 1 1 -5.8 0a2.9 2.9 0 0 1 5.8 0ZM18 16.55V18h1.3",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

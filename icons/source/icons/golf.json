@@ -1,0 +1,35 @@
+{
+  "name": "golf",
+  "category": "health",
+  "subcategory": "sports-fitness",
+  "tags": { "en": ["golf"], "ar": ["غولف"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 3v15.5", "role": "out" },
+          { "d": "M12 3.5L17.02 5.29A0.75 0.75 0 0 1 17.02 6.71L12 8.5Z", "role": "shape" },
+          { "d": "M4.5 18.5a7.5 2.5 0 1 0 15 0a7.5 2.5 0 1 0 -15 0Z", "role": "shape", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 3v15.5", "role": "out" },
+          { "d": "M12 3.5L18.11 5.68A0.34 0.34 0 0 1 18.11 6.32L12 8.5Z", "role": "shape" },
+          { "d": "M4.5 18.5a7.5 2.5 0 1 0 15 0a7.5 2.5 0 1 0 -15 0Z", "role": "shape", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 3v15.5", "role": "out" },
+          { "d": "M12 3.5L19 6L12 8.5Z", "role": "shape" },
+          { "d": "M4.5 18.5a7.5 2.5 0 1 0 15 0a7.5 2.5 0 1 0 -15 0Z", "role": "shape", "sec": true }
+        ]
+      }
+    ]
+  }
+}

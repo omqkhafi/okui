@@ -1,0 +1,44 @@
+{
+  "name": "sun",
+  "category": "weather",
+  "subcategory": "weather",
+  "tags": { "en": ["sun"], "ar": ["شمس"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z", "role": "shape" },
+          {
+            "d": "M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4",
+            "role": "out",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z", "role": "shape" },
+          {
+            "d": "M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4",
+            "role": "out",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z", "role": "shape" },
+          {
+            "d": "M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4",
+            "role": "out",
+            "sec": true
+          }
+        ]
+      }
+    ]
+  }
+}

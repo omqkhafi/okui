@@ -1,0 +1,26 @@
+{
+  "name": "close",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["close"], "ar": ["إغلاق"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M6 6l12 12M18 6 6 18", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M6 6l12 12M18 6 6 18", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M6 6l12 12M18 6 6 18", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

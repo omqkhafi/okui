@@ -1,0 +1,26 @@
+{
+  "name": "pulse",
+  "category": "health",
+  "subcategory": "healthcare-medical",
+  "tags": { "en": ["pulse"], "ar": ["نبض"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M2.5 12h4l2.5-6 4 12 2.5-6h6", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M2.5 12h4l2.5-6 4 12 2.5-6h6", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M2.5 12h4l2.5-6 4 12 2.5-6h6", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

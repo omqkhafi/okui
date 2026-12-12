@@ -1,0 +1,38 @@
+{
+  "name": "contactless",
+  "category": "finance",
+  "subcategory": "finance",
+  "tags": { "en": ["contactless"], "ar": ["دفع لا تلامسي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7.5 15.5a5 5 0 0 0 0-7", "role": "out" },
+          { "d": "M11 18a8.5 8.5 0 0 0 0-12", "role": "out" },
+          { "d": "M14.5 20.5a12 12 0 0 0 0-17", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7.5 15.5a5 5 0 0 0 0-7", "role": "out" },
+          { "d": "M11 18a8.5 8.5 0 0 0 0-12", "role": "out" },
+          { "d": "M14.5 20.5a12 12 0 0 0 0-17", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7.5 15.5a5 5 0 0 0 0-7", "role": "out" },
+          { "d": "M11 18a8.5 8.5 0 0 0 0-12", "role": "out" },
+          { "d": "M14.5 20.5a12 12 0 0 0 0-17", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

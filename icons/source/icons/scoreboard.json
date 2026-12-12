@@ -1,0 +1,44 @@
+{
+  "name": "scoreboard",
+  "category": "health",
+  "subcategory": "sports-fitness",
+  "tags": { "en": ["scoreboard"], "ar": ["لوحة النتائج"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M4.25 4.5h15.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1 -1.5 1.5h-15.5a1.5 1.5 0 0 1 -1.5 -1.5v-9a1.5 1.5 0 0 1 1.5 -1.5Z",
+            "role": "shape"
+          },
+          { "d": "M12 4.5v12", "role": "in", "sec": true },
+          { "d": "M6.25 8.5h2.75v4H6.25ZM16.25 8.5v4", "role": "in" },
+          { "d": "M7 16.5v4M17 16.5v4", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.43 4.5h17.14a0.68 0.68 0 0 1 0.68 0.68v10.64a0.68 0.68 0 0 1 -0.68 0.68h-17.14a0.68 0.68 0 0 1 -0.68 -0.68v-10.64a0.68 0.68 0 0 1 0.68 -0.68Z",
+            "role": "shape"
+          },
+          { "d": "M12 4.5v12", "role": "in", "sec": true },
+          { "d": "M6.25 8.5h2.75v4H6.25ZM16.25 8.5v4", "role": "in" },
+          { "d": "M7 16.5v4M17 16.5v4", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 4.5h18.5v12h-18.5Z", "role": "shape" },
+          { "d": "M12 4.5v12", "role": "in", "sec": true },
+          { "d": "M6.25 8.5h2.75v4H6.25ZM16.25 8.5v4", "role": "in" },
+          { "d": "M7 16.5v4M17 16.5v4", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

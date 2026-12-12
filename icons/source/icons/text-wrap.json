@@ -1,0 +1,41 @@
+{
+  "name": "text-wrap",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["text", "wrap"], "ar": ["نص", "التفاف"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 6h16", "role": "out" },
+          { "d": "M4 12h12.5a3 3 0 0 1 0 6H13.5", "role": "out" },
+          { "d": "M15 15.75L12.75 18L15 20.25", "role": "out" },
+          { "d": "M4 18h5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 6h16", "role": "out" },
+          { "d": "M4 12h12.5a3 3 0 0 1 0 6H13.5", "role": "out" },
+          { "d": "M15 15.75L12.75 18L15 20.25", "role": "out" },
+          { "d": "M4 18h5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 6h16", "role": "out" },
+          { "d": "M4 12h12.5a3 3 0 0 1 0 6H13.5", "role": "out" },
+          { "d": "M15 15.75L12.75 18L15 20.25", "role": "out" },
+          { "d": "M4 18h5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

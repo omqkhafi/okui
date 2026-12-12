@@ -1,0 +1,41 @@
+{
+  "name": "wifi-off",
+  "category": "devices",
+  "subcategory": "devices",
+  "tags": { "en": ["wifi", "off"], "ar": ["واي فاي", "إيقاف", "معطل"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8.75 16a4.5 4.5 0 0 1 6.5 0M5.5 12.5a9 9 0 0 1 13 0", "role": "out" },
+          { "d": "M2.5 9a13.5 13.5 0 0 1 19 0", "role": "out", "sec": true },
+          { "d": "M11.1 19.25a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z", "role": "out" },
+          { "d": "M4 3.5l16 17", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8.75 16a4.5 4.5 0 0 1 6.5 0M5.5 12.5a9 9 0 0 1 13 0", "role": "out" },
+          { "d": "M2.5 9a13.5 13.5 0 0 1 19 0", "role": "out", "sec": true },
+          { "d": "M11.1 19.25a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z", "role": "out" },
+          { "d": "M4 3.5l16 17", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8.75 16a4.5 4.5 0 0 1 6.5 0M5.5 12.5a9 9 0 0 1 13 0", "role": "out" },
+          { "d": "M2.5 9a13.5 13.5 0 0 1 19 0", "role": "out", "sec": true },
+          { "d": "M11.1 19.25a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z", "role": "out" },
+          { "d": "M4 3.5l16 17", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

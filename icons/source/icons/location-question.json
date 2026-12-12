@@ -1,0 +1,47 @@
+{
+  "name": "location-question",
+  "category": "maps",
+  "subcategory": "maps-places",
+  "tags": { "en": ["location", "question"], "ar": ["موقع", "سؤال", "استفهام"] },
+  "base": "location",
+  "modifier": "question",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M12 21.25c-1 0-7-5.4-7-11.1a7 7 0 0 1 14 0c0 5.7-6 11.1-7 11.1Z",
+            "role": "shape",
+            "sec": true
+          },
+          {
+            "d": "M10.54 8.88a1.46 1.35 0 1 1 2.25 1.12c-0.56 0.34 -0.79 0.67 -0.79 1.24M12 12.25h.01",
+            "role": "in"
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 21.25 6.6 14.6a7 7 0 1 1 10.8 0L12 21.25Z", "role": "shape", "sec": true },
+          {
+            "d": "M10.54 8.88a1.46 1.35 0 1 1 2.25 1.12c-0.56 0.34 -0.79 0.67 -0.79 1.24M12 12.25h.01",
+            "role": "in"
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 21.25 6.6 14.6a7 7 0 1 1 10.8 0L12 21.25Z", "role": "shape", "sec": true },
+          {
+            "d": "M10.54 8.88a1.46 1.35 0 1 1 2.25 1.12c-0.56 0.34 -0.79 0.67 -0.79 1.24M12 12.25h.01",
+            "role": "in"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "shower",
+  "category": "maps",
+  "subcategory": "hospitality-tourism",
+  "tags": { "en": ["shower"], "ar": ["دش"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 4.5V3h7.25v18.25", "role": "out" },
+          { "d": "M6 10.5a6 6 0 0 1 12 0Z", "role": "shape" },
+          {
+            "d": "M8 13.5V15M12 13.5V15M16 13.5V15M8 17.5V19M12 17.5V19M16 17.5V19",
+            "role": "out",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 4.5V3h7.25v18.25", "role": "out" },
+          { "d": "M6 10.5a6 6 0 0 1 12 0Z", "role": "shape" },
+          {
+            "d": "M8 13.5V15M12 13.5V15M16 13.5V15M8 17.5V19M12 17.5V19M16 17.5V19",
+            "role": "out",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 4.5V3h7.25v18.25", "role": "out" },
+          { "d": "M6 10.5a6 6 0 0 1 12 0Z", "role": "shape" },
+          {
+            "d": "M8 13.5V15M12 13.5V15M16 13.5V15M8 17.5V19M12 17.5V19M16 17.5V19",
+            "role": "out",
+            "sec": true
+          }
+        ]
+      }
+    ]
+  }
+}

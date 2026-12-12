@@ -1,0 +1,44 @@
+{
+  "name": "modem",
+  "category": "devices",
+  "subcategory": "telecom-smart-home",
+  "tags": { "en": ["modem"], "ar": ["مودم"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M8.5 3h7a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2Z",
+            "role": "shape"
+          },
+          { "d": "M12 7h.01M12 10h.01M12 13h.01", "role": "in" },
+          { "d": "M9.5 16h5", "role": "in", "sec": true },
+          { "d": "M5 21h14", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M7.4 3h9.2a0.9 0.9 0 0 1 0.9 0.9v14.2a0.9 0.9 0 0 1 -0.9 0.9h-9.2a0.9 0.9 0 0 1 -0.9 -0.9v-14.2a0.9 0.9 0 0 1 0.9 -0.9Z",
+            "role": "shape"
+          },
+          { "d": "M12 7h.01M12 10h.01M12 13h.01", "role": "in" },
+          { "d": "M9.5 16h5", "role": "in", "sec": true },
+          { "d": "M5 21h14", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6.5 3h11v16h-11Z", "role": "shape" },
+          { "d": "M12 7h.01M12 10h.01M12 13h.01", "role": "in" },
+          { "d": "M9.5 16h5", "role": "in", "sec": true },
+          { "d": "M5 21h14", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

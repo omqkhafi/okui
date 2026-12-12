@@ -1,0 +1,50 @@
+{
+  "name": "smoke-detector",
+  "category": "devices",
+  "subcategory": "telecom-smart-home",
+  "tags": { "en": ["smoke", "detector"], "ar": ["دخان", "كاشف"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3 5h18", "role": "out" },
+          { "d": "M5 5h14v2.5c0 2.500-3.100 4.500-7 4.500s-7-2-7-4.500Z", "role": "shape" },
+          { "d": "M12 8.250h.01", "role": "in" },
+          {
+            "d": "M8 19c1-1 1-2 0-3M12 20.500c1-1 1-2 0-3M16 19c1-1 1-2 0-3",
+            "role": "out",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3 5h18", "role": "out" },
+          { "d": "M5 5h14v2.5c0 2.500-3.100 4.500-7 4.500s-7-2-7-4.500Z", "role": "shape" },
+          { "d": "M12 8.250h.01", "role": "in" },
+          {
+            "d": "M8 19c1-1 1-2 0-3M12 20.500c1-1 1-2 0-3M16 19c1-1 1-2 0-3",
+            "role": "out",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3 5h18", "role": "out" },
+          { "d": "M5 5h14v2.5c0 2.500-3.100 4.500-7 4.500s-7-2-7-4.500Z", "role": "shape" },
+          { "d": "M12 8.250h.01", "role": "in" },
+          {
+            "d": "M8 19c1-1 1-2 0-3M12 20.500c1-1 1-2 0-3M16 19c1-1 1-2 0-3",
+            "role": "out",
+            "sec": true
+          }
+        ]
+      }
+    ]
+  }
+}

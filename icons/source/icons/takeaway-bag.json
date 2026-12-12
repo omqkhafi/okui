@@ -1,0 +1,44 @@
+{
+  "name": "takeaway-bag",
+  "category": "food",
+  "subcategory": "food-restaurant",
+  "tags": { "en": ["takeaway", "bag"], "ar": ["طلبات خارجية", "حقيبة", "كيس"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M5 5L7.33 3.5L9.67 5L12 3.5L14.33 5L16.67 3.5L19 5L19 19.5A1.5 1.5 0 0 1 17.5 21L6.5 21A1.5 1.5 0 0 1 5 19.5Z",
+            "role": "shape"
+          },
+          { "d": "M5 9.5h14", "role": "in", "sec": true },
+          { "d": "M10 15.25a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5 5L7.33 3.5L9.67 5L12 3.5L14.33 5L16.67 3.5L19 5L19 20.32A0.68 0.68 0 0 1 18.32 21L5.67 21A0.68 0.68 0 0 1 5 20.32Z",
+            "role": "shape"
+          },
+          { "d": "M5 9.5h14", "role": "in", "sec": true },
+          { "d": "M10 15.25a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M5 5L7.33 3.5L9.67 5L12 3.5L14.33 5L16.67 3.5L19 5L19 21L5 21Z",
+            "role": "shape"
+          },
+          { "d": "M5 9.5h14", "role": "in", "sec": true },
+          { "d": "M10 15.25a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

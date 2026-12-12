@@ -1,0 +1,35 @@
+{
+  "name": "currency-franc",
+  "category": "finance",
+  "subcategory": "currencies",
+  "tags": { "en": ["currency", "franc"], "ar": ["عملة", "فرنك"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8 19.5v-15h9.5M8 11h7.5", "role": "out" },
+          { "d": "M5 15.5h7", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8 19.5v-15h9.5M8 11h7.5", "role": "out" },
+          { "d": "M5 15.5h7", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8 19.5v-15h9.5M8 11h7.5", "role": "out" },
+          { "d": "M5 15.5h7", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

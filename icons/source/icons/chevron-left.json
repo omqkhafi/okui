@@ -1,0 +1,27 @@
+{
+  "name": "chevron-left",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["chevron", "left"], "ar": ["سهم زاوية", "يسار"] },
+  "rtl": "mirror",
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M15 18.5L8.5 12L15 5.5", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M15 18.5L8.5 12L15 5.5", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M15 18.5L8.5 12L15 5.5", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

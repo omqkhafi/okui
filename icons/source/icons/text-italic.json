@@ -1,0 +1,35 @@
+{
+  "name": "text-italic",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["text", "italic"], "ar": ["نص", "مائل"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M10 4.5h8M6 19.5h8", "role": "out", "sec": true },
+          { "d": "M14.5 4.5l-5 15", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M10 4.5h8M6 19.5h8", "role": "out", "sec": true },
+          { "d": "M14.5 4.5l-5 15", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M10 4.5h8M6 19.5h8", "role": "out", "sec": true },
+          { "d": "M14.5 4.5l-5 15", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

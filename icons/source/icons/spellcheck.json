@@ -1,0 +1,35 @@
+{
+  "name": "spellcheck",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["spellcheck"], "ar": ["تدقيق إملائي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.5 15 8 4.5 12.5 15M5.2 11.25h5.6", "role": "out", "sec": true },
+          { "d": "M11.5 17.5l3 3 6-6.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.5 15 8 4.5 12.5 15M5.2 11.25h5.6", "role": "out", "sec": true },
+          { "d": "M11.5 17.5l3 3 6-6.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 15 8 4.5 12.5 15M5.2 11.25h5.6", "role": "out", "sec": true },
+          { "d": "M11.5 17.5l3 3 6-6.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

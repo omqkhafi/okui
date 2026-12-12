@@ -1,0 +1,35 @@
+{
+  "name": "plus-minus",
+  "category": "education",
+  "subcategory": "science-lab-math",
+  "tags": { "en": ["plus", "minus"], "ar": ["زائد", "ناقص", "طرح"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 4.5v9M7.5 9h9", "role": "out" },
+          { "d": "M7.5 18.5h9", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 4.5v9M7.5 9h9", "role": "out" },
+          { "d": "M7.5 18.5h9", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 4.5v9M7.5 9h9", "role": "out" },
+          { "d": "M7.5 18.5h9", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

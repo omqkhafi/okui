@@ -1,0 +1,41 @@
+{
+  "name": "radiator",
+  "category": "industry",
+  "subcategory": "energy-utilities",
+  "tags": { "en": ["radiator"], "ar": ["مشعاع"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M5 6h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1 -1.5 1.5h-14a1.5 1.5 0 0 1 -1.5 -1.5v-8.5a1.5 1.5 0 0 1 1.5 -1.5Z",
+            "role": "shape"
+          },
+          { "d": "M7.5 6v11.5M10.5 6v11.5M13.5 6v11.5M16.5 6v11.5", "role": "in", "sec": true },
+          { "d": "M6 17.5v3M18 17.5v3", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M4.18 6h15.64a0.68 0.68 0 0 1 0.68 0.68v10.14a0.68 0.68 0 0 1 -0.68 0.68h-15.64a0.68 0.68 0 0 1 -0.68 -0.68v-10.14a0.68 0.68 0 0 1 0.68 -0.68Z",
+            "role": "shape"
+          },
+          { "d": "M7.5 6v11.5M10.5 6v11.5M13.5 6v11.5M16.5 6v11.5", "role": "in", "sec": true },
+          { "d": "M6 17.5v3M18 17.5v3", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 6h17v11.5h-17Z", "role": "shape" },
+          { "d": "M7.5 6v11.5M10.5 6v11.5M13.5 6v11.5M16.5 6v11.5", "role": "in", "sec": true },
+          { "d": "M6 17.5v3M18 17.5v3", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "log-out-square",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["log", "out", "square"], "ar": ["تسجيل", "مربع"] },
+  "rtl": "mirror",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M7.75 2.75h8.5a5 5 0 0 1 5 5v8.5a5 5 0 0 1 -5 5h-8.5a5 5 0 0 1 -5 -5v-8.5a5 5 0 0 1 5 -5Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M10.5 12h7M14.5 9l3 3-3 3M7.25 8v8", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 2.75h13.5a2.5 2.5 0 0 1 2.5 2.5v13.5a2.5 2.5 0 0 1 -2.5 2.5h-13.5a2.5 2.5 0 0 1 -2.5 -2.5v-13.5a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M10.5 12h7M14.5 9l3 3-3 3M7.25 8v8", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 2.75h18.5v18.5h-18.5Z", "role": "shape", "sec": true },
+          { "d": "M10.5 12h7M14.5 9l3 3-3 3M7.25 8v8", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

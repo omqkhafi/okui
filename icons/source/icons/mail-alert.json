@@ -1,0 +1,55 @@
+{
+  "name": "mail-alert",
+  "category": "users",
+  "subcategory": "communication",
+  "tags": { "en": ["mail", "alert"], "ar": ["بريد", "تنبيه"] },
+  "base": "mail",
+  "modifier": "alert",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M5.4 4.2h9.2a2.8 2.8 0 0 1 2.8 2.8v6a2.8 2.8 0 0 1 -2.8 2.8h-9.2a2.8 2.8 0 0 1 -2.8 -2.8v-6a2.8 2.8 0 0 1 2.8 -2.8Z",
+            "role": "shape"
+          },
+          { "d": "M5.6 7.6l3.12 2.16a2.24 2.24 0 0 0 2.56 0L14.4 7.6", "role": "in", "sec": true }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M18 15.1v3.33M18 20.61h.01", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.8 4.2h12.4a1.2 1.2 0 0 1 1.2 1.2v9.2a1.2 1.2 0 0 1 -1.2 1.2h-12.4a1.2 1.2 0 0 1 -1.2 -1.2v-9.2a1.2 1.2 0 0 1 1.2 -1.2Z",
+            "role": "shape"
+          },
+          { "d": "M3.2 6.6L10 10.8l6.8 -4.2", "role": "in", "sec": true }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M18 15.1v3.33M18 20.61h.01", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.6 4.2h14.8v11.6h-14.8Z", "role": "shape" },
+          { "d": "M3.2 6.6L10 10.8l6.8 -4.2", "role": "in", "sec": true }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M18 15.1v3.33M18 20.61h.01", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

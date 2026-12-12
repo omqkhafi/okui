@@ -1,0 +1,41 @@
+{
+  "name": "helmet",
+  "category": "transport",
+  "subcategory": "automotive-transport",
+  "tags": { "en": ["helmet"], "ar": ["خوذة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M3.25 13.5a8.75 8.75 0 0 1 17.5 0v1H13a2 2 0 0 0-2 2V19H6.25a3 3 0 0 1-3-3Z",
+            "role": "shape"
+          },
+          { "d": "M11 19h6.25a3.5 3.5 0 0 0 3.5-3.5v-1", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.25 13.5a8.75 8.75 0 0 1 17.5 0v1H13a2 2 0 0 0-2 2V19H6.25a3 3 0 0 1-3-3Z",
+            "role": "shape"
+          },
+          { "d": "M11 19h6.25a3.5 3.5 0 0 0 3.5-3.5v-1", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M3.25 13.5a8.75 8.75 0 0 1 17.5 0v1H13a2 2 0 0 0-2 2V19H6.25a3 3 0 0 1-3-3Z",
+            "role": "shape"
+          },
+          { "d": "M11 19h6.25a3.5 3.5 0 0 0 3.5-3.5v-1", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

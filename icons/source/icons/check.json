@@ -1,0 +1,26 @@
+{
+  "name": "check",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["check"], "ar": ["صح", "تحقق"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M4.5 12.5l5 5 10-11", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M4.5 12.5l5 5 10-11", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M4.5 12.5l5 5 10-11", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

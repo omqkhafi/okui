@@ -1,0 +1,58 @@
+{
+  "name": "courthouse",
+  "category": "business",
+  "subcategory": "government-legal",
+  "tags": { "en": ["courthouse"], "ar": ["محكمة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M11.51 3.27A1 1 0 0 1 12.49 3.27L17.63 6.13A1 1 0 0 1 17.14 8L6.86 8A1 1 0 0 1 6.37 6.13Z",
+            "role": "shape",
+            "b1": true
+          },
+          { "d": "M4 9.75h16", "role": "out" },
+          { "d": "M5 11h2.5v6h-2.5Z", "role": "shape", "sec": true },
+          { "d": "M10.75 11h2.5v6h-2.5Z", "role": "shape", "sec": true },
+          { "d": "M16.5 11h2.5v6h-2.5Z", "role": "shape", "sec": true },
+          {
+            "d": "M3.75 18.25h16.5a0.75 0.75 0 0 1 0.75 0.75v1.25a0.75 0.75 0 0 1 -0.75 0.75h-16.5a0.75 0.75 0 0 1 -0.75 -0.75v-1.25a0.75 0.75 0 0 1 0.75 -0.75Z",
+            "role": "shape"
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M11.78 3.12A0.45 0.45 0 0 1 12.22 3.12L19.48 7.16A0.45 0.45 0 0 1 19.26 8L4.74 8A0.45 0.45 0 0 1 4.52 7.16Z",
+            "role": "shape",
+            "b1": true
+          },
+          { "d": "M4 9.75h16", "role": "out" },
+          { "d": "M5 11h2.5v6h-2.5Z", "role": "shape", "sec": true },
+          { "d": "M10.75 11h2.5v6h-2.5Z", "role": "shape", "sec": true },
+          { "d": "M16.5 11h2.5v6h-2.5Z", "role": "shape", "sec": true },
+          {
+            "d": "M3.34 18.25h17.32a0.34 0.34 0 0 1 0.34 0.34v2.07a0.34 0.34 0 0 1 -0.34 0.34h-17.32a0.34 0.34 0 0 1 -0.34 -0.34v-2.07a0.34 0.34 0 0 1 0.34 -0.34Z",
+            "role": "shape"
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 3L21 8L3 8Z", "role": "shape", "b1": true },
+          { "d": "M4 9.75h16", "role": "out" },
+          { "d": "M5 11h2.5v6h-2.5Z", "role": "shape", "sec": true },
+          { "d": "M10.75 11h2.5v6h-2.5Z", "role": "shape", "sec": true },
+          { "d": "M16.5 11h2.5v6h-2.5Z", "role": "shape", "sec": true },
+          { "d": "M3 18.25h18v2.75h-18Z", "role": "shape" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "ice-cream",
+  "category": "food",
+  "subcategory": "food-restaurant",
+  "tags": { "en": ["ice", "cream"], "ar": ["ثلج", "كريم"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7.38 11.5a5.25 5.25 0 1 1 9.24 0Z", "role": "shape" },
+          {
+            "d": "M7.38 11.5L16.62 11.5L12.68 20.03A0.75 0.75 0 0 1 11.32 20.03Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M10 14.75l3.25 3M14 14.75l-3.25 3", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7.38 11.5a5.25 5.25 0 1 1 9.24 0Z", "role": "shape" },
+          {
+            "d": "M7.38 11.5L16.62 11.5L12.31 20.84A0.34 0.34 0 0 1 11.69 20.84Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M10 14.75l3.25 3M14 14.75l-3.25 3", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7.38 11.5a5.25 5.25 0 1 1 9.24 0Z", "role": "shape" },
+          { "d": "M7.38 11.5L16.62 11.5L12 21.5Z", "role": "shape", "sec": true },
+          { "d": "M10 14.75l3.25 3M14 14.75l-3.25 3", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

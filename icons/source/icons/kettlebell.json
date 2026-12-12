@@ -1,0 +1,32 @@
+{
+  "name": "kettlebell",
+  "category": "health",
+  "subcategory": "sports-fitness",
+  "tags": { "en": ["kettlebell"], "ar": ["كيتل بل"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8.5 10V7a3.5 3.5 0 0 1 7 0v3", "role": "out", "sec": true },
+          { "d": "M6 14.75a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z", "role": "shape" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8.5 10V7a3.5 3.5 0 0 1 7 0v3", "role": "out", "sec": true },
+          { "d": "M6 14.75a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z", "role": "shape" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8.5 10V7a3.5 3.5 0 0 1 7 0v3", "role": "out", "sec": true },
+          { "d": "M6 14.75a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z", "role": "shape" }
+        ]
+      }
+    ]
+  }
+}

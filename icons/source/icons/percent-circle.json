@@ -1,0 +1,46 @@
+{
+  "name": "percent-circle",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["percent", "circle"], "ar": ["نسبة مئوية", "دائرة"] },
+  "base": "circle",
+  "modifier": "percent",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M9.28 14.72L14.72 9.28M9.62 9.62h.01M14.38 14.38h.01", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M9.28 14.72L14.72 9.28M9.62 9.62h.01M14.38 14.38h.01", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M9.28 14.72L14.72 9.28M9.62 9.62h.01M14.38 14.38h.01", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

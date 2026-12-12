@@ -1,0 +1,58 @@
+{
+  "name": "book-down",
+  "category": "education",
+  "subcategory": "education-work",
+  "tags": { "en": ["book", "down"], "ar": ["كتاب", "أسفل"] },
+  "base": "book",
+  "modifier": "down",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M6.2 2.6h7.6a2 2 0 0 1 2 2v10.8a2 2 0 0 1 -2 2h-7.6a2 2 0 0 1 -2 -2v-10.8a2 2 0 0 1 2 -2Z",
+            "role": "shape"
+          },
+          { "d": "M6.8 2.6v14.8", "role": "in", "sec": true },
+          { "d": "M9.6 6.4H13.2", "role": "in" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M18 15.1V20.9M15.68 18.58L18 20.9l2.32 -2.32", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5.096 2.6h9.808a0.896 0.896 0 0 1 0.896 0.896v13.008a0.896 0.896 0 0 1 -0.896 0.896h-9.808a0.896 0.896 0 0 1 -0.896 -0.896v-13.008a0.896 0.896 0 0 1 0.896 -0.896Z",
+            "role": "shape"
+          },
+          { "d": "M6.8 2.6v14.8", "role": "in", "sec": true },
+          { "d": "M9.6 6.4H13.2", "role": "in" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M18 15.1V20.9M15.68 18.58L18 20.9l2.32 -2.32", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.2 2.6h11.6v14.8h-11.6Z", "role": "shape" },
+          { "d": "M6.8 2.6v14.8", "role": "in", "sec": true },
+          { "d": "M9.6 6.4H13.2", "role": "in" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M18 15.1V20.9M15.68 18.58L18 20.9l2.32 -2.32", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

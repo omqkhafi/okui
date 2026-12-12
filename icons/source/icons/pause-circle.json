@@ -1,0 +1,44 @@
+{
+  "name": "pause-circle",
+  "category": "media",
+  "subcategory": "media",
+  "tags": { "en": ["pause", "circle"], "ar": ["إيقاف مؤقت", "دائرة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M10 8.75v6.5M14 8.75v6.5", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M10 8.75v6.5M14 8.75v6.5", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M10 8.75v6.5M14 8.75v6.5", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

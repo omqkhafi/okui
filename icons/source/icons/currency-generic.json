@@ -1,0 +1,47 @@
+{
+  "name": "currency-generic",
+  "category": "finance",
+  "subcategory": "currencies",
+  "tags": { "en": ["currency", "generic"], "ar": ["عملة", "عام"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z", "role": "out" },
+          {
+            "d": "M5 5l3.4 3.4M19 5l-3.4 3.4M5 19l3.4-3.4M19 19l-3.4-3.4",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z", "role": "out" },
+          {
+            "d": "M5 5l3.4 3.4M19 5l-3.4 3.4M5 19l3.4-3.4M19 19l-3.4-3.4",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z", "role": "out" },
+          {
+            "d": "M5 5l3.4 3.4M19 5l-3.4 3.4M5 19l3.4-3.4M19 19l-3.4-3.4",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

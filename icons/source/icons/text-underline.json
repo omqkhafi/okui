@@ -1,0 +1,35 @@
+{
+  "name": "text-underline",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["text", "underline"], "ar": ["نص", "تسطير"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7 4v7a5 5 0 0 0 10 0V4", "role": "out" },
+          { "d": "M5 20.5h14", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7 4v7a5 5 0 0 0 10 0V4", "role": "out" },
+          { "d": "M5 20.5h14", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7 4v7a5 5 0 0 0 10 0V4", "role": "out" },
+          { "d": "M5 20.5h14", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

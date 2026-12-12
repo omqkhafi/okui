@@ -1,0 +1,41 @@
+{
+  "name": "salt-shaker",
+  "category": "food",
+  "subcategory": "food-restaurant",
+  "tags": { "en": ["salt", "shaker"], "ar": ["ملح", "رشاشة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7.5 8.5a4.5 4.5 0 0 1 9 0Z", "role": "shape", "b1": true },
+          {
+            "d": "M7.5 8.5L16.5 8.5L17.36 18.88A1.5 1.5 0 0 1 15.87 20.5L8.13 20.5A1.5 1.5 0 0 1 6.64 18.88Z",
+            "role": "shape"
+          },
+          { "d": "M10 14.5h4", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7.5 8.5a4.5 4.5 0 0 1 9 0Z", "role": "shape", "b1": true },
+          {
+            "d": "M7.5 8.5L16.5 8.5L17.44 19.77A0.68 0.68 0 0 1 16.77 20.5L7.23 20.5A0.68 0.68 0 0 1 6.56 19.77Z",
+            "role": "shape"
+          },
+          { "d": "M10 14.5h4", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7.5 8.5a4.5 4.5 0 0 1 9 0Z", "role": "shape", "b1": true },
+          { "d": "M7.5 8.5L16.5 8.5L17.5 20.5L6.5 20.5Z", "role": "shape" },
+          { "d": "M10 14.5h4", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

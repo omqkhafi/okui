@@ -1,0 +1,40 @@
+{
+  "name": "parking",
+  "category": "transport",
+  "subcategory": "automotive-transport",
+  "tags": { "en": ["parking"], "ar": ["موقف سيارات"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M7.75 2.75h8.5a5 5 0 0 1 5 5v8.5a5 5 0 0 1 -5 5h-8.5a5 5 0 0 1 -5 -5v-8.5a5 5 0 0 1 5 -5Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M9.5 17V7h3.25a3 3 0 0 1 0 6H9.5", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 2.75h13.5a2.5 2.5 0 0 1 2.5 2.5v13.5a2.5 2.5 0 0 1 -2.5 2.5h-13.5a2.5 2.5 0 0 1 -2.5 -2.5v-13.5a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M9.5 17V7h3.25a3 3 0 0 1 0 6H9.5", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 2.75h18.5v18.5h-18.5Z", "role": "shape", "sec": true },
+          { "d": "M9.5 17V7h3.25a3 3 0 0 1 0 6H9.5", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

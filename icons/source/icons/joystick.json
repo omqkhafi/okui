@@ -1,0 +1,44 @@
+{
+  "name": "joystick",
+  "category": "events",
+  "subcategory": "gaming-entertainment",
+  "tags": { "en": ["joystick"], "ar": ["عصا تحكم"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 15.500V8.500", "role": "out", "sec": true },
+          { "d": "M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "shape", "b1": true },
+          {
+            "d": "M5 15.5h14a1.5 1.5 0 0 1 1.5 1.5v2.5a1.5 1.5 0 0 1 -1.5 1.5h-14a1.5 1.5 0 0 1 -1.5 -1.5v-2.5a1.5 1.5 0 0 1 1.5 -1.5Z",
+            "role": "shape"
+          },
+          { "d": "M17 18.250h.01", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 15.500V8.500", "role": "out", "sec": true },
+          { "d": "M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "shape", "b1": true },
+          {
+            "d": "M4.18 15.5h15.64a0.68 0.68 0 0 1 0.68 0.68v4.14a0.68 0.68 0 0 1 -0.68 0.68h-15.64a0.68 0.68 0 0 1 -0.68 -0.68v-4.14a0.68 0.68 0 0 1 0.68 -0.68Z",
+            "role": "shape"
+          },
+          { "d": "M17 18.250h.01", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 15.500V8.500", "role": "out", "sec": true },
+          { "d": "M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "shape", "b1": true },
+          { "d": "M3.5 15.5h17v5.5h-17Z", "role": "shape" },
+          { "d": "M17 18.250h.01", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

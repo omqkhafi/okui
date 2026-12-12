@@ -1,0 +1,41 @@
+{
+  "name": "chess-rook",
+  "category": "events",
+  "subcategory": "gaming-entertainment",
+  "tags": { "en": ["chess", "rook"], "ar": ["شطرنج", "قلعة شطرنج"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M7 3.5h2.5v2H11v-2h2v2h1.5v-2H17v5l-1.5 1.5v6.5l2 2V20H6.5v-1.500l2-2v-6.5L7 8.5Z",
+            "role": "shape"
+          },
+          { "d": "M8.500 10h7", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M7 3.5h2.5v2H11v-2h2v2h1.5v-2H17v5l-1.5 1.5v6.5l2 2V20H6.5v-1.500l2-2v-6.5L7 8.5Z",
+            "role": "shape"
+          },
+          { "d": "M8.500 10h7", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M7 3.5h2.5v2H11v-2h2v2h1.5v-2H17v5l-1.5 1.5v6.5l2 2V20H6.5v-1.500l2-2v-6.5L7 8.5Z",
+            "role": "shape"
+          },
+          { "d": "M8.500 10h7", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

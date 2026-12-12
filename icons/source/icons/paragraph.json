@@ -1,0 +1,35 @@
+{
+  "name": "paragraph",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["paragraph"], "ar": ["فقرة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M18 4.5h-8a4 4 0 0 0 0 8h2.5", "role": "out" },
+          { "d": "M12.5 4.5v15M16.5 4.5v15", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M18 4.5h-8a4 4 0 0 0 0 8h2.5", "role": "out" },
+          { "d": "M12.5 4.5v15M16.5 4.5v15", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M18 4.5h-8a4 4 0 0 0 0 8h2.5", "role": "out" },
+          { "d": "M12.5 4.5v15M16.5 4.5v15", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

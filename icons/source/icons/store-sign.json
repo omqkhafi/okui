@@ -1,0 +1,47 @@
+{
+  "name": "store-sign",
+  "category": "commerce",
+  "subcategory": "retail-operations",
+  "tags": { "en": ["store", "sign"], "ar": ["متجر", "محل", "لافتة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 3.5h16", "role": "out" },
+          { "d": "M7.5 3.5v4M16.5 3.5v4", "role": "out", "sec": true },
+          {
+            "d": "M5.5 7.5h13a1.5 1.5 0 0 1 1.5 1.5v6.5a1.5 1.5 0 0 1 -1.5 1.5h-13a1.5 1.5 0 0 1 -1.5 -1.5v-6.5a1.5 1.5 0 0 1 1.5 -1.5Z",
+            "role": "shape"
+          },
+          { "d": "M8 12.25h8", "role": "in" },
+          { "d": "M12 17v3.5", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 3.5h16", "role": "out" },
+          { "d": "M7.5 3.5v4M16.5 3.5v4", "role": "out", "sec": true },
+          {
+            "d": "M4.68 7.5h14.64a0.68 0.68 0 0 1 0.68 0.68v8.14a0.68 0.68 0 0 1 -0.68 0.68h-14.64a0.68 0.68 0 0 1 -0.68 -0.68v-8.14a0.68 0.68 0 0 1 0.68 -0.68Z",
+            "role": "shape"
+          },
+          { "d": "M8 12.25h8", "role": "in" },
+          { "d": "M12 17v3.5", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 3.5h16", "role": "out" },
+          { "d": "M7.5 3.5v4M16.5 3.5v4", "role": "out", "sec": true },
+          { "d": "M4 7.5h16v9.5h-16Z", "role": "shape" },
+          { "d": "M8 12.25h8", "role": "in" },
+          { "d": "M12 17v3.5", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

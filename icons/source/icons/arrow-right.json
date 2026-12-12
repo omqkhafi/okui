@@ -1,0 +1,36 @@
+{
+  "name": "arrow-right",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["arrow", "right"], "ar": ["سهم", "يمين"] },
+  "rtl": "mirror",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 12L19 12", "role": "out", "sec": true },
+          { "d": "M14 6L20 12L14 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 12L19 12", "role": "out", "sec": true },
+          { "d": "M14 6L20 12L14 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 12L19 12", "role": "out", "sec": true },
+          { "d": "M14 6L20 12L14 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

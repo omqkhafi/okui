@@ -1,0 +1,35 @@
+{
+  "name": "currency-manat",
+  "category": "finance",
+  "subcategory": "currencies",
+  "tags": { "en": ["currency", "manat"], "ar": ["عملة", "مانات"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M5 19.5V14a7 7 0 0 1 14 0v5.5", "role": "out" },
+          { "d": "M12 4.5v15", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M5 19.5V14a7 7 0 0 1 14 0v5.5", "role": "out" },
+          { "d": "M12 4.5v15", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5 19.5V14a7 7 0 0 1 14 0v5.5", "role": "out" },
+          { "d": "M12 4.5v15", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

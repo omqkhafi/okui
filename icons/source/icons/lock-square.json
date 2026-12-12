@@ -1,0 +1,51 @@
+{
+  "name": "lock-square",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["lock", "square"], "ar": ["قفل", "مربع"] },
+  "base": "square",
+  "modifier": "lock",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M7.75 2.75h8.5a5 5 0 0 1 5 5v8.5a5 5 0 0 1 -5 5h-8.5a5 5 0 0 1 -5 -5v-8.5a5 5 0 0 1 5 -5Z",
+            "role": "shape",
+            "sec": true
+          },
+          {
+            "d": "M9.11 11.66h5.78v3.74h-5.78ZM10.3 11.66v-1.19a1.7 1.7 0 0 1 3.4 0v1.19",
+            "role": "in"
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 2.75h13.5a2.5 2.5 0 0 1 2.5 2.5v13.5a2.5 2.5 0 0 1 -2.5 2.5h-13.5a2.5 2.5 0 0 1 -2.5 -2.5v-13.5a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape",
+            "sec": true
+          },
+          {
+            "d": "M9.11 11.66h5.78v3.74h-5.78ZM10.3 11.66v-1.19a1.7 1.7 0 0 1 3.4 0v1.19",
+            "role": "in"
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 2.75h18.5v18.5h-18.5Z", "role": "shape", "sec": true },
+          {
+            "d": "M9.11 11.66h5.78v3.74h-5.78ZM10.3 11.66v-1.19a1.7 1.7 0 0 1 3.4 0v1.19",
+            "role": "in"
+          }
+        ]
+      }
+    ]
+  }
+}

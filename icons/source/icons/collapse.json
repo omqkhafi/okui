@@ -1,0 +1,41 @@
+{
+  "name": "collapse",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["collapse"], "ar": ["طي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M13.5 5L13.5 10.5L19 10.5", "role": "out" },
+          { "d": "M20 4L14.5 9.5", "role": "out" },
+          { "d": "M5 13.5L10.5 13.5L10.5 19", "role": "out", "sec": true },
+          { "d": "M4 20L9.5 14.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M13.5 5L13.5 10.5L19 10.5", "role": "out" },
+          { "d": "M20 4L14.5 9.5", "role": "out" },
+          { "d": "M5 13.5L10.5 13.5L10.5 19", "role": "out", "sec": true },
+          { "d": "M4 20L9.5 14.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M13.5 5L13.5 10.5L19 10.5", "role": "out" },
+          { "d": "M20 4L14.5 9.5", "role": "out" },
+          { "d": "M5 13.5L10.5 13.5L10.5 19", "role": "out", "sec": true },
+          { "d": "M4 20L9.5 14.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

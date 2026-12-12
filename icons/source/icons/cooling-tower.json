@@ -1,0 +1,46 @@
+{
+  "name": "cooling-tower",
+  "category": "industry",
+  "subcategory": "energy-utilities",
+  "tags": { "en": ["cooling", "tower"], "ar": ["تبريد", "برج"] },
+  "status": "review",
+  "note": "reads poorly",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M10 2.75c.6-.6 1.4-.6 2 0s1.4.6 2 0", "role": "out", "sec": true },
+          {
+            "d": "M6.5 20.5c1.5-3.5 2-6 2-8.5S8 7.5 7 4.5h10c-1 3-1.5 5-1.5 7.500s.5 5 2 8.5Z",
+            "role": "shape"
+          },
+          { "d": "M8.45 12h7.1", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M10 2.75c.6-.6 1.4-.6 2 0s1.4.6 2 0", "role": "out", "sec": true },
+          {
+            "d": "M6.5 20.5c1.5-3.5 2-6 2-8.5S8 7.5 7 4.5h10c-1 3-1.5 5-1.5 7.500s.5 5 2 8.5Z",
+            "role": "shape"
+          },
+          { "d": "M8.45 12h7.1", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M10 2.75c.6-.6 1.4-.6 2 0s1.4.6 2 0", "role": "out", "sec": true },
+          {
+            "d": "M6.5 20.5c1.5-3.5 2-6 2-8.5S8 7.5 7 4.5h10c-1 3-1.5 5-1.5 7.500s.5 5 2 8.5Z",
+            "role": "shape"
+          },
+          { "d": "M8.45 12h7.1", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "chevrons-down-up",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["chevrons", "down", "up"], "ar": ["أسهم زاوية", "أسفل", "أعلى"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7.5 4.5L12 9L16.5 4.5", "role": "out" },
+          { "d": "M7.5 19.5L12 15L16.5 19.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7.5 4.5L12 9L16.5 4.5", "role": "out" },
+          { "d": "M7.5 19.5L12 15L16.5 19.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7.5 4.5L12 9L16.5 4.5", "role": "out" },
+          { "d": "M7.5 19.5L12 15L16.5 19.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "corner-up-right",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["corner", "up", "right"], "ar": ["زاوية", "أعلى", "يمين"] },
+  "rtl": "mirror",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4.5 19.5L4.5 13.5A4 4 0 0 1 8.5 9.5L19 9.5", "role": "out", "sec": true },
+          { "d": "M15 14.5L20 9.5L15 4.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4.5 19.5L4.5 11.3A1.8 1.8 0 0 1 6.3 9.5L19 9.5", "role": "out", "sec": true },
+          { "d": "M15 14.5L20 9.5L15 4.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.5 19.5L4.5 9.5L19 9.5", "role": "out", "sec": true },
+          { "d": "M15 14.5L20 9.5L15 4.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

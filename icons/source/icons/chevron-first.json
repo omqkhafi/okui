@@ -1,0 +1,35 @@
+{
+  "name": "chevron-first",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["chevron", "first"], "ar": ["سهم زاوية", "أولي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M6.5 6L6.5 18", "role": "out", "sec": true },
+          { "d": "M16.5 6L10.5 12L16.5 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M6.5 6L6.5 18", "role": "out", "sec": true },
+          { "d": "M16.5 6L10.5 12L16.5 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6.5 6L6.5 18", "role": "out", "sec": true },
+          { "d": "M16.5 6L10.5 12L16.5 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

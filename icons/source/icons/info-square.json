@@ -1,0 +1,43 @@
+{
+  "name": "info-square",
+  "category": "navigation",
+  "subcategory": "status-feedback",
+  "tags": { "en": ["info", "square"], "ar": ["معلومات", "مربع"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M7.75 2.75h8.5a5 5 0 0 1 5 5v8.5a5 5 0 0 1 -5 5h-8.5a5 5 0 0 1 -5 -5v-8.5a5 5 0 0 1 5 -5Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M12 11v5.5", "role": "in" },
+          { "d": "M12 7.75h.01", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 2.75h13.5a2.5 2.5 0 0 1 2.5 2.5v13.5a2.5 2.5 0 0 1 -2.5 2.5h-13.5a2.5 2.5 0 0 1 -2.5 -2.5v-13.5a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M12 11v5.5", "role": "in" },
+          { "d": "M12 7.75h.01", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 2.75h18.5v18.5h-18.5Z", "role": "shape", "sec": true },
+          { "d": "M12 11v5.5", "role": "in" },
+          { "d": "M12 7.75h.01", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

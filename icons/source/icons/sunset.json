@@ -1,0 +1,41 @@
+{
+  "name": "sunset",
+  "category": "weather",
+  "subcategory": "weather",
+  "tags": { "en": ["sunset"], "ar": ["غروب"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2.5 18.5h19", "role": "out" },
+          { "d": "M7 18.5a5 5 0 0 1 10 0", "role": "out" },
+          { "d": "M4.5 12l1.5 1.5M19.5 12 18 13.5", "role": "out", "sec": true },
+          { "d": "M12 3.5v6M9.5 7 12 9.5 14.5 7", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2.5 18.5h19", "role": "out" },
+          { "d": "M7 18.5a5 5 0 0 1 10 0", "role": "out" },
+          { "d": "M4.5 12l1.5 1.5M19.5 12 18 13.5", "role": "out", "sec": true },
+          { "d": "M12 3.5v6M9.5 7 12 9.5 14.5 7", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.5 18.5h19", "role": "out" },
+          { "d": "M7 18.5a5 5 0 0 1 10 0", "role": "out" },
+          { "d": "M4.5 12l1.5 1.5M19.5 12 18 13.5", "role": "out", "sec": true },
+          { "d": "M12 3.5v6M9.5 7 12 9.5 14.5 7", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

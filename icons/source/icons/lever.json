@@ -1,0 +1,44 @@
+{
+  "name": "lever",
+  "category": "industry",
+  "subcategory": "manufacturing",
+  "tags": { "en": ["lever"], "ar": ["ذراع"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 16 16.5 6.75", "role": "out", "sec": true },
+          { "d": "M14.5 5.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "shape", "b1": true },
+          {
+            "d": "M6.5 16h11a1.5 1.5 0 0 1 1.5 1.5v1.5a1.5 1.5 0 0 1 -1.5 1.5h-11a1.5 1.5 0 0 1 -1.5 -1.5v-1.5a1.5 1.5 0 0 1 1.5 -1.5Z",
+            "role": "shape"
+          },
+          { "d": "M9 18.25h6", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 16 16.5 6.75", "role": "out", "sec": true },
+          { "d": "M14.5 5.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "shape", "b1": true },
+          {
+            "d": "M5.68 16h12.64a0.68 0.68 0 0 1 0.68 0.68v3.14a0.68 0.68 0 0 1 -0.68 0.68h-12.64a0.68 0.68 0 0 1 -0.68 -0.68v-3.14a0.68 0.68 0 0 1 0.68 -0.68Z",
+            "role": "shape"
+          },
+          { "d": "M9 18.25h6", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 16 16.5 6.75", "role": "out", "sec": true },
+          { "d": "M14.5 5.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "shape", "b1": true },
+          { "d": "M5 16h14v4.5h-14Z", "role": "shape" },
+          { "d": "M9 18.25h6", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

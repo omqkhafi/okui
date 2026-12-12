@@ -1,0 +1,41 @@
+{
+  "name": "license-plate",
+  "category": "transport",
+  "subcategory": "automotive-transport",
+  "tags": { "en": ["license", "plate"], "ar": ["رخصة", "طبق"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M4.75 6.75h14.5a2 2 0 0 1 2 2v6.5a2 2 0 0 1 -2 2h-14.5a2 2 0 0 1 -2 -2v-6.5a2 2 0 0 1 2 -2Z",
+            "role": "shape"
+          },
+          { "d": "M6 9.75h.01M18 9.75h.01", "role": "in", "sec": true },
+          { "d": "M6.25 13.75h3M12 13.75h5.75", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.65 6.75h16.7a0.9 0.9 0 0 1 0.9 0.9v8.7a0.9 0.9 0 0 1 -0.9 0.9h-16.7a0.9 0.9 0 0 1 -0.9 -0.9v-8.7a0.9 0.9 0 0 1 0.9 -0.9Z",
+            "role": "shape"
+          },
+          { "d": "M6 9.75h.01M18 9.75h.01", "role": "in", "sec": true },
+          { "d": "M6.25 13.75h3M12 13.75h5.75", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 6.75h18.5v10.5h-18.5Z", "role": "shape" },
+          { "d": "M6 9.75h.01M18 9.75h.01", "role": "in", "sec": true },
+          { "d": "M6.25 13.75h3M12 13.75h5.75", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

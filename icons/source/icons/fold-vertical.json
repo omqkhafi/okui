@@ -1,0 +1,44 @@
+{
+  "name": "fold-vertical",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["fold", "vertical"], "ar": ["طي", "عمودي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 12L20 12", "role": "out", "sec": true },
+          { "d": "M12 2.5L12 7.5", "role": "out" },
+          { "d": "M9 5.5L12 8.5L15 5.5", "role": "out" },
+          { "d": "M12 21.5L12 16.5", "role": "out" },
+          { "d": "M9 18.5L12 15.5L15 18.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 12L20 12", "role": "out", "sec": true },
+          { "d": "M12 2.5L12 7.5", "role": "out" },
+          { "d": "M9 5.5L12 8.5L15 5.5", "role": "out" },
+          { "d": "M12 21.5L12 16.5", "role": "out" },
+          { "d": "M9 18.5L12 15.5L15 18.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 12L20 12", "role": "out", "sec": true },
+          { "d": "M12 2.5L12 7.5", "role": "out" },
+          { "d": "M9 5.5L12 8.5L15 5.5", "role": "out" },
+          { "d": "M12 21.5L12 16.5", "role": "out" },
+          { "d": "M9 18.5L12 15.5L15 18.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "gas-cylinder",
+  "category": "industry",
+  "subcategory": "energy-utilities",
+  "tags": { "en": ["gas", "cylinder"], "ar": ["غاز", "أسطوانة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 5.25V3M9.5 3h5", "role": "out" },
+          { "d": "M10 5.25h4v2.75h-4Z", "role": "shape", "sec": true },
+          {
+            "d": "M9.5 8h5a3 3 0 0 1 3 3v7.25a3 3 0 0 1 -3 3h-5a3 3 0 0 1 -3 -3v-7.25a3 3 0 0 1 3 -3Z",
+            "role": "shape"
+          },
+          { "d": "M6.5 12.5h11", "role": "in", "sec": true },
+          { "d": "M10 16.5h4", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 5.25V3M9.5 3h5", "role": "out" },
+          { "d": "M10 5.25h4v2.75h-4Z", "role": "shape", "sec": true },
+          {
+            "d": "M7.85 8h8.3a1.35 1.35 0 0 1 1.35 1.35v10.55a1.35 1.35 0 0 1 -1.35 1.35h-8.3a1.35 1.35 0 0 1 -1.35 -1.35v-10.55a1.35 1.35 0 0 1 1.35 -1.35Z",
+            "role": "shape"
+          },
+          { "d": "M6.5 12.5h11", "role": "in", "sec": true },
+          { "d": "M10 16.5h4", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 5.25V3M9.5 3h5", "role": "out" },
+          { "d": "M10 5.25h4v2.75h-4Z", "role": "shape", "sec": true },
+          { "d": "M6.5 8h11v13.25h-11Z", "role": "shape" },
+          { "d": "M6.5 12.5h11", "role": "in", "sec": true },
+          { "d": "M10 16.5h4", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

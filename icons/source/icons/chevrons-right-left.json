@@ -1,0 +1,35 @@
+{
+  "name": "chevrons-right-left",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["chevrons", "right", "left"], "ar": ["أسهم زاوية", "يمين", "يسار"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4.5 16.5L9 12L4.5 7.5", "role": "out" },
+          { "d": "M19.5 16.5L15 12L19.5 7.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4.5 16.5L9 12L4.5 7.5", "role": "out" },
+          { "d": "M19.5 16.5L15 12L19.5 7.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.5 16.5L9 12L4.5 7.5", "role": "out" },
+          { "d": "M19.5 16.5L15 12L19.5 7.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

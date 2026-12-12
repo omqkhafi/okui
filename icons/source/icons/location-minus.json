@@ -1,0 +1,38 @@
+{
+  "name": "location-minus",
+  "category": "maps",
+  "subcategory": "maps-places",
+  "tags": { "en": ["location", "minus"], "ar": ["موقع", "ناقص", "طرح"] },
+  "base": "location",
+  "modifier": "minus",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M12 21.25c-1 0-7-5.4-7-11.1a7 7 0 0 1 14 0c0 5.7-6 11.1-7 11.1Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M9.75 10h4.5", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 21.25 6.6 14.6a7 7 0 1 1 10.8 0L12 21.25Z", "role": "shape", "sec": true },
+          { "d": "M9.75 10h4.5", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 21.25 6.6 14.6a7 7 0 1 1 10.8 0L12 21.25Z", "role": "shape", "sec": true },
+          { "d": "M9.75 10h4.5", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

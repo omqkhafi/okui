@@ -1,0 +1,35 @@
+{
+  "name": "heading-1",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["heading", "1"], "ar": ["عنوان"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.5 6v12M11.5 6v12M3.5 12h8", "role": "out" },
+          { "d": "M16.5 9 19 7v11", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.5 6v12M11.5 6v12M3.5 12h8", "role": "out" },
+          { "d": "M16.5 9 19 7v11", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 6v12M11.5 6v12M3.5 12h8", "role": "out" },
+          { "d": "M16.5 9 19 7v11", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

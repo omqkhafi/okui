@@ -1,0 +1,38 @@
+{
+  "name": "bow-arrow",
+  "category": "health",
+  "subcategory": "sports-fitness",
+  "tags": { "en": ["bow", "arrow"], "ar": ["ربطة", "سهم"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M5 4C12.5 3 21 11.5 20 19", "role": "out" },
+          { "d": "M5 4 20 19", "role": "out", "sec": true },
+          { "d": "M3.5 20.5 17.5 6.5M13.5 6.5h4v4M3.5 17.5v3h3", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M5 4C12.5 3 21 11.5 20 19", "role": "out" },
+          { "d": "M5 4 20 19", "role": "out", "sec": true },
+          { "d": "M3.5 20.5 17.5 6.5M13.5 6.5h4v4M3.5 17.5v3h3", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5 4C12.5 3 21 11.5 20 19", "role": "out" },
+          { "d": "M5 4 20 19", "role": "out", "sec": true },
+          { "d": "M3.5 20.5 17.5 6.5M13.5 6.5h4v4M3.5 17.5v3h3", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

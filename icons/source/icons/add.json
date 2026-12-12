@@ -1,0 +1,26 @@
+{
+  "name": "add",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["add"], "ar": ["إضافة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M12 4.5v15M4.5 12h15", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M12 4.5v15M4.5 12h15", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M12 4.5v15M4.5 12h15", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

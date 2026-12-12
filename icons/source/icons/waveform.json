@@ -1,0 +1,35 @@
+{
+  "name": "waveform",
+  "category": "media",
+  "subcategory": "media",
+  "tags": { "en": ["waveform"], "ar": ["موجة صوتية"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 3.5v17M8 6.5v11M16 7.5v9", "role": "out" },
+          { "d": "M4 10v4M20 10.5v3", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 3.5v17M8 6.5v11M16 7.5v9", "role": "out" },
+          { "d": "M4 10v4M20 10.5v3", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 3.5v17M8 6.5v11M16 7.5v9", "role": "out" },
+          { "d": "M4 10v4M20 10.5v3", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

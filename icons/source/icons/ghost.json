@@ -1,0 +1,41 @@
+{
+  "name": "ghost",
+  "category": "events",
+  "subcategory": "gaming-entertainment",
+  "tags": { "en": ["ghost"], "ar": ["شبح"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M5 20.5V10.5a7 7 0 0 1 14 0v10l-2.33-2-2.34 2L12 18.5l-2.33 2-2.34-2Z",
+            "role": "shape"
+          },
+          { "d": "M9.500 10.500h.01M14.500 10.500h.01", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5 20.5V10.5a7 7 0 0 1 14 0v10l-2.33-2-2.34 2L12 18.5l-2.33 2-2.34-2Z",
+            "role": "shape"
+          },
+          { "d": "M9.500 10.500h.01M14.500 10.500h.01", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M5 20.5V10.5a7 7 0 0 1 14 0v10l-2.33-2-2.34 2L12 18.5l-2.33 2-2.34-2Z",
+            "role": "shape"
+          },
+          { "d": "M9.500 10.500h.01M14.500 10.500h.01", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

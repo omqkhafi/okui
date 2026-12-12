@@ -1,0 +1,35 @@
+{
+  "name": "rub-el-hizb",
+  "category": "arabic",
+  "subcategory": "arabic-regional",
+  "tags": { "en": ["rub", "el", "hizb"], "ar": ["ربع", "حزب"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M6 6h12v12H6Z", "role": "shape" },
+          { "d": "M12 3.5 20.5 12 12 20.5 3.5 12Z", "role": "shape" },
+          { "d": "M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M6 6h12v12H6Z", "role": "shape" },
+          { "d": "M12 3.5 20.5 12 12 20.5 3.5 12Z", "role": "shape" },
+          { "d": "M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6 6h12v12H6Z", "role": "shape" },
+          { "d": "M12 3.5 20.5 12 12 20.5 3.5 12Z", "role": "shape" },
+          { "d": "M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "data-usage",
+  "category": "devices",
+  "subcategory": "telecom-smart-home",
+  "tags": { "en": ["data", "usage"], "ar": ["بيانات", "استخدام"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M9 15.5v-7M7 10.5l2-2 2 2M15 8.5v7M13 13.5l2 2 2-2", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M9 15.5v-7M7 10.5l2-2 2 2M15 8.5v7M13 13.5l2 2 2-2", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M9 15.5v-7M7 10.5l2-2 2 2M15 8.5v7M13 13.5l2 2 2-2", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

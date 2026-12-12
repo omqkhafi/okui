@@ -1,0 +1,46 @@
+{
+  "name": "book-off",
+  "category": "education",
+  "subcategory": "education-work",
+  "tags": { "en": ["book", "off"], "ar": ["كتاب", "إيقاف", "معطل"] },
+  "base": "book",
+  "modifier": "off",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M7.25 2.75h9.5a2.5 2.5 0 0 1 2.5 2.5v13.5a2.5 2.5 0 0 1 -2.5 2.5h-9.5a2.5 2.5 0 0 1 -2.5 -2.5v-13.5a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape"
+          },
+          { "d": "M8 2.75v18.5", "role": "in", "sec": true },
+          { "d": "M11.5 7.5H16", "role": "in" },
+          { "d": "M4 3.5l16 17", "role": "cross" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5.87 2.75h12.26a1.12 1.12 0 0 1 1.12 1.12v16.26a1.12 1.12 0 0 1 -1.12 1.12h-12.26a1.12 1.12 0 0 1 -1.12 -1.12v-16.26a1.12 1.12 0 0 1 1.12 -1.12Z",
+            "role": "shape"
+          },
+          { "d": "M8 2.75v18.5", "role": "in", "sec": true },
+          { "d": "M11.5 7.5H16", "role": "in" },
+          { "d": "M4 3.5l16 17", "role": "cross" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.75 2.75h14.5v18.5h-14.5Z", "role": "shape" },
+          { "d": "M8 2.75v18.5", "role": "in", "sec": true },
+          { "d": "M11.5 7.5H16", "role": "in" },
+          { "d": "M4 3.5l16 17", "role": "cross" }
+        ]
+      }
+    ]
+  }
+}

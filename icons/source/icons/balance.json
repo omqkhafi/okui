@@ -1,0 +1,50 @@
+{
+  "name": "balance",
+  "category": "education",
+  "subcategory": "science-lab-math",
+  "tags": { "en": ["balance"], "ar": ["رصيد", "ميزان"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 4v16.5M7.5 20.5h9M5 6.5h14", "role": "out" },
+          {
+            "d": "M5 6.5 2.75 12.5M5 6.5l2.25 6M19 6.5l-2.25 6M19 6.5l2.25 6",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M2.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" },
+          { "d": "M16.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 4v16.5M7.5 20.5h9M5 6.5h14", "role": "out" },
+          {
+            "d": "M5 6.5 2.75 12.5M5 6.5l2.25 6M19 6.5l-2.25 6M19 6.5l2.25 6",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M2.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" },
+          { "d": "M16.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 4v16.5M7.5 20.5h9M5 6.5h14", "role": "out" },
+          {
+            "d": "M5 6.5 2.75 12.5M5 6.5l2.25 6M19 6.5l-2.25 6M19 6.5l2.25 6",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M2.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" },
+          { "d": "M16.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" }
+        ]
+      }
+    ]
+  }
+}

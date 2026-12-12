@@ -1,0 +1,35 @@
+{
+  "name": "heading-2",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["heading", "2"], "ar": ["عنوان"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.5 6v12M11.5 6v12M3.5 12h8", "role": "out" },
+          { "d": "M15.75 9a2.5 2.5 0 1 1 4.3 1.75L15.75 18h5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.5 6v12M11.5 6v12M3.5 12h8", "role": "out" },
+          { "d": "M15.75 9a2.5 2.5 0 1 1 4.3 1.75L15.75 18h5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 6v12M11.5 6v12M3.5 12h8", "role": "out" },
+          { "d": "M15.75 9a2.5 2.5 0 1 1 4.3 1.75L15.75 18h5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

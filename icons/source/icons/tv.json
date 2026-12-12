@@ -1,0 +1,41 @@
+{
+  "name": "tv",
+  "category": "devices",
+  "subcategory": "devices",
+  "tags": { "en": ["tv"], "ar": ["تلفاز"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8 2.5l4 3.25 4-3.25", "role": "out", "sec": true },
+          {
+            "d": "M5.25 5.75h13.5a2.5 2.5 0 0 1 2.5 2.5v7.5a2.5 2.5 0 0 1 -2.5 2.5h-13.5a2.5 2.5 0 0 1 -2.5 -2.5v-7.5a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape"
+          },
+          { "d": "M8 20.75h8", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8 2.5l4 3.25 4-3.25", "role": "out", "sec": true },
+          {
+            "d": "M3.87 5.75h16.26a1.12 1.12 0 0 1 1.12 1.12v10.26a1.12 1.12 0 0 1 -1.12 1.12h-16.26a1.12 1.12 0 0 1 -1.12 -1.12v-10.26a1.12 1.12 0 0 1 1.12 -1.12Z",
+            "role": "shape"
+          },
+          { "d": "M8 20.75h8", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8 2.5l4 3.25 4-3.25", "role": "out", "sec": true },
+          { "d": "M2.75 5.75h18.5v12.5h-18.5Z", "role": "shape" },
+          { "d": "M8 20.75h8", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "notebook",
+  "category": "education",
+  "subcategory": "training-e-learning",
+  "tags": { "en": ["notebook"], "ar": ["دفتر"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M7.5 2.75h10a2 2 0 0 1 2 2v14.5a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-14.5a2 2 0 0 1 2 -2Z",
+            "role": "shape"
+          },
+          { "d": "M3.5 7h4M3.5 12h4M3.5 17h4", "role": "out" },
+          { "d": "M11 8h5M11 11h3", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M6.4 2.75h12.2a0.9 0.9 0 0 1 0.9 0.9v16.7a0.9 0.9 0 0 1 -0.9 0.9h-12.2a0.9 0.9 0 0 1 -0.9 -0.9v-16.7a0.9 0.9 0 0 1 0.9 -0.9Z",
+            "role": "shape"
+          },
+          { "d": "M3.5 7h4M3.5 12h4M3.5 17h4", "role": "out" },
+          { "d": "M11 8h5M11 11h3", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5.5 2.75h14v18.5h-14Z", "role": "shape" },
+          { "d": "M3.5 7h4M3.5 12h4M3.5 17h4", "role": "out" },
+          { "d": "M11 8h5M11 11h3", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

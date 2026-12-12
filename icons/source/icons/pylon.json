@@ -1,0 +1,47 @@
+{
+  "name": "pylon",
+  "category": "industry",
+  "subcategory": "energy-utilities",
+  "tags": { "en": ["pylon"], "ar": ["برج كهرباء"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M9 21 11 3.5h2L15 21M5 8h14M7 12.5h10", "role": "out" },
+          {
+            "d": "M5 8v2M19 8v2M7 12.5v2M17 12.5v2M9.65 16l4.9-3.5M14.35 16l-4.9-3.5",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M9 21 11 3.5h2L15 21M5 8h14M7 12.5h10", "role": "out" },
+          {
+            "d": "M5 8v2M19 8v2M7 12.5v2M17 12.5v2M9.65 16l4.9-3.5M14.35 16l-4.9-3.5",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M9 21 11 3.5h2L15 21M5 8h14M7 12.5h10", "role": "out" },
+          {
+            "d": "M5 8v2M19 8v2M7 12.5v2M17 12.5v2M9.65 16l4.9-3.5M14.35 16l-4.9-3.5",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

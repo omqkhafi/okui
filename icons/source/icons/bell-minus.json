@@ -1,0 +1,56 @@
+{
+  "name": "bell-minus",
+  "category": "navigation",
+  "subcategory": "status-feedback",
+  "tags": { "en": ["bell", "minus"], "ar": ["جرس", "إشعار", "ناقص", "طرح"] },
+  "base": "bell",
+  "modifier": "minus",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M5.2 8a4.8 4.8 0 0 1 9.6 0v2.88c0 0.72 0.24 1.36 0.72 1.92l0.48 0.64c0.48 0.64 0 1.56 -0.8 1.56H4.8c-0.8 0 -1.28 -0.92 -0.8 -1.56l0.48 -0.64c0.48 -0.56 0.72 -1.2 0.72 -1.92V8Z",
+            "role": "shape"
+          },
+          { "d": "M8.2 16.8a1.92 1.92 0 0 0 3.6 0", "role": "out", "sec": true }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M15.1 18h5.8", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M5.2 13.2V8a4.8 4.8 0 0 1 9.6 0V13.2l1.6 1.8H3.6L5.2 13.2Z", "role": "shape" },
+          {
+            "d": "M8.2 15L8.2 16.24A0.96 0.96 0 0 0 9.16 17.2L10.84 17.2A0.96 0.96 0 0 0 11.8 16.24L11.8 15",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M15.1 18h5.8", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5.2 13.2V8a4.8 4.8 0 0 1 9.6 0V13.2l1.6 1.8H3.6L5.2 13.2Z", "role": "shape" },
+          { "d": "M8.2 15L8.2 17.2L11.8 17.2L11.8 15", "role": "out", "sec": true }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M15.1 18h5.8", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "signature",
+  "category": "transport",
+  "subcategory": "logistics-shipping",
+  "tags": { "en": ["signature"], "ar": ["توقيع"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M3.5 15c2-4.5 4-8 5.25-8 1.5 0 .25 7 1.75 7 1.25 0 1.75-3 3-3s1 2.5 2.25 2.5h4.75",
+            "role": "out"
+          },
+          { "d": "M3.5 19.5h17", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.5 15c2-4.5 4-8 5.25-8 1.5 0 .25 7 1.75 7 1.25 0 1.75-3 3-3s1 2.5 2.25 2.5h4.75",
+            "role": "out"
+          },
+          { "d": "M3.5 19.5h17", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M3.5 15c2-4.5 4-8 5.25-8 1.5 0 .25 7 1.75 7 1.25 0 1.75-3 3-3s1 2.5 2.25 2.5h4.75",
+            "role": "out"
+          },
+          { "d": "M3.5 19.5h17", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

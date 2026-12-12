@@ -1,0 +1,41 @@
+{
+  "name": "recycle-bin",
+  "category": "weather",
+  "subcategory": "nature-environment",
+  "tags": { "en": ["recycle", "bin"], "ar": ["إعادة تدوير", "سلة مهملات"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 7h16M9.500 7V4.500h5V7", "role": "out" },
+          {
+            "d": "M5.5 7L18.5 7L17.37 19.63A1.5 1.5 0 0 1 15.88 21L8.12 21A1.5 1.5 0 0 1 6.63 19.63Z",
+            "role": "shape"
+          },
+          { "d": "M12 11.250l2.750 4.750h-5.500Z", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 7h16M9.500 7V4.500h5V7", "role": "out" },
+          {
+            "d": "M5.5 7L18.5 7L17.3 20.39A0.68 0.68 0 0 1 16.63 21L7.37 21A0.68 0.68 0 0 1 6.7 20.39Z",
+            "role": "shape"
+          },
+          { "d": "M12 11.250l2.750 4.750h-5.500Z", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 7h16M9.500 7V4.500h5V7", "role": "out" },
+          { "d": "M5.5 7L18.5 7L17.25 21L6.75 21Z", "role": "shape" },
+          { "d": "M12 11.250l2.750 4.750h-5.500Z", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

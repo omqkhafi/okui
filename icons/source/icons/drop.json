@@ -1,0 +1,32 @@
+{
+  "name": "drop",
+  "category": "weather",
+  "subcategory": "weather",
+  "tags": { "en": ["drop"], "ar": ["قطرة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 3c3.5 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 8.5 7 12 3Z", "role": "shape" },
+          { "d": "M9 14a3 3 0 0 0 2.5 2.75", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 3c3.5 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 8.5 7 12 3Z", "role": "shape" },
+          { "d": "M9 14a3 3 0 0 0 2.5 2.75", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 3c3.5 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 8.5 7 12 3Z", "role": "shape" },
+          { "d": "M9 14a3 3 0 0 0 2.5 2.75", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

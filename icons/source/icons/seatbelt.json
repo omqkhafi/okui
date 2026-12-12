@@ -1,0 +1,35 @@
+{
+  "name": "seatbelt",
+  "category": "transport",
+  "subcategory": "automotive-transport",
+  "tags": { "en": ["seatbelt"], "ar": ["حزام أمان"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8.75 6.25a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z", "role": "shape" },
+          { "d": "M5.25 20.75V18.5a6.75 6.75 0 0 1 13.5 0v2.25Z", "role": "shape" },
+          { "d": "M8.25 13.25 17 20.75", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8.75 6.25a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z", "role": "shape" },
+          { "d": "M5.25 20.75V18.5a6.75 6.75 0 0 1 13.5 0v2.25Z", "role": "shape" },
+          { "d": "M8.25 13.25 17 20.75", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8.75 6.25a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z", "role": "shape" },
+          { "d": "M5.25 20.75V18.5a6.75 6.75 0 0 1 13.5 0v2.25Z", "role": "shape" },
+          { "d": "M8.25 13.25 17 20.75", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

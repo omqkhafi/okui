@@ -1,0 +1,43 @@
+{
+  "name": "kaaba",
+  "category": "arabic",
+  "subcategory": "arabic-regional",
+  "tags": { "en": ["kaaba"], "ar": ["الكعبة"] },
+  "status": "review",
+  "note": "reads poorly",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 5.25h13.5a1 1 0 0 1 1 1v13a1 1 0 0 1 -1 1h-13.5a1 1 0 0 1 -1 -1v-13a1 1 0 0 1 1 -1Z",
+            "role": "shape"
+          },
+          { "d": "M4.25 9.5h15.5", "role": "in" },
+          { "d": "M13 20.25L13 15.25L16 15.25L16 20.25", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M4.7 5.25h14.6a0.45 0.45 0 0 1 0.45 0.45v14.1a0.45 0.45 0 0 1 -0.45 0.45h-14.6a0.45 0.45 0 0 1 -0.45 -0.45v-14.1a0.45 0.45 0 0 1 0.45 -0.45Z",
+            "role": "shape"
+          },
+          { "d": "M4.25 9.5h15.5", "role": "in" },
+          { "d": "M13 20.25L13 15.25L16 15.25L16 20.25", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.25 5.25h15.5v15h-15.5Z", "role": "shape" },
+          { "d": "M4.25 9.5h15.5", "role": "in" },
+          { "d": "M13 20.25L13 15.25L16 15.25L16 20.25", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

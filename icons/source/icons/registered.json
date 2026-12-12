@@ -1,0 +1,32 @@
+{
+  "name": "registered",
+  "category": "business",
+  "subcategory": "government-legal",
+  "tags": { "en": ["registered"], "ar": ["علامة مسجلة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M9.75 16V8h2.75a2.25 2.25 0 0 1 0 4.5H9.75M12.5 12.5l2 3.5", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M9.75 16V8h2.75a2.25 2.25 0 0 1 0 4.5H9.75M12.5 12.5l2 3.5", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M9.75 16V8h2.75a2.25 2.25 0 0 1 0 4.5H9.75M12.5 12.5l2 3.5", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "voice-assistant",
+  "category": "devices",
+  "subcategory": "telecom-smart-home",
+  "tags": { "en": ["voice", "assistant"], "ar": ["صوت", "مساعد"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M8 10.500v3M10.670 8.500v7M13.330 9.500v5M16 11v2", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M8 10.500v3M10.670 8.500v7M13.330 9.500v5M16 11v2", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M8 10.500v3M10.670 8.500v7M13.330 9.500v5M16 11v2", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

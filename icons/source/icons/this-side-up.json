@@ -1,0 +1,35 @@
+{
+  "name": "this-side-up",
+  "category": "transport",
+  "subcategory": "logistics-shipping",
+  "tags": { "en": ["this", "side", "up"], "ar": ["جانب", "أعلى"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8 17V5.5M5 8.5l3-3 3 3M16 17V5.5M13 8.5l3-3 3 3", "role": "out" },
+          { "d": "M4 20.5h16", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8 17V5.5M5 8.5l3-3 3 3M16 17V5.5M13 8.5l3-3 3 3", "role": "out" },
+          { "d": "M4 20.5h16", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8 17V5.5M5 8.5l3-3 3 3M16 17V5.5M13 8.5l3-3 3 3", "role": "out" },
+          { "d": "M4 20.5h16", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

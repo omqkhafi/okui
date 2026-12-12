@@ -1,0 +1,35 @@
+{
+  "name": "webcam",
+  "category": "devices",
+  "subcategory": "devices",
+  "tags": { "en": ["webcam"], "ar": ["كاميرا ويب"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7.5 20.5h9M12 16.75v3.75", "role": "out", "sec": true },
+          { "d": "M5.25 10a6.75 6.75 0 1 0 13.5 0a6.75 6.75 0 1 0 -13.5 0Z", "role": "shape" },
+          { "d": "M9.5 10a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7.5 20.5h9M12 16.75v3.75", "role": "out", "sec": true },
+          { "d": "M5.25 10a6.75 6.75 0 1 0 13.5 0a6.75 6.75 0 1 0 -13.5 0Z", "role": "shape" },
+          { "d": "M9.5 10a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7.5 20.5h9M12 16.75v3.75", "role": "out", "sec": true },
+          { "d": "M5.25 10a6.75 6.75 0 1 0 13.5 0a6.75 6.75 0 1 0 -13.5 0Z", "role": "shape" },
+          { "d": "M9.5 10a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole" }
+        ]
+      }
+    ]
+  }
+}

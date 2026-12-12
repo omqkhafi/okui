@@ -1,0 +1,44 @@
+{
+  "name": "chalkboard",
+  "category": "education",
+  "subcategory": "training-e-learning",
+  "tags": { "en": ["chalkboard"], "ar": ["سبورة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M3.75 4h16.5a1 1 0 0 1 1 1v11a1 1 0 0 1 -1 1h-16.5a1 1 0 0 1 -1 -1v-11a1 1 0 0 1 1 -1Z",
+            "role": "shape"
+          },
+          { "d": "M6.5 13.5l2-5 2 5M7.25 11.75h2.5M13 11h4M15 9v4", "role": "in" },
+          { "d": "M2.75 19.75h18.5", "role": "out", "sec": true },
+          { "d": "M15.5 19.75h3", "role": "out" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.2 4h17.6a0.45 0.45 0 0 1 0.45 0.45v12.1a0.45 0.45 0 0 1 -0.45 0.45h-17.6a0.45 0.45 0 0 1 -0.45 -0.45v-12.1a0.45 0.45 0 0 1 0.45 -0.45Z",
+            "role": "shape"
+          },
+          { "d": "M6.5 13.5l2-5 2 5M7.25 11.75h2.5M13 11h4M15 9v4", "role": "in" },
+          { "d": "M2.75 19.75h18.5", "role": "out", "sec": true },
+          { "d": "M15.5 19.75h3", "role": "out" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 4h18.5v13h-18.5Z", "role": "shape" },
+          { "d": "M6.5 13.5l2-5 2 5M7.25 11.75h2.5M13 11h4M15 9v4", "role": "in" },
+          { "d": "M2.75 19.75h18.5", "role": "out", "sec": true },
+          { "d": "M15.5 19.75h3", "role": "out" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "car-battery",
+  "category": "transport",
+  "subcategory": "automotive-transport",
+  "tags": { "en": ["car", "battery"], "ar": ["سيارة", "بطارية"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M6.5 7V4.5h3V7M14.5 7V4.5h3V7", "role": "out", "sec": true },
+          {
+            "d": "M4.75 7h14.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1 -2 2h-14.5a2 2 0 0 1 -2 -2v-8.5a2 2 0 0 1 2 -2Z",
+            "role": "shape"
+          },
+          { "d": "M6.5 13.25h3M8 11.75v3M14.5 13.25h3", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M6.5 7V4.5h3V7M14.5 7V4.5h3V7", "role": "out", "sec": true },
+          {
+            "d": "M3.65 7h16.7a0.9 0.9 0 0 1 0.9 0.9v10.7a0.9 0.9 0 0 1 -0.9 0.9h-16.7a0.9 0.9 0 0 1 -0.9 -0.9v-10.7a0.9 0.9 0 0 1 0.9 -0.9Z",
+            "role": "shape"
+          },
+          { "d": "M6.5 13.25h3M8 11.75v3M14.5 13.25h3", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6.5 7V4.5h3V7M14.5 7V4.5h3V7", "role": "out", "sec": true },
+          { "d": "M2.75 7h18.5v12.5h-18.5Z", "role": "shape" },
+          { "d": "M6.5 13.25h3M8 11.75v3M14.5 13.25h3", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

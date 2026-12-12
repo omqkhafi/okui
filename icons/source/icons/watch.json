@@ -1,0 +1,35 @@
+{
+  "name": "watch",
+  "category": "navigation",
+  "subcategory": "time",
+  "tags": { "en": ["watch"], "ar": ["ساعة يد"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M9 6.75 9.5 3h5l.5 3.75M9 17.25l.5 3.75h5l.5-3.75", "role": "out", "sec": true },
+          { "d": "M6.25 12a5.75 5.75 0 1 0 11.5 0a5.75 5.75 0 1 0 -11.5 0Z", "role": "shape" },
+          { "d": "M12 9.75V12l1.5 1", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M9 6.75 9.5 3h5l.5 3.75M9 17.25l.5 3.75h5l.5-3.75", "role": "out", "sec": true },
+          { "d": "M6.25 12a5.75 5.75 0 1 0 11.5 0a5.75 5.75 0 1 0 -11.5 0Z", "role": "shape" },
+          { "d": "M12 9.75V12l1.5 1", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M9 6.75 9.5 3h5l.5 3.75M9 17.25l.5 3.75h5l.5-3.75", "role": "out", "sec": true },
+          { "d": "M6.25 12a5.75 5.75 0 1 0 11.5 0a5.75 5.75 0 1 0 -11.5 0Z", "role": "shape" },
+          { "d": "M12 9.75V12l1.5 1", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

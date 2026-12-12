@@ -1,0 +1,32 @@
+{
+  "name": "pipe",
+  "category": "industry",
+  "subcategory": "energy-utilities",
+  "tags": { "en": ["pipe"], "ar": ["أنبوب"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3 6.5h8.5a6 6 0 0 1 6 6V21h-5v-8.5a1 1 0 0 0-1-1H3Z", "role": "shape" },
+          { "d": "M6 6.5v5M12.5 18h5", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3 6.5h8.5a6 6 0 0 1 6 6V21h-5v-8.5a1 1 0 0 0-1-1H3Z", "role": "shape" },
+          { "d": "M6 6.5v5M12.5 18h5", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3 6.5h8.5a6 6 0 0 1 6 6V21h-5v-8.5a1 1 0 0 0-1-1H3Z", "role": "shape" },
+          { "d": "M6 6.5v5M12.5 18h5", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

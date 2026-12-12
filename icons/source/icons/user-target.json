@@ -1,0 +1,38 @@
+{
+  "name": "user-target",
+  "category": "business",
+  "subcategory": "hr-business",
+  "tags": { "en": ["user", "target"], "ar": ["مستخدم", "هدف"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z", "role": "out", "sec": true },
+          { "d": "M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3", "role": "out" },
+          { "d": "M10 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "shape", "b1": true },
+          { "d": "M8.75 15.5a3.25 3.25 0 0 1 6.5 0", "role": "shape" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z", "role": "out", "sec": true },
+          { "d": "M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3", "role": "out" },
+          { "d": "M10 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "shape", "b1": true },
+          { "d": "M8.75 15.5a3.25 3.25 0 0 1 6.5 0", "role": "shape" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z", "role": "out", "sec": true },
+          { "d": "M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3", "role": "out" },
+          { "d": "M10 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "shape", "b1": true },
+          { "d": "M8.75 15.5a3.25 3.25 0 0 1 6.5 0", "role": "shape" }
+        ]
+      }
+    ]
+  }
+}

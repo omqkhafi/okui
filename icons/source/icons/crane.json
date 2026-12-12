@@ -1,0 +1,41 @@
+{
+  "name": "crane",
+  "category": "transport",
+  "subcategory": "logistics-shipping",
+  "tags": { "en": ["crane"], "ar": ["رافعة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7.5 21V3.5M3.5 7h17M7.5 3.5l6 3.5M7.5 3.5 4.5 7M4.5 21h6", "role": "out" },
+          { "d": "M3.5 7v2.75h2.5V7", "role": "out", "sec": true },
+          { "d": "M17.5 7v5.5", "role": "out", "sec": true },
+          { "d": "M17.5 12.5a1.75 1.75 0 1 1-1.75 1.75", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7.5 21V3.5M3.5 7h17M7.5 3.5l6 3.5M7.5 3.5 4.5 7M4.5 21h6", "role": "out" },
+          { "d": "M3.5 7v2.75h2.5V7", "role": "out", "sec": true },
+          { "d": "M17.5 7v5.5", "role": "out", "sec": true },
+          { "d": "M17.5 12.5a1.75 1.75 0 1 1-1.75 1.75", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7.5 21V3.5M3.5 7h17M7.5 3.5l6 3.5M7.5 3.5 4.5 7M4.5 21h6", "role": "out" },
+          { "d": "M3.5 7v2.75h2.5V7", "role": "out", "sec": true },
+          { "d": "M17.5 7v5.5", "role": "out", "sec": true },
+          { "d": "M17.5 12.5a1.75 1.75 0 1 1-1.75 1.75", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "tennis-racket",
+  "category": "health",
+  "subcategory": "sports-fitness",
+  "tags": { "en": ["tennis", "racket"], "ar": ["تنس", "مضرب"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M17 5.25a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
+            "role": "shape",
+            "b1": true
+          },
+          { "d": "M2.75 10a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z", "role": "shape" },
+          {
+            "d": "M5 7.5l6.75 6.75M8 5l6.25 6.25M4.75 11.5l3 3M11.5 4.5l3 3",
+            "role": "in",
+            "sec": true
+          },
+          { "d": "M13.85 14.6 20 20.75", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M17 5.25a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
+            "role": "shape",
+            "b1": true
+          },
+          { "d": "M2.75 10a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z", "role": "shape" },
+          {
+            "d": "M5 7.5l6.75 6.75M8 5l6.25 6.25M4.75 11.5l3 3M11.5 4.5l3 3",
+            "role": "in",
+            "sec": true
+          },
+          { "d": "M13.85 14.6 20 20.75", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M17 5.25a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
+            "role": "shape",
+            "b1": true
+          },
+          { "d": "M2.75 10a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z", "role": "shape" },
+          {
+            "d": "M5 7.5l6.75 6.75M8 5l6.25 6.25M4.75 11.5l3 3M11.5 4.5l3 3",
+            "role": "in",
+            "sec": true
+          },
+          { "d": "M13.85 14.6 20 20.75", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

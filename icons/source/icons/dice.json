@@ -1,0 +1,38 @@
+{
+  "name": "dice",
+  "category": "events",
+  "subcategory": "gaming-entertainment",
+  "tags": { "en": ["dice"], "ar": ["نرد"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M8.5 3.5h7a5 5 0 0 1 5 5v7a5 5 0 0 1 -5 5h-7a5 5 0 0 1 -5 -5v-7a5 5 0 0 1 5 -5Z",
+            "role": "shape"
+          },
+          { "d": "M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M6 3.5h12a2.5 2.5 0 0 1 2.5 2.5v12a2.5 2.5 0 0 1 -2.5 2.5h-12a2.5 2.5 0 0 1 -2.5 -2.5v-12a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape"
+          },
+          { "d": "M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 3.5h17v17h-17Z", "role": "shape" },
+          { "d": "M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

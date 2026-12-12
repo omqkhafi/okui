@@ -1,0 +1,73 @@
+{
+  "name": "briefcase-close",
+  "category": "business",
+  "subcategory": "hr-business",
+  "tags": { "en": ["briefcase", "close"], "ar": ["حقيبة عمل", "إغلاق"] },
+  "base": "briefcase",
+  "modifier": "close",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M7.2 6V4.6a1.2 1.2 0 0 1 1.2 -1.2h3.2a1.2 1.2 0 0 1 1.2 1.2V6",
+            "role": "out",
+            "sec": true
+          },
+          {
+            "d": "M5 6h10a2.4 2.4 0 0 1 2.4 2.4v5.6a2.4 2.4 0 0 1 -2.4 2.4h-10a2.4 2.4 0 0 1 -2.4 -2.4v-5.6a2.4 2.4 0 0 1 2.4 -2.4Z",
+            "role": "shape"
+          },
+          { "d": "M2.6 10.4h14.8", "role": "in", "sec": true },
+          { "d": "M10 9.4v2", "role": "in" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M15.54 15.54l4.93 4.93M20.46 15.54l-4.93 4.93", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M7.2 6V4.6a1.2 1.2 0 0 1 1.2 -1.2h3.2a1.2 1.2 0 0 1 1.2 1.2V6",
+            "role": "out",
+            "sec": true
+          },
+          {
+            "d": "M3.68 6h12.64a1.08 1.08 0 0 1 1.08 1.08v8.24a1.08 1.08 0 0 1 -1.08 1.08h-12.64a1.08 1.08 0 0 1 -1.08 -1.08v-8.24a1.08 1.08 0 0 1 1.08 -1.08Z",
+            "role": "shape"
+          },
+          { "d": "M2.6 10.4h14.8", "role": "in", "sec": true },
+          { "d": "M10 9.4v2", "role": "in" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M15.54 15.54l4.93 4.93M20.46 15.54l-4.93 4.93", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M7.2 6V4.6a1.2 1.2 0 0 1 1.2 -1.2h3.2a1.2 1.2 0 0 1 1.2 1.2V6",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M2.6 6h14.8v10.4h-14.8Z", "role": "shape" },
+          { "d": "M2.6 10.4h14.8", "role": "in", "sec": true },
+          { "d": "M10 9.4v2", "role": "in" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M15.54 15.54l4.93 4.93M20.46 15.54l-4.93 4.93", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}
