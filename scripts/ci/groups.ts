@@ -27,7 +27,7 @@ export type HostsGroup = {
  * another, so any split is valid.
  */
 export const E2E_GROUPS: readonly E2eGroup[] = [
-  // a11y 266, field 96, separator 13, shape 8, estedad 6, tag-input 26, line-chart (not yet timed), area-chart (not yet timed), bar-chart (not yet timed), pie-chart (not yet timed), radar-chart (not yet timed), sankey-chart (not yet timed), create 17, aeo (request API only, no browser; not yet timed)
+  // a11y 266, field 96, separator 13, shape 8, estedad 6, tag-input 26, line-chart (not yet timed), area-chart (not yet timed), bar-chart (not yet timed), pie-chart (not yet timed), radar-chart (not yet timed), sankey-chart (not yet timed), create 17, icons (not yet timed), aeo (request API only, no browser; not yet timed)
   {
     id: "a11y-field",
     label: "a11y, field, aeo",
@@ -41,6 +41,7 @@ export const E2E_GROUPS: readonly E2eGroup[] = [
       "separator",
       "shape",
       "estedad",
+      "icons",
       "tag-input",
       "line-chart",
       "area-chart",
@@ -403,6 +404,7 @@ export const LAB_SPECS: Readonly<Record<string, readonly string[]>> = {
   choice: ["choice"],
   field: ["field"],
   harness: ["button"],
+  icons: ["icons"],
   inputs: ["input"],
   loading: ["loader", "skeleton"],
   separators: ["separator"],
