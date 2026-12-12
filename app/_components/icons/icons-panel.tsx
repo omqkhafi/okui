@@ -137,14 +137,6 @@ export const IconDetails = memo(function IconDetails({
 
   return (
     <div className="icons-details" style={iconVars(view)}>
-      <div className="icons-stage">
-        {/* The icon over the unit grid and the keylines. */}
-        <div role="img" aria-label={fill(m.preview, { name })} className="icons-blueprint">
-          <Keylines radius={KEYLINE_RADIUS[view.family]} />
-          <Icon icon={data} family={view.family} variant={view.variant} className="icons-drawing" />
-        </div>
-      </div>
-
       <div className="icons-details-head">
         <div>
           <Title className="icons-details-name" dir="ltr">
@@ -166,6 +158,14 @@ export const IconDetails = memo(function IconDetails({
       </div>
 
       {/* The sizes are both the preview and the choice the code and the SVG file take. */}
+      <div className="icons-stage">
+        {/* The icon over the unit grid and the keylines. */}
+        <div role="img" aria-label={fill(m.preview, { name })} className="icons-blueprint">
+          <Keylines radius={KEYLINE_RADIUS[view.family]} />
+          <Icon icon={data} family={view.family} variant={view.variant} className="icons-drawing" />
+        </div>
+      </div>
+
       {/* Flat: the drawings stand on the panel with no track and no surface behind the chosen one. */}
       <Segmented
         fullWidth
