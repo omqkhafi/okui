@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Every route of the docs, in both languages, with its Markdown twin. llms.txt, the sitemap, the
 // hreflang links, the twin route and the tests all list pages from here.
+import type { Metadata } from "next";
+
 import { getPage, getPages, type Page } from "./content";
 import { LOCALES, localePath, type Locale } from "./locale";
 import { absoluteUrl } from "./site";
@@ -42,4 +44,20 @@ export function alternateLanguages(page: Page): Record<string, string> {
   }
   if (languages.en) languages["x-default"] = languages.en;
   return languages;
+}
+
+/** The metadata of a page that is an app, not a docs page: its words are content/<locale>/<name>.mdx. */
+export function appPageMetadata(locale: Locale, name: string): Metadata {
+  const page = getPage(locale, [name]);
+  if (!page) return {};
+  const route = routeOf(page);
+  return {
+    title: page.title,
+    description: page.description,
+    alternates: {
+      canonical: route.url,
+      languages: alternateLanguages(page),
+      types: { "text/markdown": route.twinUrl },
+    },
+  };
 }
