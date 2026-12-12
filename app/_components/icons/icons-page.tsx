@@ -10,11 +10,13 @@ import { siteMessages } from "../../_lib/messages";
 import { appPageMetadata } from "../../_lib/routes";
 import { JsonLd } from "../json-ld";
 import { SiteFrame } from "../layout/site-frame";
-import { PageContent } from "../mdx/page-content";
-import { IconGroups } from "./icon-groups";
 import { IconsApp } from "./icons-app";
 
-/** Icons is a page of its own, outside the docs, but its words live in content/<locale>/icons.mdx so every generator that lists pages lists it. */
+/**
+ * Icons is a page of its own, outside the docs, but its words live in content/<locale>/icons.mdx so
+ * every generator that lists pages lists it. It draws the set and nothing under it: installing is
+ * written in Foundation, Icons, and the body of the file only points there for a Markdown reader.
+ */
 export const iconsMetadata = (locale: Locale) => appPageMetadata(locale, "icons");
 
 export function IconsPage({ locale }: { locale: Locale }) {
@@ -35,9 +37,6 @@ export function IconsPage({ locale }: { locale: Locale }) {
           categories={categories.map(({ id, name }) => ({ id, name }))}
           total={iconCount(categories)}
         />
-        <div className="icons-about prose ok-text">
-          <PageContent page={page} extra={{ IconGroups: () => <IconGroups locale={locale} /> }} />
-        </div>
       </div>
     </SiteFrame>
   );

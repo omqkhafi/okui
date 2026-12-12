@@ -29,9 +29,9 @@ import { CopyButton } from "../copy-button";
 import type { IconsMessages } from "./icons-toolbar";
 
 const GAP = 4;
-const GROUP_HEIGHT = 64;
-/** The first heading has no group above it to stand apart from. */
-const FIRST_HEIGHT = 40;
+const HEAD_HEIGHT = 40;
+/** The room between the last icons of a group and the next heading. */
+const GROUP_GAP = 24;
 /** How far above and below the screen rows are kept, in pixels. */
 const OVERSCAN = 400;
 
@@ -67,6 +67,9 @@ export function gridRows(
   }
   return rows;
 }
+
+/** A heading and the icons under it: the box its heading stays at the top of. */
+type Group = { head: number; rows: number[]; start: number; end: number };
 
 /** The last row that starts at or before `offset`. */
 function rowAt(offsets: readonly number[], offset: number): number {
@@ -164,14 +167,22 @@ export const IconsGrid = memo(function IconsGrid({
     () => (columns ? gridRows(categories, columns, locale) : []),
     [categories, columns, locale],
   );
-  const { offsets, total } = useMemo(() => {
+  const { offsets, groups, total } = useMemo(() => {
     let at = 0;
-    const starts = rows.map((row, index) => {
-      const start = at;
-      at += row.kind === "icons" ? cell + GAP : index === 0 ? FIRST_HEIGHT : GROUP_HEIGHT;
-      return start;
+    const starts: number[] = [];
+    const found: Group[] = [];
+    rows.forEach((row, index) => {
+      if (row.kind === "group") {
+        if (index) at += GROUP_GAP;
+        found.push({ head: index, rows: [], start: at, end: at });
+      }
+      const group = found.at(-1)!;
+      starts.push(at);
+      at += row.kind === "icons" ? cell + GAP : HEAD_HEIGHT;
+      if (row.kind === "icons") group.rows.push(index);
+      group.end = at;
     });
-    return { offsets: starts, total: at };
+    return { offsets: starts, groups: found, total: at };
   }, [rows, cell]);
   // The rows that hold icons, and where each icon is among them, for the keys.
   const { lines, places } = useMemo(() => {
@@ -299,61 +310,69 @@ export const IconsGrid = memo(function IconsGrid({
       className="icons-grid"
       style={{ blockSize: total }}
     >
-      {[...shown]
-        .sort((a, b) => a - b)
-        .map((index) => {
-          const row = rows[index];
-          if (!row) return null;
-          const at = { insetBlockStart: offsets[index] };
-          if (row.kind !== "icons") {
-            return (
+      {groups
+        .filter((group) => shown.has(group.head) || group.rows.some((index) => shown.has(index)))
+        .map((group) => {
+          const head = rows[group.head];
+          if (head?.kind !== "group") return null;
+          return (
+            <div
+              key={head.key}
+              role="rowgroup"
+              className="icons-group"
+              style={{ insetBlockStart: group.start, blockSize: group.end - group.start }}
+            >
+              {/* In the flow of its group, so it stays at the top until the next one takes it. */}
               <div
-                key={row.key}
                 role="row"
-                aria-rowindex={index + 1}
+                aria-rowindex={group.head + 1}
                 className="icons-head"
-                style={{ ...at, blockSize: index === 0 ? FIRST_HEIGHT : GROUP_HEIGHT }}
+                style={{ blockSize: HEAD_HEIGHT }}
               >
                 <div role="gridcell" aria-colspan={columns}>
                   <h2>
-                    {row.title} <span className="icons-head-count">{row.count}</span>
+                    {head.title} <span className="icons-head-count">{head.count}</span>
                   </h2>
                   <span aria-hidden="true" className="icons-rule" />
                   <CopyButton
-                    text={`${INSTALL_COMMAND} ${installToken(iconGroupName(row.group))}`}
-                    label={fill(m.copyGroup, { group: row.title })}
+                    text={`${INSTALL_COMMAND} ${installToken(iconGroupName(head.group))}`}
+                    label={fill(m.copyGroup, { group: head.title })}
                     done={m.groupCopied}
                     failed={m.copyFailed}
                     className="size-8! min-h-8! border-transparent!"
                   />
                 </div>
               </div>
-            );
-          }
-          return (
-            <div
-              key={row.key}
-              role="row"
-              aria-rowindex={index + 1}
-              className="icons-row"
-              style={{
-                ...at,
-                blockSize: cell,
-                gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-              }}
-            >
-              {row.names.map((name) => (
-                <Cell
-                  key={name}
-                  name={name}
-                  icon={icons[name]!}
-                  family={family}
-                  variant={variant}
-                  selected={name === selected}
-                  active={name === current}
-                  pick={choose}
-                />
-              ))}
+              {group.rows.map((index) => {
+                const row = rows[index];
+                if (!shown.has(index) || row?.kind !== "icons") return null;
+                return (
+                  <div
+                    key={row.key}
+                    role="row"
+                    aria-rowindex={index + 1}
+                    className="icons-row"
+                    style={{
+                      insetBlockStart: offsets[index]! - group.start,
+                      blockSize: cell,
+                      gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                    }}
+                  >
+                    {row.names.map((name) => (
+                      <Cell
+                        key={name}
+                        name={name}
+                        icon={icons[name]!}
+                        family={family}
+                        variant={variant}
+                        selected={name === selected}
+                        active={name === current}
+                        pick={choose}
+                      />
+                    ))}
+                  </div>
+                );
+              })}
             </div>
           );
         })}

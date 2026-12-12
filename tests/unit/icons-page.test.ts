@@ -230,7 +230,7 @@ describe("the code and the file", () => {
 });
 
 describe("Icons is a page the site lists", () => {
-  test("both languages have it, as an app page with its FAQ and its groups", () => {
+  test("both languages have it as an app page, and Foundation says how to install", () => {
     for (const locale of ["en", "ar"] as const) {
       const page = getPage(locale, ["icons"])!;
       expect(page.kind).toBe("app");
@@ -238,9 +238,10 @@ describe("Icons is a page the site lists", () => {
       expect(siteRoutes(locale).map((route) => route.path)).toContain(`/${locale}/icons`);
       expect(buildSearchIndex(locale).map((entry) => entry.url)).toContain(`/${locale}/icons`);
       expect(llmsLocale(locale)).toContain(`/${locale}/icons.md`);
-      // The Markdown twin has the install command of every group, so a reader without the script
-      // can install from it.
-      const markdown = pageToMarkdown(page);
+      expect(pageToMarkdown(page)).toContain("/docs/foundation/icons");
+      // The Markdown twin of the guide has the install command of every group, so a reader without
+      // the script can install from it.
+      const markdown = pageToMarkdown(getPage(locale, ["docs", "foundation", "icons"])!);
       for (const sub of subcategories) {
         expect(markdown).toContain(`@okui/${iconGroupName(sub.id)}`);
       }

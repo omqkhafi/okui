@@ -151,7 +151,7 @@ Themes are generated, not hand-written. `app/_lib/theme-gen.ts` builds a theme f
 ## Icon items and the Icons page
 
 - Every icon is a registry item (`@okui/icon-<name>`) and so is every subcategory (`@okui/icons-<id>`). They are built into `public/r/` by `scripts/icons-registry.ts` and are not in `registry.json` or the repository: they follow from `icons/source`, and committing them would add some 1,700 files that change with every redraw. Their names and file layout are in `app/_lib/icon-items.ts`.
-- `/<locale>/icons` is an app page like Colors (`app/_components/icons/`, words in `content/<locale>/icons.mdx`). It loads the set as data from the static `/icons.json`, so no drawing is in a page's scripts, and draws only the rows near the window. `app/_lib/icons-view.ts` holds what is not markup (search, the address, the code and the SVG), and the lab page shares it.
+- `/<locale>/icons` is an app page like Colors (`app/_components/icons/`, words in `content/<locale>/icons.mdx`). It loads the set as data from the static `/icons.json`, so no drawing is in a page's scripts, and draws only the rows near the window. `app/_lib/icons-view.ts` holds what is not markup (search, the address, the code and the SVG), and the lab page shares it. The page draws the set and nothing under it; installing one icon or a group (`<IconGroups />`) is written in `content/<locale>/docs/foundation/icons.mdx`.
 
 ## Agent operability
 

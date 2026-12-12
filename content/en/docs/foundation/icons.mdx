@@ -14,7 +14,7 @@ related:
 
 OKUI draws its own icons. Every icon is on a 24 by 24 grid, is a line by default, and takes the color of the text around it. One drawing exists for each family, and the styles are derived from it by rule, so an icon looks like the rest of the set in every combination. The [Icon](/docs/components/icon) component draws them.
 
-The [Icons](/icons) page shows the whole set, to search, restyle, download and install. Each icon is a registry item of its own, `@okui/icon-<name>`, and each group of them one too, `@okui/icons-<group>`.
+The [Icons](/icons) page shows the whole set, to search, restyle, download and install.
 
 ## Families {/* #families */}
 
@@ -76,6 +76,27 @@ An icon that points along the reading direction carries an `rtl` mark, and mirro
 
 An element of another library, or an `svg` of your own, goes inside Icon and takes the same size, color, name and stroke token. OKUI depends on no icon library. See [Another icon library](/docs/components/icon#custom).
 
+## Install {/* #install */}
+
+Every icon is a registry item of its own, `@okui/icon-` and its name. It installs one data file into `lib/okui/icons/`, and the `Icon` component that draws it if your project does not have it yet.
+
+<CommandBlock command="add @okui/icon-home" />
+
+```tsx
+import { Icon } from "@/components/okui/icon";
+import { HomeIcon } from "@/lib/okui/icons/home";
+
+<Icon icon={HomeIcon} variant="duotone" />;
+```
+
+Components bring the icons they draw with them, so you only add the icons your own screens use.
+
+## Install a group {/* #groups */}
+
+A whole subcategory installs as one item.
+
+<IconGroups />
+
 ## FAQ {/* #faq */}
 
 ### Do I have to choose a family? {/* #faq-1 */}
@@ -85,3 +106,15 @@ No. The shape of the page chooses it: sharp areas get sharp icons and every othe
 ### Can I change the thickness of all icons at once? {/* #faq-2 */}
 
 Yes. Set the token --ok-icon-stroke on the root of the page.
+
+### What license do the icons have? {/* #faq-3 */}
+
+They are part of OKUI, under Apache-2.0, the same as the components.
+
+### Can a downloaded file be edited? {/* #faq-4 */}
+
+Yes. The SVG is plain paths on a 24 by 24 grid. Without a chosen color it keeps the color of the text around it.
+
+### Do the icons mirror in Arabic pages? {/* #faq-5 */}
+
+Icons that point along the reading direction, such as arrows, mirror in right-to-left. The panel marks the ones that do. A downloaded file is not mirrored.
