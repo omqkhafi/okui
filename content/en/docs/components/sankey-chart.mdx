@@ -210,11 +210,23 @@ A node takes its own `color`, then the chart's `colors`, then its place in the `
 
 <ComponentPreview name="sankey-chart/solid-links" />
 
+## One faint color {/* #one-color */}
+
+A single color at a low opacity for every flow, with `useGradient={false}`. The nodes keep their own colors, so they are what the eye reads first.
+
+<ComponentPreview name="sankey-chart/one-color" />
+
 ## Patterns {/* #patterns */}
 
 `patterns` puts pattern definitions in the chart, and `getLinkPattern` returns the id of the one a flow is stroked with, so flows are told apart without color.
 
 <ComponentPreview name="sankey-chart/patterns" />
+
+## Dithered flows {/* #dither */}
+
+Each flow is dithered in the color of the node it leaves, with `DitherPattern` and `getLinkPattern`.
+
+<ComponentPreview name="sankey-chart/dither" />
 
 ## Controlled hover {/* #controlled */}
 

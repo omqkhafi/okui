@@ -3,10 +3,12 @@
 import ExampleBasic from "./basic";
 import ExampleColors from "./colors";
 import ExampleControlled from "./controlled";
+import ExampleDither from "./dither";
 import ExampleInCard from "./in-card";
 import ExampleLabelOrientation from "./label-orientation";
 import ExampleMotion from "./motion";
 import ExampleNoLabels from "./no-labels";
+import ExampleOneColor from "./one-color";
 import ExampleOverview from "./overview";
 import ExamplePatterns from "./patterns";
 import ExampleSolidLinks from "./solid-links";
@@ -19,10 +21,12 @@ export const examples = {
   basic: ExampleBasic,
   colors: ExampleColors,
   controlled: ExampleControlled,
+  dither: ExampleDither,
   "in-card": ExampleInCard,
   "label-orientation": ExampleLabelOrientation,
   motion: ExampleMotion,
   "no-labels": ExampleNoLabels,
+  "one-color": ExampleOneColor,
   overview: ExampleOverview,
   patterns: ExamplePatterns,
   "solid-links": ExampleSolidLinks,

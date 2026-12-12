@@ -242,6 +242,18 @@ const data = [
 
 <ComponentPreview name="heatmap-chart/separator-gradient" />
 
+## فواصل متقطعة {/* #separator-dashed */}
+
+`strokeStyle="dashed"` مع `strokeDasharray`، وتلاشٍ على طول كل خط، دون `HeatmapYAxis`.
+
+<ComponentPreview name="heatmap-chart/separator-dashed" />
+
+## تقويم المساهمات {/* #contributions */}
+
+أيام مستديرة، وفواصل أرباع تتلاشى عند طرفيها، وأقصر اسم لكل يوم، ومفتاح ألوان يخفت مع الشبكة.
+
+<ComponentPreview name="heatmap-chart/contributions" />
+
 ## أنماط المستويات ونقوشها {/* #level-styles */}
 
 تأخذ `levelStyles` خمسة عناصر، المستوى الفارغ والمستويات من 1 إلى 4، وتنسّق الخانات ومفتاح الألوان معًا. كل مستوى صلب أو يستعمل نقشًا جاهزًا (الافتراضي `"diagonal-up"`). اترك `patternColor` ليُشتق من لون المستوى، أو اضبطه على `var(--chart-scale-pattern-color)` لتأخذ لون السمة. والنقش يفرّق المستويات دون لون أيضًا.
@@ -306,6 +318,24 @@ buildHeatmapRowOpacity((row) => row < 2, 0.5); // the first two rows
 يرسم `variant="gradient"` شريطًا متصلًا واحدًا، منعكسًا في الصفحة من اليمين إلى اليسار.
 
 <ComponentPreview name="heatmap-chart/gradient-legend" />
+
+## تدرّجك وكلماتك {/* #custom-scale */}
+
+يقبل `levelStyles` أي ألوان، ويسمّي `lessLabel` و`moreLabel` طرفي المفتاح.
+
+<ComponentPreview name="heatmap-chart/custom-scale" />
+
+## مستويات منقَّطة {/* #dither */}
+
+أعط المستوى لونًا بصيغة `url(#id)` وضع في المخطط `DitherPattern` بذلك المعرّف. لا يستطيع `HeatmapLegend` رسمه، فاتركه.
+
+<ComponentPreview name="heatmap-chart/dither" />
+
+## التمرير الأفقي {/* #scroll */}
+
+سنة في صندوق يعرض ستة أشهر في كل مرة. تُمرَّر الشبكة داخل `ScrollArea`، ويرسم جزء صغير من المخطط أسماء الأيام بجانبها باستعمال `useHeatmap`.
+
+<ComponentPreview name="heatmap-chart/scroll" />
 
 ## سطرك في الأداة المنبثقة {/* #tooltip */}
 

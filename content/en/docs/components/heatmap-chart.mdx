@@ -242,6 +242,18 @@ A gradient softens the top and bottom of each line:
 
 <ComponentPreview name="heatmap-chart/separator-gradient" />
 
+## Dashed separators {/* #separator-dashed */}
+
+`strokeStyle="dashed"` with `strokeDasharray`, a fade along each line and no `HeatmapYAxis`.
+
+<ComponentPreview name="heatmap-chart/separator-dashed" />
+
+## Contributions calendar {/* #contributions */}
+
+Round days, quarter dividers that fade at both ends, the shortest name of every weekday and a legend that dims with the grid.
+
+<ComponentPreview name="heatmap-chart/contributions" />
+
 ## Level styles and patterns {/* #level-styles */}
 
 `levelStyles` takes five entries, the empty level and levels 1 to 4, and styles both the cells and the legend. Each level is solid or uses a pattern preset (`"diagonal-up"` by default). Leave out `patternColor` to take it from the level's color, or set `var(--chart-scale-pattern-color)` for the theme's. A pattern also tells levels apart without color.
@@ -306,6 +318,24 @@ A pattern for each level, and round cells in groups of thirteen weeks.
 `variant="gradient"` draws one continuous bar, mirrored in a right-to-left page.
 
 <ComponentPreview name="heatmap-chart/gradient-legend" />
+
+## Your own scale and words {/* #custom-scale */}
+
+`levelStyles` takes any colors, and `lessLabel` and `moreLabel` name the two ends of the legend.
+
+<ComponentPreview name="heatmap-chart/custom-scale" />
+
+## Dithered levels {/* #dither */}
+
+Give a level a `url(#id)` color and put a `DitherPattern` with that id in the chart. `HeatmapLegend` cannot paint one, so leave it out.
+
+<ComponentPreview name="heatmap-chart/dither" />
+
+## Horizontal scroll {/* #scroll */}
+
+A year in a box that shows six months at a time. The grid scrolls in a `ScrollArea`, and a small part of the chart draws the weekday names beside it with `useHeatmap`.
+
+<ComponentPreview name="heatmap-chart/scroll" />
 
 ## Your own tooltip line {/* #tooltip */}
 
