@@ -2878,6 +2878,107 @@
       ]
     },
     {
+      "name": "polar-core",
+      "type": "registry:lib",
+      "title": "Polar core",
+      "description": "What the round charts share, with no chart in it: the arc paths and labels, the angle and point helpers, the entrance timing, and a box that measures its parent.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["d3-shape@3.2.1", "motion@15.0.1"],
+      "files": [
+        {
+          "path": "registry/okui/lib/polar-core.tsx",
+          "type": "registry:lib",
+          "target": "lib/okui/polar-core.tsx"
+        }
+      ]
+    },
+    {
+      "name": "polar-stat",
+      "type": "registry:component",
+      "title": "Polar stat",
+      "description": "The figure in the middle of a round chart: a number whose digits roll to the new value, with a label under it, written in the language of the page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/polar-stat.tsx",
+          "type": "registry:component",
+          "target": "components/okui/polar-stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radial-chart-core",
+      "type": "registry:lib",
+      "title": "Radial chart core",
+      "description": "The maths of a radial chart with no DOM: the layout of the ring, the radial scale and ticks, arcs and wedges that run either way round, the dot grid, the lookup of a value at an angle, and the value domain.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["d3-scale@4.0.3", "motion@15.0.1"],
+      "registryDependencies": ["@okui/chart-core", "@okui/polar-core"],
+      "files": [
+        {
+          "path": "registry/okui/lib/radial-chart-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/radial-chart-core.ts"
+        }
+      ]
+    },
+    {
+      "name": "radial-chart",
+      "type": "registry:component",
+      "title": "Radial chart",
+      "description": "Values around a circle: a 24-hour clock, a year, categories or rings, drawn as dots, bars, ring segments, lines and bands with a scrubber, a centre readout, a legend and a hover dot, over a full turn or a part of one, with patterns, one tab stop moved with the arrow keys, and the whole disc mirrored in an Arabic page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["d3-scale@4.0.3", "d3-shape@3.2.1", "motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart-core",
+        "@okui/chart-fills",
+        "@okui/patterns",
+        "@okui/polar-core",
+        "@okui/polar-stat",
+        "@okui/radial-chart-core"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/radial-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/radial-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ring-chart",
+      "type": "registry:component",
+      "title": "Ring chart",
+      "description": "Concentric rings that each show a share of a maximum: a 270 degree gauge or a half circle, with a grid, labels on the rings, a centre readout, a legend, hover and keyboard focus, and rings that run the other way round in an Arabic page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["d3-shape@3.2.1", "motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart-core",
+        "@okui/polar-core",
+        "@okui/polar-stat"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/ring-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/ring-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "heatmap",
       "type": "registry:component",
       "title": "Heatmap",

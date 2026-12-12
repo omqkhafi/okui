@@ -761,6 +761,21 @@ export type Messages = {
   barChartTotal: string;
   barChartRange: (low: string, high: string) => string;
   barChartNeedsName: string;
+  /** Radial chart and Ring chart: what a screen reader is told about the chart, and the words of its data table. */
+  radialChartName: string;
+  radialChartHint: string;
+  radialChartCategory: string;
+  radialChartTotal: string;
+  radialChartNeedsName: string;
+  ringChartName: string;
+  ringChartHint: string;
+  ringChartSummary: (rings: number) => string;
+  ringChartLabel: string;
+  ringChartValue: string;
+  ringChartMaximum: string;
+  ringChartProgress: string;
+  ringChartTotal: string;
+  ringChartNeedsName: string;
   /** The name of an area chart in the one-line summary a screen reader is given. */
   areaChartName: (kind: "area" | "stacked" | "percent") => string;
   /** Radar chart: the one line a screen reader is given, what the chart holds, and how to move through it. */
@@ -1459,6 +1474,23 @@ export const en: Messages = {
   barChartTotal: "Total",
   barChartRange: (low, high) => `from ${low} to ${high}`,
   barChartNeedsName: "A bar chart needs a name: give it aria-label or aria-labelledby.",
+  radialChartName: "Radial chart",
+  radialChartHint:
+    "Use the arrow keys to move around the chart, Home and End to jump to the first and last, and Escape to leave.",
+  radialChartCategory: "Category",
+  radialChartTotal: "Total",
+  radialChartNeedsName: "A radial chart needs a name: give it aria-label or aria-labelledby.",
+  ringChartName: "Ring chart",
+  ringChartHint:
+    "Use the arrow keys to move between the rings, Home and End to jump to the first and last, and Escape to leave.",
+  ringChartSummary: (rings) =>
+    `Ring chart: ${enCount.format(rings)} ${rings === 1 ? "ring" : "rings"}.`,
+  ringChartLabel: "Ring",
+  ringChartValue: "Value",
+  ringChartMaximum: "Maximum",
+  ringChartProgress: "Progress",
+  ringChartTotal: "Total",
+  ringChartNeedsName: "A ring chart needs a name: give it aria-label or aria-labelledby.",
   areaChartName: (kind) =>
     kind === "stacked"
       ? "Stacked area chart"
@@ -2165,6 +2197,33 @@ export const ar: Messages = {
   barChartTotal: "المجموع",
   barChartRange: (low, high) => `من ${low} إلى ${high}`,
   barChartNeedsName: "يحتاج الرسم البياني إلى اسم: أعطه aria-label أو aria-labelledby.",
+  radialChartName: "رسم بياني شعاعي",
+  radialChartHint:
+    "استخدم مفاتيح الأسهم للتنقل حول الرسم، وHome وEnd للانتقال إلى الأول والأخير، وEscape للخروج.",
+  radialChartCategory: "الفئة",
+  radialChartTotal: "المجموع",
+  radialChartNeedsName: "يحتاج الرسم البياني إلى اسم: أعطه aria-label أو aria-labelledby.",
+  ringChartName: "رسم بياني حلقي",
+  ringChartHint:
+    "استخدم مفاتيح الأسهم للتنقل بين الحلقات، وHome وEnd للانتقال إلى الأولى والأخيرة، وEscape للخروج.",
+  ringChartSummary: (rings) => {
+    const category = arCount.category(rings);
+    const text =
+      category === "one"
+        ? "حلقة واحدة"
+        : category === "two"
+          ? "حلقتان"
+          : category === "few"
+            ? `${arCount.format(rings)} حلقات`
+            : `${arCount.format(rings)} حلقة`;
+    return `رسم بياني حلقي: ${text}.`;
+  },
+  ringChartLabel: "الحلقة",
+  ringChartValue: "القيمة",
+  ringChartMaximum: "الحد الأقصى",
+  ringChartProgress: "التقدم",
+  ringChartTotal: "المجموع",
+  ringChartNeedsName: "يحتاج الرسم البياني إلى اسم: أعطه aria-label أو aria-labelledby.",
   areaChartName: (kind) =>
     kind === "stacked"
       ? "رسم بياني مساحي متراكم"

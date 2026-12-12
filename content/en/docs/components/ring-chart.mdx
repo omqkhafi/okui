@@ -1,0 +1,259 @@
+---
+title: Ring Chart
+description: A Ring Chart shows progress toward several goals at once as concentric rings, over a full circle, a 270 degree gauge or a half circle, with a grid, labels, a centre readout, hover and keyboard focus, a data table for screen readers, and rings that fill the other way round in an Arabic page.
+kind: component
+group: components
+order: 39.47
+category: charts
+status: beta
+item: ring-chart
+example: ring-chart/overview
+related:
+  - /docs/components/radial-chart
+  - /docs/components/meter
+  - /docs/components/bar-chart
+---
+
+## Usage {/* #usage */}
+
+A Ring Chart shows how far several things have come toward their own maximum, each as its own concentric ring, like an activity tracker: sessions by channel, goals met, storage used. Use it for a few rings, up to about six. For one value against its limit, use a [Meter](/docs/components/meter). For values round a clock or a year, or rings of stacked series, use a [Radial Chart](/docs/components/radial-chart). To compare many categories precisely, use a [Bar Chart](/docs/components/bar-chart).
+
+Installing Ring Chart also installs Foundation, Chart Core, Polar Core and Polar Stat, and adds `d3-shape` and `motion`. Polar Core holds what the round charts share, such as the arc paths and the entrance timing, and Polar Stat is the figure in the middle, whose digits roll. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `ring-chart.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Ring, RingCenter, RingChart } from "@/components/okui/ring-chart";
+
+const data = [
+  { label: "Organic", value: 4250, maxValue: 5000, color: "chart-1" },
+  { label: "Paid", value: 3120, maxValue: 5000, color: "chart-2" },
+  { label: "Email", value: 2100, maxValue: 5000, color: "chart-3" },
+];
+
+export function SessionsChart() {
+  return (
+    <RingChart data={data} size={300} aria-label="Sessions by channel">
+      {data.map((item, index) => (
+        <Ring key={item.label} index={index} />
+      ))}
+      <RingCenter defaultLabel="Total Sessions" />
+    </RingChart>
+  );
+}
+```
+
+A Ring Chart is built from parts. `RingChart` holds the data and the geometry, a `Ring` draws one ring by its index in `data`, and `RingCenter`, `RingGrid` and `RingLabels` are the figure in the middle, the grid and the names. Without a `size` the chart fills its box.
+
+A ring without a `color` takes its place in the chart's `colors`, then in its `palette`: the theme's chart colors by default, so a base or an accent you chose colors the chart. `color` takes any CSS color or `chart-1` to `chart-5`.
+
+## API reference {/* #api */}
+
+### RingChart {/* #api-ring-chart */}
+
+The root. It measures its box, works out where each ring goes, follows the pointer and the keyboard from ring to ring and hands what the children need through context. Its children are drawn in order inside one SVG, so draw `RingGrid` before the rings to keep its spokes behind them. `RingCenter` is HTML in the hole.
+
+<PropsTable>
+
+| Prop              | Type                                                                     | Default                      | Description                                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `data`            | `RingData[]`                                                             | none                         | The rings, one entry for each: `label`, `value`, `maxValue` and optionally `color` and `fill`.                                |
+| `aria-label`      | `string`                                                                 | none                         | The name of the chart. This or `aria-labelledby` is required.                                                                 |
+| `size`            | `number`                                                                 | the box                      | A fixed size in pixels. Without it the chart fills its box.                                                                   |
+| `strokeWidth`     | `number`                                                                 | `12`                         | The width of each ring.                                                                                                       |
+| `ringGap`         | `number`                                                                 | `6`                          | The gap between rings.                                                                                                        |
+| `baseInnerRadius` | `number`                                                                 | `60`                         | The inner radius of the innermost ring.                                                                                       |
+| `startAngle`      | `number`                                                                 | `-Math.PI / 2`               | Where the arc starts, in radians.                                                                                             |
+| `endAngle`        | `number`                                                                 | `3 * Math.PI / 2`            | Where the arc ends, in radians. The default is a full circle.                                                                 |
+| `padding`         | `number`                                                                 | `8`, or `32` with `RingGrid` | The space kept between the outermost ring and the edge of the chart.                                                          |
+| `colors`          | `string[]`                                                               | none                         | Your own colors by place for rings without a `color`, any CSS color or `chart-1` to `chart-5`. They win over `palette`.       |
+| `palette`         | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`                    | The colors a ring takes when it has no `color`. `theme` is the theme's chart colors.                                          |
+| `surface`         | `boolean`                                                                | `false`                      | Gives the chart the look of a Card: its background, border, corners and padding. Off by default, so the chart is transparent. |
+| `hoveredIndex`    | `number \| null`                                                         | none                         | The active ring, for a chart you drive yourself. Pair it with `onHoverChange`.                                                |
+| `onHoverChange`   | `(index: number \| null) => void`                                        | none                         | Called as the pointer or the keyboard moves between rings.                                                                    |
+| `dir`             | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`                     | Follows the page. In a right-to-left chart the rings fill the other way round.                                                |
+| `locale`          | `string`                                                                 | the page                     | The language of the numbers.                                                                                                  |
+| `className`       | `string`                                                                 | none                         | Extra classes for the container.                                                                                              |
+
+</PropsTable>
+
+### Ring {/* #api-ring */}
+
+One ring: a track and an arc of progress that fills as the chart comes in.
+
+<PropsTable>
+
+| Prop       | Type                | Default                         | Description                                                                                                                                             |
+| ---------- | ------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index`    | `number`            | none                            | The place of the ring in `data`.                                                                                                                        |
+| `color`    | `string`            | from `data`, then the palette   | A color for this ring, any CSS color or `chart-1` to `chart-5`.                                                                                         |
+| `fill`     | `string`            | the data's `fill`, then `color` | The fill of the progress arc, such as `url(#id)` from a `DitherPattern` or a pattern preset. `color` still drives the glow, the labels and the readout. |
+| `animate`  | `boolean`           | `true`                          | Plays the entrance. It does not run for people who ask for less motion.                                                                                 |
+| `showGlow` | `boolean`           | `true`                          | A glow on the active ring.                                                                                                                              |
+| `lineCap`  | `"round" \| "butt"` | `"round"`                       | The ends of the ring.                                                                                                                                   |
+
+</PropsTable>
+
+### RingCenter {/* #api-center */}
+
+The figure in the hole. At rest it shows the total of the rings and while a ring is active, that ring's value, with the digits rolling to the new number.
+
+<PropsTable>
+
+| Prop             | Type                                                      | Default   | Description                        |
+| ---------------- | --------------------------------------------------------- | --------- | ---------------------------------- |
+| `defaultLabel`   | `string`                                                  | `"Total"` | The label under the value at rest. |
+| `formatOptions`  | `ChartStatFlowFormat`                                     | none      | The number format of the value.    |
+| `prefix`         | `string`                                                  | none      | Text before the value.             |
+| `suffix`         | `string`                                                  | none      | Text after the value.              |
+| `className`      | `string`                                                  | none      | Classes for the container.         |
+| `valueClassName` | `string`                                                  | none      | Classes for the value.             |
+| `labelClassName` | `string`                                                  | none      | Classes for the label.             |
+| `children`       | `(state: { value, label, isHovered, data }) => ReactNode` | none      | Full control over the content.     |
+
+</PropsTable>
+
+### RingGrid {/* #api-grid */}
+
+A circular grid: spokes across the rings at steps of progress, and tick labels along the outer edge of the arc. On a full circle the 100% tick falls on 0%, so only 0% is drawn. With a grid the chart keeps room for the labels, which is why `padding` is 32 by default.
+
+<PropsTable>
+
+| Prop            | Type                           | Default                            | Description                                                                                                                |
+| --------------- | ------------------------------ | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `ticks`         | `number \| number[]`           | `4`                                | A count of equal intervals, or the fractions to draw, such as `[0, 0.5, 1]`. They are fractions of each ring's `maxValue`. |
+| `tickFormat`    | `(fraction: number) => string` | the percent format of the language | How a tick is written.                                                                                                     |
+| `showSpokes`    | `boolean`                      | `true`                             | The spokes across the rings.                                                                                               |
+| `showLabels`    | `boolean`                      | `true`                             | The tick labels outside the arc.                                                                                           |
+| `stroke`        | `string`                       | text color                         | The color of the spokes.                                                                                                   |
+| `strokeOpacity` | `number`                       | `0.2`                              | The opacity of the spokes.                                                                                                 |
+| `tickLength`    | `number`                       | `4`                                | How far a spoke reaches past the outermost ring, in pixels.                                                                |
+| `labelColor`    | `string`                       | muted text                         | The color of the labels.                                                                                                   |
+| `fontSize`      | `number`                       | scales with the size               | The font size of the labels in pixels.                                                                                     |
+| `labelOffset`   | `number`                       | `4`                                | The gap between the end of a spoke and its label, in pixels.                                                               |
+
+</PropsTable>
+
+### RingLabels {/* #api-labels */}
+
+The name of each ring, placed just before the ring's start angle and in line with it. On a 270 degree arc the labels sit beside the start, in the open quarter, and when the arc starts at 3 or 9 o'clock, a half circle across the top, they are turned upright along the start edge. They suit partial arcs: on a full circle there is no open space at the start. A label fades in as its ring starts to fill and dims with the rings.
+
+<PropsTable>
+
+| Prop          | Type                                        | Default               | Description                                                 |
+| ------------- | ------------------------------------------- | --------------------- | ----------------------------------------------------------- |
+| `format`      | `(data: RingData, index: number) => string` | `data.label`          | The text of each ring's label.                              |
+| `colorByRing` | `boolean`                                   | `false`               | Colors each label with its ring instead of the muted color. |
+| `color`       | `string`                                    | muted text            | The label color when `colorByRing` is off.                  |
+| `fontSize`    | `number`                                    | scales with the ring  | The font size in pixels.                                    |
+| `offset`      | `number`                                    | `0.6 ×` the font size | The distance before the start of each ring, in pixels.      |
+
+</PropsTable>
+
+### RingData {/* #api-ring-data */}
+
+```tsx
+interface RingData {
+  label: string; // The name of the ring
+  value: number; // The current value
+  maxValue: number; // The maximum, which gives the share
+  color?: string; // A color of its own, else the palette
+  fill?: string; // The fill of the progress arc, such as url(#id)
+}
+```
+
+## Sessions by channel {/* #overview */}
+
+Six rings that each show a share of 5,000, with a list beside them. The rings and the list share one hover state through `hoveredIndex` and `onHoverChange`, so pointing at a channel in either lights it in both, and the centre shows its value.
+
+<ComponentPreview name="ring-chart/overview" />
+
+## Usage example {/* #usage-example */}
+
+The shortest chart: a ring for each row and the total in the middle.
+
+<ComponentPreview name="ring-chart/usage" />
+
+## 270 degree arc {/* #arc-270 */}
+
+A three-quarter arc from 6 o'clock to 3 o'clock, with `startAngle={-Math.PI}` and `endAngle={Math.PI / 2}`. `RingGrid` draws the spokes, `RingLabels colorByRing` puts each name in the open quarter in its ring's color, and `RingCenter` names the total.
+
+<ComponentPreview name="ring-chart/arc-270" />
+
+## Semicircle {/* #semicircle */}
+
+A half circle across the top, with `startAngle={-Math.PI / 2}` and `endAngle={Math.PI / 2}`. The labels run up the start edge, turned upright, and `ticks={[0, 0.5, 1]}` leaves three marks on the grid.
+
+<ComponentPreview name="ring-chart/semicircle" />
+
+## Dither {/* #dither */}
+
+Point a ring's `fill` at a `DitherPattern` with `kind="angular"` to break the arc into pixels. Give each ring its own pattern with `span` set to its arc, so it fades in from the start and ends solid at its head.
+
+<ComponentPreview name="ring-chart/dither" />
+
+## Channels {/* #channels */}
+
+Four rings with a thicker stroke and no colors of their own: each takes its place in the palette, `chart-1` to `chart-5`.
+
+<ComponentPreview name="ring-chart/channels" />
+
+## Surface {/* #surface */}
+
+A chart is transparent and takes the page behind it. `surface` gives it the look of a Card, in the look of the page's fields: its background, border, corners and padding.
+
+<ComponentPreview name="ring-chart/surface" />
+
+## Colors {/* #colors */}
+
+A ring takes its color from the first of these that is set: its own `color`, the chart's `colors` by place, then the chart's `palette`, `theme` by default. In every case `--ok-series-1` to `--ok-series-5` in CSS come before the palette, to change one for a page or a chart.
+
+<ComponentPreview name="ring-chart/colors" />
+
+## Theming {/* #theming */}
+
+The track of a ring is the grid color of the chart, `--chart-grid`, which is `--border` by default, and the labels and the grid take `--chart-label` and `--chart-foreground`. The colors of the rings are `--chart-1` to `--chart-5`, as the other charts take them.
+
+## Animation {/* #animation */}
+
+The chart comes in in phases. The background rings scale in one after another, then each arc of progress fills from zero to its value, then the figure and the label in the middle fade in. `RingGrid` enters like the grid of the other round charts: its spokes extend outward one after another, then the tick labels fade in while sliding out from the centre, and each `RingLabels` label fades in as its ring starts to fill. All of it moves with springs, and for people who ask for less motion every ring, the grid and the labels are drawn in their final state.
+
+## Accessibility {/* #accessibility */}
+
+- A chart needs a name: `aria-label` or `aria-labelledby` is required, and a warning is logged in development without one. The drawing is hidden from a screen reader, which instead gets one line that sums the chart up and a table of every ring with its value, its maximum and its progress.
+- The chart is one Tab stop. Arrow keys move between rings, Home and End jump to the first and last, and Escape leaves. Each ring is announced politely with its place, its value and its share, and the centre follows the focus as it follows the pointer.
+- Touch uses pointer events: a tap selects a ring and it stays until the next tap.
+- The entrance, the roll of the digits and the glow do not run for people who ask for less motion.
+- Color is not the only mark: each ring is named by `RingLabels` or a list beside the chart, and the table has every value.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the rings fill the other way round: an arc runs counter-clockwise from its start angle, so progress runs in the direction of the page. The grid, the labels, the arrow keys and the hover follow, and the names, the tick labels and the figure in the centre stay upright and keep their own direction. Set `dir` to force a direction. Numbers are written in the language of the page, with Western digits.
+
+## FAQ {/* #faq */}
+
+### When should I use a Ring Chart? {/* #faq-1 */}
+
+When a few things each have a maximum and you want to show how far each has come, like an activity tracker. For one value against its limit a Meter is simpler, and for many categories a Bar Chart is easier to read.
+
+### How do I make a gauge or a half circle? {/* #faq-2 */}
+
+Set startAngle and endAngle in radians. Use -Math.PI and Math.PI / 2 for a 270 degree arc, and -Math.PI / 2 and Math.PI / 2 for a half circle across the top. Add RingGrid for the spokes and RingLabels to name each ring.
+
+### How do I fill a ring with a pattern or a dither? {/* #faq-3 */}
+
+Pass a fill to the ring, such as url(#id) from a DitherPattern with kind angular, or a pattern preset. The color of the ring still drives the glow, the labels and the readout.
+
+### Is it usable with a keyboard and a screen reader? {/* #faq-4 */}
+
+Yes. The chart is one Tab stop moved with the arrow keys, each ring is announced, and the whole chart is also available as a hidden table with a caption and a one-line summary.
+
+### How does it work in an Arabic page? {/* #faq-5 */}
+
+The chart reads the direction of the page and the rings fill counter-clockwise from the start angle, so progress runs in the reading direction. The names and the figures stay upright, and numbers are written in the language of the page.
+
+### How do I change the colors? {/* #faq-6 */}
+
+Pass color in a row of data or to a Ring: any CSS color, or chart-1 to chart-5 for the theme's chart colors. Without it a ring takes its place in the chart's colors or its palette, which reads in light and dark.

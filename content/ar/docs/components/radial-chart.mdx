@@ -1,0 +1,500 @@
+---
+title: الرسم الشعاعي
+description: الرسم الشعاعي يرسم القيم حول دائرة، يومًا كساعة أو سنة أو فئات أو حلقات متحدة المركز، نقاطًا وأعمدة وشرائح حلقية وخطوطًا وأحزمة على دورة كاملة أو جزء منها، مع مؤشر وقراءة في المركز ومفتاح وجدول بيانات ونموذج لوحة مفاتيح لقارئات الشاشة، وقرص ينعكس في الصفحة العربية.
+kind: component
+group: components
+order: 39.46
+category: charts
+status: beta
+item: radial-chart
+example: radial-chart/overview
+related:
+  - /docs/components/ring-chart
+  - /docs/components/bar-chart
+  - /docs/components/meter
+---
+
+## الاستخدام {/* #usage */}
+
+يضع الرسم الشعاعي القيم حول دائرة. استعمله حين يكون للدائرة معنى: ساعات اليوم الأربع والعشرون، أو شهور السنة، أو حلقة من الفئات، أو حلقات تمتلئ كالتقدّم. ولمقارنة الفئات على محور مستقيم استعمل [الرسم البياني بالأعمدة](/docs/components/bar-chart). ولبضع حلقات تعرض كل منها حصة من حد أقصى استعمل [الرسم الحلقي](/docs/components/ring-chart). ولقيمة واحدة مقابل حدّها استعمل [العدّاد](/docs/components/meter).
+
+يثبّت تثبيت الرسم الشعاعي معه الأساس (Foundation) ونواة الرسم (Chart Core) وتعبئات الرسم (Chart Fills) والأنماط (Patterns) ونواة الدوائر (Polar Core) ورقم المركز (Polar Stat) ونواة الرسم الشعاعي (Radial Chart Core)، ويضيف `d3-scale` و`d3-shape` و`motion`. تحمل نواة الدوائر ما تشترك فيه الرسوم المستديرة، كمسارات الأقواس وتوقيت الدخول، ورقم المركز هو الرقم في الوسط الذي تدور أرقامه. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. والعنصر ملف واحد هو `radial-chart.tsx`.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في ملف `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import {
+  RadialAxis,
+  RadialCenter,
+  RadialChart,
+  RadialDotBar,
+  RadialLegend,
+  RadialScrubber,
+} from "@/components/okui/radial-chart";
+
+const series = [
+  { dataKey: "merged", label: "Merged", color: "chart-1" },
+  { dataKey: "ready", label: "Ready for merge", color: "chart-2" },
+  { dataKey: "draft", label: "Draft", color: "chart-3", emphasize: true },
+];
+
+// 96 bins of 15 minutes, clockwise from 00:00. Bins after "now" have null counts.
+const chartData = [
+  { time: "00:00", merged: 41, ready: 0, draft: 0, yesterday: 52 },
+  // …
+  { time: "14:30", merged: null, ready: null, draft: null, yesterday: 917 },
+];
+
+export function PullRequestClock() {
+  return (
+    <RadialChart
+      data={chartData}
+      xDataKey="time"
+      series={series}
+      aria-label="Pull requests by time of day"
+    >
+      <RadialAxis />
+      <RadialDotBar ghostDataKey="yesterday" />
+      <RadialScrubber />
+      <RadialCenter />
+      <RadialLegend />
+    </RadialChart>
+  );
+}
+```
+
+`RadialChart` هو الغلاف. يقيس نفسه ويملك الهندسة ومقياس القيمة ويتتبع المؤشر ولوحة المفاتيح ويشارك حالة الرسم مع طبقاته. وكل طبقة ترسم شيئًا واحدًا وتقرأ ما تحتاجه من هناك. وطبقات SVG تُرسم بالترتيب الذي تعطيه، و`RadialCenter` HTML في الثقب، و`RadialLegend` تحت الرسم. ضع هذين الأخيرين أبناءً مباشرين لـ`RadialChart`.
+
+السلسلة بلا `color` تأخذ مكانها في `colors` الرسم، ثم في `palette` الخاصة به: ألوان الرسوم في السمة افتراضيًا، فيلوّن الرسمَ أي أساس أو لون مميّز اخترته. و`color` يقبل أي لون CSS أو `chart-1` إلى `chart-5`.
+
+## الزاوية والاتجاه والأقواس {/* #angle */}
+
+ثلاث خصائص تحدد معنى الدائرة.
+
+`angleType` هو ما تعبّر عنه الزاوية.
+
+| القيمة    | الخانة هي                                                        | تسميات المحور            | تتبع «الآن» |
+| --------- | ---------------------------------------------------------------- | ------------------------ | ----------- |
+| `"clock"` | فترة زمنية من يوم واحد، كأربع وعشرين ساعة أو 96 خانة من 15 دقيقة | 00 و06 و12 و18           | نعم         |
+| `"band"`  | فئة: `datum[xDataKey]` هو اسمها                                  | كل فئة، مائلة على شعاعها | لا          |
+| `"time"`  | تاريخ متساوي البعد: `Date` أو ميلي ثانية أو نص ISO               | علامات زمنية، كالشهور    | لا          |
+
+حين يتتبع الرسم «الآن» (`trackNow`، وهو مفعّل لرسوم الساعة) تكون الخانات التي ليس فيها قيمة لأي سلسلة خانات مستقبلية. وترسم طبقات النقاط والأعمدة والمناطق هناك المقارنة من `ghostDataKey`، وتتجاوزها المجاميع، ويستريح المؤشر عند الحدّ.
+
+`orientation` هو `"radial"` افتراضيًا: تدور الخانات حول الزاوية وتمتد القيمة نحو الخارج. و`"angular"` يحوّل كل خانة إلى حلقة متحدة المركز، الأولى الأقرب للمركز، تمتد قيمتها على الزاوية، لحلقات التقدّم والمقاييس. ارسم الرسم الزاوي بـ`RadialRingBar`.
+
+`startAngle` و`endAngle` يعطيان القوس بالدرجات، والصفر عند الساعة الثانية عشرة وتزيد الزاوية مع عقارب الساعة. والافتراضي دورة كاملة. والقوس الجزئي، كـ-90 إلى 90 لنصف دائرة أو -120 إلى 120 لحدوة، يُقصّ على صندوقه بـ`fitArc`، فنصف الدائرة أعرض من ارتفاعه بضعفين تقريبًا.
+
+كل طبقة تقيس نفسها افتراضيًا. مرّر `maxValue` لمشاركة مقياس واحد ولإعطاء `RadialAxis` حلقات قيمها: رقمًا، أو `"auto"` لأكبر قيمة مفردة في أي سلسلة أو مفتاح من `valueKeys`، أو `"stacked"` لأكبر مجموع لخانة. و`minValue` هي القيمة عند قاعدة الحزام، و`"auto"` أصغر قيمة، وهذا يناسب درجات الحرارة. ويُقرَّب النطاق التلقائي إلى علامات مستديرة ما لم تضع `niceValues={false}`. والرسم الزاوي يشارك مقياسًا واحدًا دائمًا وافتراضيه `"stacked"`.
+
+## مرجع الواجهة {/* #api */}
+
+### RadialChart {/* #api-radial-chart */}
+
+الجذر. يقيس نفسه ويملك الهندسة ومقياس القيمة ويتتبع المؤشر ولوحة المفاتيح من خانة إلى خانة ويمرّر للطبقات ما تحتاجه عبر السياق. وأبناؤه يُوزَّعون بحسب نوعهم: الطبقات SVG (`RadialAxis` و`RadialDotBar` و`RadialBar` و`RadialRingBar` و`RadialLine` و`RadialArea` و`RadialScrubber`) تُرسم بالترتيب في مجموعة وسط الرسم، و`RadialCenter` HTML في الثقب، و`RadialLegend` تحت الرسم. ضع الأخيرين مباشرة داخل `RadialChart` ليُوجَّها.
+
+<PropsTable>
+
+| Prop            | Type                                                                     | Default                | Description                                                                                                                                                 |
+| --------------- | ------------------------------------------------------------------------ | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`          | `Record<string, unknown>[]`                                              | none                   | بيانات لكل خانة، باتجاه عقارب الساعة من زاوية البداية.                                                                                                      |
+| `series`        | `RadialSeries[]`                                                         | none                   | السلاسل. الأولى هي الأقرب إلى المركز وأول ما يُكدَّس.                                                                                                          |
+| `aria-label`    | `string`                                                                 | none                   | اسم الرسم. هذا أو `aria-labelledby` مطلوب.                                                                                                                  |
+| `xDataKey`      | `string`                                                                 | `"time"`               | مفتاح تسمية الخانة أو فئتها أو وقتها في كل عنصر.                                                                                                            |
+| `angleType`     | `"clock" \| "band" \| "time"`                                            | `"clock"`              | معنى الزاوية: ساعات اليوم، أو فئات، أو تواريخ متساوية البعد.                                                                                                |
+| `orientation`   | `"radial" \| "angular"`                                                  | `"radial"`             | خانات حول الزاوية والقيمة نحو الخارج، أو كل خانة حلقة متحدة المركز تمتد قيمتها على القوس.                                                                   |
+| `startAngle`    | `number`                                                                 | `0`                    | بداية القوس بالدرجات. الصفر عند الساعة الثانية عشرة والزاوية تزيد مع عقارب الساعة.                                                                          |
+| `endAngle`      | `number`                                                                 | `startAngle + 360`     | نهاية القوس بالدرجات.                                                                                                                                       |
+| `fitArc`        | `boolean`                                                                | `true`                 | يقصّ المسرح على صندوق القوس الجزئي.                                                                                                                          |
+| `trackNow`      | `boolean`                                                                | `true` for clock       | يعامل الخانات بعد آخر خانة فيها بيانات كخانات مستقبلية: تأخذ بيانات الظل وتتجاوزها المجاميع ويستريح المؤشر عند الحدّ.                                        |
+| `nowIndex`      | `number`                                                                 | the last bin with data | الخانة التي يشير إليها المؤشر في حال الراحة.                                                                                                                |
+| `maxValue`      | `number \| "auto" \| "stacked"`                                          | none                   | مقياس قيمة واحد لكل طبقة لا مقياس لها، وحلقات القيم في `RadialAxis`. `auto` أكبر قيمة مفردة، و`stacked` أكبر مجموع لخانة. والرسم الزاوي `stacked` افتراضيًا. |
+| `minValue`      | `number \| "auto"`                                                       | `0`                    | القيمة عند قاعدة الحزام. `auto` هي أصغر قيمة.                                                                                                               |
+| `valueKeys`     | `string[]`                                                               | none                   | مفاتيح ليست سلاسل لكنها تدخل في النطاق التلقائي، كمقارنة.                                                                                                   |
+| `niceValues`    | `boolean`                                                                | `true`                 | يقرّب النطاق التلقائي إلى قيم تدريج مستديرة.                                                                                                                 |
+| `ringGap`       | `number`                                                                 | `0.3`                  | الرسم الزاوي: الفراغ بين الحلقات كنسبة من خطوة الحلقة.                                                                                                      |
+| `layout`        | `RadialLayout` (partial)                                                 | the default layout     | أنصاف أقطار الحلقات كنسب من نصف قطر الرسم.                                                                                                                  |
+| `colors`        | `string[]`                                                               | none                   | ألوان سلاسلك بحسب المكان، أي لون CSS أو `chart-1` إلى `chart-5`. وهي تتقدم على `palette`.                                                                   |
+| `palette`       | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`              | الألوان التي تأخذها سلسلة بلا `color`. و`theme` هي ألوان الرسوم في السمة.                                                                                   |
+| `surface`       | `boolean`                                                                | `false`                | يعطي الرسم مظهر البطاقة: خلفيتها وحدّها وزواياها وحشوها. معطّل افتراضيًا فيبقى الرسم شفافًا.                                                                    |
+| `animate`       | `boolean`                                                                | `true`                 | يشغّل الدخول. لا يعمل لمن يطلب حركة أقل.                                                                                                                     |
+| `hoveredIndex`  | `number \| null`                                                         | none                   | الخانة النشطة، لرسم تتحكم به بنفسك. اقرنه بـ`onHoverChange`.                                                                                                |
+| `onHoverChange` | `(index: number \| null) => void`                                        | none                   | يُستدعى مع انتقال المؤشر أو لوحة المفاتيح بين الخانات.                                                                                                       |
+| `maxWidth`      | `number`                                                                 | `640`                  | أقصى عرض يبلغه الرسم بالبكسل.                                                                                                                               |
+| `dir`           | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`               | يتبع الصفحة. وفي الرسم من اليمين إلى اليسار يُعكس القرص كله.                                                                                                 |
+| `locale`        | `string`                                                                 | the page               | لغة الأرقام والتواريخ.                                                                                                                                      |
+| `className`     | `string`                                                                 | none                   | فئات إضافية للغلاف.                                                                                                                                         |
+
+</PropsTable>
+
+### RadialSeries {/* #api-series */}
+
+عنصر من `series`.
+
+<PropsTable>
+
+| Field       | Type      | Default     | Description                                            |
+| ----------- | --------- | ----------- | ------------------------------------------------------ |
+| `dataKey`   | `string`  | none        | مفتاح قيمة السلسلة في كل عنصر.                         |
+| `label`     | `string`  | `dataKey`   | الاسم في المفتاح والمركز والجدول.                      |
+| `color`     | `string`  | the palette | التعبئة والحد، أي لون CSS أو `chart-1` إلى `chart-5`.  |
+| `opacity`   | `number`  | `1`         | العتمة الأساسية لعلامات السلسلة.                       |
+| `rampFrom`  | `number`  | `1`         | العتمة عند قاعدة الحزام، وتزيد إلى الكاملة نحو الخارج. |
+| `emphasize` | `boolean` | `false`     | يلوّن مجموع السلسلة في المفتاح بلونها.                  |
+
+</PropsTable>
+
+### RadialAxis {/* #api-axis */}
+
+غلاف المحور: الدائرة المركزية وحلقة العلامات وتسميات الزاوية (ساعات الساعة، أو الفئات مائلة على أشعتها، أو علامات الزمن)، وحلقات القيم الاختيارية بأرقامها، وفي الرسم الزاوي علامات القيم على القوس واسم كل حلقة عند بدايتها. ارسمه بعد طبقات البيانات لتكون حلقات القيم والتسميات فوقها.
+
+<PropsTable>
+
+| Prop                | Type                                       | Default                                  | Description                                                    |
+| ------------------- | ------------------------------------------ | ---------------------------------------- | -------------------------------------------------------------- |
+| `showCircle`        | `boolean`                                  | `true`                                   | الدائرة حول المركز.                                            |
+| `centerGradient`    | `boolean`                                  | `false`                                  | تدرج شعاعي خافت داخل الدائرة.                                  |
+| `tickCount`         | `number`                                   | 24 for clock, else 0                     | العلامات خارج الدائرة مباشرة.                                  |
+| `majorTickEvery`    | `number`                                   | `6`                                      | كل علامة رقمها من مضاعفات هذا العدد تكون طويلة.                |
+| `labels`            | `string[] \| false`                        | by `angleType`                           | التسميات موزعة بالتساوي من زاوية البداية، أو `false` لإخفائها. |
+| `labelColor`        | `string`                                   | muted text                               | لون التسمية.                                                   |
+| `stroke`            | `string`                                   | text color                               | لون الدائرة والعلامات والشبكة.                                 |
+| `labelOrientation`  | `"horizontal" \| "radial" \| "tangential"` | `"radial"` for band, else `"horizontal"` | كيف تدور التسميات.                                             |
+| `labelRadius`       | `number`                                   | the layout's `axisLabel`                 | نصف قطر التسميات كنسبة من نصف قطر الرسم.                       |
+| `labelEvery`        | `number`                                   | `1`                                      | رسم الفئات: تسمية كل فئة رقمها من مضاعفات هذا العدد.           |
+| `labelFormat`       | `(value, index) => string`                 | the value                                | رسم الفئات: كيف تُكتب الفئة.                                    |
+| `timeTicks`         | `number \| (Date \| number)[]`             | `12`                                     | رسم الزمن: عدد يُستهدف، أو أوقات العلامات.                      |
+| `timeTickFormat`    | `(date: Date) => string`                   | the month                                | رسم الزمن: كيف تُكتب العلامة.                                   |
+| `timeLabelPosition` | `"tick" \| "between"`                      | `"between"`                              | رسم الزمن: التسمية عند علامتها، أو في الوسط بين علامتين.       |
+| `angleGrid`         | `boolean`                                  | true for time and angular                | أشعة عبر الحزام عند كل علامة زاوية.                            |
+| `valueTicks`        | `number \| number[]`                       | none (radial), 5 (angular)               | شبكة القيم: عدد يُستهدف، أو القيم.                              |
+| `valueTickFormat`   | `(value: number) => string`                | the number format of the language        | كيف تُكتب علامة القيمة.                                         |
+| `showValueLabels`   | `boolean`                                  | `true`                                   | الأرقام على شبكة القيم.                                        |
+| `valueLabelAngle`   | `number`                                   | the start angle                          | الرسم الشعاعي: زاوية تسميات القيم بالدرجات.                    |
+| `showRingLabels`    | `boolean`                                  | `true`                                   | الرسم الزاوي: اسم الفئة عند بداية كل حلقة.                     |
+| `gridOpacity`       | `number`                                   | `0.12`                                   | عتمة حلقات الشبكة وأشعتها.                                     |
+
+</PropsTable>
+
+### RadialDotBar {/* #api-dot-bar */}
+
+كل خانة عمود من النقاط على صفوف متحدة المركز، والسلسلة الأولى هي الأقرب للمركز. ويُبقي مقياس شعاعي عدد النقاط متناسبًا مع القيمة. `layout="grid"` يُبقي الكثافة متساوية فتحمل الصفوف الخارجية نقاطًا أكثر، و`"columns"` يصف النقاط في أعمدة شعاعية صارمة. وتتتالى النقاط نحو الخارج حول الدائرة عند دخول الرسم. وهذه الطبقة ترسم دورة كاملة دائمًا.
+
+<PropsTable>
+
+| Prop           | Type                                                  | Default                    | Description                                                  |
+| -------------- | ----------------------------------------------------- | -------------------------- | ------------------------------------------------------------ |
+| `ghostDataKey` | `string`                                              | none                       | قيمة مقارنة تُرسم نقاط ظل في الخانات المستقبلية.              |
+| `ghostColor`   | `string`                                              | text color                 | لون نقاط الظل.                                               |
+| `ghostOpacity` | `number`                                              | `0.22`                     | عتمة نقاط الظل.                                              |
+| `ghostDotSize` | `number`                                              | `0.26`                     | قطر نقطة الظل كنسبة من تباعد الصفوف.                         |
+| `maxValue`     | `number`                                              | the largest stack or ghost | القيمة عند الصف الأبعد.                                      |
+| `rows`         | `number`                                              | `14`                       | الصفوف المتحدة المركز عبر الحزام.                            |
+| `layout`       | `"grid" \| "columns"`                                 | `"grid"`                   | كثافة نقاط متساوية، أو أعمدة شعاعية صارمة.                   |
+| `dotSize`      | `number`                                              | `0.44`                     | قطر النقطة كنسبة من تباعد الصفوف.                            |
+| `rampExtent`   | `number`                                              | `0.5`                      | نسبة الصفوف التي تبلغ عندها سلاسل `rampFrom` العتمة الكاملة. |
+| `annotations`  | `{ index, label, color? }[]`                          | none                       | تسميات توضيحية خارج طرف الخانة.                              |
+| `fadedOpacity` | `number`                                              | `0.2`                      | عتمة السلاسل الأخرى أثناء الإشارة إلى عنصر من المفتاح.       |
+| `patterns`     | `Record<string, PatternPresetId \| RadialDotPattern>` | none                       | تعبئات بأنماط بحسب `dataKey` السلسلة، و`"ghost"` لنقاط الظل. |
+
+</PropsTable>
+
+### RadialBar {/* #api-bar */}
+
+أعمدة قوسية مكدسة، واحد لكل خانة، والسلسلة الأولى الأقرب للمركز. ويجعل مقياس شعاعي مساحة الشريحة تتبع قيمتها. تعمل في رسوم الساعة والفئات والزمن وفي الأقواس الجزئية، ويرسم رسم الساعة عمود ظل خافتًا من `ghostDataKey` في الخانات المستقبلية.
+
+<PropsTable>
+
+| Prop                 | Type     | Default                                   | Description                                                          |
+| -------------------- | -------- | ----------------------------------------- | -------------------------------------------------------------------- |
+| `ghostDataKey`       | `string` | none                                      | قيمة مقارنة تُرسم عمود ظل خافتًا في الخانات المستقبلية.                |
+| `ghostColor`         | `string` | text color                                | لون عمود الظل.                                                       |
+| `ghostOpacity`       | `number` | `0.12`                                    | عتمة عمود الظل.                                                      |
+| `maxValue`           | `number` | the chart's scale, else the largest stack | القيمة عند أعلى الحزام.                                              |
+| `padAngle`           | `number` | 18% of a bin's angle                      | الفراغ بين الأعمدة بالراديان، ثابت نحو الخارج.                       |
+| `cornerRadius`       | `number` | `0`                                       | نصف قطر الزاوية بالبكسل.                                             |
+| `stackGap`           | `number` | `0`                                       | الفراغ الشعاعي بين الشرائح بالبكسل. فوق الصفر تُستدير كل شريحة وحدها. |
+| `rampExtent`         | `number` | `0.6`                                     | نسبة الحزام التي تبلغ عندها سلاسل `rampFrom` العتمة الكاملة.         |
+| `fadedOpacity`       | `number` | `0.35`                                    | عتمة الخانات الأخرى والواحدة نشطة.                                   |
+| `seriesFadedOpacity` | `number` | `0.2`                                     | عتمة السلاسل الأخرى أثناء الإشارة إلى عنصر من المفتاح.               |
+
+</PropsTable>
+
+### RadialRingBar {/* #api-ring-bar */}
+
+طبقة الرسم ذي `orientation="angular"`: كل خانة حلقة، الأولى الأقرب للمركز، وتتكدس سلاسلها طرفًا بطرف على القوس فوق مسار خافت للقوس الكامل. وتتوالى الحلقات في الدخول، والإشارة إلى واحدة تُخفّت الباقيات.
+
+<PropsTable>
+
+| Prop                 | Type                | Default            | Description                                                |
+| -------------------- | ------------------- | ------------------ | ---------------------------------------------------------- |
+| `maxValue`           | `number`            | the chart's domain | القيمة عند نهاية القوس.                                    |
+| `cornerRadius`       | `number \| "round"` | `0`                | نصف قطر الزاوية بالبكسل، أو `"round"` لأطراف مستديرة كليًا. |
+| `segmentGap`         | `number`            | `0`                | الفراغ بين الشرائح المكدسة بالبكسل، ثابت عبر عرض الحلقة.   |
+| `track`              | `boolean`           | `true`             | مسار خافت للقوس الكامل خلف كل حلقة.                        |
+| `trackColor`         | `string`            | text color         | لون المسار.                                                |
+| `trackOpacity`       | `number`            | `0.06`             | عتمة المسار.                                               |
+| `fadedOpacity`       | `number`            | `0.35`             | عتمة الحلقات الأخرى والواحدة نشطة.                         |
+| `seriesFadedOpacity` | `number`            | `0.2`              | عتمة السلاسل الأخرى أثناء الإشارة إلى عنصر من المفتاح.     |
+
+</PropsTable>
+
+### RadialLine {/* #api-line */}
+
+خط ناعم عبر مراكز الخانات، يُرسم حول الدائرة عند دخول الرسم. وإذا كان `dataKey` سلسلة أخذ الخط لونها وخفّ مع المفتاح، وأي مفتاح آخر، كأمس، يرسم خط مقارنة. والخط المفتوح ينتهي بعلامة «الآن» نابضة، والخط ذو القيمة في كل خانة من دورة كاملة يُغلق. وبلا `maxValue` على الرسم أعطِ كل خط القيمة نفسها ليتشاركا المقياس. وعلامة الخانة النشطة مقفلة على المؤشر: تتحرك بزاوية المؤشر المتحركة ويتبع نصف قطرها المنحنى.
+
+<PropsTable>
+
+| Prop            | Type                                | Default                                   | Description                                                      |
+| --------------- | ----------------------------------- | ----------------------------------------- | ---------------------------------------------------------------- |
+| `dataKey`       | `string`                            | none                                      | مفتاح العنصر الذي يرسمه هذا الخط.                                |
+| `stroke`        | `string`                            | the series color, else text color         | لون الخط.                                                        |
+| `strokeWidth`   | `number`                            | `2`                                       | عرض الخط بالبكسل.                                                |
+| `strokeOpacity` | `number`                            | the series' opacity, else 1               | عتمة الخط.                                                       |
+| `dash`          | `boolean \| string`                 | solid                                     | `true` لشرطات فراغها ثلاثة أمثالها، أو أي `stroke-dasharray`.    |
+| `curve`         | `CurveFactory`                      | a Catmull-Rom curve                       | منحنى d3.                                                        |
+| `closed`        | `boolean`                           | true when every bin has a value           | يصل آخر خانة بالأولى.                                            |
+| `maxValue`      | `number`                            | the chart's scale, else the largest value | القيمة عند أعلى الحزام. أعطِ كل خط القيمة نفسها ليتشاركا المقياس. |
+| `showMarkers`   | `boolean`                           | `true`                                    | نقطة على الخانة النشطة تركب الخط.                                |
+| `markerMotion`  | `"crosshair" \| "spring" \| "none"` | `"crosshair"`                             | العلامة مقفلة على المؤشر، أو لها نابضها، أو تقفز إلى الخانة.     |
+| `markerSpring`  | `SpringOptions`                     | `{ stiffness: 240, damping: 24 }`         | مع `markerMotion="spring"`، نابض العلامة.                        |
+| `showNowMarker` | `boolean`                           | true for open lines                       | علامة عند آخر قيمة، «الآن».                                      |
+| `pulse`         | `boolean`                           | `true`                                    | نبضة ناعمة حول علامة «الآن». تتوقف لمن يطلب حركة أقل.            |
+| `markerRadius`  | `number`                            | scales with the chart                     | نصف قطر العلامة بالبكسل.                                         |
+| `fadedOpacity`  | `number`                            | `0.2`                                     | العتمة أثناء الإشارة إلى سلسلة أخرى في المفتاح.                  |
+| `enterDelay`    | `number`                            | `0`                                       | الانتظار قبل بدء الرسم بالثواني.                                 |
+
+</PropsTable>
+
+### RadialArea {/* #api-area */}
+
+منطقة ممتلئة بتدرج يرتفع من قاعدة الحزام إلى الحافة الخارجية. بلا `dataKey` ترسم كل السلاسل مكدسة نحو الخارج افتراضيًا، ومعه ترسم منطقة واحدة. و`baseDataKey` يجعلها حزامًا، كنطاق من الأدنى إلى الأعلى، و`fill={false}` يترك حدًّا فقط.
+
+<PropsTable>
+
+| Prop              | Type                                  | Default                                   | Description                                                        |
+| ----------------- | ------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------ |
+| `dataKey`         | `string`                              | none                                      | يرسم منطقة واحدة لهذا المفتاح. اتركه ليرسم كل السلاسل.             |
+| `baseDataKey`     | `string`                              | the band base                             | الحافة الداخلية لمنطقة واحدة، لحزام مثل نطاق من الأدنى إلى الأعلى. |
+| `stacked`         | `boolean`                             | `true`                                    | وضع السلاسل: مكدسة نحو الخارج، أو متراكبة من القاعدة.              |
+| `color`           | `string`                              | the series color                          | تعبئة المنطقة الواحدة وحدّها.                                       |
+| `fill`            | `boolean`                             | `true`                                    | يرسم التعبئة. و`false` يعني حدًّا فقط.                               |
+| `fillOpacity`     | `number`                              | `0.32`                                    | عتمة التعبئة عند الحافة الخارجية.                                  |
+| `rampFrom`        | `number`                              | the series', else 0.25                    | نسبة `fillOpacity` عند القاعدة.                                    |
+| `stroke`          | `"outer" \| "both" \| "none"`         | `"outer"`                                 | أي الحافتين تُحدّ.                                                   |
+| `strokeWidth`     | `number`                              | `1.5`                                     | عرض الحد بالبكسل.                                                  |
+| `strokeOpacity`   | `number`                              | `1`                                       | عتمة الحد.                                                         |
+| `strokeDasharray` | `string`                              | none                                      | نمط شرطات مثل `"4 4"`.                                             |
+| `curve`           | `"catmullRom" \| "basis" \| "linear"` | `"catmullRom"`                            | المنحنى عبر مراكز الخانات. ويُغلق إذا كان لكل خانة قيمة.            |
+| `ghostDataKey`    | `string`                              | none                                      | قيمة مقارنة تُرسم منطقة خافتة بحافة متقطعة في الخانات المستقبلية.   |
+| `ghostColor`      | `string`                              | text color                                | لون الظل.                                                          |
+| `ghostOpacity`    | `number`                              | `0.1`                                     | عتمة تعبئة الظل. وحدّه ضعفها.                                       |
+| `maxValue`        | `number`                              | the chart's scale, else the largest value | القيمة عند نصف القطر الخارجي.                                      |
+| `activeDot`       | `boolean`                             | `true`                                    | نقطة على الحافة الخارجية للخانة النشطة تركب الحافة.                |
+| `activeDotMotion` | `"crosshair" \| "spring" \| "none"`   | `"crosshair"`                             | النقطة مقفلة على المؤشر، أو لها نابضها، أو تقفز إلى الخانة.        |
+| `activeDotSpring` | `SpringOptions`                       | `{ stiffness: 240, damping: 24 }`         | مع `activeDotMotion="spring"`، نابض النقطة.                        |
+| `fadedOpacity`    | `number`                              | `0.2`                                     | عتمة السلاسل الأخرى أثناء الإشارة إلى عنصر من المفتاح.             |
+
+</PropsTable>
+
+### RadialScrubber {/* #api-scrubber */}
+
+خط من الدائرة المركزية نحو الخارج: متصل أو متقطع بنقطة عند الطرف، أو تدرج يظهر تدريجيًا نحو الحافة بلا نقطة. ينتقل بنابض إلى الخانة النشطة، وفي الراحة يعلّم «الآن» في رسم الساعة ويُخفى في غيره. والرسم الزاوي لا يرسمه.
+
+<PropsTable>
+
+| Prop          | Type                                | Default                                    | Description                                                         |
+| ------------- | ----------------------------------- | ------------------------------------------ | ------------------------------------------------------------------- |
+| `variant`     | `"solid" \| "dashed" \| "gradient"` | `"solid"`                                  | نمط الخط. التدرج شفاف عند الدائرة المركزية وكامل عند الطرف الخارجي. |
+| `dashArray`   | `string`                            | `"4 4"`                                    | للمتقطع فقط: `stroke-dasharray`.                                    |
+| `showDot`     | `boolean`                           | true for solid and dashed                  | النقطة عند الطرف.                                                   |
+| `color`       | `string`                            | text color                                 | لون الخط والنقطة.                                                   |
+| `lineOpacity` | `number`                            | `0.7`                                      | عتمة الخط.                                                          |
+| `strokeWidth` | `number`                            | `1.5`                                      | عرض الخط.                                                           |
+| `dotRadius`   | `number`                            | scales with the chart                      | نصف قطر نقطة الطرف بالبكسل.                                         |
+| `rest`        | `"now" \| "hidden"`                 | `"now"` when tracking now, else `"hidden"` | أين يستريح.                                                         |
+| `spring`      | `SpringOptions`                     | `{ stiffness: 420, damping: 42 }`          | النابض نحو الخانة النشطة. وتتبعه النقاط المقفلة على المؤشر.         |
+
+</PropsTable>
+
+### RadialCenter {/* #api-center */}
+
+الرقم في الثقب. في الراحة يعرض مجموع مجاميع السلاسل، ومع خانة نشطة يعرض مجموع تلك الخانة، وتدور الأرقام إلى العدد الجديد. أعطه دالة لمحتواك. وتستلم الدالة `{ index, datum, label, isFuture, totals, values }`: الخانة النشطة وتسميتها (`null` في الراحة)، وهل هي مستقبلية، ومجموع كل سلسلة على الخانات غير المستقبلية، وقيمة الخانة النشطة لكل سلسلة.
+
+<PropsTable>
+
+| Prop             | Type                                      | Default   | Description                       |
+| ---------------- | ----------------------------------------- | --------- | --------------------------------- |
+| `defaultLabel`   | `string`                                  | `"Total"` | التسمية تحت القيمة في حال الراحة. |
+| `formatOptions`  | `ChartStatFlowFormat`                     | none      | تنسيق الرقم للقيمة.               |
+| `prefix`         | `string`                                  | none      | نص قبل القيمة.                    |
+| `suffix`         | `string`                                  | none      | نص بعد القيمة.                    |
+| `className`      | `string`                                  | none      | فئات للحاوية.                     |
+| `valueClassName` | `string`                                  | none      | فئات للقيمة.                      |
+| `labelClassName` | `string`                                  | none      | فئات للتسمية.                     |
+| `children`       | `(state: RadialCenterState) => ReactNode` | none      | تحكم كامل بالمحتوى.               |
+
+</PropsTable>
+
+### RadialLegend {/* #api-legend */}
+
+نقطة واسم خافت ومجموع لكل سلسلة. والسلسلة ذات `emphasize` تلوّن مجموعها. والإشارة إلى عنصر تُخفّت السلاسل الأخرى في كل طبقة.
+
+<PropsTable>
+
+| Prop          | Type                        | Default                           | Description                                                                |
+| ------------- | --------------------------- | --------------------------------- | -------------------------------------------------------------------------- |
+| `formatValue` | `(value: number) => string` | the number format of the language | كيف تُكتب المجاميع.                                                         |
+| `showValues`  | `boolean`                   | `true`                            | المجموع بعد كل تسمية. أطفئه حين لا معنى للمجاميع، كدرجات الحرارة أو النسب. |
+| `className`   | `string`                    | none                              | فئات للغلاف.                                                               |
+
+</PropsTable>
+
+### RadialDotPattern {/* #api-dot-pattern */}
+
+`patterns` في `RadialDotBar` تملأ نقاط سلسلة بنمط جاهز، مثل `"diagonal-up"` أو `"horizontal"` أو `"grid"` أو `"dots"` أو `"checkerboard"`، بحسب `dataKey`، وبـ`"ghost"` لنقاط الظل. مرّر معرّف النمط للإعدادات الافتراضية أو `RadialDotPattern`.
+
+<PropsTable>
+
+| Field         | Type               | Default              | Description                                                                        |
+| ------------- | ------------------ | -------------------- | ---------------------------------------------------------------------------------- |
+| `preset`      | `PatternPresetId`  | `"diagonal-up"`      | نمط جاهز.                                                                          |
+| `fill`        | `string`           | none                 | تعبئة خاصة بك مثل `url(#my-pattern)`. وتتجاهل `preset` و`color` و`scale` و`units`. |
+| `color`       | `string`           | the series color     | لون الخطوط أو النقاط.                                                              |
+| `scale`       | `number`           | `1`                  | مقياس البلاطة.                                                                     |
+| `strokeWidth` | `number`           | the preset's × scale | عرض الخط بالبكسل.                                                                  |
+| `background`  | `string`           | clear                | خلفية البلاطة خلف الخطوط.                                                          |
+| `stroke`      | `string`           | `color`              | حلقة حول كل نقطة لتُقرأ دوائر. و`"none"` يخفيها.                                    |
+| `ringWidth`   | `number`           | `1`                  | عرض الحلقة بالبكسل.                                                                |
+| `units`       | `"dot" \| "chart"` | `"dot"`              | البلاطة تلائم كل نقطة، أو نسيج واحد يمتد عبر الرسم.                                |
+
+</PropsTable>
+
+`RadialLayout` يحمل أنصاف أقطار الحلقات كنسب من نصف قطر الرسم: `center` `0.37` (الثقب) و`tickInner` `0.38` و`tickMinorOuter` `0.393` و`tickMajorOuter` `0.405` و`bandInner` `0.408` (قاعدة القيمة) و`bandOuter` `0.83` (قمتها) و`scrubberOuter` `0.895` و`axisLabel` `0.955`.
+
+### useRadialChart {/* #api-use-radial-chart */}
+
+`useRadialChart` يعطي طبقتك الخاصة ما يشاركه `RadialChart`: الهندسة (`radius` و`innerRadius` و`outerRadius` و`centerRadius` و`layout`) والزوايا (`binAngle` و`binStartAngle` و`angleToBin` و`fractionToAngle` و`timeToAngle`) ومقياس القيمة (`valueDomain` و`valueScale` و`valueToAngle` و`ringBand`) والحالة (`hoveredIndex` و`hoveredSeries` و`futureBins` و`nowIndex` و`totals`) والاتجاه (`dir` و`rtl` و`sign`) وهل شُغّل الدخول (`revealed`).
+
+```tsx
+import { polarToCartesian, radialNumberAt, useRadialChart } from "@/components/okui/radial-chart";
+
+function PeakMarkers({ dataKey }: { dataKey: string }) {
+  const { data, binAngle, valueScale, revealed } = useRadialChart();
+  return (
+    <g opacity={revealed ? 1 : 0}>
+      {data.map((d, i) => {
+        const value = radialNumberAt(d, dataKey);
+        if (value === null) return null;
+        const { x, y } = polarToCartesian(binAngle(i), valueScale(value));
+        return <circle key={i} cx={x} cy={y} r={2} fill="currentColor" />;
+      })}
+    </g>
+  );
+}
+```
+
+## طلبات الدمج حسب وقت اليوم {/* #pull-requests */}
+
+`RadialDotBar` يكدّس كل سلسلة نقاطًا في خانتها ذات الخمس عشرة دقيقة، ويُرسم الأمس ظلًّا خلف اليوم، مع تعليق على قمة المسودات. و`RadialCenter` يأخذ دالة لقراءة مخصصة، هنا طلبات الدمج المدموجة والتغيّر عن أمس في الوقت نفسه. وتستعمل الأمثلة ثلاثة مؤشرات: `"solid"` وهو الافتراضي، خط ينتهي بنقطة، و`"dashed"` للنقاط ذات الأنماط، و`"gradient"`، خط يظهر تدريجيًا نحو الحافة بلا نقطة.
+
+<ComponentPreview name="radial-chart/pull-requests" />
+
+## اليوم مقابل الأمس {/* #today-vs-yesterday */}
+
+`RadialLine` يرسم خطًا ناعمًا حول الساعة. والمفتاح الذي ليس سلسلة، هنا طلبات الأمس المدموجة، يرسم خط مقارنة متقطعًا لليوم كله، ويأخذ الخطان `maxValue` واحدة ليتشاركا المقياس. وينتهي خط اليوم عند «الآن».
+
+<ComponentPreview name="radial-chart/today-vs-yesterday" />
+
+## المحور الزمني {/* #time-axis */}
+
+مع `angleType="time"` يكون `datum[xDataKey]` تاريخًا لكل خانة متساوية البعد، ويرسم `RadialAxis` علامات الزمن مع أسماء الشهور بينها. وسنة من درجات الحرارة تتشارك مقياسًا واحدًا: `valueKeys` يسحب الأرقام القياسية إلى النطاق، و`minValue="auto"` يربط أبرد رقم قياسي بقاعدة الحزام، ومنطقتان حزاميتان من `RadialArea` ترسمان النطاقين القياسي والمعتاد للسنة كلها. ومتوسط هذه السنة اليومي هو السلسلة: وهو `null` بعد اليوم، فيستريح المؤشر على اليوم بسبب `trackNow` وينتهي `RadialLine` بعلامة «الآن» النابضة.
+
+<ComponentPreview name="radial-chart/time-axis" />
+
+## الفئات {/* #categories */}
+
+مع `angleType="band"` تكون كل خانة فئة ويسمّيها `RadialAxis` واحدةً واحدة، مائلة على شعاعها. و`maxValue="stacked"` يعطي الرسم مقياسًا واحدًا فيرسم المحور حلقات القيم، ورسم `RadialAxis` بعد `RadialBar` يُبقي الحلقات والتسميات في الأعلى. والسلاسل بلا لون تأخذ `chart-1` إلى `chart-5` بحسب مكانها.
+
+<ComponentPreview name="radial-chart/categories" />
+
+## الحلقات الزاوية والأقواس الجزئية {/* #angular-rings */}
+
+`orientation="angular"` يحوّل كل عنصر إلى حلقة ويمدّ قيمته على القوس. و`startAngle={-90}` و`endAngle={90}` يصنعان نصف دائرة ويُقصّ المسرح على نصف القرص. و`RadialRingBar` يكدّس أنواع محتوى كل جهاز طرفًا بطرف، وفي الرسم الزاوي يضع `RadialAxis` علامات القيم على القوس واسمًا عند بداية كل حلقة. والثقب في مركز القوس، فيُرفع `RadialCenter` إلى نصف القرص بفئة.
+
+<ComponentPreview name="radial-chart/angular-rings" />
+
+## نقاط بأنماط {/* #patterned-dots */}
+
+`patterns` تملأ نقاط سلسلة بنمط جاهز بحسب `dataKey`، و`"ghost"` مفتاح طبقة الظل، لتوقع مخطط. والنقاط الكبيرة في `layout="columns"` أوضح قراءة.
+
+<ComponentPreview name="radial-chart/patterned-dots" />
+
+## الشهور {/* #months */}
+
+اثنا عشر عمودًا حول دائرة بسلسلتين مكدستين. يعرض المركز المجموع، أو أرقام الشهر تحت المؤشر، وتنقل الأسهم بين الشهور.
+
+<ComponentPreview name="radial-chart/overview" />
+
+## السطح {/* #surface */}
+
+الرسم شفاف ويأخذ الصفحة خلفه. و`surface` يعطيه مظهر البطاقة، بحسب مظهر حقول الصفحة: خلفيتها وحدّها وزواياها وحشوها.
+
+<ComponentPreview name="radial-chart/surface" />
+
+## الألوان {/* #colors */}
+
+تأخذ السلسلة لونها من أول ما هو مضبوط من هذه: `color` الخاص بها، ثم `colors` الرسم بحسب المكان، ثم `palette` الرسم، وهي `theme` افتراضيًا. وفي كل الحالات `--ok-series-1` إلى `--ok-series-5` في CSS قبل اللوحة، لتغيير واحد منها لصفحة أو لرسم.
+
+<ComponentPreview name="radial-chart/colors" />
+
+## بالتحكم {/* #controlled */}
+
+`hoveredIndex` و`onHoverChange` يتيحان لك أن تقود الخانة النشطة بنفسك، كأن تعرض أرقامها بجانب الرسم.
+
+<ComponentPreview name="radial-chart/controlled" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- يحتاج الرسم إلى اسم: `aria-label` أو `aria-labelledby` مطلوب، ويُسجَّل تحذير في التطوير بدونه. والرسم مخفي عن قارئ الشاشة، الذي يحصل بدله على سطر واحد يلخّص الرسم وجدول بكل القيم.
+- الرسم محطة Tab واحدة. اليسار واليمين، أو أعلى وأسفل، ينقلان بين الخانات في اتجاه سير الرسم. وHome وEnd يقفزان إلى أول خانة وآخرها، وPage Up وPage Down ينقلان بخطوة أكبر، وEscape يغادر. وتُعلَن كل خانة بلطف بمكانها وقيمها، ويتبع المركز التركيز كما يتبع المؤشر.
+- المفتاح للعين والمؤشر. والجدول فيه كل قيمة.
+- اللمس يستعمل أحداث المؤشر: النقر يحدد خانة وتبقى حتى النقرة التالية.
+- لا يعمل الدخول ولا دوران الأرقام ولا نبض علامة «الآن» ولا انزلاق المؤشر لمن يطلب حركة أقل.
+- اللون ليس العلامة الوحيدة: `patterns` تملأ نقاط السلسلة، والمفتاح يسمّي كل سلسلة.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. في الصفحة من اليمين إلى اليسار ينعكس القرص كله: يجري القوس عكس عقارب الساعة من زاوية بدايته، فتُقرأ الساعة أو السنة أو صف الفئات في اتجاه الصفحة. وتتبع العلامات والأعمدة والخطوط والمؤشر وتسميات القيم ومفاتيح الأسهم، وتبقى التسميات والساعات والأرقام في المركز منتصبة وباتجاهها الخاص. اضبط `dir` لفرض اتجاه. وتُكتب الأرقام بلغة الصفحة بأرقام غربية.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### متى أستعمل الرسم الشعاعي بدل الرسم بالأعمدة؟ {/* #faq-1 */}
+
+حين يكون للدائرة معنى. اليوم على ساعة وسنة من الشهور وحلقات تمتلئ كالتقدّم تُقرأ جيدًا حول دائرة. ولمقارنة الفئات بدقة يكون الرسم بالأعمدة على محور مستقيم أسهل قراءة.
+
+### كيف أعرض دائرة جزئية؟ {/* #faq-2 */}
+
+اضبط startAngle وendAngle بالدرجات، والصفر عند الساعة الثانية عشرة وتزيد الزاوية مع عقارب الساعة. ولنصف دائرة استعمل -90 و90. ويُقصّ المسرح على القوس، فنصف الدائرة أعرض من ارتفاعه بضعفين تقريبًا.
+
+### كيف أقارن اليوم بالأمس؟ {/* #faq-3 */}
+
+أعطِ كل خانة مفتاحًا للأمس ومرّره كـghostDataKey لطبقة نقاط أو أعمدة أو منطقة، فيظهر خلف الخانات المستقبلية لليوم. أو ارسمه خط RadialLine متقطعًا لليوم كله بـmaxValue نفسها للخطين.
+
+### كيف أصنع حلقات تمتلئ كالتقدّم؟ {/* #faq-4 */}
+
+اضبط orientation على angular وارسم الرسم بـRadialRingBar. كل عنصر حلقة، الأولى الأقرب للمركز، وتتكدس سلاسله طرفًا بطرف على القوس. ولبضع حلقات تعرض كل منها حصة من حد أقصى يكون الرسم الحلقي أبسط.
+
+### هل يصلح للوحة المفاتيح وقارئ الشاشة؟ {/* #faq-5 */}
+
+نعم. الرسم محطة Tab واحدة تُحرَّك بالأسهم، وتُعلَن كل خانة، والرسم كله متاح أيضًا جدولًا مخفيًا بعنوان وسطر ملخّص.
+
+### كيف يعمل في صفحة عربية؟ {/* #faq-6 */}
+
+يقرأ الرسم اتجاه الصفحة ويعكس القرص كله، فيجري القوس عكس عقارب الساعة وتتبع الأسهمُ الشاشةَ وتبقى التسميات منتصبة. وتُكتب الأرقام والتواريخ بلغة الصفحة.
+
+### كيف أغيّر الألوان؟ {/* #faq-7 */}
+
+مرّر color إلى سلسلة: أي لون CSS، أو chart-1 إلى chart-5 لألوان الرسوم في السمة. وبدونه تأخذ السلسلة مكانها في colors الرسم أو لوحته، وهي تُقرأ في الفاتح والداكن.

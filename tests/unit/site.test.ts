@@ -348,6 +348,8 @@ describe("navigation and search", () => {
         "/docs/components/bar-chart",
         "/docs/components/pie-chart",
         "/docs/components/radar-chart",
+        "/docs/components/radial-chart",
+        "/docs/components/ring-chart",
         "/docs/components/alert",
         "/docs/components/skeleton",
         "/docs/components/empty-state",
