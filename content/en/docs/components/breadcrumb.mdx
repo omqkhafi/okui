@@ -23,7 +23,7 @@ A breadcrumb tells a person where the page they are on sits in the site and give
 - Use [Pagination](/docs/components/pagination) to move through the pages of one list, which is sideways and not up.
 - Use a [NavigationMenu](/docs/components/menu#navigation-menu) for the main links of a site, which are always the same whatever page you are on. A breadcrumb changes with the page, and complements it.
 
-Installing Breadcrumb also installs Foundation, Button, Icon, Menu and Tooltip, and adds the free Hugeicons pack. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `breadcrumb.tsx`.
+Installing Breadcrumb also installs Foundation, Button, Icon, Menu and Tooltip. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `breadcrumb.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.
@@ -106,7 +106,7 @@ Each entry of `items` takes these fields.
 | `label`    | `ReactNode`       | What the step is called.                                                                            |
 | `href`     | `string`          | Where it goes. A step with neither `href` nor `onClick` is plain text.                              |
 | `onClick`  | `(event) => void` | For a path that is not made of pages, such as a file browser: the step is a button.                 |
-| `icon`     | `IconSvgElement`  | A Hugeicons icon before the label.                                                                  |
+| `icon`     | `IconSource`      | An OKUI icon or an element, before the label.                                                       |
 | `target`   | `string`          | `_blank` adds `rel="noopener noreferrer"`.                                                          |
 | `rel`      | `string`          | Joined with the protection above, never replaced by it.                                             |
 | `render`   | `ReactElement`    | Your router's link for this step, such as the `Link` of Next.js, which gets the `href` of the step. |

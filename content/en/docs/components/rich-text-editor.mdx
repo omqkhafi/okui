@@ -25,7 +25,7 @@ A Rich Text Editor is for text that needs structure: release notes, comments wit
 - **Use a [Trigger Menu](/docs/components/textarea/trigger-menu) when the only structure is a mention or a command typed with `@` or `/`.** It works on a Textarea and does not need an editor.
 - **Use an [Inline Edit](/docs/components/inline-edit) for one line that is changed in place.**
 
-Installing Rich Text Editor also installs Foundation, Icon, Button, Input, Menu, Popover, Toggle, Toolbar and Tooltip, and adds the free Hugeicons pack, `@ui-sdk/react`, `@ui-sdk/core` and Tiptap (`@tiptap/core`, `@tiptap/pm`, `@tiptap/starter-kit` and six extensions, all MIT and all pinned to one exact version). It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is three files: `rich-text-editor.tsx`, `lib/okui/rich-text.ts` (formats, tools, cleaning and Markdown, with no browser code) and `lib/okui/rich-text-engine.ts`, the only file that imports Tiptap.
+Installing Rich Text Editor also installs Foundation, Icon, Button, Input, Menu, Popover, Toggle, Toolbar and Tooltip, and adds `@ui-sdk/react`, `@ui-sdk/core` and Tiptap (`@tiptap/core`, `@tiptap/pm`, `@tiptap/starter-kit` and six extensions, all MIT and all pinned to one exact version). It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is three files: `rich-text-editor.tsx`, `lib/okui/rich-text.ts` (formats, tools, cleaning and Markdown, with no browser code) and `lib/okui/rich-text-engine.ts`, the only file that imports Tiptap.
 
 <Callout type="note" title="Loaded when needed">
   Tiptap is a dynamic import. The editor draws its box and toolbar at once and loads the library,

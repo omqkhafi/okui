@@ -23,7 +23,7 @@ A Command is a search field over a list that is always open: typing narrows the 
 - **It is always open.** Put it on the page like a panel, or in a `CommandDialog` for a command palette that opens from anywhere with a shortcut such as `mod+k`.
 - **It searches Arabic the way people type it.** The default filter ignores diacritics and tatweel, treats every alef and hamza as one letter, ta marbuta as heh, alef maqsura as yeh, and Arabic, Persian and Western digits as the same digit, so a search typed without the hamza finds the name written with it. It ignores case and Latin accents too, so English is unchanged.
 
-Installing Command also installs Foundation, Icon, Loader and Dialog, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It adds no motion library: the dialog moves with CSS, and only as a fade under reduced motion. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `command.tsx`.
+Installing Command also installs Foundation, Icon, Loader and Dialog, and adds `@ui-sdk/react` and `@ui-sdk/core`. It adds no motion library: the dialog moves with CSS, and only as a fade under reduced motion. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `command.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.

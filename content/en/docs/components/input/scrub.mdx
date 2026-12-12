@@ -22,7 +22,7 @@ A Scrub Input is the number field of a design tool. The label before the number 
 
 Use it for fields in an inspector or a settings panel, where people change a value many times and need both a quick drag and an exact number. For a number in an ordinary form, with a visible label above it and plus and minus buttons, use [Number input](/docs/components/input/number). For a value where the range and the place in it matter more than the digits, use a [Slider](/docs/components/slider).
 
-It is built on the number input of the UI SDK, which holds the value, the format, the step grid and the form value. The drag, its direction, the stand-in cursor, the wrap and the escape are OKUI's. Installing it also installs Input and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core` and `@hugeicons/core-free-icons`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item has two files: `scrub-input.tsx`, with `ScrubInput`, and `lib/okui/scrub.ts`, with the arithmetic of a drag.
+It is built on the number input of the UI SDK, which holds the value, the format, the step grid and the form value. The drag, its direction, the stand-in cursor, the wrap and the escape are OKUI's. Installing it also installs Input and Icon, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item has two files: `scrub-input.tsx`, with `ScrubInput`, and `lib/okui/scrub.ts`, with the arithmetic of a drag.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.

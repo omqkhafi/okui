@@ -23,7 +23,7 @@ A Resizable lets people decide how a layout shares its room: a file list beside 
 - **Name every handle.** A handle is a focusable separator, and a screen reader reads its name and the size it holds. Pass an `aria-label` such as "Resize files"; without one it is named "Resize panels", which is the same for every handle.
 - **Keep a floor.** Give a panel a `minSize` so a drag cannot make it unreadable, and let it fold (`collapsible`) when the rest of the layout matters more.
 
-Installing Resizable also installs Foundation and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It adds no motion library. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `resizable.tsx`.
+Installing Resizable also installs Foundation and Icon, and adds `@ui-sdk/react` and `@ui-sdk/core`. It adds no motion library. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `resizable.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.

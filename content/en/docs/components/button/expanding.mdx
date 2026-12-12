@@ -39,19 +39,19 @@ import { Icon } from "@/components/okui/icon";
   aria-label="Message actions"
   defaultExpanded="reply"
   items={[
-    { id: "reply", label: "Reply", icon: <Icon icon={ArrowTurnBackwardIcon} /> },
+    { id: "reply", label: "Reply", icon: <Icon icon={ReplyIcon} /> },
     {
       id: "archive",
       label: "Archive",
       doneLabel: "Archived",
-      icon: <Icon icon={Archive02Icon} />,
+      icon: <Icon icon={ArchiveIcon} />,
       onSelect: () => archive(message.id),
     },
     {
       id: "delete",
       label: "Delete",
       tone: "danger",
-      icon: <Icon icon={Delete02Icon} />,
+      icon: <Icon icon={TrashIcon} />,
       onSelect: () => remove(message.id),
     },
   ]}
@@ -98,7 +98,7 @@ One action, an object of `items`:
 | ----------- | --------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
 | `id`        | `string`                                            | none        | Names the action in `onAction`, `onExpandedChange` and `defaultExpanded`.                                       |
 | `label`     | `string`                                            | none        | Shown when the button is open, and always its accessible name.                                                  |
-| `icon`      | `ReactNode`                                         | none        | The icon: an `Icon` holding a Hugeicons icon, such as `Archive02Icon`.                                          |
+| `icon`      | `ReactNode`                                         | none        | The icon: an `Icon` holding an OKUI icon, such as `ArchiveIcon`.                                                |
 | `onSelect`  | `() => void \| boolean \| Promise<void \| boolean>` | none        | Runs the action. Return `false`, or reject, to say it did not happen. Return a promise to keep the button busy. |
 | `doneLabel` | `string`                                            | none        | After a successful `onSelect` the icon becomes a check and the label this word, such as "Archived".             |
 | `tone`      | `"neutral" \| "danger"`                             | `"neutral"` | `danger` is tinted and carries `data-agent-confirm`.                                                            |

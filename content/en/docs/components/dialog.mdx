@@ -23,7 +23,7 @@ A Dialog gives a task its own space: edit a record, share a link, collect a few 
 - **Give it a name.** A `DialogTitle` names the dialog and a `DialogDescription` describes it. Without a title, give the content an `aria-label`.
 - **Keep the way out in view.** Put the buttons that end the task in a `DialogFooter`, and the part that may be long in a `DialogBody`, which scrolls while the title and the footer stay put.
 
-Installing Dialog also installs Foundation, Icon and Button, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It adds no motion library: the enter and exit are CSS transitions that UI SDK waits for. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `dialog.tsx`.
+Installing Dialog also installs Foundation, Icon and Button, and adds `@ui-sdk/react` and `@ui-sdk/core`. It adds no motion library: the enter and exit are CSS transitions that UI SDK waits for. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `dialog.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.

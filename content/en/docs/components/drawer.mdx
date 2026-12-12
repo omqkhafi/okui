@@ -23,7 +23,7 @@ A Drawer gives a task its own sheet without leaving the page. It comes in from a
 - **Choose the edge by the task.** The bottom is the sheet of a phone. The `start` and `end` edges are panels that belong beside the page, and they follow the page direction. The top is for what comes down on the page, such as notifications.
 - **Give it a name.** A `DrawerTitle` names the dialog and a `DrawerDescription` describes it. Without a title, give the content an `aria-label`.
 
-Installing Drawer also installs Foundation, Icon and Button, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It adds no motion library: the sheet is moved by the UI SDK, with a spring it samples into CSS, and reduced motion is a fade. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `drawer.tsx`.
+Installing Drawer also installs Foundation, Icon and Button, and adds `@ui-sdk/react` and `@ui-sdk/core`. It adds no motion library: the sheet is moved by the UI SDK, with a spring it samples into CSS, and reduced motion is a fade. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `drawer.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.

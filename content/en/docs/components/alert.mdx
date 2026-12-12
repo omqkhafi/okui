@@ -23,7 +23,7 @@ An Alert is a message that belongs to the page: a state of a form, a notice abou
 - **Use a [Toast](/docs/components/toast) for a result that passes.** "Saved" or "Message sent" appears after an action and goes away by itself, on the edge of the page.
 - **Use a [Dialog](/docs/components/dialog) for a question.** If a person must answer before they continue, an alert that sits in the page is too easy to miss.
 
-Installing Alert also installs Foundation, Icon and Button, and adds the free Hugeicons pack, `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `alert.tsx`.
+Installing Alert also installs Foundation, Icon and Button, and adds `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `alert.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows. The four
@@ -88,7 +88,7 @@ Other props of a `div` pass through, `role` included: one you set wins over `liv
 
 ## Tones {/* #tones */}
 
-`neutral` is the text color on the page color. `info`, `success`, `warning` and `destructive` read the status color pairs of the theme, so a theme of your own changes them all. Each tone has an icon of the free Hugeicons pack, and a screen reader hears the tone before the text, so the meaning is never only a color.
+`neutral` is the text color on the page color. `info`, `success`, `warning` and `destructive` read the status color pairs of the theme, so a theme of your own changes them all. Each tone has its own icon, and a screen reader hears the tone before the text, so the meaning is never only a color.
 
 <ComponentPreview name="alert/tones" />
 

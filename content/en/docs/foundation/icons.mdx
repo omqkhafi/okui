@@ -1,0 +1,85 @@
+---
+title: Icons
+description: The OKUI icon set, drawn in three families and derived into five styles, with one stroke token, two tones and mirroring for right-to-left.
+kind: doc
+group: introduction
+order: 6
+status: beta
+parent: /docs/foundation
+related:
+  - /docs/components/icon
+  - /docs/foundation/shape
+  - /docs/themes/tokens
+---
+
+OKUI draws its own icons. Every icon is on a 24 by 24 grid, is a line by default, and takes the color of the text around it. One drawing exists for each family, and the styles are derived from it by rule, so an icon looks like the rest of the set in every combination. The [Icon](/docs/components/icon) component draws them.
+
+## Families {/* #families */}
+
+A family is a separate drawing of the same icon. The three share their proportions and positions, and differ in corners, line ends and joins.
+
+<PropsTable>
+
+| Family     | Corners    | Line ends | Joins |
+| ---------- | ---------- | --------- | ----- |
+| `rounded`  | the widest | round     | round |
+| `standard` | tighter    | round     | round |
+| `sharp`    | square     | square    | miter |
+
+</PropsTable>
+
+The shape of an area picks the family. Inside `data-ok-shape="sharp"` an icon is sharp, and everywhere else it is rounded. The nearest `data-ok-shape` decides, so a rounded card inside a sharp page has rounded icons. It is CSS, so it is right in server-rendered HTML before any script. `standard` is chosen with the `family` prop only.
+
+<ComponentPreview name="icon/family" />
+
+## Styles {/* #styles */}
+
+<PropsTable>
+
+| Style     | What it looks like                                |
+| --------- | ------------------------------------------------- |
+| `stroke`  | Lines only. The default.                          |
+| `twotone` | Lines, with a part of them faded.                 |
+| `duotone` | Lines over a faded fill.                          |
+| `solid`   | Filled, with the inner lines cut out of the fill. |
+| `bulk`    | A faded fill under solid details.                 |
+
+</PropsTable>
+
+A line-only icon, such as a link, has no body to fill. It stays a line, grows heavier in Solid and Bulk, and uses the second tone for part of itself in the others.
+
+<ComponentPreview name="icon/variant" />
+
+## Stroke {/* #stroke */}
+
+The line is 1.5 units of the grid, from the token `--ok-icon-stroke`. Set it on `:root` to change every icon of the project, or on any element to change the icons inside it. The heavier lines of Solid and Bulk, and the cut under the slash of an "off" icon, follow it in proportion.
+
+```css
+:root {
+  --ok-icon-stroke: 1.75;
+}
+```
+
+## Color and second tone {/* #color */}
+
+An icon draws with `currentColor`. The second tone of Twotone, Duotone and Bulk is the same color, faded, so it follows the theme and the state of its parent. To give it a color of its own, set the variables `--ok-icon-secondary` and `--ok-icon-secondary-opacity`, or pass `secondaryColor` to one icon.
+
+<ComponentPreview name="icon/secondary-color" />
+
+## Right-to-left {/* #rtl */}
+
+An icon that points along the reading direction carries an `rtl` mark, and mirrors in a right-to-left page: arrows, chevrons, undo, redo, reply, send and others like them. Icons that picture a thing do not. Nothing in your code decides it; set `dir` on `html` or on a container.
+
+## Icons of other libraries {/* #libraries */}
+
+An element of another library, or an `svg` of your own, goes inside Icon and takes the same size, color, name and stroke token. OKUI depends on no icon library. See [Another icon library](/docs/components/icon#custom).
+
+## FAQ {/* #faq */}
+
+### Do I have to choose a family? {/* #faq-1 */}
+
+No. The shape of the page chooses it: sharp areas get sharp icons and every other area gets rounded ones. Pass the family prop only when one icon must not follow.
+
+### Can I change the thickness of all icons at once? {/* #faq-2 */}
+
+Yes. Set the token --ok-icon-stroke on the root of the page.

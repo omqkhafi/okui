@@ -24,7 +24,7 @@ A Confirm Morph is a button that asks before it acts. Pressed, it turns into its
 - **Use a [Toast](/docs/components/toast) with Undo when the action is cheap to reverse.** If you can restore the thing, do it, and give the person a few seconds to take it back, instead of asking first. A Confirm Morph with `onUndo` does both, in place.
 - **Use a plain [Button](/docs/components/button) for an action that is safe.** Asking before everything teaches people to answer without reading.
 
-Installing Confirm Morph also installs Foundation, Feedback, Icon and Button, and adds the free Hugeicons pack and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is two files: `confirm-morph.tsx` and `lib/okui/confirm-morph.ts`, the timer and the face rules, with no React in it.
+Installing Confirm Morph also installs Foundation, Feedback, Icon and Button, and adds `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is two files: `confirm-morph.tsx` and `lib/okui/confirm-morph.ts`, the timer and the face rules, with no React in it.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows. The

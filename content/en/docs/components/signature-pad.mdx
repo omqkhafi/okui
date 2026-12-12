@@ -18,7 +18,7 @@ related:
 
 A Signature Pad takes a signature drawn by hand: a contract, a delivery, a consent form. The line is made of points the pad records with their time and pressure, so it thickens where the hand slows and follows a pen's pressure, and the strokes can be stored, replayed and exported as JSON, SVG or PNG. When a drawn signature is not required, a typed name in an [Input](/docs/components/input) is simpler and reaches more people; to take a picture someone already has, such as a scan, use an [Image Cropper](/docs/components/image-cropper) or a file input.
 
-Installing Signature Pad also installs Foundation, Icon, Button, Input and Toggle, and adds `@ui-sdk/react`, `@ui-sdk/core` and `@hugeicons/core-free-icons`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is two files: `signature-pad.tsx`, with `SignaturePad` and `createSignaturePadController`, and `lib/okui/signature.ts`, the math and the exports, which has no React in it.
+Installing Signature Pad also installs Foundation, Icon, Button, Input and Toggle, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is two files: `signature-pad.tsx`, with `SignaturePad` and `createSignaturePadController`, and `lib/okui/signature.ts`, the math and the exports, which has no React in it.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.

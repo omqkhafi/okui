@@ -25,7 +25,7 @@ A Marquee keeps a row of things in view that nobody has to read in order: the lo
 - **Use an [Announcement Bar](/docs/components/announcement-bar) for a message that must be read.** One short notice, in place, that rotates only if there are several.
 - **Use a [Scroll Area](/docs/components/scroll-area) for content a person scrolls.** The person moves it. A Marquee moves by itself.
 
-Installing Marquee also installs Foundation, Icon and Button, and adds the free Hugeicons pack. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `marquee.tsx`. There is nothing in the UI SDK to build it on, since it has no part for continuous motion, so the movement is plain browser animation and the pause button is a [Button](/docs/components/button).
+Installing Marquee also installs Foundation, Icon and Button. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `marquee.tsx`. There is nothing in the UI SDK to build it on, since it has no part for continuous motion, so the movement is plain browser animation and the pause button is a [Button](/docs/components/button).
 
 ```tsx
 import { Marquee } from "@/components/okui/marquee";

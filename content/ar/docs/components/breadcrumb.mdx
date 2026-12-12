@@ -24,7 +24,7 @@ related:
 - استعمل [ترقيم الصفحات](/docs/components/pagination) للتنقل بين صفحات قائمة واحدة، وهو تنقل جانبي لا صعودي.
 - استعمل [قائمة التنقل](/docs/components/menu#navigation-menu) لروابط الموقع الرئيسية، وهي واحدة في كل صفحة. أما مسار التنقل فيتغير مع الصفحة، ويكمّلها.
 
-تثبيت Breadcrumb يثبّت معه Foundation وButton وIcon وMenu وTooltip، ويضيف حزمة Hugeicons المجانية. يستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. العنصر ملف واحد هو `breadcrumb.tsx`.
+تثبيت Breadcrumb يثبّت معه Foundation وButton وIcon وMenu وTooltip. يستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. العنصر ملف واحد هو `breadcrumb.tsx`.
 
 <Callout type="note" title="المتطلبات">
   يجب أن يكون سجل `@okui` في `components.json`، كما توضح صفحة التثبيت.
@@ -107,7 +107,7 @@ import {
 | `label`    | `ReactNode`       | اسم الخطوة.                                                         |
 | `href`     | `string`          | وجهتها. والخطوة بلا `href` ولا `onClick` نص عادي.                   |
 | `onClick`  | `(event) => void` | لمسار لا يتكوّن من صفحات، كمتصفح الملفات: تصبح الخطوة زرًّا.           |
-| `icon`     | `IconSvgElement`  | أيقونة من Hugeicons قبل الاسم.                                      |
+| `icon`     | `IconSource`      | أيقونة من OKUI أو عنصر، قبل الاسم.                                  |
 | `target`   | `string`          | القيمة `_blank` تضيف `rel="noopener noreferrer"`.                   |
 | `rel`      | `string`          | تُضمّ إلى الحماية أعلاه ولا تحلّ محلها.                                |
 | `render`   | `ReactElement`    | رابط موجّهك لهذه الخطوة، مثل `Link` في Next.js، ويأخذ `href` الخطوة. |

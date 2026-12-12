@@ -92,12 +92,12 @@ The props of Segmented. It also takes the options of the UI SDK segmented contro
 
 <PropsTable>
 
-| Prop        | Type             | Default | Description                                                                                                 |
-| ----------- | ---------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
-| `value`     | `string`         | none    | What the control's value becomes when this item is checked.                                                 |
-| `icon`      | `IconSvgElement` | none    | A Hugeicons icon, drawn before the text. With no text, the item is an icon alone and needs an `aria-label`. |
-| `disabled`  | `boolean`        | `false` | Skips the item: it cannot be focused or checked, and arrow keys pass it.                                    |
-| `className` | `string`         | none    | Added to the item.                                                                                          |
+| Prop        | Type         | Default | Description                                                                                                           |
+| ----------- | ------------ | ------- | --------------------------------------------------------------------------------------------------------------------- |
+| `value`     | `string`     | none    | What the control's value becomes when this item is checked.                                                           |
+| `icon`      | `IconSource` | none    | An OKUI icon or an element, drawn before the text. With no text, the item is an icon alone and needs an `aria-label`. |
+| `disabled`  | `boolean`    | `false` | Skips the item: it cannot be focused or checked, and arrow keys pass it.                                              |
+| `className` | `string`     | none    | Added to the item.                                                                                                    |
 
 </PropsTable>
 
@@ -158,7 +158,7 @@ A row that is wider than the room it has does not spill out: it scrolls along it
 
 ## Icons {/* #icons */}
 
-An item takes an `icon` from Hugeicons, before its text. An item with an icon and no text is an icon alone, and needs an `aria-label`: it is the only name a screen reader has, and it warns once in development when it is missing.
+An item takes an `icon` before its text: an OKUI icon, or an element of [another library](/docs/components/icon#custom). An item with an icon and no text is an icon alone, and needs an `aria-label`: it is the only name a screen reader has, and it warns once in development when it is missing.
 
 <ComponentPreview name="segmented/icons" />
 
