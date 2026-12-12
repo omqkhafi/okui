@@ -23,6 +23,8 @@ import {
   useFormatter,
   useLook,
 } from "@/components/okui/slider-styles";
+import { Strip } from "@/components/okui/slider-strip";
+import type { StripBackground } from "@/components/okui/slider-strip";
 import type { SliderStep, StyledVariant } from "@/components/okui/slider-styles";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
@@ -263,15 +265,23 @@ type SliderProps<Value extends number | number[] = number | number[]> = Omit<
    * and the value inside the track, a thumb that parts around them, ten stops), `"stepped"` (a bar
    * thumb and a dot for every step), `"fluid"` (no thumb, a fill that inverts the text it covers),
    * `"wave"` (bars that crest around the value), `"bubble"` (a value bubble that leans with the
-   * speed of a drag) and `"ruler"` (a scale that scrolls under a fixed needle). They take every
+   * speed of a drag), `"ruler"` (a scale that scrolls under a fixed needle) and `"strip"` (a tall
+   * strip with the range hatched between two handles, as a chart's brush). They take every
    * option of the slider: a range, `orientation`, `size`, `marks`, `bubble`, `showValue`,
-   * `thumbLabels`, the value, keys, form and controller. Two are narrower: `"inline"` is
-   * horizontal, and `"ruler"` is one needle on a horizontal scale. Asked otherwise, they keep the
-   * default look.
+   * `thumbLabels`, the value, keys, form and controller. Three are narrower: `"inline"` is
+   * horizontal, `"ruler"` is one needle on a horizontal scale, and `"strip"` is a horizontal range
+   * of two thumbs. Asked otherwise, they keep the default look.
    */
   variant?: "default" | StyledVariant;
   /** `inline` and `fluid`: text inside the track, on the start side. It names a single thumb unless `aria-label` does. */
   label?: string;
+  /** `strip`: fills the selection with a diagonal hatch. Off, it is a plain tint. On by default. */
+  hatch?: boolean;
+  /**
+   * `strip`: what is drawn on the strip behind the selection, such as a small chart of the data.
+   * It is for the eyes and is hidden from a screen reader. A function is given `{ value, min, max }`.
+   */
+  background?: StripBackground;
   /** `inline` and `stepped`: a dot for each step. On by default. */
   showTicks?: boolean;
   /** `wave`: how many bars are drawn across. 32 along a horizontal track, 20 along an upright one. */
@@ -303,6 +313,8 @@ function Slider<Value extends number | number[] = number | number[]>({
   variant = "default",
   label,
   showTicks = true,
+  hatch = true,
+  background,
   bars,
   gap = 14,
   majorEvery = 5,
@@ -333,11 +345,18 @@ function Slider<Value extends number | number[] = number | number[]>({
   const count = Array.isArray(shape) ? shape.length : 1;
   const vertical = orientation === "vertical";
 
-  // A look takes a range and an upright track, except the two that are a line of text and a scale:
-  // inline is horizontal, and the ruler is one needle on a horizontal scale. Children compose the
-  // parts themselves, so they keep the default look. Asked otherwise, a look is not drawn.
+  // A look takes a range and an upright track, except the three that are a line of text, a scale and
+  // a strip: inline is horizontal, the ruler is one needle on a horizontal scale, and the strip is a
+  // horizontal pair of thumbs. Children compose the parts themselves, so they keep the default look.
+  // Asked otherwise, a look is not drawn.
   const fits =
-    variant === "inline" ? !vertical : variant === "ruler" ? !vertical && count === 1 : true;
+    variant === "inline"
+      ? !vertical
+      : variant === "ruler"
+        ? !vertical && count === 1
+        : variant === "strip"
+          ? !vertical && count === 2
+          : true;
   const mode: "default" | StyledVariant =
     variant !== "default" && fits && !children ? variant : "default";
   const fallback = variant !== "default" && mode === "default";
@@ -354,6 +373,9 @@ function Slider<Value extends number | number[] = number | number[]>({
     if (source && !details.canceled) emit("select", { source });
   };
 
+  // The strip's handles sit on the edges of the selection, so they are centered on their values.
+  const alignment = mode === "strip" ? "center" : thumbAlignment;
+
   const look = useLook({
     variant: mode,
     controller: controller as never,
@@ -369,8 +391,8 @@ function Slider<Value extends number | number[] = number | number[]>({
   });
 
   const scale = React.useMemo<Scale>(
-    () => ({ min, max, step, vertical, edge: thumbAlignment === "edge", count }),
-    [min, max, step, vertical, thumbAlignment, count],
+    () => ({ min, max, step, vertical, edge: alignment === "edge", count }),
+    [min, max, step, vertical, alignment, count],
   );
   const formatting = React.useMemo(() => ({ format, locale: resolved }), [format, resolved]);
 
@@ -379,6 +401,9 @@ function Slider<Value extends number | number[] = number | number[]>({
     const given = thumbLabels?.[index];
     if (given) return given;
     if (count === 1) return ariaLabel ?? (intrinsic ? label : undefined);
+    if (count === 2 && mode === "strip") {
+      return index === 0 ? messages.sliderRangeStart : messages.sliderRangeEnd;
+    }
     if (count === 2) return index === 0 ? messages.sliderMinimum : messages.sliderMaximum;
     return messages.sliderThumb(index + 1, count);
   };
@@ -394,7 +419,7 @@ function Slider<Value extends number | number[] = number | number[]>({
           data-variant={mode === "default" ? undefined : mode}
           className={cn(ROOT, mode === "default" ? SIZE[size] : LOOK[mode].root[size], className)}
           orientation={orientation}
-          thumbAlignment={thumbAlignment}
+          thumbAlignment={alignment}
           locale={resolved}
           format={look.sdk.format}
           min={min}
@@ -418,8 +443,27 @@ function Slider<Value extends number | number[] = number | number[]>({
                   className={vertical ? "self-center" : "absolute end-0 top-0 -translate-y-full"}
                 />
               ) : null}
-              {drawn &&
-              (mode === "inline" || mode === "fluid" || mode === "wave" || mode === "ruler") ? (
+              {mode === "strip" ? (
+                <SliderControlPrimitive className={LOOK.strip.control}>
+                  {(state) => (
+                    <Strip
+                      value={state.value}
+                      dragging={state.dragging}
+                      min={min}
+                      max={max}
+                      step={step}
+                      minSteps={minStepsBetweenThumbs}
+                      disabled={disabled}
+                      readOnly={readOnly}
+                      run={look.run}
+                      name={name}
+                      hatch={hatch}
+                      background={background}
+                    />
+                  )}
+                </SliderControlPrimitive>
+              ) : drawn &&
+                (mode === "inline" || mode === "fluid" || mode === "wave" || mode === "ruler") ? (
                 <SliderControlPrimitive className={LOOK[mode].control}>
                   {(state) => (
                     <LookBody

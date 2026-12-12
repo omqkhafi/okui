@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: Apache-2.0
+import { DEFAULT_LOOK_NAMES, FIELD_VARIANTS } from "./preview-options";
+
+// The part of the stored look that changes what the server renders. Shape, radius and colors are CSS
+// (a variable or an attribute on an ancestor), but the field variant and the focus ring reach every
+// component as a class string chosen in JavaScript, so the HTML has to be drawn with them. They are
+// kept in a first-party cookie next to localStorage, and `proxy.ts` answers a page request that
+// carries one with the same page prerendered in that look (`/en/~soft-1/docs/...`, see
+// `splitLookSlug`). No cookie, or the default look, is the canonical page exactly as it is.
+
+export const LOOK_COOKIE = "ok-look";
+export type LookCode = `${(typeof FIELD_VARIANTS)[number]}.${"0" | "1"}`;
+export const DEFAULT_LOOK_CODE = `${DEFAULT_LOOK_NAMES.variant}.0` as const;
+
+const CODE = new RegExp(`^(${FIELD_VARIANTS.join("|")})\\.([01])$`);
+
+/** A cookie value as a look code, or `null` for anything else, including the default look. */
+export function parseLookCode(value: string | null | undefined): LookCode | null {
+  if (!value || value === DEFAULT_LOOK_CODE || !CODE.test(value)) return null;
+  return value as LookCode;
+}
+
+/** The path segment a look-keyed page lives under: `soft.1` is `~soft-1`. */
+export const lookSegment = (code: LookCode) => `~${code.replace(".", "-")}`;
+
+/** The look a path segment names and the path without it. */
+export function splitLookSlug(slug: string[]): { look: LookCode | null; slug: string[] } {
+  const first = slug[0];
+  if (first?.startsWith("~")) {
+    const look = parseLookCode(first.slice(1).replace("-", "."));
+    if (look) return { look, slug: slug.slice(1) };
+  }
+  return { look: null, slug };
+}
+
+/** The look in a Cookie request header. */
+export function lookFromCookieHeader(header: string | null): LookCode | null {
+  for (const part of (header ?? "").split(";")) {
+    const [name, ...rest] = part.trim().split("=");
+    if (name === LOOK_COOKIE) return parseLookCode(rest.join("="));
+  }
+  return null;
+}
+
+/** The cookie for a look, in `document.cookie` form: a year, or removed for the default look. */
+export function lookCookie(variant: string, ring: boolean): string {
+  const code = `${variant}.${ring ? 1 : 0}`;
+  const base = `${LOOK_COOKIE}=${code}; path=/; samesite=lax`;
+  return code === DEFAULT_LOOK_CODE
+    ? `${LOOK_COOKIE}=; path=/; samesite=lax; max-age=0`
+    : `${base}; max-age=31536000`;
+}

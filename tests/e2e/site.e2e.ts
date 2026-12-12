@@ -19,7 +19,10 @@ test.describe("language", () => {
       ["/ar/installation", "/ar/docs/installation"],
       ["/en/themes", "/en/docs/themes"],
       ["/en/foundation/motion", "/en/docs/foundation/motion"],
-      ["/en/corrections", "/en/docs/corrections"],
+      // The Corrections page is gone: every address it had answers with the docs home.
+      ["/en/corrections", "/en/docs"],
+      ["/ar/docs/corrections", "/ar/docs"],
+      ["/en/docs/corrections.md", "/en/docs.md"],
       ["/en/components/button.md", "/en/docs/components/button.md"],
       ["/en/installation.md", "/en/docs/installation.md"],
     ];
@@ -150,7 +153,8 @@ test.describe("layout", () => {
   test("the Foundation page is a hub: every page below it is one card away", async ({ page }) => {
     await open(page, "/en/docs/foundation");
     const cards = page.locator("article ul.related-cards a.related-card");
-    await expect(cards).toHaveCount(13);
+    // The unit test in site.test.ts holds the hub to the page list; this is the count it has now.
+    await expect(cards).toHaveCount(11);
     await cards.filter({ hasText: "Shape" }).first().click();
     await expect(page).toHaveURL(/\/en\/docs\/foundation\/shape$/);
   });
@@ -213,7 +217,8 @@ test.describe("search", () => {
   test("the button opens it and Escape returns focus to the button", async ({ page }) => {
     await open(page, "/en/docs/components");
     const button = header(page).getByRole("button", { name: "Search", exact: true });
-    await expect(button).toContainText(/Ctrl\s*K|⌘/);
+    // The header's expanding group shows a name only for the button in focus, not a Ctrl K hint.
+    await expect(button).toBeVisible();
     await button.click();
     const dialog = page.getByRole("dialog", { name: "Search the documentation" });
     await expect(dialog).toBeVisible();
@@ -624,6 +629,16 @@ test.describe("header menu", () => {
       expect(await rows.nth(3).evaluate((node) => getComputedStyle(node).backgroundColor)).toBe(
         "rgba(0, 0, 0, 0)",
       );
+      // Its corner is the panel's minus the gap around it, so the two are concentric.
+      const [panelRadius, barRadius, gap] = await bar.evaluate((node) => {
+        const panel = node.closest('[data-slot="navigation-menu-viewport"]')!;
+        return [
+          parseFloat(getComputedStyle(panel).borderTopLeftRadius),
+          parseFloat(getComputedStyle(node).borderTopLeftRadius),
+          parseFloat(getComputedStyle(panel).getPropertyValue("--ok-menu-pad")) * 16,
+        ] as [number, number, number];
+      });
+      expect(barRadius).toBeCloseTo(Math.max(panelRadius - gap, 0), 0);
       // The keyboard moves it too, and it follows the direction of the page.
       await rows.nth(3).focus();
       await page.keyboard.press("ArrowUp");
@@ -650,4 +665,412 @@ test.describe("header menu", () => {
         .not.toBe("rgba(0, 0, 0, 0)");
     });
   }
+});
+
+// A reader's stored Preview settings are on the page from the first paint. The pages are static
+// and wear the default look, so a head script writes the stored look on <html> and a script at the
+// end of <body> copies it onto the elements that wear it, both before React has hydrated. The test
+// holds the app's scripts back, so what it sees is what a reader sees before hydration.
+test.describe("stored Preview settings before hydration", () => {
+  test("the stored look is on the page without any of the app's JavaScript", async ({ page }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        "ok-preview-settings",
+        JSON.stringify({ shape: "pill", radius: "large", variant: "soft", ring: true }),
+      ),
+    );
+    await page.route("**/_next/static/**/*.js", (route) => route.abort());
+    await page.goto("/en/docs/components/button", { waitUntil: "domcontentloaded" });
+
+    const root = page.locator("html");
+    await expect(root).toHaveAttribute("data-pv-stale", "");
+    await expect(root).not.toHaveAttribute("data-hydrated", "true");
+    await expect(root).toHaveAttribute("data-pv-shape", "pill");
+    await expect(root).toHaveAttribute("data-pv-variant", "soft");
+
+    const bar = page.locator("header.site-header");
+    await expect(bar).toHaveAttribute("data-ok-shape", "pill");
+    await expect(bar).toHaveAttribute("data-look-variant", "soft");
+    expect(await bar.evaluate((el) => el.style.getPropertyValue("--ok-radius"))).toBe("0.75rem");
+
+    const canvas = page.getByTestId("preview").first();
+    await expect(canvas).toHaveAttribute("data-ok-shape", "pill");
+    // The examples inside are not drawn in the default look: a placeholder bar stands where the
+    // control will be, the stage says it is busy, and a hidden line says what it waits for.
+    await expect(canvas.locator("> *").first()).toBeHidden();
+    const frame = page.locator(".stage-frame").first();
+    await expect(frame).toHaveAttribute("aria-busy", "true");
+    await expect(frame.locator(".stage-loading")).toHaveText("Loading example");
+    // One line of status rolls through sentences about this component and the stored look: drawn by
+    // CSS alone, hidden from assistive technology (the status above is the one announcement).
+    const line = frame.locator(".stage-line");
+    await expect(line).toBeVisible();
+    await expect(line).toHaveAttribute("aria-hidden", "true");
+    await expect(line).toContainText(/Loading .+…/);
+    await expect(line).toContainText("Applying your look:");
+    await expect(line.locator("bdi")).toHaveAttribute("data-look", /^pill, soft/);
+    expect(await line.locator("> span").count()).toBe(4);
+    expect(
+      await line
+        .locator("> span")
+        .nth(1)
+        .evaluate((el) => getComputedStyle(el).animationName),
+    ).toBe("pv-roll");
+    expect(
+      await canvas.evaluate((el) => {
+        const bar = getComputedStyle(el, "::after");
+        return { content: bar.content, height: bar.height, opacity: bar.opacity };
+      }),
+    ).toMatchObject({ content: '""', height: "36px" });
+
+    // With no JavaScript ever arriving, the example is shown as drawn after four seconds, and the
+    // placeholder goes: an empty box is never left behind.
+    await expect(canvas.locator("> *").first()).toBeVisible({ timeout: 8_000 });
+    await expect
+      .poll(() => canvas.evaluate((el) => getComputedStyle(el, "::after").opacity))
+      .toBe("0");
+  });
+
+  test("the default look and corrupt storage leave the page as it is drawn", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("ok-preview-settings", "{broken"));
+    await page.route("**/_next/static/**/*.js", (route) => route.abort());
+    await page.goto("/en/docs/components/button", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).not.toHaveAttribute("data-pv-stale", "");
+    await expect(page.locator("header.site-header")).toHaveAttribute("data-ok-shape", "rounded");
+    await expect(page.getByTestId("preview").first().locator("> *").first()).toBeVisible();
+  });
+
+  test("with the app running, the same look stays and the examples show", async ({ page }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        "ok-preview-settings",
+        JSON.stringify({ shape: "sharp", variant: "bare" }),
+      ),
+    );
+    await open(page, "/en/docs/components/button");
+    await expect(page.locator("html")).toHaveAttribute("data-pv-ready", "");
+    await expect(page.locator(".stage-frame").first()).not.toHaveAttribute("aria-busy", "true");
+    await expect(page.locator(".stage-line").first()).toBeHidden();
+    await expect(page.locator("header.site-header")).toHaveAttribute("data-ok-shape", "sharp");
+    await expect(page.getByTestId("preview").first().locator("> *").first()).toBeVisible();
+  });
+});
+
+// The scripts above change the server's markup before React runs. React must not report that as a
+// mismatch (in production it would also fall back to client rendering of the tree), so every
+// element a script touches carries `suppressHydrationWarning`.
+test.describe("hydration with a stored look", () => {
+  const LOOKS: Record<string, Record<string, unknown> | null> = {
+    default: null,
+    "pill, large, soft, zinc, teal": {
+      shape: "pill",
+      radius: "large",
+      variant: "soft",
+      base: "zinc",
+      accent: "teal",
+    },
+    "dark, sharp, bare, ring": { shape: "sharp", variant: "bare", ring: true, theme: "dark" },
+    "rtl direction": { dir: "rtl", dirLocale: "en", variant: "soft" },
+  };
+  const PAGES = [
+    "/en/docs/components/input",
+    "/en/docs/components/switch",
+    "/en",
+    "/en/docs/foundation",
+    "/en/create",
+    "/en/colors",
+    "/ar/docs/components/input",
+  ];
+
+  for (const [name, look] of Object.entries(LOOKS)) {
+    test(`reports no mismatch: ${name}`, async ({ page }) => {
+      test.setTimeout(180_000);
+      const problems: string[] = [];
+      page.on("console", (msg) => {
+        if (
+          msg.type() === "error" &&
+          /hydrat|did not match|recoverable|minified react error/i.test(msg.text())
+        )
+          problems.push(msg.text().slice(0, 3000));
+      });
+      page.on("pageerror", (error) => problems.push(`pageerror: ${error.message.slice(0, 300)}`));
+      if (look)
+        await page.addInitScript(
+          (value) => localStorage.setItem("ok-preview-settings", JSON.stringify(value)),
+          look,
+        );
+      for (const path of PAGES) {
+        await page.goto(path, { waitUntil: "load" });
+        await expect(page.locator("html")).toHaveAttribute("data-pv-ready", "", {
+          timeout: 60_000,
+        });
+        await expect(page.locator("[aria-busy='true']")).toHaveCount(0);
+        expect(problems, path).toEqual([]);
+      }
+    });
+  }
+});
+
+// The field variant and the focus ring reach every component as a class string chosen in
+// JavaScript, so the server draws them: a reader whose cookie names a look gets the same page
+// prerendered in it (look-cookie.ts, proxy.ts). Nothing per component makes this work, so the tests
+// compare whole subtrees, not named parts.
+test.describe("the stored look on the first paint", () => {
+  const PAGES = [
+    "/en/docs/components/input/text",
+    "/en/docs/components/button",
+    "/en/docs/components/textarea",
+    "/en/docs/components/switch",
+    "/ar/docs/components/input/password",
+    "/en",
+  ];
+  const LOOKS = {
+    "soft, ring": { cookie: "soft.1", settings: { variant: "soft", ring: true } },
+    "bare, dark": { cookie: "bare.0", settings: { variant: "bare", theme: "dark" } },
+  } as const;
+
+  // Every element's tag and classes inside the stage frames, the header and the sidebar search.
+  const snapshot = (page: Page) =>
+    page.evaluate(() =>
+      [...document.querySelectorAll(".stage-frame, header.site-header, .sidebar-search")].map(
+        (root) =>
+          [root, ...root.querySelectorAll("*")]
+            // Popups mount when the app runs, in any look; what is visible must already match.
+            .filter(
+              (el) =>
+                !el.closest("[data-presentation], [role=listbox], [role=menu], [role=dialog]"),
+            )
+            .map(
+              (el) =>
+                // The sidebar filter's transition list grows when it hydrates, in any look.
+                `${el.tagName}.${[...el.classList]
+                  .filter((name) => !name.startsWith("transition-["))
+                  .sort()
+                  .join(".")}`,
+            )
+            .join("\n"),
+      ),
+    );
+
+  async function seed(page: Page, name: keyof typeof LOOKS) {
+    const { cookie, settings } = LOOKS[name];
+    await page
+      .context()
+      .addCookies([{ name: "ok-look", value: cookie, url: "http://localhost:3000" }]);
+    await page.addInitScript(
+      (value) => localStorage.setItem("ok-preview-settings", JSON.stringify(value)),
+      settings,
+    );
+  }
+
+  for (const name of Object.keys(LOOKS) as (keyof typeof LOOKS)[]) {
+    test(`with the app's JavaScript blocked every page is already drawn in the look: ${name}`, async ({
+      browser,
+    }) => {
+      test.setTimeout(120_000);
+      for (const path of PAGES) {
+        const blocked = await browser.newContext();
+        const page = await blocked.newPage();
+        await seed(page, name);
+        await page.route("**/_next/static/**/*.js", (route) => route.abort());
+        await page.goto(path, { waitUntil: "domcontentloaded" });
+        // Nothing waits for the app: no placeholder, no hidden example.
+        await expect(page.locator("html")).not.toHaveAttribute("data-pv-stale", "");
+        const first = page.locator(".stage-canvas > *").first();
+        if (await first.count()) await expect(first).toBeVisible();
+        const drawn = await snapshot(page);
+        await blocked.close();
+
+        // The default look draws other classes: the page really changed.
+        const plain = await browser.newContext();
+        const plainPage = await plain.newPage();
+        await plainPage.route("**/_next/static/**/*.js", (route) => route.abort());
+        await plainPage.goto(path, { waitUntil: "domcontentloaded" });
+        const stock = await snapshot(plainPage);
+        await plain.close();
+        expect(drawn.join("|"), `${path} differs from the default look`).not.toBe(stock.join("|"));
+
+        // And it is what the app draws once it runs: no element changes class on hydration.
+        const live = await browser.newContext();
+        const livePage = await live.newPage();
+        await seed(livePage, name);
+        await livePage.goto(path);
+        await expect(livePage.locator("html")).toHaveAttribute("data-pv-ready", "");
+        const hydrated = await snapshot(livePage);
+        await live.close();
+        expect(hydrated.length).toBe(drawn.length);
+        hydrated.forEach((html, i) => {
+          const want = html.split("\n");
+          const got = drawn[i]!.split("\n");
+          expect(got, `${path} #${i}`).toEqual(want);
+        });
+      }
+    });
+  }
+
+  test("a reader whose cookie and storage disagree gets the placeholder, never a mismatch", async ({
+    page,
+  }) => {
+    const problems: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error" && /hydrat|did not match|minified react/i.test(msg.text()))
+        problems.push(msg.text().slice(0, 300));
+    });
+    page.on("pageerror", (error) => problems.push(error.message));
+    await page
+      .context()
+      .addCookies([{ name: "ok-look", value: "bare.1", url: "http://localhost:3000" }]);
+    await page.addInitScript(() =>
+      localStorage.setItem("ok-preview-settings", JSON.stringify({ variant: "soft" })),
+    );
+    await page.goto("/en/docs/components/input/text");
+    await expect(page.locator("html")).toHaveAttribute("data-pv-ready", "");
+    // The page was drawn in bare and the reader stored soft: the app drew soft, and the cookie
+    // now follows the storage.
+    await expect
+      .poll(async () => (await page.context().cookies()).find((c) => c.name === "ok-look")?.value)
+      .toBe("soft.0");
+    expect(problems).toEqual([]);
+  });
+
+  test("changing the variant in the settings sets the cookie, resetting removes it", async ({
+    page,
+  }) => {
+    await open(page, "/en/docs/components/button");
+    const cookie = async () =>
+      (await page.context().cookies()).find((c) => c.name === "ok-look")?.value;
+    await page.evaluate(() => {
+      const store = JSON.parse(localStorage.getItem("ok-preview-settings") ?? "{}");
+      localStorage.setItem("ok-preview-settings", JSON.stringify({ ...store, variant: "soft" }));
+    });
+    await page.reload();
+    await expect.poll(cookie).toBe("soft.0");
+    await page.evaluate(() => localStorage.removeItem("ok-preview-settings"));
+    await page.reload();
+    await expect.poll(cookie).toBeUndefined();
+  });
+
+  test("only the docs answer to the cookie, and crawlers and Markdown never do", async ({
+    request,
+  }) => {
+    const headers = { cookie: "ok-look=soft.1" };
+    const plain = await request.get("/en/docs/components/input/text");
+    const looked = await request.get("/en/docs/components/input/text", { headers });
+    expect(plain.status()).toBe(200);
+    expect(looked.status()).toBe(200);
+    const plainHtml = await plain.text();
+    const lookedHtml = await looked.text();
+    expect(lookedHtml).not.toBe(plainHtml);
+    // The canonical page and its metadata are those of the page, not of the look's address.
+    expect(lookedHtml).toContain(
+      'rel="canonical" href="https://ui.omqkhafi.dev/en/docs/components/input/text"',
+    );
+    expect(plainHtml).not.toContain("~soft");
+    // The home page too, and an unknown cookie value is ignored.
+    expect(await (await request.get("/en", { headers })).text()).not.toBe(
+      await (await request.get("/en")).text(),
+    );
+    expect(
+      await (
+        await request.get("/en/docs/components/input/text", {
+          headers: { cookie: "ok-look=../x.1" },
+        })
+      ).text(),
+    ).toBe(plainHtml);
+    // Create, Colors and the Markdown twin are not drawn in a look.
+    for (const path of ["/en/create", "/en/colors"]) {
+      const a = await (await request.get(path, { headers })).text();
+      const b = await (await request.get(path)).text();
+      expect(a).toBe(b);
+    }
+    const md = await request.get("/en/docs/components/input/text", {
+      headers: { ...headers, accept: "text/markdown" },
+    });
+    expect(md.headers()["content-type"]).toContain("markdown");
+    expect((await request.get("/en/docs/components/input/text.md", { headers })).status()).toBe(
+      200,
+    );
+  });
+});
+
+// A chart's first example offers System or Custom series colors. Two states, so one toggle in the
+// corner group of the stage, with the reload and the expand buttons, pressed for Custom.
+test.describe("the colors toggle of a chart stage", () => {
+  for (const [path, rtl] of [
+    ["/en/docs/components/area-chart", false],
+    ["/ar/docs/components/area-chart", true],
+  ] as const) {
+    test(`${path}: one toggle in the tool group, not a segmented control`, async ({ page }) => {
+      await open(page, path);
+      const frame = page.locator(".stage-frame").first();
+      await expect(frame.locator(".stage-colors")).toHaveCount(0);
+      await expect(frame.getByRole("radio")).toHaveCount(0);
+      const tools = frame.locator(".stage-tools");
+      const toggle = tools.locator("button[aria-pressed]");
+      await expect(toggle).toHaveCount(1);
+      // Custom is the default, so the toggle rests unpressed like the tools beside it.
+      await expect(toggle).toHaveAttribute("aria-pressed", "false");
+      await expect(toggle).not.toHaveAttribute("data-pressed", "");
+      await expect(toggle).toHaveAccessibleName(rtl ? "ألوان النظام" : "System colors");
+      const canvas = frame.getByTestId("preview");
+      await expect(canvas).toHaveAttribute("data-chart-colors", "custom");
+
+      // The same size as the other tools, first in the group, and at the end corner.
+      const [a, b] = await Promise.all([
+        toggle.boundingBox(),
+        tools.locator(".stage-tool").last().boundingBox(),
+      ]);
+      expect(a!.width).toBe(b!.width);
+      expect(a!.height).toBe(b!.height);
+      expect(rtl ? a!.x > b!.x : a!.x < b!.x).toBe(true);
+      const box = (await frame.boundingBox())!;
+      expect(rtl ? a!.x < box.x + box.width / 2 : a!.x > box.x + box.width / 2).toBe(true);
+
+      await page.mouse.move(0, 0);
+      await toggle.hover();
+      await expect(page.getByRole("tooltip")).toContainText(
+        rtl ? "استخدام ألوان النظام" : "Use system colors",
+      );
+      await toggle.click();
+      await expect(toggle).toHaveAttribute("aria-pressed", "true");
+      await expect(toggle).toHaveAttribute("data-pressed", "");
+      await expect(canvas).toHaveAttribute("data-chart-colors", "system");
+      await page.mouse.move(0, 0);
+      await toggle.hover();
+      await expect(page.getByRole("tooltip")).toContainText(
+        rtl ? "العودة إلى الألوان المخصصة" : "Back to custom colors",
+      );
+      // The change shows the reload button, and reloading returns to the default, custom colors.
+      await frame
+        .getByRole("button", { name: rtl ? "إعادة تحميل المثال" : "Reload example" })
+        .click();
+      await expect(toggle).toHaveAttribute("aria-pressed", "false");
+      await expect(canvas).toHaveAttribute("data-chart-colors", "custom");
+      await toggle.click();
+      await toggle.click();
+      await expect(canvas).toHaveAttribute("data-chart-colors", "custom");
+    });
+  }
+
+  test("it is in the server's HTML, unpressed, in the stored look, before any script runs", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext();
+    await context.addCookies([{ name: "ok-look", value: "soft.1", url: "http://localhost:3000" }]);
+    const page = await context.newPage();
+    await page.addInitScript(() =>
+      localStorage.setItem("ok-preview-settings", JSON.stringify({ variant: "soft", ring: true })),
+    );
+    await page.route("**/_next/static/**/*.js", (route) => route.abort());
+    await page.goto("/en/docs/components/area-chart", { waitUntil: "domcontentloaded" });
+    const toggle = page
+      .locator(".stage-frame")
+      .first()
+      .locator(".stage-tools button[aria-pressed]");
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect(toggle).not.toHaveAttribute("data-pressed", "");
+    await expect(page.locator("html")).not.toHaveAttribute("data-pv-stale", "");
+    await context.close();
+  });
 });

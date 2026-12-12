@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 
 import { FieldLookProvider } from "@/hooks/okui/use-field-look";
 
@@ -14,12 +14,28 @@ import { usePreviewSettings } from "../../_lib/preview-settings";
 // own variant, which wins over this one.
 export function SiteLook({ children }: { children: ReactNode }) {
   const settings = usePreviewSettings();
+  // False while React hydrates the server's markup, true in the render that follows, which is the
+  // first to carry the stored settings. The effect then lets the examples show (see `data-pv-ready`
+  // in globals.css): until then they would draw the default look the static HTML has.
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  useEffect(() => {
+    if (!hydrated) return;
+    document.documentElement.dataset.pvReady = "";
+    // The examples were marked busy by the body script (preview-init.ts) while they waited.
+    for (const el of document.querySelectorAll("[data-pv][aria-busy]"))
+      el.removeAttribute("aria-busy");
+  }, [hydrated]);
   return (
     <FieldLookProvider variant={settings.variant} focusRing={settings.ring}>
       {/* The site's own bordered controls (CONTROL in control.ts) read their edge and fill from the
           variant set here, the way the fields do. */}
       <div
         style={{ display: "contents" }}
+        data-pv="variant"
         data-look-variant={settings.variant}
         suppressHydrationWarning
       >

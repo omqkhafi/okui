@@ -11,7 +11,7 @@ import { getFaq, type FaqItem } from "./faq";
 import type { Locale } from "./locale";
 import { parseBody, type OutlineHeading, type TemplateOptions } from "./mdx";
 
-export const GROUPS = ["introduction", "components", "about"] as const;
+export const GROUPS = ["introduction", "components"] as const;
 export type Group = (typeof GROUPS)[number];
 // The sub-groups of the Components section in the sidebar, in the order they appear.
 export const CATEGORIES = [
@@ -21,6 +21,7 @@ export const CATEGORIES = [
   "navigation",
   "layout",
   "display",
+  "charts",
   "feedback",
   "overlays",
 ] as const;

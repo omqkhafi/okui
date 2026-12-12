@@ -80,18 +80,21 @@ import ExampleOverviewFluid from "./overview-fluid";
 import ExampleOverviewInline from "./overview-inline";
 import ExampleOverviewRuler from "./overview-ruler";
 import ExampleOverviewStepped from "./overview-stepped";
+import ExampleOverviewStrip from "./overview-strip";
 import ExampleOverviewWave from "./overview-wave";
 import ExampleRange from "./range";
 import ExampleRangeBubble from "./range-bubble";
 import ExampleRangeFluid from "./range-fluid";
 import ExampleRangeInline from "./range-inline";
 import ExampleRangeStepped from "./range-stepped";
+import ExampleRangeStrip from "./range-strip";
 import ExampleRangeWave from "./range-wave";
 import ExampleSizes from "./sizes";
 import ExampleSizesBubble from "./sizes-bubble";
 import ExampleSizesFluid from "./sizes-fluid";
 import ExampleSizesInline from "./sizes-inline";
 import ExampleSizesStepped from "./sizes-stepped";
+import ExampleSizesStrip from "./sizes-strip";
 import ExampleSizesWave from "./sizes-wave";
 import ExampleStates from "./states";
 import ExampleStatesBubble from "./states-bubble";
@@ -107,6 +110,9 @@ import ExampleStepInline from "./step-inline";
 import ExampleStepRuler from "./step-ruler";
 import ExampleStepStepped from "./step-stepped";
 import ExampleStepWave from "./step-wave";
+import ExampleStripBackground from "./strip-background";
+import ExampleStripChart from "./strip-chart";
+import ExampleStripPlain from "./strip-plain";
 import ExampleVertical from "./vertical";
 import ExampleVerticalBubble from "./vertical-bubble";
 import ExampleVerticalFluid from "./vertical-fluid";
@@ -194,18 +200,21 @@ export const examples = {
   "overview-inline": ExampleOverviewInline,
   "overview-ruler": ExampleOverviewRuler,
   "overview-stepped": ExampleOverviewStepped,
+  "overview-strip": ExampleOverviewStrip,
   "overview-wave": ExampleOverviewWave,
   range: ExampleRange,
   "range-bubble": ExampleRangeBubble,
   "range-fluid": ExampleRangeFluid,
   "range-inline": ExampleRangeInline,
   "range-stepped": ExampleRangeStepped,
+  "range-strip": ExampleRangeStrip,
   "range-wave": ExampleRangeWave,
   sizes: ExampleSizes,
   "sizes-bubble": ExampleSizesBubble,
   "sizes-fluid": ExampleSizesFluid,
   "sizes-inline": ExampleSizesInline,
   "sizes-stepped": ExampleSizesStepped,
+  "sizes-strip": ExampleSizesStrip,
   "sizes-wave": ExampleSizesWave,
   states: ExampleStates,
   "states-bubble": ExampleStatesBubble,
@@ -221,6 +230,9 @@ export const examples = {
   "step-ruler": ExampleStepRuler,
   "step-stepped": ExampleStepStepped,
   "step-wave": ExampleStepWave,
+  "strip-background": ExampleStripBackground,
+  "strip-chart": ExampleStripChart,
+  "strip-plain": ExampleStripPlain,
   vertical: ExampleVertical,
   "vertical-bubble": ExampleVerticalBubble,
   "vertical-fluid": ExampleVerticalFluid,

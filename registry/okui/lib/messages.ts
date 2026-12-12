@@ -290,8 +290,11 @@ export type Messages = {
   /** What a screen reader hears for the thumbs of a range Slider. */
   sliderMinimum: string;
   sliderMaximum: string;
+  /** What a screen reader hears for the two handles of the strip look, which picks a range of something. */
+  sliderRangeStart: string;
+  sliderRangeEnd: string;
   sliderThumb: (n: number, total: number) => string;
-  /** What a Slider warns when a `variant` is asked of what it cannot draw: an upright inline or ruler, a range ruler, or children. */
+  /** What a Slider warns when a `variant` is asked of what it cannot draw: an upright inline, strip or ruler, a strip that is not a pair of thumbs, a range ruler, or children. */
   sliderLookFallback: string;
   meterNeedsName: string;
   /** The name of a Countdown that has no `label` of its own. */
@@ -702,6 +705,54 @@ export type Messages = {
   heatmapQuarter: (n: number) => string;
   /** What a Heatmap says while its data is on the way. */
   heatmapLoading: string;
+  /** What a chart says while its data is on the way. */
+  chartLoading: string;
+  /** What a chart says when it has no rows. */
+  chartNoData: string;
+  /** What a chart says for a point that has no value. */
+  chartNoValue: string;
+  /** The word that names a chart to a screen reader, as its role description. */
+  chartRoleDescription: string;
+  /** The caption of the hidden table that holds a chart's data. */
+  chartDataTableCaption: string;
+  /** The one line that sums up a chart for a screen reader: what it is, how much it holds and the span it covers. */
+  chartSummary: (name: string, series: number, points: number, from: string, to: string) => string;
+  /** How to move through a chart with the keyboard. */
+  chartKeyboardHint: string;
+  /** What is announced when a point becomes the active one: its name, its place among all and its values. */
+  chartPointAnnouncement: (
+    label: string,
+    position: number,
+    total: number,
+    values: string,
+  ) => string;
+  /** The name of the group of toggles that show and hide the series of a chart. */
+  chartLegendLabel: string;
+  /** What is announced when a range of points is selected. */
+  chartSelectionAnnouncement: (from: string, to: string) => string;
+  /** What is announced when the selected range is cleared. */
+  chartSelectionCleared: string;
+  /** The name of the range brush that picks the part of a chart that is shown. */
+  chartBrushLabel: string;
+  /** The name of the handle at the start of a brush's range. */
+  chartBrushStart: string;
+  /** The name of the handle at the end of a brush's range. */
+  chartBrushEnd: string;
+  /** What a brush says its range is, from one end to the other. */
+  chartBrushRange: (from: string, to: string) => string;
+  /** The name of a Line Chart, for a screen reader. */
+  lineChartName: string;
+  /** What a Line Chart says about a series that has been hidden, by name. */
+  lineChartHidden: (name: string) => string;
+  /** Bar chart: what a screen reader is told about the chart, and the words of its data table. */
+  barChartName: string;
+  barChartHint: string;
+  barChartCategory: string;
+  barChartTotal: string;
+  barChartRange: (low: string, high: string) => string;
+  barChartNeedsName: string;
+  /** The name of an area chart in the one-line summary a screen reader is given. */
+  areaChartName: (kind: "area" | "stacked" | "percent") => string;
   dateBefore: (date: string) => string;
   dateAfter: (date: string) => string;
   timeBefore: (time: string) => string;
@@ -843,6 +894,22 @@ const arSeconds = (n: number) => {
   if (category === "two") return "ثانيتان";
   if (category === "few") return `${arCount.format(n)} ثوانٍ`;
   return `${arCount.format(n)} ثانية`;
+};
+// "1 point", "3 points", and the Arabic forms of the nouns a chart counts, which have one for each of
+// one, two, three to ten, and eleven and more.
+const arPoints = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "نقطة واحدة";
+  if (category === "two") return "نقطتان";
+  if (category === "few") return `${arCount.format(n)} نقاط`;
+  return `${arCount.format(n)} نقطة`;
+};
+const arSeries = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "سلسلة واحدة";
+  if (category === "two") return "سلسلتان";
+  if (category === "few") return `${arCount.format(n)} سلاسل`;
+  return `${arCount.format(n)} سلسلة`;
 };
 const enList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
 // Arabic joins with a comma and a conjunction that attaches to the last word. Intl.ListFormat adds
@@ -994,9 +1061,11 @@ export const en: Messages = {
   breadcrumbMore: "More",
   sliderMinimum: "Minimum",
   sliderMaximum: "Maximum",
+  sliderRangeStart: "Start of the range",
+  sliderRangeEnd: "End of the range",
   sliderThumb: (n, total) => `${enCount.format(n)} of ${enCount.format(total)}`,
   sliderLookFallback:
-    "The inline look is horizontal and the ruler look is one thumb on a horizontal track; a Slider with children keeps its default look.",
+    "The inline look is horizontal, the strip look is a horizontal pair of thumbs and the ruler look is one thumb on a horizontal track; a Slider with children keeps its default look.",
   meterNeedsName: "A Meter needs a label or an aria-label to be read by a screen reader.",
   countdownLabel: "Time remaining",
   countdownComplete: "Time's up",
@@ -1324,6 +1393,39 @@ export const en: Messages = {
   heatmapMore: "More",
   heatmapQuarter: (n) => `Q${enCount.format(n)}`,
   heatmapLoading: "Loading",
+  chartLoading: "Loading the chart",
+  chartNoData: "No data to show",
+  chartNoValue: "No value",
+  chartRoleDescription: "chart",
+  chartDataTableCaption: "The data of this chart",
+  chartSummary: (name, series, points, from, to) =>
+    `${name}: ${enCount.format(series)} series, ${enCount.format(points)} ${points === 1 ? "point" : "points"}, from ${from} to ${to}.`,
+  chartKeyboardHint:
+    "Use the arrow keys to move between points, Home and End to jump to the ends, and Escape to leave.",
+  chartPointAnnouncement: (label, position, total, values) =>
+    `${label}, ${enCount.format(position)} of ${enCount.format(total)}: ${values}`,
+  chartLegendLabel: "Series",
+  chartSelectionAnnouncement: (from, to) => `Selected from ${from} to ${to}`,
+  chartSelectionCleared: "Selection cleared",
+  chartBrushLabel: "Visible range",
+  chartBrushStart: "Start of the range",
+  chartBrushEnd: "End of the range",
+  chartBrushRange: (from, to) => `From ${from} to ${to}`,
+  lineChartName: "Line chart",
+  lineChartHidden: (name) => `${name} is hidden`,
+  barChartName: "Bar chart",
+  barChartHint:
+    "Use the arrow keys to move between the bars, Home and End to jump to the ends, and Escape to leave.",
+  barChartCategory: "Category",
+  barChartTotal: "Total",
+  barChartRange: (low, high) => `from ${low} to ${high}`,
+  barChartNeedsName: "A bar chart needs a name: give it aria-label or aria-labelledby.",
+  areaChartName: (kind) =>
+    kind === "stacked"
+      ? "Stacked area chart"
+      : kind === "percent"
+        ? "Percent area chart"
+        : "Area chart",
   dateBefore: (date) => `Choose a date on or after ${date}.`,
   dateAfter: (date) => `Choose a date on or before ${date}.`,
   timeBefore: (time) => `Choose a time at or after ${time}.`,
@@ -1609,9 +1711,11 @@ export const ar: Messages = {
   breadcrumbMore: "المزيد",
   sliderMinimum: "الحد الأدنى",
   sliderMaximum: "الحد الأقصى",
+  sliderRangeStart: "بداية المدى",
+  sliderRangeEnd: "نهاية المدى",
   sliderThumb: (n, total) => `${arCount.format(n)} من ${arCount.format(total)}`,
   sliderLookFallback:
-    "الشكل المضمَّن أفقي، والمسطرة مقبض واحد على مسار أفقي، والشريط الذي له أبناء يبقى على شكله الافتراضي.",
+    "الشكل المضمَّن أفقي، وشكل strip زوج مقبضين على مسار أفقي، والمسطرة مقبض واحد على مسار أفقي، والشريط الذي له أبناء يبقى على شكله الافتراضي.",
   meterNeedsName: "يحتاج المقياس (Meter) إلى label أو aria-label ليقرأه قارئ الشاشة.",
   countdownLabel: "الوقت المتبقي",
   countdownComplete: "انتهى الوقت",
@@ -1980,6 +2084,39 @@ export const ar: Messages = {
   heatmapMore: "أكثر",
   heatmapQuarter: (n) => `الربع ${arCount.format(n)}`,
   heatmapLoading: "جارٍ التحميل",
+  chartLoading: "جارٍ تحميل الرسم البياني",
+  chartNoData: "لا بيانات للعرض",
+  chartNoValue: "لا قيمة",
+  chartRoleDescription: "رسم بياني",
+  chartDataTableCaption: "بيانات هذا الرسم البياني",
+  chartSummary: (name, series, points, from, to) =>
+    `${name}: ${arSeries(series)}، ${arPoints(points)}، من ${from} إلى ${to}.`,
+  chartKeyboardHint:
+    "استخدم مفاتيح الأسهم للتنقل بين النقاط، وHome وEnd للانتقال إلى الطرفين، وEscape للخروج.",
+  chartPointAnnouncement: (label, position, total, values) =>
+    `${label}، ${arCount.format(position)} من ${arCount.format(total)}: ${values}`,
+  chartLegendLabel: "السلاسل",
+  chartSelectionAnnouncement: (from, to) => `تم تحديد المدى من ${from} إلى ${to}`,
+  chartSelectionCleared: "تم مسح التحديد",
+  chartBrushLabel: "المدى المعروض",
+  chartBrushStart: "بداية المدى",
+  chartBrushEnd: "نهاية المدى",
+  chartBrushRange: (from, to) => `من ${from} إلى ${to}`,
+  lineChartName: "رسم بياني خطي",
+  lineChartHidden: (name) => `${name} مخفية`,
+  barChartName: "رسم بياني بالأعمدة",
+  barChartHint:
+    "استخدم مفاتيح الأسهم للتنقل بين الأعمدة، وHome وEnd للانتقال إلى الطرفين، وEscape للخروج.",
+  barChartCategory: "الفئة",
+  barChartTotal: "المجموع",
+  barChartRange: (low, high) => `من ${low} إلى ${high}`,
+  barChartNeedsName: "يحتاج الرسم البياني إلى اسم: أعطه aria-label أو aria-labelledby.",
+  areaChartName: (kind) =>
+    kind === "stacked"
+      ? "رسم بياني مساحي متراكم"
+      : kind === "percent"
+        ? "رسم بياني مساحي بالنسب"
+        : "رسم بياني مساحي",
   dateBefore: (date) => `اختر تاريخًا في ${date} أو بعده.`,
   dateAfter: (date) => `اختر تاريخًا في ${date} أو قبله.`,
   timeBefore: (time) => `اختر وقتًا في ${time} أو بعده.`,

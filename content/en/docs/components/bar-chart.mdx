@@ -1,0 +1,484 @@
+---
+title: Bar Chart
+description: A Bar Chart compares values across categories as vertical or horizontal bars, grouped or stacked, with negative values, floating ranges, squares, lollipops, whiskers and ticks for box plots, waterfalls, patterns, depth, value labels, a loading state and a data table and keyboard model for screen readers.
+kind: component
+group: components
+order: 39.4
+category: charts
+status: beta
+item: bar-chart
+example: bar-chart/overview
+related:
+  - /docs/components/line-chart
+  - /docs/components/heatmap
+  - /docs/components/meter
+---
+
+## Usage {/* #usage */}
+
+A Bar Chart compares values across categories: sales by region, tickets by team, a score for each month. Use it when each figure matters and the categories have names. To show how a value changes over time, use a [Line Chart](/docs/components/line-chart). To show how much of a whole something is, use a [Meter](/docs/components/meter). For a grid of values shaded by size, use a [Heatmap](/docs/components/heatmap).
+
+Installing Bar Chart also installs Foundation, Chart Core, Chart Fills, Patterns and Bar Chart Core, a small `lib/okui/bar-chart-core.ts` that works out where each bar sits, and adds `d3-scale` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `bar-chart.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { BarChart } from "@/components/okui/bar-chart";
+
+const data = [
+  { month: "Jan", sales: 1200 },
+  { month: "Feb", sales: 1350 },
+];
+
+<BarChart
+  data={data}
+  x="month"
+  series={[{ key: "sales", label: "Sales" }]}
+  aria-label="Sales by month"
+/>;
+```
+
+Bar Chart is one component driven by props. `data` is a list of rows, `x` is the key of each row's category, and each entry of `series` is the key of a value to draw as a bar. With more than one series the bars of a category sit side by side, or pile up with `stacked`. A value that is missing, `null` or not a number, leaves a gap.
+
+The chart reads the direction of the page. In a vertical chart the categories run from the start edge, and in an Arabic page the first bar is at the right. `orientation="horizontal"` runs the bars toward the end edge from an axis at the start edge. A series without a `color` takes its place in the chart's `palette`, and `color` takes any CSS color or `chart-1` to `chart-5`.
+
+The chart fills its box. Its width is the box's and its height is half of it, or what its categories need when horizontal. Pass `width` and `height` to fix the size.
+
+## API reference {/* #api */}
+
+### BarChart {/* #api-bar-chart */}
+
+The props of BarChart.
+
+<PropsTable>
+
+| Prop              | Type                                                                     | Default              | Description                                                                                                                                                                                                                                                                        |
+| ----------------- | ------------------------------------------------------------------------ | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`            | `Row[]`                                                                  | none                 | The rows. A row is an object.                                                                                                                                                                                                                                                      |
+| `x`               | `string`                                                                 | none                 | The key of the category in each row. A date is written in full.                                                                                                                                                                                                                    |
+| `series`          | `BarSeries[]`                                                            | none                 | The values to draw, one entry for each.                                                                                                                                                                                                                                            |
+| `aria-label`      | `string`                                                                 | none                 | The name of the chart. This or `aria-labelledby` is required.                                                                                                                                                                                                                      |
+| `orientation`     | `"vertical" \| "horizontal"`                                             | `"vertical"`         | Bars that rise from the axis along the bottom, or run toward the end edge from the axis at the start edge.                                                                                                                                                                         |
+| `stacked`         | `boolean`                                                                | `false`              | Piles the series into one bar for each category: positive values up from zero, negative ones down from it.                                                                                                                                                                         |
+| `stackGap`        | `number`                                                                 | `0`                  | The space between the segments of a stack, in pixels. The stack stays inside its total.                                                                                                                                                                                            |
+| `variant`         | `"bar" \| "squares" \| "lollipop"`                                       | `"bar"`              | A solid bar, a column of squares, or a stem with a dot. The last two do not stack.                                                                                                                                                                                                 |
+| `gap`             | `number`                                                                 | `0.2`                | The space between categories, as a share of a band.                                                                                                                                                                                                                                |
+| `groupGap`        | `number`                                                                 | `4`                  | The space between the bars of a group, in pixels.                                                                                                                                                                                                                                  |
+| `barWidth`        | `number`                                                                 | the band             | A fixed thickness for a bar, in pixels.                                                                                                                                                                                                                                            |
+| `cap`             | `"round" \| "square" \| number`                                          | `"round"`            | How round the value end of a bar is.                                                                                                                                                                                                                                               |
+| `minBarLength`    | `number`                                                                 | `0`                  | A bar shorter than this is drawn this long, so a small value stays visible.                                                                                                                                                                                                        |
+| `squareGap`       | `number`                                                                 | `3`                  | With `squares`, the space between squares.                                                                                                                                                                                                                                         |
+| `squareRadius`    | `number`                                                                 | `0.25`               | With `squares`, the corners of a square as a share of its size, from 0 to 0.5.                                                                                                                                                                                                     |
+| `squareFit`       | `boolean`                                                                | `false`              | With `squares`, shares the gap out so a column is as long as its bar.                                                                                                                                                                                                              |
+| `track`           | `boolean`                                                                | `false`              | With `squares`, a faint column of squares behind each, up to the top of the plot.                                                                                                                                                                                                  |
+| `dotRadius`       | `number`                                                                 | `6`                  | With `lollipop`, the radius of the dot.                                                                                                                                                                                                                                            |
+| `depth`           | `boolean \| BarDepth`                                                    | `false`              | Draws the bars as solid blocks with a side and a top. Vertical bars that rise from zero only. An object sets the shadow under each block and a row to sweep a light up.                                                                                                            |
+| `valueLabels`     | `boolean \| BarValueLabels`                                              | `false`              | The figures written in the bars. They are for the eye only: the table of data has every value.                                                                                                                                                                                     |
+| `whisker`         | `BarWhisker`                                                             | none                 | A line with a cap at each end on every bar: an error bar, an interval or the whisker of a box plot.                                                                                                                                                                                |
+| `ticks`           | `BarTick[]`                                                              | none                 | A line across every bar at a value, such as a median or a target.                                                                                                                                                                                                                  |
+| `references`      | `BarReference[]`                                                         | none                 | Lines across the plot at values.                                                                                                                                                                                                                                                   |
+| `details`         | `BarDetail[]`                                                            | none                 | More figures of a row for the tooltip, the table and what is announced.                                                                                                                                                                                                            |
+| `trend`           | `boolean \| BarTrend \| BarTrend[]`                                      | none                 | A least-squares line through the bars of a series, or of several. Not in a stack.                                                                                                                                                                                                  |
+| `weekends`        | `boolean \| BarWeekends`                                                 | none                 | Stripes behind the weekend days, when the categories are dates.                                                                                                                                                                                                                    |
+| `deadline`        | `BarDeadline`                                                            | none                 | A line at a day, when the categories are dates.                                                                                                                                                                                                                                    |
+| `areas`           | `BarArea[]`                                                              | none                 | Bands across the plot, over some values or some categories.                                                                                                                                                                                                                        |
+| `crosshair`       | `boolean`                                                                | `false`              | A line through the active category, behind the bars, that glides between them.                                                                                                                                                                                                     |
+| `grid`            | `boolean \| BarGrid`                                                     | `dashed, faded`      | The lines of the grid. An object dashes them with `dashed`, fades their ends with `fade`, turns the value lines off with `values: false`, adds lines between categories with `categories` and draws the values in `emphasis` stronger.                                             |
+| `axes`            | `boolean \| BarAxes`                                                     | `true`               | The names on each axis. An object turns the category names or the value figures off by themselves, caps the names with `maxLabels` (a number, or one for each width of the chart) or writes them all with `showAll`, and sets about how many value figures there are with `ticks`. |
+| `palette`         | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`            | The colors a series takes when it has no `color`. `theme` is the theme's chart colors, so a base or an accent you chose colors the chart.                                                                                                                                          |
+| `colors`          | `string[]`                                                               | none                 | Your own series colors by place, any CSS color or `chart-1` to `chart-5`. They win over `palette`.                                                                                                                                                                                 |
+| `highlight`       | `boolean`                                                                | `false`              | A soft band behind the category under the pointer or focus, that glides from one to the next.                                                                                                                                                                                      |
+| `surface`         | `boolean`                                                                | `false`              | Gives the chart the look of a Card, in the look of the page's fields: its background, border, corners and padding. Off by default, so the chart is transparent.                                                                                                                    |
+| `format`          | `(value: number) => string`                                              | a number             | How a value is written in the tooltip, the labels and the table.                                                                                                                                                                                                                   |
+| `axisFormat`      | `(value: number) => string`                                              | shortened            | How a value is written on the value axis, as 1.2K by default.                                                                                                                                                                                                                      |
+| `categoryFormat`  | `(value, row) => string`                                                 | the value            | How the category of a row is written.                                                                                                                                                                                                                                              |
+| `legend`          | `boolean`                                                                | with two series      | The legend: a toggle for each series that takes it out of the chart, and brings it forward while it is pointed at. `false` hides it.                                                                                                                                               |
+| `tooltip`         | `boolean \| (context: BarTooltipContext) => ReactNode`                   | `true`               | A label above the bar under the pointer or focus. A function writes what it says.                                                                                                                                                                                                  |
+| `inactiveOpacity` | `number`                                                                 | `0.3`                | How faint the other bars go while one is active, 1 for not at all.                                                                                                                                                                                                                 |
+| `animation`       | `"grow" \| "fade"`                                                       | `"grow"`             | Raises the bars from their base, or fades them in.                                                                                                                                                                                                                                 |
+| `animate`         | `boolean`                                                                | `true`               | Plays the first draw, and moves the bars and the axis when the data changes. It does not run for people who ask for less motion.                                                                                                                                                   |
+| `duration`        | `number`                                                                 | `1100`               | How long a bar takes to grow, in milliseconds. A change of data takes 500.                                                                                                                                                                                                         |
+| `stagger`         | `number`                                                                 | `0.4 × duration ÷ n` | The wait between one bar and the next in the first draw, in milliseconds. `0` raises them together.                                                                                                                                                                                |
+| `loading`         | `boolean`                                                                | `false`              | Bars of seeded heights, seen through a sweeping band of light, in place of the real ones.                                                                                                                                                                                          |
+| `margin`          | `Partial<{ top, end, bottom, start }>`                                   | worked out           | The space round the plot. The room for the names is worked out.                                                                                                                                                                                                                    |
+| `width`, `height` | `number`                                                                 | the box              | The size of the chart in pixels.                                                                                                                                                                                                                                                   |
+| `aspectRatio`     | `number`                                                                 | `2`                  | The width over the height of a vertical chart.                                                                                                                                                                                                                                     |
+| `dir`             | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`             | Follows the page.                                                                                                                                                                                                                                                                  |
+| `locale`          | `string`                                                                 | the page             | The language of the numbers and dates.                                                                                                                                                                                                                                             |
+| `activeIndex`     | `number \| null`                                                         | none                 | The active bar, for a chart you drive yourself. Pair it with `onActiveChange`.                                                                                                                                                                                                     |
+| `onActiveChange`  | `(index: number \| null) => void`                                        | none                 | Called as the pointer or the keyboard moves between bars.                                                                                                                                                                                                                          |
+
+</PropsTable>
+
+### BarSeries {/* #api-series */}
+
+One entry of `series`.
+
+<PropsTable>
+
+| Prop       | Type                         | Default     | Description                                                                                                                     |
+| ---------- | ---------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `key`      | `string`                     | none        | The key of the value in each row.                                                                                               |
+| `label`    | `string`                     | the key     | The name in the legend, the tooltip and the table.                                                                              |
+| `color`    | `string`                     | the palette | Any CSS color, or `chart-1` to `chart-5`.                                                                                       |
+| `baseKey`  | `string`                     | none        | The key of where each bar starts: the bar floats from this value to its own, as a range or a step of a waterfall.               |
+| `colorKey` | `string`                     | none        | The key of a color for each bar. A row without one takes `color`.                                                               |
+| `pattern`  | `PatternPresetId`            | none        | A pattern drawn over the bars, so a series can be told apart without color.                                                     |
+| `dither`   | `boolean \| DitherOptions`   | `false`     | Fills the bars with dither: solid at the value end and breaking into dots toward the base.                                      |
+| `gradient` | `boolean`                    | `false`     | Fades the color from solid at the value end to a soft tint at the base.                                                         |
+| `outline`  | `number \| { width, color }` | none        | A line drawn just inside the edge of each bar, so a pattern or a soft fill keeps a clear edge. The color of the bar by default. |
+
+</PropsTable>
+
+### Value labels, whiskers, ticks and references {/* #api-overlays */}
+
+<PropsTable>
+
+| Type             | Props                                                                                                | Description                                                                                                                          |
+| ---------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `BarValueLabels` | `orientation`, `position`, `format`, `color`, `className`                                            | `orientation` is `auto`, `horizontal` or `vertical`. `position` is `start`, `center`, `end` or `outside`, past the value end.        |
+| `BarWhisker`     | `low`, `high`, `outliers`, `series`, `color`, `width`, `dash`, `cap`, `outlierRadius`, `outlierFill` | `low`, `high` and `outliers` are keys of the row. `outliers` is a list of values drawn as dots.                                      |
+| `BarTick`        | `key`, `series`, `color`, `width`, `thickness`, `dash`                                               | A line across the bar at the value under `key`. A `width` above 1 reaches past the bar.                                              |
+| `BarReference`   | `value`, `label`, `dashed`                                                                           | A line across the plot at `value`, with a name at its end.                                                                           |
+| `BarDetail`      | `label`, `key`, `value`                                                                              | A figure of the row, read from `key` or worked out by `value(row)`.                                                                  |
+| `BarGrid`        | `dashed`, `fade`, `values`, `categories`, `emphasis`                                                 | `values` is the lines at the value figures, on by default. `categories` adds lines between the bars. `emphasis` is a list of values. |
+| `BarAxes`        | `category`, `value`, `maxLabels`, `showAll`, `ticks`                                                 | `maxLabels` is a number, or `{ base, sm, md, lg, xl }` for the widths 640, 768, 1024 and 1280 pixels.                                |
+| `BarTrend`       | `series`, `style`, `color`, `width`, `fade`                                                          | `style` is `dashed`, `solid` or `gradient`. `fade` thins the ends of the line out.                                                   |
+| `BarWeekends`    | `days`, `key`, `utc`, `fill`                                                                         | `days` are `Date#getDay()` numbers, `[6, 0]` by default. `fill` is `pattern` or `solid`.                                             |
+| `BarDeadline`    | `date`, `label`, `key`, `utc`                                                                        | `date` is a `Date` or a `YYYY-MM-DD` text. The line sits at the start edge of that day's bar.                                        |
+| `BarArea`        | `values`, `categories`, `label`, `dashed`                                                            | `values` is `[low, high]`. `categories` is `[from, to]`, labels or dates. Leave one out to span the whole axis.                      |
+| `BarDepth`       | `ground`, `pulse`, `paused`                                                                          | `ground` is how dark the shadow is, from 0 to 1. `pulse` is the row a sweep of light runs up. `paused` holds it still.               |
+
+</PropsTable>
+
+### Box plots and waterfalls {/* #api-helpers */}
+
+Bar Chart Core ships two functions that shape data for these charts. They are examples built on Bar Chart, not separate components.
+
+<PropsTable>
+
+| Function                                              | Description                                                                                       |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `boxPlotData(data, { valuesKey, whisker })`           | Works the quartiles, the median, the whiskers and the outliers out of the raw values in each row. |
+| `waterfallData(data, { valueKey, totalKey, colors })` | Works where each step starts and ends from running totals, and colors a rise, a fall and a total. |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+Two series side by side with rounded caps, a dashed grid that fades toward its ends and no value axis. Hover a month: the other bars step back, a dot sits on the end of each bar, a pill under the axis names the month and the panel opens beside the column. Left and Right move between months.
+
+<ComponentPreview name="bar-chart/overview" />
+
+## Lollipop {/* #lollipop */}
+
+`variant="lollipop"` replaces each bar with a stem and a dot, which lets many categories sit close together. The dot already marks the value, so the tooltip draws no dots of its own.
+
+<ComponentPreview name="bar-chart/lollipop" />
+
+## Lollipop: profit and loss {/* #lollipop-profit-loss */}
+
+A value below zero hangs below the zero line, and `colorKey` colors each dot by its sign.
+
+<ComponentPreview name="bar-chart/lollipop-profit-loss" />
+
+## Weekends and a deadline {/* #weekends */}
+
+With dates as the categories, `weekends` stripes the days that are not working days and `deadline` marks a day at the start edge of its bar. Pass `weekends={{ days }}` to choose the days and `key` to name the field of the date when it is not the category.
+
+<ComponentPreview name="bar-chart/weekends" />
+
+## References {/* #references */}
+
+A line across the plot at a value (`grid.emphasis`) and a dashed band between two values (`areas`). On horizontal bars they run vertically.
+
+<ComponentPreview name="bar-chart/references" />
+
+## References on dates {/* #references-dates */}
+
+With dates as the categories, an area takes a date for each end and covers whole bars.
+
+<ComponentPreview name="bar-chart/references-dates" />
+
+## Negative values {/* #negative */}
+
+Bars with a negative value run the other way from zero. `grid.emphasis` with `[0]` draws a line at zero.
+
+<ComponentPreview name="bar-chart/negative" />
+
+## Ranges {/* #range */}
+
+Give a series a `baseKey` and each bar floats from that value to its own.
+
+<ComponentPreview name="bar-chart/range" />
+
+## Whiskers {/* #whisker */}
+
+`whisker` draws a line with a cap at each end on every bar: an error bar or an interval.
+
+<ComponentPreview name="bar-chart/whisker" />
+
+## Ticks {/* #ticks */}
+
+`ticks` marks a value on each bar with a line across it, such as a median or a target.
+
+<ComponentPreview name="bar-chart/ticks" />
+
+## Loading {/* #loading */}
+
+`loading` shows bars of seeded heights in place of the real ones, seen only where a tilted band of light passes over them, and tells a screen reader the chart is busy. `BarChartLoading` is the same with no data, for a chart that has nothing to say until the data arrives.
+
+<ComponentPreview name="bar-chart/loading" />
+
+## Showcase {/* #showcase */}
+
+Two series from the palette, one with a gradient, a band for the category in use, figures in the bars and a dashed line for a target.
+
+<ComponentPreview name="bar-chart/showcase" />
+
+## Horizontal {/* #horizontal */}
+
+`orientation="horizontal"` runs the bars toward the end edge, which suits long names. Up and Down move between bars.
+
+<ComponentPreview name="bar-chart/horizontal" />
+
+## Stacked {/* #stacked */}
+
+`stacked` piles the series into one bar for each category, and `stackGap` leaves a space between the segments.
+
+<ComponentPreview name="bar-chart/stacked" />
+
+## A color for each bar {/* #colors */}
+
+`colorKey` names a key of each row that holds the color of its bar.
+
+<ComponentPreview name="bar-chart/colors" />
+
+## Palette {/* #palette */}
+
+The color of a series comes from the first of these that is set:
+
+1. its own `color`, any CSS color or `chart-1` to `chart-5`;
+2. the `colors` of the chart, your own list by the place of the series;
+3. the chart's `palette`. By default, `theme`, the chart colors of the theme, so a base or an accent you chose colors the chart;
+4. in every case, `--ok-series-1` to `--ok-series-5` in CSS in front of the palette colors, to change one for a page or a chart.
+
+`palette` is `theme`, `default` (indigo, amber, teal, rose and violet), `ocean` (blues and cyans), `sunset` (reds, oranges and magentas), `grove` (greens and olives) or `monochrome` (the text color and steps of it). The first series takes the first color, the sixth starts over.
+
+<ComponentPreview name="bar-chart/palette" />
+
+## In a Card {/* #in-card */}
+
+The chart has no background, border or padding of its own, so it takes the page or the Card it sits on. In a Card, the header and the chart share one background and one padding.
+
+<ComponentPreview name="bar-chart/in-card" />
+
+## Surface {/* #surface */}
+
+`surface` gives the chart the look of a Card by itself: a background, a border, round corners and padding, in the look of the page's fields, outline, soft or bare. Use it when the chart stands on a page with nothing around it.
+
+<ComponentPreview name="bar-chart/surface" />
+
+## Legend {/* #legend */}
+
+The legend is a toggle for each series. Press one to take its series out of the chart, and the bars and the axis move to fit. Pointing at one brings its series forward, and the last one shown cannot be turned off.
+
+<ComponentPreview name="bar-chart/legend" />
+
+## Value labels {/* #labels */}
+
+`valueLabels` writes the figures in the bars. The text turns when it only fits turned, and hides when it fits neither way.
+
+<ComponentPreview name="bar-chart/labels" />
+
+## Labels outside the bars {/* #labels-outside */}
+
+`position: "outside"` writes each figure past the value end of its bar.
+
+<ComponentPreview name="bar-chart/labels-outside" />
+
+## Squares {/* #squares */}
+
+`variant="squares"` cuts each bar into squares. `track` draws a faint column behind, and `squareFit` makes a column exactly as long as its bar.
+
+<ComponentPreview name="bar-chart/squares" />
+
+## Box plot {/* #box-plot */}
+
+A box plot is a Bar Chart with a range for the box, a tick for the median and a whisker with outliers. `boxPlotData` works those out of the raw values.
+
+<ComponentPreview name="bar-chart/box-plot" />
+
+## Waterfall {/* #waterfall */}
+
+A waterfall floats each step from where the last one ended. `waterfallData` works the starts and ends out and colors a rise, a fall and a total.
+
+<ComponentPreview name="bar-chart/waterfall" />
+
+## Horizontal waterfall {/* #waterfall-horizontal */}
+
+The same waterfall run toward the end edge.
+
+<ComponentPreview name="bar-chart/waterfall-horizontal" />
+
+## Patterns {/* #patterns */}
+
+`pattern` draws a pattern over a series, so the series can be told apart without color.
+
+<ComponentPreview name="bar-chart/patterns" />
+
+## Dither {/* #dither */}
+
+`dither` fills a bar with dots that are solid at the value end and break up toward the base.
+
+<ComponentPreview name="bar-chart/dither" />
+
+## Outline {/* #outline */}
+
+`outline` on a series draws a line just inside the edge of each bar, so a pattern or a soft fill keeps a clear edge. It takes a width, or a width and a color.
+
+<ComponentPreview name="bar-chart/outline" />
+
+## Depth {/* #depth */}
+
+`depth` draws vertical bars as solid blocks with a side and a top.
+
+<ComponentPreview name="bar-chart/depth" />
+
+## Depth with a pulse {/* #depth-pulse */}
+
+`depth` takes options: `ground` sets how dark the shadow under each block is, and `pulse` names a row to run a slow sweep of light up, such as the month that is still going. `paused` holds it still. The sweep does not run for people who ask for less motion.
+
+<ComponentPreview name="bar-chart/depth-pulse" />
+
+## Caps {/* #caps */}
+
+`cap` sets how round the value end of a bar is.
+
+<ComponentPreview name="bar-chart/caps" />
+
+## Fade {/* #fade */}
+
+`animation="fade"` shows the bars instead of raising them.
+
+<ComponentPreview name="bar-chart/fade" />
+
+## Stagger and duration {/* #stagger */}
+
+`duration` is how long a bar takes to grow, and `stagger` is the wait between one bar and the next, both in milliseconds. `stagger={0}` raises them together.
+
+<ComponentPreview name="bar-chart/stagger" />
+
+## Areas {/* #areas */}
+
+`areas` shades a band across the plot: between two values, between two categories, or both at once. Each takes a label, and its edges can be dashed.
+
+<ComponentPreview name="bar-chart/areas" />
+
+## Trend line {/* #trend */}
+
+`trend` draws the least-squares line through the bars of a series, over them, and fades it in once they have landed. Its `style` is `dashed` by default, `solid` or `gradient`, and `fade` thins its ends.
+
+<ComponentPreview name="bar-chart/trend" />
+
+## Grid and axes {/* #grid */}
+
+`grid` takes lines between the categories as well as at the values, and a stronger line at the values you name. `axes` caps how many category names are written, by the width of the chart, and how many figures the value axis has.
+
+<ComponentPreview name="bar-chart/grid" />
+
+## Crosshair {/* #crosshair */}
+
+`crosshair` draws a line through the active category, behind the bars. It glides between them on a spring and fades out when the pointer leaves.
+
+<ComponentPreview name="bar-chart/crosshair" />
+
+## Focus {/* #focus */}
+
+`inactiveOpacity` sets how far the other bars step back while one is active.
+
+<ComponentPreview name="bar-chart/focus" />
+
+## Tooltip {/* #tooltip */}
+
+`tooltip` takes a function to write what the label says. It is given the row, the category and the figures of each series.
+
+<ComponentPreview name="bar-chart/tooltip" />
+
+## Updating data {/* #update */}
+
+When the data changes, the bars and the axis move together from where they were to where they go, and the figures count to their new values. A bar is the same bar by its category, so sorting slides the bars into their new places, and a bar that was not there grows in on its own. A change of size or direction is not eased, so resizing follows the window. Nothing moves for people who ask for less motion.
+
+<ComponentPreview name="bar-chart/update" />
+
+## Empty {/* #empty */}
+
+With no rows the chart says there is no data.
+
+<ComponentPreview name="bar-chart/empty" />
+
+## Without axes {/* #no-axes */}
+
+`axes={false}` and `grid={false}` leave only the bars, for a small chart in a card.
+
+<ComponentPreview name="bar-chart/no-axes" />
+
+## Controlled {/* #controlled */}
+
+`activeIndex` and `onActiveChange` let you drive the active bar yourself, for instance to show its figures beside the chart.
+
+<ComponentPreview name="bar-chart/controlled" />
+
+## Accessibility {/* #accessibility */}
+
+- A chart needs a name: `aria-label` or `aria-labelledby` is required, and a warning is logged in development without one. The drawing is hidden from a screen reader, which instead gets one line that sums the chart up and a table of every value, with the extra figures from `details` and a total when stacked.
+- The plot is one Tab stop. Left and Right move between bars in a vertical chart, in the direction of the page, and Up and Down in a horizontal one. Home and End jump to the ends and Escape leaves. Each bar is announced politely with its place and its values, and the tooltip follows the focus as it follows the pointer.
+- Value labels are for the eye only. The table has every value.
+- Touch uses pointer events: a tap shows a bar's label and it stays until the next tap.
+- The entrance, the movement of the data, the sweep of the loading state and the glide of the label do not run for people who ask for less motion.
+- The legend toggles are buttons with a pressed state, in the Tab order after the plot.
+- Color is not the only mark: `pattern` and `dither` tell series apart, and the legend names each one.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page a vertical chart runs from the right: the first bar is at the start edge, the value axis is at the start edge, the grid, the tooltip and the legend mirror, and the arrow that points toward the end edge moves to the next bar. In a horizontal chart the bars grow toward the left and the category names are at the right. Set `dir` to force a direction. Numbers are written in the language of the page, with Western digits.
+
+## FAQ {/* #faq */}
+
+### How do I show a range from a low value to a high one? {/* #faq-1 */}
+
+Give the series a baseKey, the key of the low value. Each bar then floats from that value to the value under the series key.
+
+### How do I make a box plot or a waterfall? {/* #faq-2 */}
+
+Both are examples built on Bar Chart. Run your rows through boxPlotData or waterfallData from the Bar Chart Core file, then pass the result to the chart with a whisker, a tick or a baseKey as the examples show.
+
+### How do I tell the series apart without color? {/* #faq-3 */}
+
+Give each series a pattern, or dither. Both are drawn in the bars and in the legend.
+
+### Can I stack bars? {/* #faq-4 */}
+
+Yes, with stacked. A stackGap leaves a space between the segments, and negative values pile down from zero. Squares and lollipops do not stack, and neither do ranges, whiskers and ticks.
+
+### Is it usable with a keyboard and a screen reader? {/* #faq-5 */}
+
+Yes. The plot is one Tab stop moved with the arrow keys, each bar is announced, and the whole chart is also available as a hidden table with a caption and a one-line summary.
+
+### How does it work in an Arabic page? {/* #faq-6 */}
+
+The chart reads the direction of the page. A vertical chart runs from the right edge, the axes and tooltip mirror, the arrows follow the screen, and numbers and dates are written in the language of the page.
+
+### How do I change the colors? {/* #faq-7 */}
+
+Pass color to a series: any CSS color, or chart-1 to chart-5 for the theme's chart colors. Pass colorKey to color each bar by a key of its row. Without them each series takes its place in the chart's `colors` or its palette, which reads in light and dark.
+
+### Can I animate the chart when the data changes? {/* #faq-8 */}
+
+Pass the new rows. The bars and the axis move together to the new values, and a sorted list slides each bar to its new place. Nothing is replayed, and nothing moves for people who ask for less motion.
+
+### Can a reader hide a series? {/* #faq-9 */}
+
+Yes. With two or more series the legend is a toggle for each, and pressing one takes its series out of the chart and the axis rescales to what is left.

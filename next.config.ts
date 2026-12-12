@@ -32,8 +32,18 @@ const config: NextConfig = {
   async redirects() {
     // The docs moved under /docs. The addresses they had before still answer, with the page's new
     // address: `/en/components/button` and its Markdown twin `/en/components/button.md`.
-    const sections = "installation|components|themes|foundation|corrections";
+    const sections = "installation|components|themes|foundation";
     return [
+      // The Corrections page was removed, at every address it had. Each answers with the docs home.
+      ...["/:locale(en|ar)/docs/corrections", "/:locale(en|ar)/corrections"].flatMap((source) => [
+        { source, destination: "/:locale/docs", permanent: true },
+        { source: `${source}.md`, destination: "/:locale/docs.md", permanent: true },
+      ]),
+      ...["/docs/corrections", "/corrections"].map((source) => ({
+        source,
+        destination: "/docs",
+        permanent: true,
+      })),
       // The theme generator became the Create page, at every address it ever had (before and after
       // the docs moved under /docs). The query comes along, and Create reads the generator's own
       // parameters (base, accent, hue, tint, color), so a shared link still opens its look.

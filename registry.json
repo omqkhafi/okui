@@ -2077,7 +2077,7 @@
       "name": "slider",
       "type": "registry:component",
       "title": "Slider",
-      "description": "A number or a range picked by dragging a thumb along a rail, in a default look and six more (inline, stepped, fluid, wave, bubble and ruler), with a press on the rail, arrow keys, Page Up and Down, Home and End: any number of thumbs that never pass each other, a vertical one, a value bubble, ticks and labels, step, large step and a minimum distance between thumbs, a thumb kept inside the rail, number formats in the language of the page, a commit callback, a controller, form submission and read-only and disabled states.",
+      "description": "A number or a range picked by dragging a thumb along a rail, in a default look and seven more (inline, stepped, fluid, wave, bubble, ruler and strip, a tall strip with the range hatched between two handles, as a chart's brush), with a press on the rail, arrow keys, Page Up and Down, Home and End: any number of thumbs that never pass each other, a vertical one, a value bubble, ticks and labels, step, large step and a minimum distance between thumbs, a thumb kept inside the rail, number formats in the language of the page, a commit callback, a controller, form submission and read-only and disabled states.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -2097,6 +2097,11 @@
           "path": "registry/okui/components/slider-styles.tsx",
           "type": "registry:component",
           "target": "components/okui/slider-styles.tsx"
+        },
+        {
+          "path": "registry/okui/components/slider-strip.tsx",
+          "type": "registry:component",
+          "target": "components/okui/slider-strip.tsx"
         }
       ]
     },
@@ -2374,6 +2379,347 @@
           "path": "registry/okui/lib/heat.ts",
           "type": "registry:lib",
           "target": "lib/okui/heat.ts"
+        }
+      ]
+    },
+    {
+      "name": "chart-fills",
+      "type": "registry:lib",
+      "title": "Chart fills",
+      "description": "What a chart can be filled with besides a flat color: thirty pattern presets, ordered Bayer dither for areas and bars, and the fade of a plot background. Plain data and functions with no DOM.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "files": [
+        {
+          "path": "registry/okui/lib/chart-fills.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/chart-fills.ts"
+        }
+      ]
+    },
+    {
+      "name": "patterns",
+      "type": "registry:component",
+      "title": "Patterns",
+      "description": "Pattern definitions for the series, bands and backgrounds of a chart: thirty presets of lines, grids, dashes, dots, circles and tiles in one color, and a tile of your own artwork. A pattern marks a series without color.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/chart-fills"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-patterns.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-patterns.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dither",
+      "type": "registry:component",
+      "title": "Dither",
+      "description": "A dither fill for any shape of a chart: ordered cells whose density ramps across it, like a gradient that breaks into pixels, flat, linear, radial or angular, one pattern for each color.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/chart-fills"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-dither.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-dither.tsx"
+        }
+      ]
+    },
+    {
+      "name": "background",
+      "type": "registry:component",
+      "title": "Background",
+      "description": "A pattern for the plot of a chart in place of a grid: any of the thirty presets, faded out at the edges, behind the series.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/chart", "@okui/patterns", "@okui/chart-fills"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-background.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-background.tsx"
+        }
+      ]
+    },
+    {
+      "name": "area-chart-core",
+      "type": "registry:lib",
+      "title": "Area chart core",
+      "description": "The logic of an area chart with no DOM: the edge of a stacked layer, the fades at the edges and the bottom of a fill, the split of a dashed tail and the layout of value labels.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/lib/area-chart-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/area-chart-core.ts"
+        }
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:component",
+      "title": "Area chart",
+      "description": "Values over a range as filled areas, with gradient, pattern or dither fills, a crosshair and tooltip, stacked and percent stacks, missing values, a dashed tail, markers, value labels, a loading state and a keyboard that moves one point at a time, mirrored in an Arabic page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart",
+        "@okui/chart-core",
+        "@okui/chart-fills",
+        "@okui/patterns",
+        "@okui/area-chart-core"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/area-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/area-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-core",
+      "type": "registry:lib",
+      "title": "Chart core",
+      "description": "The pure logic behind the charts: scales, ticks, number and date formatters, stacking, line and area paths, series colors, the motion of the charts (a spring for the pointer, a tween between two sets of data, tick marks that fade), and the direction helpers that make a chart run from the start edge to the end edge in a right-to-left page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["d3-array@3.2.5", "d3-scale@4.0.3", "d3-shape@3.2.1"],
+      "files": [
+        {
+          "path": "registry/okui/lib/chart-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/chart-core.ts"
+        },
+        {
+          "path": "registry/okui/lib/chart-motion.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/chart-motion.ts"
+        }
+      ],
+      "registryDependencies": ["@okui/foundation"]
+    },
+    {
+      "name": "chart",
+      "type": "registry:component",
+      "title": "Chart",
+      "description": "The shell the charts are built on: it measures itself, follows the page direction, turns data and registered series into scales, and gives every chart one tab stop moved with the arrow keys, a hidden data table, a live announcement, a loading and an empty state, and the parts a chart is made of: grid, axes, tooltip with crosshair and dots, and a legend of toggles.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation", "@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:component",
+      "title": "Line chart",
+      "description": "A line chart that runs from the start edge to the end edge of the page, in a left-to-right or a right-to-left one. Curves, several series, two y axes, gaps, a dashed tail, markers, a gradient and a glow, a hover highlight, drag selection, a loading state, a data table for screen readers and one tab stop moved with the arrow keys.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/chart", "@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/line-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart-core",
+      "type": "registry:lib",
+      "title": "Bar chart core",
+      "description": "The maths of a bar chart with no DOM: bands, grouped and stacked bars, ranges and negative values, where a bar sits in either direction of the page, the keys, value labels, squares, depth, whiskers, lollipops, and the box plot and waterfall helpers.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "files": [
+        {
+          "path": "registry/okui/lib/bar-chart-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/bar-chart-core.ts"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:component",
+      "title": "Bar chart",
+      "description": "Values across categories as vertical or horizontal bars: grouped, stacked with a gap, negative, floating ranges, a color for each bar, squares, lollipops, whiskers and ticks for box plots and error bars, waterfalls, patterns and dither, depth, value labels, a tooltip on pointer, touch and focus, a loading state, and one tab stop moved with the arrow keys, mirrored in an Arabic page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "motion@15.0.1",
+        "d3-scale@4.0.3",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart-core",
+        "@okui/chart-fills",
+        "@okui/patterns",
+        "@okui/bar-chart-core"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-selection",
+      "type": "registry:component",
+      "title": "Chart selection",
+      "description": "Shades and marks the range a selectable chart has selected: a faint stretch between the first and last selected point and a line at each end, mirrored in RTL.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/chart"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-selection.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-selection.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-reference",
+      "type": "registry:component",
+      "title": "Chart reference",
+      "description": "Shapes behind the series that mark a stretch of a chart: a range of values, a line at a value or a date, the weekends of a date axis (the language's own days) and a due date with a stretch that fades toward the end edge.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/chart", "@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-reference.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-reference.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-band",
+      "type": "registry:component",
+      "title": "Chart band",
+      "description": "Shades the range between two values in each row of a line chart, such as a minimum and a maximum, a confidence interval or Bollinger bands, and grows the y axis to hold both edges.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/chart", "@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-band.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-band.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-trend",
+      "type": "registry:component",
+      "title": "Chart trend line",
+      "description": "The least-squares trend line of one series of a chart, solid or dashed, from its first point to its last.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/chart", "@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-trend.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-trend.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-projection",
+      "type": "registry:component",
+      "title": "Chart projection",
+      "description": "A dotted forecast line past the last point of a line chart, with a dot where it ends, and a dot for the last value of any series.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart",
+        "@okui/line-chart",
+        "@okui/chart-core"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-projection.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-projection.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-annotations",
+      "type": "registry:component",
+      "title": "Chart annotations",
+      "description": "Notes on a chart: markers at dates that are buttons which name themselves, stack on the same date and show a title and description on hover and focus, and a callout tied to one point by a leader line.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart",
+        "@okui/chart-core",
+        "@okui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-annotations.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-annotations.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-brush",
+      "type": "registry:component",
+      "title": "Chart brush",
+      "description": "Picks the part of a chart that is shown on a strip of the whole series that is the control itself: the selection is hatched between two pill handles and what is outside it steps back. Drag a handle to resize, the selection to move it, or outside it to pick a new range. It runs from the start edge to the end edge and moves with the keyboard.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-brush.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-brush.tsx"
         }
       ]
     },

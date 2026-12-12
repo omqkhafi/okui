@@ -27,11 +27,11 @@ import * as React from "react";
 import { SPRING_GLIDE, SPRING_PANEL, SPRING_SNAP, SPRING_TILT } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
 
-// The six looks a slider can take beside its default one. Each keeps the UI SDK slider underneath:
+// The seven looks a slider can take beside its default one. Each keeps the UI SDK slider underneath:
 // the value, the keys, the form, the native range input a screen reader adjusts and the controller
 // are the SDK's, and each composes with the options of the slider itself (a range, a vertical
 // track, a size, marks, a bubble). What changes is what is drawn, and how a thumb answers a hand.
-type StyledVariant = "inline" | "stepped" | "fluid" | "wave" | "bubble" | "ruler";
+type StyledVariant = "inline" | "stepped" | "fluid" | "wave" | "bubble" | "ruler" | "strip";
 
 type SliderSize = "sm" | "default" | "lg";
 
@@ -181,7 +181,7 @@ function useLook({
   const decimals = decimalsOf(step > 0 ? step : 1);
   // Inline owns its stops, so the slider underneath takes values to the step's precision.
   const sdkStep = variant === "inline" ? 10 ** -decimals : step;
-  const gestures = variant === "inline" || variant === "ruler";
+  const gestures = variant === "inline" || variant === "ruler" || variant === "strip";
 
   const [own] = React.useState(() => createSliderController<Value>());
   const control = (controller as SliderController<Value> | undefined) ?? own;
@@ -342,6 +342,20 @@ const LOOK = {
       "data-[orientation=horizontal]:h-(--ok-slider-track) data-[orientation=horizontal]:w-full",
       "data-[orientation=vertical]:w-(--ok-slider-track) data-[orientation=vertical]:self-stretch",
     ),
+    track: "",
+    indicator: "",
+    thumb: "",
+  },
+  // The strip is drawn by `slider-strip.tsx`: the track is the strip, so the control only gives it a
+  // size and the focus is drawn on each handle. `--ok-slider-track` is its height.
+  strip: {
+    root: {
+      sm: "[--ok-slider-thumb:1rem] [--ok-slider-track:2.5rem]",
+      default: "[--ok-slider-thumb:1rem] [--ok-slider-track:4.5rem]",
+      lg: "[--ok-slider-thumb:1rem] [--ok-slider-track:6rem]",
+    },
+    control:
+      "relative h-(--ok-slider-track) w-full shrink-0 rounded-(--ok-radius-surface) outline-none data-readonly:cursor-default",
     track: "",
     indicator: "",
     thumb: "",
@@ -1362,5 +1376,18 @@ function LookBody(props: LookBodyProps) {
   return <Ruler {...props} />;
 }
 
-export { BubbleTip, LOOK, LookBody, LookMotion, StepBar, StepDots, useFormatter, useLook };
-export type { SliderSize, SliderStep, StyledVariant };
+export {
+  BubbleTip,
+  LOOK,
+  LookBody,
+  LookMotion,
+  StepBar,
+  StepDots,
+  clamp,
+  listOf,
+  percentOf,
+  snap,
+  useFormatter,
+  useLook,
+};
+export type { LookRun, SliderSize, SliderStep, StyledVariant };

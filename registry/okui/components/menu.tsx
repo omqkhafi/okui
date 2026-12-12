@@ -670,7 +670,7 @@ const PanelContext = React.createContext(false);
 // panel sliding in or out stays inside. The enter and exit are the popup's (a scale and a fade) over
 // --ok-dur-menu, which is 1ms under reduced motion.
 const NAV_VIEWPORT = [
-  "group/viewport ok-text pointer-events-auto m-0 box-border h-(--viewport-height) w-(--viewport-width) max-w-[calc(100vw-1rem)] origin-(--transform-origin) overflow-hidden rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover text-sm text-popover-foreground shadow-md outline-none",
+  "group/viewport ok-text pointer-events-auto m-0 box-border h-(--viewport-height) w-(--viewport-width) max-w-[calc(100vw-1rem)] origin-(--transform-origin) overflow-hidden rounded-(--ok-panel-radius) border border-(--ok-edge) bg-popover text-sm text-popover-foreground shadow-md outline-none",
   "[--ok-edge:var(--border-strong,var(--border))] [--panel-height:var(--available-height)]",
   "transition-[width,height,inset,opacity,scale] duration-(--ok-dur-menu) ease-out data-starting-style:scale-(--ok-popup-scale) data-starting-style:opacity-0 data-ending-style:scale-(--ok-popup-scale) data-ending-style:opacity-0",
 ].join(" ");
@@ -689,9 +689,14 @@ const NAV_PANEL_IN_VIEWPORT = [
 const NAV_PANEL_POPUP = "overflow-y-auto";
 
 // The lists of links in a panel are plain: the page's own list styles (a marker, a margin, a space
-// between items) stay out.
-const NAV_PAD =
-  "[--ok-menu-inset:2.125rem] [--ok-menu-pad:0.375rem] [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_li]:m-0";
+// between items) stay out. The panel's corner is --ok-panel-radius, and everything inside it that
+// draws a corner (a row, its hover and focus background, the gliding bar) takes --ok-row-radius, the
+// panel's minus the gap between them, which is --ok-menu-pad on every side, so the corners are
+// concentric whatever the shape and radius settings are. It never goes below zero.
+const NAV_PAD = [
+  "[--ok-menu-inset:2.125rem] [--ok-menu-pad:0.25rem] [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_li]:m-0",
+  "[--ok-panel-radius:var(--ok-radius-surface)] [--ok-row-radius:max(calc(var(--ok-panel-radius)_-_var(--ok-menu-pad)),0px)]",
+].join(" ");
 
 // The highlight of a row in a panel: the text color at a low strength over whatever the panel is.
 // Not `accent`, which is a fixed gray that is the panel's own ground in the soft look (the panel is
@@ -707,7 +712,7 @@ const NAV_HL = "[--nav-hl:color-mix(in_oklab,var(--foreground)_9%,transparent)]"
 // because the bar is pinned to the start edge. `data-instant` places it with no travel, as the
 // first placement after it has been hidden is, and `data-on` shows it.
 const NAV_GLIDE_BAR = [
-  "pointer-events-none absolute start-0 top-0 z-0 rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] bg-(--nav-hl) opacity-0",
+  "pointer-events-none absolute start-0 top-0 z-0 rounded-(--ok-row-radius) bg-(--nav-hl) opacity-0",
   "transition-[translate,width,height,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) data-instant:transition-[opacity] data-on:opacity-100 motion-reduce:hidden",
 ].join(" ");
 
@@ -732,13 +737,13 @@ const NAV_ITEM_BAR =
   "h-9 rounded-(--ok-radius-control) px-3 group-data-[orientation=vertical]/list:flex-1 group-data-[orientation=vertical]/list:justify-between";
 
 const NAV_ITEM_ROW = [
-  "relative min-h-8 flex-1 justify-between rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-1.5 [--ok-ring-offset:-3px]",
+  "relative min-h-8 flex-1 justify-between rounded-(--ok-row-radius) px-2.5 py-1.5 [--ok-ring-offset:-3px]",
   "hover:bg-[var(--nav-row-hover,var(--nav-hl))] hover:text-foreground focus-visible:bg-[var(--nav-row-hover,var(--nav-hl))] data-open:bg-(--nav-hl) data-open:text-foreground",
 ].join(" ");
 
 // A link in a panel: a row with a title and, under it, a hint. A link with an icon puts it first.
 const NAV_LINK = [
-  "ok-text flex items-center gap-2 rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-2 text-sm leading-snug font-medium text-popover-foreground no-underline outline-none select-none ok-focus-ring [--ok-ring-color:var(--foreground)] [--ok-ring-offset:-3px] forced-colors:[--ok-ring-color:Highlight]",
+  "ok-text flex items-center gap-2 rounded-(--ok-row-radius) px-2.5 py-2 text-sm leading-snug font-medium text-popover-foreground no-underline outline-none select-none ok-focus-ring [--ok-ring-color:var(--foreground)] [--ok-ring-offset:-3px] forced-colors:[--ok-ring-color:Highlight]",
   "relative hover:bg-[var(--nav-row-hover,var(--nav-hl))] focus-visible:bg-[var(--nav-row-hover,var(--nav-hl))] data-current:bg-[color-mix(in_oklab,var(--nav-hl)_55%,transparent)]",
   "[&:has([data-slot=hint])]:flex-col [&:has([data-slot=hint])]:items-start [&:has([data-slot=hint])]:gap-0.5",
   "group-data-has-icons/panel:[&:not([data-has-icon])]:ps-(--ok-menu-inset)",

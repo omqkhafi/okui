@@ -696,6 +696,26 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
     expect(arrow).toContain("transition-[transform,color]");
   });
 
+  test("the corners inside a panel are the panel's minus the gap, on every side, and never below zero", () => {
+    const html = server(nav({ defaultValue: "guides" }));
+    const viewport = classesOf(tag(html, "navigation-menu-viewport"));
+    expect(viewport).toContain("rounded-(--ok-panel-radius)");
+    expect(viewport).toContain("[--ok-panel-radius:var(--ok-radius-surface)]");
+    expect(viewport).toContain(
+      "[--ok-row-radius:max(calc(var(--ok-panel-radius)_-_var(--ok-menu-pad)),0px)]",
+    );
+    expect(viewport).toContain("[--ok-menu-pad:0.25rem]");
+    // The bar, a link and a nested trigger take the one variable, not a radius of their own.
+    expect(classesOf(tag(html, "navigation-menu-glide-bar"))).toContain(
+      "rounded-(--ok-row-radius)",
+    );
+    expect(html.match(/<a[^>]*href="\/docs"[^>]*>/)![0]).toContain("rounded-(--ok-row-radius)");
+    const navSource = source.slice(source.indexOf("// A NavigationMenu is the other kind of menu"));
+    expect(navSource).not.toMatch(
+      /rounded-\[calc\(var\(--ok-radius-surface\)-var\(--ok-menu-pad\)\)\]/,
+    );
+  });
+
   test("a link at the top of the bar is not a row of a panel", () => {
     const html = server(nav());
     const top = html.match(/<a[^>]*href="\/docs\/components"[^>]*>/)![0];

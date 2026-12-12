@@ -159,7 +159,7 @@ export function mdxComponents(page: Page) {
       <CodeBlock {...props} locale={locale} />
     ),
     ComponentPreview: ({ name }: { name: string; option?: string; group?: string }) => (
-      <ComponentPreview name={name} locale={locale} />
+      <ComponentPreview name={name} locale={locale} subject={page.title} />
     ),
     InstallBlock: (props: Omit<ComponentProps<typeof InstallBlock>, "locale">) => (
       <InstallBlock {...props} locale={locale} />

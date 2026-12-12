@@ -7,7 +7,7 @@ import { DURATION_MS, EASE_OUT, STAGGER_MAX_MS, STAGGER_STEP_MS } from "@/lib/ok
  * "this control has a `press`" and not "scale it to 0.97 over 120 ms", so every control that has one
  * feels the same, and a change to a token retimes all of them.
  *
- * The page for it is Foundation, Micro interactions. This file is the data behind that page and
+ * The page for it is Foundation, Reactions. This file is the data behind that page and
  * behind the tests, so what is written there is what ships.
  */
 

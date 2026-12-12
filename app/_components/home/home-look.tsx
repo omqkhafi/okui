@@ -20,6 +20,8 @@ export function HomeLook({ children }: { children: ReactNode }) {
   return (
     <div
       className="site-look"
+      data-pv="shape colors variant radius"
+      suppressHydrationWarning
       data-ok-shape={settings.shape}
       data-ok-colors={hasCustomColors(settings) ? "" : undefined}
       data-look-variant={settings.variant}

@@ -3,7 +3,7 @@
 import { SITE_URL } from "../../app/_lib/site";
 
 // Libraries the brief forbids naming in anything generated. Radix and Base UI are not here on
-// purpose: the corrections page has to say that OKUI is built on UI SDK and not on them.
+// purpose: a page may say that OKUI is built on UI SDK and not on them.
 export const FORBIDDEN_NAMES = [
   "Material UI",
   "MUI",

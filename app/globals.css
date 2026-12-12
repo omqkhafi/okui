@@ -267,11 +267,169 @@
       display: flex;
     }
   }
+  /* The item of the bar the reader is in is the strongest surface of the header: the far end of the
+     scale in each mode, darker than the dark header and whiter than the light one, with a hairline
+     of the text color so its edge reads where the fill and the header are close (see WITHIN in
+     nav-links.tsx). The two variables are the whole of it; the component names no color. */
+  .site-nav {
+    --nav-active-fill: color-mix(in oklab, var(--card), white);
+    --nav-active-ring: color-mix(in oklab, var(--foreground) 16%, transparent);
+  }
+  .dark .site-nav {
+    --nav-active-fill: color-mix(in oklab, var(--background) 25%, black);
+    --nav-active-ring: color-mix(in oklab, var(--foreground) 22%, transparent);
+  }
   .site-actions {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-inline-start: auto;
+  }
+  /* A visitor whose stored look is not the default (the head script sets data-pv-stale): the field
+     variant and the focus ring come from React, so the examples cannot be drawn in the stored look
+     until it has hydrated (data-pv-ready, set by SiteLook). Until then the stage shows a quiet
+     placeholder bar where the control will be, and the real example fades in once it is ready.
+     The box, its shape, radius and colors are already the stored ones, so nothing moves. If
+     hydration is slow or never comes, the animations below reveal the example as drawn (the default
+     look) after 4 seconds: an empty box is never left behind. */
+  .stage-loading {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    display: none;
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-loading {
+    display: block;
+  }
+  /* The status line: four sentences stacked in one place, each visible for a quarter of a 6.4 s
+     loop (1.6 s each) and rolling up out of the way for the next. Reduced motion keeps the first. */
+  .stage-line {
+    display: none;
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-line {
+    display: block;
+    position: absolute;
+    inset-inline: 0.5rem;
+    inset-block-start: calc(50% + 1.5rem);
+    block-size: 1.25rem;
+    overflow: hidden;
+    text-align: center;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    pointer-events: none;
+    z-index: 1;
+    animation: pv-gone 0s 4s forwards;
+  }
+  .stage-look::after {
+    content: attr(data-look);
+  }
+  .stage-line > span {
+    position: absolute;
+    inset-inline: 0;
+    opacity: 0;
+    animation: pv-roll 6.4s ease-in-out infinite backwards;
+  }
+  .stage-line > span:nth-child(2) {
+    animation-delay: 1.6s;
+  }
+  .stage-line > span:nth-child(3) {
+    animation-delay: 3.2s;
+  }
+  .stage-line > span:nth-child(4) {
+    animation-delay: 4.8s;
+  }
+  @keyframes pv-roll {
+    0% {
+      opacity: 0;
+      translate: 0 60%;
+    }
+    3%,
+    22% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    25%,
+    100% {
+      opacity: 0;
+      translate: 0 -60%;
+    }
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-canvas > * {
+    visibility: hidden;
+    animation: pv-reveal 0s 4s forwards;
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-canvas::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(50% - 0.5rem);
+    inset-inline: 0;
+    margin-inline: auto;
+    translate: 0 -50%;
+    inline-size: min(9rem, 60%);
+    block-size: 2.25rem;
+    border-radius: var(--ok-radius-control);
+    background: color-mix(in oklab, var(--foreground) 9%, transparent);
+    animation:
+      pv-pulse 1.2s ease-in-out infinite,
+      pv-gone 0s 4s forwards;
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-canvas[data-skeleton="pill"]::after {
+    inline-size: 2.75rem;
+    block-size: 1.5rem;
+    border-radius: 999px;
+  }
+  html[data-pv-stale]:not([data-pv-ready]) .stage-canvas[data-skeleton="list"]::after {
+    inline-size: min(14rem, 70%);
+    block-size: 4.25rem;
+    border-radius: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--foreground) 9%, transparent) 0 1rem,
+      transparent 1rem 1.625rem
+    );
+    mask: linear-gradient(#000 0 0);
+  }
+  html[data-pv-stale][data-pv-ready] .stage-canvas > * {
+    animation: pv-in 120ms var(--ok-ease-out);
+  }
+  @keyframes pv-reveal {
+    to {
+      visibility: visible;
+    }
+  }
+  @keyframes pv-gone {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes pv-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes pv-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-pv-stale]:not([data-pv-ready]) .stage-canvas::after {
+      animation: pv-gone 0s 4s forwards;
+    }
+    .stage-line > span {
+      animation: none;
+    }
+    .stage-line > span:first-child {
+      opacity: 1;
+    }
+    html[data-pv-stale][data-pv-ready] .stage-canvas > * {
+      animation: none;
+    }
   }
   .site-tools {
     display: flex;
@@ -1586,6 +1744,26 @@
     color: var(--muted-foreground);
     cursor: pointer;
   }
+  /* The colors toggle of a chart stage: the size and the resting look of the other tools. Pressed
+     (Custom) is the accent fill with the strong edge, as a pressed Toggle is. */
+  .stage-tool-toggle {
+    inline-size: 2rem;
+    block-size: 2rem;
+    min-inline-size: 2rem;
+    padding: 0;
+    /* The Toggle's own utilities are in a later layer, so the stage's colors need to insist. */
+    background: color-mix(in oklab, var(--background) 70%, transparent) !important;
+    color: var(--muted-foreground) !important;
+  }
+  .stage-tool-toggle:hover {
+    background: var(--accent) !important;
+    color: var(--foreground) !important;
+  }
+  .stage-tool-toggle[data-pressed] {
+    background: var(--accent) !important;
+    color: var(--accent-foreground) !important;
+    box-shadow: inset 0 0 0 1px var(--border-strong, var(--border));
+  }
   .stage-tool:hover {
     background: var(--accent);
     color: var(--foreground);
@@ -2134,14 +2312,26 @@
     border-radius: var(--ok-radius-surface);
     min-block-size: 20rem;
     padding: 3rem 1.5rem;
-    background-color: var(--background);
-    background-image: radial-gradient(
-      circle at 1px 1px,
-      color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
-      transparent 0
-    );
-    background-size: 20px 20px;
+    /* A solid ground, the same as the source panel below it. */
+    background: var(--background);
     color: var(--foreground);
+  }
+  /* The System | Custom switch of a chart preview: the series colors the chart reads (`--ok-series-N`),
+     set on the canvas. System is the theme's chart colors and Custom the colorful `default` palette;
+     tests/unit/chart-preview-colors.test.ts keeps both equal to chart-core's tables. */
+  .stage-canvas[data-chart-colors="system"] {
+    --ok-series-1: color-mix(in oklab, var(--chart-1) 62%, var(--foreground));
+    --ok-series-2: color-mix(in oklab, var(--chart-2) 66%, var(--foreground));
+    --ok-series-3: color-mix(in oklab, var(--chart-3) 74%, var(--foreground));
+    --ok-series-4: color-mix(in oklab, var(--chart-4) 74%, var(--foreground));
+    --ok-series-5: color-mix(in oklab, var(--chart-5) 62%, var(--foreground));
+  }
+  .stage-canvas[data-chart-colors="custom"] {
+    --ok-series-1: oklch(0.55 0.2 277);
+    --ok-series-2: oklch(0.66 0.125 75);
+    --ok-series-3: oklch(0.6 0.105 185);
+    --ok-series-4: oklch(0.6 0.2 15);
+    --ok-series-5: oklch(0.56 0.2 305);
   }
   /* A Field, a group of them or a form is full width by design. In the preview it takes a readable
      width and sits in the middle, like the examples that set their own max width. */

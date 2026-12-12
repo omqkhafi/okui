@@ -188,10 +188,11 @@ const HEAD = [
   MORPH,
 ].join(" ");
 
-// The gliding highlight: one bar that moves between the rows. It sits in the list and scrolls with
+// The gliding highlight: one bar that moves between the rows. Its corner is the popup's minus the 0.25rem
+// of the list around it, so the two are concentric. It sits in the list and scrolls with
 // it, and its first placement has no transition so it does not slide in from the top.
 const GLIDE =
-  "pointer-events-none absolute inset-x-1 top-0 rounded-(--ok-radius-control-sm) bg-accent opacity-0 transition-[transform,height,opacity] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-instant:transition-none data-on:opacity-100 group-data-[variant=soft]/popup:bg-foreground/10";
+  "pointer-events-none absolute inset-x-1 top-0 rounded-(--m-row-r) bg-accent opacity-0 transition-[transform,height,opacity] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-instant:transition-none data-on:opacity-100 group-data-[variant=soft]/popup:bg-foreground/10";
 
 // A row: the highlight is the glide, so the row itself stays clear. The list has 0.25rem around it,
 // so the text lines up with the header's.
@@ -199,7 +200,7 @@ const ROW =
   "data-highlighted:bg-transparent group-data-[variant=soft]/popup:data-highlighted:bg-transparent relative z-10 px-[calc(var(--morph-pad)-0.1875rem)]";
 
 const LIST =
-  "relative min-h-0 overflow-y-auto overscroll-contain p-1 max-h-[min(var(--morph-list,18.5rem),calc(var(--available-height)-var(--morph-head)))] group-data-[presentation=sheet]/popup:max-h-none";
+  "[--m-row-r:max(calc(var(--m-r)_-_0.25rem),0px)] relative min-h-0 overflow-y-auto overscroll-contain p-1 max-h-[min(var(--morph-list,18.5rem),calc(var(--available-height)-var(--morph-head)))] group-data-[presentation=sheet]/popup:max-h-none";
 
 // ---------------------------------------------------------------------------------------------
 // The parts that are drawn for you.

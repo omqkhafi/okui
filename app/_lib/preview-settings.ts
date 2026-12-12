@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-import { useSyncExternalStore } from "react";
+import { useContext, useSyncExternalStore } from "react";
+
+import { lookCookie, parseLookCode } from "./look-cookie";
+import { ServerLookContext } from "./server-look-context";
 
 import {
   PREVIEW_ACCENTS,
@@ -7,23 +10,29 @@ import {
   type PreviewAccent,
   type PreviewBase,
 } from "./preview-colors";
+import {
+  DEFAULT_LOOK_NAMES,
+  FIELD_VARIANTS,
+  HEX_COLOR,
+  PREVIEW_KEY,
+  RADIUS_REM,
+  TINT_MAX,
+} from "./preview-options";
 import type { Theme } from "./theme";
 
+export { FIELD_VARIANTS, HEX_COLOR, PREVIEW_KEY, RADIUS_REM, TINT_MAX };
+
 export type FieldVariant = "outline" | "soft" | "bare";
-export const FIELD_VARIANTS: readonly FieldVariant[] = ["outline", "soft", "bare"];
 
 export type Dir = "ltr" | "rtl";
 export type Shape = "sharp" | "rounded" | "pill";
 // The radius levels, named, with the value each gives `--ok-radius` in rem: the base every other
 // radius derives from. The component radii scale from it by size, so no level is a pixel count.
-export const RADIUS_REM = { small: 0.375, medium: 0.5, large: 0.75, xlarge: 1 } as const;
 export type Radius = keyof typeof RADIUS_REM;
 export type { PreviewAccent, PreviewBase };
 export const RADII = Object.keys(RADIUS_REM) as Radius[];
 
 export type CustomTint = { hue: number; chroma: number };
-export const TINT_MAX = { hue: 360, chroma: 0.04 } as const;
-export const HEX_COLOR = /^#[\da-f]{6}$/;
 
 /** How every live example on the site looks. `null` means "follow the page". */
 export type PreviewSettings = {
@@ -48,22 +57,22 @@ export type PreviewSettings = {
   ring: boolean;
 };
 
-export const DEFAULT_RADIUS: Radius = "medium";
+export const DEFAULT_RADIUS: Radius = DEFAULT_LOOK_NAMES.radius;
 export const DEFAULT_SETTINGS: PreviewSettings = {
   dir: null,
   dirLocale: null,
   theme: null,
-  shape: "rounded",
+  shape: DEFAULT_LOOK_NAMES.shape,
   radius: DEFAULT_RADIUS,
-  base: "neutral",
+  base: DEFAULT_LOOK_NAMES.base,
   accent: null,
   tint: null,
   color: null,
-  variant: "outline",
+  variant: DEFAULT_LOOK_NAMES.variant,
   ring: false,
 };
 
-const KEY = "ok-preview-settings";
+const KEY = PREVIEW_KEY;
 const listeners = new Set<() => void>();
 let state: PreviewSettings | undefined;
 
@@ -142,12 +151,31 @@ function subscribe(listener: () => void) {
   };
 }
 
-/** The server snapshot is the defaults; the stored choice arrives on hydration. */
+const served = new Map<string, PreviewSettings>();
+
+// The defaults, with the variant and the focus ring the server drew this page with (`ServerLook`).
+function servedSettings(code: string | null): PreviewSettings {
+  const look = parseLookCode(code);
+  if (!look) return DEFAULT_SETTINGS;
+  let settings = served.get(look);
+  if (!settings) {
+    const [variant, ring] = look.split(".");
+    settings = { ...DEFAULT_SETTINGS, variant: variant as FieldVariant, ring: ring === "1" };
+    served.set(look, settings);
+  }
+  return settings;
+}
+
+/**
+ * The server snapshot is the defaults, or the look the server drew the page in when it knows the
+ * reader's (a cookie, see look-cookie.ts); the stored choice arrives on hydration otherwise.
+ */
 export function usePreviewSettings(): PreviewSettings {
+  const look = useContext(ServerLookContext);
   return useSyncExternalStore(
     subscribe,
     () => (state ??= load()),
-    () => DEFAULT_SETTINGS,
+    () => servedSettings(look),
   );
 }
 
@@ -158,6 +186,8 @@ export function setPreviewSettings(patch: Partial<PreviewSettings>) {
   } catch {
     // Storage can be blocked; the choice still applies until the next load.
   }
+  // The server draws the variant and the focus ring, so it has to hear of them (look-cookie.ts).
+  document.cookie = lookCookie(state.variant, state.ring);
   emit();
 }
 

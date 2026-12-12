@@ -5,6 +5,7 @@ import {
   ArrowDown01Icon,
   ArrowShrink02Icon,
   FullScreenIcon,
+  PaintBoardIcon,
   RefreshIcon,
 } from "@hugeicons/core-free-icons";
 import {
@@ -19,11 +20,14 @@ import {
 import { flushSync } from "react-dom";
 
 import { Icon } from "@/components/okui/icon";
+import { Toggle } from "@/components/okui/toggle";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { FieldLookProvider } from "@/hooks/okui/use-field-look";
 
 import { DURATION_MS, EASE_DRAWER } from "@/lib/okui/motion";
 
 import { DIRECTION, type Locale } from "../../_lib/locale";
+import { LOOK_TOKEN, loadingSteps } from "../../_lib/loading-steps";
 import { siteMessages } from "../../_lib/messages";
 import { formatOutcome, JsonText, OutcomeContext } from "./outcome";
 import {
@@ -53,6 +57,65 @@ function originFrame(box: DOMRect, radius: number): Keyframe {
 }
 const FULL_FRAME: Keyframe = { transform: "none", clipPath: "inset(0px round 0px)" };
 
+// One line of status under the placeholder, rolling through a few sentences about the component and
+// the stored look. Drawn by CSS alone (see `.stage-line` in globals.css), so it runs before React is
+// there; screen readers get the one "Loading example" status beside it instead. The body script
+// writes the look's words into the `data-look` attribute of the `data-pv="look"` node, which CSS draws
+// (an attribute, not text, so React finds the markup it rendered).
+// System or custom colors of a chart example: two states, so one toggle in the corner group of the
+// stage. Custom is the example's own and the default, so the toggle rests unpressed; pressed means
+// system colors. The tooltip says what a press does.
+function ColorsToggle({
+  label,
+  tip,
+  pressed,
+  onPressedChange,
+}: {
+  label: string;
+  tip: string;
+  pressed: boolean;
+  onPressedChange: (pressed: boolean) => void;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Toggle
+            aria-label={label}
+            pressed={pressed}
+            onPressedChange={onPressedChange}
+            className="stage-tool-toggle"
+          />
+        }
+      >
+        <Icon icon={PaintBoardIcon} size={18} />
+      </TooltipTrigger>
+      <TooltipContent>{tip}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+function LoadingLine({ locale, subject }: { locale: Locale; subject: string }) {
+  return (
+    <span className="stage-line" aria-hidden="true">
+      {loadingSteps(locale, subject).map((step) => {
+        const [before, after] = step.split(LOOK_TOKEN);
+        return (
+          <span key={step}>
+            {before}
+            {after !== undefined ? (
+              <>
+                <bdi className="stage-look" data-pv="look" suppressHydrationWarning />
+                {after}
+              </>
+            ) : null}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 // The stage of a component page: the live example in a framed canvas with a reload and an expand
 // button in its corner, and its source in a panel below. Direction, color mode, shape and radius
 // come from the settings sheet in the header and apply to the canvas only, never to the page around
@@ -62,24 +125,36 @@ export function PreviewStage({
   preview,
   code,
   title,
+  subject,
+  skeleton,
   collapsible,
   outcome = false,
+  colorSwitch = false,
 }: {
   locale: Locale;
   preview: ReactNode;
   code: ReactNode;
   /** The file name shown above the source. */
   title: string;
+  /** The component's name, said in the sentences shown while the example loads. */
+  subject: string;
+  /** The shape of the placeholder drawn while the example loads. */
+  skeleton: "bar" | "pill" | "list";
   /** Whether the source is long enough to need the expand toggle. */
   collapsible: boolean;
   /** Whether the example reports its value, so the stage shows the Outcome block. */
   outcome?: boolean;
+  /** Shows the System | Custom switch of series colors, for a chart's first example. */
+  colorSwitch?: boolean;
 }) {
   const m = siteMessages[locale];
   const settings = usePreviewSettings();
   const { dir: storedDir, theme, shape, radius } = settings;
   const dir = storedDir ?? DIRECTION[locale];
   const [expanded, setExpanded] = useState(false);
+  // The colors of a chart example: the theme's own, or the colorful set. It starts on Custom, which
+  // is what the example sets.
+  const [chartColors, setChartColors] = useState<"system" | "custom">("custom");
   // The Outcome block starts closed; what the example reports is kept while it is.
   const [outcomeOpen, setOutcomeOpen] = useState(false);
   // The source panel starts open and can be folded to its bar.
@@ -167,10 +242,14 @@ export function PreviewStage({
 
   const canvas = {
     dir,
+    "data-pv": "shape radius colors scope dir mode",
+    suppressHydrationWarning: true,
+    "data-skeleton": skeleton,
     "data-ok-shape": shape,
     "data-ok-colors": hasCustomColors(settings) ? "" : undefined,
     // A canvas with colors of its own casts its shadows in their ink.
     "data-ok-scope": hasCustomColors(settings) ? "" : undefined,
+    "data-chart-colors": colorSwitch ? chartColors : undefined,
     style:
       radius === DEFAULT_RADIUS
         ? undefined
@@ -181,7 +260,11 @@ export function PreviewStage({
   return (
     <OutcomeContext value={report}>
       <div className="stage">
-        <div className="stage-frame">
+        <div className="stage-frame" data-pv="busy" suppressHydrationWarning>
+          <span className="stage-loading" role="status">
+            {m.loadingExample}
+          </span>
+          <LoadingLine locale={locale} subject={subject} />
           <div ref={canvasRef} data-testid="preview" {...canvas}>
             <Fragment key={run}>
               <FieldLookProvider variant={settings.variant} focusRing={settings.ring}>
@@ -190,6 +273,14 @@ export function PreviewStage({
             </Fragment>
           </div>
           <div className="stage-tools">
+            {colorSwitch ? (
+              <ColorsToggle
+                label={m.chartColors}
+                tip={chartColors === "system" ? m.chartColorsBack : m.chartColorsUse}
+                pressed={chartColors === "system"}
+                onPressedChange={(on) => setChartColors(on ? "system" : "custom")}
+              />
+            ) : null}
             {replayable ? (
               <button
                 type="button"
@@ -198,6 +289,7 @@ export function PreviewStage({
                 title={m.reloadExample}
                 onClick={() => {
                   setReplayable(false);
+                  setChartColors("custom");
                   setRun((value) => value + 1);
                 }}
               >
@@ -241,13 +333,24 @@ export function PreviewStage({
             </div>
           ) : null}
           <div className="stage-tools">
+            {colorSwitch ? (
+              <ColorsToggle
+                label={m.chartColors}
+                tip={chartColors === "system" ? m.chartColorsBack : m.chartColorsUse}
+                pressed={chartColors === "system"}
+                onPressedChange={(on) => setChartColors(on ? "system" : "custom")}
+              />
+            ) : null}
             {replayable ? (
               <button
                 type="button"
                 className="stage-tool ok-focus-ring ok-press"
                 aria-label={m.reloadExample}
                 title={m.reloadExample}
-                onClick={() => setFullRun((value) => value + 1)}
+                onClick={() => {
+                  setChartColors("custom");
+                  setFullRun((value) => value + 1);
+                }}
               >
                 <Icon icon={RefreshIcon} size={18} />
               </button>

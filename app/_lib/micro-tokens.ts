@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Server only: reads foundation.css, the one place the tokens of the Micro interactions and Morph
+// Server only: reads foundation.css, the one place the tokens of the Reactions and Morph
 // pages are written.
 import { foundationSource } from "./shadows";
 

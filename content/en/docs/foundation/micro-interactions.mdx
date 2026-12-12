@@ -1,6 +1,5 @@
 ---
-title: Micro interactions
-nav: Micro interactions
+title: Reactions
 description: Fourteen small answers an interface gives to a touch, each with one name, one length and one curve.
 kind: doc
 group: introduction
@@ -16,11 +15,11 @@ related:
   - /docs/components/switch
 ---
 
-A micro interaction is the answer a control gives in the moment after a hand has touched it: it sank, it ticked, it turned, it said that it worked. It is small and it is quick, and a person who has it does not notice it. A person who does not have it notices that something is off. [Motion principles](/docs/foundation/motion) says why OKUI moves and how long. This page is the vocabulary: fourteen names, so that a component says "this has a `press`" and not "scale it to 0.97 over 120 ms", and every control that has one feels like the others.
+A reaction is the answer a control gives in the moment after a hand has touched it: it sank, it ticked, it turned, it said that it worked. It is small and it is quick, and a person who has it does not notice it. A person who does not have it notices that something is off. [Motion principles](/docs/foundation/motion) says why OKUI moves and how long. This page is the vocabulary: fourteen names, so that a component says "this has a `press`" and not "scale it to 0.97 over 120 ms", and every control that has one feels like the others.
 
 ## What counts {/* #principle */}
 
-A micro interaction answers one action, plays once, and is over before a person would wait for it. Four rules decide whether something is one.
+A reaction answers one action, plays once, and is over before a person would wait for it. Four rules decide whether something is one.
 
 - **It follows the action.** It starts on the press, the change or the result, never on its own, and it is never on the first paint.
 - **It is between `100` and `300ms`.** A response under a tenth of a second is felt as part of the touch. Over a third it is watched. The only exceptions are two effects that play once and carry no choice: the shake of an error and the ripple.
@@ -43,14 +42,14 @@ Every card is a control that ships, or a plain element wearing the class it name
 
 ## Keeping them from fighting {/* #conflicts */}
 
-Most of the work in a micro interaction is deciding what it does not do. Each name has a rule that keeps it out of the way of the others.
+Most of the work in a reaction is deciding what it does not do. Each name has a rule that keeps it out of the way of the others.
 
 - **Each one owns a property.** `press` owns `transform`, `hover` owns `background-image`, `focus` owns `outline`, `success` owns the opacity of its own `::before`, and `error` owns `translate`. Two of them can play at once because they never write the same property, and a press on a hovered control is a sink over an overlay, not a fight.
 - **Hover is for pointers.** `ok-hover` is written inside `@media (hover: hover)`, so a touch screen has no hover that sticks to the last thing it touched.
 - **Focus is immediate.** The ring appears at once and is never eased, so a person on a keyboard never waits to see where they are.
 - **A blocked press answers lightly.** A press on a disabled or read-only control plays `ok-nudge`, a two pixel shake, and changes nothing. It has no ripple, no sink and no sound.
 - **A new play replaces the old.** `useFlash` and the nudge of a blocked press restart from the beginning when they are called again, so ten fast presses are ten starts and never a queue.
-- **Do not animate what is repeated.** A highlight that follows an arrow key, a value that changes while it is dragged and a row that is scrolled past have no micro interaction at all.
+- **Do not animate what is repeated.** A highlight that follows an arrow key, a value that changes while it is dragged and a row that is scrolled past have no reaction at all.
 
 ## Reduced motion {/* #reduced */}
 
@@ -112,7 +111,7 @@ A name with no component, `copy`, is the one thing here the library gives as a h
 
 - **Nothing flashes.** A flash is a single wash at `18%` that fades in `300ms`, and nothing repeats, which keeps clear of WCAG 2.3.1.
 - **The state is also words.** A copy says "Copied" in a status region, a result is a label, and an error is a message tied to its field. Switch the motion off and everything is still said.
-- **A press is never held up.** No micro interaction waits for another to finish, and none blocks input while it plays.
+- **A press is never held up.** No reaction waits for another to finish, and none blocks input while it plays.
 - **A target stays a target.** A control that sinks keeps its hit area: a Button on a touch screen has the full `44px` around it while it is pressed.
 
 ## Making your own {/* #own */}
@@ -126,9 +125,9 @@ A name with no component, `copy`, is the one thing here the library gives as a h
 
 ## FAQ {/* #faq */}
 
-### What is the difference between a micro interaction and a morph? {/* #faq-1 */}
+### What is the difference between a reaction and a morph? {/* #faq-1 */}
 
-A micro interaction answers an action on a control that stays the shape it is: a press, a tick, a flash. A [morph](/docs/foundation/morph) is a control that changes shape: a button that becomes a question, an icon that becomes a field. They share the tokens of [Motion principles](/docs/foundation/motion), and a morph is made of micro interactions at each end.
+A reaction answers an action on a control that stays the shape it is: a press, a tick, a flash. A [morph](/docs/foundation/morph) is a control that changes shape: a button that becomes a question, an icon that becomes a field. They share the tokens of [Motion principles](/docs/foundation/motion), and a morph is made of reactions at each end.
 
 ### Can I turn one off for a single control? {/* #faq-2 */}
 

@@ -54,6 +54,7 @@ export function HeaderLook({ children }: { children: ReactNode }) {
       <header
         ref={header}
         className="site-header"
+        data-pv="shape variant radius"
         data-ok-shape={settings.shape}
         data-look-variant={settings.variant}
         suppressHydrationWarning

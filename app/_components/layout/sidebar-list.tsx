@@ -218,6 +218,7 @@ export function SidebarList({
       <div
         role="search"
         className="sidebar-search"
+        data-pv="shape radius"
         data-ok-shape={settings.shape}
         suppressHydrationWarning
         style={

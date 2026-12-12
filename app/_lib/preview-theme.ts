@@ -18,7 +18,8 @@ const cache = new Map<string, { css: string; adjusted: boolean }>();
 const pending = new Set<string>();
 const listeners = new Set<() => void>();
 
-function keyOf({ base, accent, tint, color }: LookColors) {
+/** The choice as a cache key. `preview-init.ts` builds the same text from the stored settings. */
+export function lookKey({ base, accent, tint, color }: LookColors) {
   const own = tint ? `${tint.hue}/${tint.chroma}` : base;
   return `${own}:${color ?? accent ?? ""}`;
 }
@@ -54,7 +55,7 @@ async function build({ base, accent, tint, color }: LookColors) {
 
 /** The CSS for a choice and whether the generator had to move a color to keep its contrast, or `undefined` while it loads. */
 export function usePreviewTheme(colors: LookColors) {
-  const key = keyOf(colors);
+  const key = lookKey(colors);
   const { base, accent, tint, color } = colors;
   useEffect(() => {
     if (cache.has(key) || pending.has(key)) return;

@@ -7,7 +7,10 @@ import { notFound } from "next/navigation";
 import { getPage, getPages } from "../_lib/content";
 import { localePath, type Locale } from "../_lib/locale";
 import { siteMessages } from "../_lib/messages";
+import { splitLookSlug } from "../_lib/look-cookie";
+import { servedScript } from "../_lib/preview-init";
 import { alternateLanguages, routeOf } from "../_lib/routes";
+import { ServerLook } from "../_lib/server-look";
 import { REPO_URL } from "../_lib/site";
 import { HomePage } from "./home/home-page";
 import { DocPage } from "./layout/doc-page";
@@ -24,7 +27,7 @@ export function contentParams(locale: Locale) {
 }
 
 export async function contentMetadata(locale: Locale, { params }: RouteProps): Promise<Metadata> {
-  const page = getPage(locale, (await params).slug ?? []);
+  const page = getPage(locale, splitLookSlug((await params).slug ?? []).slug);
   // The page itself calls notFound(); doing it here would skip the layout.
   if (!page) return {};
   // The home page is titled by the site name alone.
@@ -42,9 +45,21 @@ export async function contentMetadata(locale: Locale, { params }: RouteProps): P
 }
 
 export async function ContentRoute({ locale, params }: RouteProps & { locale: Locale }) {
-  const page = getPage(locale, (await params).slug ?? []);
+  // A path that starts with a look (`/en/~soft-1/docs/...`, look-cookie.ts) is the same page drawn in
+  // the field variant and focus ring a returning reader chose, which `proxy.ts` rewrites to when
+  // their cookie names one. Nothing else differs, and the page is not reachable under that address
+  // from outside: crawlers carry no cookie.
+  const { look, slug } = splitLookSlug((await params).slug ?? []);
+  const page = getPage(locale, slug);
   if (!page) notFound();
-  return page.kind === "home" ? <HomePage page={page} /> : <DocPage page={page} />;
+  const view = page.kind === "home" ? <HomePage page={page} /> : <DocPage page={page} />;
+  if (!look) return view;
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: servedScript(look) }} />
+      <ServerLook look={look}>{view}</ServerLook>
+    </>
+  );
 }
 
 export function NotFoundView({ locale }: { locale: Locale }) {

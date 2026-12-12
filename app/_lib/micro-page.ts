@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The words and the lists of the Micro interactions and Morph pages. The numbers are not here: the
+// The words and the lists of the Reactions and Morph pages. The numbers are not here: the
 // dictionary is `registry/okui/lib/micro.ts` and the morph is `lib/morph.ts`, the files that ship, so
 // the tables, the live labs and the Markdown twins can never differ from what a project installs.
 import type { MicroName } from "@/lib/okui/micro";
@@ -12,7 +12,7 @@ export type Pair = readonly [en: string, ar: string];
 export const pick = (pair: Pair, locale: Locale) => pair[locale === "ar" ? 1 : 0];
 
 const en = {
-  labRegion: "Live micro interactions",
+  labRegion: "Live reactions",
   morphRegion: "Live morphs",
   slow: "0.25× speed",
   reduce: "Reduce motion",
@@ -88,7 +88,7 @@ type Widen<T> = { [K in keyof T]: T[K] extends readonly string[] ? readonly stri
 export type MicroPageText = Widen<typeof en>;
 
 const ar: MicroPageText = {
-  labRegion: "التفاعلات الدقيقة الحية",
+  labRegion: "الردود الحية",
   morphRegion: "التحولات الحية",
   slow: "سرعة 0.25×",
   reduce: "تقليل الحركة",

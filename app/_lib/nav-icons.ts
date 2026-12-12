@@ -13,7 +13,6 @@ import {
   Calendar01Icon,
   CalendarAdd01Icon,
   CarouselHorizontalIcon,
-  CheckListIcon,
   CheckmarkSquare02Icon,
   Clock01Icon,
   CollapseIcon,
@@ -28,6 +27,9 @@ import {
   Download01Icon,
   FileUploadIcon,
   FolderTreeIcon,
+  ChartColumnIcon,
+  ChartAreaIcon,
+  ChartLineData01Icon,
   Grid02Icon,
   ImageCropIcon,
   InboxIcon,
@@ -131,6 +133,9 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/timeline": TimelineListIcon,
   "/docs/components/heatmap": Grid02Icon,
   "/docs/components/matrix": MatrixIcon,
+  "/docs/components/line-chart": ChartLineData01Icon,
+  "/docs/components/area-chart": ChartAreaIcon,
+  "/docs/components/bar-chart": ChartColumnIcon,
   // Feedback
   "/docs/components/skeleton": LayoutListIcon,
   "/docs/components/empty-state": InboxIcon,
@@ -146,6 +151,4 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/dialog": BrowserIcon,
   "/docs/components/drawer": PanelBottomIcon,
   "/docs/components/float": PinIcon,
-
-  "/docs/corrections": CheckListIcon,
 };

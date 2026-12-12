@@ -1,0 +1,330 @@
+---
+title: Area Chart
+description: An Area Chart draws one or more series of values as filled areas over time or over a number, from the start edge to the end edge of the page, with gradient, pattern and dither fills, stacked and percent stacks, gaps, a dashed tail, markers, value labels, a loading state and a data table and keyboard model for screen readers.
+kind: component
+group: components
+order: 39.3
+category: charts
+status: beta
+item: area-chart
+example: area-chart/overview
+related:
+  - /docs/components/line-chart
+  - /docs/components/heatmap
+  - /docs/components/meter
+---
+
+## Usage {/* #usage */}
+
+An Area Chart shows how values change along an axis, most often time, and how much there is of them: visits by day, revenue by month, load by hour. The fill gives the size of the change weight, and a stack shows how a total is made of parts. Use it when the volume matters as much as the shape. When only the shape matters, use a [Line Chart](/docs/components/line-chart). To show how much of a whole something is, use a [Meter](/docs/components/meter).
+
+Installing Area Chart also installs Chart, the shell every OKUI chart is built on, Chart Core, Chart Fills and Patterns, and adds `d3-array`, `d3-scale` and `d3-shape`, `motion`, `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Area, AreaChart } from "@/components/okui/area-chart";
+import { ChartTooltip, Grid, XAxis, YAxis } from "@/components/okui/chart";
+
+const data = [
+  { date: new Date("2026-01-01"), visits: 1200 },
+  { date: new Date("2026-01-02"), visits: 1350 },
+];
+
+<AreaChart data={data} aria-label="Visits">
+  <Grid />
+  <Area dataKey="visits" label="Visits" />
+  <XAxis />
+  <YAxis />
+  <ChartTooltip />
+</AreaChart>;
+```
+
+A chart is built from parts. `AreaChart` holds the data and measures itself, an `Area` draws one series, and `Grid`, `XAxis`, `YAxis`, `ChartTooltip` and `Legend` are shared with the other charts. Each `Area` registers itself with the chart, which scales the axes to what is drawn, lists it in the legend and the table, stacks it when the chart is `stacked`, and hides it when its legend toggle is off.
+
+`data` is a list of rows. The x value of a row is under `xKey`, `date` by default: a `Date` makes a time axis, a number a linear one and text a list of categories. A value that is missing, `null`, `undefined` or `NaN`, is joined across or leaves a gap, as `connectNulls` says. Dates are written in `timeZone`, UTC by default, so a date reads the same for everyone.
+
+The colors follow the theme: the areas take the theme's own chart colors, readable on the card in light and dark, so the base or accent you chose colors them. Give the chart a `palette` for a colorful set, `colors` for your own, or an area `color` for any CSS color or `chart-1` to `chart-5`. A color is never the only mark: `pattern` fills an area with lines or dots, `dither` with pixels, and `markerShape="series"` gives each area its own marker.
+
+In an Arabic page, or with `dir="rtl"`, time runs from the right: the earliest point is at the start edge, the area is mirrored, the left arrow moves to the next point, and `start` in `fadeEdges` and `margin` is the right.
+
+## API reference {/* #api */}
+
+### AreaChart {/* #api-area-chart */}
+
+The root. It takes the props of Chart, the shell shared by every chart, and three of its own.
+
+<PropsTable>
+
+| Prop                  | Type                                                                     | Default           | Description                                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `stacked`             | `boolean`                                                                | `false`           | Stacks the areas in the order they are written, the first at the bottom. Values below zero stack down from zero, and a missing value counts as 0. |
+| `stackOffset`         | `"none" \| "expand"`                                                     | `"none"`          | With `stacked`, `expand` scales every row so the stack fills 0 to 1: a percent area chart. The axis then reads in percent.                        |
+| `loadingStyle`        | `"pulse" \| "sweep"`                                                     | `"pulse"`         | How the placeholder moves while `status` is `loading`: it pulses, or a soft band sweeps across it. Reduced motion keeps it still.                 |
+| `data`                | `Record<string, unknown>[]`                                              | none              | The rows.                                                                                                                                         |
+| `xKey`                | `string`                                                                 | `"date"`          | The key of the x value in each row.                                                                                                               |
+| `xType`               | `"time" \| "linear" \| "band"`                                           | from the data     | Forces the kind of x axis. By default it follows the first row.                                                                                   |
+| `xDomain`             | `[Date \| number, Date \| number]`                                       | the data          | The visible range of the x axis, as for a zoomed view.                                                                                            |
+| `yDomain`             | `[min?, max?]`, or an object by axis id                                  | the data          | Fixes either end of a y axis.                                                                                                                     |
+| `zeroBased`           | `boolean`                                                                | `true`            | Starts the y axis at zero when every value is above it.                                                                                           |
+| `margin`              | `Partial<{ top, end, bottom, start }>`                                   | `8` on each side  | Space round the plot, in logical sides. Axes add the room their labels take.                                                                      |
+| `aspectRatio`         | `number`                                                                 | `2`               | Width over height of the plot.                                                                                                                    |
+| `height`              | `number`                                                                 | from the ratio    | A fixed height in pixels.                                                                                                                         |
+| `dir`                 | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`          | The direction the chart runs. `auto` reads the page.                                                                                              |
+| `status`              | `"loading" \| "ready"`                                                   | `"ready"`         | `loading` shows a placeholder in place of the data. Going back to `ready` plays the entrance again.                                               |
+| `loadingLabel`        | `ReactNode \| false`                                                     | Loading the chart | What the placeholder says.                                                                                                                        |
+| `emptyLabel`          | `ReactNode`                                                              | No data to show   | What a chart with no rows says.                                                                                                                   |
+| `animate`             | `boolean`                                                                | `true`            | Plays the areas in from the start edge. Reduced motion skips it.                                                                                  |
+| `formatX`             | `(value, mode) => string`                                                | the language's    | How an x value is written, on an axis (`tick`) or in full (`label`).                                                                              |
+| `formatValue`         | `(value, dataKey) => string`                                             | a number          | How a value is written in the axes, the tooltip and the table.                                                                                    |
+| `palette`             | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`         | The colors an area takes when it has no `color`. `theme` is the theme's chart colors.                                                             |
+| `colors`              | `string[]`                                                               | none              | Your own area colors by place. They win over `palette`.                                                                                           |
+| `locale`, `timeZone`  | `string`                                                                 | page, `UTC`       | The language and the time zone of the numbers and dates.                                                                                          |
+| `selectable`          | `boolean`                                                                | `false`           | Lets a range be dragged out, or moved with Shift and the arrow keys.                                                                              |
+| `onSelectionChange`   | `({ from, to } \| null) => void`                                         | none              | The first and last row of the selection, as indexes of `data`.                                                                                    |
+| `onActiveChange`      | `(index \| null) => void`                                                | none              | The row under the pointer or the focus.                                                                                                           |
+| `hiddenSeries`        | `string[]`                                                               | the legend's      | The series that are hidden, by key. Use it with `onHiddenSeriesChange`.                                                                           |
+| `name`, `description` | `string`                                                                 | Area chart, none  | The kind of chart and one sentence about it, in the summary a screen reader gets.                                                                 |
+| `aria-label`          | `string`                                                                 | none              | Names the chart. Give it, or `aria-labelledby`: it is required.                                                                                   |
+
+</PropsTable>
+
+### Area {/* #api-area */}
+
+<PropsTable>
+
+| Prop                   | Type                                                                                | Default             | Description                                                                                                                                                 |
+| ---------------------- | ----------------------------------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dataKey`              | `string`                                                                            | none                | The key of the value in each row.                                                                                                                           |
+| `label`                | `string`                                                                            | the key             | The name in the legend, the tooltip and the table.                                                                                                          |
+| `color`                | `string`                                                                            | the palette         | Any CSS color, or `chart-1` to `chart-5`.                                                                                                                   |
+| `yAxisId`              | `string`                                                                            | `"start"`           | The value axis it is drawn on. Areas on different axes stack apart. Use `end` and a `YAxis` with that id for a second scale.                                |
+| `fillOpacity`          | `number`                                                                            | `0.4`               | How strong the fill is at the top of the area, 0 to 1.                                                                                                      |
+| `gradientToOpacity`    | `number`                                                                            | `0`                 | How strong the fill is at the bottom of the gradient.                                                                                                       |
+| `gradientSpan`         | `number`                                                                            | `1`                 | How far down the area the gradient runs, 0 to 1.                                                                                                            |
+| `fadeBottom`           | `number`                                                                            | none                | Fades the fill out over the bottom part of the area, a percent of its height, 0 to 100. It replaces `gradientToOpacity` and `gradientSpan`.                 |
+| `fadeEdges`            | `boolean \| "start" \| "end" \| { start?, end? }`                                   | `false`             | Fades the fill and the line out at the edges of the plot. An object gives each side in percent of the plot width, 0 to 50; `true` and a side name use 15.   |
+| `pattern`              | `PatternPresetId \| { preset, color, scale, strokeWidth, opacity, tileBackground }` | none                | Fills the area with a pattern as well as a gradient. Set `fillOpacity={0}` for the pattern alone.                                                           |
+| `dither`               | `boolean \| { color, cell, gap, gamma, matrix, tint, relative }`                    | none                | Fills the area with ordered dither. See Dither below.                                                                                                       |
+| `stroke`               | `string`                                                                            | the area's color    | The color of the line along the top, its markers and its terminal marker.                                                                                   |
+| `strokeWidth`          | `number`                                                                            | `2`                 | The width of the line along the top.                                                                                                                        |
+| `showLine`             | `boolean`                                                                           | `true`              | Draws the line along the top.                                                                                                                               |
+| `showHighlight`        | `boolean`                                                                           | `true`              | Dims the areas while the chart is hovered and lights the stretch of line around the active point.                                                           |
+| `loadingStroke`        | `string`                                                                            | `var(--foreground)` | The color of the placeholder's line while loading.                                                                                                          |
+| `loadingStrokeOpacity` | `number`                                                                            | `0.5`               | How strong the placeholder's line is while loading.                                                                                                         |
+| `loadingStyle`         | `"pulse" \| "sweep"`                                                                | the chart's         | How this area's placeholder moves while loading.                                                                                                            |
+| `strokeDasharray`      | `string`                                                                            | none                | A dash pattern for the whole line.                                                                                                                          |
+| `dashFromIndex`        | `number`                                                                            | none                | Solid up to this row, dashed from it to the end. The row is included.                                                                                       |
+| `dashArray`            | `string`                                                                            | `"6 4"`             | The pattern of the dashed tail.                                                                                                                             |
+| `curve`                | `CurveName \| CurveFactory`                                                         | `"monotone"`        | `linear`, `monotone`, `natural`, `step`, `stepAfter`, `stepBefore`, `basis`, `cardinal`, `catmullRom`, `bump`.                                              |
+| `connectNulls`         | `boolean`                                                                           | `true`              | Joins across a row with no value. With `false` the area has a gap there.                                                                                    |
+| `terminalMarker`       | `boolean`                                                                           | `false`             | Rings the last point that has a value: a dot in the color of the page with a ring in the color of the line. For the end of what is known before a forecast. |
+| `showMarkers`          | `boolean`                                                                           | `false`             | A marker on each point.                                                                                                                                     |
+| `markerShape`          | `"circle" \| "square" \| "diamond" \| "triangle" \| "series"`                       | `"circle"`          | The shape of a marker. `series` gives each area its own.                                                                                                    |
+| `markerSize`           | `number`                                                                            | `3.5`               | The radius of a marker.                                                                                                                                     |
+| `showValue`            | `boolean`                                                                           | `false`             | Writes the value above a few of the points.                                                                                                                 |
+| `valueLabelMinCount`   | `number`                                                                            | `2`                 | How many labels it prefers, at least. Room and collisions can lower it.                                                                                     |
+| `valueLabelMaxCount`   | `number`                                                                            | as many fit         | The most labels. 0 hides them all.                                                                                                                          |
+| `valueLabelFormatter`  | `(value) => string`                                                                 | compact             | How a value is written in a label, in the language of the page by default.                                                                                  |
+| `valueLabelColor`      | `string`                                                                            | the color           | The color of the labels.                                                                                                                                    |
+| `fadeValueLabels`      | `boolean`                                                                           | `false`             | Fades the labels with `fadeEdges`.                                                                                                                          |
+
+</PropsTable>
+
+### Parts shared with the other charts {/* #api-parts */}
+
+`Grid`, `XAxis`, `YAxis`, `ChartTooltip` and `Legend` come from `@/components/okui/chart` and are described on the [Line Chart](/docs/components/line-chart) page. In a stacked chart the dots of the tooltip sit on the top edge of each layer, and its rows and the table give each layer's own value.
+
+### Background {/* #api-background */}
+
+A pattern for the plot, in place of a `Grid`. It sits behind the areas and fades out at its edges. It comes from `@/components/okui/chart-background`.
+
+<PropsTable>
+
+| Prop                                  | Type              | Default          | Description                                                                       |
+| ------------------------------------- | ----------------- | ---------------- | --------------------------------------------------------------------------------- |
+| `pattern`                             | `PatternPresetId` | `"diagonal-up"`  | Any preset. `none` draws nothing.                                                 |
+| `color`                               | `string`          | the border color | The color of the pattern.                                                         |
+| `scale`                               | `number`          | `1`              | Multiplies the size of a tile. The width of a line grows with it.                 |
+| `strokeWidth`                         | `number`          | `1`              | The width of the lines of a line preset, in tile units.                           |
+| `opacity`                             | `number`          | `1`              | The opacity of the pattern.                                                       |
+| `tileBackground`                      | `string`          | none             | A solid fill painted under the pattern in each tile.                              |
+| `showFill`                            | `boolean`         | `true`           | Draws the pattern at all.                                                         |
+| `fadeInline`, `fadeBlock`             | `boolean`         | `true`           | Fades the pattern out at the start and end edges, and at the top and bottom.      |
+| `fadeInlineLength`, `fadeBlockLength` | `number`          | `10`             | The size of each fade, a percent of the plot's width or height per edge, 0 to 45. |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+Two series, a grid, both axes, a tooltip that follows the pointer and the arrow keys, and a legend.
+
+<ComponentPreview name="area-chart/overview" />
+
+## Patterns {/* #patterns */}
+
+A pattern marks an area without color, so areas can be told apart when the colors cannot. `pattern` takes a preset name, or a preset with options. Every preset is drawn in one color, the color of the area. The base names repeat every 6 pixels, `-sparse` doubles that and `-dense` halves it.
+
+<ComponentPreview name="area-chart/patterns" />
+
+<PropsTable>
+
+| Family            | Presets                                                                                                                                      |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lines             | `vertical`, `vertical-dense`, `horizontal`, `horizontal-dense`, `diagonal-up`, `diagonal-up-sparse`, `diagonal-down`, `diagonal-down-sparse` |
+| Grids             | `grid`                                                                                                                                       |
+| Dashed and dotted | `vertical-dashed`, `horizontal-dashed`, `horizontal-dashed-dense`, `grid-dashed`, `grid-dotted`                                              |
+| Dots              | `dots`, `dots-sparse`, `diagonal-dots-up`, `diagonal-dots-up-sparse`, `diagonal-dots-down`, `diagonal-dots-down-sparse`                      |
+| Circles           | `circles-dense`, `circles`, `circles-sparse`                                                                                                 |
+| Tiles             | `blocks`, `checkerboard-xs`, `checkerboard-sm`, `checkerboard`, `checkerboard-lg`, `checkerboard-inset`                                      |
+
+</PropsTable>
+
+The list is exported as `PATTERN_PRESET_IDS`, with `none` first, and `PATTERN_PRESETS`, with the family and tile size of each, from `@/lib/okui/chart-fills`, for a picker. `PatternPreset`, `PatternTile` and `renderPatternPreset` from `@/components/okui/chart-patterns` draw a pattern definition for any other SVG, and `PatternTile` takes artwork of your own, painted with `currentColor`. Pattern ids are global to the page, so build one with `useId()` when a chart can appear twice.
+
+## Stacked {/* #stacked */}
+
+`stacked` piles the areas in the order they are written, the first at the bottom. Values below zero stack down from zero. The tooltip and a screen reader give each layer's own value, not the running total.
+
+<ComponentPreview name="area-chart/stacked" />
+
+### Percent {/* #percent */}
+
+`stackOffset="expand"` scales every row so the stack fills the whole height: shares, not sizes. The value axis reads in percent. Areas on different `yAxisId`s stack apart.
+
+<ComponentPreview name="area-chart/percent" />
+
+## Dither {/* #dither */}
+
+`dither` fills an area with ordered dither: square cells that are on or off by a Bayer matrix. Under the line they are dense, so the area reads as solid, and they thin toward the baseline until they are single pixels, like a gradient in one bit. It works on stacked areas, and with `relative: 1` each layer is solid right under its own edge.
+
+<ComponentPreview name="area-chart/dither" />
+
+<PropsTable>
+
+| Option     | Type     | Default   | Description                                                                                                                                     |
+| ---------- | -------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `color`    | `string` | the color | The ink.                                                                                                                                        |
+| `cell`     | `number` | `3`       | The pitch of a cell in pixels. Keep it at 2 or more on a wide chart: every cell is a square in one path.                                        |
+| `gap`      | `number` | `0`       | The gap between cells in pixels.                                                                                                                |
+| `gamma`    | `number` | `1`       | An exponent on the density: above 1 thins the dither, below 1 thickens it.                                                                      |
+| `matrix`   | `4 \| 8` | `8`       | The size of the Bayer matrix: 8 gives smoother ramps, 4 a chunkier grid.                                                                        |
+| `tint`     | `number` | `0.1`     | How strong the solid tint under the dither is, 0 to 1. It replaces `fillOpacity`.                                                               |
+| `relative` | `number` | `0.35`    | At 0 the density follows the height in the plot, so tall stretches are dense and the low tail sparse. At 1 it follows the depth under the line. |
+
+</PropsTable>
+
+A dither is decoration, and its thin regions are hard to read, so keep the tooltip or the labels for the values. `DitherPattern` from `@/components/okui/chart-dither` draws the same fill as a pattern definition for any other shape: `kind` is `flat`, `linear`, `radial` or `angular`, and `colors` gives one pattern for each color.
+
+## Gaps {/* #gaps */}
+
+A row with no value is joined across by default. `connectNulls={false}` leaves a gap, and the tooltip shows no row for an area with no value at the point.
+
+<ComponentPreview name="area-chart/gaps" />
+
+## Overlays {/* #overlays */}
+
+The overlays of the Line Chart work inside an Area Chart as they are: `Weekends`, `Deadline` and `ReferenceArea` from `chart-reference`, `Band` from `chart-band`, `TrendLine` from `chart-trend`, `ChartMarkers` and `ChartCallout` from `chart-annotations`, and `ChartBrush` from `chart-brush`. Each is its own item, so a chart installs only what it draws.
+
+<ComponentPreview name="area-chart/overlays" />
+
+## Projection {/* #projection */}
+
+`projectSeries` adds rows at the slope of the last two points, or along the trend of all of them with `method: "trend"`, and a second column, `<dataKey>Projected`, that starts at the last real row. Draw it as a second `Area` with `strokeDasharray`, and a `pattern` or a lighter fill. `terminalMarker` rings the last known point, a `ReferenceLine` draws the goal, and a `ChartCallout` marks the row where the forecast reaches it.
+
+<ComponentPreview name="area-chart/projection" />
+
+## Brush {/* #brush */}
+
+`ChartBrush` is a strip that is the control itself: the selection is hatched between two pill handles and what is outside it steps back. Drag a handle to resize, the selection to move it, or outside it to pick a new range. Slice the chart's data with its range and the value axis follows the part in view. The handles are sliders that move with the arrow keys, Home, End, and Page Up and Down, and run from the start edge like the chart.
+
+<ComponentPreview name="area-chart/brush" />
+
+## Loading {/* #loading */}
+
+`status="loading"` marks the chart busy and shows a placeholder in place of the data. With `loadingStyle="pulse"`, the default, a line grows from the start edge to the end edge and leaves, then starts again. With `"sweep"` a soft band crosses the shape of an area at an angle, and the shape changes between passes. Both run from the start edge, so they mirror in an Arabic page. Set `loadingStroke` and `loadingStrokeOpacity` on the `Area` to change the line. Going back to `ready` plays the entrance again, and reduced motion keeps the placeholder still.
+
+<ComponentPreview name="area-chart/loading" />
+
+## Dashed tail {/* #dashed-tail */}
+
+`dashFromIndex` draws the line solid up to a row and dashed from it to the end, for a last period that is not over. Both parts are one path, so the join is as smooth as the curve.
+
+<ComponentPreview name="area-chart/dashed-tail" />
+
+## Markers {/* #markers */}
+
+`showMarkers` puts a marker on each point, and `markerShape="series"` gives each area its own shape.
+
+<ComponentPreview name="area-chart/markers" />
+
+## Selecting a range {/* #segment */}
+
+`SegmentBackground` and `SegmentLine` shade and mark the selected range of a `selectable` chart.
+
+<ComponentPreview name="area-chart/segment" />
+
+## Value labels {/* #value-labels */}
+
+`showValue` writes the value above a few of the points, in the numbers of the page's language. Labels stay inside the plot, share one space so none overlaps, and are left out where they would crowd, so every value is still in the tooltip and the table. All the areas that show labels show the same number of them, so they line up.
+
+<ComponentPreview name="area-chart/value-labels" />
+
+## Background {/* #background */}
+
+`Background` fills the plot with a pattern in place of the grid lines, and fades out at its edges. Use one or the other.
+
+<ComponentPreview name="area-chart/background" />
+
+## Fading {/* #fades */}
+
+`fadeBottom` fades the fill out over the bottom part of the area, and `fadeEdges` fades the fill and the line out at the edges. `start` is where time begins: the left in an English page and the right in an Arabic one.
+
+<ComponentPreview name="area-chart/fades" />
+
+## Two value axes {/* #dual-axis */}
+
+Give each area the `yAxisId` of its axis. The axis with id `end` sits at the end edge. Areas on different axes stack apart.
+
+<ComponentPreview name="area-chart/dual-axis" />
+
+## Zoom {/* #zoom */}
+
+`selectable` lets a range be dragged out, or moved with Shift and the arrow keys, and `onSelectionChange` gives its first and last row. Set the range as `xDomain` and the chart zooms into it, with the value axis following.
+
+<ComponentPreview name="area-chart/zoom" />
+
+## Palette {/* #palette */}
+
+An area takes the first of these that is set:
+
+1. its own `color`, any CSS color or `chart-1` to `chart-5`;
+2. the `colors` of the chart, your own list by the place of the area;
+3. the chart's `palette`. By default `theme`, the chart colors of the theme, so a base or an accent you chose colors the charts;
+4. in every case, `--ok-series-1` to `--ok-series-5` in CSS in front of the palette colors, to change one for a page or a chart.
+
+`palette` is `theme`, `default` (indigo, amber, teal, rose and violet), `ocean` (blues and cyans), `sunset` (reds, oranges and magentas), `grove` (greens and olives) or `monochrome` (the text color and steps of it). The first area takes the first color, the sixth starts over. Gradient, pattern, dither, line and markers all follow the area's color.
+
+<ComponentPreview name="area-chart/palette" />
+
+## Accessibility {/* #accessibility */}
+
+The chart is one tab stop. The arrow keys move between points, and the one that points to the end edge goes forward, so in an Arabic page it is the left arrow. Home and End go to the first and the last point, Shift with the arrows selects a range on a `selectable` chart, and Escape clears the selection, then the active point. The active point is announced with each series' own value, and a crosshair, dots and a panel follow it from the pointer, a touch or the keyboard. The drawing is hidden from assistive technology. A summary, the keyboard hint and a table of every value are there instead, so no value depends on seeing the plot.
+
+Name the chart with `aria-label` or `aria-labelledby`. A fill never carries a value alone: patterns, dither and markers tell areas apart without color, and the legend, tooltip and table give the numbers.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page time runs from the right: the first point is at the start edge, the axes, the grid, the fills, the crosshair and the tooltip mirror, the arrow that points toward the end edge, the Left arrow, moves to the next point, and a pointer is read from the right. Edge fades and dashed tails follow the same direction. Set `dir` to force a direction. Dates and numbers are written in the language of the page, with Western digits.
+
+## FAQ {/* #faq */}
+
+### How do I stack areas? {/* #faq-1 */}
+
+Set `stacked` on the AreaChart. Each area then sits on the one below it, and `stackOffset="expand"` turns the stack into shares of the whole.
+
+### How do I tell areas apart without color? {/* #faq-2 */}
+
+Give each area a `pattern` or a `dither`, or turn on its markers. Color is never the only mark.

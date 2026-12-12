@@ -343,6 +343,9 @@ describe("navigation and search", () => {
         "/docs/components/timeline",
         "/docs/components/heatmap",
         "/docs/components/matrix",
+        "/docs/components/line-chart",
+        "/docs/components/area-chart",
+        "/docs/components/bar-chart",
         "/docs/components/alert",
         "/docs/components/skeleton",
         "/docs/components/empty-state",
@@ -356,7 +359,6 @@ describe("navigation and search", () => {
         "/docs/components/dialog",
         "/docs/components/drawer",
         "/docs/components/float",
-        "/docs/corrections",
       ]);
       // A page is followed by the pages listed below it, and the last of them by the next page.
       expect(getNeighbours(locale, "/docs/components/input").next?.path).toBe(
@@ -387,7 +389,7 @@ describe("navigation and search", () => {
       for (const [index, path] of foundationChain.slice(0, -1).entries()) {
         expect(getNeighbours(locale, path).next?.path).toBe(foundationChain[index + 1]);
       }
-      expect(getNeighbours(locale, "/docs/corrections").next).toBeUndefined();
+      expect(getNeighbours(locale, "/docs/components/float").next).toBeUndefined();
     }
   });
 
@@ -424,7 +426,7 @@ describe("navigation and search", () => {
   test("every page of Foundation is listed below it, in the order of the groups on its page", () => {
     for (const locale of LOCALES) {
       const nav = getNav(locale);
-      expect(nav.map((group) => group.id)).toEqual(["introduction", "components", "about"]);
+      expect(nav.map((group) => group.id)).toEqual(["introduction", "components"]);
       const foundation = nav
         .find((group) => group.id === "introduction")!
         .entries.find((entry) => entry.type === "page" && entry.page.path === "/docs/foundation");
