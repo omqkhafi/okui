@@ -87,6 +87,8 @@ export const ITEMS = [
   "pie-chart-core",
   "pie-chart",
   "chart-legend",
+  "radar-chart-core",
+  "radar-chart",
   "chart-fills",
   "patterns",
   "dither",

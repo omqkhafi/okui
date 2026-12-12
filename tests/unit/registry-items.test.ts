@@ -67,6 +67,8 @@ describe("registry items", () => {
         "pie-chart",
         "pie-chart-core",
         "chart-legend",
+        "radar-chart",
+        "radar-chart-core",
         "background",
         "chart-fills",
         "patterns",

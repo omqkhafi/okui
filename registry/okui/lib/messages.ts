@@ -763,6 +763,10 @@ export type Messages = {
   barChartNeedsName: string;
   /** The name of an area chart in the one-line summary a screen reader is given. */
   areaChartName: (kind: "area" | "stacked" | "percent") => string;
+  /** Radar chart: the one line a screen reader is given, what the chart holds, and how to move through it. */
+  radarChartSummary: (series: number, metrics: number) => string;
+  radarChartHint: string;
+  radarChartNeedsName: string;
   dateBefore: (date: string) => string;
   dateAfter: (date: string) => string;
   timeBefore: (time: string) => string;
@@ -927,6 +931,13 @@ const arSlices = (n: number) => {
   if (category === "two") return "شريحتان";
   if (category === "few") return `${arCount.format(n)} شرائح`;
   return `${arCount.format(n)} شريحة`;
+};
+const arMetrics = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "مقياس واحد";
+  if (category === "two") return "مقياسين";
+  if (category === "few") return `${arCount.format(n)} مقاييس`;
+  return `${arCount.format(n)} مقياسًا`;
 };
 const enList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
 // Arabic joins with a comma and a conjunction that attaches to the last word. Intl.ListFormat adds
@@ -1454,6 +1465,11 @@ export const en: Messages = {
       : kind === "percent"
         ? "Percent area chart"
         : "Area chart",
+  radarChartSummary: (series, metrics) =>
+    `Radar chart: ${enCount.format(series)} series on ${enCount.format(metrics)} ${metrics === 1 ? "metric" : "metrics"}.`,
+  radarChartHint:
+    "Use the arrow keys to move between the series, Home and End to jump to the ends, and Escape to leave.",
+  radarChartNeedsName: "A radar chart needs a name: give it aria-label or aria-labelledby.",
   dateBefore: (date) => `Choose a date on or after ${date}.`,
   dateAfter: (date) => `Choose a date on or before ${date}.`,
   timeBefore: (time) => `Choose a time at or after ${time}.`,
@@ -2155,6 +2171,11 @@ export const ar: Messages = {
       : kind === "percent"
         ? "رسم بياني مساحي بالنسب"
         : "رسم بياني مساحي",
+  radarChartSummary: (series, metrics) =>
+    `رسم بياني راداري: ${arSeries(series)} على ${arMetrics(metrics)}.`,
+  radarChartHint:
+    "استخدم مفاتيح الأسهم للتنقل بين السلاسل، وHome وEnd للانتقال إلى الطرفين، وEscape للخروج.",
+  radarChartNeedsName: "يحتاج الرسم البياني إلى اسم: أعطه aria-label أو aria-labelledby.",
   dateBefore: (date) => `اختر تاريخًا في ${date} أو بعده.`,
   dateAfter: (date) => `اختر تاريخًا في ${date} أو قبله.`,
   timeBefore: (time) => `اختر وقتًا في ${time} أو بعده.`,

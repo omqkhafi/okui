@@ -29,6 +29,7 @@ import {
   FolderTreeIcon,
   ChartColumnIcon,
   PieChart01Icon,
+  ChartRadarIcon,
   ChartAreaIcon,
   ChartLineData01Icon,
   Grid02Icon,
@@ -138,6 +139,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/area-chart": ChartAreaIcon,
   "/docs/components/bar-chart": ChartColumnIcon,
   "/docs/components/pie-chart": PieChart01Icon,
+  "/docs/components/radar-chart": ChartRadarIcon,
   // Feedback
   "/docs/components/skeleton": LayoutListIcon,
   "/docs/components/empty-state": InboxIcon,
