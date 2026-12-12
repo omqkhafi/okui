@@ -17,6 +17,7 @@ const DOCS = [
   "/docs/foundation",
   "/create",
   "/colors",
+  "/icons",
 ];
 
 // The footer says what OKUI is in one sentence, lists where to go in two short columns, and closes

@@ -17,7 +17,7 @@ related:
 
 Icon draws an icon of the OKUI set. Use it for every icon in your interface, in a [Button](/docs/components/button), a menu row, a badge or a line of text. It gives every icon the same stroke width, hides decorative icons from assistive technology, names the ones that carry meaning, and mirrors in right-to-left the ones that point along the reading direction. For a control that is only an icon, the control needs the name: see [Labelled or decorative](#labelled).
 
-Installing Icon also installs Foundation. The item is `icon.tsx`, the renderer `lib/okui/icon-render.ts`, and one module in `lib/okui/icons/` for each icon the OKUI components use. It adds no icon library. [Icons](/docs/foundation/icons) describes the set itself.
+Installing Icon also installs Foundation. The item is `icon.tsx` and the renderer `lib/okui/icon-render.ts`. Each icon is a module of its own in `lib/okui/icons/`: a component brings the ones it uses, and you add the ones you want, such as `@okui/icon-search`, from the [Icons](/icons) page. It adds no icon library. [Icons in Foundation](/docs/foundation/icons) describes the set itself.
 
 ```tsx
 import { Icon } from "@/components/okui/icon";

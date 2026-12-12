@@ -51,6 +51,12 @@ function mainNav(locale: Locale, current?: string): NavItem[] {
       within: current === "/colors",
       href: localePath(locale, "/colors"),
     },
+    {
+      id: "icons",
+      label: m.nav.icons,
+      within: current === "/icons",
+      href: localePath(locale, "/icons"),
+    },
   ];
 }
 

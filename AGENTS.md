@@ -53,7 +53,7 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 | `bun run icons:sync`     | Writes `registry/okui/lib/icons/` from `icons/source` for the names in `scripts/icons-list.ts`                        | humans, after using a new icon or changing a drawing       |
 | `bun run colors:sync`    | Writes `app/_lib/tailwind-colors.ts` from Tailwind's `theme.css`                                                      | humans, after a Tailwind upgrade                           |
 | `bun run examples:sync`  | Writes `content/examples/<item>/index.ts`, the list pages load from                                                   | humans, after adding examples                              |
-| `bun run registry:build` | `shadcn build` into `public/r/`                                                                                       | `verify`, `build`                                          |
+| `bun run registry:build` | `shadcn build`, then `scripts/icons-registry.ts` adds the icon items, into `public/r/`                                | `verify`, `build`                                          |
 | `bun run verify`         | typecheck, lint, format:check, test, registry:build                                                                   | CI                                                         |
 
 ### CI runs what a change affects
@@ -98,7 +98,7 @@ English only in code, docs and commits. Arabic appears only inside product strin
 
 - Logical CSS only. Forbidden: `left`, `right`, `ml-`, `mr-`, `pl-`, `pr-`, `text-left`, `text-right`, `rounded-l`, `rounded-r`, `border-l`, `border-r`. Use `start`/`end`, `ms-`, `me-`, `ps-`, `pe-`, `text-start`, `text-end`, `rounded-s`, `rounded-e`, `border-s`, `border-e`.
 - Strings come from `lib/okui/messages.ts` (`ar`, `en`), never inline English.
-- Icons: shipped code uses OKUI icons only (`icons/source`); `Icon` also takes a user's own element. A module in `lib/okui/icons/` is generated: add its name to `scripts/icons-list.ts`, run `bun run icons:sync`, then `bun run registry:sync`. Never edit one by hand.
+- Icons: shipped code uses OKUI icons only (`icons/source`); `Icon` also takes a user's own element. A module in `lib/okui/icons/` is generated: add its name to `scripts/icons-list.ts`, run `bun run icons:sync`, then `bun run registry:sync`. Never edit one by hand. `registry:sync` makes each item depend on the icons its files import (`@okui/icon-<name>`); do not write those dependencies yourself.
 - UI SDK is pinned to an exact version.
 - Every text field (Input and its types, Textarea, Select, date and time inputs, Date picker, Code input, Input group) takes `variant` (`outline`, `soft`, `bare`) and `focusRing` (off by default) with the same names, resolved through `useFieldLook` in `hooks/okui/use-field-look.tsx`. `tests/unit/field-look.test.tsx` lists them; a new field goes in that list.
 - No registry file path or target may contain `components/ui/` (enforced by `tests/unit/registry.test.ts`).
@@ -147,6 +147,11 @@ Helpers: `lib/registry.ts` serves, `lib/hosts.ts` generates and installs, `lib/i
 ## Themes
 
 Themes are generated, not hand-written. `app/_lib/theme-gen.ts` builds a theme from a base (Tailwind's neutral and its tinted grays, or a tint of your own) and an accent (a Tailwind color or your own): each role keeps the lightness it has in the neutral theme, takes chroma and hue from the base, and is nudged until text has 4.5:1 and the ring and `border-strong` 3:1. The registry holds nine base items (`theme-<name>`, the full token set) and seventeen accent items (`theme-accent-<name>`, only the eleven tokens an accent owns, so a base then an accent equals what the generator shows). `registry/okui/styles/theme-neutral.css` is the generator's neutral output, which `app/globals.css` imports; `tests/unit/theme-gen.test.ts` checks the file, every base with every accent, and colors of your own. A choice that is not a preset is served by the route `app/r/theme/route.ts` from a query. Change a role in the generator, then run `bun run registry:sync`; never edit a theme item or `theme-neutral.css` by hand.
+
+## Icon items and the Icons page
+
+- Every icon is a registry item (`@okui/icon-<name>`) and so is every subcategory (`@okui/icons-<id>`). They are built into `public/r/` by `scripts/icons-registry.ts` and are not in `registry.json` or the repository: they follow from `icons/source`, and committing them would add some 1,700 files that change with every redraw. Their names and file layout are in `app/_lib/icon-items.ts`.
+- `/<locale>/icons` is an app page like Colors (`app/_components/icons/`, words in `content/<locale>/icons.mdx`). It loads the set as data from the static `/icons.json`, so no drawing is in a page's scripts, and draws only the rows near the window. `app/_lib/icons-view.ts` holds what is not markup (search, the address, the code and the SVG), and the lab page shares it.
 
 ## Agent operability
 
