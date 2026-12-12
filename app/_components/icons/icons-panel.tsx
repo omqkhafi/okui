@@ -33,19 +33,22 @@ import type { IconsMessages } from "./icons-toolbar";
 import { iconVars } from "./icons-vars";
 
 const COMMON_SIZES = [16, 24, 32, 48] as const;
-/** The corner of a large square in each shape of the set (icons/GUIDELINES.md). */
-const TILE_RADIUS = { rounded: 5, standard: 2.5, sharp: 0 } as const;
+/** The corner of the template's shapes in each shape of the set. */
+const KEYLINE_RADIUS = { rounded: 3.5, standard: 1.5, sharp: 0 } as const;
 
 /**
- * The template the icons are drawn on: the two diagonals, the two middle lines, and the circle and
- * the square their large shapes are sized by.
+ * The keyline grid: the diagonals, the circle large bodies are sized by and its half, and the
+ * square, the tall and the wide rectangle, in the sizes the set draws them at.
  */
 function Keylines({ radius }: { radius: number }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className="icons-keylines">
-      <path d="M0 0L24 24M24 0L0 24M12 0V24M0 12H24" />
+      <path d="M0 0L24 24M24 0L0 24" />
       <circle cx="12" cy="12" r="9.25" />
-      <rect x="2.75" y="2.75" width="18.5" height="18.5" rx={radius} />
+      <circle cx="12" cy="12" r="4.625" />
+      <rect x="3.5" y="3.5" width="17" height="17" rx={radius} />
+      <rect x="4.75" y="2.75" width="14.5" height="18.5" rx={radius} />
+      <rect x="2.75" y="4.75" width="18.5" height="14.5" rx={radius} />
     </svg>
   );
 }
@@ -131,9 +134,9 @@ export const IconDetails = memo(function IconDetails({
   return (
     <div className="icons-details" style={iconVars(view)}>
       <div className="icons-stage">
-        {/* The icon over the grid and the template it is drawn on. */}
+        {/* The icon over the unit grid and the keylines. */}
         <div role="img" aria-label={fill(m.preview, { name })} className="icons-blueprint">
-          <Keylines radius={TILE_RADIUS[view.family]} />
+          <Keylines radius={KEYLINE_RADIUS[view.family]} />
           <Icon icon={data} family={view.family} variant={view.variant} className="icons-drawing" />
         </div>
         <span className="icons-badge" data-at="grid">
