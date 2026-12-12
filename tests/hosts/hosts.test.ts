@@ -115,10 +115,12 @@ for (const def of selected(HOSTS)) {
 
     test("no icon library is added: the icons are files of the registry", async () => {
       const r = await report(def.name);
-      const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
+      // The stock project may bring a library of its own; the items add none.
       expect(
-        Object.keys(pkg.dependencies).filter((name) =>
-          /hugeicons|lucide|remixicon|react-icons/.test(name),
+        r.items.dependencies.filter(
+          (name) =>
+            !r.baseline.dependencies.includes(name) &&
+            /hugeicons|lucide|remixicon|react-icons/.test(name),
         ),
       ).toEqual([]);
     });

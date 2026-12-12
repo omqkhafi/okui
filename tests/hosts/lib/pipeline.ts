@@ -23,7 +23,7 @@ import { compiledCss, diffSnapshots, snapshot, type Snapshot } from "./inspect";
 import type { ServedRegistry } from "./registry";
 import type { RunResult } from "./run";
 
-export type Stage = { files: Snapshot; css: string; globals: string };
+export type Stage = { files: Snapshot; css: string; globals: string; dependencies: string[] };
 
 export type Report = {
   host: Host;
@@ -41,7 +41,9 @@ export type Report = {
 
 // `cssFile` is the host's Tailwind entry from components.json, e.g. app/globals.css.
 async function stage(h: Host, cssFile: string): Promise<Stage> {
+  const pkg = JSON.parse(await readFile(join(h.dir, "package.json"), "utf8"));
   return {
+    dependencies: Object.keys(pkg.dependencies ?? {}),
     files: await snapshot(h.dir),
     css: await compiledCss(h.dir),
     globals: await readFile(join(h.dir, cssFile), "utf8"),
