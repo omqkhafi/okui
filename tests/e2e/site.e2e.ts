@@ -124,6 +124,21 @@ test.describe("layout", () => {
     await expect(nav.getByRole("link", { name: /^Button/ })).toBeVisible();
   });
 
+  test("a reload keeps the open page in view in the sidebar, before and after hydration", async ({
+    page,
+  }) => {
+    await page.goto("/en/docs/components/sunburst-chart");
+    const column = page.locator(".docs-sidebar-scroll");
+    const current = column.locator("[aria-current=page]");
+    await expect(current).toBeInViewport();
+    // The reader scrolled away from the open page, then reloaded.
+    await column.evaluate((element) => element.scrollTo(0, 0));
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(current).toBeInViewport();
+    await page.waitForLoadState("load");
+    await expect(current).toBeInViewport();
+  });
+
   test("a sidebar group collapses and opens again", async ({ page }) => {
     await open(page, "/en/docs/installation");
     const nav = page.getByRole("navigation", { name: "Documentation" });
