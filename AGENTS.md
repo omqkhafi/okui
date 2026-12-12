@@ -22,7 +22,7 @@ One Next.js app (App Router, run on Bun) that is both the docs site and the regi
 | `app/`                                         | The Next.js app (docs site + registry host).                                                                        |
 | `content/<locale>/`, `content/examples/`       | The home page (`index.mdx`), the docs as MDX under `docs/` (`en`, `ar`, same structure) and live example TSX files. |
 | `docs/`                                        | Design documents. Do not edit unless the step says so.                                                              |
-| `scripts/`                                     | Repo tooling run by Bun (`registry:sync`). Never shipped.                                                           |
+| `scripts/`, `scripts/ci/`                      | Repo tooling run by Bun (`registry:sync`); `scripts/ci/` plans CI. Never shipped.                                   |
 | `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below).                                          |
 | `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.                                              |
 | `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited.                                          |
@@ -54,7 +54,30 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 | `bun run registry:build` | `shadcn build` into `public/r/`                                                                                       | `verify`, `build`                                          |
 | `bun run verify`         | typecheck, lint, format:check, test, registry:build                                                                   | CI                                                         |
 
-CI splits `e2e` and `hosts` into groups, one job per group, named by content (`e2e (button, badge-animated)`, `hosts (shadcn-radix, fresh)`). The groups are inline matrices in `.github/workflows/ci.yml`; the jobs named exactly `e2e` and `hosts` are the gates that pass only when every group passed. A new `tests/e2e/*.e2e.ts` spec or a new host in `tests/hosts/lib/hosts.ts` must be added to a group: `tests/unit/ci-groups.test.ts` (part of `verify`) fails when one is in no group or in two. A group that holds a spec using the dev server (port 3100) sets `dev: "on"`; the others set it `"off"`, which sets `OKUI_E2E_DEV_SERVER=off` so Playwright does not start it (default: started).
+### CI runs what a change affects
+
+`verify` runs on every event. `e2e` and `hosts` are split into groups, one job per group, named by content (`e2e (button, badge-animated)`, `hosts (shadcn-radix, fresh)`), and a first job `changes` plans which groups run:
+
+- On a pull request it diffs the merge commit Actions checks out against its first parent (the base) with plain git, no API and no token, and `scripts/ci/plan.ts` turns the file list into groups. The job summary of `changes` prints each changed file, the rule that matched and the groups it runs; read it to see why a group was skipped. Run it locally with `bun scripts/ci/plan.ts --base origin/main` or `bun scripts/ci/plan.ts <file>...`.
+- Skipping is allow-listed. A path no rule matches runs everything, and so do `push` to main, `workflow_dispatch`, the nightly `schedule` (main only) and a diff that cannot be computed. Nothing on main is skipped, and runs on main are never cancelled; runs on a PR ref are cancelled by the next push.
+- The rules are `RULES` in `scripts/ci/plan.ts`; the first match wins, and a PR's plan is the union over its files:
+  - `verify` only: `docs/`, root `*.md`, `LICENSE`, `NOTICE`, `skills/`, `.agents/`, `.claude/`, `skills-lock.json`, issue and PR templates, `tests/unit/`. No e2e spec, host or build reads them.
+  - All hosts and all e2e: `registry.json`, `scripts/` (except `scripts/ci/`), `package.json`, `bun.lock`, and the shared registry files `registry/okui/{lib,hooks,styles}/`.
+  - All hosts, narrowed e2e: `registry/okui/components/<name>.tsx` runs the specs that show the component (`COMPONENT_SPECS`), plus the groups holding `a11y` and `site`.
+  - All hosts, no e2e: `tests/hosts/`.
+  - All e2e, no hosts: `app/` (except a lab page), `content/`, `proxy.ts`, `next.config.ts`, `playwright.config.ts`, tsconfig and postcss files, `public/` (except `public/r`), `tests/e2e/helpers.ts` and other non-spec files in `tests/e2e/`.
+  - Narrowed e2e, no hosts: `app/lab/<page>/` runs the specs that open the page (`LAB_SPECS`), plus `a11y` and `site`; a changed `tests/e2e/<name>.e2e.ts` runs its own group only.
+  - Everything: `.github/workflows/`, `scripts/ci/`, and every path no rule matches (`Dockerfile`, `.github/CODEOWNERS`, `tests/support/`, lint and format configs, a new top-level file or folder).
+- The gates `verify`, `e2e` and `hosts` keep their names and report on every run. `e2e` and `hosts` pass when every planned group passed or nothing was planned, and fail on a failed or cancelled group or when `changes` failed. Required checks are set in the repository rulesets, not here.
+
+The groups are data in `scripts/ci/groups.ts`: labels, spec files, hosts and the `dev` flag, read by the planner, the workflow (the matrices are `fromJSON` of the plan) and the tests. To add things:
+
+- A new `tests/e2e/*.e2e.ts`: add it to one group in `E2E_GROUPS`. A group that holds a spec using the dev server (port 3100) sets `dev: "on"`; the others set `"off"`, which sets `OKUI_E2E_DEV_SERVER=off` so Playwright does not start it.
+- A new host in `tests/hosts/lib/hosts.ts`: add it to one group in `HOSTS_GROUPS`.
+- A new component file in `registry/okui/components/`: add it to `COMPONENT_SPECS` with the specs that open a page showing it (directly or through another component), or `"all"` for one that nearly every page shows. A new lab page in `app/lab/<page>/`: add it to `LAB_SPECS` with the specs that open it (an unmapped page runs all e2e).
+- A new path that should skip checks: add a rule to `RULES` and a fixture to `tests/unit/ci-plan.test.ts`. Confirm first that no spec, host or build reads it.
+
+`tests/unit/ci-groups.test.ts` and `tests/unit/ci-plan.test.ts` (part of `verify`) fail when a spec or host is in no group or in two, when `dev` does not match the specs that use port 3100, when a component or lab page is unmapped, when a map misses a spec that opens a page showing the component (derived from the lab page sources), and on the planner fixtures.
 
 Run `bun run verify` before every push. Tool scripts use `bun --bun` so they run on the Bun runtime, not Node. If a tool only works on Node, say so in the PR and propose the fallback; do not switch silently.
 
