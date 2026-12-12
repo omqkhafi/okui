@@ -1,7 +1,5 @@
 "use client";
 
-import { ArrowLeft01Icon, Moon02Icon, UserGroupIcon } from "@hugeicons/core-free-icons";
-
 import {
   Command,
   CommandBreadcrumb,
@@ -16,6 +14,9 @@ import {
   createCommandController,
 } from "@/components/okui/command";
 import { Icon } from "@/components/okui/icon";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { MoonIcon } from "@/lib/okui/icons/moon";
+import { UsersIcon } from "@/lib/okui/icons/users";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 import * as React from "react";
 
@@ -59,13 +60,13 @@ export default function CommandPagesExample() {
             <CommandGroupLabel>مساحة العمل</CommandGroupLabel>
             <CommandItem value="theme" page="theme">
               <CommandItemIcon>
-                <Icon icon={Moon02Icon} />
+                <Icon icon={MoonIcon} />
               </CommandItemIcon>
               تغيير السمة…
             </CommandItem>
             <CommandItem value="teams" page="teams">
               <CommandItemIcon>
-                <Icon icon={UserGroupIcon} />
+                <Icon icon={UsersIcon} />
               </CommandItemIcon>
               تبديل الفريق…
             </CommandItem>
@@ -87,8 +88,8 @@ export default function CommandPagesExample() {
         </CommandPage>
         {pages.length > 0 ? (
           <CommandItem value="back">
-            <CommandItemIcon mirror>
-              <Icon icon={ArrowLeft01Icon} />
+            <CommandItemIcon>
+              <Icon icon={ChevronLeftIcon} />
             </CommandItemIcon>
             رجوع
           </CommandItem>

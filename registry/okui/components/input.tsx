@@ -26,12 +26,6 @@
 "use client";
 
 import {
-  Cancel01Icon,
-  Link01Icon,
-  LinkSquare02Icon,
-  Search01Icon,
-} from "@hugeicons/core-free-icons";
-import {
   Autocomplete,
   AutocompleteContent,
   AutocompleteInput,
@@ -56,6 +50,10 @@ import { useMessages } from "@/hooks/okui/use-messages";
 import { BARE_CONTROL, CONTROL_SURFACE, GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
 import { useFeedback } from "@/lib/okui/feedback";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { ExternalLinkIcon } from "@/lib/okui/icons/external-link";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { SearchIcon } from "@/lib/okui/icons/search";
 import { useTextRules, type Characters, type Script } from "@/lib/okui/text-rules";
 import {
   completeUrl,
@@ -613,8 +611,7 @@ function AdornedField({
   const given =
     icon === false
       ? null
-      : (icon ??
-        (isSearch ? <Icon icon={Search01Icon} /> : isUrl ? <Icon icon={Link01Icon} /> : null));
+      : (icon ?? (isSearch ? <Icon icon={SearchIcon} /> : isUrl ? <Icon icon={LinkIcon} /> : null));
   const shown = replace && hasPrefix ? null : given;
   // With no icon, a spinner has no room of its own until it runs: the field is as plain as one with
   // no `loading` at all, and when it starts the text moves over and the spinner fades in.
@@ -806,7 +803,7 @@ function AdornedField({
               )}
               onClick={() => emit("press", { source: "pointer" })}
             >
-              <Icon icon={LinkSquare02Icon} className="size-4" />
+              <Icon icon={ExternalLinkIcon} className="size-4" />
             </a>
           ) : null}
           {keyCap || clearable ? (
@@ -1146,7 +1143,7 @@ function InputClear({
       }}
       {...props}
     >
-      {children ?? <Icon icon={Cancel01Icon} className="size-3.5" />}
+      {children ?? <Icon icon={CloseIcon} className="size-3.5" />}
     </InputClearPrimitive>
   );
 }
@@ -1289,7 +1286,7 @@ function SuggestField({
   const direction = directionOf(type, inputMode, autoComplete, alwaysLeft);
   const size = look.size ?? "default";
   const search = type === "search" && icon !== false;
-  const shown = icon === false ? null : (icon ?? (search ? <Icon icon={Search01Icon} /> : null));
+  const shown = icon === false ? null : (icon ?? (search ? <Icon icon={SearchIcon} /> : null));
   // The prediction is the rest of the first suggestion that starts with the text, as it is written
   // in the suggestion. It shows while the field has focus and the caret is at the end of the text.
   const [focused, setFocused] = React.useState(false);

@@ -1,6 +1,5 @@
 "use client";
 
-import { Add01Icon, Image01Icon, Note01Icon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import {
@@ -10,6 +9,9 @@ import {
   FloatButtonMenuTrigger,
 } from "@/components/okui/float-button";
 import { Icon } from "@/components/okui/icon";
+import { AddIcon } from "@/lib/okui/icons/add";
+import { ImageIcon } from "@/lib/okui/icons/image";
+import { StickyNoteIcon } from "@/lib/okui/icons/sticky-note";
 
 export default function ButtonFloatMenuScrimExample() {
   const [open, setOpen] = useState(false);
@@ -29,15 +31,15 @@ export default function ButtonFloatMenuScrimExample() {
       />
       <FloatButtonMenu anchor="container" open={open} onOpenChange={setOpen} aria-label="Create">
         <FloatButtonMenuTrigger aria-label="Create">
-          <Icon icon={Add01Icon} />
+          <Icon icon={AddIcon} />
         </FloatButtonMenuTrigger>
         <FloatButtonMenuContent>
           <FloatButtonMenuItem size="lg">
-            <Icon icon={Note01Icon} data-icon="inline-start" />
+            <Icon icon={StickyNoteIcon} data-icon="inline-start" />
             New note
           </FloatButtonMenuItem>
           <FloatButtonMenuItem size="lg">
-            <Icon icon={Image01Icon} data-icon="inline-start" />
+            <Icon icon={ImageIcon} data-icon="inline-start" />
             New photo
           </FloatButtonMenuItem>
         </FloatButtonMenuContent>

@@ -1,21 +1,19 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  ArrowUp02Icon,
-  CircleIcon,
-  Copy01Icon,
-  MagicWand01Icon,
-  Tick02Icon,
-  ViewIcon,
-  ViewOffIcon,
-} from "@hugeicons/core-free-icons";
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { Input, type InputProps } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { ArrowUpIcon } from "@/lib/okui/icons/arrow-up";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { CircleIcon } from "@/lib/okui/icons/circle";
+import { CopyIcon } from "@/lib/okui/icons/copy";
+import { EyeIcon } from "@/lib/okui/icons/eye";
+import { EyeOffIcon } from "@/lib/okui/icons/eye-off";
+import { MagicWandIcon } from "@/lib/okui/icons/magic-wand";
 import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
 import {
   followsRule,
@@ -285,7 +283,7 @@ function PasswordInput({
           title={messages.capsLockOn}
           className="inline-flex size-6 items-center justify-center text-muted-foreground"
         >
-          <Icon icon={ArrowUp02Icon} className="size-4" />
+          <Icon icon={ArrowUpIcon} className="size-4" />
         </span>
       ) : null}
       {matched ? (
@@ -294,7 +292,7 @@ function PasswordInput({
           title={messages.passwordMatches}
           className="inline-flex size-6 items-center justify-center text-[var(--success,currentColor)]"
         >
-          <Icon icon={Tick02Icon} className="size-4" />
+          <Icon icon={CheckIcon} className="size-4" />
         </span>
       ) : null}
       {generate ? (
@@ -312,7 +310,7 @@ function PasswordInput({
             setShown(true);
           }}
         >
-          <Icon icon={MagicWand01Icon} className="size-4" />
+          <Icon icon={MagicWandIcon} className="size-4" />
         </button>
       ) : null}
       {copyable ? (
@@ -331,7 +329,7 @@ function PasswordInput({
             });
           }}
         >
-          <Icon icon={copied ? Tick02Icon : Copy01Icon} className="size-4" />
+          <Icon icon={copied ? CheckIcon : CopyIcon} className="size-4" />
         </button>
       ) : null}
       {revealable ? (
@@ -357,7 +355,7 @@ function PasswordInput({
             setShown((now) => !now);
           }}
         >
-          <Icon icon={shown ? ViewOffIcon : ViewIcon} className="size-4" />
+          <Icon icon={shown ? EyeOffIcon : EyeIcon} className="size-4" />
         </button>
       ) : null}
     </span>
@@ -506,7 +504,7 @@ function PasswordInput({
                 !result.met && touched && "text-destructive",
               )}
             >
-              <Icon icon={result.met ? Tick02Icon : CircleIcon} className="size-3.5 shrink-0" />
+              <Icon icon={result.met ? CheckIcon : CircleIcon} className="size-3.5 shrink-0" />
               <span>{result.label}</span>
               <span className="sr-only">{result.met ? messages.ruleMet : messages.ruleUnmet}</span>
             </li>

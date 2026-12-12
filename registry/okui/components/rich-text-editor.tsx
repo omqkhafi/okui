@@ -1,41 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  ArrowDown01Icon,
-  CheckListIcon,
-  CodeSquareIcon,
-  Heading01Icon,
-  Heading02Icon,
-  Heading03Icon,
-  Image01Icon,
-  LeftToRightBlockQuoteIcon,
-  LeftToRightListBulletIcon,
-  LeftToRightListNumberIcon,
-  Link01Icon,
-  MinusSignIcon,
-  ParagraphIcon,
-  Redo02Icon,
-  RightToLeftBlockQuoteIcon,
-  SourceCodeIcon,
-  Table01Icon,
-  TextAlignCenterIcon,
-  TextAlignEndIcon,
-  TextAlignJustifyCenterIcon,
-  TextAlignStartIcon,
-  TextBoldIcon,
-  TextClearIcon,
-  TextIndentLessIcon,
-  TextIndentMoreIcon,
-  TextItalicIcon,
-  TextStrikethroughIcon,
-  TextSubscriptIcon,
-  TextSuperscriptIcon,
-  TextUnderlineIcon,
-  Undo02Icon,
-  Upload01Icon,
-} from "@hugeicons/core-free-icons";
-import type { IconSvgElement } from "@hugeicons/react";
 import { useFieldControl } from "@ui-sdk/react/field";
 import { shortcuts, useShortcut } from "@ui-sdk/react/shortcuts";
 import * as React from "react";
@@ -74,6 +39,40 @@ import {
 import { FieldLookProvider, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { CONTROL_SURFACE } from "@/lib/okui/control";
+import type { IconData } from "@/lib/okui/icon-render";
+import { AlignCenterIcon } from "@/lib/okui/icons/align-center";
+import { AlignJustifyIcon } from "@/lib/okui/icons/align-justify";
+import { AlignLeftIcon } from "@/lib/okui/icons/align-left";
+import { AlignRightIcon } from "@/lib/okui/icons/align-right";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
+import { ClearFormattingIcon } from "@/lib/okui/icons/clear-formatting";
+import { CodeIcon } from "@/lib/okui/icons/code";
+import { CodeSquareIcon } from "@/lib/okui/icons/code-square";
+import { Heading1Icon } from "@/lib/okui/icons/heading-1";
+import { Heading2Icon } from "@/lib/okui/icons/heading-2";
+import { Heading3Icon } from "@/lib/okui/icons/heading-3";
+import { ImageIcon } from "@/lib/okui/icons/image";
+import { IndentDecreaseIcon } from "@/lib/okui/icons/indent-decrease";
+import { IndentIncreaseIcon } from "@/lib/okui/icons/indent-increase";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { ListIcon } from "@/lib/okui/icons/list";
+import { ListCheckIcon } from "@/lib/okui/icons/list-check";
+import { ListOrderedIcon } from "@/lib/okui/icons/list-ordered";
+import { MinusIcon } from "@/lib/okui/icons/minus";
+import { ParagraphIcon } from "@/lib/okui/icons/paragraph";
+import { QuoteIcon } from "@/lib/okui/icons/quote";
+import { RedoIcon } from "@/lib/okui/icons/redo";
+import { SubscriptIcon } from "@/lib/okui/icons/subscript";
+import { SuperscriptIcon } from "@/lib/okui/icons/superscript";
+import { TableIcon } from "@/lib/okui/icons/table";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextDirectionLtrIcon } from "@/lib/okui/icons/text-direction-ltr";
+import { TextDirectionRtlIcon } from "@/lib/okui/icons/text-direction-rtl";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
+import { TextStrikethroughIcon } from "@/lib/okui/icons/text-strikethrough";
+import { TextUnderlineIcon } from "@/lib/okui/icons/text-underline";
+import { UndoIcon } from "@/lib/okui/icons/undo";
+import { UploadIcon } from "@/lib/okui/icons/upload";
 import type { EngineState, Editor, TableAction } from "@/lib/okui/rich-text-engine";
 import {
   DEFAULT_FEATURES,
@@ -174,40 +173,38 @@ const CONTENT = [
 // The tools.
 // ---------------------------------------------------------------------------------------------
 
-type ToolIcon = { icon: IconSvgElement; mirror?: boolean };
-
-const ICONS: Record<RichTextTool, ToolIcon> = {
-  undo: { icon: Undo02Icon },
-  redo: { icon: Redo02Icon },
-  block: { icon: ParagraphIcon },
-  bold: { icon: TextBoldIcon },
-  italic: { icon: TextItalicIcon },
-  underline: { icon: TextUnderlineIcon },
-  strike: { icon: TextStrikethroughIcon },
-  code: { icon: SourceCodeIcon },
-  subscript: { icon: TextSubscriptIcon },
-  superscript: { icon: TextSuperscriptIcon },
-  link: { icon: Link01Icon },
-  bulletList: { icon: LeftToRightListBulletIcon, mirror: true },
-  orderedList: { icon: LeftToRightListNumberIcon, mirror: true },
-  taskList: { icon: CheckListIcon },
-  outdent: { icon: TextIndentLessIcon, mirror: true },
-  indent: { icon: TextIndentMoreIcon, mirror: true },
-  blockquote: { icon: LeftToRightBlockQuoteIcon, mirror: true },
-  codeBlock: { icon: CodeSquareIcon },
-  horizontalRule: { icon: MinusSignIcon },
-  align: { icon: TextAlignStartIcon },
-  direction: { icon: LeftToRightBlockQuoteIcon },
-  image: { icon: Image01Icon },
-  table: { icon: Table01Icon },
-  clear: { icon: TextClearIcon },
+const ICONS: Record<RichTextTool, IconData> = {
+  undo: UndoIcon,
+  redo: RedoIcon,
+  block: ParagraphIcon,
+  bold: TextBoldIcon,
+  italic: TextItalicIcon,
+  underline: TextUnderlineIcon,
+  strike: TextStrikethroughIcon,
+  code: CodeIcon,
+  subscript: SubscriptIcon,
+  superscript: SuperscriptIcon,
+  link: LinkIcon,
+  bulletList: ListIcon,
+  orderedList: ListOrderedIcon,
+  taskList: ListCheckIcon,
+  outdent: IndentDecreaseIcon,
+  indent: IndentIncreaseIcon,
+  blockquote: QuoteIcon,
+  codeBlock: CodeSquareIcon,
+  horizontalRule: MinusIcon,
+  align: AlignLeftIcon,
+  direction: TextDirectionLtrIcon,
+  image: ImageIcon,
+  table: TableIcon,
+  clear: ClearFormattingIcon,
 };
 
-const ALIGN_ICONS: Record<RichTextAlign, IconSvgElement> = {
-  start: TextAlignStartIcon,
-  center: TextAlignCenterIcon,
-  end: TextAlignEndIcon,
-  justify: TextAlignJustifyCenterIcon,
+const ALIGN_ICONS: Record<RichTextAlign, IconData> = {
+  start: AlignLeftIcon,
+  center: AlignCenterIcon,
+  end: AlignRightIcon,
+  justify: AlignJustifyIcon,
 };
 
 const BLOCKS: RichTextBlockStyle[] = ["paragraph", "heading1", "heading2", "heading3", "heading4"];
@@ -1122,18 +1119,18 @@ function FloatingLayer({
   );
 }
 
-const SLASH_ICONS: Record<SlashBlock, IconSvgElement> = {
+const SLASH_ICONS: Record<SlashBlock, IconData> = {
   paragraph: ParagraphIcon,
-  heading1: Heading01Icon,
-  heading2: Heading02Icon,
-  heading3: Heading03Icon,
-  bulletList: LeftToRightListBulletIcon,
-  orderedList: LeftToRightListNumberIcon,
-  taskList: CheckListIcon,
-  blockquote: LeftToRightBlockQuoteIcon,
+  heading1: Heading1Icon,
+  heading2: Heading2Icon,
+  heading3: Heading3Icon,
+  bulletList: ListIcon,
+  orderedList: ListOrderedIcon,
+  taskList: ListCheckIcon,
+  blockquote: QuoteIcon,
   codeBlock: CodeSquareIcon,
-  horizontalRule: MinusSignIcon,
-  table: Table01Icon,
+  horizontalRule: MinusIcon,
+  table: TableIcon,
 };
 
 // The menu that opens on `/` at the start of a line or after a space. It is the UI SDK Trigger Menu
@@ -1169,7 +1166,6 @@ function SlashMenu({
     value: block,
     label: names[block],
     icon: SLASH_ICONS[block],
-    mirror: block === "bulletList" || block === "orderedList" || block === "blockquote",
     ...(SLASH_MARKS[block] ? { hint: SLASH_MARKS[block] } : {}),
   }));
   return (
@@ -1226,8 +1222,7 @@ function Tip({
 }
 
 function ToolIconView({ tool }: { tool: RichTextTool }) {
-  const { icon, mirror } = ICONS[tool];
-  return <Icon icon={icon} className={mirror ? "rtl:-scale-x-100" : undefined} />;
+  return <Icon icon={ICONS[tool]} />;
 }
 
 function ToolView(props: ToolViewProps) {
@@ -1313,7 +1308,7 @@ function ToolView(props: ToolViewProps) {
             className="min-w-28 justify-between gap-2"
           >
             <span className="truncate">{text.blocks[state?.block ?? "paragraph"]}</span>
-            <Icon icon={ArrowDown01Icon} size={16} />
+            <Icon icon={ChevronDownIcon} size={16} />
           </ToolbarButton>
           <MenuContent>
             <MenuRadioGroup
@@ -1373,7 +1368,7 @@ function ToolView(props: ToolViewProps) {
               }
             >
               <Icon
-                icon={dir === "ltr" ? LeftToRightBlockQuoteIcon : RightToLeftBlockQuoteIcon}
+                icon={dir === "ltr" ? TextDirectionLtrIcon : TextDirectionRtlIcon}
                 flip="never"
               />
             </Tip>
@@ -1384,7 +1379,7 @@ function ToolView(props: ToolViewProps) {
       return (
         <Menu>
           <ToolbarButton render={<MenuTrigger />} icon aria-label={label} disabled={off}>
-            <Icon icon={Table01Icon} />
+            <Icon icon={TableIcon} />
           </ToolbarButton>
           <MenuContent>
             {TABLE_ACTIONS.map((action) => (
@@ -1656,7 +1651,7 @@ function ImageTool({
                   disabled={busy}
                   onClick={() => picker.current?.click()}
                 >
-                  <Icon icon={Upload01Icon} data-icon="inline-start" />
+                  <Icon icon={UploadIcon} data-icon="inline-start" />
                   {busy ? text.image.uploading : text.image.upload}
                 </Button>
               </>

@@ -30,7 +30,11 @@ import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { ar, en } from "../../registry/okui/lib/messages";
 import { root } from "./helpers/files";
 
-const source = readFileSync(join(root, "registry/okui/components/command.tsx"), "utf8");
+// Without the icon module paths: a path such as `icons/arrow-left` names a drawing, not a side.
+const source = readFileSync(join(root, "registry/okui/components/command.tsx"), "utf8").replace(
+  /@\/lib\/okui\/icons\/[\w-]+/g,
+  "",
+);
 // What the server sends: the first render, which a browser hydrates.
 const server = (element: React.ReactElement) => renderToString(element).replace(/<!-- -->/g, "");
 const attr = (html: string, name: string) => new RegExp(`${name}="([^"]*)"`).exec(html)?.[1];
@@ -562,7 +566,7 @@ describe("shipped source", () => {
     expect(source).not.toMatch(/\b(bg|text|border)-(white|black|gray|neutral|zinc|slate)-?\d*/);
   });
 
-  test("strings come from the messages, and the icons are Hugeicons", () => {
+  test("strings come from the messages, and the icons are OKUI icons", () => {
     for (const key of [
       "commandSearch",
       "commandPlaceholder",
@@ -575,7 +579,7 @@ describe("shipped source", () => {
     ]) {
       expect(source).toContain(`messages.${key}`);
     }
-    expect(source).toContain('from "@hugeicons/core-free-icons"');
+    expect(source).toContain('from "@/components/okui/icon"');
     expect(source).not.toMatch(/lucide|react-icons|@radix-ui|@base-ui/);
   });
 

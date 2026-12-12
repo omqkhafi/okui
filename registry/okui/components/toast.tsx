@@ -2,13 +2,6 @@
 "use client";
 
 import {
-  Alert02Icon,
-  Cancel01Icon,
-  CheckmarkCircle02Icon,
-  InformationCircleIcon,
-  MultiplicationSignCircleIcon,
-} from "@hugeicons/core-free-icons";
-import {
   createToaster,
   toast,
   Toast as ToastPrimitive,
@@ -35,6 +28,11 @@ import { Icon } from "@/components/okui/icon";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useFeedback, type FeedbackEvent } from "@/lib/okui/feedback";
+import { AlertIcon } from "@/lib/okui/icons/alert";
+import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { CloseCircleIcon } from "@/lib/okui/icons/close-circle";
+import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";
 import { cn } from "@/lib/utils";
 
 type ButtonVariants = VariantProps<typeof buttonVariants>;
@@ -246,16 +244,16 @@ function ToastClose({ className, children, ...props }: ToastCloseProps) {
         className,
       )}
     >
-      {bare ? <Icon icon={Cancel01Icon} /> : children}
+      {bare ? <Icon icon={CloseIcon} /> : children}
     </ToastClosePrimitive>
   );
 }
 
 const ICONS = {
-  success: CheckmarkCircle02Icon,
-  info: InformationCircleIcon,
-  warning: Alert02Icon,
-  error: MultiplicationSignCircleIcon,
+  success: CheckCircleIcon,
+  info: InfoCircleIcon,
+  warning: AlertIcon,
+  error: CloseCircleIcon,
 } as const;
 
 // The icon of a type, in the type's color. A toast that is loading shows the library's spinner. A

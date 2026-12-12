@@ -1,9 +1,9 @@
-import { Megaphone01Icon, Rocket01Icon } from "@hugeicons/core-free-icons";
-
 import { Area, AreaChart } from "@/components/okui/area-chart";
 import { ChartTooltip, Grid, Legend, XAxis } from "@/components/okui/chart";
 import { ChartMarkers } from "@/components/okui/chart-annotations";
 import { Icon } from "@/components/okui/icon";
+import { MegaphoneIcon } from "@/lib/okui/icons/megaphone";
+import { RocketIcon } from "@/lib/okui/icons/rocket";
 
 const days = Array.from({ length: 60 }, (_, index) => ({
   date: new Date(Date.UTC(2026, 0, 1 + index)),
@@ -15,13 +15,13 @@ const days = Array.from({ length: 60 }, (_, index) => ({
 const markers = [
   {
     date: new Date(Date.UTC(2026, 0, 17)),
-    icon: <Icon icon={Rocket01Icon} />,
+    icon: <Icon icon={RocketIcon} />,
     title: "الإطلاق",
     description: "صدرت النسخة الثانية.",
   },
   {
     date: new Date(Date.UTC(2026, 1, 12)),
-    icon: <Icon icon={Megaphone01Icon} />,
+    icon: <Icon icon={MegaphoneIcon} />,
     title: "الحملة",
     description: "بدأت حملة الربيع.",
   },

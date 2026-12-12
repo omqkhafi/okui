@@ -2,17 +2,6 @@
 "use client";
 
 import {
-  Alert02Icon,
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  Cancel01Icon,
-  CheckmarkCircle02Icon,
-  InformationCircleIcon,
-  MultiplicationSignCircleIcon,
-  PauseIcon,
-  PlayIcon,
-} from "@hugeicons/core-free-icons";
-import {
   Carousel as CarouselPrimitive,
   CarouselContent,
   CarouselItem as CarouselItemPrimitive,
@@ -38,6 +27,15 @@ import { Button, buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { AlertIcon } from "@/lib/okui/icons/alert";
+import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { CloseCircleIcon } from "@/lib/okui/icons/close-circle";
+import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";
+import { PauseIcon } from "@/lib/okui/icons/pause";
+import { PlayIcon } from "@/lib/okui/icons/play";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { useFeedback } from "@/lib/okui/feedback";
 import { cn } from "@/lib/utils";
@@ -64,10 +62,10 @@ const TONE = {
 
 // A neutral bar has no icon of its own: it is the site speaking, not a status.
 const ICONS = {
-  info: InformationCircleIcon,
-  success: CheckmarkCircle02Icon,
-  warning: Alert02Icon,
-  destructive: MultiplicationSignCircleIcon,
+  info: InfoCircleIcon,
+  success: CheckCircleIcon,
+  warning: AlertIcon,
+  destructive: CloseCircleIcon,
 } as const;
 
 // The size is four tokens. The buttons at the end are `--ok-ab-btn` wide, and the bar keeps room for
@@ -517,7 +515,7 @@ function AnnouncementBar({
             className="text-current"
             onClick={close}
           >
-            <Icon icon={Cancel01Icon} />
+            <Icon icon={CloseIcon} />
           </Button>
         ) : null}
       </div>
@@ -726,7 +724,7 @@ function AnnouncementStep({
       }
       className={STEP(size)}
     >
-      <Icon icon={direction === "previous" ? ArrowLeft01Icon : ArrowRight01Icon} />
+      <Icon icon={direction === "previous" ? ChevronLeftIcon : ChevronRightIcon} />
     </Step>
   );
 }
@@ -864,7 +862,7 @@ function AnnouncementBarMessage({
           }
         >
           {action.label}
-          <Icon icon={ArrowRight01Icon} data-icon="inline-end" />
+          <Icon icon={ChevronRightIcon} data-icon="inline-end" />
         </Button>
       ) : null}
     </div>

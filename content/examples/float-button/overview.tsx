@@ -1,5 +1,3 @@
-import { Add01Icon, Image01Icon, Mic01Icon, Note01Icon } from "@hugeicons/core-free-icons";
-
 import {
   FloatButtonMenu,
   FloatButtonMenuContent,
@@ -7,6 +5,10 @@ import {
   FloatButtonMenuTrigger,
 } from "@/components/okui/float-button";
 import { Icon } from "@/components/okui/icon";
+import { AddIcon } from "@/lib/okui/icons/add";
+import { ImageIcon } from "@/lib/okui/icons/image";
+import { MicIcon } from "@/lib/okui/icons/mic";
+import { StickyNoteIcon } from "@/lib/okui/icons/sticky-note";
 
 export default function ButtonFloatOverviewExample() {
   return (
@@ -19,19 +21,19 @@ export default function ButtonFloatOverviewExample() {
       </div>
       <FloatButtonMenu anchor="container" aria-label="Create">
         <FloatButtonMenuTrigger aria-label="Create">
-          <Icon icon={Add01Icon} />
+          <Icon icon={AddIcon} />
         </FloatButtonMenuTrigger>
         <FloatButtonMenuContent>
           <FloatButtonMenuItem size="lg">
-            <Icon icon={Note01Icon} data-icon="inline-start" />
+            <Icon icon={StickyNoteIcon} data-icon="inline-start" />
             Note
           </FloatButtonMenuItem>
           <FloatButtonMenuItem size="lg">
-            <Icon icon={Image01Icon} data-icon="inline-start" />
+            <Icon icon={ImageIcon} data-icon="inline-start" />
             Photo
           </FloatButtonMenuItem>
           <FloatButtonMenuItem size="lg">
-            <Icon icon={Mic01Icon} data-icon="inline-start" />
+            <Icon icon={MicIcon} data-icon="inline-start" />
             Voice memo
           </FloatButtonMenuItem>
         </FloatButtonMenuContent>

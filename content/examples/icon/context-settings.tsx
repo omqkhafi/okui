@@ -1,28 +1,25 @@
-import {
-  ArrowRight01Icon,
-  CreditCardIcon,
-  Notification01Icon,
-  ShieldKeyIcon,
-  UserIcon,
-} from "@hugeicons/core-free-icons";
-
 import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
 import { Label } from "@/components/okui/label";
 import { Switch } from "@/components/okui/switch";
+import { BellIcon } from "@/lib/okui/icons/bell";
+import { CardIcon } from "@/lib/okui/icons/card";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { ShieldLockIcon } from "@/lib/okui/icons/shield-lock";
+import { UserIcon } from "@/lib/okui/icons/user";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const rows = [
   { icon: UserIcon, title: "Profile", description: "Name, photo and bio", badge: "" },
   {
-    icon: ShieldKeyIcon,
+    icon: ShieldLockIcon,
     title: "Security",
     description: "Password and two-step sign-in",
     badge: "New",
   },
-  { icon: CreditCardIcon, title: "Billing", description: "Plan, invoices and cards", badge: "" },
+  { icon: CardIcon, title: "Billing", description: "Plan, invoices and cards", badge: "" },
 ];
 
 // A settings menu. The icon at the start of each row is decoration, since the title names the row.
@@ -51,7 +48,7 @@ export default function IconContextSettingsExample() {
               <span className="text-sm font-normal text-muted-foreground">{row.description}</span>
             </span>
             {row.badge ? <Badge variant="info">{row.badge}</Badge> : null}
-            <Icon icon={ArrowRight01Icon} className="text-muted-foreground" />
+            <Icon icon={ChevronRightIcon} className="text-muted-foreground" />
           </Button>
         ))}
         <Label className="px-2.5 pt-3">
@@ -59,7 +56,7 @@ export default function IconContextSettingsExample() {
             onCheckedChange={outcome} // @outcome
             defaultChecked
           />
-          <Icon icon={Notification01Icon} className="text-muted-foreground" />
+          <Icon icon={BellIcon} className="text-muted-foreground" />
           Email notifications
         </Label>
       </CardContent>

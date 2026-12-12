@@ -25,7 +25,6 @@
 // SOFTWARE.
 "use client";
 
-import { Cancel01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { mergeProps, renderElement, type RenderProp } from "@ui-sdk/react/primitive";
 import { Button as ButtonPrimitive } from "@ui-sdk/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -42,6 +41,8 @@ import {
 } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { CloseIcon } from "@/lib/okui/icons/close";
 import { swapMotion } from "@/lib/okui/micro";
 import { DURATION, DURATION_MS, EASE_OUT, SPRING_SWAP } from "@/lib/okui/motion";
 import { warnOnce } from "@/lib/okui/warn";
@@ -439,7 +440,7 @@ function Morph({
                       {icon === "loading" ? (
                         <span className="ok-spinner" />
                       ) : (
-                        <Icon icon={icon === "success" ? Tick02Icon : Cancel01Icon} />
+                        <Icon icon={icon === "success" ? CheckIcon : CloseIcon} />
                       )}
                     </m.span>
                   </AnimatePresence>

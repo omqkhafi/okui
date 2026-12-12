@@ -1,7 +1,6 @@
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
-
 import { Button, ButtonGroup, ButtonGroupSeparator } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 
 export default function ButtonGroupSplitExample() {
   return (
@@ -9,7 +8,7 @@ export default function ButtonGroupSplitExample() {
       <Button>Save</Button>
       <ButtonGroupSeparator />
       <Button size="icon" aria-label="More save options">
-        <Icon icon={ArrowDown01Icon} />
+        <Icon icon={ChevronDownIcon} />
       </Button>
     </ButtonGroup>
   );

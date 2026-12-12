@@ -2,13 +2,6 @@
 "use client";
 
 import {
-  ArrowDown01Icon,
-  Call02Icon,
-  Search01Icon,
-  Tick02Icon,
-  WhatsappIcon,
-} from "@hugeicons/core-free-icons";
-import {
   Select,
   SelectContent,
   SelectEmpty,
@@ -28,6 +21,11 @@ import { Input, type InputProps } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
+import { MessageIcon } from "@/lib/okui/icons/message";
+import { PhoneIcon } from "@/lib/okui/icons/phone";
+import { SearchIcon } from "@/lib/okui/icons/search";
 import { endButtonsMargin, squareButtonStyle, startButtonStyle } from "@/lib/okui/inset";
 import { COUNTRIES, countryName, countryOf, type Country } from "@/lib/okui/countries";
 import {
@@ -261,7 +259,7 @@ function CountryPicker({
           className="ok-press ok-focus-ring ok-hover pointer-events-auto inline-flex items-center gap-1 px-1.5 text-foreground disabled:pointer-events-none"
         >
           {code}
-          <Icon icon={ArrowDown01Icon} className="size-3.5 text-muted-foreground" />
+          <Icon icon={ChevronDownIcon} className="size-3.5 text-muted-foreground" />
         </SelectTrigger>
         <SelectContent
           dir={dir}
@@ -272,7 +270,7 @@ function CountryPicker({
           className={`ok-popup ok-text pointer-events-auto m-0 flex max-h-(--available-height) w-(--anchor-width) min-w-64 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-(--ok-radius-surface) border p-0 text-popover-foreground whitespace-normal [--ok-edge:var(--border-strong,var(--border))] ${POPUP_LOOK[variant]} ${depth ? LIT_EDGE[variant] : ""}`}
         >
           <div className={SEARCH_ROW}>
-            <Icon icon={Search01Icon} />
+            <Icon icon={SearchIcon} />
             <SelectInput
               aria-label={messages.searchCountries}
               placeholder={messages.searchCountries}
@@ -299,7 +297,7 @@ function CountryPicker({
                   </bdi>
                   <span className="min-w-0 flex-1 truncate">{nameOf(one)}</span>
                   <SelectItemIndicator className="inline-flex shrink-0 [&_svg]:size-4">
-                    <Icon icon={Tick02Icon} />
+                    <Icon icon={CheckIcon} />
                   </SelectItemIndicator>
                 </SelectItem>
               ));
@@ -471,7 +469,7 @@ function PhoneInput({
             style={squareButtonStyle(props.size)}
             className="ok-press ok-focus-ring ok-hover inline-flex shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
           >
-            <Icon icon={action === "tel" ? Call02Icon : WhatsappIcon} className="size-4" />
+            <Icon icon={action === "tel" ? PhoneIcon : MessageIcon} className="size-4" />
           </a>
         ))}
       </span>

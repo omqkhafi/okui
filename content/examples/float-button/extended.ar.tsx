@@ -1,9 +1,8 @@
 "use client";
 
-import { RefreshIcon } from "@hugeicons/core-free-icons";
-
 import { FloatButton } from "@/components/okui/float-button";
 import { Icon } from "@/components/okui/icon";
+import { RefreshIcon } from "@/lib/okui/icons/refresh";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

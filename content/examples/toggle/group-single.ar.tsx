@@ -1,7 +1,7 @@
-import { GridViewIcon, ListViewIcon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+import { AppsIcon } from "@/lib/okui/icons/apps";
+import { ListIcon } from "@/lib/okui/icons/list";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // Without multiple, pressing a toggle unpresses the others. Pressing the pressed one clears the group.
@@ -15,11 +15,11 @@ export default function ToggleGroupSingleExample() {
       defaultValue={["list"]}
     >
       <ToggleGroupItem value="list">
-        <Icon icon={ListViewIcon} />
+        <Icon icon={ListIcon} />
         قائمة
       </ToggleGroupItem>
       <ToggleGroupItem value="grid">
-        <Icon icon={GridViewIcon} />
+        <Icon icon={AppsIcon} />
         شبكة
       </ToggleGroupItem>
     </ToggleGroup>

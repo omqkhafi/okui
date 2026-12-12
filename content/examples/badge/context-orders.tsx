@@ -1,19 +1,16 @@
-import {
-  Alert02Icon,
-  CheckmarkCircle02Icon,
-  Clock01Icon,
-  Undo02Icon,
-} from "@hugeicons/core-free-icons";
-
 import { Badge } from "@/components/okui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
+import { AlertIcon } from "@/lib/okui/icons/alert";
+import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
+import { ClockIcon } from "@/lib/okui/icons/clock";
+import { UndoIcon } from "@/lib/okui/icons/undo";
 
 const STATUS = {
-  paid: { variant: "success", label: "Paid", icon: CheckmarkCircle02Icon },
-  pending: { variant: "warning", label: "Pending", icon: Clock01Icon },
-  refunded: { variant: "info", label: "Refunded", icon: Undo02Icon },
-  failed: { variant: "destructive", label: "Failed", icon: Alert02Icon },
+  paid: { variant: "success", label: "Paid", icon: CheckCircleIcon },
+  pending: { variant: "warning", label: "Pending", icon: ClockIcon },
+  refunded: { variant: "info", label: "Refunded", icon: UndoIcon },
+  failed: { variant: "destructive", label: "Failed", icon: AlertIcon },
 } as const;
 
 const orders = [

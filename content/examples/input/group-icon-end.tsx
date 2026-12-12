@@ -1,7 +1,6 @@
-import { Mail01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/okui/input";
+import { MailIcon } from "@/lib/okui/icons/mail";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputGroupIconEndExample() {
@@ -16,7 +15,7 @@ export default function InputGroupIconEndExample() {
           placeholder="name@example.com"
         />
         <InputGroupAddon align="inline-end">
-          <Icon icon={Mail01Icon} />
+          <Icon icon={MailIcon} />
         </InputGroupAddon>
       </InputGroup>
     </div>

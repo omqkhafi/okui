@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowRight01Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 import { useState, type CSSProperties, type ReactNode } from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { CopyIcon } from "@/lib/okui/icons/copy";
 
 import { DIRECTION, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
@@ -46,7 +48,7 @@ export function Wall({ locale, cells }: { locale: Locale; cells: WallCell[] }) {
           </div>
           <Link href={cell.href} className="wall-name ok-focus-ring">
             <span>{cell.title}</span>
-            <Icon icon={ArrowRight01Icon} size={14} />
+            <Icon icon={ChevronRightIcon} size={14} />
           </Link>
         </article>
       ))}
@@ -78,7 +80,7 @@ export function InstallLine({ locale }: { locale: Locale }) {
         aria-label={copied ? m.copied : m.copyCommand}
         onClick={copy}
       >
-        <Icon icon={copied ? Tick02Icon : Copy01Icon} size={16} />
+        <Icon icon={copied ? CheckIcon : CopyIcon} size={16} />
       </button>
     </div>
   );

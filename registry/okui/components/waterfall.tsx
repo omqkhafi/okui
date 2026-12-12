@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import {
   Waterfall as WaterfallPrimitive,
   WaterfallAxis as WaterfallAxisPrimitive,
@@ -26,6 +25,7 @@ import { Icon } from "@/components/okui/icon";
 import { Skeleton } from "@/components/okui/skeleton";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -582,7 +582,7 @@ function WaterfallIndicator({ className, children, ...props }: WaterfallIndicato
             children
           )
         ) : (
-          <Icon icon={ArrowDown01Icon} className={CHEVRON} />
+          <Icon icon={ChevronDownIcon} className={CHEVRON} />
         )
       }
     </WaterfallIndicatorPrimitive>

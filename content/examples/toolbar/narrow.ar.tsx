@@ -1,28 +1,25 @@
-import {
-  Copy01Icon,
-  Delete02Icon,
-  Link01Icon,
-  RedoIcon,
-  ScissorIcon,
-  TextBoldIcon,
-  TextItalicIcon,
-  UndoIcon,
-} from "@hugeicons/core-free-icons";
-
 import { Fragment } from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/okui/toolbar";
+import { CopyIcon } from "@/lib/okui/icons/copy";
+import { CutIcon } from "@/lib/okui/icons/cut";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { RedoIcon } from "@/lib/okui/icons/redo";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
+import { TrashIcon } from "@/lib/okui/icons/trash";
+import { UndoIcon } from "@/lib/okui/icons/undo";
 
 const actions = [
   { id: "undo", icon: UndoIcon, label: "تراجع" },
   { id: "redo", icon: RedoIcon, label: "إعادة" },
-  { id: "cut", icon: ScissorIcon, label: "قص" },
-  { id: "copy", icon: Copy01Icon, label: "نسخ" },
+  { id: "cut", icon: CutIcon, label: "قص" },
+  { id: "copy", icon: CopyIcon, label: "نسخ" },
   { id: "bold", icon: TextBoldIcon, label: "غامق" },
   { id: "italic", icon: TextItalicIcon, label: "مائل" },
-  { id: "link", icon: Link01Icon, label: "إدراج رابط" },
-  { id: "delete", icon: Delete02Icon, label: "حذف" },
+  { id: "link", icon: LinkIcon, label: "إدراج رابط" },
+  { id: "delete", icon: TrashIcon, label: "حذف" },
 ];
 
 // What a bar does when it does not fit: `wrap` (the default) lets the controls fall onto the next

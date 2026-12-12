@@ -230,7 +230,8 @@ describe("EmptyState on the server", () => {
   test("animated=false renders plain elements", () => {
     const html = server(<EmptyState preset="no-data" animated={false} />);
     expect(html).toContain(en.emptyStateNoDataTitle);
-    expect(html).not.toContain("style=");
+    // The icon carries its own styles; nothing else does.
+    expect(html.replace(/<svg[\s\S]*?<\/svg>/g, "")).not.toContain("style=");
   });
 });
 
@@ -342,7 +343,7 @@ describe("EmptyState source", () => {
     const imports = [...source.matchAll(/from "([^"]+)"/g)].map((match) => match[1]);
     for (const from of imports) {
       expect(from).toMatch(
-        /^(react|@hugeicons\/core-free-icons|class-variance-authority|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/,
+        /^(react|class-variance-authority|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+|@\/lib\/okui\/icons\/[a-z0-9-]+)$/,
       );
     }
   });

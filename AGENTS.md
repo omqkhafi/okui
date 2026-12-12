@@ -14,19 +14,20 @@ Components install into the user's project at `components/okui/<name>.tsx`, neve
 
 One Next.js app (App Router, run on Bun) that is both the docs site and the registry host. No monorepo.
 
-| Path                                           | Purpose                                                                                                             |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `registry.json`                                | Registry index (shadcn schema). Valid with zero items.                                                              |
-| `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                                                            |
-| `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                                                          |
-| `app/`                                         | The Next.js app (docs site + registry host).                                                                        |
-| `content/<locale>/`, `content/examples/`       | The home page (`index.mdx`), the docs as MDX under `docs/` (`en`, `ar`, same structure) and live example TSX files. |
-| `docs/`                                        | Design documents. Do not edit unless the step says so.                                                              |
-| `scripts/`, `scripts/ci/`                      | Repo tooling run by Bun (`registry:sync`); `scripts/ci/` plans CI. Never shipped.                                   |
-| `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below).                                          |
-| `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.                                              |
-| `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited.                                          |
-| `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.                                              |
+| Path                                           | Purpose                                                                                                              |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `registry.json`                                | Registry index (shadcn schema). Valid with zero items.                                                               |
+| `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                                                             |
+| `icons/`                                       | The OKUI icon set: `source/` (one JSON per icon, the designer's), `GUIDELINES.md`, `reference/` (SVG build, golden). |
+| `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                                                           |
+| `app/`                                         | The Next.js app (docs site + registry host).                                                                         |
+| `content/<locale>/`, `content/examples/`       | The home page (`index.mdx`), the docs as MDX under `docs/` (`en`, `ar`, same structure) and live example TSX files.  |
+| `docs/`                                        | Design documents. Do not edit unless the step says so.                                                               |
+| `scripts/`, `scripts/ci/`                      | Repo tooling run by Bun (`registry:sync`); `scripts/ci/` plans CI. Never shipped.                                    |
+| `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below).                                           |
+| `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.                                               |
+| `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited.                                           |
+| `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.                                               |
 
 `public/r/` is git-ignored: it is derived from `registry.json` and `registry/`, so committing it would add generated diffs and stale-output risk to every PR. `bun run build` runs `registry:build` first, so every deploy and CI run produces it fresh.
 
@@ -49,6 +50,7 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 | `bun run test:e2e`       | Playwright with axe (builds and starts the production server); CI runs one group of spec files per job                | CI jobs `e2e (<files>)`, gated by `e2e` (not required)     |
 | `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)                                                    | humans                                                     |
 | `bun run registry:sync`  | Copies the foundation CSS into `registry.json` and writes every theme item and `theme-neutral.css` from the generator | humans, after editing a style or the generator             |
+| `bun run icons:sync`     | Writes `registry/okui/lib/icons/` from `icons/source` for the names in `scripts/icons-list.ts`                        | humans, after using a new icon or changing a drawing       |
 | `bun run colors:sync`    | Writes `app/_lib/tailwind-colors.ts` from Tailwind's `theme.css`                                                      | humans, after a Tailwind upgrade                           |
 | `bun run examples:sync`  | Writes `content/examples/<item>/index.ts`, the list pages load from                                                   | humans, after adding examples                              |
 | `bun run registry:build` | `shadcn build` into `public/r/`                                                                                       | `verify`, `build`                                          |
@@ -89,14 +91,14 @@ English only in code, docs and commits. Arabic appears only inside product strin
 
 - Every shipped source file starts with `// SPDX-License-Identifier: Apache-2.0`.
 - A file adapted from MIT code also keeps the original copyright and permission notice.
-- `NOTICE` lists the sources: shadcn/ui, UI SDK, Hugeicons free, motion. Add a line there in the same PR that first uses a source.
+- `NOTICE` lists the sources: shadcn/ui, UI SDK, motion. Add a line there in the same PR that first uses a source.
 - Do not change `LICENSE`.
 
 ## Code rules for shipped source (`registry/okui/**`)
 
 - Logical CSS only. Forbidden: `left`, `right`, `ml-`, `mr-`, `pl-`, `pr-`, `text-left`, `text-right`, `rounded-l`, `rounded-r`, `border-l`, `border-r`. Use `start`/`end`, `ms-`, `me-`, `ps-`, `pe-`, `text-start`, `text-end`, `rounded-s`, `rounded-e`, `border-s`, `border-e`.
 - Strings come from `lib/okui/messages.ts` (`ar`, `en`), never inline English.
-- Icons: Hugeicons free pack only.
+- Icons: shipped code uses OKUI icons only (`icons/source`); `Icon` also takes a user's own element. A module in `lib/okui/icons/` is generated: add its name to `scripts/icons-list.ts`, run `bun run icons:sync`, then `bun run registry:sync`. Never edit one by hand.
 - UI SDK is pinned to an exact version.
 - Every text field (Input and its types, Textarea, Select, date and time inputs, Date picker, Code input, Input group) takes `variant` (`outline`, `soft`, `bare`) and `focusRing` (off by default) with the same names, resolved through `useFieldLook` in `hooks/okui/use-field-look.tsx`. `tests/unit/field-look.test.tsx` lists them; a new field goes in that list.
 - No registry file path or target may contain `components/ui/` (enforced by `tests/unit/registry.test.ts`).
@@ -126,7 +128,7 @@ OKUI rules win over the `shadcn` skill wherever they differ:
 
 `shadcn init` can set a project up for OKUI. Both forms go through a registry item of type `registry:base` (`extends: "none"`, so the CLI does not install shadcn's own style):
 
-- `init` is the static item `/r/init.json`, written into `registry.json` by `bun run registry:sync` from `presetItem(DEFAULT_PRESET, { withLook: false })` (`app/_lib/preset-item.ts`). It depends on `utils` (the shadcn `cn`, the one shipped file allowed to import `clsx` and `tailwind-merge`), `foundation` and `theme-neutral`, and sets `config` (the `@okui` registry, Hugeicons) and the printed `docs`.
+- `init` is the static item `/r/init.json`, written into `registry.json` by `bun run registry:sync` from `presetItem(DEFAULT_PRESET, { withLook: false })` (`app/_lib/preset-item.ts`). It depends on `utils` (the shadcn `cn`, the one shipped file allowed to import `clsx` and `tailwind-merge`), `foundation` and `theme-neutral`, and sets `config` (the `@okui` registry; it names no icon library) and the printed `docs`.
 - A preset is `/r/preset/<code>.json` (`app/r/preset/[code]/route.ts`), the same item built from a code and refused with 400 when the code is invalid. The CLI cannot take a bare third-party code, so the command is `init --preset <that URL>`; `@okui/init` does not resolve on a fresh project because `@okui` is not in shadcn's index.
 - The code is `app/_lib/preset-code.ts`: a version digit, a mixed-radix number, an optional tint and color part, a check character. Version `2` is version `1` with the depth opposite to the variant's own. The tables of `V1` are frozen: a new option is a new version, and `tests/unit/preset-code.test.ts` compares the tables with the Preview settings sheet so a change there fails until a version is added.
 - A preset holds the look only: shape, radius, variant, focus ring, depth, base and accent. Color mode and direction are controls of the Preview settings, not part of a preset: new codes carry 0 in their digits, older codes decode with them ignored, and Reset and Shuffle leave them alone.

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Tick02Icon } from "@hugeicons/core-free-icons";
 import { AnimatePresence, LazyMotion, MotionConfig, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import * as React from "react";
@@ -14,6 +13,7 @@ import {
   type ToolbarProps,
   type ToolbarVariant,
 } from "@/components/okui/toolbar";
+import { CheckIcon } from "@/lib/okui/icons/check";
 import { swapMotion } from "@/lib/okui/micro";
 import { DURATION, EASE_OUT, SPRING_SWAP } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
@@ -64,7 +64,7 @@ type ExpandingButtonItem = {
   id: string;
   /** Shown when the button is open, and always its accessible name. */
   label: string;
-  /** The icon, such as `<Icon icon={Archive02Icon} />`. */
+  /** The icon, such as `<Icon icon={ArchiveIcon} />`. */
   icon: React.ReactNode;
   /**
    * Runs the action. Return `false`, or reject, to say it did not happen: no confirmation then.
@@ -370,7 +370,7 @@ function ExpandingBody({
             className="col-start-1 row-start-1 inline-flex items-center justify-center"
             {...swapMotion({ reduced })}
           >
-            {busy ? <span className="ok-spinner" /> : done ? <Icon icon={Tick02Icon} /> : item.icon}
+            {busy ? <span className="ok-spinner" /> : done ? <Icon icon={CheckIcon} /> : item.icon}
           </m.span>
         </AnimatePresence>
       </span>

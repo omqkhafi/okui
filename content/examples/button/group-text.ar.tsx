@@ -1,7 +1,6 @@
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
-
 import { Button, ButtonGroup, ButtonGroupText } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 
 export default function ButtonGroupTextExample() {
   return (
@@ -9,7 +8,7 @@ export default function ButtonGroupTextExample() {
       <ButtonGroupText>فرز حسب</ButtonGroupText>
       <Button variant="outline">
         الأحدث
-        <Icon icon={ArrowDown01Icon} data-icon="inline-end" />
+        <Icon icon={ChevronDownIcon} data-icon="inline-end" />
       </Button>
     </ButtonGroup>
   );

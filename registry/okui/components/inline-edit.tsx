@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon, PencilEdit02Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import {
   announce,
   createInlineEdit,
@@ -28,6 +27,9 @@ import { Textarea, type TextareaProps } from "@/components/okui/textarea";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { EditIcon } from "@/lib/okui/icons/edit";
 import {
   inlineEditProblem,
   isThenable,
@@ -726,7 +728,7 @@ function InlineEdit({
         onClick={begin}
         className={cn("absolute end-1", multiline ? "top-1" : "top-1/2 -translate-y-1/2")}
       >
-        <Icon icon={PencilEdit02Icon} />
+        <Icon icon={EditIcon} />
       </Button>
     ) : null;
 
@@ -889,7 +891,7 @@ function InlineEdit({
                   state={busy ? "loading" : undefined}
                   onClick={saveFromControl}
                 >
-                  <Icon icon={Tick02Icon} />
+                  <Icon icon={CheckIcon} />
                 </Button>
                 <Button
                   type="button"
@@ -899,7 +901,7 @@ function InlineEdit({
                   disabled={busy}
                   onClick={cancelEdit}
                 >
-                  <Icon icon={Cancel01Icon} />
+                  <Icon icon={CloseIcon} />
                 </Button>
               </div>
             ) : null}
@@ -1009,7 +1011,7 @@ function Status({
         data-slot="inline-edit-status"
         className={cn(place, "ok-draw text-success")}
       >
-        <Icon icon={Tick02Icon} className="size-4 [--ok-draw-length:21]" />
+        <Icon icon={CheckIcon} className="size-4 [--ok-draw-length:22]" />
       </span>
     );
   }
@@ -1022,7 +1024,7 @@ function Status({
         "text-muted-foreground opacity-0 transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) group-hover/view:opacity-100 group-focus-visible/view:opacity-100 pointer-coarse:opacity-100",
       )}
     >
-      <Icon icon={PencilEdit02Icon} className="size-4" />
+      <Icon icon={EditIcon} className="size-4" />
     </span>
   );
 }

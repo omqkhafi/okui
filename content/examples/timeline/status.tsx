@@ -1,6 +1,5 @@
 "use client";
 
-import { Tick02Icon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
@@ -16,6 +15,7 @@ import {
   createTimelineController,
   type TimelineStatus,
 } from "@/components/okui/timeline";
+import { CheckIcon } from "@/lib/okui/icons/check";
 
 const steps: {
   value: string;
@@ -77,7 +77,7 @@ export default function TimelineStatusExample() {
         {steps.map((step) => (
           <TimelineItem key={step.value} value={step.value} status={step.status}>
             <TimelineMarker>
-              {step.status === "complete" && <Icon icon={Tick02Icon} />}
+              {step.status === "complete" && <Icon icon={CheckIcon} />}
             </TimelineMarker>
             <TimelineConnector />
             <TimelineTitle>{step.title}</TimelineTitle>

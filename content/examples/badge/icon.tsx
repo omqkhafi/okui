@@ -1,7 +1,8 @@
-import { ArrowRight01Icon, Notification01Icon, StarIcon } from "@hugeicons/core-free-icons";
-
 import { Badge } from "@/components/okui/badge";
 import { Icon } from "@/components/okui/icon";
+import { BellIcon } from "@/lib/okui/icons/bell";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { StarIcon } from "@/lib/okui/icons/star";
 
 // `icon` and `iconEnd` put an icon at either edge, and the padding on that side follows the flow of
 // the page. `data-icon` on your own child does the same where you need more control. Icons are
@@ -12,7 +13,7 @@ export default function BadgeIconExample() {
       <Badge variant="secondary" icon={<Icon icon={StarIcon} />}>
         Featured
       </Badge>
-      <Badge variant="secondary" iconEnd={<Icon icon={ArrowRight01Icon} />}>
+      <Badge variant="secondary" iconEnd={<Icon icon={ChevronRightIcon} />}>
         Next
       </Badge>
       <Badge variant="secondary">
@@ -20,7 +21,7 @@ export default function BadgeIconExample() {
         Own icon
       </Badge>
       <Badge variant="secondary" aria-label="Notifications">
-        <Icon icon={Notification01Icon} />
+        <Icon icon={BellIcon} />
       </Badge>
     </div>
   );

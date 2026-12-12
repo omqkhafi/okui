@@ -1,7 +1,6 @@
-import { FilterIcon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
+import { FilterIcon } from "@/lib/okui/icons/filter";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputSearchIconCustomExample() {

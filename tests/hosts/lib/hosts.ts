@@ -314,7 +314,7 @@ export async function writeProbePage(h: Host, stage: "field" | "full" = "full"):
   if (stage === "field") return writeFieldProbe(h, rel);
   const source = `"use client";
 
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
+import { ChevronLeftIcon } from "${h.alias}lib/okui/icons/chevron-left";
 
 import { Button, ButtonGroup, ButtonGroupSeparator } from "${h.alias}components/okui/button";
 import { Icon } from "${h.alias}components/okui/icon";
@@ -397,11 +397,11 @@ function Probe() {
         className="ok-press ok-focus-ring ok-hover ok-text"
         onClick={() => emit("press", { source: "pointer" })}
       >
-        <Icon icon={ArrowLeft01Icon} aria-label={messages.done} />
+        <Icon icon={ChevronLeftIcon} aria-label={messages.done} />
       </button>
       <ButtonGroup aria-label="Probe actions">
         <Button variant="outline" ripple onClick={() => new Promise<void>((done) => done())}>
-          <Icon icon={ArrowLeft01Icon} data-icon="inline-start" />
+          <Icon icon={ChevronLeftIcon} data-icon="inline-start" />
           Back
         </Button>
         <ButtonGroupSeparator />

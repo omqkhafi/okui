@@ -1,25 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  BookmarkAdd01Icon,
-  FlashIcon,
-  Cancel01Icon,
-  ColorsIcon,
-  ComputerIcon,
-  FocusPointIcon,
-  Layers01Icon,
-  InputCursorTextIcon,
-  Moon02Icon,
-  RefreshIcon,
-  ShuffleIcon,
-  Sun01Icon,
-  TextAlignLeftIcon,
-  TextAlignRightIcon,
-  Tick02Icon,
-  Layout01Icon,
-  SquareIcon,
-} from "@hugeicons/core-free-icons";
 import { useId, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
@@ -34,6 +15,24 @@ import {
   SelectItemIcon,
   SelectTrigger,
 } from "@/components/okui/select";
+import type { IconData } from "@/lib/okui/icon-render";
+import { AlignLeftIcon } from "@/lib/okui/icons/align-left";
+import { AlignRightIcon } from "@/lib/okui/icons/align-right";
+import { BookmarkAddIcon } from "@/lib/okui/icons/bookmark-add";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { ColorWheelIcon } from "@/lib/okui/icons/color-wheel";
+import { FocusIcon } from "@/lib/okui/icons/focus";
+import { LayersIcon } from "@/lib/okui/icons/layers";
+import { LayoutDashboardIcon } from "@/lib/okui/icons/layout-dashboard";
+import { MonitorIcon } from "@/lib/okui/icons/monitor";
+import { MoonIcon } from "@/lib/okui/icons/moon";
+import { RefreshIcon } from "@/lib/okui/icons/refresh";
+import { ShuffleIcon } from "@/lib/okui/icons/shuffle";
+import { SquareIcon } from "@/lib/okui/icons/square";
+import { SunIcon } from "@/lib/okui/icons/sun";
+import { TextCursorIcon } from "@/lib/okui/icons/text-cursor";
+import { ZapIcon } from "@/lib/okui/icons/zap";
 
 import { DIRECTION, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
@@ -94,7 +93,7 @@ function Cards<T extends string>({
 }: {
   collapsed?: boolean;
   legend: string;
-  icon: Parameters<typeof Icon>[0]["icon"];
+  icon: IconData;
   name: string;
   value: T;
   options: { value: T; label: string; glyph: ReactNode }[];
@@ -148,9 +147,7 @@ const fieldGlyph = (variant: FieldVariant, ring = false, depth = false) => (
     aria-hidden="true"
   />
 );
-const iconGlyph = (icon: Parameters<typeof Icon>[0]["icon"]) => (
-  <Icon icon={icon} className="size-5" />
-);
+const iconGlyph = (icon: IconData) => <Icon icon={icon} className="size-5" />;
 
 // The eleven steps of a palette, light to dark: what choosing it gives the examples.
 function shades(name: string): string[] {
@@ -251,7 +248,7 @@ export default function PreviewSettingsPanel({
               onChange={(event) => setName(event.target.value)}
             />
             <Button type="submit" size="icon" aria-label={m.presetSave}>
-              <Icon icon={Tick02Icon} />
+              <Icon icon={CheckIcon} />
             </Button>
             <Button
               type="button"
@@ -260,7 +257,7 @@ export default function PreviewSettingsPanel({
               aria-label={m.presetCancel}
               onClick={() => setNaming(false)}
             >
-              <Icon icon={Cancel01Icon} />
+              <Icon icon={CloseIcon} />
             </Button>
           </form>
         ) : null}
@@ -276,7 +273,7 @@ export default function PreviewSettingsPanel({
 
         <Cards<FieldVariant>
           legend={m.variant}
-          icon={InputCursorTextIcon}
+          icon={TextCursorIcon}
           name="settings-variant"
           value={settings.variant}
           onChange={(variant) => setPreviewSettings({ variant })}
@@ -289,7 +286,7 @@ export default function PreviewSettingsPanel({
 
         <Cards<"on" | "off">
           legend={m.depth}
-          icon={Layers01Icon}
+          icon={LayersIcon}
           name="settings-depth"
           value={depthOf(settings.variant, settings.depth) ? "on" : "off"}
           // The variant's own depth is not stored, so it keeps following the variant.
@@ -320,7 +317,7 @@ export default function PreviewSettingsPanel({
         <Cards
           collapsed={settings.shape === "sharp"}
           legend={m.radius}
-          icon={Layout01Icon}
+          icon={LayoutDashboardIcon}
           name="settings-radius"
           value={settings.radius}
           onChange={(radius) => setPreviewSettings({ radius })}
@@ -339,7 +336,7 @@ export default function PreviewSettingsPanel({
 
         <Cards<"on" | "off">
           legend={m.focusRing}
-          icon={FocusPointIcon}
+          icon={FocusIcon}
           name="settings-ring"
           value={settings.ring ? "on" : "off"}
           onChange={(value) => setPreviewSettings({ ring: value === "on" })}
@@ -351,7 +348,7 @@ export default function PreviewSettingsPanel({
 
         <fieldset className="setting">
           <legend>
-            <Icon icon={ColorsIcon} className="size-3.5" />
+            <Icon icon={ColorWheelIcon} className="size-3.5" />
             {m.colors}
           </legend>
           <ColorCard label={m.previewBase} scale={shades(settings.base)}>
@@ -412,20 +409,20 @@ export default function PreviewSettingsPanel({
 
         <Cards
           legend={m.colorMode}
-          icon={Sun01Icon}
+          icon={SunIcon}
           name="settings-theme"
           value={settings.theme ?? "auto"}
           onChange={(value) => setPreviewSettings({ theme: value === "auto" ? null : value })}
           options={[
-            { value: "auto", label: m.auto, glyph: iconGlyph(ComputerIcon) },
-            { value: "light", label: m.light, glyph: iconGlyph(Sun01Icon) },
-            { value: "dark", label: m.dark, glyph: iconGlyph(Moon02Icon) },
+            { value: "auto", label: m.auto, glyph: iconGlyph(MonitorIcon) },
+            { value: "light", label: m.light, glyph: iconGlyph(SunIcon) },
+            { value: "dark", label: m.dark, glyph: iconGlyph(MoonIcon) },
           ]}
         />
 
         <Cards
           legend={m.direction}
-          icon={TextAlignLeftIcon}
+          icon={AlignLeftIcon}
           name="settings-dir"
           value={dir}
           onChange={(value) =>
@@ -436,8 +433,8 @@ export default function PreviewSettingsPanel({
             )
           }
           options={[
-            { value: "ltr", label: m.ltr, glyph: iconGlyph(TextAlignLeftIcon) },
-            { value: "rtl", label: m.rtl, glyph: iconGlyph(TextAlignRightIcon) },
+            { value: "ltr", label: m.ltr, glyph: iconGlyph(AlignLeftIcon) },
+            { value: "rtl", label: m.rtl, glyph: iconGlyph(AlignRightIcon) },
           ]}
         />
 
@@ -447,7 +444,7 @@ export default function PreviewSettingsPanel({
         ? createPortal(
             <fieldset className="setting">
               <legend>
-                <Icon icon={FlashIcon} className="size-3.5" />
+                <Icon icon={ZapIcon} className="size-3.5" />
                 {m.settingsActions}
               </legend>
               <ExpandingButtonGroup
@@ -465,7 +462,7 @@ export default function PreviewSettingsPanel({
                   {
                     id: "save",
                     label: m.savePreset,
-                    icon: <Icon icon={BookmarkAdd01Icon} />,
+                    icon: <Icon icon={BookmarkAddIcon} />,
                     onSelect: () => setNaming(true),
                   },
                   {

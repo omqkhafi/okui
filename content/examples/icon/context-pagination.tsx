@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 
 import { Button } from "@/components/okui/button";
@@ -13,6 +12,8 @@ import {
   CardTitle,
 } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 
 const pages = [
   ["Aisha Farouk", "Khalid Nasser", "Dana Mansour"],
@@ -46,7 +47,7 @@ export default function IconContextPaginationExample() {
           disabled={page === 0}
           onClick={() => setPage((current) => current - 1)}
         >
-          <Icon icon={ArrowLeft01Icon} data-icon="inline-start" />
+          <Icon icon={ChevronLeftIcon} data-icon="inline-start" />
           Previous
         </Button>
         <Button
@@ -55,7 +56,7 @@ export default function IconContextPaginationExample() {
           onClick={() => setPage((current) => current + 1)}
         >
           Next
-          <Icon icon={ArrowRight01Icon} data-icon="inline-end" />
+          <Icon icon={ChevronRightIcon} data-icon="inline-end" />
         </Button>
       </CardFooter>
     </Card>

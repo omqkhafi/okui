@@ -2,15 +2,6 @@
 "use client";
 
 import {
-  ArrowDown01Icon,
-  ArrowUp01Icon,
-  Add01Icon,
-  Cancel01Icon,
-  MinusSignIcon,
-  Search01Icon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
-import {
   Select as SelectPrimitive,
   SelectArrow as SelectArrowPrimitive,
   SelectClear as SelectClearPrimitive,
@@ -75,6 +66,13 @@ import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
 import { useOpenFeedback, useSelectFeedback } from "@/lib/okui/feedback";
+import { AddIcon } from "@/lib/okui/icons/add";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
+import { ChevronUpIcon } from "@/lib/okui/icons/chevron-up";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { MinusIcon } from "@/lib/okui/icons/minus";
+import { SearchIcon } from "@/lib/okui/icons/search";
 import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
 import { cn } from "@/lib/utils";
 
@@ -429,7 +427,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
           style={squareButtonStyle(size)}
           className={FIELD_BUTTON}
         >
-          <Icon icon={Cancel01Icon} className="size-3.5" />
+          <Icon icon={CloseIcon} className="size-3.5" />
         </P.Clear>
       ) : null}
       {combobox ? (
@@ -438,14 +436,14 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
           className="pointer-events-auto inline-flex shrink-0 items-center justify-center text-muted-foreground outline-none"
         >
           <Icon
-            icon={ArrowDown01Icon}
+            icon={ChevronDownIcon}
             aria-hidden="true"
             className="size-4 transition-transform duration-(--ok-dur-hover) group-has-[[data-open]]/field:rotate-180"
           />
         </ComboboxTrigger>
       ) : (
         <Icon
-          icon={ArrowDown01Icon}
+          icon={ChevronDownIcon}
           aria-hidden="true"
           className="pointer-events-none size-4 text-muted-foreground transition-transform duration-(--ok-dur-hover) group-has-[[data-open]]/field:rotate-180"
         />
@@ -534,7 +532,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
                       aria-label={messages.removeChip.replace("{label}", value.labels[index] ?? "")}
                       className={CHIP_REMOVE}
                     >
-                      <Icon icon={Cancel01Icon} className="size-3" />
+                      <Icon icon={CloseIcon} className="size-3" />
                     </ComboboxChipRemove>
                   )}
                 </ComboboxChip>
@@ -699,7 +697,7 @@ function SelectContent({
     >
       {searching ? (
         <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border px-3 text-muted-foreground">
-          <Icon icon={Search01Icon} className="size-4 shrink-0" />
+          <Icon icon={SearchIcon} className="size-4 shrink-0" />
           <SelectInput
             aria-label={label}
             placeholder={label}
@@ -767,7 +765,7 @@ function SelectItem<T = string>({ className, children, ...props }: SelectItemPro
         (children as React.ReactNode)
       )}
       <P.ItemIndicator className="ms-auto inline-flex shrink-0 [&_svg]:size-4">
-        <Icon icon={Tick02Icon} />
+        <Icon icon={CheckIcon} />
       </P.ItemIndicator>
     </P.Item>
   );
@@ -838,8 +836,8 @@ function SelectSelectAll({
         ((state) => (
           <>
             <span className="min-w-0 flex-1 truncate">{messages.selectAll}</span>
-            {state.checked ? <Icon icon={Tick02Icon} className="size-4 shrink-0" /> : null}
-            {state.indeterminate ? <Icon icon={MinusSignIcon} className="size-4 shrink-0" /> : null}
+            {state.checked ? <Icon icon={CheckIcon} className="size-4 shrink-0" /> : null}
+            {state.indeterminate ? <Icon icon={MinusIcon} className="size-4 shrink-0" /> : null}
           </>
         ))}
     </P.SelectAll>
@@ -856,7 +854,7 @@ function SelectClear({ className, ...props }: React.ComponentProps<typeof Select
       className={cn(FIELD_BUTTON, "size-7 rounded-(--ok-radius-control-sm)", className)}
       {...props}
     >
-      <Icon icon={Cancel01Icon} className="size-3.5" />
+      <Icon icon={CloseIcon} className="size-3.5" />
     </P.Clear>
   );
 }
@@ -895,7 +893,7 @@ function SelectScrollUpArrow({
   if (useSelectState().combobox) return null;
   return (
     <SelectScrollUpArrowPrimitive className={cn(ARROW_ROW, className)} {...props}>
-      <Icon icon={ArrowUp01Icon} />
+      <Icon icon={ChevronUpIcon} />
     </SelectScrollUpArrowPrimitive>
   );
 }
@@ -907,7 +905,7 @@ function SelectScrollDownArrow({
   if (useSelectState().combobox) return null;
   return (
     <SelectScrollDownArrowPrimitive className={cn(ARROW_ROW, className)} {...props}>
-      <Icon icon={ArrowDown01Icon} />
+      <Icon icon={ChevronDownIcon} />
     </SelectScrollDownArrowPrimitive>
   );
 }
@@ -960,7 +958,7 @@ function SelectCreate({ className, children, ...props }: SelectCreateProps) {
       {children ??
         ((state: { query: string }) => (
           <>
-            <Icon icon={Add01Icon} className="size-4 shrink-0 text-muted-foreground" />
+            <Icon icon={AddIcon} className="size-4 shrink-0 text-muted-foreground" />
             <span className="min-w-0 flex-1 truncate">
               {messages.createOption.replace("{query}", state.query)}
             </span>

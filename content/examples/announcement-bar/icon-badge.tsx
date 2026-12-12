@@ -1,7 +1,6 @@
-import { Rocket01Icon } from "@hugeicons/core-free-icons";
-
 import { AnnouncementBar } from "@/components/okui/announcement-bar";
 import { Icon } from "@/components/okui/icon";
+import { RocketIcon } from "@/lib/okui/icons/rocket";
 
 // An icon of your own replaces the one of the tone, and `false` removes it. The badge is a string, or
 // any node. An icon is decoration, so the text has to say everything.
@@ -14,7 +13,7 @@ export default function AnnouncementBarIconBadgeExample() {
           messages={[
             {
               id: "launch",
-              icon: <Icon icon={Rocket01Icon} />,
+              icon: <Icon icon={RocketIcon} />,
               badge: "Beta",
               message: "Workflows are open to everyone.",
               action: { label: "Try it", href: "#beta" },

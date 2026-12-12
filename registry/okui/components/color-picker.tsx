@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Add01Icon, Cancel01Icon, ColorPickerIcon, Tick02Icon } from "@hugeicons/core-free-icons";
 import {
   contrastRatio,
   colorDistance,
@@ -35,6 +34,10 @@ import { fieldClass, inputGroupVariants, GROUP_VARIANT } from "@/components/okui
 import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { BARE_CONTROL, GROUP_FOCUS } from "@/lib/okui/control";
+import { AddIcon } from "@/lib/okui/icons/add";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { EyedropperIcon } from "@/lib/okui/icons/eyedropper";
 import { cn } from "@/lib/utils";
 
 type Space = "hsv" | "hsl" | "srgb" | "oklch";
@@ -554,7 +557,7 @@ function ColorPickerEyeDropper({ className, ...props }: EyeDropperProps) {
       )}
       {...props}
     >
-      <Icon icon={ColorPickerIcon} />
+      <Icon icon={EyedropperIcon} />
     </ColorPickerEyeDropperPrimitive>
   );
 }
@@ -932,7 +935,7 @@ function ColorPicker({
               aria-label={messages.colorDone}
               className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), HEAD_BUTTON)}
             >
-              <Icon icon={Tick02Icon} />
+              <Icon icon={CheckIcon} />
             </PopoverClose>
           </span>
         </div>
@@ -1043,7 +1046,7 @@ function ColorPicker({
                 "shrink-0 border-dashed",
               )}
             >
-              <Icon icon={isSaved ? Cancel01Icon : Add01Icon} />
+              <Icon icon={isSaved ? CloseIcon : AddIcon} />
             </button>
             <ColorPickerSwatches
               aria-label={messages.colorSaved}

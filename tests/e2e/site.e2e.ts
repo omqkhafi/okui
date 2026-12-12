@@ -311,12 +311,13 @@ test.describe("install block", () => {
       "lib/okui/messages.ts",
       "hooks/okui/use-messages.tsx",
       "components/okui/icon.tsx",
+      "lib/okui/icon-render.ts",
+      "lib/okui/icons/check.ts",
     ]) {
       await expect(panel.getByRole("cell", { name: target, exact: true })).toBeVisible();
     }
-    await expect(panel.getByRole("tabpanel", { name: "bun" })).toContainText(
-      "bun add @hugeicons/react@1.1.10 @hugeicons/core-free-icons@4.4.0",
-    );
+    // Neither item needs a package, so there is no command to add one.
+    await expect(panel.getByRole("tabpanel", { name: "bun" })).toHaveCount(0);
     await panel.getByRole("button", { name: "Copy all files" }).click();
     await expect.poll(() => clipboard(page)).toContain("// components/okui/icon.tsx");
     expect(await clipboard(page)).toContain("// lib/okui/messages.ts");

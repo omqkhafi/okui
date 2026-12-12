@@ -18,8 +18,13 @@ import {
 } from "../../registry/okui/components/breadcrumb";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { ar, en } from "../../registry/okui/lib/messages";
+import { HomeIcon } from "@/lib/okui/icons/home";
 
-const source = readFileSync("registry/okui/components/breadcrumb.tsx", "utf8");
+// Without the icon module paths: a path such as `icons/arrow-left` names a drawing, not a side.
+const source = readFileSync("registry/okui/components/breadcrumb.tsx", "utf8").replace(
+  /@\/lib\/okui\/icons\/[\w-]+/g,
+  "",
+);
 
 const path: BreadcrumbItemData[] = [
   { label: "Home", href: "/" },
@@ -136,7 +141,7 @@ describe("Breadcrumb", () => {
   });
 
   test("an icon goes before the label and is hidden from screen readers", () => {
-    const out = html({ items: [{ label: "Home", href: "/", icon: iconStub }, { label: "Now" }] });
+    const out = html({ items: [{ label: "Home", href: "/", icon: HomeIcon }, { label: "Now" }] });
     expect(out).toMatch(/<svg[^>]*aria-hidden="true"[^>]*>.*<\/svg>Home/s);
   });
 
@@ -343,6 +348,3 @@ describe("Breadcrumb source", () => {
     expect(source).not.toMatch(/from "lucide-react"/);
   });
 });
-
-// A stand-in for a Hugeicons icon: the shape of an icon is a list of path elements.
-const iconStub = [["path", { d: "M0 0L1 1", stroke: "currentColor", key: "0" }]] as never;

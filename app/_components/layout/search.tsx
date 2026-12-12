@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Search01Icon } from "@hugeicons/core-free-icons";
 import { useShortcut, useShortcutHint } from "@ui-sdk/react/shortcuts";
 import { useCallback, useEffect, useState, type ComponentType } from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { SearchIcon } from "@/lib/okui/icons/search";
 
 import type { Locale } from "../../_lib/locale";
 import { CONTROL, CONTROL_ICON, HEADER_ICON, HEADER_SEARCH } from "../control";
@@ -42,7 +42,7 @@ export function SearchTrigger({
         aria-label={label}
         onClick={openSearch}
       >
-        <Icon icon={Search01Icon} />
+        <Icon icon={SearchIcon} />
       </button>
     );
   }
@@ -53,7 +53,7 @@ export function SearchTrigger({
       aria-keyshortcuts={hint.ariaKeyshortcuts}
       onClick={openSearch}
     >
-      <Icon icon={Search01Icon} />
+      <Icon icon={SearchIcon} />
       <span className="flex-1 text-start">{label}</span>
       <kbd dir="ltr" className="kbd" aria-hidden="true">
         {hint.text}

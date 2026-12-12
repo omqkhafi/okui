@@ -1,9 +1,9 @@
 "use client";
 
-import { File01Icon, Folder01Icon } from "@hugeicons/core-free-icons";
-
 import { ExpandingSearch, type ExpandingSearchItem } from "@/components/okui/expanding-search";
 import { Icon } from "@/components/okui/icon";
+import { FileIcon } from "@/lib/okui/icons/file";
+import { FolderIcon } from "@/lib/okui/icons/folder";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const ITEMS: ExpandingSearchItem[] = [
@@ -12,14 +12,14 @@ const ITEMS: ExpandingSearchItem[] = [
     title: "تهيئة التطبيق للجوال",
     meta: "النمو · الموعد 3 نوفمبر",
     group: "المشاريع",
-    icon: <Icon icon={Folder01Icon} />,
+    icon: <Icon icon={FolderIcon} />,
   },
   {
     id: "p2",
     title: "موقع آرك",
     meta: "التصميم · حُدّث اليوم",
     group: "المشاريع",
-    icon: <Icon icon={Folder01Icon} />,
+    icon: <Icon icon={FolderIcon} />,
   },
   {
     id: "d1",
@@ -27,7 +27,7 @@ const ITEMS: ExpandingSearchItem[] = [
     meta: "التسويق · عُدّل 20 سبتمبر",
     group: "المستندات",
     keywords: ["الباقات"],
-    icon: <Icon icon={File01Icon} />,
+    icon: <Icon icon={FileIcon} />,
   },
   {
     id: "d2",
@@ -35,7 +35,7 @@ const ITEMS: ExpandingSearchItem[] = [
     meta: "نظام التصميم",
     group: "المستندات",
     keywords: ["نابض", "تسارع"],
-    icon: <Icon icon={File01Icon} />,
+    icon: <Icon icon={FileIcon} />,
   },
 ];
 

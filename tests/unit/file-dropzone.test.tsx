@@ -825,7 +825,7 @@ describe("FileDropzone source", () => {
 
   test("it imports only what the registry allows, and icons only from the free pack", () => {
     const allowed =
-      /^(react|react-dom|@hugeicons\/(react|core-free-icons)|@ui-sdk\/react\/(file-input|progress)|@\/lib\/utils|@\/lib\/okui\/(digits|messages|file-dropzone)|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/;
+      /^(react|react-dom|@ui-sdk\/react\/(file-input|progress)|@\/lib\/utils|@\/lib\/okui\/(digits|messages|file-dropzone)|@\/(lib|components|hooks)\/okui\/[a-z-]+|@\/lib\/okui\/icons\/[a-z0-9-]+)$/;
     for (const text of [component, lib]) {
       for (const match of text.matchAll(/from "([^"]+)"/g)) expect(match[1]).toMatch(allowed);
     }

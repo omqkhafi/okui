@@ -1,9 +1,8 @@
 "use client";
 
-import { Clock01Icon } from "@hugeicons/core-free-icons";
-
 import { ExpandingSearch } from "@/components/okui/expanding-search";
 import { Icon } from "@/components/okui/icon";
+import { ClockIcon } from "@/lib/okui/icons/clock";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const ITEMS = [
@@ -14,8 +13,8 @@ const ITEMS = [
 ];
 
 const RECENT = [
-  { id: "r1", title: "Team members", icon: <Icon icon={Clock01Icon} /> },
-  { id: "r2", title: "Invoices", icon: <Icon icon={Clock01Icon} /> },
+  { id: "r1", title: "Team members", icon: <Icon icon={ClockIcon} /> },
+  { id: "r2", title: "Invoices", icon: <Icon icon={ClockIcon} /> },
 ];
 
 // `suggestions` are listed under `suggestionsLabel` as the field gets focus, before anything is

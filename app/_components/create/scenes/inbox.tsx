@@ -1,15 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  Archive01Icon,
-  ArrowLeft01Icon,
-  AttachmentIcon,
-  File01Icon,
-  InboxIcon,
-  MoreHorizontalIcon,
-  SentIcon,
-} from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { Avatar } from "@/components/okui/avatar";
@@ -29,6 +20,13 @@ import { Segmented } from "@/components/okui/segmented";
 import { Textarea } from "@/components/okui/textarea";
 import { Toaster, useToaster } from "@/components/okui/toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
+import { ArchiveIcon } from "@/lib/okui/icons/archive";
+import { AttachmentIcon } from "@/lib/okui/icons/attachment";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { FileIcon } from "@/lib/okui/icons/file";
+import { InboxIcon } from "@/lib/okui/icons/inbox";
+import { MoreHorizontalIcon } from "@/lib/okui/icons/more-horizontal";
+import { SendIcon } from "@/lib/okui/icons/send";
 
 import type { Content } from "../../../_lib/create-content";
 import { fillText } from "../../../_lib/create-content";
@@ -164,7 +162,7 @@ export default function InboxScene({ c }: { c: C }) {
                 className="@3xl:hidden"
                 onClick={() => setShowList(true)}
               >
-                <Icon icon={ArrowLeft01Icon} className="rtl:rotate-180" />
+                <Icon icon={ChevronLeftIcon} />
               </Button>
               <Avatar name={open.from} />
               <div className="flex min-w-0 flex-1 flex-col text-sm leading-tight">
@@ -182,7 +180,7 @@ export default function InboxScene({ c }: { c: C }) {
                     toast(c.archived);
                   }}
                 >
-                  <Icon icon={Archive01Icon} />
+                  <Icon icon={ArchiveIcon} />
                 </TooltipTrigger>
                 <TooltipContent>{c.archive}</TooltipContent>
               </Tooltip>
@@ -206,7 +204,7 @@ export default function InboxScene({ c }: { c: C }) {
               </div>
               {open.attachment ? (
                 <div className="flex w-fit items-center gap-2 rounded-(--ok-radius-control) border border-border px-3 py-2 text-sm">
-                  <Icon icon={File01Icon} />
+                  <Icon icon={FileIcon} />
                   <span dir="ltr">{open.attachment}</span>
                 </div>
               ) : null}
@@ -233,7 +231,7 @@ export default function InboxScene({ c }: { c: C }) {
                   <Icon icon={AttachmentIcon} />
                 </Button>
                 <Button type="submit" disabled={!draft.trim()}>
-                  <Icon icon={SentIcon} className="rtl:-scale-x-100" />
+                  <Icon icon={SendIcon} />
                   {c.send}
                 </Button>
               </div>

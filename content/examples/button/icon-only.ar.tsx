@@ -1,12 +1,11 @@
-import { Settings02Icon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { SettingsIcon } from "@/lib/okui/icons/settings";
 
 export default function ButtonIconOnlyExample() {
   return (
     <Button size="icon" aria-label="الإعدادات">
-      <Icon icon={Settings02Icon} />
+      <Icon icon={SettingsIcon} />
     </Button>
   );
 }

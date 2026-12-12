@@ -1,10 +1,10 @@
 "use client";
 
-import { Add01Icon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { FloatButton } from "@/components/okui/float-button";
 import { Icon } from "@/components/okui/icon";
+import { AddIcon } from "@/lib/okui/icons/add";
 
 export default function ButtonFloatBasicExample() {
   const [count, setCount] = useState(2);
@@ -26,7 +26,7 @@ export default function ButtonFloatBasicExample() {
         aria-label="ملاحظة جديدة"
         onClick={() => setCount((n) => n + 1)}
       >
-        <Icon icon={Add01Icon} />
+        <Icon icon={AddIcon} />
       </FloatButton>
     </div>
   );

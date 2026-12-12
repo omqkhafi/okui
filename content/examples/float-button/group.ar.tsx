@@ -1,8 +1,9 @@
-import { Add01Icon, Edit02Icon, Share08Icon } from "@hugeicons/core-free-icons";
-
 import { FloatGroup } from "@/components/okui/float";
 import { FloatButton } from "@/components/okui/float-button";
 import { Icon } from "@/components/okui/icon";
+import { AddIcon } from "@/lib/okui/icons/add";
+import { EditIcon } from "@/lib/okui/icons/edit";
+import { ShareIcon } from "@/lib/okui/icons/share";
 
 export default function ButtonFloatGroupExample() {
   return (
@@ -15,13 +16,13 @@ export default function ButtonFloatGroupExample() {
       </div>
       <FloatGroup anchor="container" aria-label="إجراءات الملاحظة">
         <FloatButton aria-label="إضافة">
-          <Icon icon={Add01Icon} />
+          <Icon icon={AddIcon} />
         </FloatButton>
         <FloatButton size="icon-lg" variant="secondary" aria-label="تعديل">
-          <Icon icon={Edit02Icon} />
+          <Icon icon={EditIcon} />
         </FloatButton>
         <FloatButton size="icon-lg" variant="secondary" aria-label="مشاركة">
-          <Icon icon={Share08Icon} />
+          <Icon icon={ShareIcon} />
         </FloatButton>
       </FloatGroup>
     </div>

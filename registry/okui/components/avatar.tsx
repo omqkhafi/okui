@@ -25,7 +25,6 @@
 // SOFTWARE.
 "use client";
 
-import { UserIcon } from "@hugeicons/core-free-icons";
 import {
   Avatar as AvatarPrimitive,
   AvatarFallback as AvatarFallbackPrimitive,
@@ -38,6 +37,7 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { UserIcon } from "@/lib/okui/icons/user";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 

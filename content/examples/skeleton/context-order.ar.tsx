@@ -1,6 +1,5 @@
 "use client";
 
-import { ShoppingCart01Icon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 
 import { Badge } from "@/components/okui/badge";
@@ -17,6 +16,7 @@ import {
 import { Icon } from "@/components/okui/icon";
 import { Separator } from "@/components/okui/separator";
 import { Skeleton } from "@/components/okui/skeleton";
+import { CartIcon } from "@/lib/okui/icons/cart";
 
 const lines = [
   { name: "طقم قهوة مقطّرة من السيراميك", detail: "أبيض مطفأ، فنجانان", price: "189.00 ر.س" },
@@ -81,7 +81,7 @@ export default function SkeletonContextOrderExample() {
               ) : (
                 <>
                   <div className="flex size-12 shrink-0 items-center justify-center rounded-(--ok-radius-control) bg-muted text-muted-foreground">
-                    <Icon icon={ShoppingCart01Icon} />
+                    <Icon icon={CartIcon} />
                   </div>
                   <div className="flex flex-1 flex-col">
                     <span className="text-sm font-medium">{line.name}</span>

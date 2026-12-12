@@ -1,6 +1,5 @@
 "use client";
 
-import { MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 
 import { Button } from "@/components/okui/button";
@@ -15,6 +14,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "@/components/okui/menu";
+import { MoreHorizontalIcon } from "@/lib/okui/icons/more-horizontal";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 type File = { name: string; size: string };

@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
-import { Alert02Icon, Idea01Icon, InformationCircleIcon } from "@hugeicons/core-free-icons";
 import type { ReactNode } from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { AlertIcon } from "@/lib/okui/icons/alert";
+import { IdeaIcon } from "@/lib/okui/icons/idea";
+import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";
 
 const KINDS = {
-  note: InformationCircleIcon,
-  tip: Idea01Icon,
-  warning: Alert02Icon,
+  note: InfoCircleIcon,
+  tip: IdeaIcon,
+  warning: AlertIcon,
 } as const;
 
 // A note set apart from the text. The kind is carried by the icon and the title, never by color alone.

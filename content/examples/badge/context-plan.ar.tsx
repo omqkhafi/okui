@@ -1,5 +1,3 @@
-import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
-
 import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
 import {
@@ -12,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
+import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
 
 const features = ["مشاريع غير محدودة", "10 أعضاء في الفريق", "دعم ذو أولوية"];
 
@@ -37,7 +36,7 @@ export default function BadgeContextPlanExample() {
         <ul className="flex flex-col gap-2 text-sm">
           {features.map((feature) => (
             <li key={feature} className="flex items-center gap-2">
-              <Icon icon={CheckmarkCircle02Icon} className="size-4 text-success" />
+              <Icon icon={CheckCircleIcon} className="size-4 text-success" />
               {feature}
             </li>
           ))}

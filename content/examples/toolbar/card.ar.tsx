@@ -1,10 +1,3 @@
-import {
-  LeftToRightListBulletIcon,
-  Link01Icon,
-  TextBoldIcon,
-  TextItalicIcon,
-} from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
@@ -16,6 +9,10 @@ import {
   ToolbarToggleGroup,
   ToolbarToggleItem,
 } from "@/components/okui/toolbar";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { ListIcon } from "@/lib/okui/icons/list";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A bar with no box of its own (`surface="bare"`) sits in a card's header and fills its width; the
@@ -36,10 +33,10 @@ export default function ToolbarCardExample() {
           </ToolbarToggleGroup>
           <ToolbarSeparator />
           <ToolbarButton icon aria-label="قائمة نقطية">
-            <Icon icon={LeftToRightListBulletIcon} className="rtl:-scale-x-100" />
+            <Icon icon={ListIcon} />
           </ToolbarButton>
           <ToolbarButton icon aria-label="إدراج رابط" className="ms-auto">
-            <Icon icon={Link01Icon} />
+            <Icon icon={LinkIcon} />
           </ToolbarButton>
         </Toolbar>
       </CardHeader>

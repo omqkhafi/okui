@@ -2,14 +2,6 @@
 "use client";
 
 import {
-  ArrowDown01Icon,
-  File01Icon,
-  Folder01Icon,
-  FolderOpenIcon,
-  Loading03Icon,
-  RefreshIcon,
-} from "@hugeicons/core-free-icons";
-import {
   Tree as TreePrimitive,
   TreeGroup as TreeGroupPrimitive,
   TreeItem as TreeItemPrimitive,
@@ -26,6 +18,12 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
+import { FileIcon } from "@/lib/okui/icons/file";
+import { FolderIcon } from "@/lib/okui/icons/folder";
+import { FolderOpenIcon } from "@/lib/okui/icons/folder-open";
+import { LoadingIcon } from "@/lib/okui/icons/loading";
+import { RefreshIcon } from "@/lib/okui/icons/refresh";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -264,7 +262,7 @@ function TreeItemLabel({ className, children, leafSpace = true, ...props }: Tree
 function TreeSpinner() {
   return (
     <Icon
-      icon={Loading03Icon}
+      icon={LoadingIcon}
       data-slot="tree-spinner"
       className="size-(--ok-tree-icon) shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none"
     />
@@ -306,14 +304,11 @@ function TreeItemIndicator({ className, children, ...props }: TreeItemIndicatorP
             children
           )
         ) : state.loading ? (
-          <Icon
-            icon={Loading03Icon}
-            className="size-full animate-spin motion-reduce:animate-none"
-          />
+          <Icon icon={LoadingIcon} className="size-full animate-spin motion-reduce:animate-none" />
         ) : state.failed ? (
           <Icon icon={RefreshIcon} className="size-full" />
         ) : (
-          <Icon icon={ArrowDown01Icon} className={CHEVRON} />
+          <Icon icon={ChevronDownIcon} className={CHEVRON} />
         )
       }
     </TreeItemIndicatorPrimitive>
@@ -457,8 +452,7 @@ function TreeItems({ items }: { items: TreeNode[] }) {
   const { checkable, icons } = React.useContext(TreeContext);
   return items.map((item) => {
     const branch = item.children !== undefined;
-    const icon =
-      item.icon ?? (icons ? <Icon icon={branch ? Folder01Icon : File01Icon} /> : undefined);
+    const icon = item.icon ?? (icons ? <Icon icon={branch ? FolderIcon : FileIcon} /> : undefined);
     const openIcon =
       item.openIcon ?? (icons && branch && !item.icon ? <Icon icon={FolderOpenIcon} /> : undefined);
     return (

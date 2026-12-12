@@ -1,6 +1,5 @@
 "use client";
 
-import { LockPasswordIcon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
@@ -15,6 +14,7 @@ import {
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/okui/field";
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
+import { PasswordIcon } from "@/lib/okui/icons/password";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A card form. Digits-only fields keep the number pad on a phone, and the three small fields share
@@ -95,7 +95,7 @@ export default function InputContextPaymentExample() {
         </CardContent>
         <CardFooter className="flex-col items-stretch gap-3">
           <Button type="submit" fullWidth>
-            <Icon icon={LockPasswordIcon} />
+            <Icon icon={PasswordIcon} />
             Pay 240.00
           </Button>
           {paid ? (

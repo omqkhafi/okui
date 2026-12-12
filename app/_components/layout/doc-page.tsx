@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-import { ArrowLeft01Icon, ArrowRight01Icon, Edit02Icon } from "@hugeicons/core-free-icons";
 import { IntentLink as Link } from "./intent-link";
 
 import { Icon } from "@/components/okui/icon";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { EditIcon } from "@/lib/okui/icons/edit";
 
 import type { Page } from "../../_lib/content";
 import { localePath } from "../../_lib/locale";
@@ -59,7 +61,7 @@ export function DocPage({ page }: { page: Page }) {
                 aria-label={m.editOnGithub}
                 title={m.editOnGithub}
               >
-                <Icon icon={Edit02Icon} />
+                <Icon icon={EditIcon} />
               </a>
               {previous ? (
                 <Link
@@ -68,7 +70,7 @@ export function DocPage({ page }: { page: Page }) {
                   aria-label={`${m.previous}: ${previous.title}`}
                   title={previous.title}
                 >
-                  <Icon icon={ArrowLeft01Icon} className="rtl-flip" />
+                  <Icon icon={ChevronLeftIcon} className="rtl-flip" />
                 </Link>
               ) : null}
               {next ? (
@@ -78,7 +80,7 @@ export function DocPage({ page }: { page: Page }) {
                   aria-label={`${m.next}: ${next.title}`}
                   title={next.title}
                 >
-                  <Icon icon={ArrowRight01Icon} className="rtl-flip" />
+                  <Icon icon={ChevronRightIcon} className="rtl-flip" />
                 </Link>
               ) : null}
             </div>
@@ -97,7 +99,7 @@ export function DocPage({ page }: { page: Page }) {
                   className="pager-link ok-focus-ring ok-hover"
                   data-side="previous"
                 >
-                  <Icon icon={ArrowLeft01Icon} />
+                  <Icon icon={ChevronLeftIcon} />
                   <span>
                     <span className="pager-label">{m.previous}</span>
                     <span className="pager-title">{previous.title}</span>
@@ -117,7 +119,7 @@ export function DocPage({ page }: { page: Page }) {
                     <span className="pager-label">{m.next}</span>
                     <span className="pager-title">{next.title}</span>
                   </span>
-                  <Icon icon={ArrowRight01Icon} />
+                  <Icon icon={ChevronRightIcon} />
                 </Link>
               ) : null}
             </nav>

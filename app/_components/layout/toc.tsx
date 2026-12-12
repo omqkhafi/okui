@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { TextAlignLeftIcon } from "@hugeicons/core-free-icons";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { AlignLeftIcon } from "@/lib/okui/icons/align-left";
 
 import type { OutlineHeading } from "../../_lib/mdx";
 
@@ -133,7 +133,7 @@ export function TableOfContents({
   return (
     <nav aria-label={label} className="toc">
       <p className="toc-title" aria-hidden="true">
-        <Icon icon={TextAlignLeftIcon} size={16} />
+        <Icon icon={AlignLeftIcon} size={16} />
         {label}
       </p>
       <ul ref={list}>

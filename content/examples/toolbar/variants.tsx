@@ -1,5 +1,3 @@
-import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import {
   Toolbar,
@@ -8,6 +6,9 @@ import {
   ToolbarToggleGroup,
   ToolbarToggleItem,
 } from "@/components/okui/toolbar";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
+import { TextUnderlineIcon } from "@/lib/okui/icons/text-underline";
 
 // `variant` is the look of the controls inside: flat (`ghost`, the default), with an edge
 // (`outline`) or with a light fill (`secondary`). Buttons, links and toggles all follow it. `surface`

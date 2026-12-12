@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import {
   createScrollAreaController,
   ScrollArea as ScrollAreaPrimitive,
@@ -19,6 +18,7 @@ import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { cn } from "@/lib/utils";
 
 // The size is one token on the root: how thick the scrollbar is, with its padding. Class names are
@@ -174,7 +174,7 @@ function ScrollAreaScrollToEnd({ className, children, ...props }: ScrollAreaScro
       className={cn(buttonVariants({ variant: "outline", size: "icon-sm" }), TO_END, className)}
       {...props}
     >
-      {children ?? <Icon icon={ArrowDown01Icon} />}
+      {children ?? <Icon icon={ChevronDownIcon} />}
     </ScrollAreaScrollToEndPrimitive>
   );
 }

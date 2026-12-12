@@ -54,7 +54,7 @@ describe("physical-class lint", () => {
       '<div className="ms-2 me-2 ps-4 pe-4 text-start text-end rounded-s-md rounded-e border-s border-e-2" />',
     ],
     ["a.tsx", '<div className="start-0 end-2 inset-s-0" />'],
-    ["a.tsx", 'import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";'],
+    ["a.tsx", 'import { ArrowLeftIcon } from "@/lib/okui/icons/arrow-left";'],
     ["a.tsx", '<div className="data-[side=left]:mt-1 flex-1" />'],
     ["a.css", ".x { margin-inline-start: 4px; inset-inline-end: 0; text-align: start; }"],
     ["a.css", ".x { border-start-start-radius: 4px; }"],
@@ -112,11 +112,11 @@ describe("shipped-file hygiene", () => {
     }
   });
 
-  test("shipped sources import only react, hugeicons, UI SDK, DayPicker, cva, motion and install-time @/ paths", () => {
+  test("shipped sources import only react, UI SDK, DayPicker, cva, motion and install-time @/ paths", () => {
     // The project's own `cn` is the one non-okui @/ path: components do not ship it, the host provides it.
     // Only `lib/utils.ts`, which `init` installs for a project that has none, may import its two packages.
     const allowed =
-      /^(react|react-dom|@hugeicons\/(react|core-free-icons)|@ui-sdk\/core|@tiptap\/(core|pm\/(state|view)|starter-kit|extensions|extension-(list|link|image|table|subscript|superscript))|@ui-sdk\/react\/(button|primitive|async-options|input|number-input|autocomplete|combobox|select|otp-input|date-input|time-input|calendar|date-picker|textarea|label|field|checkbox|radio|switch|toggle|separator|avatar|tooltip|collapsible|accordion|carousel|pagination|slider|meter|rating|image-cropper|image|file-input|progress|timeline|color|color-picker|popover|hover-card|menu|menubar|navigation-menu|drawer|dialog|alert-dialog|command|trigger-menu|token-input|shortcuts|resizable|segmented-control|scroll-area|tree|toast|toolbar|waterfall)|@daypicker\/(react|hijri|persian|buddhist|ethiopic|hebrew)|class-variance-authority|d3-(shape|scale|array|sankey|geo)|geojson|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/;
+      /^(react|react-dom|@ui-sdk\/core|@tiptap\/(core|pm\/(state|view)|starter-kit|extensions|extension-(list|link|image|table|subscript|superscript))|@ui-sdk\/react\/(button|primitive|async-options|input|number-input|autocomplete|combobox|select|otp-input|date-input|time-input|calendar|date-picker|textarea|label|field|checkbox|radio|switch|toggle|separator|avatar|tooltip|collapsible|accordion|carousel|pagination|slider|meter|rating|image-cropper|image|file-input|progress|timeline|color|color-picker|popover|hover-card|menu|menubar|navigation-menu|drawer|dialog|alert-dialog|command|trigger-menu|token-input|shortcuts|resizable|segmented-control|scroll-area|tree|toast|toolbar|waterfall)|@daypicker\/(react|hijri|persian|buddhist|ethiopic|hebrew)|class-variance-authority|d3-(shape|scale|array|sankey|geo)|geojson|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+|@\/lib\/okui\/icons\/[a-z0-9-]+)$/;
     for (const file of files.filter((f) => /\.tsx?$/.test(f))) {
       const source = readFileSync(file, "utf8");
       for (const match of source.matchAll(/from\s+["']([^"']+)["']/g)) {

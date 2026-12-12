@@ -20,7 +20,11 @@ import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { ar, en } from "../../registry/okui/lib/messages";
 import { root } from "./helpers/files";
 
-const source = readFileSync(join(root, "registry/okui/components/announcement-bar.tsx"), "utf8");
+// Without the icon module paths: a path such as `icons/arrow-left` names a drawing, not a side.
+const source = readFileSync(
+  join(root, "registry/okui/components/announcement-bar.tsx"),
+  "utf8",
+).replace(/@\/lib\/okui\/icons\/[\w-]+/g, "");
 const server = (element: React.ReactElement) => renderToString(element).replace(/<!-- -->/g, "");
 const attr = (html: string, name: string) => new RegExp(`${name}="([^"]*)"`).exec(html)?.[1];
 const bar = (html: string) => /<[a-z]+[^>]*data-slot="announcement-bar"[^>]*>/.exec(html)![0];

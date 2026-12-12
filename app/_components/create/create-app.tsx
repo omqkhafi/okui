@@ -1,21 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  ComputerIcon,
-  Copy01Icon,
-  Link01Icon,
-  Moon02Icon,
-  PaintBoardIcon,
-  RefreshIcon,
-  ShuffleIcon,
-  SmartPhone01Icon,
-  Sun01Icon,
-  Tablet01Icon,
-  Tick02Icon,
-  TextAlignLeftIcon,
-  TextAlignRightIcon,
-} from "@hugeicons/core-free-icons";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { Button } from "@/components/okui/button";
@@ -25,6 +10,19 @@ import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/o
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { FieldLookProvider } from "@/hooks/okui/use-field-look";
 import { MessagesProvider } from "@/hooks/okui/use-messages";
+import { AlignLeftIcon } from "@/lib/okui/icons/align-left";
+import { AlignRightIcon } from "@/lib/okui/icons/align-right";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { CopyIcon } from "@/lib/okui/icons/copy";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { MonitorIcon } from "@/lib/okui/icons/monitor";
+import { MoonIcon } from "@/lib/okui/icons/moon";
+import { PaletteIcon } from "@/lib/okui/icons/palette";
+import { RefreshIcon } from "@/lib/okui/icons/refresh";
+import { ShuffleIcon } from "@/lib/okui/icons/shuffle";
+import { SmartphoneIcon } from "@/lib/okui/icons/smartphone";
+import { SunIcon } from "@/lib/okui/icons/sun";
+import { TabletIcon } from "@/lib/okui/icons/tablet";
 
 import {
   DEVICES,
@@ -52,7 +50,7 @@ const MANAGERS = [
   { name: "yarn", run: "yarn dlx shadcn@latest" },
 ] as const;
 
-const DEVICE_ICON = { desktop: ComputerIcon, tablet: Tablet01Icon, mobile: SmartPhone01Icon };
+const DEVICE_ICON = { desktop: MonitorIcon, tablet: TabletIcon, mobile: SmartphoneIcon };
 
 /**
  * An icon button that copies and says so. It is the library's own outline icon button at its small
@@ -62,12 +60,12 @@ function CopyAction({
   text,
   label,
   done,
-  icon = Copy01Icon,
+  icon = CopyIcon,
 }: {
   text: string;
   label: string;
   done: string;
-  icon?: typeof Copy01Icon;
+  icon?: typeof CopyIcon;
 }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -85,7 +83,7 @@ function CopyAction({
             }
           }}
         >
-          <Icon icon={copied ? Tick02Icon : icon} />
+          <Icon icon={copied ? CheckIcon : icon} />
         </TooltipTrigger>
         <TooltipContent>{copied ? done : label}</TooltipContent>
       </Tooltip>
@@ -238,7 +236,7 @@ export function CreateApp({ locale }: { locale: Locale }) {
               sheet.current?.showModal();
             }}
           >
-            <Icon icon={PaintBoardIcon} />
+            <Icon icon={PaletteIcon} />
             {c.openControls}
           </Button>
           <Tooltip>
@@ -274,7 +272,7 @@ export function CreateApp({ locale }: { locale: Locale }) {
             </TooltipTrigger>
             <TooltipContent>{c.startOver}</TooltipContent>
           </Tooltip>
-          <CopyAction text={shareUrl} label={c.copyLink} done={c.linkCopied} icon={Link01Icon} />
+          <CopyAction text={shareUrl} label={c.copyLink} done={c.linkCopied} icon={LinkIcon} />
         </div>
       </DockedBar>
 
@@ -297,8 +295,8 @@ export function CreateApp({ locale }: { locale: Locale }) {
                 value={shown}
                 onValueChange={(next) => next && view.setMode(next as "light" | "dark")}
                 options={[
-                  { value: "light", icon: Sun01Icon, "aria-label": m.light },
-                  { value: "dark", icon: Moon02Icon, "aria-label": m.dark },
+                  { value: "light", icon: SunIcon, "aria-label": m.light },
+                  { value: "dark", icon: MoonIcon, "aria-label": m.dark },
                 ]}
               />
               <Segmented
@@ -307,8 +305,8 @@ export function CreateApp({ locale }: { locale: Locale }) {
                 value={dir}
                 onValueChange={(next) => next && view.setDir(next as "ltr" | "rtl")}
                 options={[
-                  { value: "ltr", icon: TextAlignLeftIcon, "aria-label": c.dirs.ltr },
-                  { value: "rtl", icon: TextAlignRightIcon, "aria-label": c.dirs.rtl },
+                  { value: "ltr", icon: AlignLeftIcon, "aria-label": c.dirs.ltr },
+                  { value: "rtl", icon: AlignRightIcon, "aria-label": c.dirs.rtl },
                 ]}
               />
               <div className="create-widths">

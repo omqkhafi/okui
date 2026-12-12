@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowRight01Icon, MoreHorizontalIcon } from "@hugeicons/core-free-icons";
-import type { IconSvgElement } from "@hugeicons/react";
 import * as React from "react";
 
 import { Button, type ButtonProps } from "@/components/okui/button";
-import { Icon } from "@/components/okui/icon";
+import { Icon, SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Menu, MenuContent, MenuItem, MenuItemIcon, MenuTrigger } from "@/components/okui/menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { MoreHorizontalIcon } from "@/lib/okui/icons/more-horizontal";
 import { cn } from "@/lib/utils";
 
 type BreadcrumbSize = "sm" | "md" | "lg";
@@ -27,8 +27,8 @@ type BreadcrumbItemData = {
   href?: string;
   /** For a path that is not made of pages, such as a file browser: the step is a button. */
   onClick?: (event: React.MouseEvent<HTMLElement>) => void;
-  /** A Hugeicons icon before the label. */
-  icon?: IconSvgElement;
+  /** The icon before the label. */
+  icon?: IconSource;
   /** `_blank` and every absolute address get `rel="noopener noreferrer"`. */
   target?: string;
   rel?: string;
@@ -353,7 +353,7 @@ function BreadcrumbItems({
         const item = items[entry]!;
         const label = (
           <>
-            {item.icon ? <Icon icon={item.icon} /> : null}
+            {item.icon ? <SourceIcon source={item.icon} /> : null}
             {item.label}
           </>
         );
@@ -582,7 +582,7 @@ type BreadcrumbSeparatorProps = Omit<React.ComponentProps<"li">, "children"> & {
 };
 
 function Mark({ kind }: { kind: BreadcrumbSeparatorKind | React.ReactNode }) {
-  if (kind === "chevron") return <Icon icon={ArrowRight01Icon} />;
+  if (kind === "chevron") return <Icon icon={ChevronRightIcon} />;
   if (kind === "slash") return <span>/</span>;
   if (kind === "dot") {
     return <span className="size-1 rounded-(--ok-radius-full) bg-current" />;
@@ -693,7 +693,7 @@ function BreadcrumbEllipsis({
               >
                 {item.icon ? (
                   <MenuItemIcon>
-                    <Icon icon={item.icon} />
+                    <SourceIcon source={item.icon} />
                   </MenuItemIcon>
                 ) : null}
                 {item.label}

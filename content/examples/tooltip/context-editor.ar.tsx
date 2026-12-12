@@ -1,6 +1,5 @@
 "use client";
 
-import { Link01Icon, TextBoldIcon, TextItalicIcon } from "@hugeicons/core-free-icons";
 import { registerShortcut } from "@ui-sdk/core/shortcuts";
 import * as React from "react";
 
@@ -16,6 +15,9 @@ import {
   TooltipShortcut,
   TooltipTrigger,
 } from "@/components/okui/tooltip";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 type Format = "bold" | "italic" | "link";
@@ -23,7 +25,7 @@ type Format = "bold" | "italic" | "link";
 const tools = [
   { id: "bold", icon: TextBoldIcon, label: "غامق", shortcut: "mod+b" },
   { id: "italic", icon: TextItalicIcon, label: "مائل", shortcut: "mod+i" },
-  { id: "link", icon: Link01Icon, label: "رابط", shortcut: "mod+k" },
+  { id: "link", icon: LinkIcon, label: "رابط", shortcut: "mod+k" },
 ] as const;
 
 // A post editor. The toolbar buttons are icon-only, so their tooltips name them (`type="label"`)

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import type { IconSvgElement } from "@hugeicons/react";
 import Link from "next/link";
 
 import { Icon } from "@/components/okui/icon";
@@ -14,6 +13,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/okui/menu";
+import type { IconData } from "@/lib/okui/icon-render";
 
 import { usePreviewSettings } from "../../_lib/preview-settings";
 
@@ -23,7 +23,7 @@ export type NavLink = {
   label: string;
   /** One line under the label. */
   hint?: string;
-  icon?: IconSvgElement;
+  icon?: IconData;
   /** The reader is on exactly this page. */
   current: boolean;
 };

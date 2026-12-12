@@ -253,8 +253,8 @@ describe("TagInput source", () => {
     expect(source).not.toMatch(/border-radius:\s*\d/);
   });
 
-  test("icons come from Hugeicons and class names are written out", () => {
-    expect(source).toContain('from "@hugeicons/core-free-icons"');
+  test("icons are OKUI icons and class names are written out", () => {
+    expect(source).toContain('from "@/lib/okui/icons/');
     expect(source).not.toMatch(/className=\{?`[^`]*\$\{/);
     expect(source).not.toMatch(/from "lucide-react"/);
   });

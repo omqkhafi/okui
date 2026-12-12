@@ -1,17 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  ImageAdd01Icon,
-  ImageNotFound01Icon,
-  FlipHorizontalIcon,
-  FlipVerticalIcon,
-  Refresh01Icon,
-  RotateClockwiseIcon,
-  RotateCcwIcon,
-  ZoomInAreaIcon,
-  ZoomOutAreaIcon,
-} from "@hugeicons/core-free-icons";
 import { cropImage } from "@ui-sdk/react/image";
 import type { CropImageOptions, ImageSource } from "@ui-sdk/react/image";
 import {
@@ -42,6 +31,15 @@ import { Loader } from "@/components/okui/loader";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { FlipHorizontalIcon } from "@/lib/okui/icons/flip-horizontal";
+import { FlipVerticalIcon } from "@/lib/okui/icons/flip-vertical";
+import { ImageAddIcon } from "@/lib/okui/icons/image-add";
+import { ImageOffIcon } from "@/lib/okui/icons/image-off";
+import { RefreshIcon } from "@/lib/okui/icons/refresh";
+import { RotateLeftIcon } from "@/lib/okui/icons/rotate-left";
+import { RotateRightIcon } from "@/lib/okui/icons/rotate-right";
+import { ZoomInIcon } from "@/lib/okui/icons/zoom-in";
+import { ZoomOutIcon } from "@/lib/okui/icons/zoom-out";
 import { cn } from "@/lib/utils";
 
 type Size = "sm" | "default" | "lg";
@@ -763,7 +761,7 @@ function ImageCropperZoomButton({
       }
       {...props}
     >
-      <Icon icon={direction === "in" ? ZoomInAreaIcon : ZoomOutAreaIcon} />
+      <Icon icon={direction === "in" ? ZoomInIcon : ZoomOutIcon} />
     </Button>
   );
 }
@@ -797,7 +795,7 @@ function ImageCropperRotate({
   const { loading, error, disabled } = useCropperState();
   const back = direction === "counterclockwise";
   const label = back ? messages.imageCropperRotateBack : messages.imageCropperRotate;
-  const icon = <Icon icon={back ? RotateCcwIcon : RotateClockwiseIcon} />;
+  const icon = <Icon icon={back ? RotateLeftIcon : RotateRightIcon} />;
   if (back) {
     return (
       <Button
@@ -881,7 +879,7 @@ function ImageCropperReset({
     >
       {children ?? (
         <>
-          <Icon icon={Refresh01Icon} data-icon="inline-start" />
+          <Icon icon={RefreshIcon} data-icon="inline-start" />
           {messages.imageCropperReset}
         </>
       )}
@@ -1008,7 +1006,7 @@ function ImageCropperFileButton({
       >
         {children ?? (
           <>
-            <Icon icon={ImageAdd01Icon} data-icon="inline-start" />
+            <Icon icon={ImageAddIcon} data-icon="inline-start" />
             {messages.imageCropperChoose}
           </>
         )}
@@ -1041,7 +1039,7 @@ function ImageCropperStatus({ className }: { className?: string }) {
   if (!hasSource) {
     return (
       <div data-slot="image-cropper-status" data-state="empty" className={cn(STATUS, className)}>
-        <Icon icon={ImageAdd01Icon} size={28} />
+        <Icon icon={ImageAddIcon} size={28} />
         <p>{messages.imageCropperEmpty}</p>
         {onFileChange ? <ImageCropperFileButton onFileChange={onFileChange} /> : null}
       </div>
@@ -1055,7 +1053,7 @@ function ImageCropperStatus({ className }: { className?: string }) {
         data-state="error"
         className={cn(STATUS, className)}
       >
-        <Icon icon={ImageNotFound01Icon} size={28} />
+        <Icon icon={ImageOffIcon} size={28} />
         <p>{messages.imageCropperError}</p>
         <Button type="button" variant="outline" size="sm" onClick={retry}>
           {messages.tryAgain}

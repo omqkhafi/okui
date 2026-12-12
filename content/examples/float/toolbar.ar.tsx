@@ -1,10 +1,11 @@
-import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Float } from "@/components/okui/float";
 import { Icon } from "@/components/okui/icon";
 import { Separator } from "@/components/okui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
+import { TextUnderlineIcon } from "@/lib/okui/icons/text-underline";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A floating toolbar: one place for the tools that act on the page under it.

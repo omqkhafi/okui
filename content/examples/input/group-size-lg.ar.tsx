@@ -1,7 +1,6 @@
-import { Search01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/okui/input";
+import { SearchIcon } from "@/lib/okui/icons/search";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputGroupSizeLgExample() {
@@ -15,7 +14,7 @@ export default function InputGroupSizeLgExample() {
           placeholder="كبير"
         />
         <InputGroupAddon>
-          <Icon icon={Search01Icon} />
+          <Icon icon={SearchIcon} />
         </InputGroupAddon>
       </InputGroup>
     </div>

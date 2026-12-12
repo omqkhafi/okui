@@ -1,12 +1,11 @@
-import { Mail01Icon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { MailIcon } from "@/lib/okui/icons/mail";
 
 export default function ButtonIconStartExample() {
   return (
     <Button>
-      <Icon icon={Mail01Icon} data-icon="inline-start" />
+      <Icon icon={MailIcon} data-icon="inline-start" />
       Send email
     </Button>
   );

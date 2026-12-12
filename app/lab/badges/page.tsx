@@ -1,11 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-import {
-  Alert02Icon,
-  ArrowRight01Icon,
-  CheckmarkCircle02Icon,
-  InformationCircleIcon,
-  Notification01Icon,
-} from "@hugeicons/core-free-icons";
 import type { Metadata } from "next";
 
 import {
@@ -16,6 +9,11 @@ import {
   type BadgeColor,
 } from "@/components/okui/badge";
 import { Icon } from "@/components/okui/icon";
+import { AlertIcon } from "@/lib/okui/icons/alert";
+import { BellIcon } from "@/lib/okui/icons/bell";
+import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";
 
 import { LanguageProvider, RemoveFixture } from "./remove-fixture";
 
@@ -77,30 +75,30 @@ export default function Page() {
 
         <section aria-label="Icons" className="flex flex-wrap items-center gap-3">
           <Badge variant="success" data-testid="icon-start">
-            <Icon icon={CheckmarkCircle02Icon} data-icon="inline-start" />
+            <Icon icon={CheckCircleIcon} data-icon="inline-start" />
             Paid
           </Badge>
           <Badge variant="warning" data-testid="icon-end">
             Review
-            <Icon icon={Alert02Icon} data-icon="inline-end" />
+            <Icon icon={AlertIcon} data-icon="inline-end" />
           </Badge>
           <Badge variant="info" data-testid="icon-both">
-            <Icon icon={InformationCircleIcon} data-icon="inline-start" />
+            <Icon icon={InfoCircleIcon} data-icon="inline-start" />
             Both
-            <Icon icon={ArrowRight01Icon} data-icon="inline-end" />
+            <Icon icon={ChevronRightIcon} data-icon="inline-end" />
           </Badge>
           <Badge data-testid="icon-own-size">
-            <Icon icon={InformationCircleIcon} data-icon="inline-start" className="size-4" />
+            <Icon icon={InfoCircleIcon} data-icon="inline-start" className="size-4" />
             Own size
           </Badge>
           <Badge variant="secondary" aria-label="Notifications" data-testid="icon-only">
-            <Icon icon={Notification01Icon} />
+            <Icon icon={BellIcon} />
           </Badge>
           <Badge variant="secondary" data-testid="icon-only-unnamed">
-            <Icon icon={Notification01Icon} />
+            <Icon icon={BellIcon} />
           </Badge>
           <Badge variant="success" aria-label="Paid" data-testid="status-icon-only">
-            <Icon icon={CheckmarkCircle02Icon} />
+            <Icon icon={CheckCircleIcon} />
           </Badge>
         </section>
 
@@ -186,7 +184,7 @@ export default function Page() {
           <Badge
             variant="success"
             look="soft"
-            icon={<Icon icon={CheckmarkCircle02Icon} />}
+            icon={<Icon icon={CheckCircleIcon} />}
             data-testid="icon-prop-start"
           >
             Paid
@@ -194,7 +192,7 @@ export default function Page() {
           <Badge
             variant="warning"
             look="soft"
-            iconEnd={<Icon icon={Alert02Icon} />}
+            iconEnd={<Icon icon={AlertIcon} />}
             data-testid="icon-prop-end"
           >
             Review
@@ -232,7 +230,7 @@ export default function Page() {
           {(["top-end", "top-start", "bottom-end", "bottom-start"] as const).map((placement) => (
             <BadgeAnchor key={placement} data-testid={`anchor-${placement}`}>
               <span className="inline-flex size-10 items-center justify-center rounded-md border">
-                <Icon icon={Notification01Icon} />
+                <Icon icon={BellIcon} />
               </span>
               <BadgeOverlay placement={placement} data-testid={`overlay-${placement}`}>
                 <Badge size="sm" variant="destructive" count={5} aria-hidden="true" />
@@ -241,7 +239,7 @@ export default function Page() {
           ))}
           <BadgeAnchor data-testid="anchor-dot">
             <span className="inline-flex size-10 items-center justify-center rounded-md border">
-              <Icon icon={Notification01Icon} />
+              <Icon icon={BellIcon} />
             </span>
             <BadgeOverlay data-testid="overlay-dot">
               <Badge dot pulse variant="success" aria-label="Online" />
@@ -249,7 +247,7 @@ export default function Page() {
           </BadgeAnchor>
           <BadgeAnchor data-testid="anchor-zero">
             <span className="inline-flex size-10 items-center justify-center rounded-md border">
-              <Icon icon={Notification01Icon} />
+              <Icon icon={BellIcon} />
             </span>
             <BadgeOverlay>
               <Badge size="sm" variant="destructive" count={0} />

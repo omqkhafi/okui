@@ -1,8 +1,8 @@
-import { Notification01Icon, Search01Icon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { FloatGroup } from "@/components/okui/float";
 import { Icon } from "@/components/okui/icon";
+import { BellIcon } from "@/lib/okui/icons/bell";
+import { SearchIcon } from "@/lib/okui/icons/search";
 
 // A group holds anything: a chip and two buttons, side by side along the line.
 export default function FloatGroupMixedExample() {
@@ -21,10 +21,10 @@ export default function FloatGroupMixedExample() {
         aria-label="إجراءات سريعة"
       >
         <Button size="icon" variant="outline" aria-label="بحث">
-          <Icon icon={Search01Icon} />
+          <Icon icon={SearchIcon} />
         </Button>
         <Button size="icon" variant="outline" aria-label="الإشعارات">
-          <Icon icon={Notification01Icon} />
+          <Icon icon={BellIcon} />
         </Button>
         <span className="rounded-(--ok-radius-full) border border-border bg-card px-2.5 py-1 text-xs shadow-sm">
           3 جديدة

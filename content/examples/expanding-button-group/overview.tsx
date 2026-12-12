@@ -1,15 +1,12 @@
 "use client";
 
-import {
-  Archive02Icon,
-  ArrowTurnBackwardIcon,
-  ArrowTurnForwardIcon,
-  Clock01Icon,
-  Delete02Icon,
-} from "@hugeicons/core-free-icons";
-
 import { ExpandingButtonGroup } from "@/components/okui/expanding-button-group";
 import { Icon } from "@/components/okui/icon";
+import { ArchiveIcon } from "@/lib/okui/icons/archive";
+import { ClockIcon } from "@/lib/okui/icons/clock";
+import { CornerUpRightIcon } from "@/lib/okui/icons/corner-up-right";
+import { ReplyIcon } from "@/lib/okui/icons/reply";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // Icons in a row, one label open. Point at a button or reach it with the arrow keys and it opens
@@ -23,26 +20,26 @@ export default function ExpandingButtonGroupOverviewExample() {
       defaultExpanded="reply"
       onAction={(id) => outcome(id, "Action")} // @outcome
       items={[
-        { id: "reply", label: "Reply", icon: <Icon icon={ArrowTurnBackwardIcon} /> },
-        { id: "forward", label: "Forward", icon: <Icon icon={ArrowTurnForwardIcon} /> },
+        { id: "reply", label: "Reply", icon: <Icon icon={ReplyIcon} /> },
+        { id: "forward", label: "Forward", icon: <Icon icon={CornerUpRightIcon} /> },
         {
           id: "archive",
           label: "Archive",
           doneLabel: "Archived",
-          icon: <Icon icon={Archive02Icon} />,
+          icon: <Icon icon={ArchiveIcon} />,
         },
         {
           id: "snooze",
           label: "Snooze",
           doneLabel: "Snoozed",
-          icon: <Icon icon={Clock01Icon} />,
+          icon: <Icon icon={ClockIcon} />,
         },
         {
           id: "delete",
           label: "Delete",
           doneLabel: "Deleted",
           tone: "danger",
-          icon: <Icon icon={Delete02Icon} />,
+          icon: <Icon icon={TrashIcon} />,
         },
       ]}
     />

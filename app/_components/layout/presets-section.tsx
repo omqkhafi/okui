@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { BookmarkAdd01Icon, Delete02Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
+import { BookmarkAddIcon } from "@/lib/okui/icons/bookmark-add";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
@@ -75,7 +77,7 @@ export function PresetsSection({
   return (
     <fieldset className="setting presets">
       <legend>
-        <Icon icon={BookmarkAdd01Icon} className="size-3.5" />
+        <Icon icon={BookmarkAddIcon} className="size-3.5" />
         {m.presets}
       </legend>
       <PresetLoad locale={locale} />
@@ -115,7 +117,7 @@ export function PresetsSection({
                   </span>
                   {isCurrent ? (
                     <span className="preset-mark">
-                      <Icon icon={Tick02Icon} className="size-3.5" />
+                      <Icon icon={CheckIcon} className="size-3.5" />
                       {m.presetCurrent}
                     </span>
                   ) : null}
@@ -141,7 +143,7 @@ export function PresetsSection({
                         />
                       }
                     >
-                      <Icon icon={Delete02Icon} />
+                      <Icon icon={TrashIcon} />
                     </TooltipTrigger>
                     <TooltipContent>{m.presetRemove}</TooltipContent>
                   </Tooltip>

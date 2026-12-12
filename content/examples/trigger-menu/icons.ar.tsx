@@ -1,13 +1,5 @@
 "use client";
 
-import {
-  ArrowTurnBackwardIcon,
-  Clock01Icon,
-  Delete02Icon,
-  Search01Icon,
-  Share01Icon,
-} from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Label } from "@/components/okui/label";
 import {
@@ -18,17 +10,22 @@ import {
   TriggerMenuItemIcon,
   TriggerMenuList,
 } from "@/components/okui/trigger-menu";
+import { ClockIcon } from "@/lib/okui/icons/clock";
+import { ReplyIcon } from "@/lib/okui/icons/reply";
+import { SearchIcon } from "@/lib/okui/icons/search";
+import { ShareIcon } from "@/lib/okui/icons/share";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // Items with an icon are composed. The icon sits before the text and is skipped by screen readers,
-// by filtering and by what is inserted. An icon that points a way, like reply, takes `mirror` so
-// it flips in RTL text; the others stay as they are.
+// by filtering and by what is inserted. An icon that points a way, like reply, mirrors by itself
+// in RTL text; the others stay as they are.
 const commands = [
-  { value: "reply", label: "رد", icon: ArrowTurnBackwardIcon, mirror: true },
-  { value: "remind", label: "تذكير", icon: Clock01Icon },
-  { value: "search", label: "بحث", icon: Search01Icon },
-  { value: "share", label: "مشاركة", icon: Share01Icon },
-  { value: "clear", label: "مسح", icon: Delete02Icon },
+  { value: "reply", label: "رد", icon: ReplyIcon },
+  { value: "remind", label: "تذكير", icon: ClockIcon },
+  { value: "search", label: "بحث", icon: SearchIcon },
+  { value: "share", label: "مشاركة", icon: ShareIcon },
+  { value: "clear", label: "مسح", icon: TrashIcon },
 ];
 
 export default function TriggerMenuIconsExample() {
@@ -45,7 +42,7 @@ export default function TriggerMenuIconsExample() {
           <TriggerMenuList>
             {commands.map((command) => (
               <TriggerMenuItem key={command.value} value={command.value} label={command.label}>
-                <TriggerMenuItemIcon mirror={command.mirror}>
+                <TriggerMenuItemIcon>
                   <Icon icon={command.icon} />
                 </TriggerMenuItemIcon>
                 {command.label}

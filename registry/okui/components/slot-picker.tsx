@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import * as React from "react";
 
@@ -9,6 +8,8 @@ import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { cn } from "@/lib/utils";
 
 type SlotPickerSlot = {
@@ -216,7 +217,7 @@ function SlotPicker({
             disabled={disabled || current === 0}
             onClick={() => setPage(current - 1)}
           >
-            <Icon icon={ArrowLeft01Icon} />
+            <Icon icon={ChevronLeftIcon} />
           </Button>
           <Button
             type="button"
@@ -226,7 +227,7 @@ function SlotPicker({
             disabled={disabled || current >= pages - 1}
             onClick={() => setPage(current + 1)}
           >
-            <Icon icon={ArrowRight01Icon} />
+            <Icon icon={ChevronRightIcon} />
           </Button>
         </div>
       </div>

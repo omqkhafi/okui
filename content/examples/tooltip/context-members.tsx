@@ -1,5 +1,3 @@
-import { Delete02Icon, Edit02Icon, InformationCircleIcon } from "@hugeicons/core-free-icons";
-
 import { Avatar } from "@/components/okui/avatar";
 import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
@@ -13,6 +11,9 @@ import {
 } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
+import { EditIcon } from "@/lib/okui/icons/edit";
+import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 
 const members = [
   { name: "Layla Hassan", email: "layla@example.com", role: "Owner" },
@@ -31,7 +32,7 @@ export default function TooltipContextMembersExample() {
           Team
           <Tooltip toggleable type="label">
             <TooltipTrigger render={<Button size="icon-sm" variant="ghost" />}>
-              <Icon icon={InformationCircleIcon} />
+              <Icon icon={InfoCircleIcon} />
             </TooltipTrigger>
             <TooltipContent>Each member uses one seat. Guests are free.</TooltipContent>
           </Tooltip>
@@ -57,7 +58,7 @@ export default function TooltipContextMembersExample() {
               </Badge>
               <Tooltip type="label">
                 <TooltipTrigger render={<Button size="icon-sm" variant="ghost" />}>
-                  <Icon icon={Edit02Icon} />
+                  <Icon icon={EditIcon} />
                 </TooltipTrigger>
                 <TooltipContent>Edit {member.name}</TooltipContent>
               </Tooltip>
@@ -74,14 +75,14 @@ export default function TooltipContextMembersExample() {
                       />
                     }
                   >
-                    <Icon icon={Delete02Icon} />
+                    <Icon icon={TrashIcon} />
                   </TooltipTrigger>
                   <TooltipContent>The owner cannot be removed</TooltipContent>
                 </Tooltip>
               ) : (
                 <Tooltip type="label">
                   <TooltipTrigger render={<Button size="icon-sm" variant="destructive" />}>
-                    <Icon icon={Delete02Icon} />
+                    <Icon icon={TrashIcon} />
                   </TooltipTrigger>
                   <TooltipContent>Remove {member.name}</TooltipContent>
                 </Tooltip>

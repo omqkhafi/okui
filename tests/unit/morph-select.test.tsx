@@ -93,7 +93,7 @@ describe("Morph Select on the server", () => {
 describe("Morph Select source", () => {
   const code = strip(source);
 
-  test("keeps to logical sides, shipped strings and the Hugeicons pack", () => {
+  test("keeps to logical sides, shipped strings and OKUI icons", () => {
     expect(code).not.toMatch(
       /\b(ml|mr|pl|pr)-\d|text-left|text-right|rounded-[lr]\b|border-[lr]\b/,
     );
@@ -101,7 +101,7 @@ describe("Morph Select source", () => {
     expect(source).not.toMatch(/\b(left|right)\b/i);
     expect(source).not.toContain("components/ui/");
     expect(source).toMatch(/^\/\/ SPDX-License-Identifier: Apache-2\.0/);
-    expect(source).toContain("@hugeicons/core-free-icons");
+    expect(source).toContain("@/lib/okui/icons/");
     expect(source).not.toMatch(/@radix-ui|@base-ui/);
   });
 

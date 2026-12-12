@@ -1,5 +1,3 @@
-import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import {
   ChoroplethChart,
@@ -8,6 +6,7 @@ import {
   ChoroplethTooltip,
   type ChoroplethFeatureData,
 } from "@/components/okui/choropleth-chart";
+import { ArrowUpRightIcon } from "@/lib/okui/icons/arrow-up-right";
 import { unBoundaries, useUnWorld } from "./un-world";
 
 const visitorsByCountry: Record<string, number> = {
@@ -84,7 +83,7 @@ export default function ChoroplethChartInteractiveExample() {
       </ChoroplethChart>
       <p className="flex items-center gap-2 font-medium">
         Trending up by 5.2% this month
-        <Icon icon={ArrowUpRight01Icon} size={16} />
+        <Icon icon={ArrowUpRightIcon} size={16} />
       </p>
       <p className="text-muted-foreground">Visitors by country over the last 30 days</p>
     </div>

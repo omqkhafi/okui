@@ -1,5 +1,3 @@
-import { Add01Icon, Image01Icon, Mic01Icon, Note01Icon } from "@hugeicons/core-free-icons";
-
 import {
   FloatButtonMenu,
   FloatButtonMenuContent,
@@ -7,6 +5,10 @@ import {
   FloatButtonMenuTrigger,
 } from "@/components/okui/float-button";
 import { Icon } from "@/components/okui/icon";
+import { AddIcon } from "@/lib/okui/icons/add";
+import { ImageIcon } from "@/lib/okui/icons/image";
+import { MicIcon } from "@/lib/okui/icons/mic";
+import { StickyNoteIcon } from "@/lib/okui/icons/sticky-note";
 
 export default function ButtonFloatMenuDirectionExample() {
   return (
@@ -25,17 +27,17 @@ export default function ButtonFloatMenuDirectionExample() {
         aria-label="إنشاء"
       >
         <FloatButtonMenuTrigger aria-label="إنشاء">
-          <Icon icon={Add01Icon} />
+          <Icon icon={AddIcon} />
         </FloatButtonMenuTrigger>
         <FloatButtonMenuContent>
           <FloatButtonMenuItem aria-label="ملاحظة">
-            <Icon icon={Note01Icon} />
+            <Icon icon={StickyNoteIcon} />
           </FloatButtonMenuItem>
           <FloatButtonMenuItem aria-label="صورة">
-            <Icon icon={Image01Icon} />
+            <Icon icon={ImageIcon} />
           </FloatButtonMenuItem>
           <FloatButtonMenuItem aria-label="تسجيل صوتي">
-            <Icon icon={Mic01Icon} />
+            <Icon icon={MicIcon} />
           </FloatButtonMenuItem>
         </FloatButtonMenuContent>
       </FloatButtonMenu>

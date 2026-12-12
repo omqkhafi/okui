@@ -177,7 +177,10 @@ describe("radius family and shape presets", () => {
   for (const shape of ["sharp", "rounded", "pill"]) {
     test(`${shape} sets the whole family at once`, () => {
       const preset = declarations(findRule(layer, `[data-ok-shape="${shape}"]`));
-      expect(Object.keys(preset).sort()).toEqual([...family].sort());
+      // A shape also picks the icon family.
+      expect(Object.keys(preset).sort()).toEqual(
+        [...family, "--ok-icon-rounded", "--ok-icon-sharp"].sort(),
+      );
     });
   }
 

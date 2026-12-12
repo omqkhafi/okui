@@ -1,6 +1,5 @@
 "use client";
 
-import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import { AnimatePresence, LazyMotion, domAnimation, useIsPresent } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
@@ -8,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useMorph } from "@/hooks/okui/use-morph";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { SearchIcon } from "@/lib/okui/icons/search";
 import { faceMotion, partMotion } from "@/lib/okui/morph";
 
 // An icon becomes a field. The frame is a full pill the whole way, so only its width changes; the
@@ -60,7 +61,7 @@ export default function MorphSearchExample() {
           <Face key={open ? "field" : "icon"} measure={measure}>
             {open ? (
               <>
-                <Icon icon={Search01Icon} className="ms-3 size-4 shrink-0 text-muted-foreground" />
+                <Icon icon={SearchIcon} className="ms-3 size-4 shrink-0 text-muted-foreground" />
                 <input
                   ref={field}
                   aria-label="Search"
@@ -76,7 +77,7 @@ export default function MorphSearchExample() {
                   aria-label="Close search"
                   onClick={() => setOpen(false)}
                 >
-                  <Icon icon={Cancel01Icon} />
+                  <Icon icon={CloseIcon} />
                 </Button>
               </>
             ) : (
@@ -87,7 +88,7 @@ export default function MorphSearchExample() {
                 aria-label="Search"
                 onClick={() => setOpen(true)}
               >
-                <Icon icon={Search01Icon} />
+                <Icon icon={SearchIcon} />
               </Button>
             )}
           </Face>

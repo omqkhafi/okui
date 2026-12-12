@@ -1,7 +1,7 @@
-import { AirplaneModeIcon, Wifi01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Toggle } from "@/components/okui/toggle";
+import { PlaneIcon } from "@/lib/okui/icons/plane";
+import { WifiIcon } from "@/lib/okui/icons/wifi";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function ToggleFullWidthExample() {
@@ -14,7 +14,7 @@ export default function ToggleFullWidthExample() {
         variant="outline"
         defaultPressed
       >
-        <Icon icon={Wifi01Icon} />
+        <Icon icon={WifiIcon} />
         Wi-Fi
       </Toggle>
       <Toggle
@@ -22,7 +22,7 @@ export default function ToggleFullWidthExample() {
         fullWidth
         variant="outline"
       >
-        <Icon icon={AirplaneModeIcon} />
+        <Icon icon={PlaneIcon} />
         Airplane mode
       </Toggle>
     </div>

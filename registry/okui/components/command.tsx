@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowLeft01Icon, Search01Icon } from "@hugeicons/core-free-icons";
-import type { IconSvgElement } from "@hugeicons/react";
 import {
   Command as CommandPrimitive,
   CommandEmpty as CommandEmptyPrimitive,
@@ -31,12 +29,14 @@ import { useShortcut } from "@ui-sdk/react/shortcuts";
 import * as React from "react";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/okui/dialog";
-import { Icon } from "@/components/okui/icon";
+import { Icon, SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS } from "@/lib/okui/control";
 import { useActionFeedback } from "@/lib/okui/feedback";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { SearchIcon } from "@/lib/okui/icons/search";
 import {
   matchSearchText as matchCommandText,
   searchFilter as commandFilter,
@@ -49,7 +49,7 @@ import { cn } from "@/lib/utils";
 
 /** One command as data. `icon` and `destructive` are OKUI's, drawn by `CommandItems`. */
 type CommandEntry = Omit<CommandDataItem, "items"> & {
-  icon?: IconSvgElement;
+  icon?: IconSource;
   destructive?: boolean;
   /** Commands on a page of their own. Choosing this command opens the page. */
   items?: CommandListData;
@@ -247,7 +247,7 @@ type CommandInputProps = Omit<React.ComponentProps<typeof CommandInputPrimitive>
   /** The class of the field itself. The row around it is drawn for you. */
   className?: string;
   /** The icon before the field, a search glass by default. `false` leaves it out. */
-  icon?: IconSvgElement | false;
+  icon?: IconSource | false;
 };
 
 /**
@@ -266,7 +266,7 @@ function CommandInput({ className, icon, placeholder, ...props }: CommandInputPr
       className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-(--ok-command-gutter) text-muted-foreground group-data-[presentation=sheet]/dialog:h-12"
     >
       {icon === false ? null : (
-        <Icon icon={icon ?? Search01Icon} size={16} className="shrink-0" aria-hidden="true" />
+        <SourceIcon source={icon ?? SearchIcon} size={16} className="shrink-0" aria-hidden="true" />
       )}
       <CommandInputPrimitive
         placeholder={placeholder ?? messages.commandPlaceholder}
@@ -655,7 +655,7 @@ function CommandBreadcrumb({ labels, rootLabel, className, ...props }: CommandBr
         return (
           <React.Fragment key={`${index}-${crumb.key}`}>
             {index > 0 ? (
-              <Icon icon={ArrowLeft01Icon} size={12} className="rotate-180" aria-hidden="true" />
+              <Icon icon={ChevronLeftIcon} size={12} className="rotate-180" aria-hidden="true" />
             ) : null}
             <button
               type="button"
@@ -713,7 +713,7 @@ function CommandItems({ items }: { items: CommandListData }) {
           >
             {item.icon ? (
               <CommandItemIcon>
-                <Icon icon={item.icon} />
+                <SourceIcon source={item.icon} />
               </CommandItemIcon>
             ) : null}
             <CommandItemText />

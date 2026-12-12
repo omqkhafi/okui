@@ -1,7 +1,6 @@
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Toggle } from "@/components/okui/toggle";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // Icon flips a directional icon in RTL on its own, so the arrow points the way the page reads.
@@ -14,14 +13,14 @@ export default function ToggleIconDirectionalExample() {
         variant="outline"
         aria-label="Next"
       >
-        <Icon icon={ArrowRight01Icon} />
+        <Icon icon={ChevronRightIcon} />
       </Toggle>
       <Toggle
         onPressedChange={(value) => outcome(value, "toggle")} // @outcome
         variant="outline"
       >
         Next
-        <Icon icon={ArrowRight01Icon} />
+        <Icon icon={ChevronRightIcon} />
       </Toggle>
     </div>
   );

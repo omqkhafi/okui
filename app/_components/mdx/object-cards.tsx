@@ -1,20 +1,18 @@
 // SPDX-License-Identifier: Apache-2.0
-import {
-  AccessIcon,
-  ArrowDataTransferHorizontalIcon,
-  CursorPointer01Icon,
-  LanguageSquareIcon,
-  LayerIcon,
-  PaintBoardIcon,
-  PlayCircleIcon,
-  ShapeCollectionIcon,
-  SlidersHorizontalIcon,
-  TouchInteraction01Icon,
-  VolumeHighIcon,
-} from "@hugeicons/core-free-icons";
-import type { IconSvgElement } from "@hugeicons/react";
 
 import { Icon } from "@/components/okui/icon";
+import type { IconData } from "@/lib/okui/icon-render";
+import { AccessibilityIcon } from "@/lib/okui/icons/accessibility";
+import { ComponentIcon } from "@/lib/okui/icons/component";
+import { CursorClickIcon } from "@/lib/okui/icons/cursor-click";
+import { DiamondIcon } from "@/lib/okui/icons/diamond";
+import { EqualizerIcon } from "@/lib/okui/icons/equalizer";
+import { LayersIcon } from "@/lib/okui/icons/layers";
+import { PaletteIcon } from "@/lib/okui/icons/palette";
+import { PlayCircleIcon } from "@/lib/okui/icons/play-circle";
+import { TransferHorizontalIcon } from "@/lib/okui/icons/transfer-horizontal";
+import { TranslateIcon } from "@/lib/okui/icons/translate";
+import { VolumeHighIcon } from "@/lib/okui/icons/volume-high";
 
 import { getPageByPath, type Page } from "../../_lib/content";
 import { localePath, type Locale } from "../../_lib/locale";
@@ -23,18 +21,19 @@ import { StatusBadge } from "../status-badge";
 
 // The icon of each page below Foundation. Pages below another page have no icon in the sidebar
 // (see nav-icons.ts), so the cards of the Foundation page carry their own.
-const OBJECT_ICONS: Readonly<Record<string, IconSvgElement>> = {
-  "/docs/themes": PaintBoardIcon,
-  "/docs/themes/tokens": SlidersHorizontalIcon,
-  "/docs/foundation/shape": ShapeCollectionIcon,
-  "/docs/foundation/shadows": LayerIcon,
+const OBJECT_ICONS: Readonly<Record<string, IconData>> = {
+  "/docs/themes": PaletteIcon,
+  "/docs/themes/tokens": EqualizerIcon,
+  "/docs/foundation/shape": DiamondIcon,
+  "/docs/foundation/icons": ComponentIcon,
+  "/docs/foundation/shadows": LayersIcon,
   "/docs/foundation/motion": PlayCircleIcon,
-  "/docs/foundation/micro-interactions": TouchInteraction01Icon,
-  "/docs/foundation/morph": ArrowDataTransferHorizontalIcon,
-  "/docs/foundation/interaction": CursorPointer01Icon,
+  "/docs/foundation/micro-interactions": CursorClickIcon,
+  "/docs/foundation/morph": TransferHorizontalIcon,
+  "/docs/foundation/interaction": CursorClickIcon,
   "/docs/foundation/sounds": VolumeHighIcon,
-  "/docs/foundation/language": LanguageSquareIcon,
-  "/docs/foundation/accessibility": AccessIcon,
+  "/docs/foundation/language": TranslateIcon,
+  "/docs/foundation/accessibility": AccessibilityIcon,
 };
 
 /**

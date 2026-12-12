@@ -1,15 +1,12 @@
 "use client";
 
-import {
-  Home01Icon,
-  InboxIcon,
-  Logout01Icon,
-  Moon02Icon,
-  Settings02Icon,
-} from "@hugeicons/core-free-icons";
-
 import { Command, CommandEmpty, CommandInput, CommandList } from "@/components/okui/command";
 import type { CommandListData } from "@/components/okui/command";
+import { HomeIcon } from "@/lib/okui/icons/home";
+import { InboxIcon } from "@/lib/okui/icons/inbox";
+import { LogOutIcon } from "@/lib/okui/icons/log-out";
+import { MoonIcon } from "@/lib/okui/icons/moon";
+import { SettingsIcon } from "@/lib/okui/icons/settings";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // `items` takes the commands as data: commands, plain strings, groups and separators. A command
@@ -21,7 +18,7 @@ const commands: CommandListData = [
     type: "group",
     label: "التنقل",
     items: [
-      { value: "home", label: "الذهاب إلى الرئيسية", icon: Home01Icon, keywords: ["بداية"] },
+      { value: "home", label: "الذهاب إلى الرئيسية", icon: HomeIcon, keywords: ["بداية"] },
       { value: "inbox", label: "فتح صندوق الوارد", icon: InboxIcon, shortcut: "mod+i" },
     ],
   },
@@ -33,15 +30,15 @@ const commands: CommandListData = [
       {
         value: "theme",
         label: "تغيير السمة…",
-        icon: Moon02Icon,
+        icon: MoonIcon,
         items: [
           { value: "light", label: "فاتح" },
           { value: "dark", label: "داكن" },
           { value: "system", label: "النظام" },
         ],
       },
-      { value: "settings", label: "الإعدادات", icon: Settings02Icon, shortcut: "mod+," },
-      { value: "sign-out", label: "تسجيل الخروج", icon: Logout01Icon, destructive: true },
+      { value: "settings", label: "الإعدادات", icon: SettingsIcon, shortcut: "mod+," },
+      { value: "sign-out", label: "تسجيل الخروج", icon: LogOutIcon, destructive: true },
     ],
   },
 ];

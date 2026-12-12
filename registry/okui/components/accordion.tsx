@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import {
   Accordion as AccordionPrimitive,
   AccordionHeader as AccordionHeaderPrimitive,
@@ -14,6 +13,7 @@ import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { cn } from "@/lib/utils";
 
 // The padding is two tokens set on the root, so every trigger and panel agree on it: a size sets
@@ -258,7 +258,7 @@ function AccordionTrigger({
           indicator === false ||
           indicator === null ||
           indicator === undefined ? null : indicator === true ? (
-            <Icon icon={ArrowDown01Icon} data-slot="accordion-indicator" className={CHEVRON} />
+            <Icon icon={ChevronDownIcon} data-slot="accordion-indicator" className={CHEVRON} />
           ) : (
             <span data-slot="accordion-indicator" className="flex shrink-0 items-center">
               {indicator}

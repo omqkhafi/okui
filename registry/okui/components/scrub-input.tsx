@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowLeftRightIcon } from "@hugeicons/core-free-icons";
 import { NumberInput, NumberInputControl } from "@ui-sdk/react/number-input";
 import * as React from "react";
 import { createPortal } from "react-dom";
@@ -13,6 +12,7 @@ import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
+import { ArrowLeftRightIcon } from "@/lib/okui/icons/arrow-left-right";
 import { decimalsOf } from "@/lib/okui/number";
 import {
   boost,

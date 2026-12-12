@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { useRef, useState } from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { CopyIcon } from "@/lib/okui/icons/copy";
 
 import { CONTROL, CONTROL_ICON } from "./control";
 
@@ -71,7 +72,7 @@ export function CopyButton({ label, done, failed, variant = "icon", className, .
         aria-label={variant === "icon" ? label : undefined}
         onClick={copy}
       >
-        <Icon icon={state === "done" ? Tick02Icon : Copy01Icon} />
+        <Icon icon={state === "done" ? CheckIcon : CopyIcon} />
         {variant === "text" && <span>{label}</span>}
       </button>
       <span role="status" className="sr-only">

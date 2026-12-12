@@ -25,13 +25,6 @@ const MARKS: [name: string, mark: ReactNode][] = [
       <path d="M3 17.5c1.5-3.5 4-4.5 6.5-3.2s4.5 2.2 7 .2c1-.8 2-1.6 4.5-1.8" />
     </>,
   ],
-  [
-    "Hugeicons",
-    <>
-      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-      <path d="M9 8v8M15 8v8M9 12h6" />
-    </>,
-  ],
 ];
 
 export function WorksWith({ label }: { label: string }) {

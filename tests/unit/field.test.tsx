@@ -519,13 +519,7 @@ describe("registry item", () => {
     expect(item.registryDependencies).toEqual(["@okui/foundation", "@okui/label", "@okui/icon"]);
     expect(
       item.dependencies.map((dependency: string) => dependency.replace(/@[^@]+$/, "")),
-    ).toEqual([
-      "@ui-sdk/react",
-      "@ui-sdk/core",
-      "@hugeicons/core-free-icons",
-      "class-variance-authority",
-      "motion",
-    ]);
+    ).toEqual(["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "motion"]);
     expect(item.files.map((file: { target: string }) => file.target)).toEqual([
       "components/okui/field.tsx",
       "lib/okui/validity.ts",

@@ -1,14 +1,14 @@
 "use client";
 
-import { Clock01Icon, UserIcon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { MorphSelect } from "@/components/okui/morph-select";
+import { ClockIcon } from "@/lib/okui/icons/clock";
+import { UserIcon } from "@/lib/okui/icons/user";
 
 const status = [
-  { value: "todo", label: "Todo", icon: <Icon icon={Clock01Icon} /> },
-  { value: "progress", label: "In progress", icon: <Icon icon={Clock01Icon} /> },
-  { value: "done", label: "Done", icon: <Icon icon={Clock01Icon} /> },
+  { value: "todo", label: "Todo", icon: <Icon icon={ClockIcon} /> },
+  { value: "progress", label: "In progress", icon: <Icon icon={ClockIcon} /> },
+  { value: "done", label: "Done", icon: <Icon icon={ClockIcon} /> },
 ];
 const people = [
   { value: "emma", label: "Emma Collins", icon: <Icon icon={UserIcon} /> },

@@ -1,5 +1,3 @@
-import { FolderAddIcon } from "@hugeicons/core-free-icons";
-
 import {
   EmptyState,
   EmptyStateDescription,
@@ -7,6 +5,7 @@ import {
   EmptyStateTitle,
 } from "@/components/okui/empty-state";
 import { Icon } from "@/components/okui/icon";
+import { FolderAddIcon } from "@/lib/okui/icons/folder-add";
 
 // الوسائط صندوق فيه أيقونة، أو دائرة، أو لا شيء سوى ما تضعه فيها: صورة أو رسم توضيحي يحدد حجمه
 // بنفسه. وهي زخرفية ومخفية عن التقنيات المساعدة.

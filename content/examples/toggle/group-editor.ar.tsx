@@ -1,13 +1,10 @@
-import {
-  Link01Icon,
-  TextBoldIcon,
-  TextItalicIcon,
-  TextStrikethroughIcon,
-} from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Separator } from "@/components/okui/separator";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
+import { TextStrikethroughIcon } from "@/lib/okui/icons/text-strikethrough";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A group and a lone toggle side by side. Each group is its own tab stop.
@@ -39,7 +36,7 @@ export default function ToggleGroupEditorExample() {
         variant="outline"
         aria-label="رابط"
       >
-        <Icon icon={Link01Icon} />
+        <Icon icon={LinkIcon} />
       </Toggle>
     </div>
   );

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import {
   Collapsible as CollapsiblePrimitive,
   CollapsiblePanel as CollapsiblePanelPrimitive,
@@ -12,8 +11,9 @@ import {
 } from "@ui-sdk/react/collapsible";
 import * as React from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon, type OkuiIconProps } from "@/components/okui/icon";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { cn } from "@/lib/utils";
 
 // The padding is two tokens set on the root, so the trigger and the panel agree on it: a size sets
@@ -187,13 +187,10 @@ const TRIGGER = [
  * `indicator={false}` to put it where you like, such as in a button of its own. It turns half a turn
  * with the state of the collapsible around it.
  */
-function CollapsibleIndicator({
-  className,
-  ...props
-}: Omit<React.ComponentProps<typeof Icon>, "icon">) {
+function CollapsibleIndicator({ className, ...props }: Omit<OkuiIconProps, "icon">) {
   return (
     <Icon
-      icon={ArrowDown01Icon}
+      icon={ChevronDownIcon}
       data-slot="collapsible-indicator"
       className={cn(
         "size-4 shrink-0 text-muted-foreground transition-transform duration-(--ok-dur-menu) ease-(--ok-ease-out) group-data-open/collapsible:rotate-180 motion-reduce:transition-none",

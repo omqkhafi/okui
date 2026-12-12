@@ -1,14 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  Alert02Icon,
-  Cancel01Icon,
-  CheckmarkCircle02Icon,
-  InformationCircleIcon,
-  MultiplicationSignCircleIcon,
-  Note01Icon,
-} from "@hugeicons/core-free-icons";
 import { cva } from "class-variance-authority";
 import {
   AnimatePresence,
@@ -25,6 +17,12 @@ import { Button, type ButtonProps } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useFeedback, type FeedbackEvent } from "@/lib/okui/feedback";
+import { AlertIcon as AlertGlyph } from "@/lib/okui/icons/alert";
+import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { CloseCircleIcon } from "@/lib/okui/icons/close-circle";
+import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";
+import { StickyNoteIcon } from "@/lib/okui/icons/sticky-note";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
 
@@ -50,11 +48,11 @@ const TONE = {
 } as const satisfies Record<AlertTone, string>;
 
 const ICONS = {
-  neutral: Note01Icon,
-  info: InformationCircleIcon,
-  success: CheckmarkCircle02Icon,
-  warning: Alert02Icon,
-  destructive: MultiplicationSignCircleIcon,
+  neutral: StickyNoteIcon,
+  info: InfoCircleIcon,
+  success: CheckCircleIcon,
+  warning: AlertGlyph,
+  destructive: CloseCircleIcon,
 } as const satisfies Record<AlertTone, unknown>;
 
 // The padding, the space after the icon and the icon itself are tokens of the size, so every part
@@ -432,7 +430,7 @@ function AlertClose({
         if (!event.defaultPrevented) close();
       }}
     >
-      {bare ? <Icon icon={Cancel01Icon} /> : children}
+      {bare ? <Icon icon={CloseIcon} /> : children}
     </Button>
   );
 }

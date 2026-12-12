@@ -1,5 +1,3 @@
-import { ComputerIcon, Moon02Icon, Sun01Icon } from "@hugeicons/core-free-icons";
-
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Icon } from "@/components/okui/icon";
 import {
@@ -9,6 +7,9 @@ import {
   SelectItemIcon,
   SelectTrigger,
 } from "@/components/okui/select";
+import { MonitorIcon } from "@/lib/okui/icons/monitor";
+import { MoonIcon } from "@/lib/okui/icons/moon";
+import { SunIcon } from "@/lib/okui/icons/sun";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function SelectIconsExample() {
@@ -24,19 +25,19 @@ export default function SelectIconsExample() {
         <SelectContent>
           <SelectItem value="light" label="Light">
             <SelectItemIcon>
-              <Icon icon={Sun01Icon} />
+              <Icon icon={SunIcon} />
             </SelectItemIcon>
             Light
           </SelectItem>
           <SelectItem value="dark" label="Dark">
             <SelectItemIcon>
-              <Icon icon={Moon02Icon} />
+              <Icon icon={MoonIcon} />
             </SelectItemIcon>
             Dark
           </SelectItem>
           <SelectItem value="system" label="System">
             <SelectItemIcon>
-              <Icon icon={ComputerIcon} />
+              <Icon icon={MonitorIcon} />
             </SelectItemIcon>
             System
           </SelectItem>

@@ -1,7 +1,6 @@
-import { BookmarkIcon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Toggle } from "@/components/okui/toggle";
+import { BookmarkIcon } from "@/lib/okui/icons/bookmark";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function ToggleContextCardExample() {

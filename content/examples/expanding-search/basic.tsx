@@ -1,9 +1,9 @@
 "use client";
 
-import { File01Icon, Folder01Icon } from "@hugeicons/core-free-icons";
-
 import { ExpandingSearch, type ExpandingSearchItem } from "@/components/okui/expanding-search";
 import { Icon } from "@/components/okui/icon";
+import { FileIcon } from "@/lib/okui/icons/file";
+import { FolderIcon } from "@/lib/okui/icons/folder";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const ITEMS: ExpandingSearchItem[] = [
@@ -12,14 +12,14 @@ const ITEMS: ExpandingSearchItem[] = [
     title: "Mobile onboarding",
     meta: "Growth · due Nov 3",
     group: "Projects",
-    icon: <Icon icon={Folder01Icon} />,
+    icon: <Icon icon={FolderIcon} />,
   },
   {
     id: "p2",
     title: "Arc website",
     meta: "Design · updated today",
     group: "Projects",
-    icon: <Icon icon={Folder01Icon} />,
+    icon: <Icon icon={FolderIcon} />,
   },
   {
     id: "d1",
@@ -27,7 +27,7 @@ const ITEMS: ExpandingSearchItem[] = [
     meta: "Marketing · edited Sep 20",
     group: "Docs",
     keywords: ["plans"],
-    icon: <Icon icon={File01Icon} />,
+    icon: <Icon icon={FileIcon} />,
   },
   {
     id: "d2",
@@ -35,7 +35,7 @@ const ITEMS: ExpandingSearchItem[] = [
     meta: "Design system",
     group: "Docs",
     keywords: ["spring", "easing"],
-    icon: <Icon icon={File01Icon} />,
+    icon: <Icon icon={FileIcon} />,
   },
 ];
 

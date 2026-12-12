@@ -1,8 +1,7 @@
-import { Search01Icon } from "@hugeicons/core-free-icons";
-
 import { Button, ButtonGroup } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
+import { SearchIcon } from "@/lib/okui/icons/search";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function ButtonGroupInputExample() {
@@ -17,7 +16,7 @@ export default function ButtonGroupInputExample() {
         placeholder="Search"
       />
       <Button variant="outline" size="icon" aria-label="Search">
-        <Icon icon={Search01Icon} />
+        <Icon icon={SearchIcon} />
       </Button>
     </ButtonGroup>
   );

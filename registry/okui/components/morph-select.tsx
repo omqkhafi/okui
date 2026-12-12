@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import { SelectItemText as SelectItemTextPrimitive } from "@ui-sdk/react/select";
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import * as m from "motion/react-m";
@@ -31,6 +30,7 @@ import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import type { FieldSize } from "@/lib/okui/date-field";
 import { useFeedback, useOpenFeedback } from "@/lib/okui/feedback";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { searchFilter } from "@/lib/okui/search";
 import { cn } from "@/lib/utils";
@@ -707,7 +707,7 @@ function Panel({
           <span className="pointer-events-none flex shrink-0 items-center gap-1">
             {loading ? <Loader aria-hidden size="sm" className="[--ok-loader-size:1rem]" /> : null}
             <Icon
-              icon={ArrowDown01Icon}
+              icon={ChevronDownIcon}
               aria-hidden="true"
               className="size-4 rotate-180 text-muted-foreground transition-transform duration-(--ok-dur-hover) group-data-[starting-style]/popup:rotate-0 group-data-[ending-style]/popup:rotate-0"
             />

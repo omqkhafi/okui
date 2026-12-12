@@ -449,7 +449,7 @@ describe("InlineEdit source", () => {
     const imports = [...source.matchAll(/from "([^"]+)"/g)].map((match) => match[1]);
     for (const from of imports) {
       expect(from).toMatch(
-        /^(react|@hugeicons\/core-free-icons|@ui-sdk\/core|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/,
+        /^(react|@ui-sdk\/core|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+|@\/lib\/okui\/icons\/[a-z0-9-]+)$/,
       );
     }
   });
@@ -461,9 +461,9 @@ describe("InlineEdit source", () => {
     expect(source).toContain("announce(");
   });
 
-  test("the icons are the free Hugeicons pack", () => {
-    expect(source).toMatch(/from "@hugeicons\/core-free-icons"/);
-    expect(source).not.toMatch(/hugeicons-pro|lucide/);
+  test("the icons are OKUI icons", () => {
+    expect(source).toContain('from "@/lib/okui/icons/');
+    expect(source).not.toMatch(/@hugeicons|lucide/);
   });
 
   test("the motion respects reduced motion", () => {

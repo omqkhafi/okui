@@ -1,7 +1,5 @@
 "use client";
 
-import { FilterHorizontalIcon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Checkbox } from "@/components/okui/checkbox";
 import { Field, FieldLabel } from "@/components/okui/field";
@@ -18,6 +16,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/okui/popover";
+import { FilterIcon } from "@/lib/okui/icons/filter";
 
 // PopoverAnchor is what the panel lines up with, in place of the trigger: here the whole search row,
 // not the small button at its end.
@@ -27,7 +26,7 @@ export default function PopoverAnchorExample() {
       <PopoverAnchor className="flex w-full max-w-sm items-center gap-2">
         <Input fullWidth type="search" aria-label="بحث في الملفات" placeholder="ابحث في الملفات…" />
         <PopoverTrigger render={<Button variant="outline" size="icon" aria-label="مرشحات البحث" />}>
-          <Icon icon={FilterHorizontalIcon} />
+          <Icon icon={FilterIcon} />
         </PopoverTrigger>
       </PopoverAnchor>
       <PopoverContent align="start" className="w-(--anchor-width)">

@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowUp01Icon } from "@hugeicons/core-free-icons";
 import { useRef } from "react";
 
 import { FloatButton } from "@/components/okui/float-button";
 import { Icon } from "@/components/okui/icon";
 import { useFloatScroll } from "@/hooks/okui/use-float-scroll";
+import { ChevronUpIcon } from "@/lib/okui/icons/chevron-up";
 
 // useFloatScroll answers whether the element has scrolled past 80px, so the button shows only then.
 export default function ButtonFloatBackToTopExample() {
@@ -30,7 +30,7 @@ export default function ButtonFloatBackToTopExample() {
         aria-label="Back to top"
         onClick={() => scroller.current?.scrollTo({ top: 0, behavior: "smooth" })}
       >
-        <Icon icon={ArrowUp01Icon} />
+        <Icon icon={ChevronUpIcon} />
       </FloatButton>
     </div>
   );

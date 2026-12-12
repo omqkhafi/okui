@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import {
   Autocomplete,
   AutocompleteClear,
@@ -27,6 +26,8 @@ import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-fiel
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import { useFeedback } from "@/lib/okui/feedback";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { SearchIcon } from "@/lib/okui/icons/search";
 import { SPRING_PANEL } from "@/lib/okui/motion";
 import { matchSearchText, searchFilter } from "@/lib/okui/search";
 import { cn } from "@/lib/utils";
@@ -730,7 +731,7 @@ function ExpandingSearch({
                           aria-label={messages.clear}
                           className="ok-press ok-focus-ring ok-hover relative me-1 inline-flex size-(--ok-control-xs) shrink-0 items-center justify-center rounded-(--ok-radius-control) text-muted-foreground transition-colors hover:text-foreground"
                         >
-                          <Icon icon={Cancel01Icon} className="size-3.5" />
+                          <Icon icon={CloseIcon} className="size-3.5" />
                         </AutocompleteClear>
                       ) : null}
                     </div>
@@ -770,7 +771,7 @@ function ExpandingSearch({
                       }}
                     >
                       <span className={cn("grid shrink-0 place-items-center", look.side)}>
-                        <Icon icon={Search01Icon} />
+                        <Icon icon={SearchIcon} />
                       </span>
                       {wide && !open ? (
                         <>

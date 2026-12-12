@@ -113,14 +113,14 @@ for (const def of selected(HOSTS)) {
       }
     });
 
-    test("only the hugeicons dependencies are added", async () => {
+    test("no icon library is added: the icons are files of the registry", async () => {
       const r = await report(def.name);
       const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
       expect(
-        Object.keys(pkg.dependencies)
-          .filter((name) => name.startsWith("@hugeicons/"))
-          .sort(),
-      ).toEqual(["@hugeicons/core-free-icons", "@hugeicons/react"]);
+        Object.keys(pkg.dependencies).filter((name) =>
+          /hugeicons|lucide|remixicon|react-icons/.test(name),
+        ),
+      ).toEqual([]);
     });
 
     test("button installs against the host's own cn, with pinned dependencies", async () => {
@@ -546,14 +546,13 @@ for (const def of selected(PROBES)) {
 // give a new project, then two items, a build, and a second init with a preset of its own.
 for (const def of selected(INITS)) {
   describe(`init ${def.name}`, () => {
-    test("writes components.json with the @okui registry, Hugeicons and the project's own aliases", async () => {
+    test("writes components.json with the @okui registry and the project's own aliases", async () => {
       const r = await initReport(def.name);
       // The host with a base has run `shadcn init` already; the others have no components.json yet.
       expect(r.baseline["components.json"] === undefined).toBe(!def.base);
       expect(r.plain.init.code).toBe(0);
       const { config } = r.plain;
       expect(config.registries?.["@okui"]).toBe(registry.template);
-      expect(config.iconLibrary).toBe("hugeicons");
       expect(config.tailwind.baseColor).toBe("neutral");
       // The aliases are the CLI's own, read from tsconfig; the item sets none, because it cannot know
       // the prefix (`@/` or `~/`). Where files land is fixed by their targets, below.

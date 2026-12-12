@@ -2,14 +2,6 @@
 "use client";
 
 import {
-  ArrowDown01Icon,
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  ArrowUp01Icon,
-  PauseIcon,
-  PlayIcon,
-} from "@hugeicons/core-free-icons";
-import {
   Carousel as CarouselPrimitive,
   CarouselContent as CarouselContentPrimitive,
   CarouselIndicator as CarouselIndicatorPrimitive,
@@ -26,6 +18,12 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { ChevronUpIcon } from "@/lib/okui/icons/chevron-up";
+import { PauseIcon } from "@/lib/okui/icons/pause";
+import { PlayIcon } from "@/lib/okui/icons/play";
 import { cn } from "@/lib/utils";
 
 // The space between slides, a token on the root so the width of a slide can take it out of its share.
@@ -297,11 +295,11 @@ function CarouselPrevious({
       {children ?? (
         <>
           <Icon
-            icon={ArrowLeft01Icon}
+            icon={ChevronLeftIcon}
             className="group-data-[orientation=vertical]/carousel:hidden"
           />
           <Icon
-            icon={ArrowUp01Icon}
+            icon={ChevronUpIcon}
             className="hidden group-data-[orientation=vertical]/carousel:block"
           />
         </>
@@ -322,11 +320,11 @@ function CarouselNext({ className, children, ...props }: PartOf<typeof CarouselN
       {children ?? (
         <>
           <Icon
-            icon={ArrowRight01Icon}
+            icon={ChevronRightIcon}
             className="group-data-[orientation=vertical]/carousel:hidden"
           />
           <Icon
-            icon={ArrowDown01Icon}
+            icon={ChevronDownIcon}
             className="hidden group-data-[orientation=vertical]/carousel:block"
           />
         </>

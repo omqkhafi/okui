@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Add01Icon, MinusSignIcon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { Input, type InputProps } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { AddIcon } from "@/lib/okui/icons/add";
+import { MinusIcon } from "@/lib/okui/icons/minus";
 import { endButtonsMargin, squareButtonStyle, startButtonsMargin } from "@/lib/okui/inset";
 import {
   caretFromEnd,
@@ -288,7 +289,7 @@ function NumberInput({
       className={BUTTON}
       {...less}
     >
-      <Icon icon={MinusSignIcon} className="size-4" />
+      <Icon icon={MinusIcon} className="size-4" />
     </button>
   ) : null;
   const plus = stepper ? (
@@ -301,7 +302,7 @@ function NumberInput({
       className={BUTTON}
       {...more}
     >
-      <Icon icon={Add01Icon} className="size-4" />
+      <Icon icon={AddIcon} className="size-4" />
     </button>
   ) : null;
 

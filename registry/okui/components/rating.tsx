@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { StarIcon } from "@hugeicons/core-free-icons";
-import type { IconSvgElement } from "@hugeicons/react";
 import {
   Rating as RatingPrimitive,
   RatingItem as RatingItemPrimitive,
@@ -13,9 +11,10 @@ import { LazyMotion, MotionConfig, useAnimationControls, useReducedMotion } from
 import * as m from "motion/react-m";
 import * as React from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { SourceIcon, type IconSource } from "@/components/okui/icon";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
+import { StarIcon } from "@/lib/okui/icons/star";
 import { EASE_OUT } from "@/lib/okui/motion";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -42,7 +41,7 @@ const TONE = {
 type Size = keyof typeof SIZE;
 type Tone = keyof typeof TONE;
 
-type RatingIcon = IconSvgElement | ((index: number, max: number) => IconSvgElement);
+type RatingIcon = IconSource | ((index: number, max: number) => IconSource);
 
 type Context = {
   icon: RatingIcon;
@@ -160,16 +159,16 @@ function RatingItem({ className, icon, solid, children, ...props }: RatingItemPr
           ) : (
             <>
               <span aria-hidden="true" data-slot="rating-empty" className={EMPTY}>
-                <Icon
-                  icon={typeof shape === "function" ? shape(state.index, context.max) : shape}
+                <SourceIcon
+                  source={typeof shape === "function" ? shape(state.index, context.max) : shape}
                   size="100%"
                   flip="never"
                 />
               </span>
               <span aria-hidden="true" data-slot="rating-fill" className={FILL}>
                 <span className={cn(FILL_ICON, filled && "[&_svg]:fill-current")}>
-                  <Icon
-                    icon={typeof shape === "function" ? shape(state.index, context.max) : shape}
+                  <SourceIcon
+                    source={typeof shape === "function" ? shape(state.index, context.max) : shape}
                     size="100%"
                     flip="never"
                   />

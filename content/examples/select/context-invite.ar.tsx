@@ -1,6 +1,5 @@
 "use client";
 
-import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { Avatar, AvatarFallback } from "@/components/okui/avatar";
@@ -9,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
+import { CloseIcon } from "@/lib/okui/icons/close";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const roles = [
@@ -93,7 +93,7 @@ export default function SelectContextInviteExample() {
                   setInvites((current) => current.filter((item) => item.email !== invite.email))
                 }
               >
-                <Icon icon={Cancel01Icon} />
+                <Icon icon={CloseIcon} />
               </Button>
             </li>
           ))}

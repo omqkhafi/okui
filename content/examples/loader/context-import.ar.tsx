@@ -1,6 +1,5 @@
 "use client";
 
-import { File01Icon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 
 import { Badge } from "@/components/okui/badge";
@@ -8,6 +7,7 @@ import { Button } from "@/components/okui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
+import { FileIcon } from "@/lib/okui/icons/file";
 
 type Status = "waiting" | "uploading" | "done";
 
@@ -46,7 +46,7 @@ export default function LoaderContextImportExample() {
               aria-busy={status[index] === "uploading"}
               className="flex items-center gap-3 p-3"
             >
-              <Icon icon={File01Icon} className="text-muted-foreground" />
+              <Icon icon={FileIcon} className="text-muted-foreground" />
               <div className="flex flex-1 flex-col">
                 <span className="text-sm font-medium">{file.name}</span>
                 <span className="text-sm text-muted-foreground">{file.size}</span>

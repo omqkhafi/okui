@@ -1,15 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  Alert02Icon,
-  FolderOpenIcon,
-  InboxIcon,
-  LockIcon,
-  Rocket01Icon,
-  Search01Icon,
-  WifiDisconnected01Icon,
-} from "@hugeicons/core-free-icons";
 import { cva } from "class-variance-authority";
 import { LazyMotion, MotionConfig, domAnimation, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
@@ -19,6 +10,13 @@ import { Button, type ButtonProps } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { CONTROL_DEPTH, useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { AlertIcon } from "@/lib/okui/icons/alert";
+import { FolderOpenIcon } from "@/lib/okui/icons/folder-open";
+import { InboxIcon } from "@/lib/okui/icons/inbox";
+import { LockIcon } from "@/lib/okui/icons/lock";
+import { RocketIcon } from "@/lib/okui/icons/rocket";
+import { SearchIcon } from "@/lib/okui/icons/search";
+import { WifiOffIcon } from "@/lib/okui/icons/wifi-off";
 import type { Messages } from "@/lib/okui/messages";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
@@ -34,7 +32,7 @@ type EmptyStateLive = "polite" | "assertive" | "off";
 // is not.
 const PRESETS = {
   "no-results": {
-    icon: Search01Icon,
+    icon: SearchIcon,
     title: "emptyStateNoResultsTitle",
     description: "emptyStateNoResultsDescription",
     live: "polite",
@@ -46,13 +44,13 @@ const PRESETS = {
     live: "off",
   },
   error: {
-    icon: Alert02Icon,
+    icon: AlertIcon,
     title: "emptyStateErrorTitle",
     description: "emptyStateErrorDescription",
     live: "polite",
   },
   offline: {
-    icon: WifiDisconnected01Icon,
+    icon: WifiOffIcon,
     title: "emptyStateOfflineTitle",
     description: "emptyStateOfflineDescription",
     live: "polite",
@@ -64,7 +62,7 @@ const PRESETS = {
     live: "off",
   },
   "first-use": {
-    icon: Rocket01Icon,
+    icon: RocketIcon,
     title: "emptyStateFirstUseTitle",
     description: "emptyStateFirstUseDescription",
     live: "off",

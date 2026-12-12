@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowUp01Icon } from "@hugeicons/core-free-icons";
 import { useRef } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Float } from "@/components/okui/float";
 import { Icon } from "@/components/okui/icon";
 import { useFloatScroll } from "@/hooks/okui/use-float-scroll";
+import { ChevronUpIcon } from "@/lib/okui/icons/chevron-up";
 
 // useFloatScroll answers whether the element has scrolled past a distance (80px by default).
 export default function FloatScrollExample() {
@@ -30,7 +30,7 @@ export default function FloatScrollExample() {
           variant="outline"
           onClick={() => scroller.current?.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          <Icon icon={ArrowUp01Icon} />
+          <Icon icon={ChevronUpIcon} />
           العودة إلى الأعلى
         </Button>
       </Float>
