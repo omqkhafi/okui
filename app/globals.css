@@ -4274,8 +4274,10 @@
     margin: 0;
   }
 
+  /* Pulled up by the room above a heading, so the first one starts level with the panel. */
   .icons-grid {
     position: relative;
+    margin-block-start: -0.75rem;
   }
   .icons-group,
   .icons-row {
@@ -4283,13 +4285,15 @@
     inset-inline: 0;
   }
   /* The heading of the group on screen stays under what is stuck above it: the site header, and on
-     a wide screen the toolbar too. */
+     a wide screen the toolbar too. The room above it is its own, so no icon shows there, and on a
+     wide screen it puts the heading level with the top of the panel. */
   .icons-head {
     position: sticky;
     inset-block-start: var(--header-h);
     z-index: 2;
     display: flex;
     align-items: center;
+    padding-block: 0.75rem 0.5rem;
     background: var(--background);
   }
   .icons-head > [role="gridcell"] {
@@ -4379,7 +4383,7 @@
     }
     /* A key that moves the focus brings the icon out from under the docked bar and the heading. */
     .icons-button {
-      scroll-margin-block: calc(var(--icons-bar-bottom, var(--header-h)) + 3rem) 1rem;
+      scroll-margin-block: calc(var(--icons-bar-bottom, var(--header-h)) + 4rem) 1rem;
     }
   }
 

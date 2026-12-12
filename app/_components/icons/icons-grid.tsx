@@ -29,9 +29,10 @@ import { CopyButton } from "../copy-button";
 import type { IconsMessages } from "./icons-toolbar";
 
 const GAP = 4;
-const HEAD_HEIGHT = 40;
+/** A heading: its row and the room around it, which stays with it when it is stuck. */
+const HEAD_HEIGHT = 52;
 /** The room between the last icons of a group and the next heading. */
-const GROUP_GAP = 24;
+const GROUP_GAP = 16;
 /** How far above and below the screen rows are kept, in pixels. */
 const OVERSCAN = 400;
 
