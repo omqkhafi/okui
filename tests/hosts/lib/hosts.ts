@@ -83,6 +83,8 @@ export const ITEMS = [
   "chart-brush",
   "bar-chart-core",
   "bar-chart",
+  "radar-chart-core",
+  "radar-chart",
   "chart-fills",
   "patterns",
   "dither",

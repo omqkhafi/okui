@@ -1,0 +1,302 @@
+---
+title: Radar Chart
+description: A Radar Chart compares several metrics around a circle, one polygon for each series, with a grid that draws in, labels, a highlight of the series under the pointer or the keyboard, a hover state you can control, a hook for your own parts, the whole circle mirrored in an Arabic page and a data table and keyboard model for screen readers.
+kind: component
+group: components
+order: 39.45
+category: charts
+status: beta
+item: radar-chart
+example: radar-chart/overview
+related:
+  - /docs/components/bar-chart
+  - /docs/components/line-chart
+  - /docs/components/meter
+---
+
+## Usage {/* #usage */}
+
+A Radar Chart, also called a spider chart, compares several metrics across one or more series: a player's speed, power and technique, how four campaigns do on engagement, conversion and retention. Each metric is a spoke, each series is a polygon, and the further a corner is from the center the higher the value. Use it to compare the shape of a few series across the same metrics. To compare one metric across many categories use a [Bar Chart](/docs/components/bar-chart), and to follow a value over time use a [Line Chart](/docs/components/line-chart).
+
+Installing Radar Chart also installs Foundation, Chart Core and Radar Chart Core, a small `lib/okui/radar-chart-core.ts` that holds the angles, the paths and the springs of the enter, and adds `d3-scale`, `d3-shape` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `radar-chart.tsx`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+The Radar Chart is a set of parts. Define your metrics and your data, then put the parts you want inside `RadarChart`:
+
+```tsx
+import {
+  RadarArea,
+  RadarAxis,
+  RadarChart,
+  RadarGrid,
+  RadarLabels,
+} from "@/components/okui/radar-chart";
+
+const metrics = [
+  { key: "speed", label: "Speed" },
+  { key: "power", label: "Power" },
+  { key: "technique", label: "Technique" },
+];
+
+const data = [
+  { label: "Player A", color: "#3b82f6", values: { speed: 85, power: 70, technique: 90 } },
+  { label: "Player B", color: "#f59e0b", values: { speed: 65, power: 95, technique: 60 } },
+];
+
+export default function PerformanceRadar() {
+  return (
+    <RadarChart data={data} metrics={metrics} size={400} aria-label="Player comparison">
+      <RadarGrid />
+      <RadarAxis />
+      <RadarLabels />
+      {data.map((item, index) => (
+        <RadarArea key={item.label} index={index} />
+      ))}
+    </RadarChart>
+  );
+}
+```
+
+`RadarChart` owns the size, the scale and the hover, and hands them to its children. Leave a part out to leave it off the chart. A series without a `color` takes its place in the chart's `palette`. The chart has no background, border or padding: put it in a Card or on the page.
+
+## API reference {/* #api */}
+
+### RadarChart {/* #api-radar-chart */}
+
+The root. It provides its context to every part inside it.
+
+<PropsTable>
+
+| Prop              | Type                                                                     | Default   | Description                                                                                                             |
+| ----------------- | ------------------------------------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `data`            | `RadarData[]`                                                            | none      | The series, one polygon for each.                                                                                       |
+| `metrics`         | `RadarMetric[]`                                                          | none      | The metrics, one spoke for each.                                                                                        |
+| `aria-label`      | `string`                                                                 | none      | The name of the chart. This or `aria-labelledby` is required.                                                           |
+| `size`            | `number`                                                                 | the box   | A fixed size in pixels. Without it the chart fills the box it is in and stays square.                                   |
+| `levels`          | `number`                                                                 | `5`       | The number of rings in the grid.                                                                                        |
+| `margin`          | `number`                                                                 | `60`      | The room round the circle for the labels, in pixels.                                                                    |
+| `animate`         | `boolean`                                                                | `true`    | Plays the enter. It does not run for people who ask for less motion.                                                    |
+| `enterDurationMs` | `number`                                                                 | `1100`    | The budget of the enter, in milliseconds. The delays of the parts scale with it.                                        |
+| `staggerScale`    | `number`                                                                 | `1`       | Scales the wait between rings, spokes, labels and polygons.                                                             |
+| `enterTransition` | `Transition`                                                             | a tween   | The motion transition of the polygons, a spring or a tween.                                                             |
+| `motionReplayKey` | `string`                                                                 | `""`      | Change it to play the enter of the grid and the labels again.                                                           |
+| `hoveredIndex`    | `number \| null`                                                         | none      | The highlighted series, for a chart you drive yourself. Pair it with `onHoverChange`.                                   |
+| `onHoverChange`   | `(index: number \| null) => void`                                        | none      | Called as the pointer or the keyboard moves between series.                                                             |
+| `palette`         | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"` | The colors a series takes when it has no `color`. `theme` is the theme's chart colors, so a base or accent recolors it. |
+| `colors`          | `string[]`                                                               | none      | Your own series colors by place, any CSS color or `chart-1` to `chart-5`. They win over `palette`.                      |
+| `format`          | `(value: number) => string`                                              | a number  | How a value is written in the table and in what is announced.                                                           |
+| `dir`             | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`  | Follows the page.                                                                                                       |
+| `locale`          | `string`                                                                 | the page  | The language of the numbers.                                                                                            |
+| `className`       | `string`                                                                 | `""`      | A class for the box.                                                                                                    |
+
+</PropsTable>
+
+### RadarGrid {/* #api-radar-grid */}
+
+The rings of the spider web and the numbers of their levels.
+
+<PropsTable>
+
+| Prop            | Type                        | Default    | Description                            |
+| --------------- | --------------------------- | ---------- | -------------------------------------- |
+| `showLabels`    | `boolean`                   | `true`     | The value of each ring.                |
+| `stroke`        | `string`                    | the border | The color of the lines.                |
+| `strokeOpacity` | `number`                    | `0.6`      | The opacity of the lines.              |
+| `format`        | `(value: number) => string` | a number   | How a level is written, such as `20%`. |
+| `className`     | `string`                    | `""`       | A class for the group.                 |
+
+</PropsTable>
+
+### RadarAxis {/* #api-radar-axis */}
+
+The spokes, from the center to each metric.
+
+<PropsTable>
+
+| Prop            | Type     | Default    | Description               |
+| --------------- | -------- | ---------- | ------------------------- |
+| `stroke`        | `string` | the border | The color of the lines.   |
+| `strokeOpacity` | `number` | `0.6`      | The opacity of the lines. |
+| `className`     | `string` | `""`       | A class for the group.    |
+
+</PropsTable>
+
+### RadarLabels {/* #api-radar-labels */}
+
+The names of the metrics round the circle.
+
+<PropsTable>
+
+| Prop          | Type      | Default | Description                                                                |
+| ------------- | --------- | ------- | -------------------------------------------------------------------------- |
+| `offset`      | `number`  | `24`    | The distance from the edge of the outer ring, in pixels.                   |
+| `fontSize`    | `number`  | `11`    | The size of the text.                                                      |
+| `interactive` | `boolean` | `false` | Labels that answer the pointer: a pointer cursor and a full-strength text. |
+| `className`   | `string`  | `""`    | A class for the group.                                                     |
+
+</PropsTable>
+
+### RadarArea {/* #api-radar-area */}
+
+One polygon, with its hover.
+
+<PropsTable>
+
+| Prop         | Type      | Default    | Description                                       |
+| ------------ | --------- | ---------- | ------------------------------------------------- |
+| `index`      | `number`  | none       | Its place in `data`.                              |
+| `color`      | `string`  | the series | A color for this polygon, over the series'.       |
+| `showPoints` | `boolean` | `true`     | A dot on each corner.                             |
+| `showStroke` | `boolean` | `true`     | The outline of the polygon.                       |
+| `showGlow`   | `boolean` | `false`    | A glow round the polygon while it is highlighted. |
+| `className`  | `string`  | `""`       | A class for the group.                            |
+
+</PropsTable>
+
+### Data shape {/* #api-data */}
+
+```tsx
+interface RadarMetric {
+  key: string; // Unique identifier
+  label: string; // Display label
+}
+
+interface RadarData {
+  label: string; // Series label
+  color?: string; // Series color: any CSS color, or chart-1 to chart-5
+  values: Record<string, number>; // metric key -> value (0-100)
+}
+```
+
+Values run from 0 at the center to 100 at the outer ring, so scale your numbers to that range first. A value that is missing counts as 0 in the drawing and reads as "No value" in the table.
+
+### Theming {/* #api-theming */}
+
+`RadarGrid` and `RadarAxis` draw in the theme's border color, through `--chart-grid`, which falls back to `--border`. Override either in your theme, or pass `stroke`. The labels use `--chart-label`, the level numbers `--chart-foreground-muted`, and the ring round each dot `--chart-background`, each falling back to a token of the theme. A series without a `color` takes `--ok-series-1` to `--ok-series-5` by its place, which the `theme` palette fills from the theme's chart colors, so a chosen base or accent recolors the chart in light and dark.
+
+### Hooks {/* #api-hooks */}
+
+`useRadar` gives any child of the chart its context, so you can draw your own parts:
+
+```tsx
+import { useRadar } from "@/components/okui/radar-chart";
+
+function CustomComponent() {
+  const { data, metrics, radius, hoveredIndex, setHoveredIndex, getPointPosition } = useRadar();
+  // ...
+}
+```
+
+It returns `data`, `metrics`, `size`, `radius`, `levels`, `rtl`, `animate`, the colors with `getColor(index)`, the geometry with `getAngle(metricIndex)`, `getPointPosition(metricIndex, value)` and `yScale(value)`, and the hover with `hoveredIndex` and `setHoveredIndex`. `useRadarStable` and `useRadarHover` give the two halves separately: the first does not change when the hover does, so a part that only draws the geometry does not redraw as the pointer moves.
+
+### Animation {/* #api-animation */}
+
+The chart draws in over about a second, in phases:
+
+- The grid: the rings scale in from the center, one after another.
+- The axes: the spokes grow outward from the center.
+- The labels: the names of the metrics fade in, and the level numbers after the rings.
+- The areas: the polygons expand from the center to their values, one series after another.
+
+All of it uses spring physics, except the polygons, which follow `enterTransition`. The hover has no delay: a polygon steps forward at once on a spring and the others fade back. `animate={false}`, and a request for less motion, draw everything in place.
+
+## Overview {/* #overview */}
+
+Four campaigns across five metrics, with a legend whose rows bring a campaign forward. Point at a polygon or a row: the polygon grows, its fill deepens and the others fade. The page holds the hover state with `hoveredIndex` and `onHoverChange`, so the chart and the legend move together. Up and Down, or Left and Right, move between campaigns from the keyboard.
+
+<ComponentPreview name="radar-chart/overview" />
+
+## Usage example {/* #usage-example */}
+
+The example of the usage section above: three metrics, two players and a fixed size.
+
+<ComponentPreview name="radar-chart/usage" />
+
+## Static {/* #static */}
+
+`animate={false}` draws the chart in place, with no enter. The hover still moves.
+
+<ComponentPreview name="radar-chart/static" />
+
+## Glow and interactive labels {/* #glow */}
+
+`showGlow` on a `RadarArea` lights the polygon while it is highlighted. `interactive` on `RadarLabels` makes the names answer the pointer, and `offset` and `fontSize` place and size them.
+
+<ComponentPreview name="radar-chart/glow" />
+
+## Levels and level labels {/* #levels */}
+
+`levels` sets the number of rings and `margin` the room for the labels. `format` on `RadarGrid` writes the levels, here as percentages.
+
+<ComponentPreview name="radar-chart/levels" />
+
+## Points and outlines {/* #areas */}
+
+`showPoints={false}` and `showStroke={false}` leave only the fill of each polygon.
+
+<ComponentPreview name="radar-chart/areas" />
+
+## Palette {/* #palette */}
+
+A series with no `color` takes its place in the `palette`. Pass `colors` to give your own by place.
+
+<ComponentPreview name="radar-chart/palette" />
+
+## Responsive {/* #responsive */}
+
+With no `size` the chart fills its box and stays square, so it follows its column, a card or a resize.
+
+<ComponentPreview name="radar-chart/responsive" />
+
+## In a Card {/* #in-card */}
+
+The chart has no background, border or padding of its own, so in a card it takes the card's.
+
+<ComponentPreview name="radar-chart/in-card" />
+
+## Your own part {/* #hook */}
+
+`useRadar` lets a part of your own read the chart: here a figure in the middle that shows the average of the highlighted series.
+
+<ComponentPreview name="radar-chart/hook" />
+
+## Accessibility {/* #accessibility */}
+
+- A chart needs a name: `aria-label` or `aria-labelledby` is required, and a warning is logged in development without one. The drawing is hidden from a screen reader, which instead gets one line that sums the chart up and a table with a row for each series and a column for each metric.
+- The chart is one Tab stop. Down and Right move to the next series and Up and Left to the one before, in the direction of the page, so Right and Left swap in an Arabic page. Home and End jump to the first and the last series and Escape leaves. Each series is announced politely with its place and its values, and the polygon is highlighted as it is by the pointer.
+- A focused chart shows the ring of the library's focus style, and a keyboard highlight stays while the pointer leaves a polygon.
+- The enter and the glide of the hover do not run for people who ask for less motion.
+- Color is not the only mark: a series has a name in the table and in what is announced, and you can put a legend of your own beside the chart, as the overview does.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The whole circle mirrors, as a clock face would: the first metric stays at the top, and the metrics that follow run counterclockwise, so the second one is on the left, the side an Arabic reader moves toward. The labels, the spokes and the polygons follow, and the level numbers move to the other side of the first spoke. What does not change is the scale: the center is 0 and the outer ring is 100 in either direction, the rings are round, and the highlight, the glow and the springs behave as they do in English. The keys follow the page, so the arrow that points toward the end edge moves to the next series, and numbers are written with Western digits in the language of the page. Set `dir` to force a direction.
+
+## FAQ {/* #faq */}
+
+### Why do my values have to be between 0 and 100? {/* #faq-1 */}
+
+The chart draws a value as a share of the radius, from 0 at the center to 100 at the outer ring. Scale your numbers to that range before you pass them, for example a score out of 10 times 10. A larger value is drawn past the outer ring.
+
+### How do I link a legend to the chart? {/* #faq-2 */}
+
+Hold the hovered series in your own state and pass it as `hoveredIndex` with `onHoverChange`. The overview does it: pointing at a legend row highlights its polygon, and pointing at a polygon highlights its row.
+
+### Is it usable with a keyboard and a screen reader? {/* #faq-3 */}
+
+Yes. The chart is one Tab stop moved with the arrow keys, each series is announced with its values, and the whole chart is also available as a hidden table with a caption and a one-line summary.
+
+### How does it work in an Arabic page? {/* #faq-4 */}
+
+The whole circle mirrors, so the metrics run counterclockwise from the top, the level numbers move to the other side of the first spoke, and the arrow keys follow the page. The scale does not change.
+
+### How do I change the colors? {/* #faq-5 */}
+
+Give a series a color, any CSS color or chart-1 to chart-5, or pass a list of colors for the chart. Without them each series takes its place in the palette, which is the theme's chart colors and reads in light and dark.
+
+### Can I draw my own part inside the chart? {/* #faq-6 */}
+
+Yes. Put your own SVG inside RadarChart and read its geometry and hover with the useRadar hook, as the last example does.

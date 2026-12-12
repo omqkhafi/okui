@@ -2595,6 +2595,41 @@
       ]
     },
     {
+      "name": "radar-chart-core",
+      "type": "registry:lib",
+      "title": "Radar chart core",
+      "description": "The maths and motion constants of a radar chart with no DOM: where a metric sits on the circle in either direction of the page, the outline of a polygon and a grid ring, the springs and delays of the enter, and the keys that move between series.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["d3-shape@3.2.1", "motion@15.0.1"],
+      "files": [
+        {
+          "path": "registry/okui/lib/radar-chart-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/radar-chart-core.ts"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:component",
+      "title": "Radar chart",
+      "description": "Several metrics around a circle, one polygon for each series: a grid of rings and spokes that draws in, labels, polygons that grow from the center, a highlight of the series under the pointer or the keyboard, a hover state you can control, a hook to build your own parts, the whole circle mirrored in an Arabic page, a data table for screen readers and one tab stop moved with the arrow keys.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1", "d3-scale@4.0.3", "d3-shape@3.2.1"],
+      "registryDependencies": ["@okui/foundation", "@okui/chart-core", "@okui/radar-chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/radar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/radar-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "chart-selection",
       "type": "registry:component",
       "title": "Chart selection",
