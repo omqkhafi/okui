@@ -1058,7 +1058,7 @@ export const Ring = memo(function Ring({
   color: colorProp,
   fill: fillProp,
   animate = true,
-  showGlow = true,
+  showGlow = false,
   lineCap = "round",
 }: RingProps) {
   const {
