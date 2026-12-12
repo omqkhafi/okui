@@ -68,6 +68,7 @@ describe("registry items", () => {
         "chart-fills",
         "patterns",
         "dither",
+        "chart-tokens",
         "chart-core",
         "chart",
         "line-chart",

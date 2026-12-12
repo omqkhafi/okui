@@ -232,7 +232,7 @@ const data = [
 
 ## التوقع {/* #projection */}
 
-تضيف `projectSeries` صفوفًا بميل آخر نقطتين، أو على امتداد اتجاه كل البيانات مع `method: "trend"`، وعمودًا ثانيًا اسمه `<dataKey>Projected` يبدأ من آخر صف حقيقي. ارسمه `Area` ثانية بـ `strokeDasharray`، مع `pattern` أو تعبئة أخف. ويحلّق `terminalMarker` آخر نقطة معلومة، ويرسم `ReferenceLine` الهدف، ويعلّم `ChartCallout` الصف الذي يبلغ فيه التوقع الهدف.
+تضيف `projectSeries` صفوفًا نحو هدف (`target`) أو على امتداد اتجاه، وعمودًا ثانيًا يبدأ من آخر صف حقيقي. ويرسم `ProjectionLine` التوقع مع مساحة تحته (`areaFill`) والهدف (`target`) وخطوطًا إرشادية عند التسليم وعند الالتقاء (`showGuides`) وقيمة نهايته (`showEndLabel`)، ويحلّق `TerminalMarker` آخر نقطة معلومة. ويتسع المحور الرأسي ليسع الهدف والأفق. والصفوف تمدّ المحور الأفقي، فلا يجتمع التوقع مع الفرشاة.
 
 <ComponentPreview name="area-chart/projection" />
 

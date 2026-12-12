@@ -3,9 +3,9 @@
 
 import * as React from "react";
 
-import { ChartPortal, useChart } from "@/components/okui/chart";
+import { ChartPortal, useChart, useChartExtent } from "@/components/okui/chart";
 import { Line, type LineProps } from "@/components/okui/line-chart";
-import { DEFAULT_Y_AXIS_ID } from "@/lib/okui/chart-core";
+import { areaPath, DEFAULT_Y_AXIS_ID } from "@/lib/okui/chart-core";
 import { useArmed, usePrefersReducedMotion } from "@/lib/okui/chart-motion";
 
 type TerminalMarkerProps = {
@@ -97,7 +97,7 @@ type ProjectionLineProps = Omit<
   LineProps,
   "curve" | "strokeDasharray" | "dashFromIndex" | "strokeGradient" | "strokeGradientSpan"
 > & {
-  /** The dash pattern of the forecast. Dots (`"1 4"`, with round ends) by default. */
+  /** The dash pattern of the forecast. Dots (`"1 4"`, with round ends) by default; `"none"` for a solid line. */
   strokeDasharray?: string;
   /** The color the forecast turns into as it runs to the horizon, with the dot there. The line keeps its color without it. */
   endColor?: string;
@@ -107,12 +107,268 @@ type ProjectionLineProps = Omit<
   endMarkerRadius?: number;
   /** The fill of that dot. `endColor`, or the color of the line, by default; `var(--background)` makes it hollow. */
   endMarkerFill?: string;
+  /** Fills under the forecast down to the baseline: `solid`, a `gradient` that fades down, or a diagonal `pattern`. None by default. */
+  areaFill?: "none" | "solid" | "gradient" | "pattern";
+  /** The color of the fill. `endColor`, or the color of the line, by default. */
+  areaColor?: string;
+  /** The opacity of the fill: 0.12 for `solid`, 0.3 for `gradient`, 0.5 for `pattern` by default. */
+  areaOpacity?: number;
+  /** Fades the fill out over the bottom share of its height, 0 to 100. It is 100 for `gradient` and 0 otherwise. */
+  areaFadeBottom?: number;
+  /** The opacity of a wash that fades out under a `pattern`. It is 0 by default. */
+  areaPatternTint?: number;
+  /** A goal: a dashed line across the plot at this value, and a ring where the forecast crosses it. The y axis grows to hold it. */
+  target?: number;
+  /** The color of the goal line. The muted text color by default. */
+  targetStroke?: string;
+  /** The dash pattern of the goal line. `"4 4"` by default. */
+  targetDasharray?: string;
+  /** The opacity of the goal line. It is 0.6 by default. */
+  targetStrokeOpacity?: number;
+  /** The ring where the forecast crosses the goal. On by default when there is a `target`. */
+  showTargetMarker?: boolean;
+  /** Dashed vertical guides at the hand-off and at the crossing of the goal. Off by default. */
+  showGuides?: boolean;
+  /** Writes the value at the horizon above the end dot. Off by default. */
+  showEndLabel?: boolean;
+  /** How that value is written. The chart's number format by default. */
+  formatEndLabel?: (value: number) => string;
+  /** The color of that label. The end color by default. */
+  endLabelColor?: string;
 };
+
+function defaultAreaOpacity(fill: "solid" | "gradient" | "pattern") {
+  return fill === "pattern" ? 0.5 : fill === "gradient" ? 0.3 : 0.12;
+}
+
+/** What a forecast draws beside its line: the fill under it, the goal, the guides and the label of its end. */
+function ProjectionExtras({
+  dataKey,
+  yAxisId = DEFAULT_Y_AXIS_ID,
+  color,
+  areaFill = "none",
+  areaColor,
+  areaOpacity,
+  areaFadeBottom,
+  areaPatternTint = 0,
+  target,
+  targetStroke = "var(--muted-foreground)",
+  targetDasharray = "4 4",
+  targetStrokeOpacity = 0.6,
+  showTargetMarker = true,
+  showGuides = false,
+  showEndLabel = false,
+  formatEndLabel,
+  endLabelColor,
+}: Pick<
+  ProjectionLineProps,
+  | "areaFill"
+  | "areaColor"
+  | "areaOpacity"
+  | "areaFadeBottom"
+  | "areaPatternTint"
+  | "target"
+  | "targetStroke"
+  | "targetDasharray"
+  | "targetStrokeOpacity"
+  | "showTargetMarker"
+  | "showGuides"
+  | "showEndLabel"
+  | "formatEndLabel"
+  | "endLabelColor"
+> & { dataKey: string; yAxisId?: string; color: string | undefined }) {
+  const { positions, plotted, yScales, allSeries, ready, innerWidth, innerHeight, formatters } =
+    useChart();
+  const id = React.useId();
+  useChartExtent(target === undefined ? null : { low: target, high: target }, yAxisId);
+  const series = allSeries.find((entry) => entry.dataKey === dataKey);
+  const scale = yScales[yAxisId] ?? yScales[DEFAULT_Y_AXIS_ID];
+  const top = plotted[dataKey]?.top;
+  if (!ready || !series || !scale || !top) return null;
+  const rows = positions
+    .map((x, index) => ({ x, value: top[index] ?? null }))
+    .filter((row): row is { x: number; value: number } => row.value !== null);
+  if (rows.length < 2) return null;
+  const paint = areaColor ?? color ?? series.color;
+  const points = rows.map((row) => ({ x: row.x, y: scale(row.value) }));
+  const anchor = points[0]!;
+  const end = points.at(-1)!;
+  const topY = Math.min(...points.map((point) => point.y));
+  const base = innerHeight;
+
+  // Where the forecast crosses the goal, between two rows.
+  let crossing: number | null = null;
+  const goal = target === undefined ? null : scale(target);
+  if (goal !== null) {
+    for (let index = 1; index < points.length; index += 1) {
+      const from = points[index - 1]!;
+      const to = points[index]!;
+      if ((from.y - goal) * (to.y - goal) <= 0 && from.y !== to.y) {
+        crossing = from.x + ((to.x - from.x) * (goal - from.y)) / (to.y - from.y);
+        break;
+      }
+    }
+  }
+  const fillOpacity = areaOpacity ?? (areaFill === "none" ? 0 : defaultAreaOpacity(areaFill));
+  const fade =
+    Math.min(100, Math.max(0, areaFadeBottom ?? (areaFill === "gradient" ? 100 : 0))) / 100;
+  const area = areaPath(
+    points.map((point) => ({ x: point.x, y0: base, y1: point.y })),
+    "linear",
+  );
+  const label = showEndLabel ? (formatEndLabel ?? formatters.number)(rows.at(-1)!.value) : null;
+  const guide = {
+    stroke: "var(--muted-foreground)",
+    strokeOpacity: 0.35,
+    strokeDasharray: "3 3",
+  } as const;
+  const fadeId = `${id}-fade`;
+  const fillId = `${id}-fill`;
+  const patternId = `${id}-pattern`;
+  const fillPaint =
+    areaFill === "gradient"
+      ? `url(#${fillId})`
+      : areaFill === "pattern"
+        ? `url(#${patternId})`
+        : paint;
+  return (
+    <ChartPortal slot="series">
+      <g aria-hidden="true" data-slot="chart-projection-extras" data-series={dataKey}>
+        <defs>
+          {areaFill === "gradient" ? (
+            <linearGradient
+              id={fillId}
+              gradientUnits="userSpaceOnUse"
+              x1={0}
+              x2={0}
+              y1={topY}
+              y2={base}
+            >
+              <stop offset={0} style={{ stopColor: paint, stopOpacity: fillOpacity }} />
+              <stop offset={1 - fade} style={{ stopColor: paint, stopOpacity: fillOpacity }} />
+              <stop
+                offset={1}
+                style={{ stopColor: paint, stopOpacity: fade > 0 ? 0 : fillOpacity }}
+              />
+            </linearGradient>
+          ) : null}
+          {areaFill === "pattern" ? (
+            <>
+              <pattern
+                id={patternId}
+                width={6}
+                height={6}
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(45)"
+              >
+                <line x1={0} y1={0} x2={0} y2={6} stroke={paint} strokeWidth={1} />
+              </pattern>
+              {areaPatternTint > 0 ? (
+                <linearGradient
+                  id={`${fillId}-tint`}
+                  gradientUnits="userSpaceOnUse"
+                  x1={0}
+                  x2={0}
+                  y1={topY}
+                  y2={base}
+                >
+                  <stop offset={0} style={{ stopColor: paint, stopOpacity: areaPatternTint }} />
+                  <stop offset={1} style={{ stopColor: paint, stopOpacity: 0 }} />
+                </linearGradient>
+              ) : null}
+            </>
+          ) : null}
+          {areaFill !== "none" && areaFill !== "gradient" && fade > 0 ? (
+            <>
+              <linearGradient
+                id={`${fadeId}-ramp`}
+                gradientUnits="userSpaceOnUse"
+                x1={0}
+                x2={0}
+                y1={topY}
+                y2={base}
+              >
+                <stop offset={0} style={{ stopColor: "var(--foreground)" }} />
+                <stop offset={1 - fade} style={{ stopColor: "var(--foreground)" }} />
+                <stop offset={1} style={{ stopColor: "var(--foreground)" }} stopOpacity={0} />
+              </linearGradient>
+              <mask
+                id={fadeId}
+                maskUnits="userSpaceOnUse"
+                x={0}
+                y={topY}
+                width={innerWidth}
+                height={Math.max(1, base - topY)}
+                style={{ maskType: "alpha" }}
+              >
+                <rect
+                  x={0}
+                  y={topY}
+                  width={innerWidth}
+                  height={Math.max(1, base - topY)}
+                  fill={`url(#${fadeId}-ramp)`}
+                />
+              </mask>
+            </>
+          ) : null}
+        </defs>
+        {areaFill !== "none" ? (
+          <g mask={areaFill !== "gradient" && fade > 0 ? `url(#${fadeId})` : undefined}>
+            {areaFill === "pattern" && areaPatternTint > 0 ? (
+              <path d={area} fill={`url(#${fillId}-tint)`} />
+            ) : null}
+            <path
+              d={area}
+              fill={fillPaint}
+              fillOpacity={areaFill === "gradient" ? 1 : fillOpacity}
+            />
+          </g>
+        ) : null}
+        {goal !== null ? (
+          <line
+            x1={0}
+            x2={innerWidth}
+            y1={goal}
+            y2={goal}
+            stroke={targetStroke}
+            strokeOpacity={targetStrokeOpacity}
+            strokeDasharray={targetDasharray}
+          />
+        ) : null}
+        {showGuides ? (
+          <>
+            <line x1={anchor.x} x2={anchor.x} y1={0} y2={innerHeight} {...guide} />
+            {crossing !== null ? (
+              <line x1={crossing} x2={crossing} y1={0} y2={innerHeight} {...guide} />
+            ) : null}
+          </>
+        ) : null}
+        {goal !== null && crossing !== null && showTargetMarker ? (
+          <circle cx={crossing} cy={goal} r={6} fill="none" stroke={paint} strokeWidth={1.5} />
+        ) : null}
+        {label ? (
+          <text
+            x={end.x}
+            y={end.y - 12}
+            textAnchor="middle"
+            fontSize={12}
+            fontWeight={500}
+            className="tabular-nums"
+            style={{ fill: endLabelColor ?? paint }}
+          >
+            {label}
+          </text>
+        ) : null}
+      </g>
+    </ChartPortal>
+  );
+}
 
 /**
  * A forecast past the last point: a dotted line through the values `projectSeries` put under a key of its own,
  * with a dot where it ends. The rows extend the x axis to the horizon, so it is not for a chart that is zoomed with a
- * brush. Give `projectSeries` `curve: "bezier"` for the S curve of a goal.
+ * brush. Give `projectSeries` `curve: "bezier"` for the S curve of a goal. It can fill under the forecast
+ * (`areaFill`), draw a goal and the ring where the forecast reaches it (`target`), guides, and the value at its end.
  */
 function ProjectionLine({
   strokeDasharray = "1 4",
@@ -121,15 +377,52 @@ function ProjectionLine({
   showEndMarker = true,
   endMarkerRadius = 4.25,
   endMarkerFill,
+  areaFill,
+  areaColor,
+  areaOpacity,
+  areaFadeBottom,
+  areaPatternTint,
+  target,
+  targetStroke,
+  targetDasharray,
+  targetStrokeOpacity,
+  showTargetMarker,
+  showGuides,
+  showEndLabel,
+  formatEndLabel,
+  endLabelColor,
   ...line
 }: ProjectionLineProps) {
+  const extras =
+    (areaFill && areaFill !== "none") || target !== undefined || showGuides || showEndLabel;
   return (
     <>
+      {extras ? (
+        <ProjectionExtras
+          dataKey={line.dataKey}
+          yAxisId={line.yAxisId}
+          color={endColor ?? line.color}
+          areaFill={areaFill}
+          areaColor={areaColor}
+          areaOpacity={areaOpacity}
+          areaFadeBottom={areaFadeBottom}
+          areaPatternTint={areaPatternTint}
+          target={target}
+          targetStroke={targetStroke}
+          targetDasharray={targetDasharray}
+          targetStrokeOpacity={targetStrokeOpacity}
+          showTargetMarker={showTargetMarker}
+          showGuides={showGuides}
+          showEndLabel={showEndLabel}
+          formatEndLabel={formatEndLabel}
+          endLabelColor={endLabelColor}
+        />
+      ) : null}
       <Line
         {...line}
         curve="linear"
         strokeWidth={strokeWidth}
-        strokeDasharray={strokeDasharray}
+        strokeDasharray={strokeDasharray === "none" ? undefined : strokeDasharray}
         strokeGradient={endColor ? ["", endColor] : undefined}
         strokeGradientSpan="series"
       />

@@ -232,7 +232,7 @@ The overlays of the Line Chart work inside an Area Chart as they are: `Weekends`
 
 ## Projection {/* #projection */}
 
-`projectSeries` adds rows at the slope of the last two points, or along the trend of all of them with `method: "trend"`, and a second column, `<dataKey>Projected`, that starts at the last real row. Draw it as a second `Area` with `strokeDasharray`, and a `pattern` or a lighter fill. `terminalMarker` rings the last known point, a `ReferenceLine` draws the goal, and a `ChartCallout` marks the row where the forecast reaches it.
+`projectSeries` adds rows to a goal (`target`) or along a trend, and a second column that starts at the last real row. `ProjectionLine` draws the forecast with an area under it (`areaFill`), the goal (`target`), guides at the hand-off and at the crossing (`showGuides`) and the value at its end (`showEndLabel`), and `TerminalMarker` rings the last known point. The y axis grows to hold the goal and the horizon. The rows extend the x axis, so a projection does not go with a brush.
 
 <ComponentPreview name="area-chart/projection" />
 

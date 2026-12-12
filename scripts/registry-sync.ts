@@ -27,6 +27,12 @@ export async function foundationTheme(): Promise<Record<string, string>> {
   return Object.fromEntries(Object.entries(rule).map(([name, value]) => [name.slice(2), value]));
 }
 
+/** The chart tokens of chart-tokens.css, without their dashes: the same derivation in light and in dark. */
+export async function chartTokens(): Promise<Record<string, string>> {
+  const rule = declarations(findRule(await readStyle("chart-tokens.css"), ":root"));
+  return Object.fromEntries(Object.entries(rule).map(([name, value]) => [name.slice(2), value]));
+}
+
 /** The text of registry/okui/styles/theme-neutral.css: the neutral theme, from the generator. */
 export function neutralThemeFile(): string {
   return `/* SPDX-License-Identifier: Apache-2.0 */\n${themeCss(generateTheme(DEFAULT_CHOICE))}\n`;
@@ -41,6 +47,10 @@ export async function syncRegistry(registry: { items: Record<string, unknown>[] 
     if (item.name === "foundation") {
       item.cssVars = { theme: await foundationTheme() };
       item.css = await foundationCss();
+    }
+    if (item.name === "chart-tokens") {
+      const tokens = await chartTokens();
+      item.cssVars = { light: tokens, dark: tokens };
     }
   }
   const init = presetItem(DEFAULT_PRESET, { withLook: false });

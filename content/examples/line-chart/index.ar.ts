@@ -19,6 +19,7 @@ import ExampleMarkers from "./markers.ar";
 import ExampleOverview from "./overview.ar";
 import ExamplePalette from "./palette.ar";
 import ExampleProjection from "./projection.ar";
+import ExampleProjectionGoal from "./projection-goal.ar";
 import ExampleReference from "./reference.ar";
 import ExampleSelection from "./selection.ar";
 import ExampleSky from "./sky.ar";
@@ -46,6 +47,7 @@ export const examples = {
   overview: ExampleOverview,
   palette: ExamplePalette,
   projection: ExampleProjection,
+  "projection-goal": ExampleProjectionGoal,
   reference: ExampleReference,
   selection: ExampleSelection,
   sky: ExampleSky,

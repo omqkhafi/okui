@@ -257,7 +257,12 @@ test("one chart goes from loading to ready: the label leaves and the chart can b
   page,
 }) => {
   await open(page, PAGES.en.url);
-  const section = page.locator("[data-slot=chart]").filter({ hasText: "Loading revenue" });
+  // The label leaves while the chart is ready, so the chart is marked once, by it, and found by the mark.
+  await page
+    .locator("[data-slot=chart]")
+    .filter({ hasText: "Loading revenue" })
+    .evaluate((element) => element.setAttribute("data-under-test", ""));
+  const section = page.locator("[data-under-test]");
   await section.scrollIntoViewIfNeeded();
   const surface = section.locator("[data-slot=chart-plot]");
   await expect(surface).toHaveAttribute("tabindex", "-1");
@@ -266,7 +271,9 @@ test("one chart goes from loading to ready: the label leaves and the chart can b
   await controls.filter({ hasText: "Sweep" }).click();
   await expect(section.locator("[data-slot=chart-loading]")).toHaveAttribute("data-style", "sweep");
   await controls.filter({ hasText: "Ready" }).click();
-  await expect(surface).toHaveAttribute("tabindex", "0");
+  // Still on its way for the first moments: the wave flows out, the scale settles, the series is revealed.
+  await expect(surface).toHaveAttribute("tabindex", "-1");
+  await expect(surface).toHaveAttribute("tabindex", "0", { timeout: 10_000 });
   await expect(section.locator("[data-slot=chart-loading]")).toHaveCount(0);
   await expect(section.locator("[data-slot=chart-placeholder]")).toHaveCount(0);
 });

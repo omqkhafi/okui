@@ -873,18 +873,18 @@ function seriesDash(index: number): string | undefined {
 // zero-width box a chart anchors it in, or it would fall to its narrowest. A part that must not break
 // (a value) is `CHART_FLOAT_VALUE`; a part that may (a label, a title, a description) is `CHART_FLOAT_TEXT`.
 const CHART_FLOAT =
-  "ok-text max-w-[min(24rem,calc(100vw-2rem))] shrink-0 rounded-(--ok-radius-surface) border text-popover-foreground break-words whitespace-normal [--ok-edge:var(--border-strong,var(--border))]";
+  "ok-text max-w-[min(24rem,calc(100vw-2rem))] shrink-0 rounded-(--ok-radius-surface) border text-(color:--chart-tooltip-foreground,var(--popover-foreground)) break-words whitespace-normal [--ok-edge:var(--border-strong,var(--border))]";
 const CHART_FLOAT_TEXT = "min-w-0 text-pretty [overflow-wrap:anywhere]";
 const CHART_FLOAT_VALUE = "shrink-0 whitespace-nowrap";
 const CHART_FLOAT_LOOK = {
-  outline: "border-(--ok-edge) bg-popover shadow-md",
-  soft: "ok-lit border-transparent bg-popover shadow-lg",
-  bare: "border-transparent bg-popover shadow-none",
+  outline: "border-(--ok-edge) bg-(color:--chart-tooltip-background,var(--popover)) shadow-md",
+  soft: "ok-lit border-transparent bg-(color:--chart-tooltip-background,var(--popover)) shadow-lg",
+  bare: "border-transparent bg-(color:--chart-tooltip-background,var(--popover)) shadow-none",
 } as const;
 // The chip a chart sets on an axis (the date under the crosshair): the inverse pair of the theme, as
 // the Tooltip wears it, in the corner of the theme's surfaces.
 const CHART_CHIP =
-  "ok-text rounded-(--ok-radius-surface) bg-foreground text-background tabular-nums";
+  "ok-text rounded-(--ok-radius-surface) bg-(color:--chart-foreground,var(--foreground)) text-(color:--chart-background,var(--background)) tabular-nums";
 
 export {
   blendColumns,

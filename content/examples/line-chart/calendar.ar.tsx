@@ -18,9 +18,9 @@ export default function LineChartCalendarExample() {
       <Grid />
       <Weekends />
       <Deadline date={new Date(Date.UTC(2026, 9, 15))} label="الموعد 15 أكتوبر" />
-      <Line dataKey="scope" label="النطاق" color="var(--chart-4)" />
-      <Line dataKey="started" label="البدء" color="var(--chart-2)" />
-      <Line dataKey="completed" label="الإنجاز" color="var(--chart-1)" />
+      <Line dataKey="scope" label="النطاق" />
+      <Line dataKey="started" label="البدء" />
+      <Line dataKey="completed" label="الإنجاز" />
       <XAxis />
       <ChartTooltip />
     </LineChart>

@@ -256,6 +256,24 @@ describe("the motion of a chart", () => {
     expect(plain.match(/inline-grid/g)).toHaveLength(7);
   });
 
+  test("data changes ease on the reference's curve and the way to ready runs in four timed steps", async () => {
+    const { cubicBezier, easeData, LOAD_STEPS } =
+      await import("../../registry/okui/lib/chart-motion");
+    expect(easeData(0)).toBe(0);
+    expect(easeData(1)).toBe(1);
+    expect(easeData(0.5)).toBeCloseTo(0.5, 2);
+    // Slow at both ends, fast in the middle: the curve of cubic-bezier(0.85, 0, 0.15, 1).
+    expect(easeData(0.1)).toBeLessThan(0.05);
+    expect(easeData(0.9)).toBeGreaterThan(0.95);
+    let last = 0;
+    for (let step = 1; step <= 20; step += 1) {
+      const value = cubicBezier(0.85, 0, 0.15, 1)(step / 20);
+      expect(value).toBeGreaterThanOrEqual(last);
+      last = value;
+    }
+    expect(LOAD_STEPS).toEqual({ exit: 450, tween: 500, reveal: 1100 });
+  });
+
   test("the roll, the spring and the tweens stand still under reduced motion", () => {
     const chart = readFileSync("registry/okui/components/chart.tsx", "utf8");
     const motion = readFileSync("registry/okui/lib/chart-motion.ts", "utf8");

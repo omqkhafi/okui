@@ -71,6 +71,7 @@ export const ITEMS = [
   "heat",
   "heatmap",
   "matrix",
+  "chart-tokens",
   "chart-core",
   "chart",
   "line-chart",

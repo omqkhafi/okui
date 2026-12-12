@@ -92,7 +92,7 @@ for (const locale of ["en", "ar"] as const) {
       await expect(card).toBeVisible();
       // A long series name, and a long note with a word no space can break.
       await card.evaluate((node) => {
-        const label = node.querySelector(".text-muted-foreground") as HTMLElement;
+        const label = node.querySelector('[class*="--chart-tooltip-muted"]') as HTMLElement;
         label.textContent = "A long series name that has to wrap onto a second and a third line";
         const note = document.createElement("span");
         note.className = "min-w-0 text-pretty [overflow-wrap:anywhere] text-muted-foreground";

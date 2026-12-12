@@ -8,12 +8,15 @@ import { createPortal } from "react-dom";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
+  LOAD_STEPS,
   useArmed,
+  useLoadPhase,
   usePrefersReducedMotion,
   useSpringNumber,
   useTickPresence,
   useTween,
 } from "@/lib/okui/chart-motion";
+import type { LoadPhase } from "@/lib/okui/chart-motion";
 import {
   CHART_CHIP,
   CHART_FLOAT,
@@ -241,6 +244,8 @@ type ChartContextValue = {
   xSpan: number;
   status: "loading" | "ready";
   loading: boolean;
+  /** Where the chart is on the way from loading to ready: the placeholder flows out, the scale settles, the series is revealed. */
+  phase: LoadPhase;
   /** True once the data has rows and is not loading. */
   ready: boolean;
   /** True when the series should draw in at once, with no entrance. */
@@ -674,6 +679,7 @@ function Chart(props: ChartProps) {
   const box = { x: rtl ? margin.end : margin.start, y: margin.top };
 
   const loading = status === "loading";
+  const phase = useLoadPhase(loading, animate);
   const ready = !loading && data.length > 0;
   const xKind = xType ?? detectXKind(data, xKey);
 
@@ -844,7 +850,7 @@ function Chart(props: ChartProps) {
 
   // The entrance is given leave to run once there is something to draw: the class that holds the
   // series clipped is let go the frame after, so the clip eases open instead of starting open.
-  const showing = ready && width > 0;
+  const showing = ready && width > 0 && (phase === "revealing" || phase === "ready");
   React.useEffect(() => {
     const frame = requestAnimationFrame(() => setRevealed(showing));
     return () => cancelAnimationFrame(frame);
@@ -1054,6 +1060,7 @@ function Chart(props: ChartProps) {
     xSpan,
     status,
     loading,
+    phase,
     ready,
     animate,
     revealed,
@@ -1110,7 +1117,16 @@ function Chart(props: ChartProps) {
             >
               <g transform={`translate(${box.x} ${box.y})`}>
                 <g ref={slotRefs.grid} data-layer="grid" />
-                {loading && placeholderLine ? <LoadingLine style={loadingStyle} /> : null}
+                {(loading || phase === "exiting") && placeholderLine ? (
+                  <g
+                    style={{
+                      opacity: loading ? 1 : 0,
+                      transition: `opacity ${LOAD_STEPS.exit}ms cubic-bezier(0.85, 0, 0.15, 1)`,
+                    }}
+                  >
+                    <LoadingLine style={loadingStyle} />
+                  </g>
+                ) : null}
                 <g
                   ref={slotRefs.series}
                   data-layer="series"
@@ -1137,7 +1153,7 @@ function Chart(props: ChartProps) {
               aria-label={label}
               aria-labelledby={labelledby}
               aria-describedby={`${summaryId} ${hintId}`}
-              tabIndex={ready ? 0 : -1}
+              tabIndex={ready && phase === "ready" ? 0 : -1}
               className="ok-focus-ring absolute touch-pan-y outline-transparent"
               style={{
                 insetInlineStart: margin.start,
@@ -1352,6 +1368,8 @@ type GridProps = {
   yAxisId?: string;
   numTicksRows?: number;
   numTicksColumns?: number;
+  /** The lines pulse with the placeholder while the chart is loading. On by default. */
+  shimmer?: boolean;
   /** A dash pattern for the lines, such as `"4 4"`. It is solid by default. */
   strokeDasharray?: string;
   /** Values on the y axis to draw stronger, such as `[0]` for the break-even line. */
@@ -1371,18 +1389,15 @@ const CHART_SURFACE_LOOK = {
   bare: "border-transparent bg-transparent shadow-none",
 } as const;
 
-// How strong the grid is next to the data: the border color at this share, so it shows without competing.
-const GRID_STRENGTH = 0.85;
-
-// A stroke that is clear at both ends and the border color, at the strength of the grid, between. A line has no height, so the
+// A stroke that is clear at both ends and the border color, at full strength between. A line has no height, so the
 // gradient is in the plot's own units, not the line's box.
 function FadeGradient({ id, x2 = 0, y2 = 0 }: { id: string; x2?: number; y2?: number }) {
   return (
     <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={x2} y2={y2}>
-      <stop offset={0} style={{ stopColor: "var(--border)", stopOpacity: 0 }} />
-      <stop offset={0.18} style={{ stopColor: "var(--border)", stopOpacity: GRID_STRENGTH }} />
-      <stop offset={0.82} style={{ stopColor: "var(--border)", stopOpacity: GRID_STRENGTH }} />
-      <stop offset={1} style={{ stopColor: "var(--border)", stopOpacity: 0 }} />
+      <stop offset={0} style={{ stopColor: "var(--chart-grid, var(--border))", stopOpacity: 0 }} />
+      <stop offset={0.1} style={{ stopColor: "var(--chart-grid, var(--border))" }} />
+      <stop offset={0.9} style={{ stopColor: "var(--chart-grid, var(--border))" }} />
+      <stop offset={1} style={{ stopColor: "var(--chart-grid, var(--border))", stopOpacity: 0 }} />
     </linearGradient>
   );
 }
@@ -1392,7 +1407,6 @@ function GridRow({
   y,
   width,
   stroke,
-  strength,
   dasharray,
   gone,
   fresh,
@@ -1400,7 +1414,6 @@ function GridRow({
   y: number;
   width: number;
   stroke: string;
-  strength: number | undefined;
   dasharray: string | undefined;
   gone: boolean;
   fresh: boolean;
@@ -1415,7 +1428,7 @@ function GridRow({
       stroke={stroke}
       strokeDasharray={dasharray}
       style={{
-        opacity: gone || !armed ? 0 : (strength ?? 1),
+        opacity: gone || !armed ? 0 : 1,
         transition: `opacity ${DURATION_MS.menu}ms ease-out`,
       }}
       className="motion-reduce:transition-none"
@@ -1433,11 +1446,12 @@ function Grid({
   strokeDasharray,
   highlightRowValues,
   fadeEdges = false,
+  shimmer = true,
 }: GridProps) {
-  const { yScales, yTargets, innerWidth, innerHeight, revealed } = useChart();
+  const { yScales, yTargets, innerWidth, innerHeight, revealed, loading } = useChart();
   const fadeId = React.useId();
-  const across = fadeEdges ? `url(#${fadeId}-across)` : "var(--border)";
-  const down = fadeEdges ? `url(#${fadeId}-down)` : "var(--border)";
+  const across = fadeEdges ? `url(#${fadeId}-across)` : "var(--chart-grid, var(--border))";
+  const down = fadeEdges ? `url(#${fadeId}-down)` : "var(--chart-grid, var(--border))";
   const columns = useXTicks(numTicksColumns, "data");
   const domain = yTargets[yAxisId] ?? yTargets[DEFAULT_Y_AXIS_ID]!;
   const scale = yScales[yAxisId] ?? yScales[DEFAULT_Y_AXIS_ID]!;
@@ -1447,7 +1461,12 @@ function Grid({
   const lines = [...rows, ...presence.leaving];
   return (
     <ChartPortal slot="grid">
-      <g data-slot="chart-grid" aria-hidden="true" shapeRendering="crispEdges">
+      <g
+        data-slot="chart-grid"
+        aria-hidden="true"
+        shapeRendering="crispEdges"
+        className={shimmer && loading ? "animate-pulse motion-reduce:animate-none" : undefined}
+      >
         {fadeEdges ? (
           <defs>
             <FadeGradient id={`${fadeId}-across`} x2={innerWidth} />
@@ -1461,7 +1480,6 @@ function Grid({
                 y={scale(tick)}
                 width={innerWidth}
                 stroke={across}
-                strength={fadeEdges ? undefined : GRID_STRENGTH}
                 dasharray={strokeDasharray}
                 gone={!rows.includes(tick)}
                 fresh={presence.entering.includes(tick)}
@@ -1477,7 +1495,6 @@ function Grid({
                 y1={0}
                 y2={innerHeight}
                 stroke={down}
-                strokeOpacity={fadeEdges ? undefined : GRID_STRENGTH}
                 strokeDasharray={strokeDasharray}
               />
             ))
@@ -1489,7 +1506,7 @@ function Grid({
             x2={innerWidth}
             y1={scale(tick)}
             y2={scale(tick)}
-            stroke="var(--border-strong)"
+            stroke="var(--chart-crosshair, var(--border-strong))"
           />
         ))}
       </g>
@@ -1500,7 +1517,7 @@ function Grid({
 // --- Axes ------------------------------------------------------------------------------------------
 
 const AXIS_LABEL =
-  "text-[0.6875rem] leading-none whitespace-nowrap text-muted-foreground tabular-nums";
+  "text-[0.6875rem] leading-none whitespace-nowrap text-(color:--chart-label,var(--muted-foreground)) tabular-nums";
 
 /** A label placed by its anchor: a box with no width at an offset along the inline axis, so the label grows from it whichever way the page reads. */
 function ChartAnchor({
@@ -1925,7 +1942,7 @@ function TooltipBody({
   fadeCrosshair = true,
   indicatorFadeEdges,
   indicatorFadeLength = 25,
-  indicatorColor = "var(--border-strong)",
+  indicatorColor = "var(--chart-indicator-color, var(--border-strong))",
   indicatorEndColor,
   indicatorDasharray,
   indicatorEnd = "plot",
@@ -2090,7 +2107,14 @@ function TooltipBody({
                     className="size-2 shrink-0 rounded-(--ok-radius-badge)"
                     style={{ backgroundColor: row.color }}
                   />
-                  <span className={cn(CHART_FLOAT_TEXT, "text-muted-foreground")}>{row.label}</span>
+                  <span
+                    className={cn(
+                      CHART_FLOAT_TEXT,
+                      "text-(color:--chart-tooltip-muted,var(--muted-foreground))",
+                    )}
+                  >
+                    {row.label}
+                  </span>
                   <RollingText
                     text={row.text}
                     className={cn(CHART_FLOAT_VALUE, "ms-auto ps-3 font-medium tabular-nums")}
@@ -2113,7 +2137,12 @@ function TooltipBody({
                       </span>
                     </span>
                     {note.description ? (
-                      <span className={cn(CHART_FLOAT_TEXT, "text-muted-foreground")}>
+                      <span
+                        className={cn(
+                          CHART_FLOAT_TEXT,
+                          "text-(color:--chart-tooltip-muted,var(--muted-foreground))",
+                        )}
+                      >
                         {note.description}
                       </span>
                     ) : null}

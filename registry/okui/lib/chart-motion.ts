@@ -76,6 +76,27 @@ function useSpringNumber(target: number, reduced = false): number {
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
+/** A CSS cubic-bezier as a function of progress, found by bisection on x. */
+function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
+  const at = (a: number, b: number, t: number) =>
+    3 * a * (1 - t) * (1 - t) * t + 3 * b * (1 - t) * t * t + t * t * t;
+  return (progress: number) => {
+    if (progress <= 0) return 0;
+    if (progress >= 1) return 1;
+    let low = 0;
+    let high = 1;
+    for (let round = 0; round < 28; round += 1) {
+      const mid = (low + high) / 2;
+      if (at(x1, x2, mid) < progress) low = mid;
+      else high = mid;
+    }
+    return at(y1, y2, (low + high) / 2);
+  };
+}
+
+/** The easing of the chart's data changes and its entrance: cubic-bezier(0.85, 0, 0.15, 1). */
+const easeData = cubicBezier(0.85, 0, 0.15, 1);
+
 /**
  * Follows `target` through a change: when `key` changes the value runs from what was on screen to the new
  * target over `duration`, eased. A change while `enabled` is false, or one that follows a render
@@ -97,7 +118,7 @@ function useTween<T>(
   }>({ key, from: target, to: target, progress: 1, was: enabled });
   // What the last render showed: the target it was heading to once it had arrived, the blend before.
   const shown =
-    tween.progress >= 1 ? tween.to : mix(tween.from, tween.to, easeInOut(tween.progress));
+    tween.progress >= 1 ? tween.to : mix(tween.from, tween.to, easeData(tween.progress));
   if (tween.key !== key) {
     const run = enabled && tween.was && duration > 0;
     setTween({
@@ -112,7 +133,7 @@ function useTween<T>(
   }
   const current =
     tween.key === key && tween.progress < 1
-      ? mix(tween.from, tween.to, easeInOut(tween.progress))
+      ? mix(tween.from, tween.to, easeData(tween.progress))
       : target;
   const running = tween.progress < 1;
   React.useEffect(() => {
@@ -180,4 +201,48 @@ function useTickPresence(ticks: number[], animate = true) {
   return { entering: state.entering, leaving: state.leaving };
 }
 
-export { easeInOut, usePrefersReducedMotion, useArmed, useSpringNumber, useTickPresence, useTween };
+/** The steps from a loading chart to a ready one. */
+type LoadPhase = "loading" | "exiting" | "tweening" | "revealing" | "ready";
+
+/** How long each step of the way from loading to ready takes, in milliseconds. */
+const LOAD_STEPS = { exit: 450, tween: 500, reveal: 1100 } as const;
+
+/**
+ * The way from loading to ready, in order: the placeholder flows out and its label drops away (`exiting`), the grid and the
+ * labels settle on the scale of the data (`tweening`), the series is revealed by the clip (`revealing`), and only then
+ * is the chart `ready` to be used. A chart that was never loading, or with `animate` off, is `ready` at once.
+ */
+function useLoadPhase(loading: boolean, animate: boolean): LoadPhase {
+  const reduced = usePrefersReducedMotion();
+  const [was, setWas] = React.useState(loading);
+  const [stage, setStage] = React.useState<LoadPhase>("ready");
+  if (was !== loading) {
+    setWas(loading);
+    setStage(!loading && animate && !reduced ? "exiting" : "ready");
+  }
+  const running = stage !== "ready";
+  React.useEffect(() => {
+    if (!running) return;
+    const timers = [
+      setTimeout(() => setStage("tweening"), LOAD_STEPS.exit),
+      setTimeout(() => setStage("revealing"), LOAD_STEPS.exit + LOAD_STEPS.tween),
+      setTimeout(() => setStage("ready"), LOAD_STEPS.exit + LOAD_STEPS.tween + LOAD_STEPS.reveal),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [running]);
+  return loading ? "loading" : stage;
+}
+
+export {
+  cubicBezier,
+  easeData,
+  easeInOut,
+  LOAD_STEPS,
+  usePrefersReducedMotion,
+  useArmed,
+  useLoadPhase,
+  useSpringNumber,
+  useTickPresence,
+  useTween,
+};
+export type { LoadPhase };

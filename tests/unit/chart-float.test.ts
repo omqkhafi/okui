@@ -36,10 +36,12 @@ describe("chart floating surfaces", () => {
   });
 
   test("the card is the popover: its fill, text, corner and edge are tokens", () => {
-    expect(CHART_FLOAT).toContain("text-popover-foreground");
+    expect(CHART_FLOAT).toContain("--chart-tooltip-foreground,var(--popover-foreground)");
     expect(CHART_FLOAT).toContain("rounded-(--ok-radius-surface)");
     expect(CHART_FLOAT).toContain("--border-strong");
-    for (const look of Object.values(CHART_FLOAT_LOOK)) expect(look).toContain("bg-popover");
+    for (const look of Object.values(CHART_FLOAT_LOOK)) {
+      expect(look).toContain("--chart-tooltip-background,var(--popover)");
+    }
   });
 
   test("each look of the fields draws the card as the Popover does", () => {
@@ -52,8 +54,8 @@ describe("chart floating surfaces", () => {
   });
 
   test("the chip is the inverse pair of the theme, in the corner of its surfaces", () => {
-    expect(CHART_CHIP).toContain("bg-foreground");
-    expect(CHART_CHIP).toContain("text-background");
+    expect(CHART_CHIP).toContain("--chart-foreground,var(--foreground)");
+    expect(CHART_CHIP).toContain("--chart-background,var(--background)");
     expect(CHART_CHIP).toContain("rounded-(--ok-radius-surface)");
   });
 
@@ -76,7 +78,9 @@ describe("chart floating surfaces", () => {
       expect(source).toContain("CHART_FLOAT_VALUE");
     }
     expect(chart).toContain("note.description");
-    expect(chart).toMatch(/CHART_FLOAT_TEXT, "text-muted-foreground"\)\}>\s*\{note\.description\}/);
+    expect(chart).toMatch(
+      /CHART_FLOAT_TEXT,\s*"text-\(color:--chart-tooltip-muted,var\(--muted-foreground\)\)",?\s*\)\}\s*>\s*\{note\.description\}/,
+    );
   });
 
   test("no chart component writes the card or the chip out again", () => {
