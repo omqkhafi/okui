@@ -1,0 +1,350 @@
+---
+title: Choropleth Chart
+description: A Choropleth Chart draws a map from your own GeoJSON and colors each region by a value, with zoom and pan, a camera that flies to a region, markers, a tooltip and a data table and keyboard model for screen readers.
+kind: component
+group: components
+order: 39.485
+category: charts
+status: beta
+item: choropleth-chart
+example: choropleth-chart/overview
+related:
+  - /docs/components/heatmap-chart
+  - /docs/components/bar-chart
+  - /docs/components/sankey-chart
+---
+
+## Usage {/* #usage */}
+
+A Choropleth Chart is for values that belong to places: visitors by country, sales by district, turnout by province. It draws the regions you give it with a Mercator projection, colors each one, and names it in a tooltip that follows the pointer.
+
+Installing Choropleth Chart also installs Foundation, Button, Icon, Chart Core, Chart Background, Polar Core and Choropleth Chart Core, a small `lib/okui/choropleth-chart-core.ts` with the projection and camera math, and adds `motion`, `d3-geo` and their types. The item is the chart, its parts and one hook, `hooks/okui/use-choropleth-zoom.ts`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+**The chart ships no map.** You give it a GeoJSON `FeatureCollection`, so the borders, the names and the level of detail are those of your data. Many public maps come as TopoJSON, which `topojson-client` turns into GeoJSON:
+
+```tsx
+import {
+  ChoroplethChart,
+  ChoroplethFeature,
+  ChoroplethGraticule,
+  ChoroplethTooltip,
+} from "@/components/okui/choropleth-chart";
+import { feature } from "topojson-client";
+
+const countries = feature(topology, topology.objects.countries);
+
+<ChoroplethChart data={countries} aspectRatio="16 / 9" aria-label="Visitors by country">
+  <ChoroplethGraticule />
+  <ChoroplethFeature fill="var(--chart-scale-03)" />
+  <ChoroplethTooltip />
+</ChoroplethChart>;
+```
+
+<ComponentPreview name="choropleth-chart/usage" />
+
+The map is geography, so it is never mirrored. In an Arabic page the tooltip opens toward the start edge, the zoom buttons move to the other corner, numbers are written with Western digits, and countries are named in Arabic when the chart knows their code. A region takes its code from an `iso_a2` property or a three-digit numeric `id`, which is how the common world maps are keyed; give `getFeatureCode` to read it from somewhere else. A region with no code shows its `properties.name`.
+
+Colors come from your data and the theme, not from the chart: return a color for each region with `getFeatureColor`, or fill them all with `fill`.
+
+## API reference {/* #api */}
+
+### ChoroplethChart {/* #api-choropleth-chart */}
+
+The root. It sizes the map, builds the projection and the camera and provides them to the parts.
+
+<PropsTable>
+
+| Prop                | Type                                   | Default                      | Description                                                                                               |
+| ------------------- | -------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `data`              | `FeatureCollection`                    | none                         | The regions to draw, as GeoJSON.                                                                          |
+| `aria-label`        | `string`                               | none                         | The name of the chart. This or `aria-labelledby` is required.                                             |
+| `margin`            | `Partial<{ top, end, bottom, start }>` | all `0`                      | Space round the map, in logical sides.                                                                    |
+| `aspectRatio`       | `string`                               | `"16 / 9"`                   | The width over the height of the box, as in CSS.                                                          |
+| `scale`             | `number`                               | from the width               | The projection scale.                                                                                     |
+| `center`            | `[number, number]`                     | `[0, 20]`                    | The longitude and latitude in the middle.                                                                 |
+| `translate`         | `[number, number]`                     | the middle                   | Where `center` lands, in pixels.                                                                          |
+| `animationDuration` | `number`                               | `800`                        | How long the reveal lasts, in milliseconds.                                                               |
+| `enterTransition`   | `Transition`                           | a 1100 ms tween              | The timing of the reveal.                                                                                 |
+| `revealSignature`   | `string`                               | `""`                         | Plays the reveal again when it changes.                                                                   |
+| `zoomEnabled`       | `boolean`                              | `false`                      | Drag, wheel, pinch and the plus and minus keys zoom and pan.                                              |
+| `zoomMin`           | `number`                               | `0.5`                        | The least zoom.                                                                                           |
+| `zoomMax`           | `number`                               | `4`                          | The most zoom.                                                                                            |
+| `initialZoom`       | `TransformMatrix`                      | identity                     | The zoom the map starts at.                                                                               |
+| `clickToZoom`       | `boolean`                              | `false`                      | Click a region or a marker to fly to it. Click it again, click the empty map or press Escape to fly back. |
+| `focusMaxZoom`      | `number`                               | `6`                          | The most the camera scales when it focuses a region.                                                      |
+| `zoomTransition`    | `{ duration?, ease? }`                 | 700 ms, `[0.83, 0, 0.17, 1]` | The timing of the flight and of the change of camera angle.                                               |
+| `perspective`       | `ChoroplethPerspective`                | none                         | A 3D camera, see [Camera and perspective](#camera).                                                       |
+| `getFeatureCode`    | `(feature) => string \| undefined`     | `iso_a2` or numeric `id`     | The ISO 3166-1 alpha-2 code of a region, which gives it a localized name.                                 |
+| `dir`               | `"auto" \| "ltr" \| "rtl"`             | `"auto"`                     | Follows the page.                                                                                         |
+| `locale`            | `string`                               | the page                     | The language of names and numbers.                                                                        |
+| `className`         | `string`                               | none                         | A class for the box the chart is in.                                                                      |
+
+</PropsTable>
+
+### ChoroplethFeature {/* #api-choropleth-feature */}
+
+The filled regions. They fade in, then dim round the one pointed at. It is also exported as `ChoroplethFeatureComponent`.
+
+<PropsTable>
+
+| Prop                | Type                                 | Default             | Description                                                          |
+| ------------------- | ------------------------------------ | ------------------- | -------------------------------------------------------------------- |
+| `fill`              | `string`                             | none                | One color for every region. It wins over `getFeatureColor`.          |
+| `getFeatureColor`   | `(feature, index) => string`         | the scale, cycling  | A color for each region.                                             |
+| `stroke`            | `string`                             | `var(--background)` | The color of the borders.                                            |
+| `strokeWidth`       | `number`                             | `0.5`               | The width of the borders.                                            |
+| `fadedOpacity`      | `number`                             | `0.4`               | The opacity of the other regions while one is pointed at.            |
+| `patterns`          | `ReactNode`                          | none                | SVG pattern definitions, such as `PatternPreset` or `DitherPattern`. |
+| `getFeaturePattern` | `(feature, index) => string \| null` | none                | The id of the pattern a region is filled with.                       |
+
+</PropsTable>
+
+### ChoroplethGraticule {/* #api-choropleth-graticule */}
+
+<PropsTable>
+
+| Prop          | Type               | Default             | Description                                      |
+| ------------- | ------------------ | ------------------- | ------------------------------------------------ |
+| `stroke`      | `string`           | `var(--chart-grid)` | The color of the lines.                          |
+| `strokeWidth` | `number`           | `0.5`               | The width of the lines.                          |
+| `step`        | `[number, number]` | `[10, 10]`          | Degrees between lines, longitude then latitude.  |
+| `hideOnFocus` | `boolean`          | `true`              | Fades the lines while the camera is on a region. |
+
+</PropsTable>
+
+### ChoroplethTooltip {/* #api-choropleth-tooltip */}
+
+The name of the region pointed at and its value. It follows the pointer, flips before it leaves the chart, and tweens to its new size. What you give `getFeatureName` and `getFeatureValue` is also what the data table and the announcements say.
+
+<PropsTable>
+
+| Prop              | Type                                      | Default                      | Description                                                       |
+| ----------------- | ----------------------------------------- | ---------------------------- | ----------------------------------------------------------------- |
+| `getFeatureValue` | `(feature, index) => number \| undefined` | none                         | The value of a region.                                            |
+| `valueLabel`      | `string`                                  | "Value"                      | The label of the value row.                                       |
+| `formatValue`     | `(value) => string`                       | the page's number format     | Writes a value.                                                   |
+| `getFeatureName`  | `(feature, index) => string`              | the localized name           | The name of a region.                                             |
+| `content`         | `({ feature, index }) => ReactNode`       | none                         | Your own content. `ChoroplethTooltipContent` keeps the same look. |
+| `hideDelay`       | `number`                                  | `120`                        | The grace before it hides, which bridges the borders.             |
+| `exit`            | `boolean`                                 | `true`                       | Fades out when the pointer leaves.                                |
+| `backgroundColor` | `string`                                  | `--chart-tooltip-background` | The background of the panel.                                      |
+| `panelStyle`      | `CSSProperties`                           | none                         | Inline styles for the panel.                                      |
+| `className`       | `string`                                  | none                         | A class for the box the panel sits in.                            |
+
+</PropsTable>
+
+### ChoroplethZoomControls {/* #api-choropleth-zoom-controls */}
+
+Zoom in and zoom out buttons at the bottom end corner, for a chart with `zoomEnabled`. `showReset` adds a button that puts the map back, and `className` moves them.
+
+### ChoroplethDotGrid {/* #api-choropleth-dot-grid */}
+
+Draws the map as one lattice of dots instead of filled regions. Use it in place of `ChoroplethFeature`. A dot belongs to the region its center lands on and is drawn whole, so coastlines and borders never cut it.
+
+<PropsTable>
+
+| Prop               | Type                         | Default                 | Description                                               |
+| ------------------ | ---------------------------- | ----------------------- | --------------------------------------------------------- |
+| `gap`              | `number`                     | `7`                     | The distance between dot centers, in pixels.              |
+| `dotSize`          | `number`                     | `0.7`                   | The diameter of a dot as a share of `gap`.                |
+| `zoomDotSize`      | `number`                     | `0.9`                   | The diameter at `focusMaxZoom`.                           |
+| `lattice`          | `"hex" \| "square"`          | `"hex"`                 | `hex` offsets every other row.                            |
+| `showOcean`        | `boolean`                    | `true`                  | Carries the grid over the oceans.                         |
+| `oceanColor`       | `string`                     | `var(--chart-scale-01)` | The color of the ocean dots.                              |
+| `oceanOpacity`     | `number`                     | `0.55`                  | The opacity of the ocean dots.                            |
+| `oceanDotScale`    | `number`                     | `0.55`                  | The size of an ocean dot against a land dot.              |
+| `hideOceanOnFocus` | `boolean`                    | `true`                  | Fades the ocean dots while the camera is focused.         |
+| `edgeFade`         | `number`                     | `12`                    | Fades the grid toward the edges, percent per side.        |
+| `fill`             | `string`                     | none                    | One color for every dot.                                  |
+| `getFeatureColor`  | `(feature, index) => string` | the scale, cycling      | A color for each region's dots.                           |
+| `fadedOpacity`     | `number`                     | `0.4`                   | The opacity of the other regions while one is pointed at. |
+
+</PropsTable>
+
+### ChoroplethMarker {/* #api-choropleth-marker */}
+
+A point at `[longitude, latitude]`. It keeps its size while the map zooms, names itself in the tooltip and, with `clickToZoom`, flies the camera to itself. The arrow keys reach it like a region.
+
+```tsx
+<ChoroplethMarker coordinates={[-0.13, 51.51]} label="London" shape="pin" pulse="always" glow={6} />
+```
+
+<PropsTable>
+
+| Prop          | Type                                                       | Default             | Description                                        |
+| ------------- | ---------------------------------------------------------- | ------------------- | -------------------------------------------------- |
+| `coordinates` | `[number, number]`                                         | none                | Longitude and latitude.                            |
+| `label`       | `string`                                                   | none                | The name in the tooltip. Give each marker its own. |
+| `shape`       | `"circle" \| "triangle" \| "square" \| "diamond" \| "pin"` | `"circle"`          | A pin puts its tip on the place.                   |
+| `size`        | `number`                                                   | `9`                 | The size in pixels.                                |
+| `color`       | `string`                                                   | `var(--foreground)` | The fill.                                          |
+| `stroke`      | `string`                                                   | none                | The outline.                                       |
+| `strokeWidth` | `number`                                                   | `1.5`               | The width of the outline.                          |
+| `pulse`       | `"none" \| "hover" \| "always"`                            | `"hover"`           | A ripple ring. It is still for reduced motion.     |
+| `glow`        | `number`                                                   | `0`                 | A soft glow, in pixels of blur.                    |
+| `showLabel`   | `boolean`                                                  | `false`             | Writes the label beside the marker.                |
+| `className`   | `string`                                                   | none                | A class for the marker.                            |
+
+</PropsTable>
+
+### ChoroplethBackground {/* #api-choropleth-background */}
+
+A pattern behind the map, with the options of the Background of the other charts: `pattern`, `color` (`--chart-grid` by default), `opacity`, `fadeInline`, `fadeBlock` and their lengths. It does not zoom, pan or tilt with the camera. `hideOnFocus` fades it while the camera is focused.
+
+## Camera and perspective {/* #camera */}
+
+With `clickToZoom`, clicking a region frames its largest piece of land, so France frames France and not French Guiana, and clicking a marker centers it. While the camera is in, only the focused place reacts to the pointer. The others stay clickable, and clicking one flies there.
+
+`perspective` tilts the map in 3D, with one view for the whole map and one for a focused place. Both angles move in the same eased transition as the zoom.
+
+```tsx
+<ChoroplethChart
+  clickToZoom
+  data={countries}
+  aria-label="Countries"
+  perspective={{
+    overview: { view: "pointer", yaw: 14, tilt: 18 },
+    focus: { view: "auto", tilt: 28 },
+  }}
+>
+  <ChoroplethFeature />
+</ChoroplethChart>
+```
+
+<PropsTable>
+
+| Field           | Type                                      | Default        | Description                                                                     |
+| --------------- | ----------------------------------------- | -------------- | ------------------------------------------------------------------------------- |
+| `overview.view` | `"flat" \| "west" \| "east" \| "pointer"` | `"flat"`       | The view of the whole map. `pointer` swings from west to east with the pointer. |
+| `overview.yaw`  | `number`                                  | `18`           | Side to side rotation, in degrees.                                              |
+| `overview.tilt` | `number`                                  | `0`            | Leaning back, in degrees.                                                       |
+| `focus.view`    | `"flat" \| "west" \| "east" \| "auto"`    | the overview's | The view of a focused place. `auto` looks from the side the place is on.        |
+| `focus.yaw`     | `number`                                  | the overview's | Side to side rotation when focused.                                             |
+| `focus.tilt`    | `number`                                  | the overview's | Leaning back when focused.                                                      |
+| `depth`         | `number`                                  | `1600`         | The CSS perspective distance in pixels. Less is more dramatic.                  |
+| `edgeFade`      | `number`                                  | `0`            | Fades the map into the edges, percent per side.                                 |
+
+</PropsTable>
+
+`useChoroplethCamera()` reads and drives the camera from your own parts inside the chart: `focusFeature`, `focusPoint`, `reset` and `focusedKey`. For people who ask for less motion, the camera jumps instead of flying and does not follow the pointer.
+
+## Data format {/* #data */}
+
+```tsx
+interface FeatureCollection {
+  type: "FeatureCollection";
+  features: Array<{
+    type: "Feature";
+    id?: string | number; // "250" is read as France
+    geometry: Geometry; // Polygon, MultiPolygon and so on
+    properties: {
+      name?: string;
+      iso_a2?: string;
+      [key: string]: unknown;
+    };
+  }>;
+}
+```
+
+The projection reads rings the way it reads the sphere: the outer ring of a polygon runs clockwise. Maps made for the web already do this. If one region fills the whole map, reverse its rings.
+
+Borders and names differ between sources, and some places are disputed. Check that the map you ship draws them the way your readers expect.
+
+## Theming {/* #theming */}
+
+With no color of your own, the regions cycle through `--chart-scale-01` to `--chart-scale-05`, which follow the accent of the theme in light and dark. For a value, give each band a step of that scale with `getFeatureColor`, and keep `--chart-scale-01` for no data so those regions stay visible.
+
+## Analytics {/* #analytics */}
+
+A step of the scale for each band of visitors.
+
+<ComponentPreview name="choropleth-chart/analytics" />
+
+## Interactive {/* #interactive */}
+
+A wider map with the trend written under it.
+
+<ComponentPreview name="choropleth-chart/interactive" />
+
+## One color {/* #single-color */}
+
+<ComponentPreview name="choropleth-chart/single-color" />
+
+## Graticule {/* #graticule */}
+
+<ComponentPreview name="choropleth-chart/graticule" />
+
+## Patterns {/* #patterns */}
+
+A texture for each part of the world tells them apart without color. The tooltip and the data table name the part too.
+
+<ComponentPreview name="choropleth-chart/patterns" />
+
+## Click to zoom {/* #click-to-zoom */}
+
+<ComponentPreview name="choropleth-chart/click-to-zoom" />
+
+## Dot grid {/* #dot-grid */}
+
+<ComponentPreview name="choropleth-chart/dot-grid" />
+
+## Pointer camera {/* #pointer-camera */}
+
+<ComponentPreview name="choropleth-chart/pointer-camera" />
+
+## Dither {/* #dither */}
+
+The value as the density of an ordered dither, with `DitherPattern` from the `@okui/dither` item.
+
+<ComponentPreview name="choropleth-chart/dither" />
+
+## Your own map {/* #custom-geojson */}
+
+Any GeoJSON works: districts, floors, sales areas.
+
+<ComponentPreview name="choropleth-chart/custom-geojson" />
+
+## In a Card {/* #in-card */}
+
+The chart has no background, border or padding of its own, so in a card it takes the card's. The key under it says what each shade means.
+
+<ComponentPreview name="choropleth-chart/in-card" />
+
+## Accessibility {/* #accessibility */}
+
+The chart is a group with the name you give it, and one tab stop. Its drawing is hidden from assistive technology and replaced by what a person needs: a sentence that counts the regions, how to move with the keys, a polite announcement of each place with its value, and a table of every region and marker. The place the keyboard is on is outlined and shown in the tooltip. Reduced motion draws the map at once and jumps the camera.
+
+| Key                                               | Action                                                                |
+| ------------------------------------------------- | --------------------------------------------------------------------- |
+| `Tab`                                             | Moves into the chart, then to the zoom buttons if there are any.      |
+| `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight` | The next place on the map in that direction. The map is not mirrored. |
+| `Home`, `End`                                     | The first and the last place by name.                                 |
+| `Enter`, `Space`                                  | With `clickToZoom`, flies to the place, or back.                      |
+| `Escape`                                          | Flies back, then clears the place.                                    |
+| `+`, `-`, `0`                                     | With `zoomEnabled`, zooms in, zooms out and puts the map back.        |
+
+## RTL {/* #rtl */}
+
+Nothing to set. The map keeps west on the left, because it is geography. The tooltip opens toward the start edge, the zoom buttons sit at the end corner, country names are in Arabic when the region has a code, and numbers use Western digits. The arrow keys move where they point on the map. Set `dir` to force a direction.
+
+## FAQ {/* #faq */}
+
+### Does the chart include a world map? {/* #faq-1 */}
+
+No. You give it GeoJSON, so you choose the borders, the names and the detail, and only the maps you use are sent to your readers.
+
+### When should I use a Choropleth Chart? {/* #faq-2 */}
+
+Use it when where a value is matters as much as how large it is. To rank places or compare them exactly, use a Bar Chart, because the eye reads length better than shade.
+
+### Why is one of my countries not colored? {/* #faq-3 */}
+
+The name you look up differs from the name in your map, for example United States in your data and United States of America in the map. Match the names, or look values up by the feature id.
+
+### Does it work in Arabic? {/* #faq-4 */}
+
+Yes. Countries with an ISO code are named in Arabic, numbers use Western digits, and the tooltip and buttons follow the reading direction. The map itself is not mirrored.

@@ -45,6 +45,7 @@ import {
   Layers01Icon,
   Layout3ColumnIcon,
   LayoutListIcon,
+  MapsIcon,
   ListViewIcon,
   Loading03Icon,
   MatrixIcon,
@@ -154,6 +155,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/funnel-chart": FunnelIcon,
   "/docs/components/heatmap-chart": GridViewIcon,
   "/docs/components/sunburst-chart": HierarchyCircle01Icon,
+  "/docs/components/choropleth-chart": MapsIcon,
   // Feedback
   "/docs/components/skeleton": LayoutListIcon,
   "/docs/components/empty-state": InboxIcon,

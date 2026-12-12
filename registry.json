@@ -3121,6 +3121,101 @@
       ]
     },
     {
+      "name": "choropleth-chart-core",
+      "type": "registry:lib",
+      "title": "Choropleth chart core",
+      "description": "The projection, camera framing, dot lattice, zoom matrix, country codes and arrow-key steps of the Choropleth chart, with no React.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["d3-geo@3.1.2"],
+      "devDependencies": ["@types/d3-geo@3.1.1", "@types/geojson@7946.0.16"],
+      "files": [
+        {
+          "path": "registry/okui/lib/choropleth-chart-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/choropleth-chart-core.ts"
+        },
+        {
+          "path": "registry/okui/lib/choropleth-zoom-matrix.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/choropleth-zoom-matrix.ts"
+        }
+      ]
+    },
+    {
+      "name": "choropleth-chart",
+      "type": "registry:component",
+      "title": "Choropleth chart",
+      "description": "A map of regions colored by value, drawn from your own GeoJSON with no map data of its own, from parts you compose: filled or patterned regions, a graticule, a dot grid, markers, a background pattern and a tooltip that follows the pointer. Drag, wheel and pinch zoom it, a click flies a 3D camera to a region, the arrow keys move across the map, country names follow the language of the page and a data table holds the same numbers.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1", "d3-geo@3.1.2", "@hugeicons/core-free-icons@4.4.0"],
+      "devDependencies": ["@types/d3-geo@3.1.1", "@types/geojson@7946.0.16"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/chart-core",
+        "@okui/background",
+        "@okui/polar-core",
+        "@okui/choropleth-chart-core"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/choropleth-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/choropleth-chart.tsx"
+        },
+        {
+          "path": "registry/okui/components/choropleth-chart-camera.tsx",
+          "type": "registry:component",
+          "target": "components/okui/choropleth-chart-camera.tsx"
+        },
+        {
+          "path": "registry/okui/components/choropleth-chart-context.tsx",
+          "type": "registry:component",
+          "target": "components/okui/choropleth-chart-context.tsx"
+        },
+        {
+          "path": "registry/okui/components/choropleth-chart-controls.tsx",
+          "type": "registry:component",
+          "target": "components/okui/choropleth-chart-controls.tsx"
+        },
+        {
+          "path": "registry/okui/components/choropleth-chart-dot-grid.tsx",
+          "type": "registry:component",
+          "target": "components/okui/choropleth-chart-dot-grid.tsx"
+        },
+        {
+          "path": "registry/okui/components/choropleth-chart-feature.tsx",
+          "type": "registry:component",
+          "target": "components/okui/choropleth-chart-feature.tsx"
+        },
+        {
+          "path": "registry/okui/components/choropleth-chart-layers.tsx",
+          "type": "registry:component",
+          "target": "components/okui/choropleth-chart-layers.tsx"
+        },
+        {
+          "path": "registry/okui/components/choropleth-chart-marker.tsx",
+          "type": "registry:component",
+          "target": "components/okui/choropleth-chart-marker.tsx"
+        },
+        {
+          "path": "registry/okui/components/choropleth-chart-tooltip.tsx",
+          "type": "registry:component",
+          "target": "components/okui/choropleth-chart-tooltip.tsx"
+        },
+        {
+          "path": "registry/okui/hooks/use-choropleth-zoom.ts",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-choropleth-zoom.ts"
+        }
+      ]
+    },
+    {
       "name": "sunburst-chart-core",
       "type": "registry:lib",
       "title": "Sunburst chart core",
