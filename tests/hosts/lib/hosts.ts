@@ -96,6 +96,8 @@ export const ITEMS = [
   "ring-chart",
   "sankey-chart-core",
   "sankey-chart",
+  "heatmap-chart-core",
+  "heatmap-chart",
   "chart-fills",
   "patterns",
   "dither",

@@ -797,6 +797,22 @@ export type Messages = {
   sankeyNodeValue: (formatted: string, count: number) => string;
   /** The name of a flow: where it leaves and where it enters, with an arrow that points along the reading direction. */
   sankeyLinkTitle: (source: string, target: string) => string;
+  /** Heatmap chart: the words of a day, what a screen reader is told about the chart, and its data table. */
+  heatmapChartDate: (month: string, day: number, year: number) => string;
+  heatmapChartContributions: (formatted: string, count: number) => string;
+  heatmapChartSummary: (days: number, total: string) => string;
+  heatmapChartHint: string;
+  heatmapChartNeedsName: string;
+  /** The color step of a day, from 0 to 4, said so that color is never the only signal. */
+  heatmapChartLevel: (level: number) => string;
+  heatmapChartAnnouncement: (
+    weekday: string,
+    date: string,
+    contributions: string,
+    level: string,
+  ) => string;
+  heatmapChartDateColumn: string;
+  heatmapChartCountColumn: string;
   dateBefore: (date: string) => string;
   dateAfter: (date: string) => string;
   timeBefore: (time: string) => string;
@@ -992,6 +1008,26 @@ const arSessionsOf = (formatted: string, n: number) => {
   if (category === "two") return "جلستان";
   if (category === "few") return `${formatted} جلسات`;
   return `${formatted} جلسة`;
+};
+// The words of a Heatmap chart: a day of the month as an ordinal, the days it spans and their total.
+const enOrdinalRules = new Intl.PluralRules("en", { type: "ordinal" });
+const enOrdinalSuffix: Record<string, string> = { one: "st", two: "nd", few: "rd", other: "th" };
+const enOrdinal = (n: number) => `${n}${enOrdinalSuffix[enOrdinalRules.select(n)]}`;
+const enDays = (n: number) => `${enCount.format(n)} ${n === 1 ? "day" : "days"}`;
+const arDays = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "يوم واحد";
+  if (category === "two") return "يومين";
+  if (category === "few") return `${arCount.format(n)} أيام`;
+  return `${arCount.format(n)} يومًا`;
+};
+const arContributionsOf = (formatted: string, n: number) => {
+  const category = arCount.category(n);
+  if (category === "zero") return "لا مساهمات";
+  if (category === "one") return "مساهمة واحدة";
+  if (category === "two") return "مساهمتان";
+  if (category === "few") return `${formatted} مساهمات`;
+  return `${formatted} مساهمة`;
 };
 const enList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
 // Arabic joins with a comma and a conjunction that attaches to the last word. Intl.ListFormat adds
@@ -1553,6 +1589,18 @@ export const en: Messages = {
   sankeyFlow: "Flow",
   sankeyNodeValue: (formatted, count) => `${formatted} ${count === 1 ? "session" : "sessions"}`,
   sankeyLinkTitle: (source, target) => `${source} → ${target}`,
+  heatmapChartDate: (month, day, year) => `${month} ${enOrdinal(day)} ${year}`,
+  heatmapChartContributions: (formatted, count) =>
+    `${formatted} ${count === 1 ? "contribution" : "contributions"}`,
+  heatmapChartSummary: (days, total) => `Heatmap chart: ${total} over ${enDays(days)}.`,
+  heatmapChartHint:
+    "Use the arrow keys to move from day to day, Home and End to jump to the first and last day, and Escape to leave.",
+  heatmapChartNeedsName: "A Heatmap chart needs a name: give it aria-label or aria-labelledby.",
+  heatmapChartLevel: (level) => `level ${enCount.format(level)} of 4`,
+  heatmapChartAnnouncement: (weekday, date, contributions, level) =>
+    `${weekday}, ${date}: ${contributions}, ${level}`,
+  heatmapChartDateColumn: "Date",
+  heatmapChartCountColumn: "Contributions",
   dateBefore: (date) => `Choose a date on or after ${date}.`,
   dateAfter: (date) => `Choose a date on or before ${date}.`,
   timeBefore: (time) => `Choose a time at or after ${time}.`,
@@ -2298,6 +2346,17 @@ export const ar: Messages = {
   sankeyFlow: "التدفق",
   sankeyNodeValue: (formatted, count) => arSessionsOf(formatted, count),
   sankeyLinkTitle: (source, target) => `${source} ← ${target}`,
+  heatmapChartDate: (month, day, year) => `${arCount.format(day)} ${month} ${year}`,
+  heatmapChartContributions: (formatted, count) => arContributionsOf(formatted, count),
+  heatmapChartSummary: (days, total) => `مخطط الخريطة الحرارية: ${total} خلال ${arDays(days)}.`,
+  heatmapChartHint:
+    "استخدم مفاتيح الأسهم للتنقل من يوم إلى يوم، وHome وEnd للانتقال إلى اليوم الأول والأخير، وEscape للخروج.",
+  heatmapChartNeedsName: "يحتاج مخطط الخريطة الحرارية إلى اسم: أعطه aria-label أو aria-labelledby.",
+  heatmapChartLevel: (level) => `المستوى ${arCount.format(level)} من 4`,
+  heatmapChartAnnouncement: (weekday, date, contributions, level) =>
+    `${weekday}، ${date}: ${contributions}، ${level}`,
+  heatmapChartDateColumn: "التاريخ",
+  heatmapChartCountColumn: "المساهمات",
   dateBefore: (date) => `اختر تاريخًا في ${date} أو بعده.`,
   dateAfter: (date) => `اختر تاريخًا في ${date} أو قبله.`,
   timeBefore: (time) => `اختر وقتًا في ${time} أو بعده.`,

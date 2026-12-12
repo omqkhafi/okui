@@ -76,6 +76,8 @@ describe("registry items", () => {
         "ring-chart",
         "sankey-chart-core",
         "sankey-chart",
+        "heatmap-chart-core",
+        "heatmap-chart",
         "background",
         "chart-fills",
         "patterns",

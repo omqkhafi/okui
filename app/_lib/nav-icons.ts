@@ -76,6 +76,7 @@ import {
   UnfoldMoreIcon,
   UserCircleIcon,
   WaterfallDown01Icon,
+  GridViewIcon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 
@@ -146,6 +147,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/radial-chart": ChartRoseIcon,
   "/docs/components/ring-chart": ChartRingIcon,
   "/docs/components/sankey-chart": FlowConnectionIcon,
+  "/docs/components/heatmap-chart": GridViewIcon,
   // Feedback
   "/docs/components/skeleton": LayoutListIcon,
   "/docs/components/empty-state": InboxIcon,
