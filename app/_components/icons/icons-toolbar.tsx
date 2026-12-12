@@ -6,13 +6,16 @@ import { ColorPicker } from "@/components/okui/color-picker";
 import { Icon } from "@/components/okui/icon";
 import { InputClear, InputGroup, InputGroupAddon, InputGroupInput } from "@/components/okui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/okui/popover";
-import { Segmented } from "@/components/okui/segmented";
+import { Segmented, SegmentedItem } from "@/components/okui/segmented";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
 import { Slider } from "@/components/okui/slider";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import type { IconFamily, IconVariant } from "@/lib/okui/icon-render";
 import { ICON_VARIANTS } from "@/lib/okui/icon-render";
+import { HomeIcon } from "@/lib/okui/icons/home";
 import { RefreshIcon } from "@/lib/okui/icons/refresh";
 import { SearchIcon } from "@/lib/okui/icons/search";
+import { SquareIcon } from "@/lib/okui/icons/square";
 
 import {
   DEFAULT_VIEW,
@@ -23,6 +26,7 @@ import {
   hexColor,
   type IconsView,
 } from "../../_lib/icons-view";
+import { fill } from "../../_lib/colors-page";
 import type { Locale } from "../../_lib/locale";
 import type { SiteMessages } from "../../_lib/messages";
 import { DockedBar } from "../layout/docked-bar";
@@ -96,28 +100,48 @@ function RangeControl({
   onChange: (value: number) => void;
 }) {
   return (
+    // The slider fills its box: a width on the slider itself would lose to its own classes.
     <div className="icons-range">
-      <span aria-hidden="true">{label}</span>
-      {/* The slider fills its box: a width on the slider itself would lose to its own classes. */}
-      <div className="icons-slider">
-        <Slider
-          size="sm"
-          aria-label={label}
-          min={range.min}
-          max={range.max}
-          step={range.step}
-          value={value}
-          onValueChange={(next) => onChange(next as number)}
-        />
-      </div>
-      <output className="icons-range-value">{value}</output>
+      <Slider
+        variant="inline"
+        size="sm"
+        // As tall as the other controls of the bar, and round like them.
+        className="[--ok-radius-control:var(--ok-radius-control-sm)] [--ok-slider-track:var(--ok-control-sm)]"
+        label={label}
+        aria-label={label}
+        min={range.min}
+        max={range.max}
+        step={range.step}
+        value={value}
+        onValueChange={(next) => onChange(next as number)}
+      />
     </div>
+  );
+}
+
+/** A choice drawn as an icon, with its name in a tooltip. */
+function IconChoice({
+  value,
+  label,
+  children,
+}: {
+  value: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<SegmentedItem value={value} aria-label={label} className="px-2" />}>
+        {children}
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   );
 }
 
 /**
  * The controls, in a bar that stays under the site header on a wide screen: search and category,
- * then how the icons are drawn. A second color is offered only for the styles with a second tone.
+ * then how the icons are drawn. The search field says how many icons it looks in. A second color is offered only for the styles with a second tone.
  */
 export function IconsToolbar({
   view,
@@ -126,14 +150,17 @@ export function IconsToolbar({
   locale,
   m,
   status,
+  listed,
 }: {
   view: IconsView;
   change: ChangeView;
   categories: readonly CategoryName[];
   locale: Locale;
   m: IconsMessages;
-  /** How many icons are shown. */
+  /** How many icons are shown, for a screen reader. */
   status: string;
+  /** The number of icons the search looks in. */
+  listed: number;
 }) {
   const items = [
     { value: ALL, label: m.allCategories },
@@ -151,7 +178,7 @@ export function IconsToolbar({
           <InputGroupInput
             type="search"
             aria-label={m.search}
-            placeholder={m.searchPlaceholder}
+            placeholder={fill(m.searchPlaceholder, { count: listed })}
             value={view.query}
             maxLength={80}
             onValueChange={(query) => change({ query })}
@@ -170,25 +197,30 @@ export function IconsToolbar({
             <SelectContent />
           </Select>
         </div>
-        <p role="status" className="icons-count">
-          {status}
-        </p>
-      </div>
-      <div role="group" aria-label={m.style} className="icons-bar-row">
         <Segmented
           size="sm"
           aria-label={m.shape}
           value={view.family}
           onValueChange={(next) => next && change({ family: next as IconFamily })}
-          options={SHAPE_ORDER.map((family) => ({ value: family, label: m.shapes[family] }))}
-        />
+        >
+          {SHAPE_ORDER.map((family) => (
+            <IconChoice key={family} value={family} label={m.shapes[family]}>
+              <Icon icon={SquareIcon} family={family} />
+            </IconChoice>
+          ))}
+        </Segmented>
         <Segmented
           size="sm"
           aria-label={m.style}
           value={view.variant}
           onValueChange={(next) => next && change({ variant: next as IconVariant })}
-          options={ICON_VARIANTS.map((variant) => ({ value: variant, label: m.styles[variant] }))}
-        />
+        >
+          {ICON_VARIANTS.map((variant) => (
+            <IconChoice key={variant} value={variant} label={m.styles[variant]}>
+              <Icon icon={HomeIcon} family={view.family} variant={variant} />
+            </IconChoice>
+          ))}
+        </Segmented>
         <RangeControl
           label={m.size}
           value={view.size}
@@ -226,6 +258,9 @@ export function IconsToolbar({
           <Icon icon={RefreshIcon} />
           {m.reset}
         </Button>
+        <p role="status" className="sr-only">
+          {status}
+        </p>
       </div>
     </DockedBar>
   );

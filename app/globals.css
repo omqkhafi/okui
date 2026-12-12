@@ -3793,20 +3793,17 @@
     margin-inline: auto;
     padding-inline: var(--colors-gutter);
   }
-  .colors-header,
-  .icons-header {
+  .colors-header {
     display: grid;
     gap: 0.25rem;
     padding-block-end: 1rem;
   }
-  .colors-title,
-  .icons-title {
+  .colors-title {
     font-size: 1.125rem;
     font-weight: 650;
     line-height: 1.4;
   }
-  .colors-note,
-  .icons-note {
+  .colors-note {
     max-inline-size: 46rem;
     font-size: 0.75rem;
     line-height: 1.5;
@@ -4213,7 +4210,6 @@
     --icons-gutter: clamp(1rem, 3vw, 2.5rem);
     padding-block: 1.5rem 3rem;
   }
-  .icons-header,
   .icons-main,
   .icons-about {
     max-inline-size: 100rem;
@@ -4223,43 +4219,23 @@
   .docked-bar.icons-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.5rem;
   }
   .icons-bar-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 0.75rem;
+    gap: 0.5rem;
     min-inline-size: 0;
   }
   .icons-search {
-    flex: 1 1 14rem;
+    flex: 1 1 12rem;
     max-inline-size: 28rem;
   }
   .icons-category {
-    flex: 0 1 14rem;
-  }
-  .icons-count {
-    margin: 0;
-    margin-inline-start: auto;
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted-foreground);
+    flex: 0 1 11rem;
   }
   .icons-range {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-    white-space: nowrap;
-  }
-  .icons-slider {
-    inline-size: 6rem;
-  }
-  .icons-range-value {
-    min-inline-size: 2rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted-foreground);
+    inline-size: 9.5rem;
   }
   .icons-swatch {
     flex: none;
@@ -4320,11 +4296,6 @@
   }
   .icons-head h2 {
     margin: 0;
-    font-size: 1.125rem;
-    font-weight: 650;
-  }
-  .icons-head h3 {
-    margin: 0;
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--muted-foreground);
@@ -4346,12 +4317,9 @@
   .icons-button {
     display: flex;
     flex: 1;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.625rem;
     min-inline-size: 0;
-    padding: 0.5rem 0.25rem;
     border: 1px solid var(--border);
     border-radius: var(--ok-radius-surface);
     background: var(--card);
@@ -4374,15 +4342,6 @@
     inline-size: var(--icons-size, 24px);
     block-size: var(--icons-size, 24px);
   }
-  .icons-name {
-    max-inline-size: 100%;
-    overflow: hidden;
-    font-size: 0.6875rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--muted-foreground);
-  }
-
   @media (min-width: 64rem) {
     .icons-main {
       grid-template-columns: minmax(0, 1fr) 22rem;

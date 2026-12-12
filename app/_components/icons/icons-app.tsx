@@ -135,6 +135,7 @@ export function IconsApp({
         locale={locale}
         m={m}
         status={status}
+        listed={set ? count : total}
       />
       <div className="icons-main">
         <div className="icons-list" style={iconVars(view)}>

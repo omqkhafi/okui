@@ -177,7 +177,7 @@ describe("the choices in the address", () => {
 
   test("what is not valid is the default, and numbers are held in range", () => {
     const view = readView("?shape=round&style=x&size=900&stroke=abc&color=red&icon=../a");
-    expect(view).toEqual({ ...DEFAULT_VIEW, size: 64 });
+    expect(view).toEqual({ ...DEFAULT_VIEW, size: 48 });
   });
 });
 

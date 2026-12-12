@@ -17,10 +17,11 @@ import {
 } from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import type { IconFamily, IconVariant } from "@/lib/okui/icon-render";
 
 import { iconGroupName } from "../../_lib/icon-items";
-import { iconCount, iconData, type SetCategory, type SetIcon } from "../../_lib/icons-view";
+import { iconData, type SetCategory, type SetIcon } from "../../_lib/icons-view";
 import type { Locale } from "../../_lib/locale";
 import { fill } from "../../_lib/colors-page";
 import { INSTALL_COMMAND, installToken } from "../../_lib/site";
@@ -28,22 +29,16 @@ import { CopyButton } from "../copy-button";
 import type { IconsMessages } from "./icons-toolbar";
 
 const GAP = 8;
-const CATEGORY_HEIGHT = 56;
 const GROUP_HEIGHT = 44;
 /** How far above and below the screen rows are kept, in pixels. */
 const OVERSCAN = 400;
 
-type Head = {
-  kind: "category" | "group";
-  key: string;
-  title: string;
-  count: number;
-  /** The subcategory whose install command the row copies. */
-  install?: string;
-};
-type Row = Head | { kind: "icons"; key: string; names: string[] };
+type Row =
+  /** The heading of a group, which also installs it. */
+  | { kind: "group"; key: string; title: string; count: number; group: string }
+  | { kind: "icons"; key: string; names: string[] };
 
-/** The rows of the grid: a heading for each category, one for each of its groups, then the icons. */
+/** The rows of the grid: a heading for each group of icons, then the icons. */
 export function gridRows(
   categories: readonly SetCategory[],
   columns: number,
@@ -51,26 +46,14 @@ export function gridRows(
 ): Row[] {
   const rows: Row[] = [];
   for (const category of categories) {
-    const [first] = category.subcategories;
-    // A category of one group needs no second heading: its own row installs the group.
-    const only = category.subcategories.length === 1 ? first : undefined;
-    rows.push({
-      kind: "category",
-      key: category.id,
-      title: category.name[locale],
-      count: iconCount([category]),
-      install: only?.id,
-    });
     for (const sub of category.subcategories) {
-      if (!only) {
-        rows.push({
-          kind: "group",
-          key: `${category.id}/${sub.id}`,
-          title: sub.name[locale],
-          count: sub.icons.length,
-          install: sub.id,
-        });
-      }
+      rows.push({
+        kind: "group",
+        key: `${category.id}/${sub.id}`,
+        title: sub.name[locale],
+        count: sub.icons.length,
+        group: sub.id,
+      });
       for (let at = 0; at < sub.icons.length; at += columns) {
         rows.push({
           kind: "icons",
@@ -114,23 +97,31 @@ const Cell = memo(function Cell({
 }) {
   return (
     <div role="gridcell" aria-selected={selected} className="icons-cell">
-      <button
-        type="button"
-        data-icon={name}
-        tabIndex={active ? 0 : -1}
-        onClick={() => pick(name)}
-        className="icons-button ok-focus-ring ok-hover"
-      >
-        <Icon
-          icon={iconData(name, icon)}
-          family={family}
-          variant={variant}
-          className="icons-glyph"
-        />
-        <span dir="ltr" className="icons-name">
-          {name}
-        </span>
-      </button>
+      {/* The name is in the tooltip: on hover, and at once when the keys reach the icon. */}
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <button
+              type="button"
+              aria-label={name}
+              data-icon={name}
+              tabIndex={active ? 0 : -1}
+              onClick={() => pick(name)}
+              className="icons-button ok-focus-ring ok-hover"
+            />
+          }
+        >
+          <Icon
+            icon={iconData(name, icon)}
+            family={family}
+            variant={variant}
+            className="icons-glyph"
+          />
+        </TooltipTrigger>
+        <TooltipContent>
+          <span dir="ltr">{name}</span>
+        </TooltipContent>
+      </Tooltip>
     </div>
   );
 });
@@ -162,9 +153,9 @@ export const IconsGrid = memo(function IconsGrid({
   const [active, setActive] = useState("");
   const focusNext = useRef(false);
 
-  const cellWidth = Math.max(96, size + 48);
-  const cellHeight = Math.max(92, size + 60);
-  const columns = width ? Math.max(2, Math.floor((width + GAP) / (cellWidth + GAP))) : 0;
+  // Square tiles: an icon and the room around it.
+  const cell = Math.max(72, size + 40);
+  const columns = width ? Math.max(2, Math.floor((width + GAP) / (cell + GAP))) : 0;
 
   const rows = useMemo(
     () => (columns ? gridRows(categories, columns, locale) : []),
@@ -174,16 +165,11 @@ export const IconsGrid = memo(function IconsGrid({
     let at = 0;
     const starts = rows.map((row) => {
       const start = at;
-      at +=
-        row.kind === "icons"
-          ? cellHeight + GAP
-          : row.kind === "category"
-            ? CATEGORY_HEIGHT
-            : GROUP_HEIGHT;
+      at += row.kind === "icons" ? cell + GAP : GROUP_HEIGHT;
       return start;
     });
     return { offsets: starts, total: at };
-  }, [rows, cellHeight]);
+  }, [rows, cell]);
   // The rows that hold icons, and where each icon is among them, for the keys.
   const { lines, places } = useMemo(() => {
     const held: { row: number; names: string[] }[] = [];
@@ -265,7 +251,7 @@ export const IconsGrid = memo(function IconsGrid({
         if (!next) return name!;
         return by > 0 ? next[0]! : next.at(-1)!;
       };
-      const page = Math.max(1, Math.floor(window.innerHeight / (cellHeight + GAP)) - 2);
+      const page = Math.max(1, Math.floor(window.innerHeight / (cell + GAP)) - 2);
       let to: string;
       if (event.key === "ArrowRight") to = step(rtl ? -1 : 1);
       else if (event.key === "ArrowLeft") to = step(rtl ? 1 : -1);
@@ -282,7 +268,7 @@ export const IconsGrid = memo(function IconsGrid({
       focusNext.current = true;
       setActive(to);
     },
-    [places, lines, cellHeight, columns],
+    [places, lines, cell, columns],
   );
 
   const choose = useCallback(
@@ -317,32 +303,25 @@ export const IconsGrid = memo(function IconsGrid({
           if (!row) return null;
           const at = { insetBlockStart: offsets[index] };
           if (row.kind !== "icons") {
-            const Title = row.kind === "category" ? "h2" : "h3";
             return (
               <div
                 key={row.key}
                 role="row"
                 aria-rowindex={index + 1}
                 className="icons-head"
-                data-level={row.kind}
-                style={{
-                  ...at,
-                  blockSize: row.kind === "category" ? CATEGORY_HEIGHT : GROUP_HEIGHT,
-                }}
+                style={{ ...at, blockSize: GROUP_HEIGHT }}
               >
                 <div role="gridcell" aria-colspan={columns}>
-                  <Title>
+                  <h2>
                     {row.title} <span className="icons-head-count">{row.count}</span>
-                  </Title>
-                  {row.install ? (
-                    <CopyButton
-                      text={`${INSTALL_COMMAND} ${installToken(iconGroupName(row.install))}`}
-                      label={fill(m.copyGroup, { group: row.title })}
-                      done={m.groupCopied}
-                      failed={m.copyFailed}
-                      className="size-8! min-h-8!"
-                    />
-                  ) : null}
+                  </h2>
+                  <CopyButton
+                    text={`${INSTALL_COMMAND} ${installToken(iconGroupName(row.group))}`}
+                    label={fill(m.copyGroup, { group: row.title })}
+                    done={m.groupCopied}
+                    failed={m.copyFailed}
+                    className="size-8! min-h-8!"
+                  />
                 </div>
               </div>
             );
@@ -355,7 +334,7 @@ export const IconsGrid = memo(function IconsGrid({
               className="icons-row"
               style={{
                 ...at,
-                blockSize: cellHeight,
+                blockSize: cell,
                 gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
               }}
             >

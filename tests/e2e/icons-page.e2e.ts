@@ -42,11 +42,11 @@ test.describe("the Icons page", () => {
     await page.getByRole("radio", { name: "Solid" }).check();
     const [size, stroke] = [
       page.getByRole("slider", { name: "Size" }),
-      page.getByRole("slider", { name: "Stroke width" }),
+      page.getByRole("slider", { name: "Stroke" }),
     ];
     await size.focus();
     await page.keyboard.press("End");
-    await expect(drawing(page, "arrow-up")).toHaveCSS("width", "64px");
+    await expect(drawing(page, "arrow-up")).toHaveCSS("width", "48px");
     await stroke.focus();
     await page.keyboard.press("End");
     await expect.poll(() => new URL(page.url()).searchParams.get("stroke")).toBe("2.5");
@@ -65,6 +65,18 @@ test.describe("the Icons page", () => {
     await expect(count(page)).toHaveText(/ of \d+ icons$/);
     await expect(page.locator(".icons-list h2")).toHaveCount(1);
     await expect.poll(() => new URL(page.url()).searchParams.get("category")).toBe("actions");
+  });
+
+  test("an icon's name is in a tooltip, on hover and on focus", async ({ page }) => {
+    await openIcons(page, "/en/icons");
+    await cell(page, "arrow-up").hover();
+    await expect(page.getByRole("tooltip")).toHaveText("arrow-up");
+    await cell(page, "arrow-down").focus();
+    await expect(page.getByRole("tooltip")).toHaveText("arrow-down");
+    // The shapes and styles are icons, named the same way, and the search says how many it holds.
+    await page.getByRole("radio", { name: "Solid" }).hover();
+    await expect(page.getByRole("tooltip")).toHaveText("Solid");
+    await expect(search(page)).toHaveAttribute("placeholder", /^Search \d+ icons$/);
   });
 
   test("an address brings the choices back", async ({ page }) => {

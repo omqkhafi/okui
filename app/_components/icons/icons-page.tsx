@@ -27,10 +27,8 @@ export function IconsPage({ locale }: { locale: Locale }) {
     <SiteFrame locale={locale} current={page.path}>
       <JsonLd data={pageJsonLd(page)} />
       <div className="icons-page">
-        <header className="icons-header">
-          <h1 className="icons-title ok-text">{page.title}</h1>
-          <p className="icons-note">{page.description}</p>
-        </header>
+        {/* The page starts at its controls: the title is for screen readers and search engines. */}
+        <h1 className="sr-only">{page.title}</h1>
         <IconsApp
           locale={locale}
           m={siteMessages[locale].iconsPage}
