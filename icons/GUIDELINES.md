@@ -78,12 +78,20 @@ Every `d` is absolute-start path data in grid units. Circles and rectangles are 
 | `b1`              | On a `shape`: in Bulk this body is solid, not faded. Use it for the small body that should carry the weight (a head, a wheel, a lid). Do not put `in` or `hole` details on a `b1` shape: they are invisible in Bulk. |
 | `only: "solid"`   | The layer exists only in Solid (a hole that would be noise as a line).                                                                                                                                               |
 | `only: "nosolid"` | The layer is dropped in Solid.                                                                                                                                                                                       |
+| `line`            | The same path, shortened, for when the layer is drawn only as a line. It exists on layers that run under a badge (see `cut`). An empty string means the layer is not drawn as a line at all.                         |
 
 ### Part fields
 
 - `twotone`: when the fade should split one outline into two arcs (heart, star, cloud, moon), list the two halves here. Twotone uses this list instead of the layers.
 - `lineOnly`: icons with no body (link, most arrows, currency signs). In Solid and Bulk they are drawn 1.5 × heavier instead of filled.
-- `cut`: a circle removed from the part so a badge on top has air around it. The radius is given for stroke 1.5.
+- `cut`: a circle that keeps air around a badge drawn on top. The radius is given for stroke 1.5. The circle cuts **fills only**. Lines are never cut by it: a layer that would cross the circle carries a `line` path that stops outside it, so the line ends with a real cap instead of a slanted cut.
+
+Rules for `line` (the generator applies them; follow them when you write one by hand):
+
+1. Remove every piece of the path whose centerline is closer than `r + 0.75` to the center of the cut. The cap then ends exactly on the circle.
+2. Keep exact sub-curves (a shorter line, arc or bezier), never a polyline.
+3. If less than 0.9 of a segment is left next to the cut, end at the joint before it.
+4. Drop a leftover piece shorter than 2 units. No detached slivers.
 
 ## 3. How the five styles are derived
 
@@ -97,9 +105,11 @@ Every `d` is absolute-start path data in grid units. Circles and rectangles are 
 | Solid   | `shape` layers filled and stroked; `in` layers cut out at `w`; `hole` layers cut out; `cross` cut out at `3w`; `out` and `cross` stroked on top                                                                                             | every layer stroked at `1.5w`                          |
 | Bulk    | `shape` layers filled at 40 %; `b1` shapes and `hole` layers filled at 100 %; `in`, `out`, `cross` stroked at `w`, plus the primary half of a `twotone` split when the part has one. A body with no detail at all gets its outline stroked. | `sec` layers at 40 %, the rest at 100 %, all at `1.5w` |
 
-`dot` layers are filled in every style. A `cut` circle grows and shrinks with the stroke: `r + (w − 1.5) / 2`.
+`dot` layers are filled in every style.
 
-`registry/okui/lib/icon-render.ts` is these rules as code. `reference/golden.json` holds a hash of its output for every icon, family and style at stroke 1.5; any other implementation must produce the same markup.
+Whenever a layer is drawn only as a line (everything in Stroke and Twotone, the outline in Duotone, `out` and `cross` in Solid, the strokes in Bulk, line-only icons), its `line` path is used when it has one. Whenever it is filled, `d` is used and the part's `cut` circle masks the fill. The `cut` circle grows and shrinks with the stroke: `r + (w − 1.5) / 2`.
+
+`reference/render.mjs` is these rules as code. `reference/golden.json` holds a hash of its output for every icon, family and style at stroke 1.5; any other implementation must produce the same markup.
 
 ## 4. Derived icons
 

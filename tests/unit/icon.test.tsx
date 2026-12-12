@@ -137,32 +137,37 @@ describe("Icon with OKUI data", () => {
     }
   });
 
-  test("a badge icon cuts its body around the badge in every style", () => {
-    for (const variant of ["stroke", "twotone", "duotone", "solid", "bulk"] as const) {
+  test("a badge cuts the fills of its body, and lines end before it instead", () => {
+    for (const variant of ["duotone", "solid", "bulk"] as const) {
       const markup = draw(AiSearchIcon, variant);
       expect(markup).toMatch(/<circle cx="18\.5" cy="5\.5" r="5\.85"/);
       expect(markup).toContain('<g mask="url(#');
     }
+    const [body] = AiSearchIcon.families.rounded;
+    const shortened = body!.layers.find((layer) => layer.line !== undefined)!;
+    for (const variant of ["stroke", "twotone"] as const) {
+      const markup = draw(AiSearchIcon, variant);
+      expect(markup).not.toContain("<mask ");
+      expect(markup).toContain(shortened.line!);
+      expect(markup).not.toContain(shortened.d);
+    }
   });
 
   test("the cut follows strokeWidth only when it is a prop", () => {
-    expect(html(<Icon icon={AiSearchIcon} family="rounded" strokeWidth={2.5} />)).toContain(
-      'r="6.35"',
-    );
+    const icon = <Icon icon={AiSearchIcon} family="rounded" variant="bulk" />;
     expect(
-      html(
-        <div style={{ "--ok-icon-stroke": 2.5 } as React.CSSProperties}>
-          <Icon icon={AiSearchIcon} family="rounded" />
-        </div>,
-      ),
+      html(<Icon icon={AiSearchIcon} family="rounded" variant="bulk" strokeWidth={2.5} />),
+    ).toContain('r="6.35"');
+    expect(
+      html(<div style={{ "--ok-icon-stroke": 2.5 } as React.CSSProperties}>{icon}</div>),
     ).toContain('r="5.85"');
   });
 
   test("mask ids are unique in a page and the same on every render", () => {
     const page = (
       <>
-        <Icon icon={AiSearchIcon} />
-        <Icon icon={AiSearchIcon} />
+        <Icon icon={AiSearchIcon} variant="bulk" />
+        <Icon icon={AiSearchIcon} variant="bulk" />
       </>
     );
     const markup = html(page);

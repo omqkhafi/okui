@@ -17,15 +17,17 @@ export type IconLayer = {
   /** A body that stays solid in Bulk. */
   b1?: boolean;
   only?: "solid" | "nosolid";
+  /** `d` shortened so it ends before a badge, for when the layer is only stroked. */
+  line?: string;
 };
 
 export type IconPart = {
   layers: readonly IconLayer[];
   /** A different split for Twotone. */
-  twotone?: readonly { d: string; sec?: boolean }[];
+  twotone?: readonly { d: string; sec?: boolean; line?: string }[];
   /** There is no body to fill: Solid and Bulk draw the lines heavier. */
   lineOnly?: boolean;
-  /** A circle cut out of this part for a badge on top: cx, cy and the radius at stroke 1.5. */
+  /** A circle cut out of the fills of this part for a badge on top: cx, cy and the radius at stroke 1.5. */
   cut?: readonly number[];
 };
 
@@ -86,11 +88,20 @@ function attributes(marks: readonly IconMark[]): string {
   return style.length ? `${out} style="${style.join(";")}"` : out;
 }
 
+type Drawing = { d: string; line?: string };
+
 // One tone layer is one compound path, so overlaps inside a layer never darken.
-function one(layers: readonly { d: string }[], ...marks: IconMark[]): string {
-  if (layers.length === 0) return "";
-  return `<path d="${layers.map((layer) => layer.d).join("")}"${attributes(marks)}/>`;
+function path(d: string, marks: readonly IconMark[]): string {
+  return d ? `<path d="${d}"${attributes(marks)}/>` : "";
 }
+
+/** The layers as they are filled, or cut out of a fill: their whole path. */
+const filled = (layers: readonly Drawing[], ...marks: IconMark[]) =>
+  path(layers.map((layer) => layer.d).join(""), marks);
+
+/** The layers as they are stroked: `line` where a layer has one, which ends before a badge. */
+const stroked = (layers: readonly Drawing[], ...marks: IconMark[]) =>
+  path(layers.map((layer) => layer.line ?? layer.d).join(""), marks);
 
 const mask = (id: string, content: string) =>
   `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">${MASK_KEEP}${content}</mask>`;
@@ -103,7 +114,7 @@ function renderPart(
   id: string,
 ): string {
   const all = part.layers.filter((layer) => layer.role !== "dot");
-  const dots = one(
+  const dots = filled(
     part.layers.filter((layer) => layer.role === "dot"),
     FILL,
   );
@@ -116,76 +127,75 @@ function renderPart(
     (...roles: IconLayer["role"][]) =>
     (layer: IconLayer) =>
       roles.includes(layer.role);
-  let out: string;
+  let fills = ""; // everything that is filled: the badge circle cuts it
+  let lines = ""; // everything that is only stroked: already shortened in the source
 
   if (variant === "stroke") {
-    out = one(visible);
+    lines = stroked(visible);
   } else if (variant === "twotone" || (variant === "duotone" && part.lineOnly)) {
     const source = split ?? visible;
-    out =
-      one(
+    lines =
+      stroked(
         source.filter((layer) => layer.sec),
         secondary,
-      ) + one(source.filter((layer) => !layer.sec));
+      ) + stroked(source.filter((layer) => !layer.sec));
   } else if (variant === "duotone") {
-    out =
-      one(visible.filter(is("shape")), FILL, NO_STROKE, paint.tone(TONE.duotoneFill)) +
-      one(visible);
+    fills = filled(visible.filter(is("shape")), FILL, NO_STROKE, paint.tone(TONE.duotoneFill));
+    lines = stroked(visible);
   } else if (part.lineOnly) {
     const heavy = paint.width(WIDTH.lineOnlyHeavy);
-    out =
+    lines =
       variant === "solid"
-        ? one(visible, heavy)
-        : one(
+        ? stroked(visible, heavy)
+        : stroked(
             visible.filter((layer) => layer.sec),
             heavy,
             secondary,
           ) +
-          one(
+          stroked(
             visible.filter((layer) => !layer.sec),
             heavy,
           );
   } else if (variant === "solid") {
     const inSolid = (layer: IconLayer) => !layer.only || layer.only === "solid";
-    const lines = all.filter((layer) => layer.role === "in" && inSolid(layer));
+    const inner = all.filter((layer) => layer.role === "in" && inSolid(layer));
     const holes = all.filter((layer) => layer.role === "hole" && inSolid(layer));
     const cross = visible.filter(is("cross"));
-    const shapes = one(visible.filter(is("shape")), FILL);
-    const outs = one(visible.filter(is("out", "cross")));
-    if (lines.length + holes.length + cross.length === 0) {
-      out = shapes + outs;
+    const shapes = filled(visible.filter(is("shape")), FILL);
+    lines = stroked(visible.filter(is("out", "cross")));
+    if (inner.length + holes.length + cross.length === 0) {
+      fills = shapes;
     } else {
       const cuts =
-        one(lines, { attr: 'stroke="#000"' }) +
-        one(cross, { attr: 'stroke="#000"' }, paint.width(WIDTH.crossCut)) +
-        one(holes, { attr: 'fill="#000"' }, NO_STROKE);
-      out = `${mask(id, cuts)}<g mask="url(#${id})">${shapes}</g>${outs}`;
+        filled(inner, { attr: 'stroke="#000"' }) +
+        filled(cross, { attr: 'stroke="#000"' }, paint.width(WIDTH.crossCut)) +
+        filled(holes, { attr: 'fill="#000"' }, NO_STROKE);
+      fills = `${mask(id, cuts)}<g mask="url(#${id})">${shapes}</g>`;
     }
   } else {
     // bulk
     const strong = (layer: IconLayer) =>
       (layer.role === "shape" && layer.b1 === true) || layer.role === "hole";
-    out =
-      one(
+    fills =
+      filled(
         visible.filter((layer) => layer.role === "shape" && !layer.b1),
         FILL,
         secondary,
-      ) + one(visible.filter(strong), FILL);
-    let strokes: readonly { d: string }[] = visible.filter(is("in", "out", "cross"));
+      ) + filled(visible.filter(strong), FILL);
+    let strokes: readonly Drawing[] = visible.filter(is("in", "out", "cross"));
     if (split) strokes = strokes.concat(split.filter((layer) => !layer.sec));
     if (!visible.some(strong) && strokes.length === 0) strokes = visible.filter(is("shape"));
-    out += one(strokes);
+    lines = stroked(strokes);
   }
-  out += dots;
 
-  if (part.cut) {
+  if (part.cut && fills) {
     // The gap around a badge stays the same when the stroke changes.
     const [cx = 0, cy = 0, r = 0] = part.cut;
     const radius = r + (strokeWidth - DEFAULT_STROKE) / 2;
     const hole = `<circle cx="${formatNumber(cx)}" cy="${formatNumber(cy)}" r="${formatNumber(radius)}" fill="#000" stroke="none"/>`;
-    out = `${mask(`${id}c`, hole)}<g mask="url(#${id}c)">${out}</g>`;
+    fills = `${mask(`${id}c`, hole)}<g mask="url(#${id}c)">${fills}</g>`;
   }
-  return out;
+  return fills + lines + dots;
 }
 
 export type RenderIconOptions = {
