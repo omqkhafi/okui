@@ -3106,6 +3106,46 @@
       ]
     },
     {
+      "name": "sunburst-chart-core",
+      "type": "registry:lib",
+      "title": "Sunburst chart core",
+      "description": "The layout math of a Sunburst chart with no DOM: a tree as arcs, the rings under a focused node and the morph between two of them, how far a hover grows a path of segments, the delays of the reveal and the keyboard model that moves over the tree.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "files": [
+        {
+          "path": "registry/okui/lib/sunburst-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/sunburst-core.ts"
+        }
+      ]
+    },
+    {
+      "name": "sunburst-chart",
+      "type": "registry:component",
+      "title": "Sunburst chart",
+      "description": "A tree as rings, such as revenue by line and product or a folder by size. A click on a segment zooms into it with a morph, the hub and a breadcrumb zoom out, a hover grows the path to a segment and dims the rest, and the rings sweep in one after another. One tab stop moved with the arrow keys over the tree, a data table for screen readers and a mirror image in an Arabic page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/breadcrumb",
+        "@okui/chart-core",
+        "@okui/polar-core",
+        "@okui/sunburst-chart-core"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/sunburst-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/sunburst-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "heatmap",
       "type": "registry:component",
       "title": "Heatmap",

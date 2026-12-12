@@ -80,6 +80,8 @@ describe("registry items", () => {
         "funnel-chart",
         "heatmap-chart-core",
         "heatmap-chart",
+        "sunburst-chart-core",
+        "sunburst-chart",
         "background",
         "chart-fills",
         "patterns",

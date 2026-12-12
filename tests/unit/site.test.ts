@@ -353,6 +353,7 @@ describe("navigation and search", () => {
         "/docs/components/sankey-chart",
         "/docs/components/funnel-chart",
         "/docs/components/heatmap-chart",
+        "/docs/components/sunburst-chart",
         "/docs/components/alert",
         "/docs/components/skeleton",
         "/docs/components/empty-state",

@@ -35,6 +35,7 @@ import {
   ChartAreaIcon,
   ChartLineData01Icon,
   ChartRingIcon,
+  HierarchyCircle01Icon,
   ChartRoseIcon,
   Grid02Icon,
   ImageCropIcon,
@@ -150,6 +151,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/sankey-chart": FlowConnectionIcon,
   "/docs/components/funnel-chart": FunnelIcon,
   "/docs/components/heatmap-chart": GridViewIcon,
+  "/docs/components/sunburst-chart": HierarchyCircle01Icon,
   // Feedback
   "/docs/components/skeleton": LayoutListIcon,
   "/docs/components/empty-state": InboxIcon,
