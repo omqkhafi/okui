@@ -3,11 +3,15 @@
 import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
-import { Matrix, type MatrixCell, type MatrixRow } from "@/components/okui/matrix";
+import {
+  MatrixChart,
+  type MatrixChartCell,
+  type MatrixChartRow,
+} from "@/components/okui/matrix-chart";
 import { useEffect } from "react"; // @outcome
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-const returns: MatrixRow[] = [
+const returns: MatrixChartRow[] = [
   {
     id: "2021",
     label: "2021",
@@ -41,7 +45,7 @@ const returns: MatrixRow[] = [
 ];
 
 export default function MatrixControlledExample() {
-  const [value, setValue] = useState<MatrixCell | null>({ row: "2022", column: 8 });
+  const [value, setValue] = useState<MatrixChartCell | null>({ row: "2022", column: 8 });
   const outcome = useOutcome(); // @outcome
   useEffect(() => outcome(value), [value, outcome]); // @outcome
   return (
@@ -54,7 +58,7 @@ export default function MatrixControlledExample() {
           Clear
         </Button>
       </div>
-      <Matrix
+      <MatrixChart
         rows={returns}
         selectable
         value={value}

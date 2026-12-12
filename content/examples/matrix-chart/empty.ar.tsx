@@ -1,6 +1,6 @@
-import { Matrix, type MatrixRow } from "@/components/okui/matrix";
+import { MatrixChart, type MatrixChartRow } from "@/components/okui/matrix-chart";
 
-const rows: MatrixRow[] = [
+const rows: MatrixChartRow[] = [
   {
     id: "2024",
     label: "2024",
@@ -15,5 +15,5 @@ const rows: MatrixRow[] = [
 
 // A missing value is an empty cell, and a screen reader says there is no data.
 export default function MatrixEmptyExample() {
-  return <Matrix rows={rows} aria-label="التغير الشهري" />;
+  return <MatrixChart rows={rows} aria-label="التغير الشهري" />;
 }

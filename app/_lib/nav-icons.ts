@@ -144,7 +144,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/countdown": Timer02Icon,
   "/docs/components/timeline": TimelineListIcon,
   "/docs/components/heatmap": Grid02Icon,
-  "/docs/components/matrix": MatrixIcon,
+  "/docs/components/matrix-chart": MatrixIcon,
   "/docs/components/line-chart": ChartLineData01Icon,
   "/docs/components/area-chart": ChartAreaIcon,
   "/docs/components/bar-chart": ChartColumnIcon,

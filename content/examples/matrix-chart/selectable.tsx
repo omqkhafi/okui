@@ -1,7 +1,7 @@
-import { Matrix, type MatrixRow } from "@/components/okui/matrix";
+import { MatrixChart, type MatrixChartRow } from "@/components/okui/matrix-chart";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-const returns: MatrixRow[] = [
+const returns: MatrixChartRow[] = [
   {
     id: "2021",
     label: "2021",
@@ -39,7 +39,7 @@ const percent = (value: number) => `${value > 0 ? "+" : ""}${value}%`;
 export default function MatrixSelectableExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <Matrix
+    <MatrixChart
       onValueChange={outcome} // @outcome
       rows={returns}
       totalLabel="Year"

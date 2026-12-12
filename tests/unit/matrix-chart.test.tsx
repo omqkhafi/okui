@@ -3,24 +3,28 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { Matrix, type MatrixProps, type MatrixRow } from "../../registry/okui/components/matrix";
+import {
+  MatrixChart,
+  type MatrixChartProps,
+  type MatrixChartRow,
+} from "../../registry/okui/components/matrix-chart";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { ar, en } from "../../registry/okui/lib/messages";
 
-const source = readFileSync("registry/okui/components/matrix.tsx", "utf8");
+const source = readFileSync("registry/okui/components/matrix-chart.tsx", "utf8");
 
-const rows: MatrixRow[] = [
+const rows: MatrixChartRow[] = [
   { id: "2024", label: "2024", values: [1.5, -2, null, 4, 0, 3, 1, -1, 2, 5, -3, 1], total: 12 },
   { id: "2025", label: "2025", values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], total: -4 },
 ];
 
-describe("Matrix", () => {
-  const html = (props: Partial<MatrixProps> = {}) =>
-    renderToStaticMarkup(<Matrix rows={rows} aria-label="Returns" {...props} />);
+describe("Matrix Chart", () => {
+  const html = (props: Partial<MatrixChartProps> = {}) =>
+    renderToStaticMarkup(<MatrixChart rows={rows} aria-label="Returns" {...props} />);
 
   test("is a table with a header for each column and each row", () => {
     const out = html();
-    expect(out).toContain('data-slot="matrix"');
+    expect(out).toContain('data-slot="matrix-chart"');
     expect(out).toContain('aria-label="Returns"');
     // Twelve months and the column of the totals.
     expect(out.match(/scope="col"/g)).toHaveLength(13);
@@ -48,7 +52,7 @@ describe("Matrix", () => {
   test("takes its names from the language of the page", () => {
     const out = renderToStaticMarkup(
       <MessagesProvider lang="ar">
-        <Matrix rows={rows} aria-label="x" />
+        <MatrixChart rows={rows} aria-label="x" />
       </MessagesProvider>,
     );
     expect(out).toContain(ar.heatmapNoData);
@@ -73,7 +77,7 @@ describe("Matrix", () => {
 
   test("takes a shape, a gap, a tone and the variables of the pointer", () => {
     const out = renderToStaticMarkup(
-      <Matrix
+      <MatrixChart
         rows={rows}
         scale="sequential"
         tone="info"
@@ -92,7 +96,7 @@ describe("Matrix", () => {
   });
 
   test("can be loading", () => {
-    const out = renderToStaticMarkup(<Matrix rows={rows} loading aria-label="x" />);
+    const out = renderToStaticMarkup(<MatrixChart rows={rows} loading aria-label="x" />);
     expect(out).toContain('aria-busy="true"');
     expect(out).toContain("animate-pulse");
     expect(out).toContain(en.heatmapLoading);

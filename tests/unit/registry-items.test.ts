@@ -106,7 +106,7 @@ describe("registry items", () => {
         "chart-brush",
         "heat",
         "heatmap",
-        "matrix",
+        "matrix-chart",
         "icon",
         "input",
         "label",

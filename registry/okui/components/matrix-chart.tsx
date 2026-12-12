@@ -9,7 +9,7 @@ import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { heatColor, heatLevel, type HeatTone } from "@/lib/okui/heat";
 import { cn } from "@/lib/utils";
 
-type MatrixRow = {
+type MatrixChartRow = {
   /** Names the row in `value`. */
   id: string;
   /** What the row header shows: a year, a name. */
@@ -20,10 +20,10 @@ type MatrixRow = {
   total?: number | null;
 };
 
-type MatrixCell = { row: string; column: number };
+type MatrixChartCell = { row: string; column: number };
 
-type MatrixProps = {
-  rows: MatrixRow[];
+type MatrixChartProps = {
+  rows: MatrixChartRow[];
   /** The headers of the columns. They are the twelve months, narrow, in the language of the page by default. */
   columns?: string[];
   /** What a screen reader says for each column, in full. The months, written out, by default. */
@@ -60,9 +60,9 @@ type MatrixProps = {
   /** Makes the cells buttons, one of which can be chosen. */
   selectable?: boolean;
   /** The chosen cell. */
-  value?: MatrixCell | null;
-  defaultValue?: MatrixCell | null;
-  onValueChange?: (value: MatrixCell | null) => void;
+  value?: MatrixChartCell | null;
+  defaultValue?: MatrixChartCell | null;
+  onValueChange?: (value: MatrixChartCell | null) => void;
   /** The language of the month names and the numbers. It is the language of the page by default. */
   locale?: string;
   className?: string;
@@ -104,7 +104,7 @@ const matrixHeat = (
  * a total for the row, and the row and the column under the pointer stay clear while the rest dim.
  * Cells can be made buttons, one of which is chosen, moved between with the arrow keys.
  */
-function Matrix({
+function MatrixChart({
   rows,
   columns: columnsProp,
   columnNames: namesProp,
@@ -131,7 +131,7 @@ function Matrix({
   className,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
-}: MatrixProps) {
+}: MatrixChartProps) {
   const tone = toneProp ?? (scale === "diverging" ? "teal" : "accent");
   // The color of a figure written in the sign's own tone, for the totals and the label.
   const ink = (value: number) =>
@@ -144,9 +144,9 @@ function Matrix({
   const tag = locale ?? language;
   const emit = useFeedback();
 
-  const [ownValue, setOwnValue] = React.useState<MatrixCell | null>(defaultValue);
+  const [ownValue, setOwnValue] = React.useState<MatrixChartCell | null>(defaultValue);
   const chosen = valueProp !== undefined ? valueProp : ownValue;
-  const [hover, setHover] = React.useState<MatrixCell | null>(null);
+  const [hover, setHover] = React.useState<MatrixChartCell | null>(null);
   // Where the label sits: the middle of the cell, measured from the start edge of the heatmap.
   const [tip, setTip] = React.useState<{ x: number; y: number } | null>(null);
   const focus = hover ?? chosen;
@@ -184,7 +184,7 @@ function Matrix({
   const showFrom = showValues === true ? 0 : showValues === false ? Infinity : showValues;
 
   const table = React.useRef<HTMLTableElement | null>(null);
-  const reach = (row: MatrixRow, column: number) => {
+  const reach = (row: MatrixChartRow, column: number) => {
     const value = row.values[column];
     return value !== null && value !== undefined;
   };
@@ -198,7 +198,11 @@ function Matrix({
     return null;
   })();
 
-  function choose(cell: MatrixCell, pressed: boolean, source?: ReturnType<typeof feedbackSource>) {
+  function choose(
+    cell: MatrixChartCell,
+    pressed: boolean,
+    source?: ReturnType<typeof feedbackSource>,
+  ) {
     const next = pressed ? cell : null;
     setOwnValue(next);
     onValueChange?.(next);
@@ -256,7 +260,7 @@ function Matrix({
   const dimmed = (row: string, column: number) =>
     focus ? focus.row !== row && focus.column !== column : false;
 
-  function enter(cell: MatrixCell, element: HTMLElement) {
+  function enter(cell: MatrixChartCell, element: HTMLElement) {
     setHover(cell);
     const box = root.current;
     if (!tooltip || !box) return;
@@ -281,7 +285,7 @@ function Matrix({
   return (
     <div
       ref={root}
-      data-slot="matrix"
+      data-slot="matrix-chart"
       aria-busy={loading || undefined}
       className={cn("ok-text relative w-full text-foreground", className)}
       style={{ "--ok-scale": activeScale, "--ok-inactive": inactiveOpacity } as React.CSSProperties}
@@ -456,7 +460,7 @@ function Matrix({
       {tooltip && tip && hover && !loading ? (
         <div
           aria-hidden="true"
-          data-slot="matrix-tooltip"
+          data-slot="matrix-chart-tooltip"
           style={{ insetInlineStart: tip.x, top: tip.y - 8 }}
           className="pointer-events-none absolute z-20 flex w-0 -translate-y-full justify-center"
         >
@@ -480,5 +484,5 @@ function Matrix({
   );
 }
 
-export { Matrix };
-export type { MatrixCell, MatrixProps, MatrixRow };
+export { MatrixChart };
+export type { MatrixChartCell, MatrixChartProps, MatrixChartRow };

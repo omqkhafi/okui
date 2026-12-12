@@ -1,6 +1,6 @@
-import { Matrix, type MatrixRow } from "@/components/okui/matrix";
+import { MatrixChart, type MatrixChartRow } from "@/components/okui/matrix-chart";
 
-const returns: MatrixRow[] = [
+const returns: MatrixChartRow[] = [
   {
     id: "2021",
     label: "2021",
@@ -37,7 +37,7 @@ const percent = (value: number) => `${value > 0 ? "+" : ""}${value}%`;
 // Green above zero and red below it, as strong as the value is large. The last column is the year.
 export default function MatrixOverviewExample() {
   return (
-    <Matrix
+    <MatrixChart
       rows={returns}
       totalLabel="السنة"
       format={percent}

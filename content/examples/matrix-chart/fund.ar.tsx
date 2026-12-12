@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
-import { Matrix, type MatrixRow } from "@/components/okui/matrix";
+import { MatrixChart, type MatrixChartRow } from "@/components/okui/matrix-chart";
 
-const returns: MatrixRow[] = [
+const returns: MatrixChartRow[] = [
   {
     id: "2021",
     label: "2021",
@@ -44,7 +44,7 @@ export default function MatrixFundExample() {
         <CardDescription>التغير الشهري، والسنة في العمود الأخير.</CardDescription>
       </CardHeader>
       <CardContent>
-        <Matrix
+        <MatrixChart
           rows={returns}
           totalLabel="السنة"
           format={percent}

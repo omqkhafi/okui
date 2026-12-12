@@ -1,13 +1,13 @@
 ---
-title: المصفوفة
+title: مخطط المصفوفة
 description: المصفوفة تعرض القيم ألوانًا في شبكة صفوف وأعمدة كالشهور عبر السنوات أو الساعات عبر أيام الأسبوع، وتُظلَّل كل خلية بحجم قيمتها، مع مقياس يفرّق بين ما فوق الصفر وما تحته وقيم داخل الخلايا ومجموع لكل صف وخلايا تُختار بمفاتيح الأسهم.
 kind: component
 group: components
-order: 39
-category: display
+order: 39.4835
+category: charts
 status: beta
-item: matrix
-example: matrix/overview
+item: matrix-chart
+example: matrix-chart/overview
 related:
   - /docs/components/heatmap
   - /docs/components/card
@@ -25,9 +25,9 @@ related:
 </Callout>
 
 ```tsx
-import { Matrix } from "@/components/okui/matrix";
+import { MatrixChart } from "@/components/okui/matrix-chart";
 
-<Matrix
+<MatrixChart
   rows={[{ id: "2025", label: "2025", values: [1.2, -0.8, 3, 0.4], total: 6 }]}
   totalLabel="Year"
   aria-label="Monthly returns"
@@ -48,7 +48,7 @@ import { Matrix } from "@/components/okui/matrix";
 
 | Prop              | Type                                      | Default                             | Description                                                                                                                                    |
 | ----------------- | ----------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rows`            | `MatrixRow[]`                             | بلا                                 | الصفوف، لكل صف تسمية وقيمة لكل عمود.                                                                                                           |
+| `rows`            | `MatrixChartRow[]`                        | بلا                                 | الصفوف، لكل صف تسمية وقيمة لكل عمود.                                                                                                           |
 | `columns`         | `string[]`                                | الشهور                              | رؤوس الأعمدة. الشهور الاثنا عشر مختصرة بلغة الصفحة افتراضيًا.                                                                                   |
 | `columnNames`     | `string[]`                                | الشهور                              | ما يقوله قارئ الشاشة لكل عمود كاملًا. ويتبع `columns` إن أعطيتها.                                                                               |
 | `totalLabel`      | `string`                                  | بلا                                 | رأس العمود الأخير. ويُرسم إذا كان لأي صف `total`.                                                                                               |
@@ -76,7 +76,7 @@ import { Matrix } from "@/components/okui/matrix";
 
 </PropsTable>
 
-### MatrixRow {/* #api-row */}
+### MatrixChartRow {/* #api-row */}
 
 <PropsTable>
 
@@ -93,43 +93,43 @@ import { Matrix } from "@/components/okui/matrix";
 
 teal فوق الصفر وrose تحته، بقدر كِبَر القيمة. والعمود الأخير هو السنة. أشِر إلى خلية فتكبر، ويظهر فوقها ملصق بشهرها وسنتها وقيمتها، ويبقى صفها وعمودها واضحين وتخفت البقية، وتتحول رؤوسهما إلى لون النص.
 
-<ComponentPreview name="matrix/overview" />
+<ComponentPreview name="matrix-chart/overview" />
 
 ## القيم داخل الخلايا {/* #values */}
 
 `showValues` يكتب القيمة في خليتها: `true` لكل الخلايا، أو رقم لكتابة ما بلغه أو زاد فقط، فتبقى الشبكة هادئة وتتكلم القيم الكبيرة. و`formatCell` يكتبها بشكل يختلف عن المجاميع.
 
-<ComponentPreview name="matrix/values" />
+<ComponentPreview name="matrix-chart/values" />
 
 ## تدرّج بالحجم {/* #sequential */}
 
 حين لا يوجد ما يميّز بين ما فوق الصفر وما تحته، `scale="sequential"` يدرّج كل خلية بالحجم وحده بلون التمييز في سمتك. و`columns` تسمّي الأعمدة حين لا تكون شهورًا.
 
-<ComponentPreview name="matrix/sequential" />
+<ComponentPreview name="matrix-chart/sequential" />
 
 ## خلايا فارغة {/* #empty */}
 
 القيمة الناقصة خلية فارغة. لا تأخذ لونًا، ويقول قارئ الشاشة إنه لا توجد بيانات.
 
-<ComponentPreview name="matrix/empty" />
+<ComponentPreview name="matrix-chart/empty" />
 
 ## اختيار خلية {/* #selectable */}
 
 `selectable` يجعل الخلايا أزرارًا. يمكن اختيار واحدة، وضغطها مرة أخرى يمسح الاختيار. والشبكة نقطة Tab واحدة، وتنقل الأسهم بين الخلايا التي لها قيمة، وHome وEnd إلى طرفي الصف.
 
-<ComponentPreview name="matrix/selectable" />
+<ComponentPreview name="matrix-chart/selectable" />
 
 ## متحكَّم بها {/* #controlled */}
 
 احتفظ بالخلية المختارة في حالتك أنت بـ`value` و`onValueChange`. والخلية `{ row, column }`: معرّف الصف وفهرس العمود.
 
-<ComponentPreview name="matrix/controlled" />
+<ComponentPreview name="matrix-chart/controlled" />
 
 ## في السياق {/* #context */}
 
 في بطاقة، بعنوان يقول ما تعنيه الألوان.
 
-<ComponentPreview name="matrix/fund" />
+<ComponentPreview name="matrix-chart/fund" />
 
 ## إمكانية الوصول {/* #accessibility */}
 

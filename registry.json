@@ -3426,9 +3426,9 @@
       ]
     },
     {
-      "name": "matrix",
+      "name": "matrix-chart",
       "type": "registry:component",
-      "title": "Matrix",
+      "title": "Matrix Chart",
       "description": "A grid of rows and columns with a color for each cell, like months across years or hours across weekdays. Each cell is shaded by the size of its value, with a scale that tells above zero from below it, values in the cells, a total for each row, a loading state and cells that can be chosen with the arrow keys.",
       "meta": {
         "license": "Apache-2.0"
@@ -3437,7 +3437,7 @@
       "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/heat"],
       "files": [
         {
-          "path": "registry/okui/components/matrix.tsx",
+          "path": "registry/okui/components/matrix-chart.tsx",
           "type": "registry:component",
           "target": "components/okui/matrix.tsx"
         }

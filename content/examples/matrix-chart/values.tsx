@@ -1,6 +1,6 @@
-import { Matrix, type MatrixRow } from "@/components/okui/matrix";
+import { MatrixChart, type MatrixChartRow } from "@/components/okui/matrix-chart";
 
-const returns: MatrixRow[] = [
+const returns: MatrixChartRow[] = [
   {
     id: "2021",
     label: "2021",
@@ -34,5 +34,5 @@ const returns: MatrixRow[] = [
 ];
 
 export default function MatrixValuesExample() {
-  return <Matrix rows={returns} showValues aria-label="Monthly returns" />;
+  return <MatrixChart rows={returns} showValues aria-label="Monthly returns" />;
 }

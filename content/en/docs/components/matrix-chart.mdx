@@ -1,13 +1,13 @@
 ---
-title: Matrix
-description: A Matrix shows values as colors in a grid of rows and columns, like months across years or hours across weekdays, with each cell shaded by the size of its value, a scale that tells above zero from below it, values in the cells, a total for each row and cells that can be chosen with the arrow keys.
+title: Matrix Chart
+description: A Matrix Chart shows values as colors in a grid of rows and columns, like months across years or hours across weekdays, with each cell shaded by the size of its value, a scale that tells above zero from below it, values in the cells, a total for each row and cells that can be chosen with the arrow keys.
 kind: component
 group: components
-order: 39
-category: display
+order: 39.4835
+category: charts
 status: beta
-item: matrix
-example: matrix/overview
+item: matrix-chart
+example: matrix-chart/overview
 related:
   - /docs/components/heatmap
   - /docs/components/card
@@ -16,18 +16,18 @@ related:
 
 ## Usage {/* #usage */}
 
-A Matrix shows a value for each cell as a color, so patterns show before any number is read. It draws a grid of rows and columns: the months of a fund across the years, orders by weekday and week, a score by hour. The last column can hold a total for each row, and the row and the column under the pointer stay clear while the rest dim. Use it when the shape of the data matters more than each figure. For a year of days drawn as weeks, use a [Heatmap](/docs/components/heatmap). To show one figure, use a [Badge](/docs/components/badge) or text.
+A Matrix Chart shows a value for each cell as a color, so patterns show before any number is read. It draws a grid of rows and columns: the months of a fund across the years, orders by weekday and week, a score by hour. The last column can hold a total for each row, and the row and the column under the pointer stay clear while the rest dim. Use it when the shape of the data matters more than each figure. For a year of days drawn as weeks, use a [Heatmap](/docs/components/heatmap). To show one figure, use a [Badge](/docs/components/badge) or text.
 
-Installing Matrix also installs Foundation, Feedback and Heat, a small `lib/okui/heat.ts` that works out the colors, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `matrix.tsx`.
+Installing Matrix Chart also installs Foundation, Feedback and Heat, a small `lib/okui/heat.ts` that works out the colors, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `matrix.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.
 </Callout>
 
 ```tsx
-import { Matrix } from "@/components/okui/matrix";
+import { MatrixChart } from "@/components/okui/matrix-chart";
 
-<Matrix
+<MatrixChart
   rows={[{ id: "2025", label: "2025", values: [1.2, -0.8, 3, 0.4], total: 6 }]}
   totalLabel="Year"
   aria-label="Monthly returns"
@@ -40,15 +40,15 @@ Cells are shaded from the background of the page toward a mid tone of the color,
 
 ## API reference {/* #api */}
 
-### Matrix {/* #api-matrix */}
+### Matrix Chart {/* #api-matrix */}
 
-The props of Matrix.
+The props of Matrix Chart.
 
 <PropsTable>
 
 | Prop              | Type                                      | Default                              | Description                                                                                                                                        |
 | ----------------- | ----------------------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rows`            | `MatrixRow[]`                             | none                                 | The rows, each with a label and one value per column.                                                                                              |
+| `rows`            | `MatrixChartRow[]`                        | none                                 | The rows, each with a label and one value per column.                                                                                              |
 | `columns`         | `string[]`                                | the months                           | The headers of the columns. The twelve months, narrow, in the language of the page by default.                                                     |
 | `columnNames`     | `string[]`                                | the months                           | What a screen reader says for each column, in full. It follows `columns` when you give them.                                                       |
 | `totalLabel`      | `string`                                  | none                                 | The header of the last column. It is drawn when any row has a `total`.                                                                             |
@@ -76,7 +76,7 @@ The props of Matrix.
 
 </PropsTable>
 
-### MatrixRow {/* #api-row */}
+### MatrixChartRow {/* #api-row */}
 
 <PropsTable>
 
@@ -93,47 +93,47 @@ The props of Matrix.
 
 Teal above zero and rose below it, as strong as the value is large. The last column is the year. Point at a cell and it grows, a label above it gives its month, year and value, its row and column stay clear while the rest dim, and their headers turn to the text color.
 
-<ComponentPreview name="matrix/overview" />
+<ComponentPreview name="matrix-chart/overview" />
 
 ## Values in the cells {/* #values */}
 
 `showValues` writes the value in its cell: `true` for every cell, or a number to write only those at or above it, which keeps the grid quiet and lets the large values speak. `formatCell` writes it differently from the totals.
 
-<ComponentPreview name="matrix/values" />
+<ComponentPreview name="matrix-chart/values" />
 
 ## Shading by size {/* #sequential */}
 
 With nothing to tell apart above and below zero, `scale="sequential"` shades every cell by size alone, in the accent of your theme. `columns` names the columns when they are not months.
 
-<ComponentPreview name="matrix/sequential" />
+<ComponentPreview name="matrix-chart/sequential" />
 
 ## Empty cells {/* #empty */}
 
 A missing value is an empty cell. It takes no color, and a screen reader says there is no data.
 
-<ComponentPreview name="matrix/empty" />
+<ComponentPreview name="matrix-chart/empty" />
 
 ## Choosing a cell {/* #selectable */}
 
 `selectable` makes the cells buttons. One can be chosen, and pressing it again clears the choice. The grid is one Tab stop, and the arrow keys move between the cells that have a value, Home and End to the ends of the row.
 
-<ComponentPreview name="matrix/selectable" />
+<ComponentPreview name="matrix-chart/selectable" />
 
 ## Controlled {/* #controlled */}
 
 Hold the chosen cell in your own state with `value` and `onValueChange`. The cell is `{ row, column }`, the id of the row and the index of the column.
 
-<ComponentPreview name="matrix/controlled" />
+<ComponentPreview name="matrix-chart/controlled" />
 
 ## In context {/* #context */}
 
 In a card, with a title that says what the colors mean.
 
-<ComponentPreview name="matrix/fund" />
+<ComponentPreview name="matrix-chart/fund" />
 
 ## Accessibility {/* #accessibility */}
 
-- Matrix is a real table: the columns are headers with `scope="col"`, each row has a row header, and a screen reader moves through it cell by cell.
+- Matrix Chart is a real table: the columns are headers with `scope="col"`, each row has a row header, and a screen reader moves through it cell by cell.
 - Each cell is named by its row, its column and its value, "2021, January: +1.1%", or "No data" when it has none. Color is never the only mark.
 - When `selectable`, each cell is a toggle button with `aria-pressed`. The grid has one Tab stop, which is the chosen cell or the first with a value, and the arrow keys move between cells.
 - The dimming under the pointer is only a visual aid: nothing depends on it. It follows the keyboard focus too, and it does not animate for people who ask for less motion.
@@ -146,7 +146,7 @@ Nothing to set. In a right-to-left page the first column is on the right, the ro
 
 ## FAQ {/* #faq */}
 
-### What is a Matrix for? {/* #faq-1 */}
+### What is a Matrix Chart for? {/* #faq-1 */}
 
 For showing patterns in a grid of values, such as returns by month and year, activity by hour and weekday, or scores by team and week, where the color tells the shape of the data before any number is read.
 
@@ -166,6 +166,6 @@ Pass showValues. True writes every cell, and a number writes only the cells at o
 
 Pass selectable. The cells become buttons, one is chosen at a time, and onValueChange receives the row id and the column index.
 
-### Should I use a Matrix or a Heatmap? {/* #faq-6 */}
+### Should I use a Matrix Chart or a Heatmap? {/* #faq-6 */}
 
-Use a Heatmap for days: a year of activity drawn as weeks. Use a Matrix for any other grid of values, such as returns by month and year or activity by hour and weekday.
+Use a Heatmap for days: a year of activity drawn as weeks. Use a Matrix Chart for any other grid of values, such as returns by month and year or activity by hour and weekday.
