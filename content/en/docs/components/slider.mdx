@@ -135,8 +135,8 @@ A number picked along a rail. Drag the thumb, press the rail, or focus the thumb
 
 `variant` draws a slider in one of seven looks besides the default one. They keep the UI SDK slider underneath, so the value, the keys, the form, `format`, `controller` and the native input a screen reader adjusts work as in every look; only what is drawn, and how a thumb answers a hand, changes. Each section on this page has a tab for every look that takes its option. Under reduced motion every glide, bounce and lean is replaced by a plain move.
 
-- `inline`: `label` and the value sit inside the track, on a fill, and a thumb parts into two dots as it passes them. It has up to ten stops, spread evenly, and a release glides to the nearest. A drag reports values that keep to `step`; with a stop for every step, the thumb goes from stop to stop as it is dragged. `showTicks` draws a dot at each stop the text does not cover.
-- `stepped`: a bar thumb on a rounded track, a soft fill behind it and a dot for every step, up to fifty. The bar stretches while it is held and bounces when it lets go.
+- `inline`: `label` and the value sit inside the track, on a fill that ends at the thumb, and a thumb parts into two dots as it passes them. It has up to ten stops, spread evenly, and a release glides to the nearest. A drag reports values that keep to `step`; with a stop for every step, the thumb goes from stop to stop as it is dragged. `showTicks` draws a dot at each stop the text does not cover.
+- `stepped`: a bar thumb on a rounded track, a soft fill that ends at it and a dot for every step, up to fifty. The bar stretches while it is held and bounces when it lets go.
 - `fluid`: no thumb; the whole pill is the control. The fill glides behind a rounded cap and the text reads inverted wherever the fill has covered it. `label` is on the start side.
 - `wave`: `bars` bars (32, or 20 upright) that rise into a crest around the value and fall back as it passes. The unfilled bars keep the 3:1 contrast a graphic needs.
 - `bubble`: a thumb on a thin rail, and a bubble with the value that pops out on a grab, leans into the direction of the drag and squashes with its speed.

@@ -281,16 +281,48 @@ const BAR_THUMB = [
   "has-focus-visible:[outline:none] in-data-invalid:border-0",
   "not-data-disabled:not-data-readonly:hover:shadow-none",
   "not-data-disabled:not-data-readonly:data-dragging:scale-100 not-data-disabled:not-data-readonly:data-dragging:shadow-none",
+  // Narrow along the track, so the bar stands at the very ends of it.
+  "data-[orientation=horizontal]:h-(--ok-slider-bar) data-[orientation=vertical]:w-(--ok-slider-bar)",
 ].join(" ");
+
+// The stepped fill. The primitive sizes its indicator in shares of the box around it, while a thumb
+// inside the edges is centered on a shorter run, so the look gives the indicator a box inset to that
+// run and paints past it: to the far edge of each bar, and back to the start of the track.
+const STEP_FILL = cn(
+  "bg-transparent in-data-invalid:bg-transparent",
+  "before:absolute before:rounded-(--ok-radius-control) before:bg-primary/15 before:content-[''] in-data-invalid:before:bg-destructive/15",
+  "data-[orientation=horizontal]:before:inset-y-0 data-[orientation=vertical]:before:inset-x-0",
+  "data-[orientation=horizontal]:before:-end-0.5 data-[orientation=vertical]:before:-top-0.5",
+);
+/** The box of a stepped fill, and where its painting starts in it. */
+function stepFill(count: number, edge: boolean, vertical: boolean) {
+  return {
+    box: cn(
+      "pointer-events-none absolute",
+      !edge
+        ? "inset-0"
+        : vertical
+          ? "inset-x-0 inset-y-[calc(var(--ok-slider-thumb)/2)]"
+          : "inset-y-0 inset-x-[calc(var(--ok-slider-thumb)/2)]",
+    ),
+    // Half a bar back from the first of two thumbs, or else the start of the track.
+    from:
+      count > 1
+        ? "data-[orientation=horizontal]:before:-start-0.5 data-[orientation=vertical]:before:-bottom-0.5"
+        : edge
+          ? "data-[orientation=horizontal]:before:start-[calc(var(--ok-slider-thumb)/-2)] data-[orientation=vertical]:before:bottom-[calc(var(--ok-slider-thumb)/-2)]"
+          : "data-[orientation=horizontal]:before:start-0 data-[orientation=vertical]:before:bottom-0",
+  };
+}
 
 // The look's parts, by variant. Written out in full, since Tailwind finds classes by reading the
 // source.
 const LOOK = {
   stepped: {
     root: {
-      sm: "[--ok-slider-thumb:1.25rem] [--ok-slider-track:2.25rem]",
-      default: "[--ok-slider-thumb:1.5rem] [--ok-slider-track:2.5rem]",
-      lg: "[--ok-slider-thumb:1.75rem] [--ok-slider-track:3rem]",
+      sm: "[--ok-slider-thumb:0.5rem] [--ok-slider-bar:1.25rem] [--ok-slider-track:2.25rem]",
+      default: "[--ok-slider-thumb:0.5rem] [--ok-slider-bar:1.5rem] [--ok-slider-track:2.5rem]",
+      lg: "[--ok-slider-thumb:0.5rem] [--ok-slider-bar:1.75rem] [--ok-slider-track:3rem]",
     },
     control: cn(
       RING,
@@ -298,7 +330,7 @@ const LOOK = {
     ),
     track:
       "rounded-(--ok-radius-control) data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
-    indicator: "rounded-(--ok-radius-control) bg-primary/15 in-data-invalid:bg-destructive/15",
+    indicator: STEP_FILL,
     thumb: BAR_THUMB,
   },
   bubble: {
@@ -710,8 +742,9 @@ const fromStart = (rect: DOMRect, clientX: number, rtl: boolean) =>
 // glides to the nearest one. A range has two such thumbs and fills between them.
 
 const STOP_COUNT = 10;
-const HANDLE_START = 8;
-const HANDLE_END_INSET = 12;
+const HANDLE_START = 2;
+// The bar is 4 px wide, so both of its ends rest 2 px inside the track, where the fill ends too.
+const HANDLE_END_INSET = 6;
 const TEXT_INSET = 20;
 
 type Stop = { value: number; x: number };
@@ -908,8 +941,9 @@ function Inline({
 
   const first = handles[0]!;
   const final = handles[count - 1]!;
-  const fillStart = useTransform(first, (x) => (count > 1 ? x + 2 : 2));
-  const fillEnd = useTransform(final, (x) => (x >= endX ? width - 2 : x + 8));
+  // A thumb is the edge of the fill: it starts and ends on the far side of the 4 px bar.
+  const fillStart = useTransform(first, (x) => (count > 1 ? x : 2));
+  const fillEnd = useTransform(final, (x) => x + 4);
   const fillWidth = useTransform([fillStart, fillEnd], ([from, to]: number[]) =>
     Math.max(0, to! - from!),
   );
@@ -1026,7 +1060,8 @@ function Inline({
       </span>
       {handles.map((handle, index) => (
         <InlineHandle
-          key={index}
+          // Made again when the direction is learned: a handle at rest would keep the old side.
+          key={`${index}${sign}`}
           x={handle}
           sign={sign}
           labelBounds={labelBounds}
@@ -1390,6 +1425,7 @@ export {
   listOf,
   percentOf,
   snap,
+  stepFill,
   useFormatter,
   useLook,
 };

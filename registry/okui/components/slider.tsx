@@ -20,6 +20,7 @@ import {
   LookMotion,
   StepBar,
   StepDots,
+  stepFill,
   useFormatter,
   useLook,
 } from "@/components/okui/slider-styles";
@@ -416,6 +417,7 @@ function Slider<Value extends number | number[] = number | number[]>({
 
   const drawn = mode === "inline" || mode === "fluid" || mode === "wave" || mode === "ruler";
   const parts = mode === "default" ? null : LOOK[mode];
+  const fill = mode === "stepped" ? stepFill(count, alignment === "edge", vertical) : null;
   const slider = (
     <ScaleContext.Provider value={scale}>
       <FormatContext.Provider value={formatting}>
@@ -509,7 +511,13 @@ function Slider<Value extends number | number[] = number | number[]>({
                         edge={thumbAlignment === "edge"}
                       />
                     ) : null}
-                    <SliderIndicator className={parts?.indicator} />
+                    {fill ? (
+                      <span aria-hidden="true" className={fill.box}>
+                        <SliderIndicator className={cn(parts?.indicator, fill.from)} />
+                      </span>
+                    ) : (
+                      <SliderIndicator className={parts?.indicator} />
+                    )}
                     {Array.from({ length: count }, (_, index) => (
                       <SliderThumb
                         key={index}
