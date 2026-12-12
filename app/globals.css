@@ -4409,12 +4409,17 @@
       0 1px var(--icons-line),
       1px 1px var(--icons-line);
   }
-  /* Two units in from every side: the area the shapes of the set keep to. */
-  .icons-blueprint::before {
-    content: "";
+  .icons-keylines {
     position: absolute;
-    inset: calc(100% * 2 / 24);
-    border: 1px dashed color-mix(in oklab, var(--foreground) 24%, transparent);
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    fill: none;
+    stroke: color-mix(in oklab, var(--foreground) 22%, transparent);
+  }
+  /* One pixel whatever the size of the stage. */
+  .icons-keylines * {
+    vector-effect: non-scaling-stroke;
   }
   .icons-blueprint .icons-drawing {
     position: relative;
