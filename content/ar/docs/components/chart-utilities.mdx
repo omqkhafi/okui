@@ -1,0 +1,49 @@
+---
+title: أدوات المخططات
+nav: الأدوات
+description: أدوات المخططات هي الأجزاء التي تضيفها إلى مخطط OKUI، مثل المحاور والشبكة والتلميح ووسيلة الإيضاح والنطاقات ومناطق المرجع والعلامات وأداة تحديد المدى.
+kind: doc
+group: components
+category: charts
+order: 39.49
+status: beta
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/bar-chart
+---
+
+## نظرة عامة {/* #overview */}
+
+المخطط يرسم سلاسله. وكل ما حولها جزء تضيفه ابنًا للمخطط، فلا يحمل المخطط إلا ما يحتاجه. ولكل جزء أدناه صفحة بأمثلة حية.
+
+## الإطار والقراءة {/* #frame */}
+
+- [المحور الأفقي](/docs/components/chart-utilities/x-axis): العناوين أسفل مساحة الرسم.
+- [المحور الرأسي](/docs/components/chart-utilities/y-axis): عناوين القيم، في جهة واحدة أو في الجهتين.
+- [الشبكة](/docs/components/chart-utilities/grid): الخطوط خلف السلاسل.
+- [التلميح](/docs/components/chart-utilities/tooltip): الخط المتقاطع والنقاط واللوحة التي تتبع المؤشر ولوحة المفاتيح.
+- [وسيلة الإيضاح](/docs/components/chart-utilities/legend): أسماء السلاسل، مع القيم والتقدم.
+- [تحديد المدى](/docs/components/chart-utilities/brush): يختار الجزء المعروض من البيانات.
+
+## الطبقات {/* #overlays */}
+
+- [منطقة المرجع](/docs/components/chart-utilities/reference-area): مقطع مظلل من مساحة الرسم.
+- [النطاق](/docs/components/chart-utilities/band): المدى بين قيمتين، مثل نطاقات بولينجر.
+- [عطلة نهاية الأسبوع](/docs/components/chart-utilities/weekends): تظلل أيام العطلة.
+- [الموعد النهائي](/docs/components/chart-utilities/deadline): يعلم الوقت بعد تاريخ.
+- [خط الاتجاه](/docs/components/chart-utilities/trend-line): الخط المستقيم الأقرب إلى السلسلة.
+- [خط التوقع](/docs/components/chart-utilities/projection-line): توقع بعد آخر قيمة.
+- [العلامات](/docs/components/chart-utilities/markers): شارات عند تواريخ.
+- [وسم النقطة](/docs/components/chart-utilities/callout): عنوان مربوط بنقطة واحدة.
+
+## الأسطح {/* #surfaces */}
+
+- [الخلفية](/docs/components/chart-utilities/background): نقش خلف مساحة الرسم.
+- [النقوش](/docs/components/chart-utilities/patterns): تعبئة تميز السلاسل من غير لون.
+- [التنقيط](/docs/components/chart-utilities/dither): تعبئة من مربعات صغيرة.
+
+## أجزاء من صنعك {/* #own */}
+
+- [useChart](/docs/components/chart-utilities/use-chart): مقاييس المخطط وأبعاده وحالته، لجزء تكتبه.
+- [مؤشر خاص](/docs/components/chart-utilities/custom-indicator): مؤشر من صنعك بدل الخط المتقاطع والنقاط.

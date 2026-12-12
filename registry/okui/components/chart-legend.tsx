@@ -113,11 +113,8 @@ function ChartLegend({
   const isControlled = controlledHoveredIndex !== undefined;
   const hoveredIndex = isControlled ? controlledHoveredIndex : internalHoveredIndex;
   const setHoveredIndex = (index: number | null) => {
-    if (isControlled) {
-      onHoverChange?.(index);
-    } else {
-      setInternalHoveredIndex(index);
-    }
+    if (!isControlled) setInternalHoveredIndex(index);
+    onHoverChange?.(index);
   };
 
   const contextValue = {

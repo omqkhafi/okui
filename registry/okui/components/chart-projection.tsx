@@ -6,7 +6,7 @@ import * as React from "react";
 import { ChartPortal, useChart, useChartExtent } from "@/components/okui/chart";
 import { renderPatternPreset } from "@/components/okui/chart-patterns";
 import { Line, type LineProps } from "@/components/okui/line-chart";
-import { areaPath, DEFAULT_Y_AXIS_ID } from "@/lib/okui/chart-core";
+import { areaPath, DEFAULT_Y_AXIS_ID, resolveColor } from "@/lib/okui/chart-core";
 import type { PatternPresetId } from "@/lib/okui/chart-fills";
 import { useArmed, usePrefersReducedMotion } from "@/lib/okui/chart-motion";
 
@@ -54,7 +54,7 @@ function TerminalMarker({
   if (last < 0) return null;
   const x = positions[last] ?? 0;
   const y = scale(top[last]!);
-  const paint = color ?? series.color;
+  const paint = color ? resolveColor(color, 0) : series.color;
   return (
     <ChartPortal slot="series">
       <g
@@ -213,7 +213,8 @@ function ProjectionExtras({
     .map((x, index) => ({ x, value: top[index] ?? null }))
     .filter((row): row is { x: number; value: number } => row.value !== null);
   if (rows.length < 2) return null;
-  const paint = areaColor ?? color ?? series.color;
+  const own = areaColor ?? color;
+  const paint = own ? resolveColor(own, 0) : series.color;
   const points = rows.map((row) => ({ x: row.x, y: scale(row.value) }));
   const anchor = points[0]!;
   const end = points.at(-1)!;

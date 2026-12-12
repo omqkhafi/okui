@@ -1,0 +1,176 @@
+---
+title: Band
+description: "A Band is a shaded range between an upper and a lower value of each row of a chart, such as a minimum and a maximum or a confidence interval."
+kind: component
+group: components
+category: charts
+order: 8
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-band
+example: chart-band/band-overview
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+---
+
+## Usage {/* #usage */}
+
+`Band` fills the space between two keys of each row. Use it inside a `LineChart` or an `AreaChart`, before the lines, so they are drawn over it.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { Band } from "@/components/okui/chart-band";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Grid />
+  <Band upperKey="valueUpper" lowerKey="valueLower" label="Range" />
+  <Line dataKey="value" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+The y axis grows to hold both edges, with or without a `Line`. A `ChartTooltip` adds a row for each band, written as low to high under its `label`, with a dot on each edge. A row with no number at an edge is joined across, not broken. The band comes in from the start edge with the lines. When the data changes the axis glides to its new range, while the shape of the band changes at once.
+
+## Examples {/* #examples */}
+
+### Basic {/* #basic */}
+
+<ComponentPreview name="chart-band/band-overview" />
+
+### Range area {/* #range-area */}
+
+A band with no line is a range area: here the low and the high of each day. `zeroBased={false}` lets the y axis follow the values.
+
+<ComponentPreview name="chart-band/band-range" />
+
+### Range area and line {/* #range-and-line */}
+
+One band and one line for each series, in the same color. The `Legend` lists the lines, and `strokeWidth={0}` leaves the band without edges.
+
+<ComponentPreview name="chart-band/band-teams" />
+
+### Bollinger bands {/* #bollinger */}
+
+`withBollingerBands` adds the moving average of a series and a number of standard deviations either side of it. A second band with the same key for both edges draws the average as a dashed line.
+
+```tsx
+import { withBollingerBands } from "@/components/okui/chart-band";
+
+// Adds priceUpper, priceLower and priceMiddle to each row.
+const rows = withBollingerBands(data, "price", { period: 10, multiplier: 2 });
+```
+
+<ComponentPreview name="chart-band/band-bollinger" />
+
+### Fill types {/* #fill-types */}
+
+`fillType` is `solid`, a `gradient` from `fillOpacity` at the upper edge to `gradientToOpacity` at the lower, or a `pattern`.
+
+<ComponentPreview name="chart-band/band-fill-types" />
+
+### Gap between two lines {/* #gap-fill */}
+
+Point `upperKey` and `lowerKey` at two series and the band is the gap between them. `negativeFill` colors the stretches where the upper one falls below the lower one, and it works with every `fillType`.
+
+<ComponentPreview name="chart-band/band-gap" />
+
+### Faded edges {/* #faded-edges */}
+
+`fadeEdges` fades the fill and the edges out, and `fadeSize` sets the share of the width or the height each fade covers.
+
+<ComponentPreview name="chart-band/band-faded-edges" />
+
+### Edge strokes {/* #edge-strokes */}
+
+Both edges share `stroke`, `strokeWidth`, `strokeDasharray` and `strokeOpacity`. `upperStroke` and `lowerStroke` change one edge, and `false` hides it.
+
+<ComponentPreview name="chart-band/band-edge-strokes" />
+
+## API reference {/* #api */}
+
+### Band {/* #api-band */}
+
+<PropsTable>
+
+| Prop                 | Type                                 | Default                    | Description                                                        |
+| -------------------- | ------------------------------------ | -------------------------- | ------------------------------------------------------------------ |
+| `upperKey`           | `string`                             | required                   | The key of the upper edge in each row.                             |
+| `lowerKey`           | `string`                             | required                   | The key of the lower edge in each row.                             |
+| `yAxisId`            | `string`                             | `"start"`                  | The y axis the values are read on.                                 |
+| `curve`              | `CurveName \| CurveFactory`          | `"monotone"`               | The shape between rows. Match it to the curve of the lines.        |
+| `label`              | `string`                             | the lower and upper keys   | The name of the range in the tooltip.                              |
+| `showInTooltip`      | `boolean`                            | `true`                     | Lists the range in the tooltip and in what the keyboard announces. |
+| `fill`               | `string`                             | the color of the main line | The color of the band, and of its tooltip mark.                    |
+| `fillType`           | `"solid" \| "gradient" \| "pattern"` | `"solid"`                  | How the band is filled.                                            |
+| `fillOpacity`        | `number`                             | `0.15`                     | The opacity of a solid fill, or of a gradient at the upper edge.   |
+| `gradientToOpacity`  | `number`                             | `0`                        | The opacity of a gradient at the lower edge.                       |
+| `pattern`            | `PatternPresetId`                    | `"diagonal-up"`            | The preset of a `pattern` fill.                                    |
+| `patternColor`       | `string`                             | `fill`                     | The color of the pattern.                                          |
+| `patternScale`       | `number`                             | by preset                  | The size of the pattern tile.                                      |
+| `patternStrokeWidth` | `number`                             | by preset                  | The width of the lines of a line pattern.                          |
+| `patternOpacity`     | `number`                             | `1`                        | The opacity of a pattern fill, in place of `fillOpacity`.          |
+| `negativeFill`       | `string`                             | none                       | The fill where the upper value is below the lower one.             |
+| `stroke`             | `string`                             | `fill`                     | The color of both edges.                                           |
+| `strokeWidth`        | `number`                             | `1`                        | The width of both edges. `0` draws none.                           |
+| `strokeDasharray`    | `string`                             | solid                      | The dashes of both edges.                                          |
+| `strokeOpacity`      | `number`                             | `1`                        | The opacity of both edges.                                         |
+| `upperStroke`        | `BandEdgeStroke \| false`            | none                       | Options for the upper edge alone, or `false` for none.             |
+| `lowerStroke`        | `BandEdgeStroke \| false`            | none                       | Options for the lower edge alone, or `false` for none.             |
+| `fadeEdges`          | `BandFadeEdges`                      | `false`                    | Which sides fade out.                                              |
+| `fadeSize`           | `number`                             | `0.15`                     | The share of the width or height each fade covers, up to 0.5.      |
+| `className`          | `string`                             | none                       | A class for the group of shapes.                                   |
+
+</PropsTable>
+
+A field left out of `upperStroke` or `lowerStroke` takes the value the band has for both edges.
+
+```ts
+type BandEdgeStroke = {
+  stroke?: string;
+  strokeWidth?: number;
+  strokeDasharray?: string;
+  strokeOpacity?: number;
+};
+
+type BandFadeEdges =
+  | boolean
+  | "start"
+  | "end"
+  | "top"
+  | "bottom"
+  | { top?: boolean; end?: boolean; bottom?: boolean; start?: boolean };
+```
+
+`true` fades the start and the end. Name a side alone, or give an object for any mix of the four.
+
+### withBollingerBands {/* #api-bollinger */}
+
+`withBollingerBands(data, dataKey, options)` returns new rows and leaves yours as they were. It uses the population standard deviation. A value that is not a number is left out of its window, and a row whose window has fewer than `minPeriods` numbers gets `null` in all three keys.
+
+<PropsTable>
+
+| Option       | Type     | Default            | Description                                                                       |
+| ------------ | -------- | ------------------ | --------------------------------------------------------------------------------- |
+| `period`     | `number` | `20`               | How many rows the moving average takes.                                           |
+| `multiplier` | `number` | `2`                | Standard deviations above and below the average.                                  |
+| `deviations` | `number` | none               | Another name for `multiplier`.                                                    |
+| `minPeriods` | `number` | `period`           | The numbers a window needs before a row has a value. `1` starts at the first row. |
+| `upperKey`   | `string` | `${dataKey}Upper`  | The key written for the upper edge.                                               |
+| `lowerKey`   | `string` | `${dataKey}Lower`  | The key written for the lower edge.                                               |
+| `middleKey`  | `string` | `${dataKey}Middle` | The key written for the average.                                                  |
+
+</PropsTable>
+
+## Accessibility {/* #accessibility */}
+
+- The drawing is hidden from a screen reader. With a `ChartTooltip` or without one, each point the keyboard reaches is announced with the low and the high of the band, unless `showInTooltip` is `false`.
+- The hidden data table of a chart lists its series only, not the edges of a band. A chart that holds bands and no line has no table, so describe it in the chart's `description` or give the values near it.
+- Color is not the only mark: edges can be dashed, and a band can be filled with a pattern.
+
+## RTL {/* #rtl */}
+
+- The band follows the x axis, which runs from the right in a right-to-left page.
+- `fadeEdges` uses `start` and `end`, so a fade follows the reading direction. `top` and `bottom` stay as they are.

@@ -1,0 +1,152 @@
+---
+title: Dither
+description: "A dither is a chart fill made of small squares whose density changes across a shape, like a gradient that breaks into pixels."
+kind: component
+group: components
+category: charts
+order: 17
+status: beta
+parent: /docs/components/chart-utilities
+item: dither
+example: dither/dither-usage
+related:
+  - /docs/components/area-chart
+  - /docs/components/bar-chart
+  - /docs/components/pie-chart
+  - /docs/components/ring-chart
+---
+
+## Usage {/* #usage */}
+
+A dither is a grid of square cells, each on or off as an ordered matrix decides. Dense regions read as solid color and sparse ones break into pixels.
+
+`Area` and the series of `BarChart` take `dither` themselves, with `true` or options; it comes with those charts. On an area it is dense under the line and thins toward the baseline, over a faint tint. On a bar it is solid at the value end and thins toward the base.
+
+```tsx
+import { Area, AreaChart } from "@/components/okui/area-chart";
+import { BarChart } from "@/components/okui/bar-chart";
+
+<AreaChart data={data} aria-label="Deployments">
+  <Area dataKey="deployments" dither />
+</AreaChart>;
+
+<BarChart
+  data={data}
+  x="month"
+  series={[{ key: "builds", dither: { cell: 2 } }]}
+  aria-label="Builds"
+/>;
+```
+
+For another `fill`, install this item and use `DitherPattern`. It renders an SVG pattern definition: give it an `id` and point a fill at `url(#id)`.
+
+```tsx
+import { DitherPattern } from "@/components/okui/chart-dither";
+
+<PieChart data={fills} aria-label="Functions">
+  <DitherPattern id="pie-dither" kind="radial" colors={["var(--chart-1)", "var(--chart-2)"]} />
+  {fills.map((item, index) => (
+    <PieSlice index={index} key={item.label} />
+  ))}
+</PieChart>;
+```
+
+`kind` sets how the density changes: `flat` is one tone, `linear` runs across a frame, `radial` from the center out, for pies and donuts, and `angular` round the circle, for rings. With `colors` there is one pattern for each color, with ids `pie-dither-0`, `pie-dither-1` and so on.
+
+A `PieChart` gives a `radial` or `angular` dither its radius, inner radius and start angle. A `RingChart` does not, so pass `radius` and `startAngle` there, as the rings example does. In a `LineChart` or an `AreaChart`, put the definition in a `ChartPortal`, as [Patterns](/docs/components/chart-utilities/patterns) shows. Ids are global to the document; build them with `useId()` when a chart can appear twice.
+
+## Examples {/* #examples */}
+
+### Stacked area {/* #stacked-area */}
+
+<ComponentPreview name="dither/dither-stacked-area" />
+
+### Stacked bars {/* #stacked-bars */}
+
+<ComponentPreview name="dither/dither-stacked-bars" />
+
+### Horizontal bars {/* #horizontal-bars */}
+
+<ComponentPreview name="dither/dither-horizontal-bars" />
+
+### Pie {/* #pie */}
+
+<ComponentPreview name="dither/dither-pie" />
+
+### Donut {/* #donut */}
+
+<ComponentPreview name="dither/dither-donut" />
+
+### Rings {/* #rings */}
+
+Each ring has a pattern of its own, with `span` set to its arc, so it fades in from the start and ends solid at its head.
+
+<ComponentPreview name="dither/dither-rings" />
+
+### Flat tones {/* #flat */}
+
+<ComponentPreview name="dither/dither-flat" />
+
+## API reference {/* #api */}
+
+### The dither option {/* #api-option */}
+
+The `dither` of an `Area` and of a `BarChart` series takes `true` or these.
+
+<PropsTable>
+
+| Option     | Type     | Default          | Description                                                                                 |
+| ---------- | -------- | ---------------- | ------------------------------------------------------------------------------------------- |
+| `color`    | `string` | the series color | The color of the cells.                                                                     |
+| `cell`     | `number` | `3`              | The pitch of a cell in pixels.                                                              |
+| `gap`      | `number` | `0`              | The space between cells in pixels.                                                          |
+| `gamma`    | `number` | `1`              | Above 1 thins the dither, below 1 thickens it.                                              |
+| `matrix`   | `4 \| 8` | `8`              | The size of the matrix: 8 ramps more smoothly, 4 is chunkier.                               |
+| `tint`     | `number` | `0.1`            | The opacity of the solid fill under the cells.                                              |
+| `relative` | `number` | `0.35`           | Area only. At 0 the density follows the height in the plot, at 1 the depth under the curve. |
+| `from`     | `number` | `1`              | Bar only. The density at the value end.                                                     |
+| `to`       | `number` | `0`              | Bar only. The density at the base.                                                          |
+
+</PropsTable>
+
+On a bar, `dither` takes the place of `pattern` and `gradient`, and only the `bar` variant has it.
+
+### DitherPattern {/* #api-dither-pattern */}
+
+<PropsTable>
+
+| Prop          | Type                                          | Default                                        | Description                                                   |
+| ------------- | --------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------- |
+| `id`          | `string`                                      | none                                           | The id of the pattern.                                        |
+| `kind`        | `"flat" \| "linear" \| "radial" \| "angular"` | `"linear"`                                     | How the density changes.                                      |
+| `color`       | `string`                                      | `var(--foreground)`                            | The color of the cells.                                       |
+| `colors`      | `string[]`                                    | none                                           | One pattern for each color.                                   |
+| `from`        | `number`                                      | `1` linear, `0` radial and angular, `0.5` flat | The density at the start of the ramp, or the tone of `flat`.  |
+| `to`          | `number`                                      | `0` linear, `1` radial and angular             | The density at the end.                                       |
+| `direction`   | `"down" \| "up" \| "right" \| "left"`         | `"down"`                                       | `linear`: the way the ramp runs. `down` is dense at the top.  |
+| `width`       | `number`                                      | `200`                                          | `linear`: the width of the frame the ramp runs across.        |
+| `height`      | `number`                                      | `200`                                          | `linear`: the height of that frame.                           |
+| `radius`      | `number`                                      | from `PieChart`, else `100`                    | `radial` and `angular`: the outer radius, around 0, 0.        |
+| `innerRadius` | `number`                                      | from `PieChart`, else `0`                      | `radial`: where the ramp starts.                              |
+| `startAngle`  | `number`                                      | from `PieChart`, else `0`                      | `angular`: radians clockwise from 12 o'clock.                 |
+| `span`        | `number`                                      | a full turn                                    | `angular`: the length of the ramp. Past it the fill is empty. |
+| `cell`        | `number`                                      | `3`                                            | The pitch of a cell in pixels.                                |
+| `gap`         | `number`                                      | `0`                                            | The space between cells.                                      |
+| `gamma`       | `number`                                      | `1`                                            | Above 1 thins, below 1 thickens.                              |
+| `matrix`      | `4 \| 8`                                      | `8`                                            | The size of the matrix.                                       |
+
+</PropsTable>
+
+Each pattern has `data-slot="dither-pattern"`.
+
+## Accessibility {/* #accessibility */}
+
+- A dither is decoration in a drawing that a screen reader skips. Keep a tooltip, a legend or labels for the values.
+- Sparse regions can fall under useful contrast. Keep the `tint` of an area or a bar, or raise it, when the shape must be read.
+- The cells of a chart are one SVG path, so a small `cell` on a large shape draws a great many squares. Keep it at 2 or more.
+
+## RTL {/* #rtl */}
+
+- The `dither` of an `Area` or a bar follows the chart: horizontal bars stay dense at their value end, which is on the left in a right-to-left page.
+- A `direction` of `left` or `right` on a `DitherPattern` is physical and does not turn with the page.
+- A pie chart mirrors its drawing, and its dither with it. A ring chart mirrors its arcs but not a dither, so turn an `angular` one yourself, as the rings example does in a right-to-left page.

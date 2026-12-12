@@ -1093,7 +1093,11 @@ function Chart(props: ChartProps) {
           values,
         );
         return point.notes.length > 0
-          ? `${said} ${formatters.list(point.notes.map((note) => note.title))}`
+          ? `${said} ${formatters.list(
+              point.notes.map((note) =>
+                note.description ? `${note.title} ${note.description}` : note.title,
+              ),
+            )}`
           : said;
       }
     }
@@ -1431,7 +1435,7 @@ function DataTable() {
 
 // --- Grid ------------------------------------------------------------------------------------------
 
-type XTick = { x: number; label: string; index?: number };
+type XTick = { x: number; label: string; index?: number; value?: XValue };
 
 /**
  * The places along the x axis to label and to draw a vertical line, as `{ x, label }`. `data`
@@ -1445,7 +1449,7 @@ function useXTicks(count?: number, mode?: "data" | "domain"): XTick[] {
     if (mode === "domain" && xScale && xKind !== "band") {
       return xScale.ticks(wanted).map((value) => {
         const original = value instanceof Date ? value : Number(value);
-        return { x: xScale(original as never), label: formatX(original, "tick") };
+        return { x: xScale(original as never), label: formatX(original, "tick"), value: original };
       });
     }
     return dataTickIndexes(data.length, wanted).map((index) => ({
@@ -1819,7 +1823,12 @@ function XAxis({
     <ChartPortal slot="html">
       <div aria-hidden="true" data-slot="chart-x-axis">
         {ticks.map((tick) => {
-          const text = tick.index === undefined ? tick.label : write(tick.index);
+          const text =
+            tick.index !== undefined
+              ? write(tick.index)
+              : format && tick.value !== undefined
+                ? format(tick.value)
+                : tick.label;
           return (
             <ChartAnchor
               key={`${tick.x}-${tick.label}`}
@@ -2165,7 +2174,7 @@ type ChartTooltipProps = {
   boxSpringConfig?: ChartSpring;
   /** The panel fades out when the pointer leaves. On by default; reduced motion skips it. */
   exit?: boolean;
-  /** The panel eases to its new size when what it holds changes. On by default; reduced motion skips it. */
+  /** The panel eases to its new size when what it holds changes. Off by default; reduced motion skips it. */
   animateSize?: boolean;
   /** Pixels between the top of the plot and the panel. By default the panel clears the markers when there are any. */
   topOffset?: number;
@@ -2437,7 +2446,7 @@ function TooltipBody({
   matchCrosshair = false,
   damping,
   boxSpringConfig,
-  animateSize = true,
+  animateSize = false,
   topOffset,
   className,
   panelStyle,

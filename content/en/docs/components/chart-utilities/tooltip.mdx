@@ -1,0 +1,260 @@
+---
+title: Tooltip
+description: "The Tooltip of an OKUI chart is the crosshair, the dots, the panel of values and the optional date pill that follow the active point of the pointer, a touch or the keyboard."
+kind: component
+group: components
+category: charts
+order: 4
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/tooltip-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/chart-utilities
+---
+
+## Usage {/* #usage */}
+
+`ChartTooltip` goes inside a chart built on the shared Chart shell, such as a [Line Chart](/docs/components/line-chart) or an [Area Chart](/docs/components/area-chart). It is part of `chart.tsx`. A [Bar Chart](/docs/components/bar-chart) draws its own tooltip, set by its `tooltip` prop.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Grid />
+  <Line dataKey="visits" label="Visits" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+It has four parts, and each is shown or hidden on its own:
+
+- The crosshair, a line down the plot at the active point (`showCrosshair`).
+- A dot with a soft ring on each series there (`showDots`). A series with no value at the point has no dot and no row.
+- The panel, with the x value on top and one row for each series.
+- The date pill on the x axis, off by default (`showDatePill`).
+
+For a line across the plot and the value on the y axis, add the [horizontal crosshair](#crosshair).
+
+## Examples {/* #examples */}
+
+### The crosshair and the panel {/* #example-panel */}
+
+#### Every part {/* #example-default */}
+
+<ComponentPreview name="chart/tooltip-default" />
+
+#### Solid crosshair {/* #example-solid */}
+
+<ComponentPreview name="chart/tooltip-solid-crosshair" />
+
+#### Crosshair fade {/* #example-fade */}
+
+`indicatorFadeEdges` fades the top, the bottom, both or neither, over `indicatorFadeLength` percent of the height.
+
+<ComponentPreview name="chart/tooltip-fade-crosshair" />
+
+#### Dashed crosshair {/* #example-dashed */}
+
+A dashed crosshair does not fade unless you set `indicatorFadeEdges`.
+
+<ComponentPreview name="chart/tooltip-dashed-crosshair" />
+
+#### Match the crosshair {/* #example-match */}
+
+The panel already moves with the crosshair when neither `damping` nor `boxSpringConfig` is set. `matchCrosshair` keeps it so even when `damping` is set.
+
+<ComponentPreview name="chart/tooltip-match-crosshair" />
+
+#### Panel damping {/* #example-damping */}
+
+`damping` makes the panel trail the crosshair.
+
+<ComponentPreview name="chart/tooltip-damping" />
+
+#### Crosshair and panel {/* #example-crosshair-only */}
+
+<ComponentPreview name="chart/tooltip-crosshair-only" />
+
+#### Panel only {/* #example-panel-only */}
+
+<ComponentPreview name="chart/tooltip-panel-only" />
+
+#### Your own rows {/* #example-rows */}
+
+`rows` returns a color, a label and a value for each row. A number is written by the chart's `formatValue`.
+
+<ComponentPreview name="chart/tooltip-rows" />
+
+#### On a bar chart {/* #example-bar */}
+
+A Bar Chart does not take `ChartTooltip`. Its own label shows the category and the series, `format` writes the values and `crosshair` draws a line through the active category.
+
+<ComponentPreview name="chart/tooltip-bar" />
+
+#### Your own panel {/* #example-content */}
+
+`content` replaces the whole panel, surface included. `ChartTooltipHeader` is the first line of the built-in one.
+
+<ComponentPreview name="chart/tooltip-content" />
+
+### The date pill {/* #example-date-pill */}
+
+The pill rides the x axis under the crosshair with the x value of the point, and [XAxis](/docs/components/chart-utilities/x-axis) hides the labels it covers.
+
+#### Without the pill {/* #example-pill-off */}
+
+<ComponentPreview name="chart/tooltip-pill-off" />
+
+#### No roll {/* #example-pill-static */}
+
+By default the words and digits that change roll into place. A chart of more than 60 rows always swaps the text.
+
+<ComponentPreview name="chart/tooltip-pill-static" />
+
+#### Restyle it {/* #example-pill-style */}
+
+Use `datePillClassName`, or `datePillStyle` for values a class cannot express.
+
+<ComponentPreview name="chart/tooltip-pill-style" />
+
+#### Velocity swell {/* #example-pill-velocity */}
+
+`datePillVelocity` also takes `{ scale, stretch, maxVelocity }`, by default 0.06, 0.08 and 1600 pixels a second. It is off for less motion and above 60 rows.
+
+<ComponentPreview name="chart/tooltip-pill-velocity" />
+
+#### Liquid glass {/* #example-pill-glass */}
+
+Chromium browsers bend what is behind the pill. Others show a frosted blur with the same highlights.
+
+<ComponentPreview name="chart/tooltip-pill-glass" />
+
+#### Your own text {/* #example-pill-labels */}
+
+`dateLabels` changes the pill only. To change the panel and the screen reader text too, set `formatX` on the chart.
+
+<ComponentPreview name="chart/tooltip-pill-labels" />
+
+#### Replace it {/* #example-pill-custom */}
+
+<ComponentPreview name="chart/tooltip-pill-custom" />
+
+### Horizontal crosshair {/* #crosshair */}
+
+`ChartCrosshair` adds a line across the plot at the pointer, with the value there in a pill on the y axis, and a line down on the nearest row. It is a part of its own, installed as `@okui/chart-crosshair`:
+
+<InstallBlock item="chart-crosshair" manual={false} />
+
+Put it beside a `ChartTooltip` with `showCrosshair={false}`, so only one line runs down the plot. The labels of the [Y axis](/docs/components/chart-utilities/y-axis) with the same id step aside for the pill.
+
+#### Rolling value {/* #example-crosshair-value */}
+
+<ComponentPreview name="chart/tooltip-crosshair-value" />
+
+#### On an end axis {/* #example-crosshair-price */}
+
+Give `yAxisId` the axis of the series. Leave `margin` on that side, as a value with cents is wider than a tick.
+
+<ComponentPreview name="chart/tooltip-crosshair-price" />
+
+## API reference {/* #api */}
+
+### ChartTooltip {/* #api-chart-tooltip */}
+
+<PropsTable>
+
+| Prop                  | Type                                            | Default                   | Description                                                                |
+| --------------------- | ----------------------------------------------- | ------------------------- | -------------------------------------------------------------------------- |
+| `showCrosshair`       | `boolean`                                       | `true`                    | The line down the plot at the active point.                                |
+| `showDots`            | `boolean`                                       | `true`                    | A dot on each series there.                                                |
+| `fadeCrosshair`       | `boolean`                                       | `true`                    | The crosshair fades at its ends. `indicatorFadeEdges` wins over it.        |
+| `indicatorFadeEdges`  | `"both" \| "top" \| "bottom" \| "none"`         | `"both"`                  | Which ends fade. `none` when `indicatorDasharray` is set.                  |
+| `indicatorFadeLength` | `number`                                        | `25`                      | The share of the height each fade takes, from 0 to 50.                     |
+| `indicatorColor`      | `string \| (point) => string`                   | the theme's strong border | The color of the crosshair.                                                |
+| `indicatorEndColor`   | `string`                                        | none                      | The color the crosshair ramps to at its bottom.                            |
+| `indicatorDasharray`  | `string`                                        | none                      | A dash pattern, such as `"6 4"`.                                           |
+| `indicatorEnd`        | `"plot" \| "point"`                             | `"plot"`                  | `point` stops the crosshair at the lowest dot.                             |
+| `dotVariant`          | `"dot" \| "ring"`                               | `"dot"`                   | A filled dot or an outlined ring.                                          |
+| `dotSize`             | `number`                                        | `4`                       | The radius of a dot, or half the side of a ring.                           |
+| `dotScale`            | `number`                                        | `1`                       | Multiplies `dotSize`.                                                      |
+| `showHalo`            | `boolean`                                       | `true`                    | A soft ring round each dot.                                                |
+| `dotHaloScale`        | `number`                                        | `2.25`                    | The radius of that ring as a multiple of the dot.                          |
+| `dotHaloOpacity`      | `number`                                        | `0.18`                    | Its opacity.                                                               |
+| `dotHaloBlur`         | `number`                                        | `0`                       | Blurs it into a glow, in pixels.                                           |
+| `dotRadiusFraction`   | `number`                                        | `0.25`                    | The corners of a `ring` as a share of its side: 0 is square, 0.5 a circle. |
+| `dotStrokeWidth`      | `number`                                        | 1.5 ring, 2 dot           | The width of a ring, or of the outline of a dot.                           |
+| `dotColor`            | `string \| (point, row) => string`              | the series color          | The fill of the dots.                                                      |
+| `showDatePill`        | `boolean`                                       | `false`                   | The pill on the x axis.                                                    |
+| `datePillAnimation`   | `"roll" \| "static"`                            | `"roll"`                  | Rolls the changing text, or swaps it. Always `static` above 60 rows.       |
+| `datePillVariant`     | `"solid" \| "glass"`                            | `"solid"`                 | The surface of the pill.                                                   |
+| `datePillVelocity`    | `boolean \| { scale?, stretch?, maxVelocity? }` | off                       | The pill swells with speed.                                                |
+| `datePillClassName`   | `string`                                        | none                      | Classes merged over the pill's.                                            |
+| `datePillStyle`       | `CSSProperties`                                 | none                      | Inline styles for the pill.                                                |
+| `datePill`            | `({ label, index, point }) => ReactNode`        | none                      | Your own pill, placed under the crosshair.                                 |
+| `dateLabels`          | `string[]`                                      | the x values              | A text for the pill for each row.                                          |
+| `springConfig`        | `{ stiffness, damping, mass? }`                 | the glide spring          | The spring of the crosshair, the dots and the pill.                        |
+| `matchCrosshair`      | `boolean`                                       | `false`                   | The panel moves on the crosshair's spring even when `damping` is set.      |
+| `damping`             | `number`                                        | none                      | How much the panel trails, from 0, which jumps, to 100.                    |
+| `boxSpringConfig`     | `{ stiffness, damping, mass? }`                 | none                      | The spring of the panel.                                                   |
+| `exit`                | `boolean`                                       | `true`                    | The panel fades out when the pointer leaves.                               |
+| `animateSize`         | `boolean`                                       | `false`                   | The panel eases to its new size.                                           |
+| `topOffset`           | `number`                                        | 0, or 44 with markers     | Extra pixels between the top of the plot and the panel.                    |
+| `className`           | `string`                                        | none                      | Classes for the built-in panel.                                            |
+| `panelStyle`          | `CSSProperties`                                 | none                      | Inline styles for the built-in panel.                                      |
+| `backgroundColor`     | `string`                                        | none                      | The background of the built-in panel.                                      |
+| `title`               | `(point) => ReactNode`                          | the x value               | The line above the rows.                                                   |
+| `rows`                | `(point) => ChartTooltipRow[]`                  | one per series            | The rows of the panel.                                                     |
+| `content`             | `(point) => ReactNode`                          | none                      | Replaces the whole panel.                                                  |
+| `children`            | `ReactNode`                                     | none                      | Drawn under the rows.                                                      |
+
+</PropsTable>
+
+`point` has `index`, `datum` (the row of data), `xValue`, `label` (the x value written in full), `rows` (the series and their values) and `notes`. A `ChartTooltipRow` is `{ key?, color, label, value }`, with `value` a number or a text.
+
+### ChartCrosshair {/* #api-chart-crosshair */}
+
+From `@/components/okui/chart-crosshair`, installed as `@okui/chart-crosshair`.
+
+<PropsTable>
+
+| Prop              | Type                            | Default                        | Description                                                                  |
+| ----------------- | ------------------------------- | ------------------------------ | ---------------------------------------------------------------------------- |
+| `horizontal`      | `boolean`                       | `true`                         | The line across the plot at the pointer.                                     |
+| `vertical`        | `boolean`                       | `true`                         | The line down the plot.                                                      |
+| `snap`            | `boolean`                       | `true`                         | The line down stays on the nearest row. With `false` it follows the pointer. |
+| `yAxisId`         | `string`                        | `"start"`                      | The y axis the value is read from.                                           |
+| `side`            | `"start" \| "end"`              | by the id                      | The edge of the pill: `end` for the axis `end`, `start` otherwise.           |
+| `showValueLabel`  | `boolean`                       | `true`                         | The pill with the value.                                                     |
+| `rollDigits`      | `boolean`                       | `false`                        | The digits of the pill roll as they change.                                  |
+| `format`          | `Intl.NumberFormatOptions`      | `{ maximumFractionDigits: 2 }` | How the value is written.                                                    |
+| `prefix`          | `string`                        | `""`                           | Text before the value.                                                       |
+| `suffix`          | `string`                        | `""`                           | Text after the value.                                                        |
+| `formatValue`     | `(value) => string`             | none                           | Writes the value yourself. Wins over `format`, `prefix` and `suffix`.        |
+| `stroke`          | `string`                        | the theme's strong border      | The color of the lines.                                                      |
+| `strokeDasharray` | `string`                        | `"3 3"`                        | Their dash pattern.                                                          |
+| `strokeWidth`     | `number`                        | `1`                            | Their width.                                                                 |
+| `springConfig`    | `{ stiffness, damping, mass? }` | the glide spring               | The spring of the lines and the pill.                                        |
+
+</PropsTable>
+
+### Theming {/* #api-theming */}
+
+The panel wears the popover of the theme, in the look of the page's fields: outline, soft or bare. `--chart-tooltip-background`, `--chart-tooltip-foreground` and `--chart-tooltip-muted` change it, `--chart-indicator-color` the tooltip's crosshair and `--chart-crosshair` the lines of `ChartCrosshair`. For your own CSS, the parts carry `data-slot`: `chart-crosshair` (the crosshair and dots), `chart-dot`, `chart-tooltip`, `chart-date-pill`, `chart-axis-crosshair` and `chart-value-pill`.
+
+## Accessibility {/* #accessibility */}
+
+- The tooltip follows the keyboard as it follows the pointer: the plot is one Tab stop and the arrow keys move between points.
+- The panel, the crosshair and the pills are hidden from a screen reader. Each point reached with the keyboard is announced with its place and the chart's own series values, and every value is in the hidden data table.
+- So `rows`, `title`, `content` and `dateLabels` change what is seen only. Keep anything a reader must know in the data, the series labels, `formatX` or `formatValue`.
+- The panel takes no pointer events, so put nothing pressable in `content` or `children`.
+- With the keyboard, `ChartCrosshair` draws the line down on the active row and no value pill.
+- For less motion the parts jump to their places, the panel leaves at once and the pill does not roll or swell.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the crosshair and the dots follow the rows from the right, the panel flips to the side of the point where it fits, and its text reads in the direction of the page. Arabic words roll whole, so their letters stay joined, and numbers read left to right. The value pill of `ChartCrosshair` uses Western digits and sits at the start or the end edge as its axis does.

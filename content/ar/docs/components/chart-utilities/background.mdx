@@ -1,0 +1,84 @@
+---
+title: الخلفية
+description: "خلفية المخطط نقش يملأ مساحة الرسم بدل خطوط الشبكة، ويتلاشى عند حوافها."
+kind: component
+group: components
+category: charts
+order: 15
+status: beta
+parent: /docs/components/chart-utilities
+item: background
+example: background/background-diagonal-up
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+---
+
+## الاستخدام {/* #usage */}
+
+استعمل `Background` بدل `Grid` حين تريد مساحة رسم ذات ملمس من غير خطوط مرجع. ضعه داخل `LineChart` أو `AreaChart`، فيُرسم خلف السلاسل. ويثبّت Chart و[النقوش](/docs/components/chart-utilities/patterns) وتعبئات المخططات التي خلفها.
+
+```tsx
+import { Background } from "@/components/okui/chart-background";
+import { ChartTooltip, XAxis } from "@/components/okui/chart";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Background pattern="diagonal-up" />
+  <Line dataKey="visits" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+والمعتاد أن يكون لمساحة الرسم واحد منهما: `Grid` لقراءة القيم على الخطوط، أو `Background` للملمس.
+
+## الأمثلة {/* #examples */}
+
+### خطوط مائلة {/* #diagonal-up */}
+
+<ComponentPreview name="background/background-diagonal-up" />
+
+### شبكة نقاط {/* #dots */}
+
+<ComponentPreview name="background/background-dots" />
+
+### مربعات {/* #grid */}
+
+<ComponentPreview name="background/background-grid" />
+
+### من غير تلاشٍ عند الحواف {/* #no-fade */}
+
+<ComponentPreview name="background/background-no-fade" />
+
+## مرجع الواجهة {/* #api */}
+
+### Background {/* #api-background */}
+
+<PropsTable>
+
+| Prop               | Type              | Default         | Description                                                                     |
+| ------------------ | ----------------- | --------------- | ------------------------------------------------------------------------------- |
+| `pattern`          | `PatternPresetId` | `"diagonal-up"` | أي [نقش جاهز](/docs/components/chart-utilities/patterns). و`none` لا يرسم شيئًا. |
+| `color`            | `string`          | `var(--border)` | لون النقش.                                                                      |
+| `scale`            | `number`          | `1`             | يضاعف حجم البلاطة.                                                              |
+| `strokeWidth`      | `number`          | `1`             | عرض خطوط النقش الخطي.                                                           |
+| `tileBackground`   | `string`          | none            | تعبئة تحت النقش في كل بلاطة.                                                    |
+| `showFill`         | `boolean`         | `true`          | هل تُملأ مساحة الرسم أصلًا.                                                       |
+| `opacity`          | `number`          | `1`             | عتامة التعبئة كلها.                                                             |
+| `fadeInline`       | `boolean`         | `true`          | يتلاشى عند حافتي البداية والنهاية.                                              |
+| `fadeBlock`        | `boolean`         | `true`          | يتلاشى عند الأعلى والأسفل.                                                      |
+| `fadeInlineLength` | `number`          | `10`            | حجم كل تلاشٍ جانبي، نسبة من العرض، من 0 إلى 45.                                  |
+| `fadeBlockLength`  | `number`          | `10`            | حجم تلاشي الأعلى والأسفل، نسبة من الارتفاع، من 0 إلى 45.                        |
+
+</PropsTable>
+
+و`BackgroundLayer` هو الرسم وحده، لـ SVG من صنعك. يأخذ الخصائص نفسها مع `width` و`height` بالبكسل.
+
+## إمكانية الوصول {/* #accessibility */}
+
+الخلفية زخرفة: لا تحمل بيانات، ولا تأخذ أحداث المؤشر، وهي مخفية عن قارئ الشاشة. ومن غير `Grid` تحمل عناوين المحاور والتلميح القيم، فأبقها.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء يُضبط. التلاشي واحد من الجانبين، ورسم النقش لا ينعكس.

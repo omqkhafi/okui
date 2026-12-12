@@ -1,0 +1,99 @@
+---
+title: Deadline
+description: "A Deadline marks a due date on a chart with a line and a stretch after it that fades out."
+kind: component
+group: components
+category: charts
+order: 10
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-reference
+example: chart-reference/deadline-overview
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/bar-chart
+---
+
+## Usage {/* #usage */}
+
+`Deadline` draws a line at `date` and fills the stretch after it, up to `endDate` or the end edge of the plot. Put it inside a `LineChart` or an `AreaChart` with a date axis. It is drawn behind the series.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { Deadline } from "@/components/okui/chart-reference";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Project progress">
+  <Grid />
+  <Deadline date={new Date(Date.UTC(2026, 9, 15))} label="Due Oct 15" />
+  <Line dataKey="scope" />
+  <Line dataKey="completed" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+The color is the theme's color for a loss. The fade belongs to the stretch itself, so it holds its place as the visible range changes: the line is drawn while the date is in view, and the stretch while any of it is. On a category axis the line sits at the start of the first row on or after `date`, read from the x key or from `dateKey`.
+
+## Examples {/* #examples */}
+
+### Basic {/* #basic */}
+
+<ComponentPreview name="chart-reference/deadline-overview" />
+
+### Fill types {/* #fill-types */}
+
+`fillType` is `pattern`, `gradient` or `solid`, and `none` leaves the line alone.
+
+<ComponentPreview name="chart-reference/deadline-fill-types" />
+
+### Area chart with weekends {/* #area-and-weekends */}
+
+A `Deadline` and [Weekends](/docs/components/chart-utilities/weekends) behind an area. For a bar chart, see the bar columns example on that page.
+
+<ComponentPreview name="chart-reference/deadline-area" />
+
+## API reference {/* #api */}
+
+`Deadline` is exported from `@/components/okui/chart-reference`.
+
+<PropsTable>
+
+| Prop                 | Type                                           | Default                                      | Description                                                                                           |
+| -------------------- | ---------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `date`               | `Date \| number`                               | required                                     | The due date.                                                                                         |
+| `endDate`            | `Date \| number`                               | the end edge                                 | Where the stretch ends.                                                                               |
+| `color`              | `string`                                       | the color for a loss                         | The color of the line, the stretch and the label.                                                     |
+| `fillType`           | `"pattern" \| "gradient" \| "solid" \| "none"` | `"pattern"`                                  | How the stretch is filled.                                                                            |
+| `fillOpacity`        | `number`                                       | `0.3` pattern, `0.12` gradient, `0.06` solid | The opacity of the stretch.                                                                           |
+| `gradientToOpacity`  | `number`                                       | `0`                                          | The opacity of a gradient at its far end.                                                             |
+| `pattern`            | `PatternPresetId`                              | `"diagonal-up"`                              | The preset of a `pattern` fill.                                                                       |
+| `patternScale`       | `number`                                       | `1.5`                                        | The size of the pattern tile.                                                                         |
+| `patternStrokeWidth` | `number`                                       | `1`                                          | The width of a stripe.                                                                                |
+| `fade`               | `boolean`                                      | `true`                                       | Fades the stretch out toward its end.                                                                 |
+| `fadeLength`         | `number`                                       | `0.5`                                        | The share of the stretch, 0 to 1, the fade covers.                                                    |
+| `showLine`           | `boolean`                                      | `true`                                       | Draws the line at the date.                                                                           |
+| `stroke`             | `string`                                       | `color`                                      | The color of the line.                                                                                |
+| `strokeWidth`        | `number`                                       | `1`                                          | The width of the line.                                                                                |
+| `strokeDasharray`    | `string`                                       | solid                                        | The dashes of the line.                                                                               |
+| `strokeOpacity`      | `number`                                       | `0.5`                                        | The opacity of the line.                                                                              |
+| `label`              | `ReactNode`                                    | none                                         | A name beside the line. It moves to the other side near the end edge, and is shown while the line is. |
+| `labelPosition`      | `"top" \| "bottom"`                            | `"top"`                                      | Where the label sits.                                                                                 |
+| `labelColor`         | `string`                                       | `color`                                      | The color of the label.                                                                               |
+| `dateKey`            | `string`                                       | the x key                                    | On a category axis, the key of the date in each row.                                                  |
+| `className`          | `string`                                       | none                                         | A class for the group of shapes.                                                                      |
+
+</PropsTable>
+
+A `BarChart` takes a `deadline` prop instead, `{ date, label, key, utc }`: a dashed line at the start of that day's bar, with no filled stretch.
+
+## Accessibility {/* #accessibility */}
+
+- The line and the stretch are hidden from a screen reader. The `label` is real text and is read, so write one that says what is due and when.
+- The label of a `BarChart` deadline is part of the drawing and is not read: say the date in the chart's name or in the text near it.
+
+## RTL {/* #rtl */}
+
+- The stretch runs toward the end edge, which is the left in a right-to-left page, as time does.
+- The `label` sits on the end side of the line, and moves to the start side near the end edge.

@@ -342,7 +342,7 @@ function ChartCallout({
   marker = "square",
   markerSize = 7,
   filled = false,
-  color = "currentColor",
+  color = "var(--foreground)",
   labelColor,
   fontSize = 11,
   fontFamily = "var(--font-mono, ui-monospace, monospace)",
@@ -405,46 +405,52 @@ function ChartCallout({
   };
   const half = markerSize / 2;
   return (
-    <ChartPortal slot="overlay">
-      <g
-        aria-hidden="true"
-        data-slot="chart-callout"
-        pointerEvents="none"
-        className={cn("transition-opacity duration-300 motion-reduce:transition-none", className)}
-        opacity={revealed ? 1 : 0}
-      >
-        <polyline
-          fill="none"
-          points={points}
-          stroke={color}
-          strokeDasharray={strokeDasharray}
-          strokeOpacity={0.7}
-        />
-        {marker === "circle" ? (
-          <circle cx={px} cy={py} r={half} {...shape} />
-        ) : marker === "diamond" ? (
-          <path
-            d={`M${px} ${py - half - 1}L${px + half + 1} ${py}L${px} ${py + half + 1}L${px - half - 1} ${py}Z`}
-            {...shape}
-          />
-        ) : marker === "square" ? (
-          <rect x={px - half} y={py - half} width={markerSize} height={markerSize} {...shape} />
-        ) : null}
-        <text
-          data-slot="chart-callout-label"
-          x={dx === 0 ? ex : lx + dx * LABEL_GAP}
-          y={dx === 0 ? ey + dy * LABEL_GAP : ey}
-          textAnchor={anchor}
-          dominantBaseline={dx !== 0 ? "central" : dy < 0 ? "auto" : "hanging"}
-          direction={rtl ? "rtl" : "ltr"}
-          fill={labelColor ?? color}
-          fontSize={fontSize}
-          fontFamily={fontFamily}
+    <>
+      {/* The drawing is hidden from a screen reader, so the words are written once more for it. */}
+      <ChartPortal slot="html">
+        <span className="sr-only">{label}</span>
+      </ChartPortal>
+      <ChartPortal slot="overlay">
+        <g
+          aria-hidden="true"
+          data-slot="chart-callout"
+          pointerEvents="none"
+          className={cn("transition-opacity duration-300 motion-reduce:transition-none", className)}
+          opacity={revealed ? 1 : 0}
         >
-          {label}
-        </text>
-      </g>
-    </ChartPortal>
+          <polyline
+            fill="none"
+            points={points}
+            stroke={color}
+            strokeDasharray={strokeDasharray}
+            strokeOpacity={0.7}
+          />
+          {marker === "circle" ? (
+            <circle cx={px} cy={py} r={half} {...shape} />
+          ) : marker === "diamond" ? (
+            <path
+              d={`M${px} ${py - half - 1}L${px + half + 1} ${py}L${px} ${py + half + 1}L${px - half - 1} ${py}Z`}
+              {...shape}
+            />
+          ) : marker === "square" ? (
+            <rect x={px - half} y={py - half} width={markerSize} height={markerSize} {...shape} />
+          ) : null}
+          <text
+            data-slot="chart-callout-label"
+            x={dx === 0 ? ex : lx + dx * LABEL_GAP}
+            y={dx === 0 ? ey + dy * LABEL_GAP : ey}
+            textAnchor={anchor}
+            dominantBaseline={dx !== 0 ? "central" : dy < 0 ? "auto" : "hanging"}
+            direction={rtl ? "rtl" : "ltr"}
+            fill={labelColor ?? color}
+            fontSize={fontSize}
+            fontFamily={fontFamily}
+          >
+            {label}
+          </text>
+        </g>
+      </ChartPortal>
+    </>
   );
 }
 

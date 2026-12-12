@@ -21,9 +21,12 @@ function skeletonOf(item: string): "bar" | "pill" | "list" {
 // The examples whose subject is the colors themselves: the switch would override what they show.
 const COLOR_EXAMPLES = /\/(palette|theme|custom-colors)$/;
 
+// The parts of a chart that have their own examples.
+const CHART_PARTS = /^(chart(-.+)?|background|patterns|dither)$/;
+
 // Every chart example has the System | Custom switch, except the ones about colors.
 function hasColorSwitch(item: string, name: string): boolean {
-  return item.endsWith("-chart") && !COLOR_EXAMPLES.test(name);
+  return (item.endsWith("-chart") || CHART_PARTS.test(item)) && !COLOR_EXAMPLES.test(name);
 }
 
 // Runs an example live and shows the source of the same file. `name` is "<item>/<name>".

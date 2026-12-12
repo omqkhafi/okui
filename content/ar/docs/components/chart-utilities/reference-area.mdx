@@ -1,0 +1,110 @@
+---
+title: منطقة المرجع
+description: "منطقة المرجع مدى مظلل خلف سلاسل المخطط، مثل هدف أو نطاق آمن."
+kind: component
+group: components
+category: charts
+order: 7
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-reference
+example: chart-reference/reference-area-dashed
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+  - /docs/components/bar-chart
+---
+
+## الاستخدام {/* #usage */}
+
+يظلّل `ReferenceArea` ما بين قيمتين على محور y. ضعه داخل `LineChart` أو `AreaChart`. يُرسم خلف السلاسل، وفوق الشبكة والخلفية.
+
+```tsx
+import { ChartTooltip, Grid, XAxis } from "@/components/okui/chart";
+import { ReferenceArea } from "@/components/okui/chart-reference";
+import { Line, LineChart } from "@/components/okui/line-chart";
+
+<LineChart data={data} aria-label="Visits">
+  <Grid />
+  <ReferenceArea y1={160} y2={220} showMarkers />
+  <Line dataKey="visits" />
+  <XAxis />
+  <ChartTooltip />
+</LineChart>;
+```
+
+اترك `y1` أو `y2` فيمتد المدى إلى أعلى مساحة الرسم أو أسفلها. ويقصره `x1` و`x2` على جزء من محور x. والمدى لا يوسّع محور y، فاختر قيمًا يبلغها المحور.
+
+و[المخطط العمودي](/docs/components/bar-chart) لا يأخذ هذا الجزء. له خاصية `areas` خاصة به، كما في المثال الأخير.
+
+## أمثلة {/* #examples */}
+
+### نطاق متقطع بعلامات {/* #dashed */}
+
+حدّان متقطعان، وهو الافتراضي، و`showMarkers` لسهم صغير على كل حدّ يشير إلى داخل المدى.
+
+<ComponentPreview name="chart-reference/reference-area-dashed" />
+
+### تعبئة منقوشة مع عناوين المحور {/* #pattern */}
+
+يرسم `pattern` نقشًا جاهزًا بدل التعبئة المصمتة، ويلوّن `axisLabelColor` عناوين `YAxis` التي تقع قيمها داخل المدى.
+
+<ComponentPreview name="chart-reference/reference-area-pattern" />
+
+### علامات ملونة {/* #markers */}
+
+يلوّن `stroke` الحدّين و`markerColor` السهمين.
+
+<ComponentPreview name="chart-reference/reference-area-markers" />
+
+### على المخطط العمودي {/* #bars */}
+
+تأخذ `areas` في `BarChart` خاصية `categories`، أولى وأخيرة، فتغطي أعمدتهما كاملة. وتأخذ `values` لمدى على محور القيم، ويجوز الجمع بينهما. وحين تكون الفئات تواريخ تقبل `categories` قيمة `Date`. وفي الأعمدة الأفقية لا تتبدل الأدوار: `values` شريط يقطع محور القيم، و`categories` نطاق من الصفوف.
+
+<ComponentPreview name="chart-reference/reference-area-bars" />
+
+## مرجع الواجهة {/* #api */}
+
+يُصدَّر `ReferenceArea` من `@/components/okui/chart-reference` مع `ReferenceLine` و`Weekends` و`Deadline`.
+
+<PropsTable>
+
+| الخاصية                 | النوع                                | الافتراضي              | الوصف                                                                                              |
+| ----------------------- | ------------------------------------ | ---------------------- | -------------------------------------------------------------------------------------------------- |
+| `y1`, `y2`              | `number`                             | لا شيء                 | قيمتا المدى على محور y. والغائبة هي حافة مساحة الرسم.                                              |
+| `x1`, `x2`              | `Date \| number \| string`           | لا شيء                 | الجزء الذي يغطيه من محور x: قيم محور زمني أو خطي، أو فئات محور فئات. والغائبة هي حافة مساحة الرسم. |
+| `yAxisId`               | `string`                             | `"start"`              | محور y الذي تُقرأ عليه القيم.                                                                       |
+| `fill`                  | `string`                             | 12% من لون النص الخافت | التعبئة حين لا يوجد نقش.                                                                           |
+| `fillOpacity`           | `number`                             | `1`                    | عتامة التعبئة أو النقش.                                                                            |
+| `pattern`               | `PatternPresetId`                    | `"none"`               | نقش جاهز يُرسم بدل التعبئة، مثل `diagonal-up` و`grid` و`dots` و`checkerboard`.                      |
+| `patternColor`          | `string`                             | لون النص الخافت        | لون النقش.                                                                                         |
+| `patternScale`          | `number`                             | `1`                    | حجم بلاطة النقش.                                                                                   |
+| `patternStrokeWidth`    | `number`                             | بحسب النقش             | عرض خطوط النقش الخطي.                                                                              |
+| `patternTileBackground` | `string`                             | لا شيء                 | تعبئة داخل كل بلاطة، تحت النقش.                                                                    |
+| `stroke`                | `string`                             | لون النص الخافت        | لون خطّي الحدّين. و`"none"` لا يرسمهما.                                                              |
+| `strokeWidth`           | `number`                             | `1`                    | عرض خطي الحدّين.                                                                                    |
+| `strokeStyle`           | `"solid" \| "dashed"`                | `"dashed"`             | شكل خطي الحدّين.                                                                                    |
+| `strokeDasharray`       | `string`                             | `"4 4"`                | تقطيع الحدّ المتقطع.                                                                                |
+| `fadeEdges`             | `boolean`                            | `true`                 | يخفّف التعبئة والحدّين نحو الجانبين.                                                                 |
+| `fadeEdgesLength`       | `number`                             | `10`                   | النسبة من عرض مساحة الرسم التي يتلاشى عليها كل جانب.                                               |
+| `axisLabelColor`        | `string`                             | لا شيء                 | يلوّن عناوين محور y الواقعة داخل المدى.                                                             |
+| `showMarkers`           | `boolean`                            | `false`                | سهمان في منتصف الحدّين يشيران إلى الداخل.                                                           |
+| `markerColor`           | `string`                             | لون السلسلة الأولى     | لون السهمين.                                                                                       |
+| `markerSize`            | `number`                             | `6`                    | حجم السهمين بالبكسل.                                                                               |
+| `ifOverflow`            | `"hidden" \| "visible" \| "discard"` | `"hidden"`             | المدى الذي يتجاوز مساحة الرسم يُقصّ عليها أو يُرسم كاملًا أو يُترك.                                     |
+| `label`                 | `ReactNode`                          | لا شيء                 | اسم يُكتب عند حافة بداية النطاق.                                                                    |
+| `className`             | `string`                             | لا شيء                 | صنف لمجموعة الأشكال.                                                                               |
+
+</PropsTable>
+
+## إمكانية الوصول {/* #accessibility */}
+
+- الأشكال مخفية عن قارئ الشاشة. أما `label` فنص حقيقي يُقرأ، فأعطه حين يكون للمدى معنى، أو اذكره في `description` المخطط.
+- السهمان والحدّان المتقطعان والنقش تميّز المدى بالشكل لا باللون وحده.
+- العناوين التي تكتبها `areas` في `BarChart` جزء من الرسم ولا تُقرأ: ضع معناها في اسم المخطط أو في نص قريب.
+
+## الكتابة من اليمين {/* #rtl */}
+
+- يتبع `x1` و`x2` اتجاه محور x: في صفحة من اليمين إلى اليسار يقع `x1` على يمين `x2`، ويمتد الحدّ الغائب إلى الحافة المقابلة له.
+- تقع `label` عند حافة بداية النطاق، ومحور y بعناوينه الملونة عند حافة بداية المخطط.
+- المدى الممتد على المساحة كلها، وتلاشيه وسهماه، متماثل في الاتجاهين.

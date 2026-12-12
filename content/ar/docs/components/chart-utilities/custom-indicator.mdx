@@ -1,0 +1,98 @@
+---
+title: مؤشر مخصص
+description: "المؤشر المخصص علامة ترسمها أنت للنقطة النشطة في رسم OKUI بدل خط التقاطع والنقاط المدمجة."
+kind: component
+group: components
+category: charts
+order: 19
+status: beta
+parent: /docs/components/chart-utilities
+item: chart
+example: chart/custom-indicator-usage
+related:
+  - /docs/components/bar-chart
+  - /docs/components/line-chart
+  - /docs/components/chart-utilities
+---
+
+## الاستخدام {/* #usage */}
+
+المثال أعلاه [رسم شريطي](/docs/components/bar-chart) مجمَّع، سلسلة منه بتدرج وأخرى بنمط مائل، يرتفع فيه خط من خط الأساس فوق كل شريط من الفئة النشطة. يمرّر الرسم الشريطي إلى خاصية `overlay` موضع كل شريط والفئة النشطة، وتُرجع أنت SVG.
+
+```tsx
+<BarChart
+  data={data}
+  x="month"
+  series={series}
+  dots={false}
+  overlay={({ bars, activeIndex, height }) =>
+    bars.map((bar) => (
+      <rect
+        key={`${bar.dataKey}-${bar.index}`}
+        width={bar.width}
+        height={2}
+        fill="var(--foreground)"
+        className="transition-transform motion-reduce:transition-none"
+        style={{
+          transform: `translate(${bar.x}px, ${bar.index === activeIndex ? bar.y - 5 : height}px)`,
+        }}
+      />
+    ))
+  }
+  aria-label="Revenue and cost"
+/>
+```
+
+تزيل `dots={false}` النقاط المدمجة. وخط الفئة مطفأ ما لم تضبط `crosshair`. أبقِ كل علامة مركّبة وحرّكها بـ `transform` في CSS، فتدخل وتخرج بسلاسة.
+
+وفي رسم مبني على الهيكل المشترك Chart، مثل [الرسم البياني الخطي](/docs/components/line-chart)، اكتب جزءًا بـ [useChart](/docs/components/chart-utilities/use-chart)، واضبط `showCrosshair` و`showDots` على `false` في `ChartTooltip`.
+
+## أمثلة {/* #examples */}
+
+### على رسم خطي {/* #example-line */}
+
+يرتفع خط قصير لكل سلسلة من خط الأساس إلى النقطة النشطة. يعطي `useActivePoint` النقطة، و`series` الألوان، و`innerHeight` خط الأساس، وتبقى اللوحة.
+
+<ComponentPreview name="chart/custom-indicator-line" />
+
+## مرجع الواجهة {/* #api */}
+
+### BarChart overlay {/* #api-overlay */}
+
+`overlay` دالة `(plot: BarChartPlot) => ReactNode`. والأطوال بكسلات من أعلى يسار منطقة الرسم، وهي معكوسة أصلًا في الاتجاه من اليمين.
+
+<PropsTable>
+
+| Value             | Type                                                      | Description                               |
+| ----------------- | --------------------------------------------------------- | ----------------------------------------- |
+| `width`, `height` | `number`                                                  | حجم منطقة الرسم.                          |
+| `bars`            | `{ dataKey, index, value, color, x, y, width, height }[]` | كل شريط: سلسلته وصفه وقيمته ولونه ومربعه. |
+| `activeIndex`     | `number \| null`                                          | صف المؤشر أو لوحة المفاتيح.               |
+
+</PropsTable>
+
+### قيم من useChart {/* #api-chart-values */}
+
+<PropsTable>
+
+| Value                       | Type                          | Description                         |
+| --------------------------- | ----------------------------- | ----------------------------------- |
+| `useActivePoint()`          | `ChartPoint \| null`          | النقطة النشطة: `x`، و`y` لكل صف.    |
+| `series`                    | `ChartSeries[]`               | السلاسل الظاهرة بمفاتيحها وألوانها. |
+| `innerHeight`, `innerWidth` | `number`                      | حجم منطقة الرسم.                    |
+| `yScales`                   | `Record<string, ScaleLinear>` | تحويل القيمة إلى ارتفاع، لكل محور.  |
+
+</PropsTable>
+
+يأخذ خط التقاطع المدمج لونه من `--chart-indicator-color`. استعمل المتغير نفسه أو لون السلسلة، فتتبع علامتك السمة في الفاتح والداكن.
+
+## الإتاحة {/* #accessibility */}
+
+- المؤشر زخرفي. فالرسم نفسه يعلن النقطة النشطة ويحفظ جدولًا بكل قيمة، فلا تحتاج العلامة إلى نص.
+- وهو يتبع لوحة المفاتيح دون عمل إضافي، لأن `activeIndex` و`useActivePoint` يشملان الاثنين.
+- لا تعرض قيمة في علامتك وحدها.
+- أوقف انتقالها عند تقليل الحركة، كما تفعل الأمثلة بـ `motion-reduce:transition-none`.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. فالأشرطة والنقاط التي يوضع المؤشر بحسبها معكوسة أصلًا في صفحة من اليمين إلى اليسار، فتكون أول فئة على اليمين وتبقى كل علامة على شريطها.

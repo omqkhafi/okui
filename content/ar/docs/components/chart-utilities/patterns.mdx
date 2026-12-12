@@ -1,0 +1,131 @@
+---
+title: النقوش
+description: "نقوش المخطط بلاطات متكررة من خطوط أو نقاط أو أشكال تملأ السلسلة، فتُميَّز من غير لون."
+kind: component
+group: components
+category: charts
+order: 16
+status: beta
+parent: /docs/components/chart-utilities
+item: patterns
+example: patterns/patterns-usage
+related:
+  - /docs/components/area-chart
+  - /docs/components/pie-chart
+  - /docs/components/funnel-chart
+---
+
+## الاستخدام {/* #usage */}
+
+تأخذ أجزاء كثيرة نقشًا جاهزًا باسمه، ولا يلزم إعداد آخر: `pattern` على `Area`، وعلى سلسلة في `BarChart`، وعلى [الخلفية](/docs/components/chart-utilities/background) و[منطقة المرجع](/docs/components/chart-utilities/reference-area) و[عطلة نهاية الأسبوع](/docs/components/chart-utilities/weekends) و[الموعد النهائي](/docs/components/chart-utilities/deadline) و[النطاق](/docs/components/chart-utilities/band) مع `fillType="pattern"`، و`selectionPattern` على [أداة تحديد المدى](/docs/components/chart-utilities/brush).
+
+ولتعبئة `fill` خاصة، يرسم `PatternPreset` تعريف نقش في SVG. أعطه `id` ووجّه التعبئة إلى `url(#id)`.
+
+```tsx
+import { PatternPreset } from "@/components/okui/chart-patterns";
+import { PieChart, PieSlice } from "@/components/okui/pie-chart";
+
+const data = [
+  { label: "Desktop", value: 48, fill: "url(#desktop-pattern)" },
+  { label: "Mobile", value: 52 },
+];
+
+<PieChart data={data} aria-label="Visits by device">
+  <PatternPreset id="desktop-pattern" preset="diagonal-up" color="var(--chart-1)" />
+  <PieSlice index={0} />
+  <PieSlice index={1} />
+</PieChart>;
+```
+
+وأبناء `LineChart` أو `AreaChart` ليسوا داخل رسم SVG، فيمر التعريف هناك عبر `ChartPortal`:
+
+```tsx
+import { ChartPortal } from "@/components/okui/chart";
+
+<ChartPortal slot="grid">
+  <PatternPreset id="stripes" preset="diagonal-up" />
+</ChartPortal>;
+```
+
+معرّفات النقوش عامة في المستند كله. فإن أمكن أن يظهر المخطط نفسه مرتين في صفحة، فابنِ المعرّف بـ`useId()`.
+
+## الأمثلة {/* #examples */}
+
+### كل النقوش الجاهزة {/* #presets */}
+
+يُرسم كل نقش بلون واحد. يتكرر الاسم الأساسي كل 6 بكسلات، و`-sparse` ضعف ذلك، و`-dense` نصفه.
+
+<ComponentPreview name="patterns/patterns-presets" />
+
+### الخيارات {/* #options */}
+
+<ComponentPreview name="patterns/patterns-options" />
+
+### بلاطات من صنعك {/* #custom */}
+
+يكرر `PatternTile` رسمًا ترسمه أنت.
+
+<ComponentPreview name="patterns/patterns-custom" />
+
+## مرجع الواجهة {/* #api */}
+
+### PatternPreset {/* #api-pattern-preset */}
+
+<PropsTable>
+
+| Prop             | Type              | Default             | Description                           |
+| ---------------- | ----------------- | ------------------- | ------------------------------------- |
+| `id`             | `string`          | none                | معرّف النقش.                           |
+| `preset`         | `PatternPresetId` | `"diagonal-up"`     | النقش المرسوم. و`none` لا يرسم شيئًا.  |
+| `color`          | `string`          | `var(--foreground)` | لون الرسم.                            |
+| `scale`          | `number`          | `1`                 | يضاعف حجم البلاطة، وخطوطها معه.       |
+| `strokeWidth`    | `number`          | `1`                 | عرض خطوط النقش الخطي، بوحدات البلاطة. |
+| `opacity`        | `number`          | `1`                 | عتامة الرسم، لا خلفية البلاطة.        |
+| `tileBackground` | `string`          | none                | تعبئة مصمتة تحت الرسم.                |
+
+</PropsTable>
+
+وتعيد `renderPatternPreset(preset, id, options)` التعريف نفسه قيمةً، بالخيارات نفسها، أو `null` مع `none`.
+
+### PatternTile {/* #api-pattern-tile */}
+
+<PropsTable>
+
+| Prop         | Type        | Default             | Description                               |
+| ------------ | ----------- | ------------------- | ----------------------------------------- |
+| `id`         | `string`    | none                | معرّف النقش.                               |
+| `children`   | `ReactNode` | none                | رسم البلاطة الواحدة، بلون `currentColor`. |
+| `size`       | `number`    | `48`                | حجم مربع الرسم نفسه.                      |
+| `scale`      | `number`    | `1`                 | يضاعف الحجم الذي تُرسم به البلاطة.         |
+| `color`      | `string`    | `var(--foreground)` | قيمة `currentColor`.                      |
+| `opacity`    | `number`    | `1`                 | عتامة الرسم.                              |
+| `background` | `string`    | none                | تعبئة مصمتة تحت الرسم.                    |
+
+</PropsTable>
+
+### معرّفات النقوش {/* #api-presets */}
+
+<PropsTable>
+
+| Family                   | Presets                                                                                                                                      |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| الخطوط                   | `vertical`, `vertical-dense`, `horizontal`, `horizontal-dense`, `diagonal-up`, `diagonal-up-sparse`, `diagonal-down`, `diagonal-down-sparse` |
+| الشبكات                  | `grid`                                                                                                                                       |
+| الخطوط المتقطعة والمنقطة | `vertical-dashed`, `horizontal-dashed`, `horizontal-dashed-dense`, `grid-dashed`, `grid-dotted`                                              |
+| النقاط                   | `dots`, `dots-sparse`, `diagonal-dots-up`, `diagonal-dots-up-sparse`, `diagonal-dots-down`, `diagonal-dots-down-sparse`                      |
+| الدوائر                  | `circles-dense`, `circles`, `circles-sparse`                                                                                                 |
+| المربعات                 | `blocks`, `checkerboard-xs`, `checkerboard-sm`, `checkerboard`, `checkerboard-lg`, `checkerboard-inset`                                      |
+
+</PropsTable>
+
+ويصدّر `@/lib/okui/chart-fills` كلًا من `PATTERN_PRESET_IDS`، وأوله `none`، و`PATTERN_PRESETS`، وهي `{ id, family, size }` لكل نقش لمنتقٍ من صنعك، و`resolvePatternPresetId`، التي تحول المعرّف المجهول إلى `none`.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- يميز النقش السلاسل لمن لا يميز ألوانها. وهو جزء من الرسم الذي يتخطاه قارئ الشاشة، فتبقى كل سلسلة محتاجة إلى اسمها.
+- تعلّم وسيلة الإيضاح والتلميح السلسلة بلونها لا بنقشها. فسمِّ الأجزاء قرب المخطط حين يكون النقش هو ما يميزها.
+- أبقِ لون النقش متباينًا مع البطاقة خلفه، وتجنب النقش الكثيف تحت النص.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء يُضبط. رسم النقش لا ينعكس مع اتجاه الصفحة. والمخطط الدائري يعكس رسمه كله، فينعكس معه النقش الذي فيه.

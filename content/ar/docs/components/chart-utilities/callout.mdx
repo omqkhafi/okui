@@ -1,0 +1,86 @@
+---
+title: وسم النقطة
+description: "وسم النقطة عنوان مربوط بنقطة بيانات واحدة في المخطط بخط دليل، مع علامة على النقطة."
+kind: component
+group: components
+category: charts
+order: 14
+status: beta
+parent: /docs/components/chart-utilities
+item: chart-annotations
+example: chart-annotations/callout-usage
+related:
+  - /docs/components/line-chart
+  - /docs/components/area-chart
+---
+
+## الاستخدام {/* #usage */}
+
+استعمل وسم النقطة للإشارة إلى قيمة واحدة مهمة: إطلاق، أو رقم قياسي، أو أحدث رقم. ضع `ChartCallout` داخل `LineChart` أو `AreaChart`. ويأتي مع [العلامات](/docs/components/chart-utilities/markers) في عنصر واحد.
+
+```tsx
+import { Area, AreaChart } from "@/components/okui/area-chart";
+import { ChartCallout } from "@/components/okui/chart-annotations";
+
+<AreaChart data={data} margin={{ top: 48 }} aria-label="Deployments">
+  <Area dataKey="deployments" />
+  <ChartCallout x={new Date("2025-12-01")} dataKey="deployments" label="Dec 2025 · 61M" />
+</AreaChart>;
+```
+
+مع `dataKey` تأخذ النقطة قيمة تلك السلسلة في الصف الذي له `x` هذه بالضبط، أو أعطِ `y` لوضعها عند أي قيمة. وقد تخرج العناوين عن مساحة الرسم، فاترك لها مكانًا بـ`margin` إن كانت صاعدة. ومع `flip`، وهو مفعّل افتراضيًا، ينقلب العنوان الذي سيتجاوز حافة البداية أو النهاية إلى الجهة الأخرى.
+
+## الأمثلة {/* #examples */}
+
+### العلامات والاتجاهات {/* #markers */}
+
+`marker` هي `square` أو `circle` أو `diamond` أو `none`. ويضيف `shelf` مقطعًا مستويًا قبل العنوان، ويملأ `filled` العلامة، ويدير `direction` خط الدليل.
+
+<ComponentPreview name="chart-annotations/callout-markers" />
+
+### على محور فئات {/* #category */}
+
+على محور الفئات تكون `x` هي الفئة نفسها. ويعمل وسم النقطة على المخططين الخطي والمساحي، ولا يأخذه `BarChart`.
+
+<ComponentPreview name="chart-annotations/callout-category" />
+
+## مرجع الواجهة {/* #api */}
+
+### ChartCallout {/* #api-chart-callout */}
+
+<PropsTable>
+
+| Prop              | Type                                                                                         | Default                          | Description                                  |
+| ----------------- | -------------------------------------------------------------------------------------------- | -------------------------------- | -------------------------------------------- |
+| `x`               | `Date \| number \| string`                                                                   | none                             | قيمة x للنقطة: تاريخ أو رقم أو فئة.          |
+| `label`           | `string`                                                                                     | none                             | نص العنوان.                                  |
+| `dataKey`         | `string`                                                                                     | none                             | السلسلة التي عليها النقطة. ويختفي معها.      |
+| `y`               | `number`                                                                                     | the value of `dataKey`           | قيمة y للنقطة.                               |
+| `yAxisId`         | `string`                                                                                     | `"start"`                        | المحور الرأسي الذي تُقرأ عليه.                |
+| `direction`       | `"up-start" \| "up-end" \| "down-start" \| "down-end" \| "up" \| "down" \| "start" \| "end"` | `"up-start"`                     | موضع العنوان. و`start` و`end` تتبعان الصفحة. |
+| `flip`            | `boolean`                                                                                    | `true`                           | ينقلب جانبًا حين يخرج العنوان عن مساحة الرسم. |
+| `length`          | `number`                                                                                     | `28`                             | طول خط الدليل بالبكسل.                       |
+| `shelf`           | `number`                                                                                     | `0`                              | مقطع مستوٍ قبل العنوان، بالبكسل.              |
+| `marker`          | `"square" \| "circle" \| "diamond" \| "none"`                                                | `"square"`                       | الشكل على النقطة.                            |
+| `markerSize`      | `number`                                                                                     | `7`                              | حجم العلامة بالبكسل.                         |
+| `filled`          | `boolean`                                                                                    | `false`                          | يملأ العلامة بلونها.                         |
+| `color`           | `string`                                                                                     | `var(--foreground)`              | لون العلامة وخط الدليل والعنوان.             |
+| `labelColor`      | `string`                                                                                     | `color`                          | لون العنوان وحده.                            |
+| `fontSize`        | `number`                                                                                     | `11`                             | حجم العنوان.                                 |
+| `fontFamily`      | `string`                                                                                     | `var(--font-mono)`, or monospace | خط العنوان.                                  |
+| `strokeDasharray` | `string`                                                                                     | none                             | نمط تقطيع لخط الدليل.                        |
+| `className`       | `string`                                                                                     | none                             | أصناف المجموعة.                              |
+
+</PropsTable>
+
+تحمل المجموعة `data-slot="chart-callout"` ويحمل النص `data-slot="chart-callout-label"`.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- الرسم مخفي عن قارئ الشاشة، لذلك يُكتب `label` مرة ثانية نصًّا يصل إليه قارئ الشاشة. وهو غير مربوط بنقطته وليس في الجدول: فاكتب عنوانًا يُفهم وحده، كأن يحمل التاريخ والقيمة.
+- تشير العلامة وخط الدليل إلى القيمة من غير اعتماد على اللون.
+- من يطلب تقليل الحركة يراه من غير تلاشٍ.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+تتبع `start` و`end` في `direction` اتجاه الصفحة، فيصعد `up-start` نحو اليمين في صفحة من اليمين إلى اليسار. ويُكتب العنوان من اليمين إلى اليسار. اكتبه بلغة الصفحة.

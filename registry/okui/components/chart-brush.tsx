@@ -320,7 +320,7 @@ function ChartBrush({
 }
 
 type ChartBrushLayoutState = {
-  /** The range of the x axis to show, for the `xDomain` of the chart. `undefined` shows all of it. */
+  /** The range of the x axis to show: keep the rows of the chart within it. `undefined` shows all of them. */
   xDomain: [Date, Date] | undefined;
   brushSelection: ChartBrushSelection | null;
   onBrushSelectionChange: (selection: ChartBrushSelection) => void;
@@ -336,12 +336,12 @@ type ChartBrushLayoutProps = {
   height?: number;
   /** The strip under the chart, such as a `ChartBrush`. */
   brushStrip?: (layout: ChartBrushLayoutState & { height: number }) => React.ReactNode;
-  /** The chart. Give it the `xDomain`. */
+  /** The chart. Give it the rows within `xDomain`. */
   children: (layout: ChartBrushLayoutState) => React.ReactNode;
   className?: string;
 };
 
-/** Keeps the range a brush picks, and gives it to the chart above it as its `xDomain`. */
+/** Keeps the range a brush picks, and gives it to the chart above it as `xDomain`. */
 function ChartBrushLayout({
   data,
   xDataKey = "date",

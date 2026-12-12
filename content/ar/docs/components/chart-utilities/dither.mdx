@@ -1,0 +1,152 @@
+---
+title: التنقيط
+description: "التنقيط تعبئة للمخطط من مربعات صغيرة تتغير كثافتها عبر الشكل، كتدرج يتكسر إلى بكسلات."
+kind: component
+group: components
+category: charts
+order: 17
+status: beta
+parent: /docs/components/chart-utilities
+item: dither
+example: dither/dither-usage
+related:
+  - /docs/components/area-chart
+  - /docs/components/bar-chart
+  - /docs/components/pie-chart
+  - /docs/components/ring-chart
+---
+
+## الاستخدام {/* #usage */}
+
+التنقيط شبكة من خلايا مربعة، كل منها مضاءة أو مطفأة بحسب مصفوفة مرتبة. تُقرأ المناطق الكثيفة لونًا مصمتًا، وتتكسر المتباعدة إلى بكسلات.
+
+تأخذ `Area` وسلاسل `BarChart` خاصية `dither` بنفسها، بـ`true` أو بخيارات، وهي تأتي مع هذين المخططين. ففي المساحة يكثف تحت الخط ويخف نحو خط الأساس، فوق لون خافت. وفي العمود يصمت عند طرف القيمة ويخف نحو القاعدة.
+
+```tsx
+import { Area, AreaChart } from "@/components/okui/area-chart";
+import { BarChart } from "@/components/okui/bar-chart";
+
+<AreaChart data={data} aria-label="Deployments">
+  <Area dataKey="deployments" dither />
+</AreaChart>;
+
+<BarChart
+  data={data}
+  x="month"
+  series={[{ key: "builds", dither: { cell: 2 } }]}
+  aria-label="Builds"
+/>;
+```
+
+ولتعبئة `fill` أخرى، ثبّت هذا العنصر واستعمل `DitherPattern`. يرسم تعريف نقش في SVG: أعطه `id` ووجّه التعبئة إلى `url(#id)`.
+
+```tsx
+import { DitherPattern } from "@/components/okui/chart-dither";
+
+<PieChart data={fills} aria-label="Functions">
+  <DitherPattern id="pie-dither" kind="radial" colors={["var(--chart-1)", "var(--chart-2)"]} />
+  {fills.map((item, index) => (
+    <PieSlice index={index} key={item.label} />
+  ))}
+</PieChart>;
+```
+
+يحدد `kind` كيف تتغير الكثافة: `flat` درجة واحدة، و`linear` عبر إطار، و`radial` من المركز إلى الخارج، للمخططات الدائرية والحلقة المجوفة، و`angular` حول الدائرة، للحلقات. ومع `colors` يكون لكل لون نقش، بالمعرّفات `pie-dither-0` و`pie-dither-1` وهكذا.
+
+يعطي `PieChart` تنقيط `radial` أو `angular` نصف قطره ونصف قطره الداخلي وزاوية بدايته. ولا يفعل `RingChart` ذلك، فمرر `radius` و`startAngle` هناك، كما في مثال الحلقات. وفي `LineChart` أو `AreaChart` ضع التعريف في `ChartPortal`، كما تبين صفحة [النقوش](/docs/components/chart-utilities/patterns). والمعرّفات عامة في المستند، فابنِها بـ`useId()` حين يمكن أن يظهر المخطط مرتين.
+
+## الأمثلة {/* #examples */}
+
+### مساحة مكدسة {/* #stacked-area */}
+
+<ComponentPreview name="dither/dither-stacked-area" />
+
+### أعمدة مكدسة {/* #stacked-bars */}
+
+<ComponentPreview name="dither/dither-stacked-bars" />
+
+### أعمدة أفقية {/* #horizontal-bars */}
+
+<ComponentPreview name="dither/dither-horizontal-bars" />
+
+### دائري {/* #pie */}
+
+<ComponentPreview name="dither/dither-pie" />
+
+### حلقة مجوفة {/* #donut */}
+
+<ComponentPreview name="dither/dither-donut" />
+
+### حلقات {/* #rings */}
+
+لكل حلقة نقشها، و`span` فيه بطول قوسها، فيظهر من بدايته ويصمت عند رأسه.
+
+<ComponentPreview name="dither/dither-rings" />
+
+### درجات ثابتة {/* #flat */}
+
+<ComponentPreview name="dither/dither-flat" />
+
+## مرجع الواجهة {/* #api */}
+
+### خيار dither {/* #api-option */}
+
+تأخذ `dither` في `Area` وفي سلسلة `BarChart` القيمة `true` أو هذه الخيارات.
+
+<PropsTable>
+
+| Option     | Type     | Default          | Description                                                                        |
+| ---------- | -------- | ---------------- | ---------------------------------------------------------------------------------- |
+| `color`    | `string` | the series color | لون الخلايا.                                                                       |
+| `cell`     | `number` | `3`              | خطوة الخلية بالبكسل.                                                               |
+| `gap`      | `number` | `0`              | المسافة بين الخلايا بالبكسل.                                                       |
+| `gamma`    | `number` | `1`              | فوق 1 يخفف التنقيط، ودونه يكثفه.                                                   |
+| `matrix`   | `4 \| 8` | `8`              | حجم المصفوفة: 8 تدرج أنعم، و4 أخشن.                                                |
+| `tint`     | `number` | `0.1`            | عتامة التعبئة المصمتة تحت الخلايا.                                                 |
+| `relative` | `number` | `0.35`           | للمساحة فقط. عند 0 تتبع الكثافة الارتفاع في مساحة الرسم، وعند 1 العمق تحت المنحنى. |
+| `from`     | `number` | `1`              | للأعمدة فقط. الكثافة عند طرف القيمة.                                               |
+| `to`       | `number` | `0`              | للأعمدة فقط. الكثافة عند القاعدة.                                                  |
+
+</PropsTable>
+
+وفي العمود يحل `dither` محل `pattern` و`gradient`، ولا يملكه إلا الشكل `bar`.
+
+### DitherPattern {/* #api-dither-pattern */}
+
+<PropsTable>
+
+| Prop          | Type                                          | Default                                        | Description                                          |
+| ------------- | --------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------- |
+| `id`          | `string`                                      | none                                           | معرّف النقش.                                          |
+| `kind`        | `"flat" \| "linear" \| "radial" \| "angular"` | `"linear"`                                     | كيف تتغير الكثافة.                                   |
+| `color`       | `string`                                      | `var(--foreground)`                            | لون الخلايا.                                         |
+| `colors`      | `string[]`                                    | none                                           | نقش لكل لون.                                         |
+| `from`        | `number`                                      | `1` linear, `0` radial and angular, `0.5` flat | الكثافة عند بداية التدرج، أو درجة `flat`.            |
+| `to`          | `number`                                      | `0` linear, `1` radial and angular             | الكثافة عند النهاية.                                 |
+| `direction`   | `"down" \| "up" \| "right" \| "left"`         | `"down"`                                       | لـ`linear`: اتجاه التدرج. و`down` كثيف في الأعلى.    |
+| `width`       | `number`                                      | `200`                                          | لـ`linear`: عرض الإطار الذي يجري عبره التدرج.        |
+| `height`      | `number`                                      | `200`                                          | لـ`linear`: ارتفاع ذلك الإطار.                       |
+| `radius`      | `number`                                      | from `PieChart`, else `100`                    | لـ`radial` و`angular`: نصف القطر الخارجي، حول 0, 0.  |
+| `innerRadius` | `number`                                      | from `PieChart`, else `0`                      | لـ`radial`: حيث يبدأ التدرج.                         |
+| `startAngle`  | `number`                                      | from `PieChart`, else `0`                      | لـ`angular`: بالراديان مع عقارب الساعة من الساعة 12. |
+| `span`        | `number`                                      | a full turn                                    | لـ`angular`: طول التدرج. وما بعده فارغ.              |
+| `cell`        | `number`                                      | `3`                                            | خطوة الخلية بالبكسل.                                 |
+| `gap`         | `number`                                      | `0`                                            | المسافة بين الخلايا.                                 |
+| `gamma`       | `number`                                      | `1`                                            | فوق 1 يخفف، ودونه يكثف.                              |
+| `matrix`      | `4 \| 8`                                      | `8`                                            | حجم المصفوفة.                                        |
+
+</PropsTable>
+
+يحمل كل نقش `data-slot="dither-pattern"`.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- التنقيط زخرفة في رسم يتخطاه قارئ الشاشة. فأبقِ تلميحًا أو وسيلة إيضاح أو عناوين للقيم.
+- قد تنزل المناطق المتباعدة عن التباين المفيد. فأبقِ `tint` المساحة أو العمود، أو ارفعها، حين يجب أن يُقرأ الشكل.
+- خلايا المخطط مسار SVG واحد، فالخلية الصغيرة على شكل كبير ترسم مربعات كثيرة جدًا. أبقها 2 أو أكثر.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+- يتبع `dither` في `Area` أو العمود المخططَ: تبقى الأعمدة الأفقية كثيفة عند طرف قيمتها، وهو على اليسار في صفحة من اليمين إلى اليسار.
+- قيمتا `left` و`right` في `direction` لـ`DitherPattern` ماديتان ولا تنقلبان مع الصفحة.
+- يعكس المخطط الدائري رسمه، ومعه تنقيطه. ويعكس المخطط الحلقي أقواسه دون التنقيط، فأدِر تنقيط `angular` بنفسك، كما يفعل مثال الحلقات في صفحة من اليمين إلى اليسار.
