@@ -210,11 +210,23 @@ type SankeyData = {
 
 <ComponentPreview name="sankey-chart/solid-links" />
 
+## لون واحد خافت {/* #one-color */}
+
+لون واحد بعتامة منخفضة لكل التدفقات، مع `useGradient={false}`. تحتفظ العقد بألوانها، فتكون أول ما تقرؤه العين.
+
+<ComponentPreview name="sankey-chart/one-color" />
+
 ## الأنماط {/* #patterns */}
 
 يضع `patterns` تعريفات الأنماط في المخطط، ويعيد `getLinkPattern` معرّف النمط الذي يُرسم به التدفق، فتتميز التدفقات من دون لون.
 
 <ComponentPreview name="sankey-chart/patterns" />
+
+## تدفقات منقَّطة {/* #dither */}
+
+كل تدفق منقَّط بلون العقدة التي يغادرها، باستعمال `DitherPattern` و`getLinkPattern`.
+
+<ComponentPreview name="sankey-chart/dither" />
 
 ## تمرير متحكَّم به {/* #controlled */}
 
