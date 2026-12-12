@@ -1136,34 +1136,36 @@ export function RadialChart({
             {announcement}
           </div>
           {binCount > 0 ? (
-            <table className="sr-only">
-              <caption>{messages.chartDataTableCaption}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{messages.radialChartCategory}</th>
-                  {series.map((s) => (
-                    <th key={s.dataKey} scope="col">
-                      {s.label ?? s.dataKey}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {data.map((d, i) => (
-                  <tr key={names[i] ?? i}>
-                    <th scope="row">{names[i]}</th>
-                    {series.map((s) => {
-                      const value = radialNumberAt(d, s.dataKey);
-                      return (
-                        <td key={s.dataKey}>
-                          {value === null ? messages.chartNoValue : formatters.number(value)}
-                        </td>
-                      );
-                    })}
+            <div className="sr-only">
+              <table>
+                <caption>{messages.chartDataTableCaption}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{messages.radialChartCategory}</th>
+                    {series.map((s) => (
+                      <th key={s.dataKey} scope="col">
+                        {s.label ?? s.dataKey}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {data.map((d, i) => (
+                    <tr key={names[i] ?? i}>
+                      <th scope="row">{names[i]}</th>
+                      {series.map((s) => {
+                        const value = radialNumberAt(d, s.dataKey);
+                        return (
+                          <td key={s.dataKey}>
+                            {value === null ? messages.chartNoValue : formatters.number(value)}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : null}
         </div>
       </RadialChartContext.Provider>

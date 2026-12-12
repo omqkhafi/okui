@@ -722,34 +722,36 @@ export function RadarChart({
             {announcement}
           </div>
           {focusable ? (
-            <table className="sr-only">
-              <caption>{messages.chartDataTableCaption}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{messages.chartLegendLabel}</th>
-                  {metrics.map((metric) => (
-                    <th key={metric.key} scope="col">
-                      {metric.label}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {data.map((row, index) => (
-                  <tr key={`${row.label}-${index}`}>
-                    <th scope="row">{row.label}</th>
-                    {metrics.map((metric) => {
-                      const value = row.values[metric.key];
-                      return (
-                        <td key={metric.key}>
-                          {typeof value === "number" ? format(value) : messages.chartNoValue}
-                        </td>
-                      );
-                    })}
+            <div className="sr-only">
+              <table>
+                <caption>{messages.chartDataTableCaption}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{messages.chartLegendLabel}</th>
+                    {metrics.map((metric) => (
+                      <th key={metric.key} scope="col">
+                        {metric.label}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {data.map((row, index) => (
+                    <tr key={`${row.label}-${index}`}>
+                      <th scope="row">{row.label}</th>
+                      {metrics.map((metric) => {
+                        const value = row.values[metric.key];
+                        return (
+                          <td key={metric.key}>
+                            {typeof value === "number" ? format(value) : messages.chartNoValue}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : null}
         </div>
       </LazyMotion>

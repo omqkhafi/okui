@@ -2943,51 +2943,53 @@ function BarChart({
             {announcement}
           </div>
           {!loading && count > 0 ? (
-            <table className="sr-only">
-              <caption>{messages.chartDataTableCaption}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{messages.barChartCategory}</th>
-                  {seriesProp.map((entry, si) => (
-                    <th key={entry.key} scope="col">
-                      {allLabels[si]}
-                    </th>
-                  ))}
-                  {stacked ? <th scope="col">{messages.barChartTotal}</th> : null}
-                  {details.map((detail) => (
-                    <th key={detail.label} scope="col">
-                      {detail.label}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {data.map((row, ri) => (
-                  <tr key={ri}>
-                    <th scope="row">{names[ri]}</th>
-                    {itemsOf(ri, true).map((item) => (
-                      <td key={item.key}>
-                        {item.value === null ? messages.chartNoValue : item.text}
-                      </td>
+            <div className="sr-only">
+              <table>
+                <caption>{messages.chartDataTableCaption}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{messages.barChartCategory}</th>
+                    {seriesProp.map((entry, si) => (
+                      <th key={entry.key} scope="col">
+                        {allLabels[si]}
+                      </th>
                     ))}
-                    {stacked ? (
-                      <td>
-                        {format(
-                          seriesProp.reduce((sum, entry) => {
-                            const value = row[entry.key];
-                            return sum + (isFiniteNumber(value) ? value : 0);
-                          }, 0),
-                        )}
-                      </td>
-                    ) : null}
-                    {details.map((detail) => {
-                      const found = detailsOf(row).find((entry) => entry.label === detail.label);
-                      return <td key={detail.label}>{found?.text ?? ""}</td>;
-                    })}
+                    {stacked ? <th scope="col">{messages.barChartTotal}</th> : null}
+                    {details.map((detail) => (
+                      <th key={detail.label} scope="col">
+                        {detail.label}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {data.map((row, ri) => (
+                    <tr key={ri}>
+                      <th scope="row">{names[ri]}</th>
+                      {itemsOf(ri, true).map((item) => (
+                        <td key={item.key}>
+                          {item.value === null ? messages.chartNoValue : item.text}
+                        </td>
+                      ))}
+                      {stacked ? (
+                        <td>
+                          {format(
+                            seriesProp.reduce((sum, entry) => {
+                              const value = row[entry.key];
+                              return sum + (isFiniteNumber(value) ? value : 0);
+                            }, 0),
+                          )}
+                        </td>
+                      ) : null}
+                      {details.map((detail) => {
+                        const found = detailsOf(row).find((entry) => entry.label === detail.label);
+                        return <td key={detail.label}>{found?.text ?? ""}</td>;
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : null}
         </div>
       </LazyMotion>

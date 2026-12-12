@@ -1044,6 +1044,8 @@ type SunburstLabelsProps = {
   className?: string;
 };
 
+const roundToThousandth = (value: number) => Math.round(value * 1000) / 1000;
+
 const SunburstLabels = React.memo(function SunburstLabels({
   fontSize = 11,
   fill = sunburstCssVars.label,
@@ -1098,8 +1100,10 @@ const SunburstLabels = React.memo(function SunburstLabels({
 
         // Mirrored with its segment, then turned so that it still reads upright.
         const mid = rtl ? -geomCentroidAngle(g) : geomCentroidAngle(g);
-        const x = Math.sin(mid) * r;
-        const y = -Math.cos(mid) * r;
+        // Rounded: the server and the browser differ in the last digits of a sine, and React reports
+        // that as a mismatch.
+        const x = roundToThousandth(Math.sin(mid) * r);
+        const y = roundToThousandth(-Math.cos(mid) * r);
         let deg = ((mid * 180) / Math.PI - 90) % 360;
         if (deg < -180) {
           deg += 360;
@@ -1110,6 +1114,8 @@ const SunburstLabels = React.memo(function SunburstLabels({
         if (deg < -90) {
           deg += 180;
         }
+
+        deg = roundToThousandth(deg);
 
         const labelStyle: React.CSSProperties = {
           fill,

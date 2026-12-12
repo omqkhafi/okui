@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import {
   CHART_PALETTES,
   CHART_PALETTE_NAMES,
+  DAY_MS,
   areaPath,
   createFormatters,
   dataTickIndexes,
@@ -463,5 +464,25 @@ describe("projectSeries scenarios", () => {
       [60, 0],
     ]);
     expect(both[2]).toMatchObject({ high: 30, low: 30 });
+  });
+});
+
+describe("chart text is the same on the server and in the browser", () => {
+  test("an Arabic date has no comma between the month and the year, whichever rules run", () => {
+    const formatters = createFormatters("ar");
+    const date = new Date(Date.UTC(2026, 0, 1));
+    expect(formatters.long(date)).not.toMatch(/\p{L}، \p{Nd}{4}/u);
+    expect(formatters.long(date)).toContain("2026");
+    // The comma before a time stays.
+    expect(formatters.long(new Date(Date.UTC(2026, 0, 1, 15)))).toContain("2026");
+    expect(formatters.tick(date, 3 * 365 * DAY_MS)).not.toMatch(/\p{L}، \p{Nd}{4}/u);
+  });
+
+  test("no chart puts sr-only on a table itself, which keeps the table as wide as its cells", () => {
+    const components = new URL("../../registry/okui/components/", import.meta.url);
+    for (const file of new Bun.Glob("*chart*.tsx").scanSync(components.pathname)) {
+      const source = readFileSync(new URL(file, components), "utf8");
+      expect({ file, bare: /<table[^>]*\bsr-only\b/.test(source) }).toEqual({ file, bare: false });
+    }
   });
 });

@@ -1301,34 +1301,36 @@ function DataTable() {
   const messages = useMessages();
   if (series.length === 0) return null;
   return (
-    <table className="sr-only">
-      <caption>{messages.chartDataTableCaption}</caption>
-      <thead>
-        <tr>
-          <td />
-          {series.map((entry) => (
-            <th key={entry.dataKey} scope="col">
-              {entry.label}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {data.map((_, index) => (
-          <tr key={index}>
-            <th scope="row">{formatX(xValues[index]!, "label")}</th>
-            {series.map((entry) => {
-              const value = columns[entry.dataKey]?.[index] ?? null;
-              return (
-                <td key={entry.dataKey}>
-                  {value === null ? messages.chartNoValue : formatValue(value, entry.dataKey)}
-                </td>
-              );
-            })}
+    <div className="sr-only">
+      <table>
+        <caption>{messages.chartDataTableCaption}</caption>
+        <thead>
+          <tr>
+            <td />
+            {series.map((entry) => (
+              <th key={entry.dataKey} scope="col">
+                {entry.label}
+              </th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {data.map((_, index) => (
+            <tr key={index}>
+              <th scope="row">{formatX(xValues[index]!, "label")}</th>
+              {series.map((entry) => {
+                const value = columns[entry.dataKey]?.[index] ?? null;
+                return (
+                  <td key={entry.dataKey}>
+                    {value === null ? messages.chartNoValue : formatValue(value, entry.dataKey)}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

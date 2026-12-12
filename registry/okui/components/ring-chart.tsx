@@ -903,27 +903,29 @@ export function RingChart({
         {announcement}
       </div>
       {count > 0 ? (
-        <table className="sr-only">
-          <caption>{messages.chartDataTableCaption}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{messages.ringChartLabel}</th>
-              <th scope="col">{messages.ringChartValue}</th>
-              <th scope="col">{messages.ringChartMaximum}</th>
-              <th scope="col">{messages.ringChartProgress}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((ring) => (
-              <tr key={ring.label}>
-                <th scope="row">{ring.label}</th>
-                <td>{formatters.number(ring.value)}</td>
-                <td>{formatters.number(ring.maxValue)}</td>
-                <td>{formatters.percent(ring.maxValue > 0 ? ring.value / ring.maxValue : 0)}</td>
+        <div className="sr-only">
+          <table>
+            <caption>{messages.chartDataTableCaption}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{messages.ringChartLabel}</th>
+                <th scope="col">{messages.ringChartValue}</th>
+                <th scope="col">{messages.ringChartMaximum}</th>
+                <th scope="col">{messages.ringChartProgress}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.map((ring) => (
+                <tr key={ring.label}>
+                  <th scope="row">{ring.label}</th>
+                  <td>{formatters.number(ring.value)}</td>
+                  <td>{formatters.number(ring.maxValue)}</td>
+                  <td>{formatters.percent(ring.maxValue > 0 ? ring.value / ring.maxValue : 0)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
     </>
   );

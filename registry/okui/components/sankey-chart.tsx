@@ -741,25 +741,27 @@ function SankeyChart({
             {messages.sankeyChartHint}
           </p>
           {data.links.length > 0 ? (
-            <table className="sr-only">
-              <caption>{messages.chartDataTableCaption}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{messages.sankeyTableSource}</th>
-                  <th scope="col">{messages.sankeyTableTarget}</th>
-                  <th scope="col">{messages.sankeyTableValue}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.links.map((link, index) => (
-                  <tr key={index}>
-                    <th scope="row">{nameOf(link.source)}</th>
-                    <td>{nameOf(link.target)}</td>
-                    <td>{formatters.number(link.value)}</td>
+            <div className="sr-only">
+              <table>
+                <caption>{messages.chartDataTableCaption}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{messages.sankeyTableSource}</th>
+                    <th scope="col">{messages.sankeyTableTarget}</th>
+                    <th scope="col">{messages.sankeyTableValue}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {data.links.map((link, index) => (
+                    <tr key={index}>
+                      <th scope="row">{nameOf(link.source)}</th>
+                      <td>{nameOf(link.target)}</td>
+                      <td>{formatters.number(link.value)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : null}
         </div>
       </LazyMotion>

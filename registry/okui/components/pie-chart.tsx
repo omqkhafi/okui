@@ -953,25 +953,27 @@ const PieChartCore = React.memo(function PieChartCore({
           <div role="status" aria-live="polite" className="sr-only">
             {announcement}
           </div>
-          <table className="sr-only">
-            <caption>{messages.chartDataTableCaption}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{messages.pieChartSlice}</th>
-                <th scope="col">{messages.pieChartValue}</th>
-                <th scope="col">{messages.pieChartShare}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.map((item, index) => (
-                <tr key={`${item.label}-${index}`}>
-                  <th scope="row">{item.label}</th>
-                  <td>{format(item.value)}</td>
-                  <td>{formatters.percent(totalValue > 0 ? item.value / totalValue : 0)}</td>
+          <div className="sr-only">
+            <table>
+              <caption>{messages.chartDataTableCaption}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{messages.pieChartSlice}</th>
+                  <th scope="col">{messages.pieChartValue}</th>
+                  <th scope="col">{messages.pieChartShare}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.map((item, index) => (
+                  <tr key={`${item.label}-${index}`}>
+                    <th scope="row">{item.label}</th>
+                    <td>{format(item.value)}</td>
+                    <td>{formatters.percent(totalValue > 0 ? item.value / totalValue : 0)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </PolarFrameContext.Provider>
     </PieProvider>

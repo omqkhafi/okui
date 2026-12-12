@@ -492,19 +492,26 @@ function createFormatters(tag: string, timeZone = "UTC"): Formatters {
     minute: "2-digit",
   });
   const list = new Intl.ListFormat(locale, { style: "long", type: "conjunction" });
+  // Versions of the date rules differ on a comma between an Arabic month and its year, so a server
+  // and a browser would write two texts for one date, which React reports as a mismatch.
+  const dated = (text: string) => text.replace(/(\p{L})، (?=\p{Nd}{4})/gu, "$1 ");
   const formatters: Formatters = {
     number: (value) => number.format(value),
     compact: (value) => compact.format(value),
     percent: (value) => percent.format(value),
     tick: (value, span) => {
       if (span <= 2 * DAY_MS) return hour.format(value);
-      if (span <= 90 * DAY_MS) return day.format(value);
+      if (span <= 90 * DAY_MS) return dated(day.format(value));
       if (span <= 2 * 365 * DAY_MS) return month.format(value);
-      if (span <= 8 * 365 * DAY_MS) return monthYear.format(value);
+      if (span <= 8 * 365 * DAY_MS) return dated(monthYear.format(value));
       return year.format(value);
     },
     long: (value) =>
-      (typeof value === "number" || value.getTime() % DAY_MS !== 0 ? longTime : long).format(value),
+      dated(
+        (typeof value === "number" || value.getTime() % DAY_MS !== 0 ? longTime : long).format(
+          value,
+        ),
+      ),
     list: (items) => list.format(items),
   };
   formatterCache.set(key, formatters);
