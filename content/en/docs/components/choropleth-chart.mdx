@@ -46,6 +46,12 @@ const countries = feature(topology, topology.objects.countries);
 
 <ComponentPreview name="choropleth-chart/usage" />
 
+<Callout type="note" title="Boundaries on the example maps">
+  The world maps on this page follow United Nations maps. The boundaries and names shown imply no
+  endorsement. The examples shape them with `un-world.ts`, a helper of these docs that reworks
+  `world-atlas`. It is not part of the component, which draws the GeoJSON you give it.
+</Callout>
+
 The map is geography, so it is never mirrored. In an Arabic page the tooltip opens toward the start edge, the zoom buttons move to the other corner, numbers are written with Western digits, and countries are named in Arabic when the chart knows their code. A region takes its code from an `iso_a2` property or a three-digit numeric `id`, which is how the common world maps are keyed; give `getFeatureCode` to read it from somewhere else. A region with no code shows its `properties.name`.
 
 Colors come from your data and the theme, not from the chart: return a color for each region with `getFeatureColor`, or fill them all with `fill`.

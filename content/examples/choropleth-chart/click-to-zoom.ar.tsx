@@ -1,6 +1,3 @@
-import type { FeatureCollection, Geometry } from "geojson";
-import * as React from "react";
-
 import {
   ChoroplethChart,
   ChoroplethFeature,
@@ -9,39 +6,7 @@ import {
   ChoroplethTooltip,
   type ChoroplethFeatureData,
 } from "@/components/okui/choropleth-chart";
-
-type Countries = FeatureCollection<Geometry, { name?: string }>;
-
-// لا رمز دولة لهذه المناطق الثلاث في البيانات، فنسمّيها بأنفسنا.
-const UNCODED_NAMES: Record<string, string> = {
-  Kosovo: "كوسوفو",
-  "N. Cyprus": "شمال قبرص",
-  Somaliland: "أرض الصومال",
-};
-
-// دول العالم، تُحمَّل عند ظهور المثال.
-function useCountries() {
-  const [countries, setCountries] = React.useState<Countries | null>(null);
-  React.useEffect(() => {
-    let live = true;
-    void Promise.all([import("topojson-client"), import("world-atlas/countries-110m.json")]).then(
-      ([{ feature }, atlas]) => {
-        if (!live) return;
-        const topology = atlas.default as unknown as Parameters<typeof feature>[0];
-        const countries = feature(topology, topology.objects.countries!) as unknown as Countries;
-        for (const { properties } of countries.features) {
-          const name = UNCODED_NAMES[properties.name ?? ""];
-          if (name) properties.name = name;
-        }
-        setCountries(countries);
-      },
-    );
-    return () => {
-      live = false;
-    };
-  }, []);
-  return countries;
-}
+import { unBoundaries, useUnWorld } from "./un-world";
 
 const visitorsByCountry: Record<string, number> = {
   "United States of America": 18,
@@ -99,8 +64,8 @@ const cities: { label: string; coordinates: [number, number] }[] = [
 
 // انقر على دولة أو مدينة للانتقال إليها، ثم انقر ثانية للعودة.
 export default function ChoroplethChartClickToZoomExample() {
-  const countries = useCountries();
-  if (!countries) {
+  const world = useUnWorld("ar");
+  if (!world) {
     return (
       <div
         className="ok-text flex w-full items-center justify-center text-sm text-muted-foreground"
@@ -112,13 +77,14 @@ export default function ChoroplethChartClickToZoomExample() {
   }
   return (
     <ChoroplethChart
-      data={countries}
+      data={world.countries}
       clickToZoom
       perspective={{ focus: { view: "auto", tilt: 24 } }}
       aria-label="الزوار حسب الدولة"
     >
       <ChoroplethGraticule stroke="var(--chart-grid)" />
       <ChoroplethFeature getFeatureColor={getVisitorColor} />
+      {unBoundaries(world)}
       {cities.map((city) => (
         <ChoroplethMarker key={city.label} {...city} />
       ))}

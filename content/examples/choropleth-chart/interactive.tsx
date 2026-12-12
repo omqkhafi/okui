@@ -1,6 +1,4 @@
-import type { FeatureCollection, Geometry } from "geojson";
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
-import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import {
@@ -10,27 +8,7 @@ import {
   ChoroplethTooltip,
   type ChoroplethFeatureData,
 } from "@/components/okui/choropleth-chart";
-
-type Countries = FeatureCollection<Geometry, { name?: string }>;
-
-// The world's countries, loaded when the example is on screen.
-function useCountries() {
-  const [countries, setCountries] = React.useState<Countries | null>(null);
-  React.useEffect(() => {
-    let live = true;
-    void Promise.all([import("topojson-client"), import("world-atlas/countries-110m.json")]).then(
-      ([{ feature }, atlas]) => {
-        if (!live) return;
-        const topology = atlas.default as unknown as Parameters<typeof feature>[0];
-        setCountries(feature(topology, topology.objects.countries!) as unknown as Countries);
-      },
-    );
-    return () => {
-      live = false;
-    };
-  }, []);
-  return countries;
-}
+import { unBoundaries, useUnWorld } from "./un-world";
 
 const visitorsByCountry: Record<string, number> = {
   "United States of America": 18,
@@ -80,8 +58,8 @@ function getVisitorColor(feature: ChoroplethFeatureData) {
 
 // Countries shaded by visitors, with the trend under the map.
 export default function ChoroplethChartInteractiveExample() {
-  const countries = useCountries();
-  if (!countries) {
+  const world = useUnWorld();
+  if (!world) {
     return (
       <div
         className="ok-text flex w-full items-center justify-center text-sm text-muted-foreground"
@@ -94,13 +72,14 @@ export default function ChoroplethChartInteractiveExample() {
   return (
     <div className="ok-text flex w-full flex-col gap-2 text-sm">
       <ChoroplethChart
-        data={countries}
+        data={world.countries}
         aspectRatio="2 / 1"
         margin={{ top: 8, end: 8, bottom: 40, start: 8 }}
         aria-label="Visitors by country"
       >
         <ChoroplethGraticule />
         <ChoroplethFeature getFeatureColor={getVisitorColor} />
+        {unBoundaries(world)}
         <ChoroplethTooltip getFeatureValue={getVisitors} valueLabel="Visitors" />
       </ChoroplethChart>
       <p className="flex items-center gap-2 font-medium">

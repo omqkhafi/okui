@@ -1,6 +1,3 @@
-import type { FeatureCollection, Geometry } from "geojson";
-import * as React from "react";
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import {
   ChoroplethChart,
@@ -8,39 +5,7 @@ import {
   ChoroplethTooltip,
   type ChoroplethFeatureData,
 } from "@/components/okui/choropleth-chart";
-
-type Countries = FeatureCollection<Geometry, { name?: string }>;
-
-// لا رمز دولة لهذه المناطق الثلاث في البيانات، فنسمّيها بأنفسنا.
-const UNCODED_NAMES: Record<string, string> = {
-  Kosovo: "كوسوفو",
-  "N. Cyprus": "شمال قبرص",
-  Somaliland: "أرض الصومال",
-};
-
-// دول العالم، تُحمَّل عند ظهور المثال.
-function useCountries() {
-  const [countries, setCountries] = React.useState<Countries | null>(null);
-  React.useEffect(() => {
-    let live = true;
-    void Promise.all([import("topojson-client"), import("world-atlas/countries-110m.json")]).then(
-      ([{ feature }, atlas]) => {
-        if (!live) return;
-        const topology = atlas.default as unknown as Parameters<typeof feature>[0];
-        const countries = feature(topology, topology.objects.countries!) as unknown as Countries;
-        for (const { properties } of countries.features) {
-          const name = UNCODED_NAMES[properties.name ?? ""];
-          if (name) properties.name = name;
-        }
-        setCountries(countries);
-      },
-    );
-    return () => {
-      live = false;
-    };
-  }, []);
-  return countries;
-}
+import { unBoundaries, useUnWorld } from "./un-world";
 
 const visitorsByCountry: Record<string, number> = {
   "United States of America": 18,
@@ -98,8 +63,8 @@ const legend = [
 
 // ليس للمخطط خلفية خاصة، فيأخذ خلفية البطاقة.
 export default function ChoroplethChartInCardExample() {
-  const countries = useCountries();
-  if (!countries) {
+  const world = useUnWorld("ar");
+  if (!world) {
     return (
       <div
         className="ok-text flex w-full items-center justify-center text-sm text-muted-foreground"
@@ -116,8 +81,9 @@ export default function ChoroplethChartInCardExample() {
         <CardDescription>آخر 30 يومًا</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <ChoroplethChart data={countries} aria-label="الزوار حسب الدولة">
+        <ChoroplethChart data={world.countries} aria-label="الزوار حسب الدولة">
           <ChoroplethFeature getFeatureColor={getVisitorColor} />
+          {unBoundaries(world)}
           <ChoroplethTooltip getFeatureValue={getVisitors} valueLabel="الزوار" />
         </ChoroplethChart>
         <ul className="ok-text flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">

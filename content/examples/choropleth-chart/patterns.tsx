@@ -1,6 +1,4 @@
-import type { FeatureCollection, Geometry } from "geojson";
 import { geoCentroid } from "d3-geo";
-import * as React from "react";
 
 import { PatternPreset } from "@/components/okui/chart-patterns";
 import {
@@ -9,27 +7,7 @@ import {
   ChoroplethTooltip,
   type ChoroplethFeatureData,
 } from "@/components/okui/choropleth-chart";
-
-type Countries = FeatureCollection<Geometry, { name?: string }>;
-
-// The world's countries, loaded when the example is on screen.
-function useCountries() {
-  const [countries, setCountries] = React.useState<Countries | null>(null);
-  React.useEffect(() => {
-    let live = true;
-    void Promise.all([import("topojson-client"), import("world-atlas/countries-110m.json")]).then(
-      ([{ feature }, atlas]) => {
-        if (!live) return;
-        const topology = atlas.default as unknown as Parameters<typeof feature>[0];
-        setCountries(feature(topology, topology.objects.countries!) as unknown as Countries);
-      },
-    );
-    return () => {
-      live = false;
-    };
-  }, []);
-  return countries;
-}
+import { unBoundaries, useUnWorld } from "./un-world";
 
 // Each part of the world has a texture of its own, so color is not the only sign.
 const regions = {
@@ -57,8 +35,8 @@ function getRegion(feature: ChoroplethFeatureData): keyof typeof regions {
 
 // A pattern for each part of the world.
 export default function ChoroplethChartPatternsExample() {
-  const countries = useCountries();
-  if (!countries) {
+  const world = useUnWorld();
+  if (!world) {
     return (
       <div
         className="ok-text flex w-full items-center justify-center text-sm text-muted-foreground"
@@ -70,7 +48,7 @@ export default function ChoroplethChartPatternsExample() {
   }
   return (
     <ChoroplethChart
-      data={countries}
+      data={world.countries}
       margin={{ top: 8, end: 8, bottom: 40, start: 8 }}
       aria-label="Countries by part of the world"
     >
@@ -86,6 +64,7 @@ export default function ChoroplethChartPatternsExample() {
         ))}
         getFeaturePattern={(feature) => `choropleth-region-${getRegion(feature)}`}
       />
+      {unBoundaries(world)}
       <ChoroplethTooltip
         formatValue={(index) => regions[order[index]!].label}
         getFeatureValue={(feature) => order.indexOf(getRegion(feature))}

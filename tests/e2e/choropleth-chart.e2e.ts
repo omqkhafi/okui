@@ -78,7 +78,7 @@ for (const locale of ["en", "ar"] as const) {
       const chart = await chartAt(page, t.url, CHART.analytics);
       const table = chart.locator("table").first();
       await expect(table.locator("caption")).not.toBeEmpty();
-      await expect(table.locator("tbody tr")).toHaveCount(177);
+      await expect(table.locator("tbody tr")).toHaveCount(234);
       await expect(table.locator("thead th").nth(1)).toHaveText(t.visitors);
       // Highest first, and Western digits in Arabic too.
       await expect(table.locator("tbody tr").nth(0).locator("th")).toHaveText(t.first[0]);
