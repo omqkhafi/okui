@@ -64,6 +64,16 @@ describe("sunburst chart", () => {
     expect(render()).toContain("max-width:300px;width:100%");
   });
 
+  test("a segment's own color takes the same names as a node's", () => {
+    const { arcs } = buildArcs(data);
+    const html = renderToStaticMarkup(
+      <SunburstChart data={data}>
+        <SunburstSegment color="chart-2" index={arcs[0]!.arcIndex} />
+      </SunburstChart>,
+    );
+    expect(html).toContain('fill="var(--chart-2)"');
+  });
+
   test("a forced direction is set on the container", () => {
     expect(render({ dir: "rtl" })).toContain('dir="rtl"');
   });

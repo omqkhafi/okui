@@ -257,7 +257,7 @@ interface SunburstNode {
 
 ## Theming {/* #theming */}
 
-A category, a part of the root, takes its color from the first of these that is set: the node's own `color`, the chart's `colors` by place, then the chart's `palette`, `theme` by default, with `--ok-series-1` to `--ok-series-5` in CSS before it. Its parts take the same color. The innermost visible ring is solid, and each ring out from it is 15% more transparent, down to 45%. The lines between segments are `--chart-background`, and the labels `--chart-label`.
+A category, a part of the root, takes its color from the first of these that is set: the node's own `color`, the chart's `colors` by place, then the chart's `palette`, `theme` by default, with `--ok-series-1` to `--ok-series-5` in CSS before it. Its parts take the same color from `colors` or the palette. A node's own `color` paints that node only. The innermost visible ring is solid, and each ring out from it is 15% more transparent, down to 45%. The lines between segments are `--chart-background`, and the labels `--chart-label`.
 
 <ComponentPreview name="sunburst-chart/colors" />
 

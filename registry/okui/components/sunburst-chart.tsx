@@ -324,11 +324,10 @@ const SunburstChartCore = React.memo(function SunburstChartCore({
 
   const setFocusId = React.useCallback(
     (nextId: string) => {
-      if (isFocusControlled) {
-        onFocusChange?.(nextId);
-      } else {
+      if (!isFocusControlled) {
         setInternalFocusId(nextId);
       }
+      onFocusChange?.(nextId);
     },
     [isFocusControlled, onFocusChange],
   );
@@ -465,7 +464,11 @@ const SunburstChartCore = React.memo(function SunburstChartCore({
       if (!arc) {
         return getColor(0);
       }
-      return colorOverride ?? arc.fill ?? getColor(arc.categoryIndex, arc.color);
+      // A color of the segment's own goes through the same names as a node's, such as `chart-2`.
+      if (colorOverride) {
+        return getColor(arc.categoryIndex, colorOverride);
+      }
+      return arc.fill ?? getColor(arc.categoryIndex, arc.color);
     },
     [arcs, getColor],
   );
@@ -742,7 +745,9 @@ const SunburstChartCore = React.memo(function SunburstChartCore({
         style={{ aspectRatio: "1 / 1", maxWidth: size }}
         tabIndex={arcs.length > 0 ? 0 : undefined}
       >
+        {/* A new `playKey` mounts the drawing again, so the whole entrance plays from the start. */}
         <m.svg
+          key={playKey}
           animate={{ opacity: 1 }}
           aria-hidden="true"
           initial={skipEnterAnimation ? false : { opacity: 0 }}
@@ -1275,6 +1280,8 @@ export {
   useSunburstStable,
 };
 export type {
+  ArcDatum,
+  Focus,
   SunburstBreadcrumbItem,
   SunburstBreadcrumbProps,
   SunburstCenterProps,
