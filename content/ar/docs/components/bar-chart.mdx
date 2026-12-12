@@ -90,6 +90,9 @@ const data = [
 | `palette`         | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`            | الألوان التي تأخذها السلسلة حين لا يكون لها `color`. `theme` هي ألوان الرسوم في السمة، فيلوّن الرسمَ أي أساس أو لون مميّز اخترته.                                                                          |
 | `colors`          | `string[]`                                                               | none                 | ألوان السلاسل التي تحددها بنفسك بحسب المكان، أي لون CSS أو `chart-1` إلى `chart-5`. وهي تتقدّم على `palette`.                                                                                            |
 | `highlight`       | `boolean`                                                                | `false`              | شريط خافت خلف الفئة تحت المؤشر أو التركيز، ينزلق من فئة إلى التي تليها.                                                                                                                                 |
+| `overlay`         | `(plot: BarChartPlot) => ReactNode`                                      | none                 | عناصر SVG من عندك فوق الأعمدة. في `plot`: ‏`width` و`height` و`activeIndex` و`bars`، ولكل عمود موضعه وحجمه.                                                                                             |
+| `underlay`        | `(plot: BarChartPlot) => ReactNode`                                      | none                 | عناصر SVG من عندك خلف الأعمدة وفوق الشبكة، بالـ `plot` نفسه.                                                                                                                                            |
+| `dimRow`          | `(row, index) => boolean`                                                | none                 | يخفّت أعمدة الصفوف التي يجيب عنها بـ `true`.                                                                                                                                                             |
 | `surface`         | `boolean`                                                                | `false`              | يعطي الرسم مظهر البطاقة بحسب مظهر حقول الصفحة: خلفيتها وحدّها وزواياها وحشوها. مطفأ افتراضيًا، فيكون الرسم شفافًا.                                                                                         |
 | `format`          | `(value: number) => string`                                              | رقم                  | كيف تُكتب القيمة في التلميح والتسميات والجدول.                                                                                                                                                           |
 | `axisFormat`      | `(value: number) => string`                                              | مختصر                | كيف تُكتب القيمة على محور القيم، مختصرة كـ 1.2K افتراضيًا.                                                                                                                                                |
@@ -118,17 +121,18 @@ const data = [
 
 <PropsTable>
 
-| Prop       | Type                         | Default | Description                                                                                               |
-| ---------- | ---------------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
-| `key`      | `string`                     | none    | مفتاح القيمة في كل صف.                                                                                    |
-| `label`    | `string`                     | المفتاح | الاسم في المفتاح والتلميح والجدول.                                                                        |
-| `color`    | `string`                     | اللوحة  | أي لون CSS، أو `chart-1` إلى `chart-5`.                                                                   |
-| `baseKey`  | `string`                     | none    | مفتاح بداية كل عمود: يطفو العمود من هذه القيمة إلى قيمته، كنطاق أو خطوة في مخطط شلالي.                    |
-| `colorKey` | `string`                     | none    | مفتاح لون كل عمود. الصف بلا لون يأخذ `color`.                                                             |
-| `pattern`  | `PatternPresetId`            | none    | نمط يُرسم فوق الأعمدة، فتتميّز السلسلة بلا لون.                                                             |
-| `dither`   | `boolean \| DitherOptions`   | `false` | يملأ الأعمدة بنقاط مصمتة عند القيمة وتتفتّت نحو القاعدة.                                                   |
-| `gradient` | `boolean`                    | `false` | يُدرّج اللون من مصمت عند القيمة إلى ظل خفيف عند القاعدة.                                                    |
-| `outline`  | `number \| { width, color }` | none    | خط يُرسم داخل حافة كل عمود مباشرة، فيحتفظ النمط أو التعبئة الهادئة بحافة واضحة. ولونه لون العمود افتراضيًا. |
+| Prop       | Type                         | Default   | Description                                                                                               |
+| ---------- | ---------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
+| `key`      | `string`                     | none      | مفتاح القيمة في كل صف.                                                                                    |
+| `label`    | `string`                     | المفتاح   | الاسم في المفتاح والتلميح والجدول.                                                                        |
+| `color`    | `string`                     | اللوحة    | أي لون CSS، أو `chart-1` إلى `chart-5`.                                                                   |
+| `baseKey`  | `string`                     | none      | مفتاح بداية كل عمود: يطفو العمود من هذه القيمة إلى قيمته، كنطاق أو خطوة في مخطط شلالي.                    |
+| `colorKey` | `string`                     | none      | مفتاح لون كل عمود. الصف بلا لون يأخذ `color`.                                                             |
+| `pattern`  | `PatternPresetId`            | none      | نمط يُرسم فوق الأعمدة، فتتميّز السلسلة بلا لون.                                                             |
+| `dither`   | `boolean \| DitherOptions`   | `false`   | يملأ الأعمدة بنقاط مصمتة عند القيمة وتتفتّت نحو القاعدة.                                                   |
+| `gradient` | `boolean \| string[]`        | `false`   | يُدرّج اللون من مصمت عند القيمة إلى ظل خفيف عند القاعدة. والقائمة تمرّ بألوانك من طرف القيمة إلى القاعدة.    |
+| `yAxisId`  | `"start" \| "end"`           | `"start"` | محور قيم السلسلة. `end` مقياس ثانٍ أرقامه عند حافة النهاية. لا يُستعمل في التكديس.                          |
+| `outline`  | `number \| { width, color }` | none      | خط يُرسم داخل حافة كل عمود مباشرة، فيحتفظ النمط أو التعبئة الهادئة بحافة واضحة. ولونه لون العمود افتراضيًا. |
 
 </PropsTable>
 
@@ -136,20 +140,20 @@ const data = [
 
 <PropsTable>
 
-| Type             | Props                                                                                                | Description                                                                                                                     |
-| ---------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `BarValueLabels` | `orientation`, `position`, `format`, `color`, `className`                                            | `orientation` هو `auto` أو `horizontal` أو `vertical`. و`position` هو `start` أو `center` أو `end` أو `outside` خلف طرف القيمة. |
-| `BarWhisker`     | `low`, `high`, `outliers`, `series`, `color`, `width`, `dash`, `cap`, `outlierRadius`, `outlierFill` | `low` و`high` و`outliers` مفاتيح الصف. و`outliers` قائمة قيم تُرسم نقاطًا.                                                        |
-| `BarTick`        | `key`, `series`, `color`, `width`, `thickness`, `dash`                                               | خط يعبر العمود عند القيمة تحت `key`. و`width` فوق 1 يتجاوز العمود.                                                              |
-| `BarReference`   | `value`, `label`, `dashed`                                                                           | خط يعبر الرسم عند `value` مع اسم عند طرفه.                                                                                      |
-| `BarGrid`        | `dashed`, `fade`, `values`, `categories`, `emphasis`                                                 | `values` خطوط أرقام القيم وهي مفعّلة افتراضيًا. و`categories` تضيف خطوطًا بين الأعمدة. و`emphasis` قائمة قيم.                      |
-| `BarAxes`        | `category`, `value`, `maxLabels`, `showAll`, `ticks`                                                 | `maxLabels` رقم، أو `{ base, sm, md, lg, xl }` للعروض 640 و768 و1024 و1280 بكسل.                                                |
-| `BarTrend`       | `series`, `style`, `color`, `width`, `fade`                                                          | `style` هو `dashed` أو `solid` أو `gradient`. و`fade` يُخفّت طرفي الخط.                                                           |
-| `BarWeekends`    | `days`, `key`, `utc`, `fill`                                                                         | `days` أرقام `Date#getDay()` وهي `[6, 0]` افتراضيًا. و`fill` هو `pattern` أو `solid`.                                            |
-| `BarDeadline`    | `date`, `label`, `key`, `utc`                                                                        | `date` هو `Date` أو نص `YYYY-MM-DD`. ويقع الخط عند حافة بداية عمود ذلك اليوم.                                                   |
-| `BarArea`        | `values`, `categories`, `label`, `dashed`                                                            | `values` هو `[low, high]`. و`categories` هو `[from, to]` من تسميات أو تواريخ. احذف أحدهما ليشمل المحور كله.                     |
-| `BarDepth`       | `ground`, `pulse`, `paused`                                                                          | `ground` درجة عتمة الظل من 0 إلى 1. و`pulse` الصف الذي يمرّ عليه الضوء. و`paused` يثبّته.                                         |
-| `BarDetail`      | `label`, `key`, `value`                                                                              | رقم من الصف، يُقرأ من `key` أو يحسبه `value(row)`.                                                                               |
+| Type             | Props                                                                                                | Description                                                                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `BarValueLabels` | `orientation`, `position`, `format`, `color`, `className`                                            | `orientation` هو `auto` أو `horizontal` أو `vertical`. و`position` هو `start` أو `center` أو `end` أو `outside` خلف طرف القيمة.     |
+| `BarWhisker`     | `low`, `high`, `outliers`, `series`, `color`, `width`, `dash`, `cap`, `outlierRadius`, `outlierFill` | `low` و`high` و`outliers` مفاتيح الصف. و`outliers` قائمة قيم تُرسم نقاطًا.                                                            |
+| `BarTick`        | `key`, `series`, `color`, `width`, `thickness`, `dash`                                               | خط يعبر العمود عند القيمة تحت `key`. و`width` فوق 1 يتجاوز العمود.                                                                  |
+| `BarReference`   | `value`, `label`, `dashed`                                                                           | خط يعبر الرسم عند `value` مع اسم عند طرفه.                                                                                          |
+| `BarGrid`        | `dashed`, `fade`, `values`, `categories`, `emphasis`                                                 | `values` خطوط أرقام القيم وهي مفعّلة افتراضيًا. و`categories` تضيف خطوطًا بين الأعمدة. و`emphasis` قائمة قيم.                          |
+| `BarAxes`        | `category`, `value`, `maxLabels`, `showAll`, `ticks`                                                 | `maxLabels` رقم، أو `{ base, sm, md, lg, xl }` للعروض 640 و768 و1024 و1280 بكسل.                                                    |
+| `BarTrend`       | `series`, `style`, `color`, `width`, `fade`                                                          | `style` هو `dashed` أو `solid` أو `gradient`. و`fade` يُخفّت طرفي الخط.                                                               |
+| `BarWeekends`    | `days`, `key`, `utc`, `fill`, `fade`                                                                 | `days` أرقام `Date#getDay()` وهي `[6, 0]` افتراضيًا. و`fill` هو `pattern` أو `solid`. و`fade` يلاشي الخطوط من الأعلى والأسفل.        |
+| `BarDeadline`    | `date`, `label`, `key`, `utc`                                                                        | `date` هو `Date` أو نص `YYYY-MM-DD`. ويقع الخط عند حافة بداية عمود ذلك اليوم.                                                       |
+| `BarArea`        | `values`, `categories`, `label`, `dashed`, `pattern`                                                 | `values` هو `[low, high]`. و`categories` هو `[from, to]` من تسميات أو تواريخ. احذف أحدهما ليشمل المحور كله. و`pattern` يخطّط النطاق. |
+| `BarDepth`       | `ground`, `pulse`, `paused`                                                                          | `ground` درجة عتمة الظل من 0 إلى 1. و`pulse` الصف الذي يمرّ عليه الضوء. و`paused` يثبّته.                                             |
+| `BarDetail`      | `label`, `key`, `value`                                                                              | رقم من الصف، يُقرأ من `key` أو يحسبه `value(row)`.                                                                                   |
 
 </PropsTable>
 
@@ -172,6 +176,12 @@ const data = [
 
 <ComponentPreview name="bar-chart/overview" />
 
+## أعمدة كثيرة {/* #daily */}
+
+مع صفوف كثيرة قلّل `gap`، وأزل رؤوس الأعمدة بـ `cap={0}`، واضبط `axes.maxLabels` حتى لا تتزاحم التواريخ.
+
+<ComponentPreview name="bar-chart/daily" />
+
 ## العصا بنقطة {/* #lollipop */}
 
 يستبدل `variant="lollipop"` كل عمود بعصا ونقطة فيتسع المجال لفئات كثيرة متقاربة. والنقطة تعلّم القيمة أصلًا فلا يرسم التلميح نقاطًا من عنده.
@@ -184,11 +194,19 @@ const data = [
 
 <ComponentPreview name="bar-chart/lollipop-profit-loss" />
 
+مع `colorKey` يأخذ كل عمود لون فئته، ويخفّت `dimRow` الصفوف خارج الفئة التي يشير إليها مفتاح الألوان.
+
+<ComponentPreview name="bar-chart/error-budget" />
+
 ## عطلة الأسبوع وموعد نهائي {/* #weekends */}
 
 حين تكون الفئات تواريخ، يخطّط `weekends` الأيام التي ليست أيام عمل ويعلّم `deadline` يومًا عند حافة بداية عموده. مرّر `weekends={{ days }}` لاختيار الأيام و`key` لتسمية حقل التاريخ إن لم يكن الفئة.
 
 <ComponentPreview name="bar-chart/weekends" />
+
+يلاشي `weekends={{ fade: true }}` الخطوط من الأعلى والأسفل.
+
+<ComponentPreview name="bar-chart/weekend-stripes" />
 
 ## المراجع {/* #references */}
 
@@ -201,6 +219,12 @@ const data = [
 حين تكون الفئات تواريخ تأخذ المنطقة تاريخًا لكل طرف وتغطي أعمدة كاملة.
 
 <ComponentPreview name="bar-chart/references-dates" />
+
+## محورا قيم {/* #dual-axis */}
+
+السلسلة ذات `yAxisId: "end"` لها مقياسها الخاص، وأرقامه عند حافة النهاية.
+
+<ComponentPreview name="bar-chart/dual-axis" />
 
 ## القيم السالبة {/* #negative */}
 
@@ -305,6 +329,12 @@ const data = [
 
 <ComponentPreview name="bar-chart/squares" />
 
+يدوّر `squareRadius` المربعات. ويرسم `underlay` خلف الأعمدة و`overlay` فوقها، وهنا مسار تحت كل كومة وحلقة حول أعلى مربع. وتقبل المربعات `gradient` و`pattern` أيضًا.
+
+<ComponentPreview name="bar-chart/squircle" />
+
+<ComponentPreview name="bar-chart/shape-gradient" />
+
 ## المخطط الصندوقي {/* #box-plot */}
 
 المخطط الصندوقي رسم بياني بالأعمدة بنطاق للصندوق وعلامة للوسيط وشارب بقيم شاذة. و`boxPlotData` تحسبها من القيم الخام.
@@ -335,6 +365,14 @@ const data = [
 
 <ComponentPreview name="bar-chart/dither" />
 
+يعمل التنقيط في الأعمدة المكدّسة والأفقية، ويمكن لـ `overlay` أن يسمّي أفضل شهر فوقه.
+
+<ComponentPreview name="bar-chart/dither-stacked" />
+
+<ComponentPreview name="bar-chart/dither-horizontal" />
+
+<ComponentPreview name="bar-chart/dither-callout" />
+
 ## الإطار {/* #outline */}
 
 `outline` في السلسلة يرسم خطًا داخل حافة كل عمود مباشرة، فيحتفظ النمط أو التعبئة الهادئة بحافة واضحة. يأخذ عرضًا، أو عرضًا ولونًا.
@@ -346,6 +384,10 @@ const data = [
 `depth` يرسم الأعمدة الرأسية كتلًا مصمتة بجانب وسطح علوي.
 
 <ComponentPreview name="bar-chart/depth" />
+
+في الأعمدة المكدّسة يأخذ كل مقطع جانبه، ويأخذ الأعلى الغطاء.
+
+<ComponentPreview name="bar-chart/depth-stacked" />
 
 ## العمق مع نبض {/* #depth-pulse */}
 
@@ -371,17 +413,45 @@ const data = [
 
 <ComponentPreview name="bar-chart/stagger" />
 
+## التدرّج {/* #gradient */}
+
+السلسلة ذات `gradient` تمرّ بألوانك من طرف القيمة إلى القاعدة. ومع `gap={0}` تتلامس الأعمدة.
+
+<ComponentPreview name="bar-chart/gradient" />
+
+<ComponentPreview name="bar-chart/gradient-glow" />
+
+<ComponentPreview name="bar-chart/no-gap" />
+
+## الخلفيات {/* #backgrounds */}
+
+يرسم `underlay` خلف الأعمدة: هنا يضع `BackgroundLayer` خطوطًا مائلة أو حقل نقاط بدل الشبكة.
+
+<ComponentPreview name="bar-chart/backdrop" />
+
+<ComponentPreview name="bar-chart/dot-grid" />
+
 ## النطاقات {/* #areas */}
 
 `areas` يظلّل نطاقًا يعبر الرسم: بين قيمتين أو بين فئتين أو الاثنين معًا. لكل نطاق تسمية، ويمكن تقطيع حافتيه.
 
 <ComponentPreview name="bar-chart/areas" />
 
+المنطقة ذات `pattern` تُرسم مخططة.
+
+<ComponentPreview name="bar-chart/reference-pattern" />
+
 ## خط الاتجاه {/* #trend */}
 
 `trend` يرسم خط المربعات الصغرى عبر أعمدة سلسلة فوقها، ويُظهره تدريجيًا بعد استقرارها. و`style` هو `dashed` افتراضيًا أو `solid` أو `gradient`، و`fade` يُخفّت طرفيه.
 
 <ComponentPreview name="bar-chart/trend" />
+
+خط اتجاه متقطع بلون النص، وخط اتجاه فوق أعمدة أفقية.
+
+<ComponentPreview name="bar-chart/trend-dashed" />
+
+<ComponentPreview name="bar-chart/trend-horizontal" />
 
 ## الشبكة والمحاور {/* #grid */}
 
@@ -430,6 +500,18 @@ const data = [
 `activeIndex` و`onActiveChange` يتيحان لك قيادة العمود النشط بنفسك، مثلًا لعرض أرقامه بجانب الرسم.
 
 <ComponentPreview name="bar-chart/controlled" />
+
+## حبر واحد {/* #monochrome */}
+
+بلون النص للفترة الحالية ولونه الخافت للسابقة، يناسب الرسم أي سطح من دون صبغة.
+
+<ComponentPreview name="bar-chart/monochrome" />
+
+## مؤشرك الخاص {/* #indicator */}
+
+يستقبل `overlay` الأعمدة والصف النشط، فترسم علامتك بدل الإبراز.
+
+<ComponentPreview name="bar-chart/custom-indicator" />
 
 ## إمكانية الوصول {/* #accessibility */}
 

@@ -102,8 +102,10 @@ type BarSeries = {
   pattern?: PatternPresetId;
   /** Fills the bars with dither: solid at the value end and breaking into dots toward the base. */
   dither?: boolean | (DitherOptions & { from?: number; to?: number });
-  /** Fades the color from solid at the value end to a soft tint at the base. */
-  gradient?: boolean;
+  /** Fades the color from solid at the value end to a soft tint at the base, or runs through your own colors, from the value end to the base. */
+  gradient?: boolean | string[];
+  /** The value axis the series is drawn on: `start`, the default, or `end`, a second scale at the end edge. Not used in a stack. */
+  yAxisId?: "start" | "end";
   /** A line drawn just inside the edge of each bar: its width in pixels, or its width and color. The color of the bar by default. */
   outline?: number | { width?: number; color?: string };
 };
@@ -156,6 +158,8 @@ type BarWeekends = {
   utc?: boolean;
   /** Diagonal stripes or a plain tint. Stripes by default. */
   fill?: "pattern" | "solid";
+  /** Fades the stripes in over the top third and out over the bottom third. */
+  fade?: boolean;
 };
 
 type BarDeadline = {
@@ -175,6 +179,8 @@ type BarArea = {
   label?: string;
   /** Dashes the two edges. */
   dashed?: boolean;
+  /** Fills the band with a pattern in place of the tint. */
+  pattern?: PatternPresetId;
 };
 
 type BarDepth = {
@@ -343,6 +349,10 @@ type BarChartProps = {
   crosshair?: boolean;
   /** SVG drawn over the bars, such as an indicator of your own on the active category. */
   overlay?: (plot: BarChartPlot) => React.ReactNode;
+  /** SVG drawn behind the bars, over the grid: a background of your own. */
+  underlay?: (plot: BarChartPlot) => React.ReactNode;
+  /** Fades the bars of the rows it returns `true` for, as for the rows a legend of your own does not point at. */
+  dimRow?: (row: Row, index: number) => boolean;
   /** The lines of the grid: dashed and fading at their ends by default, or an object to set that. */
   grid?: boolean | BarGrid;
   /** The names on each axis. All on by default; an object turns the category names and the value figures off one by one. */
@@ -1122,6 +1132,8 @@ function BarChart({
   areas = [],
   crosshair = false,
   overlay,
+  underlay,
+  dimRow,
   grid = true,
   axes = true,
   palette = "theme",
@@ -1218,15 +1230,21 @@ function BarChart({
 
   // --- The value axis ------------------------------------------------------------------------
 
+  const onEnd = React.useCallback(
+    (entry: BarSeries | undefined) => !stacked && entry?.yAxisId === "end",
+    [stacked],
+  );
   const model = React.useMemo(() => {
     const keys = series.map((entry) => entry.key);
+    const startKeys = series.filter((entry) => !onEnd(entry)).map((entry) => entry.key);
+    const endKeys = series.filter(onEnd).map((entry) => entry.key);
     const extraKeys: string[] = [];
     if (!stacked) {
       for (const entry of series) if (entry.baseKey) extraKeys.push(entry.baseKey);
       if (whisker) extraKeys.push(whisker.low, whisker.high);
       for (const tick of ticks) extraKeys.push(tick.key);
     }
-    let { low, high } = valueExtent(data, [...keys, ...extraKeys], stacked);
+    let { low, high } = valueExtent(data, [...startKeys, ...extraKeys], stacked);
     if (!stacked && whisker?.outliers) {
       for (const row of data) {
         const list = row[whisker.outliers];
@@ -1244,8 +1262,14 @@ function BarChart({
     }
     const empty = low === 0 && high === 0;
     const domain: [number, number] = empty ? [0, 1] : niceDomain([{ low, high }]);
-    return { keys, fields: [...keys, ...extraKeys], domain };
-  }, [data, series, stacked, whisker, ticks, references]);
+    const second = endKeys.length > 0 ? valueExtent(data, endKeys, false) : null;
+    const endDomain: [number, number] | null = second
+      ? second.low === 0 && second.high === 0
+        ? [0, 1]
+        : niceDomain([second])
+      : null;
+    return { keys, fields: [...keys, ...extraKeys], domain, endDomain };
+  }, [data, series, stacked, whisker, ticks, references, onEnd]);
 
   const axisText = axisFormat ?? formatters.compact;
   const tickLabelWidth = model.domain
@@ -1260,16 +1284,20 @@ function BarChart({
       : {}
     : null;
   const gridLook: BarGrid | null = grid ? (typeof grid === "object" ? grid : {}) : null;
+  const endLabelWidth = (model.endDomain ?? [])
+    .flatMap((edge) => [edge, edge / 2])
+    .reduce((most, value) => Math.max(most, axisText(value).length), 0);
+  const endFigures = model.endDomain !== null && showValueFigures;
   const autoMargin: Margin = horizontal
     ? {
-        top: 12,
+        top: endFigures ? 24 : 12,
         end: 20,
         bottom: showValueFigures ? 28 : 12,
         start: showCategoryNames ? Math.min(180, Math.max(40, longestName * GLYPH + 16)) : 12,
       }
     : {
         top: 14,
-        end: 12,
+        end: endFigures ? Math.max(32, endLabelWidth * GLYPH + 14) : 12,
         bottom: showCategoryNames ? 30 : 12,
         start: showValueFigures ? Math.max(32, tickLabelWidth * GLYPH + 14) : 12,
       };
@@ -1298,12 +1326,18 @@ function BarChart({
 
   const reduced = usePrefersReducedMotion();
   const settled = React.useMemo(
-    () => ({ rows: data, domain: model.domain, slots: undefined as number[] | undefined }),
-    [data, model.domain],
+    () => ({
+      rows: data,
+      domain: model.domain,
+      endDomain: model.endDomain,
+      slots: undefined as number[] | undefined,
+    }),
+    [data, model.domain, model.endDomain],
   );
   const signature = React.useMemo(
-    () => `${rowSignature(data, xKey, model.fields)}|${model.domain.join(",")}`,
-    [data, xKey, model.fields, model.domain],
+    () =>
+      `${rowSignature(data, xKey, model.fields)}|${model.domain.join(",")}|${model.endDomain?.join(",") ?? ""}`,
+    [data, xKey, model.fields, model.domain, model.endDomain],
   );
   const view = useMixed(
     settled,
@@ -1313,6 +1347,8 @@ function BarChart({
     (from, to, t) => ({
       ...mixRows(from.rows, to.rows, xKey, model.fields, t),
       domain: mixPair(from.domain, to.domain, t),
+      endDomain:
+        from.endDomain && to.endDomain ? mixPair(from.endDomain, to.endDomain, t) : to.endDomain,
     }),
   );
   const finals = React.useMemo(
@@ -1338,6 +1374,11 @@ function BarChart({
       .domain(view.domain)
       .range(horizontal ? [0, plotW] : [plotH, 0]);
     const pos = (value: number) => scale(value);
+    const endScale = view.endDomain
+      ? scaleLinear().domain(view.endDomain).range(scale.range())
+      : null;
+    const posOf = (at: number) =>
+      endScale && onEnd(series[at]) ? (value: number) => endScale(value) : pos;
     const radiusOf = (thickness: number) => {
       if (variant !== "bar") return 0;
       if (typeof cap === "number") return cap;
@@ -1357,7 +1398,7 @@ function BarChart({
             : undefined;
         const segment = stacked ? stackSegmentPosition(row, model.keys, entry.key) : undefined;
         const span = barSpan({
-          pos,
+          pos: posOf(si),
           value: raw,
           base,
           offset: stacked ? (offsets[ri]?.get(entry.key) ?? 0) : undefined,
@@ -1394,7 +1435,9 @@ function BarChart({
     return {
       bands,
       pos,
+      posOf,
       scale,
+      endScale,
       items,
       slot,
       slotSize,
@@ -1427,6 +1470,7 @@ function BarChart({
     place,
     rtl,
     themeRadius,
+    onEnd,
   ]);
 
   // --- Active bar ----------------------------------------------------------------------------
@@ -1590,6 +1634,7 @@ function BarChart({
   const focusShown = legendFocus !== null && series.some((entry) => entry.key === legendFocus);
   const dimmed = (row: number, seriesIndex: number) =>
     (active !== null && active !== row) ||
+    Boolean(data[row] && dimRow?.(data[row]!, row)) ||
     (legendFocus !== null && focusShown && series[seriesIndex]?.key !== legendFocus);
   const dither = React.useMemo(() => series.map((entry) => resolveDither(entry.dither)), [series]);
 
@@ -1722,21 +1767,40 @@ function BarChart({
           </linearGradient>
         </>
       ) : null}
-      {variant === "bar"
+      {variant !== "lollipop"
         ? geometry.items.map((item) => {
-            if (!series[item.series]!.gradient || dither[item.series]) return null;
+            const paint = series[item.series]!.gradient;
+            if (!paint || dither[item.series]) return null;
             const flip = item.edge === "max";
+            // A column of squares is many shapes under one ramp, so the ramp is laid across the bar in the plot.
+            const { x, y, width: w, height: h } = item.rect;
+            const squares = variant === "squares";
+            const [left, right, up, down] = squares ? [x, x + w, y, y + h] : [0, 1, 0, 1];
             const along = horizontal
-              ? { x1: flip ? 1 : 0, x2: flip ? 0 : 1, y1: 0, y2: 0 }
-              : { x1: 0, x2: 0, y1: flip ? 1 : 0, y2: flip ? 0 : 1 };
+              ? { x1: flip ? right : left, x2: flip ? left : right, y1: up, y2: up }
+              : { x1: left, x2: left, y1: flip ? down : up, y2: flip ? up : down };
+            const stops = Array.isArray(paint) && paint.length > 1 ? paint : null;
             return (
               <linearGradient
                 id={gradientId(item.series, item.row)}
+                gradientUnits={squares ? "userSpaceOnUse" : "objectBoundingBox"}
                 key={`gr${item.series}-${item.row}`}
                 {...along}
               >
-                <stop offset={0} stopColor={item.color} stopOpacity={1} />
-                <stop offset={1} stopColor={item.color} stopOpacity={0.3} />
+                {stops ? (
+                  stops.map((color, at) => (
+                    <stop
+                      key={at}
+                      offset={at / (stops.length - 1)}
+                      style={{ stopColor: resolveColor(color, at) }}
+                    />
+                  ))
+                ) : (
+                  <>
+                    <stop offset={0} stopColor={item.color} stopOpacity={1} />
+                    <stop offset={1} stopColor={item.color} stopOpacity={0.3} />
+                  </>
+                )}
               </linearGradient>
             );
           })
@@ -1890,20 +1954,37 @@ function BarChart({
               : null}
             {column.offsets.map((offset, at) => {
               const cell = square(offset);
+              const entry = series[item.series]!;
+              const rx = g.slotSize * squareRadius;
               return (
-                <m.rect
+                <m.g
                   animate={animate && !loading ? { opacity: 1, scale: 1 } : undefined}
-                  fill={item.color}
-                  height={cell.height}
                   initial={animate && !loading ? { opacity: 0, scale: 0.6 } : false}
                   key={at}
-                  rx={g.slotSize * squareRadius}
                   style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
                   transition={enter(item.row, at * 0.025)}
-                  width={cell.width}
-                  x={cell.x}
-                  y={cell.y}
-                />
+                >
+                  <rect
+                    fill={
+                      entry.gradient ? `url(#${gradientId(item.series, item.row)})` : item.color
+                    }
+                    height={cell.height}
+                    rx={rx}
+                    width={cell.width}
+                    x={cell.x}
+                    y={cell.y}
+                  />
+                  {entry.pattern ? (
+                    <rect
+                      fill={`url(#${patternId(item.series)})`}
+                      height={cell.height}
+                      rx={rx}
+                      width={cell.width}
+                      x={cell.x}
+                      y={cell.y}
+                    />
+                  ) : null}
+                </m.g>
               );
             })}
           </>,
@@ -1955,21 +2036,23 @@ function BarChart({
 
       // A solid bar, with the side and top of a block when it has depth.
       const deep =
-        depth &&
-        !horizontal &&
-        !item.base &&
-        item.value > 0 &&
-        item.top &&
-        g.depthMax > 0 &&
-        rect.height > 1;
+        depth && !horizontal && !item.base && item.value > 0 && g.depthMax > 0 && rect.height > 1;
       let face: Rect = rect;
       let faces: ReturnType<typeof depthFaces> | null = null;
       if (deep) {
         const middle = plotW / 2;
         const distance = middle > 0 ? Math.abs(rect.x + rect.width / 2 - middle) / middle : 0;
-        const { depth: size, rise } = depthOf(distance, rect.height, g.depthMax);
+        // The segments of a stack are one block, so they share the depth of the whole column.
+        const tall = stacked
+          ? g.items.reduce(
+              (sum, other) =>
+                other.row === item.row && other.value > 0 ? sum + other.rect.height : sum,
+              0,
+            )
+          : rect.height;
+        const { depth: size, rise } = depthOf(distance, tall, g.depthMax);
         if (size > 0) {
-          const trim = Math.min(rise, Math.max(0, rect.height - 1));
+          const trim = item.top ? Math.min(rise, Math.max(0, rect.height - 1)) : 0;
           face = { ...rect, y: rect.y + trim, height: rect.height - trim };
           faces = depthFaces(face, size, rise, rect.x + rect.width / 2 > middle ? -1 : 1);
         }
@@ -1984,7 +2067,7 @@ function BarChart({
         !loading;
       return wrap(
         <m.g {...reveal} transition={enter(item.row)}>
-          {faces && ground > 0 ? (
+          {faces && ground > 0 && (!stacked || Math.abs(face.y + face.height - g.zero) < 0.5) ? (
             <ellipse
               cx={face.x + face.width / 2}
               cy={face.y + face.height}
@@ -2001,10 +2084,12 @@ function BarChart({
                 d={pointsPath(faces.side)}
                 fill={`color-mix(in oklab, ${item.color} 72%, var(--background))`}
               />
-              <path
-                d={pointsPath(faces.lid)}
-                fill={`color-mix(in oklab, ${item.color} 80%, var(--foreground))`}
-              />
+              {item.top ? (
+                <path
+                  d={pointsPath(faces.lid)}
+                  fill={`color-mix(in oklab, ${item.color} 80%, var(--foreground))`}
+                />
+              ) : null}
             </>
           ) : null}
           {drawBar(item, face, deep ? 0 : radius)}
@@ -2069,8 +2154,8 @@ function BarChart({
         if (isFiniteNumber(lowV) && isFiniteNumber(highV)) {
           const segs = whiskerSegments({
             center,
-            low: g.pos(lowV),
-            high: g.pos(highV),
+            low: g.posOf(si)(lowV),
+            high: g.posOf(si)(highV),
             halfCap: (slot.size * (whisker.cap ?? 0.5)) / 2,
           });
           parts.push(
@@ -2087,7 +2172,7 @@ function BarChart({
         if (Array.isArray(outliers)) {
           for (const [index, value] of outliers.entries()) {
             if (!isFiniteNumber(value)) continue;
-            const p = placePoint(place, center, g.pos(value));
+            const p = placePoint(place, center, g.posOf(si)(value));
             parts.push(
               <circle
                 cx={p.x}
@@ -2123,7 +2208,7 @@ function BarChart({
         const fixed = fixedBarWidth(g.bands.size, barWidth);
         const center = g.bands.at(slotOf(ri)) + fixed.offset + slot.offset + slot.size / 2;
         const half = (slot.size * (tick.width ?? 1)) / 2;
-        const value = g.pos(raw);
+        const value = g.posOf(si)(raw);
         nodes.push(
           <line
             className={FADE_CLASS}
@@ -2158,11 +2243,11 @@ function BarChart({
       const fixed = fixedBarWidth(g.bands.size, barWidth);
       const centerOf = (ri: number) =>
         g.bands.at(slotOf(ri)) + fixed.offset + slot.offset + slot.size / 2;
-      const first = placePoint(place, centerOf(0), g.pos(fit.intercept));
+      const first = placePoint(place, centerOf(0), g.posOf(si)(fit.intercept));
       const last = placePoint(
         place,
         centerOf(count - 1),
-        g.pos(fit.intercept + fit.slope * (count - 1)),
+        g.posOf(si)(fit.intercept + fit.slope * (count - 1)),
       );
       const base = spec.color ?? colors[si]!;
       const style = spec.style ?? "dashed";
@@ -2309,6 +2394,7 @@ function BarChart({
         { from: across[0], to: across[1] },
       );
     if (weekendOptions) {
+      const stripes: React.ReactNode[] = [];
       weekendRows(
         data,
         weekendOptions.key ?? xKey,
@@ -2316,7 +2402,7 @@ function BarChart({
         weekendOptions.utc,
       ).forEach((row) => {
         const rect = cell(slotOf(row), slotOf(row));
-        nodes.push(
+        stripes.push(
           <rect
             data-slot="bar-chart-weekend"
             fill={weekendOptions.fill === "solid" ? "var(--foreground)" : `url(#${id}-weekend)`}
@@ -2329,6 +2415,38 @@ function BarChart({
           />,
         );
       });
+      nodes.push(
+        weekendOptions.fade ? (
+          <g key="weekends" mask={`url(#${id}-weekend-fade)`}>
+            <mask
+              style={{ maskType: "alpha" }}
+              height={plotH}
+              id={`${id}-weekend-fade`}
+              maskUnits="userSpaceOnUse"
+              width={plotW}
+              x={0}
+              y={0}
+            >
+              <rect fill={`url(#${id}-weekend-ramp)`} height={plotH} width={plotW} />
+            </mask>
+            <linearGradient id={`${id}-weekend-ramp`} x1="0" x2="0" y1="0" y2="1">
+              {(
+                [
+                  [0, 0],
+                  [0.33, 1],
+                  [0.67, 1],
+                  [1, 0],
+                ] as const
+              ).map(([offset, opacity]) => (
+                <stop key={offset} offset={offset} stopColor="currentColor" stopOpacity={opacity} />
+              ))}
+            </linearGradient>
+            {stripes}
+          </g>
+        ) : (
+          <g key="weekends">{stripes}</g>
+        ),
+      );
     }
     areas.forEach((area, index) => {
       const first = area.categories ? rowOfCategory(data, xKey, area.categories[0]) : 0;
@@ -2348,8 +2466,17 @@ function BarChart({
       );
       nodes.push(
         <g data-slot="bar-chart-area" key={`ar${index}`}>
+          {area.pattern ? (
+            <PatternPreset
+              color="var(--muted-foreground)"
+              id={`${id}-area-${index}`}
+              opacity={0.45}
+              preset={area.pattern}
+            />
+          ) : null}
           <rect
-            className="fill-foreground/[0.05]"
+            className={area.pattern ? undefined : "fill-foreground/[0.05]"}
+            fill={area.pattern ? `url(#${id}-area-${index})` : undefined}
             height={rect.height}
             width={rect.width}
             x={rect.x}
@@ -2577,6 +2704,29 @@ function BarChart({
                   );
                 })
               : null}
+            {endFigures && g.endScale
+              ? yTicks(
+                  g.endScale.domain() as [number, number],
+                  axesOptions.ticks ?? tickCount(horizontal ? plotW : plotH, horizontal ? 80 : 44),
+                ).map((tick) => {
+                  const at = g.endScale!(tick);
+                  return (
+                    <text
+                      aria-hidden="true"
+                      className={cn("tabular-nums", LABEL_SIZE)}
+                      data-slot="bar-chart-end-axis"
+                      dominantBaseline={horizontal ? "auto" : "middle"}
+                      key={`vte${tick}`}
+                      style={{ fill: TOKEN.label }}
+                      textAnchor={horizontal ? "middle" : rtl ? "end" : "start"}
+                      x={horizontal ? (rtl ? plotW - at : at) : rtl ? -8 : plotW + 8}
+                      y={horizontal ? -8 : at}
+                    >
+                      {axisText(tick)}
+                    </text>
+                  );
+                })
+              : null}
             {showCategoryNames
               ? names2.map((index) => {
                   const center = g.bands.at(slotOf(index)) + g.bands.size / 2;
@@ -2619,6 +2769,22 @@ function BarChart({
       </>
     );
   };
+
+  const plotOf = (g: NonNullable<typeof geometry>): BarChartPlot => ({
+    width: plotW,
+    height: plotH,
+    activeIndex: active,
+    bars: g.items.map((item) => ({
+      dataKey: series[item.series]!.key,
+      index: item.row,
+      value: item.value,
+      color: item.color,
+      x: item.rect.x,
+      y: item.rect.y,
+      width: item.rect.width,
+      height: item.rect.height,
+    })),
+  });
 
   // Bars of no value while there is nothing to draw yet, seen only where a band of light passes.
   const skeleton = ready ? (
@@ -2840,24 +3006,11 @@ function BarChart({
                           y={stemPill.y}
                         />
                       ) : null}
+                      {underlay?.(plotOf(geometry))}
                       {barNodes(geometry)}
                       {overlays(geometry)}
                       {valueLabelNodes(geometry)}
-                      {overlay?.({
-                        width: plotW,
-                        height: plotH,
-                        activeIndex: active,
-                        bars: geometry.items.map((item) => ({
-                          dataKey: series[item.series]!.key,
-                          index: item.row,
-                          value: item.value,
-                          color: item.color,
-                          x: item.rect.x,
-                          y: item.rect.y,
-                          width: item.rect.width,
-                          height: item.rect.height,
-                        })),
-                      })}
+                      {overlay?.(plotOf(geometry))}
                       {dotsOn && live
                         ? geometry.items
                             .filter((item) => item.row === active)

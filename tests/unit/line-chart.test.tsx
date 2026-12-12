@@ -179,6 +179,7 @@ const chartFiles = [
   "registry/okui/components/chart-trend.tsx",
   "registry/okui/components/chart-annotations.tsx",
   "registry/okui/components/chart-brush.tsx",
+  "registry/okui/components/chart-profit-loss.tsx",
   "registry/okui/components/chart-selection.tsx",
   "registry/okui/components/chart-projection.tsx",
   "registry/okui/lib/chart-motion.ts",

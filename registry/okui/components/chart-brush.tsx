@@ -47,7 +47,7 @@ type ChartBrushProps = {
   /** The rows, to draw a strip of one series above the handles. Without them the brush is the handles alone. */
   data?: Datum[];
   /** The key of the series the strip draws. */
-  dataKey?: string;
+  dataKey?: string | string[];
   /** The color of the strip's line. The first color of the chart's palette by default. */
   color?: string;
   /** The height of the strip in pixels. It is 72 by default. */
@@ -57,19 +57,22 @@ type ChartBrushProps = {
 };
 
 // The series as a line across a box 100 wide and 100 high, fitted to its own range.
-function sparkline(data: Datum[], dataKey: string): string {
-  const values = data.map((row) => readNumber(row, dataKey));
-  const known = values.filter((value): value is number => value !== null);
-  if (known.length < 2) return "";
+// One path for each key, all on the scale of the lowest and highest value among them.
+function sparklines(data: Datum[], keys: string[]): string[] {
+  const series = keys.map((key) => data.map((row) => readNumber(row, key)));
+  const known = series.flat().filter((value): value is number => value !== null);
+  if (data.length < 2 || known.length < 2) return [];
   const low = Math.min(...known);
   const high = Math.max(...known);
   const span = high - low || 1;
-  return linePath(
-    values.map((value, index) => ({
-      x: (index / (values.length - 1)) * 100,
-      y: value === null ? null : 92 - ((value - low) / span) * 84,
-    })),
-    "monotone",
+  return series.map((values) =>
+    linePath(
+      values.map((value, index) => ({
+        x: (index / (values.length - 1)) * 100,
+        y: value === null ? null : 92 - ((value - low) / span) * 84,
+      })),
+      "monotone",
+    ),
   );
 }
 
@@ -128,7 +131,8 @@ function ChartBrush({
   const patternId = `${React.useId()}-pattern`;
   const from = Math.min(Math.max(range[0], 0), last);
   const to = Math.min(Math.max(range[1], from), last);
-  const strip = data && dataKey && data.length > 1 ? sparkline(data, dataKey) : "";
+  const keys = dataKey === undefined ? [] : [dataKey].flat();
+  const strips = data ? sparklines(data, keys) : [];
   const track = React.useRef<HTMLDivElement>(null);
   const drag = React.useRef<Drag | null>(null);
   const tone = resolveColor(color, 0);
@@ -243,21 +247,24 @@ function ChartBrush({
         onPointerCancel={release}
         onDoubleClick={() => commit([0, last])}
       >
-        {strip ? (
+        {strips.length > 0 ? (
           <svg
             aria-hidden="true"
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
             className="pointer-events-none absolute inset-0 size-full rtl:-scale-x-100"
           >
-            <path
-              d={strip}
-              fill="none"
-              strokeWidth={2}
-              vectorEffect="non-scaling-stroke"
-              strokeLinecap="round"
-              style={{ stroke: tone }}
-            />
+            {strips.map((d, index) => (
+              <path
+                key={keys[index]}
+                d={d}
+                fill="none"
+                strokeWidth={keys.length > 1 ? 1.5 : 2}
+                vectorEffect="non-scaling-stroke"
+                strokeLinecap="round"
+                style={{ stroke: index === 0 ? tone : resolveColor(undefined, index) }}
+              />
+            ))}
           </svg>
         ) : null}
         {/* What is outside the selection steps back. */}
@@ -365,7 +372,10 @@ function ChartBrushLayout({
     onBrushSelectionChange: setPicked,
   };
   return (
-    <div data-slot="chart-brush-layout" className={cn("flex flex-col gap-3", className)}>
+    <div
+      data-slot="chart-brush-layout"
+      className={cn("flex w-full min-w-0 flex-col gap-3", className)}
+    >
       {children(layout)}
       {enabled ? brushStrip?.({ ...layout, height }) : null}
     </div>

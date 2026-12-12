@@ -12,7 +12,7 @@ export default function LineChartReferenceExample() {
   return (
     <LineChart data={days} aria-label="حركة الزيارات">
       <Grid />
-      <ReferenceArea y1={1100} y2={1400} label="النطاق المعتاد" />
+      <ReferenceArea y1={1100} y2={1400} label="النطاق المعتاد" showMarkers />
       <Line dataKey="visits" label="الزيارات" />
       <ReferenceLine y={1600} label="الهدف" />
       <XAxis />

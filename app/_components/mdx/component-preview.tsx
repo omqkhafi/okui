@@ -31,7 +31,8 @@ function hasColorSwitch(item: string, name: string): boolean {
 
 // Examples that draw a scene of their own, a sky or a map, fill the canvas edge to edge. A map with a
 // card or words around it keeps the canvas's padding.
-const FULL_VIEW = /^(line-chart\/sky$|choropleth-chart\/(?!analytics|interactive|in-card))/;
+const FULL_VIEW =
+  /^(line-chart\/(sky|aurora)$|choropleth-chart\/(?!analytics|interactive|in-card))/;
 
 // Runs an example live and shows the source of the same file. `name` is "<item>/<name>".
 export function ComponentPreview({

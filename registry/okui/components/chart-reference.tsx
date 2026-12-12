@@ -360,6 +360,8 @@ type WeekendsProps = {
   minDayWidth?: number;
   /** The key of the date in each row, for a category axis. */
   dateKey?: string;
+  /** Fades the shade in over the top third and out over the bottom third. */
+  fade?: boolean;
   className?: string;
 };
 
@@ -376,12 +378,14 @@ function Weekends({
   align = "auto",
   minDayWidth = 2,
   dateKey,
+  fade = false,
   className,
 }: WeekendsProps) {
   const { xScale, xKind, xValues, series, innerWidth, innerHeight, ready, tag } = useChart();
   const slot = useSlots();
   const times = useRowTimes(dateKey);
   const patternId = `${React.useId()}-pattern`;
+  const fadeId = `${React.useId()}-fade`;
   if (!ready) return null;
   const off = days ?? weekendDays ?? weekendOf(tag);
 
@@ -438,8 +442,34 @@ function Weekends({
       : null;
   return (
     <ChartPortal slot="grid">
-      <g aria-hidden="true" data-slot="chart-weekends" className={className}>
+      <g
+        aria-hidden="true"
+        data-slot="chart-weekends"
+        className={className}
+        mask={fade ? `url(#${fadeId})` : undefined}
+      >
         {tile ? <defs>{tile}</defs> : null}
+        {fade ? (
+          <>
+            <linearGradient id={`${fadeId}-ramp`} x1="0" x2="0" y1="0" y2="1">
+              <stop offset={0} stopColor="currentColor" stopOpacity={0} />
+              <stop offset={0.33} stopColor="currentColor" />
+              <stop offset={0.67} stopColor="currentColor" />
+              <stop offset={1} stopColor="currentColor" stopOpacity={0} />
+            </linearGradient>
+            <mask
+              id={fadeId}
+              style={{ maskType: "alpha" }}
+              maskUnits="userSpaceOnUse"
+              x={0}
+              y={0}
+              width={innerWidth}
+              height={innerHeight}
+            >
+              <rect width={innerWidth} height={innerHeight} fill={`url(#${fadeId}-ramp)`} />
+            </mask>
+          </>
+        ) : null}
         <g fill={tile ? `url(#${patternId})` : fill} opacity={fillOpacity ?? (tile ? 0.22 : 0.04)}>
           {stretches.map(([start, end]) => {
             const x = Math.max(0, start);

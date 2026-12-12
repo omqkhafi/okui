@@ -104,6 +104,8 @@ describe("registry items", () => {
         "chart-projection",
         "chart-annotations",
         "chart-brush",
+        "chart-profit-loss",
+        "chart-particle-line",
         "heat",
         "heatmap",
         "matrix",

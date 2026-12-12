@@ -213,6 +213,8 @@ type AreaProps = {
   markerShape?: MarkerShape | "series";
   /** The radius of a marker. 3.5 by default. */
   markerSize?: number;
+  /** Fills each marker and sets a ring round it; the active one grows. A `gap` and a `width` of 2 by default. */
+  markerRing?: boolean | { gap?: number; width?: number };
   /** Writes the value above a few of the points. Labels stay inside the plot and are left out where they would crowd. */
   showValue?: boolean;
   /** How many labels it prefers, at least. 2 by default. Room and collisions can lower it. */
@@ -324,6 +326,7 @@ function AreaLayers({
   showMarkers = false,
   markerShape = "circle",
   markerSize = 3.5,
+  markerRing = false,
 }: AreaLayersProps) {
   const { positions, yScales, innerWidth, innerHeight, rtl } = useChart();
   const focusKey = useChartFocusKey();
@@ -465,10 +468,11 @@ function AreaLayers({
               <Marker
                 key={index}
                 shape={markerShape === "series" ? series.marker : markerShape}
-                size={markerSize}
+                size={markerRing && index === active?.index ? markerSize * 1.35 : markerSize}
                 x={point.x}
                 y={point.y1}
                 color={lineColor}
+                ring={markerRing}
               />
             ),
           )
@@ -638,13 +642,31 @@ function Marker({
   y,
   size: r,
   color,
+  ring = false,
 }: {
   shape: MarkerShape;
   x: number;
   y: number;
   size: number;
   color: string;
+  ring?: boolean | { gap?: number; width?: number };
 }) {
+  if (ring) {
+    const { gap = 2, width = 2 } = ring === true ? {} : ring;
+    return (
+      <g data-slot="area-marker-ring" pointerEvents="none">
+        <Marker shape={shape} x={x} y={y} size={r} color={color} />
+        <circle
+          cx={x}
+          cy={y}
+          r={r + gap + width / 2}
+          fill="none"
+          stroke={color}
+          strokeWidth={width}
+        />
+      </g>
+    );
+  }
   const common = {
     fill: "var(--background)",
     stroke: color,

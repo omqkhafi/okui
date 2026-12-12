@@ -66,7 +66,7 @@ import { ChartBrush, ChartBrushLayout } from "@/components/okui/chart-brush";
 | Prop                | Type                                              | Default           | Description                                                                                       |
 | ------------------- | ------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------- |
 | `data`              | `Record<string, unknown>[]`                       | none              | الصفوف. مع `dataKey` يرسم الشريط السلسلة، ومنها تأتي التواريخ.                                    |
-| `dataKey`           | `string`                                          | none              | السلسلة التي يرسمها الشريط.                                                                       |
+| `dataKey`           | `string \| string[]`                              | none              | السلسلة التي يرسمها الشريط. والمصفوفة ترسم خطًا لكل مفتاح.                                         |
 | `xKey`              | `string`                                          | `"date"`          | مفتاح التاريخ في كل صف.                                                                           |
 | `length`            | `number`                                          | `data.length`     | عدد الصفوف التي يُختار منها، حين لا تعطي `data`.                                                   |
 | `value`             | `[number, number]`                                | none              | المدى بأول صف وآخره، حين تتحكم به أنت.                                                            |

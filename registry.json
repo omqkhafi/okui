@@ -2908,6 +2908,46 @@
       ]
     },
     {
+      "name": "chart-profit-loss",
+      "type": "registry:component",
+      "title": "Chart profit and loss",
+      "description": "A line colored by the sign of its values, green above zero and red below, with a legend that brings one side forward.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/chart", "@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-profit-loss.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-profit-loss.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-particle-line",
+      "type": "registry:component",
+      "title": "Chart particle line",
+      "description": "A line of a line chart that is gathered from particles as it enters: assembled from a swarm, drawn by a comet or settled from dust.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart",
+        "@okui/chart-core",
+        "@okui/line-chart"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/chart-particle-line.tsx",
+          "type": "registry:component",
+          "target": "components/okui/chart-particle-line.tsx"
+        }
+      ]
+    },
+    {
       "name": "polar-core",
       "type": "registry:lib",
       "title": "Polar core",
