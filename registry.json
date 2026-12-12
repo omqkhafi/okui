@@ -2595,6 +2595,42 @@
       ]
     },
     {
+      "name": "sankey-chart-core",
+      "type": "registry:lib",
+      "title": "Sankey chart core",
+      "description": "The maths of a Sankey chart with no DOM: the d3-sankey layout mirrored for a right-to-left page, the path of a flow, which nodes a hover keeps lit, where the labels of a node sit, the stagger of the reveal and the keyboard model that moves between nodes and flows.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["d3-sankey@0.12.3", "d3-shape@3.2.1"],
+      "registryDependencies": ["@okui/chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/lib/sankey-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/sankey-core.ts"
+        }
+      ]
+    },
+    {
+      "name": "sankey-chart",
+      "type": "registry:component",
+      "title": "Sankey chart",
+      "description": "The flow between the nodes of a graph as bars joined by bands as wide as the value they carry, such as traffic sources to pages to outcomes. It runs from the start edge to the end edge of the page, so in an Arabic page it flows right to left. A reveal that grows the nodes and then the flows, a hover that keeps a node and its flows lit, a tooltip on pointer and focus, vertical labels, gradients, patterns, one tab stop moved with the arrow keys and a data table for screen readers.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": ["@okui/foundation", "@okui/chart-core", "@okui/sankey-chart-core"],
+      "files": [
+        {
+          "path": "registry/okui/components/sankey-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/sankey-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "chart-selection",
       "type": "registry:component",
       "title": "Chart selection",

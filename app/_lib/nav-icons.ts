@@ -26,6 +26,7 @@ import {
   DashboardSquare01Icon,
   Download01Icon,
   FileUploadIcon,
+  FlowConnectionIcon,
   FolderTreeIcon,
   ChartColumnIcon,
   ChartAreaIcon,
@@ -136,6 +137,7 @@ export const NAV_ICONS: Readonly<Record<string, IconSvgElement>> = {
   "/docs/components/line-chart": ChartLineData01Icon,
   "/docs/components/area-chart": ChartAreaIcon,
   "/docs/components/bar-chart": ChartColumnIcon,
+  "/docs/components/sankey-chart": FlowConnectionIcon,
   // Feedback
   "/docs/components/skeleton": LayoutListIcon,
   "/docs/components/empty-state": InboxIcon,

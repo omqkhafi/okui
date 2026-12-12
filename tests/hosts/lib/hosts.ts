@@ -83,6 +83,8 @@ export const ITEMS = [
   "chart-brush",
   "bar-chart-core",
   "bar-chart",
+  "sankey-chart-core",
+  "sankey-chart",
   "chart-fills",
   "patterns",
   "dither",

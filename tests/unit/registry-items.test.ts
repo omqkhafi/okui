@@ -64,6 +64,8 @@ describe("registry items", () => {
         "area-chart-core",
         "bar-chart",
         "bar-chart-core",
+        "sankey-chart-core",
+        "sankey-chart",
         "background",
         "chart-fills",
         "patterns",
