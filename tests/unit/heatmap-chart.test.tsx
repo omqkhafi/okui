@@ -96,7 +96,8 @@ describe("Heatmap chart core", () => {
     expect(getHeatmapDayLabels("en-US", 1)[0]).toBe("Mon");
     const arabic = getHeatmapDayLabels("ar", 0);
     expect(arabic).toHaveLength(7);
-    expect(arabic[0]).toBe("أحد");
+    // ICU versions differ on the article in the short name: "أحد" on some platforms, "الأحد" on others.
+    expect(arabic[0]).toContain("أحد");
     // The shortest names are not the first letter of the article they all share.
     expect(new Set(getHeatmapDayLabels("ar", 0, "initial")).size).toBeGreaterThan(3);
   });
