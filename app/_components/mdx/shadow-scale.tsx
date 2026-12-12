@@ -7,6 +7,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { getPageByPath } from "../../_lib/content";
 import { localePath, type Locale } from "../../_lib/locale";
 import {
+  LIT_TOKENS,
   SHADOW_LEVELS,
   SHADOW_PAGE,
   SHADOW_RUNGS,
@@ -44,7 +45,7 @@ function Scope({
 }) {
   return (
     <section
-      className={`${mode} ok-lit flex flex-col gap-4 overflow-hidden rounded-xl border border-border bg-background px-5 pt-5 pb-12 text-foreground`}
+      className={`${mode} flex flex-col gap-4 overflow-hidden rounded-xl border border-border bg-background px-5 pt-5 pb-12 text-foreground`}
       data-ok-scope=""
       aria-label={label}
     >
@@ -90,7 +91,7 @@ export function ShadowScale({ locale }: { locale: Locale }) {
           return (
             <div
               key={rung}
-              className={`${RUNG_CLASS[rung]} flex h-24 flex-col justify-between rounded-xl bg-card p-3 text-card-foreground`}
+              className={`${RUNG_CLASS[rung]} inset-shadow-lit flex h-24 flex-col justify-between rounded-xl bg-card p-3 text-card-foreground`}
             >
               <code dir="ltr" className="text-xs font-medium">
                 {RUNG_CLASS[rung]}
@@ -107,7 +108,8 @@ export function ShadowScale({ locale }: { locale: Locale }) {
 /** One shadow, added a layer at a time, so each layer can be seen on its own. */
 export function ShadowLayers({ locale }: { locale: Locale }) {
   const t = SHADOW_PAGE[locale];
-  const layers = shadowLayerSources("md");
+  // The three layers of the rung, then the light a surface adds beside them.
+  const layers = [...shadowLayerSources("md"), "var(--ok-lit)"];
   return (
     <Panels locale={locale} region={t.anatomyRegion}>
       <ol className="m-0 grid list-none grid-cols-2 gap-x-5 gap-y-7 p-0">
@@ -144,6 +146,7 @@ function Layers({ rung }: { rung: ShadowRung }) {
 export function ShadowTokens({ locale }: { locale: Locale }) {
   const t = SHADOW_PAGE[locale];
   const labels = { done: t.copied, failed: t.copyFailed };
+  const index = locale === "ar" ? 1 : 0;
   const rows = [...SHADOW_RUNGS, "inset", "pressed"] as const;
   return (
     <div className="not-prose my-6 overflow-x-auto rounded-xl border border-border">
@@ -190,6 +193,29 @@ export function ShadowTokens({ locale }: { locale: Locale }) {
                 ) : (
                   <Layers rung={name} />
                 )}
+              </td>
+            </tr>
+          ))}
+          {LIT_TOKENS.map((lit) => (
+            <tr key={lit.token} className="border-t border-border align-top">
+              <th scope="row" className="px-4 py-3 text-start font-normal">
+                <span className="flex items-center gap-1">
+                  <code dir="ltr" className="text-xs">
+                    {lit.token}
+                  </code>
+                  <CopyButton text={`var(${lit.token})`} label={t.copyToken} {...labels} />
+                </span>
+              </th>
+              <td className="px-4 py-3">
+                <span className="flex items-center gap-1">
+                  <code dir="ltr" className="text-xs">
+                    {lit.className}
+                  </code>
+                  <CopyButton text={lit.className} label={t.copyClass} {...labels} />
+                </span>
+              </td>
+              <td className="hidden px-4 py-3 text-xs text-muted-foreground md:table-cell">
+                {lit.layers[index]}
               </td>
             </tr>
           ))}

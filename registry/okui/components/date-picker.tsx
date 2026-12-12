@@ -66,7 +66,7 @@ const POPUP = [
   "max-h-(--available-height) overflow-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-3 shadow-md",
   "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(0.75rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none",
   "[--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px]",
-  "data-[presentation=popover]:overflow-visible data-[presentation=popover]:rounded-none data-[presentation=popover]:border-0 data-[presentation=popover]:bg-transparent data-[presentation=popover]:p-0 data-[presentation=popover]:shadow-none data-[presentation=popover]:outline-none",
+  "data-[presentation=popover]:overflow-visible data-[presentation=popover]:rounded-none data-[presentation=popover]:border-0 data-[presentation=popover]:bg-transparent data-[presentation=popover]:p-0 data-[presentation=popover]:shadow-none data-[presentation=popover]:inset-shadow-none data-[presentation=popover]:outline-none",
   "data-ending-style:opacity-0",
   "[--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-r:var(--ok-radius-surface)]",
   "[&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--ok-radius-control)]",
@@ -296,7 +296,7 @@ function DatePicker({
   "aria-describedby": ariaDescribedby,
   endLabel,
 }: DatePickerProps) {
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const language = useLocale();
   const errorId = React.useId();
@@ -482,9 +482,13 @@ function DatePicker({
               collisionPadding={8}
               aria-label={messages.calendarLabel}
               data-variant={variant}
-              className={POPUP}
+              className={cn(POPUP, depth && "inset-shadow-lit-bordered")}
             >
-              <span aria-hidden="true" data-slot="date-picker-skin" className={SKIN} />
+              <span
+                aria-hidden="true"
+                data-slot="date-picker-skin"
+                className={cn(SKIN, depth && "inset-shadow-lit-bordered")}
+              />
               <div data-slot="date-picker-panel" className={PANEL}>
                 <div
                   className={cn(

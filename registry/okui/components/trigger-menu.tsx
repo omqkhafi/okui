@@ -30,7 +30,7 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Textarea } from "@/components/okui/textarea";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { searchFilter } from "@/lib/okui/search";
 import { cn } from "@/lib/utils";
@@ -226,7 +226,7 @@ function TriggerMenuContent({
   ...props
 }: TriggerMenuContentProps) {
   const look = React.useContext(LookContext);
-  const { variant } = useFieldLook({ variant: ownVariant ?? look.variant });
+  const { variant, depth } = useFieldLook({ variant: ownVariant ?? look.variant });
   return (
     <TriggerMenuContentPrimitive
       side={side}
@@ -235,7 +235,7 @@ function TriggerMenuContent({
       collisionPadding={collisionPadding}
       data-variant={variant}
       {...props}
-      className={cn(POPUP, POPUP_VARIANT[variant], className)}
+      className={cn(POPUP, POPUP_VARIANT[variant], depth && LIT_EDGE[variant], className)}
     >
       {children ?? <TriggerMenuList />}
     </TriggerMenuContentPrimitive>

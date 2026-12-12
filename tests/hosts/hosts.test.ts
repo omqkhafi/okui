@@ -678,7 +678,7 @@ for (const def of selected(INITS)) {
       expect(custom.globals).toContain(
         `--primary: ${accentTokens({ kind: "palette", name: "blue" }).light.primary};`,
       );
-      expect(custom.look).toContain('variant: "soft", focusRing: true');
+      expect(custom.look).toMatch(/variant: "soft",\s+focusRing: true/);
       // The next steps are the same for every preset.
       expect(custom.init.output).toContain('<html lang="en" dir="ltr">');
       // The same files as before, with look.ts and the CSS entry changed.

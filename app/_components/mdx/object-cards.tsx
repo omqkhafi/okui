@@ -57,7 +57,7 @@ export function ObjectCards({ to, locale }: { to: string; locale: Locale }) {
                 {icon ? (
                   <span
                     aria-hidden="true"
-                    className="grid size-8 shrink-0 place-items-center rounded-(--ok-radius-control) bg-background text-foreground [&_svg]:size-4"
+                    className="grid size-8 shrink-0 place-items-center rounded-(--ok-radius-control) bg-background text-foreground in-data-[look-depth]:shadow-xs in-data-[look-depth]:inset-shadow-lit [&_svg]:size-4"
                   >
                     <Icon icon={icon} />
                   </span>

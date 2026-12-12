@@ -107,12 +107,16 @@
     --ok-dir: 1;
 
     /* The inputs of the shadow scale below: the dark a shadow is cast in, how much of it a layer
-       shows, and how bright the lit top edge is (none in light). The dark rule changes them. */
+       shows. The dark rule changes them. */
     --ok-shadow-ink-fallback: oklch(0.21 0.015 260);
     --ok-shadow-k: 1;
-    --ok-shadow-rim-k: 0;
-    /* Whether a surface wears the lit edge at all: only one that asks for it with ok-lit. */
-    --ok-shadow-lit: 0;
+    /* The light on a raised surface (`inset-shadow-lit`): the color it catches along its top
+       edge and how much of it. It shows on a dark fill and hardly at all on a pale one, where the
+       drop shadow does the work. */
+    --ok-lit-glow: white;
+    --ok-lit-top-a: 30%;
+    /* 0 on a light page and 1 on a dark one, for a part that mixes a color by mode. */
+    --ok-dark: 0;
 
     /* The one number that sets how round a project is. The rounded preset and the defaults derive every
        radius from it, so changing it here (or on an element that also carries data-ok-shape) rescales
@@ -143,10 +147,13 @@
      dark another way keeps the light value, a darker band, which still reads as a sweep. */
   :where(.dark) {
     --ok-skeleton-shine: color-mix(in srgb, var(--foreground) 9%, transparent);
-    /* Darker pages need a stronger shadow to say the same thing, and a lit edge. */
+    /* Darker pages need a stronger shadow to say the same thing, and more of the light: a shadow is
+       hard to see there, so the lit top edge is what lifts a surface. */
     --ok-shadow-ink-fallback: oklch(0.1 0.01 260);
     --ok-shadow-k: 2.4;
-    --ok-shadow-rim-k: 1;
+    --ok-lit-glow: var(--foreground, white);
+    --ok-lit-top-a: 16%;
+    --ok-dark: 1;
   }
 
   [dir="ltr"] {
@@ -158,34 +165,28 @@
   }
 
   /* Shadows. A shadow is what a raised thing does to the light that falls on it from above, so each
-     rung of the scale is three layers that grow together and a lit edge. The first is the contact:
-     small and sharp, where the thing meets what it sits on. The second is the body: softer, a little
-     further down. The third is the far one: wide and faint, pulled in by a negative spread so it
-     never reaches past the sides. Offsets are only vertical, and every number grows from one rung to
-     the next, the offset and the blur roughly in step. The color is --shadow-ink, which the theme
-     takes from its own base, so a shadow is a darker patch of the surface under it and never a gray
-     smear. The fourth layer is a 1px inset highlight on the top edge. It is off in light, and on in
-     dark for a surface that asks for it (ok-lit), where a shadow cannot be seen on a dark page and
-     the lit edge is what lifts a surface that has no border.
-     All four layers are in every rung, so a change of rung on hover moves from one set to the next. */
+     rung of the scale is three layers that grow together. The first is the contact: small and sharp,
+     where the thing meets what it sits on. The second is the body: softer, a little further down.
+     The third is the far one: wide and faint, pulled in by a negative spread so it never reaches
+     past the sides. Offsets are only vertical, and every number grows from one rung to the next, the
+     offset and the blur roughly in step. The color is --shadow-ink, which the theme takes from its
+     own base, so a shadow is a darker patch of the surface under it and never a gray smear.
+     The other half of the light is on the surface itself: a line of light along its top edge and a
+     line of shade along its foot. They are not part of a rung. A surface asks for them with
+     inset-shadow-lit (no edge of its own) or inset-shadow-lit-bordered (inside a border, quieter),
+     which paint on that element alone and sit beside its shadow and its ring. */
   /* A light scope inside a dark page puts the numbers back. */
   :where(.light) {
     --ok-shadow-ink-fallback: oklch(0.21 0.015 260);
     --ok-shadow-k: 1;
-    --ok-shadow-rim-k: 0;
+    --ok-lit-glow: white;
+    --ok-lit-top-a: 30%;
+    --ok-dark: 0;
   }
 
   /* Declared again wherever the colors can change, so a scope that wears its own theme (data-ok-scope)
      or its own mode casts shadows in its own ink. */
-  /* The lit edge is a line inside the surface, so under a border it is a second edge: in dark a border
-     is lighter than what it surrounds and is the lit edge already. A surface with no edge of its own
-     asks for the line with ok-lit, which is in the list below so the scale is worked out again on
-     it. What is inside that surface inherits the lit scale, so put it on the surface itself. */
-  .ok-lit {
-    --ok-shadow-lit: 1;
-  }
-
-  :where(:root, .dark, .light, [data-ok-scope], .ok-lit) {
+  :where(:root, .dark, .light, [data-ok-scope]) {
     --ok-shadow-ink: var(--shadow-ink, var(--ok-shadow-ink-fallback));
     --ok-shadow-2xs:
       0 1px 1px 0
@@ -193,91 +194,49 @@
       0 1px 2px -1px
         color-mix(in oklab, var(--ok-shadow-ink) calc(3% * var(--ok-shadow-k)), transparent),
       0 2px 4px -2px
-        color-mix(in oklab, var(--ok-shadow-ink) calc(2% * var(--ok-shadow-k)), transparent),
-      inset 0 1px 0 0
-        color-mix(
-          in oklab,
-          var(--foreground, white) calc(3% * var(--ok-shadow-rim-k) * var(--ok-shadow-lit)),
-          transparent
-        );
+        color-mix(in oklab, var(--ok-shadow-ink) calc(2% * var(--ok-shadow-k)), transparent);
     --ok-shadow-xs:
       0 1px 2px 0
         color-mix(in oklab, var(--ok-shadow-ink) calc(6% * var(--ok-shadow-k)), transparent),
       0 1px 3px -1px
         color-mix(in oklab, var(--ok-shadow-ink) calc(5% * var(--ok-shadow-k)), transparent),
       0 2px 6px -3px
-        color-mix(in oklab, var(--ok-shadow-ink) calc(3% * var(--ok-shadow-k)), transparent),
-      inset 0 1px 0 0
-        color-mix(
-          in oklab,
-          var(--foreground, white) calc(4% * var(--ok-shadow-rim-k) * var(--ok-shadow-lit)),
-          transparent
-        );
+        color-mix(in oklab, var(--ok-shadow-ink) calc(3% * var(--ok-shadow-k)), transparent);
     --ok-shadow-sm:
       0 1px 2px 0
         color-mix(in oklab, var(--ok-shadow-ink) calc(7% * var(--ok-shadow-k)), transparent),
       0 2px 5px -1px
         color-mix(in oklab, var(--ok-shadow-ink) calc(6% * var(--ok-shadow-k)), transparent),
       0 4px 10px -3px
-        color-mix(in oklab, var(--ok-shadow-ink) calc(5% * var(--ok-shadow-k)), transparent),
-      inset 0 1px 0 0
-        color-mix(
-          in oklab,
-          var(--foreground, white) calc(5% * var(--ok-shadow-rim-k) * var(--ok-shadow-lit)),
-          transparent
-        );
+        color-mix(in oklab, var(--ok-shadow-ink) calc(5% * var(--ok-shadow-k)), transparent);
     --ok-shadow-md:
       0 1px 3px 0
         color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent),
       0 4px 8px -2px
         color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent),
       0 8px 20px -6px
-        color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent),
-      inset 0 1px 0 0
-        color-mix(
-          in oklab,
-          var(--foreground, white) calc(6% * var(--ok-shadow-rim-k) * var(--ok-shadow-lit)),
-          transparent
-        );
+        color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent);
     --ok-shadow-lg:
       0 2px 4px 0
         color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent),
       0 8px 16px -4px
         color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent),
       0 16px 36px -10px
-        color-mix(in oklab, var(--ok-shadow-ink) calc(12% * var(--ok-shadow-k)), transparent),
-      inset 0 1px 0 0
-        color-mix(
-          in oklab,
-          var(--foreground, white) calc(7% * var(--ok-shadow-rim-k) * var(--ok-shadow-lit)),
-          transparent
-        );
+        color-mix(in oklab, var(--ok-shadow-ink) calc(12% * var(--ok-shadow-k)), transparent);
     --ok-shadow-xl:
       0 2px 6px 0
         color-mix(in oklab, var(--ok-shadow-ink) calc(9% * var(--ok-shadow-k)), transparent),
       0 12px 24px -6px
         color-mix(in oklab, var(--ok-shadow-ink) calc(12% * var(--ok-shadow-k)), transparent),
       0 28px 56px -14px
-        color-mix(in oklab, var(--ok-shadow-ink) calc(16% * var(--ok-shadow-k)), transparent),
-      inset 0 1px 0 0
-        color-mix(
-          in oklab,
-          var(--foreground, white) calc(9% * var(--ok-shadow-rim-k) * var(--ok-shadow-lit)),
-          transparent
-        );
+        color-mix(in oklab, var(--ok-shadow-ink) calc(16% * var(--ok-shadow-k)), transparent);
     --ok-shadow-2xl:
       0 4px 8px 0
         color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent),
       0 20px 40px -10px
         color-mix(in oklab, var(--ok-shadow-ink) calc(15% * var(--ok-shadow-k)), transparent),
       0 48px 96px -24px
-        color-mix(in oklab, var(--ok-shadow-ink) calc(22% * var(--ok-shadow-k)), transparent),
-      inset 0 1px 0 0
-        color-mix(
-          in oklab,
-          var(--foreground, white) calc(11% * var(--ok-shadow-rim-k) * var(--ok-shadow-lit)),
-          transparent
-        );
+        color-mix(in oklab, var(--ok-shadow-ink) calc(22% * var(--ok-shadow-k)), transparent);
     /* A well, a track or a pressed field: the light is blocked at the top edge. */
     --ok-shadow-inset:
       inset 0 1px 2px 0
@@ -292,6 +251,14 @@
       0 0 0 0 transparent, 0 0 0 0 transparent,
       inset 0 1px 2px 0
         color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent);
+    /* The lit edge of a raised surface: light along the top that melts into the corners. It is
+       blurred and pulled in, so it never reads as a drawn line, and nothing runs along the sides or
+       the foot, where a second line would make a bevel of it. */
+    --ok-lit: inset 0 1px 1px -0.5px
+      color-mix(in oklab, var(--ok-lit-glow) var(--ok-lit-top-a), transparent);
+    /* Inside a border the edge is already drawn, so the light is only a touch. */
+    --ok-lit-bordered: inset 0 1px 1px -0.5px
+      color-mix(in oklab, var(--ok-lit-glow) calc(var(--ok-lit-top-a) * 0.6), transparent);
   }
 
   [data-ok-shape="sharp"] {
@@ -380,14 +347,14 @@
       --ok-ring-offset: 3px;
     }
 
-    /* A shadow that is hard to see is made stronger, and the lit edge of dark with it. */
+    /* A shadow that is hard to see is made stronger, and the lit edges with it. */
     :where(:root, .dark, .light) {
       --ok-shadow-k: 1.6;
     }
 
     :where(.dark) {
       --ok-shadow-k: 3;
-      --ok-shadow-rim-k: 1.6;
+      --ok-lit-top-a: 24%;
     }
   }
 
@@ -399,7 +366,7 @@
 
     /* The browser draws no shadow here, so a surface keeps its border: the transparent border of a
        soft surface is drawn in the system's color. The scale says so too, for the code that reads it. */
-    :where(:root, .dark, .light, [data-ok-scope], .ok-lit) {
+    :where(:root, .dark, .light, [data-ok-scope]) {
       --ok-shadow-2xs: 0 0 transparent;
       --ok-shadow-xs: 0 0 transparent;
       --ok-shadow-sm: 0 0 transparent;
@@ -409,6 +376,17 @@
       --ok-shadow-2xl: 0 0 transparent;
       --ok-shadow-inset: 0 0 transparent;
       --ok-shadow-pressed: 0 0 transparent;
+      --ok-lit: 0 0 transparent;
+      --ok-lit-bordered: 0 0 transparent;
+    }
+  }
+
+  /* The lit edges are see-through lines over the surface, so a person who asks for less
+     transparency gets the surface without them. Its fill and its shadow still set it apart. */
+  @media (prefers-reduced-transparency: reduce) {
+    :where(:root, .dark, .light, [data-ok-scope]) {
+      --ok-lit: 0 0 transparent;
+      --ok-lit-bordered: 0 0 transparent;
     }
   }
 
@@ -981,4 +959,6 @@
   --shadow-2xl: var(--ok-shadow-2xl);
   --shadow-inset: var(--ok-shadow-inset);
   --shadow-pressed: var(--ok-shadow-pressed);
+  --inset-shadow-lit: var(--ok-lit);
+  --inset-shadow-lit-bordered: var(--ok-lit-bordered);
 }

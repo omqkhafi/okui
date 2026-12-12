@@ -40,6 +40,7 @@ function page(
     const el = {
       getAttribute: (name: string) => node.attrs[name] ?? null,
       setAttribute: (name: string, value: string) => (node.attrs[name] = value),
+      removeAttribute: (name: string) => delete node.attrs[name],
       style: { setProperty: (name: string, value: string) => (node.style[name] = value) },
       classList: { add: (name: string) => node.classes.push(name) },
     };
@@ -87,6 +88,24 @@ describe("the head script", () => {
     expect("pvApply" in p.dataset).toBe(true);
     expect(p.dataset.pvWant).toBe("soft.1");
     expect("pvStale" in p.dataset).toBe(true);
+  });
+
+  test("a depth against the variant's own marks the page, and the raised surfaces follow it", () => {
+    const raised = page(stored({ depth: true }), "en", [{ "data-pv": "variant" }]);
+    raised.run(PREVIEW_HEAD_SCRIPT);
+    expect(raised.dataset.pvWant).toBe("outline.0.1");
+    expect("pvStale" in raised.dataset).toBe(true);
+    raised.run(PREVIEW_BODY_SCRIPT);
+    expect(raised.nodes[0]!.attrs["data-look-depth"]).toBe("");
+
+    // Soft is raised by itself; without it, a page the server drew raised is brought down.
+    const flat = page(stored({ variant: "soft", depth: false }), "en", [
+      { "data-pv": "variant", "data-look-depth": "" },
+    ]);
+    flat.run(PREVIEW_HEAD_SCRIPT);
+    expect(flat.dataset.pvWant).toBe("soft.0.0");
+    flat.run(PREVIEW_BODY_SCRIPT);
+    expect("data-look-depth" in flat.nodes[0]!.attrs).toBe(false);
   });
 
   test("the default look, nothing stored, or corrupt data leave the page unmarked", () => {

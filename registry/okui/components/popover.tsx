@@ -26,6 +26,7 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
@@ -210,8 +211,10 @@ function PopoverContent<Payload = unknown>({
     </>
   );
 
+  const { depth } = useFieldLook({});
   const classes = cn(
     POPUP,
+    depth && "inset-shadow-lit-bordered",
     arrow ? NO_CLIP : CLIP,
     // The title leaves room for the close button, which sits over the corner.
     showClose && !hover && "[--ok-popover-title-end:1.75rem]",

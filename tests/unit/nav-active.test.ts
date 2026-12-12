@@ -18,14 +18,14 @@ describe("the active item of the header", () => {
     expect(nav).not.toMatch(/var\(--(card|muted)\)/);
   });
 
-  test("soft has no edge but the library's shadow and its lit rim; outline adds the hairline", () => {
-    // The base has the shadow token and the ring; each look takes away what it does not have.
-    expect(nav).toMatch(/shadow-sm inset-ring inset-ring-\(--nav-active-ring\)/);
+  test("only soft has depth; outline is flat with a hairline", () => {
+    expect(nav).toMatch(/text-foreground inset-ring inset-ring-\(--nav-active-ring\)/);
     expect(nav).not.toMatch(/shadow-\[/);
+    // No shadow and no light on the base: they come with depth alone, which soft has by itself.
+    expect(nav).not.toMatch(/[ "](shadow-sm|inset-shadow-lit(-bordered)?)[ "]/);
     expect(nav).toContain("in-data-[look-variant=soft]:inset-ring-transparent");
-    expect(nav).not.toContain("in-data-[look-variant=soft]:shadow-none");
-    expect(nav).toMatch(/variant === "soft" \? `\$\{WITHIN\} ok-lit`/);
-    expect(nav).toContain("in-data-[look-variant=bare]:shadow-none");
+    expect(nav).toContain("in-data-[look-depth]:shadow-sm");
+    expect(nav).toContain("in-data-[look-depth]:inset-shadow-lit");
     expect(nav).toContain("in-data-[look-variant=bare]:inset-ring-transparent");
     expect(nav).not.toContain("in-data-[look-variant=soft]:underline");
     expect(nav).not.toContain("in-data-[look-variant=soft]:[--nav-fill:transparent]");
@@ -37,5 +37,22 @@ describe("the active item of the header", () => {
     expect(nav).toContain("in-data-[look-variant=bare]:[--nav-fill:transparent]");
     expect(nav).toContain("in-data-[look-variant=bare]:underline");
     expect(nav).toContain("font-semibold");
+  });
+});
+
+describe("the current page of the sidebar", () => {
+  test("is a flat pill, raised with depth alone; soft has no edge and bare no box", () => {
+    expect(css).toMatch(
+      /  \.sidebar-group li > a\[aria-current="page"\]::before\s*\{[^}]*box-shadow: inset 0 0 0 1px var\(--border\);/,
+    );
+    expect(css).toMatch(
+      /\[data-look-variant="soft"\] \.sidebar-group li > a\[aria-current="page"\]::before\s*\{\s*box-shadow: none;/,
+    );
+    expect(css).toMatch(
+      /\[data-look-variant="soft"\]\[data-look-depth\] \.sidebar-group li > a\[aria-current="page"\]::before\s*\{[^}]*var\(--ok-lit\)/,
+    );
+    expect(css).toMatch(
+      /\[data-look-variant="bare"\] \.sidebar-group li > a\[aria-current="page"\]::before\s*\{[^}]*content: none/,
+    );
   });
 });

@@ -47,7 +47,6 @@ describe("chart floating surfaces", () => {
   test("each look of the fields draws the card as the Popover does", () => {
     expect(CHART_FLOAT_LOOK.outline).toContain("border-(--ok-edge)");
     expect(CHART_FLOAT_LOOK.soft).toContain("border-transparent");
-    expect(CHART_FLOAT_LOOK.soft).toContain("ok-lit");
     expect(CHART_FLOAT_LOOK.soft).toMatch(/shadow-(?:md|lg|xl)/);
     expect(CHART_FLOAT_LOOK.bare).toContain("border-transparent");
     expect(CHART_FLOAT_LOOK.bare).toContain("shadow-none");

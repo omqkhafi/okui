@@ -277,7 +277,7 @@ const RING =
   "has-focus-visible:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] has-focus-visible:outline-offset-(--ok-ring-offset)";
 
 const BAR_THUMB = [
-  "flex items-center justify-center border-0 bg-transparent shadow-none",
+  "flex items-center justify-center border-0 bg-transparent shadow-none [--ok-lit-bordered:0_0_transparent]",
   "has-focus-visible:[outline:none] in-data-invalid:border-0",
   "not-data-disabled:not-data-readonly:hover:shadow-none",
   "not-data-disabled:not-data-readonly:data-dragging:scale-100 not-data-disabled:not-data-readonly:data-dragging:shadow-none",

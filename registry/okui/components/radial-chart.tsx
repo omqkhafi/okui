@@ -47,7 +47,7 @@ import {
   useState,
 } from "react";
 
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, SURFACE_DEPTH } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   type ChartPalette,
@@ -463,8 +463,8 @@ export function RadialHoverDot({
 // What the surface wears in each look of the page's fields, as a Card does. Written out in full:
 // Tailwind finds classes by reading the source.
 const SURFACE_LOOK = {
-  outline: "border-border bg-card shadow-xs",
-  soft: "border-transparent bg-card shadow-md",
+  outline: "border-border bg-card",
+  soft: "border-transparent bg-card",
   bare: "border-transparent bg-transparent shadow-none",
 } as const;
 
@@ -1054,6 +1054,7 @@ export function RadialChart({
               ? cn(
                   "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground",
                   SURFACE_LOOK[look.variant],
+                  look.depth && SURFACE_DEPTH[look.variant],
                 )
               : "text-foreground",
             className,

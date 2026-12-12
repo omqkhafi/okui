@@ -22,3 +22,10 @@ export const DEFAULT_LOOK_NAMES = {
   variant: "outline",
   base: "neutral",
 } as const;
+
+/** Whether a look has depth: the reader's choice, else the variant's own (only `soft` has it). */
+export const depthOf = (variant: string, depth: boolean | null) => depth ?? variant === "soft";
+
+/** `data-look-depth` for the site's own surfaces: set where they are raised. Bare has no box. */
+export const depthAttr = (variant: string, depth: boolean | null) =>
+  depthOf(variant, depth) && variant !== "bare" ? "" : undefined;

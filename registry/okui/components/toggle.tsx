@@ -34,6 +34,7 @@ import * as React from "react";
 
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
+import { CONTROL_DEPTH, useFieldLook } from "@/hooks/okui/use-field-look";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -74,12 +75,19 @@ const toggleVariants = cva(
       },
       /** Fills the width of its container. */
       fullWidth: { true: "w-full", false: "" },
+      /** The lit edge of a pressed toggle and of the soft one. `Toggle` sets it from the look. */
+      depth: { true: "data-pressed:inset-shadow-lit-bordered", false: "" },
     },
-    defaultVariants: { variant: "default", size: "default", fullWidth: false },
+    compoundVariants: [
+      { variant: "soft", depth: true, class: CONTROL_DEPTH },
+      { variant: "solid", depth: true, class: "data-pressed:inset-shadow-lit" },
+    ],
+    defaultVariants: { variant: "default", size: "default", fullWidth: false, depth: false },
   },
 );
 
-type ToggleVariants = VariantProps<typeof toggleVariants>;
+// `depth` is the look's to set, not a prop: see `FieldLookProvider`.
+type ToggleVariants = Omit<VariantProps<typeof toggleVariants>, "depth">;
 
 // What a toggle takes from the group around it: its look, and the fact that the group, not the
 // toggle, reports a change.
@@ -126,6 +134,9 @@ function Toggle({
   const emit = useFeedback();
   const blocked = useBlockedPress();
   const composed = useComposedRefs(ref, blocked, warnWhenToggleUnnamed);
+  // A soft toggle has the depth of the soft look, whatever the look around it is.
+  const own = (variant ?? group?.variant) === "soft" ? "soft" : undefined;
+  const { depth } = useFieldLook({ variant: own });
 
   const handlePressedChange: NonNullable<ToggleProps["onPressedChange"]> = (pressed, details) => {
     onPressedChange?.(pressed, details);
@@ -147,6 +158,7 @@ function Toggle({
           variant: variant ?? group?.variant,
           size: size ?? group?.size,
           fullWidth,
+          depth,
         }),
         className,
       )}

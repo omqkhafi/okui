@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// The shadow scale: seven rungs of four layers that only grow, cast in a color that is never black,
+// The shadow scale: seven rungs of three layers that only grow, cast in a color that is never black,
 // read by Tailwind's shadow-* classes, followed by the components, and kept readable in dark, in more
-// contrast and in forced colors. The Shadows page says all of this, so the claims are held here.
+// contrast and in forced colors. Beside it, the two lit edges a raised surface asks for
+// (inset-shadow-lit). The Shadows page says all of this, so the claims are held here.
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 
@@ -16,7 +17,7 @@ import {
   type ShadowLayer,
 } from "../../app/_lib/shadows";
 import { DEFAULT_CHOICE, baseItem, generateTheme } from "../../app/_lib/theme-gen";
-import { SURFACE_LOOK } from "../../registry/okui/hooks/use-field-look";
+import { SURFACE_DEPTH, SURFACE_LOOK } from "../../registry/okui/hooks/use-field-look";
 import { declarations, findRule } from "../../scripts/css";
 import { foundationTheme } from "../../scripts/registry-sync";
 import { readStyle } from "./helpers/files";
@@ -52,11 +53,11 @@ describe("the scale", () => {
     expect([...SHADOW_RUNGS]).toEqual(["2xs", "xs", "sm", "md", "lg", "xl", "2xl"]);
   });
 
-  test("every rung is a contact, a body, a far layer and a lit edge, in that order", () => {
+  test("every rung is a contact, a body and a far layer, and none paints inside", () => {
     for (const rung of SHADOW_RUNGS) {
       const layers = rungLayers(rung);
-      expect(layers).toHaveLength(4);
-      expect(layers.map((entry) => entry.inset)).toEqual([false, false, false, true]);
+      expect(layers).toHaveLength(3);
+      expect(layers.map((entry) => entry.inset)).toEqual([false, false, false]);
     }
   });
 
@@ -97,8 +98,6 @@ describe("the scale", () => {
         expect({ where, ok: after.spread <= before.spread }).toEqual({ where, ok: true });
       }
     }
-    const rim = SHADOW_RUNGS.map((rung) => rungLayers(rung)[3]!.alpha);
-    expect(rim).toEqual([...rim].sort((a, b) => a - b));
   });
 
   test("the total of each rung grows: offset, blur and strength", () => {
@@ -142,14 +141,12 @@ describe("the color", () => {
 
   test("is the theme's --shadow-ink, mixed into transparent, so it takes the page's own tint", () => {
     for (const rung of SHADOW_RUNGS) {
-      for (const entry of shadowValue(rung, css).split("color-mix").slice(1, 4)) {
+      for (const entry of shadowValue(rung, css).split("color-mix").slice(1)) {
         expect(entry).toContain("var(--ok-shadow-ink)");
         expect(entry).toContain("transparent)");
       }
     }
-    const scope = declarations(
-      findRule(layer, ":where(:root, .dark, .light, [data-ok-scope], .ok-lit)"),
-    );
+    const scope = declarations(findRule(layer, ":where(:root, .dark, .light, [data-ok-scope])"));
     expect(scope["--ok-shadow-ink"]).toBe("var(--shadow-ink, var(--ok-shadow-ink-fallback))");
   });
 
@@ -186,33 +183,25 @@ describe("the modes", () => {
   const dark = declarations(findRule(layer, ":where(.dark)"));
   const light = declarations(findRule(layer, ":where(.light)"));
 
-  test("dark casts a stronger shadow and lights the top edge; light does neither", () => {
+  test("dark casts a stronger shadow, and its light comes from the text color", () => {
     expect(root["--ok-shadow-k"]).toBe("1");
-    expect(root["--ok-shadow-rim-k"]).toBe("0");
     expect(Number.parseFloat(dark["--ok-shadow-k"]!)).toBeGreaterThan(1);
-    expect(Number.parseFloat(dark["--ok-shadow-rim-k"]!)).toBeGreaterThan(0);
+    expect(root["--ok-lit-glow"]).toBe("white");
+    expect(dark["--ok-lit-glow"]).toBe("var(--foreground, white)");
     expect(parseOklchString(dark["--ok-shadow-ink-fallback"]!)!.l).toBeLessThan(
       parseOklchString(root["--ok-shadow-ink-fallback"]!)!.l,
     );
   });
 
-  test("the lit edge is only on a surface that asks for it with ok-lit", () => {
-    expect(root["--ok-shadow-lit"]).toBe("0");
-    expect(declarations(findRule(layer, ".ok-lit"))["--ok-shadow-lit"]).toBe("1");
-    for (const rung of SHADOW_RUNGS) {
-      expect(shadowValue(rung, css)).toContain("var(--ok-shadow-rim-k) * var(--ok-shadow-lit)");
-    }
-  });
-
   test("a light scope inside a dark page puts the light numbers back", () => {
-    expect(light["--ok-shadow-k"]).toBe(root["--ok-shadow-k"]);
-    expect(light["--ok-shadow-rim-k"]).toBe(root["--ok-shadow-rim-k"]);
+    for (const name of ["--ok-shadow-k", "--ok-lit-glow", "--ok-lit-top-a", "--ok-dark"]) {
+      expect({ name, value: light[name] }).toEqual({ name, value: root[name] });
+    }
+    expect(dark["--ok-dark"]).toBe("1");
   });
 
   test("the scale is worked out again where the colors can change", () => {
-    const scope = declarations(
-      findRule(layer, ":where(:root, .dark, .light, [data-ok-scope], .ok-lit)"),
-    );
+    const scope = declarations(findRule(layer, ":where(:root, .dark, .light, [data-ok-scope])"));
     for (const name of [...SHADOW_RUNGS, "inset", "pressed"]) {
       expect(scope[`--ok-shadow-${name}`]).toBeDefined();
     }
@@ -237,9 +226,7 @@ describe("the modes", () => {
       (node) => node.kind === "rule" && node.prelude === "@media (forced-colors: active)",
     );
     const children = media!.kind === "rule" ? media!.children : [];
-    const scope = declarations(
-      findRule(children, ":where(:root, .dark, .light, [data-ok-scope], .ok-lit)"),
-    );
+    const scope = declarations(findRule(children, ":where(:root, .dark, .light, [data-ok-scope])"));
     for (const name of [...SHADOW_RUNGS, "inset", "pressed"]) {
       expect(scope[`--ok-shadow-${name}`]).toBe("0 0 transparent");
     }
@@ -248,13 +235,69 @@ describe("the modes", () => {
   });
 });
 
+describe("the light on a surface", () => {
+  const scope = declarations(findRule(layer, ":where(:root, .dark, .light, [data-ok-scope])"));
+  const names = ["--ok-lit", "--ok-lit-bordered"] as const;
+
+  test("is one soft layer along the top edge: nothing on the sides or the foot", () => {
+    for (const name of names) {
+      const layers = splitTop(scope[name]!.replace(/\s+/g, " "));
+      expect(layers).toHaveLength(1);
+      // Blurred and pulled in, so it melts into the corners instead of drawing a line.
+      expect(layers[0]!.trim()).toStartWith("inset 0 1px 1px -0.5px ");
+      expect(layers[0]).toContain("var(--ok-lit-glow)");
+      expect(layers[0]).not.toContain("var(--ok-shadow-ink)");
+    }
+  });
+
+  test("has a strength in light and in dark", () => {
+    for (const mode of [":where(:root)", ":where(.dark)"]) {
+      const tokens = declarations(findRule(layer, mode));
+      expect(Number.parseFloat(tokens["--ok-lit-top-a"]!)).toBeGreaterThan(0);
+    }
+  });
+
+  test("forced colors and reduced transparency take them away", () => {
+    for (const query of [
+      "@media (forced-colors: active)",
+      "@media (prefers-reduced-transparency: reduce)",
+    ]) {
+      // Both media queries are rules of the layer; forced colors and transparency have one each.
+      const children = findRule(layer, query);
+      const gone = children.some(
+        (rule) =>
+          rule.kind === "rule" &&
+          names.every((name) => declarations(rule.children)[name] === "0 0 transparent"),
+      );
+      expect({ query, gone }).toEqual({ query, gone: true });
+    }
+  });
+
+  test("a soft surface has no border or ring; its depth is a shadow and the light", () => {
+    expect(SURFACE_LOOK.soft.split(" ")).toContain("border-transparent");
+    expect(SURFACE_LOOK.soft).not.toMatch(/(^| )(ring|inset-ring)/);
+    expect(SURFACE_DEPTH.soft.split(" ")).toEqual(["shadow-md", "inset-shadow-lit"]);
+    expect(SURFACE_DEPTH.outline).toContain("inset-shadow-lit-bordered");
+    expect(SURFACE_DEPTH.bare).toBe("");
+  });
+
+  test("no look carries depth in its own classes: it is added when the look has it", () => {
+    for (const classes of Object.values(SURFACE_LOOK)) {
+      expect(classes).not.toContain("inset-shadow-lit");
+      expect(classes).not.toMatch(/(^| )shadow-(?!none)/);
+    }
+  });
+});
+
 describe("Tailwind", () => {
-  test("shadow-2xs to shadow-2xl, shadow-inset and shadow-pressed read the scale", async () => {
+  test("shadow-*, inset-shadow-lit and inset-shadow-lit-bordered read the foundation", async () => {
     const theme = declarations(findRule(nodes, "@theme inline"));
     for (const name of [...SHADOW_RUNGS, "inset", "pressed"]) {
       expect(theme[`--shadow-${name}`]).toBe(`var(--ok-shadow-${name})`);
     }
-    expect(Object.keys(theme)).toHaveLength(SHADOW_RUNGS.length + 2);
+    expect(theme["--inset-shadow-lit"]).toBe("var(--ok-lit)");
+    expect(theme["--inset-shadow-lit-bordered"]).toBe("var(--ok-lit-bordered)");
+    expect(Object.keys(theme)).toHaveLength(SHADOW_RUNGS.length + 4);
   });
 
   test("the registry's foundation item carries the same mapping as cssVars.theme, and not in css", async () => {
@@ -330,7 +373,10 @@ describe("the components", () => {
         expect({
           rung: level.rung,
           use: use.component,
-          ok: source.includes(use.className),
+          // A part with no border takes its `xs` from the shared depth of a control.
+          ok:
+            source.includes(use.className) ||
+            (use.className === "shadow-xs" && source.includes("CONTROL_DEPTH")),
         }).toEqual({
           rung: level.rung,
           use: use.component,
@@ -359,7 +405,7 @@ describe("the components", () => {
   test("a soft surface takes a deeper shadow than an outline one, and bare takes none", () => {
     const rank = (classes: string) =>
       SHADOW_RUNGS.indexOf(/shadow-(\w+)/.exec(classes)![1] as (typeof SHADOW_RUNGS)[number]);
-    expect(rank(SURFACE_LOOK.soft)).toBeGreaterThan(rank(SURFACE_LOOK.outline));
+    expect(rank(SURFACE_DEPTH.soft)).toBeGreaterThan(rank(SURFACE_DEPTH.outline));
     expect(SURFACE_LOOK.bare).toContain("shadow-none");
     expect(SURFACE_LOOK.soft).toContain("border-transparent");
   });
@@ -376,10 +422,10 @@ describe("the components", () => {
     const source = readFileSync(`${root}/components/card.tsx`, "utf8");
     expect(source).toContain("duration-(--ok-dur-hover)");
     expect(source).toContain(
-      '{ variant: "default", interactive: true, className: "hover:shadow-md" }',
+      '{ variant: "default", depth: true, interactive: true, className: "hover:shadow-md" }',
     );
     expect(source).toContain(
-      '{ variant: "soft", interactive: true, className: "hover:shadow-lg" }',
+      '{ variant: "soft", depth: true, interactive: true, className: "hover:shadow-lg" }',
     );
     expect(source).toContain("motion-reduce:transition-none");
   });

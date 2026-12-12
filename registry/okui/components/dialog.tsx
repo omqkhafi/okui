@@ -30,6 +30,7 @@ import * as React from "react";
 
 import { Button, buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
 import { cn } from "@/lib/utils";
@@ -238,6 +239,7 @@ function DialogContent<Payload = unknown>({
   const { modal, alert } = React.useContext(ModeContext);
   const { Backdrop, Content, Close } = useParts();
   const messages = useMessages();
+  const { depth } = useFieldLook({});
   const dim = overlay ?? modal === true;
   const width = size ?? (alert ? "sm" : "default");
 
@@ -263,6 +265,7 @@ function DialogContent<Payload = unknown>({
         data-size={width}
         className={cn(
           PANEL,
+          depth && "inset-shadow-lit-bordered",
           MOTION,
           SIZES[width],
           // The title leaves room for the close button, which sits over the corner.

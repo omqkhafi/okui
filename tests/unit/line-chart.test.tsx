@@ -65,7 +65,7 @@ describe("LineChart on the server", () => {
           </LineChart>
         </FieldLookProvider>,
       );
-    expect(within("outline")).toContain("shadow-xs");
+    expect(within("outline")).not.toContain("shadow-xs");
     expect(within("soft")).toContain("shadow-md");
     expect(within("bare")).toContain("bg-transparent");
     expect(within("bare")).not.toContain("bg-card");

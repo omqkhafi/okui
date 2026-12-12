@@ -28,11 +28,48 @@ A default CSS shadow is one gray smear, and it looks like one. A real object cas
 
 <ShadowLayers />
 
-The four cards are one shadow, `md`, with a layer added each time. The first three are the shadow itself. The fourth is the lit edge, and it shows only on the dark page.
+The four cards are one shadow, `md`, with a layer added each time. The first three are the shadow itself. The fourth is the light on the surface, along its top edge.
 
 ## Light and dark {/* #modes */}
 
-On a dark page a shadow is hard to see: the surface under it is already nearly black. Making it blacker does nothing, so the scale does two things. It makes every shadow stronger on a dark page, 2.4 times, and it adds the lit edge: a 1px line of the text color at a few percent along the top of the surface, which is what a lit surface looks like from above. The higher the rung, the brighter the edge. In light the edge is off, so nothing changes there.
+On a dark page a shadow is hard to see: the surface under it is already nearly black. Making it blacker does nothing, so the scale does two things. It makes every shadow stronger on a dark page, 2.4 times, and it leans on the light: the light along the top edge of a raised surface is what lifts it there. On a light page the shadow does the work.
+
+## The light on the surface {/* #light */}
+
+A shadow says how high a surface is. The light on the surface itself says that it is a solid thing: its top edge catches it. The light is soft and melts into the corners, so it never reads as a drawn line, and nothing runs along the sides or the foot, so a surface with no border still has none.
+
+It is not part of a rung. A surface asks for it, on itself, so it never reaches what is inside:
+
+- `inset-shadow-lit` for a raised surface with no border: a filled button, a soft card, the chosen item of a Segmented, the thumb of a Switch.
+- `inset-shadow-lit-bordered` for one that has its own border: an outline button or card, a popover, a dialog. The border already draws the edge, so the light is quieter.
+
+<ComponentPreview name="shadows/light" />
+
+## Which looks have depth {/* #depth */}
+
+Depth is the resting shadow and the light together, and by itself only the `soft` look has it. A `soft` surface has no border, so depth is what draws it. `outline` already has its border and is flat, and `bare` has no box at all.
+
+You can give depth to any look, or take it from `soft`, with `depth`. It works like `variant` and `focusRing`: on a `FieldLookProvider` for part of a page, or in `lib/okui/look.ts` for the whole project. On this site it is the Depth choice of Preview settings, and a preset carries it.
+
+```tsx title="components/panel.tsx"
+<FieldLookProvider variant="outline" depth>
+  <Card>Outline, with depth</Card>
+</FieldLookProvider>
+```
+
+```ts title="lib/okui/look.ts"
+export const DEFAULT_LOOK: Required<FieldLook> & { depth?: boolean } = {
+  variant: "outline",
+  focusRing: false,
+  depth: true,
+};
+```
+
+A popup, a dialog and a toast keep their drop shadow in every look: they float above the page, and without it they would merge with what is under them. `depth` adds the light to them.
+
+<ComponentPreview name="shadows/depth" />
+
+Text areas, table rows and fields do not wear it: a lit, raised look says that a thing can be pressed or sits above the page, and a field is where one writes. It is also left off anything with no box, and off a `bare` surface.
 
 <ShadowScale />
 
@@ -44,7 +81,7 @@ The scale is part of Foundation and ships with every other item.
 
 <InstallBlock item="foundation" />
 
-It adds the `--ok-shadow-*` tokens to your global stylesheet, and maps them to Tailwind: after it, `shadow-xs` to `shadow-2xl` are these shadows and not Tailwind's own, so the classes you already write look better without changing. A theme from [Create](/create) adds the dark that the shadows are cast in, as `--shadow-ink`.
+It adds the `--ok-shadow-*` and `--ok-lit` tokens to your global stylesheet, and maps them to Tailwind: after it, `shadow-xs` to `shadow-2xl` are these shadows and not Tailwind's own, so the classes you already write look better without changing, and `inset-shadow-lit` and `inset-shadow-lit-bordered` exist. A theme from [Create](/create) adds the dark that the shadows are cast in, as `--shadow-ink`.
 
 ## The scale {/* #scale */}
 
@@ -58,18 +95,13 @@ Each row has two copy buttons: one for the token, `var(--ok-shadow-md)`, for you
   0 4px 8px -2px
     color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent),
   0 8px 20px -6px
-    color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent),
-  inset 0 1px 0 0
-    color-mix(
-      in oklab,
-      var(--foreground, white) calc(6% * var(--ok-shadow-rim-k) * var(--ok-shadow-lit)),
-      transparent
-    );
+    color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent);
+
+--ok-lit: inset 0 1px 1px -0.5px
+  color-mix(in oklab, var(--ok-lit-glow) var(--ok-lit-top-a), transparent);
 ```
 
-`--ok-shadow-k` is 1 in light and 2.4 in dark, and `--ok-shadow-rim-k` is 0 in light and 1 in dark. They are the only two numbers that tell the modes apart.
-
-The lit edge is a line inside the surface, so under a border it would be a second edge: in dark a border is lighter than what it surrounds, and is the lit edge already. So the line is drawn only on a surface that asks for it with the class `ok-lit`, which sets `--ok-shadow-lit` to 1: a surface with no border of its own, such as the raised choice of a Segmented. Fields, cards, popups and outline buttons have a border and do not ask. What is inside an `ok-lit` surface is lit too, so put the class on the surface itself.
+`--ok-shadow-k` is 1 in light and 2.4 in dark. The light has its own numbers: `--ok-lit-glow` is white in light and the text color in dark, and `--ok-lit-top-a` is how much of it (30% and 16%). It shows on a dark fill and hardly at all on a pale one.
 
 ## Which component wears which rung {/* #elevation */}
 
@@ -77,17 +109,17 @@ Each rung has a meaning, and every component has the one that fits what it is. A
 
 <ShadowUses />
 
-A soft surface has no edge, so it takes one rung more than the outline one: a popup is `md` with an edge and `lg` without. A card that answers to the pointer rises one rung on hover.
+A soft surface has no edge, so it takes one rung more than the outline one: a popup is `md` with an edge and `lg` without. A card that answers to the pointer rises one rung on hover. With depth, raised surfaces also wear the light: filled, secondary and destructive buttons, outline buttons, cards, popups, dialogs, toasts, the chosen item of a Segmented and a pressed Toggle, the thumbs of a Switch and a Slider, and the icon box of an Empty state. Ghost and link buttons, fields and table rows do not.
 
 ## Outline, soft and bare {/* #looks */}
 
-A surface takes the look of the fields on it. `outline` is the edge and a light shadow. `soft` has no edge, and a deeper shadow draws the surface in its place. `bare` has none of the three. The classes are in `SURFACE_LOOK`, and a Card, a Calendar and the popups follow it.
+A surface takes the look of the fields on it. `outline` is the edge, and flat. `soft` has no edge: a shadow and the light draw the surface in its place. `bare` has none of these. The classes are in `SURFACE_LOOK`, the depth in `SURFACE_DEPTH`, and a Card, a Calendar and the popups follow them.
 
 <ComponentPreview name="shadows/looks" />
 
 ## Rising and sinking {/* #hover */}
 
-A shadow that changes is the answer to a touch. A card that is a link rises one rung on hover, and a button sinks to `shadow-pressed` while it is pressed. Every rung has the same four layers, in the same order, so the browser can move one shadow into the other: there is no jump. The pace comes from `--ok-dur-hover` and `--ok-ease-out`, and under reduced motion the duration is 1ms.
+A shadow that changes is the answer to a touch. A card that is a link rises one rung on hover, and a button sinks to `shadow-pressed` while it is pressed. Every rung has the same three layers, in the same order, so the browser can move one shadow into the other: there is no jump. The pace comes from `--ok-dur-hover` and `--ok-ease-out`, and under reduced motion the duration is 1ms.
 
 <ComponentPreview name="shadows/hover" />
 
@@ -142,8 +174,10 @@ The same goes for a part of the page that wears its own theme: add `data-ok-scop
 </Callout>
 
 - **Contrast.** A shadow is decoration and is not held to a contrast ratio. What a surface needs, an edge a person can see, comes from its border, which stays at 3:1 against the page. A `soft` surface trades that border for a shadow, so keep it for places where the surface is also set apart by its content and its spacing.
-- **More contrast.** When a person asks for more contrast, every shadow is made stronger, 1.6 times in light and 3 times in dark, and the lit edge is brighter.
-- **Forced colors.** The browser draws no shadows in forced colors, and the scale says so too: every rung becomes none. A surface keeps its border, and the transparent border of a `soft` surface is drawn in the system's color, so the surface keeps its outline.
+- **More contrast.** When a person asks for more contrast, every shadow is made stronger, 1.6 times in light and 3 times in dark, and the light with it.
+- **Forced colors.** The browser draws no shadows in forced colors, and the scale says so too: every rung and the light become none. A surface keeps its border, and the transparent border of a `soft` surface is drawn in the system's color, so the surface keeps its outline.
+- **Reduced transparency.** The light is see-through, so it is turned off for a person who asks for less transparency. The fill and the shadow still set a surface apart.
+- **Text contrast.** The light is one pixel at the edge of a surface, away from its text, so it changes no contrast.
 - **Reduced motion.** A change of rung is a transition of `--ok-dur-hover`, which is 1ms when the person has asked for less motion, so the shadow changes at once.
 - **Pressing.** Rising and sinking is a second signal next to the one that matters, which is the focus ring and the pressed state a component announces. It is never the first.
 
@@ -151,11 +185,11 @@ The same goes for a part of the page that wears its own theme: add `data-ok-scop
 
 ### Why does my shadow look different from Tailwind's? {/* #faq-1 */}
 
-After Foundation is installed, `shadow-xs` to `shadow-2xl` are the scale on this page and not Tailwind's own. They have three layers, and a lit edge in dark on a surface with `ok-lit`, they are cast in the dark of your theme, and they are stronger on a dark page. Your classes are the same.
+After Foundation is installed, `shadow-xs` to `shadow-2xl` are the scale on this page and not Tailwind's own. They have three layers, they are cast in the dark of your theme, and they are stronger on a dark page. Your classes are the same.
 
 ### Why is there no shadow on my dark page? {/* #faq-2 */}
 
-There is, but it is faint, and that is what a dark page does to a shadow. A border, or the lit edge of a surface with `ok-lit`, is what lifts it there. If a surface seems flat, check that it has the `dark` class on it or above it, since the scale reads the mode from it.
+In `outline` and `bare` there is none unless you turn `depth` on. In `soft` there is, but it is faint, and that is what a dark page does to a shadow: the light of `inset-shadow-lit` is what lifts it there. If a surface seems flat, check that it has the `dark` class on it or above it, since the scale reads the mode from it.
 
 ### How do I make a shadow lighter or heavier for my whole project? {/* #faq-3 */}
 

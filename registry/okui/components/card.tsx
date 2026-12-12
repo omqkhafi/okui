@@ -51,9 +51,9 @@ const cardVariants = cva(
         sm: "[--card-spacing:1rem]",
       },
       variant: {
-        default: "border-border bg-card shadow-xs",
+        default: "border-border bg-card",
         muted: "border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
-        soft: "border-transparent bg-card shadow-md",
+        soft: "border-transparent bg-card",
         bare: "border-transparent bg-transparent shadow-none",
       },
       // Hover and press belong to a card the whole card answers to. The card is never focusable:
@@ -65,15 +65,19 @@ const cardVariants = cva(
         ].join(" "),
         false: "",
       },
+      /** The lit edge and the resting shadow. `Card` sets it from the look. */
+      depth: { true: "", false: "" },
     },
-    // A card that answers to a hover rises one step above where it rests: an outline card from xs to
-    // md, a soft one from md to lg, and a bare one stays flat, as it has no shadow to raise.
+    // With depth a card that answers to a hover rises one step above where it rests: an outline card
+    // from xs to md, a soft one from md to lg, and a bare one stays flat, as it has no box to raise.
     compoundVariants: [
-      { variant: "default", interactive: true, className: "hover:shadow-md" },
-      { variant: "muted", interactive: true, className: "hover:shadow-sm" },
-      { variant: "soft", interactive: true, className: "hover:shadow-lg" },
+      { variant: "default", depth: true, className: "shadow-xs inset-shadow-lit-bordered" },
+      { variant: "soft", depth: true, className: "shadow-md inset-shadow-lit" },
+      { variant: "default", depth: true, interactive: true, className: "hover:shadow-md" },
+      { variant: "muted", depth: true, interactive: true, className: "hover:shadow-sm" },
+      { variant: "soft", depth: true, interactive: true, className: "hover:shadow-lg" },
     ],
-    defaultVariants: { size: "default", variant: "default", interactive: false },
+    defaultVariants: { size: "default", variant: "default", interactive: false, depth: false },
   },
 );
 
@@ -127,7 +131,9 @@ function Card({
   selected,
   ...props
 }: CardProps) {
-  const look = useFieldLook({}).variant;
+  // A card that names its own look has the depth of that look, not of the one around it.
+  const named = own === "default" ? "outline" : own === "muted" ? undefined : own;
+  const { variant: look, depth } = useFieldLook({ variant: named });
   const variant = own ?? (look === "outline" ? "default" : look);
   return (
     <div
@@ -137,7 +143,7 @@ function Card({
       data-interactive={interactive ? "" : undefined}
       data-selected={selected === true ? "" : undefined}
       className={cn(
-        cardVariants({ size, variant, interactive }),
+        cardVariants({ size, variant, interactive, depth }),
         interactive && !selected && HOVER_EDGE,
         interactive && selected === "auto" && HOVER_EDGE_UNLESS_CHECKED,
         selected === true && SELECTED,

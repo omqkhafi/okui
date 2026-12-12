@@ -28,7 +28,7 @@ import {
   useChoroplethInteraction,
   useChoroplethStable,
 } from "@/components/okui/choropleth-chart-context";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   CHART_FLOAT,
@@ -698,7 +698,7 @@ const ChoroplethTooltip = React.memo(function ChoroplethTooltip({
   } = useChoroplethInteraction();
   const registry = React.useContext(ChoroplethRegistryContext);
   const messages = useMessages();
-  const look = useFieldLook({}).variant;
+  const { variant: look, depth } = useFieldLook({});
   const reduced = usePrefersReducedMotion();
   const tooltipData = useDelayedTooltipData(hoverData, hideDelay);
   const marker = useDelayedTooltipData(hoverMarker ?? null, hideDelay);
@@ -776,6 +776,7 @@ const ChoroplethTooltip = React.memo(function ChoroplethTooltip({
       panelClassName={cn(
         CHART_FLOAT,
         CHART_FLOAT_LOOK[look],
+        depth && LIT_EDGE[look],
         CHART_FLOAT_TEXT,
         "relative min-w-40 backdrop-blur-md",
       )}

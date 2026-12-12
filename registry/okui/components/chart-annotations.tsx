@@ -5,7 +5,7 @@ import * as React from "react";
 
 import { Button } from "@/components/okui/button";
 import { ChartAnchor, ChartPortal, useChart, useChartActive } from "@/components/okui/chart";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import {
   CHART_FLOAT,
   CHART_FLOAT_LOOK,
@@ -88,7 +88,7 @@ function MarkerBadge({
   size: number;
   hidden?: boolean;
 }) {
-  const look = useFieldLook({}).variant;
+  const { variant: look, depth } = useFieldLook({});
   return (
     <span className="group/marker relative flex">
       <Button
@@ -114,6 +114,7 @@ function MarkerBadge({
           className={cn(
             CHART_FLOAT,
             CHART_FLOAT_LOOK[look],
+            depth && LIT_EDGE[look],
             "pointer-events-none absolute top-full z-30 mt-1 flex w-max max-w-[min(14rem,calc(100vw-2rem))] -translate-x-1/2 flex-col gap-0.5 px-2.5 py-1.5 text-xs opacity-0 transition-opacity duration-(--ok-dur-hover) group-hover/marker:opacity-100 motion-reduce:transition-none rtl:translate-x-1/2",
           )}
         >

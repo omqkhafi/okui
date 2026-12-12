@@ -17,6 +17,7 @@ import * as React from "react";
 
 import { Button, type ButtonProps } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { CONTROL_DEPTH, useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import type { Messages } from "@/lib/okui/messages";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
@@ -311,6 +312,7 @@ function EmptyStateMedia({
 }: EmptyStateMediaProps) {
   const { preset } = useEmptyState();
   const icon = preset ? PRESETS[preset].icon : FolderOpenIcon;
+  const { depth } = useFieldLook({});
   return (
     <Part
       key={preset ?? "default"}
@@ -327,6 +329,7 @@ function EmptyStateMedia({
         shape === "none"
           ? "text-muted-foreground"
           : "[&_svg]:size-(--ok-empty-icon) [&_svg]:shrink-0 size-(--ok-empty-media) border border-(--ok-empty-media-edge) bg-(--ok-empty-media-bg) text-muted-foreground",
+        shape !== "none" && depth && CONTROL_DEPTH,
         shape === "square" && "rounded-(--ok-radius-surface)",
         shape === "circle" && "rounded-(--ok-radius-full)",
         className,

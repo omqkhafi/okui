@@ -11,7 +11,7 @@ import {
 import * as m from "motion/react-m";
 import * as React from "react";
 
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, SURFACE_DEPTH } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   type ChartPalette,
@@ -156,8 +156,8 @@ type FunnelChartProps = {
 
 // What the surface wears in each look of the page's fields, as a Card does.
 const SURFACE_LOOK = {
-  outline: "border-border bg-card shadow-xs",
-  soft: "border-transparent bg-card shadow-md",
+  outline: "border-border bg-card",
+  soft: "border-transparent bg-card",
   bare: "border-transparent bg-transparent shadow-none",
 } as const;
 
@@ -639,7 +639,7 @@ function FunnelChart({
   "aria-labelledby": ariaLabelledby,
 }: FunnelChartProps) {
   const messages = useMessages();
-  const look = useFieldLook({}).variant;
+  const { variant: look, depth } = useFieldLook({});
   const language = useLocale();
   const tag = locale ?? language;
   const formatters = React.useMemo(() => createFormatters(tag), [tag]);
@@ -802,6 +802,7 @@ function FunnelChart({
               ? cn(
                   "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground",
                   SURFACE_LOOK[look],
+                  depth && SURFACE_DEPTH[look],
                 )
               : "text-foreground",
           )}

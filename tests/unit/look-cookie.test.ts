@@ -37,6 +37,22 @@ describe("the look cookie", () => {
     expect(splitLookSlug(["docs", "~soft-1"])).toEqual({ look: null, slug: ["docs", "~soft-1"] });
   });
 
+  test("the depth is a third part, only when it is not the variant's own", () => {
+    expect(lookCookie("outline", false, true)).toContain("ok-look=outline.0.1;");
+    expect(lookCookie("soft", false, false)).toContain("ok-look=soft.0.0;");
+    expect(lookCookie("soft", false, true)).toContain("ok-look=soft.0;");
+    expect(lookCookie("outline", false, false)).toContain("max-age=0");
+    expect(parseLookCode("outline.0.1")).toBe("outline.0.1");
+    // One look has one code, so the same page is not drawn twice.
+    expect(parseLookCode("outline.0.0")).toBeNull();
+    expect(parseLookCode("soft.1.1")).toBeNull();
+    expect(lookSegment("outline.0.1")).toBe("~outline-0-1");
+    expect(splitLookSlug(["~outline-0-1", "docs"])).toEqual({
+      look: "outline.0.1",
+      slug: ["docs"],
+    });
+  });
+
   test("writes a year-long cookie, and removes it for the default look", () => {
     expect(lookCookie("soft", true)).toContain("ok-look=soft.1");
     expect(lookCookie("soft", true)).toContain("max-age=31536000");

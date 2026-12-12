@@ -34,7 +34,12 @@ import * as m from "motion/react-m";
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import {
+  useFieldLook,
+  type FieldVariant,
+  CONTROL_DEPTH,
+  LIT_EDGE,
+} from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
 import { swapMotion } from "@/lib/okui/micro";
@@ -63,10 +68,10 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "ok-press ok-hover bg-primary text-primary-foreground",
-        // The outline look of a field (`use-field-look`): the hairline, the card fill and a light
-        // shadow, so a button beside an input is the same kind of surface.
+        // The outline look of a field (`use-field-look`): the hairline and the card fill, so a
+        // button beside an input is the same kind of surface.
         outline:
-          "ok-press ok-hover border-border bg-card text-foreground shadow-xs aria-expanded:bg-accent aria-expanded:text-accent-foreground",
+          "ok-press ok-hover border-border bg-card text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground",
         secondary: "ok-press ok-hover bg-secondary text-secondary-foreground",
         ghost:
           "ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground",
@@ -90,7 +95,13 @@ const buttonVariants = cva(
       },
       /** Fills the width of its container. */
       fullWidth: { true: "w-full", false: "" },
+      /** The lit edge and the resting shadow of the filled variants. `Button` sets it from the look. */
+      depth: { true: "", false: "" },
     },
+    compoundVariants: [
+      { variant: ["default", "secondary", "destructive"], depth: true, class: CONTROL_DEPTH },
+      { variant: "outline", depth: true, class: "shadow-xs" },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",
@@ -100,6 +111,7 @@ const buttonVariants = cva(
 );
 
 type ButtonVariants = VariantProps<typeof buttonVariants>;
+// `depth` is the look's to set, not a prop: see `FieldLookProvider`.
 type ResultState = "idle" | "loading" | "success" | "error";
 type ResultLabels = Partial<Record<"loading" | "success" | "error", string>>;
 
@@ -150,7 +162,7 @@ function spawnRipple(layer: HTMLElement, clientX: number | undefined, clientY: n
 }
 
 type ButtonProps = Omit<React.ComponentProps<typeof ButtonPrimitive>, "className" | "children"> &
-  ButtonVariants & {
+  Omit<ButtonVariants, "depth"> & {
     className?: string;
     children?: React.ReactNode;
     /** A ripple from the pointer, or from the center for a keyboard press. Off by default. */
@@ -171,11 +183,10 @@ type ButtonProps = Omit<React.ComponentProps<typeof ButtonPrimitive>, "className
 
 // An outline button is the button that looks like a field, so it follows the look the fields
 // around it were given (`FieldLookProvider`), as a Segmented does: with `soft` it is the muted fill
-// with no edge and no shadow, and with `bare` it has no box at all. `outline` is what the variant
-// already says, so it adds nothing.
+// with no edge, and with `bare` it has no box at all. `outline` is what the variant says.
 const OUTLINE_LOOK: Record<FieldVariant, string> = {
   outline: "",
-  soft: "border-transparent bg-muted shadow-none",
+  soft: "border-transparent bg-muted",
   bare: "border-transparent bg-transparent shadow-none",
 };
 
@@ -199,7 +210,7 @@ function Button({
   ...props
 }: ButtonProps) {
   const messages = useMessages();
-  const { variant: look } = useFieldLook({});
+  const { variant: look, depth } = useFieldLook({});
   const emit = useFeedback();
   const reduced = useReducedMotion() ?? false;
   const [running, setRunning] = React.useState(false);
@@ -309,8 +320,9 @@ function Button({
       // Our own text announces loading, so UI SDK's announcement would say it twice.
       pendingAnnouncement={overridden ? "" : (pendingAnnouncement ?? messages.loading)}
       className={cn(
-        buttonVariants({ variant, size, fullWidth }),
+        buttonVariants({ variant, size, fullWidth, depth }),
         variant === "outline" && OUTLINE_LOOK[look],
+        variant === "outline" && depth && LIT_EDGE[look],
         stateful && "ok-flash",
         className,
       )}

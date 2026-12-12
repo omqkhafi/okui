@@ -51,7 +51,7 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { BARE_CONTROL, CONTROL_SURFACE, GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
@@ -383,7 +383,9 @@ const HAS_MODIFIER = /(^|\s)(mod|cmd|command|meta|ctrl|control|alt|option)\+/i;
 const GUESS_START = "var(--ok-start-guess, 2.5rem)";
 const GUESS_SUFFIX = "2rem";
 
-type FieldLook = Pick<InputProps, "size" | "variant" | "focusRing" | "fullWidth">;
+type FieldLook = Pick<InputProps, "size" | "variant" | "focusRing" | "fullWidth"> & {
+  depth?: boolean;
+};
 
 // The list follows the look of its field, as the list of a Select does: `soft` has no edge and a
 // filled surface, `bare` has no edge and no shadow, and the rows take the height and text of the size.
@@ -404,7 +406,8 @@ const SUGGEST_ROW: Record<NonNullable<FieldLook["size"]>, string> = {
 };
 
 function suggestPopup(look: FieldLook) {
-  return cn(SUGGEST_POPUP, SUGGEST_VARIANT[look.variant ?? "outline"]);
+  const variant = look.variant ?? "outline";
+  return cn(SUGGEST_POPUP, SUGGEST_VARIANT[variant], look.depth && LIT_EDGE[variant]);
 }
 
 function suggestItem(look: FieldLook) {
@@ -860,7 +863,7 @@ function Input({
   predict = false,
   ...props
 }: InputProps) {
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const domains = resolveEmailDomains(base, addDomains, excludeDomains);
   // An email address is finished for the person: the common providers are offered after the @.
   // `domains={[]}` turns that off and leaves a plain field.
@@ -876,7 +879,7 @@ function Input({
         {...(address as EmailFieldProps)}
         domains={domains}
         suffix={typeof suffix === "string" ? suffix : undefined}
-        look={{ size, variant, focusRing, fullWidth }}
+        look={{ size, variant, focusRing, fullWidth, depth }}
         data-variant={variant}
         className={className}
       />
@@ -904,7 +907,7 @@ function Input({
         limit={maxSuggestions}
         predict={predict}
         icon={icon}
-        look={{ size, variant, focusRing, fullWidth }}
+        look={{ size, variant, focusRing, fullWidth, depth }}
         data-variant={variant}
         className={className}
       />

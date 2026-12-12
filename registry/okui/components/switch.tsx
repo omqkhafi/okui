@@ -35,6 +35,7 @@ import * as React from "react";
 
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
+import { CONTROL_DEPTH, useFieldLook } from "@/hooks/okui/use-field-look";
 import { CHOICE_DISABLED, CHOICE_HIT, CHOICE_INVALID } from "@/lib/okui/choice";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { SPRING_PRESS } from "@/lib/okui/motion";
@@ -101,10 +102,11 @@ type SwitchThumbProps = Omit<
  * the direction of the page, and under reduced motion it is simply at the other end.
  */
 function SwitchThumb({ className, ...props }: SwitchThumbProps) {
+  const { depth } = useFieldLook({});
   const reduced = useReducedMotion() ?? false;
   return (
     <SwitchThumbPrimitive
-      className={cn(THUMB, className)}
+      className={cn(THUMB, depth && CONTROL_DEPTH, className)}
       render={(rendered) => {
         const { style, ...rest } = rendered as React.ComponentProps<"span">;
         return (

@@ -74,7 +74,7 @@ describe("presetItem", () => {
     expect(item.files).toHaveLength(1);
     expect(item.files?.[0]?.target).toBe("lib/okui/look.ts");
     expect(item.files?.[0]?.path).toBe("registry/okui/lib/look.ts");
-    expect(item.files?.[0]?.content).toContain('variant: "soft", focusRing: true');
+    expect(item.files?.[0]?.content).toContain('variant: "soft",\n  focusRing: true,');
     expect(presetItem(DEFAULT_PRESET, { withLook: false }).files).toBeUndefined();
   });
 

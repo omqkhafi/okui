@@ -6,7 +6,7 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 
 import { CHART_GLASS_CLASS, ChartGlass } from "@/components/okui/chart-glass";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, SURFACE_DEPTH, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   LOAD_STEPS,
@@ -553,7 +553,7 @@ function Chart(props: ChartProps) {
     children,
   } = props;
   const messages = useMessages();
-  const look = useFieldLook({}).variant;
+  const { variant: look, depth } = useFieldLook({});
   const language = useLocale();
   const tag = locale ?? language;
   const formatters = React.useMemo(() => createFormatters(tag, timeZone), [tag, timeZone]);
@@ -1196,6 +1196,7 @@ function Chart(props: ChartProps) {
           "ok-text relative flex w-full min-w-0 flex-col gap-3",
           // The same look as the default Card: its fill, edge, radius and shadow, and a padding of 16 px.
           surface ? `${CHART_SURFACE} ${CHART_SURFACE_LOOK[look]}` : "text-foreground",
+          surface && depth && SURFACE_DEPTH[look],
           className,
         )}
         style={style}
@@ -1508,8 +1509,8 @@ function inner<T>(ticks: readonly T[], hide: boolean): T[] {
  */
 const CHART_SURFACE = "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground";
 const CHART_SURFACE_LOOK = {
-  outline: "border-border bg-card shadow-xs",
-  soft: "border-transparent bg-card shadow-md",
+  outline: "border-border bg-card",
+  soft: "border-transparent bg-card",
   bare: "border-transparent bg-transparent shadow-none",
 } as const;
 
@@ -2460,7 +2461,7 @@ function TooltipBody({
     useChart();
   const { formatValue } = useChart();
   const messages = useMessages();
-  const look = useFieldLook({}).variant;
+  const { variant: look, depth } = useFieldLook({});
   const reduced = usePrefersReducedMotion();
   // The card wraps its text, so its size is only known once it is drawn: it is measured, and the card is
   // kept inside the chart, on the side of the crosshair it fits, whatever it holds.
@@ -2621,6 +2622,7 @@ function TooltipBody({
               className={cn(
                 CHART_FLOAT,
                 CHART_FLOAT_LOOK[look],
+                depth && LIT_EDGE[look],
                 "flex w-max min-w-40 flex-col gap-2 px-3 py-2 text-xs",
                 className,
               )}

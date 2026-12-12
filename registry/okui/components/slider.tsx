@@ -26,6 +26,7 @@ import {
 import { Strip } from "@/components/okui/slider-strip";
 import type { StripBackground } from "@/components/okui/slider-strip";
 import type { SliderStep, StyledVariant } from "@/components/okui/slider-styles";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
@@ -96,12 +97,16 @@ const INDICATOR = [
 // scale is its own property, so it never fights the transform that puts the thumb on its value.
 const THUMB = [
   "group/thumb relative block shrink-0 touch-none rounded-(--ok-radius-control)",
-  "size-(--ok-slider-thumb) border-2 border-primary bg-background shadow-xs",
+  "size-(--ok-slider-thumb) border-2 border-primary bg-background",
   "transition-[scale,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   "has-focus-visible:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] has-focus-visible:[outline-offset:var(--ok-ring-offset)]",
-  "not-data-disabled:not-data-readonly:hover:shadow-sm not-data-disabled:not-data-readonly:data-dragging:scale-110 not-data-disabled:not-data-readonly:data-dragging:shadow-md",
+  "not-data-disabled:not-data-readonly:data-dragging:scale-110",
   "in-data-invalid:border-destructive in-data-invalid:[--ok-ring-color:var(--destructive)]",
 ].join(" ");
+
+// The thumb with depth: it rests lit and lifted, and rises as it is pointed at and dragged.
+const THUMB_DEPTH =
+  "shadow-xs inset-shadow-lit-bordered not-data-disabled:not-data-readonly:hover:shadow-sm not-data-disabled:not-data-readonly:data-dragging:shadow-md";
 
 // The bubble with the thumb's value, above it (beside it when vertical). It appears on hover, on
 // focus and while dragging, and always with `bubble="always"`. It is for the eyes: the native input
@@ -136,8 +141,9 @@ type SliderThumbProps = Omit<
 function SliderThumb({ className, bubble, children, ...props }: SliderThumbProps) {
   const { format, locale } = React.useContext(FormatContext);
   const text = useFormatter(format, locale);
+  const { depth } = useFieldLook({});
   return (
-    <SliderThumbPrimitive className={cn(THUMB, className)} {...props}>
+    <SliderThumbPrimitive className={cn(THUMB, depth && THUMB_DEPTH, className)} {...props}>
       {(state) => (
         <>
           {bubble ? (

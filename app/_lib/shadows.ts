@@ -16,7 +16,7 @@ export type ShadowLayer = {
   y: number;
   blur: number;
   spread: number;
-  /** The percent of the ink in light mode; the rim of the inset layer is a percent of the text color. */
+  /** The percent of the ink in light mode. */
   alpha: number;
 };
 
@@ -80,6 +80,20 @@ export function shadowLayerSources(name: string, css = foundationSource()): stri
 
 export type Pair = readonly [en: string, ar: string];
 
+/** The light a surface asks for beside its rung, as the table lists it. */
+export const LIT_TOKENS: { token: string; className: string; layers: Pair }[] = [
+  {
+    token: "--ok-lit",
+    className: "inset-shadow-lit",
+    layers: ["inset, soft light along the top edge only", "ضوء داخلي ناعم على الحافة العليا وحدها"],
+  },
+  {
+    token: "--ok-lit-bordered",
+    className: "inset-shadow-lit-bordered",
+    layers: ["the same light, quieter, inside a border", "الضوء نفسه، أخفت، داخل الحد"],
+  },
+];
+
 export type ShadowUse = {
   /** The component's slug: its file in components/okui and its page. */
   component: string;
@@ -122,6 +136,8 @@ export const SHADOW_LEVELS: {
         className: "shadow-xs",
       },
       { component: "slider", part: ["The thumb", "المقبض"], className: "shadow-xs" },
+      { component: "button", part: ["A filled button", "الزر الممتلئ"], className: "shadow-xs" },
+      { component: "switch", part: ["The thumb", "المقبض"], className: "shadow-xs" },
       { component: "resizable", part: ["The handle", "المقبض"], className: "shadow-xs" },
       { component: "carousel", part: ["The arrows", "الأسهم"], className: "shadow-xs" },
     ],
@@ -140,6 +156,7 @@ export const SHADOW_LEVELS: {
         className: "hover:shadow-sm",
       },
       { component: "slider", part: ["The value label", "تسمية القيمة"], className: "shadow-sm" },
+      { component: "tooltip", part: ["The tooltip", "التلميح"], className: "shadow-sm" },
       {
         component: "scroll-area",
         part: ["The back-to-top button", "زر العودة للأعلى"],
@@ -243,12 +260,12 @@ export const SHADOW_PAGE = {
     copyToken: "Copy the token",
     copyClass: "Copy the class",
     card: "Card",
-    layerNames: ["Contact", "Body", "Far", "Lit edge"],
+    layerNames: ["Contact", "Body", "Far", "Light"],
     layerNotes: [
       "Small and sharp, where the thing meets the surface.",
       "Softer and a little lower: the shadow you see.",
       "Wide and faint, pulled in so it never spreads to the sides.",
-      "A 1px highlight on the top edge. Dark mode only.",
+      "Light along the top edge. A surface asks for it.",
     ],
     anatomyRegion: "One shadow, built layer by layer",
     anatomyStep: (count: number) => (count === 1 ? "1 layer" : `${count} layers`),
@@ -270,12 +287,12 @@ export const SHADOW_PAGE = {
     copyToken: "انسخ الرمز",
     copyClass: "انسخ الصنف",
     card: "بطاقة",
-    layerNames: ["التماس", "الجسم", "البعيد", "الحافة المضيئة"],
+    layerNames: ["التماس", "الجسم", "البعيد", "الضوء"],
     layerNotes: [
       "صغير وحاد، حيث يلتقي الشيء بالسطح.",
       "أنعم وأخفض قليلًا: الظل الذي تراه.",
       "واسع وخافت، ومشدود إلى الداخل كي لا يمتد إلى الجانبين.",
-      "إضاءة بسمك 1px على الحافة العليا. في الوضع الداكن فقط.",
+      "ضوء على الحافة العليا. يطلبه السطح نفسه.",
     ],
     anatomyRegion: "ظلّ واحد، يُبنى طبقة طبقة",
     anatomyStep: (count: number) =>

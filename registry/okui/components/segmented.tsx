@@ -23,23 +23,24 @@ import { cn } from "@/lib/utils";
 // `useFieldLook`, so a page that sets them once (`FieldLookProvider`) gets a control that matches
 // its inputs and selects. `solid` is a fourth look of its own, never inherited.
 //
-// Every look sets the same four tokens on the root and the parts read them: the fill of the
-// indicator, the line around it, the color of the checked text, and the edge of the track.
+// Every look sets the same tokens on the root and the parts read them: the fill of the
+// indicator, the line around it, its lit edges, the color of the checked text and its shadow.
 // Class names are written out in full, since Tailwind finds classes by reading the source.
-// The line is an inset ring and not a border, so the lit edge of the lift sits on the edge of the
-// surface and not one pixel inside it. Ring and lift are one list of shadows, so a look with no
-// lift says `0 0 transparent`: `none` would void the list.
+// The line is an inset ring and not a border, so the lit edges sit on the edge of the surface
+// and not one pixel inside it. Ring, lit edges and lift are one list of shadows, so a look with
+// none of one says `0 0 transparent`: `none` would void the list. The surface wears
+// `inset-shadow-lit`; a look that wants the quieter edges or none says so in `--ok-lit`.
 const VARIANT = {
   // A tinted track with a raised surface under the choice, and no edge anywhere: the surface and
   // its lift carry the state. The tint is of the text color, so it shows on a page, a card or a
   // popup alike. The surface is the page color in light, where the page is the lightest thing
   // there is. In dark the page is the darkest, and a surface of it would be a hole in the track,
   // so there it is lit: the color of the track with a tenth of the text color in it, wherever the
-  // shadow scale has its lit edge on (`--ok-shadow-rim-k`), one step above the track in any theme. It has no
-  // border, so it asks for the lit edge of the shadow scale (`ok-lit`).
+  // mode is dark (`--ok-dark`), one step above the track in any theme. It has no border, so it
+  // wears the full lit edges.
   soft: [
-    "ok-lit bg-muted [--ok-seg-line:transparent]",
-    "[--ok-seg-fill:color-mix(in_oklab,color-mix(in_oklab,var(--background),var(--muted)_calc(100%*var(--ok-shadow-rim-k))),var(--foreground)_calc(10%*var(--ok-shadow-rim-k)))]",
+    "bg-muted [--ok-seg-line:transparent]",
+    "[--ok-seg-fill:color-mix(in_oklab,color-mix(in_oklab,var(--background),var(--muted)_calc(100%*var(--ok-dark))),var(--foreground)_calc(10%*var(--ok-dark)))]",
     "[--ok-seg-on:var(--foreground)] [--ok-seg-lift:var(--ok-shadow-sm)]",
   ].join(" "),
   // An edge around an empty track, and the accent under the choice, which has its own edge: the
@@ -47,16 +48,18 @@ const VARIANT = {
   outline: [
     "ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)]",
     "[--ok-seg-on:var(--accent-foreground)] [--ok-seg-lift:0_0_transparent]",
+    "[--ok-lit:var(--ok-lit-bordered)]",
   ].join(" "),
   // No box around the track: the accent under the choice, with its edge, is all there is.
   bare: [
     "[--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)]",
     "[--ok-seg-on:var(--accent-foreground)] [--ok-seg-lift:0_0_transparent]",
+    "[--ok-lit:var(--ok-lit-bordered)]",
   ].join(" "),
   // A tinted track and the primary color under the choice, for a state that must not be missed.
   solid: [
     "bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)]",
-    "[--ok-seg-on:var(--primary-foreground)] [--ok-seg-lift:0_0_transparent]",
+    "[--ok-seg-on:var(--primary-foreground)] [--ok-seg-lift:var(--ok-shadow-xs)]",
   ].join(" "),
 } as const;
 
@@ -101,6 +104,11 @@ type PillContext = {
   reduced: boolean;
 };
 
+// Without depth the choice is flat: no lit edge and no shadow under it. With it, the looks that
+// rest the choice on an edge take the lightest shadow too.
+const FLAT = "[--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent]";
+const RAISED_EDGE = "[--ok-seg-lift:var(--ok-shadow-xs)]";
+
 // Set when the surface is drawn by the items (the default); null when it is the SDK's indicator,
 // which is what `followHover` and `indicator={false}` use.
 const PillContext = React.createContext<PillContext | null>(null);
@@ -129,7 +137,7 @@ const INDICATOR = [
   "pointer-events-none absolute -z-10",
   "top-(--segmented-control-indicator-top) ltr:start-(--segmented-control-indicator-left) rtl:start-(--segmented-control-indicator-right)",
   "h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width)",
-  "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-(--ok-seg-fill) shadow-(--ok-seg-lift)",
+  "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-(--ok-seg-fill) shadow-(--ok-seg-lift) inset-shadow-lit",
   "inset-ring inset-ring-(--ok-seg-line)",
   "transition-[top,inset-inline-start,width,height,background-color] duration-(--ok-dur-menu) ease-(--ok-ease-out)",
   "motion-reduce:transition-none data-[activation-direction=none]:transition-none",
@@ -144,7 +152,7 @@ const INDICATOR = [
 // first render, so a control that starts with a value has nothing to animate in.
 const PILL = [
   "pointer-events-none absolute inset-0 -z-10",
-  "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-(--ok-seg-fill) shadow-(--ok-seg-lift)",
+  "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-(--ok-seg-fill) shadow-(--ok-seg-lift) inset-shadow-lit",
   "inset-ring inset-ring-(--ok-seg-line)",
   "forced-colors:border forced-colors:border-[Highlight] forced-colors:bg-[Highlight]",
 ].join(" ");
@@ -425,7 +433,7 @@ function Segmented<T extends string = string>({
   const sending = React.useRef(false);
   const dragged = useDragToCheck(drag, sending);
   const composed = useComposedRefs(ref, warnWhenUnnamed, dragged);
-  const { variant, focusRing } = useFieldLook({
+  const { variant, focusRing, depth } = useFieldLook({
     variant: ownVariant === "solid" ? undefined : ownVariant,
     focusRing: ownRing,
   });
@@ -469,6 +477,8 @@ function Segmented<T extends string = string>({
               className={cn(
                 ROOT,
                 VARIANT[look],
+                !depth && FLAT,
+                depth && (look === "outline" || look === "bare") && RAISED_EDGE,
                 RING[ring],
                 SIZE[size],
                 fullWidth && "w-full",

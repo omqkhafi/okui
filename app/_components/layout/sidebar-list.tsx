@@ -245,7 +245,19 @@ export function SidebarList({
       <p role="status" className="sidebar-empty" hidden={!empty}>
         {empty ? `${strings.filterEmpty} “${query.trim()}”` : null}
       </p>
-      <nav aria-label={label} className="sidebar-nav" hidden={empty}>
+      <nav
+        aria-label={label}
+        className="sidebar-nav"
+        hidden={empty}
+        data-pv="shape radius"
+        data-ok-shape={settings.shape}
+        suppressHydrationWarning
+        style={
+          settings.radius === DEFAULT_RADIUS
+            ? undefined
+            : ({ "--ok-radius": `${RADIUS_REM[settings.radius]}rem` } as CSSProperties)
+        }
+      >
         {shown.map(({ group, hits }) => (
           <details
             key={group.id}

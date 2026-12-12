@@ -12,6 +12,8 @@ import {
 } from "./preview-colors";
 import {
   DEFAULT_LOOK_NAMES,
+  depthAttr,
+  depthOf,
   FIELD_VARIANTS,
   HEX_COLOR,
   PREVIEW_KEY,
@@ -20,7 +22,7 @@ import {
 } from "./preview-options";
 import type { Theme } from "./theme";
 
-export { FIELD_VARIANTS, HEX_COLOR, PREVIEW_KEY, RADIUS_REM, TINT_MAX };
+export { depthAttr, depthOf, FIELD_VARIANTS, HEX_COLOR, PREVIEW_KEY, RADIUS_REM, TINT_MAX };
 
 export type FieldVariant = "outline" | "soft" | "bare";
 
@@ -55,6 +57,8 @@ export type PreviewSettings = {
   variant: FieldVariant;
   /** Whether fields draw the soft focus halo unless they set their own. */
   ring: boolean;
+  /** Whether surfaces have depth, or `null` for the variant's own: only soft has it. */
+  depth: boolean | null;
 };
 
 export const DEFAULT_RADIUS: Radius = DEFAULT_LOOK_NAMES.radius;
@@ -70,6 +74,7 @@ export const DEFAULT_SETTINGS: PreviewSettings = {
   color: null,
   variant: DEFAULT_LOOK_NAMES.variant,
   ring: false,
+  depth: null,
 };
 
 const KEY = PREVIEW_KEY;
@@ -102,6 +107,7 @@ export function sanitizeSettings(value: Partial<PreviewSettings>): PreviewSettin
       ? (value.variant as FieldVariant)
       : DEFAULT_SETTINGS.variant,
     ring: value.ring === true,
+    depth: typeof value.depth === "boolean" ? value.depth : null,
   };
 }
 
@@ -153,14 +159,19 @@ function subscribe(listener: () => void) {
 
 const served = new Map<string, PreviewSettings>();
 
-// The defaults, with the variant and the focus ring the server drew this page with (`ServerLook`).
+// The defaults, with the variant, focus ring and depth the server drew this page with (`ServerLook`).
 function servedSettings(code: string | null): PreviewSettings {
   const look = parseLookCode(code);
   if (!look) return DEFAULT_SETTINGS;
   let settings = served.get(look);
   if (!settings) {
-    const [variant, ring] = look.split(".");
-    settings = { ...DEFAULT_SETTINGS, variant: variant as FieldVariant, ring: ring === "1" };
+    const [variant, ring, depth] = look.split(".");
+    settings = {
+      ...DEFAULT_SETTINGS,
+      variant: variant as FieldVariant,
+      ring: ring === "1",
+      depth: depth === undefined ? null : depth === "1",
+    };
     served.set(look, settings);
   }
   return settings;
@@ -186,8 +197,8 @@ export function setPreviewSettings(patch: Partial<PreviewSettings>) {
   } catch {
     // Storage can be blocked; the choice still applies until the next load.
   }
-  // The server draws the variant and the focus ring, so it has to hear of them (look-cookie.ts).
-  document.cookie = lookCookie(state.variant, state.ring);
+  // The server draws the variant, the focus ring and the depth, so it has to hear of them (look-cookie.ts).
+  document.cookie = lookCookie(state.variant, state.ring, state.depth);
   emit();
 }
 
@@ -203,6 +214,7 @@ export function isDefaultSettings(settings: PreviewSettings): boolean {
     settings.radius === DEFAULT_RADIUS &&
     settings.variant === DEFAULT_SETTINGS.variant &&
     settings.ring === DEFAULT_SETTINGS.ring &&
+    depthOf(settings.variant, settings.depth) === depthOf(settings.variant, null) &&
     !hasCustomColors(settings)
   );
 }

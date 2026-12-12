@@ -1,9 +1,9 @@
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 
-// One card in each of the three looks. `default` is the edge with a light shadow (xs), `soft` has no
-// edge and a deeper shadow (md) that stands in for it, and `bare` has neither fill, edge nor shadow.
+// One card in each of the three looks. `default` is the edge and is flat, `soft` has no edge and has
+// depth, a shadow (md) that stands in for the edge, and `bare` has neither fill, edge nor shadow.
 const LOOKS = [
-  { variant: "default", title: "محدَّد", text: "حافة وظل خفيف." },
+  { variant: "default", title: "محدَّد", text: "حافة، ومسطَّح في ذاته." },
   { variant: "soft", title: "ناعم", text: "بلا حافة: الظل هو الذي يرسم البطاقة." },
   { variant: "bare", title: "عارٍ", text: "المحتوى وحده." },
 ] as const;

@@ -24,7 +24,7 @@ import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { nudge } from "@/hooks/okui/use-blocked-press";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
@@ -370,7 +370,7 @@ function TagInput<T extends TagValue = string>({
   "aria-label": ariaLabel,
   ...rest
 }: TagInputProps<T>) {
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const isControlled = controlled !== undefined;
   const [inner, setInner] = React.useState<readonly TagValue[]>(defaultValue ?? []);
@@ -912,7 +912,7 @@ function TagInput<T extends TagValue = string>({
           collisionPadding={8}
           data-tag-popup=""
           data-variant={variant}
-          className={cn(POPUP, POPUP_VARIANT[variant])}
+          className={cn(POPUP, POPUP_VARIANT[variant], depth && LIT_EDGE[variant])}
         >
           <ComboboxStatus className="sr-only">
             {(status: { loading?: boolean; count?: number }) =>

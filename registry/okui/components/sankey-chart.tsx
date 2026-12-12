@@ -22,7 +22,7 @@ import * as m from "motion/react-m";
 import * as React from "react";
 import { createPortal, flushSync } from "react-dom";
 
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, SURFACE_DEPTH, LIT_EDGE } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   CHART_FLOAT,
@@ -257,6 +257,7 @@ type SankeyLayoutContextValue = {
   idPrefix: string;
   /** The look of the page's fields, which the tooltip panel wears. */
   look: "outline" | "soft" | "bare";
+  depth: boolean;
 };
 
 type SankeyContextValue = SankeyLayoutContextValue & {
@@ -330,8 +331,8 @@ type SankeyChartProps = {
 
 // What the surface wears in each look of the page's fields, as a Card does.
 const SURFACE_LOOK = {
-  outline: "border-border bg-card shadow-xs",
-  soft: "border-transparent bg-card shadow-md",
+  outline: "border-border bg-card",
+  soft: "border-transparent bg-card",
   bare: "border-transparent bg-transparent shadow-none",
 } as const;
 
@@ -351,6 +352,7 @@ type SankeyChartCoreProps = {
   play: boolean;
   formatters: Formatters;
   look: "outline" | "soft" | "bare";
+  depth: boolean;
   label?: string;
   labelledby?: string;
   describedby: string;
@@ -385,6 +387,7 @@ const SankeyChartCore = React.memo(function SankeyChartCore({
   play,
   formatters,
   look,
+  depth,
   label,
   labelledby,
   describedby,
@@ -597,6 +600,7 @@ const SankeyChartCore = React.memo(function SankeyChartCore({
     colorOf,
     idPrefix,
     look,
+    depth,
   };
 
   return (
@@ -661,7 +665,7 @@ function SankeyChart({
   "aria-labelledby": ariaLabelledby,
 }: SankeyChartProps) {
   const messages = useMessages();
-  const look = useFieldLook({}).variant;
+  const { variant: look, depth } = useFieldLook({});
   const language = useLocale();
   const tag = locale ?? language;
   const formatters = React.useMemo(() => createFormatters(tag), [tag]);
@@ -699,6 +703,7 @@ function SankeyChart({
               ? cn(
                   "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground",
                   SURFACE_LOOK[look],
+                  depth && SURFACE_DEPTH[look],
                 )
               : "text-foreground",
             className,
@@ -719,6 +724,7 @@ function SankeyChart({
                   hoveredNodeIndexProp={hoveredNodeIndex}
                   label={ariaLabel}
                   labelledby={ariaLabelledby}
+                  depth={depth}
                   look={look}
                   margin={margin}
                   nodePadding={nodePadding}
@@ -1895,6 +1901,7 @@ function SankeyTooltip({
     mousePos,
     rtl,
     look,
+    depth,
     formatters,
   } = useSankey();
   const messages = useMessages();
@@ -1962,7 +1969,12 @@ function SankeyTooltip({
       containerHeight={height}
       containerWidth={width}
       key="tip"
-      panelClassName={cn(CHART_FLOAT, CHART_FLOAT_LOOK[look], "relative min-w-40")}
+      panelClassName={cn(
+        CHART_FLOAT,
+        CHART_FLOAT_LOOK[look],
+        depth && LIT_EDGE[look],
+        "relative min-w-40",
+      )}
       panelStyle={panelStyle}
       reduced={reduced}
       rtl={rtl}
