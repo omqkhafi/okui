@@ -152,6 +152,7 @@ describe("registry items", () => {
         "kbd",
         "toast",
         "undo-toast",
+        "code-block",
         "announcement-bar",
         "marquee",
         "drawer",

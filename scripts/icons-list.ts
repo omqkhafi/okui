@@ -85,6 +85,7 @@ export const ICON_LIST: readonly string[] = [
   "eye-off",
   "eyedropper",
   "file",
+  "file-code",
   "file-doc",
   "file-pdf",
   "file-ppt",

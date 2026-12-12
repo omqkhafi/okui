@@ -339,6 +339,7 @@ describe("navigation and search", () => {
         "/docs/components/icon",
         "/docs/components/badge",
         "/docs/components/kbd",
+        "/docs/components/code-block",
         "/docs/components/avatar",
         "/docs/components/meter",
         "/docs/components/countdown",

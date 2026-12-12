@@ -5404,6 +5404,37 @@
           "sidebar-ring": "oklch(0.712 0.194 13.43)"
         }
       }
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "Source code under a header that names it and copies it: light syntax colors with no highlighter bundle, long sources cut to a few lines that open in place on a spring, new code that fades in, tabs or controls of your own in the header, an edged or a soft look, wrapped or scrolled lines, always left to right in a right-to-left page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-check",
+        "@okui/icon-chevron-down",
+        "@okui/icon-copy",
+        "@okui/icon-file-code"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/code-block.tsx",
+          "type": "registry:component",
+          "target": "components/okui/code-block.tsx"
+        },
+        {
+          "path": "registry/okui/lib/code-highlight.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/code-highlight.ts"
+        }
+      ]
     }
   ]
 }

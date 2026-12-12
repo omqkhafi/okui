@@ -28,6 +28,7 @@ import { ChevronsUpDownIcon } from "@/lib/okui/icons/chevrons-up-down";
 import { CircleDotIcon } from "@/lib/okui/icons/circle-dot";
 import { ClockIcon } from "@/lib/okui/icons/clock";
 import { CollapseIcon } from "@/lib/okui/icons/collapse";
+import { CodeIcon } from "@/lib/okui/icons/code";
 import { ColorWheelIcon } from "@/lib/okui/icons/color-wheel";
 import { ColumnsIcon } from "@/lib/okui/icons/columns";
 import { CommandIcon } from "@/lib/okui/icons/command";
@@ -162,6 +163,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/alert": AlertIcon,
   "/docs/components/toast": BellRingIcon,
   "/docs/components/undo-toast": UndoIcon,
+  "/docs/components/code-block": CodeIcon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
   // Overlays
