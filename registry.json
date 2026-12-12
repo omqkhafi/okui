@@ -2954,6 +2954,46 @@
       ]
     },
     {
+      "name": "gauge-chart-core",
+      "type": "registry:lib",
+      "title": "Gauge chart core",
+      "description": "The maths of a gauge with no DOM: the notches of a dial or a linear track, the radii of the rings, zones and ruler around it, the arc paths, and the options of each layer.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "files": [
+        {
+          "path": "registry/okui/lib/gauge-chart-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/gauge-chart-core.ts"
+        }
+      ]
+    },
+    {
+      "name": "gauge-chart",
+      "type": "registry:component",
+      "title": "Gauge chart",
+      "description": "One value against a range, as a dial of notches, a solid arc or a wedge, or as a linear track, with a ruler, a needle, zones, a progress ring, dots, a glow and a figure in the middle. It sweeps the other way round in an Arabic page and is read as a meter.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/chart-core",
+        "@okui/gauge-chart-core",
+        "@okui/polar-core",
+        "@okui/polar-stat"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/gauge-chart.tsx",
+          "type": "registry:component",
+          "target": "components/okui/gauge-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "sankey-chart-core",
       "type": "registry:lib",
       "title": "Sankey chart core",

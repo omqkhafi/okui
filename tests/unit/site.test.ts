@@ -351,6 +351,7 @@ describe("navigation and search", () => {
         "/docs/components/radial-chart",
         "/docs/components/ring-chart",
         "/docs/components/sankey-chart",
+        "/docs/components/gauge-chart",
         "/docs/components/funnel-chart",
         "/docs/components/heatmap-chart",
         "/docs/components/sunburst-chart",

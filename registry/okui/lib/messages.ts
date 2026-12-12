@@ -776,6 +776,19 @@ export type Messages = {
   ringChartProgress: string;
   ringChartTotal: string;
   ringChartNeedsName: string;
+  /** Gauge: the name of one with no name or label, and the label under a figure that has none. */
+  gaugeChartName: string;
+  gaugeChartTotal: string;
+  /** The figure of a gauge with the words under it, when those are not its name already. */
+  gaugeChartFigure: (label: string, figure: string) => string;
+  /** The figure and how far along the scale the gauge is filled. */
+  gaugeChartReading: (figure: string, percent: string) => string;
+  /** The reading with the zone the value is in, counted from the start of the scale. */
+  gaugeChartInZone: (reading: string, zone: number, zones: number) => string;
+  /** The ranges of the zones, already joined, and one range. */
+  gaugeChartZones: (ranges: string) => string;
+  gaugeChartZoneRange: (from: string, to: string) => string;
+  gaugeChartNeedsName: string;
   /** The name of an area chart in the one-line summary a screen reader is given. */
   areaChartName: (kind: "area" | "stacked" | "percent") => string;
   /** Radar chart: the one line a screen reader is given, what the chart holds, and how to move through it. */
@@ -1616,6 +1629,15 @@ export const en: Messages = {
   ringChartProgress: "Progress",
   ringChartTotal: "Total",
   ringChartNeedsName: "A ring chart needs a name: give it aria-label or aria-labelledby.",
+  gaugeChartName: "Gauge",
+  gaugeChartTotal: "Total",
+  gaugeChartFigure: (label, figure) => `${label} ${figure}`,
+  gaugeChartReading: (figure, percent) => `${figure}, ${percent} of the scale`,
+  gaugeChartInZone: (reading, zone, zones) => `${reading}, in zone ${zone} of ${zones}`,
+  gaugeChartZones: (ranges) => `Zones: ${ranges}.`,
+  gaugeChartZoneRange: (from, to) => `${from} to ${to}`,
+  gaugeChartNeedsName:
+    "A gauge needs a name: give it aria-label, aria-labelledby or a centerValue.",
   areaChartName: (kind) =>
     kind === "stacked"
       ? "Stacked area chart"
@@ -2397,6 +2419,14 @@ export const ar: Messages = {
   ringChartProgress: "التقدم",
   ringChartTotal: "المجموع",
   ringChartNeedsName: "يحتاج الرسم البياني إلى اسم: أعطه aria-label أو aria-labelledby.",
+  gaugeChartName: "مقياس",
+  gaugeChartTotal: "المجموع",
+  gaugeChartFigure: (label, figure) => `${label} ${figure}`,
+  gaugeChartReading: (figure, percent) => `${figure}، ${percent} من المقياس`,
+  gaugeChartInZone: (reading, zone, zones) => `${reading}، في النطاق ${zone} من ${zones}`,
+  gaugeChartZones: (ranges) => `النطاقات: ${ranges}.`,
+  gaugeChartZoneRange: (from, to) => `من ${from} إلى ${to}`,
+  gaugeChartNeedsName: "يحتاج المقياس إلى اسم: أعطه aria-label أو aria-labelledby أو centerValue.",
   areaChartName: (kind) =>
     kind === "stacked"
       ? "رسم بياني مساحي متراكم"

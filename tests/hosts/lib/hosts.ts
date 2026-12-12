@@ -94,6 +94,8 @@ export const ITEMS = [
   "radial-chart-core",
   "radial-chart",
   "ring-chart",
+  "gauge-chart-core",
+  "gauge-chart",
   "sankey-chart-core",
   "sankey-chart",
   "funnel-chart-core",
