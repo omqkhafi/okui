@@ -44,11 +44,19 @@ describe("the plan for changed files", () => {
     }
   });
 
-  // The specs whose pages show a tooltip: its own page, Button, Sunburst, the chart utilities, Create, Colors.
-  const tooltipShownIn = ["tooltip", "button", "sunburst-chart", "chart-utilities", "create"];
+  // The specs whose pages show a tooltip: its own page, Button, Sunburst, the chart utilities, Create, Colors, Looks.
+  const tooltipShownIn = [
+    "tooltip",
+    "button",
+    "sunburst-chart",
+    "chart-utilities",
+    "create",
+    "looks",
+  ];
   const tooltipGroups = [
     "a11y-field",
     "sunburst-chart",
+    "looks",
     "chart-utilities",
     "tooltip-avatar",
     "button-badge-animated",
