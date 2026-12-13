@@ -22,7 +22,7 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
+import { LIT_EDGE, POPUP_EDGE } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
@@ -164,8 +164,7 @@ function DrawerContent<Payload = unknown>({
   ...props
 }: DrawerContentProps<Payload>) {
   const messages = useMessages();
-  const variant = ownVariant ?? "outline";
-  const { depth } = useFieldLook({ variant: ownVariant });
+  const { variant, depth } = useFieldLook({ variant: ownVariant });
 
   const extras = (
     <>
@@ -198,7 +197,7 @@ function DrawerContent<Payload = unknown>({
         className={cn(
           SHEET,
           SIZE[size],
-          POPUP_LOOK_FLAT[variant],
+          POPUP_EDGE[variant],
           depth && LIT_EDGE[variant],
           // The title leaves room for the close button, which sits over the corner.
           showClose && "[--ok-drawer-title-end:2rem]",

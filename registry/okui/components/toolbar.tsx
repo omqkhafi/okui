@@ -67,11 +67,11 @@ const BAR = [
   "[&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))]",
 ].join(" ");
 
-// The bar's own box: the edge a field has, a fill with no edge, or none. The padding is a variable
+// The bar's own box: the hairline of a container, a fill with no edge, or none. The padding is a variable
 // so the controls can read it for their corner.
 const SURFACE: Record<FieldVariant, string> = {
   outline:
-    "border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))]",
+    "border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))]",
   soft: "border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))]",
   bare: "border-0 bg-transparent [--ok-bar-pad:0px]",
 };

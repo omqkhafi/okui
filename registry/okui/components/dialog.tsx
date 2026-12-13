@@ -33,6 +33,7 @@ import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
+import { LIT_EDGE, POPUP_EDGE } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 // Whether the page is dimmed behind the dialog: only a modal one (`true`) dims it, because one
@@ -239,7 +240,7 @@ function DialogContent<Payload = unknown>({
   const { modal, alert } = React.useContext(ModeContext);
   const { Backdrop, Content, Close } = useParts();
   const messages = useMessages();
-  const { depth } = useFieldLook({});
+  const { variant, depth } = useFieldLook({});
   const dim = overlay ?? modal === true;
   const width = size ?? (alert ? "sm" : "default");
 
@@ -265,7 +266,8 @@ function DialogContent<Payload = unknown>({
         data-size={width}
         className={cn(
           PANEL,
-          depth && "inset-shadow-lit-bordered",
+          POPUP_EDGE[variant],
+          depth && LIT_EDGE[variant],
           MOTION,
           SIZES[width],
           // The title leaves room for the close button, which sits over the corner.

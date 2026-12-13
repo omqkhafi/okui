@@ -133,6 +133,17 @@ export const POPUP_LOOK: Record<FieldVariant, string> = {
   bare: "border-transparent shadow-none",
 };
 
+/**
+ * The edge of a popup that keeps its own fill and drop shadow in every look, because it hosts forms
+ * whose fields must read on it: a popover, a dialog, a drawer. `outline` keeps the strong edge the
+ * popup draws, `soft` and `bare` draw none.
+ */
+export const POPUP_EDGE: Record<FieldVariant, string> = {
+  outline: "",
+  soft: "border-transparent",
+  bare: "border-transparent",
+};
+
 /** The popups that keep the shadow they have in `soft`: a drawer, a color picker, a Tag input's list. */
 export const POPUP_LOOK_FLAT: Record<FieldVariant, string> = {
   ...POPUP_LOOK,

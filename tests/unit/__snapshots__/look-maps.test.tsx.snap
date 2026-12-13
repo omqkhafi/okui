@@ -3644,15 +3644,15 @@ exports[`every look map renders the same classes in each look, size and depth co
     "hash": "ae02ed8ca9a5774c",
   },
   "soft/default": {
-    "box": "group/command ok-text flex w-full min-w-0 flex-col overflow-hidden text-popover-foreground outline-transparent [--ok-command-radius:var(--ok-radius-surface)] [--ok-command-pad:0.25rem] [--ok-command-inset:2.125rem] [--ok-command-gutter:calc(var(--ok-command-pad)+0.625rem)] [--ok-command-list-height:18rem] [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-command-radius) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-[loading]:cursor-progress border-transparent bg-muted [&:has(:is(input,textarea):focus-visible)]:outline-none! [&:has(:is(input,textarea):focus-visible):not(:has([aria-invalid=true],[data-invalid]))]:border-transparent!",
+    "box": "group/command ok-text flex w-full min-w-0 flex-col overflow-hidden text-popover-foreground outline-transparent [--ok-command-radius:var(--ok-radius-surface)] [--ok-command-pad:0.25rem] [--ok-command-inset:2.125rem] [--ok-command-gutter:calc(var(--ok-command-pad)+0.625rem)] [--ok-command-list-height:18rem] [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-command-radius) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-[loading]:cursor-progress border-transparent bg-secondary [&:has(:is(input,textarea):focus-visible)]:outline-none! [&:has(:is(input,textarea):focus-visible):not(:has([aria-invalid=true],[data-invalid]))]:border-transparent!",
     "classes": 7,
-    "hash": "df515b548a1d0a75",
+    "hash": "f3ed5f1509f06185",
   },
   "soft/flat": {
-    "hash": "df515b548a1d0a75",
+    "hash": "f3ed5f1509f06185",
   },
   "soft/raised": {
-    "hash": "df515b548a1d0a75",
+    "hash": "f3ed5f1509f06185",
   },
 }
 `;
@@ -3669,7 +3669,7 @@ exports[`every look map renders the same classes in each look, size and depth co
     "hash": "0c1d1ffc5f48dab8",
   },
   "bare/raised": {
-    "hash": "92941cbd2022fbe3",
+    "hash": "0c1d1ffc5f48dab8",
   },
   "outline/default": {
     "box": "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
@@ -3782,14 +3782,14 @@ exports[`every look map renders the same classes in each look, size and depth dr
   "bare/default": {
     "box": null,
     "classes": 4,
-    "hash": "e808f8f129b458ea",
-    "popup": "group/drawer ok-text relative flex flex-col gap-4 py-(--ok-drawer-pad) bg-popover text-sm text-popover-foreground shadow-xl outline-none [--ok-drawer-pad:1.25rem] [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge) data-[side=bottom]:max-h-[calc(100dvh-2rem)] data-[side=top]:max-h-[calc(100dvh-2rem)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg) data-[side=bottom]:border-t data-[side=top]:border-b data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))] data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-2.5rem)] data-[side=right]:max-w-[calc(100vw-2.5rem)] data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e [scale:calc(1-var(--drawer-stack,0)*0.04)] motion-reduce:[scale:none] data-[side=bottom]:origin-bottom data-[side=top]:origin-top after:pointer-events-none after:absolute after:bg-inherit data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24 data-[side=top]:after:inset-x-0 data-[side=top]:after:bottom-full data-[side=top]:after:h-24 data-[side=left]:after:inset-y-0 data-[side=left]:after:w-24 data-[side=left]:ltr:after:end-full data-[side=left]:rtl:after:start-full data-[side=right]:after:inset-y-0 data-[side=right]:after:w-24 data-[side=right]:ltr:after:start-full data-[side=right]:rtl:after:end-full data-[side=bottom]:max-w-lg data-[side=top]:max-w-lg data-[side=left]:w-80 data-[side=right]:w-80",
+    "hash": "8359ee01d14f8e13",
+    "popup": "group/drawer ok-text relative flex flex-col gap-4 py-(--ok-drawer-pad) bg-popover text-sm text-popover-foreground shadow-xl outline-none [--ok-drawer-pad:1.25rem] [--ok-edge:var(--border-strong,var(--border))] data-[side=bottom]:max-h-[calc(100dvh-2rem)] data-[side=top]:max-h-[calc(100dvh-2rem)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg) data-[side=bottom]:border-t data-[side=top]:border-b data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))] data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-2.5rem)] data-[side=right]:max-w-[calc(100vw-2.5rem)] data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e [scale:calc(1-var(--drawer-stack,0)*0.04)] motion-reduce:[scale:none] data-[side=bottom]:origin-bottom data-[side=top]:origin-top after:pointer-events-none after:absolute after:bg-inherit data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24 data-[side=top]:after:inset-x-0 data-[side=top]:after:bottom-full data-[side=top]:after:h-24 data-[side=left]:after:inset-y-0 data-[side=left]:after:w-24 data-[side=left]:ltr:after:end-full data-[side=left]:rtl:after:start-full data-[side=right]:after:inset-y-0 data-[side=right]:after:w-24 data-[side=right]:ltr:after:start-full data-[side=right]:rtl:after:end-full data-[side=bottom]:max-w-lg data-[side=top]:max-w-lg data-[side=left]:w-80 data-[side=right]:w-80 border-transparent",
   },
   "bare/flat": {
-    "hash": "e808f8f129b458ea",
+    "hash": "8359ee01d14f8e13",
   },
   "bare/raised": {
-    "hash": "a8a975405d8755a3",
+    "hash": "8359ee01d14f8e13",
   },
   "outline/default": {
     "box": null,
@@ -3806,14 +3806,14 @@ exports[`every look map renders the same classes in each look, size and depth dr
   "soft/default": {
     "box": null,
     "classes": 4,
-    "hash": "a8a975405d8755a3",
-    "popup": "group/drawer ok-text relative flex flex-col gap-4 py-(--ok-drawer-pad) bg-popover text-sm text-popover-foreground shadow-xl outline-none [--ok-drawer-pad:1.25rem] [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge) data-[side=bottom]:max-h-[calc(100dvh-2rem)] data-[side=top]:max-h-[calc(100dvh-2rem)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg) data-[side=bottom]:border-t data-[side=top]:border-b data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))] data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-2.5rem)] data-[side=right]:max-w-[calc(100vw-2.5rem)] data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e [scale:calc(1-var(--drawer-stack,0)*0.04)] motion-reduce:[scale:none] data-[side=bottom]:origin-bottom data-[side=top]:origin-top after:pointer-events-none after:absolute after:bg-inherit data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24 data-[side=top]:after:inset-x-0 data-[side=top]:after:bottom-full data-[side=top]:after:h-24 data-[side=left]:after:inset-y-0 data-[side=left]:after:w-24 data-[side=left]:ltr:after:end-full data-[side=left]:rtl:after:start-full data-[side=right]:after:inset-y-0 data-[side=right]:after:w-24 data-[side=right]:ltr:after:start-full data-[side=right]:rtl:after:end-full data-[side=bottom]:max-w-lg data-[side=top]:max-w-lg data-[side=left]:w-80 data-[side=right]:w-80 inset-shadow-lit-bordered",
+    "hash": "6caa8c9c76f521e9",
+    "popup": "group/drawer ok-text relative flex flex-col gap-4 py-(--ok-drawer-pad) bg-popover text-sm text-popover-foreground shadow-xl outline-none [--ok-drawer-pad:1.25rem] [--ok-edge:var(--border-strong,var(--border))] data-[side=bottom]:max-h-[calc(100dvh-2rem)] data-[side=top]:max-h-[calc(100dvh-2rem)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg) data-[side=bottom]:border-t data-[side=top]:border-b data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))] data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-2.5rem)] data-[side=right]:max-w-[calc(100vw-2.5rem)] data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e [scale:calc(1-var(--drawer-stack,0)*0.04)] motion-reduce:[scale:none] data-[side=bottom]:origin-bottom data-[side=top]:origin-top after:pointer-events-none after:absolute after:bg-inherit data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24 data-[side=top]:after:inset-x-0 data-[side=top]:after:bottom-full data-[side=top]:after:h-24 data-[side=left]:after:inset-y-0 data-[side=left]:after:w-24 data-[side=left]:ltr:after:end-full data-[side=left]:rtl:after:start-full data-[side=right]:after:inset-y-0 data-[side=right]:after:w-24 data-[side=right]:ltr:after:start-full data-[side=right]:rtl:after:end-full data-[side=bottom]:max-w-lg data-[side=top]:max-w-lg data-[side=left]:w-80 data-[side=right]:w-80 border-transparent inset-shadow-lit",
   },
   "soft/flat": {
-    "hash": "e808f8f129b458ea",
+    "hash": "8359ee01d14f8e13",
   },
   "soft/raised": {
-    "hash": "a8a975405d8755a3",
+    "hash": "6caa8c9c76f521e9",
   },
 }
 `;
@@ -3823,14 +3823,14 @@ exports[`every look map renders the same classes in each look, size and depth po
   "bare/default": {
     "box": null,
     "classes": 1,
-    "hash": "34dd5829ece32232",
-    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-3 [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-4 text-sm whitespace-normal text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(1rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge) overflow-auto",
+    "hash": "97435a8c70772acd",
+    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-3 [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border bg-popover p-4 text-sm whitespace-normal text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(1rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent overflow-auto",
   },
   "bare/flat": {
-    "hash": "34dd5829ece32232",
+    "hash": "97435a8c70772acd",
   },
   "bare/raised": {
-    "hash": "4e1971361a0d4176",
+    "hash": "97435a8c70772acd",
   },
   "outline/default": {
     "box": null,
@@ -3847,14 +3847,14 @@ exports[`every look map renders the same classes in each look, size and depth po
   "soft/default": {
     "box": null,
     "classes": 1,
-    "hash": "4e1971361a0d4176",
-    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-3 [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-4 text-sm whitespace-normal text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(1rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge) inset-shadow-lit-bordered overflow-auto",
+    "hash": "1388b3ab3f4f332a",
+    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-3 [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border bg-popover p-4 text-sm whitespace-normal text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(1rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent inset-shadow-lit overflow-auto",
   },
   "soft/flat": {
-    "hash": "34dd5829ece32232",
+    "hash": "97435a8c70772acd",
   },
   "soft/raised": {
-    "hash": "4e1971361a0d4176",
+    "hash": "1388b3ab3f4f332a",
   },
 }
 `;
@@ -3864,14 +3864,14 @@ exports[`every look map renders the same classes in each look, size and depth di
   "bare/default": {
     "box": "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 3,
-    "hash": "ed78752d3953396f",
-    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge) bg-popover p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-pad:1.5rem] [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg",
+    "hash": "6922105dbd5fa2ac",
+    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border bg-popover p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-pad:1.5rem] [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg",
   },
   "bare/flat": {
-    "hash": "ed78752d3953396f",
+    "hash": "6922105dbd5fa2ac",
   },
   "bare/raised": {
-    "hash": "355ccd55a9ac51da",
+    "hash": "6922105dbd5fa2ac",
   },
   "outline/default": {
     "box": "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
@@ -3888,14 +3888,14 @@ exports[`every look map renders the same classes in each look, size and depth di
   "soft/default": {
     "box": "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 3,
-    "hash": "355ccd55a9ac51da",
-    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge) bg-popover p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-pad:1.5rem] [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) inset-shadow-lit-bordered [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg",
+    "hash": "1b4d3daa0c9c668c",
+    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border bg-popover p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-pad:1.5rem] [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent inset-shadow-lit [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg",
   },
   "soft/flat": {
-    "hash": "ed78752d3953396f",
+    "hash": "6922105dbd5fa2ac",
   },
   "soft/raised": {
-    "hash": "355ccd55a9ac51da",
+    "hash": "1b4d3daa0c9c668c",
   },
 }
 `;
@@ -5396,15 +5396,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "6d104458a042b6f7",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "ea5bf2b187e594cc",
+    "hash": "93ba75d4ec48e620",
   },
   "outline/flat": {
-    "hash": "ea5bf2b187e594cc",
+    "hash": "93ba75d4ec48e620",
   },
   "outline/raised": {
-    "hash": "ea5bf2b187e594cc",
+    "hash": "93ba75d4ec48e620",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
@@ -5434,15 +5434,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "7744014d5fcf03c4",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "3028b4f77e82568a",
+    "hash": "910f2e60e1329952",
   },
   "outline/flat": {
-    "hash": "3028b4f77e82568a",
+    "hash": "910f2e60e1329952",
   },
   "outline/raised": {
-    "hash": "3028b4f77e82568a",
+    "hash": "910f2e60e1329952",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
@@ -5472,15 +5472,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "cad9306570f1d6b4",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "121fb3389ec1a2f0",
+    "hash": "6e1b27ec9f9fc3e2",
   },
   "outline/flat": {
-    "hash": "121fb3389ec1a2f0",
+    "hash": "6e1b27ec9f9fc3e2",
   },
   "outline/raised": {
-    "hash": "121fb3389ec1a2f0",
+    "hash": "6e1b27ec9f9fc3e2",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
@@ -5510,15 +5510,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "31fa5f1720523ea6",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "4a53f3dc0aa2539a",
+    "hash": "ad938a82e63da289",
   },
   "outline/flat": {
-    "hash": "4a53f3dc0aa2539a",
+    "hash": "ad938a82e63da289",
   },
   "outline/raised": {
-    "hash": "5c971c1e61665fcf",
+    "hash": "c124157b8db3a324",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
@@ -5548,15 +5548,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "51a49acf12a66612",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "c0c8a9c47e98d0c0",
+    "hash": "9503c1a19c0f6391",
   },
   "outline/flat": {
-    "hash": "c0c8a9c47e98d0c0",
+    "hash": "9503c1a19c0f6391",
   },
   "outline/raised": {
-    "hash": "8f90c27fad34ff61",
+    "hash": "388a6dd0e264f8ea",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
@@ -5586,15 +5586,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "fde197a1d4f30525",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "c80b23d7fed0de12",
+    "hash": "763263b38eef623a",
   },
   "outline/flat": {
-    "hash": "c80b23d7fed0de12",
+    "hash": "763263b38eef623a",
   },
   "outline/raised": {
-    "hash": "dbf2b93298b9c766",
+    "hash": "98d8f5c0ac8e84c4",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
@@ -5624,15 +5624,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "95bc8eefa3981505",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "a2c7c08122e1ae82",
+    "hash": "1ef64d4c159c39e7",
   },
   "outline/flat": {
-    "hash": "a2c7c08122e1ae82",
+    "hash": "1ef64d4c159c39e7",
   },
   "outline/raised": {
-    "hash": "6ce8f6d4a873d1bf",
+    "hash": "82be63e8f898c19b",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
@@ -5662,15 +5662,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "a736ba3d53a8516a",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "9df12dc5a9138449",
+    "hash": "6741d8d3dc7edd9e",
   },
   "outline/flat": {
-    "hash": "9df12dc5a9138449",
+    "hash": "6741d8d3dc7edd9e",
   },
   "outline/raised": {
-    "hash": "73a171e435940b63",
+    "hash": "15ebdd025842402c",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
@@ -5700,15 +5700,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "ad321846f2cd02e4",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "4bebfa171ad18218",
+    "hash": "1786fc9b4090b375",
   },
   "outline/flat": {
-    "hash": "4bebfa171ad18218",
+    "hash": "1786fc9b4090b375",
   },
   "outline/raised": {
-    "hash": "1b4f4dcc1112d1f5",
+    "hash": "e3cb28d3506f8913",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
