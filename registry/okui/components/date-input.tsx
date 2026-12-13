@@ -29,7 +29,6 @@ import {
   type DateMatchers,
 } from "@/lib/okui/date";
 import {
-  DATE_FOCUS,
   DATE_VARIANT,
   FIELD_BUTTON,
   FIELD_SIZE,
@@ -37,6 +36,7 @@ import {
   type FieldSize,
 } from "@/lib/okui/date-field";
 import { CloseIcon } from "@/lib/okui/icons/close";
+import { FIELD_FOCUS } from "@/lib/okui/look-maps";
 import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
 import { cn } from "@/lib/utils";
 
@@ -328,7 +328,7 @@ function DateInput({
           SURFACE,
           FIELD_SIZE[size],
           DATE_VARIANT[variant],
-          DATE_FOCUS[variant][focusRing ? "ring" : "quiet"],
+          FIELD_FOCUS.part[variant][focusRing ? "ring" : "quiet"],
           fullWidth ? "w-full" : "w-fit",
           className,
         )}
@@ -438,7 +438,7 @@ function TimeInput({
           SURFACE,
           FIELD_SIZE[size],
           DATE_VARIANT[variant],
-          DATE_FOCUS[variant][focusRing ? "ring" : "quiet"],
+          FIELD_FOCUS.part[variant][focusRing ? "ring" : "quiet"],
           fullWidth ? "w-full" : "w-fit",
           className,
         )}

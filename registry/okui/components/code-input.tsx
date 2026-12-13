@@ -14,7 +14,7 @@ import { Loader } from "@/components/okui/loader";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { formatCountdown, groupSizes, shownCharacter } from "@/lib/okui/code";
-import { TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
+import { FIELD_MARK_SLOT, TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 type CodeSize = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
@@ -99,9 +99,10 @@ const RADIUS: Record<CodeSize, string> = {
 };
 
 // The edge that shows where typing goes is one box that glides from slot to slot, not a border on
-// each: it is the ring color, and with `focusRing` a soft halo sits against it.
+// each: it is the focus mark (look-maps.ts), and with `focusRing` a soft halo sits against it.
 const RING = [
-  "pointer-events-none absolute start-0 top-0 z-10 border-(--ok-ring-color)",
+  "pointer-events-none absolute start-0 top-0 z-10",
+  FIELD_MARK_SLOT,
   "transition-[translate,width,height,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) motion-reduce:transition-none",
   "group-data-[invalid]/code:border-destructive",
 ].join(" ");
@@ -118,7 +119,7 @@ const SLOT_VARIANT: Record<FieldVariant, string> = {
 };
 // The box that glides to the focused slot follows: a line under the character for `bare`.
 const RING_VARIANT: Record<FieldVariant, string> = {
-  outline: "border",
+  outline: "border-2",
   soft: "border",
   bare: "rounded-none border-0 border-b-2",
 };

@@ -31,7 +31,7 @@ import * as React from "react";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { CONTROL_SURFACE } from "@/lib/okui/control";
-import { FIELD_BARE_RING, FIELD_QUIET_FOCUS, TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
+import { FIELD_FOCUS, TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
 import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -40,9 +40,9 @@ type Variant = "outline" | "soft" | "bare";
 
 // The same three looks as Input. `outline` is the edge and the light fill. `soft` has only a fill,
 // and the edge comes back when the field is invalid. `bare` is the text alone, for a container that
-// draws its own edge and shows the focus.
-// The classes are the ones an Input has (lib/okui/look-maps.ts), and there is no halo unless
-// `focusRing` is set.
+// draws its own edge.
+// The classes are the ones an Input has (lib/okui/look-maps.ts): the same focus mark, and no halo
+// unless `focusRing` is set.
 
 // A textarea has a minimum height, not a fixed one, so each size scales the minimum from
 // `--ok-textarea-min`. The radius and the text follow the size as they do on an Input, and the
@@ -104,8 +104,7 @@ function Textarea({
         "text-base placeholder:text-muted-foreground md:text-sm",
         SIZE[size],
         TEXT_FIELD_LOOK[variant],
-        !focusRing && FIELD_QUIET_FOCUS[variant],
-        variant === "bare" && focusRing && FIELD_BARE_RING,
+        FIELD_FOCUS.self[variant][focusRing ? "ring" : "quiet"],
         autoResize ? "max-h-(--ok-textarea-max) resize-none" : "resize-y",
         // Empty, a field that follows what is typed has nothing to follow, and the browser reads
         // that as left to right. It follows the page until there is text.

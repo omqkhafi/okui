@@ -23,9 +23,9 @@ import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { fieldLook, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
+import { fieldLook, FIELD_FOCUS, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
+import { GROUP_SURFACE } from "@/lib/okui/control";
 import { useFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
 import { SearchIcon } from "@/lib/okui/icons/search";
@@ -302,12 +302,18 @@ function HintOf({
   return children({ text: hint.text, keys: hint.ariaKeyshortcuts });
 }
 
-function KeyCap({ text }: { text: string }) {
+// The cap sits inside the edge of the closed field, so at `xs` (an inner height of 22 px) it is
+// smaller: a cap of 20 px would touch the edge.
+function KeyCap({ text, size }: { text: string; size: ExpandingSearchSize }) {
   return (
     <kbd
       aria-hidden
       dir="ltr"
-      className="inline-flex h-5 items-center gap-0.5 rounded-(--ok-radius-control-xs) border border-border bg-muted/50 px-1.5 font-sans text-[11px] leading-none text-muted-foreground"
+      className={cn(
+        "inline-flex items-center gap-0.5 rounded-(--ok-radius-control-xs) border border-border bg-muted/50 font-sans text-muted-foreground",
+        // The size sets the line height too, so `leading-none` comes after it.
+        size === "xs" ? "h-4 px-1 text-[10px] leading-none" : "h-5 px-1.5 text-[11px] leading-none",
+      )}
     >
       {text}
     </kbd>
@@ -664,7 +670,7 @@ function ExpandingSearch({
                       "relative flex size-full items-center",
                       look.radius,
                       VARIANT[variant],
-                      GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"],
+                      FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
                       !open && "cursor-pointer",
                       fieldClassName,
                     )}
@@ -714,7 +720,7 @@ function ExpandingSearch({
                         ) : null}
                         {hint && !filled ? (
                           <span className="group-focus-within/expanding-search:hidden">
-                            <KeyCap text={hint.text} />
+                            <KeyCap text={hint.text} size={size} />
                           </span>
                         ) : null}
                       </span>
@@ -771,8 +777,8 @@ function ExpandingSearch({
                             {placeholder}
                           </span>
                           {hint ? (
-                            <span className="pe-2">
-                              <KeyCap text={hint.text} />
+                            <span className="flex items-center pe-2">
+                              <KeyCap text={hint.text} size={size} />
                             </span>
                           ) : null}
                         </>

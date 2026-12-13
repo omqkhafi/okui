@@ -590,7 +590,7 @@ describe("shipped source", () => {
 
   test("the field follows the shared look hook and the shared focus classes", () => {
     expect(source).toContain("useFieldLook({ variant: ownVariant, focusRing: ownRing })");
-    expect(source).toContain('GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"]');
+    expect(source).toContain('FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"]');
   });
 
   test("a press on a row keeps the focus in the field", () => {

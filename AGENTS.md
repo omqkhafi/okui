@@ -101,6 +101,7 @@ English only in code, docs and commits. Arabic appears only inside product strin
 - Strings come from `lib/okui/messages.ts` (`ar`, `en`), never inline English.
 - Icons: shipped code uses OKUI icons only (`icons/source`); `Icon` also takes a user's own element. A module in `lib/okui/icons/` is generated: add its name to `scripts/icons-list.ts`, run `bun run icons:sync`, then `bun run registry:sync`. Never edit one by hand. `registry:sync` makes each item depend on the icons its files import (`@okui/icon-<name>`); do not write those dependencies yourself.
 - UI SDK is pinned to an exact version.
+- Every text field shows a keyboard focus mark of at least 3:1 in all three looks, from `FIELD_FOCUS` in `lib/okui/look-maps.ts` (`self`, `within` or `part`, by where the focus lands); `focusRing` only adds the soft halo and never turns the mark off (D82). Other controls keep their always-on `ok-focus-ring`. A new field reads `FIELD_FOCUS` and is added to `tests/unit/field-focus.test.tsx` and to `FOCUS_TARGETS` in `scripts/looks/focus.ts`.
 - Every text field (Input and its types, Textarea, Select, date and time inputs, Date picker, Code input, Input group) takes `variant` (`outline`, `soft`, `bare`) and `focusRing` (off by default) with the same names, resolved through `useFieldLook` in `hooks/okui/use-field-look.tsx`. `tests/unit/field-look.test.tsx` lists them; a new field goes in that list.
 - No registry file path or target may contain `components/ui/` (enforced by `tests/unit/registry.test.ts`).
 

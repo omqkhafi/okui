@@ -49,7 +49,7 @@ An Input needs a visible Label or an `aria-label`. In development, an unnamed on
 | Prop            | Type                                                 | Default                                            | Description                                                                                                                                                               |
 | --------------- | ---------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `alwaysLeft`    | `boolean`                                            | on for email, url, tel, number, password and codes | Keeps the field reading left to right and at the left, whatever the language of the page or of what is typed. `false` lets one of the automatic ones follow the language. |
-| `focusRing`     | `boolean`                                            | `false`                                            | Shows the soft focus halo. Off for every variant: whoever wants it turns it on.                                                                                           |
+| `focusRing`     | `boolean`                                            | `false`                                            | Adds the soft halo around the keyboard focus mark, which is always drawn. Off for every variant.                                                                          |
 | `fullWidth`     | `boolean`                                            | `false`                                            | Fills the width of its container. Left out, the width is `20rem`.                                                                                                         |
 | `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`                                        | Height from the `--ok-control-*` tokens: 24, 28, 32, 36, 40 or 48px.                                                                                                      |
 | `variant`       | `"outline" \| "soft" \| "bare"`                      | `"outline"`                                        | The look: an edge and a light fill, a fill with no edge, or no box at all.                                                                                                |
@@ -79,9 +79,13 @@ An input with text has a slightly stronger background.
 
 ## Variants {/* #variants */}
 
-`outline` is the field with an edge and a light fill. `soft` has no edge, only a fill; the edge comes back only when the field is invalid. `bare` is the text field alone, with no edge, fill, radius or inline padding, for a container of your own, so that container has to show the focus. Hover and focus draw no edge and no halo on `soft` or `bare`. The soft focus halo is off for all three; `focusRing` turns it on. An `outline` field without it still takes the ring color on its edge when focused. A bare field with the halo gets a rounded box and its usual inline padding, so the text does not touch it. The second choice beside the tabs below shows each one with and without it.
+`outline` is the field with an edge and a light fill. `soft` has no edge, only a fill; the edge comes back only when the field is invalid. `bare` is the text field alone, with no edge, fill, radius or inline padding, for a container of your own.
 
-All the fields share these two options with the same names and the same defaults: Input and its types, Textarea, Select, Date input, Time input, Date picker, Code input and Input group. To set them for a whole tree at once, wrap it in `FieldLookProvider` from `@/hooks/okui/use-field-look`: `FieldLookProvider` with `variant="soft"` and `focusRing`. A field's own `variant` and `focusRing` win over the provider's. The settings panel of this site uses it, so its Variant and Focus ring choices apply to every example.
+Every look shows a mark when the field has the keyboard focus, and the mark is always there. `outline` makes its edge stronger, with a second line of the same color just inside it. `soft` draws a thin edge on its fill. `bare` draws a line under the text. The mark is at least 3:1 away from the unfocused field, in light and dark, left to right and right to left, and it stays red on an invalid field. `focusRing` never turns it off: it is the soft halo of a text field, and it only adds that halo around the mark. It is off for all three looks. A bare field with the halo gets a rounded box and its usual inline padding, so the text does not touch it. The second choice beside the tabs below shows each one with and without the halo.
+
+Only text fields have the halo option. The other controls, such as Button, Toggle, Switch, Checkbox and Radio, always show their own keyboard ring, whatever `focusRing` says.
+
+All the fields share these two options with the same names and the same defaults: Input and its types, Textarea, Select, Date input, Time input, Date picker, Code input and Input group. To set them for a whole tree at once, wrap it in `FieldLookProvider` from `@/hooks/okui/use-field-look`: `FieldLookProvider` with `variant="soft"` and `focusRing`. A field's own `variant` and `focusRing` win over the provider's. The settings panel of this site uses it, so its Variant and Focus halo choices apply to every example.
 
 ### Outline {/* #variant-outline */}
 
@@ -134,7 +138,7 @@ Heights come from the `--ok-control-*` tokens, so an input and a Button of the s
 
 ## States {/* #states */}
 
-Hover darkens the edge, and focus from the keyboard draws the ring. Both fade over `--ok-dur-hover`.
+Hover darkens the edge, and focus from the keyboard draws the focus mark (see Variants). Both fade over `--ok-dur-hover`.
 
 ### Disabled {/* #disabled */}
 
@@ -229,7 +233,7 @@ An email, a password with a show button, and a server that refuses the wrong one
 - An input is named by its Label or `aria-label`. An unnamed one logs a warning in development.
 - A disabled input leaves the tab order. A read-only one stays in it.
 - Text, placeholder and the field edge meet contrast in every state and in both modes. The edge uses `--border-strong`, since the softer `--border` does not reach 3:1.
-- A group with an invalid input marks its edge, and the ring appears on the group for keyboard focus only.
+- A group with an invalid input marks its edge, and the focus mark appears on the group for keyboard focus only.
 - `InputClear` is a real button with a name. Escape in a filled input clears it first.
 - Under `pointer: coarse` the clear button's hit area grows to at least 24px without changing its size.
 

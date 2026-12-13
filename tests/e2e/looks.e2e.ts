@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { expect, test } from "@playwright/test";
 
+import { focusRows, LOOK_NAMES, MARK_CONTRAST, measureFocus } from "../../scripts/looks/focus";
 import { open } from "./helpers";
 
 // The page of the three looks is a review page: this only checks that it draws. What it shows is
@@ -34,4 +35,37 @@ test.describe("looks page", () => {
     }
     expect(errors).toEqual([]);
   });
+});
+
+// Decision D82: every text field shows a mark when it takes the keyboard focus, in all three looks,
+// whether or not `focusRing` is on. The mark must change something a person can see (an edge, an
+// outline, an inset line or a fill) and differ from the unfocused field by 3:1 (WCAG 1.4.11). The
+// numbers are the same ones `bun run looks:audit` prints.
+test.describe("keyboard focus mark of the text fields", () => {
+  for (const theme of ["light", "dark"] as const) {
+    for (const dir of ["ltr", "rtl"] as const) {
+      test(`every text field in every look shows it (${theme}, ${dir})`, async ({ page }) => {
+        test.setTimeout(180_000);
+        await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
+        await open(page, "/lab/looks");
+        await page.evaluate((value) => (document.documentElement.dir = value), dir);
+        await page.evaluate(() => document.fonts.ready);
+
+        const rows = await focusRows(page);
+        expect(rows.length).toBeGreaterThan(15);
+
+        const weak: string[] = [];
+        for (const { row, component } of rows) {
+          for (const look of LOOK_NAMES) {
+            const sample = page.getByTestId(`looks-${row}-${look}`);
+            const result = await measureFocus(page, sample, component);
+            if (!result.focused || result.changes.length === 0 || result.contrast < MARK_CONTRAST) {
+              weak.push(`${row} / ${look}: ${result.contrast.toFixed(2)}:1`);
+            }
+          }
+        }
+        expect(weak).toEqual([]);
+      });
+    }
+  }
 });

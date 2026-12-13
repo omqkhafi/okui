@@ -32,9 +32,9 @@ import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { fieldClass, inputGroupVariants, GROUP_VARIANT } from "@/components/okui/input";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
+import { FIELD_FOCUS, LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { BARE_CONTROL, GROUP_FOCUS } from "@/lib/okui/control";
+import { BARE_CONTROL } from "@/lib/okui/control";
 import { AddIcon } from "@/lib/okui/icons/add";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { CloseIcon } from "@/lib/okui/icons/close";
@@ -951,7 +951,7 @@ function ColorPicker({
             className={cn(
               inputGroupVariants({ size: "default", fullWidth: true }),
               GROUP_VARIANT[variant],
-              GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"],
+              FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
               "flex-nowrap overflow-hidden",
             )}
           >

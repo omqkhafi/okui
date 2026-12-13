@@ -32,9 +32,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Icon, SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE, POPUP_LOOK, SECONDARY_LOOK } from "@/lib/okui/look-maps";
+import { FIELD_FOCUS, LIT_EDGE, POPUP_LOOK, SECONDARY_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { GROUP_FOCUS } from "@/lib/okui/control";
 import { useActionFeedback } from "@/lib/okui/feedback";
 import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
 import { SearchIcon } from "@/lib/okui/icons/search";
@@ -209,7 +208,7 @@ function Command({
           SURFACE,
           embedded
             ? EMBEDDED
-            : [SECONDARY_LOOK[variant], GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"]],
+            : [SECONDARY_LOOK[variant], FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"]],
           className,
         )}
       >
