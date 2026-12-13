@@ -127,8 +127,11 @@ async function measureInPage([sampleSelector, targetSelector]: [string, string])
             border: sides
               .map((s) => (s.width && parseFloat(style.opacity) > 0.1 ? s.color : "none"))
               .join("|"),
+            // The same for an outline: a ring waiting for focus is not shown.
             outline:
-              style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0
+              style.outlineStyle !== "none" &&
+              parseFloat(style.outlineWidth) > 0 &&
+              parseFloat(style.opacity) > 0.1
                 ? `${style.outlineWidth} ${style.outlineColor}`
                 : "none",
             shadow: style.boxShadow,
