@@ -29,6 +29,7 @@ import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
+import { LIT_EDGE, POPUP_EDGE } from "@/lib/okui/look-maps";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -211,10 +212,11 @@ function PopoverContent<Payload = unknown>({
     </>
   );
 
-  const { depth } = useFieldLook({});
+  const { variant, depth } = useFieldLook({});
   const classes = cn(
     POPUP,
-    depth && "inset-shadow-lit-bordered",
+    POPUP_EDGE[variant],
+    depth && LIT_EDGE[variant],
     arrow ? NO_CLIP : CLIP,
     // The title leaves room for the close button, which sits over the corner.
     showClose && !hover && "[--ok-popover-title-end:1.75rem]",

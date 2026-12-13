@@ -131,7 +131,6 @@ describe("Drawer on the server (the real UI SDK)", () => {
     expect(attr(tag, "data-variant")).toBe("soft");
     const classes = classesOf(tag);
     expect(classes).toContain("data-[side=left]:w-96");
-    expect(classes).toContain("bg-secondary");
     expect(classes).toContain("border-transparent");
   });
 

@@ -106,11 +106,12 @@ describe("every field has the same variant and focusRing options", () => {
         "focus-visible:outline-none!",
       );
     });
-    // A soft field is a solid surface (`muted`), not a see-through tint, so a patterned page, an image
-    // or a gradient behind it never shows through the fill.
-    test(`${name}: soft is a solid muted fill, not a see-through tint`, () => {
+    // A soft field is a solid surface (`muted`, or `secondary` for a Command, which follows the
+    // popups), not a see-through tint, so a patterned page, an image or a gradient behind it never
+    // shows through the fill.
+    test(`${name}: soft is a solid fill, not a see-through tint`, () => {
       const soft = html(render({ variant: "soft" }));
-      expect(soft).toContain("bg-muted");
+      expect(soft).toContain(name === "Command" ? "bg-secondary" : "bg-muted");
       expect(soft).not.toContain("bg-foreground/8");
     });
     test(`${name}: soft and bare differ from outline`, () => {
