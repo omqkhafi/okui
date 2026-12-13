@@ -126,9 +126,24 @@ Derived icons are composed from a base and a modifier. Draw the base once; never
 | `<symbol>-circle`, `<symbol>-square` | The symbol at the center with half-size 3.4 inside the circle (r 9.25) or the square (3.75 – 20.25).                                                                                                                                                                                                                              |
 | `<base>-off`                         | The base unchanged plus one `cross` layer from (4, 3.5) to (20, 20.5).                                                                                                                                                                                                                                                            |
 | `ai-<base>`                          | The base scaled to 86 % toward the bottom-left (2, 22), cut by a circle, and the four-point AI mark in the top-right: center (18.5, 5.5), radius 3.75 `rounded`, 3.6 `standard`; (18.25, 5.75), 3.1 `sharp`. Cut radius is the mark radius + 2.1. When the base needs the top-right corner, mirror the placement to the top-left. |
-| `file-<ext>`                         | The top of an open page (down to y 11) and, under it with no box, the extension in drawn capitals 6 units tall: two or three letters only. A longer name gets a symbol instead (`file-html` is `</>`, `file-json` is `{ }`).                                                                                                      |
+| `file-<ext>`                         | The top of an open page (down to y 11.5) and, under it with no box, the extension in the shared alphabet between y 15 and 21: two or three characters only. A longer name gets a symbol instead (`file-html` is `</>`, `file-json` is `{ }`).                                                                                     |
 
 The modifier vocabulary is fixed: `add`, `minus`, `check`, `close`, `search`, `lock`, `edit`, `heart`, `star`, `alert`, `question`, `clock`, `up`, `down`, `settings`, `user`, `off`, plus `dot`, `code`, `play` where they make sense. Add a new modifier to the vocabulary before using it on one icon.
+
+## Lettering
+
+Every letter and digit inside an icon comes from one alphabet, `icons/reference/glyphs.json`: one glyph per character and family. A glyph is only moved and scaled; it is never redrawn inside an icon.
+
+| Case                                                       | Glyph height                               | Glyph width                  | Gap between glyphs |
+| ---------------------------------------------------------- | ------------------------------------------ | ---------------------------- | ------------------ |
+| File type, 2 characters                                    | 6                                          | 4.5                          | 3                  |
+| File type, 3 characters                                    | 6                                          | 4                            | 3                  |
+| Text alone (`signal-5g`)                                   | 8                                          | 4.5 (4 for three characters) | 3                  |
+| A character with a shape (`grade`, `heading-1`, `parking`) | scaled to fit, both axes from the same box |                              |                    |
+
+- Text is centered on x = 12. Three characters at most.
+- Lettered icons never get `rtl: "mirror"`.
+- Arabic letters are outside this alphabet.
 
 ## 5. Names and metadata
 
