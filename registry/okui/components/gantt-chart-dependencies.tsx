@@ -488,7 +488,7 @@ function RemoveLinkButton({
       <Button
         aria-label={messages.ganttRemoveDependency}
         className="ok-focus-ring flex size-4 cursor-pointer items-center justify-center rounded-full text-danger-foreground outline-transparent transition-[scale] duration-150 ease-out hover:scale-115 active:scale-[0.96] motion-reduce:transition-none"
-        data-agent-confirm=""
+        data-agent-confirm={messages.confirmByPerson}
         onClick={(e) => {
           e.stopPropagation();
           onRemove();
