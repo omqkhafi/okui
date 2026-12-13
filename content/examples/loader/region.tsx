@@ -22,7 +22,7 @@ export default function LoaderRegionExample() {
       <section
         aria-busy={loading}
         aria-labelledby="loader-region-title"
-        className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-(--ok-radius-surface) border p-4"
+        className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-(--ok-radius-surface) border border-border p-4"
       >
         <h3 id="loader-region-title" className="text-sm font-medium">
           Recent activity

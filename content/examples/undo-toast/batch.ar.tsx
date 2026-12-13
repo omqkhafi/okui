@@ -42,7 +42,7 @@ export default function UndoToastBatchExample() {
         visible.map((thread) => (
           <div
             key={thread.id}
-            className="flex items-center justify-between gap-3 rounded-(--ok-radius-surface) border px-3 py-2 text-sm"
+            className="flex items-center justify-between gap-3 rounded-(--ok-radius-surface) border border-border px-3 py-2 text-sm"
           >
             <span className="min-w-0">
               <span className="block truncate font-medium">{thread.from}</span>

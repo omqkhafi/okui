@@ -10,7 +10,7 @@ export default function AnnouncementBarControlledExample() {
   const [open, setOpen] = React.useState(true);
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="overflow-hidden rounded-(--ok-radius-surface) border">
+      <div className="overflow-hidden rounded-(--ok-radius-surface) border border-border">
         <AnnouncementBar
           open={open}
           onOpenChange={(next) => {

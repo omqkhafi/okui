@@ -39,7 +39,7 @@ export default function LoaderContextImportExample() {
         <CardDescription>ثلاثة ملفات جاهزة للرفع.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <ul className="divide-y rounded-(--ok-radius-surface) border">
+        <ul className="divide-y divide-border rounded-(--ok-radius-surface) border border-border">
           {files.map((file, index) => (
             <li
               key={file.name}

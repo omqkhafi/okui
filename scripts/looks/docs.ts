@@ -36,6 +36,9 @@ export async function scanDocs(context: BrowserContext, base: string) {
         stages.forEach((stage, index) => {
           for (const el of stage.querySelectorAll<HTMLElement>("*")) {
             if (el instanceof SVGElement || !el.getClientRects().length) continue;
+            // The Loader's spinner ring draws its edge with `currentColor` on purpose: the ring takes
+            // the text color of the place it sits in, so it is not a finding.
+            if (el.dataset.slot === "loader-shape") continue;
             const style = getComputedStyle(el);
             const drawn = sides.filter(
               (side) =>

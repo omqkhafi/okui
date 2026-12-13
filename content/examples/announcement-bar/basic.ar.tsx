@@ -3,7 +3,7 @@ import { AnnouncementBar } from "@/components/okui/announcement-bar";
 // One short announcement with one action, above the header of the site.
 export default function AnnouncementBarBasicExample() {
   return (
-    <div className="w-full overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <AnnouncementBar
         label="أخبار المنتج"
         messages={[

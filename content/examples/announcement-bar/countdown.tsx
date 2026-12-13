@@ -9,7 +9,7 @@ export default function AnnouncementBarCountdownExample() {
   const outcome = useOutcome(); // @outcome
   const [ends] = React.useState(() => Date.now() + 3 * 3_600_000 + 25 * 60_000 + 40_000);
   return (
-    <div className="w-full overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <AnnouncementBar
         onCountdownEnd={() => outcome("ended")} // @outcome
         tone="warning"

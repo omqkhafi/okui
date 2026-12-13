@@ -56,7 +56,10 @@ export default function WaterfallContextExample() {
           },
         ]}
       />
-      <p aria-live="polite" className="rounded-(--ok-radius-surface) border bg-card p-3 text-sm">
+      <p
+        aria-live="polite"
+        className="rounded-(--ok-radius-surface) border border-border bg-card p-3 text-sm"
+      >
         {span
           ? `${span.label}: starts at ${seconds(span.start)}, lasts ${seconds(span.duration)} (of ${seconds(total)}).`
           : "Select a step to see its times."}

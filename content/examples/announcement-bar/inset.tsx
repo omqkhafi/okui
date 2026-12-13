@@ -4,7 +4,7 @@ import { AnnouncementBar } from "@/components/okui/announcement-bar";
 // edge to edge.
 export default function AnnouncementBarInsetExample() {
   return (
-    <div className="w-full rounded-(--ok-radius-surface) border bg-muted/40 py-1">
+    <div className="w-full rounded-(--ok-radius-surface) border border-border bg-muted/40 py-1">
       <AnnouncementBar
         inset
         tone="success"

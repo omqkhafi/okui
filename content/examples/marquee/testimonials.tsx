@@ -19,7 +19,7 @@ export default function MarqueeTestimonialsExample() {
       {quotes.map((quote) => (
         <figure
           key={quote.name}
-          className="flex w-72 flex-col gap-3 rounded-(--ok-radius-surface) border bg-card p-4 text-card-foreground"
+          className="flex w-72 flex-col gap-3 rounded-(--ok-radius-surface) border border-border bg-card p-4 text-card-foreground"
         >
           <blockquote className="text-sm text-pretty">{quote.text}</blockquote>
           <figcaption className="text-sm">

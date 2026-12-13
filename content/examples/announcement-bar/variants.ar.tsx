@@ -8,7 +8,10 @@ export default function AnnouncementBarVariantsExample() {
   return (
     <div className="flex w-full flex-col gap-3">
       {variants.map((variant) => (
-        <div key={variant} className="overflow-hidden rounded-(--ok-radius-surface) border">
+        <div
+          key={variant}
+          className="overflow-hidden rounded-(--ok-radius-surface) border border-border"
+        >
           <AnnouncementBar
             variant={variant}
             dismissible={false}
@@ -23,7 +26,7 @@ export default function AnnouncementBarVariantsExample() {
           />
         </div>
       ))}
-      <div className="overflow-hidden rounded-(--ok-radius-surface) border">
+      <div className="overflow-hidden rounded-(--ok-radius-surface) border border-border">
         <AnnouncementBar
           tone="success"
           variant="solid"

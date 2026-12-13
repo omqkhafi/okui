@@ -31,7 +31,7 @@ export default function DrawerControllerExample() {
   const [details] = React.useState(() => createDrawerController<File>());
   return (
     <>
-      <ul className="m-0 flex w-full max-w-sm list-none flex-col divide-y divide-border rounded-(--ok-radius-surface) border p-0">
+      <ul className="m-0 flex w-full max-w-sm list-none flex-col divide-y divide-border rounded-(--ok-radius-surface) border border-border p-0">
         {files.map((file) => (
           <li key={file.name} className="flex items-center gap-3 px-3 py-2 text-sm">
             <span className="flex-1">{file.name}</span>

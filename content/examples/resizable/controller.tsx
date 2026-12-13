@@ -55,7 +55,7 @@ export default function ResizableControllerExample() {
           Read layout
         </Button>
       </div>
-      <div className="h-40 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+      <div className="h-40 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
         <Resizable controller={editor}>
           <ResizablePanel id="controller-sidebar" defaultSize={30} minSize={20} collapsible>
             <Pane title="Files" hint="page.tsx" />

@@ -29,7 +29,7 @@ export default function EmptyStateSearchExample() {
           actions={<EmptyStateAction onClick={() => setQuery("")}>مسح البحث</EmptyStateAction>}
         />
       ) : (
-        <ul className="flex flex-col divide-y rounded-(--ok-radius-surface) border text-sm">
+        <ul className="flex flex-col divide-y divide-border rounded-(--ok-radius-surface) border border-border text-sm">
           {shown.map((city) => (
             <li key={city} className="px-3 py-2">
               {city}

@@ -28,7 +28,7 @@ export default function ScrollAreaEdgesHorizontalExample() {
         {topics.map((topic) => (
           <li
             key={topic}
-            className="rounded-(--ok-radius-badge) border px-3 py-1 text-sm whitespace-nowrap"
+            className="rounded-(--ok-radius-badge) border border-border px-3 py-1 text-sm whitespace-nowrap"
           >
             {topic}
           </li>

@@ -12,7 +12,7 @@ export default function AnnouncementBarDismissExample() {
   const [version, setVersion] = React.useState(1);
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="overflow-hidden rounded-(--ok-radius-surface) border">
+      <div className="overflow-hidden rounded-(--ok-radius-surface) border border-border">
         <AnnouncementBar
           onOpenChange={(open, details) => outcome(open, details.source)} // @outcome
           storageKey="docs-announcement"

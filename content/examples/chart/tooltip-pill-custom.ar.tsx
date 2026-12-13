@@ -17,7 +17,7 @@ export default function TooltipPillCustomExample() {
       <ChartTooltip
         showDatePill
         datePill={({ label, point }) => (
-          <span className="block rounded-full border bg-background px-3 py-1 text-xs font-medium whitespace-nowrap text-foreground shadow-sm">
+          <span className="block rounded-full border border-border bg-background px-3 py-1 text-xs font-medium whitespace-nowrap text-foreground shadow-sm">
             {label} · {Number(point.users).toLocaleString("en-US")}
           </span>
         )}

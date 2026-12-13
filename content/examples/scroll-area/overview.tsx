@@ -10,7 +10,7 @@ export default function ScrollAreaOverviewExample() {
       <div className="p-4">
         <h4 className="mb-3 text-sm font-medium">Tags</h4>
         {tags.map((tag) => (
-          <div key={tag} className="border-b py-2 text-sm last:border-b-0">
+          <div key={tag} className="border-b border-border py-2 text-sm last:border-b-0">
             {tag}
           </div>
         ))}

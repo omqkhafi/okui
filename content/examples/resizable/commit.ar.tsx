@@ -17,7 +17,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 export default function ResizableCommitExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable
         onLayoutCommit={
           (layout, details) => outcome({ layout: layout.map(Math.round), reason: details.reason }) // @outcome

@@ -5,7 +5,10 @@ import { Separator } from "@/components/okui/separator";
 // line, and the list should count its items, not its lines.
 export default function SeparatorMenuExample() {
   return (
-    <ul aria-label="Account" className="flex w-56 flex-col rounded-xl border p-1 text-sm">
+    <ul
+      aria-label="Account"
+      className="flex w-56 flex-col rounded-xl border border-border p-1 text-sm"
+    >
       <li>
         <Button variant="ghost" className="w-full justify-start">
           Profile

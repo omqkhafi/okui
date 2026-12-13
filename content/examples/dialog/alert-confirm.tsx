@@ -36,7 +36,7 @@ export default function DialogAlertConfirmExample() {
     <div className="flex w-full max-w-sm flex-col gap-3">
       <ul
         aria-label="Projects"
-        className="flex flex-col divide-y rounded-(--ok-radius-surface) border"
+        className="flex flex-col divide-y divide-border rounded-(--ok-radius-surface) border border-border"
       >
         {projects.map((name) => (
           <li key={name} className="flex items-center gap-3 px-3 py-2 text-sm">

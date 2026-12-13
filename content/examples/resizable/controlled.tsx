@@ -32,7 +32,7 @@ export default function ResizableControlledExample() {
           Reset
         </Button>
       </div>
-      <div className="h-40 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+      <div className="h-40 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
         <Resizable
           layout={layout}
           onLayoutChange={(next, details) => {

@@ -34,7 +34,7 @@ export default function UndoToastTableExample() {
     <div className="w-full max-w-lg">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b text-start text-muted-foreground">
+          <tr className="border-b border-border text-start text-muted-foreground">
             <th className="py-2 text-start font-medium">Name</th>
             <th className="py-2 text-start font-medium">Role</th>
             <th className="py-2" />
@@ -42,7 +42,7 @@ export default function UndoToastTableExample() {
         </thead>
         <tbody>
           {visible.map((member) => (
-            <tr key={member.id} className="border-b">
+            <tr key={member.id} className="border-b border-border">
               <td className="py-2">{member.name}</td>
               <td className="py-2 text-muted-foreground">{member.role}</td>
               <td className="py-2 text-end">

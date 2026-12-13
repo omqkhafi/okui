@@ -39,7 +39,7 @@ export default function ToastContextUndoExample() {
         rows.map((row, index) => (
           <div
             key={row.id}
-            className="flex items-center justify-between gap-3 rounded-(--ok-radius-surface) border px-3 py-2 text-sm"
+            className="flex items-center justify-between gap-3 rounded-(--ok-radius-surface) border border-border px-3 py-2 text-sm"
           >
             {row.name}
             <Button variant="ghost" size="sm" onClick={() => remove(row, index)}>

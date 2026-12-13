@@ -14,7 +14,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 // elsewhere on the page. The server renders each `defaultSize`.
 export default function ResizablePersistenceExample() {
   return (
-    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable autoSaveId="okui-docs-persistence">
         <ResizablePanel id="docs-sidebar" defaultSize={30} minSize={20}>
           <Pane title="Outline" hint="Introduction" />

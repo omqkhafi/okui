@@ -11,7 +11,7 @@ export default function MarqueeRowsExample() {
         {top.map((name) => (
           <div
             key={name}
-            className="flex h-12 items-center rounded-(--ok-radius-control) border bg-card px-6 text-sm font-medium text-card-foreground"
+            className="flex h-12 items-center rounded-(--ok-radius-control) border border-border bg-card px-6 text-sm font-medium text-card-foreground"
           >
             {name}
           </div>
@@ -21,7 +21,7 @@ export default function MarqueeRowsExample() {
         {bottom.map((name) => (
           <div
             key={name}
-            className="flex h-12 items-center rounded-(--ok-radius-control) border bg-card px-6 text-sm font-medium text-card-foreground"
+            className="flex h-12 items-center rounded-(--ok-radius-control) border border-border bg-card px-6 text-sm font-medium text-card-foreground"
           >
             {name}
           </div>

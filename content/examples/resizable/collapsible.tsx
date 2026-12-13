@@ -8,7 +8,7 @@ import { SettingsIcon } from "@/lib/okui/icons/settings";
 // middle of the way, or press Enter or double-click the handle. Here it folds to a rail of icons.
 export default function ResizableCollapsibleExample() {
   return (
-    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable>
         <ResizablePanel defaultSize={30} minSize={25} collapsible collapsedSize="48px">
           <ul className="m-0 flex list-none flex-col gap-1 p-2">

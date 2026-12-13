@@ -13,7 +13,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 // resizes: this one stays between 160 and 320 pixels wide whatever the width of the group.
 export default function ResizableSizesExample() {
   return (
-    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable>
         <ResizablePanel defaultSize="200px" minSize="160px" maxSize="320px">
           <Pane title="التوثيق" hint="البدء، المكونات" />

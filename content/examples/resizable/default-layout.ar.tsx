@@ -12,7 +12,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 // `defaultLayout` sets every panel's size at once, in order, and adds up to 100.
 export default function ResizableDefaultLayoutExample() {
   return (
-    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable defaultLayout={[25, 35, 40]}>
         <ResizablePanel minSize={15}>
           <Pane title="البريد" hint="الوارد, المسودات, المرسلة" />

@@ -6,7 +6,7 @@ import { Button } from "@/components/okui/button";
 // like. Put what you want inside: a Button of any look, a link in the text, your own badge.
 export default function AnnouncementBarComposeExample() {
   return (
-    <div className="w-full overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <AnnouncementBar tone="info" variant="outline" label="فعالية">
         <AnnouncementBarMessage
           badge={<Badge variant="outline">مباشر</Badge>}
@@ -18,7 +18,7 @@ export default function AnnouncementBarComposeExample() {
           </a>
         </AnnouncementBarMessage>
       </AnnouncementBar>
-      <div className="border-t p-3">
+      <div className="border-t border-border p-3">
         <Button size="sm" render={<a href="#join" />}>
           انضم الآن
         </Button>
