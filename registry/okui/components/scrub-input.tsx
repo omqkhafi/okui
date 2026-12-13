@@ -10,9 +10,9 @@ import { GROUP_VARIANT, inputGroupVariants } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
-import { GROUP_FOCUS } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
 import { ArrowLeftRightIcon } from "@/lib/okui/icons/arrow-left-right";
+import { FIELD_FOCUS } from "@/lib/okui/look-maps";
 import { decimalsOf } from "@/lib/okui/number";
 import {
   boost,
@@ -495,7 +495,7 @@ function ScrubInput({
         className={cn(
           inputGroupVariants({ size, fullWidth }),
           GROUP_VARIANT[variant],
-          GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"],
+          FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
           // The width is ours: a value and its unit rarely need the 20rem of a text group.
           fullWidth ? "" : "w-40",
           "relative flex-nowrap overflow-hidden",

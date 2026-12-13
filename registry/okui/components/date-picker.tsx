@@ -20,13 +20,13 @@ import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { GROUP_SURFACE } from "@/lib/okui/control";
 import {
-  DATE_FOCUS,
   DATE_VARIANT,
   FIELD_BUTTON,
   FIELD_SIZE,
   type DateFieldVariant,
   type FieldSize,
 } from "@/lib/okui/date-field";
+import { FIELD_FOCUS } from "@/lib/okui/look-maps";
 import {
   dateProblem,
   defaultPresets,
@@ -391,7 +391,7 @@ function DatePicker({
                 SURFACE,
                 FIELD_SIZE[size],
                 DATE_VARIANT[variant],
-                DATE_FOCUS[variant][focusRing ? "ring" : "quiet"],
+                FIELD_FOCUS.part[variant][focusRing ? "ring" : "quiet"],
                 fullWidth ? "w-full" : range ? "w-88" : "w-60",
               )}
             >

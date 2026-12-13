@@ -49,7 +49,7 @@ A one-time code, from `@/components/okui/code-input`: one box for each character
 | `autoSubmit`    | `boolean`                                             | `false`           | Submits the form the field is in when the code is full.                                                   |
 | `autoFocus`     | `boolean`                                             | `false`           | Puts the caret in the first box.                                                                          |
 | `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`  | `"default"`       | The size of the boxes.                                                                                    |
-| `focusRing`     | `boolean`                                             | `false`           | A soft halo around the edge that shows where typing goes, as on an `Input`.                               |
+| `focusRing`     | `boolean`                                             | `false`           | A soft halo around the edge that shows where typing goes, as on an `Input`. The edge is drawn either way. |
 | `variant`       | `"outline" \| "soft" \| "bare"`                       | `"outline"`       | The look: an edge and a light fill, a fill with no edge, or no box at all. The same three on every field. |
 | `mask`          | `boolean`                                             | `false`           | A dot in place of each character, with the one just typed shown for a moment. On the screen only.         |
 | `invalid`       | `boolean`                                             | on with `error`   | Marks the code wrong: the boxes turn red and shake, and `aria-invalid` is set.                            |
@@ -146,7 +146,7 @@ A pasted code fills every box, wherever the caret was. Spaces and dashes in it g
 
 ### Focus and motion {/* #code-focus */}
 
-The box typing goes to is marked by an edge in the ring color that glides from box to box as the person types, or moves with the arrow keys or a click, and the characters roll in: each rises into its place as it is typed. A code that is there when the page loads does not roll in, only one that is typed. Under reduced motion the edge jumps and the characters appear where they are. `focusRing` adds a soft halo around the edge, as it does on an `Input`. It is off by default.
+The box typing goes to is marked by an edge, in the keyboard focus mark of every field, that glides from box to box as the person types, or moves with the arrow keys or a click, and the characters roll in: each rises into its place as it is typed. A code that is there when the page loads does not roll in, only one that is typed. Under reduced motion the edge jumps and the characters appear where they are. The mark is always drawn; `focusRing` only adds a soft halo around it, as it does on an `Input`. It is off by default.
 
 <ComponentPreview name="input/code-focus-ring" />
 

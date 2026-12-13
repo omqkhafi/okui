@@ -71,7 +71,7 @@ A Textarea with a name, here an `aria-label`. It starts at the minimum height an
 
 ## Variants {/* #variants */}
 
-`outline` is the field with an edge and a light fill. `soft` has no edge, only a fill; the edge comes back only when the field is invalid. `bare` is the text alone, with no edge, fill, radius or inline padding, for a container of your own, so that container has to show the focus. Hover and focus draw no edge on `soft` or `bare`. No variant draws the soft focus halo unless you set `focusRing`, the same as on an Input; an `outline` field still takes the ring color on its edge when focused.
+`outline` is the field with an edge and a light fill. `soft` has no edge, only a fill; the edge comes back only when the field is invalid. `bare` is the text alone, with no edge, fill, radius or inline padding, for a container of your own. Every look shows a mark on keyboard focus, as on an Input: `outline` makes its edge stronger, `soft` draws a thin edge on its fill, `bare` draws a line under the text. `focusRing` only adds the soft halo around that mark; it never turns the mark off, and it is off by default.
 
 ### Outline {/* #variant-outline */}
 

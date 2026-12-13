@@ -9,6 +9,7 @@
 //   bun run looks:audit --json out.json               also writes every measurement and finding
 //   bun run looks:audit --skip-docs                   only the lab page
 //   bun run looks:audit --skip-lab                    only the docs pages
+//   bun run looks:audit --skip-focus                  without the keyboard focus pass
 //   bun run looks:audit --pages input                 only the docs pages whose address has this text
 import { chromium } from "@playwright/test";
 import { writeFileSync } from "node:fs";
@@ -16,6 +17,7 @@ import { writeFileSync } from "node:fs";
 import { copiedLooks, suggest } from "./looks/copies";
 import { fileOfSlot, lineWith, scanDocs, type Hit } from "./looks/docs";
 import { findingsOf, grouped } from "./looks/findings";
+import { MARK_CONTRAST, measureFocusLab } from "./looks/focus";
 import { MODES, measureLab } from "./looks/measure";
 import { arg, root, type Meta } from "./looks/shared";
 
@@ -66,6 +68,10 @@ await withServer(arg("url"), async (base) => {
     : await measureLab(page, base);
   const found = findingsOf(samples, metas);
   const groups = grouped(found);
+  const focus =
+    process.argv.includes("--skip-lab") || process.argv.includes("--skip-focus")
+      ? []
+      : await measureFocusLab(page, base);
   const hits = process.argv.includes("--skip-docs") ? [] : await scanDocs(context, base);
   await browser.close();
 
@@ -133,6 +139,38 @@ await withServer(arg("url"), async (base) => {
           themes.size === 2 ? "light, dark" : [...themes].join(", "),
           `${pages.size}: ${[...pages].slice(0, 2).join(", ")}${pages.size > 2 ? ", ..." : ""}`,
           String(count),
+        ]),
+      ),
+    );
+  }
+
+  if (focus.length) {
+    // The weakest mode of each text field in each look: the mark must be at least 3:1 away from the
+    // unfocused field (WCAG 1.4.11) and show on the keyboard focus.
+    const weakest = new Map<string, { contrast: number; mode: string; shown: boolean }>();
+    for (const m of focus) {
+      const key = `${m.row}|${m.look}`;
+      const old = weakest.get(key);
+      const shown = m.focused && (old?.shown ?? true);
+      if (!old || m.contrast < old.contrast) {
+        weakest.set(key, { contrast: m.contrast, mode: m.mode, shown });
+      } else {
+        old.shown = shown;
+      }
+    }
+    const failing = [...weakest.values()].filter((w) => !w.shown || w.contrast < MARK_CONTRAST);
+    const names = [...new Set(focus.map((m) => m.row))];
+    out.push(
+      "",
+      `Keyboard focus mark: ${focus.length} measurements (${names.length} fields in 3 looks, ${MODES.length} modes); ${failing.length} under ${MARK_CONTRAST}:1 or not shown. Lowest contrast and the mode it was in:`,
+      table(
+        ["Field", "outline", "soft", "bare"],
+        names.map((row) => [
+          row,
+          ...["outline", "soft", "bare"].map((look) => {
+            const w = weakest.get(`${row}|${look}`)!;
+            return `${w.contrast.toFixed(1)}:1 (${w.mode})${w.shown ? "" : " not shown"}`;
+          }),
         ]),
       ),
     );

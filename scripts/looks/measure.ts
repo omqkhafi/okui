@@ -211,7 +211,7 @@ export const MODES = [
   { theme: "dark", dir: "rtl" },
 ] as const;
 
-async function openPage(page: Page, url: string, theme: string, dir: string) {
+export async function openPage(page: Page, url: string, theme: string, dir: string) {
   await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
   await page.goto(url);
   await page.locator("html[data-hydrated]").waitFor({ state: "attached" });

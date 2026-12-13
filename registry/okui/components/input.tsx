@@ -48,14 +48,13 @@ import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import {
   fieldLook,
-  FIELD_BARE_RING,
-  FIELD_QUIET_FOCUS,
+  FIELD_FOCUS,
   LIT_EDGE,
   POPUP_LOOK,
   TEXT_FIELD_LOOK,
 } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { BARE_CONTROL, CONTROL_SURFACE, GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
+import { BARE_CONTROL, CONTROL_SURFACE, GROUP_SURFACE } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
 import { useFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
@@ -80,10 +79,9 @@ type Variant = "outline" | "soft" | "bare";
 
 // `outline` is the edge and the light fill every field has. `soft` has no edge, only a fill, and
 // the edge comes back when the field is invalid. `bare` is the text field alone, with no edge,
-// fill, radius or inline padding, for a container that draws its own. Neither shows a focus box
-// unless `focusRing` is set: the fill or the container carries the focus, and `focusRing` brings the
-// soft focus halo back. It is off by default for all three. An outline field without it still takes
-// the ring color on its edge when focused.
+// fill, radius or inline padding, for a container that draws its own. Every look shows a mark on
+// keyboard focus: a stronger edge, a thin edge on the fill, a line under the text. `focusRing` does
+// not turn it on or off; it adds the soft halo around it, and is off by default for all three.
 //
 // The classes of the three looks are the ones every text field shares (lib/okui/look-maps.ts).
 
@@ -132,8 +130,8 @@ type InputProps = Omit<
   size?: Size;
   /** How the field looks: `outline` (default), `soft` with no edge, or `bare` with no box at all. */
   variant?: Variant;
-  /** Shows the soft focus halo. Off by default for every variant, on every field; a
-   * `FieldLookProvider` can turn it on for a whole tree. */
+  /** Adds the soft halo around the keyboard focus mark, which is always drawn. Off by default for
+   * every variant, on every field; a `FieldLookProvider` can turn it on for a whole tree. */
   focusRing?: boolean;
   /** Keeps the field reading left to right and at the left, whatever the language of the page or of
    * what is typed. It is on without being asked for `email`, `url`, `tel`, `number` and
@@ -423,8 +421,7 @@ function fieldClass({
     FILE,
     HEIGHT[size],
     TEXT_FIELD_LOOK[variant],
-    !focusRing && FIELD_QUIET_FOCUS[variant],
-    variant === "bare" && focusRing && FIELD_BARE_RING,
+    FIELD_FOCUS.self[variant][focusRing ? "ring" : "quiet"],
     NO_NATIVE_CLEAR,
   );
 }
@@ -1007,7 +1004,7 @@ function InputGroup({
       className={cn(
         inputGroupVariants({ size, fullWidth }),
         GROUP_VARIANT[variant],
-        GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"],
+        FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
         className,
       )}
       {...props}

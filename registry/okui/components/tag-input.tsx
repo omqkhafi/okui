@@ -24,10 +24,16 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
+import {
+  COMBOBOX_BARE,
+  fieldLook,
+  FIELD_FOCUS,
+  LIT_EDGE,
+  POPUP_LOOK_FLAT,
+} from "@/lib/okui/look-maps";
 import { nudge } from "@/hooks/okui/use-blocked-press";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
+import { GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, type FieldSize } from "@/lib/okui/date-field";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { AddIcon } from "@/lib/okui/icons/add";
@@ -829,7 +835,7 @@ function TagInput<T extends TagValue = string>({
           SHELL,
           SHELL_SIZE[size],
           VARIANT[variant],
-          GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"],
+          FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
           fullWidth ? "w-full" : "w-80",
           className,
         )}

@@ -38,7 +38,7 @@ import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { CONTROL_SURFACE } from "@/lib/okui/control";
 import { CloseIcon } from "@/lib/okui/icons/close";
-import { fieldLook, FIELD_BARE_RING, FIELD_QUIET_FOCUS } from "@/lib/okui/look-maps";
+import { fieldLook, FIELD_FOCUS } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
@@ -321,7 +321,7 @@ type MentionInputProps = Omit<
   size?: Size;
   /** The look: an edge and a light fill, a fill with no edge, or no box at all. */
   variant?: FieldVariant;
-  /** Shows the soft focus halo while the field has the keyboard focus. Off by default. */
+  /** Adds the soft halo around the keyboard focus mark, which is always drawn. Off by default. */
   focusRing?: boolean;
   /** Fills the width of its container. Left out, it is `20rem` wide. */
   fullWidth?: boolean;
@@ -581,8 +581,7 @@ function MentionInput({
             : "overflow-x-auto overflow-y-hidden whitespace-nowrap [scrollbar-width:none]",
           multiline ? AREA_SIZE[size] : LINE_SIZE[size],
           VARIANT[variant],
-          !focusRing && FIELD_QUIET_FOCUS[variant],
-          variant === "bare" && focusRing && FIELD_BARE_RING,
+          FIELD_FOCUS.self[variant][focusRing ? "ring" : "quiet"],
           className,
         )}
       />

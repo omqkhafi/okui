@@ -29,20 +29,3 @@ export const DATE_VARIANT: Record<DateFieldVariant, string> = fieldLook({
   soft: "data-readonly:bg-transparent",
   bare: "data-[problem]:text-destructive [&:has([data-problem])]:text-destructive",
 });
-
-// The focus of a date field is its part: the fill that shows which one has it is always there. With
-// `focusRing` the box takes the ring color on its edge, with the soft halo, as an Input does.
-export const DATE_FOCUS: Record<DateFieldVariant, { quiet: string; ring: string }> = {
-  outline: {
-    quiet: "",
-    ring: "has-[[data-type]:focus-visible]:border-(--ok-ring-color) has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
-  },
-  soft: {
-    quiet: "",
-    ring: "has-[[data-type]:focus-visible]:border-(--ok-ring-color) has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
-  },
-  bare: {
-    quiet: "",
-    ring: "rounded-(--ok-radius-control) px-2.5 has-[[data-type]:focus-visible]:border-(--ok-ring-color) has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
-  },
-};

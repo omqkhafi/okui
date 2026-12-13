@@ -62,9 +62,9 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
+import { COMBOBOX_BARE, fieldLook, FIELD_FOCUS, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
+import { GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
 import { useOpenFeedback, useSelectFeedback } from "@/lib/okui/feedback";
 import { AddIcon } from "@/lib/okui/icons/add";
@@ -458,7 +458,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
           SURFACE,
           FIELD_SIZE[size],
           VARIANT[variant],
-          GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"],
+          FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
           fullWidth ? "w-full" : "w-60",
           className,
         )}
@@ -508,7 +508,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
         chips && "h-auto min-h-(--ok-control-md) items-start py-[3px]",
         chips && variant === "outline" && "has-[[data-slot=combobox-chip]]:bg-input/50",
         VARIANT[variant],
-        GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"],
+        FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
         fullWidth ? "w-full" : "w-60",
         className,
       )}
