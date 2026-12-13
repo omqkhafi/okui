@@ -49,6 +49,7 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 | `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them; CI runs one group of hosts per job            | CI jobs `hosts (<hosts>)`, gated by `hosts` (not required) |
 | `bun run test:e2e`       | Playwright with axe (builds and starts the production server); CI runs one group of spec files per job                | CI jobs `e2e (<files>)`, gated by `e2e` (not required)     |
 | `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)                                                    | humans                                                     |
+| `bun run looks:audit`    | Measures how the three looks agree on `/lab/looks` and the docs pages; prints findings, asserts nothing               | humans                                                     |
 | `bun run registry:sync`  | Copies the foundation CSS into `registry.json` and writes every theme item and `theme-neutral.css` from the generator | humans, after editing a style or the generator             |
 | `bun run icons:sync`     | Writes `registry/okui/lib/icons/` from `icons/source` for the names in `scripts/icons-list.ts`                        | humans, after using a new icon or changing a drawing       |
 | `bun run colors:sync`    | Writes `app/_lib/tailwind-colors.ts` from Tailwind's `theme.css`                                                      | humans, after a Tailwind upgrade                           |
