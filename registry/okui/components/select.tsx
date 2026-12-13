@@ -62,7 +62,7 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK, soften } from "@/lib/okui/look-maps";
+import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
@@ -134,15 +134,22 @@ type SelectVariant = "outline" | "soft" | "bare";
 // `outline` is the edge and the light fill every field has. `soft` has no edge, only a filled
 // background, and the red edge still comes back when it is invalid. `bare` is the text and the arrow
 // with no box, for a container that draws its own.
-const FILLED = [
-  "has-[[data-slot=select-trigger]:not([data-placeholder])]",
-  "has-[input:not(:placeholder-shown)]",
-  "has-[[data-slot=combobox-chip]]",
-  "has-[[data-filled]]",
-];
+// Written out in full: Tailwind finds classes by reading the source.
+const FILLED_SOFT = [
+  "has-[[data-slot=select-trigger]:not([data-placeholder])]:bg-muted",
+  "has-[input:not(:placeholder-shown)]:bg-muted",
+  "has-[[data-slot=combobox-chip]]:bg-muted",
+  "has-[[data-filled]]:bg-muted",
+].join(" ");
+const FILLED_BARE = [
+  "has-[[data-slot=select-trigger]:not([data-placeholder])]:bg-transparent",
+  "has-[input:not(:placeholder-shown)]:bg-transparent",
+  "has-[[data-slot=combobox-chip]]:bg-transparent",
+  "has-[[data-filled]]:bg-transparent",
+].join(" ");
 const VARIANT: Record<SelectVariant, string> = {
-  ...fieldLook({ soft: soften(FILLED, "bg-muted") }),
-  bare: `${COMBOBOX_BARE} ${soften(FILLED, "bg-transparent")} has-[[aria-invalid=true],[data-invalid]]:text-destructive`,
+  ...fieldLook({ soft: FILLED_SOFT }),
+  bare: `${COMBOBOX_BARE} ${FILLED_BARE} has-[[aria-invalid=true],[data-invalid]]:text-destructive`,
 };
 
 type SelectState = {

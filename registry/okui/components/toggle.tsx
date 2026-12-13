@@ -35,7 +35,7 @@ import * as React from "react";
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { CONTROL_DEPTH } from "@/lib/okui/look-maps";
+import { BOX_LOOK, CONTROL_DEPTH } from "@/lib/okui/look-maps";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -137,7 +137,8 @@ function Toggle({
   const composed = useComposedRefs(ref, blocked, warnWhenToggleUnnamed);
   // A soft toggle has the depth of the soft look, whatever the look around it is.
   const own = (variant ?? group?.variant) === "soft" ? "soft" : undefined;
-  const { depth } = useFieldLook({ variant: own });
+  const { depth, variant: look } = useFieldLook({ variant: own });
+  const resolved = variant ?? group?.variant;
 
   const handlePressedChange: NonNullable<ToggleProps["onPressedChange"]> = (pressed, details) => {
     onPressedChange?.(pressed, details);
@@ -161,6 +162,10 @@ function Toggle({
           fullWidth,
           depth,
         }),
+        // An outline toggle follows the look of the fields around it, as an outline Button does:
+        // with `soft` a muted fill and no edge, with `bare` no box. The pressed state is the
+        // accent fill and the inset ring, which the look does not touch.
+        resolved === "outline" && BOX_LOOK[look],
         className,
       )}
       onPressedChange={handlePressedChange}

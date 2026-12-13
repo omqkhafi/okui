@@ -7,8 +7,7 @@ import type { FieldVariant } from "@/hooks/okui/use-field-look";
 // made in one place. This file holds no state and no React, so a server component can read it.
 //
 // Class names are written out in full: Tailwind finds classes by reading the source, so a name
-// built from pieces would never be generated. Whole classes may be joined with a space. `soften`
-// is the one helper that builds names; it only restates a fill the box already has.
+// built from pieces would never be generated. Whole classes may be joined with a space.
 
 /** Whether a look has depth when nothing says otherwise: only `soft` does. */
 export const hasOwnDepth = (variant: string): boolean => variant === "soft";
@@ -106,10 +105,6 @@ export const TEXT_FIELD_LOOK = fieldLook({
  */
 export const COMBOBOX_BARE =
   "rounded-none border-transparent bg-transparent px-0 shadow-none hover:border-transparent hover:bg-transparent";
-
-/** `fill` on each selector of `selectors`, as the classes of a field that is filled when any of them matches. */
-export const soften = (selectors: readonly string[], fill: string) =>
-  selectors.map((selector) => `${selector}:${fill}`).join(" ");
 
 /**
  * What a text field does on focus without `focusRing`: no halo. An outline field still takes the

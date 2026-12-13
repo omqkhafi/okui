@@ -242,10 +242,10 @@ const AREA_SIZE: Record<Size, string> = {
     "min-h-[calc(var(--ok-textarea-min)*1.75)] rounded-(--ok-radius-control-2xl) px-3.5 text-lg md:text-lg",
 };
 
-// One line: the height of an Input of the same size.
+// One line: the height token of the size, as an Input has.
 const LINE_SIZE: Record<Size, string> = {
-  xs: "h-7 rounded-(--ok-radius-control-xs) px-2 py-0 leading-[1.625rem] md:text-xs",
-  sm: "h-8 rounded-(--ok-radius-control-sm) py-0 leading-[1.875rem]",
+  xs: "h-(--ok-control-xs) rounded-(--ok-radius-control-xs) px-2 py-0 leading-[calc(var(--ok-control-xs)-2px)] md:text-xs",
+  sm: "h-(--ok-control-sm) rounded-(--ok-radius-control-sm) py-0 leading-[calc(var(--ok-control-sm)-2px)]",
   default: "h-8 py-0 leading-[1.875rem]",
   lg: "h-9 rounded-(--ok-radius-control-lg) py-0 leading-[2.125rem]",
   xl: "h-10 rounded-(--ok-radius-control-xl) px-3 py-0 leading-[2.375rem] md:text-base",
