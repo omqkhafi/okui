@@ -433,7 +433,7 @@ eachSize("confirm morph (asking)", THREE, (size) => ({
   render: () => <ConfirmMorph label="x" prompt="y" defaultOpen size={size as "sm"} />,
 }));
 for (const size of ["default", "sm"] as const) {
-  for (const variant of ["default", "muted", "soft", "bare"] as const) {
+  for (const variant of ["outline", "muted", "soft", "bare"] as const) {
     add(`card ${variant} ${size}`, {
       render: () => (
         <Card variant={variant} size={size}>

@@ -180,7 +180,7 @@ describe("Badge on the server", () => {
       const classes = badgeVariants({ variant });
       expect(classes).toContain(`[--ok-badge-tone:var(--${token})]`);
       expect(classes).toContain(`[--ok-badge-on:var(--${token}-foreground)]`);
-      // The solid look is the tone as a fill with its paired text on it.
+      // The solid appearance is the tone as a fill with its paired text on it.
       expect(classes).toContain("bg-(color:--ok-badge-tone)");
       expect(classes).toContain("text-(color:--ok-badge-on)");
     };
@@ -268,10 +268,10 @@ describe("Badge on the server", () => {
   });
 });
 
-describe("Badge looks, colors, dot, count and remove", () => {
+describe("Badge appearances, colors, dot, count and remove", () => {
   const TONES = ["default", "destructive", "success", "warning", "info"] as const;
 
-  test("solid is the default look and the markup of a plain badge keeps its attributes", () => {
+  test("solid is the default appearance and the markup of a plain badge keeps its attributes", () => {
     const html = server(<Badge variant="success">Paid</Badge>);
     expect(html).toContain('data-variant="success"');
     expect(html).toContain('data-size="default"');
@@ -282,23 +282,23 @@ describe("Badge looks, colors, dot, count and remove", () => {
 
   test("soft and outline redraw the five tones from the tone, and the rest ignore them", () => {
     for (const variant of TONES) {
-      const soft = badgeVariants({ variant, look: "soft" });
+      const soft = badgeVariants({ variant, appearance: "soft" });
       expect(soft).toContain("color-mix(in_oklab,var(--ok-badge-tone)_14%,var(--background))");
       expect(soft).toContain("text-(color:--ok-badge-ink)");
       expect(soft).toContain("[--ok-badge-dot:var(--ok-badge-tone)]");
-      const outline = badgeVariants({ variant, look: "outline" });
+      const outline = badgeVariants({ variant, appearance: "outline" });
       expect(outline).toContain("border-(color:--ok-badge-tone)");
       expect(outline).toContain("bg-transparent");
     }
     for (const variant of ["secondary", "outline", "ghost", "link"] as const) {
-      expect(badgeVariants({ variant, look: "soft" })).toBe(badgeVariants({ variant }));
+      expect(badgeVariants({ variant, appearance: "soft" })).toBe(badgeVariants({ variant }));
     }
   });
 
-  test("a categorical color replaces the tone, from the info pair, in every look", () => {
+  test("a categorical color replaces the tone, from the info pair, in every appearance", () => {
     for (const color of ["teal", "sky", "violet", "orchid", "rose", "amber"] as const) {
       const html = server(
-        <Badge color={color} look="soft">
+        <Badge color={color} appearance="soft">
           x
         </Badge>,
       );

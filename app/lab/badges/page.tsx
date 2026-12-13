@@ -32,7 +32,7 @@ const VARIANTS = [
 ] as const;
 
 const TONES = ["default", "destructive", "success", "warning", "info"] as const;
-const LOOKS = ["solid", "soft", "outline"] as const;
+const APPEARANCES = ["solid", "soft", "outline"] as const;
 const COLORS: BadgeColor[] = ["teal", "sky", "violet", "orchid", "rose", "amber"];
 
 // A page of static badges for the browser specs. It is a fixture, not a demo, and it has no
@@ -131,16 +131,26 @@ export default function Page() {
           </Badge>
         </section>
 
-        <section aria-label="Looks" className="flex flex-col gap-3">
-          {LOOKS.map((look) => (
-            <div key={look} className="flex flex-wrap items-center gap-3">
+        <section aria-label="Appearances" className="flex flex-col gap-3">
+          {APPEARANCES.map((appearance) => (
+            <div key={appearance} className="flex flex-wrap items-center gap-3">
               {TONES.map((tone) => (
-                <Badge key={tone} variant={tone} look={look} data-testid={`look-${look}-${tone}`}>
+                <Badge
+                  key={tone}
+                  variant={tone}
+                  appearance={appearance}
+                  data-testid={`appearance-${appearance}-${tone}`}
+                >
                   {tone}
                 </Badge>
               ))}
               {COLORS.map((color) => (
-                <Badge key={color} color={color} look={look} data-testid={`color-${look}-${color}`}>
+                <Badge
+                  key={color}
+                  color={color}
+                  appearance={appearance}
+                  data-testid={`color-${appearance}-${color}`}
+                >
                   {color}
                 </Badge>
               ))}
@@ -164,10 +174,10 @@ export default function Page() {
         </section>
 
         <section aria-label="Dots" className="flex flex-wrap items-center gap-3">
-          <Badge dot variant="success" look="soft" data-testid="dot-soft">
+          <Badge dot variant="success" appearance="soft" data-testid="dot-soft">
             Online
           </Badge>
-          <Badge dot pulse variant="info" look="soft" data-testid="dot-pulse">
+          <Badge dot pulse variant="info" appearance="soft" data-testid="dot-pulse">
             Syncing
           </Badge>
           <Badge dot variant="destructive" data-testid="dot-solid">
@@ -183,7 +193,7 @@ export default function Page() {
         <section aria-label="Icon props" className="flex flex-wrap items-center gap-3">
           <Badge
             variant="success"
-            look="soft"
+            appearance="soft"
             icon={<Icon icon={CheckCircleIcon} />}
             data-testid="icon-prop-start"
           >
@@ -191,7 +201,7 @@ export default function Page() {
           </Badge>
           <Badge
             variant="warning"
-            look="soft"
+            appearance="soft"
             iconEnd={<Icon icon={AlertIcon} />}
             data-testid="icon-prop-end"
           >

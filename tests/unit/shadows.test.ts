@@ -431,7 +431,7 @@ describe("the components", () => {
     const source = readFileSync(`${root}/components/card.tsx`, "utf8");
     expect(source).toContain("duration-(--ok-dur-hover)");
     expect(source).toContain(
-      '{ variant: "default", depth: true, interactive: true, className: "hover:shadow-md" }',
+      '{ variant: "outline", depth: true, interactive: true, className: "hover:shadow-md" }',
     );
     expect(source).toContain(
       '{ variant: "soft", depth: true, interactive: true, className: "hover:shadow-lg" }',

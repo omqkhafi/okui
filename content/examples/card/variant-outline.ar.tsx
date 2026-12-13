@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 
-// The default card has an edge and sits on the page as its own surface.
-export default function CardVariantDefaultExample() {
+// The outline card has an edge and sits on the page as its own surface.
+export default function CardVariantOutlineExample() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>

@@ -52,7 +52,7 @@ const cardVariants = cva(
         sm: "[--card-spacing:1rem]",
       },
       variant: {
-        default: SURFACE_LOOK.outline,
+        outline: SURFACE_LOOK.outline,
         muted: "border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
         soft: SURFACE_LOOK.soft,
         bare: SURFACE_LOOK.bare,
@@ -72,13 +72,13 @@ const cardVariants = cva(
     // With depth a card that answers to a hover rises one step above where it rests: an outline card
     // from xs to md, a soft one from md to lg, and a bare one stays flat, as it has no box to raise.
     compoundVariants: [
-      { variant: "default", depth: true, className: "shadow-xs inset-shadow-lit-bordered" },
+      { variant: "outline", depth: true, className: "shadow-xs inset-shadow-lit-bordered" },
       { variant: "soft", depth: true, className: "shadow-md inset-shadow-lit" },
-      { variant: "default", depth: true, interactive: true, className: "hover:shadow-md" },
+      { variant: "outline", depth: true, interactive: true, className: "hover:shadow-md" },
       { variant: "muted", depth: true, interactive: true, className: "hover:shadow-sm" },
       { variant: "soft", depth: true, interactive: true, className: "hover:shadow-lg" },
     ],
-    defaultVariants: { size: "default", variant: "default", interactive: false, depth: false },
+    defaultVariants: { size: "default", variant: "outline", interactive: false, depth: false },
   },
 );
 
@@ -100,9 +100,9 @@ type CardProps = Omit<React.ComponentProps<"div">, "className"> & {
   /** `default` pads with 24 px, `sm` with 16 px: the `--card-spacing` of the card. */
   size?: NonNullable<CardVariants["size"]>;
   /**
-   * `default` has an edge and a light shadow, `muted` is a quiet fill with no edge, `soft` has no
+   * `outline` has an edge and a light shadow, `muted` is a quiet fill with no edge, `soft` has no
    * edge and a deeper shadow in its place, and `bare` has no box at all. Left out, the card takes
-   * the look the nearest `FieldLookProvider` sets (`outline` is `default`).
+   * the look the nearest `FieldLookProvider` sets.
    */
   variant?: NonNullable<CardVariants["variant"]>;
   /**
@@ -133,9 +133,8 @@ function Card({
   ...props
 }: CardProps) {
   // A card that names its own look has the depth of that look, not of the one around it.
-  const named = own === "default" ? "outline" : own === "muted" ? undefined : own;
-  const { variant: look, depth } = useFieldLook({ variant: named });
-  const variant = own ?? (look === "outline" ? "default" : look);
+  const { variant: look, depth } = useFieldLook({ variant: own === "muted" ? undefined : own });
+  const variant = own ?? look;
   return (
     <div
       data-slot="card"

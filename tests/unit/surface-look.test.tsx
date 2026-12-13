@@ -25,7 +25,7 @@ describe("a raised surface follows the look", () => {
 
   test("a Card takes the look of the provider unless it names its own variant", () => {
     const plain = page(<Card>x</Card>);
-    expect(plain).toContain('data-variant="default"');
+    expect(plain).toContain('data-variant="outline"');
     const soft = page(
       <FieldLookProvider variant="soft">
         <Card>x</Card>
@@ -42,10 +42,10 @@ describe("a raised surface follows the look", () => {
     expect(bare).toContain('data-variant="bare"');
     const own = page(
       <FieldLookProvider variant="soft">
-        <Card variant="default">x</Card>
+        <Card variant="outline">x</Card>
       </FieldLookProvider>,
     );
-    expect(own).toContain('data-variant="default"');
+    expect(own).toContain('data-variant="outline"');
   });
 
   test("only soft has depth by itself, and `depth` gives it to a look or takes it away", () => {

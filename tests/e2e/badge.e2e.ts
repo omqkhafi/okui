@@ -372,18 +372,22 @@ test.describe("badge: link", () => {
 });
 
 const TONES = ["default", "destructive", "success", "warning", "info"] as const;
-const LOOKS = ["solid", "soft", "outline"] as const;
+const APPEARANCES = ["solid", "soft", "outline"] as const;
 const COLORS = ["teal", "sky", "violet", "orchid", "rose", "amber"] as const;
 
-test.describe("badge: looks and colors", () => {
+test.describe("badge: appearances and colors", () => {
   for (const theme of ["light", "dark"] as const) {
-    test(`every tone and color in every look has text of 4.5:1 and an edge of 3:1, in ${theme}`, async ({
+    test(`every tone and color in every appearance has text of 4.5:1 and an edge of 3:1, in ${theme}`, async ({
       page,
     }) => {
       await fixtures(page, "ltr", theme);
       const ids = [
-        ...LOOKS.flatMap((look) => TONES.map((tone) => `look-${look}-${tone}`)),
-        ...LOOKS.flatMap((look) => COLORS.map((color) => `color-${look}-${color}`)),
+        ...APPEARANCES.flatMap((appearance) =>
+          TONES.map((tone) => `appearance-${appearance}-${tone}`),
+        ),
+        ...APPEARANCES.flatMap((appearance) =>
+          COLORS.map((color) => `color-${appearance}-${color}`),
+        ),
       ];
       const pageFill = await toRgba(
         page,
@@ -409,15 +413,15 @@ test.describe("badge: looks and colors", () => {
     page,
   }) => {
     await fixtures(page);
-    const solid = await fillOf(page, badge(page, "look-solid-success"));
-    const soft = await fillOf(page, badge(page, "look-soft-success"));
+    const solid = await fillOf(page, badge(page, "appearance-solid-success"));
+    const soft = await fillOf(page, badge(page, "appearance-soft-success"));
     expect(soft).not.toEqual(solid);
     // The wash is much lighter than the fill in a light page.
     expect(soft[0]! + soft[1]! + soft[2]!).toBeGreaterThan(solid[0]! + solid[1]! + solid[2]!);
-    expect(await style(badge(page, "look-outline-success"), "background-color")).toBe(
+    expect(await style(badge(page, "appearance-outline-success"), "background-color")).toBe(
       "rgba(0, 0, 0, 0)",
     );
-    expect(await px(badge(page, "look-outline-success"), "border-top-width")).toBe(1);
+    expect(await px(badge(page, "appearance-outline-success"), "border-top-width")).toBe(1);
   });
 
   test("a color is a different hue on the same lightness as the info pair", async ({ page }) => {

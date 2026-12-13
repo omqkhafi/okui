@@ -6,16 +6,16 @@ export default function BadgeDotExample() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <Badge dot variant="success" look="soft">
+        <Badge dot variant="success" appearance="soft">
           Online
         </Badge>
-        <Badge dot pulse variant="info" look="soft">
+        <Badge dot pulse variant="info" appearance="soft">
           Syncing
         </Badge>
-        <Badge dot variant="warning" look="soft">
+        <Badge dot variant="warning" appearance="soft">
           Delayed
         </Badge>
-        <Badge dot variant="destructive" look="soft">
+        <Badge dot variant="destructive" appearance="soft">
           Down
         </Badge>
         <Badge dot variant="secondary">
