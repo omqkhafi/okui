@@ -1,5 +1,3 @@
-import { HelpCircleIcon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import {
@@ -10,6 +8,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/okui/popover";
+import { HelpCircleIcon } from "@/lib/okui/icons/help-circle";
 
 // `arrow` adds a pointer toward the trigger. It follows the side the panel landed on, including after
 // a flip, and points at the middle of the trigger even when `align` moves the panel.

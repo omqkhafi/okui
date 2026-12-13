@@ -1,7 +1,7 @@
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
-
 import { Button, ButtonGroup } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 
 export default function ButtonGroupOverviewExample() {
   return (
@@ -13,10 +13,10 @@ export default function ButtonGroupOverviewExample() {
       </ButtonGroup>
       <ButtonGroup aria-label="التنقل">
         <Button variant="outline" size="icon" aria-label="السابق">
-          <Icon icon={ArrowLeft01Icon} />
+          <Icon icon={ChevronLeftIcon} />
         </Button>
         <Button variant="outline" size="icon" aria-label="التالي">
-          <Icon icon={ArrowRight01Icon} />
+          <Icon icon={ChevronRightIcon} />
         </Button>
       </ButtonGroup>
     </div>

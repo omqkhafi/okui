@@ -1,5 +1,3 @@
-import { TextBoldIcon, TextItalicIcon, Link01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import {
   Toolbar,
@@ -9,6 +7,9 @@ import {
   ToolbarToggleGroup,
   ToolbarToggleItem,
 } from "@/components/okui/toolbar";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
 
 // `size` sets the height of everything inside: buttons, icon buttons, toggles and the field. An
 // `icon` button is the square of the same size, and the corners keep fitting the bar.
@@ -27,7 +28,7 @@ export default function ToolbarSizesExample() {
           </ToolbarToggleGroup>
           <ToolbarSeparator />
           <ToolbarButton icon aria-label="إدراج رابط">
-            <Icon icon={Link01Icon} />
+            <Icon icon={LinkIcon} />
           </ToolbarButton>
           <ToolbarButton>إدراج</ToolbarButton>
           <ToolbarInput aria-label="بحث" placeholder="بحث" className="w-28" />

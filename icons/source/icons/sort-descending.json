@@ -1,0 +1,38 @@
+{
+  "name": "sort-descending",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["sort", "descending"], "ar": ["ترتيب", "فرز", "تنازلي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M6.5 4.5v14", "role": "out" },
+          { "d": "M3 16L6.5 19.5L10 16", "role": "out" },
+          { "d": "M13 7h8M13 12h5.5M13 17h3", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M6.5 4.5v14", "role": "out" },
+          { "d": "M3 16L6.5 19.5L10 16", "role": "out" },
+          { "d": "M13 7h8M13 12h5.5M13 17h3", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6.5 4.5v14", "role": "out" },
+          { "d": "M3 16L6.5 19.5L10 16", "role": "out" },
+          { "d": "M13 7h8M13 12h5.5M13 17h3", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

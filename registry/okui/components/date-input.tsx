@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import {
   createDateInputController,
   DateInput as DateInputPrimitive,
@@ -37,6 +36,7 @@ import {
   type DateFieldVariant,
   type FieldSize,
 } from "@/lib/okui/date-field";
+import { CloseIcon } from "@/lib/okui/icons/close";
 import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
 import { cn } from "@/lib/utils";
 
@@ -199,7 +199,7 @@ function EndItems({
           onPointerDown={(event) => event.stopPropagation()}
           onClick={onClear}
         >
-          <Icon icon={Cancel01Icon} className="size-3.5" />
+          <Icon icon={CloseIcon} className="size-3.5" />
         </button>
       ) : null}
     </span>

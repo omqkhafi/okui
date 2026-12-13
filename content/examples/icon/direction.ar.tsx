@@ -1,6 +1,8 @@
-import { ArrowLeft01Icon, ArrowRight01Icon, PlayIcon, ReplyIcon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { PlayIcon } from "@/lib/okui/icons/play";
+import { ReplyIcon } from "@/lib/okui/icons/reply";
 
 const label = "text-sm text-muted-foreground";
 
@@ -11,13 +13,13 @@ export default function IconDirectionExample() {
   return (
     <div className="grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-4">
       <span className="flex items-center gap-3">
-        <Icon icon={ArrowLeft01Icon} size={24} />
-        <Icon icon={ArrowRight01Icon} size={24} />
+        <Icon icon={ChevronLeftIcon} size={24} />
+        <Icon icon={ChevronRightIcon} size={24} />
         <Icon icon={ReplyIcon} size={24} />
       </span>
       <span className={label}>السابق والتالي والرد تنعكس مع الصفحة.</span>
       <span className="flex items-center gap-3">
-        <Icon icon={ArrowRight01Icon} size={24} flip="never" />
+        <Icon icon={ChevronRightIcon} size={24} flip="never" />
         <Icon icon={PlayIcon} size={24} />
       </span>
       <span className={label}>سهم ثابت، وأيقونة وسائط لا تنعكس أبدًا.</span>

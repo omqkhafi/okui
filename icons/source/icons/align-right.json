@@ -1,0 +1,35 @@
+{
+  "name": "align-right",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["align", "right"], "ar": ["محاذاة", "يمين"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 5.5h16M4 14.5h16", "role": "out" },
+          { "d": "M10 10h10M10 19h10", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 5.5h16M4 14.5h16", "role": "out" },
+          { "d": "M10 10h10M10 19h10", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 5.5h16M4 14.5h16", "role": "out" },
+          { "d": "M10 10h10M10 19h10", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "green-energy",
+  "category": "weather",
+  "subcategory": "nature-environment",
+  "tags": { "en": ["green", "energy"], "ar": ["أخضر", "طاقة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M5 19l-1.5 2.25", "role": "out", "sec": true },
+          {
+            "d": "M5 19c-1.5-7 2-13.5 14.5-15 .5 9-3 15.5-11 15.5-1.25 0-2.5-.2-3.5-.5Z",
+            "role": "shape"
+          },
+          { "d": "M13.25 8.5l-2.5 4h3l-2.5 4", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M5 19l-1.5 2.25", "role": "out", "sec": true },
+          {
+            "d": "M5 19c-1.5-7 2-13.5 14.5-15 .5 9-3 15.5-11 15.5-1.25 0-2.5-.2-3.5-.5Z",
+            "role": "shape"
+          },
+          { "d": "M13.25 8.5l-2.5 4h3l-2.5 4", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5 19l-1.5 2.25", "role": "out", "sec": true },
+          {
+            "d": "M5 19c-1.5-7 2-13.5 14.5-15 .5 9-3 15.5-11 15.5-1.25 0-2.5-.2-3.5-.5Z",
+            "role": "shape"
+          },
+          { "d": "M13.25 8.5l-2.5 4h3l-2.5 4", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

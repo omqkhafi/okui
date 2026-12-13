@@ -1,25 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
+import { PACKAGE_MANAGERS, type PackageManager } from "../../_lib/package-managers";
 import { getInstallPlan } from "../../_lib/registry-files";
 import { Tabs, type TabItem } from "../tabs";
 import { CodeBlock } from "./code-block";
 import { FileList } from "./file-list";
 
-// The only place the four package managers appear: install instructions for users of OKUI.
-const MANAGERS = [
-  { name: "bun", run: "bunx --bun shadcn@latest", add: "bun add" },
-  { name: "npm", run: "npx shadcn@latest", add: "npm install" },
-  { name: "pnpm", run: "pnpm dlx shadcn@latest", add: "pnpm add" },
-  { name: "yarn", run: "yarn dlx shadcn@latest", add: "yarn add" },
-] as const;
-
-function managerTabs(
-  label: string,
-  locale: Locale,
-  command: (manager: (typeof MANAGERS)[number]) => string,
-) {
-  const items: TabItem[] = MANAGERS.map((manager) => ({
+function managerTabs(label: string, locale: Locale, command: (manager: PackageManager) => string) {
+  const items: TabItem[] = PACKAGE_MANAGERS.map((manager) => ({
     id: manager.name,
     label: manager.name,
     panel: <CodeBlock code={command(manager)} lang="bash" locale={locale} />,

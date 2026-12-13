@@ -1,7 +1,5 @@
 "use client";
 
-import { CreditCardIcon, Settings02Icon, UserIcon } from "@hugeicons/core-free-icons";
-
 import {
   Command,
   CommandGroup,
@@ -13,6 +11,9 @@ import {
   CommandShortcut,
 } from "@/components/okui/command";
 import { Icon } from "@/components/okui/icon";
+import { CardIcon } from "@/lib/okui/icons/card";
+import { SettingsIcon } from "@/lib/okui/icons/settings";
+import { UserIcon } from "@/lib/okui/icons/user";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A command's `shortcut` runs it from anywhere in the page while the Command is mounted, even
@@ -39,14 +40,14 @@ export default function CommandShortcutsExample() {
           </CommandItem>
           <CommandItem value="billing" shortcut="mod+b">
             <CommandItemIcon>
-              <Icon icon={CreditCardIcon} />
+              <Icon icon={CardIcon} />
             </CommandItemIcon>
             الفوترة
             <CommandShortcut />
           </CommandItem>
           <CommandItem value="settings" shortcut="mod+shift+s">
             <CommandItemIcon>
-              <Icon icon={Settings02Icon} />
+              <Icon icon={SettingsIcon} />
             </CommandItemIcon>
             كل الإعدادات
             <CommandShortcut />

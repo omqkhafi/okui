@@ -1,0 +1,35 @@
+{
+  "name": "signal",
+  "category": "devices",
+  "subcategory": "devices",
+  "tags": { "en": ["signal"], "ar": ["إشارة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 20L4 17M9.25 20L9.25 13M14.75 20L14.75 9", "role": "out" },
+          { "d": "M20 20V4", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 20L4 17M9.25 20L9.25 13M14.75 20L14.75 9", "role": "out" },
+          { "d": "M20 20V4", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 20L4 17M9.25 20L9.25 13M14.75 20L14.75 9", "role": "out" },
+          { "d": "M20 20V4", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

@@ -23,7 +23,7 @@ A Toast tells someone that something happened, such as a saved change or a sent 
 - **Keep it short.** A title, and a sentence of description at most. A toast that has to stay available uses `duration: Infinity`, and a toast that must not be closed by accident uses `dismissible: false`.
 - **Place one `Toaster` near the root.** Then call `toast()` from anywhere: a component, a fetch helper, a store.
 
-Installing Toast also installs Foundation, Icon and Button, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It adds no motion library: the enter, exit and stack are CSS transitions on Foundation's durations. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `toast.tsx`.
+Installing Toast also installs Foundation, Icon and Button, and adds `@ui-sdk/react` and `@ui-sdk/core`. It adds no motion library: the enter, exit and stack are CSS transitions on Foundation's durations. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `toast.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.

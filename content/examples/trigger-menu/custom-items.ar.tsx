@@ -1,7 +1,5 @@
 "use client";
 
-import { UserGroupIcon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Label } from "@/components/okui/label";
 import {
@@ -16,6 +14,7 @@ import {
   TriggerMenuList,
   TriggerMenuSeparator,
 } from "@/components/okui/trigger-menu";
+import { UsersIcon } from "@/lib/okui/icons/users";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const people = [
@@ -74,7 +73,7 @@ export default function TriggerMenuCustomItemsExample() {
               onSelect={(value, details) => details.insert("@الجميع ")}
             >
               <TriggerMenuItemIcon>
-                <Icon icon={UserGroupIcon} />
+                <Icon icon={UsersIcon} />
               </TriggerMenuItemIcon>
               تنبيه الجميع هنا
             </TriggerMenuItem>

@@ -1,0 +1,35 @@
+{
+  "name": "seo",
+  "category": "commerce",
+  "subcategory": "marketing-social",
+  "tags": { "en": ["seo"], "ar": ["تحسين محركات البحث"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.5 10.5a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z", "role": "shape" },
+          { "d": "M8 13.250v-2M10.500 13.250V8M13 13.250V9.750", "role": "in", "sec": true },
+          { "d": "M15.750 15.750 21 21", "role": "out" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.5 10.5a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z", "role": "shape" },
+          { "d": "M8 13.250v-2M10.500 13.250V8M13 13.250V9.750", "role": "in", "sec": true },
+          { "d": "M15.750 15.750 21 21", "role": "out" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 10.5a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z", "role": "shape" },
+          { "d": "M8 13.250v-2M10.500 13.250V8M13 13.250V9.750", "role": "in", "sec": true },
+          { "d": "M15.750 15.750 21 21", "role": "out" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,7 +1,6 @@
-import { StarIcon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Toggle } from "@/components/okui/toggle";
+import { StarIcon } from "@/lib/okui/icons/star";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The heights are the Button's: 28, 32 and 36 px. An icon-only toggle is a square of the same size.

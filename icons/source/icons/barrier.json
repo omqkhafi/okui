@@ -1,0 +1,41 @@
+{
+  "name": "barrier",
+  "category": "industry",
+  "subcategory": "construction-real-estate",
+  "tags": { "en": ["barrier"], "ar": ["حاجز"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M3.75 7h16.5a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-16.5a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1Z",
+            "role": "shape"
+          },
+          { "d": "M7.5 7 5 13M12.5 7 10 13M17.5 7 15 13", "role": "in", "sec": true },
+          { "d": "M6 13v7.5M18 13v7.5M4 20.5h4M16 20.5h4", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.2 7h17.6a0.45 0.45 0 0 1 0.45 0.45v5.1a0.45 0.45 0 0 1 -0.45 0.45h-17.6a0.45 0.45 0 0 1 -0.45 -0.45v-5.1a0.45 0.45 0 0 1 0.45 -0.45Z",
+            "role": "shape"
+          },
+          { "d": "M7.5 7 5 13M12.5 7 10 13M17.5 7 15 13", "role": "in", "sec": true },
+          { "d": "M6 13v7.5M18 13v7.5M4 20.5h4M16 20.5h4", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 7h18.5v6h-18.5Z", "role": "shape" },
+          { "d": "M7.5 7 5 13M12.5 7 10 13M17.5 7 15 13", "role": "in", "sec": true },
+          { "d": "M6 13v7.5M18 13v7.5M4 20.5h4M16 20.5h4", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

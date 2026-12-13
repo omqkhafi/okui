@@ -1,16 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  GithubIcon,
-  TranslateIcon,
-  Moon02Icon,
-  Search01Icon,
-  Settings02Icon,
-  Sun03Icon,
-  VolumeHighIcon,
-  VolumeOffIcon,
-} from "@hugeicons/core-free-icons";
 import { useRef } from "react";
 
 import {
@@ -18,7 +8,15 @@ import {
   type ExpandingButtonItem,
 } from "@/components/okui/expanding-button-group";
 import { Icon } from "@/components/okui/icon";
+import { MoonIcon } from "@/lib/okui/icons/moon";
+import { SearchIcon } from "@/lib/okui/icons/search";
+import { SettingsIcon } from "@/lib/okui/icons/settings";
+import { SunIcon } from "@/lib/okui/icons/sun";
+import { TranslateIcon } from "@/lib/okui/icons/translate";
+import { VolumeHighIcon } from "@/lib/okui/icons/volume-high";
+import { VolumeOffIcon } from "@/lib/okui/icons/volume-off";
 
+import { GithubMark } from "../brand-marks";
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
 import { REPO_URL } from "../../_lib/site";
@@ -41,7 +39,7 @@ export function HeaderTools({ locale, languageHref }: { locale: Locale; language
   const settings = useRef<PreviewSettingsHandle>(null);
 
   const items: ExpandingButtonItem[] = [
-    { id: "search", label: m.search, icon: <Icon icon={Search01Icon} />, onSelect: openSearch },
+    { id: "search", label: m.search, icon: <Icon icon={SearchIcon} />, onSelect: openSearch },
     {
       id: "language",
       label: m.languageName,
@@ -55,8 +53,8 @@ export function HeaderTools({ locale, languageHref }: { locale: Locale; language
       label: theme === "dark" ? m.lightTheme : m.darkTheme,
       icon: (
         <>
-          <Icon icon={Moon02Icon} className="dark:hidden" />
-          <Icon icon={Sun03Icon} className="hidden dark:block" />
+          <Icon icon={MoonIcon} className="dark:hidden" />
+          <Icon icon={SunIcon} className="hidden dark:block" />
         </>
       ),
       onSelect: () => setPageTheme(theme === "dark" ? "light" : "dark"),
@@ -68,11 +66,20 @@ export function HeaderTools({ locale, languageHref }: { locale: Locale; language
       icon: <Icon icon={silent ? VolumeOffIcon : VolumeHighIcon} />,
       onSelect: () => setSiteSound({ enabled: !enabled }),
     },
-    { id: "repository", label: m.repository, icon: <Icon icon={GithubIcon} />, href: REPO_URL },
+    {
+      id: "repository",
+      label: m.repository,
+      icon: (
+        <Icon>
+          <GithubMark />
+        </Icon>
+      ),
+      href: REPO_URL,
+    },
     {
       id: "settings",
       label: m.previewControls,
-      icon: <Icon icon={Settings02Icon} />,
+      icon: <Icon icon={SettingsIcon} />,
       onSelect: () => settings.current?.open(),
     },
   ];

@@ -1,5 +1,3 @@
-import { Notification01Icon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import {
@@ -10,6 +8,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/okui/popover";
+import { BellIcon } from "@/lib/okui/icons/bell";
 
 const items = [
   { text: "Inès commented on Q3 roadmap", time: "5 minutes ago" },
@@ -23,7 +22,7 @@ export default function PopoverContextNotificationsExample() {
   return (
     <Popover>
       <PopoverTrigger render={<Button variant="outline" size="icon" aria-label="Notifications" />}>
-        <Icon icon={Notification01Icon} />
+        <Icon icon={BellIcon} />
       </PopoverTrigger>
       <PopoverContent align="end" showClose arrow className="w-80">
         <PopoverHeader>

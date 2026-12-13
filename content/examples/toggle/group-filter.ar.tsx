@@ -1,7 +1,8 @@
-import { Image01Icon, Link01Icon, Video01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+import { ImageIcon } from "@/lib/okui/icons/image";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { VideoIcon } from "@/lib/okui/icons/video";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A row of filters: small, outlined, several at once.
@@ -17,15 +18,15 @@ export default function ToggleGroupFilterExample() {
       defaultValue={["photos", "links"]}
     >
       <ToggleGroupItem value="photos">
-        <Icon icon={Image01Icon} />
+        <Icon icon={ImageIcon} />
         الصور
       </ToggleGroupItem>
       <ToggleGroupItem value="videos">
-        <Icon icon={Video01Icon} />
+        <Icon icon={VideoIcon} />
         الفيديو
       </ToggleGroupItem>
       <ToggleGroupItem value="links">
-        <Icon icon={Link01Icon} />
+        <Icon icon={LinkIcon} />
         الروابط
       </ToggleGroupItem>
     </ToggleGroup>

@@ -1,0 +1,26 @@
+{
+  "name": "chevron-up",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["chevron", "up"], "ar": ["سهم زاوية", "أعلى"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M5.5 15L12 8.5L18.5 15", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M5.5 15L12 8.5L18.5 15", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M5.5 15L12 8.5L18.5 15", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

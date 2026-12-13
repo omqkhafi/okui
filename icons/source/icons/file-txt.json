@@ -1,0 +1,49 @@
+{
+  "name": "file-txt",
+  "category": "text",
+  "subcategory": "file-types",
+  "tags": { "en": ["file", "txt"], "ar": ["ملف"] },
+  "base": "file",
+  "modifier": "txt",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 11.5L5.25 4.75A2 2 0 0 1 7.25 2.75L14.19 2.75A0.75 0.75 0 0 1 14.72 2.97L18.53 6.78A0.75 0.75 0 0 1 18.75 7.31L18.75 11.5",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M14.25 3v4.25h4.25", "role": "out", "sec": true },
+          { "d": "M3 15H7M5 15V21M10 15L14 21M14 15L10 21M17 15H21M19 15V21", "role": "out" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 11.5L5.25 3.65A0.9 0.9 0 0 1 6.15 2.75L14.36 2.75A0.34 0.34 0 0 1 14.6 2.85L18.65 6.9A0.34 0.34 0 0 1 18.75 7.14L18.75 11.5",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M14.25 3v4.25h4.25", "role": "out", "sec": true },
+          { "d": "M3 15H7M5 15V21M10 15L14 21M14 15L10 21M17 15H21M19 15V21", "role": "out" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 11.5L5.25 2.75L14.5 2.75L18.75 7L18.75 11.5",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M14.25 3v4.25h4.25", "role": "out", "sec": true },
+          { "d": "M3 15H7M5 15V21M10 15L14 21M14 15L10 21M17 15H21M19 15V21", "role": "out" }
+        ]
+      }
+    ]
+  }
+}

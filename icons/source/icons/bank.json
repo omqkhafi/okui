@@ -1,0 +1,43 @@
+{
+  "name": "bank",
+  "category": "finance",
+  "subcategory": "finance",
+  "tags": { "en": ["bank"], "ar": ["بنك", "مصرف"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M11.37 3.38A1.2 1.2 0 0 1 12.63 3.38L17.36 6.28A1.2 1.2 0 0 1 16.74 8.5L7.26 8.5A1.2 1.2 0 0 1 6.64 6.28Z",
+            "role": "shape",
+            "b1": true
+          },
+          { "d": "M6 11.5V17M10 11.5V17M14 11.5V17M18 11.5V17", "role": "out", "sec": true },
+          { "d": "M3.5 20.5h17", "role": "out" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M11.72 3.17A0.54 0.54 0 0 1 12.28 3.17L19.36 7.5A0.54 0.54 0 0 1 19.08 8.5L4.92 8.5A0.54 0.54 0 0 1 4.64 7.5Z",
+            "role": "shape",
+            "b1": true
+          },
+          { "d": "M6 11.5V17M10 11.5V17M14 11.5V17M18 11.5V17", "role": "out", "sec": true },
+          { "d": "M3.5 20.5h17", "role": "out" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 3L21 8.5L3 8.5Z", "role": "shape", "b1": true },
+          { "d": "M6 11.5V17M10 11.5V17M14 11.5V17M18 11.5V17", "role": "out", "sec": true },
+          { "d": "M3.5 20.5h17", "role": "out" }
+        ]
+      }
+    ]
+  }
+}

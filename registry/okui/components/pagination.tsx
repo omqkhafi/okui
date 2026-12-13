@@ -2,12 +2,6 @@
 "use client";
 
 import {
-  ArrowLeft01Icon,
-  ArrowLeftDoubleIcon,
-  ArrowRight01Icon,
-  ArrowRightDoubleIcon,
-} from "@hugeicons/core-free-icons";
-import {
   createPaginationController,
   Pagination as PaginationPrimitive,
   PaginationEllipsis as PaginationEllipsisPrimitive,
@@ -37,6 +31,10 @@ import {
 import { FieldLookProvider, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { toWesternDigits } from "@/lib/okui/digits";
+import { ArrowDoubleLeftIcon } from "@/lib/okui/icons/arrow-double-left";
+import { ArrowDoubleRightIcon } from "@/lib/okui/icons/arrow-double-right";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl";
@@ -499,10 +497,10 @@ function PaginationLink({ page, className, children, ...props }: PaginationLinkP
 }
 
 const STEP_ICONS = {
-  previous: { icon: ArrowLeft01Icon, edge: "inline-start" },
-  next: { icon: ArrowRight01Icon, edge: "inline-end" },
-  first: { icon: ArrowLeftDoubleIcon, edge: "inline-start" },
-  last: { icon: ArrowRightDoubleIcon, edge: "inline-end" },
+  previous: { icon: ChevronLeftIcon, edge: "inline-start" },
+  next: { icon: ChevronRightIcon, edge: "inline-end" },
+  first: { icon: ArrowDoubleLeftIcon, edge: "inline-start" },
+  last: { icon: ArrowDoubleRightIcon, edge: "inline-end" },
 } as const;
 
 type StepKind = keyof typeof STEP_ICONS;
@@ -657,7 +655,7 @@ function PaginationEllipsis({ page, className, children, ...props }: PaginationE
         {children ?? "…"}
       </span>
       <Icon
-        icon={back ? ArrowLeftDoubleIcon : ArrowRightDoubleIcon}
+        icon={back ? ArrowDoubleLeftIcon : ArrowDoubleRightIcon}
         className="hidden group-hover/button:block group-focus-visible/button:block"
       />
     </PaginationLinkPrimitive>
@@ -799,7 +797,7 @@ function PaginationGoto({ className, variant, focusRing }: FieldPartProps) {
           disabled={c.disabled}
           aria-label={messages.paginationGotoSubmit}
         >
-          <Icon icon={ArrowRight01Icon} />
+          <Icon icon={ChevronRightIcon} />
         </Button>
       </FieldLookProvider>
     </form>

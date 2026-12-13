@@ -1,0 +1,52 @@
+{
+  "name": "recycle",
+  "category": "weather",
+  "subcategory": "nature-environment",
+  "tags": { "en": ["recycle"], "ar": ["إعادة تدوير"] },
+  "status": "review",
+  "note": "reads poorly",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M6 14.5L10 7.75M10.5 10.5L10 7.75M7.25 8.75L10 7.75", "role": "out" },
+          {
+            "d": "M14 7.75L18 14.5M15.25 13.5L18 14.5M18.5 11.75L18 14.5",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M15.75 18L8.25 18M10.25 16.25L8.25 18M10.25 19.75L8.25 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M6 14.5L10 7.75M10.5 10.5L10 7.75M7.25 8.75L10 7.75", "role": "out" },
+          {
+            "d": "M14 7.75L18 14.5M15.25 13.5L18 14.5M18.5 11.75L18 14.5",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M15.75 18L8.25 18M10.25 16.25L8.25 18M10.25 19.75L8.25 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6 14.5L10 7.75M10.5 10.5L10 7.75M7.25 8.75L10 7.75", "role": "out" },
+          {
+            "d": "M14 7.75L18 14.5M15.25 13.5L18 14.5M18.5 11.75L18 14.5",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M15.75 18L8.25 18M10.25 16.25L8.25 18M10.25 19.75L8.25 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

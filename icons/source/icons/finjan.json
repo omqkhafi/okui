@@ -1,0 +1,35 @@
+{
+  "name": "finjan",
+  "category": "arabic",
+  "subcategory": "arabic-regional",
+  "tags": { "en": ["finjan"], "ar": ["فنجان"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M10 3.5c-.8 1 .8 2 0 3M14 3.5c-.8 1 .8 2 0 3", "role": "out", "sec": true },
+          { "d": "M7 9h10l-1.5 8a2 2 0 0 1-2 1.6h-3a2 2 0 0 1-2-1.6L7 9Z", "role": "shape" },
+          { "d": "M8 13h8", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M10 3.5c-.8 1 .8 2 0 3M14 3.5c-.8 1 .8 2 0 3", "role": "out", "sec": true },
+          { "d": "M7 9h10l-1.5 8a2 2 0 0 1-2 1.6h-3a2 2 0 0 1-2-1.6L7 9Z", "role": "shape" },
+          { "d": "M8 13h8", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M10 3.5c-.8 1 .8 2 0 3M14 3.5c-.8 1 .8 2 0 3", "role": "out", "sec": true },
+          { "d": "M7 9h10l-1.5 8a2 2 0 0 1-2 1.6h-3a2 2 0 0 1-2-1.6L7 9Z", "role": "shape" },
+          { "d": "M8 13h8", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

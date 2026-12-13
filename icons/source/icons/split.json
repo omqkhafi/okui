@@ -1,0 +1,48 @@
+{
+  "name": "split",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["split"], "ar": ["تقسيم"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.5 12L9 12", "role": "out" },
+          { "d": "M9 12L12.55 7.12A1.5 1.5 0 0 1 13.76 6.5L19 6.5", "role": "out" },
+          { "d": "M16.5 3.5L20 6.5L16.5 9.5", "role": "out" },
+          { "d": "M9 12L12.55 16.88A1.5 1.5 0 0 0 13.76 17.5L19 17.5", "role": "out", "sec": true },
+          { "d": "M16.5 14.5L20 17.5L16.5 20.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.5 12L9 12", "role": "out" },
+          { "d": "M9 12L12.8 6.78A0.68 0.68 0 0 1 13.34 6.5L19 6.5", "role": "out" },
+          { "d": "M16.5 3.5L20 6.5L16.5 9.5", "role": "out" },
+          {
+            "d": "M9 12L12.8 17.22A0.68 0.68 0 0 0 13.34 17.5L19 17.5",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M16.5 14.5L20 17.5L16.5 20.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 12L9 12", "role": "out" },
+          { "d": "M9 12L13 6.5L19 6.5", "role": "out" },
+          { "d": "M16.5 3.5L20 6.5L16.5 9.5", "role": "out" },
+          { "d": "M9 12L13 17.5L19 17.5", "role": "out", "sec": true },
+          { "d": "M16.5 14.5L20 17.5L16.5 20.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

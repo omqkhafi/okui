@@ -1,0 +1,35 @@
+{
+  "name": "dumbbell",
+  "category": "health",
+  "subcategory": "sports-fitness",
+  "tags": { "en": ["dumbbell"], "ar": ["دمبل"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M6.5 7v10M17.5 7v10", "role": "out" },
+          { "d": "M3.5 9.5v5M20.5 9.5v5M6.5 12h11", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M6.5 7v10M17.5 7v10", "role": "out" },
+          { "d": "M3.5 9.5v5M20.5 9.5v5M6.5 12h11", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6.5 7v10M17.5 7v10", "role": "out" },
+          { "d": "M3.5 9.5v5M20.5 9.5v5M6.5 12h11", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

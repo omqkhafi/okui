@@ -1,0 +1,41 @@
+{
+  "name": "passport",
+  "category": "maps",
+  "subcategory": "hospitality-tourism",
+  "tags": { "en": ["passport"], "ar": ["جواز سفر"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M7.75 2.75h8.5a2.5 2.5 0 0 1 2.5 2.5v13.5a2.5 2.5 0 0 1 -2.5 2.5h-8.5a2.5 2.5 0 0 1 -2.5 -2.5v-13.5a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape"
+          },
+          { "d": "M9 9.75a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "in" },
+          { "d": "M9 16.5h6", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M6.37 2.75h11.26a1.12 1.12 0 0 1 1.12 1.12v16.26a1.12 1.12 0 0 1 -1.12 1.12h-11.26a1.12 1.12 0 0 1 -1.12 -1.12v-16.26a1.12 1.12 0 0 1 1.12 -1.12Z",
+            "role": "shape"
+          },
+          { "d": "M9 9.75a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "in" },
+          { "d": "M9 16.5h6", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5.25 2.75h13.5v18.5h-13.5Z", "role": "shape" },
+          { "d": "M9 9.75a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "in" },
+          { "d": "M9 16.5h6", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

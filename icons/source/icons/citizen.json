@@ -1,0 +1,54 @@
+{
+  "name": "citizen",
+  "category": "business",
+  "subcategory": "government-legal",
+  "tags": { "en": ["citizen"], "ar": ["مواطن"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8 7.75a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z", "role": "shape", "b1": true },
+          {
+            "d": "M4.5 20.25c.5-3.4 3.6-5.75 7.5-5.75s7 2.35 7.5 5.75",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M18 3v7.5", "role": "out" },
+          {
+            "d": "M18 3.5L21.35 3.5A0.4 0.4 0 0 1 21.75 3.9L21.75 6.1A0.4 0.4 0 0 1 21.35 6.5L18 6.5Z",
+            "role": "shape",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8 7.75a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z", "role": "shape", "b1": true },
+          {
+            "d": "M4.5 20.5L4.5 17.62A2.87 2.87 0 0 1 7.38 14.75L16.62 14.75A2.87 2.87 0 0 1 19.5 17.62L19.5 20.5",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M18 3v7.5", "role": "out" },
+          {
+            "d": "M18 3.5L21.57 3.5A0.18 0.18 0 0 1 21.75 3.68L21.75 6.32A0.18 0.18 0 0 1 21.57 6.5L18 6.5Z",
+            "role": "shape",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8 7.75a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z", "role": "shape", "b1": true },
+          { "d": "M4.5 20.5L4.5 14.75L19.5 14.75L19.5 20.5", "role": "shape", "sec": true },
+          { "d": "M18 3v7.5", "role": "out" },
+          { "d": "M18 3.5L21.75 3.5L21.75 6.5L18 6.5Z", "role": "shape", "sec": true }
+        ]
+      }
+    ]
+  }
+}

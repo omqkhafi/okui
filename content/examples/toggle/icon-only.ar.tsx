@@ -1,7 +1,8 @@
-import { BookmarkIcon, Pin02Icon, VolumeMute01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Toggle } from "@/components/okui/toggle";
+import { BookmarkIcon } from "@/lib/okui/icons/bookmark";
+import { PinIcon } from "@/lib/okui/icons/pin";
+import { VolumeMuteIcon } from "@/lib/okui/icons/volume-mute";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // An icon-only toggle needs an aria-label, and keeps the same one in both states.
@@ -22,7 +23,7 @@ export default function ToggleIconOnlyExample() {
         variant="outline"
         aria-label="تثبيت"
       >
-        <Icon icon={Pin02Icon} />
+        <Icon icon={PinIcon} />
       </Toggle>
       <Toggle
         onPressedChange={(value) => outcome(value, "كتم")} // @outcome
@@ -30,7 +31,7 @@ export default function ToggleIconOnlyExample() {
         aria-label="كتم"
         defaultPressed
       >
-        <Icon icon={VolumeMute01Icon} />
+        <Icon icon={VolumeMuteIcon} />
       </Toggle>
     </div>
   );

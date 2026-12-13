@@ -1,0 +1,39 @@
+{
+  "name": "indent-increase",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["indent", "increase"], "ar": ["إزاحة", "زيادة"] },
+  "rtl": "mirror",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 5.5h16M4 19h16", "role": "out" },
+          { "d": "M11 10h9M11 14.5h9", "role": "out", "sec": true },
+          { "d": "M4 9.5L7 12.25L4 15", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 5.5h16M4 19h16", "role": "out" },
+          { "d": "M11 10h9M11 14.5h9", "role": "out", "sec": true },
+          { "d": "M4 9.5L7 12.25L4 15", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 5.5h16M4 19h16", "role": "out" },
+          { "d": "M11 10h9M11 14.5h9", "role": "out", "sec": true },
+          { "d": "M4 9.5L7 12.25L4 15", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

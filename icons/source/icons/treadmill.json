@@ -1,0 +1,41 @@
+{
+  "name": "treadmill",
+  "category": "health",
+  "subcategory": "sports-fitness",
+  "tags": { "en": ["treadmill"], "ar": ["سير مشي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M17.5 16.5 20 4.5h-4.5", "role": "out" },
+          {
+            "d": "M4 16.5h13a1.25 1.25 0 0 1 1.25 1.25v1a1.25 1.25 0 0 1 -1.25 1.25h-13a1.25 1.25 0 0 1 -1.25 -1.25v-1a1.25 1.25 0 0 1 1.25 -1.25Z",
+            "role": "shape"
+          },
+          { "d": "M6 18.25h9", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M17.5 16.5 20 4.5h-4.5", "role": "out" },
+          {
+            "d": "M3.31 16.5h14.38a0.56 0.56 0 0 1 0.56 0.56v2.38a0.56 0.56 0 0 1 -0.56 0.56h-14.38a0.56 0.56 0 0 1 -0.56 -0.56v-2.38a0.56 0.56 0 0 1 0.56 -0.56Z",
+            "role": "shape"
+          },
+          { "d": "M6 18.25h9", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M17.5 16.5 20 4.5h-4.5", "role": "out" },
+          { "d": "M2.75 16.5h15.5v3.5h-15.5Z", "role": "shape" },
+          { "d": "M6 18.25h9", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

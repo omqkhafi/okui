@@ -1,9 +1,11 @@
 "use client";
 
-import { Delete02Icon, Edit02Icon, Link01Icon, Share08Icon } from "@hugeicons/core-free-icons";
-
 import { ExpandingButtonGroup } from "@/components/okui/expanding-button-group";
 import { Icon } from "@/components/okui/icon";
+import { EditIcon } from "@/lib/okui/icons/edit";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { ShareIcon } from "@/lib/okui/icons/share";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A link is drawn as a button and joins the arrow keys. A disabled action stays focusable, so it
@@ -16,15 +18,15 @@ export default function ExpandingButtonGroupStatesExample() {
       aria-label="Document actions"
       onAction={(id) => outcome(id, "Action")} // @outcome
       items={[
-        { id: "edit", label: "Edit", icon: <Icon icon={Edit02Icon} /> },
+        { id: "edit", label: "Edit", icon: <Icon icon={EditIcon} /> },
         {
           id: "docs",
           label: "Open docs",
           href: "#states",
-          icon: <Icon icon={Link01Icon} />,
+          icon: <Icon icon={LinkIcon} />,
         },
-        { id: "share", label: "Share", disabled: true, icon: <Icon icon={Share08Icon} /> },
-        { id: "delete", label: "Delete", tone: "danger", icon: <Icon icon={Delete02Icon} /> },
+        { id: "share", label: "Share", disabled: true, icon: <Icon icon={ShareIcon} /> },
+        { id: "delete", label: "Delete", tone: "danger", icon: <Icon icon={TrashIcon} /> },
       ]}
     />
   );

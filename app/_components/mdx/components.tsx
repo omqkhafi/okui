@@ -16,6 +16,7 @@ import { PlannedList, Related, SectionPages } from "./page-lists";
 import { MicroTable, MicroUses, MorphTokens, MorphUses } from "./micro-tables";
 import { ShadowLayers, ShadowScale, ShadowTokens, ShadowUses } from "./shadow-scale";
 import { ThemeTokens } from "./theme-tokens";
+import { IconGroups } from "../icons/icon-groups";
 import { PropsTable } from "./props-table";
 import { Steps } from "./steps";
 import { Tabs } from "../tabs";
@@ -175,6 +176,7 @@ export function mdxComponents(page: Page) {
     ObjectCards: (props: { to: string }) => <ObjectCards {...props} locale={locale} />,
     PlannedList: () => <PlannedList locale={locale} />,
     SoundLibrary: () => <SoundLibrary locale={locale} />,
+    IconGroups: () => <IconGroups locale={locale} />,
     MicroLab: () => <MicroLab locale={locale} />,
     MicroTable: () => <MicroTable locale={locale} />,
     MicroUses: () => <MicroUses locale={locale} />,

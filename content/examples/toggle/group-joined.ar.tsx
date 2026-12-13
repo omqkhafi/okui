@@ -1,7 +1,7 @@
-import { TextBoldIcon, TextItalicIcon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // spacing={0} makes one bar: only the outer corners are round, in either direction of the page.

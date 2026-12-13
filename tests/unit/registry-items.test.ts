@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { iconImports, iconOfItem, ownDependencies } from "../../app/_lib/icon-items";
 import { themeItems } from "../../app/_lib/theme-gen";
 import { syncRegistry } from "../../scripts/registry-sync";
 import { root } from "./helpers/files";
@@ -19,7 +20,17 @@ type Item = {
 };
 
 const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json();
-const byName = Object.fromEntries(registry.items.map((item) => [item.name, item]));
+// The icons an item draws are dependencies of their own, checked for every item in one test below; the
+// lists the other tests spell out are the rest.
+const byName = Object.fromEntries(
+  registry.items.map((item) => [
+    item.name,
+    {
+      ...item,
+      registryDependencies: ownDependencies(item.registryDependencies),
+    },
+  ]),
+);
 
 describe("registry items", () => {
   // `init` (the default preset, no files) and `utils` (the cn helper, installed by init) are the two
@@ -141,6 +152,7 @@ describe("registry items", () => {
         "kbd",
         "toast",
         "undo-toast",
+        "code-block",
         "announcement-bar",
         "marquee",
         "drawer",
@@ -159,9 +171,25 @@ describe("registry items", () => {
       for (const file of item.files ?? []) {
         // The one file outside okui/ is the project's `cn`, which init installs where shadcn keeps it.
         if (item.name === "utils") expect(file.target).toBe("lib/utils.ts");
-        else expect(file.target).toMatch(/^(components|lib|hooks)\/okui\/[\w-]+\.tsx?$/);
+        else
+          expect(file.target).toMatch(
+            /^((components|lib|hooks)\/okui|lib\/okui\/icons)\/[\w-]+\.tsx?$/,
+          );
         expect(file.path).toStartWith("registry/okui/");
       }
+    }
+  });
+
+  test("an item depends on the icons its files import, and on no other", async () => {
+    for (const item of registry.items) {
+      const texts = await Promise.all(
+        (item.files ?? []).map((file) => Bun.file(`${root}/${file.path}`).text()),
+      );
+      const imported = [...new Set(texts.flatMap(iconImports))].sort();
+      const declared = (item.registryDependencies ?? []).flatMap(
+        (dependency) => iconOfItem(dependency.replace("@okui/", "")) ?? [],
+      );
+      expect({ item: item.name, icons: declared }).toEqual({ item: item.name, icons: imported });
     }
   });
 
@@ -173,11 +201,10 @@ describe("registry items", () => {
     expect(byName["icon"]?.registryDependencies).toEqual(["@okui/foundation"]);
   });
 
-  test("npm dependencies are pinned to an exact version and never Hugeicons Pro", () => {
+  test("npm dependencies are pinned to an exact version", () => {
     for (const item of registry.items) {
       for (const dependency of item.dependencies ?? []) {
         expect(dependency).toMatch(/^@?[\w/.-]+@\d+\.\d+\.\d+(-[\w.]+)?$/);
-        expect(dependency).not.toContain("pro");
       }
     }
   });
@@ -283,7 +310,6 @@ describe("registry items", () => {
     expect(byName["avatar"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
       "class-variance-authority@0.7.1",
     ]);
     expect(byName["card"]?.dependencies).toEqual(["class-variance-authority@0.7.1"]);
@@ -331,7 +357,6 @@ describe("registry items", () => {
     expect(byName["drawer"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["drawer"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/drawer.tsx",
@@ -347,7 +372,6 @@ describe("registry items", () => {
     expect(byName["menu"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["menu"]?.files?.map((file) => file.target)).toEqual(["components/okui/menu.tsx"]);
     // The Menubar is a part of Menu, not an item of its own.
@@ -365,7 +389,6 @@ describe("registry items", () => {
     expect(byName["command"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["command"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/command.tsx",
@@ -385,7 +408,6 @@ describe("registry items", () => {
     expect(byName["expanding-search"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
       "motion@15.0.1",
     ]);
     expect(byName["expanding-search"]?.files?.map((file) => file.target)).toEqual([
@@ -421,7 +443,6 @@ describe("registry items", () => {
     expect(byName["mention-input"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["mention-input"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/mention-input.tsx",
@@ -437,7 +458,6 @@ describe("registry items", () => {
     expect(byName["popover"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["popover"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/popover.tsx",
@@ -453,7 +473,6 @@ describe("registry items", () => {
     expect(byName["dialog"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["dialog"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/dialog.tsx",
@@ -467,7 +486,6 @@ describe("registry items", () => {
       "@okui/button",
     ]);
     expect(byName["alert"]?.dependencies).toEqual([
-      "@hugeicons/core-free-icons@4.4.0",
       "class-variance-authority@0.7.1",
       "motion@15.0.1",
     ]);
@@ -486,7 +504,6 @@ describe("registry items", () => {
     expect(byName["announcement-bar"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
       "class-variance-authority@0.7.1",
       "motion@15.0.1",
     ]);
@@ -501,7 +518,7 @@ describe("registry items", () => {
       "@okui/icon",
       "@okui/button",
     ]);
-    expect(byName["marquee"]?.dependencies).toEqual(["@hugeicons/core-free-icons@4.4.0"]);
+    expect(byName["marquee"]?.dependencies).toBeUndefined();
     expect(byName["marquee"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/marquee.tsx",
     ]);
@@ -524,10 +541,7 @@ describe("registry items", () => {
       "@okui/button",
       "@okui/toolbar",
     ]);
-    expect(byName["expanding-button-group"]?.dependencies).toEqual([
-      "@hugeicons/core-free-icons@4.4.0",
-      "motion@15.0.1",
-    ]);
+    expect(byName["expanding-button-group"]?.dependencies).toEqual(["motion@15.0.1"]);
     expect(byName["expanding-button-group"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/expanding-button-group.tsx",
     ]);
@@ -540,10 +554,7 @@ describe("registry items", () => {
       "@okui/icon",
       "@okui/button",
     ]);
-    expect(byName["confirm-morph"]?.dependencies).toEqual([
-      "@hugeicons/core-free-icons@4.4.0",
-      "motion@15.0.1",
-    ]);
+    expect(byName["confirm-morph"]?.dependencies).toEqual(["motion@15.0.1"]);
     expect(byName["confirm-morph"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/confirm-morph.tsx",
       "lib/okui/confirm-morph.ts",
@@ -561,7 +572,6 @@ describe("registry items", () => {
     expect(byName["morph-select"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
       "motion@15.0.1",
     ]);
     expect(byName["morph-select"]?.files?.map((file) => file.target)).toEqual([
@@ -577,7 +587,6 @@ describe("registry items", () => {
       "@okui/button",
     ]);
     expect(byName["empty-state"]?.dependencies).toEqual([
-      "@hugeicons/core-free-icons@4.4.0",
       "class-variance-authority@0.7.1",
       "motion@15.0.1",
     ]);
@@ -596,7 +605,6 @@ describe("registry items", () => {
     expect(byName["tag-input"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
       "motion@15.0.1",
     ]);
     expect(byName["tag-input"]?.files?.map((file) => file.target)).toEqual([
@@ -616,7 +624,6 @@ describe("registry items", () => {
     ]);
     expect(byName["inline-edit"]?.dependencies).toEqual([
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
       "motion@15.0.1",
     ]);
     expect(byName["inline-edit"]?.files?.map((file) => file.target)).toEqual([
@@ -659,7 +666,6 @@ describe("registry items", () => {
     expect(byName["toast"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["toast"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/toast.tsx",
@@ -677,7 +683,6 @@ describe("registry items", () => {
     expect(byName["undo-toast"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["undo-toast"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/undo-toast.tsx",
@@ -711,7 +716,6 @@ describe("registry items", () => {
     expect(byName["waterfall"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
       "motion@15.0.1",
     ]);
     expect(byName["waterfall"]?.files?.map((file) => file.target)).toEqual([
@@ -728,7 +732,6 @@ describe("registry items", () => {
     expect(byName["tree"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["tree"]?.files?.map((file) => file.target)).toEqual(["components/okui/tree.tsx"]);
   });
@@ -738,7 +741,6 @@ describe("registry items", () => {
     expect(byName["resizable"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["resizable"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/resizable.tsx",
@@ -763,7 +765,6 @@ describe("registry items", () => {
     expect(byName["image-cropper"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["image-cropper"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/image-cropper.tsx",
@@ -779,7 +780,6 @@ describe("registry items", () => {
     expect(byName["file-dropzone"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["file-dropzone"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/file-dropzone.tsx",
@@ -798,7 +798,6 @@ describe("registry items", () => {
     expect(byName["signature-pad"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.24",
       "@ui-sdk/core@0.1.0-beta.24",
-      "@hugeicons/core-free-icons@4.4.0",
     ]);
     expect(byName["signature-pad"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/signature-pad.tsx",
@@ -812,23 +811,22 @@ describe("registry items", () => {
     );
   });
 
-  test("package.json pins UI SDK and the icon packs exactly", async () => {
+  test("package.json pins UI SDK and motion exactly", async () => {
     const pkg = await Bun.file(`${root}/package.json`).json();
-    for (const name of [
-      "@ui-sdk/react",
-      "@ui-sdk/core",
-      "@hugeicons/react",
-      "@hugeicons/core-free-icons",
-      "motion",
-    ]) {
+    for (const name of ["@ui-sdk/react", "@ui-sdk/core", "motion"]) {
       expect(pkg.dependencies[name]).toMatch(/^\d+\.\d+\.\d+(-[\w.]+)?$/);
     }
     expect(pkg.dependencies["@ui-sdk/react"]).toBe(pkg.dependencies["@ui-sdk/core"]);
-    const icon = byName["icon"]?.dependencies ?? [];
-    expect(icon).toContain(`@hugeicons/react@${pkg.dependencies["@hugeicons/react"]}`);
-    expect(icon).toContain(
-      `@hugeicons/core-free-icons@${pkg.dependencies["@hugeicons/core-free-icons"]}`,
-    );
+  });
+
+  test("no icon library is a dependency: the icons ship with the icon item", async () => {
+    const pkg = await Bun.file(`${root}/package.json`).json();
+    const all = [
+      ...Object.keys({ ...pkg.dependencies, ...pkg.devDependencies }),
+      ...registry.items.flatMap((item) => item.dependencies ?? []),
+    ];
+    expect(all.filter((name) => /hugeicons|lucide|remixicon|react-icons/.test(name))).toEqual([]);
+    expect(byName["icon"]?.dependencies).toBeUndefined();
   });
 
   test("every theme is a registry:theme with cssVars only", () => {

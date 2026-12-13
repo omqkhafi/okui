@@ -1,9 +1,8 @@
 "use client";
 
-import { UserIcon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { MorphSelect } from "@/components/okui/morph-select";
+import { UserIcon } from "@/lib/okui/icons/user";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const user = <Icon icon={UserIcon} />;

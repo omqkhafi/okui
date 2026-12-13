@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { GithubIcon } from "@hugeicons/core-free-icons";
+import { GithubMark } from "../brand-marks";
 import { IntentLink as Link } from "./intent-link";
 
 import { Icon } from "@/components/okui/icon";
@@ -17,6 +17,7 @@ const DOCS = [
   "/docs/foundation",
   "/create",
   "/colors",
+  "/icons",
 ];
 
 // The footer says what OKUI is in one sentence, lists where to go in two short columns, and closes
@@ -63,7 +64,9 @@ export function SiteFooter({ locale, current }: { locale: Locale; current?: stri
             <ul aria-labelledby="footer-project" className="site-footer-links">
               <li>
                 <a className={link} href={REPO_URL}>
-                  <Icon icon={GithubIcon} size={16} />
+                  <Icon size={16}>
+                    <GithubMark />
+                  </Icon>
                   {m.repository}
                 </a>
               </li>

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowRight01Icon, TextBoldIcon, TextItalicIcon } from "@hugeicons/core-free-icons";
 import { useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/okui/button";
@@ -19,6 +18,9 @@ import { Switch } from "@/components/okui/switch";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
 import { MessagesProvider } from "@/hooks/okui/use-messages";
 import { FeedbackProvider, type FeedbackHandlers } from "@/lib/okui/feedback";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
 
 type Probe = {
   submitted: string[];
@@ -145,7 +147,7 @@ export function Fixtures() {
               Disabled pressed
             </Toggle>
             <Toggle aria-label="Next" variant="outline">
-              <Icon icon={ArrowRight01Icon} />
+              <Icon icon={ChevronRightIcon} />
             </Toggle>
             {(["sm", "default", "lg"] as const).map((size) => (
               <Toggle key={size} size={size} data-testid={`toggle-${size}`}>

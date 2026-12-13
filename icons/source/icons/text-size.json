@@ -1,0 +1,35 @@
+{
+  "name": "text-size",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["text", "size"], "ar": ["نص", "حجم"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2.5 19 8 5.5 13.5 19M4.75 14.5h6.5", "role": "out" },
+          { "d": "M14.5 19l3.5-8.5 3.5 8.5M16 16h4", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2.5 19 8 5.5 13.5 19M4.75 14.5h6.5", "role": "out" },
+          { "d": "M14.5 19l3.5-8.5 3.5 8.5M16 16h4", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.5 19 8 5.5 13.5 19M4.75 14.5h6.5", "role": "out" },
+          { "d": "M14.5 19l3.5-8.5 3.5 8.5M16 16h4", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

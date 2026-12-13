@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Search01Icon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
@@ -18,6 +17,7 @@ import { Label } from "@/components/okui/label";
 import { Textarea } from "@/components/okui/textarea";
 import { MessagesProvider } from "@/hooks/okui/use-messages";
 import { FeedbackProvider, type FeedbackHandlers } from "@/lib/okui/feedback";
+import { SearchIcon } from "@/lib/okui/icons/search";
 
 type Probe = { feedback: string[]; submitted: string[] };
 
@@ -133,7 +133,7 @@ export function Fixtures() {
           <InputGroup fullWidth data-testid="g-icon">
             <InputGroupInput aria-label="Search" placeholder="Search" />
             <InputGroupAddon>
-              <Icon icon={Search01Icon} />
+              <Icon icon={SearchIcon} />
             </InputGroupAddon>
             <InputClear />
           </InputGroup>
@@ -156,7 +156,7 @@ export function Fixtures() {
             <InputGroupInput aria-label="Copy link" defaultValue="https://ui.omqkhafi.dev" />
             <InputGroupAddon align="inline-end">
               <Button variant="ghost" size="icon-xs" aria-label="Copy" data-testid="g-copy">
-                <Icon icon={Search01Icon} />
+                <Icon icon={SearchIcon} />
               </Button>
             </InputGroupAddon>
           </InputGroup>

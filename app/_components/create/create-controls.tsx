@@ -1,19 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  Cancel01Icon,
-  ColorsIcon,
-  FocusPointIcon,
-  Layers01Icon,
-  InformationCircleIcon,
-  InputCursorTextIcon,
-  Layout01Icon,
-  RefreshIcon,
-  ShuffleIcon,
-  SquareIcon,
-  PaintBoardIcon,
-} from "@hugeicons/core-free-icons";
 import { useId, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/okui/button";
@@ -32,6 +19,18 @@ import {
   SelectTrigger,
 } from "@/components/okui/select";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
+import type { IconData } from "@/lib/okui/icon-render";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { ColorWheelIcon } from "@/lib/okui/icons/color-wheel";
+import { FocusIcon } from "@/lib/okui/icons/focus";
+import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";
+import { LayersIcon } from "@/lib/okui/icons/layers";
+import { LayoutDashboardIcon } from "@/lib/okui/icons/layout-dashboard";
+import { PaletteIcon } from "@/lib/okui/icons/palette";
+import { RefreshIcon } from "@/lib/okui/icons/refresh";
+import { ShuffleIcon } from "@/lib/okui/icons/shuffle";
+import { SquareIcon } from "@/lib/okui/icons/square";
+import { TextCursorIcon } from "@/lib/okui/icons/text-cursor";
 
 import { parseHex } from "../../_lib/color";
 import { DEFAULT_LOOK, SHAPES, type CreateLook } from "../../_lib/create-state";
@@ -63,7 +62,6 @@ const HUES =
 const WHEEL = "conic-gradient(red, yellow, lime, aqua, blue, magenta, red)";
 const BASE_SAME = "linear-gradient(135deg, var(--foreground) 50%, var(--muted-foreground) 50%)";
 
-type IconSvg = Parameters<typeof Icon>[0]["icon"];
 type Change = (patch: Partial<CreateLook>) => void;
 /** How a control is named: by a label of its own or by the heading of its group. */
 type Name = { "aria-label": string } | { "aria-labelledby": string };
@@ -618,7 +616,7 @@ function ColorCombo({
               />
             }
           >
-            <Icon icon={PaintBoardIcon} />
+            <Icon icon={PaletteIcon} />
           </PopoverTrigger>
           <PopoverContent
             anchor={field}
@@ -641,7 +639,7 @@ function ColorCombo({
 }
 
 /** A small mark before a group of the bar. It names nothing: the control after it is named. */
-function Mark({ icon, title }: { icon: IconSvg; title: string }) {
+function Mark({ icon, title }: { icon: IconData; title: string }) {
   return (
     <span className="dock-mark" title={title} aria-hidden="true">
       <Icon icon={icon} size={14} />
@@ -701,7 +699,7 @@ export function CreateBar({
               />
             }
           >
-            <Icon icon={Layers01Icon} />
+            <Icon icon={LayersIcon} />
           </TooltipTrigger>
           <TooltipContent>{m.depth}</TooltipContent>
         </Tooltip>
@@ -716,7 +714,7 @@ export function CreateBar({
         />
       </div>
       <div className="dock-group dock-fold" data-collapsed={sharp || undefined} inert={sharp}>
-        <Mark icon={Layout01Icon} title={m.radius} />
+        <Mark icon={LayoutDashboardIcon} title={m.radius} />
         <RadiusControl
           fullWidth={false}
           look={look}
@@ -726,7 +724,7 @@ export function CreateBar({
         />
       </div>
       <div className="dock-group">
-        <Mark icon={FocusPointIcon} title={m.focusRing} />
+        <Mark icon={FocusIcon} title={m.focusRing} />
         <RingControl
           fullWidth={false}
           look={look}
@@ -744,7 +742,7 @@ export function CreateBar({
           <TooltipTrigger
             render={<Button variant="ghost" size="icon-sm" aria-label={c.contrastInfo} />}
           >
-            <Icon icon={InformationCircleIcon} />
+            <Icon icon={InfoCircleIcon} />
           </TooltipTrigger>
           <TooltipContent>{c.contrast}</TooltipContent>
         </Tooltip>
@@ -795,7 +793,7 @@ function Group({
 }: {
   id: string;
   title: string;
-  icon: IconSvg;
+  icon: IconData;
   changed: boolean;
   onReset: () => void;
   resetLabel: string;
@@ -888,7 +886,7 @@ export function CreatePanel({
         />
         {onClose ? (
           <Button variant="ghost" size="icon-sm" aria-label={c.closeControls} onClick={onClose}>
-            <Icon icon={Cancel01Icon} />
+            <Icon icon={CloseIcon} />
           </Button>
         ) : null}
       </header>
@@ -898,7 +896,7 @@ export function CreatePanel({
           <Group
             id={id("variant")}
             title={m.variant}
-            icon={InputCursorTextIcon}
+            icon={TextCursorIcon}
             changed={look.variant !== DEFAULT_LOOK.variant}
             onReset={() => onChange({ variant: DEFAULT_LOOK.variant })}
             resetLabel={reset(m.variant)}
@@ -914,7 +912,7 @@ export function CreatePanel({
           <Group
             id={id("depth")}
             title={m.depth}
-            icon={Layers01Icon}
+            icon={LayersIcon}
             changed={depthOf(look.variant, look.depth) !== depthOf(look.variant, null)}
             onReset={() => onChange({ depth: null })}
             resetLabel={reset(m.depth)}
@@ -942,7 +940,7 @@ export function CreatePanel({
               <Group
                 id={id("radius")}
                 title={m.radius}
-                icon={Layout01Icon}
+                icon={LayoutDashboardIcon}
                 changed={look.radius !== DEFAULT_LOOK.radius}
                 onReset={() => onChange({ radius: DEFAULT_LOOK.radius })}
                 resetLabel={reset(m.radius)}
@@ -960,7 +958,7 @@ export function CreatePanel({
           <Group
             id={id("ring")}
             title={m.focusRing}
-            icon={FocusPointIcon}
+            icon={FocusIcon}
             changed={look.ring !== DEFAULT_LOOK.ring}
             onReset={() => onChange({ ring: DEFAULT_LOOK.ring })}
             resetLabel={reset(m.focusRing)}
@@ -971,7 +969,7 @@ export function CreatePanel({
           <Group
             id={id("base")}
             title={m.previewBase}
-            icon={ColorsIcon}
+            icon={ColorWheelIcon}
             changed={look.base !== DEFAULT_LOOK.base || Boolean(look.tint)}
             onReset={() => {
               setOwn(null);
@@ -1012,7 +1010,7 @@ export function CreatePanel({
           <Group
             id={id("accent")}
             title={m.previewAccent}
-            icon={ColorsIcon}
+            icon={ColorWheelIcon}
             changed={look.accent !== DEFAULT_LOOK.accent || Boolean(look.color)}
             onReset={() => {
               setOwn(null);

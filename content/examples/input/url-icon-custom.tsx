@@ -1,7 +1,6 @@
-import { Globe02Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
+import { GlobeIcon } from "@/lib/okui/icons/globe";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputUrlIconCustomExample() {
@@ -13,7 +12,7 @@ export default function InputUrlIconCustomExample() {
         fullWidth
         type="url"
         aria-label="Website"
-        icon={<Icon icon={Globe02Icon} />}
+        icon={<Icon icon={GlobeIcon} />}
         placeholder="example.com"
       />
     </div>

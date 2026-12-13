@@ -1,12 +1,13 @@
 "use client";
 
-import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { AnimatePresence, LazyMotion, domAnimation } from "motion/react";
 import * as m from "motion/react-m";
 
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useCopy } from "@/hooks/okui/use-micro-interaction";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { CopyIcon } from "@/lib/okui/icons/copy";
 import { swapMotion } from "@/lib/okui/micro";
 
 // A copy button is two things: the icon is swapped for a check in place (`swapMotion`, the same
@@ -24,7 +25,7 @@ export default function MicroCopyExample() {
               className="col-start-1 row-start-1 inline-flex"
               {...swapMotion({ reduced: false })}
             >
-              <Icon icon={copied ? Tick02Icon : Copy01Icon} />
+              <Icon icon={copied ? CheckIcon : CopyIcon} />
             </m.span>
           </AnimatePresence>
         </span>

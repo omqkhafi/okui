@@ -1,15 +1,6 @@
 "use client";
 
 import {
-  Calendar03Icon,
-  CalculatorIcon,
-  CreditCardIcon,
-  Settings02Icon,
-  SmileIcon,
-  UserIcon,
-} from "@hugeicons/core-free-icons";
-
-import {
   Command,
   CommandEmpty,
   CommandGroup,
@@ -22,6 +13,12 @@ import {
   CommandShortcut,
 } from "@/components/okui/command";
 import { Icon } from "@/components/okui/icon";
+import { CalculatorIcon } from "@/lib/okui/icons/calculator";
+import { CalendarIcon } from "@/lib/okui/icons/calendar";
+import { CardIcon } from "@/lib/okui/icons/card";
+import { SettingsIcon } from "@/lib/okui/icons/settings";
+import { SmileIcon } from "@/lib/okui/icons/smile";
+import { UserIcon } from "@/lib/okui/icons/user";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A search field over an always-open list. Typing narrows it and highlights the best match, the
@@ -42,7 +39,7 @@ export default function CommandBasicExample() {
           <CommandGroupLabel>اقتراحات</CommandGroupLabel>
           <CommandItem value="calendar">
             <CommandItemIcon>
-              <Icon icon={Calendar03Icon} />
+              <Icon icon={CalendarIcon} />
             </CommandItemIcon>
             التقويم
           </CommandItem>
@@ -71,14 +68,14 @@ export default function CommandBasicExample() {
           </CommandItem>
           <CommandItem value="billing" shortcut="mod+b">
             <CommandItemIcon>
-              <Icon icon={CreditCardIcon} />
+              <Icon icon={CardIcon} />
             </CommandItemIcon>
             الفوترة
             <CommandShortcut />
           </CommandItem>
           <CommandItem value="settings" shortcut="mod+,">
             <CommandItemIcon>
-              <Icon icon={Settings02Icon} />
+              <Icon icon={SettingsIcon} />
             </CommandItemIcon>
             الإعدادات
             <CommandShortcut />

@@ -1,0 +1,59 @@
+{
+  "name": "charging-station",
+  "category": "transport",
+  "subcategory": "automotive-transport",
+  "tags": { "en": ["charging", "station"], "ar": ["شحن", "محطة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2 20.75h11.5", "role": "out" },
+          {
+            "d": "M5.25 3.25h5a2 2 0 0 1 2 2v13.5a2 2 0 0 1 -2 2h-5a2 2 0 0 1 -2 -2v-13.5a2 2 0 0 1 2 -2Z",
+            "role": "shape"
+          },
+          { "d": "M8.75 7 6.75 10.5h2.5l-2 3.5", "role": "in" },
+          {
+            "d": "M12.25 11H14a2 2 0 0 1 2 2v3.5a1.5 1.5 0 0 0 3 0V10",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M17.25 10h3.5M18 7.5V10M20 7.5V10", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2 20.75h11.5", "role": "out" },
+          {
+            "d": "M4.15 3.25h7.2a0.9 0.9 0 0 1 0.9 0.9v15.7a0.9 0.9 0 0 1 -0.9 0.9h-7.2a0.9 0.9 0 0 1 -0.9 -0.9v-15.7a0.9 0.9 0 0 1 0.9 -0.9Z",
+            "role": "shape"
+          },
+          { "d": "M8.75 7 6.75 10.5h2.5l-2 3.5", "role": "in" },
+          {
+            "d": "M12.25 11H14a2 2 0 0 1 2 2v3.5a1.5 1.5 0 0 0 3 0V10",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M17.25 10h3.5M18 7.5V10M20 7.5V10", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2 20.75h11.5", "role": "out" },
+          { "d": "M3.25 3.25h9v17.5h-9Z", "role": "shape" },
+          { "d": "M8.75 7 6.75 10.5h2.5l-2 3.5", "role": "in" },
+          {
+            "d": "M12.25 11H14a2 2 0 0 1 2 2v3.5a1.5 1.5 0 0 0 3 0V10",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M17.25 10h3.5M18 7.5V10M20 7.5V10", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

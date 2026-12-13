@@ -1,0 +1,35 @@
+{
+  "name": "beach-umbrella",
+  "category": "maps",
+  "subcategory": "hospitality-tourism",
+  "tags": { "en": ["beach", "umbrella"], "ar": ["شاطئ", "مظلة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.48 13.74A8 8 0 0 1 18.52 8.26Z", "role": "shape" },
+          { "d": "M11 11L14 19.75", "role": "out" },
+          { "d": "M3 20.75h18", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.48 13.74A8 8 0 0 1 18.52 8.26Z", "role": "shape" },
+          { "d": "M11 11L14 19.75", "role": "out" },
+          { "d": "M3 20.75h18", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.48 13.74A8 8 0 0 1 18.52 8.26Z", "role": "shape" },
+          { "d": "M11 11L14 19.75", "role": "out" },
+          { "d": "M3 20.75h18", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

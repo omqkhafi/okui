@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { AnimatePresence, LazyMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useState, type ReactNode } from "react";
@@ -12,6 +11,8 @@ import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Switch } from "@/components/okui/switch";
 import { useCopy, useFlash } from "@/hooks/okui/use-micro-interaction";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { CopyIcon } from "@/lib/okui/icons/copy";
 import { MICRO, swapMotion, type MicroName } from "@/lib/okui/micro";
 
 import { MICRO_PAGE, type MicroPageText } from "../../_lib/micro-page";
@@ -72,7 +73,7 @@ function CopySpecimen({ text }: { text: MicroPageText }) {
               className="col-start-1 row-start-1 inline-flex"
               {...swapMotion({ reduced: false })}
             >
-              <Icon icon={copied ? Tick02Icon : Copy01Icon} />
+              <Icon icon={copied ? CheckIcon : CopyIcon} />
             </m.span>
           </AnimatePresence>
         </span>

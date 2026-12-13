@@ -1,8 +1,7 @@
-import { FolderOpenIcon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Card, CardContent, CardDescription, CardTitle } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
+import { FolderOpenIcon } from "@/lib/okui/icons/folder-open";
 
 // An empty state on a quiet card: one sentence that says what is missing and one action to fix it.
 export default function CardContextEmptyExample() {

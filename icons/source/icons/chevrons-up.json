@@ -1,0 +1,35 @@
+{
+  "name": "chevrons-up",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["chevrons", "up"], "ar": ["أسهم زاوية", "أعلى"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M6 18L12 12L18 18", "role": "out", "sec": true },
+          { "d": "M6 11.5L12 5.5L18 11.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M6 18L12 12L18 18", "role": "out", "sec": true },
+          { "d": "M6 11.5L12 5.5L18 11.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6 18L12 12L18 18", "role": "out", "sec": true },
+          { "d": "M6 11.5L12 5.5L18 11.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "parliament",
+  "category": "business",
+  "subcategory": "government-legal",
+  "tags": { "en": ["parliament"], "ar": ["برلمان"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 6V3.25h2.5", "role": "out", "sec": true },
+          { "d": "M8 10a4 4 0 0 1 8 0Z", "role": "shape" },
+          {
+            "d": "M3.75 10h16.5a0.75 0.75 0 0 1 0.75 0.75v9a0.75 0.75 0 0 1 -0.75 0.75h-16.5a0.75 0.75 0 0 1 -0.75 -0.75v-9a0.75 0.75 0 0 1 0.75 -0.75Z",
+            "role": "shape"
+          },
+          {
+            "d": "M7 13L7 18M10.25 13L10.25 18M13.75 13L13.75 18M17 13L17 18",
+            "role": "in",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 6V3.25h2.5", "role": "out", "sec": true },
+          { "d": "M8 10a4 4 0 0 1 8 0Z", "role": "shape" },
+          {
+            "d": "M3.34 10h17.32a0.34 0.34 0 0 1 0.34 0.34v9.82a0.34 0.34 0 0 1 -0.34 0.34h-17.32a0.34 0.34 0 0 1 -0.34 -0.34v-9.82a0.34 0.34 0 0 1 0.34 -0.34Z",
+            "role": "shape"
+          },
+          {
+            "d": "M7 13L7 18M10.25 13L10.25 18M13.75 13L13.75 18M17 13L17 18",
+            "role": "in",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 6V3.25h2.5", "role": "out", "sec": true },
+          { "d": "M8 10a4 4 0 0 1 8 0Z", "role": "shape" },
+          { "d": "M3 10h18v10.5h-18Z", "role": "shape" },
+          {
+            "d": "M7 13L7 18M10.25 13L10.25 18M13.75 13L13.75 18M17 13L17 18",
+            "role": "in",
+            "sec": true
+          }
+        ]
+      }
+    ]
+  }
+}

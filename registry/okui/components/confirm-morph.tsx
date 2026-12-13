@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Alert02Icon } from "@hugeicons/core-free-icons";
 import {
   animate,
   AnimatePresence,
@@ -35,6 +34,7 @@ import {
 } from "@/lib/okui/confirm-morph";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
+import { AlertIcon } from "@/lib/okui/icons/alert";
 import { EASE_OUT } from "@/lib/okui/motion";
 import { faceMotion, partMotion } from "@/lib/okui/morph";
 import { cn } from "@/lib/utils";
@@ -1292,7 +1292,7 @@ function Result({
         ) : face === "done" ? (
           <Check reduced={reduced} />
         ) : (
-          <Icon icon={Alert02Icon} aria-hidden="true" className="text-destructive" />
+          <Icon icon={AlertIcon} aria-hidden="true" className="text-destructive" />
         )}
       </Part>
       {face === "pending"

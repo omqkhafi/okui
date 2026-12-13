@@ -34,6 +34,8 @@ export const RADIUS_VALUE: Record<PresetRadius, string> = {
 /** What `[data-ok-shape]` sets on an element in foundation.css, written onto :root instead. */
 export const SHAPE_TOKENS: Record<PresetShape, Tokens> = {
   sharp: {
+    "ok-icon-rounded": "none",
+    "ok-icon-sharp": "inline",
     "ok-radius-control": "0",
     "ok-radius-surface": "0",
     "ok-radius-badge": "0",
@@ -47,6 +49,8 @@ export const SHAPE_TOKENS: Record<PresetShape, Tokens> = {
     "ok-radius-surface-lg": "0",
   },
   rounded: {
+    "ok-icon-rounded": "inline",
+    "ok-icon-sharp": "none",
     "ok-radius-control": "var(--ok-radius)",
     "ok-radius-surface": "var(--ok-radius)",
     "ok-radius-badge": "calc(var(--ok-radius) / 2)",
@@ -60,6 +64,8 @@ export const SHAPE_TOKENS: Record<PresetShape, Tokens> = {
     "ok-radius-surface-lg": "calc(var(--ok-radius) * 1.5)",
   },
   pill: {
+    "ok-icon-rounded": "inline",
+    "ok-icon-sharp": "none",
     "ok-radius-control": "var(--ok-radius-full)",
     "ok-radius-surface": "calc(var(--ok-radius) * 2)",
     "ok-radius-badge": "var(--ok-radius-full)",
@@ -151,7 +157,6 @@ export type BaseItem = {
   registryDependencies: string[];
   config: {
     tailwind: { baseColor: string; cssVariables: true };
-    iconLibrary: string;
     registries: Record<string, string>;
   };
   cssVars?: { theme: Tokens; light: Tokens; dark: Tokens };
@@ -191,7 +196,6 @@ export function presetItem(
         baseColor: !choice.tint && BASE_COLORS.has(choice.base) ? choice.base : "neutral",
         cssVariables: true,
       },
-      iconLibrary: "hugeicons",
       registries: { [REGISTRY_NAME]: registry },
     },
     // A color of your own is the whole generated theme, written as the theme items are.

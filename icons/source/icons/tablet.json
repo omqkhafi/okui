@@ -1,0 +1,38 @@
+{
+  "name": "tablet",
+  "category": "devices",
+  "subcategory": "devices",
+  "tags": { "en": ["tablet"], "ar": ["جهاز لوحي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M7.25 2.75h9.5a3 3 0 0 1 3 3v12.5a3 3 0 0 1 -3 3h-9.5a3 3 0 0 1 -3 -3v-12.5a3 3 0 0 1 3 -3Z",
+            "role": "shape"
+          },
+          { "d": "M10.5 18h3", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5.6 2.75h12.8a1.35 1.35 0 0 1 1.35 1.35v15.8a1.35 1.35 0 0 1 -1.35 1.35h-12.8a1.35 1.35 0 0 1 -1.35 -1.35v-15.8a1.35 1.35 0 0 1 1.35 -1.35Z",
+            "role": "shape"
+          },
+          { "d": "M10.5 18h3", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.25 2.75h15.5v18.5h-15.5Z", "role": "shape" },
+          { "d": "M10.5 18h3", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

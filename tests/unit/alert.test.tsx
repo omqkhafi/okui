@@ -311,7 +311,7 @@ describe("Alert source", () => {
     const imports = [...source.matchAll(/from "([^"]+)"/g)].map((match) => match[1]);
     for (const from of imports) {
       expect(from).toMatch(
-        /^(react|@hugeicons\/core-free-icons|class-variance-authority|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+)$/,
+        /^(react|class-variance-authority|motion\/react(-m)?|@\/lib\/utils|@\/(lib|components|hooks)\/okui\/[a-z-]+|@\/lib\/okui\/icons\/[a-z0-9-]+)$/,
       );
     }
   });

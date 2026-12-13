@@ -1,6 +1,5 @@
 "use client";
 
-import { FilterHorizontalIcon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 
 import { Badge } from "@/components/okui/badge";
@@ -18,6 +17,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/okui/popover";
+import { FilterIcon } from "@/lib/okui/icons/filter";
 
 const statuses = ["Open", "In progress", "Done"];
 
@@ -34,7 +34,7 @@ export default function PopoverContextFiltersExample() {
       </p>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger render={<Button variant="outline" />}>
-          <Icon icon={FilterHorizontalIcon} data-icon="inline-start" />
+          <Icon icon={FilterIcon} data-icon="inline-start" />
           Filters
           {applied.length ? <Badge variant="secondary">{applied.length}</Badge> : null}
         </PopoverTrigger>

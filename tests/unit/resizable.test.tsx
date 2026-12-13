@@ -233,8 +233,8 @@ describe("source rules", () => {
     expect(source).not.toMatch(/aria-label=["'][A-Za-z]/);
   });
 
-  test("icons come from the free Hugeicons pack and the grip is hidden from assistive technology", () => {
-    expect(source).toContain("@hugeicons/core-free-icons");
+  test("icons are OKUI icons and the grip is hidden from assistive technology", () => {
+    expect(source).toContain("@/lib/okui/icons/");
     expect(source).toContain('aria-hidden="true"');
   });
 

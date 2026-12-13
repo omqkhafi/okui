@@ -1,7 +1,8 @@
-import { Copy01Icon, Delete02Icon, Edit02Icon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { CopyIcon } from "@/lib/okui/icons/copy";
+import { EditIcon } from "@/lib/okui/icons/edit";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 
 export default function ButtonIconActionsExample() {
   return (
@@ -9,13 +10,13 @@ export default function ButtonIconActionsExample() {
       <span className="truncate text-sm">report-2026.pdf</span>
       <div className="flex items-center gap-0.5">
         <Button size="icon-sm" variant="ghost" aria-label="Copy link">
-          <Icon icon={Copy01Icon} />
+          <Icon icon={CopyIcon} />
         </Button>
         <Button size="icon-sm" variant="ghost" aria-label="Rename">
-          <Icon icon={Edit02Icon} />
+          <Icon icon={EditIcon} />
         </Button>
         <Button size="icon-sm" variant="ghost" aria-label="Delete">
-          <Icon icon={Delete02Icon} />
+          <Icon icon={TrashIcon} />
         </Button>
       </div>
     </div>

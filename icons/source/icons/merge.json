@@ -1,0 +1,41 @@
+{
+  "name": "merge",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["merge"], "ar": ["دمج"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.5 6.5L8.24 6.5A1.5 1.5 0 0 1 9.45 7.12L13 12", "role": "out" },
+          { "d": "M13 12L19 12", "role": "out" },
+          { "d": "M16.5 8.5L20 12L16.5 15.5", "role": "out" },
+          { "d": "M3.5 17.5L8.24 17.5A1.5 1.5 0 0 0 9.45 16.88L13 12", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.5 6.5L8.66 6.5A0.68 0.68 0 0 1 9.2 6.78L13 12", "role": "out" },
+          { "d": "M13 12L19 12", "role": "out" },
+          { "d": "M16.5 8.5L20 12L16.5 15.5", "role": "out" },
+          { "d": "M3.5 17.5L8.66 17.5A0.68 0.68 0 0 0 9.2 17.22L13 12", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 6.5L9 6.5L13 12", "role": "out" },
+          { "d": "M13 12L19 12", "role": "out" },
+          { "d": "M16.5 8.5L20 12L16.5 15.5", "role": "out" },
+          { "d": "M3.5 17.5L9 17.5L13 12", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

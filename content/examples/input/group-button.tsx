@@ -1,8 +1,7 @@
-import { Copy01Icon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/okui/input";
+import { CopyIcon } from "@/lib/okui/icons/copy";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputGroupButtonExample() {
@@ -18,7 +17,7 @@ export default function InputGroupButtonExample() {
         />
         <InputGroupAddon align="inline-end">
           <Button variant="ghost" size="icon-xs" aria-label="Copy link">
-            <Icon icon={Copy01Icon} />
+            <Icon icon={CopyIcon} />
           </Button>
         </InputGroupAddon>
       </InputGroup>

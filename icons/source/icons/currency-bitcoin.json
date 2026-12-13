@@ -1,0 +1,56 @@
+{
+  "name": "currency-bitcoin",
+  "category": "finance",
+  "subcategory": "currencies",
+  "tags": { "en": ["currency", "bitcoin"], "ar": ["عملة", "بيتكوين"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M8 5.5h5a3.25 3.25 0 0 1 0 6.5H8ZM8 12h6a3.25 3.25 0 0 1 0 6.5H8ZM8 5.5v13",
+            "role": "out"
+          },
+          {
+            "d": "M10.25 3.25v2.25M13.25 3.25v2.25M10.25 18.5v2.25M13.25 18.5v2.25",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M8 5.5h5a3.25 3.25 0 0 1 0 6.5H8ZM8 12h6a3.25 3.25 0 0 1 0 6.5H8ZM8 5.5v13",
+            "role": "out"
+          },
+          {
+            "d": "M10.25 3.25v2.25M13.25 3.25v2.25M10.25 18.5v2.25M13.25 18.5v2.25",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M8 5.5h5a3.25 3.25 0 0 1 0 6.5H8ZM8 12h6a3.25 3.25 0 0 1 0 6.5H8ZM8 5.5v13",
+            "role": "out"
+          },
+          {
+            "d": "M10.25 3.25v2.25M13.25 3.25v2.25M10.25 18.5v2.25M13.25 18.5v2.25",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

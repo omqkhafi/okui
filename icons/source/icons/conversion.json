@@ -1,0 +1,35 @@
+{
+  "name": "conversion",
+  "category": "commerce",
+  "subcategory": "marketing-social",
+  "tags": { "en": ["conversion"], "ar": ["تحويل"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2.500 12h6.500M6.750 9.500 9.250 12l-2.500 2.500", "role": "out" },
+          { "d": "M9.5 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z", "role": "shape" },
+          { "d": "M13 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2.500 12h6.500M6.750 9.500 9.250 12l-2.500 2.500", "role": "out" },
+          { "d": "M9.5 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z", "role": "shape" },
+          { "d": "M13 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.500 12h6.500M6.750 9.500 9.250 12l-2.500 2.500", "role": "out" },
+          { "d": "M9.5 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z", "role": "shape" },
+          { "d": "M13 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

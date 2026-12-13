@@ -1,7 +1,5 @@
 "use client";
 
-import { Delete02Icon, Edit02Icon, LogoutSquare01Icon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import {
@@ -12,6 +10,9 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "@/components/okui/menu";
+import { EditIcon } from "@/lib/okui/icons/edit";
+import { LogOutIcon } from "@/lib/okui/icons/log-out";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // `destructive` makes an item red and marks it `data-agent-confirm`, so an agent that drives the
@@ -27,20 +28,20 @@ export default function MenuDestructiveExample() {
       <MenuContent>
         <MenuItem value="rename">
           <MenuItemIcon>
-            <Icon icon={Edit02Icon} />
+            <Icon icon={EditIcon} />
           </MenuItemIcon>
           إعادة التسمية
         </MenuItem>
         <MenuSeparator />
         <MenuItem value="leave" destructive>
           <MenuItemIcon>
-            <Icon icon={LogoutSquare01Icon} />
+            <Icon icon={LogOutIcon} />
           </MenuItemIcon>
           مغادرة المشروع
         </MenuItem>
         <MenuItem value="delete" destructive shortcut="mod+backspace">
           <MenuItemIcon>
-            <Icon icon={Delete02Icon} />
+            <Icon icon={TrashIcon} />
           </MenuItemIcon>
           حذف المشروع
         </MenuItem>

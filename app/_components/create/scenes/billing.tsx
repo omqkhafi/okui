@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { SecurityCheckIcon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { Badge } from "@/components/okui/badge";
@@ -24,6 +23,7 @@ import { Segmented } from "@/components/okui/segmented";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Separator } from "@/components/okui/separator";
 import { Toaster, useToaster } from "@/components/okui/toast";
+import { ShieldCheckIcon } from "@/lib/okui/icons/shield-check";
 
 import type { Content } from "../../../_lib/create-content";
 import { fillText } from "../../../_lib/create-content";
@@ -253,7 +253,7 @@ export default function BillingScene({ c, lang }: { c: C; lang: "en" | "ar" }) {
               {fillText(c.pay, { amount: money(total, lang) })}
             </Button>
             <p className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Icon icon={SecurityCheckIcon} className="size-4 shrink-0" />
+              <Icon icon={ShieldCheckIcon} className="size-4 shrink-0" />
               {c.secure}
             </p>
           </CardContent>

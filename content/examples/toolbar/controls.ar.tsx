@@ -1,5 +1,3 @@
-import { ArrowDown01Icon, Copy01Icon, Share01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
@@ -10,6 +8,9 @@ import {
   ToolbarLink,
   ToolbarSeparator,
 } from "@/components/okui/toolbar";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
+import { CopyIcon } from "@/lib/okui/icons/copy";
+import { ShareIcon } from "@/lib/okui/icons/share";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A menu, a select, a field and a link join the same tab stop. Down opens the menu and the select
@@ -24,9 +25,9 @@ export default function ToolbarControlsExample() {
         onAction={(value) => outcome(value, "المشاركة")} // @outcome
       >
         <ToolbarButton render={<MenuTrigger />}>
-          <Icon icon={Share01Icon} data-icon="inline-start" />
+          <Icon icon={ShareIcon} data-icon="inline-start" />
           مشاركة
-          <Icon icon={ArrowDown01Icon} data-icon="inline-end" />
+          <Icon icon={ChevronDownIcon} data-icon="inline-end" />
         </ToolbarButton>
         <MenuContent>
           <MenuItem value="email">البريد الإلكتروني</MenuItem>
@@ -38,7 +39,7 @@ export default function ToolbarControlsExample() {
         aria-label="نسخ"
         onClick={() => outcome("copy", "إجراء")} // @outcome
       >
-        <Icon icon={Copy01Icon} />
+        <Icon icon={CopyIcon} />
       </ToolbarButton>
       <ToolbarSeparator />
       <Select

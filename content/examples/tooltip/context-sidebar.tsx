@@ -1,22 +1,19 @@
-import {
-  Calendar01Icon,
-  Folder01Icon,
-  Home01Icon,
-  Mail01Icon,
-  Settings02Icon,
-} from "@hugeicons/core-free-icons";
-
 import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Separator } from "@/components/okui/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
+import { CalendarIcon } from "@/lib/okui/icons/calendar";
+import { FolderIcon } from "@/lib/okui/icons/folder";
+import { HomeIcon } from "@/lib/okui/icons/home";
+import { MailIcon } from "@/lib/okui/icons/mail";
+import { SettingsIcon } from "@/lib/okui/icons/settings";
 
 const items = [
-  { icon: Home01Icon, label: "Home", current: false },
-  { icon: Mail01Icon, label: "Inbox, 3 unread", current: true },
-  { icon: Calendar01Icon, label: "Calendar", current: false },
-  { icon: Folder01Icon, label: "Files", current: false },
+  { icon: HomeIcon, label: "Home", current: false },
+  { icon: MailIcon, label: "Inbox, 3 unread", current: true },
+  { icon: CalendarIcon, label: "Calendar", current: false },
+  { icon: FolderIcon, label: "Files", current: false },
 ];
 
 // A collapsed navigation rail: only icons, so each one is named by its tooltip. The tooltip opens
@@ -47,7 +44,7 @@ export default function TooltipContextSidebarExample() {
         <Separator className="my-1" />
         <Tooltip type="label">
           <TooltipTrigger render={<Button size="icon" variant="ghost" />}>
-            <Icon icon={Settings02Icon} />
+            <Icon icon={SettingsIcon} />
           </TooltipTrigger>
           <TooltipContent side="inline-end">Settings</TooltipContent>
         </Tooltip>

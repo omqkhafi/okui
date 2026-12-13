@@ -1,0 +1,35 @@
+{
+  "name": "signal-low",
+  "category": "devices",
+  "subcategory": "telecom-smart-home",
+  "tags": { "en": ["signal", "low"], "ar": ["إشارة", "منخفض"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M5 20v-3", "role": "out" },
+          { "d": "M9.67 20h.01M14.33 20h.01M19 20h.01", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M5 20v-3", "role": "out" },
+          { "d": "M9.67 20h.01M14.33 20h.01M19 20h.01", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5 20v-3", "role": "out" },
+          { "d": "M9.67 20h.01M14.33 20h.01M19 20h.01", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

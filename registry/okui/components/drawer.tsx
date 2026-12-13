@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import {
   createDrawerController,
   Drawer as DrawerPrimitive,
@@ -25,6 +24,7 @@ import { Icon } from "@/components/okui/icon";
 import { LIT_EDGE, useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
+import { CloseIcon } from "@/lib/okui/icons/close";
 import { cn } from "@/lib/utils";
 
 type DrawerProps = React.ComponentProps<typeof DrawerPrimitive>;
@@ -189,7 +189,7 @@ function DrawerContent<Payload = unknown>({
             "absolute end-3 top-3 z-10",
           )}
         >
-          <Icon icon={Cancel01Icon} />
+          <Icon icon={CloseIcon} />
         </DrawerClosePrimitive>
       ) : null}
     </>

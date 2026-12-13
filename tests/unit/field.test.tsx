@@ -25,6 +25,7 @@ import { ar, en, mergeMessages, type Locale } from "../../registry/okui/lib/mess
 import { validityText, type Control } from "../../registry/okui/lib/validity";
 import { over, rgbContrast, toRgb } from "./helpers/color";
 import { readStyle, root } from "./helpers/files";
+import { ownDependencies } from "../../app/_lib/icon-items";
 
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const source = read("registry/okui/components/field.tsx");
@@ -516,16 +517,14 @@ describe("registry item", () => {
   test("field depends on foundation, label and icon, and pins its packages", async () => {
     const registry = await Bun.file(join(root, "registry.json")).json();
     const item = registry.items.find((entry: { name: string }) => entry.name === "field");
-    expect(item.registryDependencies).toEqual(["@okui/foundation", "@okui/label", "@okui/icon"]);
+    expect(ownDependencies(item.registryDependencies)).toEqual([
+      "@okui/foundation",
+      "@okui/label",
+      "@okui/icon",
+    ]);
     expect(
       item.dependencies.map((dependency: string) => dependency.replace(/@[^@]+$/, "")),
-    ).toEqual([
-      "@ui-sdk/react",
-      "@ui-sdk/core",
-      "@hugeicons/core-free-icons",
-      "class-variance-authority",
-      "motion",
-    ]);
+    ).toEqual(["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "motion"]);
     expect(item.files.map((file: { target: string }) => file.target)).toEqual([
       "components/okui/field.tsx",
       "lib/okui/validity.ts",

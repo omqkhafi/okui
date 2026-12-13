@@ -4,6 +4,7 @@ import { availableParallelism } from "node:os";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
+import { iconFile, iconOfItem } from "../../app/_lib/icon-items";
 import { accentTokens } from "../../app/_lib/theme-gen";
 import { HOSTS, INITS, ITEMS, PROBES, type HostDef } from "./lib/hosts";
 import {
@@ -28,11 +29,24 @@ const work = process.env.OKUI_HOSTS_WORK ?? join(import.meta.dir, ".work");
 const only = process.env.OKUI_HOSTS_ONLY?.split(",");
 const selected = (defs: HostDef[]) => defs.filter((def) => !only || only.includes(def.name));
 
+const SHAPES: string[] = (
+  await Bun.file(join(repoRoot, "icons/source/categories.json")).json()
+).categories
+  .flatMap(
+    (category: { subcategories: { id: string; icons: string[] }[] }) => category.subcategories,
+  )
+  .find((sub: { id: string }) => sub.id === "shapes").icons;
+
 const registryJson = await Bun.file(join(repoRoot, "registry.json")).json();
-const targets = (name: string): string[] =>
-  registryJson.items
-    .find((item: { name: string }) => item.name === name)
-    .files?.map((f: { target: string }) => f.target) ?? [];
+// The files an item's own entry names, and the icon modules of the icon items it depends on.
+const targets = (name: string): string[] => {
+  const item = registryJson.items.find((entry: { name: string }) => entry.name === name);
+  const icons = ((item.registryDependencies ?? []) as string[]).flatMap((dependency) => {
+    const icon = iconOfItem(dependency.replace("@okui/", ""));
+    return icon ? [iconFile(icon).target] : [];
+  });
+  return [...(item.files?.map((f: { target: string }) => f.target) ?? []), ...icons];
+};
 // Items share a few lib files, so the same target is listed by more than one of them.
 const INSTALLED = [...new Set(ITEMS.flatMap(targets))];
 
@@ -88,6 +102,22 @@ for (const def of selected(HOSTS)) {
       expect((await report(def.name)).items.typecheck.code).toBe(0);
     });
 
+    test("a single icon and a subcategory install beside the components' icons", async () => {
+      const r = await report(def.name);
+      const { added, changed, removed } = diffSnapshots(r.theme.files, r.icons.files);
+      const wanted = ["anchor", ...SHAPES].map((icon) => `${r.host.src}${iconFile(icon).target}`);
+      const before = Object.keys(r.theme.files);
+      expect(added.filter((path) => path !== r.icons.probe).sort()).toEqual(
+        wanted.filter((path) => !before.includes(path)).sort(),
+      );
+      // An icon that was installed already is left as it is.
+      expect(before).toContain(`${r.host.src}${iconFile("chevron-left").target}`);
+      expect(changed).toEqual([]);
+      expect(removed).toEqual([]);
+      for (const path of wanted) expect(Object.keys(r.icons.files)).toContain(path);
+      expect(r.icons.typecheck.output).toBe("");
+    });
+
     test("explicit targets land in components/okui, lib/okui and hooks/okui, src-aware", async () => {
       const r = await report(def.name);
       const { added, removed } = diffSnapshots(r.baseline.files, r.items.files);
@@ -113,14 +143,16 @@ for (const def of selected(HOSTS)) {
       }
     });
 
-    test("only the hugeicons dependencies are added", async () => {
+    test("no icon library is added: the icons are files of the registry", async () => {
       const r = await report(def.name);
-      const pkg = JSON.parse(await Bun.file(join(r.host.dir, "package.json")).text());
+      // The stock project may bring a library of its own; the items add none.
       expect(
-        Object.keys(pkg.dependencies)
-          .filter((name) => name.startsWith("@hugeicons/"))
-          .sort(),
-      ).toEqual(["@hugeicons/core-free-icons", "@hugeicons/react"]);
+        r.items.dependencies.filter(
+          (name) =>
+            !r.baseline.dependencies.includes(name) &&
+            /hugeicons|lucide|remixicon|react-icons/.test(name),
+        ),
+      ).toEqual([]);
     });
 
     test("button installs against the host's own cn, with pinned dependencies", async () => {
@@ -546,14 +578,13 @@ for (const def of selected(PROBES)) {
 // give a new project, then two items, a build, and a second init with a preset of its own.
 for (const def of selected(INITS)) {
   describe(`init ${def.name}`, () => {
-    test("writes components.json with the @okui registry, Hugeicons and the project's own aliases", async () => {
+    test("writes components.json with the @okui registry and the project's own aliases", async () => {
       const r = await initReport(def.name);
       // The host with a base has run `shadcn init` already; the others have no components.json yet.
       expect(r.baseline["components.json"] === undefined).toBe(!def.base);
       expect(r.plain.init.code).toBe(0);
       const { config } = r.plain;
       expect(config.registries?.["@okui"]).toBe(registry.template);
-      expect(config.iconLibrary).toBe("hugeicons");
       expect(config.tailwind.baseColor).toBe("neutral");
       // The aliases are the CLI's own, read from tsconfig; the item sets none, because it cannot know
       // the prefix (`@/` or `~/`). Where files land is fixed by their targets, below.

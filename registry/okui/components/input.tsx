@@ -26,12 +26,6 @@
 "use client";
 
 import {
-  Cancel01Icon,
-  Link01Icon,
-  LinkSquare02Icon,
-  Search01Icon,
-} from "@hugeicons/core-free-icons";
-import {
   Autocomplete,
   AutocompleteContent,
   AutocompleteInput,
@@ -56,6 +50,10 @@ import { useMessages } from "@/hooks/okui/use-messages";
 import { BARE_CONTROL, CONTROL_SURFACE, GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
 import { useFeedback } from "@/lib/okui/feedback";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { ExternalLinkIcon } from "@/lib/okui/icons/external-link";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { SearchIcon } from "@/lib/okui/icons/search";
 import { useTextRules, type Characters, type Script } from "@/lib/okui/text-rules";
 import {
   completeUrl,
@@ -417,6 +415,10 @@ function suggestItem(look: FieldLook) {
   );
 }
 
+// The X some browsers draw in a search field is never shown: a clear button is asked for, with
+// `clearable` or `InputClear`, and then there is one, ours.
+const NO_NATIVE_CLEAR = "[&::-webkit-search-cancel-button]:appearance-none";
+
 // The classes of a field with its own edge: the surface, the size, the variant, the focus and the
 // width. An Input and the email field share them, so the two look the same.
 function fieldClass({
@@ -435,9 +437,7 @@ function fieldClass({
     VARIANT[variant],
     !focusRing && QUIET_FOCUS[variant],
     variant === "bare" && focusRing && BARE_RING,
-    // The X some browsers draw in a search field is never shown: a clear button is asked for with
-    // `clearable`, and then there is one, ours.
-    "[&::-webkit-search-cancel-button]:appearance-none",
+    NO_NATIVE_CLEAR,
   );
 }
 
@@ -613,8 +613,7 @@ function AdornedField({
   const given =
     icon === false
       ? null
-      : (icon ??
-        (isSearch ? <Icon icon={Search01Icon} /> : isUrl ? <Icon icon={Link01Icon} /> : null));
+      : (icon ?? (isSearch ? <Icon icon={SearchIcon} /> : isUrl ? <Icon icon={LinkIcon} /> : null));
   const shown = replace && hasPrefix ? null : given;
   // With no icon, a spinner has no room of its own until it runs: the field is as plain as one with
   // no `loading` at all, and when it starts the text moves over and the spinner fades in.
@@ -806,7 +805,7 @@ function AdornedField({
               )}
               onClick={() => emit("press", { source: "pointer" })}
             >
-              <Icon icon={LinkSquare02Icon} className="size-4" />
+              <Icon icon={ExternalLinkIcon} className="size-4" />
             </a>
           ) : null}
           {keyCap || clearable ? (
@@ -1052,6 +1051,7 @@ function InputGroupInput({
         BARE_CONTROL,
         "h-full px-2.5",
         TEXT,
+        NO_NATIVE_CLEAR,
         // The group carries the size, and the text inside follows it.
         "group-data-[size=xs]/input-group:md:text-xs group-data-[size=xl]/input-group:md:text-base group-data-[size=2xl]/input-group:text-lg group-data-[size=2xl]/input-group:md:text-lg",
         className,
@@ -1146,7 +1146,7 @@ function InputClear({
       }}
       {...props}
     >
-      {children ?? <Icon icon={Cancel01Icon} className="size-3.5" />}
+      {children ?? <Icon icon={CloseIcon} className="size-3.5" />}
     </InputClearPrimitive>
   );
 }
@@ -1289,7 +1289,7 @@ function SuggestField({
   const direction = directionOf(type, inputMode, autoComplete, alwaysLeft);
   const size = look.size ?? "default";
   const search = type === "search" && icon !== false;
-  const shown = icon === false ? null : (icon ?? (search ? <Icon icon={Search01Icon} /> : null));
+  const shown = icon === false ? null : (icon ?? (search ? <Icon icon={SearchIcon} /> : null));
   // The prediction is the rest of the first suggestion that starts with the text, as it is written
   // in the suggestion. It shows while the field has focus and the caret is at the end of the text.
   const [focused, setFocused] = React.useState(false);

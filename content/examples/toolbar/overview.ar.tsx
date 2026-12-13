@@ -1,17 +1,3 @@
-import {
-  LeftToRightListBulletIcon,
-  LeftToRightListNumberIcon,
-  Link01Icon,
-  RedoIcon,
-  TextAlignCenterIcon,
-  TextAlignEndIcon,
-  TextAlignStartIcon,
-  TextBoldIcon,
-  TextItalicIcon,
-  TextUnderlineIcon,
-  UndoIcon,
-} from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import {
   Toolbar,
@@ -20,12 +6,23 @@ import {
   ToolbarToggleGroup,
   ToolbarToggleItem,
 } from "@/components/okui/toolbar";
+import { AlignCenterIcon } from "@/lib/okui/icons/align-center";
+import { AlignLeftIcon } from "@/lib/okui/icons/align-left";
+import { AlignRightIcon } from "@/lib/okui/icons/align-right";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { ListIcon } from "@/lib/okui/icons/list";
+import { ListOrderedIcon } from "@/lib/okui/icons/list-ordered";
+import { RedoIcon } from "@/lib/okui/icons/redo";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
+import { TextUnderlineIcon } from "@/lib/okui/icons/text-underline";
+import { UndoIcon } from "@/lib/okui/icons/undo";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A text editor's bar. Tab enters it once and the arrow keys move along it, through the toggle groups
 // too: they add no tab stop of their own. Moving focus never presses a toggle; Space and Enter do.
 // Home and End jump to the ends, and `overflow="scroll"` keeps the bar on one line on a narrow screen.
-// Icons that draw a side (align to the start, a list) are turned over in RTL with `rtl:-scale-x-100`.
+// A list icon mirrors in RTL by itself; the align icons do not, so they are turned with `rtl:-scale-x-100`.
 export default function ToolbarOverviewExample() {
   const outcome = useOutcome(); // @outcome
   return (
@@ -69,13 +66,13 @@ export default function ToolbarOverviewExample() {
         onValueChange={(value) => outcome(value, "المحاذاة")} // @outcome
       >
         <ToolbarToggleItem value="start" aria-label="محاذاة إلى البداية">
-          <Icon icon={TextAlignStartIcon} className="rtl:-scale-x-100" />
+          <Icon icon={AlignLeftIcon} className="rtl:-scale-x-100" />
         </ToolbarToggleItem>
         <ToolbarToggleItem value="center" aria-label="محاذاة إلى الوسط">
-          <Icon icon={TextAlignCenterIcon} />
+          <Icon icon={AlignCenterIcon} />
         </ToolbarToggleItem>
         <ToolbarToggleItem value="end" aria-label="محاذاة إلى النهاية">
-          <Icon icon={TextAlignEndIcon} className="rtl:-scale-x-100" />
+          <Icon icon={AlignRightIcon} className="rtl:-scale-x-100" />
         </ToolbarToggleItem>
       </ToolbarToggleGroup>
       <ToolbarSeparator />
@@ -84,10 +81,10 @@ export default function ToolbarOverviewExample() {
         onValueChange={(value) => outcome(value, "القائمة")} // @outcome
       >
         <ToolbarToggleItem value="bulleted" aria-label="قائمة نقطية">
-          <Icon icon={LeftToRightListBulletIcon} className="rtl:-scale-x-100" />
+          <Icon icon={ListIcon} />
         </ToolbarToggleItem>
         <ToolbarToggleItem value="numbered" aria-label="قائمة مرقمة">
-          <Icon icon={LeftToRightListNumberIcon} className="rtl:-scale-x-100" />
+          <Icon icon={ListOrderedIcon} />
         </ToolbarToggleItem>
       </ToolbarToggleGroup>
       <ToolbarSeparator />
@@ -96,7 +93,7 @@ export default function ToolbarOverviewExample() {
         aria-label="إدراج رابط"
         onClick={() => outcome("link", "إجراء")} // @outcome
       >
-        <Icon icon={Link01Icon} />
+        <Icon icon={LinkIcon} />
       </ToolbarButton>
     </Toolbar>
   );

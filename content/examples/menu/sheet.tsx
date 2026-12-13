@@ -1,7 +1,5 @@
 "use client";
 
-import { Delete02Icon, Download01Icon, Link01Icon, Share08Icon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import {
@@ -15,6 +13,10 @@ import {
   MenuSubTrigger,
   MenuTrigger,
 } from "@/components/okui/menu";
+import { DownloadIcon } from "@/lib/okui/icons/download";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { ShareIcon } from "@/lib/okui/icons/share";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // `presentation="sheet"` slides the menu up from the bottom, with a handle, rows tall enough for a
@@ -32,20 +34,20 @@ export default function MenuSheetExample() {
       <MenuContent>
         <MenuItem value="share">
           <MenuItemIcon>
-            <Icon icon={Share08Icon} />
+            <Icon icon={ShareIcon} />
           </MenuItemIcon>
           Share
         </MenuItem>
         <MenuItem value="copy-link">
           <MenuItemIcon>
-            <Icon icon={Link01Icon} />
+            <Icon icon={LinkIcon} />
           </MenuItemIcon>
           Copy link
         </MenuItem>
         <MenuSub>
           <MenuSubTrigger>
             <MenuItemIcon>
-              <Icon icon={Download01Icon} />
+              <Icon icon={DownloadIcon} />
             </MenuItemIcon>
             Move to
           </MenuSubTrigger>
@@ -57,7 +59,7 @@ export default function MenuSheetExample() {
         <MenuSeparator />
         <MenuItem value="delete" destructive>
           <MenuItemIcon>
-            <Icon icon={Delete02Icon} />
+            <Icon icon={TrashIcon} />
           </MenuItemIcon>
           Delete
         </MenuItem>

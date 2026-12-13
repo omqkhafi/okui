@@ -1,0 +1,69 @@
+{
+  "name": "ai-summarize",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["ai", "summarize"], "ar": ["ذكاء اصطناعي", "تلخيص"] },
+  "ai": true,
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.72 8.24h13.76", "role": "out", "line": "M3.72 8.24L12.496 8.24" },
+          { "d": "M3.72 13.4h9.46M3.72 18.56h5.16", "role": "out", "sec": true }
+        ],
+        "lineOnly": true,
+        "cut": [18.5, 5.5, 5.85]
+      },
+      {
+        "layers": [
+          {
+            "d": "M18.5 1.75Q19.1 4.9 22.25 5.5Q19.1 6.1 18.5 9.25Q17.9 6.1 14.75 5.5Q17.9 4.9 18.5 1.75Z",
+            "role": "shape",
+            "sec": true,
+            "b1": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.72 8.24h13.76", "role": "out", "line": "M3.72 8.24L12.661 8.24" },
+          { "d": "M3.72 13.4h9.46M3.72 18.56h5.16", "role": "out", "sec": true }
+        ],
+        "lineOnly": true,
+        "cut": [18.5, 5.5, 5.7]
+      },
+      {
+        "layers": [
+          {
+            "d": "M18.5 1.9Q19.44 4.56 22.1 5.5Q19.44 6.44 18.5 9.1Q17.56 6.44 14.9 5.5Q17.56 4.56 18.5 1.9Z",
+            "role": "shape",
+            "sec": true,
+            "b1": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.72 8.24h13.76", "role": "out", "line": "M3.72 8.24L12.846 8.24" },
+          { "d": "M3.72 13.4h9.46M3.72 18.56h5.16", "role": "out", "sec": true }
+        ],
+        "lineOnly": true,
+        "cut": [18.25, 5.75, 5.2]
+      },
+      {
+        "layers": [
+          {
+            "d": "M18.25 2.65L19.4 4.6L21.35 5.75L19.4 6.9L18.25 8.85L17.1 6.9L15.15 5.75L17.1 4.6Z",
+            "role": "shape",
+            "sec": true,
+            "b1": true
+          }
+        ]
+      }
+    ]
+  }
+}

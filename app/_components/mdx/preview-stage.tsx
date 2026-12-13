@@ -2,13 +2,6 @@
 "use client";
 
 import {
-  ArrowDown01Icon,
-  ArrowShrink02Icon,
-  FullScreenIcon,
-  PaintBoardIcon,
-  RefreshIcon,
-} from "@hugeicons/core-free-icons";
-import {
   Fragment,
   useCallback,
   useEffect,
@@ -24,6 +17,11 @@ import { Toggle } from "@/components/okui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { FieldLookProvider } from "@/hooks/okui/use-field-look";
 
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
+import { MaximizeIcon } from "@/lib/okui/icons/maximize";
+import { MinimizeIcon } from "@/lib/okui/icons/minimize";
+import { PaletteIcon } from "@/lib/okui/icons/palette";
+import { RefreshIcon } from "@/lib/okui/icons/refresh";
 import { DURATION_MS, EASE_DRAWER } from "@/lib/okui/motion";
 
 import { DIRECTION, type Locale } from "../../_lib/locale";
@@ -88,7 +86,7 @@ function ColorsToggle({
           />
         }
       >
-        <Icon icon={PaintBoardIcon} size={18} />
+        <Icon icon={PaletteIcon} size={18} />
       </TooltipTrigger>
       <TooltipContent>{tip}</TooltipContent>
     </Tooltip>
@@ -312,7 +310,7 @@ export function PreviewStage({
               aria-haspopup="dialog"
               onClick={openFull}
             >
-              <Icon icon={FullScreenIcon} size={18} />
+              <Icon icon={MaximizeIcon} size={18} />
             </button>
           </div>
         </div>
@@ -374,7 +372,7 @@ export function PreviewStage({
               title={m.closeExample}
               onClick={() => void closeFull()}
             >
-              <Icon icon={ArrowShrink02Icon} size={18} />
+              <Icon icon={MinimizeIcon} size={18} />
             </button>
           </div>
         </dialog>
@@ -397,7 +395,7 @@ export function PreviewStage({
               title={codeOpen ? m.hideCode : m.showCode}
               onClick={() => setCodeOpen((value) => !value)}
             >
-              <Icon icon={ArrowDown01Icon} size={18} className="stage-outcome-chevron" />
+              <Icon icon={ChevronDownIcon} size={18} className="stage-outcome-chevron" />
             </button>
           </div>
           {code}
@@ -429,7 +427,7 @@ export function PreviewStage({
                 title={outcomeOpen ? m.hideOutcome : m.showOutcome}
                 onClick={() => setOutcomeOpen((value) => !value)}
               >
-                <Icon icon={ArrowDown01Icon} size={18} className="stage-outcome-chevron" />
+                <Icon icon={ChevronDownIcon} size={18} className="stage-outcome-chevron" />
               </button>
             </div>
             {outcomeOpen ? (

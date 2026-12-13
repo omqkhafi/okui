@@ -1,0 +1,42 @@
+{
+  "name": "gradient",
+  "category": "media",
+  "subcategory": "design-creative-tools",
+  "tags": { "en": ["gradient"], "ar": ["تدرج"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M8.5 3.5h7a5 5 0 0 1 5 5v7a5 5 0 0 1 -5 5h-7a5 5 0 0 1 -5 -5v-7a5 5 0 0 1 5 -5Z",
+            "role": "shape"
+          },
+          {
+            "d": "M8 3.5L8 20.5M12 3.5L12 20.5M15 3.5L15 20.5M17.5 4L17.5 20",
+            "role": "in",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M6 3.5h12a2.5 2.5 0 0 1 2.5 2.5v12a2.5 2.5 0 0 1 -2.5 2.5h-12a2.5 2.5 0 0 1 -2.5 -2.5v-12a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape"
+          },
+          { "d": "M8 3.5V20.5M12 3.5V20.5M15 3.5V20.5M17.5 3.5V20.5", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 3.5h17v17h-17Z", "role": "shape" },
+          { "d": "M8 3.5V20.5M12 3.5V20.5M15 3.5V20.5M17.5 3.5V20.5", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

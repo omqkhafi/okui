@@ -1,5 +1,3 @@
-import { FolderAddIcon } from "@hugeicons/core-free-icons";
-
 import {
   EmptyState,
   EmptyStateDescription,
@@ -7,6 +5,7 @@ import {
   EmptyStateTitle,
 } from "@/components/okui/empty-state";
 import { Icon } from "@/components/okui/icon";
+import { FolderAddIcon } from "@/lib/okui/icons/folder-add";
 
 // The media is a box with an icon in it, a circle, or nothing but what you put in it: an image or an
 // illustration, which sets its own size. It is decorative and hidden from assistive technology.

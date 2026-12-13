@@ -1,0 +1,44 @@
+{
+  "name": "law-book",
+  "category": "business",
+  "subcategory": "government-legal",
+  "tags": { "en": ["law", "book"], "ar": ["قانون", "كتاب"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M6.5 2.75h11a2 2 0 0 1 2 2v14.5a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-14.5a2 2 0 0 1 2 -2Z",
+            "role": "shape"
+          },
+          { "d": "M8 2.75v18.5", "role": "in", "sec": true },
+          { "d": "M11 7.5h5.5M11 10.5h3.5", "role": "in" },
+          { "d": "M12.5 15.5h2.5M13.75 15.5v-2M11.75 13.5h4", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5.4 2.75h13.2a0.9 0.9 0 0 1 0.9 0.9v16.7a0.9 0.9 0 0 1 -0.9 0.9h-13.2a0.9 0.9 0 0 1 -0.9 -0.9v-16.7a0.9 0.9 0 0 1 0.9 -0.9Z",
+            "role": "shape"
+          },
+          { "d": "M8 2.75v18.5", "role": "in", "sec": true },
+          { "d": "M11 7.5h5.5M11 10.5h3.5", "role": "in" },
+          { "d": "M12.5 15.5h2.5M13.75 15.5v-2M11.75 13.5h4", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.5 2.75h15v18.5h-15Z", "role": "shape" },
+          { "d": "M8 2.75v18.5", "role": "in", "sec": true },
+          { "d": "M11 7.5h5.5M11 10.5h3.5", "role": "in" },
+          { "d": "M12.5 15.5h2.5M13.75 15.5v-2M11.75 13.5h4", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

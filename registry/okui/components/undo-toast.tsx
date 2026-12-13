@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Alert02Icon, CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
 import { ariaKeyshortcuts, useShortcut, useShortcutHint } from "@ui-sdk/react/shortcuts";
 import * as React from "react";
 
@@ -19,6 +18,8 @@ import {
 } from "@/components/okui/toast";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useFeedback } from "@/lib/okui/feedback";
+import { AlertIcon } from "@/lib/okui/icons/alert";
+import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
 import {
   createUndoToast,
   progressRemaining,
@@ -171,9 +172,8 @@ function Face({
   if (phase === "undoing") {
     return <span className="ok-spinner [--ok-spinner-size:1.25rem]" />;
   }
-  if (phase === "undone")
-    return <Icon icon={CheckmarkCircle02Icon} className="size-5 text-success" />;
-  if (phase === "failed") return <Icon icon={Alert02Icon} className="size-5 text-destructive" />;
+  if (phase === "undone") return <Icon icon={CheckCircleIcon} className="size-5 text-success" />;
+  if (phase === "failed") return <Icon icon={AlertIcon} className="size-5 text-destructive" />;
   return (
     <span
       data-slot="undo-toast-ring"

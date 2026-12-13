@@ -1,8 +1,9 @@
-import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons";
-
 import { Button, ButtonGroup } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
+import { TextUnderlineIcon } from "@/lib/okui/icons/text-underline";
 
 const formats = [
   { icon: TextBoldIcon, label: "غامق" },

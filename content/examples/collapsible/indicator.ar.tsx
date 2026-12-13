@@ -1,7 +1,7 @@
-import { Add01Icon, MinusSignIcon } from "@hugeicons/core-free-icons";
-
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/okui/collapsible";
 import { Icon } from "@/components/okui/icon";
+import { AddIcon } from "@/lib/okui/icons/add";
+import { MinusIcon } from "@/lib/okui/icons/minus";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The chevron is the default. indicatorPosition moves it, indicator={false} removes it, and a node
@@ -31,12 +31,9 @@ export default function CollapsibleIndicatorExample() {
         <CollapsibleTrigger
           indicator={
             <>
+              <Icon icon={AddIcon} className="size-4 group-data-open/collapsible-trigger:hidden" />
               <Icon
-                icon={Add01Icon}
-                className="size-4 group-data-open/collapsible-trigger:hidden"
-              />
-              <Icon
-                icon={MinusSignIcon}
+                icon={MinusIcon}
                 className="hidden size-4 group-data-open/collapsible-trigger:block"
               />
             </>

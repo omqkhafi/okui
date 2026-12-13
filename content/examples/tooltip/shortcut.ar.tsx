@@ -1,6 +1,5 @@
 "use client";
 
-import { FloppyDiskIcon } from "@hugeicons/core-free-icons";
 import { registerShortcut } from "@ui-sdk/core/shortcuts";
 import * as React from "react";
 
@@ -12,6 +11,7 @@ import {
   TooltipShortcut,
   TooltipTrigger,
 } from "@/components/okui/tooltip";
+import { SaveIcon } from "@/lib/okui/icons/save";
 
 // The tooltip only shows the keys. Binding them is yours: `registerShortcut` here, or the shortcut
 // of a component that binds keys. `mod` is Command on Apple platforms and Control elsewhere.
@@ -25,7 +25,7 @@ export default function TooltipShortcutExample() {
         <TooltipTrigger
           render={<Button size="icon" variant="outline" onClick={() => setSaved(true)} />}
         >
-          <Icon icon={FloppyDiskIcon} />
+          <Icon icon={SaveIcon} />
         </TooltipTrigger>
         <TooltipContent>
           حفظ

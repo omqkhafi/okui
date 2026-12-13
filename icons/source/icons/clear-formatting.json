@@ -1,0 +1,35 @@
+{
+  "name": "clear-formatting",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["clear", "formatting"], "ar": ["مسح", "تنسيق"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 5h12M10 5v14.5", "role": "out", "sec": true },
+          { "d": "M15.5 15.5l5 5M20.5 15.5l-5 5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 5h12M10 5v14.5", "role": "out", "sec": true },
+          { "d": "M15.5 15.5l5 5M20.5 15.5l-5 5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 5h12M10 5v14.5", "role": "out", "sec": true },
+          { "d": "M15.5 15.5l5 5M20.5 15.5l-5 5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

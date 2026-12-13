@@ -1,0 +1,35 @@
+{
+  "name": "thermometer",
+  "category": "weather",
+  "subcategory": "weather",
+  "tags": { "en": ["thermometer"], "ar": ["ميزان حرارة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M10 4.5a2 2 0 0 1 4 0v9.3a4.25 4.25 0 1 1-4 0V4.5Z", "role": "shape" },
+          { "d": "M12 9v6", "role": "in", "sec": true },
+          { "d": "M10.4 17.25a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z", "role": "hole" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M10 4.5a2 2 0 0 1 4 0v9.3a4.25 4.25 0 1 1-4 0V4.5Z", "role": "shape" },
+          { "d": "M12 9v6", "role": "in", "sec": true },
+          { "d": "M10.4 17.25a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z", "role": "hole" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M10 4.5a2 2 0 0 1 4 0v9.3a4.25 4.25 0 1 1-4 0V4.5Z", "role": "shape" },
+          { "d": "M12 9v6", "role": "in", "sec": true },
+          { "d": "M10.4 17.25a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z", "role": "hole" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "wheelchair",
+  "category": "health",
+  "subcategory": "healthcare-medical",
+  "tags": { "en": ["wheelchair"], "ar": ["كرسي متحرك"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 15.5a5.25 5.25 0 1 0 10.5 0a5.25 5.25 0 1 0 -10.5 0Z",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M5.25 3.5H7.5V12H14l2.75 6.25h3", "role": "out" },
+          { "d": "M7.5 8h5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 15.5a5.25 5.25 0 1 0 10.5 0a5.25 5.25 0 1 0 -10.5 0Z",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M5.25 3.5H7.5V12H14l2.75 6.25h3", "role": "out" },
+          { "d": "M7.5 8h5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 15.5a5.25 5.25 0 1 0 10.5 0a5.25 5.25 0 1 0 -10.5 0Z",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M5.25 3.5H7.5V12H14l2.75 6.25h3", "role": "out" },
+          { "d": "M7.5 8h5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

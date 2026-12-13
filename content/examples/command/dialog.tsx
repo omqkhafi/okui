@@ -1,7 +1,5 @@
 "use client";
 
-import { Search01Icon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import {
   CommandDialog,
@@ -14,6 +12,7 @@ import {
   CommandShortcut,
 } from "@/components/okui/command";
 import { Icon } from "@/components/okui/icon";
+import { SearchIcon } from "@/lib/okui/icons/search";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 import { useShortcutHint } from "@ui-sdk/react/shortcuts";
 import * as React from "react";
@@ -28,7 +27,7 @@ export default function CommandDialogExample() {
   return (
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>
-        <Icon icon={Search01Icon} />
+        <Icon icon={SearchIcon} />
         Search
         <kbd className="ms-2 text-xs text-muted-foreground" dir="ltr">
           {hint.text}

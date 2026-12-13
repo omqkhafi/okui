@@ -1,0 +1,41 @@
+{
+  "name": "basket",
+  "category": "commerce",
+  "subcategory": "commerce",
+  "tags": { "en": ["basket"], "ar": ["سلة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7.5 9.5 10 4M16.5 9.5 14 4", "role": "out", "sec": true },
+          {
+            "d": "M3.44 11.87A2 2 0 0 1 5.41 9.5L18.59 9.5A2 2 0 0 1 20.56 11.87L19.3 18.62A2 2 0 0 1 17.34 20.25L6.66 20.25A2 2 0 0 1 4.7 18.62Z",
+            "role": "shape"
+          },
+          { "d": "M9 13v4M12 13v4M15 13v4", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7.5 9.5 10 4M16.5 9.5 14 4", "role": "out", "sec": true },
+          {
+            "d": "M3.2 10.56A0.9 0.9 0 0 1 4.08 9.5L19.92 9.5A0.9 0.9 0 0 1 20.8 10.56L19.14 19.51A0.9 0.9 0 0 1 18.25 20.25L5.75 20.25A0.9 0.9 0 0 1 4.86 19.51Z",
+            "role": "shape"
+          },
+          { "d": "M9 13v4M12 13v4M15 13v4", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7.5 9.5 10 4M16.5 9.5 14 4", "role": "out", "sec": true },
+          { "d": "M3 9.5L21 9.5L19 20.25L5 20.25Z", "role": "shape" },
+          { "d": "M9 13v4M12 13v4M15 13v4", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

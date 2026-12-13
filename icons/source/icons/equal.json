@@ -1,0 +1,26 @@
+{
+  "name": "equal",
+  "category": "education",
+  "subcategory": "science-lab-math",
+  "tags": { "en": ["equal"], "ar": ["يساوي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M5 9h14M5 15h14", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M5 9h14M5 15h14", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M5 9h14M5 15h14", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

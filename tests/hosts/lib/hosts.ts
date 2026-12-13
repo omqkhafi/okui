@@ -159,11 +159,37 @@ export const ITEMS = [
   "kbd",
   "toast",
   "undo-toast",
+  "code-block",
   "announcement-bar",
   "marquee",
   "drawer",
   "sounds",
 ] as const;
+
+// Icon items are built from icons/source (scripts/icons-registry.ts): one that no component brings, a
+// whole subcategory, and one the components have installed already, which must be left as it is.
+export const ICON_ITEMS = ["icon-anchor", "icons-shapes", "icon-chevron-left"] as const;
+
+// A page that draws what ICON_ITEMS installed, for the typecheck.
+export async function writeIconProbe(h: Host): Promise<string> {
+  const rel = `${h.src}app/okui-icons/page.tsx`;
+  const source = `import { Icon } from "${h.alias}components/okui/icon";
+import { AnchorIcon } from "${h.alias}lib/okui/icons/anchor";
+import { PentagonIcon } from "${h.alias}lib/okui/icons/pentagon";
+
+export default function Page() {
+  return (
+    <main>
+      <Icon icon={AnchorIcon} />
+      <Icon icon={PentagonIcon} />
+    </main>
+  );
+}
+`;
+  await mkdir(join(h.dir, `${h.src}app/okui-icons`), { recursive: true });
+  await writeFile(join(h.dir, rel), source);
+  return rel;
+}
 
 // Field is installed before Input and Textarea, to show it needs neither and that they can be
 // installed after it.
@@ -314,7 +340,7 @@ export async function writeProbePage(h: Host, stage: "field" | "full" = "full"):
   if (stage === "field") return writeFieldProbe(h, rel);
   const source = `"use client";
 
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
+import { ChevronLeftIcon } from "${h.alias}lib/okui/icons/chevron-left";
 
 import { Button, ButtonGroup, ButtonGroupSeparator } from "${h.alias}components/okui/button";
 import { Icon } from "${h.alias}components/okui/icon";
@@ -397,11 +423,11 @@ function Probe() {
         className="ok-press ok-focus-ring ok-hover ok-text"
         onClick={() => emit("press", { source: "pointer" })}
       >
-        <Icon icon={ArrowLeft01Icon} aria-label={messages.done} />
+        <Icon icon={ChevronLeftIcon} aria-label={messages.done} />
       </button>
       <ButtonGroup aria-label="Probe actions">
         <Button variant="outline" ripple onClick={() => new Promise<void>((done) => done())}>
-          <Icon icon={ArrowLeft01Icon} data-icon="inline-start" />
+          <Icon icon={ChevronLeftIcon} data-icon="inline-start" />
           Back
         </Button>
         <ButtonGroupSeparator />

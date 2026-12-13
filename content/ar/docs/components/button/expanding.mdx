@@ -39,19 +39,19 @@ import { Icon } from "@/components/okui/icon";
   aria-label="Message actions"
   defaultExpanded="reply"
   items={[
-    { id: "reply", label: "Reply", icon: <Icon icon={ArrowTurnBackwardIcon} /> },
+    { id: "reply", label: "Reply", icon: <Icon icon={ReplyIcon} /> },
     {
       id: "archive",
       label: "Archive",
       doneLabel: "Archived",
-      icon: <Icon icon={Archive02Icon} />,
+      icon: <Icon icon={ArchiveIcon} />,
       onSelect: () => archive(message.id),
     },
     {
       id: "delete",
       label: "Delete",
       tone: "danger",
-      icon: <Icon icon={Delete02Icon} />,
+      icon: <Icon icon={TrashIcon} />,
       onSelect: () => remove(message.id),
     },
   ]}
@@ -98,7 +98,7 @@ import { Icon } from "@/components/okui/icon";
 | ----------- | --------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------- |
 | `id`        | `string`                                            | لا شيء      | يسمّي الإجراء في `onAction` و`onExpandedChange` و`defaultExpanded`.                       |
 | `label`     | `string`                                            | لا شيء      | تظهر حين يُفتح الزر، وهي دائمًا اسمه المتاح للتقنيات المساعدة.                             |
-| `icon`      | `ReactNode`                                         | لا شيء      | الأيقونة: `Icon` تحمل أيقونة من Hugeicons، مثل `Archive02Icon`.                          |
+| `icon`      | `ReactNode`                                         | لا شيء      | الأيقونة: `Icon` تحمل أيقونة من OKUI، مثل `ArchiveIcon`.                                 |
 | `onSelect`  | `() => void \| boolean \| Promise<void \| boolean>` | لا شيء      | ينفّذ الإجراء. أرجع `false`، أو ارفض، لتقول إنه لم يحدث. وأرجع وعدًا ليبقى الزر مشغولًا.    |
 | `doneLabel` | `string`                                            | لا شيء      | بعد `onSelect` ناجحة تصبح الأيقونة علامة صح وتصبح التسمية هذه الكلمة، مثل «تمت الأرشفة». |
 | `tone`      | `"neutral" \| "danger"`                             | `"neutral"` | `danger` ملوّن ويحمل `data-agent-confirm`.                                                |

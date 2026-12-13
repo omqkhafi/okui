@@ -261,7 +261,16 @@
       color-mix(in oklab, var(--ok-lit-glow) calc(var(--ok-lit-top-a) * 0.6), transparent);
   }
 
+  /* The family an OKUI icon draws in when it is not given one: the shape presets set it and children
+     inherit it, so the nearest data-ok-shape decides, in server HTML too. */
+  [data-ok-shape] {
+    --ok-icon-rounded: inline;
+    --ok-icon-sharp: none;
+  }
+
   [data-ok-shape="sharp"] {
+    --ok-icon-rounded: none;
+    --ok-icon-sharp: inline;
     --ok-radius-control: 0;
     --ok-radius-surface: 0;
     --ok-radius-badge: 0;
@@ -276,6 +285,8 @@
   }
 
   [data-ok-shape="rounded"] {
+    --ok-icon-rounded: inline;
+    --ok-icon-sharp: none;
     --ok-radius-control: var(--ok-radius);
     --ok-radius-surface: var(--ok-radius);
     --ok-radius-badge: calc(var(--ok-radius) / 2);
@@ -290,6 +301,8 @@
   }
 
   [data-ok-shape="pill"] {
+    --ok-icon-rounded: inline;
+    --ok-icon-sharp: none;
     --ok-radius-control: var(--ok-radius-full);
     --ok-radius-surface: calc(var(--ok-radius) * 2);
     --ok-radius-badge: var(--ok-radius-full);
@@ -308,7 +321,33 @@
     transform-origin: center;
   }
 
-  [data-ok-icon] :where(path, circle, ellipse, rect, line, polyline, polygon) {
+  /* A menu or list part that mirrors its icon has turned it once already. */
+  [data-mirror] [data-ok-mirror] {
+    scale: none;
+  }
+
+  /* The paths of an OKUI icon inherit this; its heavier lines say their own multiple of it. */
+  [data-ok-icon] {
+    stroke-width: var(--ok-icon-stroke);
+  }
+
+  /* An element of your own inside Icon: it fills the box Icon draws, whatever size it asks for, and
+     the box alone is turned or spaced by the classes a component puts on an icon. It takes the
+     stroke and never a stroke color, so a fill-based drawing stays as it is. */
+  [data-ok-element] > svg {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    rotate: none !important;
+    translate: none !important;
+  }
+
+  [data-ok-element] > svg:not([data-ok-mirror]) {
+    scale: none !important;
+  }
+
+  [data-ok-element] > svg,
+  [data-ok-element] > svg :where(path, circle, ellipse, rect, line, polyline, polygon) {
     stroke-width: var(--ok-icon-stroke);
   }
 

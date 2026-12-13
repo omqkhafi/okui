@@ -1,0 +1,38 @@
+{
+  "name": "curtain",
+  "category": "events",
+  "subcategory": "events-ticketing",
+  "tags": { "en": ["curtain"], "ar": ["ستارة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2.75 4h18.5", "role": "out" },
+          { "d": "M4.5 4H11c0 5.5-2 9.25-5 11v5.5H4.5Z", "role": "shape" },
+          { "d": "M19.5 4H13c0 5.5 2 9.25 5 11v5.5h1.5Z", "role": "shape" },
+          { "d": "M8 20.5h8", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2.75 4h18.5", "role": "out" },
+          { "d": "M4.5 4H11c0 5.5-2 9.25-5 11v5.5H4.5Z", "role": "shape" },
+          { "d": "M19.5 4H13c0 5.5 2 9.25 5 11v5.5h1.5Z", "role": "shape" },
+          { "d": "M8 20.5h8", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 4h18.5", "role": "out" },
+          { "d": "M4.5 4H11c0 5.5-2 9.25-5 11v5.5H4.5Z", "role": "shape" },
+          { "d": "M19.5 4H13c0 5.5 2 9.25 5 11v5.5h1.5Z", "role": "shape" },
+          { "d": "M8 20.5h8", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

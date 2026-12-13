@@ -1,0 +1,35 @@
+{
+  "name": "fan",
+  "category": "industry",
+  "subcategory": "energy-utilities",
+  "tags": { "en": ["fan"], "ar": ["مروحة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4.25 10.5a7.75 7.75 0 1 0 15.5 0a7.75 7.75 0 1 0 -15.5 0Z", "role": "shape" },
+          { "d": "M12 10.5L12 5.25M12 10.5L16.5 13M12 10.5L7.5 13", "role": "in" },
+          { "d": "M12 18.25v2.5M8 20.75h8", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4.25 10.5a7.75 7.75 0 1 0 15.5 0a7.75 7.75 0 1 0 -15.5 0Z", "role": "shape" },
+          { "d": "M12 10.5L12 5.25M12 10.5L16.5 13M12 10.5L7.5 13", "role": "in" },
+          { "d": "M12 18.25v2.5M8 20.75h8", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.25 10.5a7.75 7.75 0 1 0 15.5 0a7.75 7.75 0 1 0 -15.5 0Z", "role": "shape" },
+          { "d": "M12 10.5L12 5.25M12 10.5L16.5 13M12 10.5L7.5 13", "role": "in" },
+          { "d": "M12 18.25v2.5M8 20.75h8", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

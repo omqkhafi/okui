@@ -19,7 +19,7 @@ related:
 
 تأخذ لوحة التوقيع توقيعًا مرسومًا باليد: عقدًا أو استلام شحنة أو نموذج موافقة. الخط مكوّن من نقاط تسجّلها اللوحة مع وقتها وضغطها، فيثخن حيث تبطئ اليد ويتبع ضغط القلم، ويمكن حفظ الخطوط وإعادة رسمها وتصديرها بصيغة JSON أو SVG أو PNG. وعندما لا يلزم توقيع مرسوم يكون الاسم المكتوب في [Input](/docs/components/input) أبسط ويصل إلى عدد أكبر من الناس، ولأخذ صورة موجودة عند الشخص مثل مسح ضوئي استعمل [Image Cropper](/docs/components/image-cropper) أو حقل ملف.
 
-يثبّت تثبيت Signature Pad معه Foundation وIcon وButton وInput وToggle ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`@hugeicons/core-free-icons`. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. والعنصر ملفان: `signature-pad.tsx` وفيه `SignaturePad` و`createSignaturePadController`، و`lib/okui/signature.ts` وفيه الحساب والتصدير ولا يحوي React.
+يثبّت تثبيت Signature Pad معه Foundation وIcon وButton وInput وToggle ويضيف `@ui-sdk/react` و`@ui-sdk/core`. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. والعنصر ملفان: `signature-pad.tsx` وفيه `SignaturePad` و`createSignaturePadController`، و`lib/okui/signature.ts` وفيه الحساب والتصدير ولا يحوي React.
 
 <Callout type="note" title="المتطلبات">
   يجب أن يكون سجل `@okui` في `components.json`، كما تبيّن صفحة التثبيت.

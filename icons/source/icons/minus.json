@@ -1,0 +1,26 @@
+{
+  "name": "minus",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["minus"], "ar": ["ناقص", "طرح"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M4.5 12h15", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M4.5 12h15", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M4.5 12h15", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

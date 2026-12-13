@@ -1,12 +1,9 @@
-import {
-  Calendar03Icon,
-  File01Icon,
-  PackageDeliveredIcon,
-  SecurityCheckIcon,
-} from "@hugeicons/core-free-icons";
-
 import { Accordion } from "@/components/okui/accordion";
 import { Icon } from "@/components/okui/icon";
+import { CalendarIcon } from "@/lib/okui/icons/calendar";
+import { FileIcon } from "@/lib/okui/icons/file";
+import { PackageCheckIcon } from "@/lib/okui/icons/package-check";
+import { ShieldCheckIcon } from "@/lib/okui/icons/shield-check";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The weighted, bouncy list: one section open at a time, a card for each, the open one filled, and a
@@ -24,25 +21,25 @@ export default function AccordionBouncyExample() {
       items={[
         {
           value: "brief",
-          icon: <Icon icon={File01Icon} />,
+          icon: <Icon icon={FileIcon} />,
           title: "ملخص الإصدار",
           content: "اجمع ملاحظات الإطلاق والمسؤولين والمخاطر في تسليم واحد قبل فتح نافذة الإصدار.",
         },
         {
           value: "launch",
-          icon: <Icon icon={SecurityCheckIcon} />,
+          icon: <Icon icon={ShieldCheckIcon} />,
           title: "قائمة الإطلاق",
           content: "تحقق من النص والروابط والتحليلات وخطوات التراجع والموافقات الأخيرة.",
         },
         {
           value: "calendar",
-          icon: <Icon icon={Calendar03Icon} />,
+          icon: <Icon icon={CalendarIcon} />,
           title: "جدول الطرح",
           content: "خطط للإعلانات وفحوص التجهيز وفترات الهدوء على جدول واحد.",
         },
         {
           value: "ship",
-          icon: <Icon icon={PackageDeliveredIcon} />,
+          icon: <Icon icon={PackageCheckIcon} />,
           title: "شحن النسخة",
           content: "تتبّع النسخة وحالة النشر والموافقة النهائية.",
         },

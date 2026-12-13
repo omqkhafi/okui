@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: Apache-2.0
+import { preload } from "react-dom";
+
+import { getPage } from "../../_lib/content";
+import { readIconCategories } from "../../_lib/icon-set";
+import { iconCount } from "../../_lib/icons-view";
+import { pageJsonLd } from "../../_lib/jsonld";
+import type { Locale } from "../../_lib/locale";
+import { siteMessages } from "../../_lib/messages";
+import { appPageMetadata } from "../../_lib/routes";
+import { JsonLd } from "../json-ld";
+import { SiteFrame } from "../layout/site-frame";
+import { IconsApp } from "./icons-app";
+
+/**
+ * Icons is a page of its own, outside the docs, but its words live in content/<locale>/icons.mdx so
+ * every generator that lists pages lists it. It draws the set and nothing under it: installing is
+ * written in Foundation, Icons, and the body of the file only points there for a Markdown reader.
+ */
+export const iconsMetadata = (locale: Locale) => appPageMetadata(locale, "icons");
+
+export function IconsPage({ locale }: { locale: Locale }) {
+  const page = getPage(locale, ["icons"]);
+  if (!page) return null;
+  // The set is one static file the page asks for at once: no drawing is in its scripts.
+  preload("/icons.json", { as: "fetch", crossOrigin: "anonymous" });
+  const categories = readIconCategories();
+  return (
+    <SiteFrame locale={locale} current={page.path}>
+      <JsonLd data={pageJsonLd(page)} />
+      <div className="icons-page">
+        {/* The page starts at its controls: the title is for screen readers and search engines. */}
+        <h1 className="sr-only">{page.title}</h1>
+        <IconsApp
+          locale={locale}
+          m={siteMessages[locale].iconsPage}
+          categories={categories.map(({ id, name }) => ({ id, name }))}
+          total={iconCount(categories)}
+        />
+      </div>
+    </SiteFrame>
+  );
+}

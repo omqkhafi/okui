@@ -18,7 +18,7 @@ related:
 
 A Rating collects a score, such as how a stay went, or shows one, such as the average of a product. Each star is a radio, so the row works like a radio group: one value, one tab stop, and the arrow keys change the score. With `readOnly` it shows any score, like 3.7, as stars filled to that share. For a number the person types or drags along a scale, use a [Slider](/docs/components/slider); for a reading within a range that is not a score, a [Meter](/docs/components/meter).
 
-Installing Rating also installs Foundation and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `@hugeicons/core-free-icons` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `rating.tsx`, with `Rating` and `RatingItem`.
+Installing Rating also installs Foundation and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `rating.tsx`, with `Rating` and `RatingItem`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.
@@ -61,7 +61,7 @@ The props of Rating. It also takes the options of the UI SDK rating.
 | `loop`          | `boolean`                                              | `false`        | Whether the arrow keys wrap from the last star to the first.                                                                             |
 | `size`          | `"sm" \| "default" \| "lg"`                            | `"default"`    | How big a star is: 16, 24 or 32 px. A press area of at least 24 px stays around it, and 44 px on a touch screen.                         |
 | `tone`          | `"default" \| "warning" \| "success" \| "destructive"` | `"default"`    | The color of a filled star.                                                                                                              |
-| `icon`          | `IconSvgElement \| (index, max) => IconSvgElement`     | star           | The icon of every star, or a function of a star's place (from 1) that returns one.                                                       |
+| `icon`          | `IconSource     \| (index, max) => IconSource    `     | star           | The icon of every star, or a function of a star's place (from 1) that returns one.                                                       |
 | `solid`         | `boolean`                                              | `true`         | Fills the shape of the icon when it is covered. Turn it off for an icon made of lines, such as a face.                                   |
 | `showValue`     | `boolean \| "max"`                                     | `false`        | Writes the score beside the stars: `true` for "4.5", `"max"` for "4.5 of 5". It is for the eyes, and hidden from a screen reader.        |
 | `count`         | `number`                                               | none           | The number of ratings the score comes from, written beside the stars as "1,284 ratings", with the plural of the page's language.         |
@@ -84,7 +84,7 @@ One star. `Rating` renders it once for every star by itself.
 
 | Prop        | Type                                               | Default      | Description                                                                                                                   |
 | ----------- | -------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `icon`      | `IconSvgElement \| (index, max) => IconSvgElement` | the rating's | The icon of this rating's stars.                                                                                              |
+| `icon`      | `IconSource     \| (index, max) => IconSource    ` | the rating's | The icon of this rating's stars.                                                                                              |
 | `solid`     | `boolean`                                          | the rating's | Fills the shape of the icon when it is covered.                                                                               |
 | `children`  | `ReactNode \| (state) => ReactNode`                | the icon     | Draws the star yourself. The state is `index` (from 1), `fill` (0 to 1), `checked`, `highlighted`, `disabled` and `readOnly`. |
 | `className` | `string`                                           | none         | Added to the star's press area.                                                                                               |
@@ -167,7 +167,7 @@ A color of your own is a token on the root: `--ok-rating-fill` for a filled star
 
 ### One icon {/* #icons-one */}
 
-`icon` takes any Hugeicons icon, from `@hugeicons/core-free-icons`. It fills the shape when a star is covered; an icon that reads better as an outline sets `solid` off, and a covered star then changes color.
+`icon` takes any OKUI icon, or an element of [another library](/docs/components/icon#custom). It fills the shape when a star is covered; an icon that reads better as an outline sets `solid` off, and a covered star then changes color.
 
 <ComponentPreview name="rating/icons" />
 
@@ -268,7 +268,7 @@ Set `step={0.5}`. A press on the first half of a star picks the half score, and 
 
 ### Can I use something other than stars? {/* #faq-4 */}
 
-Yes. Pass any Hugeicons icon as `icon`, a function of a star's place to give each star its own, or a function as `children` to draw the stars yourself. Rename the spoken unit with `getValueLabel`.
+Yes. Pass any OKUI icon as `icon`, a function of a star's place to give each star its own, or a function as `children` to draw the stars yourself. Rename the spoken unit with `getValueLabel`.
 
 ### How do I know what the pointer is previewing? {/* #faq-5 */}
 

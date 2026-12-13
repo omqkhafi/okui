@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Add01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { useAsyncOptions } from "@ui-sdk/react/async-options";
 import {
   Combobox as ComboboxPrimitive,
@@ -30,6 +29,8 @@ import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, type FieldSize } from "@/lib/okui/date-field";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
+import { AddIcon } from "@/lib/okui/icons/add";
+import { CloseIcon } from "@/lib/okui/icons/close";
 import { squareButtonStyle } from "@/lib/okui/inset";
 import { useFeedback } from "@/lib/okui/feedback";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
@@ -716,7 +717,7 @@ function TagInput<T extends TagValue = string>({
             )
           }
         >
-          <Icon icon={Cancel01Icon} className="size-3.5" />
+          <Icon icon={CloseIcon} className="size-3.5" />
         </ComboboxClear>
       ) : null}
       {endContent}
@@ -861,7 +862,7 @@ function TagInput<T extends TagValue = string>({
                       style={{ borderRadius: removeRadius(size) }}
                       className={cn(CHIP_REMOVE, REMOVE_SIZE[size])}
                     >
-                      <Icon icon={Cancel01Icon} className="size-3" />
+                      <Icon icon={CloseIcon} className="size-3" />
                     </ComboboxChipRemove>
                   )}
                 </ComboboxChip>
@@ -951,7 +952,7 @@ function TagInput<T extends TagValue = string>({
                   >
                     {(createState: { query: string }) => (
                       <>
-                        <Icon icon={Add01Icon} className="size-4 shrink-0 text-muted-foreground" />
+                        <Icon icon={AddIcon} className="size-4 shrink-0 text-muted-foreground" />
                         <span className="min-w-0 flex-1 truncate">
                           {fill(messages.tagCreate, { label: show(createState.query.trim()) })}
                         </span>

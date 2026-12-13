@@ -1,11 +1,12 @@
 "use client";
 
-import { Cancel01Icon, HelpCircleIcon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Float } from "@/components/okui/float";
 import { Icon } from "@/components/okui/icon";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { HelpCircleIcon } from "@/lib/okui/icons/help-circle";
 
 // A launcher and the panel it opens, in one float.
 export default function FloatPanelExample() {
@@ -41,7 +42,7 @@ export default function FloatPanelExample() {
           aria-controls="float-help"
           onClick={() => setOpen((value) => !value)}
         >
-          <Icon icon={open ? Cancel01Icon : HelpCircleIcon} />
+          <Icon icon={open ? CloseIcon : HelpCircleIcon} />
         </Button>
       </Float>
     </div>

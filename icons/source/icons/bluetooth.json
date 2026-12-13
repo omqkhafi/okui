@@ -1,0 +1,26 @@
+{
+  "name": "bluetooth",
+  "category": "devices",
+  "subcategory": "devices",
+  "tags": { "en": ["bluetooth"], "ar": ["بلوتوث"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M7 7.5l10 9-5 4.5V3l5 4.5-10 9", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M7 7.5l10 9-5 4.5V3l5 4.5-10 9", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M7 7.5l10 9-5 4.5V3l5 4.5-10 9", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

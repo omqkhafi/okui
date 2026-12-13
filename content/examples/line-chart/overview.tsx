@@ -1,14 +1,11 @@
-import {
-  Flag01Icon,
-  Megaphone01Icon,
-  Notification03Icon,
-  Rocket01Icon,
-} from "@hugeicons/core-free-icons";
-
 import { ChartTooltip, Grid, Legend, XAxis } from "@/components/okui/chart";
 import { ChartMarkers } from "@/components/okui/chart-annotations";
 import { Icon } from "@/components/okui/icon";
 import { Line, LineChart } from "@/components/okui/line-chart";
+import { BellRingIcon } from "@/lib/okui/icons/bell-ring";
+import { FlagIcon } from "@/lib/okui/icons/flag";
+import { MegaphoneIcon } from "@/lib/okui/icons/megaphone";
+import { RocketIcon } from "@/lib/okui/icons/rocket";
 
 const days = Array.from({ length: 60 }, (_, index) => ({
   date: new Date(Date.UTC(2026, 0, 1 + index)),
@@ -21,26 +18,26 @@ const days = Array.from({ length: 60 }, (_, index) => ({
 const markers = [
   {
     date: new Date(Date.UTC(2026, 0, 12)),
-    icon: <Icon icon={Rocket01Icon} />,
+    icon: <Icon icon={RocketIcon} />,
     title: "Release",
     description: "Version 2 shipped.",
   },
   {
     date: new Date(Date.UTC(2026, 0, 27)),
-    icon: <Icon icon={Megaphone01Icon} />,
+    icon: <Icon icon={MegaphoneIcon} />,
     title: "Campaign",
     description: "Spring campaign, three channels.",
     count: 3,
   },
   {
     date: new Date(Date.UTC(2026, 1, 14)),
-    icon: <Icon icon={Flag01Icon} />,
+    icon: <Icon icon={FlagIcon} />,
     title: "Milestone",
     description: "Fifty thousand visits in a week.",
   },
   {
     date: new Date(Date.UTC(2026, 1, 25)),
-    icon: <Icon icon={Notification03Icon} />,
+    icon: <Icon icon={BellRingIcon} />,
     title: "Press",
     description: "Two articles went live.",
     count: 2,

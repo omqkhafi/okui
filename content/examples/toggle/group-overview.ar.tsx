@@ -1,7 +1,8 @@
-import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
+import { TextUnderlineIcon } from "@/lib/okui/icons/text-underline";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // One tab stop. Left and Right move focus without pressing, and swap in RTL.

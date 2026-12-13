@@ -1,0 +1,38 @@
+{
+  "name": "more-horizontal",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["more", "horizontal"], "ar": ["المزيد", "أفقي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.9 12a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z", "role": "out", "sec": true },
+          { "d": "M10.9 12a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z", "role": "out" },
+          { "d": "M17.9 12a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.9 12a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z", "role": "out", "sec": true },
+          { "d": "M10.9 12a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z", "role": "out" },
+          { "d": "M17.9 12a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.9 12a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z", "role": "out", "sec": true },
+          { "d": "M10.9 12a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z", "role": "out" },
+          { "d": "M17.9 12a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

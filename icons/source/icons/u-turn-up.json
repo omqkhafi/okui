@@ -1,0 +1,43 @@
+{
+  "name": "u-turn-up",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["turn", "up"], "ar": ["انعطاف", "أعلى"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M15 4.5L15 14.5A5.25 5.25 0 0 1 9.75 19.75L9.75 19.75A5.25 5.25 0 0 1 4.5 14.5L4.5 8",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M19.5 8L15 3.5L10.5 8", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M15 4.5L15 17.39A2.36 2.36 0 0 1 12.64 19.75L6.86 19.75A2.36 2.36 0 0 1 4.5 17.39L4.5 8",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M19.5 8L15 3.5L10.5 8", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M15 4.5L15 19.75L4.5 19.75L4.5 8", "role": "out", "sec": true },
+          { "d": "M19.5 8L15 3.5L10.5 8", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

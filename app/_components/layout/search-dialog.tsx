@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Search01Icon } from "@hugeicons/core-free-icons";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { SearchIcon } from "@/lib/okui/icons/search";
 
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
@@ -114,7 +114,7 @@ export function SearchDialog({
     >
       <div className="palette-box">
         <div className="palette-field">
-          <Icon icon={Search01Icon} />
+          <Icon icon={SearchIcon} />
           <input
             ref={input}
             type="search"

@@ -1,0 +1,38 @@
+{
+  "name": "code",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["code"], "ar": ["كود", "برمجة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8.5 7L3.5 12L8.5 17", "role": "out" },
+          { "d": "M15.5 7L20.5 12L15.5 17", "role": "out" },
+          { "d": "M13.5 5l-3 14", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8.5 7L3.5 12L8.5 17", "role": "out" },
+          { "d": "M15.5 7L20.5 12L15.5 17", "role": "out" },
+          { "d": "M13.5 5l-3 14", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8.5 7L3.5 12L8.5 17", "role": "out" },
+          { "d": "M15.5 7L20.5 12L15.5 17", "role": "out" },
+          { "d": "M13.5 5l-3 14", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

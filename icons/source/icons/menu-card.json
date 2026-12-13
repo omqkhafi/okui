@@ -1,0 +1,44 @@
+{
+  "name": "menu-card",
+  "category": "food",
+  "subcategory": "food-restaurant",
+  "tags": { "en": ["menu", "card"], "ar": ["قائمة", "بطاقة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M6.75 2.75h10.5a2 2 0 0 1 2 2v14.5a2 2 0 0 1 -2 2h-10.5a2 2 0 0 1 -2 -2v-14.5a2 2 0 0 1 2 -2Z",
+            "role": "shape"
+          },
+          { "d": "M9 6.5h6", "role": "in" },
+          { "d": "M8 11h5M8 14.5h5M8 18h5", "role": "in", "sec": true },
+          { "d": "M16 11h.01M16 14.5h.01M16 18h.01", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M5.65 2.75h12.7a0.9 0.9 0 0 1 0.9 0.9v16.7a0.9 0.9 0 0 1 -0.9 0.9h-12.7a0.9 0.9 0 0 1 -0.9 -0.9v-16.7a0.9 0.9 0 0 1 0.9 -0.9Z",
+            "role": "shape"
+          },
+          { "d": "M9 6.5h6", "role": "in" },
+          { "d": "M8 11h5M8 14.5h5M8 18h5", "role": "in", "sec": true },
+          { "d": "M16 11h.01M16 14.5h.01M16 18h.01", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.75 2.75h14.5v18.5h-14.5Z", "role": "shape" },
+          { "d": "M9 6.5h6", "role": "in" },
+          { "d": "M8 11h5M8 14.5h5M8 18h5", "role": "in", "sec": true },
+          { "d": "M16 11h.01M16 14.5h.01M16 18h.01", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

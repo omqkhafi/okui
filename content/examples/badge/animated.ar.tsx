@@ -1,11 +1,12 @@
 "use client";
 
-import { Alert02Icon, CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { AlertIcon } from "@/lib/okui/icons/alert";
+import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
 
 type Step = "idle" | "loading" | "success" | "error";
 
@@ -35,9 +36,9 @@ export default function BadgeAnimatedExample() {
         {step === "loading" ? (
           <span aria-hidden="true" className="ok-spinner" data-icon="inline-start" />
         ) : step === "success" ? (
-          <Icon icon={CheckmarkCircle02Icon} data-icon="inline-start" />
+          <Icon icon={CheckCircleIcon} data-icon="inline-start" />
         ) : step === "error" ? (
-          <Icon icon={Alert02Icon} data-icon="inline-start" />
+          <Icon icon={AlertIcon} data-icon="inline-start" />
         ) : null}
         {LABEL[step]}
       </Badge>

@@ -1,0 +1,32 @@
+{
+  "name": "magnet",
+  "category": "education",
+  "subcategory": "science-lab-math",
+  "tags": { "en": ["magnet"], "ar": ["مغناطيس"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M5 3.5h4.5V12a2.5 2.5 0 0 0 5 0V3.5H19V12a7 7 0 0 1-14 0Z", "role": "shape" },
+          { "d": "M5 7.5h4.5M14.5 7.5H19", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M5 3.5h4.5V12a2.5 2.5 0 0 0 5 0V3.5H19V12a7 7 0 0 1-14 0Z", "role": "shape" },
+          { "d": "M5 7.5h4.5M14.5 7.5H19", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5 3.5h4.5V12a2.5 2.5 0 0 0 5 0V3.5H19V12a7 7 0 0 1-14 0Z", "role": "shape" },
+          { "d": "M5 7.5h4.5M14.5 7.5H19", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

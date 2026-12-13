@@ -1,0 +1,40 @@
+{
+  "name": "sunbed",
+  "category": "maps",
+  "subcategory": "hospitality-tourism",
+  "tags": { "en": ["sunbed"], "ar": ["كرسي شاطئ"] },
+  "status": "review",
+  "note": "reads poorly",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.5 6.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "out", "sec": true },
+          { "d": "M2.75 16.5h13.5l4.5-8", "role": "out" },
+          { "d": "M5.5 16.5V20M14.5 16.5V20", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.5 6.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "out", "sec": true },
+          { "d": "M2.75 16.5h13.5l4.5-8", "role": "out" },
+          { "d": "M5.5 16.5V20M14.5 16.5V20", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 6.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "out", "sec": true },
+          { "d": "M2.75 16.5h13.5l4.5-8", "role": "out" },
+          { "d": "M5.5 16.5V20M14.5 16.5V20", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

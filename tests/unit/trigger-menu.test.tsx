@@ -225,7 +225,7 @@ describe("shipped source", () => {
     expect(source).toContain("group-data-[variant=soft]/popup");
   });
 
-  test("it is built on the Textarea and the Input, and the icons are Hugeicons", () => {
+  test("it is built on the Textarea and the Input, and draws icons through Icon", () => {
     expect(source).toContain('from "@/components/okui/textarea"');
     expect(source).toContain('from "@/components/okui/input"');
     expect(source).toContain('from "@/components/okui/icon"');

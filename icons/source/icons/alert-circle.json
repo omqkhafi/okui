@@ -1,0 +1,47 @@
+{
+  "name": "alert-circle",
+  "category": "navigation",
+  "subcategory": "status-feedback",
+  "tags": { "en": ["alert", "circle"], "ar": ["تنبيه", "دائرة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M12 7.5v5.5", "role": "in" },
+          { "d": "M12 16.5h.01", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M12 7.5v5.5", "role": "in" },
+          { "d": "M12 16.5h.01", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M12 7.5v5.5", "role": "in" },
+          { "d": "M12 16.5h.01", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

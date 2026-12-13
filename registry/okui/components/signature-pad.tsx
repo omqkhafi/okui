@@ -1,13 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  Delete02Icon,
-  Download01Icon,
-  Redo02Icon,
-  TextFontIcon,
-  Undo02Icon,
-} from "@hugeicons/core-free-icons";
 import { shortcuts, useShortcut } from "@ui-sdk/react/shortcuts";
 import * as React from "react";
 
@@ -17,6 +10,11 @@ import { Input } from "@/components/okui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { AlphabetIcon } from "@/lib/okui/icons/alphabet";
+import { DownloadIcon } from "@/lib/okui/icons/download";
+import { RedoIcon } from "@/lib/okui/icons/redo";
+import { TrashIcon } from "@/lib/okui/icons/trash";
+import { UndoIcon } from "@/lib/okui/icons/undo";
 import {
   EMPTY_SIGNATURE,
   SIGNATURE_BASELINE,
@@ -743,7 +741,7 @@ export function SignaturePad({
                 disabled={!editable || !canUndo}
                 onClick={undo}
               >
-                <Icon icon={Undo02Icon} />
+                <Icon icon={UndoIcon} />
               </Button>
               <Button
                 type="button"
@@ -754,7 +752,7 @@ export function SignaturePad({
                 disabled={!editable || !canRedo}
                 onClick={redo}
               >
-                <Icon icon={Redo02Icon} />
+                <Icon icon={RedoIcon} />
               </Button>
               <Button
                 type="button"
@@ -763,7 +761,7 @@ export function SignaturePad({
                 disabled={!editable || empty}
                 onClick={clear}
               >
-                <Icon icon={Delete02Icon} data-icon="inline-start" />
+                <Icon icon={TrashIcon} data-icon="inline-start" />
                 {messages.signatureClear}
               </Button>
             </div>
@@ -830,7 +828,7 @@ export function SignaturePad({
                   disabled={empty}
                   onClick={() => void save(format)}
                 >
-                  <Icon icon={Download01Icon} data-icon="inline-start" />
+                  <Icon icon={DownloadIcon} data-icon="inline-start" />
                   {format === "png" ? messages.signatureSavePng : messages.signatureSaveSvg}
                 </Button>
               ))}
@@ -852,7 +850,7 @@ export function SignaturePad({
               setTyping(!typing);
             }}
           >
-            <Icon icon={TextFontIcon} data-icon="inline-start" />
+            <Icon icon={AlphabetIcon} data-icon="inline-start" />
             {typing ? messages.signatureDrawInstead : messages.signatureTypeInstead}
           </Button>
           {typing ? (

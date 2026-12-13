@@ -1,12 +1,11 @@
-import { Add01Icon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { AddIcon } from "@/lib/okui/icons/add";
 
 export default function ButtonSizeIconExample() {
   return (
     <Button size="icon" variant="outline" aria-label="إضافة عنصر">
-      <Icon icon={Add01Icon} />
+      <Icon icon={AddIcon} />
     </Button>
   );
 }

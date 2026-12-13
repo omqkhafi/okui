@@ -1,0 +1,52 @@
+{
+  "name": "key-close",
+  "category": "users",
+  "subcategory": "security",
+  "tags": { "en": ["key", "close"], "ar": ["مفتاح", "إغلاق"] },
+  "base": "key",
+  "modifier": "close",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3 13.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z", "role": "shape" },
+          { "d": "M5.6 13.4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z", "role": "hole", "sec": true },
+          { "d": "M9.2 10.8L16.8 3.2M13.6 6.4l2.2 2.2M11.4 8.6l1.6 1.6", "role": "out" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M15.5 15.5L20.5 20.5M20.5 15.5L15.5 20.5", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3 13.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z", "role": "shape" },
+          { "d": "M5.6 13.4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z", "role": "hole", "sec": true },
+          { "d": "M9.2 10.8L16.8 3.2M13.6 6.4l2.2 2.2M11.4 8.6l1.6 1.6", "role": "out" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M15.5 15.5L20.5 20.5M20.5 15.5L15.5 20.5", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3 13.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z", "role": "shape" },
+          { "d": "M5.6 13.4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z", "role": "hole", "sec": true },
+          { "d": "M9.2 10.8L16.8 3.2M13.6 6.4l2.2 2.2M11.4 8.6l1.6 1.6", "role": "out" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [{ "d": "M15.5 15.5L20.5 20.5M20.5 15.5L15.5 20.5", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

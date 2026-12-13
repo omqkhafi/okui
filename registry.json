@@ -20,7 +20,6 @@
           "baseColor": "neutral",
           "cssVariables": true
         },
-        "iconLibrary": "hugeicons",
         "registries": {
           "@okui": "https://ui.omqkhafi.dev/r/{name}.json"
         }
@@ -28,6 +27,8 @@
       "css": {
         ":root": {
           "--ok-radius": "var(--radius-lg, 0.5rem)",
+          "--ok-icon-rounded": "inline",
+          "--ok-icon-sharp": "none",
           "--ok-radius-control": "var(--ok-radius)",
           "--ok-radius-surface": "var(--ok-radius)",
           "--ok-radius-badge": "calc(var(--ok-radius) / 2)",
@@ -264,7 +265,13 @@
             "--ok-lit": "inset 0 1px 1px -0.5px color-mix(in oklab, var(--ok-lit-glow) var(--ok-lit-top-a), transparent)",
             "--ok-lit-bordered": "inset 0 1px 1px -0.5px color-mix(in oklab, var(--ok-lit-glow) calc(var(--ok-lit-top-a) * 0.6), transparent)"
           },
+          "[data-ok-shape]": {
+            "--ok-icon-rounded": "inline",
+            "--ok-icon-sharp": "none"
+          },
           "[data-ok-shape=\"sharp\"]": {
+            "--ok-icon-rounded": "none",
+            "--ok-icon-sharp": "inline",
             "--ok-radius-control": "0",
             "--ok-radius-surface": "0",
             "--ok-radius-badge": "0",
@@ -278,6 +285,8 @@
             "--ok-radius-surface-lg": "0"
           },
           "[data-ok-shape=\"rounded\"]": {
+            "--ok-icon-rounded": "inline",
+            "--ok-icon-sharp": "none",
             "--ok-radius-control": "var(--ok-radius)",
             "--ok-radius-surface": "var(--ok-radius)",
             "--ok-radius-badge": "calc(var(--ok-radius) / 2)",
@@ -291,6 +300,8 @@
             "--ok-radius-surface-lg": "calc(var(--ok-radius) * 1.5)"
           },
           "[data-ok-shape=\"pill\"]": {
+            "--ok-icon-rounded": "inline",
+            "--ok-icon-sharp": "none",
             "--ok-radius-control": "var(--ok-radius-full)",
             "--ok-radius-surface": "calc(var(--ok-radius) * 2)",
             "--ok-radius-badge": "var(--ok-radius-full)",
@@ -307,7 +318,23 @@
             "scale": "var(--ok-dir) 1",
             "transform-origin": "center"
           },
-          "[data-ok-icon] :where(path, circle, ellipse, rect, line, polyline, polygon)": {
+          "[data-mirror] [data-ok-mirror]": {
+            "scale": "none"
+          },
+          "[data-ok-icon]": {
+            "stroke-width": "var(--ok-icon-stroke)"
+          },
+          "[data-ok-element] > svg": {
+            "width": "100% !important",
+            "height": "100% !important",
+            "margin": "0 !important",
+            "rotate": "none !important",
+            "translate": "none !important"
+          },
+          "[data-ok-element] > svg:not([data-ok-mirror])": {
+            "scale": "none !important"
+          },
+          "[data-ok-element] > svg, [data-ok-element] > svg :where(path, circle, ellipse, rect, line, polyline, polygon)": {
             "stroke-width": "var(--ok-icon-stroke)"
           },
           "@media (prefers-reduced-motion: reduce)": {
@@ -791,17 +818,21 @@
       "name": "icon",
       "type": "registry:component",
       "title": "Icon",
-      "description": "Hugeicons wrapper with token stroke width, accessible naming and RTL mirroring of directional icons.",
+      "description": "OKUI icons in three families and five styles, or an element of your own, with token stroke width, accessible naming and RTL mirroring.",
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@hugeicons/react@1.1.10", "@hugeicons/core-free-icons@4.4.0"],
       "registryDependencies": ["@okui/foundation"],
       "files": [
         {
           "path": "registry/okui/components/icon.tsx",
           "type": "registry:component",
           "target": "components/okui/icon.tsx"
+        },
+        {
+          "path": "registry/okui/lib/icon-render.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/icon-render.ts"
         }
       ]
     },
@@ -859,11 +890,16 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/icon"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/icon-check",
+        "@okui/icon-close"
+      ],
       "files": [
         {
           "path": "registry/okui/components/button.tsx",
@@ -941,10 +977,30 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "class-variance-authority@0.7.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/icon", "@okui/loader"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/icon-add",
+        "@okui/icon-arrow-up",
+        "@okui/icon-check",
+        "@okui/icon-chevron-down",
+        "@okui/icon-circle",
+        "@okui/icon-close",
+        "@okui/icon-copy",
+        "@okui/icon-external-link",
+        "@okui/icon-eye",
+        "@okui/icon-eye-off",
+        "@okui/icon-link",
+        "@okui/icon-magic-wand",
+        "@okui/icon-message",
+        "@okui/icon-minus",
+        "@okui/icon-phone",
+        "@okui/icon-search"
+      ],
       "files": [
         {
           "path": "registry/okui/components/input.tsx",
@@ -1062,11 +1118,10 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/label", "@okui/icon"],
+      "registryDependencies": ["@okui/foundation", "@okui/label", "@okui/icon", "@okui/icon-check"],
       "files": [
         {
           "path": "registry/okui/components/field.tsx",
@@ -1172,8 +1227,14 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@hugeicons/core-free-icons@4.4.0", "motion@15.0.1"],
-      "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/icon", "@okui/button"],
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-alert"
+      ],
       "files": [
         {
           "path": "registry/okui/components/confirm-morph.tsx",
@@ -1218,8 +1279,14 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@hugeicons/core-free-icons@4.4.0", "motion@15.0.1"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/toolbar"],
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/toolbar",
+        "@okui/icon-check"
+      ],
       "files": [
         {
           "path": "registry/okui/components/expanding-button-group.tsx",
@@ -1279,11 +1346,10 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-close"],
       "files": [
         {
           "path": "registry/okui/components/badge.tsx",
@@ -1313,10 +1379,9 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "class-variance-authority@0.7.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-user"],
       "files": [
         {
           "path": "registry/okui/components/avatar.tsx",
@@ -1351,12 +1416,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-chevron-down"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
       "files": [
         {
           "path": "registry/okui/components/collapsible.tsx",
@@ -1373,12 +1439,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-chevron-down"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
       "files": [
         {
           "path": "registry/okui/components/accordion.tsx",
@@ -1395,12 +1462,18 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-chevron-down",
+        "@okui/icon-file",
+        "@okui/icon-folder",
+        "@okui/icon-folder-open",
+        "@okui/icon-loading",
+        "@okui/icon-refresh"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
       "files": [
         {
           "path": "registry/okui/components/tree.tsx",
@@ -1420,14 +1493,14 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "motion@15.0.1"
       ],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
         "@okui/skeleton",
-        "@okui/feedback"
+        "@okui/feedback",
+        "@okui/icon-chevron-down"
       ],
       "files": [
         {
@@ -1502,12 +1575,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-close"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
       "files": [
         {
           "path": "registry/okui/components/popover.tsx",
@@ -1524,12 +1598,15 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-check",
+        "@okui/icon-chevron-down",
+        "@okui/icon-chevron-right"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
       "files": [
         {
           "path": "registry/okui/components/menu.tsx",
@@ -1546,12 +1623,18 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@hugeicons/core-free-icons@4.4.0",
-        "class-variance-authority@0.7.1",
-        "motion@15.0.1"
+      "dependencies": ["class-variance-authority@0.7.1", "motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-alert",
+        "@okui/icon-check-circle",
+        "@okui/icon-close",
+        "@okui/icon-close-circle",
+        "@okui/icon-info-circle",
+        "@okui/icon-sticky-note"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
       "files": [
         {
           "path": "registry/okui/components/alert.tsx",
@@ -1590,12 +1673,19 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@hugeicons/core-free-icons@4.4.0",
-        "class-variance-authority@0.7.1",
-        "motion@15.0.1"
+      "dependencies": ["class-variance-authority@0.7.1", "motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-alert",
+        "@okui/icon-folder-open",
+        "@okui/icon-inbox",
+        "@okui/icon-lock",
+        "@okui/icon-rocket",
+        "@okui/icon-search",
+        "@okui/icon-wifi-off"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
       "files": [
         {
           "path": "registry/okui/components/empty-state.tsx",
@@ -1612,12 +1702,17 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-alert",
+        "@okui/icon-check-circle",
+        "@okui/icon-close",
+        "@okui/icon-close-circle",
+        "@okui/icon-info-circle"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
       "files": [
         {
           "path": "registry/okui/components/toast.tsx",
@@ -1634,17 +1729,15 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
         "@okui/button",
         "@okui/kbd",
-        "@okui/toast"
+        "@okui/toast",
+        "@okui/icon-alert",
+        "@okui/icon-check-circle"
       ],
       "files": [
         {
@@ -1670,11 +1763,24 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/badge"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/badge",
+        "@okui/icon-alert",
+        "@okui/icon-check-circle",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right",
+        "@okui/icon-close",
+        "@okui/icon-close-circle",
+        "@okui/icon-info-circle",
+        "@okui/icon-pause",
+        "@okui/icon-play"
+      ],
       "files": [
         {
           "path": "registry/okui/components/announcement-bar.tsx",
@@ -1691,8 +1797,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@hugeicons/core-free-icons@4.4.0"],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-pause",
+        "@okui/icon-play"
+      ],
       "files": [
         {
           "path": "registry/okui/components/marquee.tsx",
@@ -1709,12 +1820,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-close"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
       "files": [
         {
           "path": "registry/okui/components/drawer.tsx",
@@ -1731,12 +1843,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-close"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
       "files": [
         {
           "path": "registry/okui/components/dialog.tsx",
@@ -1753,12 +1866,15 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/dialog",
+        "@okui/icon-chevron-left",
+        "@okui/icon-search"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/loader", "@okui/dialog"],
       "files": [
         {
           "path": "registry/okui/components/command.tsx",
@@ -1783,10 +1899,16 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/loader"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/loader",
+        "@okui/icon-close",
+        "@okui/icon-search"
+      ],
       "files": [
         {
           "path": "registry/okui/components/expanding-search.tsx",
@@ -1831,16 +1953,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
         "@okui/avatar",
-        "@okui/trigger-menu"
+        "@okui/trigger-menu",
+        "@okui/icon-close"
       ],
       "files": [
         {
@@ -1861,7 +1980,6 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "@tiptap/core@3.35.2",
         "@tiptap/pm@3.35.2",
         "@tiptap/starter-kit@3.35.2",
@@ -1883,7 +2001,40 @@
         "@okui/toggle",
         "@okui/toolbar",
         "@okui/tooltip",
-        "@okui/trigger-menu"
+        "@okui/trigger-menu",
+        "@okui/icon-align-center",
+        "@okui/icon-align-justify",
+        "@okui/icon-align-left",
+        "@okui/icon-align-right",
+        "@okui/icon-chevron-down",
+        "@okui/icon-clear-formatting",
+        "@okui/icon-code",
+        "@okui/icon-code-square",
+        "@okui/icon-heading-1",
+        "@okui/icon-heading-2",
+        "@okui/icon-heading-3",
+        "@okui/icon-image",
+        "@okui/icon-indent-decrease",
+        "@okui/icon-indent-increase",
+        "@okui/icon-link",
+        "@okui/icon-list",
+        "@okui/icon-list-check",
+        "@okui/icon-list-ordered",
+        "@okui/icon-minus",
+        "@okui/icon-paragraph",
+        "@okui/icon-quote",
+        "@okui/icon-redo",
+        "@okui/icon-subscript",
+        "@okui/icon-superscript",
+        "@okui/icon-table",
+        "@okui/icon-text-bold",
+        "@okui/icon-text-direction-ltr",
+        "@okui/icon-text-direction-rtl",
+        "@okui/icon-text-italic",
+        "@okui/icon-text-strikethrough",
+        "@okui/icon-text-underline",
+        "@okui/icon-undo",
+        "@okui/icon-upload"
       ],
       "files": [
         {
@@ -1911,12 +2062,8 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-grip"],
       "files": [
         {
           "path": "registry/okui/components/resizable.tsx",
@@ -1936,7 +2083,6 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "@daypicker/react@10.0.2",
         "@daypicker/hijri@10.0.2",
         "@daypicker/persian@10.0.2",
@@ -1944,7 +2090,14 @@
         "@daypicker/ethiopic@10.0.2",
         "@daypicker/hebrew@10.0.2"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/icon", "@okui/select"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/select",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right"
+      ],
       "files": [
         {
           "path": "registry/okui/components/calendar.tsx",
@@ -1971,17 +2124,15 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
         "@okui/input",
         "@okui/calendar",
-        "@okui/loader"
+        "@okui/loader",
+        "@okui/icon-calendar",
+        "@okui/icon-close"
       ],
       "files": [
         {
@@ -1999,12 +2150,15 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/icon", "@okui/feedback"],
       "files": [
         {
           "path": "registry/okui/components/slot-picker.tsx",
@@ -2021,12 +2175,19 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/feedback",
+        "@okui/icon-chevron-down",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right",
+        "@okui/icon-chevron-up",
+        "@okui/icon-pause",
+        "@okui/icon-play"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/icon", "@okui/feedback"],
       "files": [
         {
           "path": "registry/okui/components/carousel.tsx",
@@ -2043,17 +2204,17 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/button",
         "@okui/icon",
         "@okui/input",
-        "@okui/select"
+        "@okui/select",
+        "@okui/icon-arrow-double-left",
+        "@okui/icon-arrow-double-right",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right"
       ],
       "files": [
         {
@@ -2071,13 +2232,14 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@hugeicons/core-free-icons@4.4.0"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/button",
         "@okui/icon",
         "@okui/menu",
-        "@okui/tooltip"
+        "@okui/tooltip",
+        "@okui/icon-chevron-right",
+        "@okui/icon-more-horizontal"
       ],
       "files": [
         {
@@ -2127,12 +2289,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/icon-arrow-left-right"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input"],
       "files": [
         {
           "path": "registry/okui/components/scrub-input.tsx",
@@ -2206,17 +2369,16 @@
       "name": "rating",
       "type": "registry:component",
       "title": "Rating",
-      "description": "A score picked from a row of stars, whole or half, as a radio group with one tab stop and arrow keys that follow the page direction, with a preview as the pointer moves and a callback for it, a score that can be cleared, a read-only form that shows any average such as 3.7 as a partly filled star filled from the start side, a maximum, three sizes, four tones, any Hugeicons icon or an icon for each star or a drawing of your own, the score and the number of ratings written beside it, spoken names with the right plural in Arabic and English, a short pop on a pick that reduced motion turns off, a controller, and form submission with required and invalid.",
+      "description": "A score picked from a row of stars, whole or half, as a radio group with one tab stop and arrow keys that follow the page direction, with a preview as the pointer moves and a callback for it, a score that can be cleared, a read-only form that shows any average such as 3.7 as a partly filled star filled from the start side, a maximum, three sizes, four tones, any OKUI icon or an element of your own, an icon for each star or a drawing of your own, the score and the number of ratings written beside it, spoken names with the right plural in Arabic and English, a short pop on a pick that reduced motion turns off, a controller, and form submission with required and invalid.",
       "meta": {
         "license": "Apache-2.0"
       },
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-star"],
       "files": [
         {
           "path": "registry/okui/components/rating.tsx",
@@ -2255,12 +2417,13 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-chevron-down"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
       "files": [
         {
           "path": "registry/okui/components/scroll-area.tsx",
@@ -2280,10 +2443,18 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button", "@okui/input"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/input",
+        "@okui/icon-add",
+        "@okui/icon-check",
+        "@okui/icon-close",
+        "@okui/icon-eyedropper"
+      ],
       "files": [
         {
           "path": "registry/okui/components/color-picker.tsx",
@@ -2300,17 +2471,22 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
         "@okui/button",
         "@okui/loader",
-        "@okui/toggle"
+        "@okui/toggle",
+        "@okui/icon-flip-horizontal",
+        "@okui/icon-flip-vertical",
+        "@okui/icon-image-add",
+        "@okui/icon-image-off",
+        "@okui/icon-refresh",
+        "@okui/icon-rotate-left",
+        "@okui/icon-rotate-right",
+        "@okui/icon-zoom-in",
+        "@okui/icon-zoom-out"
       ],
       "files": [
         {
@@ -2328,12 +2504,29 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-alert",
+        "@okui/icon-check-circle",
+        "@okui/icon-close",
+        "@okui/icon-cloud-upload",
+        "@okui/icon-download",
+        "@okui/icon-file",
+        "@okui/icon-file-doc",
+        "@okui/icon-file-pdf",
+        "@okui/icon-file-ppt",
+        "@okui/icon-file-txt",
+        "@okui/icon-file-xls",
+        "@okui/icon-file-zip",
+        "@okui/icon-folder-upload",
+        "@okui/icon-image",
+        "@okui/icon-music",
+        "@okui/icon-refresh",
+        "@okui/icon-video"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/button"],
       "files": [
         {
           "path": "registry/okui/components/file-dropzone.tsx",
@@ -2355,17 +2548,18 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
-      ],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
         "@okui/button",
         "@okui/input",
-        "@okui/toggle"
+        "@okui/toggle",
+        "@okui/icon-alphabet",
+        "@okui/icon-download",
+        "@okui/icon-redo",
+        "@okui/icon-trash",
+        "@okui/icon-undo"
       ],
       "files": [
         {
@@ -3399,7 +3593,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.1", "d3-geo@3.1.2", "@hugeicons/core-free-icons@4.4.0"],
+      "dependencies": ["motion@15.0.1", "d3-geo@3.1.2"],
       "devDependencies": ["@types/d3-geo@3.1.1", "@types/geojson@7946.0.16"],
       "registryDependencies": [
         "@okui/foundation",
@@ -3408,7 +3602,10 @@
         "@okui/chart-core",
         "@okui/background",
         "@okui/polar-core",
-        "@okui/choropleth-chart-core"
+        "@okui/choropleth-chart-core",
+        "@okui/icon-add",
+        "@okui/icon-expand",
+        "@okui/icon-minus"
       ],
       "files": [
         {
@@ -3489,12 +3686,20 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0"
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/loader",
+        "@okui/icon-add",
+        "@okui/icon-check",
+        "@okui/icon-chevron-down",
+        "@okui/icon-chevron-up",
+        "@okui/icon-close",
+        "@okui/icon-minus",
+        "@okui/icon-search"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input", "@okui/loader"],
       "files": [
         {
           "path": "registry/okui/components/select.tsx",
@@ -3514,10 +3719,15 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/loader", "@okui/select"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/select",
+        "@okui/icon-chevron-down"
+      ],
       "files": [
         {
           "path": "registry/okui/components/morph-select.tsx",
@@ -3542,10 +3752,16 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
         "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
         "motion@15.0.1"
       ],
-      "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input", "@okui/loader"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/loader",
+        "@okui/icon-add",
+        "@okui/icon-close"
+      ],
       "files": [
         {
           "path": "registry/okui/components/tag-input.tsx",
@@ -3562,11 +3778,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.24",
-        "@hugeicons/core-free-icons@4.4.0",
-        "motion@15.0.1"
-      ],
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.24", "motion@15.0.1"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -3574,7 +3786,10 @@
         "@okui/input",
         "@okui/textarea",
         "@okui/select",
-        "@okui/loader"
+        "@okui/loader",
+        "@okui/icon-check",
+        "@okui/icon-close",
+        "@okui/icon-edit"
       ],
       "files": [
         {
@@ -5189,6 +5404,37 @@
           "sidebar-ring": "oklch(0.712 0.194 13.43)"
         }
       }
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "Source code under a header that names it and copies it: light syntax colors with no highlighter bundle, long sources cut to a few lines that open in place on a spring, new code that fades in, tabs or controls of your own in the header, an edged or a soft look, wrapped or scrolled lines, always left to right in a right-to-left page.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["motion@15.0.1"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-check",
+        "@okui/icon-chevron-down",
+        "@okui/icon-copy",
+        "@okui/icon-file-code"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/code-block.tsx",
+          "type": "registry:component",
+          "target": "components/okui/code-block.tsx"
+        },
+        {
+          "path": "registry/okui/lib/code-highlight.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/code-highlight.ts"
+        }
+      ]
     }
   ]
 }

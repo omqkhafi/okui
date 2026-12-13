@@ -1,0 +1,46 @@
+{
+  "name": "eye-off",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["eye", "off"], "ar": ["عين", "إظهار", "إيقاف", "معطل"] },
+  "status": "review",
+  "note": "Solid breaks up above stroke 1.5",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M2.5 12c2.2-4.2 5.5-6.5 9.5-6.5s7.3 2.3 9.5 6.5c-2.2 4.2-5.5 6.5-9.5 6.5S4.7 16.2 2.5 12Z",
+            "role": "shape"
+          },
+          { "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "hole", "sec": true },
+          { "d": "M4.5 3.5l15 17", "role": "cross" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M2.5 12c2.2-4.2 5.5-6.5 9.5-6.5s7.3 2.3 9.5 6.5c-2.2 4.2-5.5 6.5-9.5 6.5S4.7 16.2 2.5 12Z",
+            "role": "shape"
+          },
+          { "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "hole", "sec": true },
+          { "d": "M4.5 3.5l15 17", "role": "cross" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M2.5 12c2.2-4.2 5.5-6.5 9.5-6.5s7.3 2.3 9.5 6.5c-2.2 4.2-5.5 6.5-9.5 6.5S4.7 16.2 2.5 12Z",
+            "role": "shape"
+          },
+          { "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "hole", "sec": true },
+          { "d": "M4.5 3.5l15 17", "role": "cross" }
+        ]
+      }
+    ]
+  }
+}

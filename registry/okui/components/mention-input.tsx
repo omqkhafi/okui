@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon } from "@hugeicons/core-free-icons";
-import type { IconSvgElement } from "@hugeicons/react";
 import {
   TokenInput as TokenInputPrimitive,
   TokenInputEditor,
@@ -23,7 +21,7 @@ import {
 import * as React from "react";
 
 import { Avatar, AvatarFallback, AvatarImage, getInitials } from "@/components/okui/avatar";
-import { Icon } from "@/components/okui/icon";
+import { Icon, SourceIcon, type IconSource } from "@/components/okui/icon";
 import {
   TriggerMenu,
   TriggerMenuContent,
@@ -39,6 +37,7 @@ import {
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { CONTROL_SURFACE } from "@/lib/okui/control";
+import { CloseIcon } from "@/lib/okui/icons/close";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
@@ -78,7 +77,7 @@ type MentionOption = {
   /** The photo of a person, for a trigger with `avatars`. */
   avatar?: string;
   /** An icon in front of the row, instead of an avatar. */
-  icon?: IconSvgElement;
+  icon?: IconSource;
   /** More words that typing matches. */
   keywords?: string[];
   /** Keeps it in the list without letting it be chosen. */
@@ -561,7 +560,7 @@ function MentionInput({
             </span>
             {removable ? (
               <TokenInputTokenRemove className="-me-1 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-(--ok-radius-full) opacity-70 hover:bg-(--ok-chip-tone)/20 hover:opacity-100 data-disabled:hidden data-readonly:hidden">
-                <Icon icon={Cancel01Icon} className="size-2.5" />
+                <Icon icon={CloseIcon} className="size-2.5" />
               </TokenInputTokenRemove>
             ) : null}
           </TokenInputToken>
@@ -633,7 +632,7 @@ function MentionRow({ option }: { option: Row }) {
     >
       {option.icon ? (
         <TriggerMenuItemIcon>
-          <Icon icon={option.icon} />
+          <SourceIcon source={option.icon} />
         </TriggerMenuItemIcon>
       ) : option.avatars || option.avatar ? (
         <TriggerMenuItemIcon>

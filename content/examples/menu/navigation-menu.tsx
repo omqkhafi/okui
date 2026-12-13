@@ -1,10 +1,5 @@
 "use client";
 
-import {
-  CheckmarkCircle02Icon,
-  HelpCircleIcon,
-  ArrowRight01Icon,
-} from "@hugeicons/core-free-icons";
 import type { MouseEvent } from "react";
 
 import { Icon } from "@/components/okui/icon";
@@ -17,6 +12,9 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/okui/menu";
+import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { HelpCircleIcon } from "@/lib/okui/icons/help-circle";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The links of an example stay on the page.
@@ -65,8 +63,8 @@ const parts = [
 
 const statuses = [
   { title: "Backlog", icon: HelpCircleIcon },
-  { title: "Done", icon: CheckmarkCircle02Icon },
-  { title: "All issues", icon: ArrowRight01Icon },
+  { title: "Done", icon: CheckCircleIcon },
+  { title: "All issues", icon: ChevronRightIcon },
 ];
 
 // A bar of triggers, each opening a panel of links, and a plain link at the end. Pointing at a trigger

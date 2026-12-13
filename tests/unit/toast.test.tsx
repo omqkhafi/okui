@@ -539,8 +539,8 @@ describe("the toast's look", () => {
     expect(source).not.toMatch(/text-(?:left|right)/);
   });
 
-  test("icons are from the free Hugeicons pack and the buttons are Buttons", () => {
-    expect(source).toContain('from "@hugeicons/core-free-icons"');
+  test("icons are OKUI icons and the buttons are Buttons", () => {
+    expect(source).toContain('from "@/lib/okui/icons/');
     expect(source).not.toContain("lucide");
     expect(source).toContain("buttonVariants(");
   });

@@ -25,7 +25,7 @@ An Empty State is the content of a place that has none: a search that found noth
 - **Use a [Skeleton](/docs/components/skeleton) while data is loading.** An Empty State says that nothing came, and a skeleton says that it has not come yet. Show the skeleton first, and the Empty State only after the load has finished.
 - **Keep the one line a [Command](/docs/components/command) or a Select already has.** A menu that found no option says "No results" in one line inside its own panel. A full Empty State in there is too much.
 
-Installing Empty State also installs Foundation, Icon and Button, and adds the free Hugeicons pack, `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `empty-state.tsx`.
+Installing Empty State also installs Foundation, Icon and Button, and adds `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `empty-state.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows. The
@@ -86,7 +86,7 @@ Other props of a `div` pass through: `aria-label`, an `id`, `role` (which wins o
 
 ## Presets {/* #presets */}
 
-A preset is an icon of the free Hugeicons pack and two lines of text, a title and a reason, from the messages table of OKUI. So it is in Arabic on an Arabic page and in English on an English one, and `MessagesProvider` replaces any line of it for your product.
+A preset is an OKUI icon and two lines of text, a title and a reason, from the messages table of OKUI. So it is in Arabic on an Arabic page and in English on an English one, and `MessagesProvider` replaces any line of it for your product.
 
 | Preset       | Icon                | For                                                | Announced |
 | ------------ | ------------------- | -------------------------------------------------- | --------- |

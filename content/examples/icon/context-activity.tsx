@@ -1,16 +1,13 @@
-import {
-  Alert02Icon,
-  CheckmarkCircle02Icon,
-  InformationCircleIcon,
-} from "@hugeicons/core-free-icons";
-
 import { Badge } from "@/components/okui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
+import { AlertIcon } from "@/lib/okui/icons/alert";
+import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
+import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";
 
 const events = [
   {
-    icon: CheckmarkCircle02Icon,
+    icon: CheckCircleIcon,
     status: "Succeeded",
     tone: "text-primary",
     title: "Deploy to production",
@@ -18,7 +15,7 @@ const events = [
     time: "10:42",
   },
   {
-    icon: Alert02Icon,
+    icon: AlertIcon,
     status: "Failed",
     tone: "text-destructive",
     title: "Nightly backup",
@@ -26,7 +23,7 @@ const events = [
     time: "03:00",
   },
   {
-    icon: InformationCircleIcon,
+    icon: InfoCircleIcon,
     status: "Scheduled",
     tone: "text-muted-foreground",
     title: "Database upgrade",

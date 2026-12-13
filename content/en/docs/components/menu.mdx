@@ -24,7 +24,7 @@ A Menu is a list of things to do: a button opens it, the arrow keys move through
 - **For links to pages, use the [NavigationMenu](#navigation-menu).** A menu holds actions; the main navigation of a site, with panels of links to places, is a different pattern with its own parts, below.
 - **It is one component with two shapes.** The same parts make a menu opened from a button, a context menu opened at the pointer, and, inside a `Menubar`, one menu of a row of them. Everything below works in all three.
 
-Installing Menu also installs Foundation and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It adds no motion library: the enter and exit are CSS. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `menu.tsx`, which holds the Menubar and the NavigationMenu too.
+Installing Menu also installs Foundation and Icon, and adds `@ui-sdk/react` and `@ui-sdk/core`. It adds no motion library: the enter and exit are CSS. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `menu.tsx`, which holds the Menubar and the NavigationMenu too.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.

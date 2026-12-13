@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import type { IconSvgElement } from "@hugeicons/react";
 import {
   TriggerMenu as TriggerMenuPrimitive,
   TriggerMenuContent as TriggerMenuContentPrimitive,
@@ -27,7 +26,7 @@ import {
 } from "@ui-sdk/react/trigger-menu";
 import * as React from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Textarea } from "@/components/okui/textarea";
 import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
@@ -477,7 +476,7 @@ function TriggerMenuHint({
  * flips the icon in RTL text.
  */
 type TriggerMenuEntry<T = string> = Omit<TriggerMenuDataItem<T>, "arguments"> & {
-  icon?: IconSvgElement;
+  icon?: IconSource;
   mirror?: boolean;
   /** A quiet line at the end of the row, such as a handle. */
   hint?: string;
@@ -528,7 +527,7 @@ function TriggerMenuItems({ items }: { items: TriggerMenuData<unknown> }) {
           >
             {item.icon ? (
               <TriggerMenuItemIcon mirror={item.mirror}>
-                <Icon icon={item.icon} />
+                <SourceIcon source={item.icon} />
               </TriggerMenuItemIcon>
             ) : null}
             {item.label}

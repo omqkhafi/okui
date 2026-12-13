@@ -1,0 +1,43 @@
+{
+  "name": "import",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["import"], "ar": ["استيراد"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M8.5 9L6.5 9A2 2 0 0 0 4.5 11L4.5 17.5A3 3 0 0 0 7.5 20.5L16.5 20.5A3 3 0 0 0 19.5 17.5L19.5 11A2 2 0 0 0 17.5 9L15.5 9",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M12 3v11.5", "role": "cross" },
+          { "d": "M8.5 11.5L12 15L15.5 11.5", "role": "cross" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M8.5 9L5.85 9A1.35 1.35 0 0 0 4.5 10.35L4.5 19.15A1.35 1.35 0 0 0 5.85 20.5L18.15 20.5A1.35 1.35 0 0 0 19.5 19.15L19.5 10.35A1.35 1.35 0 0 0 18.15 9L15.5 9",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M12 3v11.5", "role": "cross" },
+          { "d": "M8.5 11.5L12 15L15.5 11.5", "role": "cross" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8.5 9L4.5 9L4.5 20.5L19.5 20.5L19.5 9L15.5 9", "role": "shape", "sec": true },
+          { "d": "M12 3v11.5", "role": "cross" },
+          { "d": "M8.5 11.5L12 15L15.5 11.5", "role": "cross" }
+        ]
+      }
+    ]
+  }
+}

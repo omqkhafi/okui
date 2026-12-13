@@ -1,5 +1,3 @@
-import { Notification01Icon, SecurityCheckIcon, UserCircleIcon } from "@hugeicons/core-free-icons";
-
 import {
   Accordion,
   AccordionDescription,
@@ -10,6 +8,9 @@ import {
   AccordionTrigger,
 } from "@/components/okui/accordion";
 import { Icon } from "@/components/okui/icon";
+import { BellIcon } from "@/lib/okui/icons/bell";
+import { ShieldCheckIcon } from "@/lib/okui/icons/shield-check";
+import { UserCircleIcon } from "@/lib/okui/icons/user-circle";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A trigger can carry an icon before its text, and a title with a line under it. The icon is
@@ -34,7 +35,7 @@ export default function AccordionRichTriggerExample() {
       </AccordionItem>
       <AccordionItem value="security">
         <AccordionHeader>
-          <AccordionTrigger icon={<Icon icon={SecurityCheckIcon} />}>
+          <AccordionTrigger icon={<Icon icon={ShieldCheckIcon} />}>
             <AccordionTitle>Security</AccordionTitle>
             <AccordionDescription>Password and two-factor</AccordionDescription>
           </AccordionTrigger>
@@ -43,7 +44,7 @@ export default function AccordionRichTriggerExample() {
       </AccordionItem>
       <AccordionItem value="alerts">
         <AccordionHeader>
-          <AccordionTrigger icon={<Icon icon={Notification01Icon} />} indicatorPosition="start">
+          <AccordionTrigger icon={<Icon icon={BellIcon} />} indicatorPosition="start">
             <AccordionTitle>Alerts (chevron at the start)</AccordionTitle>
           </AccordionTrigger>
         </AccordionHeader>

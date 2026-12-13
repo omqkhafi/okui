@@ -1,0 +1,41 @@
+{
+  "name": "battery-charging",
+  "category": "devices",
+  "subcategory": "devices",
+  "tags": { "en": ["battery", "charging"], "ar": ["بطارية", "شحن"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M4.75 7.25h12.5a2.5 2.5 0 0 1 2.5 2.5v4.5a2.5 2.5 0 0 1 -2.5 2.5h-12.5a2.5 2.5 0 0 1 -2.5 -2.5v-4.5a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "out"
+          },
+          { "d": "M22 10.5v3", "role": "out", "sec": true },
+          { "d": "M11.75 9.25l-2.5 3h3.5l-2.5 3", "role": "out" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.37 7.25h15.26a1.12 1.12 0 0 1 1.12 1.12v7.26a1.12 1.12 0 0 1 -1.12 1.12h-15.26a1.12 1.12 0 0 1 -1.12 -1.12v-7.26a1.12 1.12 0 0 1 1.12 -1.12Z",
+            "role": "out"
+          },
+          { "d": "M22 10.5v3", "role": "out", "sec": true },
+          { "d": "M11.75 9.25l-2.5 3h3.5l-2.5 3", "role": "out" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.25 7.25h17.5v9.5h-17.5Z", "role": "out" },
+          { "d": "M22 10.5v3", "role": "out", "sec": true },
+          { "d": "M11.75 9.25l-2.5 3h3.5l-2.5 3", "role": "out" }
+        ]
+      }
+    ]
+  }
+}

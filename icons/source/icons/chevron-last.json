@@ -1,0 +1,35 @@
+{
+  "name": "chevron-last",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["chevron", "last"], "ar": ["سهم زاوية", "آخر"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M17.5 6L17.5 18", "role": "out", "sec": true },
+          { "d": "M7.5 6L13.5 12L7.5 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M17.5 6L17.5 18", "role": "out", "sec": true },
+          { "d": "M7.5 6L13.5 12L7.5 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M17.5 6L17.5 18", "role": "out", "sec": true },
+          { "d": "M7.5 6L13.5 12L7.5 18", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

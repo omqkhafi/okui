@@ -1,14 +1,11 @@
-import {
-  Delete02Icon,
-  Folder01Icon,
-  InboxIcon,
-  SentIcon,
-  StarIcon,
-} from "@hugeicons/core-free-icons";
-
 import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { FolderIcon } from "@/lib/okui/icons/folder";
+import { InboxIcon } from "@/lib/okui/icons/inbox";
+import { SendIcon } from "@/lib/okui/icons/send";
+import { StarIcon } from "@/lib/okui/icons/star";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 
 // A count at the end of each row. `ms-auto` pushes it to the inline-end, whichever way the page
 // reads. A count is wrapped so it always runs the same way, so "+3" keeps its sign in front.
@@ -28,18 +25,18 @@ export default function BadgeContextNavExample() {
         </Badge>
       </Button>
       <Button variant="ghost" className="justify-start">
-        <Icon icon={SentIcon} data-icon="inline-start" />
+        <Icon icon={SendIcon} data-icon="inline-start" />
         المرسلة
       </Button>
       <Button variant="ghost" className="justify-start">
-        <Icon icon={Folder01Icon} data-icon="inline-start" />
+        <Icon icon={FolderIcon} data-icon="inline-start" />
         المسودات
         <Badge variant="outline" className="ms-auto">
           2
         </Badge>
       </Button>
       <Button variant="ghost" className="justify-start">
-        <Icon icon={Delete02Icon} data-icon="inline-start" />
+        <Icon icon={TrashIcon} data-icon="inline-start" />
         المهملات
         <Badge variant="warning" className="ms-auto">
           99+

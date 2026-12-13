@@ -25,7 +25,6 @@
 // SOFTWARE.
 "use client";
 
-import { Tick02Icon } from "@hugeicons/core-free-icons";
 import {
   Field as FieldPrimitive,
   FieldDescription as FieldDescriptionPrimitive,
@@ -44,6 +43,7 @@ import { Icon } from "@/components/okui/icon";
 import { labelClassName } from "@/components/okui/label";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { CheckIcon } from "@/lib/okui/icons/check";
 import { DURATION, SPRING_SWAP } from "@/lib/okui/motion";
 import { controlIn, validityText, type ValidityKey } from "@/lib/okui/validity";
 import { cn } from "@/lib/utils";
@@ -279,7 +279,7 @@ function FieldValidIndicator({ className, ...props }: React.ComponentProps<"span
       className={cn("ok-draw inline-flex shrink-0 items-center text-success", className)}
       {...props}
     >
-      <Icon icon={Tick02Icon} className="size-4 [--ok-draw-length:21]" />
+      <Icon icon={CheckIcon} className="size-4 [--ok-draw-length:22]" />
     </span>
   );
 }

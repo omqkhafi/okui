@@ -1,0 +1,26 @@
+{
+  "name": "chevron-down",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["chevron", "down"], "ar": ["سهم زاوية", "أسفل"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M18.5 9L12 15.5L5.5 9", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M18.5 9L12 15.5L5.5 9", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M18.5 9L12 15.5L5.5 9", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

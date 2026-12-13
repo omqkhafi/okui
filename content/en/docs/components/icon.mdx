@@ -1,6 +1,6 @@
 ---
 title: Icon
-description: A Hugeicons wrapper with a token stroke width, accessible naming and automatic mirroring of directional icons.
+description: An OKUI icon in one of three families and five styles, or an element of your own, with a token stroke width, accessible naming and RTL mirroring.
 kind: component
 group: components
 order: 33
@@ -9,56 +9,89 @@ status: beta
 item: icon
 example: icon/basic
 related:
-  - /docs/foundation
+  - /docs/foundation/icons
   - /docs/themes/tokens
 ---
 
 ## Usage {/* #usage */}
 
-Icon draws an icon from Hugeicons. Use it for every icon in your interface, in a [Button](/docs/components/button), a menu row, a badge or a line of text. It gives every icon the same stroke width, hides decorative icons from assistive technology, names the ones that carry meaning, and mirrors the directional ones in right-to-left. For a control that is only an icon, the control needs the name: see [Labelled or decorative](#labelled).
+Icon draws an icon of the OKUI set. Use it for every icon in your interface, in a [Button](/docs/components/button), a menu row, a badge or a line of text. It gives every icon the same stroke width, hides decorative icons from assistive technology, names the ones that carry meaning, and mirrors in right-to-left the ones that point along the reading direction. For a control that is only an icon, the control needs the name: see [Labelled or decorative](#labelled).
 
-Installing Icon also installs Foundation and adds the two Hugeicons packages, `@hugeicons/react` and `@hugeicons/core-free-icons`. Only the free pack is used. The item is one file, `icon.tsx`, with `Icon` and `isDirectionalIcon`.
+Installing Icon also installs Foundation. The item is `icon.tsx` and the renderer `lib/okui/icon-render.ts`. Each icon is a module of its own in `lib/okui/icons/`: a component brings the ones it uses, and you add the ones you want, such as `@okui/icon-search`, from the [Icons](/icons) page. It adds no icon library. [Icons in Foundation](/docs/foundation/icons) describes the set itself.
 
 ```tsx
-import { ArrowRight01Icon, Search01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
+import { ArrowRightIcon } from "@/lib/okui/icons/arrow-right";
+import { SearchIcon } from "@/lib/okui/icons/search";
 
-<Icon icon={Search01Icon} />
-<Icon icon={ArrowRight01Icon} />
-<Icon icon={ArrowRight01Icon} flip="never" />
-<Icon icon={Search01Icon} aria-label="Search" />
+<Icon icon={SearchIcon} />
+<Icon icon={ArrowRightIcon} />
+<Icon icon={SearchIcon} variant="duotone" />
+<Icon icon={SearchIcon} aria-label="Search" />
 ```
 
-The second icon points the other way in right-to-left. The third stays fixed. The last one is exposed to assistive technology with the name "Search".
+The arrow points the other way in right-to-left. The third icon is drawn in Duotone. The last one is exposed to assistive technology with the name "Search".
+
+An element of another library, or an svg of your own, goes inside Icon: see [Another icon library](#custom).
+
+```tsx
+<Icon>
+  <Search />
+</Icon>
+```
 
 ## API reference {/* #api */}
 
 ### Icon {/* #api-icon */}
 
+Icon takes either `icon` or one element as its child, never both.
+
 <PropsTable>
 
-| Prop          | Type                | Default            | Description                                                                                       |
-| ------------- | ------------------- | ------------------ | ------------------------------------------------------------------------------------------------- |
-| `icon`        | `IconSvgElement`    | required           | The icon from `@hugeicons/core-free-icons`.                                                       |
-| `size`        | `number`            | `20`               | Width and height in pixels.                                                                       |
-| `strokeWidth` | `number`            | `--ok-icon-stroke` | Stroke width for this icon. Without it, the token `1.5` applies.                                  |
-| `flip`        | `"auto" \| "never"` | `"auto"`           | `auto` mirrors directional icons in right-to-left. `never` keeps the icon as drawn.               |
-| `aria-label`  | `string`            | none               | Makes the icon an image with this name. Without it, the icon is hidden from assistive technology. |
+| Prop          | Type                            | Default            | Description                                                                                                                      |
+| ------------- | ------------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `icon`        | `IconData`                      | none               | An icon of the OKUI set, from `lib/okui/icons/`.                                                                                 |
+| `children`    | `ReactElement`                  | none               | One element that renders an svg, in place of `icon`.                                                                             |
+| `size`        | `number \| string`              | `20`               | Width and height, in pixels when it is a number.                                                                                 |
+| `strokeWidth` | `number`                        | `--ok-icon-stroke` | Stroke width for this icon. Without it, the token `1.5` applies.                                                                 |
+| `color`       | `string`                        | `currentColor`     | The color of the icon.                                                                                                           |
+| `flip`        | `"auto" \| "always" \| "never"` | `"auto"`           | `auto` mirrors an icon that points along the reading direction. `always` mirrors it in right-to-left. `never` keeps it as drawn. |
+| `aria-label`  | `string`                        | none               | Makes the icon an image with this name. Without it, the icon is hidden from assistive technology.                                |
 
 </PropsTable>
 
-Other props of the Hugeicons component, such as `className`, pass through. The icon draws with `currentColor`, and it carries `data-ok-icon`, and `data-ok-mirror` when it is mirrored.
+These work with `icon` only, and are a type error with a child.
 
-### isDirectionalIcon {/* #api-directional */}
+<PropsTable>
 
-`isDirectionalIcon(icon)` returns whether an icon is in the set that mirrors: the arrow and chevron families, undo and redo, and send and reply. Use it when you draw an icon by another means and want the same rule.
+| Prop                  | Type                                                      | Default    | Description                                                 |
+| --------------------- | --------------------------------------------------------- | ---------- | ----------------------------------------------------------- |
+| `family`              | `"rounded" \| "standard" \| "sharp"`                      | from shape | Which drawing of the icon to use. See [Family](#family).    |
+| `variant`             | `"stroke" \| "twotone" \| "duotone" \| "solid" \| "bulk"` | `"stroke"` | The style, derived from the drawing.                        |
+| `secondaryColor`      | `string`                                                  | faded      | The color of the second tone in Twotone, Duotone and Bulk.  |
+| `absoluteStrokeWidth` | `boolean`                                                 | `false`    | Keeps the stroke the same number of pixels at every `size`. |
+
+</PropsTable>
+
+Other props of an `svg`, such as `className`, pass through. The icon carries `data-ok-icon`, and `data-ok-mirror` when it mirrors.
 
 ## Anatomy {/* #anatomy */}
 
 Each icon with the prop that makes it behave as it does: one that mirrors, one that stays as drawn, one that is not directional, and one with a name.
 
 <ComponentPreview name="icon/basic" />
+
+## Family {/* #family */}
+
+Every icon is drawn three times. Without `family` the nearest `data-ok-shape` decides: inside `sharp` the icon is sharp, and anywhere else it is rounded. It works in server-rendered HTML with no script, and a different shape nested inside wins. `standard` is used only when you ask for it. Without `family` the markup holds the rounded and the sharp drawing and CSS shows one of them; with it, only that drawing.
+
+<ComponentPreview name="icon/family" />
+
+## Styles {/* #variant */}
+
+`variant` picks one of five styles. A body is filled in Duotone, Solid and Bulk. A line-only icon has nothing to fill, so it grows heavier in Solid and Bulk. The stroke width applies in all five.
+
+<ComponentPreview name="icon/variant" />
 
 ## Sizes {/* #sizes */}
 
@@ -68,19 +101,25 @@ Each icon with the prop that makes it behave as it does: one that mirrors, one t
 
 ## Stroke width {/* #stroke */}
 
-Every icon takes the same stroke, 1.5, from the token `--ok-icon-stroke`, so a screen of icons looks like one set. `strokeWidth` changes it for one icon, and setting the token on a parent changes it for everything inside.
+Every icon takes the same stroke, 1.5, from the token `--ok-icon-stroke`, so a screen of icons looks like one set. `strokeWidth` changes it for one icon, and setting the token on a parent changes it for everything inside. The heavier lines of Solid and Bulk follow it in proportion. With `absoluteStrokeWidth` the number is in pixels, so a large icon does not get a thick line.
 
 <ComponentPreview name="icon/stroke" />
 
 ## Color {/* #color */}
 
-An icon draws with `currentColor`, so it takes the color of the text around it. Set a text color class on the icon or on a parent, and it follows hover and disabled states of the parent too.
+An icon draws with `currentColor`, so it takes the color of the text around it. Set a text color class on the icon or on a parent, and it follows hover and disabled states of the parent too. The `color` prop sets one color for one icon.
 
 <ComponentPreview name="icon/color" />
 
+## Second color {/* #secondary-color */}
+
+Twotone, Duotone and Bulk have a second tone. It is the icon's own color, faded. `secondaryColor` replaces it with a color of your choice, at full strength. To set it from CSS, use the variables `--ok-icon-secondary` and `--ok-icon-secondary-opacity` on a parent.
+
+<ComponentPreview name="icon/secondary-color" />
+
 ## Directional icons {/* #direction */}
 
-`flip` is `auto` by default: an arrow, a chevron, undo and redo, and a send or reply icon mirror in right-to-left, so "next" still points forward. Icons that picture a thing, a check, a magnifier, a clock or a media control, never mirror. `flip="never"` keeps a directional icon as drawn, for something with a fixed direction. Switch the page direction in the toolbar to see it.
+`flip` is `auto` by default: an icon that points along the reading direction, such as an arrow, a chevron, undo, or reply, mirrors in right-to-left, so "next" still points forward. Each icon says itself whether it does. Icons that picture a thing, a check, a magnifier, a clock or a media control, never mirror. `flip="never"` keeps a directional icon as drawn, for something with a fixed direction, and `flip="always"` mirrors an icon that does not do so by itself. Switch the page direction in the toolbar to see it.
 
 <ComponentPreview name="icon/direction" />
 
@@ -96,11 +135,29 @@ An icon goes before or after the text of a Button, with `data-icon` to tell the 
 
 <ComponentPreview name="icon/in-button" />
 
-## A custom icon {/* #custom */}
+## Another icon library {/* #custom */}
 
-`icon` takes any icon in the Hugeicons data format, so a drawing of your own works the same way: draw with `currentColor`, and it follows the stroke token, the size and the color rules above. It does not mirror unless it is one of the directional set.
+Icon draws an element you give it, so an icon from Lucide, Remix Icon, Hugeicons or your own `svg` sits beside OKUI icons with the same size, color, name and stroke. OKUI depends on none of these libraries: you add the one you use.
+
+```tsx
+import { Search } from "lucide-react";
+
+import { Icon } from "@/components/okui/icon";
+
+<Icon size={24}>
+  <Search />
+</Icon>;
+```
+
+The same works with an inline `svg`, shown here:
 
 <ComponentPreview name="icon/custom" />
+
+- Give exactly one element, and it must render an `svg`. An icon font or an `img` does not work.
+- Icon sizes the element to fill its own box, even when the element ignores the props it is given.
+- The stroke width changes a drawing made of strokes. A drawing made of fills is left as it is, with no stroke added.
+- It never mirrors by itself. Add `flip="always"` for one that points along the reading direction.
+- A component's `icon` prop takes such an element too: pass the element itself, not the component.
 
 ## In context {/* #context */}
 
@@ -131,28 +188,29 @@ Previous and next buttons with a pair of arrows. In an Arabic page both mirror, 
 
 ## RTL {/* #rtl */}
 
-- Directional icons mirror by themselves. These are the arrows, chevrons, undo and redo, and send and reply families. `isDirectionalIcon(icon)` tells you whether an icon is in that set.
-- Checks, search, clocks and media controls never mirror, even with `flip="auto"`.
+- An icon that points along the reading direction mirrors by itself, from the icon's own `rtl` flag. These are arrows, chevrons, undo and redo, send and reply, and others like them.
+- Checks, search, clocks and media controls never mirror with `flip="auto"`.
+- A child element mirrors only with `flip="always"`.
 - Mirroring is done by Foundation's `data-ok-mirror` rule from the `dir` attribute, so set `dir` on `html` or on the container.
 
 ## FAQ {/* #faq */}
 
 ### Which icons does OKUI use? {/* #faq-1 */}
 
-Only the free Hugeicons pack, `@hugeicons/core-free-icons`, drawn through the Icon component. Import the icon you need by name and pass it to icon.
+Its own set, drawn in three families with five styles each. The components import the icons they use from lib/okui/icons, and you pass one to the icon prop.
 
-### Why does an icon not mirror in Arabic? {/* #faq-2 */}
+### Can I use Lucide or another library? {/* #faq-2 */}
 
-Only directional icons mirror: arrows, chevrons, undo and redo, and send and reply. A check, a magnifier or a clock pictures a thing and stays as drawn. If a directional icon is not mirroring, check that flip is not set to never and that the page or container has a dir attribute.
+Yes. Put its element inside Icon. It takes the size, color, name and stroke, and OKUI adds no dependency on the library.
 
-### How do I name an icon? {/* #faq-3 */}
+### Why does an icon not mirror in Arabic? {/* #faq-3 */}
+
+Only icons that point along the reading direction mirror. A check, a magnifier or a clock pictures a thing and stays as drawn. If a directional icon is not mirroring, check that flip is not set to never and that the page or container has a dir attribute. An element from another library mirrors only with flip set to always.
+
+### How do I name an icon? {/* #faq-4 */}
 
 Pass aria-label. The icon then becomes an image with that name. Leave it out when the text beside the icon already says the same thing, so a screen reader does not read it twice.
 
-### How do I change the size or color? {/* #faq-4 */}
+### How do I change the size or color? {/* #faq-5 */}
 
 Use the size prop for the width and height in pixels. The color is the current text color, so a text color class on the icon or its parent changes it. In a Button, leave the size out and the Button sets it.
-
-### Can I use my own SVG? {/* #faq-5 */}
-
-Yes, if it is written in the Hugeicons data format, a list of tag and attribute pairs that draw with the current color. It then follows the stroke token and the size. Other SVG files are not supported.

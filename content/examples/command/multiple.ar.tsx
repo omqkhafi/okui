@@ -1,7 +1,5 @@
 "use client";
 
-import { Tick02Icon } from "@hugeicons/core-free-icons";
-
 import {
   Command,
   CommandEmpty,
@@ -10,6 +8,7 @@ import {
   CommandList,
 } from "@/components/okui/command";
 import { Icon } from "@/components/okui/icon";
+import { CheckIcon } from "@/lib/okui/icons/check";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 import * as React from "react";
 
@@ -46,7 +45,7 @@ export default function CommandMultipleExample() {
             onSelect={() => toggle(label.value)}
           >
             <span className="flex-1">{label.label}</span>
-            {chosen.includes(label.value) ? <Icon icon={Tick02Icon} /> : null}
+            {chosen.includes(label.value) ? <Icon icon={CheckIcon} /> : null}
           </CommandItem>
         ))}
       </CommandList>

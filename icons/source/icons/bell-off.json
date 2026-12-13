@@ -1,0 +1,42 @@
+{
+  "name": "bell-off",
+  "category": "navigation",
+  "subcategory": "status-feedback",
+  "tags": { "en": ["bell", "off"], "ar": ["جرس", "إشعار", "إيقاف", "معطل"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M6 9.5a6 6 0 0 1 12 0v3.6c0 .9.3 1.7.9 2.4l.6.8c.6.8 0 1.95-1 1.95H5.5c-1 0-1.6-1.15-1-1.95l.6-.8c.6-.7.9-1.5.9-2.4V9.5Z",
+            "role": "shape"
+          },
+          { "d": "M9.75 20.5a2.4 2.4 0 0 0 4.5 0", "role": "out", "sec": true },
+          { "d": "M4 3.5l16 17", "role": "cross" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M6 16V9.5a6 6 0 0 1 12 0V16l2 2.25H4L6 16Z", "role": "shape" },
+          {
+            "d": "M9.75 18.25L9.75 19.8A1.2 1.2 0 0 0 10.95 21L13.05 21A1.2 1.2 0 0 0 14.25 19.8L14.25 18.25",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M4 3.5l16 17", "role": "cross" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6 16V9.5a6 6 0 0 1 12 0V16l2 2.25H4L6 16Z", "role": "shape" },
+          { "d": "M9.75 18.25L9.75 21L14.25 21L14.25 18.25", "role": "out", "sec": true },
+          { "d": "M4 3.5l16 17", "role": "cross" }
+        ]
+      }
+    ]
+  }
+}

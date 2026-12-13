@@ -1,0 +1,35 @@
+{
+  "name": "signal-none",
+  "category": "devices",
+  "subcategory": "telecom-smart-home",
+  "tags": { "en": ["signal", "none"], "ar": ["إشارة", "بدون"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M5 20h.01M9.67 20h.01M14.33 20h.01M19 20h.01", "role": "out", "sec": true },
+          { "d": "M14.5 6l4.5 4.5M19 6l-4.5 4.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M5 20h.01M9.67 20h.01M14.33 20h.01M19 20h.01", "role": "out", "sec": true },
+          { "d": "M14.5 6l4.5 4.5M19 6l-4.5 4.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5 20h.01M9.67 20h.01M14.33 20h.01M19 20h.01", "role": "out", "sec": true },
+          { "d": "M14.5 6l4.5 4.5M19 6l-4.5 4.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

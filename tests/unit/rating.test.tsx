@@ -3,14 +3,18 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { CircleIcon } from "@hugeicons/core-free-icons";
+import { CircleIcon } from "@/lib/okui/icons/circle";
 
 import { Field, FieldLabel } from "../../registry/okui/components/field";
 import { Rating, RatingItem } from "../../registry/okui/components/rating";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { ar, en } from "../../registry/okui/lib/messages";
 
-const source = readFileSync("registry/okui/components/rating.tsx", "utf8");
+// Without the icon module paths: a path such as `icons/arrow-left` names a drawing, not a side.
+const source = readFileSync("registry/okui/components/rating.tsx", "utf8").replace(
+  /@\/lib\/okui\/icons\/[\w-]+/g,
+  "",
+);
 const html = (props: Partial<React.ComponentProps<typeof Rating>> = {}) =>
   renderToStaticMarkup(<Rating aria-label="Stay" defaultValue={3} {...props} />);
 const arabic = (element: React.ReactElement) =>
@@ -145,7 +149,7 @@ describe("Rating", () => {
     });
     expect(seen).toContain(1);
     expect(seen).toContain(5);
-    expect(out).toContain("<circle");
+    expect(out).toContain("M2.75 12a9.25");
   });
 
   test("children as a function draw each star from its state", () => {
@@ -166,7 +170,7 @@ describe("Rating", () => {
         <RatingItem icon={CircleIcon} />
       </Rating>,
     );
-    expect(out).toContain("<circle");
+    expect(out).toContain("M2.75 12a9.25");
   });
 
   test("showValue writes the score, hidden from a screen reader, and count the number of ratings", () => {
@@ -250,7 +254,7 @@ describe("Rating source", () => {
     expect(code).not.toMatch(/["`][^"`\n]*\bstars?\b[^"`\n]*["`]/);
   });
 
-  test("imports only the UI SDK rating, Hugeicons, motion and OKUI paths", () => {
+  test("imports only the UI SDK rating, motion and OKUI paths", () => {
     expect(source).toContain('from "@ui-sdk/react/rating"');
     expect(source).not.toContain("@radix-ui");
     expect(source).not.toContain("@base-ui");

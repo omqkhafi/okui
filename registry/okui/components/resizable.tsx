@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { DragDropVerticalIcon } from "@hugeicons/core-free-icons";
 import {
   createResizableController,
   Resizable as ResizablePrimitive,
@@ -21,6 +20,7 @@ import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { GripIcon } from "@/lib/okui/icons/grip";
 import { cn } from "@/lib/utils";
 
 // The group is a flex row (or a column, when it is vertical) that takes the size of what holds it,
@@ -137,7 +137,7 @@ function ResizableHandle({
       {children ??
         (withHandle ? (
           <span aria-hidden="true" data-slot="resizable-grip" className={GRIP}>
-            <Icon icon={DragDropVerticalIcon} size={14} />
+            <Icon icon={GripIcon} size={14} />
           </span>
         ) : null)}
     </ResizableHandlePrimitive>

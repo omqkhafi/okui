@@ -1,18 +1,20 @@
 "use client";
 
-import { Clock01Icon, File01Icon, Folder01Icon, Image01Icon } from "@hugeicons/core-free-icons";
-
 import { Command, CommandEmpty, CommandInput, CommandList } from "@/components/okui/command";
 import type { CommandListData } from "@/components/okui/command";
+import { ClockIcon } from "@/lib/okui/icons/clock";
+import { FileIcon } from "@/lib/okui/icons/file";
+import { FolderIcon } from "@/lib/okui/icons/folder";
+import { ImageIcon } from "@/lib/okui/icons/image";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const files: CommandListData = [
-  { value: "roadmap", label: "Roadmap.pdf", icon: File01Icon },
-  { value: "budget", label: "Budget.xlsx", icon: File01Icon },
-  { value: "photos", label: "Photos", icon: Folder01Icon },
-  { value: "logo", label: "Logo.png", icon: Image01Icon },
-  { value: "notes", label: "Meeting notes", icon: File01Icon },
-  { value: "archive", label: "Archive", icon: Folder01Icon },
+  { value: "roadmap", label: "Roadmap.pdf", icon: FileIcon },
+  { value: "budget", label: "Budget.xlsx", icon: FileIcon },
+  { value: "photos", label: "Photos", icon: FolderIcon },
+  { value: "logo", label: "Logo.png", icon: ImageIcon },
+  { value: "notes", label: "Meeting notes", icon: FileIcon },
+  { value: "archive", label: "Archive", icon: FolderIcon },
 ];
 
 // `emptyItems` shows other commands, such as recent ones, on the first page while the search is
@@ -22,8 +24,8 @@ const recent: CommandListData = [
     type: "group",
     label: "Recent",
     items: [
-      { value: "budget", label: "Budget.xlsx", icon: Clock01Icon },
-      { value: "roadmap", label: "Roadmap.pdf", icon: Clock01Icon },
+      { value: "budget", label: "Budget.xlsx", icon: ClockIcon },
+      { value: "roadmap", label: "Roadmap.pdf", icon: ClockIcon },
     ],
   },
 ];

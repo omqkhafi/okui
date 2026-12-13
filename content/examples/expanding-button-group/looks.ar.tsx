@@ -1,14 +1,15 @@
 "use client";
 
-import { Copy01Icon, Link01Icon, Share08Icon } from "@hugeicons/core-free-icons";
-
 import { ExpandingButtonGroup } from "@/components/okui/expanding-button-group";
 import { Icon } from "@/components/okui/icon";
+import { CopyIcon } from "@/lib/okui/icons/copy";
+import { LinkIcon } from "@/lib/okui/icons/link";
+import { ShareIcon } from "@/lib/okui/icons/share";
 
 const ITEMS = [
-  { id: "copy", label: "نسخ", doneLabel: "تم النسخ", icon: <Icon icon={Copy01Icon} /> },
-  { id: "link", label: "نسخ الرابط", doneLabel: "تم نسخ الرابط", icon: <Icon icon={Link01Icon} /> },
-  { id: "share", label: "مشاركة", icon: <Icon icon={Share08Icon} /> },
+  { id: "copy", label: "نسخ", doneLabel: "تم النسخ", icon: <Icon icon={CopyIcon} /> },
+  { id: "link", label: "نسخ الرابط", doneLabel: "تم نسخ الرابط", icon: <Icon icon={LinkIcon} /> },
+  { id: "share", label: "مشاركة", icon: <Icon icon={ShareIcon} /> },
 ];
 
 // `variant` is the look of the buttons: a light fill (the default), an edge, or flat. The open one

@@ -274,17 +274,57 @@
       display: flex;
     }
   }
-  /* The item of the bar the reader is in is the strongest surface of the header: the far end of the
-     scale in each mode, darker than the dark header and whiter than the light one, with a hairline
-     of the text color so its edge reads where the fill and the header are close (see WITHIN in
-     nav-links.tsx). The two variables are the whole of it; the component names no color. */
+  /* The item of the bar the reader is in follows the surface under it. On the page's own ground,
+     with the header flat, it stands on it; once the header floats, itself a raised surface, the item
+     is a well in it. Both kinds of item (the one that opens a panel and the plain link) read these,
+     and the field look decides the rest: outline adds a hairline, depth a shadow (cast when it
+     stands, held inside when it is sunk), bare neither a box nor a shadow (see nav-links.tsx).
+     The two modes make depth differently. On a light page a raised thing is white and casts a
+     shadow, and a well is a faint tint shaded under its top edge, neither with a line around it.
+     On a dark one a raised thing is lighter than the page and lit from above, and a well is darker,
+     with the light on its lower lip. */
   .site-nav {
-    --nav-active-fill: color-mix(in oklab, var(--card), white);
-    --nav-active-ring: color-mix(in oklab, var(--foreground) 16%, transparent);
+    --nav-fill: var(--accent);
+    --nav-hover: var(--accent);
+    --nav-ring: color-mix(in oklab, var(--foreground) 14%, transparent);
+    --nav-edge: 0 0 transparent;
+    --nav-depth: 0 0 transparent;
+    --nav-shadow: var(--nav-edge), var(--nav-depth);
   }
-  .dark .site-nav {
-    --nav-active-fill: color-mix(in oklab, var(--background) 25%, black);
-    --nav-active-ring: color-mix(in oklab, var(--foreground) 22%, transparent);
+  .site-header[data-look-variant="outline"] .site-nav {
+    --nav-edge: inset 0 0 0 1px var(--nav-ring);
+  }
+  /* Standing. */
+  .site-header[data-look-depth] .site-nav {
+    --nav-fill: color-mix(in oklab, var(--card), white);
+    --nav-depth:
+      0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) 14%, transparent),
+      0 4px 10px -2px color-mix(in oklab, var(--ok-shadow-ink) 14%, transparent);
+  }
+  .dark .site-header[data-look-depth] .site-nav {
+    --nav-fill: var(--accent);
+    --nav-depth: var(--ok-shadow-sm), var(--ok-lit);
+  }
+  /* Sunk. */
+  .site-header[data-floating] .site-nav {
+    --nav-fill: color-mix(in oklab, var(--card), black 4%);
+    --nav-hover: var(--nav-fill);
+  }
+  .dark .site-header[data-floating] .site-nav {
+    --nav-fill: color-mix(in oklab, var(--background) 60%, black);
+  }
+  .site-header[data-floating][data-look-depth] .site-nav {
+    --nav-depth: inset 0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) 12%, transparent);
+  }
+  .dark .site-header[data-floating][data-look-depth] .site-nav {
+    --nav-depth:
+      var(--ok-shadow-inset), 0 1px 0 0 color-mix(in oklab, var(--ok-lit-glow) 8%, transparent);
+  }
+  /* The attribute twice, to win over the floating rules above. */
+  .site-header[data-look-variant="bare"][data-look-variant] .site-nav {
+    --nav-fill: transparent;
+    --nav-hover: var(--accent);
+    --nav-shadow: 0 0 transparent;
   }
   .site-actions {
     display: flex;
@@ -1757,6 +1797,22 @@
   .file-list td code {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
+  }
+  .file-list-icons summary {
+    cursor: pointer;
+    border-radius: 0.25rem;
+  }
+  .file-list-icons ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    max-width: 32rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .file-list-icons li {
+    margin: 0;
   }
 
   /* ---------- Preview stage ---------- */
@@ -3755,12 +3811,12 @@
 }
 
 /* ---------- Colors: the palette of Tailwind as a page of its own ---------- */
-/* The page has the header of Create (a title and one line), then one toolbar, then two parts (the
-   neutrals, the colors) with one palette to a row. The toolbar is the plain toolbar of the page at
-   the top; once it sticks it docks under the floating site header: the same width and inset, a
-   radius on its bottom corners only, its top edge tucked behind the header's, a shadow below it,
-   and a layer under the header's (z-index). Spacing is on one scale (0.5, 1, 1.5, 2rem); the type
-   is 1.125rem for the title, 0.875rem for a name and 0.75rem for notes, so it reads with Create. */
+/* The page is one toolbar, then two parts (the neutrals, the colors) with one palette to a row.
+   The toolbar is the plain toolbar of the page at the top; once it sticks it docks under the
+   floating site header: the same width and inset, a radius on its bottom corners only, its top
+   edge tucked behind the header's, a shadow below it, and a layer under the header's (z-index).
+   Spacing is on one scale (0.5, 1, 1.5, 2rem); the type is 1.125rem for a part's heading,
+   0.875rem for a name and 0.75rem for notes, so it reads with Create. */
 @layer components {
   .colors {
     --colors-gutter: clamp(1rem, 3vw, 2.5rem);
@@ -3771,27 +3827,10 @@
   :root:has(.site-header[data-ok-shape="pill"]) .colors {
     --colors-radius: calc(var(--header-h) / 2);
   }
-  .colors-header,
   .colors-main {
     max-inline-size: 100rem;
     margin-inline: auto;
     padding-inline: var(--colors-gutter);
-  }
-  .colors-header {
-    display: grid;
-    gap: 0.25rem;
-    padding-block-end: 1rem;
-  }
-  .colors-title {
-    font-size: 1.125rem;
-    font-weight: 650;
-    line-height: 1.4;
-  }
-  .colors-note {
-    max-inline-size: 46rem;
-    font-size: 0.75rem;
-    line-height: 1.5;
-    color: var(--muted-foreground);
   }
   .colors-main.prose {
     margin-block-start: 0;
@@ -4181,5 +4220,306 @@
     .colors-swatch:active .colors-chip {
       scale: 1;
     }
+  }
+}
+
+/* ---------- Icons: the icon set as a page of its own ---------- */
+/* The header and toolbar of the Colors page, then the grid and, on a wide screen, the panel of the
+   chosen icon beside it. Both stay under the docked toolbar while the grid scrolls. The stroke,
+   size and colors the controls set are custom properties on the grid and the panel
+   (icons-vars.ts), so a dragged slider restyles what is on screen without drawing it again. */
+@layer components {
+  .icons-page {
+    --icons-gutter: clamp(1rem, 3vw, 2.5rem);
+    padding-block: 1.5rem 3rem;
+  }
+  .icons-main {
+    max-inline-size: 100rem;
+    margin-inline: auto;
+    padding-inline: var(--icons-gutter);
+  }
+  .docked-bar.icons-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .icons-bar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+  }
+  .icons-search {
+    flex: 1 1 12rem;
+    max-inline-size: 28rem;
+  }
+  .icons-category {
+    flex: 0 1 11rem;
+  }
+  .icons-range {
+    inline-size: 9.5rem;
+  }
+  .icons-swatch {
+    flex: none;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    border-radius: 999px;
+    background: var(--foreground);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 24%, transparent);
+  }
+  /* On a narrow screen the toolbar is part of the page: two docked rows of it would hide the grid. */
+  @media (max-width: 63.999rem) {
+    .docked-bar.icons-bar {
+      position: static;
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+  }
+
+  .icons-main {
+    display: grid;
+    gap: 1.25rem;
+    margin-block-start: 0.75rem;
+  }
+  .icons-list {
+    min-inline-size: 0;
+    min-block-size: 60vh;
+  }
+  .icons-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 4rem;
+    color: var(--muted-foreground);
+  }
+  .icons-message p {
+    margin: 0;
+  }
+
+  /* Pulled up by the room above a heading, so the first one starts level with the panel. */
+  .icons-grid {
+    position: relative;
+    margin-block-start: -0.75rem;
+  }
+  .icons-group,
+  .icons-row {
+    position: absolute;
+    inset-inline: 0;
+  }
+  /* The heading of the group on screen stays under what is stuck above it: the site header, and on
+     a wide screen the toolbar too. The room above it is its own, so no icon shows there, and on a
+     wide screen it puts the heading level with the top of the panel. */
+  .icons-head {
+    position: sticky;
+    inset-block-start: var(--header-h);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding-block: 0.75rem 0.5rem;
+    background: var(--background);
+  }
+  .icons-head > [role="gridcell"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: 100%;
+  }
+  .icons-head h2 {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .icons-head-count {
+    margin-inline-start: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+  }
+  /* The line that carries a heading to its button, across the width of its group. */
+  .icons-rule {
+    flex: 1;
+    block-size: 1px;
+    background: var(--border);
+  }
+  .icons-row {
+    display: grid;
+    gap: 4px;
+  }
+  .icons-cell {
+    display: flex;
+    min-inline-size: 0;
+  }
+  /* No box of its own until it is pointed at or chosen: the icons are what the eye reads. */
+  .icons-button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 0;
+    border: 0;
+    border-radius: var(--ok-radius-surface);
+    background: transparent;
+    cursor: pointer;
+  }
+  .icons-button:hover {
+    background: var(--muted);
+  }
+  .icons-cell[aria-selected="true"] .icons-button {
+    background: var(--muted);
+    box-shadow: inset 0 0 0 1.5px var(--foreground);
+  }
+  /* What the controls set, for the drawings alone (icons-vars.ts). */
+  .icons-glyph,
+  .icons-drawing {
+    --ok-icon-stroke: var(--icons-stroke);
+    --ok-icon-secondary: var(--icons-secondary);
+    --ok-icon-secondary-opacity: var(--icons-secondary-opacity);
+    color: var(--icons-color, currentColor);
+  }
+  .icons-glyph {
+    flex: none;
+    inline-size: var(--icons-size, 32px);
+    block-size: var(--icons-size, 32px);
+  }
+  @media (min-width: 64rem) {
+    .icons-main {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+    }
+    /* A column as tall as the window under the bar, so nothing of it is cut off. */
+    .icons-panel {
+      --icons-panel-top: calc(var(--icons-bar-bottom, var(--header-h)) + 0.75rem);
+      position: sticky;
+      inset-block-start: var(--icons-panel-top);
+      align-self: start;
+      block-size: calc(100dvh - var(--icons-panel-top) - 0.75rem);
+      min-block-size: 30rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 1px solid var(--border);
+      border-radius: var(--ok-radius-surface-lg);
+      background: var(--card);
+    }
+    .icons-head {
+      inset-block-start: var(--icons-bar-bottom, var(--header-h));
+    }
+    /* A key that moves the focus brings the icon out from under the docked bar and the heading. */
+    .icons-button {
+      scroll-margin-block: calc(var(--icons-bar-bottom, var(--header-h)) + 4rem) 1rem;
+    }
+  }
+
+  .icons-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    block-size: 100%;
+    padding: 0.875rem;
+  }
+  /* The stage takes the height the rest of the panel leaves, and the drawing fits inside it. */
+  .icons-stage {
+    position: relative;
+    display: grid;
+    flex: 1 1 12rem;
+    place-items: center;
+    min-block-size: 6rem;
+    max-block-size: 20rem;
+    container-type: size;
+  }
+  .icons-blueprint {
+    --icons-line: color-mix(in oklab, var(--foreground) 4%, transparent);
+    position: relative;
+    inline-size: round(down, min(100cqw - 1px, 100cqh - 1px), 24px);
+    aspect-ratio: 1;
+    background-color: var(--card);
+    background-image:
+      linear-gradient(90deg, var(--icons-line) 1px, transparent 1px),
+      linear-gradient(180deg, var(--icons-line) 1px, transparent 1px);
+    background-size: calc(100% / 24) calc(100% / 24);
+    box-shadow:
+      1px 0 var(--icons-line),
+      0 1px var(--icons-line),
+      1px 1px var(--icons-line);
+  }
+  .icons-keylines {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    fill: none;
+    stroke: color-mix(in oklab, var(--foreground) 18%, transparent);
+  }
+  /* One pixel whatever the size of the stage. */
+  .icons-keylines * {
+    vector-effect: non-scaling-stroke;
+  }
+  .icons-blueprint .icons-drawing {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .icons-details-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .icons-details-head > div {
+    min-inline-size: 0;
+  }
+  .icons-details-name {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .icons-details-head p {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+  .icons-details-head .icons-look {
+    font-size: 0.75rem;
+  }
+  .icons-size-picker {
+    flex: none;
+  }
+  .icons-size {
+    font-size: 0.6875rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The chosen size has no surface, so its number says it by weight as well as by color. */
+  .icons-size-picker [data-checked] .icons-size {
+    font-weight: 700;
+  }
+  /* One height for every source, so the panel does not move when another is chosen. The install
+     command has the row of package managers above it, and the others take that room. */
+  .icons-code-block {
+    flex: none;
+  }
+  .icons-code-block [data-slot="code-block-source"] {
+    --icons-code-height: clamp(4.25rem, 11dvh, 6rem);
+    block-size: calc(var(--icons-code-height) + 2.375rem);
+  }
+  .icons-code-block [data-slot="code-block-toolbar"] + * [data-slot="code-block-source"] {
+    block-size: var(--icons-code-height);
+  }
+
+  .icons-export {
+    display: grid;
+    flex: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-block-start: auto;
+  }
+  .icons-export p {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--destructive);
   }
 }

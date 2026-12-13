@@ -1,0 +1,38 @@
+{
+  "name": "thermostat",
+  "category": "devices",
+  "subcategory": "telecom-smart-home",
+  "tags": { "en": ["thermostat"], "ar": ["منظم حرارة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M6.5 12a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z", "role": "in", "sec": true },
+          { "d": "M12 9.5V12", "role": "in" },
+          { "d": "M12 4.5v1M4.5 12h1M18.5 12h1", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M6.5 12a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z", "role": "in", "sec": true },
+          { "d": "M12 9.5V12", "role": "in" },
+          { "d": "M12 4.5v1M4.5 12h1M18.5 12h1", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M6.5 12a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z", "role": "in", "sec": true },
+          { "d": "M12 9.5V12", "role": "in" },
+          { "d": "M12 4.5v1M4.5 12h1M18.5 12h1", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

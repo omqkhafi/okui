@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Alert02Icon, Cancel01Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { Badge } from "@/components/okui/badge";
 import { Icon } from "@/components/okui/icon";
+import { AlertIcon } from "@/lib/okui/icons/alert";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { CopyIcon } from "@/lib/okui/icons/copy";
 
 import { toOklchString } from "../../_lib/color";
 import {
@@ -34,10 +37,10 @@ type Messages = SiteMessages["colorsPage"];
 // How each level of contrast is shown: the tone of its badge and a mark, so the state is never told
 // by color alone (the badge also says it in words).
 const LEVEL_LOOK = {
-  aaa: { variant: "success", icon: Tick02Icon },
-  aa: { variant: "success", icon: Tick02Icon },
-  large: { variant: "warning", icon: Alert02Icon },
-  fail: { variant: "destructive", icon: Cancel01Icon },
+  aaa: { variant: "success", icon: CheckIcon },
+  aa: { variant: "success", icon: CheckIcon },
+  large: { variant: "warning", icon: AlertIcon },
+  fail: { variant: "destructive", icon: CloseIcon },
 } as const satisfies Record<WcagLevel, { variant: string; icon: unknown }>;
 
 /** What a screen reader hears for a step: the contrast on white and on black, each with its level. */
@@ -87,7 +90,7 @@ function Palette({ name, m }: { name: PaletteName; m: Messages }) {
             })
           }
         >
-          <Icon icon={copiedAll ? Tick02Icon : Copy01Icon} size={14} />
+          <Icon icon={copiedAll ? CheckIcon : CopyIcon} size={14} />
           {copiedAll ? m.copied : m.copyPalette}
           <span className="sr-only"> {fill(m.palette, { name: capital(name) })}</span>
         </button>
@@ -124,7 +127,7 @@ function Palette({ name, m }: { name: PaletteName; m: Messages }) {
                   data-text={text}
                   style={{ backgroundColor: toOklchString(scale[step]) }}
                 >
-                  {copied ? <Icon icon={Tick02Icon} size={16} /> : null}
+                  {copied ? <Icon icon={CheckIcon} size={16} /> : null}
                 </span>
                 <span aria-hidden="true" className="colors-step">
                   {step}

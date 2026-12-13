@@ -1,10 +1,3 @@
-import {
-  GitMergeIcon,
-  GitPullRequestIcon,
-  Rocket01Icon,
-  UserAdd01Icon,
-} from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import {
   Timeline,
@@ -15,10 +8,14 @@ import {
   TimelineTime,
   TimelineTitle,
 } from "@/components/okui/timeline";
+import { GitMergeIcon } from "@/lib/okui/icons/git-merge";
+import { GitPullRequestIcon } from "@/lib/okui/icons/git-pull-request";
+import { RocketIcon } from "@/lib/okui/icons/rocket";
+import { UserAddIcon } from "@/lib/okui/icons/user-add";
 
 const events = [
   {
-    icon: Rocket01Icon,
+    icon: RocketIcon,
     title: "Released 2.4",
     dateTime: "2026-11-10",
     time: "Today",
@@ -39,7 +36,7 @@ const events = [
     description: "Cache search results.",
   },
   {
-    icon: UserAdd01Icon,
+    icon: UserAddIcon,
     title: "Linus joined",
     dateTime: "2026-11-06",
     time: "Nov 6",

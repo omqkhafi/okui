@@ -1,0 +1,39 @@
+{
+  "name": "arrow-left-to-line",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["arrow", "left", "to", "line"], "ar": ["سهم", "يسار", "خط"] },
+  "rtl": "mirror",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.5 19L3.5 5", "role": "out", "sec": true },
+          { "d": "M20.5 12L9 12", "role": "out" },
+          { "d": "M13 17L8 12L13 7", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.5 19L3.5 5", "role": "out", "sec": true },
+          { "d": "M20.5 12L9 12", "role": "out" },
+          { "d": "M13 17L8 12L13 7", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 19L3.5 5", "role": "out", "sec": true },
+          { "d": "M20.5 12L9 12", "role": "out" },
+          { "d": "M13 17L8 12L13 7", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

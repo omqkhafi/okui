@@ -24,7 +24,7 @@ An Undo Toast follows a removal that is cheap to take back: a delete, an archive
 - **Use an [Alert Dialog](/docs/components/dialog) when it cannot be taken back.** Deleting a project, revoking a key or sending an email is not something a timer should decide. The consequence must be stated first, before anything happens.
 - **Use a plain [Toast](/docs/components/toast) for news.** A saved change or a sent message has nothing to undo.
 
-Installing Undo Toast also installs Toast, Kbd, Button, Icon and Foundation, and adds `@ui-sdk/react`, `@ui-sdk/core` and the free Hugeicons pack. It adds no motion library. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is two files: `undo-toast.tsx`, and `lib/okui/undo-toast.ts`, the batch, the timer and the rules, with no React in it.
+Installing Undo Toast also installs Toast, Kbd, Button, Icon and Foundation, and adds `@ui-sdk/react` and `@ui-sdk/core`. It adds no motion library. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is two files: `undo-toast.tsx`, and `lib/okui/undo-toast.ts`, the batch, the timer and the rules, with no React in it.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows. The

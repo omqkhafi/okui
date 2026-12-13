@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowDown01Icon, ArrowRight01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import {
   createMenuController,
   Menu as MenuPrimitive,
@@ -52,6 +51,9 @@ import {
   useSelectFeedback,
   useToggleFeedback,
 } from "@/lib/okui/feedback";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { cn } from "@/lib/utils";
 
 // A Menu is a menu button: a trigger that opens a list of actions and settings. Put in a Menubar it
@@ -379,7 +381,7 @@ type MenuCheckboxItemProps = ItemProps<React.ComponentProps<typeof MenuCheckboxI
 function MenuCheckboxItem({ className, inset: _inset, children, ...props }: MenuCheckboxItemProps) {
   const indicator = (
     <MenuItemIndicatorPrimitive className={INDICATOR}>
-      <Icon icon={Tick02Icon} size={16} />
+      <Icon icon={CheckIcon} size={16} />
     </MenuItemIndicatorPrimitive>
   );
   return (
@@ -519,7 +521,7 @@ function MenuSubTrigger({ className, inset, children, ...props }: MenuSubTrigger
       {around(
         children,
         undefined,
-        <Icon icon={ArrowRight01Icon} size={16} className="ms-auto text-muted-foreground" />,
+        <Icon icon={ChevronRightIcon} size={16} className="ms-auto text-muted-foreground" />,
       )}
     </MenuSubTriggerPrimitive>
   );
@@ -941,7 +943,7 @@ function NavigationMenuTrigger({
   const vertical = nav?.orientation === "vertical";
   const arrow = chevron ? (
     <Icon
-      icon={vertical ? ArrowRight01Icon : ArrowDown01Icon}
+      icon={vertical ? ChevronRightIcon : ChevronDownIcon}
       size={16}
       className={cn(
         "text-muted-foreground transition-[transform,color] duration-(--ok-dur-hover) group-focus-visible/trigger:text-foreground group-data-open/trigger:text-foreground",

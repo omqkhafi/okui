@@ -1,0 +1,40 @@
+{
+  "name": "sujud",
+  "category": "arabic",
+  "subcategory": "hajj-umrah-religion",
+  "tags": { "en": ["sujud"], "ar": ["سجود"] },
+  "status": "review",
+  "note": "figure is unclear",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3 16.75a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z", "role": "out" },
+          { "d": "M7.25 15.5 15 10l1 9.75h4.75", "role": "out" },
+          { "d": "M10 13.5 8.5 19.75h-3", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3 16.75a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z", "role": "out" },
+          { "d": "M7.25 15.5 15 10l1 9.75h4.75", "role": "out" },
+          { "d": "M10 13.5 8.5 19.75h-3", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3 16.75a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z", "role": "out" },
+          { "d": "M7.25 15.5 15 10l1 9.75h4.75", "role": "out" },
+          { "d": "M10 13.5 8.5 19.75h-3", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

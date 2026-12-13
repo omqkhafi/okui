@@ -1,0 +1,26 @@
+{
+  "name": "square-root",
+  "category": "education",
+  "subcategory": "science-lab-math",
+  "tags": { "en": ["square", "root"], "ar": ["مربع", "جذر"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M3.5 13.5H6l3 6 4-15h8", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M3.5 13.5H6l3 6 4-15h8", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M3.5 13.5H6l3 6 4-15h8", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

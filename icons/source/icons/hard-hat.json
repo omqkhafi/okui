@@ -1,0 +1,43 @@
+{
+  "name": "hard-hat",
+  "category": "industry",
+  "subcategory": "construction-real-estate",
+  "tags": { "en": ["hard", "hat"], "ar": ["صلب", "قبعة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 15.5a8 8 0 0 1 16 0Z", "role": "shape" },
+          { "d": "M10 7.75V12M14 7.75V12", "role": "in", "sec": true },
+          {
+            "d": "M3.75 15.5h16.5a1.25 1.25 0 0 1 1.25 1.25v0.5a1.25 1.25 0 0 1 -1.25 1.25h-16.5a1.25 1.25 0 0 1 -1.25 -1.25v-0.5a1.25 1.25 0 0 1 1.25 -1.25Z",
+            "role": "shape",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 15.5a8 8 0 0 1 16 0Z", "role": "shape" },
+          { "d": "M10 7.75V12M14 7.75V12", "role": "in", "sec": true },
+          {
+            "d": "M3.06 15.5h17.88a0.56 0.56 0 0 1 0.56 0.56v1.88a0.56 0.56 0 0 1 -0.56 0.56h-17.88a0.56 0.56 0 0 1 -0.56 -0.56v-1.88a0.56 0.56 0 0 1 0.56 -0.56Z",
+            "role": "shape",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 15.5a8 8 0 0 1 16 0Z", "role": "shape" },
+          { "d": "M10 7.75V12M14 7.75V12", "role": "in", "sec": true },
+          { "d": "M2.5 15.5h19v3h-19Z", "role": "shape", "sec": true }
+        ]
+      }
+    ]
+  }
+}

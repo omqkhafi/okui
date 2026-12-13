@@ -1,0 +1,48 @@
+{
+  "name": "list-check",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["list", "check"], "ar": ["قائمة", "صح", "تحقق"] },
+  "rtl": "mirror",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M10 6.5h10M10 12h10M10 17.5h10", "role": "out" },
+          {
+            "d": "M3.25 6.5 4.5 7.75l2.25-2.5M3.25 12l1.25 1.25 2.25-2.5M3.25 17.5l1.25 1.25 2.25-2.5",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M10 6.5h10M10 12h10M10 17.5h10", "role": "out" },
+          {
+            "d": "M3.25 6.5 4.5 7.75l2.25-2.5M3.25 12l1.25 1.25 2.25-2.5M3.25 17.5l1.25 1.25 2.25-2.5",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M10 6.5h10M10 12h10M10 17.5h10", "role": "out" },
+          {
+            "d": "M3.25 6.5 4.5 7.75l2.25-2.5M3.25 12l1.25 1.25 2.25-2.5M3.25 17.5l1.25 1.25 2.25-2.5",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

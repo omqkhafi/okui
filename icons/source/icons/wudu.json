@@ -1,0 +1,38 @@
+{
+  "name": "wudu",
+  "category": "arabic",
+  "subcategory": "hajj-umrah-religion",
+  "tags": { "en": ["wudu"], "ar": ["وضوء"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M9 6V3.5M7 3.5h4", "role": "out", "sec": true },
+          { "d": "M3.5 6H12a4 4 0 0 1 4 4v1.25", "role": "out" },
+          { "d": "M16 13.5c1.3 1.6 2 2.8 2 3.7a2 2 0 0 1-4 0c0-.9.7-2.1 2-3.7Z", "role": "shape" },
+          { "d": "M10.5 19.75c1.5 1.5 9.5 1.5 11 0", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M9 6V3.5M7 3.5h4", "role": "out", "sec": true },
+          { "d": "M3.5 6H12a4 4 0 0 1 4 4v1.25", "role": "out" },
+          { "d": "M16 13.5c1.3 1.6 2 2.8 2 3.7a2 2 0 0 1-4 0c0-.9.7-2.1 2-3.7Z", "role": "shape" },
+          { "d": "M10.5 19.75c1.5 1.5 9.5 1.5 11 0", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M9 6V3.5M7 3.5h4", "role": "out", "sec": true },
+          { "d": "M3.5 6H12a4 4 0 0 1 4 4v1.25", "role": "out" },
+          { "d": "M16 13.5c1.3 1.6 2 2.8 2 3.7a2 2 0 0 1-4 0c0-.9.7-2.1 2-3.7Z", "role": "shape" },
+          { "d": "M10.5 19.75c1.5 1.5 9.5 1.5 11 0", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

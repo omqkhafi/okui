@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copies the CSS source files in registry/okui/styles into registry.json, so the
 // stylesheet has one source of truth. Run with `bun run registry:sync`.
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { iconImports, iconItemName, ownDependencies } from "../app/_lib/icon-items";
 import { DEFAULT_PRESET } from "../app/_lib/preset-code";
 import { presetItem } from "../app/_lib/preset-item";
 import { DEFAULT_CHOICE, generateTheme, themeCss, themeItems } from "../app/_lib/theme-gen";
@@ -40,6 +42,20 @@ export function neutralThemeFile(): string {
   return `/* SPDX-License-Identifier: Apache-2.0 */\n${themeCss(generateTheme(DEFAULT_CHOICE))}\n`;
 }
 
+/**
+ * The dependencies of an item, with one `@okui/icon-<name>` for each icon its files import, so
+ * installing a component brings the icons it draws and no other.
+ */
+export function withIconDependencies(item: Record<string, unknown>): string[] | undefined {
+  const own = ownDependencies(item.registryDependencies as string[] | undefined);
+  const files = (item.files as { path: string }[] | undefined) ?? [];
+  const icons = new Set(
+    files.flatMap((file) => iconImports(readFileSync(join(root, file.path), "utf8"))),
+  );
+  if (icons.size === 0) return own;
+  return [...(own ?? []), ...[...icons].sort().map((icon) => `@okui/${iconItemName(icon)}`)];
+}
+
 // The theme items are made by the generator (app/_lib/theme-gen.ts): nine bases and the accents.
 // They replace whatever theme items registry.json holds, in the place of the first one. The `init`
 // item is the default preset (app/_lib/preset-item.ts), with no file of its own: Foundation ships the
@@ -54,6 +70,8 @@ export async function syncRegistry(registry: { items: Record<string, unknown>[] 
       delete item.cssVars;
       item.css = await chartTokensCss();
     }
+    const dependencies = withIconDependencies(item);
+    if (dependencies) item.registryDependencies = dependencies;
   }
   const init = presetItem(DEFAULT_PRESET, { withLook: false });
   const initAt = registry.items.findIndex((item) => item.name === "init");

@@ -1,7 +1,8 @@
-import { Folder01Icon, Search01Icon, Settings01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Resizable, ResizableHandle, ResizablePanel } from "@/components/okui/resizable";
+import { FolderIcon } from "@/lib/okui/icons/folder";
+import { SearchIcon } from "@/lib/okui/icons/search";
+import { SettingsIcon } from "@/lib/okui/icons/settings";
 
 function Pane({ title, hint }: { title: string; hint?: string }) {
   return (
@@ -27,9 +28,9 @@ export default function ResizableContextEditorExample() {
         >
           <ul className="m-0 flex list-none flex-col gap-1 p-2">
             {[
-              [Folder01Icon, "الملفات"],
-              [Search01Icon, "بحث"],
-              [Settings01Icon, "الإعدادات"],
+              [FolderIcon, "الملفات"],
+              [SearchIcon, "بحث"],
+              [SettingsIcon, "الإعدادات"],
             ].map(([icon, label]) => (
               <li
                 key={label as string}

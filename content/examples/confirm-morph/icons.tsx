@@ -1,7 +1,7 @@
-import { Delete02Icon, ShieldCheckIcon } from "@hugeicons/core-free-icons";
-
 import { ConfirmMorph } from "@/components/okui/confirm-morph";
 import { Icon } from "@/components/okui/icon";
+import { ShieldCheckIcon } from "@/lib/okui/icons/shield-check";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 
 // `icon` is in the first button, `confirmIcon` in Confirm.
 export default function ConfirmMorphIconsExample() {
@@ -10,8 +10,8 @@ export default function ConfirmMorphIconsExample() {
       <ConfirmMorph
         variant="destructive"
         label="Delete"
-        icon={<Icon icon={Delete02Icon} />}
-        confirmIcon={<Icon icon={Delete02Icon} />}
+        icon={<Icon icon={TrashIcon} />}
+        confirmIcon={<Icon icon={TrashIcon} />}
         prompt="Delete this report?"
         confirmLabel="Delete"
       />

@@ -47,12 +47,13 @@ describe("the tokens a preset writes", () => {
 });
 
 describe("presetItem", () => {
-  test("is a registry:base that extends nothing and names the registry, Hugeicons and what it needs", () => {
+  test("is a registry:base that extends nothing and names the registry and what it needs", () => {
     const item = presetItem(DEFAULT_PRESET);
     expect(item.type).toBe("registry:base");
     expect(item.extends).toBe("none");
     expect(item.config.registries["@okui"]).toBe("https://ui.omqkhafi.dev/r/{name}.json");
-    expect(item.config.iconLibrary).toBe("hugeicons");
+    // OKUI picks no icon library for a project: its own icons are files, and others are children.
+    expect(item.config).not.toHaveProperty("iconLibrary");
     expect(item.registryDependencies).toEqual([
       "@okui/utils",
       "@okui/foundation",

@@ -1,16 +1,16 @@
-import { Add01Icon, MinusSignIcon } from "@hugeicons/core-free-icons";
-
 import { Button, ButtonGroup } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { AddIcon } from "@/lib/okui/icons/add";
+import { MinusIcon } from "@/lib/okui/icons/minus";
 
 export default function ButtonGroupVerticalExample() {
   return (
     <ButtonGroup orientation="vertical" aria-label="التكبير">
       <Button variant="outline" size="icon" aria-label="تكبير">
-        <Icon icon={Add01Icon} />
+        <Icon icon={AddIcon} />
       </Button>
       <Button variant="outline" size="icon" aria-label="تصغير">
-        <Icon icon={MinusSignIcon} />
+        <Icon icon={MinusIcon} />
       </Button>
     </ButtonGroup>
   );

@@ -1,0 +1,36 @@
+{
+  "name": "reply",
+  "category": "arrows",
+  "subcategory": "arrows",
+  "tags": { "en": ["reply"], "ar": ["رد"] },
+  "rtl": "mirror",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4.5 11L16 11A4 4 0 0 1 20 15L20 19", "role": "out", "sec": true },
+          { "d": "M9 5.5L3.5 11L9 16.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4.5 11L17.3 11A2.7 2.7 0 0 1 20 13.7L20 19", "role": "out", "sec": true },
+          { "d": "M9 5.5L3.5 11L9 16.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.5 11L20 11L20 19", "role": "out", "sec": true },
+          { "d": "M9 5.5L3.5 11L9 16.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

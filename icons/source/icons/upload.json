@@ -1,0 +1,40 @@
+{
+  "name": "upload",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["upload"], "ar": ["رفع"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 12.25v-9M8 7l4-3.75L16 7", "role": "out" },
+          {
+            "d": "M6.25 15.5h11.5a2.5 2.5 0 0 1 2.5 2.5v0a2.5 2.5 0 0 1 -2.5 2.5h-11.5a2.5 2.5 0 0 1 -2.5 -2.5v0a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 12.25v-9M8 7l4-3.75L16 7", "role": "out" },
+          {
+            "d": "M5.25 15.5h13.5a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1 -1.5 1.5h-13.5a1.5 1.5 0 0 1 -1.5 -1.5v-2a1.5 1.5 0 0 1 1.5 -1.5Z",
+            "role": "shape",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 12.25v-9M8 7l4-3.75L16 7", "role": "out" },
+          { "d": "M3.75 15.5h16.5v5h-16.5Z", "role": "shape", "sec": true }
+        ]
+      }
+    ]
+  }
+}

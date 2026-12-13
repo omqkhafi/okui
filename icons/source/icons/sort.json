@@ -1,0 +1,35 @@
+{
+  "name": "sort",
+  "category": "actions",
+  "subcategory": "actions",
+  "tags": { "en": ["sort"], "ar": ["ترتيب", "فرز"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7 4.5v15M3.75 7.75L7 4.5l3.25 3.25", "role": "out", "sec": true },
+          { "d": "M17 19.5v-15M13.75 16.25L17 19.500l3.25-3.25", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7 4.5v15M3.75 7.75L7 4.5l3.25 3.25", "role": "out", "sec": true },
+          { "d": "M17 19.5v-15M13.75 16.25L17 19.500l3.25-3.25", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7 4.5v15M3.75 7.75L7 4.5l3.25 3.25", "role": "out", "sec": true },
+          { "d": "M17 19.5v-15M13.75 16.25L17 19.500l3.25-3.25", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

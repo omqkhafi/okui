@@ -1,0 +1,26 @@
+{
+  "name": "loading",
+  "category": "navigation",
+  "subcategory": "status-feedback",
+  "tags": { "en": ["loading"], "ar": ["تحميل"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [{ "d": "M12 3.25a8.75 8.75 0 1 1-8.75 8.75", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [{ "d": "M12 3.25a8.75 8.75 0 1 1-8.75 8.75", "role": "out" }],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [{ "d": "M12 3.25a8.75 8.75 0 1 1-8.75 8.75", "role": "out" }],
+        "lineOnly": true
+      }
+    ]
+  }
+}

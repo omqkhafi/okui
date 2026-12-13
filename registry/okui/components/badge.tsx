@@ -25,7 +25,6 @@
 // SOFTWARE.
 "use client";
 
-import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { mergeProps, renderElement, type RenderProp } from "@ui-sdk/react/primitive";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
@@ -34,6 +33,7 @@ import { Icon } from "@/components/okui/icon";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
+import { CloseIcon } from "@/lib/okui/icons/close";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -391,7 +391,7 @@ function Badge({
                 onClick={onRemove}
                 className="relative -me-0.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-(--ok-radius-full) opacity-70 transition-opacity before:absolute before:-inset-1 before:content-[''] hover:opacity-100 ok-focus-ring motion-reduce:transition-none"
               >
-                <Icon icon={Cancel01Icon} className="size-2.5" />
+                <Icon icon={CloseIcon} className="size-2.5" />
               </button>
             ) : null}
           </>

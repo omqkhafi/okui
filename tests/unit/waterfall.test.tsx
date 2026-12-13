@@ -344,9 +344,9 @@ describe("Waterfall source", () => {
     expect(source).toContain("rtl:origin-[100%_50%]");
   });
 
-  test("icons come from the free Hugeicons pack, through Icon", () => {
-    expect(source).toContain('from "@hugeicons/core-free-icons"');
-    expect(source).not.toMatch(/lucide|@hugeicons\/pro/);
+  test("icons are OKUI icons, through Icon", () => {
+    expect(source).toContain('from "@/lib/okui/icons/');
+    expect(source).not.toMatch(/lucide|@hugeicons/);
     expect(source).toContain('from "@/components/okui/icon"');
   });
 

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import type { IconSvgElement } from "@hugeicons/react";
 import {
   SegmentedControl as SegmentedControlPrimitive,
   SegmentedControlIndicator as SegmentedControlIndicatorPrimitive,
@@ -11,7 +10,7 @@ import { LazyMotion, MotionConfig, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import * as React from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { SourceIcon, type IconSource } from "@/components/okui/icon";
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
@@ -341,8 +340,8 @@ type SegmentedItemProps = Omit<
 > & {
   className?: string;
   children?: React.ReactNode;
-  /** A Hugeicons icon, drawn before the text. With no text, give the item an `aria-label`. */
-  icon?: IconSvgElement;
+  /** An icon, drawn before the text. With no text, give the item an `aria-label`. */
+  icon?: IconSource;
 };
 
 /** One choice. Its `value` is what the control holds when it is checked. */
@@ -361,7 +360,7 @@ function SegmentedItem({ className, icon, children, ref, ...props }: SegmentedIt
       {(state) => (
         <>
           {state.checked ? <Checked /> : null}
-          {icon ? <Icon icon={icon} size={16} /> : null}
+          {icon ? <SourceIcon source={icon} size={16} /> : null}
           {children}
         </>
       )}
@@ -374,7 +373,7 @@ type SegmentedOption<T extends string = string> = {
   value: T;
   /** The text of the item. */
   label?: React.ReactNode;
-  icon?: IconSvgElement;
+  icon?: IconSource;
   disabled?: boolean;
   /** The name of an item that has an icon and no `label`. */
   "aria-label"?: string;

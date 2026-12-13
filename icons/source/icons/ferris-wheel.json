@@ -1,0 +1,50 @@
+{
+  "name": "ferris-wheel",
+  "category": "events",
+  "subcategory": "gaming-entertainment",
+  "tags": { "en": ["ferris", "wheel"], "ar": ["عجلة دوارة", "عجلة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4.5 10.5a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z", "role": "out" },
+          {
+            "d": "M12 3L12 18M4.5 10.5L19.5 10.5M6.75 5.25L17.25 15.75M17.25 5.25L6.75 15.75",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M12 10.500 7.500 21M12 10.500 16.500 21M6 21h12", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4.5 10.5a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z", "role": "out" },
+          {
+            "d": "M12 3L12 18M4.5 10.5L19.5 10.5M6.75 5.25L17.25 15.75M17.25 5.25L6.75 15.75",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M12 10.500 7.500 21M12 10.500 16.500 21M6 21h12", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4.5 10.5a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z", "role": "out" },
+          {
+            "d": "M12 3L12 18M4.5 10.5L19.5 10.5M6.75 5.25L17.25 15.75M17.25 5.25L6.75 15.75",
+            "role": "out",
+            "sec": true
+          },
+          { "d": "M12 10.500 7.500 21M12 10.500 16.500 21M6 21h12", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

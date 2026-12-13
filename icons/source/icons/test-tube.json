@@ -1,0 +1,38 @@
+{
+  "name": "test-tube",
+  "category": "education",
+  "subcategory": "science-lab-math",
+  "tags": { "en": ["test", "tube"], "ar": ["اختبار", "أنبوب"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7.75 3.5h8.5", "role": "out" },
+          { "d": "M9 3.5v13a3 3 0 0 0 6 0v-13", "role": "shape" },
+          { "d": "M9 11.5h6", "role": "in", "sec": true },
+          { "d": "M12 15.5h.01", "role": "in" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7.75 3.5h8.5", "role": "out" },
+          { "d": "M9 3.5v13a3 3 0 0 0 6 0v-13", "role": "shape" },
+          { "d": "M9 11.5h6", "role": "in", "sec": true },
+          { "d": "M12 15.5h.01", "role": "in" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7.75 3.5h8.5", "role": "out" },
+          { "d": "M9 3.5v13a3 3 0 0 0 6 0v-13", "role": "shape" },
+          { "d": "M9 11.5h6", "role": "in", "sec": true },
+          { "d": "M12 15.5h.01", "role": "in" }
+        ]
+      }
+    ]
+  }
+}

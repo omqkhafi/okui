@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Settings02Icon, TextBoldIcon, TextItalicIcon } from "@hugeicons/core-free-icons";
 import { registerShortcut } from "@ui-sdk/core/shortcuts";
 import {
   Dialog,
@@ -22,6 +21,9 @@ import {
   TooltipShortcut,
   TooltipTrigger,
 } from "@/components/okui/tooltip";
+import { SettingsIcon } from "@/lib/okui/icons/settings";
+import { TextBoldIcon } from "@/lib/okui/icons/text-bold";
+import { TextItalicIcon } from "@/lib/okui/icons/text-italic";
 
 const SIDES = ["top", "bottom", "inline-start", "inline-end", "left", "right"] as const;
 const ALIGNS = ["start", "center", "end"] as const;
@@ -54,7 +56,7 @@ function Shortcuts() {
           data-testid="shortcut-trigger"
           render={<Button size="icon" variant="outline" />}
         >
-          <Icon icon={Settings02Icon} />
+          <Icon icon={SettingsIcon} />
         </TooltipTrigger>
         <TooltipContent data-testid="shortcut-content">
           Save
@@ -66,7 +68,7 @@ function Shortcuts() {
           data-testid="shortcut-digit-trigger"
           render={<Button size="icon" variant="outline" />}
         >
-          <Icon icon={Settings02Icon} />
+          <Icon icon={SettingsIcon} />
         </TooltipTrigger>
         <TooltipContent data-testid="shortcut-digit-content">
           Tab one
@@ -147,7 +149,7 @@ export function Fixtures() {
             data-testid="label-trigger"
             render={<Button size="icon" variant="outline" />}
           >
-            <Icon icon={Settings02Icon} />
+            <Icon icon={SettingsIcon} />
           </TooltipTrigger>
           <TooltipContent data-testid="label-content">Settings</TooltipContent>
         </Tooltip>
@@ -156,7 +158,7 @@ export function Fixtures() {
             data-testid="named-trigger"
             render={<Button size="icon" variant="outline" aria-label="Settings" />}
           >
-            <Icon icon={Settings02Icon} />
+            <Icon icon={SettingsIcon} />
           </TooltipTrigger>
           <TooltipContent data-testid="named-content">Settings</TooltipContent>
         </Tooltip>
@@ -165,7 +167,7 @@ export function Fixtures() {
             data-testid="named-label-trigger"
             render={<Button size="icon" variant="outline" aria-label="Settings" />}
           >
-            <Icon icon={Settings02Icon} />
+            <Icon icon={SettingsIcon} />
           </TooltipTrigger>
           <TooltipContent data-testid="named-label-content">Settings</TooltipContent>
         </Tooltip>
@@ -191,14 +193,14 @@ export function Fixtures() {
           {[
             ["bold", "Bold", TextBoldIcon],
             ["italic", "Italic", TextItalicIcon],
-            ["settings", "Settings", Settings02Icon],
+            ["settings", "Settings", SettingsIcon],
           ].map(([id, label, icon]) => (
             <Tooltip key={id as string} type="label">
               <TooltipTrigger
                 data-testid={`bar-${id as string}-trigger`}
                 render={<Button size="icon" variant="outline" />}
               >
-                <Icon icon={icon as typeof Settings02Icon} />
+                <Icon icon={icon as typeof SettingsIcon} />
               </TooltipTrigger>
               <TooltipContent data-testid={`bar-${id as string}-content`}>
                 {label as string}
@@ -215,7 +217,7 @@ export function Fixtures() {
             data-testid="toggle-trigger"
             render={<Button size="icon" variant="ghost" />}
           >
-            <Icon icon={Settings02Icon} />
+            <Icon icon={SettingsIcon} />
           </TooltipTrigger>
           <TooltipContent data-testid="toggle-content">Info tip</TooltipContent>
         </Tooltip>

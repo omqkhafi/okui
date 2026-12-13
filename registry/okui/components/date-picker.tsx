@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Calendar01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import {
   DatePicker as DatePickerPrimitive,
   DatePickerClear,
@@ -36,6 +35,8 @@ import {
   type DateMatchers,
   type DatePreset,
 } from "@/lib/okui/date";
+import { CalendarIcon } from "@/lib/okui/icons/calendar";
+import { CloseIcon } from "@/lib/okui/icons/close";
 import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
 import { cn } from "@/lib/utils";
 
@@ -458,7 +459,7 @@ function DatePicker({
                     style={squareButtonStyle(size)}
                     className={cn(FIELD_BUTTON, "data-empty:hidden")}
                   >
-                    <Icon icon={Cancel01Icon} className="size-3.5" />
+                    <Icon icon={CloseIcon} className="size-3.5" />
                   </DatePickerClear>
                 ) : null}
                 <DatePickerTrigger
@@ -466,7 +467,7 @@ function DatePicker({
                   style={squareButtonStyle(size)}
                   className={FIELD_BUTTON}
                 >
-                  <Icon icon={Calendar01Icon} className="size-4" />
+                  <Icon icon={CalendarIcon} className="size-4" />
                 </DatePickerTrigger>
               </span>
             </div>

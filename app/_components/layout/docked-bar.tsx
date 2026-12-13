@@ -22,7 +22,8 @@ function sync() {
   const list = [...entries].sort((a, b) => a.layer - b.layer);
   let first: boolean | null = null;
   for (const { node, layer, exposeBottom } of list) {
-    const shown = node.offsetParent !== null;
+    // A page may let its bar scroll away (`position: static`): that one is never stuck.
+    const shown = node.offsetParent !== null && getComputedStyle(node).position !== "static";
     const parent = node.parentElement;
     if (!shown) {
       node.removeAttribute("data-stuck");

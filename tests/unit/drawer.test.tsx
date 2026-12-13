@@ -363,7 +363,7 @@ describe("shipped source", () => {
     expect(source).not.toMatch(/from "motion/);
   });
 
-  test("takes its icon from the free Hugeicons pack", () => {
-    expect(source).toContain('from "@hugeicons/core-free-icons"');
+  test("takes its icon from the OKUI set", () => {
+    expect(source).toContain('from "@/lib/okui/icons/');
   });
 });

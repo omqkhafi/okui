@@ -7,10 +7,13 @@ import ExampleContextPagination from "./context-pagination";
 import ExampleContextSettings from "./context-settings";
 import ExampleCustom from "./custom";
 import ExampleDirection from "./direction";
+import ExampleFamily from "./family";
 import ExampleInButton from "./in-button";
 import ExampleLabelled from "./labelled";
+import ExampleSecondaryColor from "./secondary-color";
 import ExampleSizes from "./sizes";
 import ExampleStroke from "./stroke";
+import ExampleVariant from "./variant";
 
 export const examples = {
   basic: ExampleBasic,
@@ -20,8 +23,11 @@ export const examples = {
   "context-settings": ExampleContextSettings,
   custom: ExampleCustom,
   direction: ExampleDirection,
+  family: ExampleFamily,
   "in-button": ExampleInButton,
   labelled: ExampleLabelled,
+  "secondary-color": ExampleSecondaryColor,
   sizes: ExampleSizes,
   stroke: ExampleStroke,
+  variant: ExampleVariant,
 } as const;

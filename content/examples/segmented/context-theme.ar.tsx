@@ -1,9 +1,10 @@
 "use client";
 
-import { Moon02Icon, Sun01Icon, ComputerIcon } from "@hugeicons/core-free-icons";
-
 import { Field, FieldDescription, FieldLabel } from "@/components/okui/field";
 import { Segmented, SegmentedItem } from "@/components/okui/segmented";
+import { MonitorIcon } from "@/lib/okui/icons/monitor";
+import { MoonIcon } from "@/lib/okui/icons/moon";
+import { SunIcon } from "@/lib/okui/icons/sun";
 
 // A setting with icons and text, in a field with a description.
 export default function SegmentedContextThemeExample() {
@@ -11,13 +12,13 @@ export default function SegmentedContextThemeExample() {
     <Field className="w-80 max-w-full">
       <FieldLabel>المظهر</FieldLabel>
       <Segmented fullWidth defaultValue="system">
-        <SegmentedItem value="light" icon={Sun01Icon}>
+        <SegmentedItem value="light" icon={SunIcon}>
           فاتح
         </SegmentedItem>
-        <SegmentedItem value="dark" icon={Moon02Icon}>
+        <SegmentedItem value="dark" icon={MoonIcon}>
           داكن
         </SegmentedItem>
-        <SegmentedItem value="system" icon={ComputerIcon}>
+        <SegmentedItem value="system" icon={MonitorIcon}>
           النظام
         </SegmentedItem>
       </Segmented>

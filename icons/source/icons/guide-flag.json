@@ -1,0 +1,32 @@
+{
+  "name": "guide-flag",
+  "category": "maps",
+  "subcategory": "hospitality-tourism",
+  "tags": { "en": ["guide", "flag"], "ar": ["مرشد", "دليل", "علم"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M6 2.75v18.5", "role": "out", "sec": true },
+          { "d": "M6 4L16.7 6.77A0.75 0.75 0 0 1 16.7 8.23L6 11Z", "role": "shape" }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M6 2.75v18.5", "role": "out", "sec": true },
+          { "d": "M6 4L18.24 7.17A0.34 0.34 0 0 1 18.24 7.83L6 11Z", "role": "shape" }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6 2.75v18.5", "role": "out", "sec": true },
+          { "d": "M6 4L19.5 7.5L6 11Z", "role": "shape" }
+        ]
+      }
+    ]
+  }
+}

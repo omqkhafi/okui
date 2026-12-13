@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import { AnimatePresence, LazyMotion, useIsPresent } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -9,6 +8,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useMorph } from "@/hooks/okui/use-morph";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { SearchIcon } from "@/lib/okui/icons/search";
 import { MORPH, faceMotion, morphOrder, morphTransition, partMotion } from "@/lib/okui/morph";
 
 import type { Locale } from "../../_lib/locale";
@@ -206,7 +207,7 @@ function SearchSpecimen({ t, lab }: { t: MicroPageText; lab: Lab }) {
         >
           {open ? (
             <Part lab={lab}>
-              <Icon icon={Search01Icon} className="ms-3 size-4 shrink-0 text-muted-foreground" />
+              <Icon icon={SearchIcon} className="ms-3 size-4 shrink-0 text-muted-foreground" />
               <input
                 ref={field}
                 aria-label={t.searchLabel}
@@ -217,7 +218,7 @@ function SearchSpecimen({ t, lab }: { t: MicroPageText; lab: Lab }) {
                 }}
               />
               <Button variant="ghost" size="icon-sm" aria-label={t.panelClose} onClick={close}>
-                <Icon icon={Cancel01Icon} />
+                <Icon icon={CloseIcon} />
               </Button>
             </Part>
           ) : (
@@ -232,7 +233,7 @@ function SearchSpecimen({ t, lab }: { t: MicroPageText; lab: Lab }) {
                   setSaid(t.stateSearch);
                 }}
               >
-                <Icon icon={Search01Icon} />
+                <Icon icon={SearchIcon} />
               </Button>
             </Part>
           )}

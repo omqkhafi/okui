@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { GithubIcon, GoogleIcon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
@@ -14,6 +13,7 @@ import { PasswordInput } from "@/components/okui/password-input";
 import { Separator } from "@/components/okui/separator";
 import { Toaster, useToaster } from "@/components/okui/toast";
 
+import { GithubMark, GoogleMark } from "../../brand-marks";
 import type { Content } from "../../../_lib/create-content";
 
 type C = Content["signin"];
@@ -86,11 +86,15 @@ export default function SignInScene({ c }: { c: C }) {
           </div>
           <div className="grid gap-2 @md:grid-cols-2">
             <Button variant="outline">
-              <Icon icon={GithubIcon} />
+              <Icon>
+                <GithubMark />
+              </Icon>
               GitHub
             </Button>
             <Button variant="outline">
-              <Icon icon={GoogleIcon} />
+              <Icon>
+                <GoogleMark />
+              </Icon>
               Google
             </Button>
           </div>

@@ -1,11 +1,3 @@
-import {
-  Cursor01Icon,
-  Delete02Icon,
-  PencilEdit01Icon,
-  SquareIcon,
-  TextIcon,
-} from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import {
   Toolbar,
@@ -14,6 +6,11 @@ import {
   ToolbarToggleGroup,
   ToolbarToggleItem,
 } from "@/components/okui/toolbar";
+import { CursorIcon } from "@/lib/okui/icons/cursor";
+import { EditIcon } from "@/lib/okui/icons/edit";
+import { SquareIcon } from "@/lib/okui/icons/square";
+import { TextIcon } from "@/lib/okui/icons/text";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // `orientation="vertical"` moves with Up and Down, like a canvas tool palette, and turns the
@@ -30,10 +27,10 @@ export default function ToolbarVerticalExample() {
         onValueChange={(value) => outcome(value, "الأداة")} // @outcome
       >
         <ToolbarToggleItem value="select" aria-label="تحديد">
-          <Icon icon={Cursor01Icon} />
+          <Icon icon={CursorIcon} />
         </ToolbarToggleItem>
         <ToolbarToggleItem value="draw" aria-label="رسم">
-          <Icon icon={PencilEdit01Icon} />
+          <Icon icon={EditIcon} />
         </ToolbarToggleItem>
         <ToolbarToggleItem value="shape" aria-label="شكل">
           <Icon icon={SquareIcon} />
@@ -49,7 +46,7 @@ export default function ToolbarVerticalExample() {
         aria-label="حذف المحدد"
         onClick={() => outcome("delete", "إجراء")} // @outcome
       >
-        <Icon icon={Delete02Icon} />
+        <Icon icon={TrashIcon} />
       </ToolbarButton>
     </Toolbar>
   );

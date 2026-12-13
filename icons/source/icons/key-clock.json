@@ -1,0 +1,67 @@
+{
+  "name": "key-clock",
+  "category": "users",
+  "subcategory": "security",
+  "tags": { "en": ["key", "clock"], "ar": ["مفتاح", "ساعة"] },
+  "base": "key",
+  "modifier": "clock",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3 13.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z", "role": "shape" },
+          { "d": "M5.6 13.4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z", "role": "hole", "sec": true },
+          { "d": "M9.2 10.8L16.8 3.2M13.6 6.4l2.2 2.2M11.4 8.6l1.6 1.6", "role": "out" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [
+          {
+            "d": "M20.9 18a2.9 2.9 0 1 1 -5.8 0a2.9 2.9 0 0 1 5.8 0ZM18 16.55V18h1.3",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3 13.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z", "role": "shape" },
+          { "d": "M5.6 13.4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z", "role": "hole", "sec": true },
+          { "d": "M9.2 10.8L16.8 3.2M13.6 6.4l2.2 2.2M11.4 8.6l1.6 1.6", "role": "out" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [
+          {
+            "d": "M20.9 18a2.9 2.9 0 1 1 -5.8 0a2.9 2.9 0 0 1 5.8 0ZM18 16.55V18h1.3",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3 13.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z", "role": "shape" },
+          { "d": "M5.6 13.4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z", "role": "hole", "sec": true },
+          { "d": "M9.2 10.8L16.8 3.2M13.6 6.4l2.2 2.2M11.4 8.6l1.6 1.6", "role": "out" }
+        ],
+        "cut": [18.0, 18.0, 5.5]
+      },
+      {
+        "layers": [
+          {
+            "d": "M20.9 18a2.9 2.9 0 1 1 -5.8 0a2.9 2.9 0 0 1 5.8 0ZM18 16.55V18h1.3",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

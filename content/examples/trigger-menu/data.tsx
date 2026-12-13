@@ -1,13 +1,13 @@
 "use client";
 
-import { Megaphone01Icon, UserGroupIcon } from "@hugeicons/core-free-icons";
-
 import { Label } from "@/components/okui/label";
 import {
   TriggerMenu,
   TriggerMenuInput,
   type TriggerMenuData,
 } from "@/components/okui/trigger-menu";
+import { MegaphoneIcon } from "@/lib/okui/icons/megaphone";
+import { UsersIcon } from "@/lib/okui/icons/users";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // The items as data: items, plain strings, groups and separators. OKUI reads `icon`, `mirror` and
@@ -24,8 +24,8 @@ const items: TriggerMenuData = [
     ],
   },
   { type: "separator" },
-  { value: "team", label: "Design team", icon: UserGroupIcon, keywords: ["group", "designers"] },
-  { value: "all", label: "Everyone", icon: Megaphone01Icon, hint: "Notifies 24 people" },
+  { value: "team", label: "Design team", icon: UsersIcon, keywords: ["group", "designers"] },
+  { value: "all", label: "Everyone", icon: MegaphoneIcon, hint: "Notifies 24 people" },
 ];
 
 export default function TriggerMenuDataExample() {

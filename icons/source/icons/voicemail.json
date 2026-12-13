@@ -1,0 +1,38 @@
+{
+  "name": "voicemail",
+  "category": "users",
+  "subcategory": "communication",
+  "tags": { "en": ["voicemail"], "ar": ["بريد صوتي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.25 12a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z", "role": "out" },
+          { "d": "M14.25 12a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z", "role": "out" },
+          { "d": "M6.5 15.25h11", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.25 12a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z", "role": "out" },
+          { "d": "M14.25 12a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z", "role": "out" },
+          { "d": "M6.5 15.25h11", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.25 12a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z", "role": "out" },
+          { "d": "M14.25 12a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z", "role": "out" },
+          { "d": "M6.5 15.25h11", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

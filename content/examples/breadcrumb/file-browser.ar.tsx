@@ -1,7 +1,7 @@
-import { Folder01Icon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 import { Breadcrumb } from "@/components/okui/breadcrumb";
 import { Button } from "@/components/okui/button";
+import { FolderIcon } from "@/lib/okui/icons/folder";
 
 const folders = ["الملفات", "المشاريع", "الإطلاق", "التصميم", "المُصدَّرة", "النهائية"];
 
@@ -16,7 +16,7 @@ export default function BreadcrumbFileBrowserExample() {
         maxItems={4}
         items={folders.slice(0, depth).map((label, index) => ({
           label,
-          icon: index === 0 ? Folder01Icon : undefined,
+          icon: index === 0 ? FolderIcon : undefined,
           onClick: () => setDepth(index + 1),
         }))}
       />

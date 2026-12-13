@@ -1,7 +1,8 @@
-import { BookmarkIcon, FavouriteIcon, Notification01Icon } from "@hugeicons/core-free-icons";
-
 import { Icon } from "@/components/okui/icon";
 import { Toggle } from "@/components/okui/toggle";
+import { BellIcon } from "@/lib/okui/icons/bell";
+import { BookmarkIcon } from "@/lib/okui/icons/bookmark";
+import { HeartIcon } from "@/lib/okui/icons/heart";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A pressed toggle gets the accent fill and a strong edge. Icon-only ones keep an aria-label.
@@ -23,13 +24,13 @@ export default function ToggleOverviewExample() {
         defaultPressed
         className="data-pressed:[&_svg]:fill-current"
       >
-        <Icon icon={FavouriteIcon} />
+        <Icon icon={HeartIcon} />
       </Toggle>
       <Toggle
         onPressedChange={(value) => outcome(value, "toggle")} // @outcome
         variant="outline"
       >
-        <Icon icon={Notification01Icon} />
+        <Icon icon={BellIcon} />
         Notify me
       </Toggle>
     </div>

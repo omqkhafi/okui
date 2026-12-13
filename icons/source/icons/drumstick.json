@@ -1,0 +1,49 @@
+{
+  "name": "drumstick",
+  "category": "food",
+  "subcategory": "food-restaurant",
+  "tags": { "en": ["drumstick"], "ar": ["فخذ دجاج"] },
+  "status": "review",
+  "note": "reads like a racket",
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8.25 15.25 8.5 9A5.75 5.75 0 1 1 14.49 15Z", "role": "shape" },
+          { "d": "M8.5 15 6.5 17", "role": "out", "sec": true },
+          {
+            "d": "M3.35 18.25a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z",
+            "role": "shape",
+            "b1": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8.25 15.25 8.5 9A5.75 5.75 0 1 1 14.49 15Z", "role": "shape" },
+          { "d": "M8.5 15 6.5 17", "role": "out", "sec": true },
+          {
+            "d": "M3.35 18.25a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z",
+            "role": "shape",
+            "b1": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8.25 15.25 8.5 9A5.75 5.75 0 1 1 14.49 15Z", "role": "shape" },
+          { "d": "M8.5 15 6.5 17", "role": "out", "sec": true },
+          {
+            "d": "M3.35 18.25a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z",
+            "role": "shape",
+            "b1": true
+          }
+        ]
+      }
+    ]
+  }
+}

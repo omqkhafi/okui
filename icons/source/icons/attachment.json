@@ -1,0 +1,41 @@
+{
+  "name": "attachment",
+  "category": "text",
+  "subcategory": "files-folders",
+  "tags": { "en": ["attachment"], "ar": ["مرفق"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M19.5 11.5l-7.4 7.4a4.6 4.6 0 0 1-6.5-6.5l8-8a3.1 3.1 0 0 1 4.4 4.4l-8 8a1.55 1.55 0 0 1-2.2-2.2l7.3-7.3",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M19.5 11.5l-7.4 7.4a4.6 4.6 0 0 1-6.5-6.5l8-8a3.1 3.1 0 0 1 4.4 4.4l-8 8a1.55 1.55 0 0 1-2.2-2.2l7.3-7.3",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M19.5 11.5l-7.4 7.4a4.6 4.6 0 0 1-6.5-6.5l8-8a3.1 3.1 0 0 1 4.4 4.4l-8 8a1.55 1.55 0 0 1-2.2-2.2l7.3-7.3",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

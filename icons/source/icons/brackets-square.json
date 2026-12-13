@@ -1,0 +1,35 @@
+{
+  "name": "brackets-square",
+  "category": "data",
+  "subcategory": "development",
+  "tags": { "en": ["brackets", "square"], "ar": ["أقواس", "مربع"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M9 4H5.5v16H9", "role": "out" },
+          { "d": "M15 4h3.5v16H15", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M9 4H5.5v16H9", "role": "out" },
+          { "d": "M15 4h3.5v16H15", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M9 4H5.5v16H9", "role": "out" },
+          { "d": "M15 4h3.5v16H15", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

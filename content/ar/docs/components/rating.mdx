@@ -19,7 +19,7 @@ related:
 
 يجمع Rating درجة، مثل كيف كانت الإقامة، أو يعرض واحدة، مثل متوسط منتج. كل نجمة زر راديو، فيعمل الصف كمجموعة راديو: قيمة واحدة ونقطة توقف واحدة، وتغيّر مفاتيح الأسهم الدرجة. ومع `readOnly` يعرض أي درجة، مثل 3.7، نجومًا معبأة بهذه النسبة. ولرقم يكتبه الشخص أو يسحبه على مقياس استعمل [Slider](/docs/components/slider)، ولقراءة ضمن مدى ليست درجة استعمل [Meter](/docs/components/meter).
 
-يثبّت تثبيت Rating معه Foundation وIcon ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`@hugeicons/core-free-icons` و`motion`. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. والعنصر ملف واحد هو `rating.tsx` فيه `Rating` و`RatingItem`.
+يثبّت تثبيت Rating معه Foundation وIcon ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`motion`. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. والعنصر ملف واحد هو `rating.tsx` فيه `Rating` و`RatingItem`.
 
 <Callout type="note" title="المتطلبات">
   يجب أن يكون سجل `@okui` في `components.json`، كما تبيّن صفحة التثبيت.
@@ -62,7 +62,7 @@ import { Rating } from "@/components/okui/rating";
 | `loop`          | `boolean`                                              | `false`       | هل تلتف مفاتيح الأسهم من النجمة الأخيرة إلى الأولى.                                                                         |
 | `size`          | `"sm" \| "default" \| "lg"`                            | `"default"`   | حجم النجمة: 16 أو 24 أو 32 بكسل. وتبقى حولها منطقة ضغط لا تقل عن 24 بكسل، و44 على شاشة اللمس.                               |
 | `tone`          | `"default" \| "warning" \| "success" \| "destructive"` | `"default"`   | لون النجمة المعبأة.                                                                                                         |
-| `icon`          | `IconSvgElement \| (index, max) => IconSvgElement`     | نجمة          | أيقونة كل النجوم، أو دالة في موضع النجمة (من 1) تعيد واحدة.                                                                 |
+| `icon`          | `IconSource     \| (index, max) => IconSource    `     | نجمة          | أيقونة كل النجوم، أو دالة في موضع النجمة (من 1) تعيد واحدة.                                                                 |
 | `solid`         | `boolean`                                              | `true`        | يملأ شكل الأيقونة حين تُغطّى. أوقفه لأيقونة من خطوط، مثل وجه.                                                                 |
 | `showValue`     | `boolean \| "max"`                                     | `false`       | يكتب الدرجة بجانب النجوم: `true` لـ «4.5»، و`"max"` لـ «4.5 من 5». وهي للعين ومخفية عن قارئ الشاشة.                         |
 | `count`         | `number`                                               | بلا           | عدد التقييمات التي جاءت منها الدرجة، يُكتب بجانب النجوم مثل «1,284 تقييمًا»، بجمع لغة الصفحة.                                 |
@@ -85,7 +85,7 @@ import { Rating } from "@/components/okui/rating";
 
 | Prop        | Type                                               | Default        | Description                                                                                                        |
 | ----------- | -------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `icon`      | `IconSvgElement \| (index, max) => IconSvgElement` | أيقونة التقييم | أيقونة نجوم هذا التقييم.                                                                                           |
+| `icon`      | `IconSource     \| (index, max) => IconSource    ` | أيقونة التقييم | أيقونة نجوم هذا التقييم.                                                                                           |
 | `solid`     | `boolean`                                          | قيمة التقييم   | يملأ شكل الأيقونة حين تُغطّى.                                                                                        |
 | `children`  | `ReactNode \| (state) => ReactNode`                | الأيقونة       | ترسم النجمة بنفسك. والحالة: `index` (من 1) و`fill` (من 0 إلى 1) و`checked` و`highlighted` و`disabled` و`readOnly`. |
 | `className` | `string`                                           | بلا            | يُضاف إلى منطقة ضغط النجمة.                                                                                         |
@@ -168,7 +168,7 @@ import { Rating } from "@/components/okui/rating";
 
 ### أيقونة واحدة {/* #icons-one */}
 
-يأخذ `icon` أي أيقونة Hugeicons من `@hugeicons/core-free-icons`. وهي تملأ الشكل حين تُغطّى النجمة؛ والأيقونة التي تُقرأ أفضل خطًّا أوقف لها `solid`، فتغيّر النجمة المغطّاة لونها.
+يأخذ `icon` أي أيقونة من OKUI، أو عنصرًا من [مكتبة أخرى](/docs/components/icon#custom). وهي تملأ الشكل حين تُغطّى النجمة؛ والأيقونة التي تُقرأ أفضل خطًّا أوقف لها `solid`، فتغيّر النجمة المغطّاة لونها.
 
 <ComponentPreview name="rating/icons" />
 
@@ -269,7 +269,7 @@ import { Rating } from "@/components/okui/rating";
 
 ### هل يمكن استعمال شيء غير النجوم؟ {/* #faq-4 */}
 
-نعم. مرّر أي أيقونة Hugeicons في `icon`، أو دالة في موضع النجمة لتعطي كل نجمة أيقونتها، أو دالة في `children` لترسم النجوم بنفسك. وغيّر الوحدة المنطوقة بـ `getValueLabel`.
+نعم. مرّر أي أيقونة من OKUI في `icon`، أو دالة في موضع النجمة لتعطي كل نجمة أيقونتها، أو دالة في `children` لترسم النجوم بنفسك. وغيّر الوحدة المنطوقة بـ `getValueLabel`.
 
 ### كيف أعرف ما يعاينه المؤشر؟ {/* #faq-5 */}
 

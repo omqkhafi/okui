@@ -1,0 +1,43 @@
+{
+  "name": "regex",
+  "category": "data",
+  "subcategory": "development",
+  "tags": { "en": ["regex"], "ar": ["تعبير نمطي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M16 4v7M13 5.75l6 3.5M19 5.75l-6 3.5", "role": "out" },
+          {
+            "d": "M5.5 14.5h3a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1Z",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M16 4v7M13 5.75l6 3.5M19 5.75l-6 3.5", "role": "out" },
+          {
+            "d": "M4.95 14.5h4.1a0.45 0.45 0 0 1 0.45 0.45v4.1a0.45 0.45 0 0 1 -0.45 0.45h-4.1a0.45 0.45 0 0 1 -0.45 -0.45v-4.1a0.45 0.45 0 0 1 0.45 -0.45Z",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M16 4v7M13 5.75l6 3.5M19 5.75l-6 3.5", "role": "out" },
+          { "d": "M4.5 14.5h5v5h-5Z", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

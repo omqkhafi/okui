@@ -1,18 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import {
-  ChartLineData01Icon,
-  Download01Icon,
-  Home01Icon,
-  Menu01Icon,
-  MoreHorizontalIcon,
-  Notification01Icon,
-  Package01Icon,
-  Settings02Icon,
-  ShoppingBag01Icon,
-  UserGroupIcon,
-} from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { Avatar } from "@/components/okui/avatar";
@@ -35,19 +23,23 @@ import { Pagination } from "@/components/okui/pagination";
 import { Segmented } from "@/components/okui/segmented";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Toaster, useToaster } from "@/components/okui/toast";
+import { BagIcon } from "@/lib/okui/icons/bag";
+import { BellIcon } from "@/lib/okui/icons/bell";
+import { ChartLineIcon } from "@/lib/okui/icons/chart-line";
+import { DownloadIcon } from "@/lib/okui/icons/download";
+import { HomeIcon } from "@/lib/okui/icons/home";
+import { MenuIcon } from "@/lib/okui/icons/menu";
+import { MoreHorizontalIcon } from "@/lib/okui/icons/more-horizontal";
+import { PackageIcon } from "@/lib/okui/icons/package";
+import { SettingsIcon } from "@/lib/okui/icons/settings";
+import { UsersIcon } from "@/lib/okui/icons/users";
 
 import type { Content } from "../../../_lib/create-content";
 import { fillText } from "../../../_lib/create-content";
 
 type C = Content["dashboard"];
 
-const NAV_ICONS = [
-  Home01Icon,
-  ShoppingBag01Icon,
-  UserGroupIcon,
-  Package01Icon,
-  ChartLineData01Icon,
-];
+const NAV_ICONS = [HomeIcon, BagIcon, UsersIcon, PackageIcon, ChartLineIcon];
 const REVENUE = [38, 44, 41, 52, 49, 58, 55, 63, 60, 71, 68, 82];
 const PAGE_SIZE = 5;
 const STATUS_TONE = { paid: "success", pending: "warning", refunded: "secondary" } as const;
@@ -102,7 +94,7 @@ export default function DashboardScene({ c }: { c: C }) {
         </nav>
         <div className="mt-auto flex flex-col gap-3">
           <Button variant="ghost" className="justify-start">
-            <Icon icon={Settings02Icon} />
+            <Icon icon={SettingsIcon} />
             {c.settings}
           </Button>
           <div className="flex items-center gap-2 border-t border-border px-2 pt-3">
@@ -123,7 +115,7 @@ export default function DashboardScene({ c }: { c: C }) {
                 <Button variant="ghost" size="icon" className="@4xl:hidden" aria-label={c.menu} />
               }
             >
-              <Icon icon={Menu01Icon} />
+              <Icon icon={MenuIcon} />
             </MenuTrigger>
             <MenuContent>
               {c.nav.map((item) => (
@@ -142,7 +134,7 @@ export default function DashboardScene({ c }: { c: C }) {
               className="hidden w-56 @2xl:block"
             />
             <Button variant="ghost" size="icon" aria-label={c.notifications} className="relative">
-              <Icon icon={Notification01Icon} />
+              <Icon icon={BellIcon} />
               <Badge aria-hidden="true" className="absolute -top-1 -end-1">
                 3
               </Badge>
@@ -151,7 +143,7 @@ export default function DashboardScene({ c }: { c: C }) {
               variant="outline"
               onClick={() => toast(c.exportTitle, { description: c.exportText })}
             >
-              <Icon icon={Download01Icon} />
+              <Icon icon={DownloadIcon} />
               {c.export}
             </Button>
           </div>

@@ -1,11 +1,12 @@
 "use client";
 
-import { Delete02Icon, Folder01Icon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 
 import { ConfirmMorph } from "@/components/okui/confirm-morph";
 import { Icon } from "@/components/okui/icon";
 import { Segmented } from "@/components/okui/segmented";
+import { FolderIcon } from "@/lib/okui/icons/folder";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -21,13 +22,13 @@ export default function ConfirmMorphOverviewExample() {
     <div className="flex flex-col items-center gap-10">
       <div className="flex items-center gap-4">
         <span className="inline-flex items-center gap-2 font-medium">
-          <Icon icon={Folder01Icon} className="text-muted-foreground" />
+          <Icon icon={FolderIcon} className="text-muted-foreground" />
           إعادة تصميم نورثويند
         </span>
         <ConfirmMorph
           variant="destructive"
           label="حذف المشروع"
-          icon={<Icon icon={Delete02Icon} />}
+          icon={<Icon icon={TrashIcon} />}
           prompt="حذف المشروع؟"
           confirmLabel="حذف"
           pendingLabel="جارٍ الحذف…"

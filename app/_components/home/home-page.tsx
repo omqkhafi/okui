@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { IntentLink as Link } from "../layout/intent-link";
 
 import { Icon } from "@/components/okui/icon";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 
 import { getPageByPath, getPages, type Page } from "../../_lib/content";
 import { localePath } from "../../_lib/locale";
@@ -75,7 +75,7 @@ export function HomePage({ page }: { page: Page }) {
             >
               <span className="hero-badge-count">{components.length}</span>
               <span>{m.heroBadge}</span>
-              <Icon icon={ArrowRight01Icon} size={14} />
+              <Icon icon={ChevronRightIcon} size={14} />
             </Link>
             <h1 id="hero-title" className="hero-title ok-text">
               {m.heroTitle} <span className="hero-title-tail">{m.heroTitleTail}</span>

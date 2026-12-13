@@ -1,0 +1,35 @@
+{
+  "name": "fragile",
+  "category": "transport",
+  "subcategory": "logistics-shipping",
+  "tags": { "en": ["fragile"], "ar": ["قابل للكسر"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7.5 3.5h9l-.65 5.4a3.9 3.9 0 0 1-7.7 0Z", "role": "shape" },
+          { "d": "M12 12.5L12 20.5M8.5 20.5L15.5 20.5", "role": "out" },
+          { "d": "M12.75 3.5 11.5 6l1.75 1.25-1 2.25", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7.5 3.5h9l-.65 5.4a3.9 3.9 0 0 1-7.7 0Z", "role": "shape" },
+          { "d": "M12 12.5L12 20.5M8.5 20.5L15.5 20.5", "role": "out" },
+          { "d": "M12.75 3.5 11.5 6l1.75 1.25-1 2.25", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7.5 3.5h9l-.65 5.4a3.9 3.9 0 0 1-7.7 0Z", "role": "shape" },
+          { "d": "M12 12.5L12 20.5M8.5 20.5L15.5 20.5", "role": "out" },
+          { "d": "M12.75 3.5 11.5 6l1.75 1.25-1 2.25", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

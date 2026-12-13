@@ -1,0 +1,59 @@
+{
+  "name": "piston",
+  "category": "industry",
+  "subcategory": "manufacturing",
+  "tags": { "en": ["piston"], "ar": ["مكبس"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M8 3h8a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-8a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5Z",
+            "role": "shape"
+          },
+          { "d": "M6.5 5.5h11M6.5 7.5h11", "role": "in", "sec": true },
+          { "d": "M10.5 10L13.5 10L13.5 15.5L10.5 15.5Z", "role": "shape", "sec": true },
+          { "d": "M9 18.25a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "shape" },
+          {
+            "d": "M10.9 18.25a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z",
+            "role": "hole",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M7.18 3h9.64a0.68 0.68 0 0 1 0.68 0.68v5.64a0.68 0.68 0 0 1 -0.68 0.68h-9.64a0.68 0.68 0 0 1 -0.68 -0.68v-5.64a0.68 0.68 0 0 1 0.68 -0.68Z",
+            "role": "shape"
+          },
+          { "d": "M6.5 5.5h11M6.5 7.5h11", "role": "in", "sec": true },
+          { "d": "M10.5 10L13.5 10L13.5 15.5L10.5 15.5Z", "role": "shape", "sec": true },
+          { "d": "M9 18.25a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "shape" },
+          {
+            "d": "M10.9 18.25a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z",
+            "role": "hole",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6.5 3h11v7h-11Z", "role": "shape" },
+          { "d": "M6.5 5.5h11M6.5 7.5h11", "role": "in", "sec": true },
+          { "d": "M10.5 10L13.5 10L13.5 15.5L10.5 15.5Z", "role": "shape", "sec": true },
+          { "d": "M9 18.25a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "shape" },
+          {
+            "d": "M10.9 18.25a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z",
+            "role": "hole",
+            "sec": true
+          }
+        ]
+      }
+    ]
+  }
+}

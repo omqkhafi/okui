@@ -2,26 +2,6 @@
 "use client";
 
 import {
-  Alert02Icon,
-  Cancel01Icon,
-  CheckmarkCircle02Icon,
-  CloudUploadIcon,
-  Doc01Icon,
-  Download04Icon,
-  File01Icon,
-  FolderUploadIcon,
-  Image01Icon,
-  MusicNote01Icon,
-  Pdf01Icon,
-  Ppt01Icon,
-  Refresh01Icon,
-  Txt01Icon,
-  Video01Icon,
-  Xls01Icon,
-  Zip01Icon,
-} from "@hugeicons/core-free-icons";
-import type { IconSvgElement } from "@hugeicons/react";
-import {
   FileInput,
   FileInputDropzone,
   FileInputItem,
@@ -42,7 +22,7 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 
 import { Button } from "@/components/okui/button";
-import { Icon } from "@/components/okui/icon";
+import { Icon, SourceIcon, type IconSource } from "@/components/okui/icon";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
@@ -64,6 +44,24 @@ import {
   type Uploader,
 } from "@/lib/okui/file-dropzone";
 import { useFeedback } from "@/lib/okui/feedback";
+import type { IconData } from "@/lib/okui/icon-render";
+import { AlertIcon } from "@/lib/okui/icons/alert";
+import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { CloudUploadIcon } from "@/lib/okui/icons/cloud-upload";
+import { DownloadIcon } from "@/lib/okui/icons/download";
+import { FileIcon } from "@/lib/okui/icons/file";
+import { FileDocIcon } from "@/lib/okui/icons/file-doc";
+import { FilePdfIcon } from "@/lib/okui/icons/file-pdf";
+import { FilePptIcon } from "@/lib/okui/icons/file-ppt";
+import { FileTxtIcon } from "@/lib/okui/icons/file-txt";
+import { FileXlsIcon } from "@/lib/okui/icons/file-xls";
+import { FileZipIcon } from "@/lib/okui/icons/file-zip";
+import { FolderUploadIcon } from "@/lib/okui/icons/folder-upload";
+import { ImageIcon } from "@/lib/okui/icons/image";
+import { MusicIcon } from "@/lib/okui/icons/music";
+import { RefreshIcon } from "@/lib/okui/icons/refresh";
+import { VideoIcon } from "@/lib/okui/icons/video";
 import { cn } from "@/lib/utils";
 
 type Size = "sm" | "default" | "lg";
@@ -187,18 +185,18 @@ const TRIGGER_FULL =
 const ICON_BOX =
   "grid shrink-0 place-items-center rounded-(--ok-radius-control) bg-foreground/10 text-muted-foreground motion-safe:transition-[transform,background-color,color] motion-safe:duration-(--ok-dur-hover)";
 
-const KIND_ICON: Record<FileKind, IconSvgElement> = {
-  image: Image01Icon,
-  video: Video01Icon,
-  audio: MusicNote01Icon,
-  pdf: Pdf01Icon,
-  document: Doc01Icon,
-  sheet: Xls01Icon,
-  slides: Ppt01Icon,
-  archive: Zip01Icon,
-  text: Txt01Icon,
-  executable: File01Icon,
-  other: File01Icon,
+const KIND_ICON: Record<FileKind, IconData> = {
+  image: ImageIcon,
+  video: VideoIcon,
+  audio: MusicIcon,
+  pdf: FilePdfIcon,
+  document: FileDocIcon,
+  sheet: FileXlsIcon,
+  slides: FilePptIcon,
+  archive: FileZipIcon,
+  text: FileTxtIcon,
+  executable: FileIcon,
+  other: FileIcon,
 };
 
 // A row has an edge in the strong border color and the page behind it, so it reads on the zone's
@@ -304,7 +302,7 @@ function RowMeta({ item, size, ctx }: { item?: DropzoneItem; size: number; ctx: 
         <>
           <span aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-1">
-            <Icon icon={CheckmarkCircle02Icon} size={14} className="text-success" />
+            <Icon icon={CheckCircleIcon} size={14} className="text-success" />
             {m.status.done}
           </span>
         </>
@@ -316,7 +314,7 @@ function RowMeta({ item, size, ctx }: { item?: DropzoneItem; size: number; ctx: 
             className="inline-flex min-w-0 items-center gap-1 text-destructive"
             title={item?.error}
           >
-            <Icon icon={Alert02Icon} size={14} className="shrink-0" />
+            <Icon icon={AlertIcon} size={14} className="shrink-0" />
             <span className="truncate">{show(m.failedWith(item?.error || m.uploadFailed))}</span>
           </span>
         </>
@@ -388,7 +386,7 @@ function RowBody({
           onClick={() => ctx.retry(file)}
           className="shrink-0"
         >
-          <Icon icon={Refresh01Icon} size={14} data-icon="inline-start" />
+          <Icon icon={RefreshIcon} size={14} data-icon="inline-start" />
           {m.retry}
         </Button>
       ) : null}
@@ -400,7 +398,7 @@ function RowBody({
           onClick={onRemove}
           className="shrink-0"
         >
-          <Icon icon={Cancel01Icon} size={16} />
+          <Icon icon={CloseIcon} size={16} />
         </Button>
       ) : (
         // The SDK's remove button is named for the file and stays out of the Tab order: the row is
@@ -409,7 +407,7 @@ function RowBody({
           render={<Button variant="ghost" size="icon-sm" className="shrink-0" />}
           aria-label={removeLabel}
         >
-          <Icon icon={Cancel01Icon} size={16} />
+          <Icon icon={CloseIcon} size={16} />
         </FileInputItemRemove>
       )}
     </>
@@ -502,7 +500,7 @@ function RejectedList({
       data-slot="file-dropzone-rejected"
       className="flex min-w-0 items-start gap-2 rounded-(--ok-radius-control) border border-destructive bg-destructive/10 p-2 ps-3 text-sm text-destructive"
     >
-      <Icon icon={Alert02Icon} size={18} className="mt-0.5 shrink-0" />
+      <Icon icon={AlertIcon} size={18} className="mt-0.5 shrink-0" />
       <div className="min-w-0 flex-1">
         <span className="sr-only">{m.announce.rejected(rejected.length)}</span>
         <ul aria-label={m.rejectedLabel} className="m-0 flex list-none flex-col gap-0.5 p-0">
@@ -523,7 +521,7 @@ function RejectedList({
         onClick={onDismiss}
         className="shrink-0 text-destructive"
       >
-        <Icon icon={Cancel01Icon} size={16} />
+        <Icon icon={CloseIcon} size={16} />
       </Button>
     </div>
   );
@@ -598,7 +596,7 @@ export type FileDropzoneProps = Omit<
   /** The prompt while files that will be accepted are over the zone. */
   dropLabel?: string;
   /** The icon of a full zone. */
-  icon?: IconSvgElement;
+  icon?: IconSource;
   /** Whether the list is under the zone or inside it. */
   listPlacement?: "below" | "inside";
   /** Whether a picture gets a thumbnail. */
@@ -975,7 +973,7 @@ function FileDropzone({
               aria-describedby={describedIds}
               aria-invalid={invalid ? true : undefined}
             >
-              <Icon icon={idleIcon} size={16} data-icon="inline-start" />
+              <SourceIcon source={idleIcon} size={16} data-icon="inline-start" />
               {compactLabel}
             </FileInputTrigger>
             {inlineSingle && !words ? (
@@ -1022,10 +1020,8 @@ function FileDropzone({
                 )}
                 aria-hidden="true"
               >
-                <Icon
-                  icon={
-                    state.dragReject ? Alert02Icon : state.dragAccept ? Download04Icon : idleIcon
-                  }
+                <SourceIcon
+                  source={state.dragReject ? AlertIcon : state.dragAccept ? DownloadIcon : idleIcon}
                   size={fullSize.iconSize}
                 />
               </span>
@@ -1116,7 +1112,7 @@ function PageOverlay({ ctx, dropLabel }: { ctx: RowContext; dropLabel?: string }
               : "border-foreground text-foreground",
           )}
         >
-          <Icon icon={state.dragReject ? Alert02Icon : Download04Icon} size={32} />
+          <Icon icon={state.dragReject ? AlertIcon : DownloadIcon} size={32} />
           <span className="text-base font-medium">
             {state.dragReject ? m.titleReject : (dropLabel ?? m.dropAnywhere)}
           </span>

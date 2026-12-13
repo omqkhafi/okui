@@ -1,0 +1,90 @@
+---
+title: Code Block
+description: Source code under a header that names it and copies it, with light syntax colors, long sources cut to a few lines that open in place, and room for tabs of your own.
+kind: component
+group: components
+order: 34.6
+category: display
+status: beta
+item: code-block
+example: code-block/basic
+related:
+  - /docs/components/button
+  - /docs/components/segmented
+  - /docs/components/kbd
+---
+
+## Usage {/* #usage */}
+
+Use a Code Block for a snippet in documentation, a file in a settings screen or an install command that the reader copies.
+
+Installing Code Block also installs Foundation, Button, Icon and the icons it draws, and adds `motion`. The highlighter is `lib/okui/code-highlight.ts`, one pass of one pattern: there is no language bundle to load.
+
+```tsx
+import { CodeBlock } from "@/components/okui/code-block";
+
+<CodeBlock code={source} filename="hello.ts" language="ts" />;
+```
+
+## API reference {/* #api */}
+
+<PropsTable>
+
+| Prop        | Type                     | Default     | Description                                                                 |
+| ----------- | ------------------------ | ----------- | --------------------------------------------------------------------------- |
+| `code`      | `string`                 | none        | Shown, and copied by the button.                                            |
+| `filename`  | `string`                 | none        | The name in the header. Without one the header says "Source code".          |
+| `language`  | `string`                 | `"tsx"`     | Named in the header and used to color the source. `text` leaves it plain.   |
+| `maxLines`  | `number`                 | none        | Cuts a longer source to this many lines, with a button that shows the rest. |
+| `header`    | `ReactNode`              | none        | Takes the place of the file name, for tabs of your own.                     |
+| `toolbar`   | `ReactNode`              | none        | A row between the header and the source.                                    |
+| `actions`   | `ReactNode`              | none        | Controls before the copy button.                                            |
+| `copyLabel` | `string`                 | "Copy code" | The name of the copy button, such as what it copies.                        |
+| `variant`   | `"outline" \| "soft"`    | `"outline"` | An edge around the block, or a muted fill with no edge.                     |
+| `wrap`      | `boolean`                | `false`     | Wraps long lines instead of scrolling them.                                 |
+| `onCopy`    | `(code: string) => void` | none        | Called after the code has been copied.                                      |
+| `className` | `string`                 | none        | Merged last.                                                                |
+
+</PropsTable>
+
+Other props of a `section` pass through.
+
+## Long sources {/* #collapse */}
+
+With `maxLines` a longer source is cut to that many lines and a button under it shows the rest in place. The height moves on a spring, and jumps under reduced motion.
+
+<ComponentPreview name="code-block/collapse" />
+
+## Tabs of your own {/* #tabs */}
+
+`header` replaces the file name. Put a [Segmented](/docs/components/segmented) there and change `code` with it: the new source fades in and the block follows its height.
+
+<ComponentPreview name="code-block/tabs" />
+
+## Variants {/* #variants */}
+
+`outline` has an edge and a line under its header. `soft` is a muted fill with no lines, for a panel that already has edges of its own.
+
+<ComponentPreview name="code-block/variants" />
+
+## Accessibility {/* #accessibility */}
+
+- The block is a `section` named after the file or the language. Pass `aria-label` for a name of your own.
+- The source is a focusable `pre`, so a keyboard can scroll it.
+- The copy button keeps its name when the block is narrow and only the icon shows. A status region says whether the copy worked.
+- The button that opens a long source has `aria-expanded` and `aria-controls`.
+- Color supports the text and never replaces it. Every syntax color has 4.5:1 or more in light and dark.
+
+## RTL {/* #rtl */}
+
+The header follows the direction of the page. The source is always left to right, as code is written.
+
+## FAQ {/* #faq */}
+
+### Does it support every language? {/* #faq-1 */}
+
+No. The colors cover JavaScript and TypeScript, JSON, CSS, markup and shell lines. Another language is still shown, with fewer colors. A page that needs a full grammar should use a highlighter library.
+
+### Is the copied text what is shown? {/* #faq-2 */}
+
+Yes. The button copies `code` as you gave it, whole, also while the block is cut.

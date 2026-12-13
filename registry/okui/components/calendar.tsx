@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import {
   Calendar as CalendarPrimitive,
   createCalendarController,
@@ -33,6 +32,8 @@ import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import type { CalendarSystemName } from "@/lib/okui/calendar-system";
 import { SIZE, SelectionGlide, dayMarks, type CalendarSize } from "@/lib/okui/calendar-look";
 import { useSelectFeedback } from "@/lib/okui/feedback";
+import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { cn } from "@/lib/utils";
 
 // The calendars of other systems are drawn by DayPicker, from a file and a package that load only
@@ -204,10 +205,10 @@ function CalendarBody({
           </Button>
         ) : null}
         <CalendarPrevious aria-label={messages.previousMonth} className={NAV(size)}>
-          <Icon icon={ArrowLeft01Icon} />
+          <Icon icon={ChevronLeftIcon} />
         </CalendarPrevious>
         <CalendarNext aria-label={messages.nextMonth} className={NAV(size)}>
-          <Icon icon={ArrowRight01Icon} />
+          <Icon icon={ChevronRightIcon} />
         </CalendarNext>
       </div>
       <SelectionGlide

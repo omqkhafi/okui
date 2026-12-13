@@ -1,0 +1,41 @@
+{
+  "name": "sim-card",
+  "category": "devices",
+  "subcategory": "devices",
+  "tags": { "en": ["sim", "card"], "ar": ["شريحة", "بطاقة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M6 4.75A2 2 0 0 1 8 2.75L14 2.75L18.5 7.25L18.5 19.25A2 2 0 0 1 16.5 21.25L8 21.25A2 2 0 0 1 6 19.25Z",
+            "role": "shape"
+          },
+          { "d": "M9 12h6v5.5H9Z", "role": "in" },
+          { "d": "M12 12v5.5", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M6 3.65A0.9 0.9 0 0 1 6.9 2.75L14 2.75L18.5 7.25L18.5 20.35A0.9 0.9 0 0 1 17.6 21.25L6.9 21.25A0.9 0.9 0 0 1 6 20.35Z",
+            "role": "shape"
+          },
+          { "d": "M9 12h6v5.5H9Z", "role": "in" },
+          { "d": "M12 12v5.5", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M6 2.75L14 2.75L18.5 7.25L18.5 21.25L6 21.25Z", "role": "shape" },
+          { "d": "M9 12h6v5.5H9Z", "role": "in" },
+          { "d": "M12 12v5.5", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

@@ -187,6 +187,14 @@ export type Messages = {
   showPassword: string;
   /** Said by a password field while Caps Lock is on. */
   capsLockOn: string;
+  /** Code block: the copy button, what is said after it, the header and the button that opens it. */
+  codeCopy: string;
+  codeCopied: string;
+  codeCopyFailed: string;
+  codeSource: string;
+  codeLabel: (name: string) => string;
+  codeShowAll: (lines: number) => string;
+  codeShowLess: string;
   /** The names of the buttons that write a random password and copy the one in the field. */
   generatePassword: string;
   copyPassword: string;
@@ -1244,6 +1252,13 @@ export const en: Messages = {
   generatePassword: "Generate a password",
   copyPassword: "Copy the password",
   copiedPassword: "Copied",
+  codeCopy: "Copy code",
+  codeCopied: "Code copied",
+  codeCopyFailed: "Could not copy the code",
+  codeSource: "Source code",
+  codeLabel: (name) => `${name} source code`,
+  codeShowAll: (lines) => `Show all ${enCount.format(lines)} lines`,
+  codeShowLess: "Show fewer lines",
   passwordStrength: "Password strength",
   strengthLevels: ["Weak", "Fair", "Good", "Strong"],
   passwordMatches: "The passwords match",
@@ -2038,6 +2053,13 @@ export const ar: Messages = {
   generatePassword: "توليد كلمة مرور",
   copyPassword: "نسخ كلمة المرور",
   copiedPassword: "تم النسخ",
+  codeCopy: "نسخ الكود",
+  codeCopied: "تم نسخ الكود",
+  codeCopyFailed: "تعذّر نسخ الكود",
+  codeSource: "الكود المصدري",
+  codeLabel: (name) => `الكود المصدري: ${name}`,
+  codeShowAll: (lines) => `عرض كل الأسطر (${arCount.format(lines)})`,
+  codeShowLess: "عرض أسطر أقل",
   passwordStrength: "قوة كلمة المرور",
   strengthLevels: ["ضعيفة", "مقبولة", "جيدة", "قوية"],
   passwordMatches: "كلمتا المرور متطابقتان",

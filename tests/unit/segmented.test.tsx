@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { GridViewIcon } from "@hugeicons/core-free-icons";
 import { renderToStaticMarkup } from "react-dom/server";
+
+import { AppsIcon } from "@/lib/okui/icons/apps";
 
 import { Field, FieldLabel } from "../../registry/okui/components/field";
 import {
@@ -16,7 +17,7 @@ import { ar, en } from "../../registry/okui/lib/messages";
 
 const source = readFileSync("registry/okui/components/segmented.tsx", "utf8");
 const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-const Dot = GridViewIcon;
+const Dot = AppsIcon;
 
 const html = (props: Partial<React.ComponentProps<typeof Segmented>> = {}) =>
   renderToStaticMarkup(

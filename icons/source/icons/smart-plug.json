@@ -1,0 +1,44 @@
+{
+  "name": "smart-plug",
+  "category": "devices",
+  "subcategory": "telecom-smart-home",
+  "tags": { "en": ["smart", "plug"], "ar": ["ذكي", "قابس"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M9 7V3.5M15 7V3.5", "role": "out" },
+          {
+            "d": "M7.5 7h9a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1 -2.5 2.5h-9a2.5 2.5 0 0 1 -2.5 -2.5v-5a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape"
+          },
+          { "d": "M12.750 9.250l-2 2.750h2.500l-2 2.750", "role": "in" },
+          { "d": "M12 17v4", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M9 7V3.5M15 7V3.5", "role": "out" },
+          {
+            "d": "M6.12 7h11.76a1.12 1.12 0 0 1 1.12 1.12v7.76a1.12 1.12 0 0 1 -1.12 1.12h-11.76a1.12 1.12 0 0 1 -1.12 -1.12v-7.76a1.12 1.12 0 0 1 1.12 -1.12Z",
+            "role": "shape"
+          },
+          { "d": "M12.750 9.250l-2 2.750h2.500l-2 2.750", "role": "in" },
+          { "d": "M12 17v4", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M9 7V3.5M15 7V3.5", "role": "out" },
+          { "d": "M5 7h14v10h-14Z", "role": "shape" },
+          { "d": "M12.750 9.250l-2 2.750h2.500l-2 2.750", "role": "in" },
+          { "d": "M12 17v4", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

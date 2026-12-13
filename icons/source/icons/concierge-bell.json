@@ -1,0 +1,46 @@
+{
+  "name": "concierge-bell",
+  "category": "maps",
+  "subcategory": "hospitality-tourism",
+  "tags": { "en": ["concierge", "bell"], "ar": ["كونسيرج", "جرس", "إشعار"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 8.5V6M10.25 5.75h3.5", "role": "out" },
+          { "d": "M4.25 5.5 5.75 7M19.75 5.5 18.25 7", "role": "out", "sec": true },
+          { "d": "M4 16.5a8 8 0 0 1 16 0Z", "role": "shape" },
+          {
+            "d": "M3.75 16.5h16.5a1 1 0 0 1 1 1v1.25a1 1 0 0 1 -1 1h-16.5a1 1 0 0 1 -1 -1v-1.25a1 1 0 0 1 1 -1Z",
+            "role": "shape",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 8.5V6M10.25 5.75h3.5", "role": "out" },
+          { "d": "M4.25 5.5 5.75 7M19.75 5.5 18.25 7", "role": "out", "sec": true },
+          { "d": "M4 16.5a8 8 0 0 1 16 0Z", "role": "shape" },
+          {
+            "d": "M3.2 16.5h17.6a0.45 0.45 0 0 1 0.45 0.45v2.35a0.45 0.45 0 0 1 -0.45 0.45h-17.6a0.45 0.45 0 0 1 -0.45 -0.45v-2.35a0.45 0.45 0 0 1 0.45 -0.45Z",
+            "role": "shape",
+            "sec": true
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 8.5V6M10.25 5.75h3.5", "role": "out" },
+          { "d": "M4.25 5.5 5.75 7M19.75 5.5 18.25 7", "role": "out", "sec": true },
+          { "d": "M4 16.5a8 8 0 0 1 16 0Z", "role": "shape" },
+          { "d": "M2.75 16.5h18.5v3.25h-18.5Z", "role": "shape", "sec": true }
+        ]
+      }
+    ]
+  }
+}

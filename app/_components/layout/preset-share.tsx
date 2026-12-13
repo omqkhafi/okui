@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
+import { CheckIcon } from "@/lib/okui/icons/check";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { CopyIcon } from "@/lib/okui/icons/copy";
 
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
@@ -68,7 +70,7 @@ export function CopyCommand({
   return (
     <>
       <Button type="button" variant="outline" size="sm" onClick={copy}>
-        <Icon icon={state === "copied" ? Tick02Icon : Copy01Icon} data-icon="inline-start" />
+        <Icon icon={state === "copied" ? CheckIcon : CopyIcon} data-icon="inline-start" />
         {state === "copied" ? m.presetCopied : (label ?? m.presetCopy)}
       </Button>
       <span role="status" className="sr-only">
@@ -105,7 +107,7 @@ export function CopyCommandIcon({
             />
           }
         >
-          <Icon icon={state === "copied" ? Tick02Icon : Copy01Icon} />
+          <Icon icon={state === "copied" ? CheckIcon : CopyIcon} />
         </TooltipTrigger>
         <TooltipContent>{state === "copied" ? m.presetCopied : m.presetCopy}</TooltipContent>
       </Tooltip>
@@ -134,7 +136,7 @@ export function PresetResult({
   return (
     <section className="preset-result" aria-label={m.presetSaved}>
       <div className="preset-result-head">
-        <Icon icon={Tick02Icon} className="size-4" />
+        <Icon icon={CheckIcon} className="size-4" />
         <p>
           <strong>{m.presetSaved}</strong> <span>{name}</span>
         </p>
@@ -145,7 +147,7 @@ export function PresetResult({
           aria-label={m.presetDismiss}
           onClick={onClose}
         >
-          <Icon icon={Cancel01Icon} />
+          <Icon icon={CloseIcon} />
         </Button>
       </div>
       <p className="settings-note">

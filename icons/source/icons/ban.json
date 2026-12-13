@@ -1,0 +1,32 @@
+{
+  "name": "ban",
+  "category": "navigation",
+  "subcategory": "status-feedback",
+  "tags": { "en": ["ban"], "ar": ["حظر"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M5.75 5.75l12.5 12.5", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M5.75 5.75l12.5 12.5", "role": "in", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M5.75 5.75l12.5 12.5", "role": "in", "sec": true }
+        ]
+      }
+    ]
+  }
+}

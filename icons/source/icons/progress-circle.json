@@ -1,0 +1,32 @@
+{
+  "name": "progress-circle",
+  "category": "navigation",
+  "subcategory": "status-feedback",
+  "tags": { "en": ["progress", "circle"], "ar": ["تقدم", "دائرة"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M12 12V5.5a6.5 6.5 0 0 1 6.5 6.5Z", "role": "hole", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M12 12V5.5a6.5 6.5 0 0 1 6.5 6.5Z", "role": "hole", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
+          { "d": "M12 12V5.5a6.5 6.5 0 0 1 6.5 6.5Z", "role": "hole", "sec": true }
+        ]
+      }
+    ]
+  }
+}

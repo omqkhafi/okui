@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon, PaintBoardIcon } from "@hugeicons/core-free-icons";
 import { Suspense, lazy, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { PaletteIcon } from "@/lib/okui/icons/palette";
 
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
@@ -65,7 +66,7 @@ export function PreviewSettingsMenu({
         }}
       >
         <div className="settings-head">
-          <Icon icon={PaintBoardIcon} className="size-5" />
+          <Icon icon={PaletteIcon} className="size-5" />
           <div className="settings-heading">
             <p className="settings-title">{m.previewControls}</p>
             <p className="settings-note" title={m.previewControlsNote}>
@@ -78,7 +79,7 @@ export function PreviewSettingsMenu({
             aria-label={m.closeSettings}
             onClick={() => dialog.current?.close()}
           >
-            <Icon icon={Cancel01Icon} />
+            <Icon icon={CloseIcon} />
           </button>
         </div>
         <div className="settings-actions" ref={setActions} />

@@ -1,0 +1,41 @@
+{
+  "name": "restock",
+  "category": "commerce",
+  "subcategory": "retail-operations",
+  "tags": { "en": ["restock"], "ar": ["إعادة تخزين"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M12 3v10M8.5 9.5 12 13l3.5-3.5", "role": "out" },
+          { "d": "M2.75 11h4.5M16.75 11h4.5", "role": "out", "sec": true },
+          {
+            "d": "M4 11L4 19A1.5 1.5 0 0 0 5.5 20.5L18.5 20.5A1.5 1.5 0 0 0 20 19L20 11",
+            "role": "shape"
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M12 3v10M8.5 9.5 12 13l3.5-3.5", "role": "out" },
+          { "d": "M2.75 11h4.5M16.75 11h4.5", "role": "out", "sec": true },
+          {
+            "d": "M4 11L4 19.82A0.68 0.68 0 0 0 4.67 20.5L19.32 20.5A0.68 0.68 0 0 0 20 19.82L20 11",
+            "role": "shape"
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M12 3v10M8.5 9.5 12 13l3.5-3.5", "role": "out" },
+          { "d": "M2.75 11h4.5M16.75 11h4.5", "role": "out", "sec": true },
+          { "d": "M4 11L4 20.5L20 20.5L20 11", "role": "shape" }
+        ]
+      }
+    ]
+  }
+}

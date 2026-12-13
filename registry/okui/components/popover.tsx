@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import {
   createPopoverController,
   Popover as PopoverPrimitive,
@@ -29,6 +28,7 @@ import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
+import { CloseIcon } from "@/lib/okui/icons/close";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -204,7 +204,7 @@ function PopoverContent<Payload = unknown>({
             "absolute end-2 top-2",
           )}
         >
-          <Icon icon={Cancel01Icon} />
+          <Icon icon={CloseIcon} />
         </PopoverClosePrimitive>
       ) : null}
       {arrow ? <PopoverArrow /> : null}

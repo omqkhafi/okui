@@ -1,0 +1,35 @@
+{
+  "name": "currency-tugrik",
+  "category": "finance",
+  "subcategory": "currencies",
+  "tags": { "en": ["currency", "tugrik"], "ar": ["عملة", "توغريك"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M5 5h14M12 5v14.5", "role": "out" },
+          { "d": "M8 11.75l8-2.5M8 15.25l8-2.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M5 5h14M12 5v14.5", "role": "out" },
+          { "d": "M8 11.75l8-2.5M8 15.25l8-2.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5 5h14M12 5v14.5", "role": "out" },
+          { "d": "M8 11.75l8-2.5M8 15.25l8-2.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

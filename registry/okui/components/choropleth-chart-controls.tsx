@@ -4,12 +4,13 @@
 // Buttons that zoom a Choropleth chart in and out, for a chart with `zoomEnabled`. They sit at the
 // bottom of the map, on the end edge of the page, and do what the plus and minus keys do.
 
-import { Add01Icon, ArrowExpand01Icon, MinusSignIcon } from "@hugeicons/core-free-icons";
-
 import { Button } from "@/components/okui/button";
 import { useChoroplethZoom } from "@/components/okui/choropleth-chart-context";
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { AddIcon } from "@/lib/okui/icons/add";
+import { ExpandIcon } from "@/lib/okui/icons/expand";
+import { MinusIcon } from "@/lib/okui/icons/minus";
 import { cn } from "@/lib/utils";
 
 /** The factor one press of a button or a key zooms by. */
@@ -41,7 +42,7 @@ function ChoroplethZoomControls({ showReset = false, className }: ChoroplethZoom
         size="icon-lg"
         variant="secondary"
       >
-        <Icon icon={Add01Icon} />
+        <Icon icon={AddIcon} />
       </Button>
       <Button
         aria-label={messages.choroplethChartZoomOut}
@@ -50,7 +51,7 @@ function ChoroplethZoomControls({ showReset = false, className }: ChoroplethZoom
         size="icon-lg"
         variant="secondary"
       >
-        <Icon icon={MinusSignIcon} />
+        <Icon icon={MinusIcon} />
       </Button>
       {showReset ? (
         <Button
@@ -60,7 +61,7 @@ function ChoroplethZoomControls({ showReset = false, className }: ChoroplethZoom
           size="icon-lg"
           variant="secondary"
         >
-          <Icon icon={ArrowExpand01Icon} />
+          <Icon icon={ExpandIcon} />
         </Button>
       ) : null}
     </div>

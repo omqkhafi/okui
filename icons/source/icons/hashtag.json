@@ -1,0 +1,35 @@
+{
+  "name": "hashtag",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["hashtag"], "ar": ["وسم", "هاشتاق"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M9.5 4 7.5 20M16.5 4l-2 16", "role": "out" },
+          { "d": "M4.5 9H20M4 15h15.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M9.5 4 7.5 20M16.5 4l-2 16", "role": "out" },
+          { "d": "M4.5 9H20M4 15h15.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M9.5 4 7.5 20M16.5 4l-2 16", "role": "out" },
+          { "d": "M4.5 9H20M4 15h15.5", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

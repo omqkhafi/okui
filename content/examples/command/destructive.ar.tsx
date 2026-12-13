@@ -1,7 +1,5 @@
 "use client";
 
-import { Copy01Icon, Delete02Icon, PencilEdit01Icon } from "@hugeicons/core-free-icons";
-
 import {
   Command,
   CommandGroup,
@@ -12,6 +10,9 @@ import {
   CommandSeparator,
 } from "@/components/okui/command";
 import { Icon } from "@/components/okui/icon";
+import { CopyIcon } from "@/lib/okui/icons/copy";
+import { EditIcon } from "@/lib/okui/icons/edit";
+import { TrashIcon } from "@/lib/okui/icons/trash";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // `destructive` makes a command red and marks it `data-agent-confirm`, so an agent that drives the
@@ -29,13 +30,13 @@ export default function CommandDestructiveExample() {
         <CommandGroup>
           <CommandItem value="rename">
             <CommandItemIcon>
-              <Icon icon={PencilEdit01Icon} />
+              <Icon icon={EditIcon} />
             </CommandItemIcon>
             إعادة تسمية المشروع
           </CommandItem>
           <CommandItem value="duplicate">
             <CommandItemIcon>
-              <Icon icon={Copy01Icon} />
+              <Icon icon={CopyIcon} />
             </CommandItemIcon>
             تكرار المشروع
           </CommandItem>
@@ -44,7 +45,7 @@ export default function CommandDestructiveExample() {
         <CommandGroup>
           <CommandItem value="delete" destructive>
             <CommandItemIcon>
-              <Icon icon={Delete02Icon} />
+              <Icon icon={TrashIcon} />
             </CommandItemIcon>
             حذف المشروع
           </CommandItem>

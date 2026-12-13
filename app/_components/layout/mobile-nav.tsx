@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
 import { useRef, type ReactNode } from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { CloseIcon } from "@/lib/okui/icons/close";
+import { MenuIcon } from "@/lib/okui/icons/menu";
 
 import { CONTROL_ICON } from "../control";
 
@@ -32,7 +33,7 @@ export function MobileNav({
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
       >
-        <Icon icon={Menu01Icon} />
+        <Icon icon={MenuIcon} />
       </button>
       <dialog
         ref={dialog}
@@ -51,7 +52,7 @@ export function MobileNav({
             aria-label={closeLabel}
             onClick={() => dialog.current?.close()}
           >
-            <Icon icon={Cancel01Icon} />
+            <Icon icon={CloseIcon} />
           </button>
         </div>
         {children}

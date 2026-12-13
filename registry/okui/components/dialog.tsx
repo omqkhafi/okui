@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import {
   AlertDialog as AlertDialogPrimitive,
   AlertDialogBackdrop as AlertDialogBackdropPrimitive,
@@ -33,6 +32,7 @@ import { Icon } from "@/components/okui/icon";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
+import { CloseIcon } from "@/lib/okui/icons/close";
 import { cn } from "@/lib/utils";
 
 // Whether the page is dimmed behind the dialog: only a modal one (`true`) dims it, because one
@@ -253,7 +253,7 @@ function DialogContent<Payload = unknown>({
           "absolute end-3 top-3",
         )}
       >
-        <Icon icon={Cancel01Icon} />
+        <Icon icon={CloseIcon} />
       </Close>
     ) : null;
 

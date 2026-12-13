@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { PauseIcon } from "@/lib/okui/icons/pause";
+import { PlayIcon } from "@/lib/okui/icons/play";
 import { cn } from "@/lib/utils";
 
 type MarqueeOrientation = "horizontal" | "vertical";

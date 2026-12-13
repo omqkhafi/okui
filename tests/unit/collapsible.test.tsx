@@ -322,8 +322,8 @@ describe("the source", () => {
     expect(source).toContain("details.canceled");
   });
 
-  test("keeps no English of its own and imports icons from Hugeicons", () => {
-    expect(source).toContain("@hugeicons/core-free-icons");
+  test("keeps no English of its own and imports OKUI icons", () => {
+    expect(source).toContain("@/lib/okui/icons/");
     expect(source).not.toMatch(/aria-label="[A-Z]/);
   });
 });
