@@ -448,7 +448,7 @@ describe("Card on the server", () => {
     expect(html).toMatch(/^<div /);
     expect(html).toContain('data-slot="card"');
     expect(html).toContain('data-size="default"');
-    expect(html).toContain('data-variant="default"');
+    expect(html).toContain('data-variant="outline"');
     expect(html).not.toContain("data-interactive");
     expect(html).not.toContain("data-selected");
   });

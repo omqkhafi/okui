@@ -54,7 +54,7 @@ function ContrastBadge({ label, ratio, m }: { label: string; ratio: number; m: M
   const level = wcagLevel(ratio);
   const { variant, icon } = LEVEL_LOOK[level];
   return (
-    <Badge variant={variant} look="soft" title={m.levelsHint} className="colors-badge">
+    <Badge variant={variant} appearance="soft" title={m.levelsHint} className="colors-badge">
       <Icon icon={icon} data-icon="inline-start" aria-hidden="true" />
       <span>{label}</span>
       <bdi dir="ltr">{ratio.toFixed(2)}:1</bdi>

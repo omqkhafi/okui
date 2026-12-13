@@ -37,13 +37,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/okui/card
 
 <PropsTable>
 
-| الخاصية       | النوع                  | الافتراضي   | الوصف                                                            |
-| ------------- | ---------------------- | ----------- | ---------------------------------------------------------------- |
-| `size`        | `"default" \| "sm"`    | `"default"` | يضبط `--card-spacing`: 24 أو 16 بكسل.                            |
-| `variant`     | `"default" \| "muted"` | `"default"` | بطاقة بحافة، أو تعبئة هادئة.                                     |
-| `interactive` | `boolean`              | `false`     | استجابة للتمرير والضغط. والبطاقة لا تأخذ تركيزًا مع ذلك.          |
-| `selected`    | `boolean \| "auto"`    | `false`     | مظهر التحديد. و`"auto"` تتبع عنصرًا في الداخل فيه `data-checked`. |
-| `className`   | `string`               | لا شيء      | يُدمَج أخيرًا، فنصف قطر أو لون فيه يغلب.                            |
+| الخاصية       | النوع                                      | الافتراضي   | الوصف                                                            |
+| ------------- | ------------------------------------------ | ----------- | ---------------------------------------------------------------- |
+| `size`        | `"default" \| "sm"`                        | `"default"` | يضبط `--card-spacing`: 24 أو 16 بكسل.                            |
+| `variant`     | `"outline" \| "muted" \| "soft" \| "bare"` | `"outline"` | بطاقة بحافة، أو تعبئة هادئة، أو ظلّ بدل الحافة، أو بلا صندوق.     |
+| `interactive` | `boolean`                                  | `false`     | استجابة للتمرير والضغط. والبطاقة لا تأخذ تركيزًا مع ذلك.          |
+| `selected`    | `boolean \| "auto"`                        | `false`     | مظهر التحديد. و`"auto"` تتبع عنصرًا في الداخل فيه `data-checked`. |
+| `className`   | `string`                                   | لا شيء      | يُدمَج أخيرًا، فنصف قطر أو لون فيه يغلب.                            |
 
 </PropsTable>
 
@@ -79,11 +79,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/okui/card
 
 ## الأنواع {/* #variants */}
 
-`variant` بطاقة بحافة، أو تعبئة هادئة بلا حافة لبطاقة على سطح مزدحم.
+`variant` بطاقة بحافة (`outline`)، أو تعبئة هادئة بلا حافة لبطاقة على سطح مزدحم (`muted`)، أو بطاقة يقوم ظلّها مقام الحافة (`soft`)، أو بلا صندوق إطلاقًا (`bare`). وإن تُرك، أخذ مظهر أقرب `FieldLookProvider`، و`outline` بلا واحد.
 
-### الافتراضي {/* #variant-default */}
+### الحدود {/* #variant-outline */}
 
-<ComponentPreview name="card/variant-default" />
+<ComponentPreview name="card/variant-outline" />
 
 ### الخافتة {/* #variant-muted */}
 

@@ -46,7 +46,7 @@ const BadgeAnimated = React.lazy(() => import("./badge-animated"));
 const HOVER =
   "[a&]:hover:[background-image:linear-gradient(var(--ok-hover-overlay),var(--ok-hover-overlay))]";
 
-// Every variant names its tone in `--ok-badge-tone`, which the soft and outline looks, the status
+// Every variant names its tone in `--ok-badge-tone`, which the soft and outline appearances, the status
 // dot and a dot-only badge read. The five that are a color (`default` and the four statuses) also
 // name the text that sits on that color in `--ok-badge-on`.
 const FILL = "bg-(color:--ok-badge-tone) text-(color:--ok-badge-on)";
@@ -89,7 +89,7 @@ const badgeVariants = cva(
        * `solid` is the tone as a fill, `soft` a wash of it with the tone as text, `outline` an edge
        * of it. Only the five variants that are a color follow it.
        */
-      look: { solid: "", soft: "", outline: "" },
+      appearance: { solid: "", soft: "", outline: "" },
       /** Fills the width of its container. */
       fullWidth: { true: "w-full", false: "" },
       /** Lets the label shrink and end in an ellipsis when its container is narrower. */
@@ -103,13 +103,13 @@ const badgeVariants = cva(
     compoundVariants: [
       {
         variant: ["default", "destructive", "success", "warning", "info"],
-        look: "soft",
+        appearance: "soft",
         className:
           "[--ok-badge-ink:color-mix(in_oklab,var(--ok-badge-tone)_80%,var(--foreground))] [--ok-badge-dot:var(--ok-badge-tone)] border-transparent bg-[color-mix(in_oklab,var(--ok-badge-tone)_14%,var(--background))] text-(color:--ok-badge-ink)",
       },
       {
         variant: ["default", "destructive", "success", "warning", "info"],
-        look: "outline",
+        appearance: "outline",
         className:
           "[--ok-badge-ink:color-mix(in_oklab,var(--ok-badge-tone)_80%,var(--foreground))] [--ok-badge-dot:var(--ok-badge-tone)] border-(color:--ok-badge-tone) bg-transparent text-(color:--ok-badge-ink)",
       },
@@ -117,7 +117,7 @@ const badgeVariants = cva(
     defaultVariants: {
       variant: "default",
       size: "default",
-      look: "solid",
+      appearance: "solid",
       fullWidth: false,
       truncate: false,
       dotOnly: false,
@@ -181,7 +181,7 @@ type BadgeProps = Omit<React.ComponentProps<"span">, "className"> &
     render?: RenderProp;
     /**
      * A categorical color for a tag, such as a method or a topic: `teal`, `sky`, `violet`,
-     * `orchid`, `rose` or `amber`. It replaces the color of `variant`, and `look` still applies.
+     * `orchid`, `rose` or `amber`. It replaces the color of `variant`, and `appearance` still applies.
      * Never use one to say success or failure: that is what the status variants are for.
      */
     color?: BadgeColor;
@@ -230,7 +230,7 @@ function Badge({
   className,
   variant = "default",
   size = "default",
-  look = "solid",
+  appearance = "solid",
   fullWidth = false,
   truncate = false,
   color,
@@ -362,7 +362,7 @@ function Badge({
           badgeVariants({
             variant: color ? "default" : variant,
             size,
-            look,
+            appearance,
             fullWidth,
             truncate,
             dotOnly,

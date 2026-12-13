@@ -5,24 +5,24 @@ import { Badge } from "@/components/okui/badge";
 export default function BadgeColorsExample() {
   return (
     <div className="flex flex-col gap-3">
-      {(["soft", "solid", "outline"] as const).map((look) => (
-        <div key={look} className="flex flex-wrap items-center gap-2">
-          <Badge color="teal" look={look}>
+      {(["soft", "solid", "outline"] as const).map((appearance) => (
+        <div key={appearance} className="flex flex-wrap items-center gap-2">
+          <Badge color="teal" appearance={appearance}>
             GET
           </Badge>
-          <Badge color="sky" look={look}>
+          <Badge color="sky" appearance={appearance}>
             POST
           </Badge>
-          <Badge color="violet" look={look}>
+          <Badge color="violet" appearance={appearance}>
             PUT
           </Badge>
-          <Badge color="orchid" look={look}>
+          <Badge color="orchid" appearance={appearance}>
             PATCH
           </Badge>
-          <Badge color="rose" look={look}>
+          <Badge color="rose" appearance={appearance}>
             DELETE
           </Badge>
-          <Badge color="amber" look={look}>
+          <Badge color="amber" appearance={appearance}>
             HEAD
           </Badge>
         </div>

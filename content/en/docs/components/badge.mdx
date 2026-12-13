@@ -1,6 +1,6 @@
 ---
 title: Badge
-description: A short status, count or label in nine variants, four sizes and three looks, with categorical colors, a status dot, a count with a maximum, a remove button and a corner overlay, icons and counts that follow the flow of the page, a link form, and an animated status change.
+description: A short status, count or label in nine variants, four sizes and three appearances, with categorical colors, a status dot, a count with a maximum, a remove button and a corner overlay, icons and counts that follow the flow of the page, a link form, and an animated status change.
 kind: component
 group: components
 order: 34
@@ -40,8 +40,8 @@ Badge is a plain `span` with `data-slot="badge"` and `data-variant`. It is built
 
 | Prop          | Type                                                                                                              | Default               | Description                                                                           |
 | ------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------- |
-| `variant`     | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link" \| "success" \| "warning" \| "info"` | `"default"`           | The look. `destructive` is the danger pair.                                           |
-| `look`        | `"solid" \| "soft" \| "outline"`                                                                                  | `"solid"`             | How a tone is drawn: a fill, a wash, or an edge. For `default` and the four statuses. |
+| `variant`     | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link" \| "success" \| "warning" \| "info"` | `"default"`           | The kind of badge. `destructive` is the danger pair.                                  |
+| `appearance`  | `"solid" \| "soft" \| "outline"`                                                                                  | `"solid"`             | How a tone is drawn: a fill, a wash, or an edge. For `default` and the four statuses. |
 | `color`       | `"teal" \| "sky" \| "violet" \| "orchid" \| "rose" \| "amber"`                                                    | none                  | A categorical color for a tag. It replaces the color of `variant`.                    |
 | `size`        | `"sm" \| "default" \| "lg" \| "xl"`                                                                               | `"default"`           | 16, 20, 24 or 28 px high.                                                             |
 | `fullWidth`   | `boolean`                                                                                                         | `false`               | Fills the width of its container.                                                     |
@@ -91,15 +91,15 @@ The six of shadcn: `default`, `secondary`, `destructive`, `outline`, `ghost` and
 
 <ComponentPreview name="badge/sizes" />
 
-## Looks {/* #looks */}
+## Appearance {/* #appearance */}
 
-`look` is how a tone is drawn. `solid` is the fill that every badge has always had, `soft` is a wash of the tone with the tone as text, and `outline` is an edge of the tone on the page. It follows the five variants that are a color: `default` and the four statuses. `secondary`, `outline`, `ghost` and `link` ignore it. Text meets 4.5:1 on every wash, and the edge meets 3:1 against the page, in light and dark.
+`appearance` is how a tone is drawn. `solid` is the fill that every badge has always had, `soft` is a wash of the tone with the tone as text, and `outline` is an edge of the tone on the page. It follows the five variants that are a color: `default` and the four statuses. `secondary`, `outline`, `ghost` and `link` ignore it. Text meets 4.5:1 on every wash, and the edge meets 3:1 against the page, in light and dark.
 
-<ComponentPreview name="badge/looks" />
+<ComponentPreview name="badge/appearance" />
 
 ## Colors {/* #colors */}
 
-`color` is for telling kinds apart, such as the method of a request or the team of a person. Each is a hue taken on the lightness and chroma of the `info` pair, so it keeps the contrast that pair has in light and dark, and it follows a project's own theme. It replaces the color of `variant`, and `look` still applies. Never use one to say success or failure: the status variants do that.
+`color` is for telling kinds apart, such as the method of a request or the team of a person. Each is a hue taken on the lightness and chroma of the `info` pair, so it keeps the contrast that pair has in light and dark, and it follows a project's own theme. It replaces the color of `variant`, and `appearance` still applies. Never use one to say success or failure: the status variants do that.
 
 <ComponentPreview name="badge/colors" />
 
@@ -129,7 +129,7 @@ The six of shadcn: `default`, `secondary`, `destructive`, `outline`, `ghost` and
 
 ## As a link {/* #link */}
 
-`render={<a href="…" />}` makes the badge another element and keeps its look. Hover and the focus ring belong to the link only: a badge that is not a link never changes under the pointer and never takes focus.
+`render={<a href="…" />}` makes the badge another element and keeps its appearance. Hover and the focus ring belong to the link only: a badge that is not a link never changes under the pointer and never takes focus.
 
 <ComponentPreview name="badge/link" />
 

@@ -1344,7 +1344,7 @@
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",
-      "description": "A short status, count or label in nine variants, four sizes and three looks, with categorical colors, a status dot that can pulse, icons and counts that follow the flow of the page, a count with a maximum and numerals, a remove button, a corner overlay, truncation, link badges through render, and an opt-in animated status change that loads motion only when used.",
+      "description": "A short status, count or label in nine variants, four sizes and three appearances, with categorical colors, a status dot that can pulse, icons and counts that follow the flow of the page, a count with a maximum and numerals, a remove button, a corner overlay, truncation, link badges through render, and an opt-in animated status change that loads motion only when used.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -1399,7 +1399,7 @@
       "name": "card",
       "type": "registry:component",
       "title": "Card",
-      "description": "A surface of plain elements with a header, title, description, action, content and footer, two sizes and two variants, an interactive look that never takes focus, a selected look, and a helper to stretch a link or control over the whole card.",
+      "description": "A surface of plain elements with a header, title, description, action, content and footer, two sizes and four variants (outline, muted, soft and bare), an interactive look that never takes focus, a selected look, and a helper to stretch a link or control over the whole card.",
       "meta": {
         "license": "Apache-2.0"
       },

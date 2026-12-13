@@ -16,7 +16,7 @@ export default function BadgeCountPropExample() {
       <div className="flex flex-wrap items-center gap-2">
         <Badge count={count} animated variant="destructive" size="lg" />
         <Badge count={count} max={9} variant="secondary" />
-        <Badge count={count} numerals="arabic" variant="info" look="soft" />
+        <Badge count={count} numerals="arabic" variant="info" appearance="soft" />
         <Badge count={0} showZero variant="outline">
           0
         </Badge>

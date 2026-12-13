@@ -14,8 +14,8 @@ import ExampleSelected from "./selected.ar";
 import ExampleSettings from "./settings.ar";
 import ExampleSizeDefault from "./size-default.ar";
 import ExampleSizeSm from "./size-sm.ar";
-import ExampleVariantDefault from "./variant-default.ar";
 import ExampleVariantMuted from "./variant-muted.ar";
+import ExampleVariantOutline from "./variant-outline.ar";
 
 export const examples = {
   basic: ExampleBasic,
@@ -32,6 +32,6 @@ export const examples = {
   settings: ExampleSettings,
   "size-default": ExampleSizeDefault,
   "size-sm": ExampleSizeSm,
-  "variant-default": ExampleVariantDefault,
   "variant-muted": ExampleVariantMuted,
+  "variant-outline": ExampleVariantOutline,
 } as const;
