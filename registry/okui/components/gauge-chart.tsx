@@ -13,7 +13,8 @@ import {
 } from "motion/react";
 import * as React from "react";
 
-import { useFieldLook, SURFACE_DEPTH } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   chartLocale,
@@ -1807,14 +1808,6 @@ type GaugeProps = {
   "aria-label"?: string;
   "aria-labelledby"?: string;
 };
-
-// What the surface wears in each look of the page's fields, as a Card does. Written out in full:
-// Tailwind finds classes by reading the source.
-const SURFACE_LOOK = {
-  outline: "border-border bg-card",
-  soft: "border-transparent bg-card",
-  bare: "border-transparent bg-transparent shadow-none",
-} as const;
 
 /** What a screen reader is told: the value, and a live line when it changes. */
 function useGaugeSpeech(name: string, reading: string) {

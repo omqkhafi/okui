@@ -22,7 +22,8 @@ import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { fieldLook, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import { useFeedback } from "@/lib/okui/feedback";
@@ -226,20 +227,11 @@ const SIZE: Record<
 };
 
 // The three looks of a field on the box that draws the edge, as an Input Group has them.
-const VARIANT: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] has-[[data-filled]]:bg-muted",
-  bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent",
-};
+const VARIANT: Record<FieldVariant, string> = fieldLook({ soft: "has-[[data-filled]]:bg-muted" });
 
 // The list follows the look of its field, as the list of a Select does.
 const POPUP =
   "group/popup ok-popup ok-text m-0 max-h-[min(22rem,var(--available-height))] w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]";
-const POPUP_VARIANT: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-secondary shadow-lg",
-  bare: "border-transparent shadow-none",
-};
 
 const ROW = [
   "group/result flex min-h-11 cursor-default items-center gap-3 rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-start select-none",
@@ -791,7 +783,7 @@ function ExpandingSearch({
                       anchor={box}
                       align="start"
                       sideOffset={6}
-                      className={cn(POPUP, POPUP_VARIANT[variant], depth && LIT_EDGE[variant])}
+                      className={cn(POPUP, POPUP_LOOK[variant], depth && LIT_EDGE[variant])}
                       data-variant={variant}
                       aria-label={messages.expandingSearchResults}
                     >

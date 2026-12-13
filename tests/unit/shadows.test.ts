@@ -370,13 +370,16 @@ describe("the components", () => {
     for (const level of SHADOW_LEVELS) {
       for (const use of level.uses) {
         const source = readFileSync(`${root}/components/${use.component}.tsx`, "utf8");
+        const lookMaps = readFileSync(`${root}/lib/look-maps.ts`, "utf8");
         expect({
           rung: level.rung,
           use: use.component,
           // A part with no border takes its `xs` from the shared depth of a control.
           ok:
             source.includes(use.className) ||
-            (use.className === "shadow-xs" && source.includes("CONTROL_DEPTH")),
+            (use.className === "shadow-xs" && source.includes("CONTROL_DEPTH")) ||
+            // A popup takes its look from the shared maps, which write the class out.
+            (source.includes("POPUP_LOOK") && lookMaps.includes(use.className)),
         }).toEqual({
           rung: level.rung,
           use: use.component,
@@ -411,10 +414,16 @@ describe("the components", () => {
   });
 
   test("a popup that has no edge is a rung deeper than the one that has", () => {
+    // The popups that float over their field all take the one shared map, which is where the rung is.
+    const maps = readFileSync(`${root}/lib/look-maps.ts`, "utf8");
+    const soft =
+      /export const POPUP_LOOK: [^=]+= \{[^}]*soft: "border-transparent bg-secondary (shadow-\w+)"/.exec(
+        maps,
+      );
+    expect(soft?.[1]).toBe("shadow-lg");
     for (const name of ["menu", "select", "input", "phone-input", "command", "expanding-search"]) {
       const source = readFileSync(`${root}/components/${name}.tsx`, "utf8");
-      const soft = /soft: "border-transparent bg-secondary (shadow-\w+)"/.exec(source);
-      expect({ name, soft: soft?.[1] }).toEqual({ name, soft: "shadow-lg" });
+      expect({ name, shared: /\bPOPUP_LOOK\b/.test(source) }).toEqual({ name, shared: true });
     }
   });
 

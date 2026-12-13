@@ -4,6 +4,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 
 import { DEFAULT_LOOK } from "@/lib/okui/look";
+import { hasOwnDepth } from "@/lib/okui/look-maps";
 
 /** The three looks every field has: the edge and a light fill, a fill with no edge, or no box. */
 export type FieldVariant = "outline" | "soft" | "bare";
@@ -23,37 +24,9 @@ export type Look = FieldLook & {
   depth?: boolean;
 };
 
-/**
- * What a raised surface (a card, a calendar, a panel) wears in each look, so that a surface and the
- * fields on it change together. `outline` is the edge, `soft` has no edge and a solid fill stands in
- * for it, and `bare` has neither fill nor edge. Depth is not here: add `SURFACE_DEPTH` when the look
- * has it. Write the same classes out in full where a component needs them: Tailwind reads the source.
- */
-export const SURFACE_LOOK: Record<FieldVariant, string> = {
-  outline: "border-border bg-card",
-  soft: "border-transparent bg-card",
-  bare: "border-transparent bg-transparent shadow-none",
-};
-
-/** The depth of a raised surface. `bare` has no box, so nothing to raise. */
-export const SURFACE_DEPTH: Record<FieldVariant, string> = {
-  outline: "shadow-xs inset-shadow-lit-bordered",
-  soft: "shadow-md inset-shadow-lit",
-  bare: "",
-};
-
-/** The depth of a raised control with no border of its own: a filled button, a thumb, a tile. */
-export const CONTROL_DEPTH = "shadow-xs inset-shadow-lit";
-
-/**
- * The lit edge alone, for what already has its shadow: a popup or a dialog keeps its drop shadow
- * in every look, because it floats, and takes this when the look has depth.
- */
-export const LIT_EDGE: Record<FieldVariant, string> = {
-  outline: "inset-shadow-lit-bordered",
-  soft: "inset-shadow-lit",
-  bare: "",
-};
+// The maps of the three looks live in lib/okui/look-maps.ts, which holds no React and so can be
+// read by a server component too. These four are re-exported so an import from here keeps working.
+export { CONTROL_DEPTH, LIT_EDGE, SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 
 const FieldLookContext = createContext<Look>({});
 
@@ -92,6 +65,6 @@ export function useFieldLook(own: Look): Required<Look> {
   return {
     variant,
     focusRing: own.focusRing ?? inherited.focusRing ?? DEFAULT_LOOK.focusRing,
-    depth: own.depth ?? inherited.depth ?? (DEFAULT_LOOK as Look).depth ?? variant === "soft",
+    depth: own.depth ?? inherited.depth ?? (DEFAULT_LOOK as Look).depth ?? hasOwnDepth(variant),
   };
 }

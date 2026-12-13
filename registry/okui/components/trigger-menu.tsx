@@ -29,7 +29,8 @@ import * as React from "react";
 import { SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Textarea } from "@/components/okui/textarea";
-import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { searchFilter } from "@/lib/okui/search";
 import { cn } from "@/lib/utils";
@@ -190,14 +191,6 @@ const POPUP = [
   "[--ok-edge:var(--border-strong,var(--border))] [--ok-tm-pad:0.25rem] [--ok-tm-inset:2.125rem] [--ok-popup-duration:var(--ok-dur-menu)]",
 ].join(" ");
 
-// The list follows the look of its field, as the list of a Select does: `soft` has no edge and a
-// filled surface, `bare` has no edge and no shadow.
-const POPUP_VARIANT: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-secondary",
-  bare: "border-transparent shadow-none",
-};
-
 type TriggerMenuContentProps = Omit<
   React.ComponentProps<typeof TriggerMenuContentPrimitive>,
   "className"
@@ -234,7 +227,7 @@ function TriggerMenuContent({
       collisionPadding={collisionPadding}
       data-variant={variant}
       {...props}
-      className={cn(POPUP, POPUP_VARIANT[variant], depth && LIT_EDGE[variant], className)}
+      className={cn(POPUP, POPUP_LOOK_FLAT[variant], depth && LIT_EDGE[variant], className)}
     >
       {children ?? <TriggerMenuList />}
     </TriggerMenuContentPrimitive>

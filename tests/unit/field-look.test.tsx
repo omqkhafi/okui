@@ -157,8 +157,9 @@ describe("the popup of a field follows its variant", () => {
     const source = readFileSync("registry/okui/components/phone-input.tsx", "utf8");
     expect(source).toMatch(/useFieldLook\(\{ variant: props\.variant \}\)/);
     expect(source).toMatch(/data-variant=\{variant\}/);
-    for (const variant of ["outline", "soft", "bare"]) {
-      expect(source).toMatch(new RegExp(`${variant}: "border-`));
-    }
+    // The list has its own `outline` and `bare`; its `soft` is the shared popup one.
+    expect(source).toMatch(/outline: "border-/);
+    expect(source).toContain("soft: POPUP_LOOK.soft");
+    expect(source).toMatch(/bare: "border-/);
   });
 });

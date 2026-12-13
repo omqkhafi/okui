@@ -217,9 +217,11 @@ describe("shipped source", () => {
   });
 
   test("the list follows the variant of the field, as a Select's does", () => {
-    for (const variant of ["outline", "soft", "bare"]) {
-      expect(source).toMatch(new RegExp(`${variant}: "`));
-    }
+    // The three looks of the list are the shared popup map's, without the shadow `soft` lifts to.
+    expect(source).toContain("POPUP_LOOK_FLAT[variant]");
+    expect(readFileSync("registry/okui/lib/look-maps.ts", "utf8")).toMatch(
+      /POPUP_LOOK_FLAT[^=]+= \{\s*\.\.\.POPUP_LOOK,\s*soft: SECONDARY_LOOK\.soft/,
+    );
     expect(source).toContain("data-variant={variant}");
     expect(source).toContain("useFieldLook({ variant: ownVariant ?? look.variant })");
     expect(source).toContain("group-data-[variant=soft]/popup");

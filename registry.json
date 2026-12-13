@@ -122,6 +122,11 @@
           "path": "registry/okui/lib/look.ts",
           "type": "registry:lib",
           "target": "lib/okui/look.ts"
+        },
+        {
+          "path": "registry/okui/lib/look-maps.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/look-maps.ts"
         }
       ],
       "css": {

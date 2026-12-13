@@ -21,7 +21,8 @@ import * as React from "react";
 
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
-import { LIT_EDGE, useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
@@ -119,14 +120,6 @@ const SIZE: Record<DrawerSize, string> = {
   full: "data-[side=bottom]:max-w-none data-[side=top]:max-w-none data-[side=left]:w-full data-[side=right]:w-full",
 };
 
-// `soft` has no edge and a filled surface; `bare` has no edge and no shadow, for a sheet that sits
-// on a page of its own color.
-const VARIANT: Record<DrawerVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-secondary",
-  bare: "border-transparent shadow-none",
-};
-
 type DrawerContentProps<Payload = unknown> = Omit<
   React.ComponentProps<typeof DrawerContentPrimitive<Payload>>,
   "className" | "children"
@@ -205,7 +198,7 @@ function DrawerContent<Payload = unknown>({
         className={cn(
           SHEET,
           SIZE[size],
-          VARIANT[variant],
+          POPUP_LOOK_FLAT[variant],
           depth && LIT_EDGE[variant],
           // The title leaves room for the close button, which sits over the corner.
           showClose && "[--ok-drawer-title-end:2rem]",

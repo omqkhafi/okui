@@ -31,7 +31,8 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { fieldClass, inputGroupVariants, GROUP_VARIANT } from "@/components/okui/input";
-import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { BARE_CONTROL, GROUP_FOCUS } from "@/lib/okui/control";
 import { AddIcon } from "@/lib/okui/icons/add";
@@ -161,14 +162,6 @@ const POPUP = [
 // The buttons of the header are as tall as the swatch, and sit the same distance from the edge.
 const HEAD_BUTTON =
   "size-7 bg-foreground/10 [--ok-btn-icon:1rem] [--ok-radius-self:var(--ok-radius-control-sm)]";
-
-// The popup follows the look of the field, as the popup of a Select does: `soft` has no edge and a
-// filled surface, `bare` has neither an edge nor a shadow.
-const POPUP_VARIANT: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-secondary",
-  bare: "border-transparent shadow-none",
-};
 
 const HEAD_EDGE: Record<FieldVariant, string> = {
   outline: "border-border/70",
@@ -1147,7 +1140,7 @@ function ColorPicker({
             sideOffset={side === "top" || side === "bottom" ? -(head + 2) : 8}
             collisionPadding={8}
             aria-label={name}
-            className={cn(POPUP, POPUP_VARIANT[variant], depth && LIT_EDGE[variant], SIZE[size])}
+            className={cn(POPUP, POPUP_LOOK_FLAT[variant], depth && LIT_EDGE[variant], SIZE[size])}
           >
             {panel}
           </PopoverContent>

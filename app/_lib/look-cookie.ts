@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import { hasOwnDepth } from "../../registry/okui/lib/look-maps";
 import { DEFAULT_LOOK_NAMES, FIELD_VARIANTS } from "./preview-options";
 
 // The part of the stored look that changes what the server renders. Shape, radius and colors are CSS
@@ -17,7 +18,7 @@ export const DEFAULT_LOOK_CODE = `${DEFAULT_LOOK_NAMES.variant}.0` as const;
 
 const CODE = new RegExp(`^(${FIELD_VARIANTS.join("|")})\\.[01](?:\\.([01]))?$`);
 // The depth a variant has by itself, as a code writes it.
-const ownDepth = (variant: string) => (variant === "soft" ? "1" : "0");
+const ownDepth = (variant: string) => (hasOwnDepth(variant) ? "1" : "0");
 
 /** A cookie value as a look code, or `null` for anything else, including the default look. */
 export function parseLookCode(value: string | null | undefined): LookCode | null {

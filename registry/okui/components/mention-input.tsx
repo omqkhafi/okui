@@ -38,6 +38,7 @@ import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { CONTROL_SURFACE } from "@/lib/okui/control";
 import { CloseIcon } from "@/lib/okui/icons/close";
+import { fieldLook, FIELD_BARE_RING, FIELD_QUIET_FOCUS } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
@@ -225,19 +226,10 @@ const tokensIn = (value: TokenInputValue): Token[] =>
 
 // The three looks of every field, on an element that is not a text control: the box is the
 // element, and a mention is a part of its content.
-const VARIANT: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] not-data-empty:bg-muted",
-  bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent not-data-empty:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:text-destructive",
-};
-
-const QUIET_FOCUS: Record<FieldVariant, string> = {
-  outline: "focus-visible:outline-none!",
-  soft: "focus-visible:outline-none! [&:not([aria-invalid=true],[data-invalid])]:focus-visible:border-transparent!",
-  bare: "focus-visible:outline-none!",
-};
-
-const BARE_RING = "rounded-(--ok-radius-control) px-2.5";
+const VARIANT: Record<FieldVariant, string> = fieldLook({
+  soft: "not-data-empty:bg-muted",
+  bare: "not-data-empty:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:text-destructive",
+});
 
 // Several lines: the minimum grows with the size as a Textarea's does, from `--ok-textarea-min`.
 const AREA_SIZE: Record<Size, string> = {
@@ -589,8 +581,8 @@ function MentionInput({
             : "overflow-x-auto overflow-y-hidden whitespace-nowrap [scrollbar-width:none]",
           multiline ? AREA_SIZE[size] : LINE_SIZE[size],
           VARIANT[variant],
-          !focusRing && QUIET_FOCUS[variant],
-          variant === "bare" && focusRing && BARE_RING,
+          !focusRing && FIELD_QUIET_FOCUS[variant],
+          variant === "bare" && focusRing && FIELD_BARE_RING,
           className,
         )}
       />

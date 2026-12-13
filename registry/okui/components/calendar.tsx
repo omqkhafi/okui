@@ -22,12 +22,8 @@ import * as React from "react";
 import { Button, buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
-import {
-  SURFACE_LOOK,
-  useFieldLook,
-  type FieldVariant,
-  SURFACE_DEPTH,
-} from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { SURFACE_LOOK, SURFACE_DEPTH } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import type { CalendarSystemName } from "@/lib/okui/calendar-system";
 import { SIZE, SelectionGlide, dayMarks, type CalendarSize } from "@/lib/okui/calendar-look";

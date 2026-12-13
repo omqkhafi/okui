@@ -43,7 +43,8 @@ import {
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
-import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { LIT_EDGE, POPUP_LOOK, SECONDARY_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   useActionFeedback,
@@ -66,14 +67,6 @@ const BarContext = React.createContext<BarContextValue | null>(null);
 const LookContext = React.createContext<FieldVariant | undefined>(undefined);
 // The `items` of the Menu, which a `MenuContent` with no children of its own draws.
 const ItemsContext = React.createContext<MenuData | undefined>(undefined);
-
-// Which look a popup has, as `variant` of a Select does: the edge and a light fill, a fill with no
-// edge, or no box at all.
-const POPUP_VARIANT: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-secondary shadow-lg",
-  bare: "border-transparent shadow-none",
-};
 
 // The panel: a raised surface with the edge of a card. Its padding is a variable so the corners of
 // the rows can be the panel's corner minus it, the nested radius. The enter and exit are
@@ -293,7 +286,7 @@ function Popup<Payload = unknown>({
       {...props}
       className={cn(
         POPUP,
-        POPUP_VARIANT[variant],
+        POPUP_LOOK[variant],
         depth && LIT_EDGE[variant],
         arrow && NO_CLIP,
         className,
@@ -622,12 +615,6 @@ const BAR = [
   "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-disabled:opacity-60",
 ].join(" ");
 
-const BAR_VARIANT: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-secondary",
-  bare: "border-transparent bg-transparent",
-};
-
 /**
  * A row of menus, like the one of a desktop application: one tab stop, and the arrow keys along
  * it (reversed in RTL pages) move between the triggers and, while a menu is open, from
@@ -652,7 +639,7 @@ function Menubar({
         aria-label={ariaLabel ?? (labelledBy ? undefined : messages.menubar)}
         aria-labelledby={labelledBy}
         {...props}
-        className={cn(BAR, BAR_VARIANT[variant], className)}
+        className={cn(BAR, SECONDARY_LOOK[variant], className)}
       />
     </BarContext.Provider>
   );
@@ -851,7 +838,7 @@ function NavigationMenu<T extends string = string>({
             NAV_VIEWPORT,
             NAV_PAD,
             NAV_HL,
-            POPUP_VARIANT[variant],
+            POPUP_LOOK[variant],
             depth && LIT_EDGE[variant],
           )}
         />
@@ -1123,7 +1110,7 @@ function NavigationMenuContent({ className, children, ...props }: NavigationMenu
         NAV_PAD,
         inViewport
           ? NAV_PANEL_IN_VIEWPORT
-          : [POPUP, POPUP_VARIANT[variant], NAV_PANEL_POPUP].join(" "),
+          : [POPUP, POPUP_LOOK[variant], NAV_PANEL_POPUP].join(" "),
         className,
       )}
     >

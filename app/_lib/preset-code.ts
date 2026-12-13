@@ -18,6 +18,8 @@
 // Version 2 adds depth. It is version 1 with `2` in front, and says that the depth is the opposite of
 // the variant's own (only soft has it). A look that keeps the variant's own depth is still written as
 // version 1, so no earlier code changes.
+import { DEFAULT_LOOK } from "../../registry/okui/lib/look";
+import { hasOwnDepth } from "../../registry/okui/lib/look-maps";
 import { SITE_URL } from "./site";
 
 export const PRESET_VERSION = 1;
@@ -116,8 +118,8 @@ const CORE_TOTAL = CORE_RADICES.reduce((total, radix) => total * radix, 1);
 export const DEFAULT_PRESET: PresetChoice = {
   shape: "rounded",
   radius: "medium",
-  variant: "outline",
-  ring: false,
+  variant: DEFAULT_LOOK.variant,
+  ring: DEFAULT_LOOK.focusRing,
   depth: null,
   theme: null,
   dir: null,
@@ -162,8 +164,8 @@ export function encodePreset(choice: PresetLook): string {
   ];
   let core = 0;
   for (let i = digits.length - 1; i >= 0; i--) core = core * CORE_RADICES[i]! + digits[i]!;
-  const soft = V1.variant[index(V1.variant, choice.variant)] === "soft";
-  const version = (choice.depth ?? soft) === soft ? PRESET_VERSION : DEPTH_VERSION;
+  const own = hasOwnDepth(V1.variant[index(V1.variant, choice.variant)]!);
+  const version = (choice.depth ?? own) === own ? PRESET_VERSION : DEPTH_VERSION;
   let body = `${version}${toDigits(core, CORE_LENGTH)}`;
   if (choice.tint) {
     const hue = Math.min(Math.max(Math.round(choice.tint.hue), 0), 360);
@@ -240,7 +242,7 @@ export function decodePreset(input: string): DecodeResult {
       radius: V1.radius[radius]!,
       variant: V1.variant[variant]!,
       ring: V1.ring[ring]!,
-      depth: version === DEPTH_VERSION ? V1.variant[variant] !== "soft" : null,
+      depth: version === DEPTH_VERSION ? !hasOwnDepth(V1.variant[variant]!) : null,
       theme: null,
       dir: null,
       base: tint ? DEFAULT_PRESET.base : V1.base[baseIndex]!,

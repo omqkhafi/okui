@@ -45,7 +45,15 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import {
+  fieldLook,
+  FIELD_BARE_RING,
+  FIELD_QUIET_FOCUS,
+  LIT_EDGE,
+  POPUP_LOOK,
+  TEXT_FIELD_LOOK,
+} from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { BARE_CONTROL, CONTROL_SURFACE, GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
@@ -76,23 +84,8 @@ type Variant = "outline" | "soft" | "bare";
 // unless `focusRing` is set: the fill or the container carries the focus, and `focusRing` brings the
 // soft focus halo back. It is off by default for all three. An outline field without it still takes
 // the ring color on its edge when focused.
-const VARIANT: Record<Variant, string> = {
-  outline: "",
-  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted",
-  bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent data-filled:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:text-destructive",
-};
-
-// No halo. An outline field still takes the ring color on its edge when focused, which is its
-// focus mark; soft and bare keep no edge, and an invalid soft field keeps its red one.
-const QUIET_FOCUS: Record<Variant, string> = {
-  outline: "focus-visible:outline-none!",
-  soft: "focus-visible:outline-none! [&:not([aria-invalid=true],[data-invalid])]:focus-visible:border-transparent!",
-  bare: "focus-visible:outline-none!",
-};
-
-// What `focusRing` puts back on a bare field: a rounded box with its inline padding, so the text
-// does not touch the halo.
-const BARE_RING = "rounded-(--ok-radius-control) px-2.5";
+//
+// The classes of the three looks are the ones every text field shares (lib/okui/look-maps.ts).
 
 // The heights are the control tokens, so an Input, a Button and a group sit level at every size.
 const HEIGHT: Record<Size, string> = {
@@ -389,11 +382,6 @@ type FieldLook = Pick<InputProps, "size" | "variant" | "focusRing" | "fullWidth"
 // filled surface, `bare` has no edge and no shadow, and the rows take the height and text of the size.
 const SUGGEST_POPUP =
   "group/popup ok-popup ok-text m-0 max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]";
-const SUGGEST_VARIANT = {
-  outline: "",
-  soft: "border-transparent bg-secondary shadow-lg",
-  bare: "border-transparent shadow-none",
-} as const;
 const SUGGEST_ROW: Record<NonNullable<FieldLook["size"]>, string> = {
   xs: "min-h-7 text-xs",
   sm: "min-h-8 text-sm",
@@ -405,7 +393,7 @@ const SUGGEST_ROW: Record<NonNullable<FieldLook["size"]>, string> = {
 
 function suggestPopup(look: FieldLook) {
   const variant = look.variant ?? "outline";
-  return cn(SUGGEST_POPUP, SUGGEST_VARIANT[variant], look.depth && LIT_EDGE[variant]);
+  return cn(SUGGEST_POPUP, POPUP_LOOK[variant], look.depth && LIT_EDGE[variant]);
 }
 
 function suggestItem(look: FieldLook) {
@@ -434,9 +422,9 @@ function fieldClass({
     TEXT,
     FILE,
     HEIGHT[size],
-    VARIANT[variant],
-    !focusRing && QUIET_FOCUS[variant],
-    variant === "bare" && focusRing && BARE_RING,
+    TEXT_FIELD_LOOK[variant],
+    !focusRing && FIELD_QUIET_FOCUS[variant],
+    variant === "bare" && focusRing && FIELD_BARE_RING,
     NO_NATIVE_CLEAR,
   );
 }
@@ -991,11 +979,10 @@ const inputGroupVariants = cva(
 
 // The three looks of a field on the group that draws the edge. The invalid and success edges still
 // win over `soft`: their classes are more specific.
-const GROUP_VARIANT: Record<Variant, string> = {
-  outline: "",
-  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] has-[[data-filled]]:bg-muted",
-  bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent has-[[aria-invalid=true],[data-invalid]]:text-destructive",
-};
+const GROUP_VARIANT: Record<Variant, string> = fieldLook({
+  soft: "has-[[data-filled]]:bg-muted",
+  bare: "has-[[aria-invalid=true],[data-invalid]]:text-destructive",
+});
 
 function InputGroup({
   className,

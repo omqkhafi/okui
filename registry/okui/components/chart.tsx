@@ -6,7 +6,8 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 
 import { CHART_GLASS_CLASS, ChartGlass } from "@/components/okui/chart-glass";
-import { useFieldLook, SURFACE_DEPTH, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { LIT_EDGE, SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   LOAD_STEPS,
@@ -1196,7 +1197,7 @@ function Chart(props: ChartProps) {
         className={cn(
           "ok-text relative flex w-full min-w-0 flex-col gap-3",
           // The same look as the default Card: its fill, edge, radius and shadow, and a padding of 16 px.
-          surface ? `${CHART_SURFACE} ${CHART_SURFACE_LOOK[look]}` : "text-foreground",
+          surface ? `${CHART_SURFACE} ${SURFACE_LOOK[look]}` : "text-foreground",
           surface && depth && SURFACE_DEPTH[look],
           className,
         )}
@@ -1509,11 +1510,6 @@ function inner<T>(ticks: readonly T[], hide: boolean): T[] {
  * and the fill, edge and shadow of the look the nearest `FieldLookProvider` sets, `outline` by default.
  */
 const CHART_SURFACE = "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground";
-const CHART_SURFACE_LOOK = {
-  outline: "border-border bg-card",
-  soft: "border-transparent bg-card",
-  bare: "border-transparent bg-transparent shadow-none",
-} as const;
 
 // A stroke that is clear at both ends and the line color, at full strength between. A line has no height, so the
 // gradient is in the plot's own units, not the line's box.

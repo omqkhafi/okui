@@ -11,7 +11,8 @@ import {
 import * as m from "motion/react-m";
 import * as React from "react";
 
-import { useFieldLook, SURFACE_DEPTH } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   type ChartPalette,
@@ -153,13 +154,6 @@ type FunnelChartProps = {
   | { "aria-label": string; "aria-labelledby"?: string }
   | { "aria-labelledby": string; "aria-label"?: string }
 );
-
-// What the surface wears in each look of the page's fields, as a Card does.
-const SURFACE_LOOK = {
-  outline: "border-border bg-card",
-  soft: "border-transparent bg-card",
-  bare: "border-transparent bg-transparent shadow-none",
-} as const;
 
 const stopOffset = (offset: string | number) =>
   typeof offset === "number" ? `${offset * 100}%` : offset;
