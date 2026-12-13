@@ -1,0 +1,49 @@
+{
+  "name": "ungroup",
+  "category": "media",
+  "subcategory": "design-creative-tools",
+  "tags": { "en": ["ungroup"], "ar": ["فك التجميع"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M5.75 3.75h3.5a2 2 0 0 1 2 2v3.5a2 2 0 0 1 -2 2h-3.5a2 2 0 0 1 -2 -2v-3.5a2 2 0 0 1 2 -2Z",
+            "role": "out"
+          },
+          {
+            "d": "M14.75 12.75h3.5a2 2 0 0 1 2 2v3.5a2 2 0 0 1 -2 2h-3.5a2 2 0 0 1 -2 -2v-3.5a2 2 0 0 1 2 -2Z",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M4.65 3.75h5.7a0.9 0.9 0 0 1 0.9 0.9v5.7a0.9 0.9 0 0 1 -0.9 0.9h-5.7a0.9 0.9 0 0 1 -0.9 -0.9v-5.7a0.9 0.9 0 0 1 0.9 -0.9Z",
+            "role": "out"
+          },
+          {
+            "d": "M13.65 12.75h5.7a0.9 0.9 0 0 1 0.9 0.9v5.7a0.9 0.9 0 0 1 -0.9 0.9h-5.7a0.9 0.9 0 0 1 -0.9 -0.9v-5.7a0.9 0.9 0 0 1 0.9 -0.9Z",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.75 3.75h7.5v7.5h-7.5Z", "role": "out" },
+          { "d": "M12.75 12.75h7.5v7.5h-7.5Z", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

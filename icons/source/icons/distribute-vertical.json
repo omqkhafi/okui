@@ -1,0 +1,41 @@
+{
+  "name": "distribute-vertical",
+  "category": "text",
+  "subcategory": "text-editor",
+  "tags": { "en": ["distribute", "vertical"], "ar": ["توزيع", "عمودي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 3.75h16M4 20.25h16", "role": "out", "sec": true },
+          {
+            "d": "M7.75 9.25h8.5a1.25 1.25 0 0 1 1.25 1.25v3a1.25 1.25 0 0 1 -1.25 1.25h-8.5a1.25 1.25 0 0 1 -1.25 -1.25v-3a1.25 1.25 0 0 1 1.25 -1.25Z",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 3.75h16M4 20.25h16", "role": "out", "sec": true },
+          {
+            "d": "M7.06 9.25h9.88a0.56 0.56 0 0 1 0.56 0.56v4.38a0.56 0.56 0 0 1 -0.56 0.56h-9.88a0.56 0.56 0 0 1 -0.56 -0.56v-4.38a0.56 0.56 0 0 1 0.56 -0.56Z",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 3.75h16M4 20.25h16", "role": "out", "sec": true },
+          { "d": "M6.5 9.25h11v5.5h-11Z", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

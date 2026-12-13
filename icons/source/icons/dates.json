@@ -3,6 +3,8 @@
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
   "tags": { "en": ["dates"], "ar": ["تمر"] },
+  "status": "review",
+  "note": "reads poorly",
   "families": {
     "rounded": [
       {

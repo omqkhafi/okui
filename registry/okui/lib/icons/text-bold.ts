@@ -5,7 +5,7 @@ import type { IconData } from "@/lib/okui/icon-render";
 const rounded: IconData["families"]["rounded"] = [
   {
     layers: [
-      { d: "M7 4.5h6a3.75 3.75 0 0 1 0 7.5H7V4.5Z", role: "out" },
+      { d: "M7 4.5h6a3.75 3.75 0 0 1 0 7.5H7V4.5Z", role: "out", sec: true },
       { d: "M7 12h7a3.75 3.75 0 0 1 0 7.5H7V12Z", role: "out" },
     ],
     lineOnly: true,

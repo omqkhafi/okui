@@ -1,0 +1,53 @@
+{
+  "name": "laugh",
+  "category": "navigation",
+  "subcategory": "status-feedback",
+  "tags": { "en": ["laugh"], "ar": ["ضحك"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          {
+            "d": "M7.5 13.5h9a4.5 4.5 0 0 1-9 0ZM8 9.5l1.5-1 1.5 1M13 9.5l1.5-1 1.5 1",
+            "role": "in"
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          {
+            "d": "M7.5 13.5h9a4.5 4.5 0 0 1-9 0ZM8 9.5l1.5-1 1.5 1M13 9.5l1.5-1 1.5 1",
+            "role": "in"
+          }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
+            "role": "shape",
+            "sec": true
+          },
+          {
+            "d": "M7.5 13.5h9a4.5 4.5 0 0 1-9 0ZM8 9.5l1.5-1 1.5 1M13 9.5l1.5-1 1.5 1",
+            "role": "in"
+          }
+        ]
+      }
+    ]
+  }
+}

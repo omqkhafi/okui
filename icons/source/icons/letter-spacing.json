@@ -7,7 +7,7 @@
     "rounded": [
       {
         "layers": [
-          { "d": "M8 14.5 12 4.5l4 10M9.4 11.25h5.2", "role": "out" },
+          { "d": "M8 14.5L12 4.5L16 14.5M9.5 11.25L14.5 11.25", "role": "out" },
           { "d": "M4.5 19.5h15", "role": "out", "sec": true },
           { "d": "M6 17.5L4 19.5L6 21.5", "role": "out", "sec": true },
           { "d": "M18 17.5L20 19.5L18 21.5", "role": "out", "sec": true }
@@ -18,7 +18,7 @@
     "standard": [
       {
         "layers": [
-          { "d": "M8 14.5 12 4.5l4 10M9.4 11.25h5.2", "role": "out" },
+          { "d": "M8 14.5L12 4.5L16 14.5M9.5 11.25L14.5 11.25", "role": "out" },
           { "d": "M4.5 19.5h15", "role": "out", "sec": true },
           { "d": "M6 17.5L4 19.5L6 21.5", "role": "out", "sec": true },
           { "d": "M18 17.5L20 19.5L18 21.5", "role": "out", "sec": true }
@@ -29,7 +29,7 @@
     "sharp": [
       {
         "layers": [
-          { "d": "M8 14.5 12 4.5l4 10M9.4 11.25h5.2", "role": "out" },
+          { "d": "M8 14.5L12 4.5L16 14.5M9.5 11.25L14.5 11.25", "role": "out" },
           { "d": "M4.5 19.5h15", "role": "out", "sec": true },
           { "d": "M6 17.5L4 19.5L6 21.5", "role": "out", "sec": true },
           { "d": "M18 17.5L20 19.5L18 21.5", "role": "out", "sec": true }

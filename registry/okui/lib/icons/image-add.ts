@@ -19,7 +19,7 @@ const rounded: IconData["families"]["rounded"] = [
     ],
     cut: [18, 18, 5.5],
   },
-  { layers: [{ d: "M18 15.1v5.8M15.1 18h5.8", role: "out" }], lineOnly: true },
+  { layers: [{ d: "M18 15L18 21M15 18L21 18", role: "out" }], lineOnly: true },
 ];
 const standard: IconData["families"]["standard"] = [
   {
@@ -38,7 +38,7 @@ const standard: IconData["families"]["standard"] = [
     ],
     cut: [18, 18, 5.5],
   },
-  { layers: [{ d: "M18 15.1v5.8M15.1 18h5.8", role: "out" }], lineOnly: true },
+  { layers: [{ d: "M18 15L18 21M15 18L21 18", role: "out" }], lineOnly: true },
 ];
 const sharp: IconData["families"]["sharp"] = [
   {
@@ -57,7 +57,7 @@ const sharp: IconData["families"]["sharp"] = [
     ],
     cut: [18, 18, 5.5],
   },
-  { layers: [{ d: "M18 15.1v5.8M15.1 18h5.8", role: "out" }], lineOnly: true },
+  { layers: [{ d: "M18 15L18 21M15 18L21 18", role: "out" }], lineOnly: true },
 ];
 
 export const ImageAddIcon: IconData = { name: "image-add", families: { rounded, standard, sharp } };

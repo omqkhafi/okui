@@ -21,7 +21,7 @@
             "role": "out",
             "only": "nosolid"
           },
-          { "d": "M12 2.75v5M15.68 14.13l4.33 2.5", "role": "in", "sec": true }
+          { "d": "M12 2.75L12 7.75M15.75 14.25L20 16.75", "role": "in", "sec": true }
         ]
       }
     ],
@@ -40,7 +40,7 @@
             "role": "out",
             "only": "nosolid"
           },
-          { "d": "M12 2.75v5M15.68 14.13l4.33 2.5", "role": "in", "sec": true }
+          { "d": "M12 2.75L12 7.75M15.75 14.25L20 16.75", "role": "in", "sec": true }
         ]
       }
     ],
@@ -59,7 +59,7 @@
             "role": "out",
             "only": "nosolid"
           },
-          { "d": "M12 2.75v5M15.68 14.13l4.33 2.5", "role": "in", "sec": true }
+          { "d": "M12 2.75L12 7.75M15.75 14.25L20 16.75", "role": "in", "sec": true }
         ]
       }
     ]

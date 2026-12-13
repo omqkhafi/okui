@@ -239,6 +239,8 @@
             "equal-square",
             "divide-square",
             "percent-square",
+            "sort",
+            "pin-off",
             "ai-search",
             "ai-edit",
             "ai-generate",
@@ -307,6 +309,28 @@
           ]
         },
         {
+          "id": "interface-components",
+          "name": {
+            "en": "Interface components",
+            "ar": "مكونات الواجهة"
+          },
+          "icons": [
+            "fullscreen",
+            "toggle-on",
+            "toggle-off",
+            "slider",
+            "radio-button",
+            "breadcrumb",
+            "pagination",
+            "modal",
+            "drawer",
+            "tooltip",
+            "popover",
+            "dropdown",
+            "accordion"
+          ]
+        },
+        {
           "id": "status-feedback",
           "name": {
             "en": "Status & feedback",
@@ -352,6 +376,8 @@
             "bell-star",
             "bell-search",
             "bell-user",
+            "angry",
+            "laugh",
             "ai-loading",
             "ai-thinking"
           ]
@@ -452,6 +478,16 @@
             "sort-z-a",
             "sort-0-9",
             "sort-9-0",
+            "code-block",
+            "align-top",
+            "align-middle",
+            "align-bottom",
+            "distribute-horizontal",
+            "distribute-vertical",
+            "rows-add",
+            "columns-add",
+            "merge-cells",
+            "split-cells",
             "ai-write",
             "ai-rewrite",
             "ai-summarize",
@@ -547,6 +583,10 @@
             "clipboard-clock",
             "clipboard-user",
             "clipboard-lock",
+            "file-video",
+            "file-audio",
+            "file-archive",
+            "folder-tree",
             "ai-file",
             "ai-folder",
             "ai-scan"
@@ -569,6 +609,7 @@
             "file-png",
             "file-jpg",
             "file-gif",
+            "file-bmp",
             "file-mp3",
             "file-mp4",
             "file-sql",
@@ -577,6 +618,11 @@
             "file-css",
             "file-js",
             "file-ts",
+            "file-jsx",
+            "file-tsx",
+            "file-vue",
+            "file-php",
+            "file-rs",
             "file-json",
             "file-py"
           ]
@@ -717,6 +763,8 @@
             "video-clock",
             "video-settings",
             "video-user",
+            "outbox",
+            "chat-bot",
             "ai-chat",
             "ai-mail",
             "ai-voice"
@@ -871,6 +919,15 @@
             "package-user",
             "package-settings",
             "package-edit",
+            "git-fork",
+            "git-compare",
+            "webhook",
+            "regex",
+            "variable",
+            "binary",
+            "blocks",
+            "workflow",
+            "network",
             "ai-code",
             "ai-terminal",
             "ai-api",
@@ -931,6 +988,10 @@
             "monitor-user",
             "monitor-add",
             "monitor-minus",
+            "scanner",
+            "memory",
+            "sd-card",
+            "projector",
             "ai-phone",
             "ai-browser"
           ]
@@ -965,6 +1026,14 @@
             "robot-vacuum",
             "garage-door",
             "remote",
+            "signal-4g",
+            "signal-3g",
+            "signal-2g",
+            "signal-lte",
+            "signal-low",
+            "signal-medium",
+            "signal-high",
+            "signal-none",
             "ai-speaker"
           ]
         }
@@ -1038,6 +1107,12 @@
             "camera-search",
             "camera-settings",
             "camera-alert",
+            "repeat-one",
+            "airplay",
+            "cast",
+            "radio-device",
+            "podcast",
+            "aperture",
             "ai-image",
             "ai-video",
             "ai-audio"
@@ -1073,6 +1148,8 @@
             "prototype",
             "easel",
             "cone",
+            "ungroup",
+            "vector",
             "ai-design"
           ]
         },
@@ -1935,6 +2012,7 @@
             "treadmill",
             "water-bottle",
             "dumbbell",
+            "walk",
             "ai-coach"
           ]
         }
@@ -2171,7 +2249,10 @@
             "thermometer",
             "sunrise",
             "sunset",
-            "rainbow"
+            "rainbow",
+            "cloud-drizzle",
+            "cloud-fog",
+            "tornado"
           ]
         },
         {

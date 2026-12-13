@@ -3,6 +3,8 @@
   "category": "arabic",
   "subcategory": "arabic-regional",
   "tags": { "en": ["prayer", "beads"], "ar": ["صلاة", "سبحة", "خرز"] },
+  "status": "review",
+  "note": "beads close up",
   "families": {
     "rounded": [
       {
@@ -35,7 +37,7 @@
             "role": "out",
             "sec": true
           },
-          { "d": "M12 17.4V21M10.5 21h3", "role": "out" }
+          { "d": "M12 17.5L12 21M10.5 21L13.5 21", "role": "out" }
         ],
         "lineOnly": true
       }
@@ -71,7 +73,7 @@
             "role": "out",
             "sec": true
           },
-          { "d": "M12 17.4V21M10.5 21h3", "role": "out" }
+          { "d": "M12 17.5L12 21M10.5 21L13.5 21", "role": "out" }
         ],
         "lineOnly": true
       }
@@ -107,7 +109,7 @@
             "role": "out",
             "sec": true
           },
-          { "d": "M12 17.4V21M10.5 21h3", "role": "out" }
+          { "d": "M12 17.5L12 21M10.5 21L13.5 21", "role": "out" }
         ],
         "lineOnly": true
       }

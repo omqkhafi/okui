@@ -1,0 +1,35 @@
+{
+  "name": "signal-medium",
+  "category": "devices",
+  "subcategory": "telecom-smart-home",
+  "tags": { "en": ["signal", "medium"], "ar": ["إشارة", "متوسط"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M5 20L5 17M9.75 20L9.75 13", "role": "out" },
+          { "d": "M14.33 20h.01M19 20h.01", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M5 20L5 17M9.75 20L9.75 13", "role": "out" },
+          { "d": "M14.33 20h.01M19 20h.01", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M5 20L5 17M9.75 20L9.75 13", "role": "out" },
+          { "d": "M14.33 20h.01M19 20h.01", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

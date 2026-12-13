@@ -6,7 +6,7 @@ const rounded: IconData["families"]["rounded"] = [
   {
     layers: [
       { d: "M19.24 13.94A7.5 7.5 0 1 1 17.3 6.7", role: "out", sec: true },
-      { d: "M13.05 6.7L17.3 6.7L17.3 2.45", role: "out" },
+      { d: "M13 6.75L17.25 6.75L17.25 2.5", role: "out" },
     ],
     lineOnly: true,
   },

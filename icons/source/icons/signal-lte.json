@@ -1,0 +1,35 @@
+{
+  "name": "signal-lte",
+  "category": "devices",
+  "subcategory": "telecom-smart-home",
+  "tags": { "en": ["signal", "lte"], "ar": ["إشارة", "الجيل الرابع"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M4 7L4 17L8 17M20 7L16 7L16 17L20 17M16 12L19 12", "role": "out" },
+          { "d": "M10 7L14 7M12 7L12 17", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M4 7L4 17L8 17M20 7L16 7L16 17L20 17M16 12L19 12", "role": "out" },
+          { "d": "M10 7L14 7M12 7L12 17", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M4 7L4 17L8 17M20 7L16 7L16 17L20 17M16 12L19 12", "role": "out" },
+          { "d": "M10 7L14 7M12 7L12 17", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

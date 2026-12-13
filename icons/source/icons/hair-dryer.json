@@ -43,8 +43,8 @@
     "sharp": [
       {
         "layers": [
-          { "d": "M9.05 6.5L3 5L3 13L9.05 11.5", "role": "shape", "sec": true },
-          { "d": "M12 14.45L11 21L15 21L16 14.8", "role": "shape", "sec": true },
+          { "d": "M9 6.5L3 5L3 13L9 11.5", "role": "shape", "sec": true },
+          { "d": "M12 14.5L11 21L15 21L16 14.75", "role": "shape", "sec": true },
           { "d": "M8.5 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z", "role": "shape" },
           { "d": "M12.25 9a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z", "role": "in" }
         ]

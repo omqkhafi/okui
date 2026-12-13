@@ -5,7 +5,7 @@ import type { IconData } from "@/lib/okui/icon-render";
 const rounded: IconData["families"]["rounded"] = [
   {
     layers: [
-      { d: "M2.75 12h1.6M8.6 12h1.3M14.1 12h1.3M19.6 12h1.65", role: "out", sec: true },
+      { d: "M2.75 12L4.25 12M8.5 12L10 12M14 12L15.5 12M19.5 12L21.25 12", role: "out", sec: true },
       { d: "M4.6 12a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z", role: "shape", b1: true },
       { d: "M10.1 12a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z", role: "shape", b1: true },
       { d: "M15.6 12a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z", role: "shape", b1: true },

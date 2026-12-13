@@ -29,7 +29,7 @@ const standard: IconData["families"]["standard"] = [
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
-      { d: "M14.5 3.5L21.75 11.9L15.5 19.5", role: "out", sec: true },
+      { d: "M14.5 3.5L21.75 12L15.5 19.5", role: "out", sec: true },
       { d: "M2.75 3.5L10.5 3.5L18.5 12L10.75 20.25L2.75 11.5Z", role: "shape" },
       { d: "M5.35 7.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0Z", role: "hole", sec: true },
     ],

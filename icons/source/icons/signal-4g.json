@@ -1,0 +1,47 @@
+{
+  "name": "signal-4g",
+  "category": "devices",
+  "subcategory": "telecom-smart-home",
+  "tags": { "en": ["signal", "4g"], "ar": ["إشارة", "الجيل الرابع"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M8.5 17V7l-4 6.75H10", "role": "out" },
+          {
+            "d": "M19.25 9c-.6-1.25-1.6-2-3-2-2 0-3.25 2-3.25 5s1.25 5 3.25 5c1.75 0 3-1.25 3-3.5V13h-2.5",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M8.5 17V7l-4 6.75H10", "role": "out" },
+          {
+            "d": "M19.25 9c-.6-1.25-1.6-2-3-2-2 0-3.25 2-3.25 5s1.25 5 3.25 5c1.75 0 3-1.25 3-3.5V13h-2.5",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M8.5 17V7l-4 6.75H10", "role": "out" },
+          {
+            "d": "M19.25 9c-.6-1.25-1.6-2-3-2-2 0-3.25 2-3.25 5s1.25 5 3.25 5c1.75 0 3-1.25 3-3.5V13h-2.5",
+            "role": "out",
+            "sec": true
+          }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

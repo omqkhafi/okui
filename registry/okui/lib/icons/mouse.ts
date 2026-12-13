@@ -9,7 +9,7 @@ const rounded: IconData["families"]["rounded"] = [
         d: "M12 2.75h0a5.25 5.25 0 0 1 5.25 5.25v8a5.25 5.25 0 0 1 -5.25 5.25h0a5.25 5.25 0 0 1 -5.25 -5.25v-8a5.25 5.25 0 0 1 5.25 -5.25Z",
         role: "shape",
       },
-      { d: "M12 6.5V10", role: "in" },
+      { d: "M12 6.5V10", role: "in", sec: true },
     ],
   },
 ];
@@ -20,7 +20,7 @@ const standard: IconData["families"]["standard"] = [
         d: "M9.11 2.75h5.78a2.36 2.36 0 0 1 2.36 2.36v13.78a2.36 2.36 0 0 1 -2.36 2.36h-5.78a2.36 2.36 0 0 1 -2.36 -2.36v-13.78a2.36 2.36 0 0 1 2.36 -2.36Z",
         role: "shape",
       },
-      { d: "M12 6.5V10", role: "in" },
+      { d: "M12 6.5V10", role: "in", sec: true },
     ],
   },
 ];
@@ -28,7 +28,7 @@ const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
       { d: "M6.75 2.75h10.5v18.5h-10.5Z", role: "shape" },
-      { d: "M12 6.5V10", role: "in" },
+      { d: "M12 6.5V10", role: "in", sec: true },
     ],
   },
 ];

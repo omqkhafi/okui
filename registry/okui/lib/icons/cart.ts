@@ -23,8 +23,8 @@ const rounded: IconData["families"]["rounded"] = [
 const standard: IconData["families"]["standard"] = [
   {
     layers: [
-      { d: "M2.5 3.5h3l.6 3.25", role: "out" },
-      { d: "M6.1 6.75h14.65l-2 9h-11Z", role: "shape" },
+      { d: "M2.5 3.5L5.5 3.5L6 6.75", role: "out" },
+      { d: "M6 6.75L20.75 6.75L18.75 15.75L7.75 15.75Z", role: "shape" },
       { d: "M8 19.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z", role: "shape", sec: true, b1: true },
       {
         d: "M15.25 19.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z",

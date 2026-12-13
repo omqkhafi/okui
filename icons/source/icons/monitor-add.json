@@ -14,7 +14,7 @@
             "role": "shape"
           },
           { "d": "M12 16.25v3.5M8 20.25h8", "role": "out", "sec": true },
-          { "d": "M12 7.4v5.2M9.4 10h5.2", "role": "in" }
+          { "d": "M12 7.5L12 12.5M9.5 10L14.5 10", "role": "in", "sec": true }
         ]
       }
     ],
@@ -26,7 +26,7 @@
             "role": "shape"
           },
           { "d": "M12 16.25v3.5M8 20.25h8", "role": "out", "sec": true },
-          { "d": "M12 7.4v5.2M9.4 10h5.2", "role": "in" }
+          { "d": "M12 7.5L12 12.5M9.5 10L14.5 10", "role": "in", "sec": true }
         ]
       }
     ],
@@ -35,7 +35,7 @@
         "layers": [
           { "d": "M2.75 3.75h18.5v12.5h-18.5Z", "role": "shape" },
           { "d": "M12 16.25v3.5M8 20.25h8", "role": "out", "sec": true },
-          { "d": "M12 7.4v5.2M9.4 10h5.2", "role": "in" }
+          { "d": "M12 7.5L12 12.5M9.5 10L14.5 10", "role": "in", "sec": true }
         ]
       }
     ]

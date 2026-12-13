@@ -1,0 +1,56 @@
+{
+  "name": "walk",
+  "category": "health",
+  "subcategory": "sports-fitness",
+  "tags": { "en": ["walk"], "ar": ["مشي"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M11.25 4.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
+            "role": "out",
+            "sec": true
+          },
+          {
+            "d": "M9.5 21l2-5.5-2-2.5 1-4.5 3 .5 2 3 2.5 1M10.5 8.5l-3 2v3M13.5 15l1.5 2.5v3.5",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M11.25 4.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
+            "role": "out",
+            "sec": true
+          },
+          {
+            "d": "M9.5 21l2-5.5-2-2.5 1-4.5 3 .5 2 3 2.5 1M10.5 8.5l-3 2v3M13.5 15l1.5 2.5v3.5",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          {
+            "d": "M11.25 4.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
+            "role": "out",
+            "sec": true
+          },
+          {
+            "d": "M9.5 21l2-5.5-2-2.5 1-4.5 3 .5 2 3 2.5 1M10.5 8.5l-3 2v3M13.5 15l1.5 2.5v3.5",
+            "role": "out"
+          }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

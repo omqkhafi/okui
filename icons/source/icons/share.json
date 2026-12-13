@@ -22,7 +22,7 @@
             "role": "shape",
             "b1": true
           },
-          { "d": "M8.9 10.6 15.1 6.9M8.9 13.4 15.1 17.1", "role": "out", "sec": true }
+          { "d": "M9 10.5L15 7M9 13.5L15 17", "role": "out", "sec": true }
         ]
       }
     ],
@@ -44,7 +44,7 @@
             "role": "shape",
             "b1": true
           },
-          { "d": "M8.9 10.6 15.1 6.9M8.9 13.4 15.1 17.1", "role": "out", "sec": true }
+          { "d": "M9 10.5L15 7M9 13.5L15 17", "role": "out", "sec": true }
         ]
       }
     ],
@@ -66,7 +66,7 @@
             "role": "shape",
             "b1": true
           },
-          { "d": "M8.9 10.6 15.1 6.9M8.9 13.4 15.1 17.1", "role": "out", "sec": true }
+          { "d": "M9 10.5L15 7M9 13.5L15 17", "role": "out", "sec": true }
         ]
       }
     ]

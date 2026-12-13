@@ -1,0 +1,40 @@
+{
+  "name": "toggle-on",
+  "category": "navigation",
+  "subcategory": "interface-components",
+  "tags": { "en": ["toggle", "on"], "ar": ["مفتاح تبديل"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M8 6.75h8a5.25 5.25 0 0 1 5.25 5.25v0a5.25 5.25 0 0 1 -5.25 5.25h-8a5.25 5.25 0 0 1 -5.25 -5.25v0a5.25 5.25 0 0 1 5.25 -5.25Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M13 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M8 6.75h8a5.25 5.25 0 0 1 5.25 5.25v0a5.25 5.25 0 0 1 -5.25 5.25h-8a5.25 5.25 0 0 1 -5.25 -5.25v0a5.25 5.25 0 0 1 5.25 -5.25Z",
+            "role": "shape",
+            "sec": true
+          },
+          { "d": "M13 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 6.75h18.5v10.5h-18.5Z", "role": "shape", "sec": true },
+          { "d": "M13 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole", "sec": true }
+        ]
+      }
+    ]
+  }
+}

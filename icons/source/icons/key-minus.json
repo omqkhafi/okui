@@ -16,7 +16,7 @@
         "cut": [18.0, 18.0, 5.5]
       },
       {
-        "layers": [{ "d": "M15.1 18h5.8", "role": "out" }],
+        "layers": [{ "d": "M15 18L21 18", "role": "out" }],
         "lineOnly": true
       }
     ],
@@ -30,7 +30,7 @@
         "cut": [18.0, 18.0, 5.5]
       },
       {
-        "layers": [{ "d": "M15.1 18h5.8", "role": "out" }],
+        "layers": [{ "d": "M15 18L21 18", "role": "out" }],
         "lineOnly": true
       }
     ],
@@ -44,7 +44,7 @@
         "cut": [18.0, 18.0, 5.5]
       },
       {
-        "layers": [{ "d": "M15.1 18h5.8", "role": "out" }],
+        "layers": [{ "d": "M15 18L21 18", "role": "out" }],
         "lineOnly": true
       }
     ]

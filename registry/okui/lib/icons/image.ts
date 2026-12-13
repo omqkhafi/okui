@@ -22,7 +22,7 @@ const standard: IconData["families"]["standard"] = [
         role: "shape",
       },
       { d: "M6.5 9a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z", role: "in", sec: true },
-      { d: "M3.5 16.5 8.5 11.75 14 16.5l3-2.75 3.5 3.1", role: "in" },
+      { d: "M3.5 16.5L8.5 11.75L14 16.5L17 13.75L20.5 16.75", role: "in" },
     ],
   },
 ];
@@ -31,7 +31,7 @@ const sharp: IconData["families"]["sharp"] = [
     layers: [
       { d: "M2.75 3.75h18.5v16.5h-18.5Z", role: "shape" },
       { d: "M6.5 9a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z", role: "in", sec: true },
-      { d: "M3.5 16.5 8.5 11.75 14 16.5l3-2.75 3.5 3.1", role: "in" },
+      { d: "M3.5 16.5L8.5 11.75L14 16.5L17 13.75L20.5 16.75", role: "in" },
     ],
   },
 ];

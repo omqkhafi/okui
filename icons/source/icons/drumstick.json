@@ -3,6 +3,8 @@
   "category": "food",
   "subcategory": "food-restaurant",
   "tags": { "en": ["drumstick"], "ar": ["فخذ دجاج"] },
+  "status": "review",
+  "note": "reads like a racket",
   "families": {
     "rounded": [
       {

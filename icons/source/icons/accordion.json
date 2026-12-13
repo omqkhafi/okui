@@ -1,0 +1,41 @@
+{
+  "name": "accordion",
+  "category": "navigation",
+  "subcategory": "interface-components",
+  "tags": { "en": ["accordion"], "ar": ["أكورديون"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          {
+            "d": "M5.25 3.75h13.5a2.5 2.5 0 0 1 2.5 2.5v4.5a2.5 2.5 0 0 1 -2.5 2.5h-13.5a2.5 2.5 0 0 1 -2.5 -2.5v-4.5a2.5 2.5 0 0 1 2.5 -2.5Z",
+            "role": "shape"
+          },
+          { "d": "M14.5 7.75l1.75 1.75L18 7.75", "role": "in" },
+          { "d": "M3.5 17h17M3.5 20.5h17", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          {
+            "d": "M3.87 3.75h16.26a1.12 1.12 0 0 1 1.12 1.12v7.26a1.12 1.12 0 0 1 -1.12 1.12h-16.26a1.12 1.12 0 0 1 -1.12 -1.12v-7.26a1.12 1.12 0 0 1 1.12 -1.12Z",
+            "role": "shape"
+          },
+          { "d": "M14.5 7.75l1.75 1.75L18 7.75", "role": "in" },
+          { "d": "M3.5 17h17M3.5 20.5h17", "role": "out", "sec": true }
+        ]
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M2.75 3.75h18.5v9.5h-18.5Z", "role": "shape" },
+          { "d": "M14.5 7.75l1.75 1.75L18 7.75", "role": "in" },
+          { "d": "M3.5 17h17M3.5 20.5h17", "role": "out", "sec": true }
+        ]
+      }
+    ]
+  }
+}

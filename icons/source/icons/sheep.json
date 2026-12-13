@@ -3,6 +3,8 @@
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
   "tags": { "en": ["sheep"], "ar": ["خروف"] },
+  "status": "review",
+  "note": "reads poorly",
   "families": {
     "rounded": [
       {

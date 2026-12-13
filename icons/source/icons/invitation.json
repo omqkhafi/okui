@@ -39,7 +39,7 @@
     "sharp": [
       {
         "layers": [
-          { "d": "M6.5 11.9L6.5 3L17.5 3L17.5 11.9", "role": "shape", "sec": true },
+          { "d": "M6.5 12L6.5 3L17.5 3L17.5 12", "role": "shape", "sec": true },
           { "d": "M9.5 6.5h5M9.5 9.5h3", "role": "out", "sec": true },
           { "d": "M2.75 9.75L12 15L21.25 9.75L21.25 21L2.75 21Z", "role": "shape" }
         ]

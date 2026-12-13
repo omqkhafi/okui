@@ -14,7 +14,7 @@
             "role": "shape",
             "sec": true
           },
-          { "d": "M12 10.75v3.16M12 15.97h.01", "role": "in" }
+          { "d": "M12 10.75L12 14M12 16h.01", "role": "in", "sec": true }
         ]
       }
     ],
@@ -26,7 +26,7 @@
             "role": "shape",
             "sec": true
           },
-          { "d": "M12 10.75v3.16M12 15.97h.01", "role": "in" }
+          { "d": "M12 10.75L12 14M12 16h.01", "role": "in", "sec": true }
         ]
       }
     ],
@@ -38,7 +38,7 @@
             "role": "shape",
             "sec": true
           },
-          { "d": "M12 10.75v3.16M12 15.97h.01", "role": "in" }
+          { "d": "M12 10.75L12 14M12 16h.01", "role": "in", "sec": true }
         ]
       }
     ]

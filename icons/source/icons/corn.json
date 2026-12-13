@@ -3,6 +3,8 @@
   "category": "food",
   "subcategory": "agriculture",
   "tags": { "en": ["corn"], "ar": ["ذرة"] },
+  "status": "review",
+  "note": "reads poorly",
   "families": {
     "rounded": [
       {

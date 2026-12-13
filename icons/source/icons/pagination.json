@@ -1,0 +1,35 @@
+{
+  "name": "pagination",
+  "category": "navigation",
+  "subcategory": "interface-components",
+  "tags": { "en": ["pagination"], "ar": ["ترقيم الصفحات"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M7 8.5L3.75 12 7 15.500M17 8.5l3.25 3.5L17 15.500", "role": "out" },
+          { "d": "M10 12h.01M14 12h.01", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M7 8.5L3.75 12 7 15.500M17 8.5l3.25 3.5L17 15.500", "role": "out" },
+          { "d": "M10 12h.01M14 12h.01", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M7 8.5L3.75 12 7 15.500M17 8.5l3.25 3.5L17 15.500", "role": "out" },
+          { "d": "M10 12h.01M14 12h.01", "role": "out", "sec": true }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

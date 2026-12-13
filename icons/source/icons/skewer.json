@@ -48,9 +48,9 @@
       {
         "layers": [
           { "d": "M3 21 21 3", "role": "out", "sec": true },
-          { "d": "M8 12.89L11.11 16L8 19.11L4.89 16Z", "role": "shape" },
-          { "d": "M12 8.89L15.11 12L12 15.11L8.89 12Z", "role": "shape", "sec": true },
-          { "d": "M16 4.89L19.11 8L16 11.11L12.89 8Z", "role": "shape" }
+          { "d": "M8 13L11 16L8 19L5 16Z", "role": "shape" },
+          { "d": "M12 9L15 12L12 15L9 12Z", "role": "shape", "sec": true },
+          { "d": "M16 5L19 8L16 11L13 8Z", "role": "shape" }
         ]
       }
     ]

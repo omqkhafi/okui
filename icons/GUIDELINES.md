@@ -8,16 +8,18 @@ The icon set is drawn once per family and derived into five styles by rule. This
 
 ## 1. Geometry
 
-| Rule                 | Value                                                                                                                                     |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Grid                 | 24 × 24, `viewBox="0 0 24 24"`                                                                                                            |
-| Stroke               | 1.5 by default, centered on the path, never outlined in the source                                                                        |
-| Live area            | bodies sit inside 2.75 – 21.25; no path point leaves 2 – 22, except the tip of the AI mark and side modifiers, which may reach 1.7 – 22.4 |
-| Caps and joins       | `rounded`, `standard`: round caps, round joins. `sharp`: square caps, miter joins                                                         |
-| Corner radius        | each corner is drawn with a base radius × family factor: `rounded` 1.0, `standard` 0.45, `sharp` 0                                        |
-| Large square or tile | radius 5 (`rounded`), 2.5 (`standard`), 0 (`sharp`)                                                                                       |
-| Dots                 | a zero-length segment (`h.01`), so the dot's diameter follows the stroke                                                                  |
-| Detail               | leave at least one stroke width (1.5) of air between parallel strokes; an icon that needs less is too detailed for the grid               |
+| Rule                 | Value                                                                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Grid                 | 24 × 24, `viewBox="0 0 24 24"`                                                                                                                        |
+| Stroke               | 1.5 by default, centered on the path, never outlined in the source                                                                                    |
+| Live area            | bodies sit inside 2.75 – 21.25; nothing, curves included, leaves 1.75 – 22.25                                                                         |
+| Caps and joins       | `rounded`, `standard`: round caps, round joins. `sharp`: square caps, miter joins                                                                     |
+| Corner radius        | each corner is drawn with a base radius × family factor: `rounded` 1.0, `standard` 0.45, `sharp` 0                                                    |
+| Large square or tile | radius 5 (`rounded`), 2.5 (`standard`), 0 (`sharp`)                                                                                                   |
+| Straight lines       | every coordinate of a straight segment is a multiple of 0.25                                                                                          |
+| Keyline sizes (path) | circle 18.5, square 16.5, portrait 14.5 × 18.5, landscape 18.5 × 14.5. The square is smaller than the circle on purpose: equal weight, not equal size |
+| Dots                 | a zero-length segment (`h.01`), so the dot's diameter follows the stroke                                                                              |
+| Detail               | leave at least one stroke width (1.5) of air between parallel strokes; an icon that needs less is too detailed for the grid                           |
 
 The three families share proportions, sizes and positions. Only corners, caps and joins change. If a shape cannot work with square caps (open curves that must meet, letters), redraw it for `sharp` instead of reusing the round path.
 
@@ -83,6 +85,7 @@ Every `d` is absolute-start path data in grid units. Circles and rectangles are 
 ### Part fields
 
 - `twotone`: when the fade should split one outline into two arcs (heart, star, cloud, moon), list the two halves here. Twotone uses this list instead of the layers.
+- Every icon with two or more layers has a secondary tone. Mark the inner detail (`in`, `hole`) with `sec`; when there is none, mark the smallest piece. A modifier drawn inside a body is secondary, like any inner detail. Only one-piece primitives (`check`, `minus`, chevrons, plain shapes) stay single-tone.
 - `lineOnly`: icons with no body (link, most arrows, currency signs). In Solid and Bulk they are drawn 1.5 × heavier instead of filled.
 - `cut`: a circle that keeps air around a badge drawn on top. The radius is given for stroke 1.5. The circle cuts **fills only**. Lines are never cut by it: a layer that would cross the circle carries a `line` path that stops outside it, so the line ends with a real cap instead of a slanted cut.
 
@@ -120,10 +123,10 @@ Derived icons are composed from a base and a modifier. Draw the base once; never
 | `<base>-<modifier>` inside           | For bodies with free space (home, file, folder, calendar, message, shield, cloud, clipboard, bookmark, location, monitor, package, ticket). The modifier is an `in` layer (or a `hole` for heart, star, play, dot) centered in the body's free area, half-size 2.25 – 3.                                                          |
 | `<base>-<modifier>` corner           | For everything else. The base is scaled to 80 % toward the top-left (2, 2), cut by a circle at (18, 18) with radius 5.5, and the modifier is drawn at (18, 18) with half-size 2.9.                                                                                                                                                |
 | `user-<modifier>`                    | The small user (head at 9.5, 7.5) with the modifier at (19, 11).                                                                                                                                                                                                                                                                  |
-| `<symbol>-circle`, `<symbol>-square` | The symbol at the center with half-size 3.4 inside the circle (r 9.25) or the square (2.75 – 21.25).                                                                                                                                                                                                                              |
+| `<symbol>-circle`, `<symbol>-square` | The symbol at the center with half-size 3.4 inside the circle (r 9.25) or the square (3.75 – 20.25).                                                                                                                                                                                                                              |
 | `<base>-off`                         | The base unchanged plus one `cross` layer from (4, 3.5) to (20, 20.5).                                                                                                                                                                                                                                                            |
 | `ai-<base>`                          | The base scaled to 86 % toward the bottom-left (2, 22), cut by a circle, and the four-point AI mark in the top-right: center (18.5, 5.5), radius 3.75 `rounded`, 3.6 `standard`; (18.25, 5.75), 3.1 `sharp`. Cut radius is the mark radius + 2.1. When the base needs the top-right corner, mirror the placement to the top-left. |
-| `file-<ext>`                         | The file with a label band from y 11 to 19.75 and the extension in drawn capital letters (2 – 4 letters).                                                                                                                                                                                                                         |
+| `file-<ext>`                         | The top of an open page (down to y 11) and, under it with no box, the extension in drawn capitals 6 units tall: two or three letters only. A longer name gets a symbol instead (`file-html` is `</>`, `file-json` is `{ }`).                                                                                                      |
 
 The modifier vocabulary is fixed: `add`, `minus`, `check`, `close`, `search`, `lock`, `edit`, `heart`, `star`, `alert`, `question`, `clock`, `up`, `down`, `settings`, `user`, `off`, plus `dot`, `code`, `play` where they make sense. Add a new modifier to the vocabulary before using it on one icon.
 

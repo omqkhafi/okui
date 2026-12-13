@@ -3,6 +3,8 @@
   "category": "education",
   "subcategory": "science-lab-math",
   "tags": { "en": ["cell"], "ar": ["خلية"] },
+  "status": "review",
+  "note": "reads poorly",
   "families": {
     "rounded": [
       {

@@ -1,0 +1,35 @@
+{
+  "name": "breadcrumb",
+  "category": "navigation",
+  "subcategory": "interface-components",
+  "tags": { "en": ["breadcrumb"], "ar": ["مسار التنقل"] },
+  "families": {
+    "rounded": [
+      {
+        "layers": [
+          { "d": "M3.5 12h4M16.5 12h4", "role": "out", "sec": true },
+          { "d": "M10.5 8.5l3 3.5-3 3.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "standard": [
+      {
+        "layers": [
+          { "d": "M3.5 12h4M16.5 12h4", "role": "out", "sec": true },
+          { "d": "M10.5 8.5l3 3.5-3 3.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ],
+    "sharp": [
+      {
+        "layers": [
+          { "d": "M3.5 12h4M16.5 12h4", "role": "out", "sec": true },
+          { "d": "M10.5 8.5l3 3.5-3 3.5", "role": "out" }
+        ],
+        "lineOnly": true
+      }
+    ]
+  }
+}

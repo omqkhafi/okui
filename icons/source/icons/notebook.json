@@ -12,7 +12,7 @@
             "role": "shape"
           },
           { "d": "M3.5 7h4M3.5 12h4M3.5 17h4", "role": "out" },
-          { "d": "M11 8h5M11 11h3", "role": "in" }
+          { "d": "M11 8h5M11 11h3", "role": "in", "sec": true }
         ]
       }
     ],
@@ -24,7 +24,7 @@
             "role": "shape"
           },
           { "d": "M3.5 7h4M3.5 12h4M3.5 17h4", "role": "out" },
-          { "d": "M11 8h5M11 11h3", "role": "in" }
+          { "d": "M11 8h5M11 11h3", "role": "in", "sec": true }
         ]
       }
     ],
@@ -33,7 +33,7 @@
         "layers": [
           { "d": "M5.5 2.75h14v18.5h-14Z", "role": "shape" },
           { "d": "M3.5 7h4M3.5 12h4M3.5 17h4", "role": "out" },
-          { "d": "M11 8h5M11 11h3", "role": "in" }
+          { "d": "M11 8h5M11 11h3", "role": "in", "sec": true }
         ]
       }
     ]
