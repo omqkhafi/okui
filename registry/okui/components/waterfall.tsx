@@ -110,7 +110,7 @@ const ROOT = [
 ].join(" ");
 
 const FRAME =
-  "relative w-full min-w-0 overflow-auto rounded-(--ok-radius-surface) border bg-card text-card-foreground";
+  "relative w-full min-w-0 overflow-auto rounded-(--ok-radius-surface) border border-border bg-card text-card-foreground";
 
 type WaterfallProps = Omit<
   React.ComponentProps<typeof WaterfallPrimitive>,
@@ -409,7 +409,7 @@ type PartProps<T extends React.ElementType> = Omit<React.ComponentProps<T>, "cla
 // The header is as tall as two lines of small text: the ticks sit at its foot and a mark's label
 // at its head. It stays at the top of the frame while the rows scroll under it.
 const HEADER_ROW = [
-  "sticky top-0 z-10 grid h-(--ok-waterfall-head,2.5rem) grid-cols-(--ok-waterfall-cols) border-b bg-card",
+  "sticky top-0 z-10 grid h-(--ok-waterfall-head,2.5rem) grid-cols-(--ok-waterfall-cols) border-b border-border bg-card",
   "[--ok-waterfall-head:2.5rem]",
 ].join(" ");
 
@@ -777,7 +777,7 @@ function WaterfallPlaceholder({
       {header ? (
         <div
           aria-hidden="true"
-          className="grid h-10 grid-cols-(--ok-waterfall-cols) items-center border-b px-2"
+          className="grid h-10 grid-cols-(--ok-waterfall-cols) items-center border-b border-border px-2"
         >
           <Skeleton className="h-3 w-16" />
         </div>

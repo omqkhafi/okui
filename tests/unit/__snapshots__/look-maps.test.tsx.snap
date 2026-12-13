@@ -3394,26 +3394,26 @@ exports[`every look map renders the same classes in each look, size and depth in
 exports[`every look map renders the same classes in each look, size and depth segmented sm 1`] = `
 {
   "bare/default": {
-    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] [--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
+    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] [--ok-seg-fill:transparent] [--ok-seg-line:transparent] [--ok-seg-mark:var(--foreground)] [--ok-seg-on:var(--foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
     "classes": 4,
-    "hash": "b7a725b8d8f5f19e",
+    "hash": "bedbe5401948c3ff",
   },
   "bare/flat": {
-    "hash": "b7a725b8d8f5f19e",
+    "hash": "bedbe5401948c3ff",
   },
   "bare/raised": {
-    "hash": "7d04ddac0ee7cbde",
+    "hash": "25fceceb1832de60",
   },
   "outline/default": {
-    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
+    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:transparent] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
     "classes": 4,
-    "hash": "c142105893cad8cb",
+    "hash": "b5bb3c9eee0ee48a",
   },
   "outline/flat": {
-    "hash": "c142105893cad8cb",
+    "hash": "b5bb3c9eee0ee48a",
   },
   "outline/raised": {
-    "hash": "ee569cbcb90bebb9",
+    "hash": "2e070af62a21379e",
   },
   "soft/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-line:transparent] [--ok-seg-fill:color-mix(in_oklab,color-mix(in_oklab,var(--background),var(--muted)_calc(100%*var(--ok-dark))),var(--foreground)_calc(10%*var(--ok-dark)))] [--ok-seg-on:var(--foreground)] [--ok-seg-lift:var(--ok-shadow-sm)] [--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
@@ -3432,26 +3432,26 @@ exports[`every look map renders the same classes in each look, size and depth se
 exports[`every look map renders the same classes in each look, size and depth segmented default 1`] = `
 {
   "bare/default": {
-    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] [--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
+    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] [--ok-seg-fill:transparent] [--ok-seg-line:transparent] [--ok-seg-mark:var(--foreground)] [--ok-seg-on:var(--foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
     "classes": 4,
-    "hash": "2f48aba9c6dc41f4",
+    "hash": "dc4a4dfcd944741f",
   },
   "bare/flat": {
-    "hash": "2f48aba9c6dc41f4",
+    "hash": "dc4a4dfcd944741f",
   },
   "bare/raised": {
-    "hash": "7802f0617b6b656a",
+    "hash": "f0d5ad70398b7c57",
   },
   "outline/default": {
-    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
+    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:transparent] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
     "classes": 4,
-    "hash": "1ce5b2a6f74b10a6",
+    "hash": "71c03acc98b43a5e",
   },
   "outline/flat": {
-    "hash": "1ce5b2a6f74b10a6",
+    "hash": "71c03acc98b43a5e",
   },
   "outline/raised": {
-    "hash": "8a9be283f561d1dc",
+    "hash": "0d0604d72577b2df",
   },
   "soft/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-line:transparent] [--ok-seg-fill:color-mix(in_oklab,color-mix(in_oklab,var(--background),var(--muted)_calc(100%*var(--ok-dark))),var(--foreground)_calc(10%*var(--ok-dark)))] [--ok-seg-on:var(--foreground)] [--ok-seg-lift:var(--ok-shadow-sm)] [--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
@@ -3470,26 +3470,26 @@ exports[`every look map renders the same classes in each look, size and depth se
 exports[`every look map renders the same classes in each look, size and depth segmented lg 1`] = `
 {
   "bare/default": {
-    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] [--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
+    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] [--ok-seg-fill:transparent] [--ok-seg-line:transparent] [--ok-seg-mark:var(--foreground)] [--ok-seg-on:var(--foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
     "classes": 4,
-    "hash": "de002126bfdb7b7e",
+    "hash": "b1c3da55266a1158",
   },
   "bare/flat": {
-    "hash": "de002126bfdb7b7e",
+    "hash": "b1c3da55266a1158",
   },
   "bare/raised": {
-    "hash": "f569c7f0e0b3df45",
+    "hash": "938dfd01afffc482",
   },
   "outline/default": {
-    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
+    "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:transparent] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
     "classes": 4,
-    "hash": "4a19938a07be87d4",
+    "hash": "27523a921988b18f",
   },
   "outline/flat": {
-    "hash": "4a19938a07be87d4",
+    "hash": "27523a921988b18f",
   },
   "outline/raised": {
-    "hash": "3e11f0da44c6f791",
+    "hash": "6b4363098e907511",
   },
   "soft/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-line:transparent] [--ok-seg-fill:color-mix(in_oklab,color-mix(in_oklab,var(--background),var(--muted)_calc(100%*var(--ok-dark))),var(--foreground)_calc(10%*var(--ok-dark)))] [--ok-seg-on:var(--foreground)] [--ok-seg-lift:var(--ok-shadow-sm)] [--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
