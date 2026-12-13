@@ -65,10 +65,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "ok-press ok-hover bg-primary text-primary-foreground",
-        // The outline look of a field (`use-field-look`): the hairline and the card fill, so a
-        // button beside an input is the same kind of surface.
+        // The outline look of a field (`use-field-look`): the strong edge and the card fill, so a
+        // button beside an input is the same kind of surface. Under the pointer the edge moves
+        // halfway to the text color, as a field's does.
         outline:
-          "ok-press ok-hover border-border bg-card text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground",
+          "ok-press ok-hover border-(--ok-edge) bg-card text-foreground [--ok-edge:var(--border-strong,var(--border))] hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] aria-expanded:bg-accent aria-expanded:text-accent-foreground",
         secondary: "ok-press ok-hover bg-secondary text-secondary-foreground",
         ghost:
           "ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground",
@@ -182,8 +183,9 @@ type ButtonProps = Omit<React.ComponentProps<typeof ButtonPrimitive>, "className
 // around it were given (`FieldLookProvider`), as a Segmented does: with `soft` it is the muted fill
 // with no edge, and with `bare` it has no box at all. `outline` is what the variant says.
 const OUTLINE_LOOK: Record<FieldVariant, string> = {
-  ...BOX_LOOK,
-  bare: `${BOX_LOOK.bare} shadow-none`,
+  outline: BOX_LOOK.outline,
+  soft: `${BOX_LOOK.soft} hover:border-transparent`,
+  bare: `${BOX_LOOK.bare} shadow-none hover:border-transparent`,
 };
 
 function Button({

@@ -2671,35 +2671,35 @@ exports[`every look map renders the same classes in each look, size and depth ex
   "bare/default": {
     "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "6660b107f99de458",
+    "hash": "048b3e3679ed7941",
   },
   "bare/flat": {
-    "hash": "6660b107f99de458",
+    "hash": "048b3e3679ed7941",
   },
   "bare/raised": {
-    "hash": "6660b107f99de458",
+    "hash": "048b3e3679ed7941",
   },
   "outline/default": {
     "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "d06584adddd33d82",
+    "hash": "1a6a827b027079eb",
   },
   "outline/flat": {
-    "hash": "d06584adddd33d82",
+    "hash": "1a6a827b027079eb",
   },
   "outline/raised": {
-    "hash": "d06584adddd33d82",
+    "hash": "1a6a827b027079eb",
   },
   "soft/default": {
     "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "13a3bbd6cb01073b",
+    "hash": "9e8c80ebdaaf285a",
   },
   "soft/flat": {
-    "hash": "13a3bbd6cb01073b",
+    "hash": "9e8c80ebdaaf285a",
   },
   "soft/raised": {
-    "hash": "13a3bbd6cb01073b",
+    "hash": "9e8c80ebdaaf285a",
   },
 }
 `;
@@ -2709,35 +2709,35 @@ exports[`every look map renders the same classes in each look, size and depth ex
   "bare/default": {
     "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "cb1850fa1bde35df",
+    "hash": "8a4d57642dfeb9c7",
   },
   "bare/flat": {
-    "hash": "cb1850fa1bde35df",
+    "hash": "8a4d57642dfeb9c7",
   },
   "bare/raised": {
-    "hash": "cb1850fa1bde35df",
+    "hash": "8a4d57642dfeb9c7",
   },
   "outline/default": {
     "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "5e6fd0aa1cfc2228",
+    "hash": "2dd431235a11db91",
   },
   "outline/flat": {
-    "hash": "5e6fd0aa1cfc2228",
+    "hash": "2dd431235a11db91",
   },
   "outline/raised": {
-    "hash": "5e6fd0aa1cfc2228",
+    "hash": "2dd431235a11db91",
   },
   "soft/default": {
     "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "e5c4288c3f5883c6",
+    "hash": "28fc119171219fde",
   },
   "soft/flat": {
-    "hash": "e5c4288c3f5883c6",
+    "hash": "28fc119171219fde",
   },
   "soft/raised": {
-    "hash": "e5c4288c3f5883c6",
+    "hash": "28fc119171219fde",
   },
 }
 `;
@@ -2747,35 +2747,35 @@ exports[`every look map renders the same classes in each look, size and depth ex
   "bare/default": {
     "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "ce86b1fe50519855",
+    "hash": "eb0c22e043e09960",
   },
   "bare/flat": {
-    "hash": "ce86b1fe50519855",
+    "hash": "eb0c22e043e09960",
   },
   "bare/raised": {
-    "hash": "ce86b1fe50519855",
+    "hash": "eb0c22e043e09960",
   },
   "outline/default": {
     "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "2c73d163c85b4c92",
+    "hash": "e48fffd2fe46f012",
   },
   "outline/flat": {
-    "hash": "2c73d163c85b4c92",
+    "hash": "e48fffd2fe46f012",
   },
   "outline/raised": {
-    "hash": "2c73d163c85b4c92",
+    "hash": "e48fffd2fe46f012",
   },
   "soft/default": {
     "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "32163cf8f20491d2",
+    "hash": "cada562fb3dea4a9",
   },
   "soft/flat": {
-    "hash": "32163cf8f20491d2",
+    "hash": "cada562fb3dea4a9",
   },
   "soft/raised": {
-    "hash": "32163cf8f20491d2",
+    "hash": "cada562fb3dea4a9",
   },
 }
 `;
@@ -2785,35 +2785,35 @@ exports[`every look map renders the same classes in each look, size and depth ex
   "bare/default": {
     "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "00f619dc4c779894",
+    "hash": "ee77b485e63c15b6",
   },
   "bare/flat": {
-    "hash": "00f619dc4c779894",
+    "hash": "ee77b485e63c15b6",
   },
   "bare/raised": {
-    "hash": "00f619dc4c779894",
+    "hash": "ee77b485e63c15b6",
   },
   "outline/default": {
     "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "93329c10f7eb55c2",
+    "hash": "1dc44a244306f651",
   },
   "outline/flat": {
-    "hash": "93329c10f7eb55c2",
+    "hash": "1dc44a244306f651",
   },
   "outline/raised": {
-    "hash": "93329c10f7eb55c2",
+    "hash": "1dc44a244306f651",
   },
   "soft/default": {
     "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "807c62082e2cf7d3",
+    "hash": "0c11bd0a67b15739",
   },
   "soft/flat": {
-    "hash": "807c62082e2cf7d3",
+    "hash": "0c11bd0a67b15739",
   },
   "soft/raised": {
-    "hash": "807c62082e2cf7d3",
+    "hash": "0c11bd0a67b15739",
   },
 }
 `;
@@ -2823,35 +2823,35 @@ exports[`every look map renders the same classes in each look, size and depth ex
   "bare/default": {
     "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "277c83fcbf91f1b0",
+    "hash": "b2ff25aad8d8610d",
   },
   "bare/flat": {
-    "hash": "277c83fcbf91f1b0",
+    "hash": "b2ff25aad8d8610d",
   },
   "bare/raised": {
-    "hash": "277c83fcbf91f1b0",
+    "hash": "b2ff25aad8d8610d",
   },
   "outline/default": {
     "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "37038e996e81b5cc",
+    "hash": "993e59823c344fa1",
   },
   "outline/flat": {
-    "hash": "37038e996e81b5cc",
+    "hash": "993e59823c344fa1",
   },
   "outline/raised": {
-    "hash": "37038e996e81b5cc",
+    "hash": "993e59823c344fa1",
   },
   "soft/default": {
     "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "e3d66f07ede52989",
+    "hash": "bd570895b8d2a243",
   },
   "soft/flat": {
-    "hash": "e3d66f07ede52989",
+    "hash": "bd570895b8d2a243",
   },
   "soft/raised": {
-    "hash": "e3d66f07ede52989",
+    "hash": "bd570895b8d2a243",
   },
 }
 `;
@@ -2861,35 +2861,35 @@ exports[`every look map renders the same classes in each look, size and depth ex
   "bare/default": {
     "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "682f61aa4357a90f",
+    "hash": "4e9aea1a6fce2315",
   },
   "bare/flat": {
-    "hash": "682f61aa4357a90f",
+    "hash": "4e9aea1a6fce2315",
   },
   "bare/raised": {
-    "hash": "682f61aa4357a90f",
+    "hash": "4e9aea1a6fce2315",
   },
   "outline/default": {
     "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "311fa12d6ffc7110",
+    "hash": "4353febc77fe4e30",
   },
   "outline/flat": {
-    "hash": "311fa12d6ffc7110",
+    "hash": "4353febc77fe4e30",
   },
   "outline/raised": {
-    "hash": "311fa12d6ffc7110",
+    "hash": "4353febc77fe4e30",
   },
   "soft/default": {
     "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "7674dfd0d8b4917b",
+    "hash": "166750ca42f4ae27",
   },
   "soft/flat": {
-    "hash": "7674dfd0d8b4917b",
+    "hash": "166750ca42f4ae27",
   },
   "soft/raised": {
-    "hash": "7674dfd0d8b4917b",
+    "hash": "166750ca42f4ae27",
   },
 }
 `;
@@ -3127,35 +3127,35 @@ exports[`every look map renders the same classes in each look, size and depth fi
   "bare/default": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent hover:bg-foreground/5 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-[3px] pe-3",
     "classes": 6,
-    "hash": "1f2cc22a3bf464bf",
+    "hash": "0f697a8104f367cb",
   },
   "bare/flat": {
-    "hash": "1f2cc22a3bf464bf",
+    "hash": "0f697a8104f367cb",
   },
   "bare/raised": {
-    "hash": "1f2cc22a3bf464bf",
+    "hash": "0f697a8104f367cb",
   },
   "outline/default": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-[3px] pe-3",
     "classes": 6,
-    "hash": "37f32a3bce8b8f99",
+    "hash": "2d0bd84eb7158cd7",
   },
   "outline/flat": {
-    "hash": "37f32a3bce8b8f99",
+    "hash": "2d0bd84eb7158cd7",
   },
   "outline/raised": {
-    "hash": "6dea56b498d301a5",
+    "hash": "b4fb851301d6bfba",
   },
   "soft/default": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-[3px] pe-3",
     "classes": 6,
-    "hash": "735798d173090212",
+    "hash": "6b80834b1ac497fc",
   },
   "soft/flat": {
-    "hash": "ad805420ef629534",
+    "hash": "93ab6d7264b9ebeb",
   },
   "soft/raised": {
-    "hash": "735798d173090212",
+    "hash": "6b80834b1ac497fc",
   },
 }
 `;
@@ -3165,35 +3165,35 @@ exports[`every look map renders the same classes in each look, size and depth fi
   "bare/default": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent hover:bg-foreground/5 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-[3px] pe-3",
     "classes": 6,
-    "hash": "53295cc9122add26",
+    "hash": "7aa93b2b38ceecd1",
   },
   "bare/flat": {
-    "hash": "53295cc9122add26",
+    "hash": "7aa93b2b38ceecd1",
   },
   "bare/raised": {
-    "hash": "53295cc9122add26",
+    "hash": "7aa93b2b38ceecd1",
   },
   "outline/default": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-[3px] pe-3",
     "classes": 6,
-    "hash": "03cd209f2aaa4d7d",
+    "hash": "484ad6c77694c6fa",
   },
   "outline/flat": {
-    "hash": "03cd209f2aaa4d7d",
+    "hash": "484ad6c77694c6fa",
   },
   "outline/raised": {
-    "hash": "378b692006b7f0e9",
+    "hash": "88691b0b9b173c0d",
   },
   "soft/default": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-[3px] pe-3",
     "classes": 6,
-    "hash": "20b55786f7939399",
+    "hash": "882380906aa1c6b4",
   },
   "soft/flat": {
-    "hash": "ffee54ae8e1799c1",
+    "hash": "0ed44a3f51bbc02f",
   },
   "soft/raised": {
-    "hash": "20b55786f7939399",
+    "hash": "882380906aa1c6b4",
   },
 }
 `;
@@ -3203,35 +3203,35 @@ exports[`every look map renders the same classes in each look, size and depth fi
   "bare/default": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent hover:bg-foreground/5 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-[3px] pe-3",
     "classes": 6,
-    "hash": "93b3de67b63f3851",
+    "hash": "2140b0f0532bb3d8",
   },
   "bare/flat": {
-    "hash": "93b3de67b63f3851",
+    "hash": "2140b0f0532bb3d8",
   },
   "bare/raised": {
-    "hash": "93b3de67b63f3851",
+    "hash": "2140b0f0532bb3d8",
   },
   "outline/default": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-[3px] pe-3",
     "classes": 6,
-    "hash": "070309febf80ef95",
+    "hash": "deb8398dc40861a1",
   },
   "outline/flat": {
-    "hash": "070309febf80ef95",
+    "hash": "deb8398dc40861a1",
   },
   "outline/raised": {
-    "hash": "1d78b56f275a0841",
+    "hash": "e24e5d2fd71fcedf",
   },
   "soft/default": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-[3px] pe-3",
     "classes": 6,
-    "hash": "cfecff1aa3846f6f",
+    "hash": "25a9ebb4849b8752",
   },
   "soft/flat": {
-    "hash": "3ca44bcfe55da569",
+    "hash": "6e4016d45a7143ec",
   },
   "soft/raised": {
-    "hash": "cfecff1aa3846f6f",
+    "hash": "25a9ebb4849b8752",
   },
 }
 `;
@@ -3250,15 +3250,15 @@ exports[`every look map renders the same classes in each look, size and depth co
     "hash": "f95a7e80ef1983d2",
   },
   "outline/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-border bg-card text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) h-auto min-h-(--ok-control-md) max-w-full justify-start gap-2.5 py-1.5 ps-2 pe-3 text-start",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-(--ok-edge) bg-card text-foreground [--ok-edge:var(--border-strong,var(--border))] hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] aria-expanded:bg-accent aria-expanded:text-accent-foreground px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) h-auto min-h-(--ok-control-md) max-w-full justify-start gap-2.5 py-1.5 ps-2 pe-3 text-start",
     "classes": 6,
-    "hash": "ea742fd4bdfe2c48",
+    "hash": "fec23edfa6976dd6",
   },
   "outline/flat": {
-    "hash": "ea742fd4bdfe2c48",
+    "hash": "fec23edfa6976dd6",
   },
   "outline/raised": {
-    "hash": "ea742fd4bdfe2c48",
+    "hash": "fec23edfa6976dd6",
   },
   "soft/default": {
     "box": "group/button relative inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] h-auto min-h-(--ok-control-md) max-w-full justify-start gap-2.5 py-1.5 ps-2 pe-3 text-start",
@@ -3289,16 +3289,16 @@ exports[`every look map renders the same classes in each look, size and depth co
     "hash": "5e485ea720a33f28",
   },
   "outline/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-border bg-card text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) h-auto min-h-(--ok-control-md) max-w-full justify-start gap-2.5 py-1.5 ps-2 pe-3 text-start",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-(--ok-edge) bg-card text-foreground [--ok-edge:var(--border-strong,var(--border))] hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] aria-expanded:bg-accent aria-expanded:text-accent-foreground px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) h-auto min-h-(--ok-control-md) max-w-full justify-start gap-2.5 py-1.5 ps-2 pe-3 text-start",
     "classes": 27,
-    "hash": "fba7bac2f504a263",
+    "hash": "08393dd63ed791f1",
     "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-0 text-popover-foreground shadow-md whitespace-normal [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-none [--ok-cp-width:20rem] [--ok-cp-area:10rem]",
   },
   "outline/flat": {
-    "hash": "fba7bac2f504a263",
+    "hash": "08393dd63ed791f1",
   },
   "outline/raised": {
-    "hash": "1f8ac5d97aad9fc8",
+    "hash": "9ca6a751ce8eb654",
   },
   "soft/default": {
     "box": "group/button relative inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] h-auto min-h-(--ok-control-md) max-w-full justify-start gap-2.5 py-1.5 ps-2 pe-3 text-start",
@@ -4131,37 +4131,37 @@ exports[`every look map renders the same classes in each look, size and depth bu
 exports[`every look map renders the same classes in each look, size and depth button outline xs 1`] = `
 {
   "bare/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xs)] h-(--ok-control-xs) px-2 text-xs has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs) border-transparent bg-transparent shadow-none",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xs)] h-(--ok-control-xs) px-2 text-xs has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs) border-transparent bg-transparent shadow-none hover:border-transparent",
     "classes": 2,
-    "hash": "069e556db7117e4c",
+    "hash": "488988ae72bbbe64",
   },
   "bare/flat": {
-    "hash": "069e556db7117e4c",
+    "hash": "488988ae72bbbe64",
   },
   "bare/raised": {
-    "hash": "069e556db7117e4c",
+    "hash": "488988ae72bbbe64",
   },
   "outline/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-border bg-card text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xs)] h-(--ok-control-xs) px-2 text-xs has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs)",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-(--ok-edge) bg-card text-foreground [--ok-edge:var(--border-strong,var(--border))] hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xs)] h-(--ok-control-xs) px-2 text-xs has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs)",
     "classes": 2,
-    "hash": "9692193611c2d0cc",
+    "hash": "dc407772fed2a740",
   },
   "outline/flat": {
-    "hash": "9692193611c2d0cc",
+    "hash": "dc407772fed2a740",
   },
   "outline/raised": {
-    "hash": "4518f367137100ee",
+    "hash": "0544cf9d7c22c06f",
   },
   "soft/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xs)] h-(--ok-control-xs) px-2 text-xs has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs) shadow-xs border-transparent bg-muted inset-shadow-lit",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xs)] h-(--ok-control-xs) px-2 text-xs has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs) shadow-xs border-transparent bg-muted hover:border-transparent inset-shadow-lit",
     "classes": 2,
-    "hash": "c165de7e138ce4e6",
+    "hash": "f5755cf1d0d493f7",
   },
   "soft/flat": {
-    "hash": "eb4ddc1ff517bc53",
+    "hash": "6f8403afb79b5e8f",
   },
   "soft/raised": {
-    "hash": "c165de7e138ce4e6",
+    "hash": "f5755cf1d0d493f7",
   },
 }
 `;
@@ -4169,37 +4169,37 @@ exports[`every look map renders the same classes in each look, size and depth bu
 exports[`every look map renders the same classes in each look, size and depth button outline sm 1`] = `
 {
   "bare/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent shadow-none",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent shadow-none hover:border-transparent",
     "classes": 2,
-    "hash": "f9c97e2b7d006507",
+    "hash": "effeb9d0ee5a641e",
   },
   "bare/flat": {
-    "hash": "f9c97e2b7d006507",
+    "hash": "effeb9d0ee5a641e",
   },
   "bare/raised": {
-    "hash": "f9c97e2b7d006507",
+    "hash": "effeb9d0ee5a641e",
   },
   "outline/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-border bg-card text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-(--ok-edge) bg-card text-foreground [--ok-edge:var(--border-strong,var(--border))] hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 2,
-    "hash": "7b6aef06a07bb880",
+    "hash": "211984cb6646a551",
   },
   "outline/flat": {
-    "hash": "7b6aef06a07bb880",
+    "hash": "211984cb6646a551",
   },
   "outline/raised": {
-    "hash": "7cfb0acd579a94e5",
+    "hash": "1021ad336ce6867b",
   },
   "soft/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) shadow-xs border-transparent bg-muted inset-shadow-lit",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) shadow-xs border-transparent bg-muted hover:border-transparent inset-shadow-lit",
     "classes": 2,
-    "hash": "5616b84f097977ad",
+    "hash": "6600f71c2ceb3522",
   },
   "soft/flat": {
-    "hash": "95d54f8653c1bba8",
+    "hash": "d2a6bbaf17fb7899",
   },
   "soft/raised": {
-    "hash": "5616b84f097977ad",
+    "hash": "6600f71c2ceb3522",
   },
 }
 `;
@@ -4207,37 +4207,37 @@ exports[`every look map renders the same classes in each look, size and depth bu
 exports[`every look map renders the same classes in each look, size and depth button outline default 1`] = `
 {
   "bare/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground h-(--ok-control-md) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent shadow-none",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground h-(--ok-control-md) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent shadow-none hover:border-transparent",
     "classes": 2,
-    "hash": "3ef0d9b5d14d0a13",
+    "hash": "f787778400dd28d1",
   },
   "bare/flat": {
-    "hash": "3ef0d9b5d14d0a13",
+    "hash": "f787778400dd28d1",
   },
   "bare/raised": {
-    "hash": "3ef0d9b5d14d0a13",
+    "hash": "f787778400dd28d1",
   },
   "outline/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-border bg-card text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground h-(--ok-control-md) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-(--ok-edge) bg-card text-foreground [--ok-edge:var(--border-strong,var(--border))] hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] aria-expanded:bg-accent aria-expanded:text-accent-foreground h-(--ok-control-md) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 2,
-    "hash": "072ff6adfd2a3543",
+    "hash": "454dbe2eb8d2c56e",
   },
   "outline/flat": {
-    "hash": "072ff6adfd2a3543",
+    "hash": "454dbe2eb8d2c56e",
   },
   "outline/raised": {
-    "hash": "9cbbe11a33d4f8eb",
+    "hash": "921082628cd9278e",
   },
   "soft/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground h-(--ok-control-md) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) shadow-xs border-transparent bg-muted inset-shadow-lit",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground h-(--ok-control-md) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) shadow-xs border-transparent bg-muted hover:border-transparent inset-shadow-lit",
     "classes": 2,
-    "hash": "c7808669665699ce",
+    "hash": "f316c9872eae864d",
   },
   "soft/flat": {
-    "hash": "03c2a6e3817a581b",
+    "hash": "0f122c5db2e4947a",
   },
   "soft/raised": {
-    "hash": "c7808669665699ce",
+    "hash": "f316c9872eae864d",
   },
 }
 `;
@@ -4245,37 +4245,37 @@ exports[`every look map renders the same classes in each look, size and depth bu
 exports[`every look map renders the same classes in each look, size and depth button outline lg 1`] = `
 {
   "bare/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent shadow-none",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent shadow-none hover:border-transparent",
     "classes": 2,
-    "hash": "67daa1665a2750d1",
+    "hash": "d3bc01154e6b88fd",
   },
   "bare/flat": {
-    "hash": "67daa1665a2750d1",
+    "hash": "d3bc01154e6b88fd",
   },
   "bare/raised": {
-    "hash": "67daa1665a2750d1",
+    "hash": "d3bc01154e6b88fd",
   },
   "outline/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-border bg-card text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-(--ok-edge) bg-card text-foreground [--ok-edge:var(--border-strong,var(--border))] hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 2,
-    "hash": "6bb2332c4d7c92cc",
+    "hash": "c5b91a8e372afa61",
   },
   "outline/flat": {
-    "hash": "6bb2332c4d7c92cc",
+    "hash": "c5b91a8e372afa61",
   },
   "outline/raised": {
-    "hash": "f6afc636cc198ebf",
+    "hash": "4a51d4beb0904bcb",
   },
   "soft/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) shadow-xs border-transparent bg-muted inset-shadow-lit",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) shadow-xs border-transparent bg-muted hover:border-transparent inset-shadow-lit",
     "classes": 2,
-    "hash": "850196c9bf005dab",
+    "hash": "356914e8f7786d66",
   },
   "soft/flat": {
-    "hash": "e588d1cf267f882c",
+    "hash": "5db1d86e5002f65a",
   },
   "soft/raised": {
-    "hash": "850196c9bf005dab",
+    "hash": "356914e8f7786d66",
   },
 }
 `;
@@ -4283,37 +4283,37 @@ exports[`every look map renders the same classes in each look, size and depth bu
 exports[`every look map renders the same classes in each look, size and depth button outline xl 1`] = `
 {
   "bare/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xl)] h-(--ok-control-xl) px-3 text-base has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.125rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent shadow-none",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xl)] h-(--ok-control-xl) px-3 text-base has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.125rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent shadow-none hover:border-transparent",
     "classes": 2,
-    "hash": "9e465573b18db555",
+    "hash": "cc199fe5b1233c98",
   },
   "bare/flat": {
-    "hash": "9e465573b18db555",
+    "hash": "cc199fe5b1233c98",
   },
   "bare/raised": {
-    "hash": "9e465573b18db555",
+    "hash": "cc199fe5b1233c98",
   },
   "outline/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-border bg-card text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xl)] h-(--ok-control-xl) px-3 text-base has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.125rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-(--ok-edge) bg-card text-foreground [--ok-edge:var(--border-strong,var(--border))] hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xl)] h-(--ok-control-xl) px-3 text-base has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.125rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 2,
-    "hash": "3469cf9c59e661e4",
+    "hash": "ed719f62e6b901a6",
   },
   "outline/flat": {
-    "hash": "3469cf9c59e661e4",
+    "hash": "ed719f62e6b901a6",
   },
   "outline/raised": {
-    "hash": "c162e82c4c2bea38",
+    "hash": "1e10649e65b1b0b7",
   },
   "soft/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xl)] h-(--ok-control-xl) px-3 text-base has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.125rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) shadow-xs border-transparent bg-muted inset-shadow-lit",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-xl)] h-(--ok-control-xl) px-3 text-base has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.125rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) shadow-xs border-transparent bg-muted hover:border-transparent inset-shadow-lit",
     "classes": 2,
-    "hash": "9b6e4eb4b6af99a9",
+    "hash": "fada121eefac9bcc",
   },
   "soft/flat": {
-    "hash": "7afb3a7b80bbe56d",
+    "hash": "aec75063818d9341",
   },
   "soft/raised": {
-    "hash": "9b6e4eb4b6af99a9",
+    "hash": "fada121eefac9bcc",
   },
 }
 `;
@@ -4321,37 +4321,37 @@ exports[`every look map renders the same classes in each look, size and depth bu
 exports[`every look map renders the same classes in each look, size and depth button outline 2xl 1`] = `
 {
   "bare/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-2xl)] h-(--ok-control-2xl) px-4 text-lg has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.25rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent shadow-none",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-2xl)] h-(--ok-control-2xl) px-4 text-lg has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.25rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent shadow-none hover:border-transparent",
     "classes": 2,
-    "hash": "975a0dc4c6dd8087",
+    "hash": "ed7795661f5496fe",
   },
   "bare/flat": {
-    "hash": "975a0dc4c6dd8087",
+    "hash": "ed7795661f5496fe",
   },
   "bare/raised": {
-    "hash": "975a0dc4c6dd8087",
+    "hash": "ed7795661f5496fe",
   },
   "outline/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-border bg-card text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-2xl)] h-(--ok-control-2xl) px-4 text-lg has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.25rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover border-(--ok-edge) bg-card text-foreground [--ok-edge:var(--border-strong,var(--border))] hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-2xl)] h-(--ok-control-2xl) px-4 text-lg has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.25rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 2,
-    "hash": "4aa7490011f8dc6d",
+    "hash": "e08dbbe5fc73cbf0",
   },
   "outline/flat": {
-    "hash": "4aa7490011f8dc6d",
+    "hash": "e08dbbe5fc73cbf0",
   },
   "outline/raised": {
-    "hash": "e785cbf0300cafe2",
+    "hash": "abbec308f3e30c4d",
   },
   "soft/default": {
-    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-2xl)] h-(--ok-control-2xl) px-4 text-lg has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.25rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) shadow-xs border-transparent bg-muted inset-shadow-lit",
+    "box": "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium gap-(--ok-btn-gap) ok-text ok-focus-ring data-disabled:opacity-50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover text-foreground [--ok-edge:var(--border-strong,var(--border))] aria-expanded:bg-accent aria-expanded:text-accent-foreground [--ok-radius-self:var(--ok-radius-control-2xl)] h-(--ok-control-2xl) px-4 text-lg has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.25rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) shadow-xs border-transparent bg-muted hover:border-transparent inset-shadow-lit",
     "classes": 2,
-    "hash": "fb38ca66daf31fd6",
+    "hash": "d0386e38363bfc1a",
   },
   "soft/flat": {
-    "hash": "e1f3f489482ed56b",
+    "hash": "c0d653793c733e30",
   },
   "soft/raised": {
-    "hash": "fb38ca66daf31fd6",
+    "hash": "d0386e38363bfc1a",
   },
 }
 `;
@@ -5157,15 +5157,15 @@ exports[`every look map renders the same classes in each look, size and depth to
 exports[`every look map renders the same classes in each look, size and depth toggle outline sm 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 border-(--ok-edge) bg-transparent text-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 text-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent",
     "classes": 1,
-    "hash": "7999d1bb24524ec7",
+    "hash": "355cee0fad0e5d74",
   },
   "bare/flat": {
-    "hash": "7999d1bb24524ec7",
+    "hash": "355cee0fad0e5d74",
   },
   "bare/raised": {
-    "hash": "fd3989ec5a4c3edf",
+    "hash": "cf058ff19136275c",
   },
   "outline/default": {
     "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 border-(--ok-edge) bg-transparent text-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
@@ -5179,15 +5179,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "fd3989ec5a4c3edf",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 border-(--ok-edge) bg-transparent text-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) data-pressed:inset-shadow-lit-bordered",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 text-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) data-pressed:inset-shadow-lit-bordered border-transparent bg-muted",
     "classes": 1,
-    "hash": "fd3989ec5a4c3edf",
+    "hash": "c30823e46eb08919",
   },
   "soft/flat": {
-    "hash": "7999d1bb24524ec7",
+    "hash": "7e632ba44c511a98",
   },
   "soft/raised": {
-    "hash": "fd3989ec5a4c3edf",
+    "hash": "c30823e46eb08919",
   },
 }
 `;
@@ -5195,15 +5195,15 @@ exports[`every look map renders the same classes in each look, size and depth to
 exports[`every look map renders the same classes in each look, size and depth toggle outline default 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 border-(--ok-edge) bg-transparent text-foreground h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 text-foreground h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent",
     "classes": 1,
-    "hash": "864678b4b5cd9ba1",
+    "hash": "e45734b8ac8a7b21",
   },
   "bare/flat": {
-    "hash": "864678b4b5cd9ba1",
+    "hash": "e45734b8ac8a7b21",
   },
   "bare/raised": {
-    "hash": "ba794298ca0ba543",
+    "hash": "2449a237d7a15472",
   },
   "outline/default": {
     "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 border-(--ok-edge) bg-transparent text-foreground h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
@@ -5217,15 +5217,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "ba794298ca0ba543",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 border-(--ok-edge) bg-transparent text-foreground h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) data-pressed:inset-shadow-lit-bordered",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 text-foreground h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) data-pressed:inset-shadow-lit-bordered border-transparent bg-muted",
     "classes": 1,
-    "hash": "ba794298ca0ba543",
+    "hash": "290c839997592300",
   },
   "soft/flat": {
-    "hash": "864678b4b5cd9ba1",
+    "hash": "c120f4db2e6f221c",
   },
   "soft/raised": {
-    "hash": "ba794298ca0ba543",
+    "hash": "290c839997592300",
   },
 }
 `;
@@ -5233,15 +5233,15 @@ exports[`every look map renders the same classes in each look, size and depth to
 exports[`every look map renders the same classes in each look, size and depth toggle outline lg 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 border-(--ok-edge) bg-transparent text-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 text-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-transparent",
     "classes": 1,
-    "hash": "7c5e3ef2d2c8f7f5",
+    "hash": "3bb95654f3f8726f",
   },
   "bare/flat": {
-    "hash": "7c5e3ef2d2c8f7f5",
+    "hash": "3bb95654f3f8726f",
   },
   "bare/raised": {
-    "hash": "ec014ebb2a20aee6",
+    "hash": "0a55279f686cdd7b",
   },
   "outline/default": {
     "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 border-(--ok-edge) bg-transparent text-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
@@ -5255,15 +5255,15 @@ exports[`every look map renders the same classes in each look, size and depth to
     "hash": "ec014ebb2a20aee6",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 border-(--ok-edge) bg-transparent text-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) data-pressed:inset-shadow-lit-bordered",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] border bg-clip-padding text-sm font-medium outline-transparent [--ok-edge:var(--border-strong,var(--border))] transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)] data-disabled:pointer-events-none data-disabled:opacity-50 text-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) data-pressed:inset-shadow-lit-bordered border-transparent bg-muted",
     "classes": 1,
-    "hash": "ec014ebb2a20aee6",
+    "hash": "4ca9839ef8dd95b1",
   },
   "soft/flat": {
-    "hash": "7c5e3ef2d2c8f7f5",
+    "hash": "91f29104623dc2c7",
   },
   "soft/raised": {
-    "hash": "ec014ebb2a20aee6",
+    "hash": "4ca9839ef8dd95b1",
   },
 }
 `;
@@ -5501,35 +5501,35 @@ exports[`every look map renders the same classes in each look, size and depth to
   "bare/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
     "classes": 3,
-    "hash": "4ef8e3ae8e68792b",
+    "hash": "31fa5f1720523ea6",
   },
   "bare/flat": {
-    "hash": "4ef8e3ae8e68792b",
+    "hash": "31fa5f1720523ea6",
   },
   "bare/raised": {
-    "hash": "4ef8e3ae8e68792b",
+    "hash": "31fa5f1720523ea6",
   },
   "outline/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "648aece619262ecf",
+    "hash": "4a53f3dc0aa2539a",
   },
   "outline/flat": {
-    "hash": "648aece619262ecf",
+    "hash": "4a53f3dc0aa2539a",
   },
   "outline/raised": {
-    "hash": "99e1dc72acd97f70",
+    "hash": "5c971c1e61665fcf",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "bbd41a707880964d",
+    "hash": "1fb5d9340e2916c6",
   },
   "soft/flat": {
-    "hash": "398ccb0b10eb05a5",
+    "hash": "5c632d96f95f65de",
   },
   "soft/raised": {
-    "hash": "bbd41a707880964d",
+    "hash": "1fb5d9340e2916c6",
   },
 }
 `;
@@ -5539,35 +5539,35 @@ exports[`every look map renders the same classes in each look, size and depth to
   "bare/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
     "classes": 3,
-    "hash": "0b55c36dce82797f",
+    "hash": "51a49acf12a66612",
   },
   "bare/flat": {
-    "hash": "0b55c36dce82797f",
+    "hash": "51a49acf12a66612",
   },
   "bare/raised": {
-    "hash": "0b55c36dce82797f",
+    "hash": "51a49acf12a66612",
   },
   "outline/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "0e50421ea9f43996",
+    "hash": "c0c8a9c47e98d0c0",
   },
   "outline/flat": {
-    "hash": "0e50421ea9f43996",
+    "hash": "c0c8a9c47e98d0c0",
   },
   "outline/raised": {
-    "hash": "b94c76abff12e4fe",
+    "hash": "8f90c27fad34ff61",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "249edafb690a1e3c",
+    "hash": "9564c696eff05f0b",
   },
   "soft/flat": {
-    "hash": "6e257e3042af62a6",
+    "hash": "3d42538a625a6dda",
   },
   "soft/raised": {
-    "hash": "249edafb690a1e3c",
+    "hash": "9564c696eff05f0b",
   },
 }
 `;
@@ -5577,35 +5577,35 @@ exports[`every look map renders the same classes in each look, size and depth to
   "bare/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
     "classes": 3,
-    "hash": "1e4763aaad3bb23a",
+    "hash": "fde197a1d4f30525",
   },
   "bare/flat": {
-    "hash": "1e4763aaad3bb23a",
+    "hash": "fde197a1d4f30525",
   },
   "bare/raised": {
-    "hash": "1e4763aaad3bb23a",
+    "hash": "fde197a1d4f30525",
   },
   "outline/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-(--ok-edge) bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "31f24e0ef36fc3bc",
+    "hash": "c80b23d7fed0de12",
   },
   "outline/flat": {
-    "hash": "31f24e0ef36fc3bc",
+    "hash": "c80b23d7fed0de12",
   },
   "outline/raised": {
-    "hash": "bd82a7998cb4b630",
+    "hash": "dbf2b93298b9c766",
   },
   "soft/default": {
     "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
     "classes": 3,
-    "hash": "6ec45785d5318fc8",
+    "hash": "6f1d2f1d16fb985c",
   },
   "soft/flat": {
-    "hash": "624d1ceb1def7ec3",
+    "hash": "481f6e99b0b78fdc",
   },
   "soft/raised": {
-    "hash": "6ec45785d5318fc8",
+    "hash": "6f1d2f1d16fb985c",
   },
 }
 `;
@@ -5843,35 +5843,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "6fc598f91cf0a5e4",
+    "hash": "aa0c7990d41e12b1",
   },
   "bare/flat": {
-    "hash": "6fc598f91cf0a5e4",
+    "hash": "aa0c7990d41e12b1",
   },
   "bare/raised": {
-    "hash": "6fc598f91cf0a5e4",
+    "hash": "aa0c7990d41e12b1",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "f538493e139b05b7",
+    "hash": "f84477c1786cd30e",
   },
   "outline/flat": {
-    "hash": "f538493e139b05b7",
+    "hash": "f84477c1786cd30e",
   },
   "outline/raised": {
-    "hash": "4cbe8aa9501d36e9",
+    "hash": "6c53a9111b1c2238",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "22cea8fcbbd16e66",
+    "hash": "6497a49dd7a08bed",
   },
   "soft/flat": {
-    "hash": "f538493e139b05b7",
+    "hash": "ab2c62be57ddac27",
   },
   "soft/raised": {
-    "hash": "22cea8fcbbd16e66",
+    "hash": "6497a49dd7a08bed",
   },
 }
 `;
@@ -5881,35 +5881,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "bde05242baf3ba07",
+    "hash": "093474976d82beb5",
   },
   "bare/flat": {
-    "hash": "bde05242baf3ba07",
+    "hash": "093474976d82beb5",
   },
   "bare/raised": {
-    "hash": "bde05242baf3ba07",
+    "hash": "093474976d82beb5",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "7179caebd06aacd5",
+    "hash": "02311175c18081de",
   },
   "outline/flat": {
-    "hash": "7179caebd06aacd5",
+    "hash": "02311175c18081de",
   },
   "outline/raised": {
-    "hash": "f859ef0eaebe5949",
+    "hash": "8363d31c781deab8",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "3902e7e45d1d575b",
+    "hash": "f1f9ac7dbb495227",
   },
   "soft/flat": {
-    "hash": "7179caebd06aacd5",
+    "hash": "1939dc1f9888783f",
   },
   "soft/raised": {
-    "hash": "3902e7e45d1d575b",
+    "hash": "f1f9ac7dbb495227",
   },
 }
 `;
@@ -5919,35 +5919,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "1662b825e857b1c6",
+    "hash": "224698e29a3c83d0",
   },
   "bare/flat": {
-    "hash": "1662b825e857b1c6",
+    "hash": "224698e29a3c83d0",
   },
   "bare/raised": {
-    "hash": "1662b825e857b1c6",
+    "hash": "224698e29a3c83d0",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "28a25b97b7642b8e",
+    "hash": "5dba33c1a98155fc",
   },
   "outline/flat": {
-    "hash": "28a25b97b7642b8e",
+    "hash": "5dba33c1a98155fc",
   },
   "outline/raised": {
-    "hash": "79c937ea1f032465",
+    "hash": "8584b3be9e9df563",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "9716ea77512aca1e",
+    "hash": "9e4f3e4673471d6f",
   },
   "soft/flat": {
-    "hash": "28a25b97b7642b8e",
+    "hash": "014f180cfc96f71e",
   },
   "soft/raised": {
-    "hash": "9716ea77512aca1e",
+    "hash": "9e4f3e4673471d6f",
   },
 }
 `;

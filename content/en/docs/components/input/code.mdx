@@ -26,6 +26,8 @@ import { CodeInput } from "@/components/okui/code-input";
 
 A one-time code, a PIN or a recovery code is `CodeInput`, from `@/components/okui/code-input`. It is one box for each character, over one real field, so a code that is pasted or filled in by a phone fills every box at once, and the selection, undo and forms behave as they do in any field. It is built on the OTP Input of UI SDK. It reads left to right in every language, because a code is made of digits. It is not an `Input`, so it takes its own options, below. A code in a single field is an `Input` with `inputMode="numeric"` or `autoComplete="one-time-code"`, which make it left-to-right, and `maxLength`.
 
+The boxes are slots, each a control of its own, so a `CodeInput` is taller than a field of the same `size`: a single `Input` is the height of its size token, and a box is a little taller than that.
+
 ## API reference {/* #api */}
 
 ### CodeInput {/* #api-code-input */}

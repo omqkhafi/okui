@@ -307,7 +307,7 @@ function KeyCap({ text }: { text: string }) {
     <kbd
       aria-hidden
       dir="ltr"
-      className="inline-flex h-5 items-center gap-0.5 rounded-(--ok-radius-control-xs) border bg-muted/50 px-1.5 font-sans text-[11px] leading-none text-muted-foreground"
+      className="inline-flex h-5 items-center gap-0.5 rounded-(--ok-radius-control-xs) border border-border bg-muted/50 px-1.5 font-sans text-[11px] leading-none text-muted-foreground"
     >
       {text}
     </kbd>

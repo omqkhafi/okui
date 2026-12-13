@@ -243,12 +243,11 @@ describe("source rules", () => {
     expect(under("soft", "default")).toContain("bg-primary");
   });
 
-  test("the outline variant is the outline look of a field: hairline, card fill, and flat", () => {
+  test("the outline variant is the outline look of a field: strong edge, card fill, and flat", () => {
     const html = renderToStaticMarkup(<Button variant="outline">Save</Button>);
-    for (const name of ["border-border", "bg-card"]) expect(html).toContain(name);
+    for (const name of ["border-(--ok-edge)", "bg-card"]) expect(html).toContain(name);
     expect(html).not.toContain("shadow-xs");
     expect(html).not.toContain("inset-shadow-lit");
-    expect(html).not.toContain("border-strong");
   });
 
   test("a filled button has depth with the soft look, or when the look asks for it", () => {

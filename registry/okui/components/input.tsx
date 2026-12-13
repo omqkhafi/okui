@@ -805,7 +805,7 @@ function AdornedField({
                 <kbd
                   aria-hidden
                   dir="ltr"
-                  className="pointer-events-none me-1 inline-flex h-5 items-center gap-0.5 rounded-sm border bg-muted/50 px-1.5 font-sans text-[11px] leading-none text-muted-foreground [.peer:is(:focus,[data-filled])~div_&]:invisible"
+                  className="pointer-events-none me-1 inline-flex h-5 items-center gap-0.5 rounded-sm border border-border bg-muted/50 px-1.5 font-sans text-[11px] leading-none text-muted-foreground [.peer:is(:focus,[data-filled])~div_&]:invisible"
                 >
                   {hint.text}
                 </kbd>

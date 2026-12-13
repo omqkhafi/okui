@@ -24,7 +24,7 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK_FLAT, soften } from "@/lib/okui/look-maps";
+import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
 import { nudge } from "@/hooks/okui/use-blocked-press";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
@@ -32,7 +32,6 @@ import { FIELD_BUTTON, type FieldSize } from "@/lib/okui/date-field";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { AddIcon } from "@/lib/okui/icons/add";
 import { CloseIcon } from "@/lib/okui/icons/close";
-import { squareButtonStyle } from "@/lib/okui/inset";
 import { useFeedback } from "@/lib/okui/feedback";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
@@ -95,15 +94,20 @@ const QUIET_MS = 1200;
 // The class names are written out in full: Tailwind finds classes by reading the source.
 // The look of a field, as on a Select: `outline` is the edge and the light fill every field has,
 // `soft` a fill with no edge (the red edge still comes back when it is invalid), `bare` no box.
-const FILLED = [
-  "has-[input:not(:placeholder-shown)]",
-  "has-[[data-slot=combobox-chip]]",
-  "has-[[data-filled]]",
-];
+const FILLED_SOFT = [
+  "has-[input:not(:placeholder-shown)]:bg-muted",
+  "has-[[data-slot=combobox-chip]]:bg-muted",
+  "has-[[data-filled]]:bg-muted",
+].join(" ");
+const FILLED_BARE = [
+  "has-[input:not(:placeholder-shown)]:bg-transparent",
+  "has-[[data-slot=combobox-chip]]:bg-transparent",
+  "has-[[data-filled]]:bg-transparent",
+].join(" ");
 const VARIANT: Record<TagInputVariant, string> = {
-  ...fieldLook({ soft: soften(FILLED, "bg-muted") }),
+  ...fieldLook({ soft: FILLED_SOFT }),
   outline: "has-[[data-slot=combobox-chip]]:bg-input/50",
-  bare: `${COMBOBOX_BARE} ${soften(FILLED, "bg-transparent")}`,
+  bare: `${COMBOBOX_BARE} ${FILLED_BARE}`,
 };
 
 // The box. Chips wrap onto more rows, so the height is a minimum, and the same 3px of space is
@@ -154,6 +158,23 @@ const RADIUS: Record<FieldSize, string> = {
 // inside it keeps 2px more, so the curves of the three share a center.
 const chipRadius = (size: FieldSize) => `max(2px, calc(var(${RADIUS[size]}) - 4px))`;
 const removeRadius = (size: FieldSize) => `max(2px, calc(var(${RADIUS[size]}) - 6px))`;
+// The room inside the box for the controls at its ends: the field less its edge and the 3px of space
+// around the chips (8px in all). The shared button style leaves less space on `xs`, which would make
+// the row, and so the field, taller than its token.
+const CONTROL_TOKEN: Record<FieldSize, string> = {
+  xs: "--ok-control-xs",
+  sm: "--ok-control-sm",
+  default: "--ok-control-md",
+  lg: "--ok-control-lg",
+  xl: "--ok-control-xl",
+  "2xl": "--ok-control-2xl",
+};
+const innerSide = (size: FieldSize) => `calc(var(${CONTROL_TOKEN[size]}) - 8px)`;
+const endButtonStyle = (size: FieldSize): React.CSSProperties => ({
+  width: innerSide(size),
+  height: innerSide(size),
+  borderRadius: chipRadius(size),
+});
 const REMOVE_SIZE: Record<FieldSize, string> = {
   xs: "size-3",
   sm: "size-4",
@@ -685,7 +706,7 @@ function TagInput<T extends TagValue = string>({
   const end = (
     <span
       className="relative z-10 ms-auto flex shrink-0 items-center gap-1 self-start"
-      style={{ height: squareButtonStyle(size).height }}
+      style={{ height: innerSide(size) }}
     >
       {loading || remote.status === "loading" ? (
         <Loader aria-hidden size="sm" className="[--ok-loader-size:1rem]" />
@@ -703,7 +724,7 @@ function TagInput<T extends TagValue = string>({
       {clearable && !locked ? (
         <ComboboxClear
           aria-label={messages.clearSelection}
-          style={squareButtonStyle(size)}
+          style={endButtonStyle(size)}
           className={FIELD_BUTTON}
           onClick={() =>
             remove(
@@ -816,7 +837,7 @@ function TagInput<T extends TagValue = string>({
         {startContent ? (
           <span
             className="flex shrink-0 items-center self-start text-muted-foreground ps-[7px]"
-            style={{ height: squareButtonStyle(size).height }}
+            style={{ height: innerSide(size) }}
           >
             {startContent}
           </span>
