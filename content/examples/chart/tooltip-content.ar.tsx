@@ -21,7 +21,7 @@ export default function TooltipContentExample() {
           const users = Number(point.datum.users);
           const views = Number(point.datum.pageviews);
           return (
-            <div className="flex min-w-44 flex-col gap-2 rounded-(--ok-radius-surface) border bg-popover p-3 text-xs text-popover-foreground shadow-md">
+            <div className="flex min-w-44 flex-col gap-2 rounded-(--ok-radius-surface) border border-border bg-popover p-3 text-xs text-popover-foreground shadow-md">
               <ChartTooltipHeader className="text-sm">{point.label}</ChartTooltipHeader>
               <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                 <span className="text-muted-foreground">المستخدمون</span>

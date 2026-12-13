@@ -21,7 +21,7 @@ export default function MarqueeVerticalExample() {
       {events.map(([text, when]) => (
         <div
           key={text}
-          className="flex items-center justify-between gap-4 rounded-(--ok-radius-control) border bg-card px-4 py-3 text-sm text-card-foreground"
+          className="flex items-center justify-between gap-4 rounded-(--ok-radius-control) border border-border bg-card px-4 py-3 text-sm text-card-foreground"
         >
           <span>{text}</span>
           <span className="text-muted-foreground">{when}</span>

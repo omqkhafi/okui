@@ -13,7 +13,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 // arrow moves it. Home and End go as far as the panels allow.
 export default function ResizableKeyboardExample() {
   return (
-    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable step={5} largeStep={25}>
         <ResizablePanel defaultSize={50} minSize={20}>
           <Pane title="الأصل" hint="الإصدار 1.2.0" />

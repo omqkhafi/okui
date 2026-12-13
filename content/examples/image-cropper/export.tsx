@@ -71,7 +71,7 @@ export default function ImageCropperExportExample() {
             role="img"
             aria-label="The cropped photo"
             style={{ backgroundImage: `url(${result.url})` }}
-            className="h-32 w-48 rounded-(--ok-radius-surface) border bg-contain bg-center bg-no-repeat"
+            className="h-32 w-48 rounded-(--ok-radius-surface) border border-border bg-contain bg-center bg-no-repeat"
           />
           <figcaption className="text-xs text-muted-foreground tabular-nums">
             {result.size} bytes

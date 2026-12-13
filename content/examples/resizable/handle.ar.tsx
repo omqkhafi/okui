@@ -13,7 +13,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 // enough where space is tight, and its press area is the same.
 export default function ResizableHandleExample() {
   return (
-    <div className="h-72 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-72 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable>
         <ResizablePanel defaultSize={35} minSize={20}>
           <Pane title="القنوات" hint="عام, التصميم, الإصدارات" />

@@ -45,7 +45,7 @@ export default function TooltipContextMembersExample() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <ul className="divide-y">
+        <ul className="divide-y divide-border">
           {members.map((member) => (
             <li key={member.email} className="flex items-center gap-3 py-3">
               <Avatar name={member.name} />

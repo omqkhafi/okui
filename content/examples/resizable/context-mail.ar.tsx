@@ -13,7 +13,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 // unreadable, and the other two share what is left.
 export default function ResizableContextMailExample() {
   return (
-    <div className="h-72 w-full max-w-3xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-72 w-full max-w-3xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable>
         <ResizablePanel defaultSize="180px" minSize="140px" maxSize="260px">
           <Pane title="المجلدات" hint="الوارد, المسودات, المرسلة" />

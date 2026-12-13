@@ -20,7 +20,7 @@ export default function AlertContextBillingExample() {
           <AlertAction>تحديث وسيلة الدفع</AlertAction>
         </AlertActions>
       </Alert>
-      <div className="flex flex-col gap-1 rounded-(--ok-radius-surface) border p-4 text-sm">
+      <div className="flex flex-col gap-1 rounded-(--ok-radius-surface) border border-border p-4 text-sm">
         <span className="font-medium">باقة الفريق</span>
         <span className="text-muted-foreground">12 مقعدًا، تُدفع شهريًا</span>
       </div>

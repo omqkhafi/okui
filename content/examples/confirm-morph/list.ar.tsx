@@ -14,7 +14,7 @@ export default function ConfirmMorphListExample() {
   const [files, setFiles] = useState(FILES);
 
   return (
-    <ul className="w-md max-w-full divide-y rounded-(--ok-radius-surface) border text-sm">
+    <ul className="w-md max-w-full divide-y divide-border rounded-(--ok-radius-surface) border border-border text-sm">
       {files.map((file) => (
         <li key={file} className="flex items-center justify-between gap-3 px-3 py-2">
           <span>{file}</span>

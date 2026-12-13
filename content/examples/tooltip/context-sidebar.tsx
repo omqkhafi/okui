@@ -23,7 +23,7 @@ export default function TooltipContextSidebarExample() {
     <div className="flex w-full max-w-md gap-4">
       <nav
         aria-label="Main"
-        className="flex w-14 shrink-0 flex-col items-center gap-1 rounded-(--ok-radius-surface) border p-2"
+        className="flex w-14 shrink-0 flex-col items-center gap-1 rounded-(--ok-radius-surface) border border-border p-2"
       >
         {items.map((item) => (
           <Tooltip key={item.label} type="label">

@@ -33,7 +33,7 @@ export default function MenuControllerExample() {
   const [menu] = React.useState(() => createMenuController<File>());
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
-      <ul className="flex flex-col divide-y rounded-(--ok-radius-surface) border">
+      <ul className="flex flex-col divide-y divide-border rounded-(--ok-radius-surface) border border-border">
         {files.map((file) => (
           <li key={file.name} className="flex items-center gap-3 py-1.5 ps-3 pe-1.5 text-sm">
             <span className="flex-1">{file.name}</span>

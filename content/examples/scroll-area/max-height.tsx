@@ -18,7 +18,7 @@ export default function ScrollAreaMaxHeightExample() {
     <div className="flex w-72 max-w-full flex-col gap-4">
       {[2, 8].map((count) => (
         <ScrollArea key={count} label={`${count} events`} maxHeight="14rem" bordered>
-          <ul className="divide-y">
+          <ul className="divide-y divide-border">
             {events.slice(0, count).map((event) => (
               <li key={event} className="px-4 py-3 text-sm">
                 {event}

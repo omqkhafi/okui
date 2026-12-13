@@ -24,7 +24,7 @@ export default function MenuContextMenuExample() {
     >
       <MenuContextTrigger
         tabIndex={0}
-        className="flex h-40 w-full max-w-sm items-center justify-center rounded-(--ok-radius-surface) border border-dashed px-4 text-center text-sm text-muted-foreground ok-focus-ring"
+        className="flex h-40 w-full max-w-sm items-center justify-center rounded-(--ok-radius-surface) border border-border border-dashed px-4 text-center text-sm text-muted-foreground ok-focus-ring"
       >
         انقر بزر الفأرة الأيمن أو اضغط مطولًا، أو ركّز هنا واضغط Shift+F10
       </MenuContextTrigger>

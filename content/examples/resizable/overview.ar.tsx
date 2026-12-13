@@ -13,7 +13,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 // drag at a width a panel can still be read at.
 export default function ResizableOverviewExample() {
   return (
-    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable>
         <ResizablePanel defaultSize={35} minSize={20}>
           <Pane title="الملفات" hint="page.tsx" />

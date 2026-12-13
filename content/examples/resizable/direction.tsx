@@ -19,7 +19,7 @@ export default function ResizableDirectionExample() {
         <div
           key={dir}
           dir={dir}
-          className="h-28 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border"
+          className="h-28 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border"
         >
           <Resizable>
             <ResizablePanel defaultSize={35} minSize={20}>

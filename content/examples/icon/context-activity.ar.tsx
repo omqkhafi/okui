@@ -43,7 +43,7 @@ export default function IconContextActivityExample() {
         <CardDescription>ما جرى في هذا المشروع اليوم.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ul className="divide-y">
+        <ul className="divide-y divide-border">
           {events.map((event) => (
             <li key={event.title} className="flex items-start gap-3 py-3">
               <Icon icon={event.icon} className={event.tone} aria-label={event.status} />

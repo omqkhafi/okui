@@ -26,7 +26,10 @@ export default function ScrollAreaNativeExample() {
     >
       <ul>
         {messages.map((message) => (
-          <li key={message.subject} className="flex flex-col border-b px-4 py-2.5 last:border-b-0">
+          <li
+            key={message.subject}
+            className="flex flex-col border-b border-border px-4 py-2.5 last:border-b-0"
+          >
             <span className="text-sm font-medium">{message.from}</span>
             <span className="text-sm text-muted-foreground">{message.subject}</span>
           </li>

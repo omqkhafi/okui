@@ -14,14 +14,14 @@ const ITEMS = [
 export default function ExpandingSearchLayoutExample() {
   return (
     <div className="flex w-full max-w-lg flex-col gap-3">
-      <div className="flex items-center gap-2 rounded-(--ok-radius-surface) border p-2">
+      <div className="flex items-center gap-2 rounded-(--ok-radius-surface) border border-border p-2">
         <Button variant="outline">تصفية</Button>
         <Button variant="outline">تصدير</Button>
         <div className="ms-auto">
           <ExpandingSearch anchor="end" label="بحث فوق الأزرار" items={ITEMS} />
         </div>
       </div>
-      <div className="flex items-center gap-2 rounded-(--ok-radius-surface) border p-2">
+      <div className="flex items-center gap-2 rounded-(--ok-radius-surface) border border-border p-2">
         <ExpandingSearch overlay={false} label="بحث داخل التدفق" items={ITEMS} />
         <Button variant="outline">تصفية</Button>
         <Button variant="outline">تصدير</Button>

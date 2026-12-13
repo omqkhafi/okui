@@ -17,7 +17,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 // saved when a drag or a key ends.
 export default function ResizableContextEditorExample() {
   return (
-    <div className="h-80 w-full max-w-3xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-80 w-full max-w-3xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable autoSaveId="okui-docs-editor">
         <ResizablePanel
           id="editor-sidebar"

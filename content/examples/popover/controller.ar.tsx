@@ -33,7 +33,7 @@ export default function PopoverControllerExample() {
   ]);
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
-      <ul className="flex flex-col divide-y rounded-(--ok-radius-surface) border">
+      <ul className="flex flex-col divide-y divide-border rounded-(--ok-radius-surface) border border-border">
         {members.map((member) => (
           <li key={member.name} className="flex items-center gap-3 px-3 py-2 text-sm">
             <span className="flex-1">{member.name}</span>
@@ -75,7 +75,7 @@ export default function PopoverControllerExample() {
                     key={state.payload?.name}
                     name="role"
                     defaultValue={state.payload?.role}
-                    className="h-(--ok-control-md) rounded-(--ok-radius-control) border bg-background px-2 text-sm"
+                    className="h-(--ok-control-md) rounded-(--ok-radius-control) border border-(--ok-edge) [--ok-edge:var(--border-strong,var(--border))] bg-background px-2 text-sm"
                   >
                     {roles.map((role) => (
                       <option key={role}>{role}</option>

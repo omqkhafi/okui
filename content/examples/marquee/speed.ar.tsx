@@ -17,7 +17,7 @@ export default function MarqueeSpeedExample() {
           {words.map((word) => (
             <div
               key={word}
-              className="flex h-10 items-center rounded-(--ok-radius-control) border bg-card px-5 text-sm text-card-foreground"
+              className="flex h-10 items-center rounded-(--ok-radius-control) border border-border bg-card px-5 text-sm text-card-foreground"
             >
               {word}
             </div>

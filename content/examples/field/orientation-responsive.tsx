@@ -12,7 +12,7 @@ import { useOutcome } from "@/docs/outcome"; // @outcome
 export default function FieldOrientationResponsiveExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <div className="w-full max-w-lg min-w-56 resize-x overflow-auto rounded-lg border p-4">
+    <div className="w-full max-w-lg min-w-56 resize-x overflow-auto rounded-lg border border-border p-4">
       <FieldGroup>
         <Field name="first" orientation="responsive">
           <FieldContent>

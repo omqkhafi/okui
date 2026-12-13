@@ -13,7 +13,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 // move the handle.
 export default function ResizableVerticalExample() {
   return (
-    <div className="h-64 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-64 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable orientation="vertical">
         <ResizablePanel defaultSize={45} minSize={25}>
           <Pane title="الوارد" hint="3 رسائل غير مقروءة" />

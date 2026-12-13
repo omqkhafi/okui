@@ -12,7 +12,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 // A group inside a panel splits it the other way: the files beside an editor, and a terminal under it.
 export default function ResizableNestedExample() {
   return (
-    <div className="h-72 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-72 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable>
         <ResizablePanel defaultSize={30} minSize={20}>
           <Pane title="Files" hint="page.tsx, layout.tsx, globals.css" />

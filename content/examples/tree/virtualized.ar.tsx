@@ -39,7 +39,7 @@ export default function TreeVirtualizedExample() {
     <div
       ref={scroller}
       onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
-      className="h-72 w-72 max-w-full overflow-auto rounded-(--ok-radius-surface) border"
+      className="h-72 w-72 max-w-full overflow-auto rounded-(--ok-radius-surface) border border-border"
     >
       <Tree
         aria-label="الأرشيف"

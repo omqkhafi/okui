@@ -25,7 +25,7 @@ export default function ResizableDisabledExample() {
         <Switch checked={locked} onCheckedChange={setLocked} />
         قفل التخطيط
       </Label>
-      <div className="h-40 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+      <div className="h-40 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
         <Resizable disabled={locked}>
           <ResizablePanel minSize={15}>
             <Pane title="المثبّتة" hint="ملاحظتان" />

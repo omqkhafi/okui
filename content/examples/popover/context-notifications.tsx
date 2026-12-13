@@ -29,7 +29,7 @@ export default function PopoverContextNotificationsExample() {
           <PopoverTitle>Notifications</PopoverTitle>
           <PopoverDescription>You have three new ones.</PopoverDescription>
         </PopoverHeader>
-        <ul className="flex flex-col divide-y text-sm">
+        <ul className="flex flex-col divide-y divide-border text-sm">
           {items.map((item) => (
             <li key={item.text} className="flex flex-col gap-0.5 py-2 first:pt-0 last:pb-0">
               <span>{item.text}</span>

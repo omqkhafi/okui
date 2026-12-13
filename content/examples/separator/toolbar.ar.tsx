@@ -7,7 +7,7 @@ export default function SeparatorToolbarExample() {
     <div
       role="toolbar"
       aria-label="تحرير"
-      className="flex items-center gap-1 rounded-xl border p-1"
+      className="flex items-center gap-1 rounded-xl border border-border p-1"
     >
       <Button variant="ghost" size="sm">
         قص

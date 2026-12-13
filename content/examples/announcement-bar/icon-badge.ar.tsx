@@ -7,7 +7,7 @@ import { RocketIcon } from "@/lib/okui/icons/rocket";
 export default function AnnouncementBarIconBadgeExample() {
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="overflow-hidden rounded-(--ok-radius-surface) border">
+      <div className="overflow-hidden rounded-(--ok-radius-surface) border border-border">
         <AnnouncementBar
           dismissible={false}
           messages={[
@@ -21,7 +21,7 @@ export default function AnnouncementBarIconBadgeExample() {
           ]}
         />
       </div>
-      <div className="overflow-hidden rounded-(--ok-radius-surface) border">
+      <div className="overflow-hidden rounded-(--ok-radius-surface) border border-border">
         <AnnouncementBar
           tone="warning"
           icon={false}

@@ -13,7 +13,10 @@ export default function AnnouncementBarTonesExample() {
   return (
     <div className="flex w-full flex-col gap-3">
       {tones.map(({ tone, message }) => (
-        <div key={tone} className="overflow-hidden rounded-(--ok-radius-surface) border">
+        <div
+          key={tone}
+          className="overflow-hidden rounded-(--ok-radius-surface) border border-border"
+        >
           <AnnouncementBar tone={tone} dismissible={false} messages={[{ id: tone, message }]} />
         </div>
       ))}

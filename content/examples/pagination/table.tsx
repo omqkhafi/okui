@@ -11,7 +11,7 @@ export default function PaginationTableExample() {
   const rows = orders.slice((page - 1) * pageSize, page * pageSize);
   return (
     <div className="flex w-full max-w-3xl flex-col gap-4">
-      <ul className="m-0 list-none divide-y rounded-(--ok-radius-surface) border p-0 text-sm">
+      <ul className="m-0 list-none divide-y divide-border rounded-(--ok-radius-surface) border border-border p-0 text-sm">
         {rows.map((order) => (
           <li key={order} className="px-3 py-2">
             {order}

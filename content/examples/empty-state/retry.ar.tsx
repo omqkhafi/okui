@@ -13,7 +13,7 @@ export default function EmptyStateRetryExample() {
 
   if (attempts >= 2) {
     return (
-      <div className="w-sm max-w-full rounded-(--ok-radius-surface) border p-4 text-sm">
+      <div className="w-sm max-w-full rounded-(--ok-radius-surface) border border-border p-4 text-sm">
         تم تحميل ١٢ فاتورة.{" "}
         <button type="button" className="underline" onClick={() => setAttempts(0)}>
           ابدأ من جديد

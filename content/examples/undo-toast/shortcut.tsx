@@ -40,7 +40,7 @@ export default function UndoToastShortcutExample() {
       <input
         aria-label="Notes"
         placeholder="Type here: the field keeps its own undo"
-        className="h-(--ok-control-md) w-full rounded-(--ok-radius-control) border px-2.5 text-sm"
+        className="h-(--ok-control-md) w-full rounded-(--ok-radius-control) border border-(--ok-edge) [--ok-edge:var(--border-strong,var(--border))] px-2.5 text-sm"
       />
       <p className="text-sm text-muted-foreground">
         {keys ? <Kbd keys={keys} size="sm" /> : "No shortcut"}

@@ -10,7 +10,7 @@ export default function MarqueeDraggableExample() {
       {cards.map((name) => (
         <div
           key={name}
-          className="flex h-24 w-44 items-center justify-center rounded-(--ok-radius-surface) border bg-card text-sm font-medium text-card-foreground"
+          className="flex h-24 w-44 items-center justify-center rounded-(--ok-radius-surface) border border-border bg-card text-sm font-medium text-card-foreground"
         >
           {name}
         </div>

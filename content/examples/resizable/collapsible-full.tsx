@@ -13,7 +13,7 @@ function Pane({ title, hint }: { title: string; hint?: string }) {
 // accessibility tree. Enter on the handle brings it back to the size it had.
 export default function ResizableCollapsibleFullExample() {
   return (
-    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable>
         <ResizablePanel defaultSize={30} minSize={20} collapsible>
           <Pane title="Files" hint="page.tsx" />

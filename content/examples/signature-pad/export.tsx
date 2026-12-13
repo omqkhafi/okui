@@ -30,7 +30,7 @@ export default function SignaturePadExportExample() {
           <div
             role="img"
             aria-label="Exported signature"
-            className="h-16 w-40 rounded-(--ok-radius-control) border bg-contain bg-center bg-no-repeat"
+            className="h-16 w-40 rounded-(--ok-radius-control) border border-border bg-contain bg-center bg-no-repeat"
             style={{ backgroundImage: `url(${png})` }}
           />
           <span className="text-sm text-muted-foreground">SVG: {size} characters</span>

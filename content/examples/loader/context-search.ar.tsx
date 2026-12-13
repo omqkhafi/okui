@@ -53,14 +53,14 @@ export default function LoaderContextSearchExample() {
       <section
         aria-busy={searching}
         aria-label="نتائج البحث"
-        className="flex min-h-48 flex-col rounded-(--ok-radius-surface) border"
+        className="flex min-h-48 flex-col rounded-(--ok-radius-surface) border border-border"
       >
         {searching ? (
           <div className="flex flex-1 items-center justify-center">
             <Loader delay={200} label="جارٍ البحث عن الأشخاص" />
           </div>
         ) : results.length > 0 ? (
-          <ul className="divide-y">
+          <ul className="divide-y divide-border">
             {results.map((person) => (
               <li key={person.name} className="flex items-center gap-3 p-3">
                 <Avatar name={person.name} />

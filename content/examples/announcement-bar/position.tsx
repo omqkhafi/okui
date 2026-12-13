@@ -25,7 +25,7 @@ export default function AnnouncementBarPositionExample() {
           </Button>
         ))}
       </div>
-      <div className="relative h-64 w-full transform-gpu overflow-hidden rounded-(--ok-radius-surface) border">
+      <div className="relative h-64 w-full transform-gpu overflow-hidden rounded-(--ok-radius-surface) border border-border">
         <div className="h-full overflow-y-auto">
           <AnnouncementBar
             position={position}

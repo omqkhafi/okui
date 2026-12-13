@@ -14,7 +14,7 @@ export default function KbdAccessibilityExample() {
         Not read, because the button already says it:{" "}
         <button
           type="button"
-          className="rounded-md border px-2 py-0.5"
+          className="rounded-md border border-(--ok-edge) [--ok-edge:var(--border-strong,var(--border))] px-2 py-0.5"
           aria-keyshortcuts="Control+S"
         >
           Save <Kbd keys="ctrl+s" size="sm" variant="inherit" decorative />

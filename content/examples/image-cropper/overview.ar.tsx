@@ -27,7 +27,7 @@ export default function ImageCropperOverviewExample() {
           role="img"
           aria-label="الصورة بعد القص"
           style={{ backgroundImage: `url(${result})` }}
-          className="h-32 w-48 rounded-(--ok-radius-surface) border bg-contain bg-center bg-no-repeat"
+          className="h-32 w-48 rounded-(--ok-radius-surface) border border-border bg-contain bg-center bg-no-repeat"
         />
       ) : null}
     </div>

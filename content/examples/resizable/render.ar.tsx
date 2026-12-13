@@ -4,7 +4,7 @@ import { Resizable, ResizableHandle, ResizablePanel } from "@/components/okui/re
 // `collapsed`. Reading the size renders the panel on every frame of a drag.
 export default function ResizableRenderExample() {
   return (
-    <div className="h-40 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-40 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable>
         <ResizablePanel defaultSize={35} minSize={20} collapsible>
           {(state) => (

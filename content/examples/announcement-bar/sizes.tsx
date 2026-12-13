@@ -7,7 +7,10 @@ export default function AnnouncementBarSizesExample() {
   return (
     <div className="flex w-full flex-col gap-3">
       {sizes.map((size) => (
-        <div key={size} className="overflow-hidden rounded-(--ok-radius-surface) border">
+        <div
+          key={size}
+          className="overflow-hidden rounded-(--ok-radius-surface) border border-border"
+        >
           <AnnouncementBar
             size={size}
             tone="info"

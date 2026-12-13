@@ -32,7 +32,7 @@ export default function DrawerNoDragExample() {
             data-drawer-no-drag
             role="application"
             aria-label="Spot picker"
-            className="relative h-32 touch-none rounded-(--ok-radius-surface) border bg-muted"
+            className="relative h-32 touch-none rounded-(--ok-radius-surface) border border-border bg-muted"
             onPointerMove={(event) => {
               if (event.buttons === 0) return;
               const box = event.currentTarget.getBoundingClientRect();

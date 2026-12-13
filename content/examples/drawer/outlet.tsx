@@ -27,7 +27,7 @@ const messages = [
 export default function DrawerOutletExample() {
   return (
     <Drawer>
-      <DrawerOutlet className="w-full max-w-sm rounded-(--ok-radius-surface) border p-4">
+      <DrawerOutlet className="w-full max-w-sm rounded-(--ok-radius-surface) border border-border p-4">
         <div className="mb-3 flex items-center justify-between">
           <span className="font-medium">Inbox</span>
           <DrawerTrigger render={<Button size="sm" />}>Compose</DrawerTrigger>

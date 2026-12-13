@@ -6,7 +6,7 @@ import { useOutcome } from "@/docs/outcome"; // @outcome
 export default function AnnouncementBarRotatingExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <div className="w-full overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <AnnouncementBar
         onIndexChange={(index) => outcome("index", index)} // @outcome
         controls

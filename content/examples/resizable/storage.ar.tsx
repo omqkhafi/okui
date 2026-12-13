@@ -23,7 +23,7 @@ const session: ResizableStorage = {
 
 export default function ResizableStorageExample() {
   return (
-    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border">
+    <div className="h-48 w-full max-w-xl overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <Resizable autoSaveId="okui-docs-storage" storage={session}>
         <ResizablePanel id="session-chats" defaultSize={35} minSize={20}>
           <Pane title="الرسائل" hint="إينيس مورو, كوفي منساه" />

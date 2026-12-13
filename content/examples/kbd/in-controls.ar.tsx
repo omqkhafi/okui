@@ -18,7 +18,7 @@ export default function KbdInControlsExample() {
           <Kbd keys="mod+enter" variant="inherit" size="sm" decorative />
         </Button>
       </div>
-      <ul className="flex w-64 max-w-full flex-col rounded-lg border p-1 text-sm">
+      <ul className="flex w-64 max-w-full flex-col rounded-lg border border-border p-1 text-sm">
         {[
           ["نسخ", "mod+c"],
           ["لصق", "mod+v"],
