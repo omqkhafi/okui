@@ -377,7 +377,8 @@ describe("the components", () => {
           // A part with no border takes its `xs` from the shared depth of a control.
           ok:
             source.includes(use.className) ||
-            (use.className === "shadow-xs" && source.includes("CONTROL_DEPTH")) ||
+            (/CONTROL_DEPTH|BOX_DEPTH|SURFACE_DEPTH/.test(source) &&
+              lookMaps.includes(use.className)) ||
             // A popup takes its look from the shared maps, which write the class out.
             (source.includes("POPUP_LOOK") && lookMaps.includes(use.className)),
         }).toEqual({

@@ -34,7 +34,14 @@ import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { BOX_LOOK, CONTROL_DEPTH, LIT_EDGE } from "@/lib/okui/look-maps";
+import {
+  BOX_DEPTH,
+  BOX_LOOK,
+  CONTROL_DEPTH,
+  CONTROL_FOCUS,
+  CONTROL_FOCUS_EDGED,
+  CONTROL_LIFT,
+} from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
 import { CheckIcon } from "@/lib/okui/icons/check";
@@ -49,11 +56,20 @@ const HIT = "pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-
 const HIT_DENSE =
   "pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs)";
 
+const FOCUS_LOOKS = ["outline", "soft", "bare"] as const;
+const NOT_OUTLINE: ("default" | "secondary" | "ghost" | "destructive" | "link")[] = [
+  "default",
+  "secondary",
+  "ghost",
+  "destructive",
+  "link",
+];
+
 const buttonVariants = cva(
   [
     "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap",
     "rounded-[var(--ok-radius-self,var(--ok-radius-control))] border border-transparent bg-clip-padding text-sm font-medium",
-    "gap-(--ok-btn-gap) ok-text ok-focus-ring",
+    "gap-(--ok-btn-gap) ok-text outline-transparent",
     "data-disabled:opacity-50 disabled:pointer-events-none",
     // One rule sizes every icon from the button's size token. An icon with its own size-* class wins.
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon)",
@@ -95,12 +111,27 @@ const buttonVariants = cva(
       fullWidth: { true: "w-full", false: "" },
       /** The lit edge and the resting shadow of the filled variants. `Button` sets it from the look. */
       depth: { true: "", false: "" },
+      /**
+       * The look whose keyboard focus the button draws. `Button` sets it from its own look; a part
+       * that borrows these classes gets the `outline` look's, which is always on and the strongest.
+       */
+      look: { outline: "", soft: "", bare: "" },
     },
     compoundVariants: [
       { variant: ["default", "secondary", "destructive"], depth: true, class: CONTROL_DEPTH },
-      { variant: "outline", depth: true, class: "shadow-xs" },
+      // The keyboard focus is the look's: an outline button strengthens its edge, any other draws
+      // the mark off its surface.
+      ...FOCUS_LOOKS.flatMap((look) => [
+        { variant: "outline" as const, look, class: CONTROL_FOCUS_EDGED[look] },
+        {
+          variant: NOT_OUTLINE,
+          look,
+          class: CONTROL_FOCUS[look],
+        },
+      ]),
     ],
     defaultVariants: {
+      look: "outline",
       variant: "default",
       size: "default",
       fullWidth: false,
@@ -109,7 +140,6 @@ const buttonVariants = cva(
 );
 
 type ButtonVariants = VariantProps<typeof buttonVariants>;
-// `depth` is the look's to set, not a prop: see `FieldLookProvider`.
 type ResultState = "idle" | "loading" | "success" | "error";
 type ResultLabels = Partial<Record<"loading" | "success" | "error", string>>;
 
@@ -163,6 +193,15 @@ type ButtonProps = Omit<React.ComponentProps<typeof ButtonPrimitive>, "className
   Omit<ButtonVariants, "depth"> & {
     className?: string;
     children?: React.ReactNode;
+    /**
+     * The look this button follows: `outline`, `soft` or `bare`. Left out, it is the look of the
+     * nearest `FieldLookProvider`, then the project's default. The `outline` variant draws its box
+     * from it, and every variant draws its keyboard focus and its depth in it. Setting it changes
+     * this button only; the buttons around it keep the look they have.
+     */
+    look?: FieldVariant;
+    /** Whether this button has depth: the lit edge and the shadow. Left out, only `soft` has it. */
+    depth?: boolean;
     /** A ripple from the pointer, or from the center for a keyboard press. Off by default. */
     ripple?: boolean;
     /** Controls the result state. When set, it always wins. */
@@ -191,6 +230,8 @@ const OUTLINE_LOOK: Record<FieldVariant, string> = {
 function Button({
   className,
   variant = "default",
+  look: ownLook,
+  depth: ownDepth,
   size = "default",
   fullWidth = false,
   ripple = false,
@@ -208,7 +249,7 @@ function Button({
   ...props
 }: ButtonProps) {
   const messages = useMessages();
-  const { variant: look, depth } = useFieldLook({});
+  const { variant: look, depth } = useFieldLook({ variant: ownLook, depth: ownDepth });
   const emit = useFeedback();
   const reduced = useReducedMotion() ?? false;
   const [running, setRunning] = React.useState(false);
@@ -318,9 +359,10 @@ function Button({
       // Our own text announces loading, so UI SDK's announcement would say it twice.
       pendingAnnouncement={overridden ? "" : (pendingAnnouncement ?? messages.loading)}
       className={cn(
-        buttonVariants({ variant, size, fullWidth, depth }),
+        buttonVariants({ variant, size, fullWidth, depth, look }),
         variant === "outline" && OUTLINE_LOOK[look],
-        variant === "outline" && depth && LIT_EDGE[look],
+        variant === "outline" && depth && BOX_DEPTH[look],
+        depth && variant !== "ghost" && variant !== "link" && CONTROL_LIFT[look],
         stateful && "ok-flash",
         className,
       )}

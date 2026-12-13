@@ -182,7 +182,7 @@ describe("server markup", () => {
         <InputGroupInput aria-label="x" />
       </InputGroup>,
     );
-    expect(html).toContain("ok-focus-ring-group");
+    expect(html).toContain("focus-visible)]:border-(--ok-mark)!");
     const inner = /<input[^>]*class="([^"]*)"/.exec(html)![1]!;
     expect(inner).toContain("focus-visible:outline-none");
     expect(inner).not.toContain("ok-focus-ring");

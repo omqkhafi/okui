@@ -73,7 +73,7 @@ import { TextStrikethroughIcon } from "@/lib/okui/icons/text-strikethrough";
 import { TextUnderlineIcon } from "@/lib/okui/icons/text-underline";
 import { UndoIcon } from "@/lib/okui/icons/undo";
 import { UploadIcon } from "@/lib/okui/icons/upload";
-import { TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
+import { FIELD_FOCUS, TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
 import type { EngineState, Editor, TableAction } from "@/lib/okui/rich-text-engine";
 import {
   DEFAULT_FEATURES,
@@ -113,16 +113,6 @@ const VARIANT: Record<FieldVariant, string> = {
   ...TEXT_FIELD_LOOK,
   bare: "rounded-none border-0 bg-transparent shadow-none hover:bg-transparent data-filled:bg-transparent",
 };
-
-// The edge takes the ring color while the text has the focus, as on a Textarea. A soft or bare
-// editor has no edge to color. `focusRing` adds the soft halo against it.
-const FOCUS_EDGE: Record<FieldVariant, string> = {
-  outline: "has-[.ProseMirror:focus-visible]:border-(--ok-ring-color)",
-  soft: "",
-  bare: "",
-};
-const FOCUS_HALO =
-  "has-[.ProseMirror:focus-visible]:outline-(length:--ok-ring-width) has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[.ProseMirror:focus-visible]:outline-offset-0";
 
 const TEXT: Record<Size, string> = {
   sm: "text-sm [&_.ProseMirror]:px-2.5 [&_.ProseMirror]:py-2",
@@ -737,9 +727,9 @@ function RichTextEditor({
     toolEnabled(tool, stableFeatures),
   );
 
-  // The bar and its panels have the depth of the editor's own look, not of the one around it.
+  // The bar and its panels have the editor's own look, not the one around it.
   return (
-    <FieldLookProvider depth={depth}>
+    <FieldLookProvider variant={variant} focusRing={focusRing} depth={depth}>
       <div
         ref={rootRef}
         data-slot="rich-text-editor"
@@ -761,8 +751,7 @@ function RichTextEditor({
           CONTROL_SURFACE,
           "ok-rte relative flex w-full min-w-0 flex-col overflow-hidden",
           VARIANT[variant],
-          FOCUS_EDGE[variant],
-          focusRing && FOCUS_HALO,
+          FIELD_FOCUS.editor[variant][focusRing ? "ring" : "quiet"],
           fill && "h-full",
           className,
         )}

@@ -14,6 +14,7 @@ import { SourceIcon, type IconSource } from "@/components/okui/icon";
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { CONTROL_FOCUS_INSET } from "@/lib/okui/look-maps";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -80,14 +81,13 @@ const RING = {
   quiet: "",
   ring: "has-[[data-slot=segmented-control-item]:focus-visible]:ring-(--ok-ring-color) has-[[data-slot=segmented-control-item]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
 } as const;
-// The track scrolls when its items are wider than the room it has, so the quiet ring is drawn
-// inside the item: an outline outside it would be cut by the edge of the track.
-const ITEM_FOCUS = {
-  quiet: "ok-focus-ring focus-visible:-outline-offset-2",
-  ring: "focus-visible:outline-none",
-} as const;
+// The track scrolls when its items are wider than the room it has, so the quiet mark is drawn
+// inside the item: an outline outside it would be cut by the edge of the track. It is the mark of
+// the control's look, the same weight and color as a field's.
+const ITEM_FOCUS_RING = "focus-visible:outline-none";
 
-const FocusContext = React.createContext<keyof typeof RING>("quiet");
+// What the items draw for the keyboard focus, chosen by the control from its own look.
+const FocusContext = React.createContext<string>(CONTROL_FOCUS_INSET.outline);
 
 // Motion loads on demand, as in Radio: the glide needs its layout features, which arrive
 // after the first paint. Until then the surface is simply under the checked item.
@@ -364,7 +364,7 @@ function SegmentedItem({ className, icon, children, ref, ...props }: SegmentedIt
     <SegmentedControlItemPrimitive
       ref={composed}
       data-icon-only={iconOnly ? "" : undefined}
-      className={cn(ITEM, ITEM_FOCUS[focus], className)}
+      className={cn(ITEM, focus, className)}
       {...props}
     >
       {(state) => (
@@ -471,7 +471,11 @@ function Segmented<T extends string = string>({
   };
 
   return (
-    <FocusContext.Provider value={ring}>
+    <FocusContext.Provider
+      value={
+        ring === "ring" ? ITEM_FOCUS_RING : CONTROL_FOCUS_INSET[look === "solid" ? "outline" : look]
+      }
+    >
       <PillContext.Provider value={pill}>
         <LazyMotion features={loadFeatures}>
           <MotionConfig reducedMotion="user">

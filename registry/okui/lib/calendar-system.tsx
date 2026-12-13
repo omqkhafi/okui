@@ -5,8 +5,10 @@ import { Nav as DayPickerNav, useDayPicker, type DayPickerProps } from "@daypick
 import * as React from "react";
 
 import { Button, buttonVariants } from "@/components/okui/button";
+import type { FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { SIZE, SelectionGlide, dayMarks } from "@/lib/okui/calendar-look";
+import { CONTROL_FOCUS_INSET } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 // The calendars of other systems, drawn by DayPicker (https://daypicker.dev), which the UI SDK
@@ -40,6 +42,8 @@ type CalendarSystemProps = {
   size?: CalendarSize;
   /** Fills the width it is given: the days share it equally and keep their height. On by default. */
   fullWidth?: boolean;
+  /** The look the days draw their keyboard focus in. */
+  look?: FieldVariant;
   /** `"en"` writes names and digits in English; any other keeps the system's own language. */
   locale?: string;
   dir?: "ltr" | "rtl";
@@ -82,7 +86,7 @@ const DAY = (glide: boolean) =>
   );
 
 const DAY_BUTTON =
-  "ok-focus-ring size-full cursor-pointer rounded-[inherit] border-0 bg-transparent p-0 font-[inherit] text-inherit disabled:cursor-not-allowed";
+  "size-full cursor-pointer rounded-[inherit] border-0 bg-transparent p-0 font-[inherit] text-inherit disabled:cursor-not-allowed";
 
 function classNamesFor(
   size: CalendarSize,
@@ -90,6 +94,7 @@ function classNamesFor(
   months: number,
   fullWidth: boolean,
   glide: boolean,
+  look: FieldVariant,
 ) {
   const { day, row, head } = SIZE[size];
   return {
@@ -122,7 +127,7 @@ function classNamesFor(
     weeks: "",
     week: "",
     day: cn(DAY(glide), fullWidth ? row : day),
-    day_button: DAY_BUTTON,
+    day_button: cn(DAY_BUTTON, CONTROL_FOCUS_INSET[look]),
     range_start: "rounded-e-none border-e-0 data-selected:rounded-e-none data-selected:bg-primary",
     range_end: "rounded-s-none border-s-0 data-selected:rounded-s-none data-selected:bg-primary",
     range_middle:
@@ -218,6 +223,7 @@ function CalendarSystem({
   readOnly = false,
   size = "default",
   fullWidth = true,
+  look = "outline",
   locale = "en",
   dir,
   weekStartsOn,
@@ -303,7 +309,7 @@ function CalendarSystem({
     today: todayDate,
     timeZone,
     dir: dir ?? (RTL_LANGUAGES.includes(language) ? "rtl" : "ltr"),
-    classNames: classNamesFor(size, selects, months, fullWidth, glide),
+    classNames: classNamesFor(size, selects, months, fullWidth, glide, look),
     components: { Nav: SystemNav },
     animate: false,
     // The two buttons are named in the language of the page, as on `Calendar`.

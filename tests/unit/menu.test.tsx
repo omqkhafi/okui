@@ -447,7 +447,7 @@ describe("Menubar on the server (the real UI SDK)", () => {
     const trigger = classesOf(/<button[^>]*data-slot="menu-trigger"[^>]*>/.exec(html)![0]);
     expect(trigger).toContain("data-open:bg-accent");
     expect(trigger).toContain("rounded-[calc(var(--ok-radius-surface)-0.25rem)]");
-    expect(trigger).toContain("ok-focus-ring");
+    expect(trigger).toContain("focus-visible:outline-(--ok-mark)");
     const el = classesOf(tag(html, "menubar"));
     expect(el).toContain("rounded-(--ok-radius-surface)");
     expect(el).toContain("p-1");
@@ -536,7 +536,7 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
     const classes = classesOf(tag(server(nav()), "navigation-menu-trigger"));
     expect(classes).toContain("hover:bg-accent");
     expect(classes).toContain("data-open:bg-accent");
-    expect(classes).toContain("ok-focus-ring");
+    expect(classes).toContain("focus-visible:outline-(--ok-mark)");
     expect(server(nav())).toContain("data-ok-icon");
     const bare = server(
       <NavigationMenu aria-label="x">
@@ -684,12 +684,12 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
   test("keyboard focus is always drawn in the text color, and the arrow follows the trigger's state", () => {
     const html = server(nav({ defaultValue: "guides", viewport: false }));
     const trigger = classesOf(tag(html, "navigation-menu-trigger"));
-    expect(trigger).toContain("ok-focus-ring");
+    expect(trigger).toContain("focus-visible:outline-(--ok-mark)");
     expect(trigger).toContain("[--ok-ring-color:var(--foreground)]");
     expect(trigger).toContain("forced-colors:[--ok-ring-color:Highlight]");
     const link = html.match(/<a[^>]*href="\/docs"[^>]*>/)![0];
     expect(link).toContain("[--ok-ring-color:var(--foreground)]");
-    expect(link).toContain("[--ok-ring-offset:-3px]");
+    expect(link).toContain("focus-visible:-outline-offset-2");
     const arrow = html.match(/<svg[^>]*data-ok-icon[^>]*>/)![0];
     expect(arrow).toContain("group-focus-visible/trigger:text-foreground");
     expect(arrow).toContain("group-data-open/trigger:text-foreground");

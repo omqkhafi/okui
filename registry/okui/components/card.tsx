@@ -29,7 +29,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { SURFACE_LOOK } from "@/lib/okui/look-maps";
+import { CARD_FOCUS, SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 // Class names are written out in full: Tailwind finds classes by reading the source.
@@ -58,12 +58,9 @@ const cardVariants = cva(
         bare: SURFACE_LOOK.bare,
       },
       // Hover and press belong to a card the whole card answers to. The card is never focusable:
-      // the control inside it is, and the card shows the ring while that control has keyboard focus.
+      // the control inside it is, and the card shows the mark of its look while that control has keyboard focus.
       interactive: {
-        true: [
-          "ok-press [--ok-press-scale:var(--ok-press-scale-surface)]",
-          "has-focus-visible:outline-(length:--ok-ring-width) has-focus-visible:outline-solid has-focus-visible:outline-(--ok-ring-color) has-focus-visible:outline-offset-(--ok-ring-offset)",
-        ].join(" "),
+        true: ["ok-press [--ok-press-scale:var(--ok-press-scale-surface)]"].join(" "),
         false: "",
       },
       /** The lit edge and the resting shadow. `Card` sets it from the look. */
@@ -72,8 +69,8 @@ const cardVariants = cva(
     // With depth a card that answers to a hover rises one step above where it rests: an outline card
     // from xs to md, a soft one from md to lg, and a bare one stays flat, as it has no box to raise.
     compoundVariants: [
-      { variant: "outline", depth: true, className: "shadow-xs inset-shadow-lit-bordered" },
-      { variant: "soft", depth: true, className: "shadow-md inset-shadow-lit" },
+      { variant: "outline", depth: true, className: SURFACE_DEPTH.outline },
+      { variant: "soft", depth: true, className: SURFACE_DEPTH.soft },
       { variant: "outline", depth: true, interactive: true, className: "hover:shadow-md" },
       { variant: "muted", depth: true, interactive: true, className: "hover:shadow-sm" },
       { variant: "soft", depth: true, interactive: true, className: "hover:shadow-lg" },
@@ -144,6 +141,7 @@ function Card({
       data-selected={selected === true ? "" : undefined}
       className={cn(
         cardVariants({ size, variant, interactive, depth }),
+        interactive && CARD_FOCUS[look],
         interactive && !selected && HOVER_EDGE,
         interactive && selected === "auto" && HOVER_EDGE_UNLESS_CHECKED,
         selected === true && SELECTED,

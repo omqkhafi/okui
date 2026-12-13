@@ -36,7 +36,7 @@ import * as React from "react";
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { CONTROL_DEPTH } from "@/lib/okui/look-maps";
+import { CONTROL_DEPTH, CONTROL_FOCUS_EDGED } from "@/lib/okui/look-maps";
 import { CHOICE_DISABLED, CHOICE_HIT, CHOICE_INVALID } from "@/lib/okui/choice";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { SPRING_PRESS } from "@/lib/okui/motion";
@@ -58,7 +58,7 @@ type Size = keyof typeof SWITCH_SIZE;
 // the choice one: at least 24 px, 44 px on a coarse pointer, around a track that stays compact.
 // There is no press scale here: the thumb answers the press, below.
 const TRACK = [
-  "group/switch ok-nudge ok-focus-ring relative inline-flex shrink-0 items-center outline-transparent",
+  "group/switch ok-nudge relative inline-flex shrink-0 items-center outline-transparent",
   "h-(--ok-switch-height) w-(--ok-switch-width) rounded-(--ok-radius-full)",
   "p-[calc((var(--ok-switch-height)-var(--ok-switch-thumb)-2px)/2)]",
   "[--ok-edge:var(--border-strong,var(--border))] border border-(--ok-edge) bg-input/30",
@@ -138,6 +138,7 @@ function Switch({
   children,
   ...props
 }: SwitchProps) {
+  const { variant: look } = useFieldLook({});
   const emit = useFeedback();
   const blocked = useBlockedPress();
   const composed = useComposedRefs(ref, blocked);
@@ -157,7 +158,7 @@ function Switch({
         <SwitchPrimitive
           ref={composed}
           data-size={size}
-          className={cn(TRACK, SWITCH_SIZE[size], className)}
+          className={cn(TRACK, CONTROL_FOCUS_EDGED[look], SWITCH_SIZE[size], className)}
           onCheckedChange={handleChange}
           {...props}
         >

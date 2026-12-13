@@ -154,9 +154,7 @@ describe("shipped-file hygiene", () => {
     const names = [...source.matchAll(/@utility\s+([\w-]+)/g)].map((match) => match[1]);
     expect(names.sort()).toEqual([
       "ok-flash",
-      "ok-focus-field",
       "ok-focus-ring",
-      "ok-focus-ring-group",
       "ok-loader",
       "ok-loader-bars",
       "ok-loader-dots",

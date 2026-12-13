@@ -21,6 +21,14 @@ export const FOCUS_TARGETS: Record<string, string> = {
   "tag-input": "input",
   "mention-input": "[data-slot=token-input-editor]",
   "expanding-search": "input[type=search]",
+  // The controls that are not text fields draw the same mark per look (always on).
+  button: "button",
+  toggle: "button",
+  segmented: "[role=radio]",
+  toolbar: "button",
+  checkbox: "[role=checkbox]",
+  radio: "[role=radio]",
+  switch: "[role=switch]",
 };
 
 /** WCAG 1.4.11: a user interface component's state must differ by this much. */
@@ -119,8 +127,11 @@ async function measureInPage([sampleSelector, targetSelector]: [string, string])
             border: sides
               .map((s) => (s.width && parseFloat(style.opacity) > 0.1 ? s.color : "none"))
               .join("|"),
+            // The same for an outline: a ring waiting for focus is not shown.
             outline:
-              style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0
+              style.outlineStyle !== "none" &&
+              parseFloat(style.outlineWidth) > 0 &&
+              parseFloat(style.opacity) > 0.1
                 ? `${style.outlineWidth} ${style.outlineColor}`
                 : "none",
             shadow: style.boxShadow,
@@ -219,16 +230,21 @@ export async function measureFocus(
   };
 }
 
-/** The rows of /lab/looks that are text fields, at their default size: one sample per look each. */
+/**
+ * The rows of /lab/looks that take the keyboard focus, at their default size: one sample per look
+ * each. The text fields, and the controls beside them (action and selection).
+ */
 export async function focusRows(page: Page) {
-  const rows = await page.locator("[data-row][data-group=field]").evaluateAll((nodes) =>
-    nodes.map((node) => ({
-      row: (node as HTMLElement).dataset.row!,
-      component: (node as HTMLElement).dataset.component!,
-      variant: (node as HTMLElement).dataset.variant,
-      size: (node as HTMLElement).dataset.size,
-    })),
-  );
+  const rows = await page
+    .locator("[data-row]:is([data-group=field], [data-group=action], [data-group=selection])")
+    .evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        row: (node as HTMLElement).dataset.row!,
+        component: (node as HTMLElement).dataset.component!,
+        variant: (node as HTMLElement).dataset.variant,
+        size: (node as HTMLElement).dataset.size,
+      })),
+    );
   // The closed Expanding search is a button, and its key cap is not a field.
   return rows.filter(
     (row) =>

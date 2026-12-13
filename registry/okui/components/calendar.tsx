@@ -23,7 +23,7 @@ import { Button, buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { SURFACE_LOOK, SURFACE_DEPTH } from "@/lib/okui/look-maps";
+import { CONTROL_FOCUS_INSET, SURFACE_LOOK, SURFACE_DEPTH } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import type { CalendarSystemName } from "@/lib/okui/calendar-system";
 import { SIZE, SelectionGlide, dayMarks, type CalendarSize } from "@/lib/okui/calendar-look";
@@ -36,9 +36,10 @@ import { cn } from "@/lib/utils";
 // when `calendar` names one, so a Gregorian calendar carries none of it.
 const CalendarSystem = React.lazy(() => import("@/lib/okui/calendar-system"));
 
-const DAY = (glide: boolean) =>
+const DAY = (glide: boolean, look: FieldVariant) =>
   cn(
-    "ok-focus-ring relative table-cell cursor-pointer select-none rounded-(--ok-radius-control-lg) border-2 border-transparent bg-transparent bg-clip-padding p-0 text-center align-middle font-normal tabular-nums text-foreground",
+    CONTROL_FOCUS_INSET[look],
+    "relative table-cell cursor-pointer select-none rounded-(--ok-radius-control-lg) border-2 border-transparent bg-transparent bg-clip-padding p-0 text-center align-middle font-normal tabular-nums text-foreground",
     "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
     "hover:bg-accent hover:text-accent-foreground",
     // The figures sit about a pixel right of their box's middle, so the dot of today moves by that to
@@ -88,6 +89,8 @@ type BodyProps = {
    * and a list of dates fill their days. Off by default here, on in `Calendar` when it chooses one.
    */
   glide?: boolean;
+  /** The look the days draw their keyboard focus in. Left out, it is the look around the body. */
+  look?: FieldVariant;
   /** A button that brings the month of today into view, written "Today". Left out when absent. */
   onToday?: () => void;
   className?: string;
@@ -151,10 +154,13 @@ function CalendarBody({
   fullWidth = false,
   renderDay,
   glide = false,
+  look: ownLook,
   onToday,
   className,
 }: BodyProps) {
   const messages = useMessages();
+  const { variant: ambient } = useFieldLook({});
+  const look = ownLook ?? ambient;
   // Full width drops the width of a day and of a weekday: the table is fixed, so its seven columns
   // are equal, and only the height stays.
   const { day, head } = fullWidth ? { day: SIZE[size].row, head: "" } : SIZE[size];
@@ -237,7 +243,7 @@ function CalendarBody({
                 // comma differently ("٣١ أكتوبر، ٢٠٢٦" or "٣١ أكتوبر ٢٠٢٦"), so it may differ at hydration.
                 <CalendarDay
                   value={cell.date}
-                  className={cn(DAY(glide), day)}
+                  className={cn(DAY(glide, look), day)}
                   suppressHydrationWarning
                 >
                   {renderDay}
@@ -333,6 +339,7 @@ function Calendar({
           size={size}
           fullWidth={fullWidth}
           fixedWeeks={fixedWeeks}
+          look={look}
           locale={typeof rest.locale === "string" ? rest.locale : language}
           className={cn(surface, className)}
         />
@@ -362,6 +369,7 @@ function Calendar({
         fullWidth={fullWidth}
         renderDay={renderDay}
         glide={choosesOne}
+        look={look}
         onToday={() => controller.focus(todayIso(props.today, props.timeZone))}
       />
     </CalendarPrimitive>

@@ -99,29 +99,33 @@ const RADIUS: Record<CodeSize, string> = {
 };
 
 // The edge that shows where typing goes is one box that glides from slot to slot, not a border on
-// each: it is the focus mark (look-maps.ts), and with `focusRing` a soft halo sits against it.
+// each: it is the focus mark of the look (look-maps.ts), and with `focusRing` a soft halo sits
+// against it. An invalid code turns the mark red.
 const RING = [
   "pointer-events-none absolute start-0 top-0 z-10",
-  FIELD_MARK_SLOT,
   "transition-[translate,width,height,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) motion-reduce:transition-none",
-  "group-data-[invalid]/code:border-destructive",
+  "group-data-[invalid]/code:[--ok-mark:var(--destructive)]",
 ].join(" ");
-const HALO = [
-  "[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
-  "group-data-[invalid]/code:[outline-color:color-mix(in_oklab,var(--destructive)_25%,transparent)]",
-].join(" ");
+const HALO: Record<FieldVariant, string> = {
+  outline: [
+    "[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
+    "group-data-[invalid]/code:[outline-color:color-mix(in_oklab,var(--destructive)_25%,transparent)]",
+  ].join(" "),
+  soft: [
+    "ring-2 ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
+    "group-data-[invalid]/code:ring-[color-mix(in_oklab,var(--destructive)_25%,transparent)]",
+  ].join(" "),
+  bare: [
+    "[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
+    "group-data-[invalid]/code:[outline-color:color-mix(in_oklab,var(--destructive)_25%,transparent)]",
+  ].join(" "),
+};
 
 // The same three looks as an Input, drawn on each box. `soft` is a fill with no edge, and the edge
 // comes back when the code is invalid. `bare` keeps only a line under each character.
 const SLOT_VARIANT: Record<FieldVariant, string> = {
   ...TEXT_FIELD_LOOK,
   bare: "rounded-none border-0 border-b bg-transparent hover:bg-transparent data-filled:bg-transparent",
-};
-// The box that glides to the focused slot follows: a line under the character for `bare`.
-const RING_VARIANT: Record<FieldVariant, string> = {
-  outline: "border-2",
-  soft: "border",
-  bare: "rounded-none border-0 border-b-2",
 };
 
 const SLOT = [
@@ -341,7 +345,7 @@ function CodeInput({
               opacity: ring.visible ? 1 : 0,
               ...(ring.snap ? { transitionDuration: "0ms" } : null),
             }}
-            className={cn(RING, RADIUS[size], RING_VARIANT[variant], focusRing && HALO)}
+            className={cn(RING, RADIUS[size], FIELD_MARK_SLOT[variant], focusRing && HALO[variant])}
           />
         </OTPInput>
         {loading ? <Loader size="sm" /> : null}

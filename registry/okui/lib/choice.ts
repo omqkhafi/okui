@@ -41,7 +41,7 @@ export const CHOICE_DISABLED = "data-disabled:pointer-events-none data-disabled:
  * press, since it will not change.
  */
 export const CHOICE_SURFACE = [
-  "ok-press ok-nudge ok-focus-ring relative inline-flex shrink-0 items-center justify-center",
+  "ok-press ok-nudge relative inline-flex shrink-0 items-center justify-center",
   "size-(--ok-choice-size,var(--ok-choice-size-md)) [--ok-press-scale:var(--ok-press-scale-choice)]",
   "[--ok-edge:var(--border-strong,var(--border))] border border-(--ok-edge) bg-input/30 outline-transparent",
   "transition-[transform,background-color,border-color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",

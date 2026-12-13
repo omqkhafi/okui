@@ -79,11 +79,11 @@ An input with text has a slightly stronger background.
 
 ## Variants {/* #variants */}
 
-`outline` is the field with an edge and a light fill. `soft` has no edge, only a fill; the edge comes back only when the field is invalid. `bare` is the text field alone, with no edge, fill, radius or inline padding, for a container of your own.
+Each look has one sentence. `outline` is the traditional border style: an edge and a light fill. `soft` is restrained depth and realistic surfaces: no edge and a tonal fill. A field stays flat; what is raised, such as Button, Card and the popups, carries the depth. The edge comes back only when the field is invalid. `bare` is the closest to unstyled: the text field alone, with no edge, fill, radius or inline padding, for a container of your own.
 
-Every look shows a mark when the field has the keyboard focus, and the mark is always there. `outline` makes its edge stronger, with a second line of the same color just inside it. `soft` draws a thin edge on its fill. `bare` draws a line under the text. The mark is at least 3:1 away from the unfocused field, in light and dark, left to right and right to left, and it stays red on an invalid field. `focusRing` never turns it off: it is the soft halo of a text field, and it only adds that halo around the mark. It is off for all three looks. A bare field with the halo gets a rounded box and its usual inline padding, so the text does not touch it. The second choice beside the tabs below shows each one with and without the halo.
+Every look shows a mark when the field has the keyboard focus, and the mark is always there. Each look draws it in its own language, and Button, Toggle, Switch, Checkbox, Radio, Segmented, Calendar and menu items speak the same one. `outline` makes its edge stronger, with nothing doubled. `soft` has no dark edge: a thin ring in the ring color is set slightly off the surface, and the surface lifts a step. `bare` draws a 1px line under the text, or a 1px line offset from the control. The mark is at least 3:1 away from what it sits on, in light and dark, left to right and right to left, and it stays red on an invalid field. `focusRing` never turns it off: it is the soft halo of a text field, and it only adds that halo around the mark. It is off for all three looks. A bare field with the halo gets a rounded box and its usual inline padding, so the text does not touch it. The second choice beside the tabs below shows each one with and without the halo.
 
-Only text fields have the halo option. The other controls, such as Button, Toggle, Switch, Checkbox and Radio, always show their own keyboard ring, whatever `focusRing` says.
+Only text fields have the halo option. The other controls, such as Button, Toggle, Switch, Checkbox and Radio, always show their own keyboard mark, in the look they have, whatever `focusRing` says.
 
 All the fields share these two options with the same names and the same defaults: Input and its types, Textarea, Select, Date input, Time input, Date picker, Code input and Input group. To set them for a whole tree at once, wrap it in `FieldLookProvider` from `@/hooks/okui/use-field-look`: `FieldLookProvider` with `variant="soft"` and `focusRing`. A field's own `variant` and `focusRing` win over the provider's. The settings panel of this site uses it, so its Variant and Focus halo choices apply to every example.
 
@@ -101,6 +101,12 @@ All the fields share these two options with the same names and the same defaults
 
 <ComponentPreview name="input/variant-bare-plain" group="Focus ring" option="Natural" />
 <ComponentPreview name="input/variant-bare-ring" group="Focus ring" option="With ring" />
+
+## Mix looks on one page {/* #mix-looks */}
+
+A page has a base look, set once with `FieldLookProvider`, and any one component can take its own. A component's own prop wins, then the nearest provider, then the project's default. Everything the instance draws comes from its own look: how it rests, hovers and presses, its keyboard mark, its depth and the popup it opens. A Select with `variant="outline"` opens an outline list on a soft page, and its neighbors do not change. Fields take `variant`; Button takes `look` (with `depth`), and Popover and Dialog take `look` and `depth` on the root.
+
+<ComponentPreview name="input/mix-looks" />
 
 ## Sizes {/* #sizes */}
 

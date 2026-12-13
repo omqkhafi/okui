@@ -145,7 +145,7 @@ await withServer(arg("url"), async (base) => {
   }
 
   if (focus.length) {
-    // The weakest mode of each text field in each look: the mark must be at least 3:1 away from the
+    // The weakest mode of each field and control in each look: the mark must be at least 3:1 away from the
     // unfocused field (WCAG 1.4.11) and show on the keyboard focus.
     const weakest = new Map<string, { contrast: number; mode: string; shown: boolean }>();
     for (const m of focus) {
@@ -162,7 +162,7 @@ await withServer(arg("url"), async (base) => {
     const names = [...new Set(focus.map((m) => m.row))];
     out.push(
       "",
-      `Keyboard focus mark: ${focus.length} measurements (${names.length} fields in 3 looks, ${MODES.length} modes); ${failing.length} under ${MARK_CONTRAST}:1 or not shown. Lowest contrast and the mode it was in:`,
+      `Keyboard focus mark: ${focus.length} measurements (${names.length} fields and controls in 3 looks, ${MODES.length} modes); ${failing.length} under ${MARK_CONTRAST}:1 or not shown. Lowest contrast and the mode it was in:`,
       table(
         ["Field", "outline", "soft", "bare"],
         names.map((row) => [

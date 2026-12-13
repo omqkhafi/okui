@@ -572,7 +572,7 @@ function MentionInput({
         style={style}
         className={cn(
           CONTROL_SURFACE,
-          "ok-focus-field block min-w-0 px-2.5 py-1.5 text-base outline-none md:text-sm",
+          "block min-w-0 px-2.5 py-1.5 text-base outline-none md:text-sm",
           "data-empty:[direction:inherit] data-empty:before:pointer-events-none data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)]",
           "not-data-empty:bg-input/50 data-readonly:cursor-default",
           fullWidth ? "w-full" : "w-80",

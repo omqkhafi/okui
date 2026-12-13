@@ -217,6 +217,7 @@
             "--ok-shadow-k": "1",
             "--ok-lit-glow": "white",
             "--ok-lit-top-a": "30%",
+            "--ok-lift-a": "60%",
             "--ok-dark": "0",
             "--ok-radius": "var(--radius-lg, 0.5rem)",
             "--ok-radius-full": "9999px",
@@ -241,6 +242,7 @@
             "--ok-shadow-k": "2.4",
             "--ok-lit-glow": "var(--foreground, white)",
             "--ok-lit-top-a": "16%",
+            "--ok-lift-a": "7%",
             "--ok-dark": "1"
           },
           "[dir=\"ltr\"]": {
@@ -254,6 +256,7 @@
             "--ok-shadow-k": "1",
             "--ok-lit-glow": "white",
             "--ok-lit-top-a": "30%",
+            "--ok-lift-a": "60%",
             "--ok-dark": "0"
           },
           ":where(:root, .dark, .light, [data-ok-scope])": {
@@ -661,20 +664,6 @@
           "&[data-ending-style]": {
             "transition-duration": "var(--ok-dur-morph-out)",
             "transition-delay": "0ms"
-          }
-        },
-        "@utility ok-focus-field": {
-          "&:focus-visible, &:focus-visible:hover": {
-            "border-color": "var(--ok-ring-color)",
-            "outline": "var(--ok-ring-width) solid color-mix(in oklab, var(--ok-ring-color) 25%, transparent)",
-            "outline-offset": "0"
-          }
-        },
-        "@utility ok-focus-ring-group": {
-          "&:has(input:focus-visible, textarea:focus-visible), &:has(input:focus-visible, textarea:focus-visible):hover": {
-            "border-color": "var(--ok-ring-color)",
-            "outline": "var(--ok-ring-width) solid color-mix(in oklab, var(--ok-ring-color) 25%, transparent)",
-            "outline-offset": "0"
           }
         },
         "@utility ok-popup": {

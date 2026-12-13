@@ -231,7 +231,7 @@ describe("Segmented", () => {
 
   test("an item is a button with a hit area, the press scale and a focus ring", () => {
     const out = html();
-    expect(out).toContain("ok-focus-ring");
+    expect(out).toContain("focus-visible:outline-(--ok-mark)");
     expect(out).toContain("ok-press");
     expect(out).toContain("h-(--ok-seg-item)");
     expect(out).toContain("[--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))]");
@@ -305,12 +305,12 @@ describe("Segmented is a field look consumer", () => {
   });
 
   test("focusRing moves the keyboard focus from the item to a halo around the control", () => {
-    expect(html()).toContain("ok-focus-ring");
+    expect(html()).toContain("focus-visible:outline-(--ok-mark)");
     expect(html()).not.toContain("outline:var(--ok-ring-width)");
     const ring = html({ focusRing: true });
     expect(ring).toContain("outline:var(--ok-ring-width)");
     expect(ring).toContain("focus-visible:outline-none");
-    expect(ring).not.toContain("ok-focus-ring");
+    expect(ring).not.toContain("focus-visible:outline-(--ok-mark)");
   });
 });
 
