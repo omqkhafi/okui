@@ -33,12 +33,8 @@ import * as m from "motion/react-m";
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
-import {
-  useFieldLook,
-  type FieldVariant,
-  CONTROL_DEPTH,
-  LIT_EDGE,
-} from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { BOX_LOOK, CONTROL_DEPTH, LIT_EDGE } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
 import { CheckIcon } from "@/lib/okui/icons/check";
@@ -186,9 +182,8 @@ type ButtonProps = Omit<React.ComponentProps<typeof ButtonPrimitive>, "className
 // around it were given (`FieldLookProvider`), as a Segmented does: with `soft` it is the muted fill
 // with no edge, and with `bare` it has no box at all. `outline` is what the variant says.
 const OUTLINE_LOOK: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-muted",
-  bare: "border-transparent bg-transparent shadow-none",
+  ...BOX_LOOK,
+  bare: `${BOX_LOOK.bare} shadow-none`,
 };
 
 function Button({

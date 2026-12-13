@@ -23,7 +23,8 @@ import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
-import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK_FLAT, soften } from "@/lib/okui/look-maps";
 import { nudge } from "@/hooks/okui/use-blocked-press";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
@@ -99,11 +100,10 @@ const FILLED = [
   "has-[[data-slot=combobox-chip]]",
   "has-[[data-filled]]",
 ];
-const soften = (fill: string) => FILLED.map((selector) => `${selector}:${fill}`).join(" ");
 const VARIANT: Record<TagInputVariant, string> = {
+  ...fieldLook({ soft: soften(FILLED, "bg-muted") }),
   outline: "has-[[data-slot=combobox-chip]]:bg-input/50",
-  soft: `border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] ${soften("bg-muted")}`,
-  bare: `rounded-none border-transparent bg-transparent px-0 shadow-none hover:border-transparent hover:bg-transparent ${soften("bg-transparent")}`,
+  bare: `${COMBOBOX_BARE} ${soften(FILLED, "bg-transparent")}`,
 };
 
 // The box. Chips wrap onto more rows, so the height is a minimum, and the same 3px of space is
@@ -182,11 +182,6 @@ const INPUT =
 // The popup is the same surface as the popup of a Select.
 const POPUP =
   "ok-popup ok-text pointer-events-auto m-0 flex max-h-(--available-height) min-w-(--anchor-width) max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-0 text-popover-foreground shadow-md whitespace-normal [--ok-edge:var(--border-strong,var(--border))]";
-const POPUP_VARIANT: Record<TagInputVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-secondary",
-  bare: "border-transparent shadow-none",
-};
 const ROW =
   "relative flex min-h-8 cursor-default items-center gap-2 rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-start text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50";
 
@@ -913,7 +908,7 @@ function TagInput<T extends TagValue = string>({
           collisionPadding={8}
           data-tag-popup=""
           data-variant={variant}
-          className={cn(POPUP, POPUP_VARIANT[variant], depth && LIT_EDGE[variant])}
+          className={cn(POPUP, POPUP_LOOK_FLAT[variant], depth && LIT_EDGE[variant])}
         >
           <ComboboxStatus className="sr-only">
             {(status: { loading?: boolean; count?: number }) =>

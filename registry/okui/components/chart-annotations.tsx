@@ -5,7 +5,8 @@ import * as React from "react";
 
 import { Button } from "@/components/okui/button";
 import { ChartAnchor, ChartPortal, useChart, useChartActive } from "@/components/okui/chart";
-import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { LIT_EDGE } from "@/lib/okui/look-maps";
 import {
   CHART_FLOAT,
   CHART_FLOAT_LOOK,

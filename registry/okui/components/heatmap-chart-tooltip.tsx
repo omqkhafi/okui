@@ -23,7 +23,8 @@ import {
   useHeatmap,
   useHeatmapInteraction,
 } from "@/components/okui/heatmap-chart-context";
-import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { LIT_EDGE } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { CHART_FLOAT, CHART_FLOAT_LOOK, CHART_FLOAT_TEXT } from "@/lib/okui/chart-core";
 import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";

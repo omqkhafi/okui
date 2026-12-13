@@ -31,7 +31,8 @@ import * as React from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/okui/dialog";
 import { Icon, SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
-import { useFieldLook, type FieldVariant, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { BOX_LOOK, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS } from "@/lib/okui/control";
 import { useActionFeedback } from "@/lib/okui/feedback";
@@ -90,13 +91,6 @@ const SURFACE = [
   "transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   "data-[loading]:cursor-progress",
 ].join(" ");
-
-// Which look it has, as the other fields do: the edge, a fill with no edge, or no box.
-const VARIANT: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-muted",
-  bare: "border-transparent bg-transparent",
-};
 
 const EMBEDDED =
   "border-0 bg-transparent [--ok-command-radius:var(--ok-radius-surface-lg)] group-data-[presentation=sheet]/dialog:[--ok-command-list-height:min(28rem,55dvh)] [--ok-command-list-height:min(24rem,60dvh)]";
@@ -215,7 +209,7 @@ function Command({
           SURFACE,
           embedded
             ? EMBEDDED
-            : [VARIANT[variant], GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"]],
+            : [BOX_LOOK[variant], GROUP_FOCUS[variant][focusRing ? "ring" : "quiet"]],
           className,
         )}
       >
@@ -764,14 +758,6 @@ const isPromise = (value: unknown): value is PromiseLike<unknown> =>
   value !== null &&
   typeof (value as PromiseLike<unknown>).then === "function";
 
-// The panel follows the look of the field. `soft` has no edge and a filled surface, `bare` no
-// edge and no shadow.
-const PANEL_VARIANT: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-secondary shadow-lg",
-  bare: "border-transparent shadow-none",
-};
-
 // A palette sits near the top of the screen so the field stays where it is while the list grows
 // and shrinks. The dialog's own padding and gap are taken off, because the Command draws its own.
 const PANEL = [
@@ -855,7 +841,7 @@ function CommandDialog({
       <DialogContent
         ref={panel}
         size={size}
-        className={cn(PANEL, PANEL_VARIANT[variant], depth && LIT_EDGE[variant], className)}
+        className={cn(PANEL, POPUP_LOOK[variant], depth && LIT_EDGE[variant], className)}
       >
         <DialogTitle className="sr-only">{title ?? messages.commandPalette}</DialogTitle>
         {description ? (

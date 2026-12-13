@@ -73,6 +73,7 @@ import { TextStrikethroughIcon } from "@/lib/okui/icons/text-strikethrough";
 import { TextUnderlineIcon } from "@/lib/okui/icons/text-underline";
 import { UndoIcon } from "@/lib/okui/icons/undo";
 import { UploadIcon } from "@/lib/okui/icons/upload";
+import { TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
 import type { EngineState, Editor, TableAction } from "@/lib/okui/rich-text-engine";
 import {
   DEFAULT_FEATURES,
@@ -109,8 +110,7 @@ type Host = "fixed" | "floating";
 // ---------------------------------------------------------------------------------------------
 
 const VARIANT: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted",
+  ...TEXT_FIELD_LOOK,
   bare: "rounded-none border-0 bg-transparent shadow-none hover:bg-transparent data-filled:bg-transparent",
 };
 

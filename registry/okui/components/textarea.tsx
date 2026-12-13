@@ -31,6 +31,7 @@ import * as React from "react";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { CONTROL_SURFACE } from "@/lib/okui/control";
+import { FIELD_BARE_RING, FIELD_QUIET_FOCUS, TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
 import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -40,24 +41,8 @@ type Variant = "outline" | "soft" | "bare";
 // The same three looks as Input. `outline` is the edge and the light fill. `soft` has only a fill,
 // and the edge comes back when the field is invalid. `bare` is the text alone, for a container that
 // draws its own edge and shows the focus.
-const VARIANT: Record<Variant, string> = {
-  outline: "",
-  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted",
-  bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent data-filled:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:text-destructive",
-};
-
-// No halo unless `focusRing` is set, as on an Input. An outline field still takes the ring color on
-// its edge when focused, which is its focus mark; soft and bare keep no edge, and an invalid soft
-// field keeps its red one.
-const QUIET_FOCUS: Record<Variant, string> = {
-  outline: "focus-visible:outline-none!",
-  soft: "focus-visible:outline-none! [&:not([aria-invalid=true],[data-invalid])]:focus-visible:border-transparent!",
-  bare: "focus-visible:outline-none!",
-};
-
-// What `focusRing` puts back on a bare field: a rounded box with its inline padding, so the text
-// does not touch the halo.
-const BARE_RING = "rounded-(--ok-radius-control) px-2.5";
+// The classes are the ones an Input has (lib/okui/look-maps.ts), and there is no halo unless
+// `focusRing` is set.
 
 // A textarea has a minimum height, not a fixed one, so each size scales the minimum from
 // `--ok-textarea-min`. The radius and the text follow the size as they do on an Input, and the
@@ -118,9 +103,9 @@ function Textarea({
         fullWidth ? "w-full" : "w-80",
         "text-base placeholder:text-muted-foreground md:text-sm",
         SIZE[size],
-        VARIANT[variant],
-        !focusRing && QUIET_FOCUS[variant],
-        variant === "bare" && focusRing && BARE_RING,
+        TEXT_FIELD_LOOK[variant],
+        !focusRing && FIELD_QUIET_FOCUS[variant],
+        variant === "bare" && focusRing && FIELD_BARE_RING,
         autoResize ? "max-h-(--ok-textarea-max) resize-none" : "resize-y",
         // Empty, a field that follows what is typed has nothing to follow, and the browser reads
         // that as left to right. It follows the page until there is text.

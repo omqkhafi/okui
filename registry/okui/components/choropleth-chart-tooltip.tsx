@@ -28,7 +28,8 @@ import {
   useChoroplethInteraction,
   useChoroplethStable,
 } from "@/components/okui/choropleth-chart-context";
-import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { LIT_EDGE } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   CHART_FLOAT,

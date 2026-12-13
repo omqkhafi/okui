@@ -8,7 +8,8 @@ import * as React from "react";
 
 import { Button, type ButtonProps } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
-import { CONTROL_DEPTH, useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { CONTROL_DEPTH } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { AlertIcon } from "@/lib/okui/icons/alert";
 import { FolderOpenIcon } from "@/lib/okui/icons/folder-open";

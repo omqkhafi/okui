@@ -174,8 +174,10 @@ describe("ColorPicker", () => {
     expect(bare).not.toBe(outline);
     // The popup itself only exists while open, so its source is what is checked.
     const source = readFileSync("registry/okui/components/color-picker.tsx", "utf8");
-    expect(source).toMatch(/POPUP_VARIANT\[variant\]/);
-    expect(source).toMatch(/soft: "border-transparent bg-secondary"/);
+    expect(source).toMatch(/POPUP_LOOK_FLAT\[variant\]/);
+    expect(readFileSync("registry/okui/lib/look-maps.ts", "utf8")).toMatch(
+      /POPUP_LOOK_FLAT[^=]+= \{[^}]*soft: SECONDARY_LOOK\.soft/,
+    );
   });
 
   test("every radius comes from the theme's tokens, so the shape setting reaches all of them", () => {

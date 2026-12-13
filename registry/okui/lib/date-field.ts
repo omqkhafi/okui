@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import type { FieldSize } from "@/lib/okui/inset";
+import { fieldLook } from "@/lib/okui/look-maps";
 
 export type { FieldSize };
 
@@ -24,11 +25,10 @@ export type DateFieldVariant = "outline" | "soft" | "bare";
 
 // An invalid or successful edge still wins over `soft`: the field's own state classes are more
 // specific. A bare field has no edge to color, so an invalid one turns its text red instead.
-export const DATE_VARIANT: Record<DateFieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-readonly:bg-transparent",
-  bare: "rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent data-[problem]:text-destructive [&:has([data-problem])]:text-destructive",
-};
+export const DATE_VARIANT: Record<DateFieldVariant, string> = fieldLook({
+  soft: "data-readonly:bg-transparent",
+  bare: "data-[problem]:text-destructive [&:has([data-problem])]:text-destructive",
+});
 
 // The focus of a date field is its part: the fill that shows which one has it is always there. With
 // `focusRing` the box takes the ring color on its edge, with the soft halo, as an Input does.

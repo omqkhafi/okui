@@ -61,7 +61,8 @@ import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
-import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK, soften } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { GROUP_FOCUS, GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
@@ -139,11 +140,9 @@ const FILLED = [
   "has-[[data-slot=combobox-chip]]",
   "has-[[data-filled]]",
 ];
-const soften = (fill: string) => FILLED.map((selector) => `${selector}:${fill}`).join(" ");
 const VARIANT: Record<SelectVariant, string> = {
-  outline: "",
-  soft: `border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] ${soften("bg-muted")}`,
-  bare: `rounded-none border-transparent bg-transparent px-0 shadow-none hover:border-transparent hover:bg-transparent ${soften("bg-transparent")} has-[[aria-invalid=true],[data-invalid]]:text-destructive`,
+  ...fieldLook({ soft: soften(FILLED, "bg-muted") }),
+  bare: `${COMBOBOX_BARE} ${soften(FILLED, "bg-transparent")} has-[[aria-invalid=true],[data-invalid]]:text-destructive`,
 };
 
 type SelectState = {
@@ -216,14 +215,6 @@ const POPUP = [
   "group/popup ok-popup ok-text pointer-events-auto m-0 max-h-(--available-height) min-w-(--anchor-width) max-w-[calc(100vw-1rem)] rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover text-popover-foreground shadow-md whitespace-normal [--ok-edge:var(--border-strong,var(--border))]",
   "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-none",
 ].join(" ");
-
-// The popup follows the look of the field, and `variant` on `SelectContent` changes it. `soft` has no
-// edge and a filled surface; `bare` has no edge and no shadow, for a list that sits in a container.
-const POPUP_VARIANT: Record<SelectVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-secondary shadow-lg",
-  bare: "border-transparent shadow-none",
-};
 
 const ITEM_SIZE: Record<FieldSize, string> = {
   xs: "min-h-7 text-xs",
@@ -688,7 +679,7 @@ function SelectContent({
       data-variant={variant}
       className={cn(
         POPUP,
-        POPUP_VARIANT[variant],
+        POPUP_LOOK[variant],
         depth && LIT_EDGE[variant],
         listed ? "flex flex-col overflow-hidden p-0" : "overflow-y-auto overscroll-contain p-1",
         className as string | undefined,

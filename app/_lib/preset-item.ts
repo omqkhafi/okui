@@ -11,6 +11,7 @@
 //   variant, ring, depth  lib/okui/look.ts, the default every field falls back to (useFieldLook)
 //   base, accent       the theme items (or the generated theme, for a color of your own)
 // The color mode and the direction are not part of a preset: the printed steps only say where to set them.
+import { hasOwnDepth } from "@/lib/okui/look-maps";
 import { REGISTRY_NAME, REGISTRY_URL_TEMPLATE, SITE_URL } from "./site";
 import {
   DEFAULT_PRESET,
@@ -87,7 +88,7 @@ export function lookSource(
   depth: boolean | null = null,
 ): string {
   // Written only when it differs from what the variant has by itself.
-  const own = variant === "soft";
+  const own = hasOwnDepth(variant);
   const raised = (depth ?? own) === own ? "" : `\n  depth: ${depth},`;
   return `// SPDX-License-Identifier: Apache-2.0
 import type { FieldLook } from "@/hooks/okui/use-field-look";

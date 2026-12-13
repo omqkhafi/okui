@@ -29,6 +29,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
 import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 // Class names are written out in full: Tailwind finds classes by reading the source.
@@ -51,10 +52,10 @@ const cardVariants = cva(
         sm: "[--card-spacing:1rem]",
       },
       variant: {
-        default: "border-border bg-card",
+        default: SURFACE_LOOK.outline,
         muted: "border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
-        soft: "border-transparent bg-card",
-        bare: "border-transparent bg-transparent shadow-none",
+        soft: SURFACE_LOOK.soft,
+        bare: SURFACE_LOOK.bare,
       },
       // Hover and press belong to a card the whole card answers to. The card is never focusable:
       // the control inside it is, and the card shows the ring while that control has keyboard focus.

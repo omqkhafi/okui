@@ -14,6 +14,7 @@ import { Loader } from "@/components/okui/loader";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { formatCountdown, groupSizes, shownCharacter } from "@/lib/okui/code";
+import { TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 type CodeSize = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
@@ -112,8 +113,7 @@ const HALO = [
 // The same three looks as an Input, drawn on each box. `soft` is a fill with no edge, and the edge
 // comes back when the code is invalid. `bare` keeps only a line under each character.
 const SLOT_VARIANT: Record<FieldVariant, string> = {
-  outline: "",
-  soft: "border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted",
+  ...TEXT_FIELD_LOOK,
   bare: "rounded-none border-0 border-b bg-transparent hover:bg-transparent data-filled:bg-transparent",
 };
 // The box that glides to the focused slot follows: a line under the character for `bare`.

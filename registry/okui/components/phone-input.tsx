@@ -19,7 +19,8 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Input, type InputProps } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook, LIT_EDGE } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
@@ -147,9 +148,9 @@ const DIVIDER = (
 
 // The list follows the look of the field as the popup of a Select does: `outline` has an edge and a
 // shadow, `soft` has no edge and a filled surface, and `bare` has neither edge nor shadow.
-const POPUP_LOOK: Record<NonNullable<InputProps["variant"]>, string> = {
+const LIST_LOOK: Record<NonNullable<InputProps["variant"]>, string> = {
   outline: "border-(--ok-edge) bg-popover shadow-md",
-  soft: "border-transparent bg-secondary shadow-lg",
+  soft: POPUP_LOOK.soft,
   bare: "border-transparent bg-popover shadow-none",
 };
 
@@ -267,7 +268,7 @@ function CountryPicker({
           sideOffset={6}
           align="start"
           data-variant={variant}
-          className={`ok-popup ok-text pointer-events-auto m-0 flex max-h-(--available-height) w-(--anchor-width) min-w-64 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-(--ok-radius-surface) border p-0 text-popover-foreground whitespace-normal [--ok-edge:var(--border-strong,var(--border))] ${POPUP_LOOK[variant]} ${depth ? LIT_EDGE[variant] : ""}`}
+          className={`ok-popup ok-text pointer-events-auto m-0 flex max-h-(--available-height) w-(--anchor-width) min-w-64 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-(--ok-radius-surface) border p-0 text-popover-foreground whitespace-normal [--ok-edge:var(--border-strong,var(--border))] ${LIST_LOOK[variant]} ${depth ? LIT_EDGE[variant] : ""}`}
         >
           <div className={SEARCH_ROW}>
             <Icon icon={SearchIcon} />

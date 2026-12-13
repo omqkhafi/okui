@@ -236,11 +236,12 @@ describe("Select looks", () => {
 });
 
 describe("Select popup looks", () => {
+  const maps = readFileSync("registry/okui/lib/look-maps.ts", "utf8");
   test("the popup is written with the look it follows, in the source", () => {
-    expect(source).toContain("POPUP_VARIANT");
+    expect(source).toContain("POPUP_LOOK[variant]");
     expect(source).toContain("variant: own");
     expect(source).toContain("variant: inherited");
     expect(source).toContain("data-variant={variant}");
-    expect(source).toMatch(/soft: "border-transparent bg-secondary/);
+    expect(maps).toMatch(/soft: "border-transparent bg-secondary/);
   });
 });

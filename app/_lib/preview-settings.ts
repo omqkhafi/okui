@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useContext, useSyncExternalStore } from "react";
 
+import { DEFAULT_LOOK } from "@/lib/okui/look";
+
 import { lookCookie, parseLookCode } from "./look-cookie";
 import { ServerLookContext } from "./server-look-context";
 
@@ -73,7 +75,7 @@ export const DEFAULT_SETTINGS: PreviewSettings = {
   tint: null,
   color: null,
   variant: DEFAULT_LOOK_NAMES.variant,
-  ring: false,
+  ring: DEFAULT_LOOK.focusRing,
   depth: null,
 };
 
