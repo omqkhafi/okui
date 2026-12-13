@@ -35,7 +35,13 @@ import * as React from "react";
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { BOX_LOOK, CONTROL_DEPTH } from "@/lib/okui/look-maps";
+import {
+  BOX_DEPTH,
+  BOX_LOOK,
+  CONTROL_DEPTH,
+  CONTROL_FOCUS,
+  CONTROL_FOCUS_EDGED,
+} from "@/lib/okui/look-maps";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -49,7 +55,7 @@ const HIT = "pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-
 // space and a joined group draws it the same in both directions.
 const toggleVariants = cva(
   [
-    "group/toggle ok-press ok-hover ok-nudge ok-text ok-focus-ring relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap",
+    "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap",
     "rounded-[var(--ok-radius-self,var(--ok-radius-control))] border border-transparent bg-clip-padding text-sm font-medium outline-transparent",
     "[--ok-edge:var(--border-strong,var(--border))]",
     "transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
@@ -166,6 +172,12 @@ function Toggle({
         // with `soft` a muted fill and no edge, with `bare` no box. The pressed state is the
         // accent fill and the inset ring, which the look does not touch.
         resolved === "outline" && BOX_LOOK[look],
+        resolved === "outline" && depth && BOX_DEPTH[look],
+        // The keyboard focus is the look's, as on a field and a Button: a toggle with an edge
+        // strengthens it, any other draws the mark off its surface.
+        resolved === "outline" || resolved === "soft"
+          ? CONTROL_FOCUS_EDGED[look]
+          : CONTROL_FOCUS[look],
         className,
       )}
       onPressedChange={handlePressedChange}

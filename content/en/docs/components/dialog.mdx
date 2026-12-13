@@ -64,23 +64,25 @@ Dialog is built on the UI SDK Dialog, and its `alert` form on the UI SDK Alert D
 
 <PropsTable>
 
-| Prop                   | Type                                       | Default    | Description                                                                                                             |
-| ---------------------- | ------------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `open`                 | `boolean`                                  | none       | Controls it.                                                                                                            |
-| `defaultOpen`          | `boolean`                                  | `false`    | Starts it open. Focus moves in once it is on the page.                                                                  |
-| `onOpenChange`         | `(open, details) => void`                  | none       | `details.reason` says why, `details.returnValue` carries what closed it, and `details.cancel()` stops it.               |
-| `onOpenChangeComplete` | `(open) => void`                           | none       | Runs once it has finished opening or closing, after the animation.                                                      |
-| `modal`                | `boolean \| "trap-focus"`                  | `true`     | `true` makes the page inert and locks scrolling, `"trap-focus"` only keeps Tab inside, `false` puts it beside the page. |
-| `closeOnOutsidePress`  | `boolean`                                  | see below  | Whether a press outside, such as on the dim, closes it. It is on for a modal dialog and off for a non-modal one.        |
-| `dismissible`          | `boolean`                                  | `true`     | Whether Escape, an outside press and Back can close it. A Close part, the trigger and the controller always can.        |
-| `onDismissAttempt`     | `({ reason, event }) => void`              | none       | Runs when a dismissal was refused. Ask "Discard changes?" here.                                                         |
-| `presentation`         | `"dialog" \| "sheet" \| "auto"`            | `"dialog"` | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens, each time it opens.                  |
-| `persistentElements`   | `(string \| Element)[] \| () => Element[]` | none       | Elements that stay usable while a modal dialog makes the page inert, such as a chat launcher.                           |
-| `pendingAnnouncement`  | `string`                                   | "Loading"  | What a screen reader hears once a Close part's action has run for a second. It is in the page's language.               |
-| `onPayloadChange`      | `(payload, details) => void`               | none       | Runs when a trigger with another payload takes over an open dialog.                                                     |
-| `alert`                | `boolean`                                  | `false`    | Makes it an alert dialog: a question that must be answered. See [Alert dialog](#alert).                                 |
-| `controller`           | `DialogController`                         | none       | Opens, closes and inspects it from anywhere, and connects triggers outside it.                                          |
-| `container`            | `Element \| DocumentFragment \| null`      | in place   | Renders it into this element instead, such as a shadow root.                                                            |
+| Prop                   | Type                                       | Default          | Description                                                                                                                                         |
+| ---------------------- | ------------------------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `open`                 | `boolean`                                  | none             | Controls it.                                                                                                                                        |
+| `defaultOpen`          | `boolean`                                  | `false`          | Starts it open. Focus moves in once it is on the page.                                                                                              |
+| `onOpenChange`         | `(open, details) => void`                  | none             | `details.reason` says why, `details.returnValue` carries what closed it, and `details.cancel()` stops it.                                           |
+| `onOpenChangeComplete` | `(open) => void`                           | none             | Runs once it has finished opening or closing, after the animation.                                                                                  |
+| `modal`                | `boolean \| "trap-focus"`                  | `true`           | `true` makes the page inert and locks scrolling, `"trap-focus"` only keeps Tab inside, `false` puts it beside the page.                             |
+| `closeOnOutsidePress`  | `boolean`                                  | see below        | Whether a press outside, such as on the dim, closes it. It is on for a modal dialog and off for a non-modal one.                                    |
+| `dismissible`          | `boolean`                                  | `true`           | Whether Escape, an outside press and Back can close it. A Close part, the trigger and the controller always can.                                    |
+| `onDismissAttempt`     | `({ reason, event }) => void`              | none             | Runs when a dismissal was refused. Ask "Discard changes?" here.                                                                                     |
+| `presentation`         | `"dialog" \| "sheet" \| "auto"`            | `"dialog"`       | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens, each time it opens.                                              |
+| `persistentElements`   | `(string \| Element)[] \| () => Element[]` | none             | Elements that stay usable while a modal dialog makes the page inert, such as a chat launcher.                                                       |
+| `pendingAnnouncement`  | `string`                                   | "Loading"        | What a screen reader hears once a Close part's action has run for a second. It is in the page's language.                                           |
+| `onPayloadChange`      | `(payload, details) => void`               | none             | Runs when a trigger with another payload takes over an open dialog.                                                                                 |
+| `alert`                | `boolean`                                  | `false`          | Makes it an alert dialog: a question that must be answered. See [Alert dialog](#alert).                                                             |
+| `controller`           | `DialogController`                         | none             | Opens, closes and inspects it from anywhere, and connects triggers outside it.                                                                      |
+| `container`            | `Element \| DocumentFragment \| null`      | in place         | Renders it into this element instead, such as a shadow root.                                                                                        |
+| `look`                 | `"outline" \| "soft" \| "bare"`            | the page's       | The look of this dialog and its panel, over the page's. What is inside keeps the look it has. Left out, it follows the nearest `FieldLookProvider`. |
+| `depth`                | `boolean`                                  | follows the look | Whether this dialog has depth: the lit edge. Only `soft` has it unless you say so.                                                                  |
 
 </PropsTable>
 

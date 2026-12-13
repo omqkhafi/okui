@@ -25,7 +25,7 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
@@ -57,8 +57,25 @@ function useHoverPreviewWarning(active: boolean) {
   }, [active]);
 }
 
-type PressProps = React.ComponentProps<typeof PopoverPrimitive> & { trigger?: "press" };
-type HoverProps = React.ComponentProps<typeof HoverCardPrimitive> & { trigger: "hover" };
+/** The look and the depth one popup takes for itself, over the look around it. */
+type OwnLookProps = {
+  /**
+   * The look this popover draws: `outline`, `soft` or `bare`. Left out, it is the look of the nearest
+   * `FieldLookProvider`, then the project's default. It sets this one only: what is inside keeps
+   * the look it has.
+   */
+  look?: FieldVariant;
+  /** Whether this popover has depth: the lit edge. Left out, only the `soft` look has it. */
+  depth?: boolean;
+};
+
+// What the root says about its own look, read by the panel it opens (a portal keeps React context).
+const OwnLookContext = React.createContext<OwnLookProps>({});
+
+type PressProps = React.ComponentProps<typeof PopoverPrimitive> &
+  OwnLookProps & { trigger?: "press" };
+type HoverProps = React.ComponentProps<typeof HoverCardPrimitive> &
+  OwnLookProps & { trigger: "hover" };
 type PopoverProps = PressProps | HoverProps;
 
 /**
@@ -72,7 +89,7 @@ type PopoverProps = PressProps | HoverProps;
  * link or keyboard focus stays on it, while the link still works as a link. It is not a dialog, so
  * it has no Close part, shortcut, modal, sheet or focus handling of its own.
  */
-function Popover({ trigger = "press", ...props }: PopoverProps) {
+function Popover({ trigger = "press", look, depth, ...props }: PopoverProps) {
   // A popover a person opens or closes reports it to the feedback seam. A hover card does not:
   // resting the pointer on a link is not something to answer with a sound.
   const onOpenChange = useOpenFeedback(
@@ -80,18 +97,21 @@ function Popover({ trigger = "press", ...props }: PopoverProps) {
   );
   const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
   const value = React.useMemo(() => ({ anchor, setAnchor }), [anchor]);
+  const own = React.useMemo(() => ({ look, depth }), [look, depth]);
   return (
     <AnchorContext.Provider value={value}>
-      <ModeContext.Provider value={trigger}>
-        {trigger === "hover" ? (
-          <HoverCardPrimitive {...(props as React.ComponentProps<typeof HoverCardPrimitive>)} />
-        ) : (
-          <PopoverPrimitive
-            {...(props as React.ComponentProps<typeof PopoverPrimitive>)}
-            onOpenChange={onOpenChange as never}
-          />
-        )}
-      </ModeContext.Provider>
+      <OwnLookContext.Provider value={own}>
+        <ModeContext.Provider value={trigger}>
+          {trigger === "hover" ? (
+            <HoverCardPrimitive {...(props as React.ComponentProps<typeof HoverCardPrimitive>)} />
+          ) : (
+            <PopoverPrimitive
+              {...(props as React.ComponentProps<typeof PopoverPrimitive>)}
+              onOpenChange={onOpenChange as never}
+            />
+          )}
+        </ModeContext.Provider>
+      </OwnLookContext.Provider>
     </AnchorContext.Provider>
   );
 }
@@ -212,7 +232,8 @@ function PopoverContent<Payload = unknown>({
     </>
   );
 
-  const { variant, depth } = useFieldLook({});
+  const own = React.useContext(OwnLookContext);
+  const { variant, depth } = useFieldLook({ variant: own.look, depth: own.depth });
   const classes = cn(
     POPUP,
     POPUP_EDGE[variant],

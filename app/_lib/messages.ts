@@ -126,6 +126,11 @@ const en = {
   fields: "Fields",
   variant: "Variant",
   variants: { outline: "Outline", soft: "Soft", bare: "Bare" },
+  variantNotes: {
+    outline: "Outline is the traditional border style.",
+    soft: "Soft is restrained depth and realistic surfaces.",
+    bare: "Bare is the closest to unstyled.",
+  },
   focusRing: "Focus halo",
   depth: "Depth",
   depthOn: "On",
@@ -508,6 +513,11 @@ const ar: SiteMessages = {
   fields: "الحقول",
   variant: "النوع",
   variants: { outline: "مخطّط", soft: "ناعم", bare: "مجرّد" },
+  variantNotes: {
+    outline: "المخطّط هو نمط الحدود التقليدي.",
+    soft: "الناعم عمق متّزن وأسطح واقعية.",
+    bare: "المجرّد أقرب ما يكون إلى بلا تنسيق.",
+  },
   focusRing: "هالة التركيز",
   depth: "العمق",
   depthOn: "مفعّل",

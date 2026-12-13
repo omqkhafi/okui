@@ -109,7 +109,13 @@ describe("variant and size mapping", () => {
   test("press, hover and focus come from the CSS utilities; the link is plain text", () => {
     for (const variant of VARIANTS) {
       const classes = buttonVariants({ variant }).split(" ");
-      expect(classes).toContain("ok-focus-ring");
+      // The keyboard focus is the look's: an outline button strengthens its edge, any other draws a mark.
+      expect(classes).toContain(
+        variant === "outline"
+          ? "focus-visible:border-(--ok-mark)!"
+          : "focus-visible:outline-(--ok-mark)",
+      );
+      expect(classes).not.toContain("ok-focus-ring");
       expect(classes.includes("ok-press")).toBe(variant !== "link");
       expect(classes.includes("ok-hover")).toBe(variant !== "link");
     }

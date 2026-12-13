@@ -37,14 +37,16 @@ test.describe("looks page", () => {
   });
 });
 
-// Decision D82: every text field shows a mark when it takes the keyboard focus, in all three looks,
+// Decision D82: every text field, and every control beside it, shows a mark when it takes the keyboard focus, in all three looks,
 // whether or not `focusRing` is on. The mark must change something a person can see (an edge, an
 // outline, an inset line or a fill) and differ from the unfocused field by 3:1 (WCAG 1.4.11). The
 // numbers are the same ones `bun run looks:audit` prints.
-test.describe("keyboard focus mark of the text fields", () => {
+test.describe("keyboard focus mark of the fields and controls", () => {
   for (const theme of ["light", "dark"] as const) {
     for (const dir of ["ltr", "rtl"] as const) {
-      test(`every text field in every look shows it (${theme}, ${dir})`, async ({ page }) => {
+      test(`every field and control in every look shows it (${theme}, ${dir})`, async ({
+        page,
+      }) => {
         test.setTimeout(180_000);
         await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
         await open(page, "/lab/looks");

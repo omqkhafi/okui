@@ -44,7 +44,13 @@ import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE, POPUP_LOOK, SECONDARY_LOOK } from "@/lib/okui/look-maps";
+import {
+  CONTROL_FOCUS,
+  CONTROL_FOCUS_INSET,
+  LIT_EDGE,
+  POPUP_LOOK,
+  SECONDARY_LOOK,
+} from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   useActionFeedback,
@@ -181,7 +187,7 @@ function Menu({
 // A trigger in a bar is a menu item of the bar: a flat button that fills while its menu is open.
 // The row's corner is the bar's minus the bar's 0.25rem padding.
 const BAR_TRIGGER =
-  "ok-text inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[calc(var(--ok-radius-surface)-0.25rem)] px-3 text-sm font-medium whitespace-nowrap text-foreground outline-none select-none ok-focus-ring hover:bg-accent hover:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground aria-disabled:opacity-50 group-data-[orientation=vertical]/bar:justify-start [&_svg]:size-4 [&_svg]:shrink-0";
+  "ok-text inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[calc(var(--ok-radius-surface)-0.25rem)] px-3 text-sm font-medium whitespace-nowrap text-foreground outline-transparent select-none hover:bg-accent hover:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground aria-disabled:opacity-50 group-data-[orientation=vertical]/bar:justify-start [&_svg]:size-4 [&_svg]:shrink-0";
 
 type MenuTriggerProps = Omit<React.ComponentProps<typeof MenuTriggerPrimitive>, "className"> & {
   className?: string;
@@ -194,7 +200,12 @@ type MenuTriggerProps = Omit<React.ComponentProps<typeof MenuTriggerPrimitive>, 
  */
 function MenuTrigger({ className, ...props }: MenuTriggerProps) {
   const bar = React.useContext(BarContext);
-  return <MenuTriggerPrimitive {...props} className={cn(bar && BAR_TRIGGER, className)} />;
+  return (
+    <MenuTriggerPrimitive
+      {...props}
+      className={cn(bar && [BAR_TRIGGER, CONTROL_FOCUS_INSET[bar.variant]], className)}
+    />
+  );
 }
 
 type MenuContextTriggerProps = Omit<
@@ -718,13 +729,13 @@ const NAV_GLIDE_HOST = "group/glide relative motion-safe:[--nav-row-hover:transp
 
 // Keyboard focus on a trigger or a link is always drawn, in the text color and not the muted --ring:
 // `focusRing` is the opt-in of text fields, whose own edge already shows focus, and these are buttons
-// with a flat fill, so the ring is their only sign. It is the `ok-focus-ring` outline with its
+// with a flat fill, so the mark is their only sign. It is the mark of the look (`CONTROL_FOCUS`) with its
 // color set to --foreground (the system Highlight in forced colors), which is at least 3:1 on the
 // page and on every fill, and a row in a panel draws it inside its edge so the panel does not clip it.
 // What a trigger or a top-level link looks like: a flat button of the bar that fills while hovered
 // or open. Inside a panel (a nested menu) it is a row of that panel instead.
 const NAV_ITEM = [
-  "ok-text group/trigger inline-flex shrink-0 items-center gap-1.5 text-sm font-medium whitespace-nowrap text-foreground no-underline outline-none select-none ok-focus-ring [--ok-ring-color:var(--foreground)] forced-colors:[--ok-ring-color:Highlight]",
+  "ok-text group/trigger inline-flex shrink-0 items-center gap-1.5 text-sm font-medium whitespace-nowrap text-foreground no-underline outline-transparent select-none [--ok-ring-color:var(--foreground)] forced-colors:[--ok-ring-color:Highlight]",
   "hover:bg-accent hover:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground data-current:bg-accent data-current:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
   "[&_svg]:size-4 [&_svg]:shrink-0",
 ].join(" ");
@@ -733,13 +744,13 @@ const NAV_ITEM_BAR =
   "h-9 rounded-(--ok-radius-control) px-3 group-data-[orientation=vertical]/list:flex-1 group-data-[orientation=vertical]/list:justify-between";
 
 const NAV_ITEM_ROW = [
-  "relative min-h-8 flex-1 justify-between rounded-(--ok-row-radius) px-2.5 py-1.5 [--ok-ring-offset:-3px]",
+  "relative min-h-8 flex-1 justify-between rounded-(--ok-row-radius) px-2.5 py-1.5",
   "hover:bg-[var(--nav-row-hover,var(--nav-hl))] hover:text-foreground focus-visible:bg-[var(--nav-row-hover,var(--nav-hl))] data-open:bg-(--nav-hl) data-open:text-foreground",
 ].join(" ");
 
 // A link in a panel: a row with a title and, under it, a hint. A link with an icon puts it first.
 const NAV_LINK = [
-  "ok-text flex items-center gap-2 rounded-(--ok-row-radius) px-2.5 py-2 text-sm leading-snug font-medium text-popover-foreground no-underline outline-none select-none ok-focus-ring [--ok-ring-color:var(--foreground)] [--ok-ring-offset:-3px] forced-colors:[--ok-ring-color:Highlight]",
+  "ok-text flex items-center gap-2 rounded-(--ok-row-radius) px-2.5 py-2 text-sm leading-snug font-medium text-popover-foreground no-underline outline-transparent select-none [--ok-ring-color:var(--foreground)] forced-colors:[--ok-ring-color:Highlight]",
   "relative hover:bg-[var(--nav-row-hover,var(--nav-hl))] focus-visible:bg-[var(--nav-row-hover,var(--nav-hl))] data-current:bg-[color-mix(in_oklab,var(--nav-hl)_55%,transparent)]",
   "[&:has([data-slot=hint])]:flex-col [&:has([data-slot=hint])]:items-start [&:has([data-slot=hint])]:gap-0.5",
   "group-data-has-icons/panel:[&:not([data-has-icon])]:ps-(--ok-menu-inset)",
@@ -927,6 +938,7 @@ function NavigationMenuTrigger({
 }: NavigationMenuTriggerProps) {
   const nav = React.useContext(NavContext);
   const inPanel = React.useContext(PanelContext);
+  const look = nav?.variant ?? "outline";
   const vertical = nav?.orientation === "vertical";
   const arrow = chevron ? (
     <Icon
@@ -942,7 +954,12 @@ function NavigationMenuTrigger({
     <NavigationMenuTriggerPrimitive
       {...(inPanel ? { "data-glide-row": "" } : {})}
       {...props}
-      className={cn(NAV_ITEM, inPanel ? NAV_ITEM_ROW : NAV_ITEM_BAR, className)}
+      className={cn(
+        NAV_ITEM,
+        inPanel ? NAV_ITEM_ROW : NAV_ITEM_BAR,
+        inPanel ? CONTROL_FOCUS_INSET[look] : CONTROL_FOCUS[look],
+        className,
+      )}
     >
       {around(children, undefined, arrow)}
     </NavigationMenuTriggerPrimitive>
@@ -1135,12 +1152,15 @@ type NavigationMenuLinkProps = Omit<
 function NavigationMenuLink({ className, ...props }: NavigationMenuLinkProps) {
   const nav = React.useContext(NavContext);
   const inPanel = React.useContext(PanelContext);
+  const look = nav?.variant ?? "outline";
   return (
     <NavigationMenuLinkPrimitive
       {...(inPanel ? { "data-glide-row": "" } : {})}
       {...props}
       className={cn(
-        inPanel ? NAV_LINK : cn(NAV_ITEM, NAV_ITEM_BAR),
+        inPanel
+          ? [NAV_LINK, CONTROL_FOCUS_INSET[look]]
+          : [NAV_ITEM, NAV_ITEM_BAR, CONTROL_FOCUS[look]],
         nav?.orientation === "vertical" && !inPanel && "flex-1",
         className,
       )}

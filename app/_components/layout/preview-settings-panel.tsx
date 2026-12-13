@@ -283,6 +283,13 @@ export default function PreviewSettingsPanel({
             glyph: fieldGlyph(variant),
           }))}
         />
+        <p className="settings-note">
+          {FIELD_VARIANTS.map((variant) => (
+            <span key={variant} className="block">
+              {m.variantNotes[variant]}
+            </span>
+          ))}
+        </p>
 
         <Cards<"on" | "off">
           legend={m.depth}

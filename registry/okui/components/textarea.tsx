@@ -99,7 +99,7 @@ function Textarea({
       autoResize={autoResize}
       className={cn(
         CONTROL_SURFACE,
-        "ok-focus-field block min-w-0 overflow-y-auto px-2.5 py-1.5",
+        "block min-w-0 overflow-y-auto px-2.5 py-1.5",
         fullWidth ? "w-full" : "w-80",
         "text-base placeholder:text-muted-foreground md:text-sm",
         SIZE[size],

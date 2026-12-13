@@ -415,7 +415,7 @@ function fieldClass({
 }: FieldLook) {
   return cn(
     CONTROL_SURFACE,
-    "ok-focus-field min-w-0 px-2.5",
+    "min-w-0 px-2.5",
     fullWidth ? "w-full" : "w-80",
     TEXT,
     FILE,

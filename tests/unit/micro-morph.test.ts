@@ -140,7 +140,7 @@ describe("the new tokens", () => {
   test("the flash and the morph are written along the line, with no side of the screen", () => {
     const css = read("registry/okui/styles/foundation.css");
     const start = css.indexOf("@utility ok-flash");
-    const block = css.slice(start, css.indexOf("The focus of a text control is quiet", start));
+    const block = css.slice(start, css.indexOf("@utility ok-popup", start));
     expect(block).not.toMatch(/translateX|\bleft\b|\bright\b|margin-left|margin-right/);
     expect(block).toContain("inline-size");
   });

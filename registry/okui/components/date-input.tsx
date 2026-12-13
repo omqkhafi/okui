@@ -43,7 +43,7 @@ import { cn } from "@/lib/utils";
 type Size = FieldSize;
 
 const SURFACE = [
-  "ok-text ok-shake ok-focus-ring-group relative inline-flex min-w-0 items-center gap-1 text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))]",
+  "ok-text ok-shake relative inline-flex min-w-0 items-center gap-1 text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))]",
   "border border-(--ok-edge) bg-input/30",
   "transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   "hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))]",

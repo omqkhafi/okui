@@ -26,15 +26,39 @@ export const SURFACE_LOOK: Record<FieldVariant, string> = {
   bare: "border-transparent bg-transparent shadow-none",
 };
 
-/** The depth of a raised surface. `bare` has no box, so nothing to raise. */
-export const SURFACE_DEPTH: Record<FieldVariant, string> = {
-  outline: "shadow-xs inset-shadow-lit-bordered",
-  soft: "shadow-md inset-shadow-lit",
-  bare: "",
-};
+// The depth of the `soft` look is one stack, written once in the foundation styles (`--ok-lit`,
+// `--ok-shadow-*`) and named here for each kind of thing. A component never
+// writes a shadow of its own for it: it reads one of these when its resolved look has depth.
+//
+//   raised     a control that has no border of its own: the contact shadow and the lit edge.
+//   surface    a card or a panel: the same stack, and a larger soft shadow under it in `soft`.
+//   floating   a popup: its drop shadow is its own, so only the lit edge is added (`LIT_EDGE`).
+//
+// A text field has none, in any look: `soft` is a tonal fill on the page, flat, and what lifts it is
+// the keyboard focus (see `FIELD_FOCUS`). Depth goes to what is raised: a control, a card, a popup.
 
 /** The depth of a raised control with no border of its own: a filled button, a thumb, a tile. */
 export const CONTROL_DEPTH = "shadow-xs inset-shadow-lit";
+
+/** The same stack for a control inside a border, where the lit edge is quieter. */
+export const CONTROL_DEPTH_BORDERED = "shadow-xs inset-shadow-lit-bordered";
+
+/**
+ * The depth of a control that is a box in the look it follows: an outline button, an outline
+ * toggle. `outline` has its edge, so the lit edge is the quiet one; `soft` has none; `bare` has no box.
+ */
+export const BOX_DEPTH: Record<FieldVariant, string> = {
+  outline: CONTROL_DEPTH_BORDERED,
+  soft: CONTROL_DEPTH,
+  bare: "",
+};
+
+/** The depth of a raised surface (a card, a calendar, a panel). `bare` has no box, so nothing to raise. */
+export const SURFACE_DEPTH: Record<FieldVariant, string> = {
+  outline: CONTROL_DEPTH_BORDERED,
+  soft: "shadow-md inset-shadow-lit",
+  bare: "",
+};
 
 /**
  * The lit edge alone, for what already has its shadow: a popup or a dialog keeps its drop shadow
@@ -106,72 +130,70 @@ export const TEXT_FIELD_LOOK = fieldLook({
 export const COMBOBOX_BARE =
   "rounded-none border-transparent bg-transparent px-0 shadow-none hover:border-transparent hover:bg-transparent";
 
-/**
- * What a text field does on focus without `focusRing`: no halo. Only the halo; the mark is
- * `FIELD_FOCUS`, which every field keeps. A soft field keeps no edge, except the red one of an
- * invalid field.
- */
-export const FIELD_QUIET_FOCUS: Record<FieldVariant, string> = {
-  outline: "focus-visible:outline-none!",
-  soft: "focus-visible:outline-none! [&:not([aria-invalid=true],[data-invalid])]:focus-visible:border-transparent!",
-  bare: "focus-visible:outline-none!",
-};
-
 /** What `focusRing` puts back on a bare field: a rounded box with its inline padding, so the text does not touch the halo. */
 export const FIELD_BARE_RING = "rounded-(--ok-radius-control) px-2.5";
 
-// The keyboard focus mark (decision D82: every text field shows one in all three looks, and
-// `focusRing` only adds the halo). The ring token is the same gray as the strong edge in the neutral theme
-// (`--ring` and `--border-strong` are both `oklch(0.58 0 0)` in light), so an edge that only "takes
-// the ring color" does not change at all. The mark is the ring color pulled a little toward the text
-// color: far enough from the edge to read at 3:1, and still red on an invalid field, whose ring
-// color is the destructive one.
-const MARK_COLOR = "[--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))]";
+// The keyboard focus mark of a text field (decisions D82 and the three looks): every look has one,
+// `focusRing` only adds the halo, and each look draws it in its own language.
+//
+//   outline  the edge made stronger. The same 1px border, a step darker: nothing is doubled.
+//   soft     no edge to strengthen, so the mark is depth: a thin ring set 2px off the surface (an
+//            outline outside the box, not a border) and the fill lifting a step toward the light.
+//   bare     the lightest line that passes 3:1: 1px under the text.
+//
+// The color is `--ok-mark`. `outline` takes the ring color pulled toward the text color, so a border
+// of it is clearly stronger than the strong edge it replaces; `soft` and `bare` take the ring color
+// as it is, which the theme keeps at 3:1 against the page, a card and a popup. On an invalid field
+// the ring color is the destructive one, so the mark is red. The halo of `focusRing` is the soft
+// 25% tint of the ring color: an outline around the edge in `outline`, a 2px ring that fills the
+// gap under the mark in `soft`, a box with its padding in `bare`.
+const MARK_STRONG = "[--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))]";
+const MARK_RING = "[--ok-mark:var(--ok-ring-color)]";
 
-/** What the mark of each look is: the edge made stronger, a thin edge on the fill, a line under the text. */
-type Mark = Record<FieldVariant, string>;
+const SELF_MARK_OUTLINE = "focus-visible:border-(--ok-mark)!";
+const SELF_HALO_OUTLINE =
+  "focus-visible:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] focus-visible:outline-offset-0";
+const SELF_MARK_SOFT =
+  "focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--ok-lit-glow)_var(--ok-lift-a))]";
+const SELF_HALO_SOFT =
+  "focus-visible:ring-2 focus-visible:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
+const SELF_MARK_BARE = "focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)]";
+const SELF_HALO_BARE =
+  "focus-visible:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] focus-visible:outline-offset-0";
+const WITHIN_MARK_OUTLINE =
+  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-mark)!";
+const WITHIN_HALO_OUTLINE =
+  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-0";
+const WITHIN_MARK_SOFT =
+  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--ok-lit-glow)_var(--ok-lift-a))]";
+const WITHIN_HALO_SOFT =
+  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:ring-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
+const WITHIN_MARK_BARE =
+  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:shadow-[inset_0_-1px_0_0_var(--ok-mark)]";
+const WITHIN_HALO_BARE =
+  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-ring-color) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-0";
+const PART_MARK_OUTLINE = "has-[[data-type]:focus-visible]:border-(--ok-mark)!";
+const PART_HALO_OUTLINE =
+  "has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[[data-type]:focus-visible]:outline-offset-0";
+const PART_MARK_SOFT =
+  "has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--ok-lit-glow)_var(--ok-lift-a))]";
+const PART_HALO_SOFT =
+  "has-[[data-type]:focus-visible]:ring-2 has-[[data-type]:focus-visible]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
+const PART_MARK_BARE = "has-[[data-type]:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)]";
+const PART_HALO_BARE =
+  "has-[[data-type]:focus-visible]:border-(--ok-ring-color) has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[[data-type]:focus-visible]:outline-offset-0";
 
-/**
- * The mark of a text field in each look, with no halo, for the field that is itself the focused
- * element (an Input, a Textarea, an editor). `outline` keeps its edge and doubles it with an inset
- * line of the same color, so nothing moves; `soft` has no edge, so it gets a thin one; `bare` has
- * no box, so it gets a line under the text. `focusRing` does not turn it off: it adds the halo.
- */
-const MARK_SELF: Mark = {
-  outline: `${MARK_COLOR} focus-visible:border-(--ok-mark)! focus-visible:inset-ring-1 focus-visible:inset-ring-(--ok-mark)`,
-  soft: `${MARK_COLOR} focus-visible:inset-ring-1 focus-visible:inset-ring-(--ok-mark)`,
-  bare: `${MARK_COLOR} focus-visible:shadow-[inset_0_-2px_0_0_var(--ok-mark)]`,
-};
-
-/** The same mark on a box that holds the focused control: a group, a Select, a Tag input. */
-const MARK_WITHIN: Mark = {
-  outline: `${MARK_COLOR} [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-mark)! [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:inset-ring-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:inset-ring-(--ok-mark)`,
-  soft: `${MARK_COLOR} [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:inset-ring-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:inset-ring-(--ok-mark)`,
-  bare: `${MARK_COLOR} [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:shadow-[inset_0_-2px_0_0_var(--ok-mark)]`,
-};
-
-/** The same mark on a box whose focus is one of its parts: the segments of a date field. */
-const MARK_PART: Mark = {
-  outline: `${MARK_COLOR} has-[[data-type]:focus-visible]:border-(--ok-mark)! has-[[data-type]:focus-visible]:inset-ring-1 has-[[data-type]:focus-visible]:inset-ring-(--ok-mark)`,
-  soft: `${MARK_COLOR} has-[[data-type]:focus-visible]:inset-ring-1 has-[[data-type]:focus-visible]:inset-ring-(--ok-mark)`,
-  bare: `${MARK_COLOR} has-[[data-type]:focus-visible]:shadow-[inset_0_-2px_0_0_var(--ok-mark)]`,
-};
-
-/** The soft halo `focusRing` adds around a box that holds the focused control. */
-const HALO_WITHIN =
-  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
-const HALO_PART =
-  "has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
-
-/** No halo on a box around a focused control (`ok-focus-ring-group` draws one for a text control). */
-const QUIET_WITHIN = "[&:has(:is(input,textarea):focus-visible)]:outline-none!";
-/** A look with no edge keeps it transparent on focus, unless the field is invalid. */
-const QUIET_WITHIN_EDGE =
-  "[&:has(:is(input,textarea):focus-visible):not(:has([aria-invalid=true],[data-invalid]))]:border-transparent!";
-/** The same for a field whose focus is a part. */
-const QUIET_PART = "has-[[data-type]:focus-visible]:outline-none!";
-const QUIET_PART_EDGE =
-  "[&:not([data-problem])]:has-[[data-type]:focus-visible]:border-transparent!";
+const EDITOR_MARK_OUTLINE = "has-[.ProseMirror:focus-visible]:border-(--ok-mark)!";
+const EDITOR_HALO_OUTLINE =
+  "has-[.ProseMirror:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[.ProseMirror:focus-visible]:outline-offset-0";
+const EDITOR_MARK_SOFT =
+  "has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--ok-lit-glow)_var(--ok-lift-a))]";
+const EDITOR_HALO_SOFT =
+  "has-[.ProseMirror:focus-visible]:ring-2 has-[.ProseMirror:focus-visible]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
+const EDITOR_MARK_BARE =
+  "has-[.ProseMirror:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)]";
+const EDITOR_HALO_BARE =
+  "has-[.ProseMirror:focus-visible]:border-(--ok-ring-color) has-[.ProseMirror:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[.ProseMirror:focus-visible]:outline-offset-0";
 
 const join = (...parts: string[]) => parts.filter(Boolean).join(" ");
 
@@ -182,72 +204,133 @@ type FocusMap = Record<FieldVariant, { quiet: string; ring: string }>;
  * the mark alone; `ring` is the mark and the soft halo, and gives a bare field a box to draw it on.
  * Read it as `FIELD_FOCUS.self[variant][focusRing ? "ring" : "quiet"]`.
  *
- * - `self`: the field is the focused element (an Input, a Textarea, a mention editor). The halo is
- *   the `ok-focus-field` utility, which the quiet map hides.
+ * - `self`: the field is the focused element (an Input, a Textarea, a mention editor).
  * - `within`: the field is a box around the focused control (a group, a Select, a Tag input, an
  *   Expanding search). The focused part is the text control or the trigger inside, so a clear
  *   button keeps its own ring.
  * - `part`: the focus is one part of the field (a segment of a date).
+ * - `editor`: the field holds a rich text editor, whose focus is its editable area.
  */
 export const FIELD_FOCUS = {
   self: {
-    outline: { quiet: join(MARK_SELF.outline, FIELD_QUIET_FOCUS.outline), ring: MARK_SELF.outline },
-    soft: { quiet: join(MARK_SELF.soft, FIELD_QUIET_FOCUS.soft), ring: MARK_SELF.soft },
+    outline: {
+      quiet: join(MARK_STRONG, SELF_MARK_OUTLINE),
+      ring: join(MARK_STRONG, SELF_MARK_OUTLINE, SELF_HALO_OUTLINE),
+    },
+    soft: {
+      quiet: join(MARK_RING, SELF_MARK_SOFT),
+      ring: join(MARK_RING, SELF_MARK_SOFT, SELF_HALO_SOFT),
+    },
     bare: {
-      quiet: join(MARK_SELF.bare, FIELD_QUIET_FOCUS.bare),
-      ring: join(MARK_SELF.bare, FIELD_BARE_RING),
+      quiet: join(MARK_RING, SELF_MARK_BARE),
+      ring: join(MARK_RING, SELF_MARK_BARE, FIELD_BARE_RING, SELF_HALO_BARE),
     },
   },
   within: {
     outline: {
-      quiet: join(MARK_WITHIN.outline, QUIET_WITHIN),
-      ring: join(MARK_WITHIN.outline, HALO_WITHIN),
+      quiet: join(MARK_STRONG, WITHIN_MARK_OUTLINE),
+      ring: join(MARK_STRONG, WITHIN_MARK_OUTLINE, WITHIN_HALO_OUTLINE),
     },
     soft: {
-      quiet: join(MARK_WITHIN.soft, QUIET_WITHIN, QUIET_WITHIN_EDGE),
-      ring: join(
-        MARK_WITHIN.soft,
-        "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-ring-color)",
-        HALO_WITHIN,
-      ),
+      quiet: join(MARK_RING, WITHIN_MARK_SOFT),
+      ring: join(MARK_RING, WITHIN_MARK_SOFT, WITHIN_HALO_SOFT),
     },
     bare: {
-      quiet: join(MARK_WITHIN.bare, QUIET_WITHIN, QUIET_WITHIN_EDGE),
-      ring: join(
-        MARK_WITHIN.bare,
-        FIELD_BARE_RING,
-        "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-ring-color)",
-        HALO_WITHIN,
-      ),
+      quiet: join(MARK_RING, WITHIN_MARK_BARE),
+      ring: join(MARK_RING, WITHIN_MARK_BARE, FIELD_BARE_RING, WITHIN_HALO_BARE),
+    },
+  },
+  editor: {
+    outline: {
+      quiet: join(MARK_STRONG, EDITOR_MARK_OUTLINE),
+      ring: join(MARK_STRONG, EDITOR_MARK_OUTLINE, EDITOR_HALO_OUTLINE),
+    },
+    soft: {
+      quiet: join(MARK_RING, EDITOR_MARK_SOFT),
+      ring: join(MARK_RING, EDITOR_MARK_SOFT, EDITOR_HALO_SOFT),
+    },
+    bare: {
+      quiet: join(MARK_RING, EDITOR_MARK_BARE),
+      ring: join(MARK_RING, EDITOR_MARK_BARE, FIELD_BARE_RING, EDITOR_HALO_BARE),
     },
   },
   part: {
     outline: {
-      quiet: join(MARK_PART.outline, QUIET_PART),
-      ring: join(MARK_PART.outline, HALO_PART),
+      quiet: join(MARK_STRONG, PART_MARK_OUTLINE),
+      ring: join(MARK_STRONG, PART_MARK_OUTLINE, PART_HALO_OUTLINE),
     },
     soft: {
-      quiet: join(MARK_PART.soft, QUIET_PART, QUIET_PART_EDGE),
-      ring: join(
-        MARK_PART.soft,
-        "has-[[data-type]:focus-visible]:border-(--ok-ring-color)",
-        HALO_PART,
-      ),
+      quiet: join(MARK_RING, PART_MARK_SOFT),
+      ring: join(MARK_RING, PART_MARK_SOFT, PART_HALO_SOFT),
     },
     bare: {
-      quiet: join(MARK_PART.bare, QUIET_PART, QUIET_PART_EDGE),
-      ring: join(
-        MARK_PART.bare,
-        FIELD_BARE_RING,
-        "has-[[data-type]:focus-visible]:border-(--ok-ring-color)",
-        HALO_PART,
-      ),
+      quiet: join(MARK_RING, PART_MARK_BARE),
+      ring: join(MARK_RING, PART_MARK_BARE, FIELD_BARE_RING, PART_HALO_BARE),
     },
   },
-} satisfies Record<"self" | "within" | "part", FocusMap>;
+} satisfies Record<"self" | "within" | "part" | "editor", FocusMap>;
 
-/** The mark of the box that slides to the focused slot of a Code input. It is always drawn. */
-export const FIELD_MARK_SLOT = `${MARK_COLOR} border-(--ok-mark)`;
+// ---- Controls: the keyboard focus of everything that is not a text field -----------------------
+
+/**
+ * The keyboard focus of a control (a button, a toggle, a switch, a check, a radio, a segmented item,
+ * a day, a menu bar item), in the language of the fields: the same color, and the same weight and
+ * offset in each look. A control always shows it; there is no `focusRing` for it.
+ *
+ * - `outline`: a 2px line in the strong mark color, 2px off the control. A control that has its
+ *   own edge takes `CONTROL_FOCUS_EDGED` instead, which strengthens the edge as a field does.
+ * - `soft`: a 1px ring in the ring color, 2px off the surface.
+ * - `bare`: a 1px line in the ring color, 1px off the control, the lightest that passes 3:1.
+ */
+export const CONTROL_FOCUS: Record<FieldVariant, string> = {
+  outline: `${MARK_STRONG} focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark)`,
+  soft: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark)`,
+  bare: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-(--ok-mark)`,
+};
+
+/**
+ * What a soft control does besides the ring while it has the keyboard focus: its surface lifts a
+ * step, the shadow one rung larger. The other looks draw the mark and nothing else.
+ */
+export const CONTROL_LIFT: Record<FieldVariant, string> = {
+  outline: "",
+  soft: "focus-visible:shadow-sm",
+  bare: "",
+};
+
+/** `CONTROL_FOCUS` for a control that has its own edge in the `outline` look: the edge gets stronger. */
+export const CONTROL_FOCUS_EDGED: Record<FieldVariant, string> = {
+  ...CONTROL_FOCUS,
+  outline: `${MARK_STRONG} focus-visible:border-(--ok-mark)! focus-visible:outline-none`,
+};
+
+/**
+ * `CONTROL_FOCUS` drawn inside the control, for one in a track or a panel that would cut a line
+ * outside it: a segmented item, a row of a navigation panel.
+ */
+export const CONTROL_FOCUS_INSET: Record<FieldVariant, string> = {
+  outline: `${MARK_STRONG} focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-(--ok-mark)`,
+  soft: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-(--ok-mark)`,
+  bare: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:-outline-offset-1 focus-visible:outline-(--ok-mark)`,
+};
+
+/** The same as `CONTROL_FOCUS`, for a card that shows it while the control inside it has the focus. */
+export const CARD_FOCUS: Record<FieldVariant, string> = {
+  outline: `${MARK_STRONG} has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-(--ok-mark)`,
+  soft: `${MARK_RING} has-focus-visible:outline-1 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-(--ok-mark)`,
+  bare: `${MARK_RING} has-focus-visible:outline-1 has-focus-visible:outline-solid has-focus-visible:outline-offset-1 has-focus-visible:outline-(--ok-mark)`,
+};
+
+/**
+ * The mark of the box that slides to the focused slot of a Code input, by look. It is always
+ * drawn, and it is the same mark as a field's: a 1px border in the strong color over the edge of
+ * the slot, a thin ring set 2px off a soft slot, a line under a bare one.
+ */
+export const FIELD_MARK_SLOT: Record<FieldVariant, string> = {
+  outline: `${MARK_STRONG} border border-(--ok-mark)`,
+  soft: `${MARK_RING} border-0 outline-1 outline-solid outline-offset-2 outline-(--ok-mark)`,
+  bare: `${MARK_RING} rounded-none border-0 border-b border-(--ok-mark)`,
+};
 
 // ---- Popups: the list of a select, a menu, a command ----------------------------------------------
 

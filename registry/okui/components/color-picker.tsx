@@ -486,7 +486,7 @@ function ColorPickerInput({
   ...props
 }: InputProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
     <ColorPickerInputPrimitive
       aria-label={messages.colorInput}
@@ -494,7 +494,10 @@ function ColorPickerInput({
       spellCheck={false}
       autoComplete="off"
       data-variant={variant}
-      className={cn(fieldClass({ size: "sm", variant, focusRing, fullWidth: true }), className)}
+      className={cn(
+        fieldClass({ size: "sm", variant, focusRing, fullWidth: true, depth }),
+        className,
+      )}
       {...props}
     />
   );
@@ -515,7 +518,7 @@ function ColorPickerChannelInput({
   ...props
 }: ChannelInputProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
     <ColorPickerChannelInputPrimitive
       channel={channel}
@@ -523,7 +526,7 @@ function ColorPickerChannelInput({
       dir="ltr"
       data-variant={variant}
       className={cn(
-        fieldClass({ size: "sm", variant, focusRing, fullWidth: true }),
+        fieldClass({ size: "sm", variant, focusRing, fullWidth: true, depth }),
         "px-1.5 text-center",
         className,
       )}

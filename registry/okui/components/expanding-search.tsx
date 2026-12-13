@@ -741,6 +741,7 @@ function ExpandingSearch({
                       ref={button}
                       type="button"
                       variant="ghost"
+                      look={variant}
                       size={look.button}
                       disabled={disabled}
                       aria-label={label}

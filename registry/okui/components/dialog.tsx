@@ -29,7 +29,7 @@ import * as React from "react";
 
 import { Button, buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
@@ -87,18 +87,34 @@ function useParts(): Parts {
 type DialogOptions = React.ComponentProps<typeof DialogPrimitive>;
 type AlertOptions = React.ComponentProps<typeof AlertDialogPrimitive>;
 
-type DialogProps = Omit<DialogOptions, "controller"> & {
+/** The look and the depth one dialog takes for itself, over the look around it. */
+type OwnLookProps = {
   /**
-   * Makes it an alert dialog, a question that must be answered before the page goes on, such as
-   * "Delete this project?". It has the `alertdialog` role, is always modal, ignores a press outside,
-   * never becomes a sheet and starts on its first Close part, the safe answer, so put it first.
-   * `modal`, `closeOnOutsidePress` and `presentation` do not apply to it, and its content is
-   * `size="sm"` unless told otherwise. Off by default.
+   * The look this dialog draws: `outline`, `soft` or `bare`. Left out, it is the look of the
+   * nearest `FieldLookProvider`, then the project's default. It sets this dialog only: the fields
+   * and buttons inside keep the look they have.
    */
-  alert?: boolean;
-  /** Opens, closes and inspects it from anywhere. `createDialogController()`, or for an alert dialog `createConfirm()` or `createAlertDialogController()`. */
-  controller?: DialogOptions["controller"] | AlertOptions["controller"];
+  look?: FieldVariant;
+  /** Whether this dialog has depth: the lit edge. Left out, only the `soft` look has it. */
+  depth?: boolean;
 };
+
+// What the root says about its own look, read by the panel it opens (a portal keeps React context).
+const OwnLookContext = React.createContext<OwnLookProps>({});
+
+type DialogProps = Omit<DialogOptions, "controller"> &
+  OwnLookProps & {
+    /**
+     * Makes it an alert dialog, a question that must be answered before the page goes on, such as
+     * "Delete this project?". It has the `alertdialog` role, is always modal, ignores a press outside,
+     * never becomes a sheet and starts on its first Close part, the safe answer, so put it first.
+     * `modal`, `closeOnOutsidePress` and `presentation` do not apply to it, and its content is
+     * `size="sm"` unless told otherwise. Off by default.
+     */
+    alert?: boolean;
+    /** Opens, closes and inspects it from anywhere. `createDialogController()`, or for an alert dialog `createConfirm()` or `createAlertDialogController()`. */
+    controller?: DialogOptions["controller"] | AlertOptions["controller"];
+  };
 
 /**
  * A task in its own space over the page. Put a `DialogTrigger` and a `DialogContent` in it.
@@ -107,8 +123,9 @@ type DialogProps = Omit<DialogOptions, "controller"> & {
  * `dismissible` or `closeOnOutsidePress` says otherwise. `presentation="auto"` turns it into a
  * sheet on a small touch screen, and `"sheet"` always does. `alert` turns it into an alert dialog.
  */
-function Dialog(props: DialogProps) {
+function Dialog({ look, depth, ...props }: DialogProps) {
   const messages = useMessages();
+  const own = React.useMemo(() => ({ look, depth }), [look, depth]);
   // A dialog a person opens or closes reports it to the feedback seam, for sound and haptics.
   const onOpenChange = useOpenFeedback(props.onOpenChange as never);
   const alert = props.alert ?? false;
@@ -132,26 +149,30 @@ function Dialog(props: DialogProps) {
       ...rest
     } = props;
     return (
-      <ModeContext.Provider value={mode}>
-        <AlertDialogPrimitive
-          {...(rest as AlertOptions)}
-          onOpenChange={onOpenChange as never}
-          pendingAnnouncement={announcement}
-        />
-      </ModeContext.Provider>
+      <OwnLookContext.Provider value={own}>
+        <ModeContext.Provider value={mode}>
+          <AlertDialogPrimitive
+            {...(rest as AlertOptions)}
+            onOpenChange={onOpenChange as never}
+            pendingAnnouncement={announcement}
+          />
+        </ModeContext.Provider>
+      </OwnLookContext.Provider>
     );
   }
 
   const { alert: _alert, modal: _modal, pendingAnnouncement: _pending, ...rest } = props;
   return (
-    <ModeContext.Provider value={mode}>
-      <DialogPrimitive
-        {...(rest as DialogOptions)}
-        onOpenChange={onOpenChange as never}
-        modal={modal}
-        pendingAnnouncement={announcement}
-      />
-    </ModeContext.Provider>
+    <OwnLookContext.Provider value={own}>
+      <ModeContext.Provider value={mode}>
+        <DialogPrimitive
+          {...(rest as DialogOptions)}
+          onOpenChange={onOpenChange as never}
+          modal={modal}
+          pendingAnnouncement={announcement}
+        />
+      </ModeContext.Provider>
+    </OwnLookContext.Provider>
   );
 }
 
@@ -240,7 +261,8 @@ function DialogContent<Payload = unknown>({
   const { modal, alert } = React.useContext(ModeContext);
   const { Backdrop, Content, Close } = useParts();
   const messages = useMessages();
-  const { variant, depth } = useFieldLook({});
+  const own = React.useContext(OwnLookContext);
+  const { variant, depth } = useFieldLook({ variant: own.look, depth: own.depth });
   const dim = overlay ?? modal === true;
   const width = size ?? (alert ? "sm" : "default");
 

@@ -100,8 +100,7 @@ describe("every field has the same variant and focusRing options", () => {
     });
     test(`${name}: focusRing changes it, and a variant keeps working with it`, () => {
       expect(html(render({ focusRing: true }))).not.toBe(html(render({})));
-      // Input and Textarea take the halo from the shared `ok-focus-field` utility, the rest write
-      // it out: either way the quiet-focus class that hides it must be gone.
+      // The halo is written out by the look's map: the class that hides it must be gone.
       expect(html(render({ focusRing: true, variant: "soft" }))).not.toContain(
         "focus-visible:outline-none!",
       );

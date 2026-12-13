@@ -61,23 +61,25 @@ Popover is built on the UI SDK Popover. The trigger is any element you give to `
 
 <PropsTable>
 
-| Prop                   | Type                                  | Default     | Description                                                                                                  |
-| ---------------------- | ------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------ |
-| `open`                 | `boolean`                             | none        | Controls it.                                                                                                 |
-| `defaultOpen`          | `boolean`                             | `false`     | Starts it open.                                                                                              |
-| `onOpenChange`         | `(open, details) => void`             | none        | `details.reason` says why, and `details.cancel()` stops it.                                                  |
-| `onOpenChangeComplete` | `(open) => void`                      | none        | Runs once it has finished opening or closing, after the animation.                                           |
-| `modal`                | `boolean \| "trap-focus"`             | `false`     | `true` makes the page inert and locks scrolling, `"trap-focus"` only keeps Tab inside, `false` does neither. |
-| `trigger`              | `"press" \| "hover"`                  | `"press"`   | `"hover"` makes it a [Hover Card](#hover-card): a preview of a link, opened by hover and keyboard focus.     |
-| `openOnHover`          | `boolean`                             | `false`     | Resting the pointer on the trigger opens it. Pressing it still does.                                         |
-| `delay`                | `number`                              | none        | Milliseconds the pointer rests before it opens, with `openOnHover`.                                          |
-| `closeDelay`           | `number`                              | none        | Milliseconds before it closes once the pointer has left the trigger and the panel, with `openOnHover`.       |
-| `presentation`         | `"popover" \| "sheet" \| "auto"`      | `"popover"` | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens.                           |
-| `dismissible`          | `boolean`                             | `true`      | Whether Escape, an outside press, focus leaving, Back and a swipe can close it.                              |
-| `onDismissAttempt`     | `({ reason, event }) => void`         | none        | Runs when `dismissible` refused a dismissal made on purpose.                                                 |
-| `onPayloadChange`      | `(payload, details) => void`          | none        | Runs when a trigger with another payload takes over the open panel.                                          |
-| `controller`           | `PopoverController`                   | none        | Opens, closes and inspects it from anywhere, and connects triggers outside it.                               |
-| `container`            | `Element \| DocumentFragment \| null` | in place    | Renders the panel into this element instead.                                                                 |
+| Prop                   | Type                                  | Default          | Description                                                                                                                                          |
+| ---------------------- | ------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `open`                 | `boolean`                             | none             | Controls it.                                                                                                                                         |
+| `defaultOpen`          | `boolean`                             | `false`          | Starts it open.                                                                                                                                      |
+| `onOpenChange`         | `(open, details) => void`             | none             | `details.reason` says why, and `details.cancel()` stops it.                                                                                          |
+| `onOpenChangeComplete` | `(open) => void`                      | none             | Runs once it has finished opening or closing, after the animation.                                                                                   |
+| `modal`                | `boolean \| "trap-focus"`             | `false`          | `true` makes the page inert and locks scrolling, `"trap-focus"` only keeps Tab inside, `false` does neither.                                         |
+| `trigger`              | `"press" \| "hover"`                  | `"press"`        | `"hover"` makes it a [Hover Card](#hover-card): a preview of a link, opened by hover and keyboard focus.                                             |
+| `openOnHover`          | `boolean`                             | `false`          | Resting the pointer on the trigger opens it. Pressing it still does.                                                                                 |
+| `delay`                | `number`                              | none             | Milliseconds the pointer rests before it opens, with `openOnHover`.                                                                                  |
+| `closeDelay`           | `number`                              | none             | Milliseconds before it closes once the pointer has left the trigger and the panel, with `openOnHover`.                                               |
+| `presentation`         | `"popover" \| "sheet" \| "auto"`      | `"popover"`      | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens.                                                                   |
+| `dismissible`          | `boolean`                             | `true`           | Whether Escape, an outside press, focus leaving, Back and a swipe can close it.                                                                      |
+| `onDismissAttempt`     | `({ reason, event }) => void`         | none             | Runs when `dismissible` refused a dismissal made on purpose.                                                                                         |
+| `onPayloadChange`      | `(payload, details) => void`          | none             | Runs when a trigger with another payload takes over the open panel.                                                                                  |
+| `controller`           | `PopoverController`                   | none             | Opens, closes and inspects it from anywhere, and connects triggers outside it.                                                                       |
+| `container`            | `Element \| DocumentFragment \| null` | in place         | Renders the panel into this element instead.                                                                                                         |
+| `look`                 | `"outline" \| "soft" \| "bare"`       | the page's       | The look of this popover and its panel, over the page's. What is inside keeps the look it has. Left out, it follows the nearest `FieldLookProvider`. |
+| `depth`                | `boolean`                             | follows the look | Whether this popover has depth: the lit edge. Only `soft` has it unless you say so.                                                                  |
 
 </PropsTable>
 

@@ -87,6 +87,7 @@ import ExampleGroupSuffix from "./group-suffix.ar";
 import ExampleGroupTextareaFooter from "./group-textarea-footer.ar";
 import ExampleGroupTextareaHeader from "./group-textarea-header.ar";
 import ExampleInvalid from "./invalid.ar";
+import ExampleMixLooks from "./mix-looks.ar";
 import ExampleNumberCurrency from "./number-currency.ar";
 import ExampleNumberCurrencyUsd from "./number-currency-usd.ar";
 import ExampleNumberDecimals from "./number-decimals.ar";
@@ -290,6 +291,7 @@ export const examples = {
   "group-textarea-footer": ExampleGroupTextareaFooter,
   "group-textarea-header": ExampleGroupTextareaHeader,
   invalid: ExampleInvalid,
+  "mix-looks": ExampleMixLooks,
   "number-currency": ExampleNumberCurrency,
   "number-currency-usd": ExampleNumberCurrencyUsd,
   "number-decimals": ExampleNumberDecimals,

@@ -23,7 +23,7 @@ export const CONTROL_SURFACE = [
 
 /** The same states on a group, read from the control inside it. */
 export const GROUP_SURFACE = [
-  "ok-text ok-shake ok-focus-ring-group text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))]",
+  "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))]",
   "rounded-(--ok-radius-control) border border-(--ok-edge) bg-input/30",
   "transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   "hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))]",

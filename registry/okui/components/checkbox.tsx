@@ -34,8 +34,10 @@ import * as React from "react";
 
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { CHOICE_SIZE, CHOICE_SURFACE } from "@/lib/okui/choice";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
+import { CONTROL_FOCUS_EDGED } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 type Size = keyof typeof CHOICE_SIZE;
@@ -104,6 +106,7 @@ function Mark() {
  * from the group; with `parent` it stands for the whole group.
  */
 function Checkbox({ className, size, ref, onCheckedChange, ...props }: CheckboxProps) {
+  const { variant: look } = useFieldLook({});
   const emit = useFeedback();
   const blocked = useBlockedPress();
   const composed = useComposedRefs(ref, blocked);
@@ -123,6 +126,7 @@ function Checkbox({ className, size, ref, onCheckedChange, ...props }: CheckboxP
       data-size={size}
       className={cn(
         CHOICE_SURFACE,
+        CONTROL_FOCUS_EDGED[look],
         "rounded-(--ok-radius-check)",
         size && CHOICE_SIZE[size],
         className,
