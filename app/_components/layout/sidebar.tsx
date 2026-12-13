@@ -24,7 +24,9 @@ function pageOf(
     terms: [...new Set([page.title, entry.label])],
     // Drawn here, as an element, so the icon is the one the server knows (a directional icon flips).
     icon: icon ? <Icon icon={icon} size={16} className="sidebar-icon" /> : undefined,
-    status: status && status !== "stable" ? { id: status, label: m.status[status] } : undefined,
+    // Only `new` is worth a mark here: every page is `beta` for now, so a badge on each row said
+    // nothing. The page header still shows the status it has.
+    status: status === "new" ? { id: status, label: m.status[status] } : undefined,
     category: entry.category
       ? { id: entry.category, label: m.categories[entry.category] }
       : undefined,
