@@ -7,7 +7,8 @@ import type { FieldVariant } from "@/hooks/okui/use-field-look";
 // made in one place. This file holds no state and no React, so a server component can read it.
 //
 // Class names are written out in full: Tailwind finds classes by reading the source, so a name
-// built from pieces would never be generated. Whole classes may be joined with a space.
+// built from pieces would never be generated. Whole classes may be joined with a space. `soften`
+// is the one helper that builds names; it only restates a fill the box already has.
 
 /** Whether a look has depth when nothing says otherwise: only `soft` does. */
 export const hasOwnDepth = (variant: string): boolean => variant === "soft";

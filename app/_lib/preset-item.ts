@@ -11,7 +11,7 @@
 //   variant, ring, depth  lib/okui/look.ts, the default every field falls back to (useFieldLook)
 //   base, accent       the theme items (or the generated theme, for a color of your own)
 // The color mode and the direction are not part of a preset: the printed steps only say where to set them.
-import { hasOwnDepth } from "@/lib/okui/look-maps";
+import { hasOwnDepth } from "../../registry/okui/lib/look-maps";
 import { REGISTRY_NAME, REGISTRY_URL_TEMPLATE, SITE_URL } from "./site";
 import {
   DEFAULT_PRESET,

@@ -18,8 +18,8 @@
 // Version 2 adds depth. It is version 1 with `2` in front, and says that the depth is the opposite of
 // the variant's own (only soft has it). A look that keeps the variant's own depth is still written as
 // version 1, so no earlier code changes.
-import { DEFAULT_LOOK } from "@/lib/okui/look";
-import { hasOwnDepth } from "@/lib/okui/look-maps";
+import { DEFAULT_LOOK } from "../../registry/okui/lib/look";
+import { hasOwnDepth } from "../../registry/okui/lib/look-maps";
 import { SITE_URL } from "./site";
 
 export const PRESET_VERSION = 1;

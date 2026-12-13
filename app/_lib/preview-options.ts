@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // The fixed facts of the Preview settings, with no React in them, so the server can read them too
 // (the script that applies the stored look before first paint is built from them, preview-init.ts).
-import { DEFAULT_LOOK } from "@/lib/okui/look";
-import { hasOwnDepth } from "@/lib/okui/look-maps";
+// Relative, not `@/lib/okui/...`: proxy.ts reaches this file, and the install harness builds that
+// proxy.ts inside a host project, where `@` points at the host and not at the registry.
+import { DEFAULT_LOOK } from "../../registry/okui/lib/look";
+import { hasOwnDepth } from "../../registry/okui/lib/look-maps";
 
 /** The localStorage key of the settings. */
 export const PREVIEW_KEY = "ok-preview-settings";

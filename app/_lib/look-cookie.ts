@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { hasOwnDepth } from "@/lib/okui/look-maps";
+import { hasOwnDepth } from "../../registry/okui/lib/look-maps";
 import { DEFAULT_LOOK_NAMES, FIELD_VARIANTS } from "./preview-options";
 
 // The part of the stored look that changes what the server renders. Shape, radius and colors are CSS

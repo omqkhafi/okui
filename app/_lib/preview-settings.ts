@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useContext, useSyncExternalStore } from "react";
 
-import { DEFAULT_LOOK } from "@/lib/okui/look";
+import { DEFAULT_LOOK } from "../../registry/okui/lib/look";
 
 import { lookCookie, parseLookCode } from "./look-cookie";
 import { ServerLookContext } from "./server-look-context";
