@@ -1,5 +1,15 @@
 {
   "skills": {
+    "okui": {
+      "computedHash": "dad3756a0bd40e3981dfcb2a97066e42ff298c3233781df992f21fa172e3e667",
+      "source": "./skills",
+      "sourceType": "local"
+    },
+    "okui-component": {
+      "computedHash": "6294b86fc1856ccd4b26d732ed5032170d10eec5d2b76aa48163d427075f9f69",
+      "source": "./skills",
+      "sourceType": "local"
+    },
     "shadcn": {
       "commit": "e4734c7c1a09272e5fad0713cee2b35979eedad4",
       "computedHash": "4dee4ec2edcaf15a52f1a9288e35695376dfebc601a942277a96fa4eb40f1ef9",

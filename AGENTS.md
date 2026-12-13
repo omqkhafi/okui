@@ -25,8 +25,8 @@ One Next.js app (App Router, run on Bun) that is both the docs site and the regi
 | `docs/`                                        | Design documents. Do not edit unless the step says so.                                                               |
 | `scripts/`, `scripts/ci/`                      | Repo tooling run by Bun (`registry:sync`); `scripts/ci/` plans CI. Never shipped.                                    |
 | `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below).                                           |
-| `skills/`                                      | Our own agent skills (`okui`, `okui-component`), added in later steps.                                               |
-| `.agents/skills/`, `.claude/skills/`           | Installed third-party skills (CLI output, see "Agent skills"). Not edited.                                           |
+| `skills/`                                      | Our own agent skills (`okui`, `okui-component`): the source, edited here, installed into the agent folders.          |
+| `.agents/skills/`, `.claude/skills/`           | Installed skills, third-party and ours (CLI output, see "Agent skills"). Not edited.                                 |
 | `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.                                               |
 
 `public/r/` is git-ignored: it is derived from `registry.json` and `registry/`, so committing it would add generated diffs and stale-output risk to every PR. `bun run build` runs `registry:build` first, so every deploy and CI run produces it fresh.
@@ -106,14 +106,16 @@ English only in code, docs and commits. Arabic appears only inside product strin
 
 ## Agent skills
 
-Installed with the skills CLI (`bunx skills@latest add ...`) for Claude Code, Cursor and Codex. The real files live in `.agents/skills/<name>/` (read directly by Cursor and Codex); `.claude/skills/<name>` is a symlink to them, so there is one copy. `skills-lock.json` pins the upstream commit and hash. Never edit installed skills; refresh with `bunx skills@latest update`.
+Installed with the skills CLI (`bunx skills@latest add ...`) for Claude Code, Cursor and Codex. The real files live in `.agents/skills/<name>/` (read directly by Cursor and Codex); `.claude/skills/<name>` is a symlink to them, so there is one copy. `skills-lock.json` pins the upstream commit and hash. Never edit installed skills; refresh a third-party one with `bunx skills@latest update`, and ours by editing `skills/` and installing again (below).
 
-| Skill    | Source           | Use it when                                                                                                  |
-| -------- | ---------------- | ------------------------------------------------------------------------------------------------------------ |
-| `ui-sdk` | `vercel-labs/ui` | Any work on UI SDK parts, behaviors, rendering, RTL, keyboard/focus/ARIA tests, agent tools.                 |
-| `shadcn` | `shadcn/ui`      | Authoring registry items, `registry.json`, shadcn CLI usage, or checking how a shadcn component is composed. |
+| Skill            | Source                  | Use it when                                                                                                                  |
+| ---------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `ui-sdk`         | `vercel-labs/ui`        | Any work on UI SDK parts, behaviors, rendering, RTL, keyboard/focus/ARIA tests, agent tools.                                 |
+| `shadcn`         | `shadcn/ui`             | Authoring registry items, `registry.json`, shadcn CLI usage, or checking how a shadcn component is composed.                 |
+| `okui`           | `skills/okui`           | Using OKUI in a project: the `@okui` registry, `init` and presets, the looks, RTL, messages, icons, the docs and `llms.txt`. |
+| `okui-component` | `skills/okui-component` | Adding or changing a component in this repo: the order of steps and the traps, pointing here for each rule.                  |
 
-Our own skills, `okui` and `okui-component`, will live in `skills/` and be installed into the agent folders from there (added in later steps).
+Our own skills live in `skills/`, which is the only place to edit them. After a change, install them again with the command in `skills/README.md`, and commit the copies and `skills-lock.json` with it. They add no rule to this file: they give the order of steps and the traps, and point here for each rule. Change a rule here, then check both skills still say the same.
 
 UI SDK work: before writing code, read `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md` and `node_modules/@ui-sdk/react/docs/{llms.txt,core.md,rendering.md}`. They match the pinned version, so they win over the committed copy of the `ui-sdk` skill and over online docs. These paths are available after UI SDK is installed in P01. Until then the committed copies are the only reference. The committed copies are refreshed in the same PR as any UI SDK upgrade.
 
@@ -161,9 +163,9 @@ Rules for shipped components so that agents can drive them:
 - Interactive controls stay on UI SDK parts. No hand-rolled clickable `div`s.
 - Every interactive control has an accessible name.
 - Links are rendered through `Button`.
-- Destructive actions carry `data-agent-confirm`.
+- Destructive actions carry `data-agent-confirm`, with its text from `messages.confirmByPerson`.
 
-The agent contract test that enforces these comes in a later step.
+`tests/unit/agent-contract.test.ts` enforces these on `registry/okui/components/**`. It reads the JSX statically, so its header says what each check proves and what it cannot. A component that fails is fixed, not added to `ALLOWED`; that list holds the known violations with a reason each and can only shrink (an entry whose file no longer violates fails the test).
 
 ## AEO layer (docs site)
 
