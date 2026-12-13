@@ -97,6 +97,7 @@ export async function scanDocs(context: BrowserContext, base: string) {
  * too. One class (`border`) is on too many lines to say anything.
  */
 export function lineWith(example: string, classes: string[]) {
+  if (!classes.length) return example;
   const files = [
     example,
     ...(classes.length > 1
