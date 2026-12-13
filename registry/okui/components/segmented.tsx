@@ -42,18 +42,19 @@ const VARIANT = {
     "[--ok-seg-fill:color-mix(in_oklab,color-mix(in_oklab,var(--background),var(--muted)_calc(100%*var(--ok-dark))),var(--foreground)_calc(10%*var(--ok-dark)))]",
     "[--ok-seg-on:var(--foreground)] [--ok-seg-lift:var(--ok-shadow-sm)]",
   ].join(" "),
-  // An edge around an empty track, and the accent under the choice, which has its own edge: the
-  // fill alone would not carry the state to everyone. It is what a field is without a variant.
+  // The edge belongs to the track, and the choice under it is the accent with no edge of its own:
+  // an edge on both would be two boxes, one inside the other. The accent and the checked text
+  // carry the state. It is what a field is without a variant.
   outline: [
-    "ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)]",
+    "ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:transparent]",
     "[--ok-seg-on:var(--accent-foreground)] [--ok-seg-lift:0_0_transparent]",
     "[--ok-lit:var(--ok-lit-bordered)]",
   ].join(" "),
-  // No box around the track: the accent under the choice, with its edge, is all there is.
+  // No box anywhere: the choice is marked by a bar along the item and the text color of a checked
+  // item, not by a second box. The bar is `--ok-seg-mark`, drawn by the surface of the item.
   bare: [
-    "[--ok-seg-fill:var(--accent)] [--ok-seg-line:var(--ok-edge)]",
-    "[--ok-seg-on:var(--accent-foreground)] [--ok-seg-lift:0_0_transparent]",
-    "[--ok-lit:var(--ok-lit-bordered)]",
+    "[--ok-seg-fill:transparent] [--ok-seg-line:transparent] [--ok-seg-mark:var(--foreground)]",
+    "[--ok-seg-on:var(--foreground)] [--ok-seg-lift:0_0_transparent] [--ok-lit:0_0_transparent]",
   ].join(" "),
   // A tinted track and the primary color under the choice, for a state that must not be missed.
   solid: [
@@ -101,10 +102,12 @@ type PillContext = {
   /** Names the shared layout of this control, so two controls on a page never trade surfaces. */
   id: string;
   reduced: boolean;
+  /** The look marks the choice with a bar (`bare`), not with a box. */
+  marked: boolean;
 };
 
 // Without depth the choice is flat: no lit edge and no shadow under it. With it, the looks that
-// rest the choice on an edge take the lightest shadow too.
+// rest the choice on the accent take the lightest shadow too.
 const FLAT = "[--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent]";
 const RAISED_EDGE = "[--ok-seg-lift:var(--ok-shadow-xs)]";
 
@@ -125,6 +128,13 @@ const ROOT = [
   "data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
   "data-disabled:opacity-50",
   "aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)]",
+].join(" ");
+
+// The bar of the `bare` look, along the end of the item that faces the page: under it in a row,
+// at the start of it in a stack. It is transparent in every other look.
+const MARK = [
+  "after:pointer-events-none after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-(--ok-seg-radius) after:bg-(--ok-seg-mark,transparent) after:content-['']",
+  "group-data-[orientation=vertical]/segmented:after:inset-x-auto group-data-[orientation=vertical]/segmented:after:inset-y-2 group-data-[orientation=vertical]/segmented:after:start-0 group-data-[orientation=vertical]/segmented:after:bottom-auto group-data-[orientation=vertical]/segmented:after:h-auto group-data-[orientation=vertical]/segmented:after:w-0.5",
 ].join(" ");
 
 // The indicator is a box the SDK places: it writes where the checked item is into six variables,
@@ -183,7 +193,7 @@ function Checked() {
       ref={mark}
       aria-hidden="true"
       layoutId={`${pill.id}-pill`}
-      className={PILL}
+      className={cn(PILL, pill.marked && MARK)}
       transition={pill.reduced ? { duration: 0 } : SPRING_GLIDE}
     />
   );
@@ -443,7 +453,11 @@ function Segmented<T extends string = string>({
   // The items draw the surface, unless it follows the pointer (which the SDK's indicator does) or
   // the page places the indicator itself.
   const drawn = indicator && !followHover;
-  const pill = React.useMemo(() => (drawn ? { id, reduced } : null), [drawn, id, reduced]);
+  const marked = look === "bare";
+  const pill = React.useMemo(
+    () => (drawn ? { id, reduced, marked } : null),
+    [drawn, id, reduced, marked],
+  );
 
   const handleChange: NonNullable<SegmentedProps<T>["onValueChange"]> = (value, details) => {
     onValueChange?.(value, details);
@@ -477,7 +491,7 @@ function Segmented<T extends string = string>({
                 ROOT,
                 VARIANT[look],
                 !depth && FLAT,
-                depth && (look === "outline" || look === "bare") && RAISED_EDGE,
+                depth && look === "outline" && RAISED_EDGE,
                 RING[ring],
                 SIZE[size],
                 fullWidth && "w-full",
@@ -486,7 +500,9 @@ function Segmented<T extends string = string>({
               onValueChange={handleChange}
               {...props}
             >
-              {indicator && followHover ? <SegmentedIndicator followHover /> : null}
+              {indicator && followHover ? (
+                <SegmentedIndicator followHover className={marked ? MARK : undefined} />
+              ) : null}
               {options
                 ? options.map((option) => (
                     <SegmentedItem
