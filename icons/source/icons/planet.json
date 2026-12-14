@@ -4,21 +4,33 @@
   "subcategory": "science-lab-math",
   "tags": { "en": ["planet"], "ar": ["كوكب"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z", "role": "shape" },
-          { "d": "M15.81 7.38A10.5 3 -25 1 1 6.01 11.96", "role": "cross", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z", "role": "shape" },
-          { "d": "M15.81 7.38A10.5 3 -25 1 1 6.01 11.96", "role": "cross", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M2.6 15.4a10 3.2 -20 1 0 18.8-6.8a10 3.2 -20 1 0-18.8 6.8Z",
+          "role": "mix",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M6 12A6 6 0 0 0 18 12A6 6 0 0 0 6 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M2.6 15.4A10 3.2 -20 1 0 21.4 8.6A10 3.2 -20 1 0 2.6 15.4Z",
+          "role": "mix",
+          "sec": true
+        }
+      ]
+    }
   }
 }

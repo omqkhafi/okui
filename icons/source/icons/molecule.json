@@ -4,33 +4,73 @@
   "subcategory": "science-lab-math",
   "tags": { "en": ["molecule"], "ar": ["جزيء"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M7.75 9.25 10 13.5M16.5 8.5l-2.25 4.75", "role": "out", "sec": true },
-          { "d": "M3.5 6.75a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0Z", "role": "shape" },
-          { "d": "M15 6.25a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "shape" },
-          {
-            "d": "M8.25 16.5a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0Z",
-            "role": "shape",
-            "b1": true
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M7.75 9.25 10 13.5M16.5 8.5l-2.25 4.75", "role": "out", "sec": true },
-          { "d": "M3.5 6.75a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0Z", "role": "shape" },
-          { "d": "M15 6.25a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "shape" },
-          {
-            "d": "M8.25 16.5a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0Z",
-            "role": "shape",
-            "b1": true
-          }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M2.5 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M15.5 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10.5 8.6L7 14.4",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M13.5 8.6L17 14.4",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M8.5 17h7",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M9 6A3 3 0 0 0 15 6A3 3 0 0 0 9 6Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M2.5 17A3 3 0 0 0 8.5 17A3 3 0 0 0 2.5 17Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M15.5 17A3 3 0 0 0 21.5 17A3 3 0 0 0 15.5 17Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10.5 8.6L7 14.4",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M13.5 8.6L17 14.4",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M8.5 17L15.5 17",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }

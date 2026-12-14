@@ -4,29 +4,33 @@
   "subcategory": "currencies",
   "tags": { "en": ["currency", "baht"], "ar": ["عملة", "بات"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M8 5.5h5a3.25 3.25 0 0 1 0 6.5H8ZM8 12h6a3.25 3.25 0 0 1 0 6.5H8ZM8 5.5v13",
-            "role": "out"
-          },
-          { "d": "M12 3.25v17.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M8 5.5h5a3.25 3.25 0 0 1 0 6.5H8ZM8 12h6a3.25 3.25 0 0 1 0 6.5H8ZM8 5.5v13",
-            "role": "out"
-          },
-          { "d": "M12 3.25v17.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 4.5h6a3.75 3.75 0 0 1 0 7.5H7M7 12h7a3.75 3.75 0 0 1 0 7.5H7V4.5",
+          "role": "out"
+        },
+        {
+          "d": "M12 2.5v19",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 12L13 12A3.75 3.75 0 0 0 13 4.5L7 4.5L7 19.5L14 19.5A3.75 3.75 0 0 0 14 12L7 12Z",
+          "role": "out"
+        },
+        {
+          "d": "M12 2.5L12 21.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

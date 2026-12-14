@@ -4,23 +4,53 @@
   "subcategory": "currencies",
   "tags": { "en": ["currency", "tugrik"], "ar": ["عملة", "توغريك"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M5 5h14M12 5v14.5", "role": "out" },
-          { "d": "M8 11.75l8-2.5M8 15.25l8-2.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M5 5h14M12 5v14.5", "role": "out" },
-          { "d": "M8 11.75l8-2.5M8 15.25l8-2.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5 4.5h14",
+          "role": "out"
+        },
+        {
+          "d": "M12 4.5V20",
+          "role": "out"
+        },
+        {
+          "d": "M8 12.5l8-3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M8 16l8-3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 4.5L19 4.5",
+          "role": "out"
+        },
+        {
+          "d": "M12 4.5L12 20",
+          "role": "out"
+        },
+        {
+          "d": "M8 12.5L16 9.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M8 16L16 13",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

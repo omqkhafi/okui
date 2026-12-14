@@ -4,23 +4,41 @@
   "subcategory": "currencies",
   "tags": { "en": ["currency", "tenge"], "ar": ["عملة", "تينغ"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M5 8.5h14M12 8.5v11", "role": "out" },
-          { "d": "M5 5h14", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M5 8.5h14M12 8.5v11", "role": "out" },
-          { "d": "M5 5h14", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5 4h14",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M5 8h14",
+          "role": "out"
+        },
+        {
+          "d": "M12 8v12",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 4L19 4",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M5 8L19 8",
+          "role": "out"
+        },
+        {
+          "d": "M12 8L12 20",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

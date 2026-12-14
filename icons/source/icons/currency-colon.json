@@ -4,23 +4,45 @@
   "subcategory": "currencies",
   "tags": { "en": ["currency", "colon"], "ar": ["عملة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M17 7a6.5 6.5 0 1 0 0 10", "role": "out" },
-          { "d": "M9.5 21l3-18M13 21l3-18", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M17 7a6.5 6.5 0 1 0 0 10", "role": "out" },
-          { "d": "M9.5 21l3-18M13 21l3-18", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M17.4 7.5A7 7 0 1 0 17.4 16.5",
+          "role": "out"
+        },
+        {
+          "d": "M9.5 21l4-18",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M13 21l4-18",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M17.4 7.5A7 7 0 1 0 17.4 16.5",
+          "role": "out"
+        },
+        {
+          "d": "M9.5 21L13.5 3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M13 21L17 3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

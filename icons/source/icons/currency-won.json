@@ -4,23 +4,45 @@
   "subcategory": "currencies",
   "tags": { "en": ["currency", "won"], "ar": ["عملة", "وون"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4 5l3.5 14L12 7l4.5 12L20 5", "role": "out" },
-          { "d": "M3.5 10.5h17M3.5 14h17", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4 5l3.5 14L12 7l4.5 12L20 5", "role": "out" },
-          { "d": "M3.5 10.5h17M3.5 14h17", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 5l3.25 14L12 9l4.75 10L20 5",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 10h17",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3.5 13.75h17",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 5L7.25 19L12 9L16.75 19L20 5",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 10L20.5 10",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3.5 13.75L20.5 13.75",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

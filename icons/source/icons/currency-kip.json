@@ -4,23 +4,41 @@
   "subcategory": "currencies",
   "tags": { "en": ["currency", "kip"], "ar": ["عملة", "كيب"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M7.5 4.5v15M17.5 4.5l-10 9M11 10.5l6.5 9", "role": "out" },
-          { "d": "M4.5 12h8", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M7.5 4.5v15M17.5 4.5l-10 9M11 10.5l6.5 9", "role": "out" },
-          { "d": "M4.5 12h8", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 4v16",
+          "role": "out"
+        },
+        {
+          "d": "M17 4l-7.5 8l7.5 8",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 12h9",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 4L7 20",
+          "role": "out"
+        },
+        {
+          "d": "M17 4L9.5 12L17 20",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 12L12.5 12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

@@ -4,25 +4,41 @@
   "subcategory": "banking-insurance",
   "tags": { "en": ["credit", "score"], "ar": ["ائتمان", "نتيجة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M3 16a9 9 0 0 1 18 0Z", "role": "shape" },
-          { "d": "M12 9.5V11M6.5 13.25l1.25.75M17.5 13.25l-1.25.75", "role": "in", "sec": true },
-          { "d": "M12 16l3.75-4.75", "role": "in" },
-          { "d": "M8 19.75h8", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3 16a9 9 0 0 1 18 0Z", "role": "shape" },
-          { "d": "M12 9.5V11M6.5 13.25l1.25.75M17.5 13.25l-1.25.75", "role": "in", "sec": true },
-          { "d": "M12 16l3.75-4.75", "role": "in" },
-          { "d": "M8 19.75h8", "role": "out", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 16a9 9 0 0 1 18 0",
+          "role": "out"
+        },
+        {
+          "d": "M12 16l4-5",
+          "role": "out"
+        },
+        {
+          "d": "M5 20h14",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 16A9 9 0 0 1 21 16",
+          "role": "out"
+        },
+        {
+          "d": "M12 16L16 11",
+          "role": "out"
+        },
+        {
+          "d": "M5 20L19 20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }
