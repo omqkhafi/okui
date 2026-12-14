@@ -87,8 +87,8 @@ type ToastRegionProps = Omit<ToastRegionPrimitiveProps, "className" | "children"
 /**
  * The viewport that shows a toaster's toasts, newest first, stacked, in the top layer. Place it
  * once near the root of the app. While it has toasts it is a landmark named from the page's
- * language; F6 (or `shortcut`) moves focus into it and back. Hovering or focusing it opens the
- * stack and pauses every timer.
+ * language; F6 (or `shortcut`) moves focus into it and back. Hovering it, or focusing it from the
+ * keyboard, opens the stack and pauses every timer.
  */
 function ToastRegion({
   className,

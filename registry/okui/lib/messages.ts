@@ -603,6 +603,7 @@ export type Messages = {
   >;
   /** The name of the area that edits two channels at once. */
   colorArea: string;
+  colorAreaRole: string;
   /** The spoken value of the area's thumb: its two channels and where each stands. */
   colorAreaValue: (x: string, y: string) => string;
   /** The name of the text field that reads any CSS color. */
@@ -1557,6 +1558,7 @@ export const en: Messages = {
     alpha: "Opacity",
   },
   colorArea: "Color area",
+  colorAreaRole: "2D slider",
   colorAreaValue: (x, y) => `${x}, ${y}`,
   colorInput: "Color value",
   colorEyeDropper: "Pick a color from the screen",
@@ -2399,6 +2401,7 @@ export const ar: Messages = {
     alpha: "التعتيم",
   },
   colorArea: "مساحة اللون",
+  colorAreaRole: "منزلق ثنائي الأبعاد",
   colorAreaValue: (x, y) => `${x}، ${y}`,
   colorInput: "قيمة اللون",
   colorEyeDropper: "التقاط لون من الشاشة",
