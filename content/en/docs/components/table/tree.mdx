@@ -1,0 +1,59 @@
+---
+title: Tree table
+nav: Tree
+description: "Rows in a hierarchy shown as a tree grid, with arrow keys that open and close branches, selection that takes a branch with it, and children fetched when a row first opens."
+kind: component
+group: components
+category: display
+order: 3
+status: beta
+parent: /docs/components/table
+item: tree-table
+example: tree-table/basic
+---
+
+## Usage {/* #usage */}
+
+```tsx
+import { TreeTable } from "@/components/okui/tree-table";
+
+<TreeTable aria-label="Files" data={files} columns={columns} getRowId={(row) => row.id} />;
+```
+
+Rows are read from their `children`, or from `getChildren`. The first column that is not a control carries the arrows and the indent. A tree table is a data grid, so it has the same keyboard movement, ranges and editing.
+
+## Examples {/* #examples */}
+
+### Children on demand {/* #lazy */}
+
+`hasChildren` says which rows can open before their rows are here, and `loadChildren` fetches them the first time. It receives an `AbortSignal`. A load that fails closes the row and offers to try again.
+
+<ComponentPreview name="tree-table/lazy" />
+
+## Accessibility {/* #accessibility */}
+
+- It is a `role="treegrid"`: each row carries `aria-level`, `aria-posinset`, `aria-setsize` and, on a branch, `aria-expanded`.
+- On the name of a branch, the arrow toward the end opens it and the arrow toward the start closes it, or moves to the parent.
+- A loading row is busy, and a failed load is announced with the name of the row.
+- A checkbox whose branch is chosen in part is mixed.
+
+## RTL {/* #rtl */}
+
+The indent grows from the right, and the arrow keys swap: Left opens a branch and Right closes it.
+
+## API reference {/* #api */}
+
+`TreeTable` takes the props of the [data grid](/docs/components/table/data-grid) and these.
+
+<PropsTable>
+
+| Prop               | Type                            | Default        | Description                                         |
+| ------------------ | ------------------------------- | -------------- | --------------------------------------------------- |
+| `getRowId`         | `(row) => string`               | required       | A stable id of a row.                               |
+| `getChildren`      | `(row) => T[] \| undefined`     | `row.children` | The rows under a row.                               |
+| `hasChildren`      | `(row) => boolean`              | none           | A row that can open before its children are loaded. |
+| `loadChildren`     | `(row, signal) => Promise<T[]>` | none           | Fetches them, once.                                 |
+| `cascadeSelection` | `boolean`                       | `true`         | Choosing a row also chooses every row under it.     |
+| `defaultExpanded`  | `string[] \| true`              | none           | The rows open at the start.                         |
+
+</PropsTable>

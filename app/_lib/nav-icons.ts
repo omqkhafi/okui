@@ -69,6 +69,7 @@ import { SignatureIcon } from "@/lib/okui/icons/signature";
 import { SpeedometerIcon } from "@/lib/okui/icons/speedometer";
 import { SplitIcon } from "@/lib/okui/icons/split";
 import { StarIcon } from "@/lib/okui/icons/star";
+import { TableIcon } from "@/lib/okui/icons/table";
 import { TagIcon } from "@/lib/okui/icons/tag";
 import { TagsIcon } from "@/lib/okui/icons/tags";
 import { TextCursorIcon } from "@/lib/okui/icons/text-cursor";
@@ -124,6 +125,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/collapsible": CollapseIcon,
   "/docs/components/accordion": ListIcon,
   "/docs/components/card": CardsIcon,
+  "/docs/components/table": TableIcon,
   "/docs/components/carousel": CarouselIcon,
   "/docs/components/waterfall": ChartBarHorizontalIcon,
   // Data display

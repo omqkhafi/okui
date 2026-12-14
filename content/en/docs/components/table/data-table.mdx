@@ -1,0 +1,116 @@
+---
+title: Data table
+nav: Data
+description: "A table built from data and columns, with sorting, search, filters, pages, selection, grouping, detail rows, column controls, export and a card layout on narrow screens."
+kind: component
+group: components
+category: display
+order: 1
+status: beta
+parent: /docs/components/table
+item: data-table
+example: data-table/basic
+---
+
+## Usage {/* #usage */}
+
+```tsx
+import { DataTable } from "@/components/okui/data-table";
+
+<DataTable aria-label="People" data={people} columns={columns} searchable paginate />;
+```
+
+Give every row a stable id: its own `id` is used, or pass `getRowId`. The columns are described in [Table](/docs/components/table#columns).
+
+When you need the state outside the table, hold it with `useTable` and draw it with `DataTableView`.
+
+```tsx
+import { DataTableView } from "@/components/okui/data-table";
+import { useTable } from "@/hooks/okui/use-table";
+
+const table = useTable({ data: people, columns, selectionMode: "multiple" });
+
+<DataTableView table={table} aria-label="People" />;
+```
+
+## Examples {/* #examples */}
+
+### Selection and actions {/* #selection */}
+
+`selectionMode` adds a checkbox to each row, and `bulkActions` shows above the table while rows are chosen. `rowActions` puts `MenuItem`s behind a button at the end of each row. Shift with a checkbox takes the rows between.
+
+<ComponentPreview name="data-table/selection" />
+
+### Grouping and totals {/* #grouped */}
+
+`groupBy` gathers rows by the value of a column. A column with `aggregate` shows its sum, average, count, lowest or highest on each group and under the table.
+
+<ComponentPreview name="data-table/grouped" />
+
+### Detail rows {/* #detail */}
+
+`renderDetail` adds a button at the start of each row that opens a panel under it.
+
+<ComponentPreview name="data-table/detail" />
+
+### Loading, empty and errors {/* #states */}
+
+`loading` draws placeholder rows for the first load, `refreshing` dims the rows while newer ones are on the way, and `error` with `onRetry` offers to try again. With no rows the table says so, and with no match it offers to clear the filters.
+
+<ComponentPreview name="data-table/states" />
+
+## Accessibility {/* #accessibility */}
+
+- A sortable header is a button, and its cell carries `aria-sort`. Shift with a press adds the column to the sort.
+- Every checkbox and button is named with the row or column it acts on.
+- A screen reader hears how many rows match after a search or a filter, the new order after a sort, and how many rows are chosen.
+
+## RTL {/* #rtl */}
+
+Columns, pinned sides, menus and the page buttons follow the direction of the page. Search matches Arabic text without regard to diacritics or the form of alef, and treats Arabic and Western digits as the same.
+
+## API reference {/* #api */}
+
+`DataTable` takes the options of `useTable` and the props below.
+
+<PropsTable>
+
+| Prop                    | Type                                 | Default   | Description                                                                         |
+| ----------------------- | ------------------------------------ | --------- | ----------------------------------------------------------------------------------- |
+| `searchable`            | `boolean`                            | `false`   | A search field over the rows.                                                       |
+| `filterable`            | `boolean`                            | `false`   | A filter for every column that has choices, numbers or dates, or says `filterable`. |
+| `columnsMenu`           | `boolean`                            | `false`   | A menu that shows and hides columns.                                                |
+| `densityMenu`           | `boolean`                            | `false`   | A menu that changes the row height.                                                 |
+| `exportable`            | `boolean \| string`                  | `false`   | A button that saves the rows as CSV; a string names the file.                       |
+| `toolbar`               | `ReactNode \| (table) => ReactNode`  | none      | Your own controls in the toolbar.                                                   |
+| `columnMenu`            | `boolean`                            | `true`    | Each header offers to sort, pin, move and hide its column.                          |
+| `pageSizes`             | `number[]`                           | none      | Page sizes a person can choose.                                                     |
+| `bulkActions`           | `(rows, table) => ReactNode`         | none      | Actions on the chosen rows.                                                         |
+| `rowActions`            | `(row, table) => ReactNode`          | none      | `MenuItem`s for one row.                                                            |
+| `renderDetail`          | `(row) => ReactNode`                 | none      | A panel under a row.                                                                |
+| `onRowOpen`             | `(row) => void`                      | none      | Makes the name of each row a button that opens it.                                  |
+| `maxHeight`             | `number \| string`                   | none      | The height after which the rows scroll, under a sticky header.                      |
+| `layout`                | `"table" \| "cards" \| "responsive"` | `"table"` | `responsive` lists cards in a box narrower than 560px.                              |
+| `loading`, `refreshing` | `boolean`                            | `false`   | The first load, and a newer set on the way.                                         |
+| `error`, `onRetry`      | `ReactNode`, `() => void`            | none      | A failed load, and trying again.                                                    |
+| `empty`                 | `ReactNode`                          | a message | What shows when there are no rows.                                                  |
+
+</PropsTable>
+
+### useTable {/* #api-use-table */}
+
+<PropsTable>
+
+| Option                                                          | Type                               | Default          | Description                                                                                     |
+| --------------------------------------------------------------- | ---------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------- |
+| `data`, `columns`                                               | `T[]`, `TableColumn<T>[]`          | required         | The rows and how to read them.                                                                  |
+| `getRowId`                                                      | `(row) => string`                  | the row's `id`   | A stable id of a row.                                                                           |
+| `sorting`, `filters`, `search`                                  | state                              | empty            | Each has a `default…` and an `on…Change`.                                                       |
+| `paginate`, `defaultPageSize`                                   | `boolean`, `number`                | `false`, `10`    | Splits the rows into pages.                                                                     |
+| `selectionMode`                                                 | `"none" \| "single" \| "multiple"` | `"none"`         | Which rows can be chosen, with `selection` and `onSelectionChange`.                             |
+| `groupBy`                                                       | `string[]`                         | none             | Columns whose values group the rows.                                                            |
+| `expanded`, `defaultExpanded`                                   | `string[] \| true`                 | none             | The open rows.                                                                                  |
+| `hiddenColumns`, `columnOrder`, `columnPinning`, `columnWidths` | state                              | from the columns | The layout of the columns, each with `default…` and `on…Change`. Keep them to restore a layout. |
+| `manual`, `rowCount`                                            | `boolean`, `number`                | `false`          | A server has already searched, sorted and paged.                                                |
+
+</PropsTable>

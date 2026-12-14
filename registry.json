@@ -2553,6 +2553,252 @@
       ]
     },
     {
+      "name": "table",
+      "type": "registry:component",
+      "title": "Table",
+      "description": "A semantic table in parts: header, body, footer and caption, three densities, stripes, row hover, a sticky header, columns pinned to the start or end, and right-to-left layout.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/table.tsx",
+          "type": "registry:component",
+          "target": "components/okui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-tools",
+      "type": "registry:component",
+      "title": "Table tools",
+      "description": "The state and the shared controls of the table family: sorting, filters, search, pages, selection, grouping and trees in one hook, with a toolbar, column menus, a bulk bar, CSV export and the loading, empty and error states.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/table",
+        "@okui/badge",
+        "@okui/button",
+        "@okui/checkbox",
+        "@okui/empty-state",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/label",
+        "@okui/menu",
+        "@okui/pagination",
+        "@okui/popover",
+        "@okui/icon-arrow-down",
+        "@okui/icon-arrow-up",
+        "@okui/icon-chevron-down",
+        "@okui/icon-chevrons-up-down",
+        "@okui/icon-columns",
+        "@okui/icon-download",
+        "@okui/icon-eye-off",
+        "@okui/icon-filter",
+        "@okui/icon-list",
+        "@okui/icon-more-horizontal",
+        "@okui/icon-pin",
+        "@okui/icon-search"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/table-tools.tsx",
+          "type": "registry:component",
+          "target": "components/okui/table-tools.tsx"
+        },
+        {
+          "path": "registry/okui/hooks/use-table.tsx",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-table.tsx"
+        },
+        {
+          "path": "registry/okui/lib/table-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/table-core.ts"
+        },
+        {
+          "path": "registry/okui/lib/search.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/search.ts"
+        },
+        {
+          "path": "registry/okui/lib/digits.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/digits.ts"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data table",
+      "description": "A table from data and columns with sorting, search, filters, pages, selection, grouping, expandable rows, column controls, export, and a card layout on narrow screens.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/table",
+        "@okui/table-tools",
+        "@okui/button",
+        "@okui/checkbox",
+        "@okui/icon",
+        "@okui/menu",
+        "@okui/skeleton",
+        "@okui/icon-arrow-up-down"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/data-table.tsx",
+          "type": "registry:component",
+          "target": "components/okui/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid",
+      "type": "registry:component",
+      "title": "Data grid",
+      "description": "A grid walked with the keyboard: ranges of cells, copy and paste, editing in place with undo, a fill handle, columns that resize, move and pin, a status bar, and rows and columns drawn only where they are seen.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/table",
+        "@okui/table-tools",
+        "@okui/checkbox",
+        "@okui/input",
+        "@okui/loader",
+        "@okui/select",
+        "@okui/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/data-grid.tsx",
+          "type": "registry:component",
+          "target": "components/okui/data-grid.tsx"
+        },
+        {
+          "path": "registry/okui/lib/data-grid.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/data-grid.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-table",
+      "type": "registry:component",
+      "title": "Tree table",
+      "description": "Rows in a hierarchy as a tree grid: branches that open with the arrow keys, selection that takes a branch with it, and children fetched the first time a row opens.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/data-grid",
+        "@okui/table-tools",
+        "@okui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/tree-table.tsx",
+          "type": "registry:component",
+          "target": "components/okui/tree-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "async-table",
+      "type": "registry:component",
+      "title": "Async table",
+      "description": "A data table whose rows a server sorts, filters and pages, with the query in one hook, late answers dropped, the last rows kept while the next load, retry on failure and a load more mode.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/data-table",
+        "@okui/table-tools",
+        "@okui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/async-table.tsx",
+          "type": "registry:component",
+          "target": "components/okui/async-table.tsx"
+        },
+        {
+          "path": "registry/okui/hooks/use-table-query.ts",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-table-query.ts"
+        }
+      ]
+    },
+    {
+      "name": "editable-table",
+      "type": "registry:component",
+      "title": "Editable table",
+      "description": "A data table whose rows are edited one at a time, with checks before saving, a new row, and deleting that can be undone.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/data-table",
+        "@okui/table-tools",
+        "@okui/button",
+        "@okui/checkbox",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/loader",
+        "@okui/select",
+        "@okui/icon-add"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/editable-table.tsx",
+          "type": "registry:component",
+          "target": "components/okui/editable-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spreadsheet",
+      "type": "registry:component",
+      "title": "Spreadsheet",
+      "description": "A sheet of cells named by column letter and row number, with a value bar, ranges, copy and paste with other spreadsheets, fill, undo and totals of what is chosen.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/data-grid",
+        "@okui/table-tools",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/icon-add"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/spreadsheet.tsx",
+          "type": "registry:component",
+          "target": "components/okui/spreadsheet.tsx"
+        }
+      ]
+    },
+    {
       "name": "breadcrumb",
       "type": "registry:component",
       "title": "Breadcrumb",

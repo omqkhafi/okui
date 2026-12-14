@@ -1,0 +1,64 @@
+---
+title: Editable table
+nav: Editable
+description: "A data table whose rows are added, edited one at a time with checks before saving, and deleted with a way to take the deletion back."
+kind: component
+group: components
+category: display
+order: 5
+status: beta
+parent: /docs/components/table
+item: editable-table
+example: editable-table/basic
+---
+
+## Usage {/* #usage */}
+
+```tsx
+import { EditableTable } from "@/components/okui/editable-table";
+
+<EditableTable
+  aria-label="People"
+  data={people}
+  columns={columns}
+  getRowId={(row) => row.id}
+  onDataChange={setPeople}
+  createRow={() => ({ id: crypto.randomUUID(), name: "" })}
+/>;
+```
+
+Columns that say `editable` turn into fields when a row is edited: text, numbers, dates, choices and yes or no. One row is open at a time. Enter saves it and Escape gives up.
+
+`onRowSave` and `onRowDelete` send the change to a server. While it is on the way the row is busy, and if the promise rejects the row stays open with what was typed, or is not removed. Undoing a delete saves the row again as a new one.
+
+To edit many cells quickly, use the [data grid](/docs/components/table/data-grid).
+
+In a box narrower than 560px each row is a card, with its fields and buttons in it. Set `layout="table"` to keep the table and scroll it sideways.
+
+## Accessibility {/* #accessibility */}
+
+- Each field is named with its column and its row, and a refused one is `aria-invalid` with its message.
+- Opening a row moves focus to its first field, and closing it returns focus to the row's edit button.
+- Delete buttons carry `data-agent-confirm`, so an automated agent asks a person first.
+- Saving, adding and deleting are announced.
+
+## RTL {/* #rtl */}
+
+Fields follow the direction of what is typed, numbers and dates read left to right at the end of their column, and the row buttons stay at the end of the table.
+
+## API reference {/* #api */}
+
+`EditableTable` takes the props of the [data table](/docs/components/table/data-table) and these.
+
+<PropsTable>
+
+| Prop           | Type                                      | Default  | Description                                                     |
+| -------------- | ----------------------------------------- | -------- | --------------------------------------------------------------- |
+| `onDataChange` | `(next) => void`                          | required | The rows after a save, an add or a delete.                      |
+| `createRow`    | `() => T`                                 | none     | A blank row with its own id. Without it there is no add button. |
+| `onRowSave`    | `(row, { isNew, previous }) => unknown`   | none     | Saves a row. A rejection keeps it open.                         |
+| `onRowDelete`  | `(row) => unknown`                        | none     | Removes a row. A rejection keeps it.                            |
+| `deletable`    | `boolean`                                 | `true`   | Rows can be deleted.                                            |
+| `validateRow`  | `(row) => Record<string, string> \| null` | none     | Checks a whole row, with messages by column id.                 |
+
+</PropsTable>

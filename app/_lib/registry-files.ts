@@ -64,16 +64,23 @@ export function getInstallPlan(name: string): InstallPlan {
   };
   visit(name);
   const items = order.map(find);
-  return {
-    items: order,
-    files: items.flatMap((item) =>
-      (item.files ?? []).map((file) => ({
+  // Two items can ship one helper, such as the digit functions. It is one file to copy.
+  const files = new Map<string, InstallFile>();
+  for (const item of items) {
+    for (const file of item.files ?? []) {
+      const target = file.target ?? file.path;
+      if (files.has(target)) continue;
+      files.set(target, {
         item: item.name,
         source: file.path,
-        target: file.target ?? file.path,
+        target,
         lines: countLines(file),
-      })),
-    ),
+      });
+    }
+  }
+  return {
+    items: order,
+    files: [...files.values()],
     dependencies: [...new Set(items.flatMap((item) => item.dependencies ?? []))],
   };
 }

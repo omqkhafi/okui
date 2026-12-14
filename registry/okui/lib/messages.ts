@@ -90,6 +90,105 @@ export type FileDropzoneMessages = {
   };
 };
 
+/** The text of the table family: its tools, its states and what it says aloud. */
+export type TableMessages = {
+  yes: string;
+  no: string;
+  search: string;
+  filter: string;
+  filterColumn: (name: string) => string;
+  contains: string;
+  min: string;
+  max: string;
+  from: string;
+  to: string;
+  clearFilter: string;
+  reset: string;
+  columns: string;
+  resetColumns: string;
+  density: string;
+  densities: { compact: string; default: string; comfortable: string };
+  export: string;
+  sortAscending: string;
+  sortDescending: string;
+  removeSort: string;
+  hideColumn: string;
+  pinStart: string;
+  pinEnd: string;
+  unpin: string;
+  moveStart: string;
+  moveEnd: string;
+  columnOptions: (name: string) => string;
+  /** Said after a sort changes. */
+  sorted: (name: string, direction: "ascending" | "descending" | "none") => string;
+  /** How many rows match, said after a search or a filter. */
+  results: (count: number) => string;
+  selected: (count: number) => string;
+  selectAll: string;
+  selectPage: string;
+  selectAllMatching: (count: number) => string;
+  clearSelection: string;
+  selectRow: (name: string) => string;
+  rowActions: (name: string) => string;
+  showDetails: (name: string) => string;
+  expandRow: (name: string) => string;
+  collapseRow: (name: string) => string;
+  /** The name of a row that has no name of its own. */
+  rowName: (number: number) => string;
+  selectionColumn: string;
+  detailsColumn: string;
+  actionsColumn: string;
+  retry: string;
+  loading: string;
+  loadMore: string;
+  loaded: (loaded: number, total: number) => string;
+  resizeColumn: (name: string) => string;
+  /** The label of the field that edits one cell. */
+  editCell: (column: string, row: string) => string;
+  gridInstructions: string;
+  edit: string;
+  save: string;
+  cancel: string;
+  delete: string;
+  addRow: string;
+  editRow: (name: string) => string;
+  saveRow: (name: string) => string;
+  cancelRow: (name: string) => string;
+  deleteRow: (name: string) => string;
+  rowDeleted: (name: string) => string;
+  rowSaved: (name: string) => string;
+  rowAdded: string;
+  newRow: string;
+  saveFailed: string;
+  undo: string;
+  redo: string;
+  undone: string;
+  redone: string;
+  invalidValue: string;
+  required: string;
+  /** The name of the box that shows and edits the value of the active cell. */
+  cellValue: (cell: string) => string;
+  rowNumbers: string;
+  copied: (count: number) => string;
+  pasted: (count: number) => string;
+  cleared: (count: number) => string;
+  filled: (count: number) => string;
+  fillHandle: string;
+  /** Cells a paste could not write. */
+  skipped: (n: number) => string;
+  columnWidth: (name: string, width: number) => string;
+  columnMoved: (name: string, position: number, total: number) => string;
+  branchFailed: (name: string) => string;
+  loadFailed: string;
+  pagesOf: (name: string) => string;
+  rangeSelected: (rows: number, columns: number) => string;
+  count: string;
+  sum: string;
+  average: string;
+  lowest: string;
+  highest: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1017,6 +1116,7 @@ export type Messages = {
   ) => string;
   ganttSelected: (name: string) => string;
   ganttTableWindow: (from: number, to: number, total: number) => string;
+  table: TableMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -1204,6 +1304,222 @@ const arList = (items: string[]) =>
   items.length < 2
     ? items.join("")
     : `${items.slice(0, -1).join("، ")} و${items[items.length - 1]}`;
+
+// "1 row", "3 rows", with the Arabic forms of the noun.
+const enRows = (n: number) => `${enCount.format(n)} ${n === 1 ? "row" : "rows"}`;
+const arRows = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "صف واحد";
+  if (category === "two") return "صفان";
+  if (category === "few") return `${arCount.format(n)} صفوف`;
+  return `${arCount.format(n)} صفًا`;
+};
+const enCells = (n: number) => `${enCount.format(n)} ${n === 1 ? "cell" : "cells"}`;
+const arCells = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "خلية واحدة";
+  if (category === "two") return "خليتان";
+  if (category === "few") return `${arCount.format(n)} خلايا`;
+  return `${arCount.format(n)} خلية`;
+};
+const enColumns = (n: number) => `${enCount.format(n)} ${n === 1 ? "column" : "columns"}`;
+const arColumns = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "عمود واحد";
+  if (category === "two") return "عمودان";
+  if (category === "few") return `${arCount.format(n)} أعمدة`;
+  return `${arCount.format(n)} عمودًا`;
+};
+
+const enTable: TableMessages = {
+  yes: "Yes",
+  no: "No",
+  search: "Search",
+  filter: "Filter",
+  filterColumn: (name) => `Filter ${name}`,
+  contains: "Contains",
+  min: "Minimum",
+  max: "Maximum",
+  from: "From",
+  to: "To",
+  clearFilter: "Clear filter",
+  reset: "Reset",
+  columns: "Columns",
+  resetColumns: "Reset columns",
+  density: "Density",
+  densities: { compact: "Compact", default: "Default", comfortable: "Comfortable" },
+  export: "Export CSV",
+  sortAscending: "Sort ascending",
+  sortDescending: "Sort descending",
+  removeSort: "Remove sort",
+  hideColumn: "Hide column",
+  pinStart: "Pin to start",
+  pinEnd: "Pin to end",
+  unpin: "Unpin",
+  moveStart: "Move toward start",
+  moveEnd: "Move toward end",
+  columnOptions: (name) => `${name} column options`,
+  sorted: (name, direction) =>
+    direction === "none" ? `${name}, not sorted` : `Sorted by ${name}, ${direction}`,
+  results: (n) => (n === 0 ? "No results" : enRows(n)),
+  selected: (n) => `${enRows(n)} selected`,
+  selectAll: "Select all rows",
+  selectPage: "Select all rows on this page",
+  selectAllMatching: (n) => `Select all ${enRows(n)}`,
+  clearSelection: "Clear selection",
+  selectRow: (name) => `Select ${name}`,
+  rowActions: (name) => `Actions for ${name}`,
+  showDetails: (name) => `Details for ${name}`,
+  expandRow: (name) => `Expand ${name}`,
+  collapseRow: (name) => `Collapse ${name}`,
+  rowName: (n) => `row ${enCount.format(n)}`,
+  selectionColumn: "Selection",
+  detailsColumn: "Details",
+  actionsColumn: "Actions",
+  retry: "Try again",
+  loading: "Loading rows",
+  loadMore: "Load more",
+  loaded: (loaded, total) => `${enCount.format(loaded)} of ${enRows(total)}`,
+  resizeColumn: (name) => `Resize ${name} column`,
+  editCell: (column, row) => `${column} for ${row}`,
+  gridInstructions:
+    "Arrow keys move between cells. Enter edits, Shift with Space selects the row. On a column header, Enter sorts, Alt with the down arrow opens its menu, and Shift with the side arrows resizes it.",
+  edit: "Edit",
+  save: "Save",
+  cancel: "Cancel",
+  delete: "Delete",
+  addRow: "Add row",
+  editRow: (name) => `Edit ${name}`,
+  saveRow: (name) => `Save ${name}`,
+  cancelRow: (name) => `Cancel editing ${name}`,
+  deleteRow: (name) => `Delete ${name}`,
+  rowDeleted: (name) => `${name} deleted`,
+  rowSaved: (name) => `${name} saved`,
+  rowAdded: "Row added",
+  newRow: "new row",
+  saveFailed: "The row could not be saved",
+  undo: "Undo",
+  redo: "Redo",
+  undone: "Undone",
+  redone: "Redone",
+  invalidValue: "This value is not allowed here",
+  required: "A value is needed",
+  cellValue: (cell) => `Value of ${cell}`,
+  rowNumbers: "Row numbers",
+  copied: (n) => `${enCells(n)} copied`,
+  pasted: (n) => `${enCells(n)} pasted`,
+  cleared: (n) => `${enCells(n)} cleared`,
+  filled: (n) => `${enCells(n)} filled`,
+  fillHandle: "Fill handle",
+  skipped: (n) => `${enCells(n)} skipped`,
+  columnWidth: (name, width) => `${name}: ${width} pixels wide`,
+  columnMoved: (name, position, total) => `${name}: column ${position} of ${total}`,
+  branchFailed: (name) => `${name} could not be loaded`,
+  loadFailed: "Could not load",
+  pagesOf: (name) => `Pages of ${name}`,
+  rangeSelected: (rows, columns) => `${enRows(rows)} by ${enColumns(columns)} selected`,
+  count: "Count",
+  sum: "Sum",
+  average: "Average",
+  lowest: "Min",
+  highest: "Max",
+};
+
+const arTable: TableMessages = {
+  yes: "نعم",
+  no: "لا",
+  search: "بحث",
+  filter: "تصفية",
+  filterColumn: (name) => `تصفية ${name}`,
+  contains: "يحتوي على",
+  min: "الحد الأدنى",
+  max: "الحد الأعلى",
+  from: "من",
+  to: "إلى",
+  clearFilter: "إزالة التصفية",
+  reset: "إعادة ضبط",
+  columns: "الأعمدة",
+  resetColumns: "إعادة ضبط الأعمدة",
+  density: "الكثافة",
+  densities: { compact: "متراص", default: "عادي", comfortable: "مريح" },
+  export: "تصدير CSV",
+  sortAscending: "ترتيب تصاعدي",
+  sortDescending: "ترتيب تنازلي",
+  removeSort: "إزالة الترتيب",
+  hideColumn: "إخفاء العمود",
+  pinStart: "تثبيت في البداية",
+  pinEnd: "تثبيت في النهاية",
+  unpin: "إلغاء التثبيت",
+  moveStart: "نقل نحو البداية",
+  moveEnd: "نقل نحو النهاية",
+  columnOptions: (name) => `خيارات عمود ${name}`,
+  sorted: (name, direction) =>
+    direction === "none"
+      ? `${name}، بلا ترتيب`
+      : `مرتب حسب ${name}، ${direction === "ascending" ? "تصاعديًا" : "تنازليًا"}`,
+  results: (n) => (n === 0 ? "لا توجد نتائج" : arRows(n)),
+  selected: (n) => `المحدد: ${arRows(n)}`,
+  selectAll: "تحديد كل الصفوف",
+  selectPage: "تحديد كل صفوف هذه الصفحة",
+  selectAllMatching: (n) => `تحديد الكل (${arRows(n)})`,
+  clearSelection: "إلغاء التحديد",
+  selectRow: (name) => `تحديد ${name}`,
+  rowActions: (name) => `إجراءات ${name}`,
+  showDetails: (name) => `تفاصيل ${name}`,
+  expandRow: (name) => `توسيع ${name}`,
+  collapseRow: (name) => `طي ${name}`,
+  rowName: (n) => `الصف ${arCount.format(n)}`,
+  selectionColumn: "التحديد",
+  detailsColumn: "التفاصيل",
+  actionsColumn: "الإجراءات",
+  retry: "إعادة المحاولة",
+  loading: "جارٍ تحميل الصفوف",
+  loadMore: "تحميل المزيد",
+  loaded: (loaded, total) => `${arCount.format(loaded)} من ${arRows(total)}`,
+  resizeColumn: (name) => `تغيير عرض عمود ${name}`,
+  editCell: (column, row) => `${column} في ${row}`,
+  gridInstructions:
+    "الأسهم تنقلك بين الخلايا. مفتاح الإدخال يحرّر، وShift مع المسافة يحدد الصف. على رأس العمود: الإدخال يرتّب، وAlt مع السهم السفلي يفتح قائمته، وShift مع السهمين الجانبيين يغيّر عرضه.",
+  edit: "تعديل",
+  save: "حفظ",
+  cancel: "إلغاء",
+  delete: "حذف",
+  addRow: "إضافة صف",
+  editRow: (name) => `تعديل ${name}`,
+  saveRow: (name) => `حفظ ${name}`,
+  cancelRow: (name) => `إلغاء تعديل ${name}`,
+  deleteRow: (name) => `حذف ${name}`,
+  rowDeleted: (name) => `حُذف ${name}`,
+  rowSaved: (name) => `حُفظ ${name}`,
+  rowAdded: "أُضيف صف",
+  newRow: "الصف الجديد",
+  saveFailed: "تعذر حفظ الصف",
+  undo: "تراجع",
+  redo: "إعادة",
+  undone: "تم التراجع",
+  redone: "تمت الإعادة",
+  invalidValue: "هذه القيمة غير مقبولة هنا",
+  required: "القيمة مطلوبة",
+  cellValue: (cell) => `قيمة ${cell}`,
+  rowNumbers: "أرقام الصفوف",
+  copied: (n) => `نُسخ: ${arCells(n)}`,
+  pasted: (n) => `لُصق: ${arCells(n)}`,
+  cleared: (n) => `مُسح: ${arCells(n)}`,
+  filled: (n) => `مُلئ: ${arCells(n)}`,
+  fillHandle: "مقبض التعبئة",
+  skipped: (n) => `تم تجاوز ${arCells(n)}`,
+  columnWidth: (name, width) => `${name}: العرض ${width} بكسل`,
+  columnMoved: (name, position, total) => `${name}: العمود ${position} من ${total}`,
+  branchFailed: (name) => `تعذر تحميل ${name}`,
+  loadFailed: "تعذر التحميل",
+  pagesOf: (name) => `صفحات ${name}`,
+  rangeSelected: (rows, columns) => `المحدد: ${arRows(rows)} في ${arColumns(columns)}`,
+  count: "العدد",
+  sum: "المجموع",
+  average: "المتوسط",
+  lowest: "الأصغر",
+  highest: "الأكبر",
+};
 
 export const en: Messages = {
   loading: "Loading",
@@ -1833,6 +2149,7 @@ export const en: Messages = {
   ganttTodayHide: (label, period) => `${label}, hide ${period}`,
   ganttPreviousWeek: "previous week",
   ganttScaleLabel: "Time scale",
+  table: enTable,
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -2707,6 +3024,7 @@ export const ar: Messages = {
   ganttTodayHide: (label, period) => `${label}، إخفاء ${period}`,
   ganttPreviousWeek: "الأسبوع السابق",
   ganttScaleLabel: "مقياس الزمن",
+  table: arTable,
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
   ganttRange: (from, to) => `من ${from} إلى ${to}`,

@@ -1,0 +1,75 @@
+---
+title: Async table
+nav: Async
+description: "A data table whose rows a server sorts, filters and pages, which aborts replaced requests, keeps the last rows while the next load and offers to retry."
+kind: component
+group: components
+category: display
+order: 4
+status: beta
+parent: /docs/components/table
+item: async-table
+example: async-table/basic
+---
+
+## Usage {/* #usage */}
+
+```tsx
+import { AsyncTable } from "@/components/okui/async-table";
+
+<AsyncTable
+  aria-label="People"
+  columns={columns}
+  getRowId={(row) => row.id}
+  searchable
+  load={async (query, signal) => {
+    const response = await fetch(`/api/people?${toParams(query)}`, { signal });
+    return response.json();
+  }}
+/>;
+```
+
+`query` holds `sorting`, `filters`, `search` and `pagination`. Return `{ rows, rowCount }`: the rows of the page and how many match in all. Pass the signal to `fetch`, so a request that a newer one replaces stops; an answer that arrives late is dropped either way. Typing waits `debounce` milliseconds before it is sent.
+
+The query logic is also a hook, `useTableQuery`, whose `tableProps` go into `useTable`, for a grid or a layout of your own.
+
+```tsx
+const query = useTableQuery({ load });
+const table = useTable({ columns, getRowId, ...query.tableProps });
+```
+
+## Examples {/* #examples */}
+
+### Load more {/* #more */}
+
+`mode="more"` keeps the rows and adds the next page on a button, with a count of how many are shown.
+
+<ComponentPreview name="async-table/more" />
+
+## Accessibility {/* #accessibility */}
+
+- The table is marked busy while rows are on the way, and the old rows stay readable.
+- A failed load is an alert with a button that tries again.
+- A screen reader hears the number of rows that match once the answer arrives.
+
+## RTL {/* #rtl */}
+
+Nothing to set; it is the data table.
+
+## API reference {/* #api */}
+
+`AsyncTable` takes the props of the [data table](/docs/components/table/data-table) and the options of `useTableQuery`.
+
+<PropsTable>
+
+| Option                                              | Type                                             | Default   | Description                              |
+| --------------------------------------------------- | ------------------------------------------------ | --------- | ---------------------------------------- |
+| `load`                                              | `(query, signal) => Promise<{ rows, rowCount }>` | required  | Fetches the rows of a query.             |
+| `mode`                                              | `"pages" \| "more"`                              | `"pages"` | One page at a time, or a growing list.   |
+| `defaultPageSize`                                   | `number`                                         | `10`      | Rows asked for at a time.                |
+| `defaultSorting`, `defaultFilters`, `defaultSearch` | state                                            | empty     | The first query.                         |
+| `debounce`                                          | `number`                                         | `300`     | How long typing rests before it is sent. |
+
+</PropsTable>
+
+`useTableQuery` returns `data`, `rowCount`, `loading`, `refreshing`, `error`, `retry`, `hasMore`, `loadMore` and `tableProps`.

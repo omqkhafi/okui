@@ -1,0 +1,64 @@
+---
+title: الجدول القابل للتعديل
+nav: قابل للتعديل
+description: "جدول بيانات تُضاف صفوفه وتُعدَّل واحدًا واحدًا بفحص قبل الحفظ، وتُحذف مع إمكان التراجع عن الحذف."
+kind: component
+group: components
+category: display
+order: 5
+status: beta
+parent: /docs/components/table
+item: editable-table
+example: editable-table/basic
+---
+
+## الاستخدام {/* #usage */}
+
+```tsx
+import { EditableTable } from "@/components/okui/editable-table";
+
+<EditableTable
+  aria-label="People"
+  data={people}
+  columns={columns}
+  getRowId={(row) => row.id}
+  onDataChange={setPeople}
+  createRow={() => ({ id: crypto.randomUUID(), name: "" })}
+/>;
+```
+
+الأعمدة التي تقول `editable` تصير حقولًا حين يُعدَّل الصف: نص وأرقام وتواريخ وخيارات ونعم أو لا. صف واحد مفتوح في المرة. Enter يحفظه وEscape يلغي.
+
+`onRowSave` و`onRowDelete` ترسلان التغيير إلى الخادم. ريثما يصل يكون الصف مشغولًا، فإن رُفض الوعد بقي الصف مفتوحًا بما كُتب، أو لم يُحذف. والتراجع عن الحذف يحفظ الصف من جديد بوصفه صفًا جديدًا.
+
+لتعديل خلايا كثيرة بسرعة استعمل [شبكة البيانات](/docs/components/table/data-grid).
+
+في صندوق أضيق من 560 بكسل يصير كل صف بطاقة فيها حقوله وأزراره. اضبط `layout="table"` ليبقى جدولًا يمرَّر جانبيًا.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- كل حقل مسمى باسم عموده وصفه، والمرفوض يحمل `aria-invalid` مع رسالته.
+- فتح الصف ينقل التركيز إلى أول حقل فيه، وإغلاقه يعيده إلى زر التعديل في الصف.
+- أزرار الحذف تحمل `data-agent-confirm`، فيسأل الوكيل الآلي شخصًا أولًا.
+- يُعلَن الحفظ والإضافة والحذف.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+تتبع الحقول اتجاه ما يُكتب، وتُقرأ الأرقام والتواريخ من اليسار إلى اليمين عند نهاية عمودها، وتبقى أزرار الصف في نهاية الجدول.
+
+## مرجع الواجهة {/* #api */}
+
+يأخذ `EditableTable` خصائص [جدول البيانات](/docs/components/table/data-table) وهذه.
+
+<PropsTable>
+
+| الخاصية        | النوع                                     | الافتراضي | الوصف                                    |
+| -------------- | ----------------------------------------- | --------- | ---------------------------------------- |
+| `onDataChange` | `(next) => void`                          | مطلوبة    | الصفوف بعد حفظ أو إضافة أو حذف.          |
+| `createRow`    | `() => T`                                 | لا شيء    | صف فارغ بمعرف خاص. بدونها لا زر للإضافة. |
+| `onRowSave`    | `(row, { isNew, previous }) => unknown`   | لا شيء    | تحفظ الصف، والرفض يبقيه مفتوحًا.          |
+| `onRowDelete`  | `(row) => unknown`                        | لا شيء    | تزيل الصف، والرفض يبقيه.                 |
+| `deletable`    | `boolean`                                 | `true`    | الصفوف تُحذف.                             |
+| `validateRow`  | `(row) => Record<string, string> \| null` | لا شيء    | تفحص الصف كله، برسائل حسب معرف العمود.   |
+
+</PropsTable>

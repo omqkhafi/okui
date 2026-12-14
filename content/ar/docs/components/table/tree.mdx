@@ -1,0 +1,59 @@
+---
+title: الجدول الشجري
+nav: شجري
+description: "صفوف متدرجة تظهر شبكة شجرية، تفتح الأسهم فروعها وتغلقها، ويأخذ الاختيار الفرع معه، وتُجلب الأبناء حين يُفتح الصف أول مرة."
+kind: component
+group: components
+category: display
+order: 3
+status: beta
+parent: /docs/components/table
+item: tree-table
+example: tree-table/basic
+---
+
+## الاستخدام {/* #usage */}
+
+```tsx
+import { TreeTable } from "@/components/okui/tree-table";
+
+<TreeTable aria-label="Files" data={files} columns={columns} getRowId={(row) => row.id} />;
+```
+
+تُقرأ الصفوف من `children` أو من `getChildren`. وأول عمود ليس عنصر تحكم يحمل الأسهم والإزاحة. الجدول الشجري شبكة بيانات، ففيه التنقل نفسه والنطاقات والتعديل.
+
+## أمثلة {/* #examples */}
+
+### أبناء عند الطلب {/* #lazy */}
+
+`hasChildren` تقول أي الصفوف يُفتح قبل وصول أبنائه، و`loadChildren` تجلبهم أول مرة، وتأخذ `AbortSignal`. والتحميل الذي يفشل يغلق الصف ويعرض المحاولة من جديد.
+
+<ComponentPreview name="tree-table/lazy" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- هي `role="treegrid"`: يحمل كل صف `aria-level` و`aria-posinset` و`aria-setsize`، ويحمل الفرع `aria-expanded`.
+- على اسم الفرع، السهم نحو النهاية يفتحه، والسهم نحو البداية يغلقه أو ينتقل إلى الأب.
+- الصف الذي يُحمَّل مشغول، ويُعلَن فشل التحميل باسم الصف.
+- مربع الفرع المختار بعضه يكون مختلطًا.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+تنمو الإزاحة من اليمين، وتتبادل الأسهم: اليسار يفتح الفرع واليمين يغلقه.
+
+## مرجع الواجهة {/* #api */}
+
+تأخذ `TreeTable` خصائص [شبكة البيانات](/docs/components/table/data-grid) وهذه.
+
+<PropsTable>
+
+| الخاصية            | النوع                           | الافتراضي      | الوصف                         |
+| ------------------ | ------------------------------- | -------------- | ----------------------------- |
+| `getRowId`         | `(row) => string`               | مطلوبة         | معرف ثابت للصف.               |
+| `getChildren`      | `(row) => T[] \| undefined`     | `row.children` | الصفوف تحت الصف.              |
+| `hasChildren`      | `(row) => boolean`              | لا شيء         | صف يُفتح قبل تحميل أبنائه.     |
+| `loadChildren`     | `(row, signal) => Promise<T[]>` | لا شيء         | تجلبهم مرة واحدة.             |
+| `cascadeSelection` | `boolean`                       | `true`         | اختيار الصف يختار كل ما تحته. |
+| `defaultExpanded`  | `string[] \| true`              | لا شيء         | الصفوف المفتوحة في البداية.   |
+
+</PropsTable>

@@ -17,6 +17,7 @@ export const ICON_LIST: readonly string[] = [
   "archive",
   "arrow-double-left",
   "arrow-double-right",
+  "arrow-down",
   "arrow-left",
   "arrow-left-right",
   "arrow-right",
