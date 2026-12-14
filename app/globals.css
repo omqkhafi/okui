@@ -4228,6 +4228,44 @@
     margin: 0;
   }
 
+  /* While the set is on its way: the groups and tiles at the sizes the grid gives them. */
+  .icons-skeleton {
+    margin-block-start: -0.75rem;
+  }
+  .icons-skeleton > * + * {
+    margin-block-start: 1rem;
+  }
+  .icons-skeleton-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    block-size: 52px;
+    padding-block: 0.75rem 0.5rem;
+  }
+  .icons-skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(64px, calc(var(--icons-size, 32px) + 36px)), 1fr)
+    );
+    gap: 4px;
+  }
+  .icons-skeleton-cell {
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+  }
+  .icons-skeleton-stage {
+    inline-size: min(100cqw, 100cqh);
+    aspect-ratio: 1;
+  }
+  /* The server does not know the width: under the panel's breakpoint its placeholder is not shown. */
+  @media (max-width: 63.999rem) {
+    .icons-panel[data-loading] {
+      display: none;
+    }
+  }
+
   /* Pulled up by the room above a heading, so the first one starts level with the panel. */
   .icons-grid {
     position: relative;
