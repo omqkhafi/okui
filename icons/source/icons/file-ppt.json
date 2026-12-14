@@ -47,7 +47,9 @@
         {
           "d": "M18 16L20 16",
           "role": "out",
-          "thin": true
+          "thin": true,
+          "sec": true,
+          "fade": true
         }
       ]
     },
@@ -91,7 +93,9 @@
         {
           "d": "M18 16L20 16",
           "role": "out",
-          "thin": true
+          "thin": true,
+          "sec": true,
+          "fade": true
         }
       ]
     }

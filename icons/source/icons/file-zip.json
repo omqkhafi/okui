@@ -27,7 +27,9 @@
         {
           "d": "M12 16L13 16",
           "role": "out",
-          "thin": true
+          "thin": true,
+          "sec": true,
+          "fade": true
         },
         {
           "d": "M12 22L13 22",
@@ -66,7 +68,9 @@
         {
           "d": "M12 16L13 16",
           "role": "out",
-          "thin": true
+          "thin": true,
+          "sec": true,
+          "fade": true
         },
         {
           "d": "M12 22L13 22",

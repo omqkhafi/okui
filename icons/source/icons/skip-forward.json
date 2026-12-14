@@ -14,7 +14,8 @@
         },
         {
           "d": "M19.992 5L19.992 19",
-          "role": "out"
+          "role": "out",
+          "sec": true
         }
       ]
     },
@@ -27,7 +28,8 @@
         },
         {
           "d": "M20 5L20 19",
-          "role": "out"
+          "role": "out",
+          "sec": true
         }
       ]
     }

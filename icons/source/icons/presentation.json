@@ -14,15 +14,18 @@
         },
         {
           "d": "M12 2L12 3.5",
-          "role": "out"
+          "role": "out",
+          "sec": true
         },
         {
           "d": "M7 22L12 19L17 22",
-          "role": "out"
+          "role": "out",
+          "sec": true
         },
         {
           "d": "M12 17.778L12 22",
-          "role": "out"
+          "role": "out",
+          "sec": true
         }
       ]
     },
@@ -35,15 +38,18 @@
         },
         {
           "d": "M12 2L12 3.5",
-          "role": "out"
+          "role": "out",
+          "sec": true
         },
         {
           "d": "M7 22L12 19L17 22",
-          "role": "out"
+          "role": "out",
+          "sec": true
         },
         {
           "d": "M12 17.5L12 22",
-          "role": "out"
+          "role": "out",
+          "sec": true
         }
       ]
     }

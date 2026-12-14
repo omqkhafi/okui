@@ -14,7 +14,8 @@
         },
         {
           "d": "M9 3L12 6L16 2",
-          "role": "out"
+          "role": "out",
+          "sec": true
         }
       ]
     },
@@ -27,7 +28,8 @@
         },
         {
           "d": "M9 3L12 6L16 2",
-          "role": "out"
+          "role": "out",
+          "sec": true
         }
       ]
     }

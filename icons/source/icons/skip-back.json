@@ -14,7 +14,8 @@
         },
         {
           "d": "M3.992 4L3.992 20",
-          "role": "out"
+          "role": "out",
+          "sec": true
         }
       ]
     },
@@ -27,7 +28,8 @@
         },
         {
           "d": "M4 4L4 20",
-          "role": "out"
+          "role": "out",
+          "sec": true
         }
       ]
     }

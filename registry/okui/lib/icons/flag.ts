@@ -28,7 +28,7 @@ import type { IconData } from "@/lib/okui/icon-render";
 
 const rounded: IconData["families"]["rounded"] = {
   layers: [
-    { d: "M5.025 21C5.044 19.264 5.044 17.554 5.037 15.921", role: "out" },
+    { d: "M5.025 21C5.044 19.264 5.044 17.554 5.037 15.921", role: "out", sec: true },
     {
       d: "M5.037 15.921C5.013 10.461 4.913 5.862 5.195 4.043C5.561 1.679 9.393 3.83 13.97 5.598L16.033 6.487C17.551 7.141 19.719 8.304 18.766 9.661C18.374 10.22 17.56 10.86 16.058 11.567L5.037 15.921Z",
       role: "shape",
@@ -38,7 +38,7 @@ const rounded: IconData["families"]["rounded"] = {
 };
 const sharp: IconData["families"]["sharp"] = {
   layers: [
-    { d: "M5 21L5 16", role: "out" },
+    { d: "M5 21L5 16", role: "out", sec: true },
     {
       d: "M5.25 16L5.25 3.25L14 5.5L16 6.5C17.551 7.141 19.719 8.304 18.766 9.661C18.374 10.22 17.56 10.86 16.058 11.567L5 16L5.25 16Z",
       role: "shape",

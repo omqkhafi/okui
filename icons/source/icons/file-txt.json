@@ -32,7 +32,9 @@
         {
           "d": "M16.5 16L18.25 16",
           "role": "out",
-          "thin": true
+          "thin": true,
+          "sec": true,
+          "fade": true
         },
         {
           "d": "M20 16L18.25 16L18.25 22",
@@ -76,7 +78,9 @@
         {
           "d": "M16.5 16L18.25 16",
           "role": "out",
-          "thin": true
+          "thin": true,
+          "sec": true,
+          "fade": true
         },
         {
           "d": "M20 16L18.25 16L18.25 22",

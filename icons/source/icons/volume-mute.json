@@ -14,11 +14,13 @@
         },
         {
           "d": "M18 10L22 14",
-          "role": "out"
+          "role": "out",
+          "sec": true
         },
         {
           "d": "M18 14L22 10",
-          "role": "out"
+          "role": "out",
+          "sec": true
         }
       ]
     },
@@ -31,11 +33,13 @@
         },
         {
           "d": "M18 10L22 14",
-          "role": "out"
+          "role": "out",
+          "sec": true
         },
         {
           "d": "M18 14L22 10",
-          "role": "out"
+          "role": "out",
+          "sec": true
         }
       ]
     }

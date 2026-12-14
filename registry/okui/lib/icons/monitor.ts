@@ -28,13 +28,14 @@ import type { IconData } from "@/lib/okui/icon-render";
 
 const rounded: IconData["families"]["rounded"] = {
   layers: [
-    { d: "M14 21L16 21", role: "out" },
+    { d: "M14 21L16 21", role: "out", sec: true },
     {
       d: "M10 21L14 21C13.172 21 12.5 20.328 12.5 19.5L12.5 17L12 17L11.5 17L11.5 19.5C11.5 20.328 10.828 21 10 21Z",
       role: "out",
+      sec: true,
     },
-    { d: "M10 21L8 21", role: "out" },
-    { d: "M12 17L12 21", role: "out" },
+    { d: "M10 21L8 21", role: "out", sec: true },
+    { d: "M12 17L12 21", role: "out", sec: true },
     {
       d: "M16 3L8 3C5.172 3 3.757 3 2.879 3.879C2 4.757 2 6.172 2 9L2 11C2 13.828 2 15.243 2.879 16.121C3.757 17 5.172 17 8 17L16 17C18.828 17 20.243 17 21.121 16.121C22 15.243 22 13.828 22 11L22 9C22 6.172 22 4.757 21.121 3.879C20.243 3 18.828 3 16 3Z",
       role: "shape",
@@ -44,13 +45,14 @@ const rounded: IconData["families"]["rounded"] = {
 };
 const sharp: IconData["families"]["sharp"] = {
   layers: [
-    { d: "M14 21L16 21", role: "out" },
+    { d: "M14 21L16 21", role: "out", sec: true },
     {
       d: "M10 21L14 21C13.172 21 12.5 20.328 12.5 19.5L12.5 17L11.5 17L11.5 19.5C11.5 20.328 10.828 21 10 21Z",
       role: "out",
+      sec: true,
     },
-    { d: "M10 21L8 21", role: "out" },
-    { d: "M12 17L12 21", role: "out" },
+    { d: "M10 21L8 21", role: "out", sec: true },
+    { d: "M12 17L12 21", role: "out", sec: true },
     { d: "M2 3L2 17L22 17L22 3L2 3Z", role: "shape", duo: true },
   ],
 };

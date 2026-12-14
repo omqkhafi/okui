@@ -32,7 +32,9 @@
         {
           "d": "M16.5 16L18.5 19L20.5 22",
           "role": "out",
-          "thin": true
+          "thin": true,
+          "sec": true,
+          "fade": true
         },
         {
           "d": "M20.5 16L18.5 19L16.5 22",
@@ -66,7 +68,9 @@
         {
           "d": "M16.5 16L20.5 22",
           "role": "out",
-          "thin": true
+          "thin": true,
+          "sec": true,
+          "fade": true
         },
         {
           "d": "M20.5 16L16.5 22",

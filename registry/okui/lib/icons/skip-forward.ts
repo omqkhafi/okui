@@ -33,7 +33,7 @@ const rounded: IconData["families"]["rounded"] = {
       role: "shape",
       duo: true,
     },
-    { d: "M19.992 5L19.992 19", role: "out" },
+    { d: "M19.992 5L19.992 19", role: "out", sec: true },
   ],
 };
 const sharp: IconData["families"]["sharp"] = {
@@ -43,7 +43,7 @@ const sharp: IconData["families"]["sharp"] = {
       role: "shape",
       duo: true,
     },
-    { d: "M20 5L20 19", role: "out" },
+    { d: "M20 5L20 19", role: "out", sec: true },
   ],
 };
 

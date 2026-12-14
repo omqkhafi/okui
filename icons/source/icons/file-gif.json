@@ -22,7 +22,9 @@
         {
           "d": "M12.5 16L14 16",
           "role": "out",
-          "thin": true
+          "thin": true,
+          "sec": true,
+          "fade": true
         },
         {
           "d": "M12.5 22L14 22",
@@ -66,7 +68,9 @@
         {
           "d": "M12.5 16L14 16",
           "role": "out",
-          "thin": true
+          "thin": true,
+          "sec": true,
+          "fade": true
         },
         {
           "d": "M12.5 22L14 22",
