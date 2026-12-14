@@ -3613,11 +3613,9 @@
       padding: 0.5rem 0.75rem 1.5rem;
     }
   }
-  /* The preview never grows past the width of the bar, and sits in the middle of the room. */
+  /* The preview is as wide as the bar: the whole page. */
   .create-main > * {
     inline-size: 100%;
-    max-inline-size: 100rem;
-    margin-inline: auto;
   }
   /* The bar above the frame: the title, the preset code, the install command and the actions, in
      one row that wraps when the room is short. */
@@ -3761,8 +3759,6 @@
     padding-block: 1.5rem 3rem;
   }
   .colors-main {
-    max-inline-size: 100rem;
-    margin-inline: auto;
     padding-inline: var(--colors-gutter);
   }
   .colors-main.prose {
@@ -3806,7 +3802,7 @@
     align-items: center;
     gap: 0.5rem 1rem;
     inline-size: 100%;
-    max-inline-size: min(100%, 100rem);
+    max-inline-size: 100%;
     margin-inline: auto;
     padding-block: 0.5rem;
     padding-inline: var(--dock-gutter);
@@ -4164,8 +4160,6 @@
     padding-block: 1.5rem 3rem;
   }
   .icons-main {
-    max-inline-size: 100rem;
-    margin-inline: auto;
     padding-inline: var(--icons-gutter);
   }
   .docked-bar.icons-bar {
