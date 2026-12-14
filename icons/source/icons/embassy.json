@@ -4,37 +4,69 @@
   "subcategory": "government-legal",
   "tags": { "en": ["embassy"], "ar": ["سفارة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M12 8V2.75", "role": "out" },
-          {
-            "d": "M12 3L16.6 3A0.4 0.4 0 0 1 17 3.4L17 5.6A0.4 0.4 0 0 1 16.6 6L12 6Z",
-            "role": "shape",
-            "b1": true
-          },
-          {
-            "d": "M6 8h12a1 1 0 0 1 1 1v10.5a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1v-10.5a1 1 0 0 1 1 -1Z",
-            "role": "shape"
-          },
-          { "d": "M8 11.5h2M14 11.5h2", "role": "in", "sec": true },
-          {
-            "d": "M10.5 20.5L10.5 16.5A0.5 0.5 0 0 1 11 16L13 16A0.5 0.5 0 0 1 13.5 16.5L13.5 20.5",
-            "role": "in"
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M12 8V2.75", "role": "out" },
-          { "d": "M12 3L17 3L17 6L12 6Z", "role": "shape", "b1": true },
-          { "d": "M5 8h14v12.5h-14Z", "role": "shape" },
-          { "d": "M8 11.5h2M14 11.5h2", "role": "in", "sec": true },
-          { "d": "M10.5 20.5L10.5 16L13.5 16L13.5 20.5", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6.5 9.5H17.5A2 2 0 0 1 19.5 11.5V19.5A2 2 0 0 1 17.5 21.5H6.5A2 2 0 0 1 4.5 19.5V11.5A2 2 0 0 1 6.5 9.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10.25 21.5v-5h3.5v5",
+          "role": "in"
+        },
+        {
+          "d": "M8 13h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M16 13h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M12 9.5V2.5",
+          "role": "out"
+        },
+        {
+          "d": "M12 3h5.5v3.5H12",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4.5 9.5L19.5 9.5L19.5 21.5L4.5 21.5L4.5 9.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10.25 21.5L10.25 16.5L13.75 16.5L13.75 21.5",
+          "role": "in"
+        },
+        {
+          "d": "M8 13h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M16 13h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M12 9.5L12 2.5",
+          "role": "out"
+        },
+        {
+          "d": "M12 3L17.5 3L17.5 6.5L12 6.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }
