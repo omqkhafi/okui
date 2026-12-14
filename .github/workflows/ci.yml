@@ -180,7 +180,7 @@ jobs:
             jq -r '.suites[] | [.file, ([.. | objects | select(has("results"))] | length), ([.. | objects | select(has("results")) | .results[].duration] | add / 1000 | floor)] | "| \(.[0]) | \(.[1]) | \(.[2]) |"' e2e-results/*.json
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-results-${{ matrix.id }}
           path: e2e-results/
