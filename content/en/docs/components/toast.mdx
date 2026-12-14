@@ -1,6 +1,6 @@
 ---
 title: Toast
-description: A short message that something happened, stacked on an edge of the page and gone by itself, with an optional action, a pending state, six positions that follow the page direction, swipe to dismiss, timers that pause on hover and focus, screen reader announcements and a motion that is only a fade under reduced motion.
+description: A short message that something happened, stacked on an edge of the page and gone by itself, with an optional action, a pending state, six positions that follow the page direction, swipe to dismiss, timers that pause on hover and keyboard focus, screen reader announcements and a motion that is only a fade under reduced motion.
 kind: component
 group: components
 order: 42
@@ -67,7 +67,7 @@ Toast is built on the UI SDK Toast. `Toaster` is the region with the library's l
 | `align`               | `"start" \| "center" \| "end"`                       | from `position` | Where along it, on its own. Wins over `position`.                                                           |
 | `variant`             | `"default" \| "tinted"`                              | `"default"`     | `tinted` lays a little of the type's color over the surface.                                                |
 | `maxVisible`          | `number`                                             | `3`             | How many toasts show at once. The others wait, with their timers stopped, until there is room.              |
-| `expanded`            | `boolean`                                            | `false`         | Keeps the stack open. Otherwise it opens while the pointer or focus is in it.                               |
+| `expanded`            | `boolean`                                            | `false`         | Keeps the stack open. Otherwise it opens while the pointer or keyboard focus is in it.                      |
 | `shortcut`            | `string \| null`                                     | `"F6"`          | The key that moves focus into the region and back, such as `"alt+t"`. `null` turns it off.                  |
 | `pendingAnnouncement` | `string`                                             | page language   | What a screen reader hears once a button has been pending for a second. An empty string says nothing.       |
 | `aria-label`          | `string`                                             | page language   | The name of the landmark, which exists only while there are toasts.                                         |
@@ -170,13 +170,13 @@ An action that destroys something is marked with `data: { destructive: true }`. 
 
 ## Stacking {/* #stacking */}
 
-Older toasts sit behind the newest as thin edges, each a little smaller. The stack opens while the pointer or focus is in it, and `expanded` keeps it open. `maxVisible` limits how many show at once, three by default; the rest wait in the queue, and their timers start when they show.
+Older toasts sit behind the newest as thin edges, each a little smaller. The stack opens while the pointer or keyboard focus is in it, and `expanded` keeps it open. A click on a toast's button does not hold it open. `maxVisible` limits how many show at once, three by default; the rest wait in the queue, and their timers start when they show.
 
 <ComponentPreview name="toast/stacking" />
 
 ## Duration {/* #duration */}
 
-`duration` is in milliseconds, on one toast or, with `useToaster({ duration })`, on the toaster. The default is five seconds. `Infinity` keeps a toast until it is dismissed. Timers pause while the pointer or focus is in the stack, while the window is inactive and while the page is hidden.
+`duration` is in milliseconds, on one toast or, with `useToaster({ duration })`, on the toaster. The default is five seconds. `Infinity` keeps a toast until it is dismissed. Timers pause while the pointer or keyboard focus is in the stack, while the window is inactive and while the page is hidden.
 
 <ComponentPreview name="toast/duration" />
 
@@ -259,7 +259,7 @@ Under `prefers-reduced-motion: reduce` nothing slides or scales: the toast fades
 - **Announcements.** Toasts are announced through live regions that exist before the first toast, once each, without making the visible region live. A toast is announced politely with its title and description, and an error assertively. Toasts that arrive together are announced together.
 - **A landmark.** While it has toasts, the region is a `region` named from the page's language, with `aria-keyshortcuts` for its shortcut. It is not in the page while it is empty.
 - **Keyboard.** F6, or `shortcut`, moves focus to the newest toast and back; Tab moves through the toasts and their buttons, and Tab past the last one goes back. Escape closes the focused toast and moves focus to the next. The region stays reachable while a modal dialog is open.
-- **Time.** Timers pause while the pointer or focus is in the stack, so there is time to read and to reach a button. A toast that has to stay uses `duration: Infinity`.
+- **Time.** Timers pause while the pointer or keyboard focus is in the stack, so there is time to read and to reach a button. A toast that has to stay uses `duration: Infinity`.
 - **Behind the newest.** In a closed stack the toasts behind the newest are inert, so neither Tab nor a screen reader reaches what is mostly hidden.
 - **Pending.** A button waiting on a Promise has `aria-busy` and `aria-disabled`, and a screen reader hears that it is still working after a second.
 - **Color.** The icon is the type's token on the surface, at least 3:1, and the text is `text-popover-foreground` on `bg-popover`. The type is never told by color alone: the title says it, and the icon has a different shape for each type.

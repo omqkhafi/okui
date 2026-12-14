@@ -422,9 +422,9 @@ function ColorPickerArea({ className, canvas, x, y, children, ...props }: AreaPr
       ) : null}
       <ColorPickerAreaThumbPrimitive
         aria-label={messages.colorArea}
-        // The part writes its own spoken value, in English, after the props: a render function
-        // has the last word.
-        render={(thumbProps) => <div {...thumbProps} aria-valuetext={spoken} />}
+        // The part names itself "2D slider" and speaks its value in English.
+        aria-roledescription={messages.colorAreaRole}
+        aria-valuetext={spoken}
         className={THUMB}
       />
       {children}

@@ -129,6 +129,16 @@ export function useSelectFeedback<Args extends unknown[], Result>(
 }
 
 /**
+ * Wraps an `onAction` (`(value, { source })`), the run of a menu or command item: it reports
+ * `select` once, from the person or the agent that ran it.
+ */
+export function useActionFeedback<Value, Details, Result>(
+  handler?: (value: Value, details: Details) => Result,
+) {
+  return useSelectFeedback<[Value, Details], Result>(handler);
+}
+
+/**
  * Wraps an `onCheckedChange` (`(checked, details)`) so that a person turning an option on or off
  * reports `toggle` with the state it moved to.
  */
@@ -140,21 +150,6 @@ export function useToggleFeedback<Details, Result>(
     const result = handler?.(checked, details);
     const source = changeSource([checked, details]);
     if (source) emit("toggle", { source, on: checked });
-    return result;
-  };
-}
-
-/**
- * Wraps an `onAction` (`(value, { event })`), which has no source of its own: a key press is the
- * keyboard, any other event a pointer. It reports `select` once.
- */
-export function useActionFeedback<Value, Result>(
-  handler?: (value: Value, details: { event?: Event }) => Result,
-) {
-  const emit = useFeedback();
-  return (value: Value, details: { event?: Event }): Result | undefined => {
-    const result = handler?.(value, details);
-    emit("select", { source: details.event?.type.startsWith("key") ? "keyboard" : "pointer" });
     return result;
   };
 }

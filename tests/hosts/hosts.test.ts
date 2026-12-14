@@ -461,8 +461,8 @@ for (const def of selected(HOSTS)) {
         (candidate: { name: string }) => candidate.name === "tooltip",
       );
       expect(entry.dependencies).toEqual([
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
       ]);
       expect(r.items.typecheck.output).toBe("");
     });

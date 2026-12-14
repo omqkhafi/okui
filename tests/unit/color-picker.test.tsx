@@ -49,6 +49,11 @@ describe("ColorPicker", () => {
     );
     expect(arabic).toContain(`${ar.colorChannel.saturation} `);
     expect(arabic).toContain(`${ar.colorChannel.brightness} `);
+    expect(arabic).not.toContain("Saturation");
+    // The kind of control is said in the page's language too, not as the part's "2D slider".
+    expect(out).toContain(`aria-roledescription="${en.colorAreaRole}"`);
+    expect(arabic).toContain(`aria-roledescription="${ar.colorAreaRole}"`);
+    expect(arabic).not.toContain("2D slider");
   });
 
   test("a thumb is spoken with a number and its sign, whatever the language", () => {

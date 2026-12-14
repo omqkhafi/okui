@@ -85,7 +85,7 @@ jobs:
           # Keep in sync with "packageManager" in package.json.
           bun-version: 1.4.4
       # Bun's package cache is content-addressed, so restoring a stale one is safe.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: bun-hosts-${{ runner.os }}-${{ hashFiles('bun.lock') }}
@@ -137,7 +137,7 @@ jobs:
           # Keep in sync with "packageManager" in package.json.
           bun-version: 1.4.4
       # Bun's package cache is content-addressed, so restoring a stale one is safe.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: bun-e2e-${{ runner.os }}-${{ hashFiles('bun.lock') }}
@@ -147,7 +147,7 @@ jobs:
         run: echo "version=$(bun --bun playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
       # Browser builds are keyed by the Playwright version, so a restored cache always matches the installed package.
       - id: browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium-firefox
@@ -157,7 +157,7 @@ jobs:
       - if: steps.browsers.outputs.cache-hit == 'true'
         run: bunx playwright install-deps chromium firefox
       # `next build` runs inside the Playwright web server; Next reuses its compiler cache when the sources match.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .next/cache
           key: next-e2e-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ hashFiles('app/**', 'registry/**', 'content/**', 'proxy.ts', 'next.config.ts') }}
@@ -180,7 +180,7 @@ jobs:
             jq -r '.suites[] | [.file, ([.. | objects | select(has("results"))] | length), ([.. | objects | select(has("results")) | .results[].duration] | add / 1000 | floor)] | "| \(.[0]) | \(.[1]) | \(.[2]) |"' e2e-results/*.json
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-results-${{ matrix.id }}
           path: e2e-results/

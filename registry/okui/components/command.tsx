@@ -227,10 +227,9 @@ function Command({
   );
 }
 
-// UI SDK draws a list of its own, unstyled, for a Command given `items` unless it finds its own
-// CommandList among the children, and it finds only that element, not one that wraps it, which a
-// CommandList of ours does. This names the element without drawing it, so the server's HTML has
-// one list: the one we draw.
+// UI SDK draws a list of its own, unstyled, for a Command given `items` while no list is placed, as
+// when the children leave CommandList out or show it only some of the time. This names the element
+// without drawing it, so no list appears that was not asked for.
 function OwnList({ children }: { children?: React.ReactNode }) {
   void children;
   return null;
