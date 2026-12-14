@@ -678,7 +678,7 @@ for (const def of selected(INITS)) {
 
     test("the default look is the one Foundation ships", async () => {
       const r = await initReport(def.name);
-      expect(r.plain.look).toMatch(/variant: "outline",\s*focusRing: false/);
+      expect(r.plain.look).toMatch(/variant: "soft",\s*focusRing: false/);
     });
 
     test("items install from the registry init wrote, and the host typechecks and builds", async () => {
@@ -701,11 +701,11 @@ for (const def of selected(INITS)) {
       expect(custom.globals.match(/--ok-radius: /g)?.length).toBe(
         r.plain.globals.match(/--ok-radius: /g)?.length,
       );
-      expect(custom.globals).toContain("--ok-radius: 0.75rem;");
+      expect(custom.globals).toContain("--ok-radius: 1.5rem;");
       expect(custom.globals).not.toContain(
         "--ok-radius: var(--radius-lg, 0.5rem);\n    --ok-radius-control: var(--ok-radius);",
       );
-      expect(custom.globals).toContain("--ok-radius-surface: calc(var(--ok-radius) * 2);");
+      expect(custom.globals).toContain("--ok-radius-surface: min(var(--ok-radius), 1rem);");
       // The accent replaced the primary of the first run's theme.
       expect(custom.globals).toContain(
         `--primary: ${accentTokens({ kind: "palette", name: "blue" }).light.primary};`,
