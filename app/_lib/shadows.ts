@@ -126,15 +126,10 @@ export const SHADOW_LEVELS: {
     rung: "xs",
     name: ["Resting", "ساكن"],
     use: [
-      "Something that sits on the page and is a little above it: a card, the knob of a control.",
-      "شيء يستقر على الصفحة وفوقها قليلًا: بطاقة أو مقبض عنصر تحكم.",
+      "Something small that sits on the page and is a little above it: the knob of a control.",
+      "شيء صغير يستقر على الصفحة وفوقها قليلًا: مقبض عنصر تحكم.",
     ],
     uses: [
-      {
-        component: "card",
-        part: ["The outline card", "البطاقة المحدَّدة بحافة"],
-        className: "shadow-xs",
-      },
       { component: "slider", part: ["The thumb", "المقبض"], className: "shadow-xs" },
       { component: "switch", part: ["The thumb", "المقبض"], className: "shadow-xs" },
       { component: "resizable", part: ["The handle", "المقبض"], className: "shadow-xs" },

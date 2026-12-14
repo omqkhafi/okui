@@ -8,13 +8,25 @@ status: beta
 item: foundation
 ---
 
-Foundation is the layer every other item stands on. It is not a component. It is the set of decisions that makes a button, a dialog and a date picker look and behave like one family: how round they are, how long a press takes, how a focused field is outlined, which language the labels speak, which color a surface has. Each decision is a token, a utility or a message, so changing it once changes everything that reads it.
+Foundation is the layer every other item stands on. It is not a component. It is the set of decisions that makes a button, a dialog and a date picker look and behave like one family: how round they are, how long a press takes, how a focused field is marked, which language the labels speak, which color a surface has. Each decision is a token, a utility or a message, so changing it once changes everything that reads it.
 
 It is for two kinds of reader. If you **use** OKUI, this is where you change something for the whole project: a radius, a theme, a duration. If you **build** on OKUI, this is what to read before writing a component of your own, so that it rounds, moves, focuses and speaks the way the shipped ones do.
 
 The card below is a plain OKUI card. Everything about it that is not its content comes from Foundation, and the settings button in the header changes the shape, radius, direction and theme it reads.
 
 <ComponentPreview name="foundation/overview" />
+
+## One flat style {/* #flat */}
+
+There is one style, with nothing to choose. These are its rules, and a component of your own that follows them sits well beside the shipped ones.
+
+- **No borders on controls.** A fill says where a control is and which variant it is. Forced colors gives the edges back.
+- **Controls have no shadows, rings or depth.** A press washes deeper than a hover, so a control reads as gone in.
+- **A raised surface has a shadow in place of an edge:** a card, a calendar, a chart panel.
+- **What floats is the lightest layer:** a menu, a list or a toast is white on a light page, and a step above the card on a dark one.
+- **One radius for every size of a control.**
+
+The pages under [Shape and depth](#shape-depth) and [Feedback](#feedback) give the values. A few components are still moving to this style and keep a `look` or a `depth` prop until they do.
 
 ## Main objects {/* #objects */}
 
@@ -55,7 +67,7 @@ What the interface says, which way it reads, and the standards it is held to.
 You do not need all twelve pages. This is the order most projects take.
 
 1. **Pick a color.** Install a [theme](/docs/themes), or build one on the [Create](/create) page.
-2. **Choose how round it is.** One radius, or one of three [shape presets](/docs/foundation/shape#shapes).
+2. **Choose how round it is.** One radius, or one of two [shape presets](/docs/foundation/shape#shapes).
 3. **Set the language.** Wrap the app in `MessagesProvider` and set `lang` and `dir` on `html`, as [Language and direction](/docs/foundation/language) shows.
 4. **Learn the motion values** in [Motion principles](/docs/foundation/motion) before you write an animation of your own. You will rarely need a number.
 

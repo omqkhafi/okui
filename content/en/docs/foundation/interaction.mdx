@@ -1,7 +1,7 @@
 ---
 title: Focus, press and hover
 nav: Interaction
-description: The utilities that give every control a visible focus ring, weight under a press and a quiet hover, and the tokens behind them.
+description: How a control of OKUI answers the keyboard and a hand, with its focus mark, its press and its hover, and the utilities and tokens behind them.
 kind: doc
 group: introduction
 order: 11
@@ -12,7 +12,7 @@ related:
   - /docs/components/button
 ---
 
-Three small utilities decide how every control answers a keyboard and a hand. They are Tailwind utilities from Foundation, and each component uses them, so a control of your own that uses them too feels like the shipped ones.
+Every control answers a keyboard and a hand the same way. The components draw their focus mark themselves, and Foundation gives the press and the hover as utilities, with a focus ring for elements of your own.
 
 ## Utilities {/* #utilities */}
 
@@ -20,7 +20,7 @@ Three small utilities decide how every control answers a keyboard and a hand. Th
 
 | Utility         | Effect                                                                                                  |
 | --------------- | ------------------------------------------------------------------------------------------------------- |
-| `ok-focus-ring` | A visible focus ring on `:focus-visible`.                                                               |
+| `ok-focus-ring` | A focus ring on `:focus-visible`, for an element of your own.                                           |
 | `ok-press`      | Scales down while pressed, with the press duration and easing.                                          |
 | `ok-hover`      | A subtle overlay on hover, only on devices that can hover, and a deeper one while pressed.              |
 | `ok-text`       | Rules for Arabic and Latin text, described in [Language and direction](/docs/foundation/language#text). |
@@ -31,18 +31,24 @@ Foundation also reads two attributes. `data-ok-icon` applies the icon stroke tok
 
 ## Focus {/* #focus */}
 
-`ok-focus-ring` draws a ring on `:focus-visible`: 3px wide, 2px away from the control, in the `ring` color of your theme. It shows for the keyboard and stays away for a mouse click. The ring color has at least 3:1 contrast on every surface in every OKUI theme.
+A control in OKUI is flat, so its focus mark is a thin line: 1px in the `ring` color of your theme, 2px outside the control, or just inside it where a line outside would be cut, as in a Segmented. It shows for the keyboard and stays away for a mouse click. The ring color has at least 3:1 contrast on every surface in every OKUI theme.
+
+A text field also deepens its fill. A browser shows keyboard focus on a field that was clicked, so OKUI notes what moved the focus: after a click the field shows the deeper fill alone, and <kbd>Tab</kbd> brings the line back. `focusRing` adds a soft halo around a field. It never turns the line off.
+
+For an element of your own that is not a component, `ok-focus-ring` draws a ring 3px wide, 2px away.
 
 <ComponentPreview name="foundation/focus-ring" />
 
-The ring also answers the person's settings:
+Both answer the person's settings:
 
-- With `prefers-contrast: more` it is 4px wide and 3px away.
-- In forced colors, where the browser replaces every color, it takes the system's `Highlight` color.
+- With `prefers-contrast: more`, the line of a control is 2px in a color close to the text, `ok-focus-ring` is 4px wide and 3px away, and the halo of a field is 4px. The line of an invalid field stays red.
+- In forced colors, where the browser replaces every color, the ring and the line take the system's `Highlight` color.
 
 ## Press and hover {/* #press */}
 
-`ok-press` gives a control weight under the finger, and `ok-hover` a faint overlay under the pointer. That overlay is only for devices that can hover, so a touch screen never keeps a hover state after a tap. While the control is pressed, by a pointer or a finger, `ok-hover` draws a deeper one, `--ok-press-overlay`, so it reads as gone in without a shadow.
+`ok-press` gives a control weight under the finger, and `ok-hover` lays a faint wash of the control's text color over it. That wash is only for devices that can hover, so a touch screen never keeps a hover state after a tap. While the control is pressed, by a pointer or a finger, the wash is deeper, `--ok-press-overlay`, so it reads as gone in without a shadow.
+
+A pale fill, such as a secondary button's, takes a quieter pair, `--ok-hover-quiet` and `--ok-press-quiet`. On a dark page the quiet press steps back from its hover instead of going past it.
 
 <ComponentPreview name="foundation/press-hover" />
 
@@ -52,13 +58,17 @@ How long a press takes is a motion token, `--ok-dur-press`, listed with the othe
 
 <PropsTable>
 
-| Token                      | Default | Use                                          |
-| -------------------------- | ------- | -------------------------------------------- |
-| `--ok-press-scale`         | `0.97`  | Scale of a control while pressed.            |
-| `--ok-press-scale-surface` | `0.985` | Scale of a surface that is pressed.          |
-| `--ok-ring-width`          | `3px`   | Width of the focus ring.                     |
-| `--ok-ring-offset`         | `2px`   | Distance between the control and its ring.   |
-| `--ok-hit-min`             | `44px`  | The smallest touch target on a touch screen. |
-| `--ok-icon-stroke`         | `1.5`   | Stroke width of an icon.                     |
+| Token                      | Default | Use                                                    |
+| -------------------------- | ------- | ------------------------------------------------------ |
+| `--ok-press-scale`         | `0.97`  | Scale of a control while pressed.                      |
+| `--ok-press-scale-surface` | `0.985` | Scale of a surface that is pressed.                    |
+| `--ok-ring-width`          | `3px`   | Width of `ok-focus-ring` and of a field's halo.        |
+| `--ok-ring-offset`         | `2px`   | Distance between an element and its `ok-focus-ring`.   |
+| `--ok-hover-overlay`       | `8%`    | Share of the text color washed over a hovered control. |
+| `--ok-press-overlay`       | `16%`   | The same while it is pressed.                          |
+| `--ok-hover-quiet`         | `3%`    | The hover of a pale fill. `8%` in the dark.            |
+| `--ok-press-quiet`         | `10%`   | The press of a pale fill. `4%` in the dark.            |
+| `--ok-hit-min`             | `44px`  | The smallest touch target on a touch screen.           |
+| `--ok-icon-stroke`         | `1.5`   | Stroke width of an icon.                               |
 
 </PropsTable>

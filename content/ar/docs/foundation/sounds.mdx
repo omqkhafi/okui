@@ -60,14 +60,14 @@ import { SoundProvider } from "@/lib/okui/sound";
 
 | الحدث     | يشغّل                    | يبلّغ عنه                                                                                                                                                                   |
 | --------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `press`   | `tap`                   | Button، والأزرار داخل Input.                                                                                                                                               |
+| `press`   | `tap`                   | Button، والأزرار داخل Input، وHold Button وSlide Button حين تتم الإيماءة.                                                                                                  |
 | `toggle`  | `toggleOn`، `toggleOff` | Switch وCheckbox وToggle وToggle Group وعناصر الاختيار في Menu.                                                                                                            |
 | `select`  | `select`                | Radio وSegmented وRating وSlider (عند كل خطوة) وSelect وMorph Select وعناصر Menu وCommand وأيام Calendar وTag Input وExpanding Search وTree وMatrix وHeatmap وSlot Picker. |
 | `drag`    | `tick`                  | Segmented، لكل عنصر يُسحب سطحه فوقه.                                                                                                                                        |
 | `open`    | `open`                  | Dialog وDrawer وPopover وSelect وMenu وCommand وExpanding Search وAccordion وCollapsible وTree وWaterfall وConfirm Button.                                                 |
 | `close`   | `close`                 | الأسطح نفسها حين تُغلق.                                                                                                                                                     |
-| `success` | `success`               | Toast من نوع نجاح، وUndo Toast بعد التراجع، وInline Edit بعد الحفظ، وFile Dropzone حين يقبل ملفات، وConfirm Button، وButton ينجح.                                          |
-| `error`   | `error`                 | Toast من نوع خطأ، وUndo Toast إذا فشل، وFile Dropzone حين يرفض ملفًا، وConfirm Button، وButton يفشل.                                                                        |
+| `success` | `success`               | Toast من نوع نجاح، وUndo Toast بعد التراجع، وInline Edit بعد الحفظ، وFile Dropzone حين يقبل ملفات، وConfirm Button، وButton أو Hold Button أو Slide Button ينجح عمله.      |
+| `error`   | `error`                 | Toast من نوع خطأ، وUndo Toast إذا فشل، وFile Dropzone حين يرفض ملفًا، وConfirm Button، وButton أو Hold Button أو Slide Button يفشل عمله.                                    |
 | `warning` | `warning`               | Toast من نوع تحذير، وAlert بنبرة التحذير مع `sound`.                                                                                                                       |
 | `notify`  | `notify`                | Toast من نوع معلومة أو افتراضي، وظهور Undo Toast، وانتهاء Countdown.                                                                                                       |
 | `dismiss` | `dismiss`               | زر إغلاق Alert أو Announcement Bar، وإزالة وسم أو ملف.                                                                                                                     |

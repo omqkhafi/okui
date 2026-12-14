@@ -32,7 +32,7 @@ The four cards are one shadow, `md`, with a layer added each time. The first thr
 
 ## Light and dark {/* #modes */}
 
-On a dark page a shadow is hard to see: the surface under it is already nearly black. Making it blacker does nothing, so the scale does two things. It makes every shadow stronger on a dark page, 2.4 times, and it leans on the light: the light along the top edge of a raised surface is what lifts it there. On a light page the shadow does the work.
+On a dark page a shadow is hard to see: the surface under it is already nearly black. Making it blacker does nothing, so the scale does two things. It makes every shadow stronger on a dark page, 2.4 times, and it offers the light: with [depth](#depth) on, the light along the top edge of a raised surface lifts it there. Without it, a surface that floats is told apart by its fill, white on a light page and a step above the card on a dark one.
 
 ## The light on the surface {/* #light */}
 
@@ -40,36 +40,34 @@ A shadow says how high a surface is. The light on the surface itself says that i
 
 It is not part of a rung. A surface asks for it, on itself, so it never reaches what is inside:
 
-- `inset-shadow-lit` for a raised surface with no border: a soft card, the chosen item of a Segmented, the thumb of a Switch.
-- `inset-shadow-lit-bordered` for one that has its own border: an outline card, a popover, a dialog. The border already draws the edge, so the light is quieter.
+- `inset-shadow-lit` for a raised surface with no border: a calendar, the chosen item of a Segmented, the thumb of a Switch.
+- `inset-shadow-lit-bordered` for one that has its own border. The border already draws the edge, so the light is quieter.
 
 <ComponentPreview name="shadows/light" />
 
-## Which looks have depth {/* #depth */}
+## Depth {/* #depth */}
 
-Depth is the resting shadow and the light together, and by itself only the `soft` look has it. A `soft` surface has no border, so depth is what draws it. `outline` already has its border and is flat, and `bare` has no box at all.
+The style is flat, so nothing has depth until you ask for it. A card, a menu or a toast still casts its own shadow, which is how it stands without an edge. Depth adds the light on top of that: to popovers, dialogs, drawers and the lists that open from fields, to a calendar and a chart panel, and to the chosen item of a Segmented, the thumbs of a Switch and a Slider and the icon box of an Empty state.
 
-You can give depth to any look, or take it from `soft`, with `depth`. It works like `variant` and `focusRing`: on a `FieldLookProvider` for part of a page, or in `lib/okui/look.ts` for the whole project. On this site it is the Depth choice of Preview settings, and a preset carries it.
+`depth` works like `variant` and `focusRing`: on a `FieldLookProvider` for a part of the page, or in `lib/okui/look.ts` for the whole project. On this site it is the Depth choice of Preview settings, and a preset carries it. The difference is small on a light page and shows best on a dark one.
 
 ```tsx title="components/panel.tsx"
-<FieldLookProvider variant="outline" depth>
-  <Card>Outline, with depth</Card>
+<FieldLookProvider depth>
+  <Calendar />
 </FieldLookProvider>
 ```
 
 ```ts title="lib/okui/look.ts"
 export const DEFAULT_LOOK: Required<FieldLook> & { depth?: boolean } = {
-  variant: "outline",
+  variant: "soft",
   focusRing: false,
   depth: true,
 };
 ```
 
-A popup, a dialog and a toast keep their drop shadow in every look: they float above the page, and without it they would merge with what is under them. `depth` adds the light to them.
-
 <ComponentPreview name="shadows/depth" />
 
-Text areas, table rows and fields do not wear it: a lit, raised look says that a thing can be pressed or sits above the page, and a field is where one writes. It is also left off anything with no box, and off a `bare` surface.
+Buttons, Toggles, text fields and table rows stay flat with depth on. A raised look says that a thing sits above the page, and these are on it.
 
 <ShadowScale />
 
@@ -109,11 +107,11 @@ Each rung has a meaning, and every component has the one that fits what it is. A
 
 <ShadowUses />
 
-A soft surface has no edge, so it takes one rung more than the outline one: a popup is `md` with an edge and `lg` without. A card that answers to the pointer rises one rung on hover. With depth, raised surfaces also wear the light: cards, popups, dialogs, toasts, the chosen item of a Segmented and a pressed Toggle, the thumbs of a Switch and a Slider, and the icon box of an Empty state. Buttons, fields and table rows do not: a Button is flat.
+A menu or a list has no edge, so it is at `lg`, and a popover is at `md`. A card rests at `md`, and one that answers the pointer rises to `lg` on hover.
 
-## Outline, soft and bare {/* #looks */}
+## Soft, muted and bare {/* #looks */}
 
-A surface takes the look of the fields on it. `outline` is the edge, and flat. `soft` has no edge: a shadow and the light draw the surface in its place. `bare` has none of these. The classes are in `SURFACE_LOOK`, the depth in `SURFACE_DEPTH`, and a Card, a Calendar and the popups follow them.
+A card is a surface with no edge. `soft`, the default, is a fill set off by a shadow. `muted` is a quieter fill with no shadow, for a card on a busy surface. `bare` is no box at all.
 
 <ComponentPreview name="shadows/looks" />
 
@@ -173,9 +171,9 @@ The same goes for a part of the page that wears its own theme: add `data-ok-scop
   a person in forced colors may not see it. Say it with text, an icon, a border or a color.
 </Callout>
 
-- **Contrast.** A shadow is decoration and is not held to a contrast ratio. What a surface needs, an edge a person can see, comes from its border, which stays at 3:1 against the page. A `soft` surface trades that border for a shadow, so keep it for places where the surface is also set apart by its content and its spacing.
+- **Contrast.** A shadow is decoration and is not held to a contrast ratio. A surface with no edge is told apart by its fill and its shadow, which are both faint by design, so also set it apart by what is in it and the space around it.
 - **More contrast.** When a person asks for more contrast, every shadow is made stronger, 1.6 times in light and 3 times in dark, and the light with it.
-- **Forced colors.** The browser draws no shadows in forced colors, and the scale says so too: every rung and the light become none. A surface keeps its border, and the transparent border of a `soft` surface is drawn in the system's color, so the surface keeps its outline.
+- **Forced colors.** The browser draws no shadows in forced colors, and the scale says so too: every rung and the light become none. The transparent border of a surface is drawn in the system's color, so the surface keeps its outline.
 - **Reduced transparency.** The light is see-through, so it is turned off for a person who asks for less transparency. The fill and the shadow still set a surface apart.
 - **Text contrast.** The light is one pixel at the edge of a surface, away from its text, so it changes no contrast.
 - **Reduced motion.** A change of rung is a transition of `--ok-dur-hover`, which is 1ms when the person has asked for less motion, so the shadow changes at once.
@@ -189,7 +187,7 @@ After Foundation is installed, `shadow-xs` to `shadow-2xl` are the scale on this
 
 ### Why is there no shadow on my dark page? {/* #faq-2 */}
 
-In `outline` and `bare` there is none unless you turn `depth` on. In `soft` there is, but it is faint, and that is what a dark page does to a shadow: the light of `inset-shadow-lit` is what lifts it there. If a surface seems flat, check that it has the `dark` class on it or above it, since the scale reads the mode from it.
+A `bare` surface has none. A `soft` one has it, but it is faint, and that is what a dark page does to a shadow. Turn `depth` on: the light of `inset-shadow-lit` lifts the surface there. If a surface seems flat, check that it has the `dark` class on it or above it, since the scale reads the mode from it.
 
 ### How do I make a shadow lighter or heavier for my whole project? {/* #faq-3 */}
 

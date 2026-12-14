@@ -58,7 +58,7 @@ Durations are tokens, so one change retimes the whole library. They are short on
 
 </PropsTable>
 
-Read the scale as three tiers. Up to `150ms` is a response: it has to feel instant. `180ms` to `200ms` is a surface that is small or close to its trigger. `300ms` is a surface that fills part of the screen, and it is the longest an interface surface takes. Effects that play once and carry no choice (the draw, the shake, the ripple) are longer, and none of them is on a path to anything.
+Read the scale as three tiers. Up to `150ms` is a response: it has to feel instant. `180ms` to `200ms` is a surface that is small or close to its trigger. `300ms` is a surface that fills part of the screen, and it is the longest an interface surface takes. The one longer move is a change of the whole screen, the [Wave](#effects), because there the movement is the change. Effects that play once and carry no choice (the draw, the shake, the ripple) are longer, and none of them is on a path to anything.
 
 <ComponentPreview name="foundation/motion-durations" />
 
@@ -174,6 +174,15 @@ Keep a group small, around five, and keep the whole run under `300ms`: a tenth i
 
 <ComponentPreview name="foundation/motion-stagger" />
 
+## Effects {/* #effects */}
+
+Two components move light and not boxes. Each has a job from [the list above](#purpose), and neither takes a duration token.
+
+- A [Beam](/docs/components/beam) is light inside the edge of a surface: work in progress, or a result. It keeps moving while it is on, so tie it to what it marks and turn it off when that ends, or play it `once`.
+- A [Wave](/docs/components/wave) changes one screen into the next behind a front of color. It runs once, for `1100ms` unless you set `duration`.
+
+Both are decoration to a screen reader, so say the same thing in words. Under reduced motion a Beam holds still, lit evenly, and a Wave becomes a `200ms` fade. Forced colors hides the light of both.
+
 ## Direction and RTL {/* #direction */}
 
 Motion has a direction, and it follows the reading direction. A card for the next step comes from where the next thing is: the end of the line, which is the right in English and the left in Arabic. Describe every movement with `start` and `end`, never with a side of the screen.
@@ -242,8 +251,8 @@ The button below stands in for the system setting, which a page cannot change. S
 
 ## Motion and accessibility {/* #accessibility */}
 
-- **Nothing flashes.** The only things that repeat are loading indicators, which pulse or turn slowly, and the shake plays once. That keeps clear of WCAG 2.3.1.
-- **Anything that moves by itself can be stopped.** WCAG 2.2.2 asks for a way to pause, stop or hide motion that starts on its own and lasts more than five seconds. The [Carousel](/docs/components/carousel) has a play toggle, stops when focus moves into it, pauses under the pointer, in a hidden tab and out of view, and never starts for a person who asks for less motion. The [Announcement Bar](/docs/components/announcement-bar) offers pause and step controls through `controls`. Loaders and skeletons are allowed to keep going, because they tell the person that work is in progress.
+- **Nothing flashes.** What repeats is a loading indicator, which pulses or turns slowly, and a Beam, whose light goes round softly. The shake plays once. That keeps clear of WCAG 2.3.1.
+- **Anything that moves by itself can be stopped.** WCAG 2.2.2 asks for a way to pause, stop or hide motion that starts on its own and lasts more than five seconds. The [Carousel](/docs/components/carousel) has a play toggle, stops when focus moves into it, pauses under the pointer, in a hidden tab and out of view, and never starts for a person who asks for less motion. The [Announcement Bar](/docs/components/announcement-bar) offers pause and step controls through `controls`. Loaders and skeletons are allowed to keep going, because they tell the person that work is in progress. A Beam moves until `active` is off, so turn it off with the work it marks.
 - **Motion from an interaction can be turned off.** WCAG 2.3.3 asks for it at level AAA, and `prefers-reduced-motion` is how a person does. Every duration, scale and slide above answers it.
 - **The focus ring is not animated.** It is an outline that appears at once, so a person on the keyboard never waits to see where they are.
 
@@ -273,7 +282,7 @@ A short checklist, in the order the decisions are made.
 ```tsx title="components/okui/hint.tsx"
 export function Hint({ children }: { children: React.ReactNode }) {
   return (
-    <p className="ok-popup rounded-(--ok-radius-surface) border border-border-strong bg-popover p-3 text-sm">
+    <p className="ok-popup rounded-(--ok-radius-surface) bg-popover p-3 text-sm shadow-lg">
       {children}
     </p>
   );

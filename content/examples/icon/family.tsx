@@ -2,8 +2,8 @@ import { Icon } from "@/components/okui/icon";
 import { FolderIcon } from "@/lib/okui/icons/folder";
 
 // Each icon is drawn once per family. Without `family` the nearest `data-ok-shape` picks one, so an
-// icon inside a sharp area is sharp. `standard` is chosen only by name.
-const families = ["rounded", "standard", "sharp"] as const;
+// icon inside a sharp area is sharp.
+const families = ["rounded", "sharp"] as const;
 const label = "text-xs text-muted-foreground";
 
 export default function IconFamilyExample() {
