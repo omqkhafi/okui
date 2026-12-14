@@ -408,7 +408,7 @@ describe("registry items", () => {
       expect(item(name).dependencies!.length).toBeGreaterThan(0);
       for (const dependency of item(name).dependencies!)
         expect(dependency).toMatch(/^@?[^@]+@\d+\.\d+\.\d+(-[\w.]+)?$/);
-      expect(item(name).dependencies).toContain("@ui-sdk/react@0.1.0-beta.24");
+      expect(item(name).dependencies).toContain("@ui-sdk/react@0.1.0-beta.25");
     }
   });
 });

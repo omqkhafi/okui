@@ -882,8 +882,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
@@ -950,7 +950,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation"],
       "files": [
         {
@@ -969,8 +969,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "class-variance-authority@0.7.1"
       ],
       "registryDependencies": [
@@ -1091,7 +1091,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation"],
       "files": [
         {
@@ -1110,8 +1110,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
@@ -1137,7 +1137,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
       "files": [
         {
@@ -1156,8 +1156,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
@@ -1178,8 +1178,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
@@ -1200,8 +1200,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "class-variance-authority@0.7.1"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
@@ -1255,7 +1255,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/input", "@okui/toggle"],
       "files": [
         {
@@ -1298,8 +1298,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
@@ -1319,7 +1319,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation"],
       "files": [
         {
@@ -1338,8 +1338,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
@@ -1371,8 +1371,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "class-variance-authority@0.7.1"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-user"],
@@ -1410,7 +1410,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -1433,7 +1433,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -1456,7 +1456,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -1485,8 +1485,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": [
@@ -1551,7 +1551,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation"],
       "files": [
         {
@@ -1569,7 +1569,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -1592,7 +1592,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -1646,8 +1646,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "class-variance-authority@0.7.1"
       ],
       "registryDependencies": ["@okui/foundation"],
@@ -1696,7 +1696,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -1723,7 +1723,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -1755,8 +1755,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "class-variance-authority@0.7.1",
         "motion@15.0.1"
       ],
@@ -1814,7 +1814,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -1837,7 +1837,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -1860,7 +1860,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -1891,8 +1891,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": [
@@ -1924,7 +1924,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input", "@okui/textarea"],
       "files": [
         {
@@ -1947,7 +1947,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -1972,8 +1972,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "@tiptap/core@3.35.2",
         "@tiptap/pm@3.35.2",
         "@tiptap/starter-kit@3.35.2",
@@ -2056,7 +2056,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-grip"],
       "files": [
         {
@@ -2075,8 +2075,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "@daypicker/react@10.0.2",
         "@daypicker/hijri@10.0.2",
         "@daypicker/persian@10.0.2",
@@ -2118,7 +2118,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2144,7 +2144,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/button",
@@ -2169,7 +2169,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/button",
@@ -2198,7 +2198,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/button",
@@ -2252,8 +2252,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
@@ -2283,7 +2283,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2311,7 +2311,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation"],
       "files": [
         {
@@ -2368,8 +2368,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-star"],
@@ -2390,8 +2390,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": ["@okui/foundation"],
@@ -2411,7 +2411,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2435,8 +2435,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": [
@@ -2465,7 +2465,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2498,7 +2498,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2542,7 +2542,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2764,7 +2764,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation", "@okui/chart-core"],
       "files": [
         {
@@ -2839,7 +2839,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation", "@okui/chart-core"],
       "files": [
         {
@@ -2894,8 +2894,8 @@
       "dependencies": [
         "motion@15.0.1",
         "d3-scale@4.0.3",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -3379,8 +3379,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": [
@@ -3445,8 +3445,8 @@
       },
       "dependencies": [
         "motion@15.0.1",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24"
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -3662,7 +3662,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": ["@okui/foundation", "@okui/feedback", "@okui/heat"],
       "files": [
         {
@@ -3680,7 +3680,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -3711,8 +3711,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": [
@@ -3744,8 +3744,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.25",
         "motion@15.0.1"
       ],
       "registryDependencies": [
@@ -3772,7 +3772,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.24", "motion@15.0.1"],
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.25", "motion@15.0.1"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",

@@ -18,8 +18,8 @@
       "sourceType": "github"
     },
     "ui-sdk": {
-      "commit": "7c69b086317989411c11bf54c2779724c3ba9fd5",
-      "computedHash": "1528778f4a86bf0550a44ccb18d69b2ecbbaef0f6ca528e5a23bbd77f2a7c87e",
+      "commit": "21c25165af8272747d029c06a98a1269ea0db729",
+      "computedHash": "5538091cb01d665527d95b848318c7653bce8dcbda85875660f8fe1286ca4c27",
       "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
       "source": "vercel-labs/ui",
       "sourceType": "github"

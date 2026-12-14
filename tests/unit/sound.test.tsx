@@ -495,15 +495,16 @@ describe("the choices a person makes in lists, menus and fields are answered", (
     ]);
   });
 
-  test("an action reports select, from the key or the pointer that ran it", () => {
+  test("an action reports select, from the key, the pointer or the agent that ran it", () => {
     const { value, events } = run(() => useActionFeedback());
-    value("copy", { event: new Event("keydown") });
-    value("copy", { event: new Event("click") });
-    value("copy", {});
+    value("copy", { source: "keyboard" });
+    value("copy", { source: "mouse" });
+    value("copy", { source: "agent" });
+    value("copy", { source: "programmatic" });
     expect(events.map(([, detail]) => detail)).toEqual([
       { source: "keyboard" },
       { source: "pointer" },
-      { source: "pointer" },
+      { source: "agent" },
     ]);
   });
 
