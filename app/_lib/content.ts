@@ -24,6 +24,7 @@ export const CATEGORIES = [
   "charts",
   "feedback",
   "overlays",
+  "effects",
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 export const STATUSES = ["new", "beta", "stable"] as const;

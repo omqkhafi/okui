@@ -356,6 +356,8 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
     "looks",
   ],
   marquee: ["a11y"],
+  beam: ["a11y"],
+  wave: ["a11y"],
   "matrix-chart": ["a11y"],
   "mention-input": ["a11y", "looks"],
   menu: ["colors", "create", "sunburst-chart", "site", "icons-page", "looks"],

@@ -1,0 +1,171 @@
+---
+title: الشعاع
+description: "الشعاع ضوء يدور داخل حافة العنصر، ليبيّن أنه يعمل أو أن شيئًا حدث للتو."
+kind: component
+group: components
+order: 48
+category: effects
+status: beta
+item: beam
+example: beam/overview
+related:
+  - /docs/components/button
+  - /docs/components/card
+  - /docs/components/loader
+  - /docs/foundation/motion
+---
+
+## الاستخدام {/* #usage */}
+
+الشعاع طبقة لا غلاف. ضعه داخل عنصر متموضع، كالبطاقة أو صف `relative`، فيأخذ مقاسه وزواياه. لا خط حول العنصر: الضوء يبدأ من الحافة ويخبو إلى الداخل، فتبقى الخلفية تحته كما جعلها لونك الأساسي.
+
+استخدمه ما دام شيء يُولَّد أو يُزامَن، أو مرة واحدة بلون النتيجة حيث كانت خلفية ملوّنة ستومض. وهو زينة: قل المعنى نفسه بالكلمات.
+
+```tsx
+import { Beam } from "@/components/okui/beam";
+
+<Card>
+  <Beam active={busy} />
+  <CardContent>…</CardContent>
+</Card>;
+```
+
+## بطاقة تنتظرك {/* #waiting */}
+
+`pulse` بلون `warning` يقول إن شخصًا مطلوب. والإجابة توقفه بموجة بلونها.
+
+<ComponentPreview name="beam/waiting" />
+
+## بطاقة تُحمَّل {/* #loading */}
+
+`shape="line"` يُبقي الضوء على الحافة السفلية، فتبقى الأرقام فوقه سهلة القراءة.
+
+<ComponentPreview name="beam/loading" />
+
+## بطاقة مختارة {/* #picked */}
+
+`shape="outer"` هالة حول المختارة. وأبقِ الحالة في الكلمات أو الخاصيات أيضًا.
+
+<ComponentPreview name="beam/picked" />
+
+## حفظ {/* #saved */}
+
+`once` يدور دورة واحدة ويذهب. أعطه `key` جديدًا ليعمل مع الحفظ التالي.
+
+<ComponentPreview name="beam/saved" />
+
+## زر يولّد {/* #generate */}
+
+الطبقة ابن للزر وتأخذ زواياه. و`shape="small"` يبقي الضوء رفيعًا.
+
+<ComponentPreview name="beam/generate" />
+
+## زر يستمع {/* #listening */}
+
+`pulse` يعمل ما دام شيء مفتوحًا فقط.
+
+<ComponentPreview name="beam/listening" />
+
+## أيقونة فيها جديد {/* #assistant */}
+
+هالة `outer` حول زر أيقونة، تذهب بعد القراءة.
+
+<ComponentPreview name="beam/assistant" />
+
+## حقل يبحث {/* #search */}
+
+الحقل لا أبناء له، فتوضع الطبقة في [مجموعة الإدخال](/docs/components/input/group) التي ترسم الحقل.
+
+<ComponentPreview name="beam/search" />
+
+## حقل تُعاد صياغته {/* #rewrite */}
+
+تسير الحافة كلها أثناء كتابة النص، و`finish="wave"` يعلّم وصوله.
+
+<ComponentPreview name="beam/rewrite" />
+
+## حقل يُتحقق منه {/* #check */}
+
+دورة واحدة بلون `success` أو `destructive`، والسبب مكتوب تحت الحقل.
+
+<ComponentPreview name="beam/check" />
+
+## سؤال المساعد {/* #ask */}
+
+تسير حافة البطاقة والمساعد يفكّر، و`finish="wave"` يعلّم وصول الإجابة.
+
+<ComponentPreview name="beam/ask" />
+
+## أدوات ذكية على النص {/* #tools */}
+
+الأداة المضغوطة تحمل شعاع `small`، والبطاقة `line`، فيتضح أيها يعمل.
+
+<ComponentPreview name="beam/tools" />
+
+## وكيل يعمل {/* #agent */}
+
+يقف `line` على الخطوة التي يعمل عليها الوكيل. ودورة `success` واحدة تقول إن العمل تم.
+
+<ComponentPreview name="beam/agent" />
+
+## صورة تُولَّد {/* #image */}
+
+`texture="dither"` يضع الضوء نقاطًا أثناء صنع الصورة.
+
+<ComponentPreview name="beam/image" />
+
+## الملمس المنقّط {/* #dither */}
+
+`texture` هو `glow` افتراضيًا. و`dither` يعرض الضوء نفسه عبر شبكة نقاط، في كل الأشكال.
+
+<ComponentPreview name="beam/dither" />
+
+## الألوان {/* #tones */}
+
+`colorful` هي الافتراضية. و`mono` لون النص نفسه، فتستقيم على أي لون أساسي. و`ocean` و`sunset` و`forest` و`candy` و`ice` و`gold` لوحات ألوان، و`success` و`warning` و`destructive` للنتائج. وتنزاح الألوان ببطء على عجلة الألوان، أما `mono` وألوان النتائج فثابتة.
+
+<ComponentPreview name="beam/tones" />
+
+## جرّبه {/* #playground */}
+
+كل الخيارات على سطح واحد: كيف يتحرك الضوء، وشكله وملمسه وألوانه، وكيف يبدو إيقافه.
+
+<ComponentPreview name="beam/playground" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- مخفي عن التقنيات المساعدة ولا يأخذ نقرات.
+- اقرنه بنص حالة، فالضوء وحده لا يقول شيئًا لمن لا يراه.
+- مع تقليل الحركة لا يدور شيء: تُضاء الحافة كلها بالتساوي، و`once` تظهر وتختفي فقط.
+- في وضع الألوان المفروضة لا يُرسم.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+- يدور الضوء ويمر ويموج من بداية السطر، فيتبع اتجاه القراءة.
+
+## مرجع الواجهة {/* #api */}
+
+ويأخذ خاصيات `span` أيضًا. اضبط `--ok-beam-1` إلى `--ok-beam-4` لألوانك، و`--ok-beam-depth` لمدى توغل الضوء، و`--ok-beam-spread` للهالة. ويأخذ زوايا العنصر نفسه.
+
+<PropsTable>
+
+| الخاصية      | النوع                                                                                                                              | الافتراضي               | الوصف                                                  |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------ |
+| `active`     | `boolean`                                                                                                                          | `true`                  | إطفاؤه يوقف الضوء، بالختام الذي تختاره في `finish`.    |
+| `tone`       | `"colorful" \| "mono" \| "ocean" \| "sunset" \| "forest" \| "candy" \| "ice" \| "gold" \| "success" \| "warning" \| "destructive"` | `"colorful"`            | ألوان الضوء.                                           |
+| `motion`     | `"travel" \| "pulse"`                                                                                                              | `"travel"`              | يسير على الحافة، أو ينبض في مكانه. والهالة تنبض دائمًا. |
+| `shape`      | `"edge" \| "line" \| "small" \| "outer"`                                                                                           | `"edge"`                | أين يكون الضوء.                                        |
+| `texture`    | `"glow" \| "dither"`                                                                                                               | `"glow"`                | ناعم، أو عبر شبكة نقاط.                                |
+| `finish`     | `"fade" \| "wave" \| "fall"`                                                                                                       | `"fade"`                | كيف يبدو إطفاء `active`.                               |
+| `once`       | `boolean`                                                                                                                          | `false`                 | دورة واحدة تظهر وتختفي ثم لا شيء.                      |
+| `duration`   | `number`                                                                                                                           | `3200`، و`2000` مع once | مدة الدورة بالمللي ثانية.                              |
+| `brightness` | `number`                                                                                                                           | `1`                     | ضوء أسطع أو أخفت.                                      |
+| `hue`        | `number`                                                                                                                           | `0`                     | يدير كل لون على عجلة الألوان، بالدرجات.                |
+
+</PropsTable>
+
+## أسئلة شائعة {/* #faq */}
+
+### هل يعمل حول زر أو حقل إدخال؟ {/* #faq-1 */}
+
+نعم: الزر يأخذه ابنًا له. وفي الحقل ضعه في مجموعة الإدخال التي تحيط بالحقل.

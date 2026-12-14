@@ -409,6 +409,8 @@ describe("navigation and search", () => {
         "/docs/components/dialog",
         "/docs/components/drawer",
         "/docs/components/float",
+        "/docs/components/beam",
+        "/docs/components/wave",
       ]);
       // A page is followed by the pages listed below it, and the last of them by the next page.
       expect(getNeighbours(locale, "/docs/components/input").next?.path).toBe(
@@ -440,7 +442,7 @@ describe("navigation and search", () => {
       for (const [index, path] of foundationChain.slice(0, -1).entries()) {
         expect(getNeighbours(locale, path).next?.path).toBe(foundationChain[index + 1]);
       }
-      expect(getNeighbours(locale, "/docs/components/float").next).toBeUndefined();
+      expect(getNeighbours(locale, "/docs/components/wave").next).toBeUndefined();
     }
   });
 

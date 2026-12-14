@@ -28,6 +28,7 @@ const en = {
     charts: "Charts",
     feedback: "Feedback",
     overlays: "Overlays",
+    effects: "Effects",
   },
   groups: {
     introduction: "Introduction",
@@ -429,6 +430,7 @@ const ar: SiteMessages = {
     charts: "المخططات",
     feedback: "التنبيهات والتحميل",
     overlays: "الطبقات المنبثقة",
+    effects: "المؤثرات",
   },
   groups: { introduction: "مقدمة", components: "المكوّنات" },
   overview: "نظرة عامة",

@@ -1,0 +1,171 @@
+---
+title: Beam
+description: "A Beam is light that travels around the inside of an element's edge, to show that it is working or that something just happened."
+kind: component
+group: components
+order: 48
+category: effects
+status: beta
+item: beam
+example: beam/overview
+related:
+  - /docs/components/button
+  - /docs/components/card
+  - /docs/components/loader
+  - /docs/foundation/motion
+---
+
+## Usage {/* #usage */}
+
+A Beam is a layer, not a wrapper. Put it inside a positioned element, such as a Card or a `relative` row, and it takes that element's size and corners. There is no line around the element: the light starts at the edge and fades inward, so the fill under it stays as your base color set it.
+
+Use it while something is being generated or synced, or once in a result's color where a tinted background would otherwise flash. It is decoration: say the same thing in words.
+
+```tsx
+import { Beam } from "@/components/okui/beam";
+
+<Card>
+  <Beam active={busy} />
+  <CardContent>…</CardContent>
+</Card>;
+```
+
+## A card that waits for you {/* #waiting */}
+
+A `pulse` in `warning` says a person is needed. Answering stops it with a wave in the answer's color.
+
+<ComponentPreview name="beam/waiting" />
+
+## A card that is loading {/* #loading */}
+
+`shape="line"` keeps the light to the bottom edge, so the numbers above stay easy to read.
+
+<ComponentPreview name="beam/loading" />
+
+## A picked card {/* #picked */}
+
+`shape="outer"` is a halo around the chosen one. Keep the state in words or attributes too.
+
+<ComponentPreview name="beam/picked" />
+
+## A save {/* #saved */}
+
+`once` takes a single turn and leaves. Give it a new `key` to play it for the next save.
+
+<ComponentPreview name="beam/saved" />
+
+## A generating button {/* #generate */}
+
+The layer is a child of the Button and takes its corners. `shape="small"` keeps the light thin.
+
+<ComponentPreview name="beam/generate" />
+
+## A listening button {/* #listening */}
+
+A `pulse` that runs only while something is open.
+
+<ComponentPreview name="beam/listening" />
+
+## An icon with news {/* #assistant */}
+
+An `outer` halo around an icon button, gone once it has been read.
+
+<ComponentPreview name="beam/assistant" />
+
+## A searching field {/* #search */}
+
+An input cannot have children, so the layer goes in the [Input Group](/docs/components/input/group) that draws the field.
+
+<ComponentPreview name="beam/search" />
+
+## A field being rewritten {/* #rewrite */}
+
+The whole edge travels while the text is written, and `finish="wave"` marks its arrival.
+
+<ComponentPreview name="beam/rewrite" />
+
+## A checked field {/* #check */}
+
+One turn in `success` or `destructive`, with the reason written under the field.
+
+<ComponentPreview name="beam/check" />
+
+## Asking an assistant {/* #ask */}
+
+The card's edge travels while the assistant thinks, and `finish="wave"` marks the answer.
+
+<ComponentPreview name="beam/ask" />
+
+## AI tools on a text {/* #tools */}
+
+The tool that was pressed carries a `small` beam, and the card a `line`, so it is clear which one is working.
+
+<ComponentPreview name="beam/tools" />
+
+## An agent at work {/* #agent */}
+
+The `line` sits on the step the agent is on. One `success` turn says the job is done.
+
+<ComponentPreview name="beam/agent" />
+
+## An image being generated {/* #image */}
+
+`texture="dither"` puts the light in dots while a picture is being made.
+
+<ComponentPreview name="beam/image" />
+
+## Dithered texture {/* #dither */}
+
+`texture` is `glow` by default. `dither` shows the same light through a grid of dots, in every shape.
+
+<ComponentPreview name="beam/dither" />
+
+## Colors {/* #tones */}
+
+`colorful` is the default. `mono` is the text's own color, so it sits on any base. `ocean`, `sunset`, `forest`, `candy`, `ice` and `gold` are palettes, and `success`, `warning` and `destructive` are for results. The colors drift slowly round the wheel; `mono` and the result colors hold still.
+
+<ComponentPreview name="beam/tones" />
+
+## Try it {/* #playground */}
+
+Every choice on one surface: how the light moves, its shape and texture, its colors, and what stopping it looks like.
+
+<ComponentPreview name="beam/playground" />
+
+## Accessibility {/* #accessibility */}
+
+- It is hidden from assistive technology and takes no clicks.
+- Pair it with a status text, since light alone says nothing to someone who cannot see it.
+- Under reduced motion nothing turns: the whole edge is lit evenly, and `once` only fades in and out.
+- In forced colors it is not drawn.
+
+## RTL {/* #rtl */}
+
+- The light turns, sweeps and waves from the start of the line, so it follows the reading direction.
+
+## API reference {/* #api */}
+
+It also takes the props of a `span`. Set `--ok-beam-1` to `--ok-beam-4` for colors of your own, `--ok-beam-depth` for how far in the light reaches, and `--ok-beam-spread` for the halo. It takes the element's own corners.
+
+<PropsTable>
+
+| Prop         | Type                                                                                                                               | Default             | Description                                                         |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------- |
+| `active`     | `boolean`                                                                                                                          | `true`              | Turning it off stops the light, with the `finish` you chose.        |
+| `tone`       | `"colorful" \| "mono" \| "ocean" \| "sunset" \| "forest" \| "candy" \| "ice" \| "gold" \| "success" \| "warning" \| "destructive"` | `"colorful"`        | The colors of the light.                                            |
+| `motion`     | `"travel" \| "pulse"`                                                                                                              | `"travel"`          | Moves along the edge, or breathes in place. A halo always breathes. |
+| `shape`      | `"edge" \| "line" \| "small" \| "outer"`                                                                                           | `"edge"`            | Where the light is.                                                 |
+| `texture`    | `"glow" \| "dither"`                                                                                                               | `"glow"`            | Smooth, or through a grid of dots.                                  |
+| `finish`     | `"fade" \| "wave" \| "fall"`                                                                                                       | `"fade"`            | What turning `active` off looks like.                               |
+| `once`       | `boolean`                                                                                                                          | `false`             | One turn that fades in and out, then nothing.                       |
+| `duration`   | `number`                                                                                                                           | `3200`, `2000` once | Milliseconds for one turn.                                          |
+| `brightness` | `number`                                                                                                                           | `1`                 | Brighter or dimmer light.                                           |
+| `hue`        | `number`                                                                                                                           | `0`                 | Turns every color around the wheel, in degrees.                     |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### Does it work around a button or an input? {/* #faq-1 */}
+
+Yes: a Button takes it as a child. For an input, put it in the Input Group around the input.

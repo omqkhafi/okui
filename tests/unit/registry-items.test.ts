@@ -35,7 +35,7 @@ const byName = Object.fromEntries(
 describe("registry items", () => {
   // `init` (the default preset, no files) and `utils` (the cn helper, installed by init) are the two
   // items that are not components; init is made by registry:sync.
-  test("the items are foundation, icon, feedback, button, swap-button, float-button, float, label, input, textarea, field, checkbox, radio, switch, toggle, separator, badge, avatar, card, collapsible, accordion, skeleton, loader, tooltip, calendar, date-picker, slot-picker, heatmap, select and the themes", () => {
+  test("the items are foundation, icon, feedback, button, swap-button, split-button, hold-button, slide-button, doubt-button, reveal-button, float-button, float, label, input, textarea, field, checkbox, radio, switch, toggle, separator, badge, avatar, card, collapsible, accordion, skeleton, loader, tooltip, calendar, date-picker, slot-picker, heatmap, select and the themes", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual(
       [
         "accordion",
@@ -160,6 +160,8 @@ describe("registry items", () => {
         "code-block",
         "announcement-bar",
         "marquee",
+        "beam",
+        "wave",
         "drawer",
         "sounds",
         ...themeItems().map((item) => item.name),
