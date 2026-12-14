@@ -1,0 +1,57 @@
+{
+  "name": "fitness-tracker",
+  "category": "health-wellness",
+  "subcategory": "habits-tracking",
+  "tags": {
+    "en": ["fitness", "tracker", "band"],
+    "ar": ["سوار اللياقة", "متتبع النشاط"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M10 6.5H14A2.5 2.5 0 0 1 16.5 9V15A2.5 2.5 0 0 1 14 17.5H10A2.5 2.5 0 0 1 7.5 15V9A2.5 2.5 0 0 1 10 6.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9 6.5v-4h6v4",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M9 17.5v4h6v-4",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M9.5 12H11l1-2l1 4l1-2h.5",
+          "role": "in"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7.5 6.5L16.5 6.5L16.5 17.5L7.5 17.5L7.5 6.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9 6.5L9 2.5L15 2.5L15 6.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M9 17.5L9 21.5L15 21.5L15 17.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M9.5 12L11 12L12 10L13 14L14 12L14.5 12",
+          "role": "in"
+        }
+      ]
+    }
+  }
+}

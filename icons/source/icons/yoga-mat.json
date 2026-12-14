@@ -1,0 +1,49 @@
+{
+  "name": "yoga-mat",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
+  "tags": {
+    "en": ["yoga", "mat"],
+    "ar": ["بساط اليوغا", "سجادة رياضية"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 15.25a4.25 4.25 0 1 0 8.5 0a4.25 4.25 0 1 0 -8.5 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6.75 15.25h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M6.75 19.5H21.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 15.25A4.25 4.25 0 0 0 11 15.25A4.25 4.25 0 0 0 2.5 15.25Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6.75 15.25h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M6.75 19.5L21.5 19.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

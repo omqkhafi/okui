@@ -1,7 +1,7 @@
 {
   "name": "volleyball",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "sports",
   "tags": { "en": ["volleyball"], "ar": ["كرة طائرة"] },
   "adapted": "hugeicons",
   "families": {

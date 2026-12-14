@@ -1,0 +1,65 @@
+{
+  "name": "streak",
+  "category": "health-wellness",
+  "subcategory": "habits-tracking",
+  "tags": {
+    "en": ["streak", "consecutive days"],
+    "ar": ["سلسلة الإنجاز", "أيام متتالية"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 2.5c-2.5 3-5 5.5-5 9a5 5 0 0 0 10 0c0-1.5-.5-2.5-1.5-3.5c-.5 1-1 1.5-2 1.5c.5-2.5 0-5-1.5-7Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M7.5 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M16.5 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 2.5C9.5 5.5 7 8 7 11.5A5 5 0 0 0 17 11.5C17 10 16.5 9 15.5 8C15 9 14.5 9.5 13.5 9.5C14 7 13.5 4.5 12 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M7.5 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M16.5 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        }
+      ]
+    }
+  }
+}

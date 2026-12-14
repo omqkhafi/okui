@@ -1,0 +1,41 @@
+{
+  "name": "sleep",
+  "category": "health-wellness",
+  "subcategory": "mind-rest",
+  "tags": {
+    "en": ["sleep", "rest"],
+    "ar": ["نوم", "راحة"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M16.5 14.5A6.5 6.5 0 1 1 9.5 7a5.25 5.25 0 0 0 7 7.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M16 3H20.5L16 8H20.5",
+          "role": "out",
+          "thin": true,
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M16.5 14.5A6.5 6.5 0 1 1 9.5 7A5.25 5.25 0 0 0 16.5 14.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M16 3L20.5 3L20.5 3.7L16 7.3L16 8L20.5 8",
+          "role": "out",
+          "thin": true,
+          "sec": true
+        }
+      ]
+    }
+  }
+}

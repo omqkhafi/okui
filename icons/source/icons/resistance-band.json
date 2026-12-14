@@ -1,0 +1,49 @@
+{
+  "name": "resistance-band",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
+  "tags": {
+    "en": ["resistance", "band", "elastic"],
+    "ar": ["حبل المقاومة", "شريط المقاومة"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 9.5v5l4-2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M21.5 9.5v5l-4-2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6.5 12c3 3 8 3 11 0",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 9.5L2.5 14.5L6.5 12L2.5 9.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M21.5 9.5L21.5 14.5L17.5 12L21.5 9.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6.5 12L12 14.5L17.5 12",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

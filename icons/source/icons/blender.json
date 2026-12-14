@@ -1,0 +1,41 @@
+{
+  "name": "blender",
+  "category": "health-wellness",
+  "subcategory": "nutrition-planning",
+  "tags": {
+    "en": ["blender", "mixer"],
+    "ar": ["خلاط"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 2.5h10L15.5 12h-7Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 15H15.5A2 2 0 0 1 17.5 17V19.5A2 2 0 0 1 15.5 21.5H8.5A2 2 0 0 1 6.5 19.5V17A2 2 0 0 1 8.5 15Z",
+          "role": "shape",
+          "b1": true,
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 2.5L17 2.5L15.5 12L8.5 12L7 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6.5 15L17.5 15L17.5 21.5L6.5 21.5L6.5 15Z",
+          "role": "shape",
+          "b1": true,
+          "sec": true
+        }
+      ]
+    }
+  }
+}

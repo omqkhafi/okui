@@ -1,7 +1,7 @@
 {
   "name": "jump-rope",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
   "tags": { "en": ["jump", "rope"], "ar": ["قفز", "حبل"] },
   "adapted": "hugeicons",
   "families": {

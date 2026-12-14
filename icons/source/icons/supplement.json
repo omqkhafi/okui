@@ -1,0 +1,49 @@
+{
+  "name": "supplement",
+  "category": "health-wellness",
+  "subcategory": "medical",
+  "tags": {
+    "en": ["supplement", "capsule"],
+    "ar": ["مكمل غذائي", "مكملات"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M8 2.5H16A1 1 0 0 1 17 3.5V5A1 1 0 0 1 16 6H8A1 1 0 0 1 7 5V3.5A1 1 0 0 1 8 2.5Z",
+          "role": "shape",
+          "b1": true
+        },
+        {
+          "d": "M8.5 9H15.5A2.5 2.5 0 0 1 18 11.5V19A2.5 2.5 0 0 1 15.5 21.5H8.5A2.5 2.5 0 0 1 6 19V11.5A2.5 2.5 0 0 1 8.5 9Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 12.5v5.5M9.25 15.25h5.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 2.5L17 2.5L17 6L7 6L7 2.5Z",
+          "role": "shape",
+          "b1": true
+        },
+        {
+          "d": "M6 9L18 9L18 21.5L6 21.5L6 9Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 12.5L12 18M9.25 15.25L14.75 15.25",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

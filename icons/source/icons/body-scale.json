@@ -1,7 +1,7 @@
 {
   "name": "body-scale",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "body-metrics",
   "tags": { "en": ["body", "scale"], "ar": ["جسم", "ميزان"] },
   "families": {
     "rounded": {

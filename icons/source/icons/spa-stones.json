@@ -1,0 +1,53 @@
+{
+  "name": "spa-stones",
+  "category": "health-wellness",
+  "subcategory": "mind-rest",
+  "tags": {
+    "en": ["spa", "stones", "relax"],
+    "ar": ["سبا", "أحجار المساج", "استرخاء"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 19a8 2.25 0 1 0 16 0a8 2.25 0 1 0-16 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6 12.25a6 2 0 1 0 12 0a6 2 0 1 0-12 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 6a4 1.75 0 1 0 8 0a4 1.75 0 1 0-8 0Z",
+          "role": "shape",
+          "duo": true,
+          "b1": true,
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 19A8 2.25 0 0 0 20 19A8 2.25 0 0 0 4 19Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6 12.25A6 2 0 0 0 18 12.25A6 2 0 0 0 6 12.25Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 6A4 1.75 0 0 0 16 6A4 1.75 0 0 0 8 6Z",
+          "role": "shape",
+          "duo": true,
+          "b1": true,
+          "sec": true
+        }
+      ]
+    }
+  }
+}

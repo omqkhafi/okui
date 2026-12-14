@@ -154,6 +154,29 @@ describe("search", () => {
     expect(found("", first!.id)).toEqual(own);
     expect(found("", "no-such-category")).toEqual([]);
   });
+
+  test("a chosen category also lists its related icons, last and without an item", () => {
+    const sector = set.categories.find((entry) => entry.related)!;
+    const own = sector.subcategories.flatMap((sub) => sub.icons);
+    const groups = filterSet(set.categories, texts, "", sector.id)[0]!.subcategories;
+    expect(groups.at(-1)).toMatchObject({ related: true, icons: sector.related!.icons });
+    expect(found("", sector.id)).toEqual([...own, ...sector.related!.icons]);
+    expect(found("apple", sector.id)).toContain("apple");
+    // In the whole set each icon is shown once, where it is listed.
+    expect(filterSet(set.categories, texts, "").flatMap((entry) => entry.subcategories)).toEqual(
+      subcategories,
+    );
+  });
+
+  test("a related icon is one of the set, listed in another category, once", () => {
+    const names = new Set(Object.keys(set.icons));
+    for (const { subcategories: groups, related } of set.categories) {
+      if (!related) continue;
+      const own = new Set(groups.flatMap((sub) => sub.icons));
+      expect(related.icons.filter((name) => !names.has(name) || own.has(name))).toEqual([]);
+      expect(new Set(related.icons).size).toBe(related.icons.length);
+    }
+  });
 });
 
 describe("the choices in the address", () => {

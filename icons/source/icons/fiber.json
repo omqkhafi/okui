@@ -1,0 +1,63 @@
+{
+  "name": "fiber",
+  "category": "health-wellness",
+  "subcategory": "nutrients-diets",
+  "tags": {
+    "en": ["fiber", "fibre"],
+    "ar": ["ألياف"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 21.5V3",
+          "role": "out"
+        },
+        {
+          "d": "M7.5 6L12 9l4.5-3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M7 11l5 3l5-3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M7 16l5 3l5-3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 21.5L12 3",
+          "role": "out"
+        },
+        {
+          "d": "M7.5 6L12 9L16.5 6",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M7 11L12 14L17 11",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M7 16L12 19L17 16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
+  }
+}

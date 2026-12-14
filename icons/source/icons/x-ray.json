@@ -1,7 +1,7 @@
 {
   "name": "x-ray",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["ray"], "ar": ["أشعة"] },
   "families": {
     "rounded": {

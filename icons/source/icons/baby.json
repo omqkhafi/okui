@@ -1,7 +1,7 @@
 {
   "name": "baby",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["baby"], "ar": ["رضيع"] },
   "adapted": "hugeicons",
   "families": {

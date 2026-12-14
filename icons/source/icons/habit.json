@@ -1,0 +1,51 @@
+{
+  "name": "habit",
+  "category": "health-wellness",
+  "subcategory": "habits-tracking",
+  "tags": {
+    "en": ["habit", "routine"],
+    "ar": ["عادة", "روتين"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M20.5 7.75A9.5 9.5 0 1 0 21.5 12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M20.5 3v4.75h-4.75",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M8 12l3 3l5.5-6",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M20.5 7.75A9.5 9.5 0 1 0 21.5 12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M20.5 3L20.5 7.75L15.75 7.75",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M8 12L11 15L16.5 9",
+          "role": "out"
+        }
+      ]
+    }
+  }
+}

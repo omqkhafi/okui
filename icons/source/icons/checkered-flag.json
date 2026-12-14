@@ -1,7 +1,7 @@
 {
   "name": "checkered-flag",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "sports",
   "tags": { "en": ["checkered", "flag"], "ar": ["مربعات", "علم"] },
   "adapted": "hugeicons",
   "families": {

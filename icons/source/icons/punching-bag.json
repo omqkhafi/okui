@@ -1,0 +1,57 @@
+{
+  "name": "punching-bag",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
+  "tags": {
+    "en": ["punching", "bag", "boxing"],
+    "ar": ["كيس الملاكمة"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 3h10",
+          "role": "out"
+        },
+        {
+          "d": "M12 3v3.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M11.5 6.5H12.5A3.5 3.5 0 0 1 16 10V17A3.5 3.5 0 0 1 12.5 20.5H11.5A3.5 3.5 0 0 1 8 17V10A3.5 3.5 0 0 1 11.5 6.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 10.5h8",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 3L17 3",
+          "role": "out"
+        },
+        {
+          "d": "M12 3L12 6.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M8 6.5L16 6.5L16 20.5L8 20.5L8 6.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 10.5L16 10.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

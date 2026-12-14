@@ -1,0 +1,57 @@
+{
+  "name": "locker",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
+  "tags": {
+    "en": ["locker", "changing room"],
+    "ar": ["خزانة", "غرفة التبديل"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M8 2.5H16A2 2 0 0 1 18 4.5V19.5A2 2 0 0 1 16 21.5H8A2 2 0 0 1 6 19.5V4.5A2 2 0 0 1 8 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9.5 6h5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M9.5 9h5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M14.5 13v3",
+          "role": "in"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M6 2.5L18 2.5L18 21.5L6 21.5L6 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9.5 6L14.5 6",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M9.5 9L14.5 9",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M14.5 13L14.5 16",
+          "role": "in"
+        }
+      ]
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "doctor",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["doctor"], "ar": ["طبيب"] },
   "adapted": "hugeicons",
   "families": {

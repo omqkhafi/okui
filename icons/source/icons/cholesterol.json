@@ -1,0 +1,83 @@
+{
+  "name": "cholesterol",
+  "category": "health-wellness",
+  "subcategory": "medical",
+  "tags": {
+    "en": ["cholesterol", "artery"],
+    "ar": ["الكوليسترول", "الشرايين"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 7h19",
+          "role": "out"
+        },
+        {
+          "d": "M2.5 17h19",
+          "role": "out"
+        },
+        {
+          "d": "M7 7c1 3.5 4.5 3.5 5.5 0",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "duo": true
+        },
+        {
+          "d": "M11.5 17c1-3.5 4.5-3.5 5.5 0",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "duo": true
+        },
+        {
+          "d": "M5 12.5h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M19 11.5h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 7L21.5 7",
+          "role": "out"
+        },
+        {
+          "d": "M2.5 17L21.5 17",
+          "role": "out"
+        },
+        {
+          "d": "M7 7C8 10.5 11.5 10.5 12.5 7",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "duo": true
+        },
+        {
+          "d": "M11.5 17C12.5 13.5 16 13.5 17 17",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "duo": true
+        },
+        {
+          "d": "M5 12.5h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M19 11.5h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    }
+  }
+}

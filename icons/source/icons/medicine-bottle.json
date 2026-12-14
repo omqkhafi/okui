@@ -1,7 +1,7 @@
 {
   "name": "medicine-bottle",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["medicine", "bottle"], "ar": ["دواء", "زجاجة", "قارورة"] },
   "adapted": "hugeicons",
   "families": {

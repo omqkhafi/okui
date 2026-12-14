@@ -1,0 +1,57 @@
+{
+  "name": "rice",
+  "category": "health-wellness",
+  "subcategory": "food-groups",
+  "tags": {
+    "en": ["rice"],
+    "ar": ["أرز", "رز"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 12h18a9 9 0 0 1-18 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M5.5 12a6.5 5 0 0 1 13 0",
+          "role": "out"
+        },
+        {
+          "d": "M13.5 2.5L21 4.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15 5.25h6.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 12L21 12A9 9 0 0 1 3 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M5.5 12A6.5 5 0 0 1 18.5 12",
+          "role": "out"
+        },
+        {
+          "d": "M13.5 2.5L21 4.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15 5.25L21.5 5.25",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

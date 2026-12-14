@@ -1,0 +1,117 @@
+{
+  "name": "mood",
+  "category": "health-wellness",
+  "subcategory": "mind-rest",
+  "tags": {
+    "en": ["mood", "feeling"],
+    "ar": ["المزاج", "الشعور"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5 9.5a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9.5 8.5h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M14.5 8.5h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M9.5 12h5",
+          "role": "in"
+        },
+        {
+          "d": "M4.5 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M8.25 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M15.75 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M19.5 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 9.5A7 7 0 0 0 19 9.5A7 7 0 0 0 5 9.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9.5 8.5h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M14.5 8.5h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M9.5 12L14.5 12",
+          "role": "in"
+        },
+        {
+          "d": "M4.5 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M8.25 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M15.75 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M19.5 20.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        }
+      ]
+    }
+  }
+}

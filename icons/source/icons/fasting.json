@@ -1,0 +1,47 @@
+{
+  "name": "fasting",
+  "category": "health-wellness",
+  "subcategory": "nutrition-planning",
+  "tags": {
+    "en": ["fasting", "intermittent"],
+    "ar": ["صيام", "الصيام المتقطع"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9.5 8v4l2.5 2",
+          "role": "in"
+        },
+        {
+          "d": "M20.5 20.5v-17c-1.75 2-2.25 4.5-2.25 7.5h2.25",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 12A7 7 0 0 0 16.5 12A7 7 0 0 0 2.5 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9.5 8L9.5 12L12 14",
+          "role": "in"
+        },
+        {
+          "d": "M20.5 20.5L20.5 4L18 4L18 11L20.5 11",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

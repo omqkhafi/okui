@@ -1,0 +1,57 @@
+{
+  "name": "breathing",
+  "category": "health-wellness",
+  "subcategory": "mind-rest",
+  "tags": {
+    "en": ["breathing", "breathe", "calm"],
+    "ar": ["تنفس", "تمارين التنفس"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M5.75 12a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0Z",
+          "role": "out"
+        },
+        {
+          "d": "M3.07 8.75A9.5 9.5 0 0 1 20.93 8.75",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M20.93 15.25A9.5 9.5 0 0 1 3.07 15.25",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M9 12A3 3 0 0 0 15 12A3 3 0 0 0 9 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M5.75 12A6.25 6.25 0 0 0 18.25 12A6.25 6.25 0 0 0 5.75 12Z",
+          "role": "out"
+        },
+        {
+          "d": "M3.07 8.75A9.5 9.5 0 0 1 20.93 8.75",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M20.93 15.25A9.5 9.5 0 0 1 3.07 15.25",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

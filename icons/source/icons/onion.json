@@ -1,0 +1,52 @@
+{
+  "name": "onion",
+  "category": "health-wellness",
+  "subcategory": "vegetables",
+  "tags": {
+    "en": ["onion"],
+    "ar": ["بصل"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 5c-1 2.5-7.5 4-7.5 9.5c0 4 3.5 6.5 7.5 6.5s7.5-2.5 7.5-6.5C19.5 9 13 7.5 12 5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 5V2.5",
+          "role": "out"
+        },
+        {
+          "d": "M12 9.5c-2 2-3 4-3 6.5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 9.5c2 2 3 4 3 6.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 5C11 7.5 4.5 9 4.5 14.5C4.5 18.5 8 21 12 21C16 21 19.5 18.5 19.5 14.5C19.5 9 13 7.5 12 5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 5L12 2.5",
+          "role": "out"
+        },
+        {
+          "d": "M9 16C9 13.5 10 11.5 12 9.5C14 11.5 15 13.5 15 16",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

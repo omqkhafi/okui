@@ -1,7 +1,7 @@
 {
   "name": "swimmer",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
   "tags": { "en": ["swimmer"], "ar": ["سباح"] },
   "families": {
     "rounded": {

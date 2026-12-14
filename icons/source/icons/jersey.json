@@ -1,7 +1,7 @@
 {
   "name": "jersey",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "sports",
   "tags": { "en": ["jersey"], "ar": ["قميص رياضي"] },
   "families": {
     "rounded": {

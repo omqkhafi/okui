@@ -1,7 +1,7 @@
 {
   "name": "dumbbell",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
   "tags": { "en": ["dumbbell"], "ar": ["دمبل"] },
   "adapted": "hugeicons",
   "families": {

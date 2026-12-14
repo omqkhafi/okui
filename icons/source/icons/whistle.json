@@ -1,7 +1,7 @@
 {
   "name": "whistle",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
   "tags": { "en": ["whistle"], "ar": ["صافرة"] },
   "adapted": "hugeicons",
   "families": {

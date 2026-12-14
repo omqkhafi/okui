@@ -1,0 +1,39 @@
+{
+  "name": "salad",
+  "category": "health-wellness",
+  "subcategory": "meals",
+  "tags": {
+    "en": ["salad", "greens"],
+    "ar": ["سلطة"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 12h18a9 9 0 0 1-18 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M5 12c-.5-3 1.5-5 4-4.5c.5-2.5 5-3 6 0c2.5-.5 4.5 1.5 4 4.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 12L21 12A9 9 0 0 1 3 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M5 12C4.5 9 6.5 7 9 7.5C9.5 5 14 4.5 15 7.5C17.5 7 19.5 9 19 12",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

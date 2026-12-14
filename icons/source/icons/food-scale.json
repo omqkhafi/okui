@@ -1,0 +1,63 @@
+{
+  "name": "food-scale",
+  "category": "health-wellness",
+  "subcategory": "nutrition-planning",
+  "tags": {
+    "en": ["food", "scale", "weigh"],
+    "ar": ["ميزان الطعام", "ميزان المطبخ"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 6h16",
+          "role": "out"
+        },
+        {
+          "d": "M12 6v4",
+          "role": "out"
+        },
+        {
+          "d": "M7.5 10H16.5A3 3 0 0 1 19.5 13V18A3 3 0 0 1 16.5 21H7.5A3 3 0 0 1 4.5 18V13A3 3 0 0 1 7.5 10Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.75 15.5a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 15.5l1.5-1.5",
+          "role": "in"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 6L20 6",
+          "role": "out"
+        },
+        {
+          "d": "M12 6L12 10",
+          "role": "out"
+        },
+        {
+          "d": "M4.5 10L19.5 10L19.5 21L4.5 21L4.5 10Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.75 15.5A3.25 3.25 0 0 0 15.25 15.5A3.25 3.25 0 0 0 8.75 15.5Z",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 15.5L13.5 14",
+          "role": "in"
+        }
+      ]
+    }
+  }
+}

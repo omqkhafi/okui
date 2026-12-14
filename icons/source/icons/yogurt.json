@@ -1,0 +1,61 @@
+{
+  "name": "yogurt",
+  "category": "health-wellness",
+  "subcategory": "food-groups",
+  "tags": {
+    "en": ["yogurt", "dairy"],
+    "ar": ["زبادي", "لبن"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5.5 5H18.5A1 1 0 0 1 19.5 6V7A1 1 0 0 1 18.5 8H5.5A1 1 0 0 1 4.5 7V6A1 1 0 0 1 5.5 5Z",
+          "role": "shape",
+          "b1": true
+        },
+        {
+          "d": "M6 8l1.5 13.5h9L18 8",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6 8l1.5 13.5h9L18 8Z"
+        },
+        {
+          "d": "M6.5 12.5h11",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M17 5l2.5-2.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4.5 5L19.5 5L19.5 8L4.5 8L4.5 5Z",
+          "role": "shape",
+          "b1": true
+        },
+        {
+          "d": "M6 8L7.5 21.5L16.5 21.5L18 8",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6 8l1.5 13.5h9L18 8Z"
+        },
+        {
+          "d": "M6.5 12.5L17.5 12.5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M17 5L19.5 2.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

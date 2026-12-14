@@ -1,0 +1,51 @@
+{
+  "name": "smoothie",
+  "category": "health-wellness",
+  "subcategory": "meals",
+  "tags": {
+    "en": ["smoothie", "drink"],
+    "ar": ["سموذي", "عصير"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5.5 9a6.5 5 0 0 1 13 0Z",
+          "role": "shape",
+          "b1": true
+        },
+        {
+          "d": "M6.5 9l1.25 12.5h8.5L17.5 9",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6.5 9l1.25 12.5h8.5L17.5 9Z"
+        },
+        {
+          "d": "M12 4V2.5h4",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5.5 9A6.5 5 0 0 1 18.5 9L5.5 9Z",
+          "role": "shape",
+          "b1": true
+        },
+        {
+          "d": "M6.5 9L7.75 21.5L16.25 21.5L17.5 9",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6.5 9l1.25 12.5h8.5L17.5 9Z"
+        },
+        {
+          "d": "M12 4L12 2.5L16 2.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

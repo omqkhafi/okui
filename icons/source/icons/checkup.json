@@ -1,0 +1,64 @@
+{
+  "name": "checkup",
+  "category": "health-wellness",
+  "subcategory": "habits-tracking",
+  "tags": {
+    "en": ["checkup", "medical exam"],
+    "ar": ["فحص دوري", "فحص طبي"]
+  },
+  "adapted": "hugeicons",
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M16 2L16 6",
+          "role": "out"
+        },
+        {
+          "d": "M8 2L8 6",
+          "role": "out"
+        },
+        {
+          "d": "M13 4L11 4C7.229 4 5.343 4 4.172 5.172C3 6.343 3 8.229 3 12L3 14C3 17.771 3 19.657 4.172 20.828C5.343 22 7.229 22 11 22L13 22C16.771 22 18.657 22 19.828 20.828C21 19.657 21 17.771 21 14L21 12C21 8.229 21 6.343 19.828 5.172C18.657 4 16.771 4 13 4Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M3 10L21 10",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 12.5v7M8.5 16h7",
+          "role": "in"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M16 2L16 6",
+          "role": "out"
+        },
+        {
+          "d": "M8 2L8 6",
+          "role": "out"
+        },
+        {
+          "d": "M3 4L3 22L21 22L21 4L3 4Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M3 10L21 10",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 12.5L12 19.5M8.5 16L15.5 16",
+          "role": "in"
+        }
+      ]
+    }
+  }
+}

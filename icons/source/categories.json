@@ -1934,89 +1934,325 @@
       ]
     },
     {
-      "id": "health",
+      "id": "health-wellness",
       "name": {
-        "en": "Health, medical & sports",
-        "ar": "الصحة والطب والرياضة"
+        "en": "Health & wellness",
+        "ar": "الصحة والعافية"
       },
       "subcategories": [
         {
-          "id": "healthcare-medical",
+          "id": "medical",
           "name": {
-            "en": "Healthcare & medical",
-            "ar": "الرعاية الصحية والطب"
+            "en": "Medical",
+            "ar": "الطب"
           },
           "icons": [
-            "doctor",
             "ambulance",
-            "hospital-bed",
-            "wheelchair",
-            "syringe",
-            "vial",
-            "tablets",
-            "medicine-bottle",
-            "bandage",
-            "iv-bag",
-            "face-mask",
-            "hand-wash",
-            "tooth",
-            "lungs",
-            "bone",
-            "blood",
-            "ear",
             "baby",
-            "x-ray",
+            "bandage",
+            "blood",
+            "bone",
+            "doctor",
+            "ear",
             "ecg-monitor",
-            "prescription",
-            "medical-file",
-            "body-scale",
-            "heart-pulse",
-            "pulse",
-            "pill",
-            "stethoscope",
+            "face-mask",
             "first-aid",
-            "medical-cross",
-            "virus",
+            "hand-wash",
+            "heart-pulse",
             "hospital",
-            "ai-diagnosis"
+            "hospital-bed",
+            "iv-bag",
+            "lungs",
+            "medical-cross",
+            "medical-file",
+            "medicine-bottle",
+            "pill",
+            "prescription",
+            "pulse",
+            "stethoscope",
+            "syringe",
+            "tablets",
+            "tooth",
+            "vial",
+            "virus",
+            "wheelchair",
+            "x-ray",
+            "ai-diagnosis",
+            "allergy",
+            "blood-pressure",
+            "glucose-meter",
+            "cholesterol",
+            "kidney",
+            "liver",
+            "stomach",
+            "supplement",
+            "vitamin"
           ]
         },
         {
-          "id": "sports-fitness",
+          "id": "body-metrics",
           "name": {
-            "en": "Sports & fitness",
-            "ar": "الرياضة واللياقة"
+            "en": "Body metrics",
+            "ar": "قياسات الجسم"
           },
           "icons": [
-            "football",
-            "basketball",
-            "volleyball",
-            "tennis-racket",
-            "ping-pong",
-            "golf",
-            "boxing-glove",
-            "bow-arrow",
-            "goal",
-            "whistle",
-            "stopwatch",
-            "scoreboard",
-            "jersey",
-            "winners-podium",
-            "checkered-flag",
-            "runner",
-            "swimmer",
-            "yoga",
+            "bmi",
+            "height",
+            "waist-measure",
+            "body-fat",
+            "weight-goal",
+            "body-scale",
+            "weight-loss",
+            "weight-gain"
+          ]
+        },
+        {
+          "id": "nutrition-planning",
+          "name": {
+            "en": "Nutrition planning",
+            "ar": "تخطيط التغذية"
+          },
+          "icons": [
+            "meal-plan",
+            "food-diary",
+            "nutrition-label",
+            "portion",
+            "macros",
+            "calories",
+            "hydration",
+            "fasting",
+            "grocery-list",
+            "food-scale",
+            "measuring-cup",
+            "measuring-spoon",
+            "recipe",
+            "blender"
+          ]
+        },
+        {
+          "id": "meals",
+          "name": {
+            "en": "Meals",
+            "ar": "الوجبات"
+          },
+          "icons": ["breakfast", "lunch-box", "snack", "salad", "soup", "smoothie"]
+        },
+        {
+          "id": "fruit",
+          "name": {
+            "en": "Fruit",
+            "ar": "الفواكه"
+          },
+          "icons": ["orange", "strawberry", "grapes", "watermelon", "cherry", "pear", "pineapple"]
+        },
+        {
+          "id": "vegetables",
+          "name": {
+            "en": "Vegetables",
+            "ar": "الخضروات"
+          },
+          "icons": ["cucumber", "bell-pepper", "onion", "garlic", "potato", "mushroom", "eggplant"]
+        },
+        {
+          "id": "food-groups",
+          "name": {
+            "en": "Food groups",
+            "ar": "المجموعات الغذائية"
+          },
+          "icons": [
+            "broccoli",
+            "banana",
+            "avocado",
+            "egg",
+            "meat",
+            "milk",
+            "cheese",
+            "yogurt",
+            "rice",
+            "nuts",
+            "beans",
+            "olive-oil",
+            "tomato",
+            "lemon"
+          ]
+        },
+        {
+          "id": "nutrients-diets",
+          "name": {
+            "en": "Nutrients & diets",
+            "ar": "العناصر الغذائية والحميات"
+          },
+          "icons": [
+            "protein",
+            "carbs",
+            "fats",
+            "fiber",
+            "sugar",
+            "gluten-free",
+            "sugar-free",
+            "vegan",
+            "lactose-free",
+            "halal"
+          ]
+        },
+        {
+          "id": "fitness-gym",
+          "name": {
+            "en": "Fitness & gym",
+            "ar": "اللياقة والنادي الرياضي"
+          },
+          "icons": [
             "barbell",
+            "dumbbell",
             "kettlebell",
             "jump-rope",
             "treadmill",
-            "water-bottle",
-            "dumbbell",
+            "yoga",
+            "runner",
             "walk",
-            "ai-coach"
+            "swimmer",
+            "water-bottle",
+            "stopwatch",
+            "whistle",
+            "ai-coach",
+            "gym",
+            "weight-bench",
+            "pull-up-bar",
+            "punching-bag",
+            "exercise-bike",
+            "resistance-band",
+            "yoga-mat",
+            "gym-bag",
+            "towel",
+            "shaker",
+            "workout-plan",
+            "locker",
+            "cardio",
+            "stretch"
           ]
+        },
+        {
+          "id": "sports",
+          "name": {
+            "en": "Sports",
+            "ar": "الرياضات"
+          },
+          "icons": [
+            "basketball",
+            "football",
+            "golf",
+            "tennis-racket",
+            "volleyball",
+            "ping-pong",
+            "boxing-glove",
+            "bow-arrow",
+            "jersey",
+            "goal",
+            "scoreboard",
+            "winners-podium",
+            "checkered-flag"
+          ]
+        },
+        {
+          "id": "mind-rest",
+          "name": {
+            "en": "Mind & rest",
+            "ar": "الذهن والراحة"
+          },
+          "icons": [
+            "meditation",
+            "sleep",
+            "bedtime",
+            "wake-up",
+            "breathing",
+            "mood",
+            "stress",
+            "mental-health",
+            "spa-stones",
+            "aromatherapy"
+          ]
+        },
+        {
+          "id": "habits-tracking",
+          "name": {
+            "en": "Habits & tracking",
+            "ar": "العادات والمتابعة"
+          },
+          "icons": [
+            "habit",
+            "streak",
+            "steps",
+            "fitness-tracker",
+            "oxygen",
+            "cycle-tracking",
+            "checkup",
+            "water-reminder"
+          ]
+        },
+        {
+          "id": "healthy-life",
+          "name": {
+            "en": "Healthy living",
+            "ar": "الحياة الصحية"
+          },
+          "icons": ["no-smoking", "no-alcohol", "toothbrush", "sunscreen", "posture"]
         }
-      ]
+      ],
+      "related": {
+        "name": {
+          "en": "Related",
+          "ar": "ذات صلة"
+        },
+        "icons": [
+          "accessibility",
+          "apple",
+          "bacteria",
+          "bed",
+          "bed-double",
+          "bike",
+          "bowl",
+          "brain",
+          "bread",
+          "carrot",
+          "chef-hat",
+          "coffee",
+          "corn",
+          "cup-to-go",
+          "dna",
+          "drop",
+          "drumstick",
+          "eggs",
+          "fire",
+          "fish",
+          "glass",
+          "heart",
+          "hot-spring",
+          "knife",
+          "leaf",
+          "lotus",
+          "medal",
+          "microscope",
+          "moon",
+          "pan",
+          "plate",
+          "pot",
+          "salt-shaker",
+          "shield-heart",
+          "smile",
+          "sun",
+          "sunbed",
+          "sunrise",
+          "tape-measure",
+          "target",
+          "thermometer",
+          "timer",
+          "trophy",
+          "user-heart",
+          "watch",
+          "weight",
+          "wheat"
+        ]
+      }
     },
     {
       "id": "education",

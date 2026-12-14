@@ -1,7 +1,7 @@
 {
   "name": "walk",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
   "tags": { "en": ["walk"], "ar": ["مشي"] },
   "families": {
     "rounded": {

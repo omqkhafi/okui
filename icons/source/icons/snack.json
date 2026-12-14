@@ -1,0 +1,61 @@
+{
+  "name": "snack",
+  "category": "health-wellness",
+  "subcategory": "meals",
+  "tags": {
+    "en": ["snack"],
+    "ar": ["وجبة خفيفة", "سناك"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 2.5A9.5 9.5 0 1 0 21.5 12a4.75 4.75 0 0 1-4.75-4.75A4.75 4.75 0 0 1 12 2.5Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        },
+        {
+          "d": "M9 9.5h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M13.5 14.5h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M8.5 15.5h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 2.5A9.5 9.5 0 1 0 21.5 12A4.75 4.75 0 0 1 16.75 7.25A4.75 4.75 0 0 1 12 2.5Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        },
+        {
+          "d": "M9 9.5h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M13.5 14.5h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M8.5 15.5h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    }
+  }
+}

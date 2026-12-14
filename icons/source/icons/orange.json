@@ -1,0 +1,51 @@
+{
+  "name": "orange",
+  "category": "health-wellness",
+  "subcategory": "fruit",
+  "tags": {
+    "en": ["orange", "citrus"],
+    "ar": ["برتقال"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3.5 13a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 4.5c1-2 3-2.5 5-2c-.5 2-2.5 3-5 2Z",
+          "role": "shape",
+          "b1": true,
+          "sec": true
+        },
+        {
+          "d": "M12 13h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3.5 13A8.5 8.5 0 0 0 20.5 13A8.5 8.5 0 0 0 3.5 13Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 4.5C13 2.5 15 2 17 2.5C16.5 4.5 14.5 5.5 12 4.5Z",
+          "role": "shape",
+          "b1": true,
+          "sec": true
+        },
+        {
+          "d": "M12 13h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    }
+  }
+}

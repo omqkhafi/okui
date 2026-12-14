@@ -1,7 +1,7 @@
 {
   "name": "water-bottle",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
   "tags": { "en": ["water", "bottle"], "ar": ["ماء", "زجاجة", "قارورة"] },
   "families": {
     "rounded": {

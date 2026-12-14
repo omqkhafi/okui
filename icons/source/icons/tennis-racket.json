@@ -1,7 +1,7 @@
 {
   "name": "tennis-racket",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "sports",
   "tags": { "en": ["tennis", "racket"], "ar": ["تنس", "مضرب"] },
   "adapted": "hugeicons",
   "families": {

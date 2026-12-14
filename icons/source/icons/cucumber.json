@@ -1,0 +1,65 @@
+{
+  "name": "cucumber",
+  "category": "health-wellness",
+  "subcategory": "vegetables",
+  "tags": {
+    "en": ["cucumber"],
+    "ar": ["خيار"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6 8.5H18A3.5 3.5 0 0 1 21.5 12V12A3.5 3.5 0 0 1 18 15.5H6A3.5 3.5 0 0 1 2.5 12V12A3.5 3.5 0 0 1 6 8.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M7 12h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 12h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M17 12h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 8.5L21.5 8.5L21.5 15.5L2.5 15.5L2.5 8.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M7 12h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 12h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M17 12h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        }
+      ]
+    }
+  }
+}

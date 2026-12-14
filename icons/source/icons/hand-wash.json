@@ -1,7 +1,7 @@
 {
   "name": "hand-wash",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["hand", "wash"], "ar": ["يد", "غسيل"] },
   "families": {
     "rounded": {
