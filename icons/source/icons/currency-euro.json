@@ -3,24 +3,43 @@
   "category": "finance",
   "subcategory": "currencies",
   "tags": { "en": ["currency", "euro"], "ar": ["عملة", "يورو"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M17.5 6.25a6.75 6.75 0 1 0 0 11.5", "role": "out" },
-          { "d": "M5 10.25h8M5 13.75h8", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M17.5 6.25a6.75 6.75 0 1 0 0 11.5", "role": "out" },
-          { "d": "M5 10.25h8M5 13.75h8", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5 10L13 10",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M5 14L13 14",
+          "role": "out"
+        },
+        {
+          "d": "M19 17.608C17.869 19.64 15.812 21 13.461 21C9.893 21 7 17.866 7 14L7 10C7 6.134 9.893 3 13.461 3C15.812 3 17.869 4.36 19 6.392",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 10L13 10",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M5 14L13 14",
+          "role": "out"
+        },
+        {
+          "d": "M19 17.5C17.869 19.64 15.812 21 13.461 21C9.893 21 7 17.866 7 14L7 10C7 6.134 9.893 3 13.461 3C15.812 3 17.869 4.36 19 6.392",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

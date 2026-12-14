@@ -3,26 +3,67 @@
   "category": "maps",
   "subcategory": "maps-places",
   "tags": { "en": ["bridge"], "ar": ["جسر"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.5 17.5h19", "role": "out" },
-          { "d": "M5 17.5V8.5M19 17.5V8.5", "role": "out" },
-          { "d": "M5 9c2 4 12 4 14 0M9.5 17.5v-5.6M14.5 17.5v-5.6", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.5 17.5h19", "role": "out" },
-          { "d": "M5 17.5V8.5M19 17.5V8.5", "role": "out" },
-          { "d": "M5 9c2 4 12 4 14 0M9.5 17.5v-5.6M14.5 17.5v-5.6", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 7C3.5 7 5 6.5 6 5C7 6.5 9 9 12 9C15 9 17 6.5 18 5C19 6.5 20.5 7 21 7",
+          "role": "out"
+        },
+        {
+          "d": "M6 4L6 20",
+          "role": "out"
+        },
+        {
+          "d": "M2 16L22 16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M18 4L18 20",
+          "role": "out"
+        },
+        {
+          "d": "M10 9L10 16",
+          "role": "out"
+        },
+        {
+          "d": "M14 9L14 16",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 7C3.5 7 5 6.5 6 5C7 6.5 9 9 12 9C15 9 17 6.5 18 5C19 6.5 20.5 7 21 7",
+          "role": "out"
+        },
+        {
+          "d": "M6 4L6 20",
+          "role": "out"
+        },
+        {
+          "d": "M2 16L22 16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M18 4L18 20",
+          "role": "out"
+        },
+        {
+          "d": "M10 9L10 16",
+          "role": "out"
+        },
+        {
+          "d": "M14 9L14 16",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

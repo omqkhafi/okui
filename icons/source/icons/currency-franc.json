@@ -3,24 +3,43 @@
   "category": "finance",
   "subcategory": "currencies",
   "tags": { "en": ["currency", "franc"], "ar": ["عملة", "فرنك"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M8 19.5v-15h9.5M8 11h7.5", "role": "out" },
-          { "d": "M5 15.5h7", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M8 19.5v-15h9.5M8 11h7.5", "role": "out" },
-          { "d": "M5 15.5h7", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M18 3L16 3C13.172 3 11.757 3 10.879 3.879C10 4.757 10 6.172 10 9L10 21",
+          "role": "out"
+        },
+        {
+          "d": "M17 10L10 10",
+          "role": "out"
+        },
+        {
+          "d": "M14 16L6 16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M18 3L10 3L10 21",
+          "role": "out"
+        },
+        {
+          "d": "M17 10L10 10",
+          "role": "out"
+        },
+        {
+          "d": "M14 16L6 16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

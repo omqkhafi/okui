@@ -3,35 +3,73 @@
   "category": "maps",
   "subcategory": "maps-places",
   "tags": { "en": ["building"], "ar": ["مبنى"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M7.25 2.75h9.5a2 2 0 0 1 2 2v14.5a2 2 0 0 1 -2 2h-9.5a2 2 0 0 1 -2 -2v-14.5a2 2 0 0 1 2 -2Z",
-            "role": "shape"
-          },
-          {
-            "d": "M9 7h.01M12 7h.01M15 7h.01M9 10.5h.01M12 10.5h.01M15 10.5h.01M9 14h.01M15 14h.01",
-            "role": "in",
-            "sec": true
-          },
-          { "d": "M10.5 21.25L10.5 17.5L13.5 17.5L13.5 21.25", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M5.25 2.75h13.5v18.5h-13.5Z", "role": "shape" },
-          {
-            "d": "M9 7h.01M12 7h.01M15 7h.01M9 10.5h.01M12 10.5h.01M15 10.5h.01M9 14h.01M15 14h.01",
-            "role": "in",
-            "sec": true
-          },
-          { "d": "M10.5 21.25L10.5 17.5L13.5 17.5L13.5 21.25", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M15 2L9 2C5.691 2 5 2.691 5 6L5 22L19 22L19 6C19 2.691 18.309 2 15 2Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M3 22L21 22",
+          "role": "out"
+        },
+        {
+          "d": "M15 22L15 19C15 17.345 14.655 17 13 17L11 17C9.345 17 9 17.345 9 19L9 22",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13.5 6L10.5 6",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13.5 9.5L10.5 9.5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13.5 13L10.5 13",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 2L5 22L19 22L19 2L5 2Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M3 22L21 22",
+          "role": "out"
+        },
+        {
+          "d": "M15 22L15 19C15 17.345 14.655 17 13 17L11 17C9.345 17 9 17.345 9 19L9 22",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13.5 6L10.5 6",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13.5 9.5L10.5 9.5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13.5 13L10.5 13",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

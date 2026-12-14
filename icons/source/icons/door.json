@@ -3,27 +3,55 @@
   "category": "maps",
   "subcategory": "maps-places",
   "tags": { "en": ["door"], "ar": ["باب"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M3.5 21.25h17", "role": "out", "sec": true },
-          {
-            "d": "M7.75 2.75h8.5a1.5 1.5 0 0 1 1.5 1.5v15.5a1.5 1.5 0 0 1 -1.5 1.5h-8.5a1.5 1.5 0 0 1 -1.5 -1.5v-15.5a1.5 1.5 0 0 1 1.5 -1.5Z",
-            "role": "shape"
-          },
-          { "d": "M14.5 12h.01", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3.5 21.25h17", "role": "out", "sec": true },
-          { "d": "M6.25 2.75h11.5v18.5h-11.5Z", "role": "shape" },
-          { "d": "M14.5 12h.01", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5 22L5 8C5 5.172 5 3.757 5.879 2.879C6.757 2 8.172 2 11 2L13 2C15.828 2 17.243 2 18.121 2.879C19 3.757 19 5.172 19 8L19 22",
+          "role": "out"
+        },
+        {
+          "d": "M3 22L21 22",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M15.062 12h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M15 12h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 22L5 2L19 2L19 22",
+          "role": "out"
+        },
+        {
+          "d": "M3 22L21 22",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M15.062 12h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M15 12h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    }
   }
 }
