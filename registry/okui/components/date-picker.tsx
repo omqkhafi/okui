@@ -45,7 +45,7 @@ import { cn } from "@/lib/utils";
 const SURFACE = [
   GROUP_SURFACE,
   "inline-flex min-w-0 items-center gap-1",
-  "has-[[data-problem]]:border-destructive has-[[data-problem]]:hover:border-destructive has-[[data-problem]]:[--ok-ring-color:var(--destructive)]",
+  "has-[[data-problem]]:border-destructive has-[[data-problem]]:hover:border-destructive has-[[data-problem]]:[--ok-ring-color:var(--destructive)] has-[[data-problem]]:[--ok-mark-share:100%]",
 ].join(" ");
 
 // The date is written a part at a time, like a Date input: the order, the separators and the digits

@@ -17,7 +17,7 @@ export const CONTROL_SURFACE = [
   "data-filled:bg-input/50",
   "data-readonly:bg-transparent",
   "data-valid:border-[color:var(--success,var(--ok-edge))]",
-  "[&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)]",
+  "[&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%]",
   "data-disabled:opacity-50 disabled:pointer-events-none",
 ].join(" ");
 
@@ -30,7 +30,7 @@ export const GROUP_SURFACE = [
   "has-[[data-filled]]:bg-input/50",
   "has-[[data-readonly]]:bg-transparent",
   "has-[[data-valid]]:border-[color:var(--success,var(--ok-edge))]",
-  "has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:hover:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)]",
+  "has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:hover:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%]",
   "has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none",
 ].join(" ");
 

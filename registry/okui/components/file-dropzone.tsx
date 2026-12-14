@@ -94,7 +94,7 @@ const BOX = [
   "[--ok-edge:var(--border-strong,var(--border))]",
   "transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  "has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)]",
+  "has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%]",
   // What a drag is about to do is said by the edge turning solid, a fill and the words, not by color alone.
   "data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10",
   "data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10",

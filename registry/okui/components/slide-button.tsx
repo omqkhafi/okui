@@ -223,7 +223,7 @@ function SlideButton({
               className={cn(
                 "pointer-events-auto grid aspect-square h-full cursor-grab touch-none place-items-center rounded-[max(0px,calc(var(--ok-radius-control)-0.25rem))] data-dragging:cursor-grabbing",
                 "transition-[inset-inline-start] duration-200 data-dragging:transition-none motion-reduce:transition-none",
-                "[--ok-mark:var(--ok-ring-color)] has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-(--ok-mark) forced-colors:border",
+                "[--ok-mark:var(--ok-ring-color)] has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-(--ok-mark) contrast-more:[--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))] contrast-more:has-[:focus-visible]:outline-2 forced-colors:border",
                 HANDLE[variant],
               )}
             >

@@ -49,8 +49,8 @@ const SURFACE = [
   "hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))]",
   "data-readonly:bg-transparent",
   "data-valid:border-[color:var(--success,var(--ok-edge))]",
-  "data-[problem]:border-destructive data-[problem]:hover:border-destructive data-[problem]:[--ok-ring-color:var(--destructive)]",
-  "[&:is([data-invalid])]:border-destructive [&:is([data-invalid])]:hover:border-destructive [&:is([data-invalid])]:[--ok-ring-color:var(--destructive)]",
+  "data-[problem]:border-destructive data-[problem]:hover:border-destructive data-[problem]:[--ok-ring-color:var(--destructive)] data-[problem]:[--ok-mark-share:100%]",
+  "[&:is([data-invalid])]:border-destructive [&:is([data-invalid])]:hover:border-destructive [&:is([data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([data-invalid])]:[--ok-mark-share:100%]",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
 ].join(" ");
 

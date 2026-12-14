@@ -123,7 +123,7 @@ const SHELL = [
   GROUP_SURFACE,
   "group/field relative flex min-w-0 items-start gap-1 p-[3px]",
   "has-[input:disabled]:opacity-50",
-  "has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)]",
+  "has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%]",
 ].join(" ");
 
 const SHELL_SIZE: Record<FieldSize, string> = {

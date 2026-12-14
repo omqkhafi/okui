@@ -25,7 +25,7 @@ export const CHOICE_HIT = [
 export const CHOICE_INVALID = [
   "[&:is([aria-invalid=true],[data-invalid])]:border-destructive in-data-invalid:border-destructive",
   "[&:is([aria-invalid=true],[data-invalid])]:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)]",
-  "[&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-ring-color:var(--destructive)]",
+  "[&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%]",
 ].join(" ");
 
 /**

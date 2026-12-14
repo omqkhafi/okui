@@ -62,7 +62,7 @@ const BAR = [
   "transition-[height,background-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
   "not-group-data-disabled/handle:group-hover/handle:h-7 group-has-focus-visible/handle:h-7 group-data-dragging/handle:h-7",
   "group-has-focus-visible/handle:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] group-has-focus-visible/handle:outline-offset-(--ok-ring-offset)",
-  "in-data-invalid:[--ok-ring-color:var(--destructive)]",
+  "in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%]",
 ].join(" ");
 
 type Drag =

@@ -149,19 +149,25 @@ export const FIELD_BARE_RING = "rounded-(--ok-radius-control) px-2.5";
 // 25% tint of the ring color: an outline around the edge in `outline`, a 2px ring that fills the
 // gap under the mark in `soft`, a box with its padding in `bare`.
 const MARK_STRONG = "[--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))]";
-const MARK_RING = "[--ok-mark:var(--ok-ring-color)]";
+// Under more contrast a ring-colored mark is pulled toward the text color and every 1px mark is
+// 2px. The share of the ring color is `--ok-mark-share`: what turns the ring red for an invalid
+// value sets it to 100%, so the mark stays red instead of turning almost black.
+const MARK_RING =
+  "[--ok-mark:var(--ok-ring-color)] contrast-more:[--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground))]";
 // A text field matches `:focus-visible` on a click too. Foundation turns `--ok-field-mark` clear while
 // the pointer is what moves the focus, so a click shows the deeper fill alone and Tab shows the mark.
-const MARK_FIELD = "[--ok-mark:var(--ok-field-mark,var(--ok-ring-color))]";
+const MARK_FIELD =
+  "[--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]";
 
 const SELF_MARK_OUTLINE = "focus-visible:border-(--ok-mark)!";
 const SELF_HALO_OUTLINE =
   "focus-visible:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] focus-visible:outline-offset-0";
 const SELF_MARK_SOFT =
-  "focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)]";
+  "focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2";
 const SELF_HALO_SOFT =
   "focus-visible:ring-2 focus-visible:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
-const SELF_MARK_BARE = "focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)]";
+const SELF_MARK_BARE =
+  "focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:focus-visible:shadow-[inset_0_-2px_0_0_var(--ok-mark)]";
 const SELF_HALO_BARE =
   "focus-visible:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] focus-visible:outline-offset-0";
 const WITHIN_MARK_OUTLINE =
@@ -169,21 +175,22 @@ const WITHIN_MARK_OUTLINE =
 const WITHIN_HALO_OUTLINE =
   "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-0";
 const WITHIN_MARK_SOFT =
-  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)]";
+  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2";
 const WITHIN_HALO_SOFT =
   "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:ring-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
 const WITHIN_MARK_BARE =
-  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:shadow-[inset_0_-1px_0_0_var(--ok-mark)]";
+  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:shadow-[inset_0_-2px_0_0_var(--ok-mark)]";
 const WITHIN_HALO_BARE =
   "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-ring-color) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-0";
 const PART_MARK_OUTLINE = "has-[[data-type]:focus-visible]:border-(--ok-mark)!";
 const PART_HALO_OUTLINE =
   "has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[[data-type]:focus-visible]:outline-offset-0";
 const PART_MARK_SOFT =
-  "has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)]";
+  "has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2";
 const PART_HALO_SOFT =
   "has-[[data-type]:focus-visible]:ring-2 has-[[data-type]:focus-visible]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
-const PART_MARK_BARE = "has-[[data-type]:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)]";
+const PART_MARK_BARE =
+  "has-[[data-type]:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:has-[[data-type]:focus-visible]:shadow-[inset_0_-2px_0_0_var(--ok-mark)]";
 const PART_HALO_BARE =
   "has-[[data-type]:focus-visible]:border-(--ok-ring-color) has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[[data-type]:focus-visible]:outline-offset-0";
 
@@ -191,11 +198,11 @@ const EDITOR_MARK_OUTLINE = "has-[.ProseMirror:focus-visible]:border-(--ok-mark)
 const EDITOR_HALO_OUTLINE =
   "has-[.ProseMirror:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[.ProseMirror:focus-visible]:outline-offset-0";
 const EDITOR_MARK_SOFT =
-  "has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)]";
+  "has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[.ProseMirror:focus-visible]:outline-2";
 const EDITOR_HALO_SOFT =
   "has-[.ProseMirror:focus-visible]:ring-2 has-[.ProseMirror:focus-visible]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
 const EDITOR_MARK_BARE =
-  "has-[.ProseMirror:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)]";
+  "has-[.ProseMirror:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:has-[.ProseMirror:focus-visible]:shadow-[inset_0_-2px_0_0_var(--ok-mark)]";
 const EDITOR_HALO_BARE =
   "has-[.ProseMirror:focus-visible]:border-(--ok-ring-color) has-[.ProseMirror:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[.ProseMirror:focus-visible]:outline-offset-0";
 
@@ -285,11 +292,13 @@ export const FIELD_FOCUS = {
  *   own edge takes `CONTROL_FOCUS_EDGED` instead, which strengthens the edge as a field does.
  * - `soft`: a 1px ring in the ring color, 2px off the surface.
  * - `bare`: a 1px line in the ring color, 1px off the control, the lightest that passes 3:1.
+ *
+ * Under more contrast the `soft` and `bare` lines are 2px, in a color close to the text.
  */
 export const CONTROL_FOCUS: Record<FieldVariant, string> = {
   outline: `${MARK_STRONG} focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark)`,
-  soft: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark)`,
-  bare: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-(--ok-mark)`,
+  soft: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) contrast-more:focus-visible:outline-2`,
+  bare: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-(--ok-mark) contrast-more:focus-visible:outline-2`,
 };
 
 /**
@@ -314,15 +323,15 @@ export const CONTROL_FOCUS_EDGED: Record<FieldVariant, string> = {
  */
 export const CONTROL_FOCUS_INSET: Record<FieldVariant, string> = {
   outline: `${MARK_STRONG} focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-(--ok-mark)`,
-  soft: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-(--ok-mark)`,
-  bare: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:-outline-offset-1 focus-visible:outline-(--ok-mark)`,
+  soft: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-(--ok-mark) contrast-more:focus-visible:outline-2`,
+  bare: `${MARK_RING} focus-visible:outline-1 focus-visible:outline-solid focus-visible:-outline-offset-1 focus-visible:outline-(--ok-mark) contrast-more:focus-visible:outline-2 contrast-more:focus-visible:-outline-offset-2`,
 };
 
 /** The same as `CONTROL_FOCUS`, for a card that shows it while the control inside it has the focus. */
 export const CARD_FOCUS: Record<FieldVariant, string> = {
   outline: `${MARK_STRONG} has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-(--ok-mark)`,
-  soft: `${MARK_RING} has-focus-visible:outline-1 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-(--ok-mark)`,
-  bare: `${MARK_RING} has-focus-visible:outline-1 has-focus-visible:outline-solid has-focus-visible:outline-offset-1 has-focus-visible:outline-(--ok-mark)`,
+  soft: `${MARK_RING} has-focus-visible:outline-1 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-(--ok-mark) contrast-more:has-focus-visible:outline-2`,
+  bare: `${MARK_RING} has-focus-visible:outline-1 has-focus-visible:outline-solid has-focus-visible:outline-offset-1 has-focus-visible:outline-(--ok-mark) contrast-more:has-focus-visible:outline-2`,
 };
 
 /**
@@ -332,8 +341,8 @@ export const CARD_FOCUS: Record<FieldVariant, string> = {
  */
 export const FIELD_MARK_SLOT: Record<FieldVariant, string> = {
   outline: `${MARK_STRONG} border border-(--ok-mark)`,
-  soft: `${MARK_RING} border-0 outline-1 outline-solid outline-offset-2 outline-(--ok-mark)`,
-  bare: `${MARK_RING} rounded-none border-0 border-b border-(--ok-mark)`,
+  soft: `${MARK_RING} border-0 outline-1 outline-solid outline-offset-2 outline-(--ok-mark) contrast-more:outline-2`,
+  bare: `${MARK_RING} rounded-none border-0 border-b border-(--ok-mark) contrast-more:border-b-2`,
 };
 
 // ---- Popups: the list of a select, a menu, a command ----------------------------------------------

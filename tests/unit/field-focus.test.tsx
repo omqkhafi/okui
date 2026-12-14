@@ -9,6 +9,7 @@
 //   - the mark color is at least 3:1 away from what it replaces, in every theme the generator makes.
 //
 // What the browser shows is asserted by `tests/e2e/looks.e2e.ts`.
+import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -99,7 +100,8 @@ describe("the class maps carry a focus mark, with focusRing on or off", () => {
           const classes = FIELD_FOCUS[structure][look][ring];
           expect(classes).toContain(MARK_COLOR[look]);
           for (const draws of DRAWS[look]) expect(classes).toContain(draws);
-          for (const never of NEVER[look]) expect(classes).not.toContain(never);
+          const usual = classes.split(" ").filter((name) => !name.startsWith("contrast-more:"));
+          for (const never of NEVER[look]) expect(usual.join(" ")).not.toContain(never);
         });
       }
       test(`${structure} / ${look}: quiet has no halo, ring adds it and keeps the mark`, () => {
@@ -120,6 +122,40 @@ describe("the class maps carry a focus mark, with focusRing on or off", () => {
     for (const structure of ["self", "within", "part", "editor"] as const) {
       expect(FIELD_FOCUS[structure].soft.quiet).not.toContain("border-");
       expect(FIELD_FOCUS[structure].soft.ring).not.toContain("border-");
+    }
+  });
+
+  test("under more contrast every 1px mark is 2px, in a color close to the text", () => {
+    const thin = [
+      ...(["self", "within", "part", "editor"] as const).flatMap((structure) => [
+        FIELD_FOCUS[structure].soft.quiet,
+        FIELD_FOCUS[structure].bare.quiet,
+      ]),
+      ...[CONTROL_FOCUS, CONTROL_FOCUS_INSET, CARD_FOCUS, FIELD_MARK_SLOT].flatMap((map) => [
+        map.soft,
+        map.bare,
+      ]),
+    ];
+    for (const classes of thin) {
+      const more = classes.split(" ").filter((name) => name.startsWith("contrast-more:"));
+      expect(
+        more.some((name) => name.includes("var(--ok-mark-share,15%),var(--foreground))")),
+      ).toBe(true);
+      expect(more.some((name) => /(outline-2|border-b-2|_-2px_)/.test(name))).toBe(true);
+    }
+  });
+
+  test("what turns the ring red keeps the whole red under more contrast", () => {
+    const red = /([^ "'`]*):\[--ok-ring-color:var\(--destructive\)\]/g;
+    const files = new Bun.Glob("registry/okui/{components,lib}/*.{ts,tsx}");
+    for (const path of files.scanSync(".")) {
+      const source = readFileSync(path, "utf8");
+      for (const [, when] of source.matchAll(red)) {
+        expect({ path, share: source.includes(`${when}:[--ok-mark-share:100%]`) }).toEqual({
+          path,
+          share: true,
+        });
+      }
     }
   });
 
