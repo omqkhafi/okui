@@ -30,13 +30,13 @@
     "sharp": {
       "layers": [
         {
-          "d": "M16 21L16 3",
+          "d": "M14 21L18 3",
           "role": "out",
           "sec": true,
           "fade": true
         },
         {
-          "d": "M8 21L8 3",
+          "d": "M6 21L10 3",
           "role": "out"
         },
         {

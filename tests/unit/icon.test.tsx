@@ -233,6 +233,20 @@ describe("Icon with a redrawn sketch", () => {
     expect(toSvg(icon, "sharp", "solid")).toContain('stroke-linecap="round"');
   });
 
+  test("puts the gap of an off line on its other side when the line is anti", () => {
+    const gap = (anti: boolean) => {
+      const layers: IconStroke[] = [
+        { d: "M5 5h14v14H5Z", role: "shape" },
+        { d: "M22 2L2 22", role: "out", slash: true, anti },
+      ];
+      const icon: IconData = { name: "off", families: { rounded: { layers }, sharp: { layers } } };
+      return toSvg(icon, "rounded", "solid").match(/<g transform="translate\(([^)]+)\)"/)![1]!;
+    };
+    const [x, y] = gap(false).split(" ");
+    expect(y).toBe(`-${x}`);
+    expect(gap(true)).toBe(`-${x} -${x}`);
+  });
+
   test("fills at the secondary tone in duotone", () => {
     expect(draw(HomeIcon, "stroke")).not.toContain('fill="currentColor"');
     expect(draw(HomeIcon, "duotone")).toContain("var(--ok-icon-secondary-opacity,0.4)");

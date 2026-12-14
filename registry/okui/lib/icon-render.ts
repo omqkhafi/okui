@@ -56,6 +56,8 @@ export type IconStroke = {
   halo?: boolean;
   /** The "off" line: the bodies get a gap along its upper side. */
   slash?: boolean;
+  /** An "off" line on the other diagonal, for a body that lies along the usual one. */
+  anti?: boolean;
   /** A closed path for Solid and Bulk, when `d` is open. */
   solid?: string;
   /** Cuts the filled stroke to this path. */
@@ -444,7 +446,7 @@ function renderSketch(
       ],
     ) +
     (slash.length
-      ? `<g transform="translate(${shift} -${shift})">${draw(slash, [BLACK, fixedWidth(SKETCH.gap), { attr: 'stroke-linecap="butt"' }])}</g>`
+      ? `<g transform="translate(${slash[0]!.anti ? "-" : ""}${shift} -${shift})">${draw(slash, [BLACK, fixedWidth(SKETCH.gap), { attr: 'stroke-linecap="butt"' }])}</g>`
       : "");
 
   let out = `<g mask="url(#${id}k)">${fills(body, 0)}</g>${fills(own, body.length)}`;

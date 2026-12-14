@@ -206,6 +206,7 @@ A family of a redrawn icon is `{ "layers": [...] }`: the stroke drawing, split i
 | `duo`, `duoCut`  | takes the 40 % fill of Duotone; an area that fill leaves empty        |
 | `b1`, `b1clip`   | a body, or an area of one, that stays solid in Bulk                   |
 | `halo`, `slash`  | cuts a margin out of the bodies under it; the "off" line              |
+| `anti`           | an "off" line on the other diagonal, for a body that lies along it    |
 | `solid`, `clip`  | a closed path for the filled styles; cuts the filled path to a frame  |
 | `thin`, `dot`    | an `out` line that is not heavier; a mark that stays round in `sharp` |
 | `e`, `free`      | how far a region is set in; not set in from the body                  |
