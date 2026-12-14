@@ -1,7 +1,7 @@
 {
   "name": "nutrition-label",
-  "category": "nutrition",
-  "subcategory": "nutrition-tracking",
+  "category": "health-wellness",
+  "subcategory": "nutrition-planning",
   "tags": {
     "en": ["nutrition", "label", "facts"],
     "ar": ["البطاقة الغذائية", "القيم الغذائية"]

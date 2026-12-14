@@ -1,7 +1,7 @@
 {
   "name": "stomach",
-  "category": "nutrition",
-  "subcategory": "nutrition-assessment",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": {
     "en": ["stomach", "digestion"],
     "ar": ["المعدة", "الهضم"]

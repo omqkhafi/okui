@@ -1,7 +1,7 @@
 {
   "name": "blood-pressure",
-  "category": "nutrition",
-  "subcategory": "nutrition-assessment",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": {
     "en": ["blood", "pressure"],
     "ar": ["ضغط الدم", "جهاز الضغط"]

@@ -1,7 +1,7 @@
 {
   "name": "weight-goal",
-  "category": "nutrition",
-  "subcategory": "nutrition-assessment",
+  "category": "health-wellness",
+  "subcategory": "body-metrics",
   "tags": {
     "en": ["weight", "goal", "target"],
     "ar": ["الوزن المستهدف", "هدف الوزن"]

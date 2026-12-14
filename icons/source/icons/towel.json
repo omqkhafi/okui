@@ -1,0 +1,49 @@
+{
+  "name": "towel",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
+  "tags": {
+    "en": ["towel"],
+    "ar": ["منشفة", "فوطة"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 5h18",
+          "role": "out"
+        },
+        {
+          "d": "M6.5 5v15.5h11V5",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6.5 5v15.5h11V5Z"
+        },
+        {
+          "d": "M6.5 16.5h11",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 5L21 5",
+          "role": "out"
+        },
+        {
+          "d": "M6.5 5L6.5 20.5L17.5 20.5L17.5 5",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6.5 5v15.5h11V5Z"
+        },
+        {
+          "d": "M6.5 16.5L17.5 16.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

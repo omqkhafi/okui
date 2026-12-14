@@ -1,0 +1,59 @@
+{
+  "name": "bedtime",
+  "category": "health-wellness",
+  "subcategory": "mind-rest",
+  "tags": {
+    "en": ["bedtime", "sleep schedule"],
+    "ar": ["وقت النوم", "موعد النوم"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 21V11.5",
+          "role": "out"
+        },
+        {
+          "d": "M3 18h18v3",
+          "role": "out"
+        },
+        {
+          "d": "M6 18v-1.5A2.5 2.5 0 0 1 8.5 14h10a2.5 2.5 0 0 1 2.5 2.5V18",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6 18v-1.5A2.5 2.5 0 0 1 8.5 14h10a2.5 2.5 0 0 1 2.5 2.5V18Z"
+        },
+        {
+          "d": "M18.5 7.5A3.5 3.5 0 1 1 14.75 3.5a2.9 2.9 0 0 0 3.75 4Z",
+          "role": "shape",
+          "b1": true,
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 21L3 11.5",
+          "role": "out"
+        },
+        {
+          "d": "M3 18L21 18L21 21",
+          "role": "out"
+        },
+        {
+          "d": "M6 18L6 14L21 14L21 18",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6 18v-4h15v4Z"
+        },
+        {
+          "d": "M18.5 7.5A3.5 3.5 0 1 1 14.75 3.5A2.9 2.9 0 0 0 18.5 7.5Z",
+          "role": "shape",
+          "b1": true,
+          "sec": true
+        }
+      ]
+    }
+  }
+}

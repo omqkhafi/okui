@@ -1,7 +1,7 @@
 {
   "name": "cucumber",
-  "category": "nutrition",
-  "subcategory": "nutrition-vegetables",
+  "category": "health-wellness",
+  "subcategory": "vegetables",
   "tags": {
     "en": ["cucumber"],
     "ar": ["خيار"]

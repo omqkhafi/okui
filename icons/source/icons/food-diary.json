@@ -1,7 +1,7 @@
 {
   "name": "food-diary",
-  "category": "nutrition",
-  "subcategory": "nutrition-tracking",
+  "category": "health-wellness",
+  "subcategory": "nutrition-planning",
   "tags": {
     "en": ["food", "diary", "log", "journal"],
     "ar": ["مفكرة الطعام", "سجل غذائي"]

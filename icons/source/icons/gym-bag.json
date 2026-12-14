@@ -1,0 +1,47 @@
+{
+  "name": "gym-bag",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
+  "tags": {
+    "en": ["gym", "bag", "duffel"],
+    "ar": ["حقيبة الرياضة", "شنطة النادي"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6.5 9H17.5A4 4 0 0 1 21.5 13V15.5A4 4 0 0 1 17.5 19.5H6.5A4 4 0 0 1 2.5 15.5V13A4 4 0 0 1 6.5 9Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 9a4 4 0 0 1 8 0",
+          "role": "out"
+        },
+        {
+          "d": "M7 13.5h10",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 9L21.5 9L21.5 19.5L2.5 19.5L2.5 9Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 9A4 4 0 0 1 16 9",
+          "role": "out"
+        },
+        {
+          "d": "M7 13.5L17 13.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

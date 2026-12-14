@@ -1,7 +1,7 @@
 {
   "name": "ping-pong",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "sports",
   "tags": { "en": ["ping", "pong"], "ar": ["تنس طاولة"] },
   "families": {
     "rounded": {

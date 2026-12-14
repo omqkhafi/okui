@@ -1,0 +1,41 @@
+{
+  "name": "oxygen",
+  "category": "health-wellness",
+  "subcategory": "habits-tracking",
+  "tags": {
+    "en": ["oxygen", "spo2"],
+    "ar": ["أكسجين", "تشبع الأكسجين"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3.5 11.5a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z",
+          "role": "out",
+          "duo": true
+        },
+        {
+          "d": "M17.175 14.82C17.28 13.94 17.875 13.5 18.75 13.5C19.8 13.5 20.325 14.05 20.325 14.985C20.325 15.7 20.045 16.14 19.45 16.8L17.175 19H20.5",
+          "role": "out",
+          "thin": true,
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3.5 11.5A6 6 0 0 0 15.5 11.5A6 6 0 0 0 3.5 11.5Z",
+          "role": "out",
+          "duo": true
+        },
+        {
+          "d": "M17 14.71L17 13.5L20.5 13.5L20.5 15.15L17 18.23L17 19L20.5 19",
+          "role": "out",
+          "thin": true,
+          "sec": true
+        }
+      ]
+    }
+  }
+}

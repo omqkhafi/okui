@@ -1,0 +1,73 @@
+{
+  "name": "no-alcohol",
+  "category": "health-wellness",
+  "subcategory": "healthy-life",
+  "tags": {
+    "en": ["no alcohol", "sober"],
+    "ar": ["بدون كحول", "ممنوع الكحول"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 3h10v5a5 5 0 0 1-10 0Z",
+          "role": "shape",
+          "duo": true,
+          "styles": "fill",
+          "b1clip": "M0 0L24 24L0 24Z"
+        },
+        {
+          "d": "M7.95 3L17 3L17 8A5 5 0 0 1 15.978 11.029M12.915 12.915A5 5 0 0 1 7 8L7 7",
+          "role": "shape",
+          "duo": true,
+          "styles": "line",
+          "rd": "M7 3h10v5a5 5 0 0 1-10 0Z"
+        },
+        {
+          "d": "M12 13v7.5",
+          "role": "out"
+        },
+        {
+          "d": "M8 20.5h8",
+          "role": "out"
+        },
+        {
+          "d": "M2 2L22 22",
+          "role": "out",
+          "slash": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 3L17 3L17 9L14 13L10 13L7 9L7 3Z",
+          "role": "shape",
+          "duo": true,
+          "styles": "fill",
+          "b1clip": "M0 0L24 24L0 24Z"
+        },
+        {
+          "d": "M7.95 3L17 3L17 9L15.693 10.743M13 13L10 13L7 9L7 7",
+          "role": "shape",
+          "duo": true,
+          "styles": "line",
+          "rd": "M7 3h10v6l-3 4h-4l-3-4Z"
+        },
+        {
+          "d": "M12 13L12 20.5",
+          "role": "out"
+        },
+        {
+          "d": "M8 20.5L16 20.5",
+          "role": "out"
+        },
+        {
+          "d": "M2 2L22 22",
+          "role": "out",
+          "slash": true
+        }
+      ]
+    }
+  }
+}

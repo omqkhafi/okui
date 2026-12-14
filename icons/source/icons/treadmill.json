@@ -1,7 +1,7 @@
 {
   "name": "treadmill",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
   "tags": { "en": ["treadmill"], "ar": ["سير مشي"] },
   "adapted": "hugeicons",
   "families": {

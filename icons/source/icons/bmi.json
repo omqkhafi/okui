@@ -1,7 +1,7 @@
 {
   "name": "bmi",
-  "category": "nutrition",
-  "subcategory": "nutrition-assessment",
+  "category": "health-wellness",
+  "subcategory": "body-metrics",
   "tags": {
     "en": ["bmi", "body mass index"],
     "ar": ["مؤشر كتلة الجسم", "كتلة الجسم"]

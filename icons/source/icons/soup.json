@@ -1,7 +1,7 @@
 {
   "name": "soup",
-  "category": "nutrition",
-  "subcategory": "nutrition-meals",
+  "category": "health-wellness",
+  "subcategory": "meals",
   "tags": {
     "en": ["soup", "broth"],
     "ar": ["شوربة", "حساء"]

@@ -1,7 +1,7 @@
 {
   "name": "vitamin",
-  "category": "nutrition",
-  "subcategory": "nutrition-assessment",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": {
     "en": ["vitamin"],
     "ar": ["فيتامين", "فيتامينات"]

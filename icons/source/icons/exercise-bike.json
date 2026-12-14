@@ -1,0 +1,69 @@
+{
+  "name": "exercise-bike",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
+  "tags": {
+    "en": ["exercise", "bike", "cycling"],
+    "ar": ["دراجة تمارين", "دراجة ثابتة"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 15.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z",
+          "role": "out",
+          "duo": true
+        },
+        {
+          "d": "M8.5 15.5L13 8",
+          "role": "out"
+        },
+        {
+          "d": "M11 8h4",
+          "role": "out"
+        },
+        {
+          "d": "M8.5 15.5H18v-9",
+          "role": "out"
+        },
+        {
+          "d": "M16 6.5h4.5",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 21.5h17",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 15.5A4.5 4.5 0 0 0 13 15.5A4.5 4.5 0 0 0 4 15.5Z",
+          "role": "out",
+          "duo": true
+        },
+        {
+          "d": "M13 8L8.5 15.5L18 15.5L18 6.5",
+          "role": "out"
+        },
+        {
+          "d": "M11 8L15 8",
+          "role": "out"
+        },
+        {
+          "d": "M16 6.5L20.5 6.5",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 21.5L20.5 21.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
+  }
+}

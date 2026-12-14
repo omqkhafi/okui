@@ -1,7 +1,7 @@
 {
   "name": "lunch-box",
-  "category": "nutrition",
-  "subcategory": "nutrition-meals",
+  "category": "health-wellness",
+  "subcategory": "meals",
   "tags": {
     "en": ["lunch", "box"],
     "ar": ["علبة الطعام", "علبة الغداء"]

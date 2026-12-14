@@ -1,7 +1,7 @@
 {
   "name": "allergy",
-  "category": "nutrition",
-  "subcategory": "nutrition-assessment",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": {
     "en": ["allergy", "intolerance"],
     "ar": ["حساسية", "تحسس"]

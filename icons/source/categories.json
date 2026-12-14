@@ -1934,17 +1934,66 @@
       ]
     },
     {
-      "id": "nutrition",
+      "id": "health-wellness",
       "name": {
-        "en": "Nutrition",
-        "ar": "التغذية"
+        "en": "Health & wellness",
+        "ar": "الصحة والعافية"
       },
       "subcategories": [
         {
-          "id": "nutrition-assessment",
+          "id": "medical",
           "name": {
-            "en": "Assessment & clinical",
-            "ar": "التقييم السريري"
+            "en": "Medical",
+            "ar": "الطب"
+          },
+          "icons": [
+            "ambulance",
+            "baby",
+            "bandage",
+            "blood",
+            "bone",
+            "doctor",
+            "ear",
+            "ecg-monitor",
+            "face-mask",
+            "first-aid",
+            "hand-wash",
+            "heart-pulse",
+            "hospital",
+            "hospital-bed",
+            "iv-bag",
+            "lungs",
+            "medical-cross",
+            "medical-file",
+            "medicine-bottle",
+            "pill",
+            "prescription",
+            "pulse",
+            "stethoscope",
+            "syringe",
+            "tablets",
+            "tooth",
+            "vial",
+            "virus",
+            "wheelchair",
+            "x-ray",
+            "ai-diagnosis",
+            "allergy",
+            "blood-pressure",
+            "glucose-meter",
+            "cholesterol",
+            "kidney",
+            "liver",
+            "stomach",
+            "supplement",
+            "vitamin"
+          ]
+        },
+        {
+          "id": "body-metrics",
+          "name": {
+            "en": "Body metrics",
+            "ar": "قياسات الجسم"
           },
           "icons": [
             "bmi",
@@ -1952,22 +2001,16 @@
             "waist-measure",
             "body-fat",
             "weight-goal",
-            "glucose-meter",
-            "blood-pressure",
-            "stomach",
-            "allergy",
-            "supplement",
-            "cholesterol",
-            "kidney",
-            "liver",
-            "vitamin"
+            "body-scale",
+            "weight-loss",
+            "weight-gain"
           ]
         },
         {
-          "id": "nutrition-tracking",
+          "id": "nutrition-planning",
           "name": {
-            "en": "Plans & tracking",
-            "ar": "الخطط والمتابعة"
+            "en": "Nutrition planning",
+            "ar": "تخطيط التغذية"
           },
           "icons": [
             "meal-plan",
@@ -1987,7 +2030,7 @@
           ]
         },
         {
-          "id": "nutrition-meals",
+          "id": "meals",
           "name": {
             "en": "Meals",
             "ar": "الوجبات"
@@ -1995,7 +2038,23 @@
           "icons": ["breakfast", "lunch-box", "snack", "salad", "soup", "smoothie"]
         },
         {
-          "id": "nutrition-food-groups",
+          "id": "fruit",
+          "name": {
+            "en": "Fruit",
+            "ar": "الفواكه"
+          },
+          "icons": ["orange", "strawberry", "grapes", "watermelon", "cherry", "pear", "pineapple"]
+        },
+        {
+          "id": "vegetables",
+          "name": {
+            "en": "Vegetables",
+            "ar": "الخضروات"
+          },
+          "icons": ["cucumber", "bell-pepper", "onion", "garlic", "potato", "mushroom", "eggplant"]
+        },
+        {
+          "id": "food-groups",
           "name": {
             "en": "Food groups",
             "ar": "المجموعات الغذائية"
@@ -2018,7 +2077,7 @@
           ]
         },
         {
-          "id": "nutrition-diets",
+          "id": "nutrients-diets",
           "name": {
             "en": "Nutrients & diets",
             "ar": "العناصر الغذائية والحميات"
@@ -2037,105 +2096,106 @@
           ]
         },
         {
-          "id": "nutrition-fruit",
+          "id": "fitness-gym",
           "name": {
-            "en": "Fruit",
-            "ar": "الفواكه"
-          },
-          "icons": ["orange", "strawberry", "grapes", "watermelon", "cherry", "pear", "pineapple"]
-        },
-        {
-          "id": "nutrition-vegetables",
-          "name": {
-            "en": "Vegetables",
-            "ar": "الخضروات"
-          },
-          "icons": ["cucumber", "bell-pepper", "onion", "garlic", "potato", "mushroom", "eggplant"]
-        }
-      ]
-    },
-    {
-      "id": "health",
-      "name": {
-        "en": "Health, medical & sports",
-        "ar": "الصحة والطب والرياضة"
-      },
-      "subcategories": [
-        {
-          "id": "healthcare-medical",
-          "name": {
-            "en": "Healthcare & medical",
-            "ar": "الرعاية الصحية والطب"
+            "en": "Fitness & gym",
+            "ar": "اللياقة والنادي الرياضي"
           },
           "icons": [
-            "doctor",
-            "ambulance",
-            "hospital-bed",
-            "wheelchair",
-            "syringe",
-            "vial",
-            "tablets",
-            "medicine-bottle",
-            "bandage",
-            "iv-bag",
-            "face-mask",
-            "hand-wash",
-            "tooth",
-            "lungs",
-            "bone",
-            "blood",
-            "ear",
-            "baby",
-            "x-ray",
-            "ecg-monitor",
-            "prescription",
-            "medical-file",
-            "body-scale",
-            "heart-pulse",
-            "pulse",
-            "pill",
-            "stethoscope",
-            "first-aid",
-            "medical-cross",
-            "virus",
-            "hospital",
-            "ai-diagnosis"
-          ]
-        },
-        {
-          "id": "sports-fitness",
-          "name": {
-            "en": "Sports & fitness",
-            "ar": "الرياضة واللياقة"
-          },
-          "icons": [
-            "football",
-            "basketball",
-            "volleyball",
-            "tennis-racket",
-            "ping-pong",
-            "golf",
-            "boxing-glove",
-            "bow-arrow",
-            "goal",
-            "whistle",
-            "stopwatch",
-            "scoreboard",
-            "jersey",
-            "winners-podium",
-            "checkered-flag",
-            "runner",
-            "swimmer",
-            "yoga",
             "barbell",
+            "dumbbell",
             "kettlebell",
             "jump-rope",
             "treadmill",
-            "water-bottle",
-            "dumbbell",
+            "yoga",
+            "runner",
             "walk",
-            "ai-coach"
+            "swimmer",
+            "water-bottle",
+            "stopwatch",
+            "whistle",
+            "ai-coach",
+            "gym",
+            "weight-bench",
+            "pull-up-bar",
+            "punching-bag",
+            "exercise-bike",
+            "resistance-band",
+            "yoga-mat",
+            "gym-bag",
+            "towel",
+            "shaker",
+            "workout-plan",
+            "locker",
+            "cardio",
+            "stretch"
           ]
+        },
+        {
+          "id": "sports",
+          "name": {
+            "en": "Sports",
+            "ar": "الرياضات"
+          },
+          "icons": [
+            "basketball",
+            "football",
+            "golf",
+            "tennis-racket",
+            "volleyball",
+            "ping-pong",
+            "boxing-glove",
+            "bow-arrow",
+            "jersey",
+            "goal",
+            "scoreboard",
+            "winners-podium",
+            "checkered-flag"
+          ]
+        },
+        {
+          "id": "mind-rest",
+          "name": {
+            "en": "Mind & rest",
+            "ar": "الذهن والراحة"
+          },
+          "icons": [
+            "meditation",
+            "sleep",
+            "bedtime",
+            "wake-up",
+            "breathing",
+            "mood",
+            "stress",
+            "mental-health",
+            "spa-stones",
+            "aromatherapy"
+          ]
+        },
+        {
+          "id": "habits-tracking",
+          "name": {
+            "en": "Habits & tracking",
+            "ar": "العادات والمتابعة"
+          },
+          "icons": [
+            "habit",
+            "streak",
+            "steps",
+            "fitness-tracker",
+            "oxygen",
+            "cycle-tracking",
+            "checkup",
+            "water-reminder"
+          ]
+        },
+        {
+          "id": "healthy-life",
+          "name": {
+            "en": "Healthy living",
+            "ar": "الحياة الصحية"
+          },
+          "icons": ["no-smoking", "no-alcohol", "toothbrush", "sunscreen", "posture"]
         }
       ]
     },

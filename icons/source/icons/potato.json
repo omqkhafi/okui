@@ -1,7 +1,7 @@
 {
   "name": "potato",
-  "category": "nutrition",
-  "subcategory": "nutrition-vegetables",
+  "category": "health-wellness",
+  "subcategory": "vegetables",
   "tags": {
     "en": ["potato"],
     "ar": ["بطاطس", "بطاطا"]

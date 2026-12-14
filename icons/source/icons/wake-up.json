@@ -1,0 +1,97 @@
+{
+  "name": "wake-up",
+  "category": "health-wellness",
+  "subcategory": "mind-rest",
+  "tags": {
+    "en": ["wake up", "morning", "alarm"],
+    "ar": ["الاستيقاظ", "الصحو"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 21V11.5",
+          "role": "out"
+        },
+        {
+          "d": "M3 18h18v3",
+          "role": "out"
+        },
+        {
+          "d": "M6 18v-1.5A2.5 2.5 0 0 1 8.5 14h10a2.5 2.5 0 0 1 2.5 2.5V18",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6 18v-1.5A2.5 2.5 0 0 1 8.5 14h10a2.5 2.5 0 0 1 2.5 2.5V18Z"
+        },
+        {
+          "d": "M12.75 7a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15 2.25V3.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15 10.5v1.25",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M10.25 7h1.25",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M18.5 7h1.25",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 21L3 11.5",
+          "role": "out"
+        },
+        {
+          "d": "M3 18L21 18L21 21",
+          "role": "out"
+        },
+        {
+          "d": "M6 18L6 14L21 14L21 18",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6 18v-4h15v4Z"
+        },
+        {
+          "d": "M12.75 7A2.25 2.25 0 0 0 17.25 7A2.25 2.25 0 0 0 12.75 7Z",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15 2.25L15 3.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15 10.5L15 11.75",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M10.25 7L11.5 7",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M18.5 7L19.75 7",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "medical-file",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["medical", "file"], "ar": ["طبي", "ملف"] },
   "adapted": "hugeicons",
   "families": {

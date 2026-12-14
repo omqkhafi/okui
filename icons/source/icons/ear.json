@@ -1,7 +1,7 @@
 {
   "name": "ear",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["ear"], "ar": ["أذن"] },
   "adapted": "hugeicons",
   "families": {

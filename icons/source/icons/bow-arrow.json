@@ -1,7 +1,7 @@
 {
   "name": "bow-arrow",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "sports",
   "tags": { "en": ["bow", "arrow"], "ar": ["ربطة", "سهم"] },
   "adapted": "hugeicons",
   "families": {

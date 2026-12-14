@@ -1,7 +1,7 @@
 {
   "name": "bone",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["bone"], "ar": ["عظم"] },
   "adapted": "hugeicons",
   "families": {

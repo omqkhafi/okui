@@ -1,7 +1,7 @@
 {
   "name": "mushroom",
-  "category": "nutrition",
-  "subcategory": "nutrition-vegetables",
+  "category": "health-wellness",
+  "subcategory": "vegetables",
   "tags": {
     "en": ["mushroom"],
     "ar": ["فطر", "مشروم"]

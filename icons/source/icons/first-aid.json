@@ -1,7 +1,7 @@
 {
   "name": "first-aid",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["first", "aid"], "ar": ["أولي", "إسعاف"] },
   "adapted": "hugeicons",
   "families": {

@@ -1,7 +1,7 @@
 {
   "name": "wheelchair",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["wheelchair"], "ar": ["كرسي متحرك"] },
   "adapted": "hugeicons",
   "families": {

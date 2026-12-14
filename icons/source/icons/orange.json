@@ -1,7 +1,7 @@
 {
   "name": "orange",
-  "category": "nutrition",
-  "subcategory": "nutrition-fruit",
+  "category": "health-wellness",
+  "subcategory": "fruit",
   "tags": {
     "en": ["orange", "citrus"],
     "ar": ["برتقال"]

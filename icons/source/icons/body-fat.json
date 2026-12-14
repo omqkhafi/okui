@@ -1,7 +1,7 @@
 {
   "name": "body-fat",
-  "category": "nutrition",
-  "subcategory": "nutrition-assessment",
+  "category": "health-wellness",
+  "subcategory": "body-metrics",
   "tags": {
     "en": ["body", "fat", "composition"],
     "ar": ["دهون الجسم", "نسبة الدهون"]

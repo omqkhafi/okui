@@ -1,7 +1,7 @@
 {
   "name": "ai-coach",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
   "tags": { "en": ["ai", "coach"], "ar": ["ذكاء اصطناعي", "مدرب"] },
   "ai": true,
   "adapted": "hugeicons",

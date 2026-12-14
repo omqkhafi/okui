@@ -1,7 +1,7 @@
 {
   "name": "cholesterol",
-  "category": "nutrition",
-  "subcategory": "nutrition-assessment",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": {
     "en": ["cholesterol", "artery"],
     "ar": ["الكوليسترول", "الشرايين"]

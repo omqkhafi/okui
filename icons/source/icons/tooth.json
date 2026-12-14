@@ -1,7 +1,7 @@
 {
   "name": "tooth",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["tooth"], "ar": ["سن"] },
   "adapted": "hugeicons",
   "families": {

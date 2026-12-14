@@ -1,7 +1,7 @@
 {
   "name": "supplement",
-  "category": "nutrition",
-  "subcategory": "nutrition-assessment",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": {
     "en": ["supplement", "capsule"],
     "ar": ["مكمل غذائي", "مكملات"]

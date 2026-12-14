@@ -1,7 +1,7 @@
 {
   "name": "salad",
-  "category": "nutrition",
-  "subcategory": "nutrition-meals",
+  "category": "health-wellness",
+  "subcategory": "meals",
   "tags": {
     "en": ["salad", "greens"],
     "ar": ["سلطة"]

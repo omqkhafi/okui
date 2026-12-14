@@ -1,7 +1,7 @@
 {
   "name": "snack",
-  "category": "nutrition",
-  "subcategory": "nutrition-meals",
+  "category": "health-wellness",
+  "subcategory": "meals",
   "tags": {
     "en": ["snack"],
     "ar": ["وجبة خفيفة", "سناك"]

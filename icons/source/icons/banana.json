@@ -1,7 +1,7 @@
 {
   "name": "banana",
-  "category": "nutrition",
-  "subcategory": "nutrition-food-groups",
+  "category": "health-wellness",
+  "subcategory": "food-groups",
   "tags": {
     "en": ["banana"],
     "ar": ["موز"]

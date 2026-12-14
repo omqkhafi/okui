@@ -1,7 +1,7 @@
 {
   "name": "virus",
-  "category": "health",
-  "subcategory": "healthcare-medical",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": { "en": ["virus"], "ar": ["فيروس"] },
   "families": {
     "rounded": {

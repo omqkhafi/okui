@@ -1,7 +1,7 @@
 {
   "name": "yoga",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
   "tags": { "en": ["yoga"], "ar": ["يوغا"] },
   "adapted": "hugeicons",
   "families": {

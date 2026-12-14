@@ -1,7 +1,7 @@
 {
   "name": "glucose-meter",
-  "category": "nutrition",
-  "subcategory": "nutrition-assessment",
+  "category": "health-wellness",
+  "subcategory": "medical",
   "tags": {
     "en": ["glucose", "meter", "blood sugar", "diabetes"],
     "ar": ["جهاز قياس السكر", "سكر الدم", "السكري"]

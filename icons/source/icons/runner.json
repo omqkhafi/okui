@@ -1,7 +1,7 @@
 {
   "name": "runner",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "fitness-gym",
   "tags": { "en": ["runner"], "ar": ["عداء"] },
   "families": {
     "rounded": {

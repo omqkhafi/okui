@@ -1,7 +1,7 @@
 {
   "name": "football",
-  "category": "health",
-  "subcategory": "sports-fitness",
+  "category": "health-wellness",
+  "subcategory": "sports",
   "tags": { "en": ["football"], "ar": ["كرة قدم"] },
   "adapted": "hugeicons",
   "families": {

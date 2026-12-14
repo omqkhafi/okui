@@ -1,7 +1,7 @@
 {
   "name": "smoothie",
-  "category": "nutrition",
-  "subcategory": "nutrition-meals",
+  "category": "health-wellness",
+  "subcategory": "meals",
   "tags": {
     "en": ["smoothie", "drink"],
     "ar": ["سموذي", "عصير"]
