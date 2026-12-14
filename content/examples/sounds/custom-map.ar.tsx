@@ -10,7 +10,7 @@ export default function SoundsCustomMapExample() {
   return (
     <SoundProvider sounds={{ press: "pop", toggle: { on: "coin", off: "drop" } }}>
       <div className="flex flex-wrap items-center gap-6">
-        <Button variant="outline">أضف إلى السلة</Button>
+        <Button variant="secondary">أضف إلى السلة</Button>
         <Label>
           <Switch />
           تجديد تلقائي

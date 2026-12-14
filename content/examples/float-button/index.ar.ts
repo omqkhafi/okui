@@ -4,18 +4,20 @@ import ExampleBackToTop from "./back-to-top.ar";
 import ExampleBasic from "./basic.ar";
 import ExampleExtended from "./extended.ar";
 import ExampleGroup from "./group.ar";
-import ExampleMenuDirection from "./menu-direction.ar";
-import ExampleMenuScrim from "./menu-scrim.ar";
-import ExampleOptions from "./options.ar";
+import ExampleIconsOnly from "./icons-only.ar";
 import ExampleOverview from "./overview.ar";
+import ExamplePlace from "./place.ar";
+import ExampleScrim from "./scrim.ar";
+import ExampleShape from "./shape.ar";
 
 export const examples = {
   "back-to-top": ExampleBackToTop,
   basic: ExampleBasic,
   extended: ExampleExtended,
   group: ExampleGroup,
-  "menu-direction": ExampleMenuDirection,
-  "menu-scrim": ExampleMenuScrim,
-  options: ExampleOptions,
+  "icons-only": ExampleIconsOnly,
   overview: ExampleOverview,
+  place: ExamplePlace,
+  scrim: ExampleScrim,
+  shape: ExampleShape,
 } as const;

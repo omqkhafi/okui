@@ -20,10 +20,10 @@ export default function SlotPickerControlledExample() {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="flex gap-2">
-        <Button variant="outline" size="sm" onClick={() => setValue("2026-12-16T10:00")}>
+        <Button variant="secondary" size="sm" onClick={() => setValue("2026-12-16T10:00")}>
           First time
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setValue(null)}>
+        <Button variant="secondary" size="sm" onClick={() => setValue(null)}>
           Clear
         </Button>
       </div>

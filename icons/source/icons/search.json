@@ -3,48 +3,37 @@
   "category": "actions",
   "subcategory": "actions",
   "tags": { "en": ["search"], "ar": ["بحث"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M3.75 11a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0Z", "role": "shape" },
-          { "d": "M16.25 16.25L21 21", "role": "out", "sec": true },
-          {
-            "d": "M6.25 11a4.75 4.75 0 1 0 9.5 0a4.75 4.75 0 1 0 -9.5 0Z",
-            "role": "hole",
-            "sec": true,
-            "only": "solid"
-          }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M3.75 11a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0Z", "role": "shape" },
-          { "d": "M16.25 16.25L20.75 20.75", "role": "out", "sec": true },
-          {
-            "d": "M6.25 11a4.75 4.75 0 1 0 9.5 0a4.75 4.75 0 1 0 -9.5 0Z",
-            "role": "hole",
-            "sec": true,
-            "only": "solid"
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3.75 11a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0Z", "role": "shape" },
-          { "d": "M16.25 16.25L20.75 20.75", "role": "out", "sec": true },
-          {
-            "d": "M6.25 11a4.75 4.75 0 1 0 9.5 0a4.75 4.75 0 1 0 -9.5 0Z",
-            "role": "hole",
-            "sec": true,
-            "only": "solid"
-          }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M17 17L21 21",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M19 11C19 6.582 15.418 3 11 3C6.582 3 3 6.582 3 11C3 15.418 6.582 19 11 19C15.418 19 19 15.418 19 11Z",
+          "role": "out",
+          "duo": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M17 17L21.75 21.75",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M3 11A8 8 0 0 0 19 11A8 8 0 0 0 3 11Z",
+          "role": "out",
+          "duo": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

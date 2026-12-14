@@ -25,7 +25,7 @@ export default function DialogImperativeExample() {
 
   return (
     <>
-      <Button variant="outline" onClick={publish}>
+      <Button variant="secondary" onClick={publish}>
         نشر من الكود
       </Button>
       <Dialog controller={dialog}>
@@ -35,7 +35,7 @@ export default function DialogImperativeExample() {
             <DialogDescription>يظهر لكل القرّاء فور نشره.</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>ليس بعد</DialogClose>
+            <DialogClose render={<Button variant="secondary" />}>ليس بعد</DialogClose>
             <DialogClose render={<Button />} value="published">
               نشر
             </DialogClose>

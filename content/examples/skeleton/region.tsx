@@ -13,7 +13,7 @@ export default function SkeletonRegionExample() {
     <div className="flex w-full max-w-sm flex-col gap-3">
       <Button
         size="sm"
-        variant="outline"
+        variant="secondary"
         className="self-start"
         onClick={() => setLoading((v) => !v)}
       >

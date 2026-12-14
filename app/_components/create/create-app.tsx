@@ -41,6 +41,7 @@ import { usePageTheme } from "../../_lib/use-theme";
 import { DockedBar } from "../layout/docked-bar";
 import { CreateBar, CreatePanel } from "./create-controls";
 import { CreateScene } from "./create-scene";
+import { FrameSkeleton } from "./create-skeleton";
 import { useCreateView } from "./use-create-view";
 
 const MANAGERS = [
@@ -72,7 +73,7 @@ function CopyAction({
     <>
       <Tooltip>
         <TooltipTrigger
-          render={<Button variant="outline" size="icon-sm" aria-label={label} />}
+          render={<Button variant="secondary" size="icon-sm" aria-label={label} />}
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(text);
@@ -152,7 +153,11 @@ export function CreateApp({ locale }: { locale: Locale }) {
     <div className="create">
       <CreateThemeStyle look={look} />
       <noscript>
-        <style>{".create-canvas{opacity:1!important}"}</style>
+        <style>
+          {
+            ".create-frame>*{visibility:visible!important}.create-frame>.create-skeleton{display:none}"
+          }
+        </style>
       </noscript>
 
       <CreateBar
@@ -227,7 +232,7 @@ export function CreateApp({ locale }: { locale: Locale }) {
         <div className="create-bar-item create-actions">
           {/* Only where the choices are not in a column: below the sidebar's breakpoint. */}
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
             className="create-customize lg:hidden"
             aria-haspopup="dialog"
@@ -243,7 +248,7 @@ export function CreateApp({ locale }: { locale: Locale }) {
             <TooltipTrigger
               render={
                 <Button
-                  variant="outline"
+                  variant="secondary"
                   size="icon-sm"
                   aria-label={m.shuffle}
                   className="lg:hidden"
@@ -259,7 +264,7 @@ export function CreateApp({ locale }: { locale: Locale }) {
             <TooltipTrigger
               render={
                 <Button
-                  variant="outline"
+                  variant="secondary"
                   size="icon-sm"
                   aria-label={c.startOver}
                   className="lg:hidden"
@@ -277,7 +282,9 @@ export function CreateApp({ locale }: { locale: Locale }) {
       </DockedBar>
 
       <section id="create-preview" tabIndex={-1} className="create-main" aria-label={c.preview}>
-        <div className="create-frame" data-ready={ready}>
+        <div className="create-frame" data-ready={ready} aria-busy={!ready}>
+          {/* Until the address is read the frame would show the wrong look: its shape stands in. */}
+          {ready ? null : <FrameSkeleton />}
           <div className="create-frame-bar">
             <div className="create-scenes">
               <Segmented

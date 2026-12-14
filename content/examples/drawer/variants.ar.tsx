@@ -21,7 +21,7 @@ export default function DrawerVariantsExample() {
     <div className="flex flex-wrap justify-center gap-3">
       {variants.map((variant) => (
         <Drawer key={variant}>
-          <DrawerTrigger render={<Button variant="outline" />}>{variant}</DrawerTrigger>
+          <DrawerTrigger render={<Button variant="secondary" />}>{variant}</DrawerTrigger>
           <DrawerContent variant={variant}>
             <DrawerHeader>
               <DrawerTitle>الشكل: {variant}</DrawerTitle>

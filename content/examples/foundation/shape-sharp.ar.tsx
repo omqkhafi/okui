@@ -18,7 +18,7 @@ export default function FoundationSharpShapeExample() {
       />
       <div className="flex flex-wrap items-center gap-2">
         <Button>حفظ</Button>
-        <Button variant="outline">إلغاء</Button>
+        <Button variant="secondary">إلغاء</Button>
         <Badge variant="success">مدفوعة</Badge>
       </div>
       <Label>

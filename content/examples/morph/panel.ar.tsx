@@ -76,7 +76,7 @@ export default function MorphPanelExample() {
                   جُهّز يوم الثلاثاء وخرج للتوصيل. يصل غدًا.
                 </m.span>
                 <m.span {...partMotion({ reduced: false, index: 2 })} className="flex">
-                  <Button ref={close} variant="outline" size="sm" onClick={() => setOpen(false)}>
+                  <Button ref={close} variant="secondary" size="sm" onClick={() => setOpen(false)}>
                     إغلاق
                   </Button>
                 </m.span>

@@ -22,7 +22,7 @@ export default function AnnouncementBarControlledExample() {
         />
       </div>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() => setOpen((current) => !current)}
         className="self-start"
       >

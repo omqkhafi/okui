@@ -78,7 +78,7 @@ type ScrubInputProps = {
   unit?: React.ReactNode;
   /** Draws how far the value is between `min` and `max` as a quiet fill. Needs both limits. */
   track?: boolean;
-  /** `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: FieldVariant;
   /** Draws the soft halo around the field while it has the keyboard focus. Off by default. */
   focusRing?: boolean;

@@ -20,10 +20,12 @@ const heads = ["Version", "Released", "Status", "Downloads", "Size", "Node"];
 export default function ScrollAreaBothAxesExample() {
   return (
     <ScrollArea
+      scrollbar
+      edges="none"
       orientation="both"
       type="auto"
       label="Releases"
-      bordered
+      surface
       className="h-72 w-lg max-w-full"
     >
       <table className="w-max min-w-full border-separate border-spacing-0 text-sm">
@@ -33,7 +35,7 @@ export default function ScrollAreaBothAxesExample() {
               <th
                 key={head}
                 scope="col"
-                className="sticky top-0 border-b border-border bg-background px-4 py-2.5 text-start font-medium whitespace-nowrap"
+                className="sticky top-0 bg-muted px-4 py-2.5 text-start font-medium whitespace-nowrap"
               >
                 {head}
               </th>
@@ -42,18 +44,12 @@ export default function ScrollAreaBothAxesExample() {
         </thead>
         <tbody>
           {releases.map(([version, ...cells]) => (
-            <tr key={version}>
-              <th
-                scope="row"
-                className="border-b border-border px-4 py-2.5 text-start font-medium whitespace-nowrap"
-              >
+            <tr key={version} className="even:bg-muted/50">
+              <th scope="row" className="px-4 py-2.5 text-start font-medium whitespace-nowrap">
                 {version}
               </th>
               {cells.map((cell, index) => (
-                <td
-                  key={index}
-                  className="border-b border-border px-4 py-2.5 whitespace-nowrap text-muted-foreground"
-                >
+                <td key={index} className="px-4 py-2.5 whitespace-nowrap text-muted-foreground">
                   {cell}
                 </td>
               ))}

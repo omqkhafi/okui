@@ -4,32 +4,33 @@
   "subcategory": "science-lab-math",
   "tags": { "en": ["function", "plot"], "ar": ["دالة", "قطعة أرض"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4 3.5v17h16.5", "role": "out", "sec": true },
-          { "d": "M6.5 17.5c3 0 4-10.5 7-10.5 2.5 0 3 5 6.5 5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4 3.5v17h16.5", "role": "out", "sec": true },
-          { "d": "M6.5 17.5c3 0 4-10.5 7-10.5 2.5 0 3 5 6.5 5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4 3.5v17h16.5", "role": "out", "sec": true },
-          { "d": "M6.5 17.5c3 0 4-10.5 7-10.5 2.5 0 3 5 6.5 5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 3.5V20h16.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6.5 17c3 0 3.5-10 6.5-10s3 6 6.5 6",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 3.5L4 20L20.5 20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6.5 17C9.5 17 10 7 13 7C16 7 16 13 19.5 13",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

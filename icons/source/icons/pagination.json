@@ -4,32 +4,71 @@
   "subcategory": "interface-components",
   "tags": { "en": ["pagination"], "ar": ["ترقيم الصفحات"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M7 8.5L3.75 12 7 15.500M17 8.5l3.25 3.5L17 15.500", "role": "out" },
-          { "d": "M10 12h.01M14 12h.01", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M7 8.5L3.75 12 7 15.500M17 8.5l3.25 3.5L17 15.500", "role": "out" },
-          { "d": "M10 12h.01M14 12h.01", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M7 8.5L3.75 12 7 15.500M17 8.5l3.25 3.5L17 15.500", "role": "out" },
-          { "d": "M10 12h.01M14 12h.01", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6 8l-3.5 4L6 16",
+          "role": "out"
+        },
+        {
+          "d": "M9 12h.01",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "dot": true
+        },
+        {
+          "d": "M12 12h.01",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "dot": true
+        },
+        {
+          "d": "M15 12h.01",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "dot": true
+        },
+        {
+          "d": "M18 8l3.5 4L18 16",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M6 8L2.5 12L6 16",
+          "role": "out"
+        },
+        {
+          "d": "M9 12h.01",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "dot": true
+        },
+        {
+          "d": "M12 12h.01",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "dot": true
+        },
+        {
+          "d": "M15 12h.01",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "dot": true
+        },
+        {
+          "d": "M18 8L21.5 12L18 16",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

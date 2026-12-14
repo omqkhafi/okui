@@ -4,47 +4,59 @@
   "subcategory": "construction-real-estate",
   "tags": { "en": ["area"], "ar": ["مساحة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M7.5 3.5h13M9.5 2l-2 1.5 2 1.5M18.5 2l2 1.5-2 1.5M3.5 7.5v13M2 9.5l1.5-2 1.5 2M2 18.5l1.5 2 1.5-2",
-            "role": "out",
-            "sec": true
-          },
-          {
-            "d": "M9 7.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1 -1.5 1.5h-10a1.5 1.5 0 0 1 -1.5 -1.5v-10a1.5 1.5 0 0 1 1.5 -1.5Z",
-            "role": "shape"
-          }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M7.5 3.5h13M9.5 2l-2 1.5 2 1.5M18.5 2l2 1.5-2 1.5M3.5 7.5v13M2 9.5l1.5-2 1.5 2M2 18.5l1.5 2 1.5-2",
-            "role": "out",
-            "sec": true
-          },
-          {
-            "d": "M8.18 7.5h11.64a0.68 0.68 0 0 1 0.68 0.68v11.64a0.68 0.68 0 0 1 -0.68 0.68h-11.64a0.68 0.68 0 0 1 -0.68 -0.68v-11.64a0.68 0.68 0 0 1 0.68 -0.68Z",
-            "role": "shape"
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M7.5 3.5h13M9.5 2l-2 1.5 2 1.5M18.5 2l2 1.5-2 1.5M3.5 7.5v13M2 9.5l1.5-2 1.5 2M2 18.5l1.5 2 1.5-2",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M7.5 7.5h13v13h-13Z", "role": "shape" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6.5 2.5H17.5A4 4 0 0 1 21.5 6.5V17.5A4 4 0 0 1 17.5 21.5H6.5A4 4 0 0 1 2.5 17.5V6.5A4 4 0 0 1 6.5 2.5Z",
+          "role": "out",
+          "duo": true
+        },
+        {
+          "d": "M8 16l8-8",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12.5 8H16v3.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M8 12.5V16h3.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 2.5L21.5 2.5L21.5 21.5L2.5 21.5L2.5 2.5Z",
+          "role": "out",
+          "duo": true
+        },
+        {
+          "d": "M8 16L16 8",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12.5 8L16 8L16 11.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M8 12.5L8 16L11.5 16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

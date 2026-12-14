@@ -21,7 +21,7 @@ export default function MenuCheckboxesExample() {
     <Menu
       onCheckedChange={(checked, { value }) => outcome({ [value]: checked })} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>View</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>View</MenuTrigger>
       <MenuContent>
         <MenuGroup>
           <MenuGroupLabel>Appearance</MenuGroupLabel>

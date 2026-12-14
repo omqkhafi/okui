@@ -61,10 +61,9 @@ export const ITEMS = [
   "radio",
   "switch",
   "toggle",
-  "confirm-morph",
+  "confirm-button",
   "segmented",
   "toolbar",
-  "expanding-button-group",
   "calendar",
   "date-picker",
   "slot-picker",
@@ -402,9 +401,8 @@ import { FileDropzone } from "${h.alias}components/okui/file-dropzone";
 import { SignaturePad } from "${h.alias}components/okui/signature-pad";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
-import { ConfirmMorph } from "${h.alias}components/okui/confirm-morph";
+import { ConfirmButton } from "${h.alias}components/okui/confirm-button";
 import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "${h.alias}components/okui/toolbar";
-import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button-group";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
 import { EASE_OUT } from "${h.alias}lib/okui/motion";
@@ -426,7 +424,7 @@ function Probe() {
         <Icon icon={ChevronLeftIcon} aria-label={messages.done} />
       </button>
       <ButtonGroup aria-label="Probe actions">
-        <Button variant="outline" ripple onClick={() => new Promise<void>((done) => done())}>
+        <Button variant="secondary" ripple onClick={() => new Promise<void>((done) => done())}>
           <Icon icon={ChevronLeftIcon} data-icon="inline-start" />
           Back
         </Button>
@@ -503,12 +501,12 @@ function Probe() {
           <Switch size="sm" aria-label="Small" disabled />
         </FieldGroup>
       </form>
-      <Toggle variant="outline" size="sm" aria-label="Pin" />
-      <ConfirmMorph label="Delete" prompt="Delete this?" variant="destructive" onConfirm={() => {}} />
+      <Toggle size="sm" aria-label="Pin" />
+      <ConfirmButton label="Delete" prompt="Delete this?" variant="destructive" onConfirm={() => {}} />
       <Float anchor="container" aria-label="Float">
         <FloatButton aria-label="Add" />
       </Float>
-      <ToggleGroup aria-label="Formatting" multiple spacing={0} variant="outline">
+      <ToggleGroup aria-label="Formatting" multiple spacing={0}>
         <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
         <ToggleGroupItem value="italic" disabled>
           Italic
@@ -521,13 +519,14 @@ function Probe() {
           <ToolbarToggleItem value="bold">Bold</ToolbarToggleItem>
         </ToolbarToggleGroup>
       </Toolbar>
-      <ExpandingButtonGroup
-        aria-label="Actions"
-        items={[
-          { id: "reply", label: "Reply", icon: <span aria-hidden>R</span> },
-          { id: "archive", label: "Archive", doneLabel: "Archived", icon: <span aria-hidden>A</span> },
-        ]}
-      />
+      <Toolbar aria-label="Actions" expandLabels defaultExpanded="Reply">
+        <ToolbarButton label="Reply">
+          <span aria-hidden>R</span>
+        </ToolbarButton>
+        <ToolbarButton label="Archive" doneLabel="Archived">
+          <span aria-hidden>A</span>
+        </ToolbarButton>
+      </Toolbar>
       <Separator />
       <Skeleton className="h-4 w-24" />
       <Skeleton animation="pulse" className="size-8 rounded-full" />

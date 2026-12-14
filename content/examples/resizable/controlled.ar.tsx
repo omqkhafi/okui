@@ -25,10 +25,10 @@ export default function ResizableControlledExample() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
       <div className="flex gap-2">
-        <Button variant="outline" size="sm" onClick={() => setLayout([50, 50])}>
+        <Button variant="secondary" size="sm" onClick={() => setLayout([50, 50])}>
           تقسيم بالتساوي
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setLayout([30, 70])}>
+        <Button variant="secondary" size="sm" onClick={() => setLayout([30, 70])}>
           إعادة
         </Button>
       </div>

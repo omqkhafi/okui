@@ -10,7 +10,7 @@ item: tooltip
 example: tooltip/basic
 related:
   - /docs/components/button
-  - /docs/components/toggle
+  - /docs/components/button/toggle
   - /docs/foundation
 ---
 
@@ -34,7 +34,7 @@ import { Button } from "@/components/okui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 
 <Tooltip>
-  <TooltipTrigger render={<Button variant="outline" />}>Share</TooltipTrigger>
+  <TooltipTrigger render={<Button variant="secondary" />}>Share</TooltipTrigger>
   <TooltipContent>Anyone with the link can view</TooltipContent>
 </Tooltip>;
 ```
@@ -261,7 +261,7 @@ The width stops at 20rem and the text wraps. Past two lines, use a popover.
 
 ## Shape presets {/* #presets */}
 
-The tooltip follows `--ok-radius-surface`, so `data-ok-shape` on the page or on a container changes it with the cards: square under `sharp`, `radius-lg` under `rounded`, and `radius-2xl` under `pill`. Under `pill` a one-line tooltip is a full capsule, the same as a pill Button beside it, and a tooltip of three lines has 16px corners. Both read well, so there is no separate tooltip radius.
+The tooltip follows `--ok-radius-surface`, so `data-ok-shape` on the page or on a container changes it with the cards: square under `sharp`, and `radius-lg` under `rounded`, up to 1rem, so there is no separate tooltip radius.
 
 <ComponentPreview name="tooltip/presets" />
 

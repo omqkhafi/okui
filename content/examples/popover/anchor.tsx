@@ -26,7 +26,7 @@ export default function PopoverAnchorExample() {
       <PopoverAnchor className="flex w-full max-w-sm items-center gap-2">
         <Input fullWidth type="search" aria-label="Search files" placeholder="Search files…" />
         <PopoverTrigger
-          render={<Button variant="outline" size="icon" aria-label="Search filters" />}
+          render={<Button variant="secondary" size="icon" aria-label="Search filters" />}
         >
           <Icon icon={FilterIcon} />
         </PopoverTrigger>

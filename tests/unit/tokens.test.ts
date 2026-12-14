@@ -159,13 +159,13 @@ describe("radius family and shape presets", () => {
     // One base token sets how round a project is; the family derives from it.
     expect(tokens["--ok-radius"]).toStartWith("var(--radius-lg");
     expect(tokens["--ok-radius-control"]).toBe("var(--ok-radius)");
-    expect(tokens["--ok-radius-surface"]).toBe("var(--ok-radius)");
+    expect(tokens["--ok-radius-surface"]).toBe("min(var(--ok-radius), 1rem)");
     expect(tokens["--ok-radius-badge"]).toBe("var(--ok-radius-full)");
     expect(tokens["--ok-radius-avatar"]).toBe("var(--ok-radius-full)");
   });
 
-  test("rounded and pill derive from --ok-radius, so one token rescales every component", () => {
-    for (const shape of ["rounded", "pill"]) {
+  test("rounded derives from --ok-radius, so one token rescales every component", () => {
+    for (const shape of ["rounded"]) {
       const preset = declarations(findRule(layer, `[data-ok-shape="${shape}"]`));
       const derived = Object.values(preset).filter((value) => value.includes("var(--ok-radius)"));
       expect(derived.length).toBeGreaterThan(0);
@@ -174,7 +174,7 @@ describe("radius family and shape presets", () => {
     }
   });
 
-  for (const shape of ["sharp", "rounded", "pill"]) {
+  for (const shape of ["sharp", "rounded"]) {
     test(`${shape} sets the whole family at once`, () => {
       const preset = declarations(findRule(layer, `[data-ok-shape="${shape}"]`));
       // A shape also picks the icon family.

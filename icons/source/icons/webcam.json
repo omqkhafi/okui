@@ -3,33 +3,75 @@
   "category": "devices",
   "subcategory": "devices",
   "tags": { "en": ["webcam"], "ar": ["كاميرا ويب"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M7.5 20.5h9M12 16.75v3.75", "role": "out", "sec": true },
-          { "d": "M5.25 10a6.75 6.75 0 1 0 13.5 0a6.75 6.75 0 1 0 -13.5 0Z", "role": "shape" },
-          { "d": "M9.5 10a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole" }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M7.5 20.5h9M12 16.75v3.75", "role": "out", "sec": true },
-          { "d": "M5.25 10a6.75 6.75 0 1 0 13.5 0a6.75 6.75 0 1 0 -13.5 0Z", "role": "shape" },
-          { "d": "M9.5 10a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M7.5 20.5h9M12 16.75v3.75", "role": "out", "sec": true },
-          { "d": "M5.25 10a6.75 6.75 0 1 0 13.5 0a6.75 6.75 0 1 0 -13.5 0Z", "role": "shape" },
-          { "d": "M9.5 10a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "hole" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 10A8 8 0 0 0 20 10A8 8 0 0 0 4 10Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M15.062 6.25h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M15 6.25h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M10 10A2 2 0 0 0 14 10A2 2 0 0 0 10 10Z",
+          "role": "hole",
+          "sec": true
+        },
+        {
+          "d": "M12 18L12 22",
+          "role": "out"
+        },
+        {
+          "d": "M8 22L16 22",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 10A8 8 0 0 0 20 10A8 8 0 0 0 4 10Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M15.062 6.25h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M15 6.25h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M10 10A2 2 0 0 0 14 10A2 2 0 0 0 10 10Z",
+          "role": "hole",
+          "sec": true
+        },
+        {
+          "d": "M12 18L12 22",
+          "role": "out"
+        },
+        {
+          "d": "M8 22L16 22",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

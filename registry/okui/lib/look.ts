@@ -7,6 +7,6 @@ import type { FieldLook } from "@/hooks/okui/use-field-look";
  * and depth; edit it by hand, or run init with another preset, to change it for the whole project.
  */
 export const DEFAULT_LOOK: Required<FieldLook> & { depth?: boolean } = {
-  variant: "outline",
+  variant: "soft",
   focusRing: false,
 };

@@ -10,9 +10,5 @@ export const fieldGlyph = (variant: string) => (
   <i className="glyph-field" data-variant={variant} aria-hidden="true" />
 );
 export const cornerGlyph = (rem: number) => (
-  <i
-    className="glyph-corner"
-    aria-hidden="true"
-    style={{ "--r": `${rem * 1.75}rem` } as CSSProperties}
-  />
+  <i className="glyph-corner" aria-hidden="true" style={{ "--r": `${rem}rem` } as CSSProperties} />
 );

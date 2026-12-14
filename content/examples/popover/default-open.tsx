@@ -15,7 +15,7 @@ export default function PopoverDefaultOpenExample() {
   return (
     <div className="flex justify-center px-6 pt-4 pb-40">
       <Popover defaultOpen>
-        <PopoverTrigger render={<Button variant="outline" />}>What's new</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>What's new</PopoverTrigger>
         <PopoverContent arrow>
           <PopoverHeader>
             <PopoverTitle>What's new</PopoverTitle>

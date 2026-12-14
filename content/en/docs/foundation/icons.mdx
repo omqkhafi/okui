@@ -1,6 +1,6 @@
 ---
 title: Icons
-description: The OKUI icon set, drawn in three families and derived into five styles, with one stroke token, two tones and mirroring for right-to-left.
+description: The OKUI icon set, drawn in two families and derived into five styles, with one stroke token, two tones and mirroring for right-to-left.
 kind: doc
 group: introduction
 order: 6
@@ -18,19 +18,18 @@ The [Icons](/icons) page shows the whole set, to search, restyle, download and i
 
 ## Families {/* #families */}
 
-A family is a separate drawing of the same icon. The three share their proportions and positions, and differ in corners, line ends and joins.
+A family is a separate drawing of the same icon. The two share their proportions and positions, and differ in corners, line ends and joins.
 
 <PropsTable>
 
-| Family     | Corners    | Line ends | Joins |
-| ---------- | ---------- | --------- | ----- |
-| `rounded`  | the widest | round     | round |
-| `standard` | tighter    | round     | round |
-| `sharp`    | square     | square    | miter |
+| Family    | Corners    | Line ends | Joins |
+| --------- | ---------- | --------- | ----- |
+| `rounded` | the widest | round     | round |
+| `sharp`   | square     | square    | miter |
 
 </PropsTable>
 
-The shape of an area picks the family. Inside `data-ok-shape="sharp"` an icon is sharp, and everywhere else it is rounded. The nearest `data-ok-shape` decides, so a rounded card inside a sharp page has rounded icons. It is CSS, so it is right in server-rendered HTML before any script. `standard` is chosen with the `family` prop only.
+The shape of an area picks the family. Inside `data-ok-shape="sharp"` an icon is sharp, and everywhere else it is rounded. The nearest `data-ok-shape` decides, so a rounded card inside a sharp page has rounded icons. It is CSS, so it is right in server-rendered HTML before any script.
 
 <ComponentPreview name="icon/family" />
 

@@ -12,7 +12,7 @@ import {
 export default function PopoverCloseButtonExample() {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline" />}>Tips</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>Tips</PopoverTrigger>
       <PopoverContent showClose>
         <PopoverHeader>
           <PopoverTitle>Work faster</PopoverTitle>

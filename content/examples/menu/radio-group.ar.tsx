@@ -18,7 +18,7 @@ export default function MenuRadioGroupExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="outline" />}>اللوحة</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>اللوحة</MenuTrigger>
       <MenuContent>
         <MenuRadioGroup
           name="position"

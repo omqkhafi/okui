@@ -13,7 +13,7 @@ export default function CollapsibleControlledExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
       <div className="flex items-center gap-3">
-        <Button size="sm" variant="outline" onClick={() => setOpen((value) => !value)}>
+        <Button size="sm" variant="secondary" onClick={() => setOpen((value) => !value)}>
           {open ? "Close from outside" : "Open from outside"}
         </Button>
         <span className="text-xs text-muted-foreground">Last change: {reason || "-"}</span>

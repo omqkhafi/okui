@@ -26,11 +26,11 @@ export default function Page() {
               {text}
             </Button>
           ))}
-          <Button variant="outline" data-testid={`button-outline-${i}`}>
+          <Button variant="secondary" data-testid={`button-outline-${i}`}>
             {text}
           </Button>
           <Input fullWidth defaultValue={text} data-testid={`input-${i}`} className="w-48" />
-          <Toggle variant="outline" data-testid={`toggle-${i}`}>
+          <Toggle variant="soft" data-testid={`toggle-${i}`}>
             {text}
           </Toggle>
           <Badge data-testid={`badge-${i}`}>{text}</Badge>

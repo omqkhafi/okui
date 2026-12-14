@@ -18,7 +18,7 @@ import {
 export default function DrawerNestedExample() {
   return (
     <Drawer>
-      <DrawerTrigger render={<Button variant="outline" />}>Account</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>Account</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Account</DrawerTitle>
@@ -38,7 +38,7 @@ export default function DrawerNestedExample() {
         </DrawerBody>
         <DrawerFooter>
           <Drawer>
-            <DrawerTrigger render={<Button variant="outline" />}>Change password</DrawerTrigger>
+            <DrawerTrigger render={<Button variant="secondary" />}>Change password</DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
                 <DrawerTitle>Change password</DrawerTitle>

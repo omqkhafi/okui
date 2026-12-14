@@ -19,6 +19,7 @@ import { filterSet, iconCount, searchTexts, type Drawn, type IconSet } from "../
 import type { Locale } from "../../_lib/locale";
 import { IconsGrid } from "./icons-grid";
 import { IconDetails } from "./icons-panel";
+import { IconsGridSkeleton, IconsPanelSkeleton } from "./icons-skeleton";
 import { IconsToolbar, type CategoryName, type IconsMessages } from "./icons-toolbar";
 import { iconVars } from "./icons-vars";
 import { useIconsView } from "./use-icons-view";
@@ -110,6 +111,7 @@ export function IconsApp({
     () => ({ family: shape, variant: style, stroke, color, secondary }),
     [shape, style, stroke, color, secondary],
   );
+  const loading = !set && !failed;
   const status =
     !set || count === total
       ? fill(m.count, { count: total })
@@ -138,23 +140,28 @@ export function IconsApp({
         listed={set ? count : total}
       />
       <div className="icons-main">
-        <div className="icons-list" style={iconVars(view)}>
-          {!set ? (
+        <div className="icons-list" style={iconVars(view)} aria-busy={loading}>
+          {failed ? (
             <div className="icons-message" role="status">
-              {failed ? m.failed : m.loading}
-              {failed ? (
-                <Button variant="outline" size="sm" onClick={retry}>
-                  {m.retry}
-                </Button>
-              ) : null}
+              {m.failed}
+              <Button variant="secondary" size="sm" onClick={retry}>
+                {m.retry}
+              </Button>
             </div>
+          ) : !set ? (
+            <>
+              <span role="status" className="sr-only">
+                {m.loading}
+              </span>
+              <IconsGridSkeleton />
+            </>
           ) : count === 0 ? (
             <div className="icons-message">
               <p>
                 {m.empty} <bdi>{view.query}</bdi>
               </p>
               <Button
-                variant="outline"
+                variant="secondary"
                 size="sm"
                 onClick={() => change({ query: "", category: "" })}
               >
@@ -175,9 +182,10 @@ export function IconsApp({
             />
           )}
         </div>
-        {wide ? (
-          <aside className="icons-panel" aria-label={m.panel}>
-            {details()}
+        {/* Until the width is known the panel holds its place; narrow screens hide it by CSS. */}
+        {wide || (wide === null && loading) ? (
+          <aside className="icons-panel" aria-label={m.panel} data-loading={loading || undefined}>
+            {loading ? <IconsPanelSkeleton /> : details()}
           </aside>
         ) : null}
       </div>

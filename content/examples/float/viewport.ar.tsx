@@ -18,7 +18,7 @@ export default function FloatViewportExample() {
 
   return (
     <>
-      <Button variant="outline" onClick={show}>
+      <Button variant="secondary" onClick={show}>
         أظهر رسالة على الشاشة
       </Button>
       <Float position="top-center" visible={shown} role="status">

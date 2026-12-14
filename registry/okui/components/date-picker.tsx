@@ -45,7 +45,7 @@ import { cn } from "@/lib/utils";
 const SURFACE = [
   GROUP_SURFACE,
   "inline-flex min-w-0 items-center gap-1",
-  "has-[[data-problem]]:border-destructive has-[[data-problem]]:hover:border-destructive has-[[data-problem]]:[--ok-ring-color:var(--destructive)]",
+  "has-[[data-problem]]:border-destructive has-[[data-problem]]:hover:border-destructive has-[[data-problem]]:[--ok-ring-color:var(--destructive)] has-[[data-problem]]:[--ok-mark-share:100%]",
 ].join(" ");
 
 // The date is written a part at a time, like a Date input: the order, the separators and the digits
@@ -166,7 +166,7 @@ type DatePickerProps = {
   pageBy?: "month" | "page";
   /** Height from the control tokens, level with an Input and a Button. */
   size?: FieldSize;
-  /** How the field looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** How the field looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: DateFieldVariant;
   /** Shows the soft focus halo around the field while a part has the focus. Off by default, as on an `Input`. */
   focusRing?: boolean;

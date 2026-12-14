@@ -4,41 +4,53 @@
   "subcategory": "currencies",
   "tags": { "en": ["currency", "dong"], "ar": ["عملة", "دونغ"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M15 4.5V16M15 12.25a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z",
-            "role": "out"
-          },
-          { "d": "M11.5 6.75h6M7 19.5h9", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M15 4.5V16M15 12.25a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z",
-            "role": "out"
-          },
-          { "d": "M11.5 6.75h6M7 19.5h9", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M15 4.5V16M15 12.25a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z",
-            "role": "out"
-          },
-          { "d": "M11.5 6.75h6M7 19.5h9", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6.5 12.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z",
+          "role": "out"
+        },
+        {
+          "d": "M14.5 4v12.5",
+          "role": "out"
+        },
+        {
+          "d": "M11.5 6.75h6",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6 20.5h9",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M6.5 12.5A4 4 0 0 0 14.5 12.5A4 4 0 0 0 6.5 12.5Z",
+          "role": "out"
+        },
+        {
+          "d": "M14.5 4L14.5 16.5",
+          "role": "out"
+        },
+        {
+          "d": "M11.5 6.75L17.5 6.75",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6 20.5L15 20.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

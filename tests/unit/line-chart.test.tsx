@@ -52,7 +52,8 @@ describe("LineChart on the server", () => {
     expect(html("en", { surface: false })).toBe(off);
     const on = html("en", { surface: true });
     expect(on).toContain("bg-card");
-    expect(on).toContain("border-border");
+    expect(on).toContain("border-transparent");
+    expect(on).toContain("shadow-md");
     expect(on).toContain("p-4");
   });
 

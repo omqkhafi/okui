@@ -4,35 +4,41 @@
   "subcategory": "aviation-aerospace",
   "tags": { "en": ["glider"], "ar": ["طائرة شراعية"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M12 2.75c.6 0 1 .6 1 1.5V9h8.25v2L13 12v6l2.5 1.5V21h-7v-1.5L11 18v-6L2.75 11V9H11V4.25c0-.9.4-1.5 1-1.5Z",
-            "role": "shape"
-          }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M12 2.75c.6 0 1 .6 1 1.5V9h8.25v2L13 12v6l2.5 1.5V21h-7v-1.5L11 18v-6L2.75 11V9H11V4.25c0-.9.4-1.5 1-1.5Z",
-            "role": "shape"
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M12 2.75c.6 0 1 .6 1 1.5V9h8.25v2L13 12v6l2.5 1.5V21h-7v-1.5L11 18v-6L2.75 11V9H11V4.25c0-.9.4-1.5 1-1.5Z",
-            "role": "shape"
-          }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 11h19",
+          "role": "out"
+        },
+        {
+          "d": "M12 4v14.5",
+          "role": "out"
+        },
+        {
+          "d": "M9 18.5h6",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 11L21.5 11",
+          "role": "out"
+        },
+        {
+          "d": "M12 4L12 18.5",
+          "role": "out"
+        },
+        {
+          "d": "M9 18.5L15 18.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

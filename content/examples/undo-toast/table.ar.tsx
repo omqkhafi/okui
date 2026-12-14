@@ -55,7 +55,7 @@ export default function UndoToastTableExample() {
         </tbody>
       </table>
       {visible.length === 0 ? (
-        <Button variant="outline" size="sm" className="mt-3" onClick={() => setMembers(MEMBERS)}>
+        <Button variant="secondary" size="sm" className="mt-3" onClick={() => setMembers(MEMBERS)}>
           إعادة التعيين
         </Button>
       ) : null}

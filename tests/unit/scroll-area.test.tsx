@@ -24,8 +24,17 @@ const html = (props: Partial<React.ComponentProps<typeof ScrollArea>> = {}) =>
 const bars = (out: string) => out.match(/data-slot="scroll-area-scrollbar"/g)?.length ?? 0;
 
 describe("ScrollArea", () => {
-  test("a viewport holds the content, and a scrollbar with a thumb comes with it", () => {
+  test("by default no scrollbar is drawn, the browser's is put away and the edges fade", () => {
     const out = html();
+    expect(bars(out)).toBe(0);
+    expect(out).toContain("[scrollbar-width:none]");
+    expect(out).toContain("[mask-image:var(--ok-fade-y)]");
+    expect(out).toContain('data-slot="scroll-area-ring"');
+  });
+
+  test("a viewport holds the content, and a scrollbar with a thumb comes when asked for", () => {
+    const out = html({ scrollbar: true });
+    expect(out).not.toContain("[scrollbar-width:none]");
     expect(out).toContain('data-slot="scroll-area"');
     expect(out).toContain('data-slot="scroll-area-viewport"');
     expect(out).toContain('data-slot="scroll-area-content"');
@@ -35,10 +44,11 @@ describe("ScrollArea", () => {
   });
 
   test("orientation chooses the scrollbars, and both draws the corner", () => {
-    expect(html({ orientation: "horizontal" })).toContain('data-orientation="horizontal"');
-    expect(html({ orientation: "horizontal" })).not.toContain('data-orientation="vertical"');
-    expect(bars(html({ orientation: "horizontal" }))).toBe(1);
-    const both = html({ orientation: "both" });
+    const row = html({ orientation: "horizontal", scrollbar: true });
+    expect(row).toContain('data-orientation="horizontal"');
+    expect(row).not.toContain('data-orientation="vertical"');
+    expect(bars(row)).toBe(1);
+    const both = html({ orientation: "both", scrollbar: true });
     expect(bars(both)).toBe(2);
     expect(both).toContain('data-slot="scroll-area-corner"');
   });
@@ -51,8 +61,10 @@ describe("ScrollArea", () => {
     expect(both).not.toContain("overflow-y-hidden!");
   });
 
-  test("native leaves the browser's own scrollbars", () => {
+  test("native leaves the browser's own scrollbars, with no fade over them", () => {
     const out = html({ native: true, orientation: "both" });
+    expect(out).not.toContain("[scrollbar-width:none]");
+    expect(out).not.toContain("mask-image");
     expect(bars(out)).toBe(0);
     expect(out).not.toContain('data-slot="scroll-area-corner"');
     expect(out).toContain('data-slot="scroll-area-viewport"');
@@ -75,7 +87,7 @@ describe("ScrollArea", () => {
   });
 
   test("the scrollbars sit at the inline end and the bottom, so a right-to-left page flips them", () => {
-    expect(html()).toContain("inset-inline-end:0");
+    expect(html({ scrollbar: true })).toContain("inset-inline-end:0");
   });
 
   test("the size is one token on the root", () => {
@@ -85,7 +97,7 @@ describe("ScrollArea", () => {
   });
 
   test("the edges are a mask on the viewport, or four shades laid over the root", () => {
-    expect(html()).not.toContain("mask-image");
+    expect(html({ edges: "none" })).not.toContain("mask-image");
     const fade = html({ edges: "fade" });
     expect(fade).toContain("[--ok-fade:2rem]");
     expect(fade).toContain("[mask-image:var(--ok-fade-y)]");
@@ -127,17 +139,20 @@ describe("ScrollArea", () => {
   });
 
   test("the thumb is slim until its scrollbar is hovered or it is dragged", () => {
-    const out = html();
+    const out = html({ scrollbar: true });
     expect(out).toContain("group/bar");
     expect(out).toContain("data-[orientation=vertical]:w-3/5");
     expect(out).toContain("group-hover/bar:data-[orientation=vertical]:w-full");
     expect(out).toContain("data-dragging:data-[orientation=vertical]:w-full");
   });
 
-  test("bordered draws the frame of a surface", () => {
-    expect(html()).not.toContain("border-border");
-    const out = html({ bordered: true });
-    expect(out).toContain("border-border");
+  test("surface raises the area with a shadow, and only high contrast gets a border", () => {
+    expect(html()).not.toContain("shadow-md");
+    const out = html({ surface: true });
+    expect(out).toContain("bg-card");
+    expect(out).toContain("shadow-md");
+    expect(out).toContain("forced-colors:border");
+    expect(out).not.toContain("border-border");
     expect(out).toContain("rounded-(--ok-radius-surface)");
   });
 

@@ -16,7 +16,7 @@ import {
 export default function DialogBasicExample() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>Edit profile</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>Edit profile</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Edit profile</DialogTitle>
@@ -29,7 +29,7 @@ export default function DialogBasicExample() {
           <Input fullWidth defaultValue="Hollis Grant" />
         </Field>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+          <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
           <DialogClose render={<Button />}>Save changes</DialogClose>
         </DialogFooter>
       </DialogContent>

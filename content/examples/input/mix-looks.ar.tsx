@@ -1,4 +1,3 @@
-import { Button } from "@/components/okui/button";
 import { Input } from "@/components/okui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { FieldLookProvider } from "@/hooks/okui/use-field-look";
@@ -16,12 +15,6 @@ export default function InputMixLooksExample() {
             <SelectItem value="jeddah">جدة</SelectItem>
           </SelectContent>
         </Select>
-        <div className="flex gap-2">
-          <Button variant="outline">ناعم، من الصفحة</Button>
-          <Button variant="outline" look="bare">
-            مجرّد، شكله الخاص
-          </Button>
-        </div>
       </div>
     </FieldLookProvider>
   );

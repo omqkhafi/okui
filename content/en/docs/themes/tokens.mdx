@@ -25,7 +25,7 @@ The page, cards and menus, and the text on them. The light theme is layered the 
 
 ## Lines and focus {/* #lines */}
 
-`border-strong` is the edge of a control, such as a button or a field, with at least 3:1 contrast. `border` is the hairline that separates areas and does not need to be seen on its own.
+`border-strong` is the edge of a control that has one, such as a checkbox, a radio, a switch or a field with `variant="outline"`, with at least 3:1 contrast. Buttons and the default fields have no edge. `border` is the hairline that separates areas and does not need to be seen on its own.
 
 <ThemeTokens group="lines" />
 
@@ -71,7 +71,7 @@ Colors do not depend on direction, so a theme works the same in right-to-left an
 
 ### What is border-strong for? {/* #faq-1 */}
 
-It is the border of a control. shadcn's border is a hairline that is hard to see, and a field or a button needs an edge you can see, so this one keeps 3:1 against the page.
+It is the border of a control that needs to be seen by its edge. shadcn's border is a hairline that is hard to see, and an unchecked checkbox or switch needs an edge you can see, so this one keeps 3:1 against the page.
 
 ### Why do the status colors not follow my accent? {/* #faq-2 */}
 

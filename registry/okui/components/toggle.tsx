@@ -34,14 +34,7 @@ import * as React from "react";
 
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import {
-  BOX_DEPTH,
-  BOX_LOOK,
-  CONTROL_DEPTH,
-  CONTROL_FOCUS,
-  CONTROL_FOCUS_EDGED,
-} from "@/lib/okui/look-maps";
+import { CONTROL_FOCUS } from "@/lib/okui/look-maps";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -49,31 +42,35 @@ import { cn } from "@/lib/utils";
 // The touch target of a size: the hit minimum, laid over the button as an invisible layer.
 const HIT = "pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)";
 
-// UI SDK marks a pressed toggle with `data-pressed`. The pressed fill is the accent (the primary color for solid), and the edge
-// that comes with it is the strong border token, which keeps it above 3:1 against the page: a
-// tint alone would not show the state to everyone. The edge is an inset ring, so it takes no
-// space and a joined group draws it the same in both directions.
+// UI SDK marks a pressed toggle with `data-pressed`. The style is flat: no edge and no depth, so
+// on and off differ in two ways at once: off is quiet ink, on is full ink on a fill (the primary
+// color for solid). Every fill is a wash of the text color, so the steps (hover, on, on under the
+// pointer) hold on the page, a card and a card's footer. Someone who asks for more contrast, or
+// uses forced colors, gets an edge back.
 const toggleVariants = cva(
   [
     "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap",
-    "rounded-[var(--ok-radius-self,var(--ok-radius-control))] border border-transparent bg-clip-padding text-sm font-medium outline-transparent",
-    "[--ok-edge:var(--border-strong,var(--border))]",
-    "transition-[transform,background-color,border-color,color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+    "rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent",
+    "[--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)]",
+    // Off is quiet; the pointer or the keyboard brings the ink up.
+    "not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground",
+    "transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-['']",
-    "data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--ok-edge)]",
+    "contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground",
+    "forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight]",
+    CONTROL_FOCUS.soft,
     "data-disabled:pointer-events-none data-disabled:opacity-50",
   ],
   {
     variants: {
       variant: {
-        default: "bg-transparent text-foreground",
-        outline: "border-(--ok-edge) bg-transparent text-foreground",
+        default: "bg-transparent text-foreground data-pressed:bg-foreground/12",
         // A soft fill at rest, so the control reads as a button before it is pressed.
-        soft: "bg-muted text-foreground",
+        soft: "bg-foreground/6 text-foreground data-pressed:bg-foreground/15",
         // Pressed is the strongest fill, the primary one, for a state that must not be missed.
         solid:
-          "bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground data-pressed:[--ok-edge:var(--primary)]",
+          "bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground",
       },
       size: {
         sm: `[--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] ${HIT}`,
@@ -82,19 +79,12 @@ const toggleVariants = cva(
       },
       /** Fills the width of its container. */
       fullWidth: { true: "w-full", false: "" },
-      /** The lit edge of a pressed toggle and of the soft one. `Toggle` sets it from the look. */
-      depth: { true: "data-pressed:inset-shadow-lit-bordered", false: "" },
     },
-    compoundVariants: [
-      { variant: "soft", depth: true, class: CONTROL_DEPTH },
-      { variant: "solid", depth: true, class: "data-pressed:inset-shadow-lit" },
-    ],
-    defaultVariants: { variant: "default", size: "default", fullWidth: false, depth: false },
+    defaultVariants: { variant: "default", size: "default", fullWidth: false },
   },
 );
 
-// `depth` is the look's to set, not a prop: see `FieldLookProvider`.
-type ToggleVariants = Omit<VariantProps<typeof toggleVariants>, "depth">;
+type ToggleVariants = VariantProps<typeof toggleVariants>;
 
 // What a toggle takes from the group around it: its look, and the fact that the group, not the
 // toggle, reports a change.
@@ -141,11 +131,6 @@ function Toggle({
   const emit = useFeedback();
   const blocked = useBlockedPress();
   const composed = useComposedRefs(ref, blocked, warnWhenToggleUnnamed);
-  // A soft toggle has the depth of the soft look, whatever the look around it is.
-  const own = (variant ?? group?.variant) === "soft" ? "soft" : undefined;
-  const { depth, variant: look } = useFieldLook({ variant: own });
-  const resolved = variant ?? group?.variant;
-
   const handlePressedChange: NonNullable<ToggleProps["onPressedChange"]> = (pressed, details) => {
     onPressedChange?.(pressed, details);
     // A toggle in a group does not report: the group does, once, and says which event it is.
@@ -166,18 +151,7 @@ function Toggle({
           variant: variant ?? group?.variant,
           size: size ?? group?.size,
           fullWidth,
-          depth,
         }),
-        // An outline toggle follows the look of the fields around it, as an outline Button does:
-        // with `soft` a muted fill and no edge, with `bare` no box. The pressed state is the
-        // accent fill and the inset ring, which the look does not touch.
-        resolved === "outline" && BOX_LOOK[look],
-        resolved === "outline" && depth && BOX_DEPTH[look],
-        // The keyboard focus is the look's, as on a field and a Button: a toggle with an edge
-        // strengthens it, any other draws the mark off its surface.
-        resolved === "outline" || resolved === "soft"
-          ? CONTROL_FOCUS_EDGED[look]
-          : CONTROL_FOCUS[look],
         className,
       )}
       onPressedChange={handlePressedChange}
@@ -192,8 +166,8 @@ function ToggleGroupItem(props: ToggleProps & { value: string }) {
 }
 
 // A group that is joined (`spacing` 0) is one bar: the items keep the rounding of the outer
-// corners only, and share one edge. All of it is written with the flow, so it reads the same in
-// both directions of the page.
+// corners only. In forced colors, where each has an edge, neighbors share it. All of it is written
+// with the flow, so it reads the same in both directions of the page.
 const GROUP = [
   "group/toggle-group flex w-fit items-stretch gap-(--ok-toggle-gap) data-[orientation=vertical]:flex-col",
   "*:focus-visible:relative *:focus-visible:z-10",

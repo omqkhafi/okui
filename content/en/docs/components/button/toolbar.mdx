@@ -1,0 +1,217 @@
+---
+title: Toolbar
+description: A Toolbar groups buttons, toggles, links, menus, selects and fields into one tab stop with arrow-key navigation, and can show the name of one icon at a time and confirm an action in place.
+kind: component
+group: components
+order: 13
+category: actions
+status: beta
+parent: /docs/components/button
+item: toolbar
+example: toolbar/overview
+related:
+  - /docs/components/button/toggle
+  - /docs/components/button
+  - /docs/components/menu
+---
+
+## Usage {/* #usage */}
+
+A Toolbar puts the controls of an editor, a canvas or a table in one place and makes them one stop for the keyboard: Tab enters the bar once, the arrow keys move inside it, and the next Tab leaves.
+
+```tsx
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarSeparator,
+  ToolbarToggleGroup,
+  ToolbarToggleItem,
+} from "@/components/okui/toolbar";
+
+<Toolbar aria-label="Text formatting">
+  <ToolbarButton icon aria-label="Undo">
+    <Icon icon={UndoIcon} />
+  </ToolbarButton>
+  <ToolbarSeparator />
+  <ToolbarToggleGroup multiple aria-label="Text style">
+    <ToolbarToggleItem value="bold" aria-label="Bold">
+      <Icon icon={TextBoldIcon} />
+    </ToolbarToggleItem>
+  </ToolbarToggleGroup>
+</Toolbar>;
+```
+
+Use it for controls that act on something else, such as a text, a message or a file. For a few buttons that make one action, use a [Button Group](/docs/components/button/group). Name the bar with `aria-label`, and give every icon a name too. The bar is flat: a fill with no edge, or nothing at all with `surface="bare"`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. Toolbar
+  installs Button, Icon, Input and Toggle with it.
+</Callout>
+
+## Names and confirmation {/* #labels */}
+
+Give an icon a `label` and the bar `expandLabels`: the name of the button you point at, or reach with the arrow keys, opens in place. With a `doneLabel` the icon becomes a check once the press has happened, so an action like Archive needs no toast.
+
+Run an action. Archive, Snooze and Delete confirm in the bar itself; a reply and a forward happen elsewhere, so a toast says so.
+
+<ComponentPreview name="toolbar/labels" />
+
+```tsx
+<Toolbar aria-label="Message actions" expandLabels>
+  <ToolbarButton
+    label="Archive"
+    doneLabel="Archived"
+    onClick={async () => await archive()} // busy until it settles; false means no confirmation
+  >
+    <Icon icon={ArchiveIcon} />
+  </ToolbarButton>
+</Toolbar>
+```
+
+## Menus, selects and fields {/* #controls */}
+
+A menu or a select joins the bar through `ToolbarButton`: pass its trigger to `render`, and add `plain` to keep a select's own look. A `ToolbarInput` keeps the arrow keys for its caret until the caret is at the edge.
+
+Change the zoom or type in Find and the document below follows. Share and Copy happen out of sight, so a toast says so.
+
+<ComponentPreview name="toolbar/controls" />
+
+## Groups {/* #groups */}
+
+`ToolbarGroup` names related controls and can disable them together, and `spacing={0}` joins them. `ms-auto` pushes a control, and what follows it, to the end of the bar.
+
+Zoom the page. History stays off until you publish once.
+
+<ComponentPreview name="toolbar/groups" />
+
+## Vertical {/* #vertical */}
+
+`orientation="vertical"` makes a tool palette that moves with Up and Down. Give a toggle group inside it the same orientation.
+
+Pick a tool and add to the canvas, then press an item and delete it.
+
+<ComponentPreview name="toolbar/vertical" />
+
+## Sizes {/* #sizes */}
+
+`size` sets the height of every control inside, the field too.
+
+<ComponentPreview name="toolbar/sizes" />
+
+## When space runs out {/* #narrow */}
+
+`overflow="wrap"` (the default) lets controls fall onto the next line, and `overflow="scroll"` keeps one line that scrolls. In a long bar, move the least used actions into a [Menu](/docs/components/menu) at the end.
+
+<ComponentPreview name="toolbar/narrow" />
+
+## Accessibility {/* #accessibility */}
+
+| Key                            | What it does                                            |
+| ------------------------------ | ------------------------------------------------------- |
+| Tab                            | Enters on the control focused last, and leaves the bar. |
+| Left and Right, or Up and Down | Move along a row, or a column.                          |
+| Home and End                   | Go to the first and last control, except in a field.    |
+| Enter and Space                | Press a button or a toggle, or open its popup.          |
+| Down                           | Opens a menu or a select in a row.                      |
+
+- The bar has `role="toolbar"`. A bar with no name warns in development.
+- Moving focus never presses a toggle.
+- A disabled control stays focusable with `aria-disabled`; `focusableWhenDisabled={false}` skips it.
+- A `label` is the accessible name, open or shut, so nothing is read twice.
+- A confirmation is announced with its `doneLabel` and shown as a check and a word, never by color alone. A busy button sets `aria-busy`.
+- On touch a press runs at once and opens the name. A `destructive` button opens on the first tap, runs on the second, and asks an agent for a person.
+- Press targets are at least 24 px, 44 px on a touch screen. Reduced motion changes widths at once.
+
+## RTL {/* #rtl */}
+
+- The arrow keys swap, and names open toward the end of the line.
+- Spacing, joined corners, separators and `ms-auto` follow the direction of the page.
+- Directional icons, such as undo and redo, flip through `Icon`.
+
+## API reference {/* #api */}
+
+### Toolbar {/* #api-toolbar */}
+
+It also takes the options of the UI SDK toolbar and the props of a `div`.
+
+<PropsTable>
+
+| Prop               | Type                              | Default        | Description                                                           |
+| ------------------ | --------------------------------- | -------------- | --------------------------------------------------------------------- |
+| `size`             | `"sm" \| "default" \| "lg"`       | `"default"`    | The size of the controls inside.                                      |
+| `surface`          | `"soft" \| "bare"`                | `"soft"`       | A fill, or no box at all, as in a card's header or footer.            |
+| `orientation`      | `"horizontal" \| "vertical"`      | `"horizontal"` | A row or a column, and which arrow keys move.                         |
+| `expandLabels`     | `boolean`                         | `false`        | Shows the `label` of one item at a time.                              |
+| `defaultExpanded`  | `string \| null`                  | `null`         | The `value` of the item open at rest.                                 |
+| `onExpandedChange` | `(value: string \| null) => void` | none           | Called when the open name changes.                                    |
+| `overflow`         | `"wrap" \| "scroll" \| "visible"` | `"wrap"`       | What happens when controls do not fit. `visible` with `expandLabels`. |
+| `spacing`          | `number`                          | `1`            | The space between controls, in steps of 0.25rem.                      |
+| `fullWidth`        | `boolean`                         | `false`        | Fills the width of its container.                                     |
+| `loop`             | `boolean`                         | `true`         | Whether the arrow keys wrap from the last control to the first.       |
+| `disabled`         | `boolean`                         | `false`        | Disables every control.                                               |
+| `controller`       | `ToolbarController`               | none           | Moves focus to the bar from anywhere.                                 |
+
+</PropsTable>
+
+### ToolbarButton {/* #api-button */}
+
+It takes the props of [Button](/docs/components/button#api-button), with `variant="ghost"` and the bar's `size` as defaults.
+
+<PropsTable>
+
+| Prop                    | Type                 | Default     | Description                                                                            |
+| ----------------------- | -------------------- | ----------- | -------------------------------------------------------------------------------------- |
+| `icon`                  | `boolean`            | `false`     | The square of the bar's size, for an icon with no text. Give it an `aria-label`.       |
+| `label`                 | `string`             | none        | Names an icon button, whose children are its icon.                                     |
+| `value`                 | `string`             | the `label` | Names it for `defaultExpanded` and `onExpandedChange`.                                 |
+| `onClick`               | `(event) => unknown` | none        | With a `label`, a Promise keeps it busy; `false` or a rejection gives no confirmation. |
+| `doneLabel`             | `string`             | none        | The word shown with a check after a press that happened.                               |
+| `confirmDuration`       | `number`             | `1400`      | How long the confirmation stays, in milliseconds.                                      |
+| `focusableWhenDisabled` | `boolean`            | `true`      | `false` skips a disabled button with the arrow keys.                                   |
+| `render`                | `ReactElement`       | none        | Another part to render as, such as a `MenuTrigger`.                                    |
+| `plain`                 | `boolean`            | `false`     | Keeps the element in `render` as it is, such as a `SelectTrigger`.                     |
+
+</PropsTable>
+
+### Other parts {/* #api-parts */}
+
+| Part                                                       | What it is                                                                                                                          |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `ToolbarLink`                                              | A link drawn as a Button. Takes `label`, `value`, the props of an `a`, and `render` for a router link.                              |
+| `ToolbarInput`                                             | An [Input](/docs/components/input/text), `soft` unless `variant` says otherwise, `w-48` by default. Pass another field to `render`. |
+| `ToolbarGroup`                                             | A named group. Takes `disabled` and `spacing`.                                                                                      |
+| `ToolbarSeparator`                                         | A line that runs across the bar.                                                                                                    |
+| `ToolbarToggleGroup`, `ToolbarToggle`, `ToolbarToggleItem` | [Toggle](/docs/components/button/toggle) and Toggle Group with the bar's `size`.                                                    |
+| `useToolbarLook()`                                         | `{ size }` of the bar around, or `null`, for a control of your own.                                                                 |
+
+### Controller {/* #api-controller */}
+
+`createToolbarController()` moves focus to the control that holds the bar's tab stop. Create one per bar.
+
+```tsx
+const bar = createToolbarController();
+
+<Toolbar aria-label="Editor" controller={bar}>
+  …
+</Toolbar>;
+
+bar.focus(); // from a shortcut, such as Alt+F10
+```
+
+## FAQ {/* #faq */}
+
+### What is the difference between a Toolbar and a Button Group? {/* #faq-1 */}
+
+A Button Group joins a few buttons into one look and each stays a tab stop. A Toolbar makes a whole bar of controls one tab stop, and can hold groups, toggles, menus and fields.
+
+### Why does Tab skip the buttons after the first one? {/* #faq-2 */}
+
+A toolbar is one tab stop, so a person who does not need it passes it with one key. The arrow keys move between its controls.
+
+### Can a bar collapse into a More menu when it is too narrow? {/* #faq-3 */}
+
+Not by itself. Put the less used actions in a Menu at the end of the bar, or let the bar wrap or scroll.
+
+### Which actions need a confirmation? {/* #faq-4 */}
+
+The ones that finish at once and show nothing else, such as Archive, Snooze or Copy link. Leave it off for an action that opens something, such as Reply.

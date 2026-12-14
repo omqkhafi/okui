@@ -24,7 +24,7 @@ export default function ScrollAreaEventsExample() {
 
   return (
     <div className="flex w-64 max-w-full flex-col gap-2">
-      <ScrollArea label="Orders" bordered onReachEnd={loadMore} className="h-64">
+      <ScrollArea label="Orders" surface onReachEnd={loadMore} className="h-64">
         <ul className="p-2">
           {Array.from({ length: count }, (_, index) => (
             <li key={index} className="rounded-(--ok-radius-control) px-3 py-2 text-sm">

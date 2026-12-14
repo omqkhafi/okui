@@ -20,16 +20,16 @@ export default function CollapsibleControllerExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline" onClick={() => controller.open()}>
+        <Button size="sm" variant="secondary" onClick={() => controller.open()}>
           Open
         </Button>
-        <Button size="sm" variant="outline" onClick={() => controller.close()}>
+        <Button size="sm" variant="secondary" onClick={() => controller.close()}>
           Close
         </Button>
-        <Button size="sm" variant="outline" onClick={() => controller.toggle()}>
+        <Button size="sm" variant="secondary" onClick={() => controller.toggle()}>
           Toggle
         </Button>
-        <Button size="sm" variant="outline" onClick={() => controller.focus()}>
+        <Button size="sm" variant="secondary" onClick={() => controller.focus()}>
           Focus the trigger
         </Button>
       </div>

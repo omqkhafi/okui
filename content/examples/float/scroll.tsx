@@ -27,7 +27,7 @@ export default function FloatScrollExample() {
       <Float anchor="container" position="bottom-center" visible={scrolled}>
         <Button
           size="sm"
-          variant="outline"
+          variant="secondary"
           onClick={() => scroller.current?.scrollTo({ top: 0, behavior: "smooth" })}
         >
           <Icon icon={ChevronUpIcon} />

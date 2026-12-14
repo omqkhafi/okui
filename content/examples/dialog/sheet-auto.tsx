@@ -16,7 +16,7 @@ import {
 export default function DialogSheetAutoExample() {
   return (
     <Dialog presentation="auto">
-      <DialogTrigger render={<Button variant="outline" />}>Rename</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>Rename</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Rename the file</DialogTitle>
@@ -27,7 +27,7 @@ export default function DialogSheetAutoExample() {
           <Input fullWidth defaultValue="report.pdf" />
         </Field>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+          <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
           <DialogClose render={<Button />}>Rename</DialogClose>
         </DialogFooter>
       </DialogContent>

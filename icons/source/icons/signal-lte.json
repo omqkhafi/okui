@@ -4,32 +4,71 @@
   "subcategory": "telecom-smart-home",
   "tags": { "en": ["signal", "lte"], "ar": ["إشارة", "الجيل الرابع"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M3 8V16H7M10 8H14M12 8V16", "role": "out" },
-          { "d": "M21 8L17 8L17 16L21 16M17 12L20.25 12", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M3 8V16H7M10 8H14M12 8V16", "role": "out" },
-          { "d": "M21 8L17 8L17 16L21 16M17 12L20.25 12", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3 8V16H7M10 8H14M12 8V16", "role": "out" },
-          { "d": "M21 8L17 8L17 16L21 16M17 12L20.25 12", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 3V9.5H5.5",
+          "role": "out",
+          "thin": true
+        },
+        {
+          "d": "M6.9 3H9.9M8.4 3V9.5",
+          "role": "out",
+          "thin": true
+        },
+        {
+          "d": "M14.3 3H11.3V9.5H14.3M11.3 6.25H13.7",
+          "role": "out",
+          "thin": true
+        },
+        {
+          "d": "M11 20.5v-3",
+          "role": "out"
+        },
+        {
+          "d": "M16 20.5V13",
+          "role": "out"
+        },
+        {
+          "d": "M21 20.5V9",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 3L2.5 9.5L5.5 9.5",
+          "role": "out",
+          "thin": true
+        },
+        {
+          "d": "M6.9 3L9.9 3M8.4 3L8.4 9.5",
+          "role": "out",
+          "thin": true
+        },
+        {
+          "d": "M14.3 3L11.3 3L11.3 9.5L14.3 9.5M11.3 6.25L13.7 6.25",
+          "role": "out",
+          "thin": true
+        },
+        {
+          "d": "M11 20.5L11 17.5",
+          "role": "out"
+        },
+        {
+          "d": "M16 20.5L16 13",
+          "role": "out"
+        },
+        {
+          "d": "M21 20.5L21 9",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

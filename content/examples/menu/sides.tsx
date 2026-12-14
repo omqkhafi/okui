@@ -22,7 +22,7 @@ export default function MenuSidesExample() {
           key={side}
           onAction={outcome} // @outcome
         >
-          <MenuTrigger render={<Button variant="outline" />}>{label}</MenuTrigger>
+          <MenuTrigger render={<Button variant="secondary" />}>{label}</MenuTrigger>
           <MenuContent side={side}>
             <MenuItem value="one">First</MenuItem>
             <MenuItem value="two">Second</MenuItem>

@@ -19,7 +19,7 @@ export default function DialogAsyncActionExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <Dialog alert>
-      <DialogTrigger render={<Button variant="outline" />}>أرشفة المشروع</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>أرشفة المشروع</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>أرشفة هذا المشروع؟</DialogTitle>

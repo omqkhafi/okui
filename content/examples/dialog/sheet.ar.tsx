@@ -16,7 +16,7 @@ import {
 export default function DialogSheetExample() {
   return (
     <Dialog presentation="sheet">
-      <DialogTrigger render={<Button variant="outline" />}>إضافة تذكير</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>إضافة تذكير</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>تذكير جديد</DialogTitle>
@@ -27,7 +27,7 @@ export default function DialogSheetExample() {
           <Input fullWidth defaultValue="إرسال خارطة طريق الربع الثالث" />
         </Field>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>إلغاء</DialogClose>
+          <DialogClose render={<Button variant="secondary" />}>إلغاء</DialogClose>
           <DialogClose render={<Button />}>حفظ</DialogClose>
         </DialogFooter>
       </DialogContent>

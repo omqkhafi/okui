@@ -19,7 +19,7 @@ export default function MicroCountExample() {
           </span>
         ))}
       </span>
-      <Button variant="outline" onClick={() => setTotal((now) => now + 1 + (now % 17))}>
+      <Button variant="secondary" onClick={() => setTotal((now) => now + 1 + (now % 17))}>
         أضف طلبًا
       </Button>
     </div>

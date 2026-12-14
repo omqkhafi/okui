@@ -3,44 +3,54 @@
   "category": "events",
   "subcategory": "gaming-entertainment",
   "tags": { "en": ["console"], "ar": ["جهاز ألعاب"] },
-  "status": "review",
-  "note": "reads poorly",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M4.75 8h14.5a2 2 0 0 1 2 2v4.5a2 2 0 0 1 -2 2h-14.5a2 2 0 0 1 -2 -2v-4.5a2 2 0 0 1 2 -2Z",
-            "role": "shape"
-          },
-          { "d": "M6 11.750h7", "role": "in" },
-          { "d": "M17.500 11.750h.01", "role": "in", "sec": true },
-          { "d": "M6 16.500v2M18 16.500v2", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M3.65 8h16.7a0.9 0.9 0 0 1 0.9 0.9v6.7a0.9 0.9 0 0 1 -0.9 0.9h-16.7a0.9 0.9 0 0 1 -0.9 -0.9v-6.7a0.9 0.9 0 0 1 0.9 -0.9Z",
-            "role": "shape"
-          },
-          { "d": "M6 11.750h7", "role": "in" },
-          { "d": "M17.500 11.750h.01", "role": "in", "sec": true },
-          { "d": "M6 16.500v2M18 16.500v2", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 8h18.5v8.5h-18.5Z", "role": "shape" },
-          { "d": "M6 11.750h7", "role": "in" },
-          { "d": "M17.500 11.750h.01", "role": "in", "sec": true },
-          { "d": "M6 16.500v2M18 16.500v2", "role": "out", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 7h10a4.5 4.5 0 0 1 4.5 4.5v2a4 4 0 0 1-4 4c-1.5 0-2-1.5-3.5-1.5h-4c-1.5 0-2 1.5-3.5 1.5a4 4 0 0 1-4-4v-2A4.5 4.5 0 0 1 7 7Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 10v4M6 12h4",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15 13h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M17.5 11h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 7L21.5 7L21.5 17.5L17 17.5L15 16L9 16L7 17.5L2.5 17.5L2.5 7Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 10L8 14M6 12L10 12",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15 13h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M17.5 11h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    }
   }
 }

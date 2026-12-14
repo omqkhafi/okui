@@ -300,7 +300,7 @@ function UndoContent<T>({
               dismiss={false}
               onAction={() => (failed ? controller.retry() : controller.undo())}
               aria-keyshortcuts={!failed && shortcut ? ariaKeyshortcuts(shortcut) : undefined}
-              variant={failed ? "outline" : "default"}
+              variant={failed ? "secondary" : "default"}
             >
               {(button) =>
                 button.pending || state.phase === "undoing" ? (

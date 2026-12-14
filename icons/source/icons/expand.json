@@ -3,39 +3,51 @@
   "category": "arrows",
   "subcategory": "arrows",
   "tags": { "en": ["expand"], "ar": ["توسيع"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M14.5 4L20 4L20 9.5", "role": "out" },
-          { "d": "M13.5 10.5L19 5", "role": "out" },
-          { "d": "M4 14.5L4 20L9.5 20", "role": "out", "sec": true },
-          { "d": "M10.5 13.5L5 19", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M14.5 4L20 4L20 9.5", "role": "out" },
-          { "d": "M13.5 10.5L19 5", "role": "out" },
-          { "d": "M4 14.5L4 20L9.5 20", "role": "out", "sec": true },
-          { "d": "M10.5 13.5L5 19", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M14.5 4L20 4L20 9.5", "role": "out" },
-          { "d": "M13.5 10.5L19 5", "role": "out" },
-          { "d": "M4 14.5L4 20L9.5 20", "role": "out", "sec": true },
-          { "d": "M10.5 13.5L5 19", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M16.5 3.266C17.344 3.254 20.141 2.673 20.734 3.266C21.327 3.859 20.746 6.656 20.734 7.5",
+          "role": "out"
+        },
+        {
+          "d": "M20.506 3.491L13.502 10.496",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3.266 16.5C3.254 17.345 2.673 20.141 3.266 20.734C3.859 21.327 6.656 20.746 7.5 20.734",
+          "role": "out"
+        },
+        {
+          "d": "M10.502 13.498L3.498 20.503",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M16.5 3.266C17.344 3.254 20.141 2.673 20.734 3.266C21.327 3.859 20.746 6.656 20.734 7.5",
+          "role": "out"
+        },
+        {
+          "d": "M20.5 3.5L13.5 10.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3.266 16.5C3.254 17.345 2.673 20.141 3.266 20.734C3.859 21.327 6.656 20.746 7.5 20.734",
+          "role": "out"
+        },
+        {
+          "d": "M10.5 13.5L3.5 20.5",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

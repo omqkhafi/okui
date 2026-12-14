@@ -5,7 +5,9 @@ export default function TooltipAlignEndExample() {
   return (
     <div className="flex justify-center py-12">
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline" className="w-40" />}>End</TooltipTrigger>
+        <TooltipTrigger render={<Button variant="secondary" className="w-40" />}>
+          End
+        </TooltipTrigger>
         <TooltipContent side="bottom" align="end">
           Lines up with the trigger
         </TooltipContent>

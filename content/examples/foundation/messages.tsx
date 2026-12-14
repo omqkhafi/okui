@@ -22,10 +22,10 @@ export default function FoundationMessagesExample() {
     <MessagesProvider lang={lang}>
       <div className="flex flex-col items-center gap-4">
         <div className="flex gap-2">
-          <Button variant={lang === "en" ? "default" : "outline"} onClick={() => setLang("en")}>
+          <Button variant={lang === "en" ? "default" : "secondary"} onClick={() => setLang("en")}>
             English
           </Button>
-          <Button variant={lang === "ar" ? "default" : "outline"} onClick={() => setLang("ar")}>
+          <Button variant={lang === "ar" ? "default" : "secondary"} onClick={() => setLang("ar")}>
             العربية
           </Button>
         </div>

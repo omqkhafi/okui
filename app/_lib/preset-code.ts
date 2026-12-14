@@ -15,6 +15,10 @@
 // tables are frozen: an option added later is a new version, so a code made today decodes the same
 // for good. tests/unit/preset-code.test.ts holds them equal to what the sheet offers today.
 //
+// There was a `pill` shape, third in the shape table. Its digit now means the rounded shape at the
+// `max` radius: what it asked for. So a new look needs no new version, and an old pill code still
+// decodes. Under sharp, which draws no radius, `max` is written as `xlarge`.
+//
 // Version 2 adds depth. It is version 1 with `2` in front, and says that the depth is the opposite of
 // the variant's own (only soft has it). A look that keeps the variant's own depth is still written as
 // version 1, so no earlier code changes.
@@ -26,9 +30,9 @@ export const PRESET_VERSION = 1;
 /** The version of a code whose depth is not the variant's own. */
 export const DEPTH_VERSION = 2;
 
-export type PresetShape = "rounded" | "sharp" | "pill";
-export type PresetRadius = "small" | "medium" | "large" | "xlarge";
-export type PresetVariant = "outline" | "soft" | "bare";
+export type PresetShape = "rounded" | "sharp";
+export type PresetRadius = "small" | "medium" | "large" | "xlarge" | "max";
+export type PresetVariant = "soft" | "bare";
 
 /**
  * One look. Every key is also a key of the Preview settings, so a settings object is a look. The
@@ -93,7 +97,14 @@ export const V1 = {
 const RADIX = { alphabet: "0123456789abcdefghijklmnopqrstuvwxyz", base: 36 } as const;
 // A custom base is one option past the palettes, a custom accent one past the accents.
 const CUSTOM_BASE = V1.base.length;
+// The shape digit that once said `pill`.
+const MAX_SHAPE = V1.shape.indexOf("pill");
 const CUSTOM_ACCENT = V1.accent.length;
+// The variant digit that once said `outline`, a style that is gone: it reads as `soft`.
+const variantOf = (digit: number): PresetVariant => {
+  const name = V1.variant[digit]!;
+  return name === "outline" ? "soft" : name;
+};
 const HUE_STEPS = 361;
 const CHROMA_STEPS = 41; // 0 to 0.04 in thousandths
 const TINT_STEPS = HUE_STEPS * CHROMA_STEPS;
@@ -118,7 +129,7 @@ const CORE_TOTAL = CORE_RADICES.reduce((total, radix) => total * radix, 1);
 export const DEFAULT_PRESET: PresetChoice = {
   shape: "rounded",
   radius: "medium",
-  variant: DEFAULT_LOOK.variant,
+  variant: DEFAULT_LOOK.variant as PresetVariant,
   ring: DEFAULT_LOOK.focusRing,
   depth: null,
   theme: null,
@@ -152,9 +163,10 @@ const index = (table: readonly unknown[], value: unknown) => {
 export function encodePreset(choice: PresetLook): string {
   const baseIndex = choice.tint ? CUSTOM_BASE : index(V1.base, choice.base);
   const accentIndex = choice.color ? CUSTOM_ACCENT : index(V1.accent, choice.accent);
+  const max = choice.radius === "max";
   const digits = [
-    index(V1.shape, choice.shape),
-    index(V1.radius, choice.radius),
+    max && choice.shape !== "sharp" ? MAX_SHAPE : index(V1.shape, choice.shape),
+    index(V1.radius, max ? (choice.shape === "sharp" ? "xlarge" : "medium") : choice.radius),
     index(V1.variant, choice.variant),
     index(V1.ring, choice.ring),
     0, // color mode: not part of a preset
@@ -238,11 +250,11 @@ export function decodePreset(input: string): DecodeResult {
   return {
     ok: true,
     choice: {
-      shape: V1.shape[shape]!,
-      radius: V1.radius[radius]!,
-      variant: V1.variant[variant]!,
+      shape: shape === MAX_SHAPE ? "rounded" : (V1.shape[shape] as PresetShape),
+      radius: shape === MAX_SHAPE ? "max" : V1.radius[radius]!,
+      variant: variantOf(variant),
       ring: V1.ring[ring]!,
-      depth: version === DEPTH_VERSION ? !hasOwnDepth(V1.variant[variant]!) : null,
+      depth: version === DEPTH_VERSION ? !hasOwnDepth(variantOf(variant)) : null,
       theme: null,
       dir: null,
       base: tint ? DEFAULT_PRESET.base : V1.base[baseIndex]!,

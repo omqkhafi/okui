@@ -26,7 +26,7 @@ export default function ToastPositionExample() {
         {positions.map((item) => (
           <Button
             key={item.value}
-            variant={position === item.value ? "default" : "outline"}
+            variant={position === item.value ? "default" : "secondary"}
             aria-pressed={position === item.value}
             onClick={() => {
               setPosition(item.value);

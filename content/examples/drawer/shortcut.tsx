@@ -18,7 +18,7 @@ import {
 export default function DrawerShortcutExample() {
   return (
     <Drawer>
-      <DrawerTrigger shortcut="mod+j" render={<Button variant="outline" />}>
+      <DrawerTrigger shortcut="mod+j" render={<Button variant="secondary" />}>
         Quick actions
         <DrawerShortcut />
       </DrawerTrigger>

@@ -18,7 +18,7 @@ import {
 export default function PopoverShortcutExample() {
   return (
     <Popover>
-      <PopoverTrigger shortcut="mod+i" render={<Button variant="outline" />}>
+      <PopoverTrigger shortcut="mod+i" render={<Button variant="secondary" />}>
         دعوة
         <PopoverShortcut />
       </PopoverTrigger>
@@ -32,7 +32,7 @@ export default function PopoverShortcutExample() {
           <Input fullWidth type="email" placeholder="wren@example.com" />
         </Field>
         <PopoverFooter>
-          <PopoverClose render={<Button variant="outline" size="sm" />}>إلغاء</PopoverClose>
+          <PopoverClose render={<Button variant="secondary" size="sm" />}>إلغاء</PopoverClose>
           <PopoverClose render={<Button size="sm" />}>إرسال الدعوة</PopoverClose>
         </PopoverFooter>
       </PopoverContent>

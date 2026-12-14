@@ -55,7 +55,7 @@ export default function DialogAlertConfirmExample() {
           <li className="px-3 py-2 text-sm text-muted-foreground">All projects are deleted.</li>
         ) : null}
       </ul>
-      <Button ref={reset} variant="outline" onClick={() => setProjects(initial)}>
+      <Button ref={reset} variant="secondary" onClick={() => setProjects(initial)}>
         Reset the list
       </Button>
       <Dialog alert controller={confirm.controller}>

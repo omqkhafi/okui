@@ -3,33 +3,35 @@
   "category": "finance",
   "subcategory": "currencies",
   "tags": { "en": ["currency", "rupee"], "ar": ["عملة", "روبية"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M7 4.5h3.5a4 4 0 0 1 0 8H7l7.5 7", "role": "out" },
-          { "d": "M7 4.5h10M7 8.5h10", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M7 4.5h3.5a4 4 0 0 1 0 8H7l7.5 7", "role": "out" },
-          { "d": "M7 4.5h10M7 8.5h10", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M7 4.5h3.5a4 4 0 0 1 0 8H7l7.5 7", "role": "out" },
-          { "d": "M7 4.5h10M7 8.5h10", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M15 21L6 13L9 13C11.761 13 14 10.761 14 8C14 5.239 11.761 3 9 3L6 3L18 3",
+          "role": "out"
+        },
+        {
+          "d": "M6 8L18 8",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M15 21L6 13L9 13C11.761 13 14 10.761 14 8C14 5.239 11.761 3 9 3L6 3L18 3",
+          "role": "out"
+        },
+        {
+          "d": "M6 8L18 8",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

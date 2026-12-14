@@ -4,32 +4,45 @@
   "subcategory": "currencies",
   "tags": { "en": ["currency", "naira"], "ar": ["عملة", "نايرا"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M6.5 19.5v-15l11 15v-15", "role": "out" },
-          { "d": "M4 10.25h16M4 13.75h16", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M6.5 19.5v-15l11 15v-15", "role": "out" },
-          { "d": "M4 10.25h16M4 13.75h16", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6.5 19.5v-15l11 15v-15", "role": "out" },
-          { "d": "M4 10.25h16M4 13.75h16", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 19V5l10 14V5",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 10h17",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3.5 13.75h17",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 19L7 5L17 19L17 5",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 10L20.5 10",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3.5 13.75L20.5 13.75",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

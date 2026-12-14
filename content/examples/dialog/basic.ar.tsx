@@ -16,7 +16,7 @@ import {
 export default function DialogBasicExample() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>تعديل الملف</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>تعديل الملف</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>تعديل الملف الشخصي</DialogTitle>
@@ -29,7 +29,7 @@ export default function DialogBasicExample() {
           <Input fullWidth defaultValue="علي الناغمش" />
         </Field>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>إلغاء</DialogClose>
+          <DialogClose render={<Button variant="secondary" />}>إلغاء</DialogClose>
           <DialogClose render={<Button />}>حفظ التغييرات</DialogClose>
         </DialogFooter>
       </DialogContent>

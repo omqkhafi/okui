@@ -93,7 +93,7 @@ function MarkerBadge({
   return (
     <span className="group/marker relative flex">
       <Button
-        variant="outline"
+        variant="secondary"
         size="icon-sm"
         tabIndex={-1}
         aria-hidden="true"

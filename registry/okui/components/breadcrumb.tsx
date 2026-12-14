@@ -159,7 +159,7 @@ const TEXT_SIZE: Record<BreadcrumbSize, string> = {
   md: "gap-1.5 px-1 py-0.5",
   lg: "gap-2 px-1 py-0.5",
 };
-const LINK_VARIANT = { text: "link", soft: "ghost", outline: "outline" } as const;
+const LINK_VARIANT = { text: "link", soft: "ghost", outline: "secondary" } as const;
 const SHAPE: Record<BreadcrumbShape, string> = {
   rounded: "",
   pill: "rounded-(--ok-radius-full)",
@@ -657,7 +657,7 @@ function BreadcrumbEllipsis({
         render={
           <Button
             render={<button data-slot="breadcrumb-ellipsis" />}
-            variant={variant === "outline" ? "outline" : "ghost"}
+            variant={variant === "outline" ? "secondary" : "ghost"}
             size={ICON_BUTTON_SIZE[size]}
             aria-label={label ?? messages.breadcrumbShowHidden}
             className={cn(

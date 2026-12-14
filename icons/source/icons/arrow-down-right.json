@@ -4,33 +4,35 @@
   "subcategory": "arrows",
   "tags": { "en": ["arrow", "down", "right"], "ar": ["سهم", "أسفل", "يمين"] },
   "rtl": "mirror",
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M6.5 6.5L16.75 16.75", "role": "out", "sec": true },
-          { "d": "M17.5 9L17.5 17.5L9 17.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M6.5 6.5L16.75 16.75", "role": "out", "sec": true },
-          { "d": "M17.5 9L17.5 17.5L9 17.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6.5 6.5L16.75 16.75", "role": "out", "sec": true },
-          { "d": "M17.5 9L17.5 17.5L9 17.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M9 17.35C9 17.35 15.938 17.892 16.915 16.915C17.892 15.938 17.35 9 17.35 9",
+          "role": "out"
+        },
+        {
+          "d": "M16.5 16.5L6.5 6.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M9 17.35C9 17.35 15.938 17.892 16.915 16.915C17.892 15.938 17.35 9 17.35 9",
+          "role": "out"
+        },
+        {
+          "d": "M16.5 16.5L6.5 6.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

@@ -26,7 +26,7 @@ export default function PaginationTableExample() {
         pageSize={pageSize}
         onPageSizeChange={setPageSize}
         pageSizes={[5, 10, 25]}
-        variant="outline"
+        variant="secondary"
         edges
         summary
         goto

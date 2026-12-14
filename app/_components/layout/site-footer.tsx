@@ -1,95 +1,44 @@
 // SPDX-License-Identifier: Apache-2.0
-import { GithubMark } from "../brand-marks";
-import { IntentLink as Link } from "./intent-link";
+import type { CSSProperties } from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { LogoShapes } from "../logo";
 
-import { getPageByPath } from "../../_lib/content";
-import { localePath, otherLocale, type Locale } from "../../_lib/locale";
-import { siteMessages } from "../../_lib/messages";
-import { REPO_URL } from "../../_lib/site";
-import { Logo } from "../logo";
+// The mark is 304 by 72: this many slats of equal width.
+const SLATS = 38;
+const WIDTH = 304 / SLATS;
+const SHAPES = "site-footer-wordmark";
 
-const DOCS = [
-  "/docs/installation",
-  "/docs/components",
-  "/docs/themes",
-  "/docs/foundation",
-  "/create",
-  "/colors",
-  "/icons",
-];
-
-// The footer says what OKUI is in one sentence, lists where to go in two short columns, and closes
-// the page with the wordmark at the full width.
-export function SiteFooter({ locale, current }: { locale: Locale; current?: string }) {
-  const m = siteMessages[locale];
-  const other = otherLocale(locale);
-  const link = "site-footer-link ok-focus-ring";
+// The wordmark closes the page as a row of slats, each a window on the same drawing. Scrolling into
+// the footer brings them up as a wave that closes into the mark, and a pointer lifts the slats under
+// it. All of it is CSS (globals.css), so the footer sends no script.
+export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="site-footer-bar">
-        <div className="site-footer-brand">
-          <Link
-            href={localePath(locale, "/")}
-            aria-label={m.siteName}
-            className="site-footer-logo ok-focus-ring"
+      <svg className="site-footer-shapes" aria-hidden="true" focusable="false">
+        <defs>
+          <LogoShapes id={SHAPES} />
+        </defs>
+      </svg>
+      {/* The wordmark is Latin, so its slats run left to right on every page. */}
+      <div className="site-footer-mark" dir="ltr" aria-hidden="true">
+        {Array.from({ length: SLATS }, (_, at) => (
+          <span
+            key={at}
+            className="site-footer-slat"
+            // `--w` is the slat's place on the wave: rounded, so server and browser agree.
+            style={{ "--i": at, "--w": Math.round(Math.sin(at / 3) * 100) / 100 } as CSSProperties}
           >
-            <Logo />
-          </Link>
-          <p className="ok-text">{m.footerLead}</p>
-        </div>
-        <nav aria-label={m.footerNav} className="site-footer-nav">
-          <div>
-            <p id="footer-docs" className="site-footer-title">
-              {m.docsNav}
-            </p>
-            <ul aria-labelledby="footer-docs" className="site-footer-links">
-              {DOCS.map((path) => {
-                const page = getPageByPath(locale, path);
-                return page ? (
-                  <li key={path}>
-                    <Link className={link} href={localePath(locale, path)}>
-                      {page.title}
-                    </Link>
-                  </li>
-                ) : null;
-              })}
-            </ul>
-          </div>
-          <div>
-            <p id="footer-project" className="site-footer-title">
-              {m.footerProject}
-            </p>
-            <ul aria-labelledby="footer-project" className="site-footer-links">
-              <li>
-                <a className={link} href={REPO_URL}>
-                  <Icon size={16}>
-                    <GithubMark />
-                  </Icon>
-                  {m.repository}
-                </a>
-              </li>
-              <li>
-                <a className={link} href={`${REPO_URL}/blob/main/LICENSE`}>
-                  {m.licence}
-                </a>
-              </li>
-              <li>
-                <Link
-                  className={link}
-                  href={localePath(other, current ?? "/")}
-                  hrefLang={other}
-                  lang={other}
-                >
-                  {m.languageName}
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </nav>
+            <svg
+              viewBox={`${at * WIDTH} 0 ${WIDTH} 72`}
+              preserveAspectRatio="none"
+              fill="currentColor"
+              focusable="false"
+            >
+              <use href={`#${SHAPES}`} />
+            </svg>
+          </span>
+        ))}
       </div>
-      <Logo className="site-footer-mark" />
     </footer>
   );
 }

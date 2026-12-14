@@ -59,15 +59,18 @@ function initLook(a: InitArgs) {
       s = {};
     }
     const shape = a.shapes.indexOf(s.shape as string) >= 0 ? (s.shape as string) : a.defaults.shape;
+    // There was a `pill` shape; a stored one is the largest radius (`sanitizeSettings` agrees).
     const radius =
-      typeof s.radius === "string" && Object.prototype.hasOwnProperty.call(a.radii, s.radius)
-        ? s.radius
-        : a.defaults.radius;
+      s.shape === "pill"
+        ? "max"
+        : typeof s.radius === "string" && Object.prototype.hasOwnProperty.call(a.radii, s.radius)
+          ? s.radius
+          : a.defaults.radius;
     const variant =
       a.variants.indexOf(s.variant as string) >= 0 ? (s.variant as string) : a.defaults.variant;
     const ring = s.ring === true;
-    const depth = typeof s.depth === "boolean" ? s.depth : variant === "soft";
-    const flipped = depth !== (variant === "soft");
+    const depth = typeof s.depth === "boolean" ? s.depth : false;
+    const flipped = depth;
     let base = a.bases.indexOf(s.base as string) >= 0 ? (s.base as string) : a.defaults.base;
     const accent = a.accents.indexOf(s.accent as string) >= 0 ? (s.accent as string) : "";
     let tint = "";

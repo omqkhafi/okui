@@ -3,36 +3,67 @@
   "category": "education",
   "subcategory": "science-lab-math",
   "tags": { "en": ["test", "tubes"], "ar": ["اختبار", "أنابيب"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
-          { "d": "M10.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape", "sec": true },
-          { "d": "M16.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
-          { "d": "M3 18v2.5h18V18M3 20.5h18", "role": "out" }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
-          { "d": "M10.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape", "sec": true },
-          { "d": "M16.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
-          { "d": "M3 18v2.5h18V18M3 20.5h18", "role": "out" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
-          { "d": "M10.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape", "sec": true },
-          { "d": "M16.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
-          { "d": "M3 18v2.5h18V18M3 20.5h18", "role": "out" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 18.5L4 3L9 3L9 18.5C9 19.881 7.881 21 6.5 21C5.119 21 4 19.881 4 18.5Z",
+          "role": "out"
+        },
+        {
+          "d": "M4 12L9 12",
+          "role": "out"
+        },
+        {
+          "d": "M3 3L10 3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M14 3L21 3",
+          "role": "out"
+        },
+        {
+          "d": "M15 18.5L15 3L20 3L20 18.5C20 19.881 18.881 21 17.5 21C16.119 21 15 19.881 15 18.5Z",
+          "role": "out"
+        },
+        {
+          "d": "M15 12L20 12",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 3L9 3L9 21L4 21L4 3Z",
+          "role": "out"
+        },
+        {
+          "d": "M4 12L9 12",
+          "role": "out"
+        },
+        {
+          "d": "M3 3L10 3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M14 3L21 3",
+          "role": "out"
+        },
+        {
+          "d": "M15 3L20 3L20 21L15 21L15 3Z",
+          "role": "out"
+        },
+        {
+          "d": "M15 12L20 12",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

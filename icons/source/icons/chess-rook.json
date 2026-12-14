@@ -3,39 +3,75 @@
   "category": "events",
   "subcategory": "gaming-entertainment",
   "tags": { "en": ["chess", "rook"], "ar": ["شطرنج", "قلعة شطرنج"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M7 3.5h2.5v2H11v-2h2v2h1.5v-2H17v5l-1.5 1.5v6.5l2 2V20H6.5v-1.500l2-2v-6.5L7 8.5Z",
-            "role": "shape"
-          },
-          { "d": "M8.500 10h7", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M7 3.5h2.5v2H11v-2h2v2h1.5v-2H17v5l-1.5 1.5v6.5l2 2V20H6.5v-1.500l2-2v-6.5L7 8.5Z",
-            "role": "shape"
-          },
-          { "d": "M8.500 10h7", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M7 3.5h2.5v2H11v-2h2v2h1.5v-2H17v5l-1.5 1.5v6.5l2 2V20H6.5v-1.500l2-2v-6.5L7 8.5Z",
-            "role": "shape"
-          },
-          { "d": "M8.500 10h7", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M17 22L7 22C6.535 22 6.303 22 6.112 21.949C5.594 21.81 5.19 21.406 5.051 20.888C5 20.698 5 20.465 5 20C5 18.895 5.895 18 7 18L17 18C18.105 18 19 18.895 19 20C19 20.465 19 20.698 18.949 20.888C18.81 21.406 18.406 21.81 17.888 21.949C17.698 22 17.465 22 17 22Z",
+          "role": "out"
+        },
+        {
+          "d": "M16 8L18 4L6 4L8 8L16 8Z",
+          "role": "out"
+        },
+        {
+          "d": "M6 2L6 4",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M10 2L10 4",
+          "role": "out"
+        },
+        {
+          "d": "M14 2L14 4",
+          "role": "out"
+        },
+        {
+          "d": "M18 2L18 4",
+          "role": "out"
+        },
+        {
+          "d": "M17 18L7 18L8 8L16 8L17 18Z",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 22L5 18L19 18L19 22L5 22Z",
+          "role": "out"
+        },
+        {
+          "d": "M16 8L18 4L6 4L8 8L16 8Z",
+          "role": "out"
+        },
+        {
+          "d": "M6 2L6 4",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M10 2L10 4",
+          "role": "out"
+        },
+        {
+          "d": "M14 2L14 4",
+          "role": "out"
+        },
+        {
+          "d": "M18 2L18 4",
+          "role": "out"
+        },
+        {
+          "d": "M17 18L7.5 18L7.5 8L16.5 8L16.5 18L17 18Z",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

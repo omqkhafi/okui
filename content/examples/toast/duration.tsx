@@ -12,14 +12,14 @@ export default function ToastDurationExample() {
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => toast("Link copied", { duration: 1000 })}>
+        <Button variant="secondary" onClick={() => toast("Link copied", { duration: 1000 })}>
           1 second
         </Button>
-        <Button variant="outline" onClick={() => toast("Changes saved")}>
+        <Button variant="secondary" onClick={() => toast("Changes saved")}>
           5 seconds
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           onClick={() =>
             toast.warning("Your session expires in 5 minutes", {
               duration: Infinity,

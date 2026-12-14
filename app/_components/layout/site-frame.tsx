@@ -30,7 +30,7 @@ export function SiteFrame({
       <main id="main" tabIndex={-1} className="site-main">
         {children}
       </main>
-      {footer ? <SiteFooter locale={locale} current={current} /> : null}
+      {footer ? <SiteFooter /> : null}
     </>
   );
 }

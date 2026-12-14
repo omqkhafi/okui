@@ -4,29 +4,43 @@
   "subcategory": "energy-utilities",
   "tags": { "en": ["pipe"], "ar": ["أنبوب"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M3 6.5h8.5a6 6 0 0 1 6 6V21h-5v-8.5a1 1 0 0 0-1-1H3Z", "role": "shape" },
-          { "d": "M6 6.5v5M12.5 18h5", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M3 6.5h8.5a6 6 0 0 1 6 6V21h-5v-8.5a1 1 0 0 0-1-1H3Z", "role": "shape" },
-          { "d": "M6 6.5v5M12.5 18h5", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3 6.5h8.5a6 6 0 0 1 6 6V21h-5v-8.5a1 1 0 0 0-1-1H3Z", "role": "shape" },
-          { "d": "M6 6.5v5M12.5 18h5", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3.5 6H11a7 7 0 0 1 7 7v7.5h-5V13a2 2 0 0 0-2-2H3.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6.5 6v5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13 17.5h5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3.5 6L18 6L18 20.5L13 20.5L13 11L3.5 11L3.5 6Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6.5 6L6.5 11",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13 17.5L18 17.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

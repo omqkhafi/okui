@@ -23,7 +23,7 @@ export default function MenuSubmenusExample() {
     <Menu
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>Edit</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>Edit</MenuTrigger>
       <MenuContent>
         <MenuItem value="undo" shortcut="mod+z">
           Undo

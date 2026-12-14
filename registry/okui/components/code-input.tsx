@@ -44,7 +44,7 @@ type CodeInputProps = {
   /** Puts a soft halo around the box typing goes to, as `focusRing` does on an `Input`. Off by
    * default: the edge that glides from box to box is enough. A `FieldLookProvider` can set it. */
   focusRing?: boolean;
-  /** How the boxes look: `outline` (default), `soft` with a fill and no edge, or `bare` with a line
+  /** How the boxes look: `outline`, `soft` (default) with a fill and no edge, or `bare` with a line
    * under each character. */
   variant?: FieldVariant;
   /** Shows a dot in place of each character, and the one just typed for a moment. It hides the

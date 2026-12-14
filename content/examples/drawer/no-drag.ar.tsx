@@ -21,7 +21,7 @@ export default function DrawerNoDragExample() {
   const [point, setPoint] = React.useState<{ x: number; y: number } | null>(null);
   return (
     <Drawer>
-      <DrawerTrigger render={<Button variant="outline" />}>اختيار موضع</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>اختيار موضع</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>اختيار موضع</DrawerTitle>

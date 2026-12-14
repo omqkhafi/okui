@@ -33,15 +33,7 @@ import * as m from "motion/react-m";
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import {
-  BOX_DEPTH,
-  BOX_LOOK,
-  CONTROL_DEPTH,
-  CONTROL_FOCUS,
-  CONTROL_FOCUS_EDGED,
-  CONTROL_LIFT,
-} from "@/lib/okui/look-maps";
+import { CONTROL_FOCUS } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
 import { CheckIcon } from "@/lib/okui/icons/check";
@@ -56,21 +48,18 @@ const HIT = "pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-
 const HIT_DENSE =
   "pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs)";
 
-const FOCUS_LOOKS = ["outline", "soft", "bare"] as const;
-const NOT_OUTLINE: ("default" | "secondary" | "ghost" | "destructive" | "link")[] = [
-  "default",
-  "secondary",
-  "ghost",
-  "destructive",
-  "link",
-];
+// Button is flat in every variant: no border, no shadow, no depth. A fill tells the variants apart,
+// hover washes it, a press deepens the wash and scales it, and focus is the same outline on all.
 
 const buttonVariants = cva(
   [
     "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap",
-    "rounded-[var(--ok-radius-self,var(--ok-radius-control))] border border-transparent bg-clip-padding text-sm font-medium",
+    "rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium",
     "gap-(--ok-btn-gap) ok-text outline-transparent",
     "data-disabled:opacity-50 disabled:pointer-events-none",
+    CONTROL_FOCUS.soft,
+    // No border is drawn; high contrast mode, which drops fills and shadows, gets one back.
+    "forced-colors:border",
     // One rule sizes every icon from the button's size token. An icon with its own size-* class wins.
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon)",
     "[--ok-spinner-size:var(--ok-btn-icon)]",
@@ -81,16 +70,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "ok-press ok-hover bg-primary text-primary-foreground",
-        // The outline look of a field (`use-field-look`): the strong edge and the card fill, so a
-        // button beside an input is the same kind of surface. Under the pointer the edge moves
-        // halfway to the text color, as a field's does.
-        outline:
-          "ok-press ok-hover border-(--ok-edge) bg-card text-foreground [--ok-edge:var(--border-strong,var(--border))] hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] aria-expanded:bg-accent aria-expanded:text-accent-foreground",
-        secondary: "ok-press ok-hover bg-secondary text-secondary-foreground",
-        ghost:
-          "ok-press ok-hover text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground",
         destructive:
-          "ok-press ok-hover bg-destructive/10 text-destructive [--ok-ripple-opacity:var(--ok-ripple-opacity-destructive)]",
+          "ok-press ok-hover bg-destructive/10 text-destructive dark:[--ok-press-overlay:var(--ok-press-quiet)] [--ok-ripple-opacity:var(--ok-ripple-opacity-destructive)]",
+        secondary:
+          "ok-press ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] dark:[--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] bg-secondary text-secondary-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground",
+        ghost:
+          "ok-press ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
@@ -109,32 +94,53 @@ const buttonVariants = cva(
       },
       /** Fills the width of its container. */
       fullWidth: { true: "w-full", false: "" },
-      /** The lit edge and the resting shadow of the filled variants. `Button` sets it from the look. */
-      depth: { true: "", false: "" },
-      /**
-       * The look whose keyboard focus the button draws. `Button` sets it from its own look; a part
-       * that borrows these classes gets the `outline` look's, which is always on and the strongest.
-       */
-      look: { outline: "", soft: "", bare: "" },
+      /** More space at the sides. The icon-only sizes are square and keep their width. */
+      stretch: { true: "", false: "" },
+      /** A quiet tint over any variant for something that went well. A stateful button takes it
+       *  by itself while its success shows. */
+      tone: { none: "", success: "bg-success/12 text-success" },
     },
     compoundVariants: [
-      { variant: ["default", "secondary", "destructive"], depth: true, class: CONTROL_DEPTH },
-      // The keyboard focus is the look's: an outline button strengthens its edge, any other draws
-      // the mark off its surface.
-      ...FOCUS_LOOKS.flatMap((look) => [
-        { variant: "outline" as const, look, class: CONTROL_FOCUS_EDGED[look] },
-        {
-          variant: NOT_OUTLINE,
-          look,
-          class: CONTROL_FOCUS[look],
-        },
-      ]),
+      // A link has no fill, so its tone is the color of its text alone.
+      { tone: "success", variant: "link", className: "bg-transparent" },
+      // The side padding of each size when stretched; a side with an icon takes one step less.
+      {
+        stretch: true,
+        size: "xs",
+        className: "px-4 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3",
+      },
+      {
+        stretch: true,
+        size: "sm",
+        className: "px-5 has-data-[icon=inline-end]:pe-4 has-data-[icon=inline-start]:ps-4",
+      },
+      {
+        stretch: true,
+        size: "default",
+        className: "px-6 has-data-[icon=inline-end]:pe-5 has-data-[icon=inline-start]:ps-5",
+      },
+      {
+        stretch: true,
+        size: "lg",
+        className: "px-7 has-data-[icon=inline-end]:pe-6 has-data-[icon=inline-start]:ps-6",
+      },
+      {
+        stretch: true,
+        size: "xl",
+        className: "px-8 has-data-[icon=inline-end]:pe-7 has-data-[icon=inline-start]:ps-7",
+      },
+      {
+        stretch: true,
+        size: "2xl",
+        className: "px-10 has-data-[icon=inline-end]:pe-8 has-data-[icon=inline-start]:ps-8",
+      },
     ],
     defaultVariants: {
-      look: "outline",
       variant: "default",
       size: "default",
       fullWidth: false,
+      stretch: false,
+      tone: "none",
     },
   },
 );
@@ -190,18 +196,9 @@ function spawnRipple(layer: HTMLElement, clientX: number | undefined, clientY: n
 }
 
 type ButtonProps = Omit<React.ComponentProps<typeof ButtonPrimitive>, "className" | "children"> &
-  Omit<ButtonVariants, "depth"> & {
+  ButtonVariants & {
     className?: string;
     children?: React.ReactNode;
-    /**
-     * The look this button follows: `outline`, `soft` or `bare`. Left out, it is the look of the
-     * nearest `FieldLookProvider`, then the project's default. The `outline` variant draws its box
-     * from it, and every variant draws its keyboard focus and its depth in it. Setting it changes
-     * this button only; the buttons around it keep the look they have.
-     */
-    look?: FieldVariant;
-    /** Whether this button has depth: the lit edge and the shadow. Left out, only `soft` has it. */
-    depth?: boolean;
     /** A ripple from the pointer, or from the center for a keyboard press. Off by default. */
     ripple?: boolean;
     /** Controls the result state. When set, it always wins. */
@@ -214,26 +211,20 @@ type ButtonProps = Omit<React.ComponentProps<typeof ButtonPrimitive>, "className
     errorText?: string;
     /** Overrides the three default texts for this button. */
     labels?: ResultLabels;
+    /** When it changes, the content swaps with the same rise and width spring as a result. */
+    swapKey?: string;
     /** Marks a destructive button for agents. `false` opts out; a string replaces the sentence. */
     agentConfirm?: boolean | string;
   };
 
-// An outline button is the button that looks like a field, so it follows the look the fields
-// around it were given (`FieldLookProvider`), as a Segmented does: with `soft` it is the muted fill
-// with no edge, and with `bare` it has no box at all. `outline` is what the variant says.
-const OUTLINE_LOOK: Record<FieldVariant, string> = {
-  outline: BOX_LOOK.outline,
-  soft: `${BOX_LOOK.soft} hover:border-transparent`,
-  bare: `${BOX_LOOK.bare} shadow-none hover:border-transparent`,
-};
-
 function Button({
   className,
   variant = "default",
-  look: ownLook,
-  depth: ownDepth,
   size = "default",
   fullWidth = false,
+  stretch = false,
+  tone = "none",
+  swapKey,
   ripple = false,
   state: controlled,
   loadingText,
@@ -249,7 +240,6 @@ function Button({
   ...props
 }: ButtonProps) {
   const messages = useMessages();
-  const { variant: look, depth } = useFieldLook({ variant: ownLook, depth: ownDepth });
   const emit = useFeedback();
   const reduced = useReducedMotion() ?? false;
   const [running, setRunning] = React.useState(false);
@@ -263,7 +253,8 @@ function Button({
     success: successText ?? labels?.success,
     error: errorText ?? labels?.error,
   };
-  const stateful = controlled !== undefined || Object.values(texts).some((text) => text);
+  const stateful =
+    controlled !== undefined || swapKey !== undefined || Object.values(texts).some((text) => text);
   const shown: ResultState = controlled ?? (running ? "loading" : result);
   const blocked = controlled === "loading";
   const iconOnly = size?.startsWith("icon") ?? false;
@@ -349,7 +340,6 @@ function Button({
     <ButtonPrimitive
       data-agent-confirm={confirm}
       data-variant={variant}
-      data-look={variant === "outline" ? look : undefined}
       data-size={size}
       data-state={stateful ? shown : undefined}
       {...props}
@@ -359,10 +349,13 @@ function Button({
       // Our own text announces loading, so UI SDK's announcement would say it twice.
       pendingAnnouncement={overridden ? "" : (pendingAnnouncement ?? messages.loading)}
       className={cn(
-        buttonVariants({ variant, size, fullWidth, depth, look }),
-        variant === "outline" && OUTLINE_LOOK[look],
-        variant === "outline" && depth && BOX_DEPTH[look],
-        depth && variant !== "ghost" && variant !== "link" && CONTROL_LIFT[look],
+        buttonVariants({
+          variant,
+          size,
+          fullWidth,
+          stretch,
+          tone: stateful && shown === "success" ? "success" : tone,
+        }),
         stateful && "ok-flash",
         className,
       )}
@@ -372,7 +365,7 @@ function Button({
       {(primitive) => (
         <>
           {stateful ? (
-            <Morph shown={shown} label={label} reduced={reduced}>
+            <Morph shown={shown} label={label} swapKey={swapKey} reduced={reduced}>
               {children}
             </Morph>
           ) : (
@@ -417,11 +410,13 @@ const loadFeatures = () => import("motion/react").then((mod) => mod.domAnimation
 function Morph({
   shown,
   label,
+  swapKey,
   reduced,
   children,
 }: {
   shown: ResultState;
   label: string | undefined;
+  swapKey: string | undefined;
   reduced: boolean;
   children: React.ReactNode;
 }) {
@@ -441,7 +436,8 @@ function Morph({
   }, []);
 
   const icon = shown === "idle" ? undefined : shown;
-  const key = label === undefined ? "idle" : shown;
+  const own = label === undefined;
+  const key = own ? `idle:${swapKey ?? ""}` : shown;
   const move = reduced ? 0 : 6;
   const fade = (seconds: number) => ({ duration: reduced ? 0 : seconds, ease: EASE_OUT });
 
@@ -478,8 +474,13 @@ function Morph({
                     >
                       {icon === "loading" ? (
                         <span className="ok-spinner" />
+                      ) : icon === "success" ? (
+                        // The stroke of the check draws itself as it arrives.
+                        <span className="ok-draw inline-flex">
+                          <Icon icon={CheckIcon} className="[--ok-draw-length:22]" />
+                        </span>
                       ) : (
-                        <Icon icon={icon === "success" ? CheckIcon : CloseIcon} />
+                        <Icon icon={CloseIcon} />
                       )}
                     </m.span>
                   </AnimatePresence>
@@ -515,7 +516,7 @@ function Morph({
                   delay: reduced ? 0 : DURATION.swapOut * 0.75,
                 }}
               >
-                {key === "idle" ? children : label}
+                {own ? children : label}
               </m.span>
             </AnimatePresence>
           </m.span>
@@ -525,10 +526,22 @@ function Morph({
   );
 }
 
+// A group is one surface: its parts touch, and a short line marks each seam. The line is the start
+// edge of the part after the seam, drawn with a border image, so the part's own fill runs under it
+// and no pseudo-element is taken from the Button. A separator before a button adds no second line:
+// it keeps its role and takes no room. A press does not scale one part away from the others, and a
+// disabled part fades what is in it, not its share of the surface.
+//
+// A field joins the same way. Beside a soft field a secondary button and the group's text take the
+// field's fill, and a field with affixes, whose box is a child of the part, squares that child.
 const buttonGroupVariants = cva(
   [
     "flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10",
     "has-[>[data-slot=button-group]]:gap-2 [&>input]:flex-1",
+    "*:[--ok-press-scale:1]",
+    "*:has-[:focus-visible]:z-10",
+    "[&:has(input[data-variant=soft])>:is([data-variant=secondary]:not([aria-expanded=true]),[data-slot=button-group-text])]:bg-muted",
+    "[&>[data-variant]:is([data-disabled],:disabled)]:opacity-100 [&>[data-variant]:is([data-disabled],:disabled)>*]:opacity-50",
   ],
   {
     variants: {
@@ -538,6 +551,11 @@ const buttonGroupVariants = cva(
           "[&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-e-[var(--ok-radius-self,var(--ok-radius-control))]",
           "[&>[data-slot]~[data-slot]:not([popover])]:rounded-s-none",
           "[&>[data-slot]~[data-slot]:not([popover])]:border-s-0",
+          "[&>[data-slot=input-group]:has(~[data-slot]:not([popover]))>input]:rounded-e-none",
+          "[&>[data-slot]~[data-slot=input-group]>input]:rounded-s-none",
+          "[&>[data-slot]~:is(button,a,[data-slot=button-group-text])[data-slot]:not([popover])]:not-forced-colors:border-s",
+          "[&>[data-slot]~:is(button,a,[data-slot=button-group-text])[data-slot]:not([popover])]:not-forced-colors:[border-image:linear-gradient(transparent_28%,color-mix(in_oklab,currentColor_24%,transparent)_28%_72%,transparent_72%)_1]",
+          "[&>[data-slot=button-group-separator]:has(+:is(button,a,[data-slot=button-group-text]))]:w-0",
         ],
         vertical: [
           "flex-col",
@@ -545,6 +563,11 @@ const buttonGroupVariants = cva(
           "[&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-b-[var(--ok-radius-self,var(--ok-radius-control))]",
           "[&>[data-slot]~[data-slot]:not([popover])]:rounded-t-none",
           "[&>[data-slot]~[data-slot]:not([popover])]:border-t-0",
+          "[&>[data-slot=input-group]:has(~[data-slot]:not([popover]))>input]:rounded-b-none",
+          "[&>[data-slot]~[data-slot=input-group]>input]:rounded-t-none",
+          "[&>[data-slot]~:is(button,a,[data-slot=button-group-text])[data-slot]:not([popover])]:not-forced-colors:border-t",
+          "[&>[data-slot]~:is(button,a,[data-slot=button-group-text])[data-slot]:not([popover])]:not-forced-colors:[border-image:linear-gradient(90deg,transparent_28%,color-mix(in_oklab,currentColor_24%,transparent)_28%_72%,transparent_72%)_1]",
+          "[&>[data-slot=button-group-separator]:has(+:is(button,a,[data-slot=button-group-text]))]:h-0",
         ],
       },
       /** Fills the width of its container, and its parts share it equally in a row. */
@@ -589,7 +612,7 @@ function ButtonGroupText({
       { "data-slot": "button-group-text" },
       {
         className: cn(
-          "flex min-h-(--ok-control-md) items-center gap-2 rounded-(--ok-radius-control) border border-[color:var(--border-strong,var(--border))] bg-muted px-2.5 text-sm font-medium ok-text",
+          "flex min-h-(--ok-control-md) items-center gap-2 rounded-(--ok-radius-control) bg-secondary px-2.5 text-sm font-medium text-secondary-foreground ok-text",
           "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
           className,
         ),

@@ -3,51 +3,189 @@
   "category": "data",
   "subcategory": "data-charts",
   "tags": { "en": ["calculator"], "ar": ["آلة حاسبة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M7.25 2.75h9.5a3 3 0 0 1 3 3v12.5a3 3 0 0 1 -3 3h-9.5a3 3 0 0 1 -3 -3v-12.5a3 3 0 0 1 3 -3Z",
-            "role": "shape"
-          },
-          { "d": "M7.75 6.25h8.5v3h-8.5Z", "role": "in" },
-          {
-            "d": "M8.25 13.5h.01M12 13.5h.01M15.75 13.5h.01M8.25 17.25h.01M12 17.25h.01M15.75 17.25h.01",
-            "role": "in",
-            "sec": true
-          }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M5.6 2.75h12.8a1.35 1.35 0 0 1 1.35 1.35v15.8a1.35 1.35 0 0 1 -1.35 1.35h-12.8a1.35 1.35 0 0 1 -1.35 -1.35v-15.8a1.35 1.35 0 0 1 1.35 -1.35Z",
-            "role": "shape"
-          },
-          { "d": "M7.75 6.25h8.5v3h-8.5Z", "role": "in" },
-          {
-            "d": "M8.25 13.5h.01M12 13.5h.01M15.75 13.5h.01M8.25 17.25h.01M12 17.25h.01M15.75 17.25h.01",
-            "role": "in",
-            "sec": true
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4.25 2.75h15.5v18.5h-15.5Z", "role": "shape" },
-          { "d": "M7.75 6.25h8.5v3h-8.5Z", "role": "in" },
-          {
-            "d": "M8.25 13.5h.01M12 13.5h.01M15.75 13.5h.01M8.25 17.25h.01M12 17.25h.01M15.75 17.25h.01",
-            "role": "in",
-            "sec": true
-          }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 10L20 10",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 13.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M16 13.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M8 13.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 14h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M16 14h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M8 14h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 17.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M16 17.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M8 17.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 18h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M16 18h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M8 18h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M13 6L16 6",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M20 9L20 15C20 18.3 20 19.95 18.975 20.975C17.95 22 16.3 22 13 22L11 22C7.7 22 6.05 22 5.025 20.975C4 19.95 4 18.3 4 15L4 9C4 5.7 4 4.05 5.025 3.025C6.05 2 7.7 2 11 2L13 2C16.3 2 17.95 2 18.975 3.025C20 4.05 20 5.7 20 9Z",
+          "role": "shape",
+          "duo": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 10L20 10",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 13.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M16 13.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M8 13.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 14h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M16 14h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M8 14h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 17.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M16 17.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M8 17.938h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 18h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M16 18h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M8 18h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M13 6L16 6",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M20 22L4 22L4 2L20 2L20 22Z",
+          "role": "shape",
+          "duo": true
+        }
+      ]
+    }
   }
 }

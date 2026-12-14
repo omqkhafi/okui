@@ -13,7 +13,7 @@ export default function MicroStaggerExample() {
   const [round, setRound] = useState(0);
   return (
     <div className="flex w-full max-w-xs flex-col gap-3">
-      <Button variant="outline" onClick={() => setRound((now) => now + 1)}>
+      <Button variant="secondary" onClick={() => setRound((now) => now + 1)}>
         {round === 0 ? "أظهر الخطوات" : "أظهرها من جديد"}
       </Button>
       {round > 0 ? (

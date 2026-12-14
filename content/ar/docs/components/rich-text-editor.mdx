@@ -11,7 +11,7 @@ example: rich-text-editor/basic
 related:
   - /docs/components/textarea
   - /docs/components/textarea/trigger-menu
-  - /docs/components/toolbar
+  - /docs/components/button/toolbar
   - /docs/components/field
   - /docs/components/inline-edit
 ---
@@ -69,7 +69,7 @@ import { RichTextEditor } from "@/components/okui/rich-text-editor";
 | `readOnly`, `disabled`                                                    | `boolean`                                                 | `false`                          | للقراءة فقط يخفي شريط الأدوات ويُبقي النص قابلًا للتحديد. المعطّل خافت ولا يُرسَل.                                                                                                                                                                                                                     |
 | `required`, `name`                                                        | `boolean`, `string`                                       | لا شيء                           | دعم النماذج. `name` يرسل المستند بصيغة `format`، و`required` يمنع إرسال المستند الفارغ.                                                                                                                                                                                                           |
 | `dir`                                                                     | `"auto" \| "ltr" \| "rtl"`                                | `"auto"`                         | اتجاه النص. `auto` يدع كل كتلة تتبع أول حرف قوي فيها. ويبقى لشريط الأدوات أن يحدد اتجاهًا لكتلة.                                                                                                                                                                                                   |
-| `variant`                                                                 | `"outline" \| "soft" \| "bare"`                           | `"outline"`                      | الشكل: حد وتعبئة خفيفة، أو تعبئة بلا حد، أو بلا صندوق. ويضبطه `FieldLookProvider` لكل حقل تحته.                                                                                                                                                                                                   |
+| `variant`                                                                 | `"outline" \| "soft" \| "bare"`                           | `"soft"`                         | الشكل: حد وتعبئة خفيفة، أو تعبئة بلا حد، أو بلا صندوق. ويضبطه `FieldLookProvider` لكل حقل تحته.                                                                                                                                                                                                   |
 | `focusRing`                                                               | `boolean`                                                 | `false`                          | يرسم الهالة الناعمة حول الحد ما دام للنص تركيز لوحة المفاتيح.                                                                                                                                                                                                                                     |
 | `size`                                                                    | `"sm" \| "default" \| "lg"`                               | `"default"`                      | النص والحشوة وأدوات الشريط.                                                                                                                                                                                                                                                                       |
 | `minHeight`, `maxHeight`                                                  | `number \| string`                                        | ضعف ارتفاع منطقة النص            | حدّا منطقة الكتابة. الرقم بالبكسل. وتتمرر بعد الحد الأقصى.                                                                                                                                                                                                                                         |
@@ -182,8 +182,8 @@ import { RichTextEditor } from "@/components/okui/rich-text-editor";
 ## إمكانية الوصول {/* #accessibility */}
 
 - لسطح الكتابة دور `textbox` وخاصية `aria-multiline` واسم من `aria-label` أو تسمية الحقل، و`aria-readonly` و`aria-invalid` حين تنطبقان.
-- شريط الأدوات هو شريط أدوات UI SDK: محطة تبويب واحدة، وأسهم بين الأدوات، وأزرار تبديل بـ `aria-pressed`. والضغط على أداة بالفأرة لا يأخذ التركيز من النص.
-- قائمة الكتل صندوق قائمة مربوط بالنص بـ `aria-controls` و`aria-activedescendant`، ويُقال عدد النتائج حين تتوقف الكتابة. والشريط العائم `toolbar` من أزرار تبديل بـ `aria-pressed`.
+- شريط الأدوات هو شريط أدوات UI SDK: محطة تبويب واحدة، وأسهم بين الأدوات، وأزرار تفعيل بـ `aria-pressed`. والضغط على أداة بالفأرة لا يأخذ التركيز من النص.
+- قائمة الكتل صندوق قائمة مربوط بالنص بـ `aria-controls` و`aria-activedescendant`، ويُقال عدد النتائج حين تتوقف الكتابة. والشريط العائم `toolbar` من أزرار تفعيل بـ `aria-pressed`.
 - حالة مهذبة تقول ما فعلته الأداة: "غامق: مفعّل"، "أُضيف الرابط"، وعند بلوغ الحد.
 - يغادر Tab المحرر، إلا في قائمة أو جدول حيث يزيح أو ينتقل بين الخلايا.
 - النص والروابط 4.5:1 والحد وعلامة التركيز 3:1، في الفاتح والداكن، والرابط مسطّر فلا يكون اللون وحده العلامة.

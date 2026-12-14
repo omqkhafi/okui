@@ -39,7 +39,7 @@ export default function PopoverDismissibleExample() {
         setAsking(true);
       }}
     >
-      <PopoverTrigger render={<Button variant="outline" />}>إضافة ملاحظة</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>إضافة ملاحظة</PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>إضافة ملاحظة</PopoverTitle>
@@ -58,7 +58,7 @@ export default function PopoverDismissibleExample() {
           <div role="alert" className="flex flex-col gap-2 text-sm">
             تجاهل ملاحظتك؟
             <PopoverFooter>
-              <Button variant="outline" size="sm" onClick={() => setAsking(false)}>
+              <Button variant="secondary" size="sm" onClick={() => setAsking(false)}>
                 متابعة التحرير
               </Button>
               <Button variant="destructive" size="sm" onClick={close}>
@@ -68,7 +68,7 @@ export default function PopoverDismissibleExample() {
           </div>
         ) : (
           <PopoverFooter>
-            <PopoverClose render={<Button variant="outline" size="sm" />}>إلغاء</PopoverClose>
+            <PopoverClose render={<Button variant="secondary" size="sm" />}>إلغاء</PopoverClose>
             <Button size="sm" onClick={close}>
               حفظ
             </Button>

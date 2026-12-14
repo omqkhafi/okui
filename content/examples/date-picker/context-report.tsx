@@ -46,7 +46,7 @@ export default function DatePickerContextReportExample() {
           <SelectTrigger aria-label="Region" className="w-40" />
           <SelectContent />
         </Select>
-        <Button variant="outline" disabled={!range}>
+        <Button variant="secondary" disabled={!range}>
           Export
         </Button>
       </div>

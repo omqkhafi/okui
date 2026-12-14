@@ -17,7 +17,7 @@ import {
 export default function PopoverSheetExample() {
   return (
     <Popover presentation="sheet">
-      <PopoverTrigger render={<Button variant="outline" />}>إضافة تذكير</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>إضافة تذكير</PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>تذكير جديد</PopoverTitle>
@@ -28,7 +28,7 @@ export default function PopoverSheetExample() {
           <Input fullWidth defaultValue="إرسال خارطة الربع الثالث" />
         </Field>
         <PopoverFooter>
-          <PopoverClose render={<Button variant="outline" size="sm" />}>إلغاء</PopoverClose>
+          <PopoverClose render={<Button variant="secondary" size="sm" />}>إلغاء</PopoverClose>
           <PopoverClose render={<Button size="sm" />}>حفظ</PopoverClose>
         </PopoverFooter>
       </PopoverContent>

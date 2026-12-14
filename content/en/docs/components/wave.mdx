@@ -1,0 +1,95 @@
+---
+title: Wave
+description: "A Wave carries one screen into the next with a wave of color that bends what it crosses."
+kind: component
+group: components
+order: 49
+category: effects
+status: beta
+item: wave
+example: wave/overview
+related:
+  - /docs/components/beam
+  - /docs/components/card
+  - /docs/foundation/motion
+---
+
+## Usage {/* #usage */}
+
+Wrap the part that changes and name the screen with `screen`. When the name changes, the content draws in toward the last press, the wave leaves from there, an uneven front of color with glints in it, and the new children come in behind it. The leaving screen is held as it was, with its state, until the wave has passed.
+
+```tsx
+import { Wave } from "@/components/okui/wave";
+
+<Wave screen={paid ? "paid" : "review"} type="vertical">
+  {paid ? <Receipt /> : <Review onConfirm={() => setPaid(true)} />}
+</Wave>;
+```
+
+Give each screen its own padding, and lay the two out alike where something should seem to change in place. Keep it for a step that matters, such as a payment, a sign-in or an answer: a wave on every click wears thin.
+
+## Steps of a setup {/* #steps */}
+
+`type="horizontal"` runs away from the button that was pressed, in both directions of reading. Going back, `reverse` draws the wave into the button instead of sending it out.
+
+<ComponentPreview name="wave/steps" />
+
+## An answer from an assistant {/* #assistant */}
+
+`type="center"` opens the answer out from the suggestion that was pressed.
+
+<ComponentPreview name="wave/assistant" />
+
+## Signing in {/* #code */}
+
+A screen can change with no button at all. Here the last digit sends the wave, in `success`.
+
+<ComponentPreview name="wave/code" />
+
+## Booking a time {/* #booking */}
+
+`type="diagonal"` crosses from the corner nearest the chosen time.
+
+<ComponentPreview name="wave/booking" />
+
+## Try it {/* #playground */}
+
+The four types, the colors, where the wave starts, how far it bends and how long it takes.
+
+<ComponentPreview name="wave/playground" />
+
+## Accessibility {/* #accessibility */}
+
+- The leaving screen is inert and hidden from assistive technology.
+- When focus was on the screen that leaves, it moves to the new screen.
+- The wave says nothing: give the new screen a status text for what happened.
+- Under reduced motion one screen fades into the other.
+- In forced colors the colored front is not drawn.
+
+## RTL {/* #rtl */}
+
+- The wave starts where the press was and runs away from it, so it follows a mirrored layout with no setting.
+
+## API reference {/* #api */}
+
+It also takes the props of a `div`. The colors are the palettes of [Beam](/docs/components/beam), so `--ok-beam-1` to `--ok-beam-4` set your own. The light is drawn with WebGL, with plain colored rings where there is none. Bending is drawn in Chromium browsers. Others show the front, the soft focus under it and the reveal.
+
+<PropsTable>
+
+| Prop       | Type                                                   | Default      | Description                                             |
+| ---------- | ------------------------------------------------------ | ------------ | ------------------------------------------------------- |
+| `screen`   | `string \| number`                                     | required     | Names the screen. A new value sends the wave.           |
+| `type`     | `"vertical" \| "horizontal" \| "diagonal" \| "center"` | `"vertical"` | The way the wave runs.                                  |
+| `tone`     | `BeamTone`                                             | `"colorful"` | The colors of the front and the edges.                  |
+| `follow`   | `boolean`                                              | `true`       | Starts where the person pressed, or at the bottom edge. |
+| `reverse`  | `boolean`                                              | `false`      | Draws the wave back into the press, for going back.     |
+| `duration` | `number`                                               | `1100`       | Milliseconds the wave takes to cross.                   |
+| `strength` | `number`                                               | `1`          | How far it bends. `0` for color and reveal alone.       |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### Does the leaving screen lose what was typed? {/* #faq-1 */}
+
+No. It is the same element until the wave has passed. Keep the values in your own state if they must survive coming back.

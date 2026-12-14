@@ -3,24 +3,23 @@
   "category": "actions",
   "subcategory": "actions",
   "tags": { "en": ["check"], "ar": ["صح", "تحقق"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [{ "d": "M4.5 12.5l5 5 10-11", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [{ "d": "M4.5 12.5l5 5 10-11", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [{ "d": "M4.5 12.5l5 5 10-11", "role": "out" }],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5 14L8.5 17.5L19 6.5",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4.5 13L9.5 18L19.5 7",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

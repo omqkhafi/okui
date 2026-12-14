@@ -8,7 +8,7 @@ export default function MarqueePauseExample() {
   return (
     <Marquee label="روابط" pauseOnHover pauseOnFocus>
       {links.map((name) => (
-        <Button key={name} variant="outline" render={<a href="#" />}>
+        <Button key={name} variant="secondary" render={<a href="#" />}>
           {name}
         </Button>
       ))}

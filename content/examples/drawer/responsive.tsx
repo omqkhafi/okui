@@ -32,7 +32,7 @@ export default function DrawerResponsiveExample() {
   );
   return (
     <Drawer side={wide ? "end" : "bottom"}>
-      <DrawerTrigger render={<Button variant="outline" />}>Filters</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>Filters</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Filters</DrawerTitle>

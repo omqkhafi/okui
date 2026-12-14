@@ -11,7 +11,7 @@ import {
 import {
   DEFAULT_STROKE,
   formatNumber,
-  ICON_LINES,
+  iconLines,
   renderIcon,
   type IconData,
   type IconFamily,
@@ -65,11 +65,11 @@ export type IconSource = IconData | ReactElement;
 const isIconData = (source: IconSource): source is IconData => "families" in source;
 
 // The custom properties every width and tone in the markup reads, so the tokens alone change them.
-const stroke = (factor: number) =>
-  `calc(var(--ok-icon-stroke,${DEFAULT_STROKE}) * ${formatNumber(factor)}px)`;
+const stroke = (factor: number, extra = 0) =>
+  `calc(var(--ok-icon-stroke,${DEFAULT_STROKE}) * ${formatNumber(factor)}px${extra ? ` + ${extra}px` : ""})`;
 
 const paint = (scale: number): IconPaint => ({
-  width: (factor) => ({ style: `stroke-width:${stroke(factor * scale)}` }),
+  width: (factor, extra) => ({ style: `stroke-width:${stroke(factor * scale, extra)}` }),
   tone: (opacity) => ({
     style: `color:var(--ok-icon-secondary,currentColor);opacity:var(--ok-icon-secondary-opacity,${opacity})`,
   }),
@@ -141,10 +141,12 @@ function OkuiIcon({
   const html = family
     ? renderIcon(icon, family, variant, { ...options, id })
     : SHAPED.map(([name, display]) => {
-        const { linecap, linejoin } = ICON_LINES[name];
+        const { linecap, linejoin, miterlimit } = iconLines(icon, name);
+        const miter = miterlimit ? ` stroke-miterlimit="${miterlimit}"` : "";
         const inner = renderIcon(icon, name, variant, { ...options, id: `${id}-${name[0]}` });
-        return `<g stroke-linecap="${linecap}" stroke-linejoin="${linejoin}" style="${display}">${inner}</g>`;
+        return `<g stroke-linecap="${linecap}" stroke-linejoin="${linejoin}"${miter} style="${display}">${inner}</g>`;
       }).join("");
+  const lines = family && iconLines(icon, family);
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -152,8 +154,9 @@ function OkuiIcon({
       fill="none"
       stroke="currentColor"
       strokeWidth={DEFAULT_STROKE}
-      strokeLinecap={family && ICON_LINES[family].linecap}
-      strokeLinejoin={family && ICON_LINES[family].linejoin}
+      strokeLinecap={lines?.linecap}
+      strokeLinejoin={lines?.linejoin}
+      strokeMiterlimit={lines?.miterlimit}
       style={{
         ...style,
         ...(scale === 1 ? null : { strokeWidth: stroke(scale) }),

@@ -99,7 +99,7 @@ export default function InboxScene({ c }: { c: C }) {
               <EmptyStateTitle>{c.empty.title}</EmptyStateTitle>
               <EmptyStateDescription>{c.empty.text}</EmptyStateDescription>
               <EmptyStateActions>
-                <EmptyStateAction variant="outline" onClick={() => setFilter("all")}>
+                <EmptyStateAction variant="secondary" onClick={() => setFilter("all")}>
                   {c.empty.action}
                 </EmptyStateAction>
               </EmptyStateActions>

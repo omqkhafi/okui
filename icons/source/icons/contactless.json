@@ -4,35 +4,41 @@
   "subcategory": "finance",
   "tags": { "en": ["contactless"], "ar": ["دفع لا تلامسي"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M7.5 15.5a5 5 0 0 0 0-7", "role": "out" },
-          { "d": "M11 18a8.5 8.5 0 0 0 0-12", "role": "out" },
-          { "d": "M14.5 20.5a12 12 0 0 0 0-17", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M7.5 15.5a5 5 0 0 0 0-7", "role": "out" },
-          { "d": "M11 18a8.5 8.5 0 0 0 0-12", "role": "out" },
-          { "d": "M14.5 20.5a12 12 0 0 0 0-17", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M7.5 15.5a5 5 0 0 0 0-7", "role": "out" },
-          { "d": "M11 18a8.5 8.5 0 0 0 0-12", "role": "out" },
-          { "d": "M14.5 20.5a12 12 0 0 0 0-17", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M8.5 7.5a8 8 0 0 1 0 9",
+          "role": "out"
+        },
+        {
+          "d": "M12 5a12 12 0 0 1 0 14",
+          "role": "out"
+        },
+        {
+          "d": "M15.5 2.5a16 16 0 0 1 0 19",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M8.5 7.5A8 8 0 0 1 8.5 16.5",
+          "role": "out"
+        },
+        {
+          "d": "M12 5A12 12 0 0 1 12 19",
+          "role": "out"
+        },
+        {
+          "d": "M15.5 2.5A16 16 0 0 1 15.5 21.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

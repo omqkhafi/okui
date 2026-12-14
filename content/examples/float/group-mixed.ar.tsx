@@ -20,10 +20,10 @@ export default function FloatGroupMixedExample() {
         direction="start"
         aria-label="إجراءات سريعة"
       >
-        <Button size="icon" variant="outline" aria-label="بحث">
+        <Button size="icon" variant="secondary" aria-label="بحث">
           <Icon icon={SearchIcon} />
         </Button>
-        <Button size="icon" variant="outline" aria-label="الإشعارات">
+        <Button size="icon" variant="secondary" aria-label="الإشعارات">
           <Icon icon={BellIcon} />
         </Button>
         <span className="rounded-(--ok-radius-full) border border-border bg-card px-2.5 py-1 text-xs shadow-sm">

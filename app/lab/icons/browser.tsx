@@ -151,7 +151,7 @@ function Group({
   );
 }
 
-// One icon in all fifteen combinations. Each copies its SVG.
+// One icon in all ten combinations. Each copies its SVG.
 function Detail({ name, icon, look }: { name: string; icon: LabIcon; look: Look }) {
   const [copied, setCopied] = useState("");
   const drawing = data(name, icon);

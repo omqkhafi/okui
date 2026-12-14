@@ -14,7 +14,7 @@ import ExampleGroupParting from "./group-parting.ar";
 import ExampleGroupSizes from "./group-sizes.ar";
 import ExampleInitials from "./initials.ar";
 import ExampleInteractive from "./interactive.ar";
-import ExamplePresetPill from "./preset-pill.ar";
+import ExamplePresetMax from "./preset-max.ar";
 import ExamplePresetRounded from "./preset-rounded.ar";
 import ExamplePresetSharp from "./preset-sharp.ar";
 import ExampleShapeCircle from "./shape-circle.ar";
@@ -39,7 +39,7 @@ export const examples = {
   "group-sizes": ExampleGroupSizes,
   initials: ExampleInitials,
   interactive: ExampleInteractive,
-  "preset-pill": ExamplePresetPill,
+  "preset-max": ExamplePresetMax,
   "preset-rounded": ExamplePresetRounded,
   "preset-sharp": ExamplePresetSharp,
   "shape-circle": ExampleShapeCircle,

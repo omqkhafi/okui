@@ -29,7 +29,7 @@ export default function MentionInputControllerExample() {
       <div className="flex gap-2">
         <Button
           type="button"
-          variant="outline"
+          variant="secondary"
           size="sm"
           onMouseDown={keep}
           onClick={() => menu.open({ trigger: "@" })}
@@ -38,7 +38,7 @@ export default function MentionInputControllerExample() {
         </Button>
         <Button
           type="button"
-          variant="outline"
+          variant="secondary"
           size="sm"
           onMouseDown={keep}
           onClick={() =>
@@ -49,7 +49,7 @@ export default function MentionInputControllerExample() {
         </Button>
         <Button
           type="button"
-          variant="outline"
+          variant="secondary"
           size="sm"
           onMouseDown={keep}
           onClick={() => input.clear()}

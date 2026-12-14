@@ -1,0 +1,100 @@
+---
+title: Swap Button
+nav: Swap
+description: "A Swap Button is a button that steps through states on each press, such as Follow and Following, and can wait for a Promise on the way."
+kind: component
+group: components
+category: actions
+order: 6
+status: beta
+parent: /docs/components/button
+item: swap-button
+example: swap-button/overview
+related:
+  - /docs/components/button
+  - /docs/components/button/stateful
+---
+
+## Usage {/* #usage */}
+
+A Swap Button is a [Button](/docs/components/button) with a list of states. Each press moves it to the next one, and past the last back to the first. Use it for one control that means something different after it is used: Follow and Following, Add and Added, Send and Sent.
+
+For a single action that ends in a short confirmation, a [stateful button](/docs/components/button/stateful) is enough.
+
+It takes every prop of Button but `children`, `onClick`, `state` and `successText`, so the variants and sizes are the same.
+
+```tsx
+import { SwapButton } from "@/components/okui/swap-button";
+
+<SwapButton
+  states={[
+    { value: "follow", label: "Follow" },
+    { value: "following", label: "Following", variant: "secondary", tone: "success" },
+  ]}
+/>;
+```
+
+## Examples {/* #examples */}
+
+### A toggle that stays {/* #follow */}
+
+Two states that last. The second takes a quieter variant and the success tone, and draws its check. `onValueChange` keeps the follower count in step.
+
+<ComponentPreview name="swap-button/follow" />
+
+### Send, then ready again {/* #send */}
+
+`onAction` returns a Promise, so the button waits and shows `loadingText`. `holdFor` keeps "Sent" for two seconds and moves back. Send the message and watch it join the chat.
+
+<ComponentPreview name="swap-button/send" />
+
+### When it fails {/* #failure */}
+
+A rejected Promise leaves the button in the state it was in and shows `errorText`. The next press tries again. Press this one twice to see both endings: the line above turns red, then green.
+
+<ComponentPreview name="swap-button/failure" />
+
+## Accessibility {/* #accessibility */}
+
+- It is a native button, and its accessible name is always the text it shows.
+- The label is a polite live region, so each new state, loading text and error is announced once.
+- While it waits it keeps focus, ignores further presses, and is marked busy.
+- A state with the `destructive` variant carries `data-agent-confirm`, so a person confirms a press made by an agent.
+- Reduced motion swaps the text without movement.
+
+## RTL {/* #rtl */}
+
+- The icon sits at the start of the label in both directions.
+- The whole label swaps at once, never letter by letter, so Arabic letters stay joined.
+- The width follows the new label and grows from the inline-start edge.
+
+## API reference {/* #api */}
+
+<PropsTable>
+
+| Prop            | Type                                               | Default       | Description                                                                    |
+| --------------- | -------------------------------------------------- | ------------- | ------------------------------------------------------------------------------ |
+| `states`        | `readonly SwapState[]`                             | none          | The states, in the order the presses take them.                                |
+| `value`         | `string`                                           | none          | The state shown, when you keep it yourself.                                    |
+| `defaultValue`  | `string`                                           | first state   | The state a button that keeps its own starts in.                               |
+| `onValueChange` | `(value: string, state: SwapState) => void`        | none          | Called when the button moves to another state.                                 |
+| `onAction`      | `(next: SwapState, current: SwapState) => unknown` | none          | Runs on press. Return a Promise and the button moves on only when it resolves. |
+| `errorText`     | `string`                                           | from messages | Shown after the Promise rejects, until the next press.                         |
+
+</PropsTable>
+
+Each state is an object:
+
+<PropsTable>
+
+| Key           | Type                  | Default              | Description                                                       |
+| ------------- | --------------------- | -------------------- | ----------------------------------------------------------------- |
+| `value`       | `string`              | none                 | Names the state.                                                  |
+| `label`       | `string`              | none                 | The text of the button, and its accessible name.                  |
+| `icon`        | `IconData \| element` | none                 | Drawn before the label. A success state with none draws a check.  |
+| `variant`     | Button variant        | the button's variant | The look of the button in this state.                             |
+| `tone`        | `"success" \| "none"` | the button's tone    | A quiet tint for something that went well.                        |
+| `loadingText` | `string`              | none                 | Shown while `onAction` runs on the way into this state.           |
+| `holdFor`     | `number`              | none                 | Milliseconds before the button moves to the next state by itself. |
+
+</PropsTable>

@@ -16,7 +16,7 @@ export default function SeparatorContextSigninExample() {
         <CardDescription>سجّل الدخول لترى مشاريعك.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
-        <Button variant="outline" fullWidth>
+        <Button variant="secondary" fullWidth>
           المتابعة بمفتاح المرور
         </Button>
         <Separator label="أو سجّل الدخول بالبريد" />

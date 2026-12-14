@@ -31,7 +31,7 @@ export default function TriggerMenuControllerExample() {
       <div className="flex gap-2">
         <Button
           type="button"
-          variant="outline"
+          variant="secondary"
           size="sm"
           onMouseDown={(event) => event.preventDefault()}
           onClick={async () => {
@@ -43,7 +43,7 @@ export default function TriggerMenuControllerExample() {
         </Button>
         <Button
           type="button"
-          variant="outline"
+          variant="secondary"
           size="sm"
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => menu.insert(new Date().toLocaleDateString("ar-SA"))}

@@ -14,7 +14,7 @@ import {
 export default function DrawerSideEndExample() {
   return (
     <Drawer side="end">
-      <DrawerTrigger render={<Button variant="outline" />}>النهاية</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>النهاية</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>السلة</DrawerTitle>

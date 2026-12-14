@@ -42,7 +42,7 @@ export default function BadgeAnimatedExample() {
         ) : null}
         {LABEL[step]}
       </Badge>
-      <Button variant="outline" size="sm" onClick={() => setStep(next)}>
+      <Button variant="secondary" size="sm" onClick={() => setStep(next)}>
         الحالة التالية
       </Button>
     </div>

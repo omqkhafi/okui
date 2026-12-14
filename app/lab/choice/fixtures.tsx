@@ -88,7 +88,7 @@ export function Fixtures() {
             </label>
             <div className="flex gap-2">
               <Button type="submit">Submit</Button>
-              <Button type="reset" variant="outline">
+              <Button type="reset" variant="secondary">
                 Reset
               </Button>
             </div>
@@ -154,7 +154,7 @@ export function Fixtures() {
             </CheckboxGroup>
             <div className="flex gap-2">
               <Button type="submit">Save topics</Button>
-              <Button type="reset" variant="outline">
+              <Button type="reset" variant="secondary">
                 Reset topics
               </Button>
             </div>
@@ -207,7 +207,7 @@ export function Fixtures() {
             </Field>
             <div className="flex gap-2">
               <Button type="submit">Ship</Button>
-              <Button type="reset" variant="outline">
+              <Button type="reset" variant="secondary">
                 Reset speed
               </Button>
             </div>

@@ -48,7 +48,7 @@ export default function LoaderContextCheckoutExample() {
             placeholder="رمز الخصم"
             defaultValue="SPRING10"
           />
-          <Button variant="outline" disabled={applying || applied} onClick={apply}>
+          <Button variant="secondary" disabled={applying || applied} onClick={apply}>
             تطبيق
           </Button>
         </div>

@@ -3,65 +3,52 @@
   "category": "data",
   "subcategory": "data-charts",
   "tags": { "en": ["chart", "donut"], "ar": ["مخطط", "رسم بياني", "حلقي"] },
-  "status": "review",
-  "note": "reads poorly",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
-          {
-            "d": "M7.75 12a4.25 4.25 0 1 0 8.5 0a4.25 4.25 0 1 0 -8.5 0Z",
-            "role": "hole",
-            "sec": true,
-            "only": "solid"
-          },
-          {
-            "d": "M7.75 12a4.25 4.25 0 1 0 8.5 0a4.25 4.25 0 1 0 -8.5 0Z",
-            "role": "out",
-            "only": "nosolid"
-          },
-          { "d": "M12 2.75L12 7.75M15.75 14.25L20 16.75", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
-          {
-            "d": "M7.75 12a4.25 4.25 0 1 0 8.5 0a4.25 4.25 0 1 0 -8.5 0Z",
-            "role": "hole",
-            "sec": true,
-            "only": "solid"
-          },
-          {
-            "d": "M7.75 12a4.25 4.25 0 1 0 8.5 0a4.25 4.25 0 1 0 -8.5 0Z",
-            "role": "out",
-            "only": "nosolid"
-          },
-          { "d": "M12 2.75L12 7.75M15.75 14.25L20 16.75", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
-          {
-            "d": "M7.75 12a4.25 4.25 0 1 0 8.5 0a4.25 4.25 0 1 0 -8.5 0Z",
-            "role": "hole",
-            "sec": true,
-            "only": "solid"
-          },
-          {
-            "d": "M7.75 12a4.25 4.25 0 1 0 8.5 0a4.25 4.25 0 1 0 -8.5 0Z",
-            "role": "out",
-            "only": "nosolid"
-          },
-          { "d": "M12 2.75L12 7.75M15.75 14.25L20 16.75", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z",
+          "role": "hole"
+        },
+        {
+          "d": "M12 2.5V8",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15.4 14.1l4.8 2.8",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 12A9.5 9.5 0 0 0 21.5 12A9.5 9.5 0 0 0 2.5 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 12A4 4 0 0 0 16 12A4 4 0 0 0 8 12Z",
+          "role": "hole"
+        },
+        {
+          "d": "M12 2.5L12 8",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15.4 14.1L20.2 16.9",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

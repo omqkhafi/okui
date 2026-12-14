@@ -5,7 +5,7 @@ import { Loader } from "@/components/okui/loader";
 // has no role and no label, and nothing is said twice. `size="sm"` matches the 16 px icon.
 export default function LoaderButtonExample() {
   return (
-    <Button variant="outline" disabled>
+    <Button variant="secondary" disabled>
       <Loader size="sm" aria-hidden="true" data-icon="inline-start" />
       Saving
     </Button>

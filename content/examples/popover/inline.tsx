@@ -25,7 +25,7 @@ export default function PopoverInlineExample() {
               </PopoverDescription>
             </PopoverHeader>
             <PopoverFooter>
-              <PopoverClose render={<Button variant="outline" size="sm" />}>Close</PopoverClose>
+              <PopoverClose render={<Button variant="secondary" size="sm" />}>Close</PopoverClose>
             </PopoverFooter>
           </PopoverContent>
           <PopoverTrigger render={<Button />}>Feedback</PopoverTrigger>

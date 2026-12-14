@@ -3,33 +3,43 @@
   "category": "devices",
   "subcategory": "telecom-smart-home",
   "tags": { "en": ["signal", "low"], "ar": ["إشارة", "منخفض"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M5 20v-3", "role": "out" },
-          { "d": "M9.67 20h.01M14.33 20h.01M19 20h.01", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M5 20v-3", "role": "out" },
-          { "d": "M9.67 20h.01M14.33 20h.01M19 20h.01", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M5 20v-3", "role": "out" },
-          { "d": "M9.67 20h.01M14.33 20h.01M19 20h.01", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M21 19L18 19",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M14 19L11 19",
+          "role": "out"
+        },
+        {
+          "d": "M7 17L7 16C7 15.057 7 14.586 6.707 14.293C6.414 14 5.943 14 5 14C4.057 14 3.586 14 3.293 14.293C3 14.586 3 15.057 3 16L3 17C3 17.943 3 18.414 3.293 18.707C3.586 19 4.057 19 5 19C5.943 19 6.414 19 6.707 18.707C7 18.414 7 17.943 7 17Z",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M21 19L18 19",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M14 19L11 19",
+          "role": "out"
+        },
+        {
+          "d": "M7 17L7 16C7 15.057 7 14.586 6.707 14.293C6.414 14 5.943 14 5 14C4.057 14 3.586 14 3.293 14.293C3 14.586 3 15.057 3 16L3 17C3 17.943 3 18.414 3.293 18.707C3.586 19 4.057 19 5 19C5.943 19 6.414 19 6.707 18.707C7 18.414 7 17.943 7 17Z",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

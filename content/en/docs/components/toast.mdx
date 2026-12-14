@@ -20,6 +20,8 @@ related:
 A Toast tells someone that something happened, such as a saved change or a sent message, and goes away on its own. It can offer one action, such as Undo, it stacks with the toasts before it, and a screen reader hears it without focus leaving what the person was doing.
 
 - **It is for a result, not a question.** Use it for what already happened. A choice that must be answered belongs in a dialog, and something that stays on the page belongs in the page.
+- **Show it in place when the person can see it there.** A row that arrives, a count that moves, a button's own state or a message by a field is already the feedback; a toast would say it twice.
+- **Toast it when they cannot.** The result is off the screen, leaves the view or finishes later (signed in, link emailed, saved to the server, copied, archived), or it offers Undo. An error the person has to fix stays next to what needs fixing.
 - **Keep it short.** A title, and a sentence of description at most. A toast that has to stay available uses `duration: Infinity`, and a toast that must not be closed by accident uses `dismissible: false`.
 - **Place one `Toaster` near the root.** Then call `toast()` from anywhere: a component, a fetch helper, a store.
 
@@ -228,7 +230,7 @@ Each toaster is its own queue. Two regions, each with its own toaster, do not mi
 
 ## Shape presets {/* #shape */}
 
-A toast follows `--ok-radius-surface`, so `data-ok-shape` on the page or on a container changes it with the cards: square under `sharp`, `radius-lg` under `rounded`, and `radius-2xl` under `pill`. The region renders in place, so the container reaches it.
+A toast follows `--ok-radius-surface`, so `data-ok-shape` on the page or on a container changes it with the cards: square under `sharp`, and `radius-lg` under `rounded`, up to 1rem. The region renders in place, so the container reaches it.
 
 <ComponentPreview name="toast/shape" />
 

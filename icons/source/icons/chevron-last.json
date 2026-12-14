@@ -3,33 +3,35 @@
   "category": "arrows",
   "subcategory": "arrows",
   "tags": { "en": ["chevron", "last"], "ar": ["سهم زاوية", "آخر"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M17.5 6L17.5 18", "role": "out", "sec": true },
-          { "d": "M7.5 6L13.5 12L7.5 18", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M17.5 6L17.5 18", "role": "out", "sec": true },
-          { "d": "M7.5 6L13.5 12L7.5 18", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M17.5 6L17.5 18", "role": "out", "sec": true },
-          { "d": "M7.5 6L13.5 12L7.5 18", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M17 6L17 18",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M7 18C7 18 13 13.581 13 12C13 10.419 7 6 7 6",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M17 6L17 18",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M7 18L13 12L7 6",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

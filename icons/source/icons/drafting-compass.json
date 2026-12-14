@@ -3,33 +3,67 @@
   "category": "education",
   "subcategory": "training-e-learning",
   "tags": { "en": ["drafting", "compass"], "ar": ["رسم هندسي", "بوصلة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M11 6.75L6 20M13 6.75L18 20", "role": "out" },
-          { "d": "M5 15.5c4.5 2.5 9.5 2.5 14 0", "role": "out", "sec": true },
-          { "d": "M10 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "shape", "b1": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M11 6.75L6 20M13 6.75L18 20", "role": "out" },
-          { "d": "M5 15.5c4.5 2.5 9.5 2.5 14 0", "role": "out", "sec": true },
-          { "d": "M10 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "shape", "b1": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M11 6.75L6 20M13 6.75L18 20", "role": "out" },
-          { "d": "M5 15.5c4.5 2.5 9.5 2.5 14 0", "role": "out", "sec": true },
-          { "d": "M10 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "shape", "b1": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M14 9.5L18.998 22",
+          "role": "out"
+        },
+        {
+          "d": "M10 9.5L5 22",
+          "role": "out"
+        },
+        {
+          "d": "M12 4L12 2",
+          "role": "out"
+        },
+        {
+          "d": "M9 7A3 3 0 0 0 15 7A3 3 0 0 0 9 7Z",
+          "role": "out"
+        },
+        {
+          "d": "M12 14L12 18",
+          "role": "out"
+        },
+        {
+          "d": "M4 16L20 16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M14 9.5L19 22",
+          "role": "out"
+        },
+        {
+          "d": "M10 9.5L5 22",
+          "role": "out"
+        },
+        {
+          "d": "M12 4L12 2",
+          "role": "out"
+        },
+        {
+          "d": "M9 7A3 3 0 0 0 15 7A3 3 0 0 0 9 7Z",
+          "role": "out"
+        },
+        {
+          "d": "M12 14L12 18",
+          "role": "out"
+        },
+        {
+          "d": "M4 16L20 16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

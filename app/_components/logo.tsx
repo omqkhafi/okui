@@ -29,3 +29,14 @@ export function Logo({ className, ...props }: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+/** The wordmark's shapes under an id, for a drawing that shows them through `<use>`. */
+export function LogoShapes({ id }: { id: string }) {
+  return (
+    <g id={id}>
+      {PATHS.map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </g>
+  );
+}

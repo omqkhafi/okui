@@ -7,7 +7,7 @@ export default function SeparatorLabelExample() {
     <div className="flex w-full max-w-sm flex-col gap-3">
       <Button>الدخول بمفتاح المرور</Button>
       <Separator label="أو" />
-      <Button variant="outline">أرسل لي رابطًا بالبريد</Button>
+      <Button variant="secondary">أرسل لي رابطًا بالبريد</Button>
     </div>
   );
 }

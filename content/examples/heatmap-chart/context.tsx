@@ -63,7 +63,7 @@ export default function HeatmapChartContextExample() {
             in {year}
           </p>
           <ToggleGroup
-            variant="outline"
+            variant="soft"
             spacing={0}
             aria-label="Year"
             value={[year]}

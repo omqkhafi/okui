@@ -16,7 +16,7 @@ function Demo({ label, lives }: { label: string; lives: number }) {
   }, [shown, lives]);
   return (
     <div className="flex items-center gap-3">
-      <Button size="sm" variant="outline" onClick={() => setShown(true)}>
+      <Button size="sm" variant="secondary" onClick={() => setShown(true)}>
         {label}
       </Button>
       <span className="inline-flex size-6 items-center justify-center">

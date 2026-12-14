@@ -28,7 +28,7 @@ export default function SkeletonContextProfileExample() {
     <div className="flex w-full max-w-md flex-col gap-3">
       <Button
         size="sm"
-        variant="outline"
+        variant="secondary"
         className="self-start"
         disabled={loading}
         onClick={() => setLoading(true)}

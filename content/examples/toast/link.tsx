@@ -10,7 +10,7 @@ export default function ToastLinkExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast("Invoice sent", {
             description: "Hollis Grant · $240.00",

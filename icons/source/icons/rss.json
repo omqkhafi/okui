@@ -3,45 +3,55 @@
   "category": "commerce",
   "subcategory": "marketing-social",
   "tags": { "en": ["rss"], "ar": ["خلاصات"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4.500 11a8.500 8.500 0 0 1 8.500 8.500", "role": "out", "sec": true },
-          { "d": "M4.500 4.500a15 15 0 0 1 15 15", "role": "out" },
-          {
-            "d": "M4 18.25a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
-            "role": "shape",
-            "b1": true
-          }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4.500 11a8.500 8.500 0 0 1 8.500 8.500", "role": "out", "sec": true },
-          { "d": "M4.500 4.500a15 15 0 0 1 15 15", "role": "out" },
-          {
-            "d": "M4 18.25a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
-            "role": "shape",
-            "b1": true
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4.500 11a8.500 8.500 0 0 1 8.500 8.500", "role": "out", "sec": true },
-          { "d": "M4.500 4.500a15 15 0 0 1 15 15", "role": "out" },
-          {
-            "d": "M4 18.25a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
-            "role": "shape",
-            "b1": true
-          }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M19.5 19.5C19.5 11.216 12.784 4.5 4.5 4.5",
+          "role": "out"
+        },
+        {
+          "d": "M12.5 19.5C12.5 15.082 8.918 11.5 4.5 11.5",
+          "role": "out"
+        },
+        {
+          "d": "M5.125 19h.01",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "dot": true
+        },
+        {
+          "d": "M5 19h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M19.5 19.5C19.5 11.216 12.784 4.5 4.5 4.5",
+          "role": "out"
+        },
+        {
+          "d": "M12.5 19.5C12.5 15.082 8.918 11.5 4.5 11.5",
+          "role": "out"
+        },
+        {
+          "d": "M5.125 19h.01",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "dot": true
+        },
+        {
+          "d": "M5 19h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    }
   }
 }

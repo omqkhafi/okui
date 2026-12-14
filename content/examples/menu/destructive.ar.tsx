@@ -24,7 +24,7 @@ export default function MenuDestructiveExample() {
     <Menu
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>المشروع</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>المشروع</MenuTrigger>
       <MenuContent>
         <MenuItem value="rename">
           <MenuItemIcon>

@@ -3,44 +3,42 @@
   "category": "industry",
   "subcategory": "manufacturing",
   "tags": { "en": ["caliper"], "ar": ["قدمة قياس"] },
-  "status": "review",
-  "note": "reads poorly",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M3.5 5h17a0.5 0.5 0 0 1 0.5 0.5v2.5a0.5 0.5 0 0 1 -0.5 0.5h-17a0.5 0.5 0 0 1 -0.5 -0.5v-2.5a0.5 0.5 0 0 1 0.5 -0.5Z",
-            "role": "shape"
-          },
-          { "d": "M8.5 5v1.5M11 5v1.5M13.5 5v1.5M16 5v1.5M18.5 5v1.5", "role": "in" },
-          { "d": "M3 8.5L6.5 8.5L6.5 18L3 14Z", "role": "shape" },
-          { "d": "M10 8.5L13.5 8.5L13.5 14L10 18Z", "role": "shape", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M3.23 5h17.54a0.23 0.23 0 0 1 0.23 0.23v3.04a0.23 0.23 0 0 1 -0.23 0.23h-17.54a0.23 0.23 0 0 1 -0.23 -0.23v-3.04a0.23 0.23 0 0 1 0.23 -0.23Z",
-            "role": "shape"
-          },
-          { "d": "M8.5 5v1.5M11 5v1.5M13.5 5v1.5M16 5v1.5M18.5 5v1.5", "role": "in" },
-          { "d": "M3 8.5L6.5 8.5L6.5 18L3 14Z", "role": "shape" },
-          { "d": "M10 8.5L13.5 8.5L13.5 14L10 18Z", "role": "shape", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3 5h18v3.5h-18Z", "role": "shape" },
-          { "d": "M8.5 5v1.5M11 5v1.5M13.5 5v1.5M16 5v1.5M18.5 5v1.5", "role": "in" },
-          { "d": "M3 8.5L6.5 8.5L6.5 18L3 14Z", "role": "shape" },
-          { "d": "M10 8.5L13.5 8.5L13.5 14L10 18Z", "role": "shape", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 4.5H20A1 1 0 0 1 21 5.5V7A1 1 0 0 1 20 8H4A1 1 0 0 1 3 7V5.5A1 1 0 0 1 4 4.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M5 8v12l3-3V8",
+          "role": "out"
+        },
+        {
+          "d": "M13 8v9l3 3V8",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 4.5L21 4.5L21 8L3 8L3 4.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M5 8L5 20L8 17L8 8",
+          "role": "out"
+        },
+        {
+          "d": "M13 8L13 17L16 20L16 8",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }

@@ -2,7 +2,9 @@
 
 The icon set is drawn once per family and derived into five styles by rule. This file is the contract for anyone who draws, changes or renders an icon.
 
-- **Families (3):** `rounded`, `standard`, `sharp`. A family is a separate drawing of the same icon.
+**The set is being redrawn batch by batch.** A redrawn icon is a _sketch_ (section 8): two families, `rounded` and `sharp`, with other roles and keylines. Sections 1 to 4 and 7 describe the icons that are not redrawn yet, drawn as _parts_.
+
+- **Families (2):** `rounded`, `sharp`. A family is a separate drawing of the same icon.
 - **Styles (5):** `stroke`, `twotone`, `duotone`, `solid`, `bulk`. A style is never drawn; it is derived from the family drawing.
 - **Controls every icon must survive:** size, stroke width, color.
 
@@ -13,15 +15,15 @@ The icon set is drawn once per family and derived into five styles by rule. This
 | Grid                 | 24 × 24, `viewBox="0 0 24 24"`                                                                                                                        |
 | Stroke               | 1.5 by default, centered on the path, never outlined in the source                                                                                    |
 | Live area            | bodies sit inside 2.75 – 21.25; nothing, curves included, leaves 1.75 – 22.25                                                                         |
-| Caps and joins       | `rounded`, `standard`: round caps, round joins. `sharp`: square caps, miter joins                                                                     |
-| Corner radius        | each corner is drawn with a base radius × family factor: `rounded` 1.0, `standard` 0.45, `sharp` 0                                                    |
-| Large square or tile | radius 5 (`rounded`), 2.5 (`standard`), 0 (`sharp`)                                                                                                   |
+| Caps and joins       | `rounded`: round caps, round joins. `sharp`: square caps, miter joins                                                                                 |
+| Corner radius        | each corner is drawn with a base radius × family factor: `rounded` 1.0, `sharp` 0                                                                     |
+| Large square or tile | radius 5 (`rounded`), 0 (`sharp`)                                                                                                                     |
 | Straight lines       | every coordinate of a straight segment is a multiple of 0.25                                                                                          |
 | Keyline sizes (path) | circle 18.5, square 16.5, portrait 14.5 × 18.5, landscape 18.5 × 14.5. The square is smaller than the circle on purpose: equal weight, not equal size |
 | Dots                 | a zero-length segment (`h.01`), so the dot's diameter follows the stroke                                                                              |
 | Detail               | leave at least one stroke width (1.5) of air between parallel strokes; an icon that needs less is too detailed for the grid                           |
 
-The three families share proportions, sizes and positions. Only corners, caps and joins change. If a shape cannot work with square caps (open curves that must meet, letters), redraw it for `sharp` instead of reusing the round path.
+The two families share proportions, sizes and positions. Only corners, caps and joins change. If a shape cannot work with square caps (open curves that must meet, letters), redraw it for `sharp` instead of reusing the round path.
 
 ## 2. Source format
 
@@ -41,7 +43,6 @@ One file per icon: `source/icons/<name>.json`.
   "note": "...", // only on icons waiting for a redraw
   "families": {
     "rounded": [/* parts */],
-    "standard": [/* parts */],
     "sharp": [/* parts */],
   },
   "override": { "rounded": { "solid": "<path data>" } }, // rare: a style drawn by hand
@@ -112,21 +113,21 @@ Rules for `line` (the generator applies them; follow them when you write one by 
 
 Whenever a layer is drawn only as a line (everything in Stroke and Twotone, the outline in Duotone, `out` and `cross` in Solid, the strokes in Bulk, line-only icons), its `line` path is used when it has one. Whenever it is filled, `d` is used and the part's `cut` circle masks the fill. The `cut` circle grows and shrinks with the stroke: `r + (w − 1.5) / 2`.
 
-`reference/render.mjs` is these rules as code. `reference/golden.json` holds a hash of its output for every icon, family and style at stroke 1.5; any other implementation must produce the same markup.
+`reference/render.mjs` is these rules as code (it draws parts, not sketches). `reference/golden.json` holds a hash of its output for every icon, family and style at stroke 1.5; any other implementation must produce the same markup.
 
 ## 4. Derived icons
 
 Derived icons are composed from a base and a modifier. Draw the base once; never redraw it per variant.
 
-| Pattern                              | Rule                                                                                                                                                                                                                                                                                                                              |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<base>-<modifier>` inside           | For bodies with free space (home, file, folder, calendar, message, shield, cloud, clipboard, bookmark, location, monitor, package, ticket). The modifier is an `in` layer (or a `hole` for heart, star, play, dot) centered in the body's free area, half-size 2.25 – 3.                                                          |
-| `<base>-<modifier>` corner           | For everything else. The base is scaled to 80 % toward the top-left (2, 2), cut by a circle at (18, 18) with radius 5.5, and the modifier is drawn at (18, 18) with half-size 2.9.                                                                                                                                                |
-| `user-<modifier>`                    | The small user (head at 9.5, 7.5) with the modifier at (19, 11).                                                                                                                                                                                                                                                                  |
-| `<symbol>-circle`, `<symbol>-square` | The symbol at the center with half-size 3.4 inside the circle (r 9.25) or the square (3.75 – 20.25).                                                                                                                                                                                                                              |
-| `<base>-off`                         | The base unchanged plus one `cross` layer from (4, 3.5) to (20, 20.5).                                                                                                                                                                                                                                                            |
-| `ai-<base>`                          | The base scaled to 86 % toward the bottom-left (2, 22), cut by a circle, and the four-point AI mark in the top-right: center (18.5, 5.5), radius 3.75 `rounded`, 3.6 `standard`; (18.25, 5.75), 3.1 `sharp`. Cut radius is the mark radius + 2.1. When the base needs the top-right corner, mirror the placement to the top-left. |
-| `file-<ext>`                         | The top of an open page (down to y 11.5) and, under it with no box, the extension in the shared alphabet between y 15 and 21: two or three characters only. A longer name gets a symbol instead (`file-html` is `</>`, `file-json` is `{ }`).                                                                                     |
+| Pattern                              | Rule                                                                                                                                                                                                                                                                                                              |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<base>-<modifier>` inside           | For bodies with free space (home, file, folder, calendar, message, shield, cloud, clipboard, bookmark, location, monitor, package, ticket). The modifier is an `in` layer (or a `hole` for heart, star, play, dot) centered in the body's free area, half-size 2.25 – 3.                                          |
+| `<base>-<modifier>` corner           | For everything else. The base is scaled to 80 % toward the top-left (2, 2), cut by a circle at (18, 18) with radius 5.5, and the modifier is drawn at (18, 18) with half-size 2.9.                                                                                                                                |
+| `user-<modifier>`                    | The small user (head at 9.5, 7.5) with the modifier at (19, 11).                                                                                                                                                                                                                                                  |
+| `<symbol>-circle`, `<symbol>-square` | The symbol at the center with half-size 3.4 inside the circle (r 9.25) or the square (3.75 – 20.25).                                                                                                                                                                                                              |
+| `<base>-off`                         | The base unchanged plus one `cross` layer from (4, 3.5) to (20, 20.5).                                                                                                                                                                                                                                            |
+| `ai-<base>`                          | The base scaled to 86 % toward the bottom-left (2, 22), cut by a circle, and the four-point AI mark in the top-right: center (18.5, 5.5), radius 3.75 `rounded`; (18.25, 5.75), 3.1 `sharp`. Cut radius is the mark radius + 2.1. When the base needs the top-right corner, mirror the placement to the top-left. |
+| `file-<ext>`                         | The top of an open page (down to y 11.5) and, under it with no box, the extension in the shared alphabet between y 15 and 21: two or three characters only. A longer name gets a symbol instead (`file-html` is `</>`, `file-json` is `{ }`).                                                                     |
 
 The modifier vocabulary is fixed: `add`, `minus`, `check`, `close`, `search`, `lock`, `edit`, `heart`, `star`, `alert`, `question`, `clock`, `up`, `down`, `settings`, `user`, `off`, plus `dot`, `code`, `play` where they make sense. Add a new modifier to the vocabulary before using it on one icon.
 
@@ -156,7 +157,7 @@ Every letter and digit inside an icon comes from one alphabet, `icons/reference/
 
 ## 6. Acceptance checklist
 
-An icon is accepted when all of this holds in all three families:
+An icon is accepted when all of this holds in both families:
 
 1. **Styles:** it reads in all five styles; in Bulk the important part is the solid one; in Solid no detail closes up.
 2. **Stroke:** it reads at stroke 1, 1.5 and 2. Stroke 2.5 may lose detail but must not turn into a blob.
@@ -175,10 +176,40 @@ Known results on the current set (measured on a 26-icon sample, both `rounded` a
 ## 7. Adding or changing an icon
 
 1. Pick the subcategory and the name (section 5). Check the name is free.
-2. If it is a variant of an existing icon, compose it (section 4). Otherwise draw `rounded` on the grid first, then derive `standard` and `sharp` by changing corners, caps and joins only.
+2. If it is a variant of an existing icon, compose it (section 4). Otherwise draw `rounded` on the grid first, then derive `sharp` by changing corners, caps and joins only.
 3. Assign roles and flags (section 2). Start with `shape` for bodies, `in` for lines on them, `out` for lines beside them.
-4. Write `source/icons/<name>.json` with the three families and add the name to its subcategory in `source/categories.json`.
+4. Write `source/icons/<name>.json` with both families and add the name to its subcategory in `source/categories.json`.
 5. Render the five styles and run the checklist (section 6) at strokes 1, 1.5, 2 and sizes 16, 24.
 6. Regenerate `reference/golden.json` in the same change. A golden that changes for an icon you did not touch is a bug.
 
 Changing an existing icon follows steps 3 to 6. Remove `status` and `note` when a reviewed icon is fixed.
+
+## 8. Sketches (the redraw)
+
+A family of a redrawn icon is `{ "layers": [...] }`: the stroke drawing, split into paths, each with a role. The rules as code are `renderSketch` in `registry/okui/lib/icon-render.ts`, and `golden.json` holds its output.
+
+**Keylines.** Content inside 2 – 22; circle diameter 20; square 19 (2.5 – 21.5). `sharp` is a redraw with butt ends and miter joins (limit 4): true circles stay circles, organic outlines keep their curves and only their vertices become sharp.
+
+| Role     | What it is                                     | Solid                           | Bulk                       |
+| -------- | ---------------------------------------------- | ------------------------------- | -------------------------- |
+| `shape`  | the closed mass of the icon                    | filled                          | 40 %, or 100 % with `b1`   |
+| `out`    | a frame you look through, a free line, a badge | line at 4/3 of the stroke       | the same; 40 % with `fade` |
+| `in`     | a mark on a body                               | cut out, 7/6 of the stroke      | dark line, 7/6             |
+| `hole`   | a closed inner shape                           | cut out                         | filled                     |
+| `gap`    | a divider across a body (`wide` for a stripe)  | cut out, 1.5 (2)                | the same                   |
+| `region` | the area a line encloses with the body (`rd`)  | cut out, set in by 1.25         | dark, unless `white`       |
+| `mix`    | a line that starts on a body and leaves it     | light on the body, dark outside | dark                       |
+
+| Flag             | Meaning                                                               |
+| ---------------- | --------------------------------------------------------------------- |
+| `sec`, `halfsec` | faded in Twotone: these paths, or the second half of an outline       |
+| `duo`, `duoCut`  | takes the 40 % fill of Duotone; an area that fill leaves empty        |
+| `b1`, `b1clip`   | a body, or an area of one, that stays solid in Bulk                   |
+| `halo`, `slash`  | cuts a margin out of the bodies under it; the "off" line              |
+| `anti`           | an "off" line on the other diagonal, for a body that lies along it    |
+| `solid`, `clip`  | a closed path for the filled styles; cuts the filled path to a frame  |
+| `thin`, `dot`    | an `out` line that is not heavier; a mark that stays round in `sharp` |
+| `e`, `free`      | how far a region is set in; not set in from the body                  |
+| `styles`         | `"line"` or `"fill"`: drawn only in those styles                      |
+
+The secondary tone and the Duotone fill are both 40 %. Check a sketch at strokes 1, 1.5 and 2 and at 16 and 24 px, as in section 6.

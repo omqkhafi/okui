@@ -14,7 +14,7 @@ export default function ToastActionExample() {
   return (
     <div className="flex flex-col items-start gap-3">
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast("Message archived", {
             action: { label: "Undo", onAction: () => toast.success("Message restored") },

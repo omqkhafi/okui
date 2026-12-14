@@ -4,47 +4,69 @@
   "subcategory": "telecom-smart-home",
   "tags": { "en": ["fiber", "optic"], "ar": ["ألياف", "بصري"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M3 21 10 14", "role": "out" },
-          {
-            "d": "M10 14 12 4.5M10 14l6.25-7.5M10 14l9.5-3.25M10 14l9.25 2",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M12 4.5h.01M16.25 6.500h.01M19.500 10.750h.01M19.250 16h.01", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M3 21 10 14", "role": "out" },
-          {
-            "d": "M10 14 12 4.5M10 14l6.25-7.5M10 14l9.5-3.25M10 14l9.25 2",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M12 4.5h.01M16.25 6.500h.01M19.500 10.750h.01M19.250 16h.01", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3 21 10 14", "role": "out" },
-          {
-            "d": "M10 14 12 4.5M10 14l6.25-7.5M10 14l9.5-3.25M10 14l9.25 2",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M12 4.5h.01M16.25 6.500h.01M19.500 10.750h.01M19.250 16h.01", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 21.5V4.5",
+          "role": "out"
+        },
+        {
+          "d": "M12 14c0-4-3.5-5-5-8.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 14c0-4 3.5-5 5-8.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6.5 3.5h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M12 2.5h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M17.5 3.5h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 21.5L12 4.5",
+          "role": "out"
+        },
+        {
+          "d": "M7 5.5L12 14L17 5.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6.5 3.5h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M12 2.5h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M17.5 3.5h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    }
   }
 }

@@ -142,7 +142,7 @@ type ExpandingSearchProps = {
   /** Highlights the first result as you type, so Enter chooses it. On unless `onSearch` is given. */
   autoHighlight?: boolean;
   size?: ExpandingSearchSize;
-  /** `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: FieldVariant;
   /** Shows the soft focus halo while the field has the keyboard focus. Off by default. */
   focusRing?: boolean;
@@ -741,7 +741,6 @@ function ExpandingSearch({
                       ref={button}
                       type="button"
                       variant="ghost"
-                      look={variant}
                       size={look.button}
                       disabled={disabled}
                       aria-label={label}

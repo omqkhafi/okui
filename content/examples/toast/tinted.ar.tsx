@@ -11,16 +11,16 @@ export default function ToastTintedExample() {
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => toast.success("حُفظت التغييرات")}>
+        <Button variant="secondary" onClick={() => toast.success("حُفظت التغييرات")}>
           نجاح
         </Button>
-        <Button variant="outline" onClick={() => toast.info("يتوفر إصدار جديد")}>
+        <Button variant="secondary" onClick={() => toast.info("يتوفر إصدار جديد")}>
           معلومة
         </Button>
-        <Button variant="outline" onClick={() => toast.warning("المساحة على وشك الامتلاء")}>
+        <Button variant="secondary" onClick={() => toast.warning("المساحة على وشك الامتلاء")}>
           تحذير
         </Button>
-        <Button variant="outline" onClick={() => toast.error("تعذّر حفظ التغييرات")}>
+        <Button variant="secondary" onClick={() => toast.error("تعذّر حفظ التغييرات")}>
           خطأ
         </Button>
       </div>

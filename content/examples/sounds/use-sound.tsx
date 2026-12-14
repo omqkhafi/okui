@@ -9,7 +9,7 @@ function CopyLink() {
   const play = useSound("copy");
   return (
     <Button
-      variant="outline"
+      variant="secondary"
       onClick={() => {
         void navigator.clipboard?.writeText("https://acme.app/invite/x7k2");
         play();

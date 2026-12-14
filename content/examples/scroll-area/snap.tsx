@@ -8,7 +8,6 @@ export default function ScrollAreaSnapExample() {
   return (
     <ScrollArea
       orientation="horizontal"
-      type="auto"
       snap="x mandatory"
       label="Templates"
       className="w-96 max-w-full"
@@ -17,7 +16,7 @@ export default function ScrollAreaSnapExample() {
         {templates.map((name) => (
           <li
             key={name}
-            className="flex h-24 w-40 shrink-0 snap-start items-end rounded-(--ok-radius-surface) border border-border bg-secondary p-3 text-sm font-medium"
+            className="flex h-24 w-40 shrink-0 snap-start items-end rounded-(--ok-radius-surface) bg-secondary p-3 text-sm font-medium"
           >
             {name}
           </li>

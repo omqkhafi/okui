@@ -3,45 +3,51 @@
   "category": "navigation",
   "subcategory": "status-feedback",
   "tags": { "en": ["info", "circle"], "ar": ["معلومات", "دائرة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M12 11v5.5", "role": "in" },
-          { "d": "M12 7.75h.01", "role": "in" }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M12 11v5.5", "role": "in" },
-          { "d": "M12 7.75h.01", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M12 11v5.5", "role": "in" },
-          { "d": "M12 7.75h.01", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2 12A10 10 0 0 0 22 12A10 10 0 0 0 2 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 16L12 12",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12.125 8.25L12 8.25",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12.25 8.25C12.25 8.112 12.138 8 12 8C11.862 8 11.75 8.112 11.75 8.25C11.75 8.388 11.862 8.5 12 8.5C12.138 8.5 12.25 8.388 12.25 8.25Z",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2 12A10 10 0 0 0 22 12A10 10 0 0 0 2 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 16.5L12 11",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 7.75h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        }
+      ]
+    }
   }
 }

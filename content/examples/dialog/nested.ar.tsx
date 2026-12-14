@@ -16,14 +16,14 @@ import {
 export default function DialogNestedExample() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>الحساب</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>الحساب</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>الحساب</DialogTitle>
           <DialogDescription>أدِر طريقة تسجيل دخولك.</DialogDescription>
         </DialogHeader>
         <Dialog>
-          <DialogTrigger render={<Button variant="outline" className="self-start" />}>
+          <DialogTrigger render={<Button variant="secondary" className="self-start" />}>
             تغيير كلمة المرور
           </DialogTrigger>
           <DialogContent size="sm">
@@ -36,7 +36,7 @@ export default function DialogNestedExample() {
               <Input fullWidth type="password" />
             </Field>
             <DialogFooter>
-              <DialogClose render={<Button variant="outline" />}>إلغاء</DialogClose>
+              <DialogClose render={<Button variant="secondary" />}>إلغاء</DialogClose>
               <DialogClose render={<Button />}>تحديث</DialogClose>
             </DialogFooter>
           </DialogContent>

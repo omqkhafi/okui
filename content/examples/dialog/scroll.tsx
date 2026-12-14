@@ -24,7 +24,7 @@ const terms = [
 export default function DialogScrollExample() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>Terms of service</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>Terms of service</DialogTrigger>
       <DialogContent initialFocus="content">
         <DialogHeader>
           <DialogTitle>Terms of service</DialogTitle>
@@ -36,7 +36,7 @@ export default function DialogScrollExample() {
           ))}
         </DialogBody>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Decline</DialogClose>
+          <DialogClose render={<Button variant="secondary" />}>Decline</DialogClose>
           <DialogClose render={<Button />} value="accepted">
             Accept
           </DialogClose>

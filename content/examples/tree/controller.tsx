@@ -39,15 +39,15 @@ export default function TreeControllerExample() {
   return (
     <div className="flex w-72 max-w-full flex-col gap-3">
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline" onClick={() => settings.expandAll()}>
+        <Button size="sm" variant="secondary" onClick={() => settings.expandAll()}>
           Expand all
         </Button>
-        <Button size="sm" variant="outline" onClick={() => settings.collapseAll()}>
+        <Button size="sm" variant="secondary" onClick={() => settings.collapseAll()}>
           Collapse all
         </Button>
         <Button
           size="sm"
-          variant="outline"
+          variant="secondary"
           onClick={() => {
             settings.setValue("two-factor");
             settings.reveal("two-factor");

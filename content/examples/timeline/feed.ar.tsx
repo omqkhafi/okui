@@ -76,7 +76,7 @@ export default function TimelineFeedExample() {
         ))}
       </Timeline>
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         className="self-start"
         disabled={busy || count >= updates.length}

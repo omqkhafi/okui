@@ -24,7 +24,7 @@ export default function PopoverFormExample() {
   const [open, setOpen] = React.useState(false);
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger render={<Button variant="outline" />}>تعديل الملف الشخصي</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>تعديل الملف الشخصي</PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>تعديل الملف الشخصي</PopoverTitle>
@@ -43,7 +43,7 @@ export default function PopoverFormExample() {
             <Input fullWidth required defaultValue="هلال الحربي" />
           </Field>
           <PopoverFooter>
-            <PopoverClose render={<Button variant="outline" size="sm" />}>إلغاء</PopoverClose>
+            <PopoverClose render={<Button variant="secondary" size="sm" />}>إلغاء</PopoverClose>
             <Button type="submit" size="sm">
               حفظ
             </Button>

@@ -26,7 +26,7 @@ export default function ScrollAreaStickToEndExample() {
         scrollToEndButton
         label="المحادثة"
         viewportProps={{ role: "log" }}
-        bordered
+        surface
         className="h-64"
       >
         <ul className="flex flex-col gap-2 p-3">
@@ -41,7 +41,7 @@ export default function ScrollAreaStickToEndExample() {
         </ul>
       </ScrollArea>
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         onClick={() =>
           setMessages((current) => [...current, replies[current.length % replies.length]!])

@@ -34,7 +34,7 @@ export default function RichTextEditorFormatsExample() {
           <SegmentedItem value="json">JSON</SegmentedItem>
         </Segmented>
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           disabled={!value}
           onClick={() => void navigator.clipboard.writeText(shown)}

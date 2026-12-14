@@ -68,6 +68,8 @@
     --ok-ring-color: var(--ring, currentColor);
     --ok-icon-stroke: 1.5;
     --ok-hover-overlay: color-mix(in oklab, currentColor 8%, transparent);
+    /* A press is a deeper wash than a hover, so a control reads as gone in without a shadow. */
+    --ok-press-overlay: color-mix(in oklab, currentColor 16%, transparent);
     --ok-ripple-opacity: 0.14;
     /* The red text of a destructive button is already close to the 4.5:1 line on its tint, so its
        ripple is lighter than the rest. */
@@ -115,6 +117,9 @@
        drop shadow does the work. */
     --ok-lit-glow: white;
     --ok-lit-top-a: 30%;
+    /* The hover wash of a control with a pale fill, which a full wash turns grey on a light page. */
+    --ok-hover-quiet: color-mix(in oklab, currentColor 3%, transparent);
+    --ok-press-quiet: color-mix(in oklab, currentColor 10%, transparent);
     /* How far a soft field's fill lifts toward the light while it has the keyboard focus. */
     --ok-lift-a: 60%;
     /* 0 on a light page and 1 on a dark one, for a part that mixes a color by mode. */
@@ -126,18 +131,20 @@
     --ok-radius: var(--radius-lg, 0.5rem);
     --ok-radius-full: 9999px;
     --ok-radius-control: var(--ok-radius);
-    --ok-radius-surface: var(--ok-radius);
+    --ok-radius-surface: min(var(--ok-radius), 1rem);
     --ok-radius-badge: var(--ok-radius-full);
     --ok-radius-avatar: var(--ok-radius-full);
-    --ok-radius-check: calc(var(--ok-radius) / 3);
-    /* The control radius scales with the control, so a 24px control is not as round as a 36px one
-       would be at the same number, and a card is rounder than a tooltip. */
-    --ok-radius-control-xs: calc(var(--ok-radius) * 0.75);
-    --ok-radius-control-sm: calc(var(--ok-radius) * 0.875);
-    --ok-radius-control-lg: calc(var(--ok-radius) * 1.25);
-    --ok-radius-control-xl: calc(var(--ok-radius) * 1.5);
-    --ok-radius-control-2xl: calc(var(--ok-radius) * 1.75);
-    --ok-radius-surface-lg: calc(var(--ok-radius) * 1.5);
+    --ok-radius-check: min(calc(var(--ok-radius) / 3), 0.375rem);
+    /* Every size of a control has the one radius, so a small button and a large one are the same
+       shape. The names by size stay, for a project that wants one size apart. A card is rounder.
+       Surfaces and check marks stop growing, so at the largest radius a button is fully round
+       while a card stays a card. */
+    --ok-radius-control-xs: var(--ok-radius-control);
+    --ok-radius-control-sm: var(--ok-radius-control);
+    --ok-radius-control-lg: var(--ok-radius-control);
+    --ok-radius-control-xl: var(--ok-radius-control);
+    --ok-radius-control-2xl: var(--ok-radius-control);
+    --ok-radius-surface-lg: min(calc(var(--ok-radius) * 1.5), 1.5rem);
 
     --ok-font-sans:
       "Estedad", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
@@ -155,6 +162,9 @@
     --ok-shadow-k: 2.4;
     --ok-lit-glow: var(--foreground, white);
     --ok-lit-top-a: 16%;
+    --ok-hover-quiet: color-mix(in oklab, currentColor 8%, transparent);
+    /* On a dark page the press of a pale fill steps back from its hover instead of going past it. */
+    --ok-press-quiet: color-mix(in oklab, currentColor 4%, transparent);
     --ok-lift-a: 7%;
     --ok-dark: 1;
   }
@@ -184,6 +194,9 @@
     --ok-shadow-k: 1;
     --ok-lit-glow: white;
     --ok-lit-top-a: 30%;
+    /* The hover wash of a control with a pale fill, which a full wash turns grey on a light page. */
+    --ok-hover-quiet: color-mix(in oklab, currentColor 3%, transparent);
+    --ok-press-quiet: color-mix(in oklab, currentColor 10%, transparent);
     --ok-lift-a: 60%;
     --ok-dark: 0;
   }
@@ -265,6 +278,12 @@
       color-mix(in oklab, var(--ok-lit-glow) calc(var(--ok-lit-top-a) * 0.6), transparent);
   }
 
+  /* While the pointer is what moves the focus (use-field-look.tsx), a clicked text field shows its
+     deeper fill and no line around it. Tab puts the line back. */
+  [data-ok-pointer] {
+    --ok-field-mark: transparent;
+  }
+
   /* The family an OKUI icon draws in when it is not given one: the shape presets set it and children
      inherit it, so the nearest data-ok-shape decides, in server HTML too. */
   [data-ok-shape] {
@@ -292,32 +311,16 @@
     --ok-icon-rounded: inline;
     --ok-icon-sharp: none;
     --ok-radius-control: var(--ok-radius);
-    --ok-radius-surface: var(--ok-radius);
+    --ok-radius-surface: min(var(--ok-radius), 1rem);
     --ok-radius-badge: calc(var(--ok-radius) / 2);
     --ok-radius-avatar: var(--ok-radius);
-    --ok-radius-check: calc(var(--ok-radius) / 3);
-    --ok-radius-control-xs: calc(var(--ok-radius) * 0.75);
-    --ok-radius-control-sm: calc(var(--ok-radius) * 0.875);
-    --ok-radius-control-lg: calc(var(--ok-radius) * 1.25);
-    --ok-radius-control-xl: calc(var(--ok-radius) * 1.5);
-    --ok-radius-control-2xl: calc(var(--ok-radius) * 1.75);
-    --ok-radius-surface-lg: calc(var(--ok-radius) * 1.5);
-  }
-
-  [data-ok-shape="pill"] {
-    --ok-icon-rounded: inline;
-    --ok-icon-sharp: none;
-    --ok-radius-control: var(--ok-radius-full);
-    --ok-radius-surface: calc(var(--ok-radius) * 2);
-    --ok-radius-badge: var(--ok-radius-full);
-    --ok-radius-avatar: var(--ok-radius-full);
-    --ok-radius-check: calc(var(--ok-radius) / 2);
-    --ok-radius-control-xs: var(--ok-radius-full);
-    --ok-radius-control-sm: var(--ok-radius-full);
-    --ok-radius-control-lg: var(--ok-radius-full);
-    --ok-radius-control-xl: var(--ok-radius-full);
-    --ok-radius-control-2xl: var(--ok-radius-full);
-    --ok-radius-surface-lg: calc(var(--ok-radius) * 3);
+    --ok-radius-check: min(calc(var(--ok-radius) / 3), 0.375rem);
+    --ok-radius-control-xs: var(--ok-radius-control);
+    --ok-radius-control-sm: var(--ok-radius-control);
+    --ok-radius-control-lg: var(--ok-radius-control);
+    --ok-radius-control-xl: var(--ok-radius-control);
+    --ok-radius-control-2xl: var(--ok-radius-control);
+    --ok-radius-surface-lg: min(calc(var(--ok-radius) * 1.5), 1.5rem);
   }
 
   [data-ok-mirror] {
@@ -405,6 +408,13 @@
   @media (forced-colors: active) {
     :where(:root) {
       --ok-ring-color: Highlight;
+    }
+
+    /* Light is decoration, and the browser's colors leave it nothing to say. */
+    .ok-beam,
+    .ok-wave-haze,
+    .ok-wave-front {
+      display: none;
     }
 
     /* The browser draws no shadow here, so a surface keeps its border: the transparent border of a
@@ -563,6 +573,327 @@
     }
     to {
       opacity: 0;
+    }
+  }
+
+  /* ok-beam: light that travels around the inside of a surface's edge (Beam). There is no line: the
+     layer is masked to a band that fades inward, and a gradient larger than it turns behind the mask,
+     so only transform and opacity move. The layer sits in a positioned element and takes its
+     corners. --ok-beam-1 to 4 are the colors, --ok-beam-depth how far in the light reaches. */
+  :where(:root) {
+    --ok-beam-1: oklch(0.7 0.2 350);
+    --ok-beam-2: oklch(0.77 0.16 65);
+    --ok-beam-3: oklch(0.75 0.16 160);
+    --ok-beam-4: oklch(0.66 0.18 265);
+    --ok-beam-depth: min(1.5rem, 32%);
+    --ok-beam-speed: 3200ms;
+    --ok-beam-spread: 1rem;
+    --ok-beam-hue: 0deg;
+    --ok-beam-brightness: 1;
+  }
+
+  :where(:root, .dark, .light) {
+    --ok-beam-strength: 0.6;
+  }
+
+  :where(.dark) {
+    --ok-beam-strength: 0.7;
+  }
+
+  .ok-beam[data-tone="mono"],
+  .ok-wave[data-tone="mono"] {
+    --ok-beam-1: var(--foreground);
+    --ok-beam-2: var(--foreground);
+    --ok-beam-3: var(--foreground);
+    --ok-beam-4: var(--foreground);
+  }
+
+  .ok-beam[data-tone="ocean"],
+  .ok-wave[data-tone="ocean"] {
+    --ok-beam-1: oklch(0.65 0.17 255);
+    --ok-beam-2: oklch(0.75 0.12 215);
+    --ok-beam-3: oklch(0.74 0.12 185);
+    --ok-beam-4: oklch(0.58 0.19 275);
+  }
+
+  .ok-beam[data-tone="sunset"],
+  .ok-wave[data-tone="sunset"] {
+    --ok-beam-1: oklch(0.65 0.22 15);
+    --ok-beam-2: oklch(0.71 0.19 45);
+    --ok-beam-3: oklch(0.8 0.16 75);
+    --ok-beam-4: oklch(0.62 0.2 325);
+  }
+
+  .ok-beam[data-tone="forest"],
+  .ok-wave[data-tone="forest"] {
+    --ok-beam-1: oklch(0.6 0.13 155);
+    --ok-beam-2: oklch(0.72 0.16 135);
+    --ok-beam-3: oklch(0.8 0.15 110);
+    --ok-beam-4: oklch(0.66 0.1 180);
+  }
+
+  .ok-beam[data-tone="candy"],
+  .ok-wave[data-tone="candy"] {
+    --ok-beam-1: oklch(0.72 0.2 355);
+    --ok-beam-2: oklch(0.74 0.18 320);
+    --ok-beam-3: oklch(0.8 0.11 225);
+    --ok-beam-4: oklch(0.86 0.13 95);
+  }
+
+  .ok-beam[data-tone="ice"],
+  .ok-wave[data-tone="ice"] {
+    --ok-beam-1: oklch(0.83 0.07 225);
+    --ok-beam-2: oklch(0.74 0.11 240);
+    --ok-beam-3: oklch(0.89 0.05 200);
+    --ok-beam-4: oklch(0.7 0.09 265);
+  }
+
+  .ok-beam[data-tone="gold"],
+  .ok-wave[data-tone="gold"] {
+    --ok-beam-1: oklch(0.68 0.13 65);
+    --ok-beam-2: oklch(0.8 0.15 85);
+    --ok-beam-3: oklch(0.89 0.12 97);
+    --ok-beam-4: oklch(0.75 0.14 75);
+  }
+
+  .ok-beam[data-tone="success"],
+  .ok-wave[data-tone="success"] {
+    --ok-beam-1: var(--success);
+    --ok-beam-2: var(--success);
+    --ok-beam-3: var(--success);
+    --ok-beam-4: var(--success);
+  }
+
+  .ok-beam[data-tone="warning"],
+  .ok-wave[data-tone="warning"] {
+    --ok-beam-1: var(--warning);
+    --ok-beam-2: var(--warning);
+    --ok-beam-3: var(--warning);
+    --ok-beam-4: var(--warning);
+  }
+
+  .ok-beam[data-tone="destructive"],
+  .ok-wave[data-tone="destructive"] {
+    --ok-beam-1: var(--destructive);
+    --ok-beam-2: var(--destructive);
+    --ok-beam-3: var(--destructive);
+    --ok-beam-4: var(--destructive);
+  }
+
+  /* One screen giving way to the next behind a wave. The script draws each frame; these hold the
+     screens on top of each other and keep the wave inside the box while it runs. */
+  .ok-wave {
+    position: relative;
+    isolation: isolate;
+    border-radius: inherit;
+  }
+
+  .ok-wave[data-running] {
+    overflow: clip;
+  }
+
+  .ok-wave-stack {
+    display: grid;
+  }
+
+  .ok-wave-screen {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    outline: none;
+  }
+
+  .ok-wave-haze,
+  .ok-wave-front {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* The canvas the light is drawn on, empty and unseen between waves. */
+  .ok-wave-front {
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+  }
+
+  .ok-beam {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    border-radius: inherit;
+    pointer-events: none;
+    container-type: size;
+    opacity: var(--ok-beam-strength);
+    filter: hue-rotate(var(--ok-beam-hue)) brightness(var(--ok-beam-brightness));
+    transition: opacity var(--ok-dur-modal) var(--ok-ease-out);
+    mask-image:
+      linear-gradient(
+        rgb(255 255 255 / 70%),
+        rgb(255 255 255 / 28%) calc(var(--ok-beam-depth) / 2),
+        transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)),
+        rgb(255 255 255 / 28%) calc(100% - var(--ok-beam-depth) / 2),
+        rgb(255 255 255 / 70%)
+      ),
+      linear-gradient(
+        90deg,
+        rgb(255 255 255 / 70%),
+        rgb(255 255 255 / 28%) calc(var(--ok-beam-depth) / 2),
+        transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)),
+        rgb(255 255 255 / 28%) calc(100% - var(--ok-beam-depth) / 2),
+        rgb(255 255 255 / 70%)
+      );
+  }
+
+  /* Without motion nothing turns: the whole edge is lit, evenly. */
+  .ok-beam::before {
+    content: "";
+    position: absolute;
+    inline-size: 150cqmax;
+    block-size: 150cqmax;
+    inset-block-start: calc(50cqh - 75cqmax);
+    inset-inline-start: calc(50cqw - 75cqmax);
+    background: linear-gradient(
+      90deg,
+      var(--ok-beam-1),
+      var(--ok-beam-2),
+      var(--ok-beam-3),
+      var(--ok-beam-4)
+    );
+  }
+
+  /* A Button wraps its children, and the wrapper has no corners to hand down. */
+  .ok-beam:is([data-slot="button-content"] > *) {
+    border-radius: var(--ok-radius-self, var(--ok-radius-control));
+  }
+
+  /* A pulse lights the whole edge at once, so it is dimmer, or it reads as a border. */
+  .ok-beam[data-motion="pulse"][data-shape="edge"]:not([data-active="false"]) {
+    opacity: calc(var(--ok-beam-strength) * 0.65);
+  }
+
+  .ok-beam[data-shape="small"] {
+    --ok-beam-depth: min(0.5rem, 40%);
+  }
+
+  /* Only the bottom edge, in humps of different heights. */
+  .ok-beam[data-shape="line"] {
+    --ok-beam-depth: min(2rem, 70%);
+    mask-image: linear-gradient(
+      transparent calc(100% - var(--ok-beam-depth)),
+      rgb(255 255 255 / 28%) calc(100% - var(--ok-beam-depth) / 2),
+      white
+    );
+  }
+
+  .ok-beam[data-shape="line"]::before {
+    inline-size: 60cqw;
+    block-size: 100cqh;
+    inset-block-start: 0;
+    inset-inline-start: 20cqw;
+    background:
+      radial-gradient(18% 60% at 18% 100%, var(--ok-beam-1), transparent),
+      radial-gradient(20% 100% at 42% 100%, var(--ok-beam-2), transparent),
+      radial-gradient(17% 70% at 64% 100%, var(--ok-beam-3), transparent),
+      radial-gradient(20% 85% at 82% 100%, var(--ok-beam-4), transparent);
+  }
+
+  /* A halo outside the element: a shadow is drawn only outside its box, so nothing is covered. The
+     element's parents must not clip it. */
+  .ok-beam[data-shape="outer"] {
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .ok-beam[data-shape="outer"]::before {
+    inline-size: auto;
+    block-size: auto;
+    inset: 0;
+    border-radius: inherit;
+    background: none;
+    box-shadow:
+      0 calc(var(--ok-beam-spread) / -4) var(--ok-beam-spread) var(--ok-beam-1),
+      calc(var(--ok-beam-spread) / 4) 0 var(--ok-beam-spread) var(--ok-beam-2),
+      0 calc(var(--ok-beam-spread) / 4) var(--ok-beam-spread) var(--ok-beam-3),
+      calc(var(--ok-beam-spread) / -4) 0 var(--ok-beam-spread) var(--ok-beam-4);
+  }
+
+  /* The light through a grid of dots. Dots cover little, so the band is deeper than the glow's, or
+     the grain cannot be seen. */
+  .ok-beam[data-texture="dither"]:not([data-shape="small"]) {
+    --ok-beam-depth: min(2.75rem, 55%);
+  }
+
+  .ok-beam[data-texture="dither"] {
+    opacity: 1;
+    mask-image:
+      radial-gradient(circle, white 1.4px, transparent 1.8px),
+      linear-gradient(
+        white,
+        transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)),
+        white
+      ),
+      linear-gradient(
+        90deg,
+        white,
+        transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)),
+        white
+      );
+    mask-size:
+      4px 4px,
+      100% 100%,
+      100% 100%;
+    mask-composite: intersect, add, add;
+  }
+
+  .ok-beam[data-texture="dither"][data-shape="line"] {
+    mask-image:
+      radial-gradient(circle, white 1.4px, transparent 1.8px),
+      linear-gradient(transparent calc(100% - var(--ok-beam-depth)), white);
+    mask-size:
+      4px 4px,
+      100% 100%;
+    mask-composite: intersect, add;
+  }
+
+  .ok-beam[data-active="false"] {
+    opacity: 0;
+  }
+
+  /* One turn that arrives and leaves, for the moment something happens. */
+  .ok-beam[data-once] {
+    animation: ok-beam-once var(--ok-beam-speed) linear both;
+  }
+
+  /* The end of the work, once: a wave across the element, or dots that fall through it. */
+  .ok-beam[data-finish] {
+    opacity: var(--ok-beam-strength);
+    mask-image: none;
+    animation: ok-beam-once var(--ok-beam-speed) linear both;
+  }
+
+  .ok-beam[data-finish="fall"] {
+    opacity: 1;
+    mask-image: radial-gradient(circle, white 1.2px, transparent 1.8px);
+    mask-size: 5px 5px;
+  }
+
+  .ok-beam[data-finish]::before {
+    inline-size: 100cqw;
+    block-size: 100cqh;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    background: var(--ok-beam-2);
+    opacity: 0.35;
+  }
+
+  @keyframes ok-beam-once {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    18%,
+    68% {
+      opacity: var(--ok-beam-strength);
     }
   }
 
@@ -744,6 +1075,151 @@
   .ok-loader-spinner {
     animation-duration: var(--ok-loader-speed, var(--ok-spinner-speed));
   }
+
+  /* ok-beam moves only with motion: a sector of light goes round behind the mask. */
+  .ok-beam[data-motion="travel"]:not([data-shape="line"], [data-shape="outer"])::before {
+    background: conic-gradient(
+      transparent,
+      var(--ok-beam-1) 60deg,
+      var(--ok-beam-2) 100deg,
+      var(--ok-beam-3) 140deg,
+      var(--ok-beam-4) 180deg,
+      transparent 240deg
+    );
+    animation: ok-spin var(--ok-beam-speed) linear infinite;
+  }
+
+  .ok-beam[data-motion="travel"]:dir(rtl)::before {
+    animation-direction: reverse;
+  }
+
+  /* The line goes from one end to the other and back. */
+  /* Or the whole edge breathes in place, as the halo always does: a turning box would show. */
+  .ok-beam[data-motion="pulse"]:not([data-shape="line"], [data-shape="outer"])::before {
+    background: conic-gradient(
+      var(--ok-beam-1),
+      var(--ok-beam-2),
+      var(--ok-beam-3),
+      var(--ok-beam-4),
+      var(--ok-beam-1)
+    );
+  }
+
+  .ok-beam:is([data-motion="pulse"], [data-shape="outer"])::before {
+    --ok-pulse-min: 0.15;
+    animation: ok-pulse var(--ok-beam-speed) ease-in-out infinite;
+  }
+
+  /* A second light with the colors the other way round, on a period that does not divide into the
+     first, so the breathing never repeats in step. */
+  .ok-beam[data-motion="pulse"]:not([data-shape="line"], [data-shape="outer"])::after {
+    content: "";
+    position: absolute;
+    inline-size: 150cqmax;
+    block-size: 150cqmax;
+    inset-block-start: calc(50cqh - 75cqmax);
+    inset-inline-start: calc(50cqw - 75cqmax);
+    background: conic-gradient(
+      from 180deg,
+      var(--ok-beam-4),
+      var(--ok-beam-3),
+      var(--ok-beam-2),
+      var(--ok-beam-1),
+      var(--ok-beam-4)
+    );
+    --ok-pulse-min: 0;
+    animation: ok-pulse calc(var(--ok-beam-speed) * 1.37) ease-in-out infinite;
+    animation-delay: calc(var(--ok-beam-speed) * -0.6);
+  }
+
+  /* The line swells and thins as it goes, out of step with its own crossing. */
+  .ok-beam[data-motion="travel"][data-shape="line"]::before {
+    transform-origin: 50% 100%;
+    animation:
+      ok-beam-sweep var(--ok-beam-speed) ease-in-out infinite alternate,
+      ok-beam-swell calc(var(--ok-beam-speed) * 1.33) ease-in-out infinite;
+  }
+
+  /* The colors lean one way round the wheel and back. A result's color says something, so it
+     holds still, as does ink. */
+  .ok-beam[data-motion]:not(
+      [data-tone="mono"],
+      [data-tone="success"],
+      [data-tone="warning"],
+      [data-tone="destructive"],
+      [data-once]
+    ) {
+    animation: ok-beam-drift 12s ease-in-out infinite;
+  }
+
+  .ok-beam[data-active="false"]:not([data-finish])::before,
+  .ok-beam[data-active="false"]:not([data-finish])::after {
+    animation-play-state: paused;
+  }
+
+  .ok-beam[data-once]::before {
+    animation-iteration-count: 1;
+  }
+
+  .ok-beam[data-finish="wave"]::before {
+    inline-size: 60cqw;
+    background: linear-gradient(90deg, transparent, var(--ok-beam-2), transparent);
+    opacity: 1;
+    animation: ok-beam-wave var(--ok-beam-speed) ease-out both;
+  }
+
+  .ok-beam[data-finish="fall"]::before {
+    background: linear-gradient(transparent, var(--ok-beam-2), transparent);
+    opacity: 1;
+    animation: ok-beam-fall var(--ok-beam-speed) ease-in both;
+  }
+
+  @keyframes ok-beam-sweep {
+    from {
+      translate: calc(var(--ok-dir) * -45cqw);
+    }
+    to {
+      translate: calc(var(--ok-dir) * 45cqw);
+    }
+  }
+
+  @keyframes ok-beam-swell {
+    0%,
+    100% {
+      scale: 0.8 0.7;
+    }
+    50% {
+      scale: 1.3 1.15;
+    }
+  }
+
+  @keyframes ok-beam-drift {
+    0%,
+    100% {
+      filter: hue-rotate(calc(var(--ok-beam-hue) - 24deg)) brightness(var(--ok-beam-brightness));
+    }
+    50% {
+      filter: hue-rotate(calc(var(--ok-beam-hue) + 24deg)) brightness(var(--ok-beam-brightness));
+    }
+  }
+
+  @keyframes ok-beam-wave {
+    from {
+      translate: calc(var(--ok-dir) * -100%);
+    }
+    to {
+      translate: calc(var(--ok-dir) * 167%);
+    }
+  }
+
+  @keyframes ok-beam-fall {
+    from {
+      translate: 0 -100%;
+    }
+    to {
+      translate: 0 100%;
+    }
+  }
 }
 
 /* A plain rule, not @utility: the shadcn CLI cannot merge a media query nested inside @utility. */
@@ -751,6 +1227,12 @@
   .ok-hover:hover:not(:disabled, [aria-disabled="true"]) {
     background-image: linear-gradient(var(--ok-hover-overlay), var(--ok-hover-overlay));
   }
+}
+
+/* The press, after the hover so that it wins under a pointer, and outside the query so that a finger,
+   which has no hover, gets it too. */
+.ok-hover:active:not(:disabled, [aria-disabled="true"]) {
+  background-image: linear-gradient(var(--ok-press-overlay), var(--ok-press-overlay));
 }
 
 /* The wash of ok-flash lives on ::before, which a control rarely uses (a Button keeps ::after for its

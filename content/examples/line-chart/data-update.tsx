@@ -49,7 +49,7 @@ export default function LineChartDataUpdateExample() {
           <Switch checked={axis} onCheckedChange={setAxis} />
           Y axis
         </Label>
-        <Button variant="outline" size="sm" onClick={() => setRun(run + 1)}>
+        <Button variant="secondary" size="sm" onClick={() => setRun(run + 1)}>
           Replay
         </Button>
       </div>

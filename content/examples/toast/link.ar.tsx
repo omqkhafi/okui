@@ -10,7 +10,7 @@ export default function ToastLinkExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast("أُرسلت الفاتورة", {
             description: "هلال الغانم · ٢٤٠٫٠٠ ر.س",

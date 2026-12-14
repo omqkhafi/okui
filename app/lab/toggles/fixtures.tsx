@@ -95,7 +95,7 @@ export function Fixtures() {
             </label>
             <div className="flex gap-2">
               <Button type="submit">Submit</Button>
-              <Button type="reset" variant="outline">
+              <Button type="reset" variant="secondary">
                 Reset
               </Button>
             </div>
@@ -142,11 +142,11 @@ export function Fixtures() {
 
           <section aria-label="Toggles" className="flex flex-wrap items-center gap-3">
             <Toggle>Pin</Toggle>
-            <Toggle variant="outline">Outline</Toggle>
+            <Toggle variant="soft">Soft</Toggle>
             <Toggle disabled defaultPressed>
               Disabled pressed
             </Toggle>
-            <Toggle aria-label="Next" variant="outline">
+            <Toggle aria-label="Next" variant="soft">
               <Icon icon={ChevronRightIcon} />
             </Toggle>
             {(["sm", "default", "lg"] as const).map((size) => (
@@ -198,7 +198,7 @@ export function Fixtures() {
             <ToggleGroup
               multiple
               spacing={0}
-              variant="outline"
+              variant="soft"
               aria-label="Joined"
               data-testid="joined"
               defaultValue={["b"]}
@@ -222,7 +222,7 @@ export function Fixtures() {
             <ToggleGroup
               multiple
               spacing={0}
-              variant="outline"
+              variant="soft"
               orientation="vertical"
               aria-label="Vertical"
               data-testid="vertical"
@@ -248,7 +248,7 @@ export function Fixtures() {
               </ToggleGroup>
             </FieldSet>
 
-            <Button variant="outline" size="sm" type="button" onClick={() => setUnlabeled(true)}>
+            <Button variant="secondary" size="sm" type="button" onClick={() => setUnlabeled(true)}>
               Mount unlabeled
             </Button>
             {unlabeled ? (
@@ -261,10 +261,10 @@ export function Fixtures() {
                 </ToggleGroup>
               </>
             ) : null}
-            <Button variant="outline" size="sm" type="button" id="before">
+            <Button variant="secondary" size="sm" type="button" id="before">
               Before
             </Button>
-            <Button variant="outline" size="sm" type="button" id="after">
+            <Button variant="secondary" size="sm" type="button" id="after">
               After
             </Button>
           </section>

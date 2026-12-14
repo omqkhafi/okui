@@ -33,13 +33,13 @@ export default function ToastUpdateExample() {
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={upload}>
+        <Button variant="secondary" onClick={upload}>
           Upload report
         </Button>
-        <Button variant="outline" onClick={() => toast.dismiss("upload")}>
+        <Button variant="secondary" onClick={() => toast.dismiss("upload")}>
           Cancel upload
         </Button>
-        <Button variant="outline" onClick={() => toast.dismiss()}>
+        <Button variant="secondary" onClick={() => toast.dismiss()}>
           Dismiss all
         </Button>
       </div>

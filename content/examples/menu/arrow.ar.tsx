@@ -14,7 +14,7 @@ export default function MenuArrowExample() {
       <Menu
         onAction={outcome} // @outcome
       >
-        <MenuTrigger render={<Button variant="outline" />}>سهم أسفل</MenuTrigger>
+        <MenuTrigger render={<Button variant="secondary" />}>سهم أسفل</MenuTrigger>
         <MenuContent arrow align="start">
           <MenuItem value="profile">الملف الشخصي</MenuItem>
           <MenuItem value="settings">الإعدادات</MenuItem>
@@ -25,7 +25,7 @@ export default function MenuArrowExample() {
       <Menu
         onAction={outcome} // @outcome
       >
-        <MenuTrigger render={<Button variant="outline" />}>سهم أعلى</MenuTrigger>
+        <MenuTrigger render={<Button variant="secondary" />}>سهم أعلى</MenuTrigger>
         <MenuContent arrow side="top" align="end">
           <MenuItem value="profile">الملف الشخصي</MenuItem>
           <MenuItem value="settings">الإعدادات</MenuItem>

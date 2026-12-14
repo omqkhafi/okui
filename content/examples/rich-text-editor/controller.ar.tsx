@@ -13,20 +13,20 @@ export default function RichTextEditorControllerExample() {
       <RichTextEditor ref={editor} aria-label="المسودة" minHeight={96} />
       <div className="flex flex-wrap gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => editor.current?.run("block", "heading2")}
         >
           عنوان
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => editor.current?.insertText("مع التحية، الفريق. ")}
         >
           إضافة توقيع
         </Button>
-        <Button variant="outline" size="sm" onClick={() => editor.current?.clear()}>
+        <Button variant="secondary" size="sm" onClick={() => editor.current?.clear()}>
           مسح
         </Button>
       </div>

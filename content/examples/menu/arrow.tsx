@@ -14,7 +14,7 @@ export default function MenuArrowExample() {
       <Menu
         onAction={outcome} // @outcome
       >
-        <MenuTrigger render={<Button variant="outline" />}>Arrow below</MenuTrigger>
+        <MenuTrigger render={<Button variant="secondary" />}>Arrow below</MenuTrigger>
         <MenuContent arrow align="start">
           <MenuItem value="profile">Profile</MenuItem>
           <MenuItem value="settings">Settings</MenuItem>
@@ -25,7 +25,7 @@ export default function MenuArrowExample() {
       <Menu
         onAction={outcome} // @outcome
       >
-        <MenuTrigger render={<Button variant="outline" />}>Arrow above</MenuTrigger>
+        <MenuTrigger render={<Button variant="secondary" />}>Arrow above</MenuTrigger>
         <MenuContent arrow side="top" align="end">
           <MenuItem value="profile">Profile</MenuItem>
           <MenuItem value="settings">Settings</MenuItem>

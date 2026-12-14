@@ -10,7 +10,7 @@ export default function FieldTitleExample() {
           <FieldTitle>Two-step sign-in</FieldTitle>
           <FieldDescription>Ask for a code from your phone after the password.</FieldDescription>
         </FieldContent>
-        <Button variant="outline" size="sm">
+        <Button variant="secondary" size="sm">
           Set up
         </Button>
       </Field>

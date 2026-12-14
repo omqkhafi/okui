@@ -36,7 +36,7 @@ export default function DrawerFormExample() {
         تم تسجيل الدخول باسم <strong className="text-foreground">{saved}</strong>
       </p>
       <Drawer>
-        <DrawerTrigger render={<Button variant="outline" />}>تعديل الملف الشخصي</DrawerTrigger>
+        <DrawerTrigger render={<Button variant="secondary" />}>تعديل الملف الشخصي</DrawerTrigger>
         <DrawerContent keepMounted>
           <DrawerHeader>
             <DrawerTitle>تعديل الملف الشخصي</DrawerTitle>
@@ -49,7 +49,7 @@ export default function DrawerFormExample() {
             </Field>
           </DrawerBody>
           <DrawerFooter>
-            <DrawerClose render={<Button variant="outline" />}>إلغاء</DrawerClose>
+            <DrawerClose render={<Button variant="secondary" />}>إلغاء</DrawerClose>
             <DrawerClose render={<Button />} action={save}>
               {(state) => (state.pending ? "جارٍ الحفظ…" : "حفظ التغييرات")}
             </DrawerClose>

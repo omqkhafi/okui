@@ -11,7 +11,7 @@ export default function ToastShortcutExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast("Message sent", {
             action: { label: "Undo", onAction: () => toast.info("Message unsent") },

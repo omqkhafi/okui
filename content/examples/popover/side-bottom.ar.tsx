@@ -12,7 +12,7 @@ export default function PopoverSideBottomExample() {
   return (
     <div className="flex justify-center px-6 py-24">
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>أسفل</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>أسفل</PopoverTrigger>
         <PopoverContent side="bottom">
           <PopoverHeader>
             <PopoverTitle>موعد التوصيل</PopoverTitle>

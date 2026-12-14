@@ -4,7 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/toolt
 export default function TooltipBasicExample() {
   return (
     <Tooltip>
-      <TooltipTrigger render={<Button variant="outline" />}>Share</TooltipTrigger>
+      <TooltipTrigger render={<Button variant="secondary" />}>Share</TooltipTrigger>
       <TooltipContent>Anyone with the link can view</TooltipContent>
     </Tooltip>
   );

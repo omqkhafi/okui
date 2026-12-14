@@ -9,7 +9,7 @@ export default function ToastSharedExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast.success("Changes saved", { description: "Your profile is up to date." })
         }

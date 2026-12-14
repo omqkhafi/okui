@@ -3,33 +3,43 @@
   "category": "finance",
   "subcategory": "currencies",
   "tags": { "en": ["currency", "ruble"], "ar": ["عملة", "روبل"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M8.5 19.5v-15h4.75a4.25 4.25 0 0 1 0 8.5H6", "role": "out" },
-          { "d": "M6 16h7", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M8.5 19.5v-15h4.75a4.25 4.25 0 0 1 0 8.5H6", "role": "out" },
-          { "d": "M6 16h7", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M8.5 19.5v-15h4.75a4.25 4.25 0 0 1 0 8.5H6", "role": "out" },
-          { "d": "M6 16h7", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M13 3L14 3C16.209 3 18 4.791 18 7C18 9.209 16.209 11 14 11L9 11L9 7C9 5.114 9 4.172 9.586 3.586C10.172 3 11.114 3 13 3Z",
+          "role": "out"
+        },
+        {
+          "d": "M9 21L9 11L6 11",
+          "role": "out"
+        },
+        {
+          "d": "M6 15L14 15",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M14 3C16.209 3 18 4.791 18 7C18 9.209 16.209 11 14 11L9 11L9 3L14 3Z",
+          "role": "out"
+        },
+        {
+          "d": "M9 21L9 11L6 11",
+          "role": "out"
+        },
+        {
+          "d": "M6 15L14 15",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

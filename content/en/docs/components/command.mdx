@@ -72,7 +72,7 @@ Command is built on the UI SDK Command. The exports are `Command`, `CommandInput
 | `announcement`        | `(change) => string \| null`                                 | built in        | What screen readers hear after typing pauses, in the page's language. Not used when a `CommandStatus` is shown.              |
 | `pendingAnnouncement` | `string`                                                     | built in        | What a screen reader hears once a command has been pending for a second.                                                     |
 | `controller`          | `CommandController`                                          | none            | Reads and drives the Command from anywhere. Create one with `createCommandController()`.                                     |
-| `variant`             | `"outline" \| "soft" \| "bare"`                              | `"outline"`     | The look, the same three as a field. A `FieldLookProvider` sets it for a whole tree.                                         |
+| `variant`             | `"outline" \| "soft" \| "bare"`                              | `"soft"`        | The look, the same three as a field. A `FieldLookProvider` sets it for a whole tree.                                         |
 | `focusRing`           | `boolean`                                                    | `false`         | Draws the soft halo while the field has the keyboard focus. A `FieldLookProvider` sets it too.                               |
 | `className`           | `string`                                                     | none            | Merged after the defaults.                                                                                                   |
 
@@ -132,7 +132,7 @@ A command has `data-highlighted` while it is the highlighted one, `data-disabled
 | `presentation`     | `"auto" \| "sheet" \| "dialog"`       | `"auto"`    | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens.                                            |
 | `size`             | `"sm" \| "default" \| "lg" \| "full"` | `"default"` | How wide the panel may be.                                                                                                    |
 | `modal`            | `boolean \| "trap-focus"`             | `true`      | Whether the page behind is dimmed and inert.                                                                                  |
-| `variant`          | `"outline" \| "soft" \| "bare"`       | `"outline"` | The look of the panel. The Command inside has no box of its own.                                                              |
+| `variant`          | `"outline" \| "soft" \| "bare"`       | `"soft"`    | The look of the panel. The Command inside has no box of its own.                                                              |
 | `className`        | `string`                              | none        | Merged onto the panel.                                                                                                        |
 
 </PropsTable>

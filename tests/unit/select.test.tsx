@@ -209,10 +209,8 @@ describe("Select as a combobox", () => {
 });
 
 describe("Select looks", () => {
-  test("outline is the default and soft and bare take the box away", () => {
-    const outline = server(roles());
-    expect(outline).toContain('data-variant="outline"');
-    expect(outline).not.toContain("hover:bg-foreground/12");
+  test("soft is the default, and bare takes the box away", () => {
+    expect(server(roles())).toContain('data-variant="soft"');
     const soft = server(roles({ variant: "soft" }));
     expect(soft).toContain('data-variant="soft"');
     expect(soft).toContain("border-transparent");

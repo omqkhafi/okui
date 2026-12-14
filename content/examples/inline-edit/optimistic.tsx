@@ -21,7 +21,7 @@ export default function InlineEditOptimisticExample() {
         defaultValue="Atlas web app"
         onSave={(next) => rename(next, fail)}
       />
-      <Button size="sm" variant="outline" aria-pressed={fail} onClick={() => setFail(!fail)}>
+      <Button size="sm" variant="secondary" aria-pressed={fail} onClick={() => setFail(!fail)}>
         {fail ? "The save fails" : "The save works"}
       </Button>
     </div>

@@ -58,7 +58,7 @@ function ColorControl({
 }) {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline" size="sm" />}>
+      <PopoverTrigger render={<Button variant="secondary" size="sm" />}>
         <span
           aria-hidden="true"
           className="icons-swatch"
@@ -105,8 +105,8 @@ function RangeControl({
       <Slider
         variant="inline"
         size="sm"
-        // As tall as the other controls of the bar, and round like them.
-        className="[--ok-radius-control:var(--ok-radius-control-sm)] [--ok-slider-track:var(--ok-control-sm)]"
+        // As tall as the other controls of the bar.
+        className="[--ok-slider-track:var(--ok-control-sm)]"
         label={label}
         aria-label={label}
         min={range.min}

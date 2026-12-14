@@ -3,24 +3,35 @@
   "category": "actions",
   "subcategory": "actions",
   "tags": { "en": ["close"], "ar": ["إغلاق"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [{ "d": "M6 6l12 12M18 6 6 18", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [{ "d": "M6 6l12 12M18 6 6 18", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [{ "d": "M6 6l12 12M18 6 6 18", "role": "out" }],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M18.999 19L5 5.001",
+          "role": "out"
+        },
+        {
+          "d": "M19 5L5.001 18.999",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 5L19 19",
+          "role": "out"
+        },
+        {
+          "d": "M19 5L5 19",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

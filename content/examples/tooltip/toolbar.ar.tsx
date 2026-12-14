@@ -18,7 +18,7 @@ export default function TooltipToolbarExample() {
     <ButtonGroup aria-label="التنسيق">
       {formats.map(({ icon, label }) => (
         <Tooltip key={label} type="label">
-          <TooltipTrigger render={<Button size="icon" variant="outline" />}>
+          <TooltipTrigger render={<Button size="icon" variant="secondary" />}>
             <Icon icon={icon} />
           </TooltipTrigger>
           <TooltipContent>{label}</TooltipContent>

@@ -4,32 +4,65 @@
   "subcategory": "construction-real-estate",
   "tags": { "en": ["ladder"], "ar": ["سلم"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M8 2.75v18.5M16 2.75v18.5", "role": "out" },
-          { "d": "M8 6.5h8M8 10.5h8M8 14.5h8M8 18.5h8", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M8 2.75v18.5M16 2.75v18.5", "role": "out" },
-          { "d": "M8 6.5h8M8 10.5h8M8 14.5h8M8 18.5h8", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M8 2.75v18.5M16 2.75v18.5", "role": "out" },
-          { "d": "M8 6.5h8M8 10.5h8M8 14.5h8M8 18.5h8", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7.5 2.5v19",
+          "role": "out"
+        },
+        {
+          "d": "M16.5 2.5v19",
+          "role": "out"
+        },
+        {
+          "d": "M7.5 7h9",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M7.5 12h9",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M7.5 17h9",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7.5 2.5L7.5 21.5",
+          "role": "out"
+        },
+        {
+          "d": "M16.5 2.5L16.5 21.5",
+          "role": "out"
+        },
+        {
+          "d": "M7.5 7L16.5 7",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M7.5 12L16.5 12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M7.5 17L16.5 17",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

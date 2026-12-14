@@ -17,7 +17,7 @@ export default function ScrollAreaEdgeChangeExample() {
   });
   return (
     <div className="flex w-56 max-w-full flex-col gap-2">
-      <ScrollArea label="Items" bordered className="h-56" onEdgeChange={setEdges}>
+      <ScrollArea label="Items" surface className="h-56" onEdgeChange={setEdges}>
         <ul className="p-3">
           {items.map((item) => (
             <li key={item} className="py-1.5 text-sm">

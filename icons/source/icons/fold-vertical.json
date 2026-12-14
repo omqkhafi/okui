@@ -4,41 +4,43 @@
   "subcategory": "arrows",
   "tags": { "en": ["fold", "vertical"], "ar": ["طي", "عمودي"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4 12L20 12", "role": "out", "sec": true },
-          { "d": "M12 2.5L12 7.5", "role": "out" },
-          { "d": "M9 5.5L12 8.5L15 5.5", "role": "out" },
-          { "d": "M12 21.5L12 16.5", "role": "out" },
-          { "d": "M9 18.5L12 15.5L15 18.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4 12L20 12", "role": "out", "sec": true },
-          { "d": "M12 2.5L12 7.5", "role": "out" },
-          { "d": "M9 5.5L12 8.5L15 5.5", "role": "out" },
-          { "d": "M12 21.5L12 16.5", "role": "out" },
-          { "d": "M9 18.5L12 15.5L15 18.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4 12L20 12", "role": "out", "sec": true },
-          { "d": "M12 2.5L12 7.5", "role": "out" },
-          { "d": "M9 5.5L12 8.5L15 5.5", "role": "out" },
-          { "d": "M12 21.5L12 16.5", "role": "out" },
-          { "d": "M9 18.5L12 15.5L15 18.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 12h2.5M8.5 12h2.5M13 12h2.5M18.5 12H21",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "thin": true
+        },
+        {
+          "d": "M12 3v5.5M9 6l3 3l3-3",
+          "role": "out"
+        },
+        {
+          "d": "M12 21v-5.5M9 18l3-3l3 3",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 12L5.5 12M8.5 12L11 12M13 12L15.5 12M18.5 12L21 12",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "thin": true
+        },
+        {
+          "d": "M12 3L12 9M9 6L12 9L15 6",
+          "role": "out"
+        },
+        {
+          "d": "M12 21L12 15M9 18L12 15L15 18",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

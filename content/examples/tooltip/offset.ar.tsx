@@ -7,17 +7,17 @@ export default function TooltipOffsetExample() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4 py-10">
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline" />}>مسافة افتراضية</TooltipTrigger>
+        <TooltipTrigger render={<Button variant="secondary" />}>مسافة افتراضية</TooltipTrigger>
         <TooltipContent side="bottom">4 بكسل عن الزر</TooltipContent>
       </Tooltip>
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline" />}>مسافة أوسع</TooltipTrigger>
+        <TooltipTrigger render={<Button variant="secondary" />}>مسافة أوسع</TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={16}>
           16 بكسل عن الزر
         </TooltipContent>
       </Tooltip>
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline" />}>إزاحة على طول الزر</TooltipTrigger>
+        <TooltipTrigger render={<Button variant="secondary" />}>إزاحة على طول الزر</TooltipTrigger>
         <TooltipContent side="bottom" align="start" alignOffset={24}>
           24 بكسل على طول الزر
         </TooltipContent>

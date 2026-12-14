@@ -3,39 +3,83 @@
   "category": "weather",
   "subcategory": "weather",
   "tags": { "en": ["sunset"], "ar": ["غروب"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.5 18.5h19", "role": "out" },
-          { "d": "M7 18.5a5 5 0 0 1 10 0", "role": "out" },
-          { "d": "M4.5 12l1.5 1.5M19.5 12 18 13.5", "role": "out", "sec": true },
-          { "d": "M12 3.5v6M9.5 7 12 9.5 14.5 7", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M2.5 18.5h19", "role": "out" },
-          { "d": "M7 18.5a5 5 0 0 1 10 0", "role": "out" },
-          { "d": "M4.5 12l1.5 1.5M19.5 12 18 13.5", "role": "out", "sec": true },
-          { "d": "M12 3.5v6M9.5 7 12 9.5 14.5 7", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.5 18.5h19", "role": "out" },
-          { "d": "M7 18.5a5 5 0 0 1 10 0", "role": "out" },
-          { "d": "M4.5 12l1.5 1.5M19.5 12 18 13.5", "role": "out", "sec": true },
-          { "d": "M12 3.5v6M9.5 7 12 9.5 14.5 7", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M9.5 7.5C9.992 8.006 11.3 10 12 10L12 4",
+          "role": "out"
+        },
+        {
+          "d": "M14.5 7.5C14.008 8.006 12.7 10 12 10",
+          "role": "out"
+        },
+        {
+          "d": "M18.363 10.636L16.949 12.05",
+          "role": "out"
+        },
+        {
+          "d": "M3 17L5 17",
+          "role": "out"
+        },
+        {
+          "d": "M5.637 10.636L7.051 12.05",
+          "role": "out"
+        },
+        {
+          "d": "M21 17L19 17",
+          "role": "out"
+        },
+        {
+          "d": "M21 20L3 20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M16 17C16 14.791 14.209 13 12 13C9.791 13 8 14.791 8 17",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M9.5 7.5C9.992 8.006 11.3 10 12 10L12 4",
+          "role": "out"
+        },
+        {
+          "d": "M14.5 7.5C14.008 8.006 12.7 10 12 10",
+          "role": "out"
+        },
+        {
+          "d": "M18.25 10.75L17 12",
+          "role": "out"
+        },
+        {
+          "d": "M3 17L5 17",
+          "role": "out"
+        },
+        {
+          "d": "M5.75 10.75L7 12",
+          "role": "out"
+        },
+        {
+          "d": "M21 17L19 17",
+          "role": "out"
+        },
+        {
+          "d": "M21 20L3 20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M16 17C16 14.791 14.209 13 12 13C9.791 13 8 14.791 8 17",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

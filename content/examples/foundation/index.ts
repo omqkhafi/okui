@@ -12,10 +12,10 @@ import ExampleMotionStagger from "./motion-stagger";
 import ExampleOverview from "./overview";
 import ExamplePressHover from "./press-hover";
 import ExampleRadiusLarge from "./radius-large";
+import ExampleRadiusMax from "./radius-max";
 import ExampleRadiusMedium from "./radius-medium";
 import ExampleRadiusSmall from "./radius-small";
 import ExampleRadiusXl from "./radius-xl";
-import ExampleShapePill from "./shape-pill";
 import ExampleShapeRounded from "./shape-rounded";
 import ExampleShapeSharp from "./shape-sharp";
 import ExampleTextArabic from "./text-arabic";
@@ -34,10 +34,10 @@ export const examples = {
   overview: ExampleOverview,
   "press-hover": ExamplePressHover,
   "radius-large": ExampleRadiusLarge,
+  "radius-max": ExampleRadiusMax,
   "radius-medium": ExampleRadiusMedium,
   "radius-small": ExampleRadiusSmall,
   "radius-xl": ExampleRadiusXl,
-  "shape-pill": ExampleShapePill,
   "shape-rounded": ExampleShapeRounded,
   "shape-sharp": ExampleShapeSharp,
   "text-arabic": ExampleTextArabic,

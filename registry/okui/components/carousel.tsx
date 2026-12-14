@@ -274,7 +274,7 @@ function CarouselItem({ className, ...props }: PartOf<typeof CarouselItemPrimiti
 
 const STEP = (className?: string) =>
   cn(
-    buttonVariants({ variant: "outline", size: "icon-sm" }),
+    buttonVariants({ variant: "secondary", size: "icon-sm" }),
     "aria-disabled:opacity-50",
     className,
   );
@@ -403,7 +403,7 @@ function CarouselPlayToggle({
   const messages = useMessages();
   return (
     <CarouselPlayTogglePrimitive
-      className={cn(buttonVariants({ variant: "outline", size: "icon-sm" }), className)}
+      className={cn(buttonVariants({ variant: "secondary", size: "icon-sm" }), className)}
       {...props}
     >
       {children ??

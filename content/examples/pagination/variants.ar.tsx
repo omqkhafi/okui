@@ -6,13 +6,13 @@ export default function PaginationVariantsExample() {
   return (
     <div className="flex flex-col items-start gap-4">
       <Pagination aria-label="شفاف" pageCount={6} defaultPage={2} variant="ghost" />
-      <Pagination aria-label="بإطار" pageCount={6} defaultPage={2} variant="outline" />
+      <Pagination aria-label="بإطار" pageCount={6} defaultPage={2} variant="secondary" />
       <Pagination aria-label="ثانوي" pageCount={6} defaultPage={2} variant="secondary" />
       <Pagination
         aria-label="بإطار وصفحة حالية هادئة"
         pageCount={6}
         defaultPage={2}
-        variant="outline"
+        variant="secondary"
         currentVariant="secondary"
       />
     </div>

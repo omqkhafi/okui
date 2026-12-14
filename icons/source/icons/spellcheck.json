@@ -4,40 +4,41 @@
   "subcategory": "text-editor",
   "tags": { "en": ["spellcheck"], "ar": ["تدقيق إملائي"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M3.5 15L8 4.5L12.5 15M5.25 11.5L10.75 11.5", "role": "out", "sec": true },
-          { "d": "M11.5 17.5l3 3 6-6.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M3.5 15L3.5 9.015Q3.5 7.44 4.625 6.128L4.895 5.812Q6.02 4.5 8 4.5L8 4.5Q9.98 4.5 11.105 5.812L11.375 6.128Q12.5 7.44 12.5 9.015L12.5 15M3.5 11.01L12.5 11.01",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M11.5 17.5l3 3 6-6.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M3.5 15L3.5 7.5L6 4.5L10 4.5L12.5 7.5L12.5 15M3.5 11L12.5 11",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M11.5 17.5l3 3 6-6.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 14L7.5 4.5L12 14",
+          "role": "out"
+        },
+        {
+          "d": "M4.66 10.5h5.68",
+          "role": "out"
+        },
+        {
+          "d": "M11.5 17.5l3 3l6.5-7.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 14L7.5 4.5L12 14",
+          "role": "out"
+        },
+        {
+          "d": "M4.66 10.5L10.34 10.5",
+          "role": "out"
+        },
+        {
+          "d": "M11.5 17.5L14.5 20.5L21 13",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

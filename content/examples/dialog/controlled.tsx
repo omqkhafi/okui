@@ -26,7 +26,7 @@ export default function DialogControlledExample() {
           outcome(details.reason); // @outcome
         }}
       >
-        <DialogTrigger render={<Button variant="outline" />}>Notifications</DialogTrigger>
+        <DialogTrigger render={<Button variant="secondary" />}>Notifications</DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Notification settings</DialogTitle>

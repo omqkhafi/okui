@@ -20,7 +20,7 @@ export default function MenuGroupsExample() {
     <Menu
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>Account</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>Account</MenuTrigger>
       <MenuContent>
         <MenuGroup>
           <MenuGroupLabel>My account</MenuGroupLabel>

@@ -48,7 +48,7 @@ const LookContext = React.createContext<Look>({});
 // ---------------------------------------------------------------------------------------------
 
 type TriggerMenuProps<T = string> = Omit<TriggerMenuPrimitiveProps<T>, "container"> & {
-  /** The look of the field and of the list that opens from it: `outline` (default), `soft`, `bare`. */
+  /** The look of the field and of the list that opens from it: `outline`, `soft` (default), `bare`. */
   variant?: FieldVariant;
   /** Shows the soft focus halo while the field has the keyboard focus. Off by default. */
   focusRing?: boolean;

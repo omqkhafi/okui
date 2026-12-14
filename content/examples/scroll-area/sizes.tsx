@@ -11,7 +11,7 @@ export default function ScrollAreaSizesExample() {
       {sizes.map((size) => (
         <div key={size} className="flex flex-col gap-2">
           <code className="text-xs text-muted-foreground">{size}</code>
-          <ScrollArea size={size} type="always" label={size} bordered className="h-40">
+          <ScrollArea scrollbar size={size} type="always" label={size} surface className="h-40">
             <ul className="p-3">
               {tags.map((tag) => (
                 <li key={tag} className="py-1 text-sm">

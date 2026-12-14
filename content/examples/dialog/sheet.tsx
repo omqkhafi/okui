@@ -16,7 +16,7 @@ import {
 export default function DialogSheetExample() {
   return (
     <Dialog presentation="sheet">
-      <DialogTrigger render={<Button variant="outline" />}>Add reminder</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>Add reminder</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>New reminder</DialogTitle>
@@ -27,7 +27,7 @@ export default function DialogSheetExample() {
           <Input fullWidth defaultValue="Send the Q3 roadmap" />
         </Field>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+          <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
           <DialogClose render={<Button />}>Save</DialogClose>
         </DialogFooter>
       </DialogContent>

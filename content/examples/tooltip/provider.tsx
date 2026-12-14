@@ -12,11 +12,11 @@ export default function TooltipProviderExample() {
     <TooltipProvider delay={600} closeDelay={100}>
       <div className="flex items-center gap-3">
         <Tooltip>
-          <TooltipTrigger render={<Button variant="outline" />}>From the provider</TooltipTrigger>
+          <TooltipTrigger render={<Button variant="secondary" />}>From the provider</TooltipTrigger>
           <TooltipContent>Opens after 600 ms</TooltipContent>
         </Tooltip>
         <Tooltip delay={0}>
-          <TooltipTrigger render={<Button variant="outline" />}>Its own delay</TooltipTrigger>
+          <TooltipTrigger render={<Button variant="secondary" />}>Its own delay</TooltipTrigger>
           <TooltipContent>Opens at once</TooltipContent>
         </Tooltip>
       </div>

@@ -119,7 +119,7 @@ describe("InlineEdit on the server", () => {
   test("is a div with its slot, look and size, and the text is a button with a name", () => {
     const html = server(<InlineEdit label="Project name" defaultValue="Atlas" />);
     const tag = rootTag(html);
-    expect(attr(tag, "data-variant")).toBe("outline");
+    expect(attr(tag, "data-variant")).toBe("soft");
     expect(attr(tag, "data-size")).toBe("default");
     expect(attr(tag, "data-activation")).toBe("click");
     expect(tag).not.toContain("data-editing");

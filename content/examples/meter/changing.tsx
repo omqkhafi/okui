@@ -19,14 +19,14 @@ export default function MeterChangingExample() {
       />
       <div className="flex gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => setValue((current) => Math.max(0, current - 15))}
         >
           Free up
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => setValue((current) => Math.min(100, current + 15))}
         >

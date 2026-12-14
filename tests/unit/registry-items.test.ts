@@ -35,7 +35,7 @@ const byName = Object.fromEntries(
 describe("registry items", () => {
   // `init` (the default preset, no files) and `utils` (the cn helper, installed by init) are the two
   // items that are not components; init is made by registry:sync.
-  test("the items are foundation, icon, feedback, button, float-button, float, label, input, textarea, field, checkbox, radio, switch, toggle, separator, badge, avatar, card, collapsible, accordion, skeleton, loader, tooltip, calendar, date-picker, slot-picker, heatmap, select and the themes", () => {
+  test("the items are foundation, icon, feedback, button, swap-button, split-button, hold-button, slide-button, doubt-button, reveal-button, float-button, float, label, input, textarea, field, checkbox, radio, switch, toggle, separator, badge, avatar, card, collapsible, accordion, skeleton, loader, tooltip, calendar, date-picker, slot-picker, heatmap, select and the themes", () => {
     expect(registry.items.map((item) => item.name).sort()).toEqual(
       [
         "accordion",
@@ -69,6 +69,12 @@ describe("registry items", () => {
         "feedback",
         "field",
         "float",
+        "swap-button",
+        "split-button",
+        "hold-button",
+        "slide-button",
+        "doubt-button",
+        "reveal-button",
         "float-button",
         "foundation",
         "area-chart",
@@ -135,10 +141,9 @@ describe("registry items", () => {
         "switch",
         "textarea",
         "toggle",
-        "confirm-morph",
+        "confirm-button",
         "segmented",
         "toolbar",
-        "expanding-button-group",
         "tooltip",
         "popover",
         "menu",
@@ -155,6 +160,8 @@ describe("registry items", () => {
         "code-block",
         "announcement-bar",
         "marquee",
+        "beam",
+        "wave",
         "drawer",
         "sounds",
         ...themeItems().map((item) => item.name),
@@ -534,30 +541,17 @@ describe("registry items", () => {
     expect(byName["kbd"]?.files?.map((file) => file.target)).toEqual(["components/okui/kbd.tsx"]);
   });
 
-  test("expanding-button-group depends on the toolbar and button, and installs one file", () => {
-    expect(byName["expanding-button-group"]?.registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/icon",
-      "@okui/button",
-      "@okui/toolbar",
-    ]);
-    expect(byName["expanding-button-group"]?.dependencies).toEqual(["motion@15.0.1"]);
-    expect(byName["expanding-button-group"]?.files?.map((file) => file.target)).toEqual([
-      "components/okui/expanding-button-group.tsx",
-    ]);
-  });
-
-  test("confirm-morph depends on the foundation, feedback, icon and button, and installs a component and two libs", () => {
-    expect(byName["confirm-morph"]?.registryDependencies).toEqual([
+  test("confirm-button depends on the foundation, feedback, icon and button, and installs a component and two libs", () => {
+    expect(byName["confirm-button"]?.registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/feedback",
       "@okui/icon",
       "@okui/button",
     ]);
-    expect(byName["confirm-morph"]?.dependencies).toEqual(["motion@15.0.1"]);
-    expect(byName["confirm-morph"]?.files?.map((file) => file.target)).toEqual([
-      "components/okui/confirm-morph.tsx",
-      "lib/okui/confirm-morph.ts",
+    expect(byName["confirm-button"]?.dependencies).toEqual(["motion@15.0.1"]);
+    expect(byName["confirm-button"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/confirm-button.tsx",
+      "lib/okui/confirm-button.ts",
       "lib/okui/digits.ts",
     ]);
   });

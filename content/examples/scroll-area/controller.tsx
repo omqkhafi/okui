@@ -16,14 +16,14 @@ export default function ScrollAreaControllerExample() {
     <div className="flex w-56 max-w-full flex-col gap-3">
       <div className="flex gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => controller.scrollToStart({ behavior: "smooth" })}
         >
           Back to top
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => controller.scrollToEnd({ behavior: "instant" })}
         >
@@ -33,7 +33,7 @@ export default function ScrollAreaControllerExample() {
       <ScrollArea
         controller={controller}
         label="Tags"
-        bordered
+        surface
         className="h-64"
         onScroll={() =>
           setEdge(
@@ -47,7 +47,7 @@ export default function ScrollAreaControllerExample() {
       >
         <ul className="p-4">
           {tags.map((tag) => (
-            <li key={tag} className="border-b border-border py-2 text-sm last:border-b-0">
+            <li key={tag} className="py-2 text-sm">
               {tag}
             </li>
           ))}

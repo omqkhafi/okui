@@ -3,33 +3,43 @@
   "category": "text",
   "subcategory": "text-editor",
   "tags": { "en": ["heading"], "ar": ["عنوان"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M6 4.5v15M18 4.5v15", "role": "out" },
-          { "d": "M6 12h12", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M6 4.5v15M18 4.5v15", "role": "out" },
-          { "d": "M6 12h12", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6 4.5v15M18 4.5v15", "role": "out" },
-          { "d": "M6 12h12", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6 4L6 20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M18 4L18 20",
+          "role": "out"
+        },
+        {
+          "d": "M6 12L18 12",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M6 4L6 20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M18 4L18 20",
+          "role": "out"
+        },
+        {
+          "d": "M6 12L18 12",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

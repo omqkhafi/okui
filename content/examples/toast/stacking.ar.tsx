@@ -31,7 +31,7 @@ export default function ToastStackingExample() {
         مفتوحة دائمًا
       </Label>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() => toast(notifications[count.current++ % notifications.length]!)}
       >
         إضافة إشعار

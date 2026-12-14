@@ -4,44 +4,33 @@
   "subcategory": "agriculture",
   "tags": { "en": ["pitchfork"], "ar": ["مذراة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M12 21V10.500", "role": "out" },
-          {
-            "d": "M7 3.500v4a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-4M12 3.500v7",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M12 21V10.500", "role": "out" },
-          {
-            "d": "M7 3.500v4a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-4M12 3.500v7",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M12 21V10.500", "role": "out" },
-          {
-            "d": "M7 3.500v4a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-4M12 3.500v7",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 3v3.5A2.5 2.5 0 0 0 9.5 9h5A2.5 2.5 0 0 0 17 6.5V3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 3v18.5",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 3L7 9L17 9L17 3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 3L12 21.5",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

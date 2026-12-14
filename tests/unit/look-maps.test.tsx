@@ -33,7 +33,7 @@ import {
   CommandItem,
   CommandList,
 } from "../../registry/okui/components/command";
-import { ConfirmMorph } from "../../registry/okui/components/confirm-morph";
+import { ConfirmButton } from "../../registry/okui/components/confirm-button";
 import { DateInput, TimeInput } from "../../registry/okui/components/date-input";
 import { DatePicker } from "../../registry/okui/components/date-picker";
 import { Dialog, DialogContent, DialogTitle } from "../../registry/okui/components/dialog";
@@ -397,7 +397,7 @@ add("dialog (open)", {
 
 // ---- Actions and surfaces ---------------------------------------------------------------------------
 
-for (const variant of ["default", "outline", "secondary", "ghost", "destructive"] as const) {
+for (const variant of ["default", "destructive", "secondary", "ghost"] as const) {
   eachSize(`button ${variant}`, ["xs", "sm", "default", "lg", "xl", "2xl"], (size) => ({
     render: () => (
       <Button variant={variant} size={size as "sm"}>
@@ -406,7 +406,7 @@ for (const variant of ["default", "outline", "secondary", "ghost", "destructive"
     ),
   }));
 }
-for (const variant of ["default", "outline", "soft"] as const) {
+for (const variant of ["default", "soft", "solid"] as const) {
   eachSize(`toggle ${variant}`, THREE, (size) => ({
     render: () => (
       <Toggle variant={variant} size={size as "sm"}>
@@ -415,22 +415,22 @@ for (const variant of ["default", "outline", "soft"] as const) {
     ),
   }));
 }
-for (const variant of ["ghost", "outline", "secondary"] as const) {
-  eachSize(`toolbar ${variant}`, THREE, (size) => ({
+for (const surface of ["soft", "bare"] as const) {
+  eachSize(`toolbar ${surface}`, THREE, (size) => ({
     render: () => (
-      <Toolbar aria-label="x" variant={variant} size={size as "sm"}>
+      <Toolbar aria-label="x" surface={surface} size={size as "sm"}>
         <ToolbarButton>x</ToolbarButton>
       </Toolbar>
     ),
   }));
 }
-for (const variant of ["default", "outline", "secondary", "ghost", "destructive"] as const) {
-  eachSize(`confirm morph ${variant}`, THREE, (size) => ({
-    render: () => <ConfirmMorph label="x" prompt="y" variant={variant} size={size as "sm"} />,
+for (const variant of ["default", "secondary", "ghost", "destructive"] as const) {
+  eachSize(`confirm button ${variant}`, THREE, (size) => ({
+    render: () => <ConfirmButton label="x" prompt="y" variant={variant} size={size as "sm"} />,
   }));
 }
-eachSize("confirm morph (asking)", THREE, (size) => ({
-  render: () => <ConfirmMorph label="x" prompt="y" defaultOpen size={size as "sm"} />,
+eachSize("confirm button (asking)", THREE, (size) => ({
+  render: () => <ConfirmButton label="x" prompt="y" defaultOpen size={size as "sm"} />,
 }));
 for (const size of ["default", "sm"] as const) {
   for (const variant of ["outline", "muted", "soft", "bare"] as const) {

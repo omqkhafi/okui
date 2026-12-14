@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToString } from "react-dom/server";
 
-import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import {
   Avatar,
   AvatarBadge,
@@ -448,7 +447,7 @@ describe("Card on the server", () => {
     expect(html).toMatch(/^<div /);
     expect(html).toContain('data-slot="card"');
     expect(html).toContain('data-size="default"');
-    expect(html).toContain('data-variant="outline"');
+    expect(html).toContain('data-variant="soft"');
     expect(html).not.toContain("data-interactive");
     expect(html).not.toContain("data-selected");
   });
@@ -503,19 +502,14 @@ describe("Card on the server", () => {
     expect(html).toContain("border-transparent");
   });
 
-  test("interactive: hover edge and shadow, press from the surface scale, never focusable", () => {
-    // The rise is depth, so the card is drawn in the look that has it.
-    const html = server(
-      <FieldLookProvider depth>
-        <Card interactive />
-      </FieldLookProvider>,
-    );
-    expect(server(<Card interactive />)).not.toContain("hover:shadow-md");
+  test("interactive: a deeper shadow on hover, press from the surface scale, never focusable", () => {
+    const html = server(<Card interactive />);
+    expect(server(<Card />)).not.toContain("hover:shadow-lg");
     expect(html).toContain("data-interactive");
     expect(html).toContain("ok-press");
     expect(html).toContain("[--ok-press-scale:var(--ok-press-scale-surface)]");
-    expect(html).toContain("hover:shadow-md");
-    expect(html).toContain("hover:border-");
+    expect(html).toContain("hover:shadow-lg");
+    expect(html).not.toContain("hover:border-");
     expect(html).toContain("has-focus-visible:outline-solid");
     expect(html).toContain("duration-(--ok-dur-hover)");
     expect(html).toContain("motion-reduce:transition-none");

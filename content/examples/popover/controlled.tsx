@@ -30,7 +30,7 @@ export default function PopoverControlledExample() {
           outcome(details.reason); // @outcome
         }}
       >
-        <PopoverTrigger render={<Button variant="outline" />}>Set status</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Set status</PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle>Set a status</PopoverTitle>

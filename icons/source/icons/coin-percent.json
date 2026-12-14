@@ -4,29 +4,51 @@
   "subcategory": "banking-insurance",
   "tags": { "en": ["coin", "percent"], "ar": ["عملة معدنية", "نسبة مئوية"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
-          { "d": "M9 15l6-6M9.25 9.25h.01M14.75 14.75h.01", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
-          { "d": "M9 15l6-6M9.25 9.25h.01M14.75 14.75h.01", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
-          { "d": "M9 15l6-6M9.25 9.25h.01M14.75 14.75h.01", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M15.5 8.5l-7 7",
+          "role": "in"
+        },
+        {
+          "d": "M8 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M14 15a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 12A9.5 9.5 0 0 0 21.5 12A9.5 9.5 0 0 0 2.5 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M15.5 8.5L8.5 15.5",
+          "role": "in"
+        },
+        {
+          "d": "M8 9A1 1 0 0 0 10 9A1 1 0 0 0 8 9Z",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M14 15A1 1 0 0 0 16 15A1 1 0 0 0 14 15Z",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

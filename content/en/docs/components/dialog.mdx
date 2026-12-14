@@ -43,7 +43,7 @@ import {
 } from "@/components/okui/dialog";
 
 <Dialog>
-  <DialogTrigger render={<Button variant="outline" />}>Edit profile</DialogTrigger>
+  <DialogTrigger render={<Button variant="secondary" />}>Edit profile</DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Edit profile</DialogTitle>
@@ -136,7 +136,7 @@ The trigger has `data-open` while its dialog is open from it, and `aria-expanded
 
 `alert` makes a Dialog an alert dialog. It takes the options of a Dialog except `modal`, `closeOnOutsidePress` and `presentation`, which it ignores: it is always modal, has the `alertdialog` role, ignores a press outside, never becomes a sheet and starts on its first answer. Its `DialogContent` is `size="sm"` unless told otherwise and has no corner button; it takes the other props of `DialogContent`. Every part, `DialogTrigger` to `DialogShortcut`, is the same part in both forms.
 
-- **DialogCancel** is an outline Button that closes it. Put it first, so focus starts on the safe answer.
+- **DialogCancel** is a secondary Button that closes it. Put it first, so focus starts on the safe answer.
 - **DialogAction** is a Button that closes it with `value="confirm"`, the value `createConfirm` reads as a yes. `destructive` makes it a destructive Button, which carries `data-agent-confirm`, so an agent asks a person before it presses it. Its `action` may return a Promise. Both parts also work in a plain dialog.
 - **DialogClose** is the unstyled Close part, for an answer of your own.
 - **createConfirm** makes a function that asks through an alert dialog connected to `confirm.controller` and resolves `true` for `"confirm"`. **createAlertDialogController** is the plain controller of an alert dialog.
@@ -276,7 +276,7 @@ A Close part's `action` runs before the dialog closes. Return a Promise and the 
 
 ## Shape presets {/* #presets */}
 
-The panel follows `--ok-radius-surface-lg`, so `data-ok-shape` on the page or on a container changes it with the cards: square under `sharp`, `radius-lg` times 1.5 under `rounded`, and three times that under `pill`. A sheet keeps its top corners only.
+The panel follows `--ok-radius-surface-lg`, so `data-ok-shape` on the page or on a container changes it with the cards: square under `sharp`, and `radius-lg` times 1.5 under `rounded`, up to 1.5rem. A sheet keeps its top corners only.
 
 <ComponentPreview name="dialog/presets" />
 
@@ -312,7 +312,7 @@ When a person must answer a question before anything else happens, such as delet
 
 ### How do I make the trigger look like a button? {/* #faq-3 */}
 
-Pass a Button to render on the trigger, for example render with a Button of variant outline. The trigger keeps its own behavior and takes the Button's classes. The same goes for a Close part.
+Pass a Button to render on the trigger, for example render with a Button of variant secondary. The trigger keeps its own behavior and takes the Button's classes. The same goes for a Close part.
 
 ### How do I stop it from closing while there is unsaved work? {/* #faq-4 */}
 

@@ -17,22 +17,27 @@ export default function ToolbarSizesExample() {
   return (
     <div className="flex flex-col items-start gap-4">
       {(["sm", "default", "lg"] as const).map((size) => (
-        <Toolbar key={size} size={size} aria-label={`Formatting, ${size}`}>
-          <ToolbarToggleGroup multiple aria-label="Text style">
-            <ToolbarToggleItem value="bold" aria-label="Bold">
-              <Icon icon={TextBoldIcon} />
-            </ToolbarToggleItem>
-            <ToolbarToggleItem value="italic" aria-label="Italic">
-              <Icon icon={TextItalicIcon} />
-            </ToolbarToggleItem>
-          </ToolbarToggleGroup>
-          <ToolbarSeparator />
-          <ToolbarButton icon aria-label="Insert link">
-            <Icon icon={LinkIcon} />
-          </ToolbarButton>
-          <ToolbarButton>Insert</ToolbarButton>
-          <ToolbarInput aria-label="Find" placeholder="Find" className="w-28" />
-        </Toolbar>
+        <div key={size} className="flex flex-col items-start gap-1">
+          <code dir="ltr" className="text-xs text-muted-foreground">
+            size="{size}"
+          </code>
+          <Toolbar size={size} aria-label={`Formatting, ${size}`}>
+            <ToolbarToggleGroup multiple aria-label="Text style">
+              <ToolbarToggleItem value="bold" aria-label="Bold">
+                <Icon icon={TextBoldIcon} />
+              </ToolbarToggleItem>
+              <ToolbarToggleItem value="italic" aria-label="Italic">
+                <Icon icon={TextItalicIcon} />
+              </ToolbarToggleItem>
+            </ToolbarToggleGroup>
+            <ToolbarSeparator />
+            <ToolbarButton icon aria-label="Insert link">
+              <Icon icon={LinkIcon} />
+            </ToolbarButton>
+            <ToolbarButton>Insert</ToolbarButton>
+            <ToolbarInput aria-label="Find" placeholder="Find" className="w-28" />
+          </Toolbar>
+        </div>
       ))}
     </div>
   );

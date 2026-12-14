@@ -22,13 +22,13 @@ export default function BadgeCountPropExample() {
         </Badge>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Button size="sm" variant="outline" onClick={() => setCount((value) => value + 1)}>
+        <Button size="sm" variant="secondary" onClick={() => setCount((value) => value + 1)}>
           Add one
         </Button>
-        <Button size="sm" variant="outline" onClick={() => setCount((value) => value + 50)}>
+        <Button size="sm" variant="secondary" onClick={() => setCount((value) => value + 50)}>
           Add 50
         </Button>
-        <Button size="sm" variant="outline" onClick={() => setCount(0)}>
+        <Button size="sm" variant="secondary" onClick={() => setCount(0)}>
           Clear
         </Button>
       </div>

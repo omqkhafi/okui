@@ -22,10 +22,10 @@ export default function CarouselControlledExample() {
           Page {page} of {photos.length}
         </span>
         <div className="flex gap-2">
-          <Button size="sm" variant="outline" onClick={() => setPage(1)}>
+          <Button size="sm" variant="secondary" onClick={() => setPage(1)}>
             First
           </Button>
-          <Button size="sm" variant="outline" onClick={() => setPage(photos.length)}>
+          <Button size="sm" variant="secondary" onClick={() => setPage(photos.length)}>
             Last
           </Button>
         </div>

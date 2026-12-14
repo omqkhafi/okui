@@ -46,7 +46,7 @@ describe("TriggerMenu on the server (the real UI SDK)", () => {
     const field = /<textarea[^>]*>/.exec(html)![0];
     expect(attr(field, "aria-label")).toBe("Message");
     expect(field).not.toContain("aria-expanded");
-    expect(field).toContain('data-variant="outline"');
+    expect(field).toContain('data-variant="soft"');
     expect(classesOf(field)).toContain("rounded-(--ok-radius-control)");
     expect(classesOf(field)).toContain("w-80");
     expect(field).toContain('dir="auto"');
@@ -220,7 +220,7 @@ describe("shipped source", () => {
     // The three looks of the list are the shared popup map's, without the shadow `soft` lifts to.
     expect(source).toContain("POPUP_LOOK_FLAT[variant]");
     expect(readFileSync("registry/okui/lib/look-maps.ts", "utf8")).toMatch(
-      /POPUP_LOOK_FLAT[^=]+= \{\s*\.\.\.POPUP_LOOK,\s*soft: SECONDARY_LOOK\.soft/,
+      /POPUP_LOOK_FLAT[^=]+= \{\s*\.\.\.POPUP_LOOK,\s*soft: `border-transparent \$\{FLOATING_FILL\}`/,
     );
     expect(source).toContain("data-variant={variant}");
     expect(source).toContain("useFieldLook({ variant: ownVariant ?? look.variant })");

@@ -4,32 +4,49 @@
   "subcategory": "logistics-shipping",
   "tags": { "en": ["fragile"], "ar": ["قابل للكسر"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M7.5 3.5h9l-.65 5.4a3.9 3.9 0 0 1-7.7 0Z", "role": "shape" },
-          { "d": "M12 12.5L12 20.5M8.5 20.5L15.5 20.5", "role": "out" },
-          { "d": "M12.75 3.5 11.5 6l1.75 1.25-1 2.25", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M7.5 3.5h9l-.65 5.4a3.9 3.9 0 0 1-7.7 0Z", "role": "shape" },
-          { "d": "M12 12.5L12 20.5M8.5 20.5L15.5 20.5", "role": "out" },
-          { "d": "M12.75 3.5 11.5 6l1.75 1.25-1 2.25", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M7.5 3.5h9l-.65 5.4a3.9 3.9 0 0 1-7.7 0Z", "role": "shape" },
-          { "d": "M12 12.5L12 20.5M8.5 20.5L15.5 20.5", "role": "out" },
-          { "d": "M12.75 3.5 11.5 6l1.75 1.25-1 2.25", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 3h10v5a5 5 0 0 1-10 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 13v7.5",
+          "role": "out"
+        },
+        {
+          "d": "M8 20.5h8",
+          "role": "out"
+        },
+        {
+          "d": "M12 3l-1.25 2.5l2 1.5l-1 2",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 3L17 3L17 9L14 13L10 13L7 9L7 3Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 13L12 20.5",
+          "role": "out"
+        },
+        {
+          "d": "M8 20.5L16 20.5",
+          "role": "out"
+        },
+        {
+          "d": "M12 3L10.75 5.5L12.75 7L11.75 9",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

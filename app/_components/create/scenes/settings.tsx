@@ -13,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/okui/card";
-import { ConfirmMorph } from "@/components/okui/confirm-morph";
+import { ConfirmButton } from "@/components/okui/confirm-button";
 import {
   Field,
   FieldContent,
@@ -79,7 +79,7 @@ export default function SettingsScene({ c, lang }: { c: C; lang: "en" | "ar" }) 
                 <FieldGroup>
                   <div className="flex items-center gap-4">
                     <Avatar name={p.values.name} size="lg" />
-                    <Button type="button" variant="outline" size="sm">
+                    <Button type="button" variant="secondary" size="sm">
                       {p.photo}
                     </Button>
                   </div>
@@ -189,7 +189,7 @@ export default function SettingsScene({ c, lang }: { c: C; lang: "en" | "ar" }) 
               <CardDescription>{c.danger.text}</CardDescription>
             </CardHeader>
             <CardContent>
-              <ConfirmMorph
+              <ConfirmButton
                 variant="destructive"
                 label={c.danger.label}
                 prompt={c.danger.prompt}

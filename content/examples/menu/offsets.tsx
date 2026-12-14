@@ -12,7 +12,7 @@ export default function MenuOffsetsExample() {
     <Menu
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>Wide gap</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>Wide gap</MenuTrigger>
       <MenuContent sideOffset={16} alignOffset={12} collisionPadding={24}>
         <MenuItem value="one">First</MenuItem>
         <MenuItem value="two">Second</MenuItem>

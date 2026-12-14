@@ -44,7 +44,7 @@ import {
 } from "@/components/okui/drawer";
 
 <Drawer>
-  <DrawerTrigger render={<Button variant="outline" />}>Open drawer</DrawerTrigger>
+  <DrawerTrigger render={<Button variant="secondary" />}>Open drawer</DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
       <DrawerTitle>Move goal</DrawerTitle>
@@ -118,7 +118,7 @@ The trigger has `data-open` while its drawer is open from it, and `aria-expanded
 | Prop           | Type                                                                  | Default             | Description                                                                                                          |
 | -------------- | --------------------------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `size`         | `"sm" \| "default" \| "lg" \| "xl" \| "full"`                         | `"default"`         | The width of a sheet from a side, and the largest width of one from the top or the bottom.                           |
-| `variant`      | `"outline" \| "soft" \| "bare"`                                       | `"outline"`         | The surface: an edge and a raised fill, a filled surface with no edge, or neither the edge nor the shadow.           |
+| `variant`      | `"outline" \| "soft" \| "bare"`                                       | `"soft"`            | The surface: an edge and a raised fill, a filled surface with no edge, or neither the edge nor the shadow.           |
 | `handle`       | `"grip" \| "button" \| false`                                         | `"grip"`            | The bar at the edge the sheet is dragged by: a decorative bar, a handle that steps through the snap points, or none. |
 | `handleLabel`  | `string`                                                              | the page's language | The name of the `"button"` handle.                                                                                   |
 | `showClose`    | `boolean`                                                             | `false`             | A close button in the corner, named in the page's language.                                                          |
@@ -297,7 +297,7 @@ A panel at the end on a wide screen and a sheet from the bottom on a narrow one:
 
 ## Shape presets {/* #presets */}
 
-The corners of the sheet follow `--ok-radius-surface-lg`, so `data-ok-shape` on the page or on a container changes them with the cards: square under `sharp`, `radius-lg` times 1.5 under `rounded`, and rounder under `pill`. A sheet from a side has square corners in every shape, because it is flush with the edge of the screen on both of them.
+The corners of the sheet follow `--ok-radius-surface-lg`, so `data-ok-shape` on the page or on a container changes them with the cards: square under `sharp`, and `radius-lg` times 1.5 under `rounded`, up to 1.5rem. A sheet from a side has square corners in every shape, because it is flush with the edge of the screen on both of them.
 
 <ComponentPreview name="drawer/presets" />
 

@@ -29,13 +29,13 @@ export default function FieldInvalidExample() {
         <FieldError>That username is already taken</FieldError>
       </Field>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" size="sm" onClick={() => setInvalid(true)}>
+        <Button variant="secondary" size="sm" onClick={() => setInvalid(true)}>
           Show error
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setInvalid(false)}>
+        <Button variant="secondary" size="sm" onClick={() => setInvalid(false)}>
           Hide error
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setInvalid(undefined)}>
+        <Button variant="secondary" size="sm" onClick={() => setInvalid(undefined)}>
           Native validation
         </Button>
       </div>

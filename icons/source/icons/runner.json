@@ -4,41 +4,49 @@
   "subcategory": "sports-fitness",
   "tags": { "en": ["runner"], "ar": ["عداء"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M12.75 4.75a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "out", "sec": true },
-          {
-            "d": "M13.5 7.5l-2 6M13 9l-4 .5-1.5 3M13 9l3 2.5 2.5-.5M11.5 13.5l3.5 2.5-.5 4.5M11.5 13.5 9 17H5",
-            "role": "out"
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M12.75 4.75a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "out", "sec": true },
-          {
-            "d": "M13.5 7.5l-2 6M13 9l-4 .5-1.5 3M13 9l3 2.5 2.5-.5M11.5 13.5l3.5 2.5-.5 4.5M11.5 13.5 9 17H5",
-            "role": "out"
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M12.75 4.75a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "out", "sec": true },
-          {
-            "d": "M13.5 7.5l-2 6M13 9l-4 .5-1.5 3M13 9l3 2.5 2.5-.5M11.5 13.5l3.5 2.5-.5 4.5M11.5 13.5 9 17H5",
-            "role": "out"
-          }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M13.5 4.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
+          "role": "out"
+        },
+        {
+          "d": "M13 8l-2 6l4 2.5v5",
+          "role": "out"
+        },
+        {
+          "d": "M11 14l-2 4.5H4.5",
+          "role": "out"
+        },
+        {
+          "d": "M8 11l5-3l3.5 3.5h3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M13.5 4.5A1.75 1.75 0 0 0 17 4.5A1.75 1.75 0 0 0 13.5 4.5Z",
+          "role": "out"
+        },
+        {
+          "d": "M13 8L11 14L15 16.5L15 21.5",
+          "role": "out"
+        },
+        {
+          "d": "M11 14L9 18.5L4.5 18.5",
+          "role": "out"
+        },
+        {
+          "d": "M8 11L13 8L16.5 11.5L19.5 11.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

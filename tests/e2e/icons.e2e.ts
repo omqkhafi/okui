@@ -43,11 +43,11 @@ test.describe("lab controls", () => {
 
   test("change what is drawn", async ({ page }) => {
     await expect(cell(page)).toHaveAttribute("width", "24");
-    await expect(cell(page).locator(":scope > g")).toHaveCount(2);
+    await expect(cell(page).locator(":scope > g[stroke-linecap]")).toHaveCount(2);
 
     await page.getByRole("combobox", { name: "Family" }).selectOption("sharp");
-    await expect(cell(page)).toHaveAttribute("stroke-linecap", "square");
-    await expect(cell(page).locator(":scope > g")).toHaveCount(0);
+    await expect(cell(page)).toHaveAttribute("stroke-linecap", "butt");
+    await expect(cell(page).locator(":scope > g[stroke-linecap]")).toHaveCount(0);
 
     const before = await cell(page).innerHTML();
     await page.getByRole("combobox", { name: "Variant" }).selectOption("bulk");
@@ -80,7 +80,7 @@ test.describe("lab controls", () => {
     await expect(count).not.toHaveText(all!);
   });
 
-  test("an icon opens in fifteen combinations and copies its SVG", async ({
+  test("an icon opens in ten combinations and copies its SVG", async ({
     page,
     context,
     browserName,
@@ -89,11 +89,11 @@ test.describe("lab controls", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.locator('button[data-icon="folder"]').click();
     const dialog = page.getByRole("dialog", { name: "folder" });
-    await expect(dialog.getByRole("button", { name: /^Copy SVG/ })).toHaveCount(15);
+    await expect(dialog.getByRole("button", { name: /^Copy SVG/ })).toHaveCount(10);
     await dialog.getByRole("button", { name: "Copy SVG: sharp solid" }).click();
     await expect(dialog.getByRole("status")).toHaveText("Copied sharp solid");
     const svg = await page.evaluate(() => navigator.clipboard.readText());
     expect(svg).toMatch(/^<svg/);
-    expect(svg).toContain('stroke-linecap="square"');
+    expect(svg).toContain('stroke-linecap="butt"');
   });
 });

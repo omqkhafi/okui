@@ -209,7 +209,7 @@ export default function BillingScene({ c, lang }: { c: C; lang: "en" | "ar" }) {
                 />
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   disabled={!code.trim()}
                   onClick={() => {
                     const ok = code.trim().toUpperCase() === "SPRING10";

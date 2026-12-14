@@ -3,39 +3,71 @@
   "category": "maps",
   "subcategory": "hospitality-tourism",
   "tags": { "en": ["bathtub"], "ar": ["حوض استحمام"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M6 12V5.75a2 2 0 0 1 4 0V6.5", "role": "out", "sec": true },
-          {
-            "d": "M2.75 12L21.25 12L21.25 15.75A3.75 3.75 0 0 1 17.5 19.5L6.5 19.5A3.75 3.75 0 0 1 2.75 15.75Z",
-            "role": "shape"
-          },
-          { "d": "M6.5 19.5v1.75M17.5 19.5v1.75", "role": "out" }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M6 12V5.75a2 2 0 0 1 4 0V6.5", "role": "out", "sec": true },
-          {
-            "d": "M2.75 12L21.25 12L21.25 17.48A2.02 2.02 0 0 1 19.23 19.5L4.78 19.5A2.02 2.02 0 0 1 2.75 17.48Z",
-            "role": "shape"
-          },
-          { "d": "M6.5 19.5v1.75M17.5 19.5v1.75", "role": "out" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6 12V5.75a2 2 0 0 1 4 0V6.5", "role": "out", "sec": true },
-          { "d": "M2.75 12L21.25 12L21.25 19.5L2.75 19.5Z", "role": "shape" },
-          { "d": "M6.5 19.5v1.75M17.5 19.5v1.75", "role": "out" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5.5 20.5h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M18.5 20.5h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M3 12L3 13C3 16.3 3 17.95 4.025 18.975C5.05 20 6.7 20 10 20L14 20C17.3 20 18.95 20 19.975 18.975C21 17.95 21 16.3 21 13L21 12",
+          "role": "out"
+        },
+        {
+          "d": "M2 12L22 12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M4 12L4 5.523C4 4.13 5.13 3 6.523 3C7.642 3 8.627 3.736 8.943 4.808L9 5",
+          "role": "out"
+        },
+        {
+          "d": "M8 6L10.5 4",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5.5 20.5h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M18.5 20.5h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M3 12L3 20L21 20L21 12",
+          "role": "out"
+        },
+        {
+          "d": "M2 12L22 12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M4 12L4 2.75L8.25 2.75L9 4.75L9 5.2",
+          "role": "out"
+        },
+        {
+          "d": "M8 6L10.5 4",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

@@ -28,14 +28,13 @@ import { PREVIEW_HEAD_SCRIPT } from "../../app/_lib/preview-init";
 import { DEFAULT_LOOK_NAMES, depthOf, FIELD_VARIANTS } from "../../app/_lib/preview-options";
 import { DEFAULT_SETTINGS, PREVIEW_KEY } from "../../app/_lib/preview-settings";
 
-const VARIANTS = ["outline", "soft", "bare"] as const satisfies readonly FieldVariant[];
+const VARIANTS = ["soft", "bare"] as const satisfies readonly FieldVariant[];
 const root = join(import.meta.dir, "..", "..");
 
 describe("the depth rule", () => {
-  test("only soft has depth by default", () => {
+  test("the style is flat: no look has depth by default", () => {
     expect(VARIANTS.map((variant) => [variant, hasOwnDepth(variant)])).toEqual([
-      ["outline", false],
-      ["soft", true],
+      ["soft", false],
       ["bare", false],
     ]);
     expect([...FIELD_VARIANTS]).toEqual([...VARIANTS]);
@@ -120,14 +119,18 @@ describe("the depth rule", () => {
 
 describe("the default look", () => {
   test("the docs site's defaults are the shipped ones, not copies of them", () => {
-    expect(DEFAULT_LOOK_NAMES.variant).toBe(DEFAULT_LOOK.variant);
-    expect(DEFAULT_SETTINGS.variant).toBe(DEFAULT_LOOK.variant);
+    expect(DEFAULT_LOOK_NAMES.variant).toBe(
+      DEFAULT_LOOK.variant as typeof DEFAULT_LOOK_NAMES.variant,
+    );
+    expect(DEFAULT_SETTINGS.variant).toBe(
+      DEFAULT_LOOK.variant as typeof DEFAULT_LOOK_NAMES.variant,
+    );
     expect(DEFAULT_SETTINGS.ring).toBe(DEFAULT_LOOK.focusRing);
     expect(DEFAULT_SETTINGS.depth).toBeNull();
-    expect(DEFAULT_PRESET.variant).toBe(DEFAULT_LOOK.variant);
+    expect(DEFAULT_PRESET.variant).toBe(DEFAULT_LOOK.variant as typeof DEFAULT_LOOK_NAMES.variant);
     expect(DEFAULT_PRESET.ring).toBe(DEFAULT_LOOK.focusRing);
     expect(DEFAULT_PRESET.depth).toBeNull();
-    expect(CREATE_LOOK.variant).toBe(DEFAULT_LOOK.variant);
+    expect(CREATE_LOOK.variant).toBe(DEFAULT_LOOK.variant as typeof DEFAULT_LOOK_NAMES.variant);
     expect(CREATE_LOOK.ring).toBe(DEFAULT_LOOK.focusRing);
     expect(CREATE_LOOK.depth).toBeNull();
   });

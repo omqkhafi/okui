@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
 
 import { DEFAULT_LOOK } from "@/lib/okui/look";
 import { hasOwnDepth } from "@/lib/okui/look-maps";
@@ -29,6 +29,27 @@ export type Look = FieldLook & {
 export { CONTROL_DEPTH, LIT_EDGE, SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 
 const FieldLookContext = createContext<Look>({});
+
+// Whether the pointer or the keyboard is moving the focus, noted on <html> for the field's mark
+// (look-maps.ts). Typing in a field does not count as moving; Tab does. One pair of listeners for
+// the page, added by the first field on it.
+let tracking = false;
+function trackPointerFocus() {
+  if (tracking) return;
+  tracking = true;
+  const root = document.documentElement;
+  document.addEventListener("pointerdown", () => (root.dataset.okPointer = ""), true);
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      const target = event.target as Element | null;
+      if (event.key === "Tab" || !target?.matches?.("input, textarea, [contenteditable]")) {
+        delete root.dataset.okPointer;
+      }
+    },
+    true,
+  );
+}
 
 /**
  * Sets how every field below it looks, unless the field says otherwise: the variant, whether the
@@ -61,6 +82,7 @@ export function FieldLookProvider({
  */
 export function useFieldLook(own: Look): Required<Look> {
   const inherited = useContext(FieldLookContext);
+  useEffect(trackPointerFocus, []);
   const variant = own.variant ?? inherited.variant ?? DEFAULT_LOOK.variant;
   return {
     variant,

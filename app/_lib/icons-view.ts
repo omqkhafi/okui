@@ -32,7 +32,7 @@ export type IconSet = { categories: SetCategory[]; icons: Record<string, SetIcon
 export const iconData = (name: string, icon: SetIcon): IconData => ({ name, ...icon });
 
 /** The shapes in the order the control offers them. */
-export const SHAPE_ORDER: readonly IconFamily[] = ["sharp", "rounded", "standard"];
+export const SHAPE_ORDER: readonly IconFamily[] = ["sharp", "rounded"];
 
 /** Ten sizes, the ten stops of the inline slider. */
 export const SIZE_RANGE = { min: 12, max: 48, step: 4 } as const;

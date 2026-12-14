@@ -24,7 +24,7 @@ export default function ShadowsPopupsExample() {
   return (
     <div className="flex flex-wrap items-center gap-4">
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>نافذة منبثقة (md)</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>نافذة منبثقة (md)</PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle>A popup</PopoverTitle>
@@ -33,7 +33,7 @@ export default function ShadowsPopupsExample() {
         </PopoverContent>
       </Popover>
       <Dialog>
-        <DialogTrigger render={<Button variant="outline" />}>نافذة حوارية (xl)</DialogTrigger>
+        <DialogTrigger render={<Button variant="secondary" />}>نافذة حوارية (xl)</DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>نافذة حوارية</DialogTitle>

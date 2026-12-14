@@ -88,7 +88,7 @@ export default function NavigationMenuControlledExample() {
         </NavigationMenuList>
       </NavigationMenu>
       <div className="flex flex-wrap justify-center gap-2">
-        <Button variant="outline" onClick={() => setValue("components")}>
+        <Button variant="secondary" onClick={() => setValue("components")}>
           إظهار المكوّنات
         </Button>
         <Button variant="ghost" onClick={() => setValue(null)}>

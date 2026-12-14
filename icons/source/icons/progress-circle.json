@@ -4,29 +4,33 @@
   "subcategory": "status-feedback",
   "tags": { "en": ["progress", "circle"], "ar": ["تقدم", "دائرة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
-          { "d": "M12 12V5.5a6.5 6.5 0 0 1 6.5 6.5Z", "role": "hole", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
-          { "d": "M12 12V5.5a6.5 6.5 0 0 1 6.5 6.5Z", "role": "hole", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
-          { "d": "M12 12V5.5a6.5 6.5 0 0 1 6.5 6.5Z", "role": "hole", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M21.5 12a9.5 9.5 0 1 1-9.5-9.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 2.5a9.5 9.5 0 0 1 9.5 9.5",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M21.5 12A9.5 9.5 0 1 1 12 2.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 2.5A9.5 9.5 0 0 1 21.5 12",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

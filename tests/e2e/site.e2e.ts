@@ -18,6 +18,7 @@ test.describe("language", () => {
       ["/en/components/button", "/en/docs/components/button"],
       ["/ar/installation", "/ar/docs/installation"],
       ["/en/themes", "/en/docs/themes"],
+      ["/en/docs/components/confirm-morph", "/en/docs/components/button/confirm"],
       ["/en/foundation/motion", "/en/docs/foundation/motion"],
       // The Corrections page is gone: every address it had answers with the docs home.
       ["/en/corrections", "/en/docs"],
@@ -244,7 +245,7 @@ test.describe("search", () => {
   test("the button opens it and Escape returns focus to the button", async ({ page }) => {
     await open(page, "/en/docs/components");
     const button = header(page).getByRole("button", { name: "Search", exact: true });
-    // The header's expanding group shows a name only for the button in focus, not a Ctrl K hint.
+    // The header's expanding toolbar shows a name only for the button in focus, not a Ctrl K hint.
     await expect(button).toBeVisible();
     await button.click();
     const dialog = page.getByRole("dialog", { name: "Search the documentation" });
@@ -359,11 +360,10 @@ test.describe("preview stage", () => {
     await expect(reset).toBeDisabled();
     await sheet.getByRole("radio", { name: "RTL" }).check();
     await sheet.getByRole("radio", { name: "Dark" }).check();
-    await sheet.getByRole("radio", { name: "Pill" }).check();
-    await sheet.getByRole("radio", { name: "Extra large", exact: true }).check();
-    await expect(preview).toHaveCSS("--ok-radius", "1rem");
+    await sheet.getByRole("radio", { name: "Max", exact: true }).check();
+    await expect(preview).toHaveCSS("--ok-radius", "1.5rem");
     await expect(preview).toHaveAttribute("dir", "rtl");
-    await expect(preview).toHaveAttribute("data-ok-shape", "pill");
+    await expect(preview).toHaveAttribute("data-ok-shape", "rounded");
     await expect(preview).toHaveClass(/dark/);
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await expect(page.locator("html")).not.toHaveClass(/dark/);
@@ -378,11 +378,11 @@ test.describe("preview stage", () => {
     await page.keyboard.press("Escape");
     await expect(sheet).toBeHidden();
     await open(page, "/en/docs/components/card");
-    await expect(page.getByTestId("preview").first()).toHaveAttribute("data-ok-shape", "pill");
+    await expect(page.getByTestId("preview").first()).toHaveCSS("--ok-radius", "1.5rem");
     const again = await openSettings(page);
     await again.getByRole("button", { name: "Reset" }).click();
     await expect(page.getByTestId("preview").first()).toHaveAttribute("data-ok-shape", "rounded");
-    await expect(page.getByTestId("preview").first()).not.toHaveCSS("--ok-radius", "1rem");
+    await expect(page.getByTestId("preview").first()).not.toHaveCSS("--ok-radius", "1.5rem");
     await expect(page.getByTestId("preview").first()).not.toHaveClass(/dark/);
   });
 
@@ -483,40 +483,43 @@ test.describe("mobile", () => {
 });
 
 test.describe("home", () => {
-  test("hero, the wall of live components, the page that wears the chosen theme, and no coming soon section", async ({
+  test("the claim, the wall of live components, the page that wears the chosen theme, and no coming soon section", async ({
     page,
   }) => {
     await open(page, "/en");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Components that feel finished.",
+      "Not another starting point.",
     );
-    await expect(page.getByRole("link", { name: "Browse components" }).first()).toBeVisible();
+    await expect(page.getByText("Full RTL")).toBeVisible();
     await expect(page.getByText("Works with")).toBeVisible();
-
-    // The wall runs real examples, each with a link to its page.
-    const wall = page.getByRole("region", { name: "Live components" });
-    await expect(wall.getByRole("link", { name: "Confirm Morph" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: /Browse all \d+ components/ })).toHaveAttribute(
       "href",
-      "/en/docs/components/confirm-morph",
+      "/en/docs/components",
     );
-    await expect(wall.getByRole("button", { name: /Delete project/ })).toBeVisible();
 
-    // The page, header included, sits in the box that wears the theme. The command starts with
-    // one component, and the page closes with its own heading.
-    await expect(page.getByRole("heading", { name: "Start with one component" })).toBeVisible();
+    // The wall runs product pieces built from the components, each with links to their pages.
+    const wall = page.getByRole("region", { name: "Live components" });
+    await expect(wall.getByRole("link", { name: "Timeline" })).toHaveAttribute(
+      "href",
+      "/en/docs/components/timeline",
+    );
+    await expect(wall.getByRole("button", { name: /Hold to deploy/ })).toBeVisible();
+
+    // The page, header included, sits in the box that wears the theme, and ends with the wall.
     const look = page.locator(".site-look");
-    const take = page.getByRole("group", { name: "Install command" });
     await expect(look.getByRole("banner")).toBeVisible();
     await expect(look).not.toHaveAttribute("data-ok-colors");
-    await expect(take).toHaveText("bunx --bun shadcn@latest add @okui/button");
     await expect(page.getByRole("group", { name: "Theme of this page" })).toHaveCount(0);
-    await expect(
-      page.getByRole("region", { name: "Components in the registry" }).first(),
-    ).toBeVisible();
 
     await expect(page.getByText("Arabic-first")).toHaveCount(0);
     await expect(page.getByRole("region", { name: "Coming soon" })).toHaveCount(0);
     await expect(page.getByText("Coming soon")).toHaveCount(0);
+
+    // The Arabic page has the same claim and pieces in its own language, right to left.
+    await open(page, "/ar");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("ليست نقطة بداية أخرى.");
+    await expect(page.getByRole("button", { name: /اضغط مطولًا للنشر/ })).toBeVisible();
+    await expect(page.locator(".wall")).toHaveAttribute("dir", "rtl");
   });
 });
 
@@ -704,7 +707,7 @@ test.describe("stored Preview settings before hydration", () => {
     await page.addInitScript(() =>
       localStorage.setItem(
         "ok-preview-settings",
-        JSON.stringify({ shape: "pill", radius: "large", variant: "soft", ring: true }),
+        JSON.stringify({ shape: "sharp", radius: "large", variant: "soft", ring: true }),
       ),
     );
     await page.route("**/_next/static/**/*.js", (route) => route.abort());
@@ -713,16 +716,16 @@ test.describe("stored Preview settings before hydration", () => {
     const root = page.locator("html");
     await expect(root).toHaveAttribute("data-pv-stale", "");
     await expect(root).not.toHaveAttribute("data-hydrated", "true");
-    await expect(root).toHaveAttribute("data-pv-shape", "pill");
+    await expect(root).toHaveAttribute("data-pv-shape", "sharp");
     await expect(root).toHaveAttribute("data-pv-variant", "soft");
 
     const bar = page.locator("header.site-header");
-    await expect(bar).toHaveAttribute("data-ok-shape", "pill");
+    await expect(bar).toHaveAttribute("data-ok-shape", "sharp");
     await expect(bar).toHaveAttribute("data-look-variant", "soft");
     expect(await bar.evaluate((el) => el.style.getPropertyValue("--ok-radius"))).toBe("0.75rem");
 
     const canvas = page.getByTestId("preview").first();
-    await expect(canvas).toHaveAttribute("data-ok-shape", "pill");
+    await expect(canvas).toHaveAttribute("data-ok-shape", "sharp");
     // The examples inside are not drawn in the default look: a placeholder bar stands where the
     // control will be, the stage says it is busy, and a hidden line says what it waits for.
     await expect(canvas.locator("> *").first()).toBeHidden();
@@ -736,7 +739,7 @@ test.describe("stored Preview settings before hydration", () => {
     await expect(line).toHaveAttribute("aria-hidden", "true");
     await expect(line).toContainText(/Loading .+…/);
     await expect(line).toContainText("Applying your look:");
-    await expect(line.locator("bdi")).toHaveAttribute("data-look", /^pill, soft/);
+    await expect(line.locator("bdi")).toHaveAttribute("data-look", /^sharp, soft/);
     expect(await line.locator("> span").count()).toBe(4);
     expect(
       await line
@@ -790,9 +793,9 @@ test.describe("stored Preview settings before hydration", () => {
 test.describe("hydration with a stored look", () => {
   const LOOKS: Record<string, Record<string, unknown> | null> = {
     default: null,
-    "pill, large, soft, zinc, teal": {
-      shape: "pill",
-      radius: "large",
+    "max, soft, zinc, teal": {
+      shape: "rounded",
+      radius: "max",
       variant: "soft",
       base: "zinc",
       accent: "teal",

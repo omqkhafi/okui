@@ -19,7 +19,7 @@ export default function MenuPendingExample() {
         outcome(`${value} done`); // @outcome
       }}
     >
-      <MenuTrigger render={<Button variant="outline" />}>حفظ ونشر</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>حفظ ونشر</MenuTrigger>
       <MenuContent>
         <MenuItem value="save">حفظ (١٫٥ ث)</MenuItem>
         <MenuItem value="publish">نشر (٠٫٨ ث)</MenuItem>

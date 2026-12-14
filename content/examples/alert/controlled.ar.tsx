@@ -12,7 +12,7 @@ export default function AlertControlledExample() {
   return (
     <div className="flex w-xl max-w-full flex-col gap-3">
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         className="self-start"
         onClick={() => setOpen((value) => !value)}

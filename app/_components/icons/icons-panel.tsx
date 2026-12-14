@@ -37,7 +37,7 @@ const COMMON_SIZES = [16, 24, 32, 48] as const;
 const SOURCES = { install: "bash", react: "tsx", svg: "svg" } as const;
 type SourceKind = keyof typeof SOURCES;
 /** The corner of the template's shapes in each shape of the set. */
-const KEYLINE_RADIUS = { rounded: 2, standard: 1, sharp: 0 } as const;
+const KEYLINE_RADIUS = { rounded: 2, sharp: 0 } as const;
 
 /**
  * The keyline grid, over the live area of 2 to 22: the diagonals, the large circle and its half,
@@ -233,7 +233,7 @@ export const IconDetails = memo(function IconDetails({
           {m.downloadSvg}
         </Button>
         <Menu onAction={(value) => void download("png", Number(value))}>
-          <MenuTrigger render={<Button variant="outline" size="sm" />}>
+          <MenuTrigger render={<Button variant="secondary" size="sm" />}>
             {m.downloadPng}
             <Icon icon={ChevronDownIcon} />
           </MenuTrigger>

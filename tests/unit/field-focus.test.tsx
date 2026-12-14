@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // Decision D82: every text field shows a mark when it takes the keyboard focus, in all three looks,
-// and `focusRing` only adds the halo. What these tests hold:
+// and `focusRing` only adds the halo. A click shows the deeper fill of a flat field without the mark:
+// Foundation clears `--ok-field-mark` while the pointer moves the focus. What these tests hold:
 //
 //   - the class maps of each look carry a mark whether `focusRing` is on or off;
 //   - every field draws its look through that one source (the markup carries the mark);
 //   - the mark color is at least 3:1 away from what it replaces, in every theme the generator makes.
 //
 // What the browser shows is asserted by `tests/e2e/looks.e2e.ts`.
+import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -51,7 +53,13 @@ const LOOKS = ["outline", "soft", "bare"] as const;
 // `bare` draws a 1px line under the text. Each reads the one `--ok-mark` color.
 const DRAWS = {
   outline: ["border-(--ok-mark)!"],
-  soft: ["outline-solid", "outline-1", "outline-offset-2", "outline-(--ok-mark)", "--ok-lift-a"],
+  soft: [
+    "outline-solid",
+    "outline-1",
+    "outline-offset-2",
+    "outline-(--ok-mark)",
+    "var(--foreground)_9%",
+  ],
   bare: ["shadow-[inset_0_-1px_0_0_var(--ok-mark)]"],
 } as const;
 
@@ -72,6 +80,14 @@ const HALO = {
 
 const MARK_COLOR = {
   outline: "[--ok-mark:color-mix(",
+  soft: "[--ok-mark:var(--ok-field-mark,var(--ok-ring-color))]",
+  bare: "[--ok-mark:var(--ok-field-mark,var(--ok-ring-color))]",
+} as const;
+
+// A control's mark is the same color; it needs no switch for the pointer, since a click does not
+// give a button `:focus-visible`. The Code input's box follows where the typing goes, so it stays.
+const CONTROL_COLOR = {
+  outline: MARK_COLOR.outline,
   soft: "[--ok-mark:var(--ok-ring-color)]",
   bare: "[--ok-mark:var(--ok-ring-color)]",
 } as const;
@@ -84,7 +100,8 @@ describe("the class maps carry a focus mark, with focusRing on or off", () => {
           const classes = FIELD_FOCUS[structure][look][ring];
           expect(classes).toContain(MARK_COLOR[look]);
           for (const draws of DRAWS[look]) expect(classes).toContain(draws);
-          for (const never of NEVER[look]) expect(classes).not.toContain(never);
+          const usual = classes.split(" ").filter((name) => !name.startsWith("contrast-more:"));
+          for (const never of NEVER[look]) expect(usual.join(" ")).not.toContain(never);
         });
       }
       test(`${structure} / ${look}: quiet has no halo, ring adds it and keeps the mark`, () => {
@@ -108,10 +125,44 @@ describe("the class maps carry a focus mark, with focusRing on or off", () => {
     }
   });
 
+  test("under more contrast every 1px mark is 2px, in a color close to the text", () => {
+    const thin = [
+      ...(["self", "within", "part", "editor"] as const).flatMap((structure) => [
+        FIELD_FOCUS[structure].soft.quiet,
+        FIELD_FOCUS[structure].bare.quiet,
+      ]),
+      ...[CONTROL_FOCUS, CONTROL_FOCUS_INSET, CARD_FOCUS, FIELD_MARK_SLOT].flatMap((map) => [
+        map.soft,
+        map.bare,
+      ]),
+    ];
+    for (const classes of thin) {
+      const more = classes.split(" ").filter((name) => name.startsWith("contrast-more:"));
+      expect(
+        more.some((name) => name.includes("var(--ok-mark-share,15%),var(--foreground))")),
+      ).toBe(true);
+      expect(more.some((name) => /(outline-2|border-b-2|_-2px_)/.test(name))).toBe(true);
+    }
+  });
+
+  test("what turns the ring red keeps the whole red under more contrast", () => {
+    const red = /([^ "'`]*):\[--ok-ring-color:var\(--destructive\)\]/g;
+    const files = new Bun.Glob("registry/okui/{components,lib}/*.{ts,tsx}");
+    for (const path of files.scanSync(".")) {
+      const source = readFileSync(path, "utf8");
+      for (const [, when] of source.matchAll(red)) {
+        expect({ path, share: source.includes(`${when}:[--ok-mark-share:100%]`) }).toEqual({
+          path,
+          share: true,
+        });
+      }
+    }
+  });
+
   test("the mark of the Code input's box is the same color in each look", () => {
     for (const look of LOOKS) {
       expect(FIELD_MARK_SLOT[look]).toContain("--ok-mark");
-      expect(FIELD_MARK_SLOT[look]).toContain(MARK_COLOR[look]);
+      expect(FIELD_MARK_SLOT[look]).toContain(CONTROL_COLOR[look]);
     }
     expect(FIELD_MARK_SLOT.outline).toContain("border-(--ok-mark)");
     expect(FIELD_MARK_SLOT.soft).toContain("outline-offset-2");
@@ -129,9 +180,9 @@ describe("the controls' marks speak the language of the fields", () => {
     expect(CONTROL_FOCUS.bare).toContain("focus-visible:outline-1");
     expect(CONTROL_FOCUS.bare).toContain("focus-visible:outline-offset-1");
     for (const look of LOOKS) {
-      expect(CONTROL_FOCUS[look]).toContain(MARK_COLOR[look]);
-      expect(CONTROL_FOCUS_EDGED[look]).toContain(MARK_COLOR[look]);
-      expect(CONTROL_FOCUS_INSET[look]).toContain(MARK_COLOR[look]);
+      expect(CONTROL_FOCUS[look]).toContain(CONTROL_COLOR[look]);
+      expect(CONTROL_FOCUS_EDGED[look]).toContain(CONTROL_COLOR[look]);
+      expect(CONTROL_FOCUS_INSET[look]).toContain(CONTROL_COLOR[look]);
       expect(CONTROL_FOCUS_INSET[look]).toContain("-outline-offset-");
       expect(CONTROL_FOCUS[look]).not.toContain("--ok-ring-width");
     }
@@ -205,8 +256,6 @@ const hasMark = (markup: string, look: (typeof LOOKS)[number], edged: boolean) =
 
 describe("every control that takes the keyboard focus wears the mark of its look", () => {
   const CONTROLS: Record<string, (look: (typeof LOOKS)[number]) => React.ReactElement> = {
-    "Button (default)": () => <Button>x</Button>,
-    "Toggle (default)": () => <Toggle aria-label="x" />,
     Switch: () => <Switch aria-label="x" />,
   };
   for (const [name, render] of Object.entries(CONTROLS)) {
@@ -220,15 +269,31 @@ describe("every control that takes the keyboard focus wears the mark of its look
       });
     }
   }
-  for (const look of LOOKS) {
-    test(`Button (outline) / ${look}: the edge gets stronger in outline, a mark off the box otherwise`, () => {
+  test("Toggle draws one mark, whatever the page look is", () => {
+    for (const look of LOOKS) {
       const markup = html(
         <FieldLookProvider variant={look}>
-          <Button variant="outline">x</Button>
+          <Toggle aria-label="x" />
+          <Toggle aria-label="y" variant="soft" />
         </FieldLookProvider>,
       );
-      expect(hasMark(markup, look, true), markup).toBe(true);
-    });
+      expect(markup.split(CONTROL_FOCUS.soft).length - 1).toBe(2);
+      expect(markup).not.toContain("ok-focus-ring");
+    }
+  });
+  test("Button draws one mark, whatever the page look is", () => {
+    for (const look of LOOKS) {
+      const markup = html(
+        <FieldLookProvider variant={look}>
+          <Button>x</Button>
+          <Button variant="secondary">x</Button>
+        </FieldLookProvider>,
+      );
+      expect(markup.split(CONTROL_FOCUS.soft).length - 1).toBe(2);
+      expect(markup).not.toContain("ok-focus-ring");
+    }
+  });
+  for (const look of LOOKS) {
     test(`Checkbox, Radio / ${look}`, () => {
       const markup = html(
         <FieldLookProvider variant={look}>

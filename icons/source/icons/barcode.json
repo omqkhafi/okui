@@ -3,33 +3,99 @@
   "category": "commerce",
   "subcategory": "commerce",
   "tags": { "en": ["barcode"], "ar": ["باركود"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4 5.5v13M10.5 5.5v13M16.5 5.5v13M20 5.5v13", "role": "out" },
-          { "d": "M7.25 5.5v10M13.5 5.5v10", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4 5.5v13M10.5 5.5v13M16.5 5.5v13M20 5.5v13", "role": "out" },
-          { "d": "M7.25 5.5v10M13.5 5.5v10", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4 5.5v13M10.5 5.5v13M16.5 5.5v13M20 5.5v13", "role": "out" },
-          { "d": "M7.25 5.5v10M13.5 5.5v10", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M16.5 15L16.5 5",
+          "role": "out"
+        },
+        {
+          "d": "M21 19L21 5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 19L12 5",
+          "role": "out"
+        },
+        {
+          "d": "M3 19L3 5",
+          "role": "out"
+        },
+        {
+          "d": "M7.5 15L7.5 5",
+          "role": "out"
+        },
+        {
+          "d": "M16.562 18.75h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M16.5 18.75h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M7.562 18.75h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M7.5 18.75h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M16.5 15L16.5 5",
+          "role": "out"
+        },
+        {
+          "d": "M21 19L21 5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 19L12 5",
+          "role": "out"
+        },
+        {
+          "d": "M3 19L3 5",
+          "role": "out"
+        },
+        {
+          "d": "M7.5 15L7.5 5",
+          "role": "out"
+        },
+        {
+          "d": "M16.562 18.75h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M16.5 18.75h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M7.562 18.75h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M7.5 18.75h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    }
   }
 }

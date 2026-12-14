@@ -14,7 +14,7 @@ export default function MenuRichItemsExample() {
       loop={false}
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>Status</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>Status</MenuTrigger>
       <MenuContent>
         <MenuItem value="available" label="Available">
           <span className="flex flex-col">

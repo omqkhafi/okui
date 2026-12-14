@@ -3,33 +3,51 @@
   "category": "finance",
   "subcategory": "currencies",
   "tags": { "en": ["currency", "peso"], "ar": ["عملة", "بيزو"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M7.5 19.5v-15h5a4 4 0 0 1 0 8h-5", "role": "out" },
-          { "d": "M5 7h13.5M5 10h13.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M7.5 19.5v-15h5a4 4 0 0 1 0 8h-5", "role": "out" },
-          { "d": "M5 7h13.5M5 10h13.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M7.5 19.5v-15h5a4 4 0 0 1 0 8h-5", "role": "out" },
-          { "d": "M5 7h13.5M5 10h13.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 4L7 15L12 15C15.314 15 18 12.314 18 9C18 5.686 15.314 3 12 3L8 3C7.448 3 7 3.448 7 4Z",
+          "role": "out"
+        },
+        {
+          "d": "M4 7L20 7",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M4 11L20 11",
+          "role": "out"
+        },
+        {
+          "d": "M7 15L7 21",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 15L12 15C15.314 15 18 12.314 18 9C18 5.686 15.314 3 12 3L7 3L7 15Z",
+          "role": "out"
+        },
+        {
+          "d": "M4 7L20 7",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M4 11L20 11",
+          "role": "out"
+        },
+        {
+          "d": "M7 15L7 21",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

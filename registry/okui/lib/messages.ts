@@ -95,42 +95,63 @@ export type Messages = {
   done: string;
   tryAgain: string;
   confirmByPerson: string;
-  /** The question of a Confirm Morph that has no prompt of its own. */
-  confirmMorphPrompt: string;
+  /** Describes a Hold Button: how it is used. */
+  holdButtonHint: string;
+  /** Shown when a Hold Button was let go too early. */
+  holdButtonShort: string;
+  /** Shown after a screen reader activates a Hold Button once. */
+  holdButtonAgain: string;
+  /** The first and the last question of a Doubt Button that is given none. */
+  doubtSure: string;
+  doubtLast: string;
+  /** Describes a Reveal Button that shows its value only while pressed. */
+  revealHoldHint: string;
+  /** The name of a Reveal Button; `{label}` is what it shows. */
+  revealShow: string;
+  /** The label of a Slide Button that is given none. */
+  slideConfirm: string;
+  /** Describes the handle of a Slide Button. */
+  slideHint: string;
+  /** The name of a Split Button's menu button; `{action}` is the label of its main action. */
+  splitMenuFor: string;
+  /** The same when the main action's label is not plain text. */
+  splitMenu: string;
+  /** The question of a Confirm Button that has no prompt of its own. */
+  confirmButtonPrompt: string;
   /** The name of its Confirm button when it has no `confirmLabel`. */
-  confirmMorphConfirm: string;
+  confirmButtonConfirm: string;
   /** The name of its Cancel button. */
-  confirmMorphCancel: string;
+  confirmButtonCancel: string;
   /** Shown beside the spinner while the action runs. */
-  confirmMorphPending: string;
+  confirmButtonPending: string;
   /** The result when the action worked. */
-  confirmMorphDone: string;
+  confirmButtonDone: string;
   /** The result when the action failed. */
-  confirmMorphError: string;
+  confirmButtonError: string;
   /** The button that runs a failed action again. */
-  confirmMorphRetry: string;
+  confirmButtonRetry: string;
   /** The button that reverses a finished action. */
-  confirmMorphUndo: string;
+  confirmButtonUndo: string;
   /** Shown beside the spinner while an undo runs. */
-  confirmMorphUndoing: string;
+  confirmButtonUndoing: string;
   /** Said when the question opens; `{prompt}` is the question and `{confirm}` the Confirm button. */
-  confirmMorphAsk: string;
+  confirmButtonAsk: string;
   /** The same for a Confirm that has to be held. */
-  confirmMorphAskHold: string;
+  confirmButtonAskHold: string;
   /** The hint a screen reader gets after the name of a Confirm button that has to be held. */
-  confirmMorphHold: string;
+  confirmButtonHold: string;
   /** Said when Confirm was let go before the hold was complete. */
-  confirmMorphHoldShort: string;
+  confirmButtonHoldShort: string;
   /** Said with the result when it can be undone. */
-  confirmMorphUndoAvailable: string;
+  confirmButtonUndoAvailable: string;
   /** The words before the seconds while a countdown runs. */
-  confirmMorphCountdown: string;
+  confirmButtonCountdown: string;
   /** Said when a countdown starts; `{label}` is the words before the seconds and `{n}` the seconds. */
-  confirmMorphCounting: string;
+  confirmButtonCounting: string;
   /** Said when the question is cancelled. */
-  confirmMorphCancelled: string;
+  confirmButtonCancelled: string;
   /** Said when an undo finished. */
-  confirmMorphUndone: string;
+  confirmButtonUndone: string;
   iconButtonNeedsLabel: string;
   groupNeedsLabel: string;
   floatGroupNeedsLabel: string;
@@ -1189,24 +1210,35 @@ export const en: Messages = {
   done: "Done",
   tryAgain: "Try again",
   confirmByPerson: "A person must confirm this action",
-  confirmMorphPrompt: "Are you sure?",
-  confirmMorphConfirm: "Confirm",
-  confirmMorphCancel: "Cancel",
-  confirmMorphPending: "Working…",
-  confirmMorphDone: "Done",
-  confirmMorphError: "Couldn’t finish",
-  confirmMorphRetry: "Retry",
-  confirmMorphUndo: "Undo",
-  confirmMorphUndoing: "Restoring…",
-  confirmMorphAsk: "{prompt} Choose {confirm}, or press Escape to cancel.",
-  confirmMorphAskHold: "{prompt} Press and hold {confirm}, or press Escape to cancel.",
-  confirmMorphHold: "Press and hold",
-  confirmMorphHoldShort: "Hold longer to confirm",
-  confirmMorphUndoAvailable: "Undo is available",
-  confirmMorphCountdown: "Starting in",
-  confirmMorphCounting: "{label} {n}. Press Cancel or Escape to stop.",
-  confirmMorphCancelled: "Cancelled",
-  confirmMorphUndone: "Undone",
+  holdButtonHint: "Press and hold to confirm",
+  holdButtonShort: "Keep holding",
+  holdButtonAgain: "Press again",
+  doubtSure: "Are you sure?",
+  doubtLast: "No undo. Still sure?",
+  revealHoldHint: "Press and hold to show",
+  revealShow: "Show {label}",
+  slideConfirm: "Slide to confirm",
+  slideHint: "Slide to the end, or press the arrow keys",
+  splitMenuFor: "{action}: more options",
+  splitMenu: "More options",
+  confirmButtonPrompt: "Are you sure?",
+  confirmButtonConfirm: "Confirm",
+  confirmButtonCancel: "Cancel",
+  confirmButtonPending: "Working…",
+  confirmButtonDone: "Done",
+  confirmButtonError: "Couldn’t finish",
+  confirmButtonRetry: "Retry",
+  confirmButtonUndo: "Undo",
+  confirmButtonUndoing: "Restoring…",
+  confirmButtonAsk: "{prompt} Choose {confirm}, or press Escape to cancel.",
+  confirmButtonAskHold: "{prompt} Press and hold {confirm}, or press Escape to cancel.",
+  confirmButtonHold: "Press and hold",
+  confirmButtonHoldShort: "Hold longer to confirm",
+  confirmButtonUndoAvailable: "Undo is available",
+  confirmButtonCountdown: "Starting in",
+  confirmButtonCounting: "{label} {n}. Press Cancel or Escape to stop.",
+  confirmButtonCancelled: "Cancelled",
+  confirmButtonUndone: "Undone",
   iconButtonNeedsLabel: "An icon-only Button needs an aria-label.",
   groupNeedsLabel: "A ButtonGroup needs an aria-label or aria-labelledby.",
   floatGroupNeedsLabel: "A FloatGroup needs an aria-label or aria-labelledby.",
@@ -1991,24 +2023,35 @@ export const ar: Messages = {
   done: "تم",
   tryAgain: "حاول مرة أخرى",
   confirmByPerson: "يجب أن يؤكد شخص هذا الإجراء",
-  confirmMorphPrompt: "هل أنت متأكد؟",
-  confirmMorphConfirm: "تأكيد",
-  confirmMorphCancel: "إلغاء",
-  confirmMorphPending: "جارٍ التنفيذ…",
-  confirmMorphDone: "تم",
-  confirmMorphError: "تعذّر الإكمال",
-  confirmMorphRetry: "إعادة المحاولة",
-  confirmMorphUndo: "تراجع",
-  confirmMorphUndoing: "جارٍ الاستعادة…",
-  confirmMorphAsk: "{prompt} اختر {confirm} أو اضغط Esc للإلغاء.",
-  confirmMorphAskHold: "{prompt} اضغط مطوّلًا على {confirm} أو اضغط Esc للإلغاء.",
-  confirmMorphHold: "اضغط مطوّلًا",
-  confirmMorphHoldShort: "أطل الضغط للتأكيد",
-  confirmMorphUndoAvailable: "التراجع متاح",
-  confirmMorphCountdown: "يبدأ خلال",
-  confirmMorphCounting: "{label} {n}. اضغط إلغاء أو Esc للإيقاف.",
-  confirmMorphCancelled: "أُلغي",
-  confirmMorphUndone: "تم التراجع",
+  holdButtonHint: "اضغط مطوّلًا للتأكيد",
+  holdButtonShort: "استمر بالضغط",
+  holdButtonAgain: "اضغط مجددًا",
+  doubtSure: "متأكد؟",
+  doubtLast: "لا تراجع بعدها. متأكد؟",
+  revealHoldHint: "اضغط مطوّلًا للإظهار",
+  revealShow: "إظهار {label}",
+  slideConfirm: "اسحب للتأكيد",
+  slideHint: "اسحب إلى النهاية، أو استخدم مفاتيح الأسهم",
+  splitMenuFor: "خيارات أخرى: {action}",
+  splitMenu: "خيارات أخرى",
+  confirmButtonPrompt: "هل أنت متأكد؟",
+  confirmButtonConfirm: "تأكيد",
+  confirmButtonCancel: "إلغاء",
+  confirmButtonPending: "جارٍ التنفيذ…",
+  confirmButtonDone: "تم",
+  confirmButtonError: "تعذّر الإكمال",
+  confirmButtonRetry: "إعادة المحاولة",
+  confirmButtonUndo: "تراجع",
+  confirmButtonUndoing: "جارٍ الاستعادة…",
+  confirmButtonAsk: "{prompt} اختر {confirm} أو اضغط Esc للإلغاء.",
+  confirmButtonAskHold: "{prompt} اضغط مطوّلًا على {confirm} أو اضغط Esc للإلغاء.",
+  confirmButtonHold: "اضغط مطوّلًا",
+  confirmButtonHoldShort: "أطل الضغط للتأكيد",
+  confirmButtonUndoAvailable: "التراجع متاح",
+  confirmButtonCountdown: "يبدأ خلال",
+  confirmButtonCounting: "{label} {n}. اضغط إلغاء أو Esc للإيقاف.",
+  confirmButtonCancelled: "أُلغي",
+  confirmButtonUndone: "تم التراجع",
   iconButtonNeedsLabel: "يحتاج الزر الذي يحوي أيقونة فقط إلى aria-label.",
   groupNeedsLabel: "تحتاج مجموعة الأزرار إلى aria-label أو aria-labelledby.",
   floatGroupNeedsLabel: "تحتاج المجموعة العائمة إلى aria-label أو aria-labelledby.",

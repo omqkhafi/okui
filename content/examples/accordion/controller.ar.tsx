@@ -22,13 +22,13 @@ export default function AccordionControllerExample() {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline" onClick={() => controller.openAll()}>
+        <Button size="sm" variant="secondary" onClick={() => controller.openAll()}>
           توسيع الكل
         </Button>
-        <Button size="sm" variant="outline" onClick={() => controller.closeAll()}>
+        <Button size="sm" variant="secondary" onClick={() => controller.closeAll()}>
           طي الكل
         </Button>
-        <Button size="sm" variant="outline" onClick={() => controller.open("billing")}>
+        <Button size="sm" variant="secondary" onClick={() => controller.open("billing")}>
           افتح الفواتير
         </Button>
       </div>

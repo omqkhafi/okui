@@ -23,7 +23,7 @@ export default function DialogSizesExample() {
     <div className="flex flex-wrap justify-center gap-3">
       {sizes.map(({ size, label }) => (
         <Dialog key={size}>
-          <DialogTrigger render={<Button variant="outline" />}>{label}</DialogTrigger>
+          <DialogTrigger render={<Button variant="secondary" />}>{label}</DialogTrigger>
           <DialogContent size={size}>
             <DialogHeader>
               <DialogTitle>{label}</DialogTitle>

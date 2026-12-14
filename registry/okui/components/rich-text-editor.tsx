@@ -1635,7 +1635,7 @@ function ImageTool({
                 />
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   size="sm"
                   disabled={busy}
                   onClick={() => picker.current?.click()}

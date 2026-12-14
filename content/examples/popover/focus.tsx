@@ -18,7 +18,7 @@ export default function PopoverFocusExample() {
   return (
     <div className="flex flex-wrap justify-center gap-3">
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Rename</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Rename</PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle>Rename file</PopoverTitle>
@@ -31,20 +31,20 @@ export default function PopoverFocusExample() {
         </PopoverContent>
       </Popover>
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Publish</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Publish</PopoverTrigger>
         <PopoverContent initialFocus="[data-autofocus]">
           <PopoverHeader>
             <PopoverTitle>Publish changes?</PopoverTitle>
             <PopoverDescription>Focus starts on Publish, not Cancel.</PopoverDescription>
           </PopoverHeader>
           <PopoverFooter>
-            <PopoverClose render={<Button variant="outline" size="sm" />}>Cancel</PopoverClose>
+            <PopoverClose render={<Button variant="secondary" size="sm" />}>Cancel</PopoverClose>
             <PopoverClose render={<Button size="sm" data-autofocus="" />}>Publish</PopoverClose>
           </PopoverFooter>
         </PopoverContent>
       </Popover>
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Status</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Status</PopoverTrigger>
         <PopoverContent initialFocus="none" finalFocus="none">
           <PopoverHeader>
             <PopoverTitle>All systems normal</PopoverTitle>

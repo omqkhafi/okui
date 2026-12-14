@@ -33,7 +33,7 @@ export default function PopoverModalExample() {
     <div className="flex flex-wrap justify-center gap-3">
       {modes.map((mode) => (
         <Popover key={String(mode.modal)} modal={mode.modal}>
-          <PopoverTrigger render={<Button variant="outline" />}>{mode.label}</PopoverTrigger>
+          <PopoverTrigger render={<Button variant="secondary" />}>{mode.label}</PopoverTrigger>
           <PopoverContent>
             <PopoverHeader>
               <PopoverTitle>{mode.label}</PopoverTitle>
@@ -44,7 +44,7 @@ export default function PopoverModalExample() {
               <Textarea fullWidth defaultValue="يبدو جيدًا بالنسبة لي." />
             </Field>
             <PopoverFooter>
-              <PopoverClose render={<Button variant="outline" size="sm" />}>إلغاء</PopoverClose>
+              <PopoverClose render={<Button variant="secondary" size="sm" />}>إلغاء</PopoverClose>
               <PopoverClose render={<Button size="sm" />}>تعليق</PopoverClose>
             </PopoverFooter>
           </PopoverContent>

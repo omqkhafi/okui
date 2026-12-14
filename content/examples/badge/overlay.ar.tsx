@@ -10,7 +10,7 @@ export default function BadgeOverlayExample() {
   return (
     <div className="flex flex-wrap items-center gap-8">
       <BadgeAnchor>
-        <Button variant="outline" size="icon" aria-label="الوارد، 5 غير مقروءة">
+        <Button variant="secondary" size="icon" aria-label="الوارد، 5 غير مقروءة">
           <Icon icon={BellIcon} />
         </Button>
         <BadgeOverlay>
@@ -18,7 +18,7 @@ export default function BadgeOverlayExample() {
         </BadgeOverlay>
       </BadgeAnchor>
       <BadgeAnchor>
-        <Button variant="outline" size="icon" aria-label="الوارد، 120 غير مقروءة">
+        <Button variant="secondary" size="icon" aria-label="الوارد، 120 غير مقروءة">
           <Icon icon={BellIcon} />
         </Button>
         <BadgeOverlay placement="top-start">
@@ -26,7 +26,7 @@ export default function BadgeOverlayExample() {
         </BadgeOverlay>
       </BadgeAnchor>
       <BadgeAnchor>
-        <Button variant="outline" size="icon" aria-label="الوارد، متصل">
+        <Button variant="secondary" size="icon" aria-label="الوارد، متصل">
           <Icon icon={BellIcon} />
         </Button>
         <BadgeOverlay placement="bottom-end">
@@ -34,7 +34,7 @@ export default function BadgeOverlayExample() {
         </BadgeOverlay>
       </BadgeAnchor>
       <BadgeAnchor>
-        <Button variant="outline" size="icon" aria-label="الوارد">
+        <Button variant="secondary" size="icon" aria-label="الوارد">
           <Icon icon={BellIcon} />
         </Button>
         <BadgeOverlay>

@@ -1,0 +1,73 @@
+---
+title: Doubt Button
+nav: Doubt
+description: "A Doubt Button asks one more question on every press and runs its action only on the press after the last one."
+kind: component
+group: components
+category: actions
+order: 10
+status: beta
+parent: /docs/components/button
+item: doubt-button
+example: doubt-button/overview
+related:
+  - /docs/components/button
+  - /docs/components/button/confirm
+  - /docs/components/button/hold
+---
+
+## Usage {/* #usage */}
+
+The first press does not act: the label becomes a question, and a bar under it shows how far is left. Each press answers it. The press after the last question runs `onConfirm`.
+
+Use it when the person should slow down and read, such as before wiping a workspace. For one question with a Cancel beside it, use a [Confirm Button](/docs/components/button/confirm).
+
+```tsx
+import { DoubtButton } from "@/components/okui/doubt-button";
+
+<DoubtButton variant="destructive" onConfirm={deleteProject}>
+  Delete project
+</DoubtButton>;
+```
+
+## Examples {/* #examples */}
+
+### Your questions {/* #questions */}
+
+`confirmations` is the list of questions, one for each extra press. Without it there are two.
+
+<ComponentPreview name="doubt-button/questions" />
+
+## Accessibility {/* #accessibility */}
+
+- A native button. Each question is its name and is announced as it arrives.
+- Escape, moving the focus away or five seconds without a press start over.
+- A double click counts once, and a held Enter does not run through the questions.
+- A `destructive` one carries `data-agent-confirm`, so a person confirms a press made by an agent.
+
+## RTL {/* #rtl */}
+
+- The bar grows from the inline start.
+- The built-in questions follow the language of the provider.
+
+## API reference {/* #api */}
+
+It also takes the props of [Button](/docs/components/button), except the ones for its own clicks and faces.
+
+<PropsTable>
+
+| Prop            | Type                                        | Default       | Description                                   |
+| --------------- | ------------------------------------------- | ------------- | --------------------------------------------- |
+| `confirmations` | `ReactNode[]`                               | two questions | One question for each extra press.            |
+| `onConfirm`     | `() => void \| Promise<unknown>`            | none          | Runs on the press after the last question.    |
+| `variant`       | `"default" \| "secondary" \| "destructive"` | `"secondary"` | The weight of the button.                     |
+| `timeout`       | `number`                                    | `5000`        | Milliseconds a question waits. `0` for ever.  |
+| `successText`   | `string`                                    | from messages | Shown for a moment after the action succeeds. |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### How many presses does it take? {/* #faq-1 */}
+
+One more than there are questions. With the two built-in questions, the third press acts.

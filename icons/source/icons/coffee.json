@@ -3,33 +3,65 @@
   "category": "food",
   "subcategory": "food-restaurant",
   "tags": { "en": ["coffee"], "ar": ["قهوة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M8 3v2.5M12 3v2.5", "role": "out", "sec": true },
-          { "d": "M4.5 8.5h12V14a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8.5Z", "role": "shape" },
-          { "d": "M16.5 10h1.25a2.75 2.75 0 0 1 0 5.5H16", "role": "out" }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M8 3v2.5M12 3v2.5", "role": "out", "sec": true },
-          { "d": "M4.5 8.5h12V14a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8.5Z", "role": "shape" },
-          { "d": "M16.5 10h1.25a2.75 2.75 0 0 1 0 5.5H16", "role": "out" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M8 3v2.5M12 3v2.5", "role": "out", "sec": true },
-          { "d": "M4.5 8.5h12V14a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8.5Z", "role": "shape" },
-          { "d": "M16.5 10h1.25a2.75 2.75 0 0 1 0 5.5H16", "role": "out" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M17 9L4.333 9C4.023 9 3.868 9 3.741 9.034C3.396 9.127 3.127 9.396 3.034 9.741C3 9.868 3 10.023 3 10.333L3 14C3 17.866 6.134 21 10 21C13.866 21 17 17.866 17 14L17 9Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M17 9L18 9C19.657 9 21 10.343 21 12C21 13.657 19.657 15 18 15L17 15",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M10 3L10 5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M14 3L14 5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M6 3L6 5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M17 9L3 9L3 14C3 17.866 6.134 21 10 21C13.866 21 17 17.866 17 14L17 9Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M17 9L18 9C19.657 9 21 10.343 21 12C21 13.657 19.657 15 18 15L17 15",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M10 3L10 5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M14 3L14 5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M6 3L6 5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }

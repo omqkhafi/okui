@@ -33,7 +33,12 @@ export default function AreaChartZoomExample() {
         <ChartTooltip />
       </AreaChart>
       <div className="flex items-center gap-3">
-        <Button variant="outline" size="sm" disabled={!domain} onClick={() => setDomain(undefined)}>
+        <Button
+          variant="secondary"
+          size="sm"
+          disabled={!domain}
+          onClick={() => setDomain(undefined)}
+        >
           Show everything
         </Button>
         <p className="text-sm text-muted-foreground">Drag across the chart to zoom into a range.</p>

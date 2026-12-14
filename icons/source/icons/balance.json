@@ -3,48 +3,91 @@
   "category": "education",
   "subcategory": "science-lab-math",
   "tags": { "en": ["balance"], "ar": ["رصيد", "ميزان"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M12 4v16.5M7.5 20.5h9M5 6.5h14", "role": "out" },
-          {
-            "d": "M5 6.5 2.75 12.5M5 6.5l2.25 6M19 6.5l-2.25 6M19 6.5l2.25 6",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M2.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" },
-          { "d": "M16.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M12 4v16.5M7.5 20.5h9M5 6.5h14", "role": "out" },
-          {
-            "d": "M5 6.5 2.75 12.5M5 6.5l2.25 6M19 6.5l-2.25 6M19 6.5l2.25 6",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M2.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" },
-          { "d": "M16.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M12 4v16.5M7.5 20.5h9M5 6.5h14", "role": "out" },
-          {
-            "d": "M5 6.5 2.75 12.5M5 6.5l2.25 6M19 6.5l-2.25 6M19 6.5l2.25 6",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M2.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" },
-          { "d": "M16.5 12.5h5a2.5 2.5 0 0 1-5 0Z", "role": "shape" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M10 5A2 2 0 0 0 14 5A2 2 0 0 0 10 5Z",
+          "role": "out"
+        },
+        {
+          "d": "M10 5L4 5",
+          "role": "out"
+        },
+        {
+          "d": "M14 5L20 5",
+          "role": "out"
+        },
+        {
+          "d": "M17 21L7 21",
+          "role": "out"
+        },
+        {
+          "d": "M12 7L12 21",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M16 14L18.5 8L19.5 8L22 14C22 15.657 20.657 17 19 17C17.343 17 16 15.657 16 14Z",
+          "role": "out"
+        },
+        {
+          "d": "M22 14L16 14",
+          "role": "out"
+        },
+        {
+          "d": "M2 14L4.5 8L5.5 8L8 14C8 15.657 6.657 17 5 17C3.343 17 2 15.657 2 14Z",
+          "role": "out"
+        },
+        {
+          "d": "M8 14L2 14",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M10 5A2 2 0 0 0 14 5A2 2 0 0 0 10 5Z",
+          "role": "out"
+        },
+        {
+          "d": "M10 5L4 5",
+          "role": "out"
+        },
+        {
+          "d": "M14 5L20 5",
+          "role": "out"
+        },
+        {
+          "d": "M17 21L7 21",
+          "role": "out"
+        },
+        {
+          "d": "M12 7L12 21",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M16 14L18.5 8L19.5 8L22 14L22 17L16 17L16 14Z",
+          "role": "out"
+        },
+        {
+          "d": "M22 14L16 14",
+          "role": "out"
+        },
+        {
+          "d": "M2 14L4.5 8L5.5 8L8 14L8 17L2 17L2 14Z",
+          "role": "out"
+        },
+        {
+          "d": "M8 14L2 14",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

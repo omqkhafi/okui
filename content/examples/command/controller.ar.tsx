@@ -27,22 +27,22 @@ export default function CommandControllerExample() {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" size="sm" onClick={() => palette.push("theme")}>
+        <Button variant="secondary" size="sm" onClick={() => palette.push("theme")}>
           فتح السمات
         </Button>
-        <Button variant="outline" size="sm" onClick={() => palette.pop()}>
+        <Button variant="secondary" size="sm" onClick={() => palette.pop()}>
           رجوع
         </Button>
-        <Button variant="outline" size="sm" onClick={() => palette.setValue("dark")}>
+        <Button variant="secondary" size="sm" onClick={() => palette.setValue("dark")}>
           تحديد «داكن»
         </Button>
-        <Button variant="outline" size="sm" onClick={() => palette.setQuery("فا")}>
+        <Button variant="secondary" size="sm" onClick={() => palette.setQuery("فا")}>
           بحث عن «فا»
         </Button>
-        <Button variant="outline" size="sm" onClick={() => palette.run()}>
+        <Button variant="secondary" size="sm" onClick={() => palette.run()}>
           تشغيل المحدد
         </Button>
-        <Button variant="outline" size="sm" onClick={() => palette.focus()}>
+        <Button variant="secondary" size="sm" onClick={() => palette.focus()}>
           تركيز
         </Button>
       </div>

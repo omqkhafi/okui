@@ -4,12 +4,12 @@ import { Pagination } from "@/components/okui/pagination";
 export default function PaginationJoinedExample() {
   return (
     <div className="flex flex-col items-start gap-4">
-      <Pagination aria-label="مضموم" pageCount={9} defaultPage={4} variant="outline" joined />
+      <Pagination aria-label="مضموم" pageCount={9} defaultPage={4} variant="secondary" joined />
       <Pagination
         aria-label="مضموم مع الطرفين وبشكل كبسولة"
         pageCount={9}
         defaultPage={4}
-        variant="outline"
+        variant="secondary"
         currentVariant="secondary"
         joined
         edges
@@ -19,7 +19,7 @@ export default function PaginationJoinedExample() {
         aria-label="مضموم ومدمج"
         pageCount={9}
         defaultPage={4}
-        variant="outline"
+        variant="secondary"
         joined
         compact
       />

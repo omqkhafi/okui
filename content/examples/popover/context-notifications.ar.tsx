@@ -21,7 +21,7 @@ const items = [
 export default function PopoverContextNotificationsExample() {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline" size="icon" aria-label="الإشعارات" />}>
+      <PopoverTrigger render={<Button variant="secondary" size="icon" aria-label="الإشعارات" />}>
         <Icon icon={BellIcon} />
       </PopoverTrigger>
       <PopoverContent align="end" showClose arrow className="w-80">

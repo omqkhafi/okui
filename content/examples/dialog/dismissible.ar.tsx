@@ -36,7 +36,7 @@ export default function DialogDismissibleExample() {
         setAsking(true);
       }}
     >
-      <DialogTrigger render={<Button variant="outline" />}>إضافة ملاحظة</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>إضافة ملاحظة</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>إضافة ملاحظة</DialogTitle>
@@ -55,7 +55,7 @@ export default function DialogDismissibleExample() {
           <div role="alert" className="flex flex-col gap-3 text-sm">
             تجاهل ملاحظتك؟
             <DialogFooter>
-              <Button variant="outline" onClick={() => setAsking(false)}>
+              <Button variant="secondary" onClick={() => setAsking(false)}>
                 متابعة التحرير
               </Button>
               <Button variant="destructive" onClick={close}>
@@ -65,7 +65,7 @@ export default function DialogDismissibleExample() {
           </div>
         ) : (
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>إلغاء</DialogClose>
+            <DialogClose render={<Button variant="secondary" />}>إلغاء</DialogClose>
             <Button onClick={close}>حفظ</Button>
           </DialogFooter>
         )}

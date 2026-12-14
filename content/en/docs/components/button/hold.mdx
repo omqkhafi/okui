@@ -1,0 +1,100 @@
+---
+title: Hold Button
+nav: Hold
+description: "A Hold Button runs its action only after it has been pressed and held, so a stray click cannot start it."
+kind: component
+group: components
+category: actions
+order: 8
+status: beta
+parent: /docs/components/button
+item: hold-button
+example: hold-button/overview
+related:
+  - /docs/components/button
+  - /docs/components/button/confirm
+  - /docs/components/toast
+---
+
+## Usage {/* #usage */}
+
+A Hold Button is a [Button](/docs/components/button) that asks for time instead of a question. A fill sweeps across while it is held; letting go early cancels, and a full sweep runs `onHold`.
+
+Use it for an action that is costly by accident and clear from its label: emptying the trash, revoking a key, restarting a server. When the person needs to read what will happen first, or wants an Undo, use a [Confirm Button](/docs/components/button/confirm). For an everyday action use a plain Button: a hold is friction, and friction is for risk.
+
+```tsx
+import { HoldButton } from "@/components/okui/hold-button";
+
+<HoldButton variant="destructive" onHold={emptyTrash}>
+  Empty trash
+</HoldButton>;
+```
+
+## Examples {/* #examples */}
+
+### Variants {/* #variants */}
+
+`secondary` is the default. `default` is for the main action of a surface, and `destructive` for one that removes something.
+
+<ComponentPreview name="hold-button/variants" />
+
+### How long to hold {/* #duration */}
+
+`holdDuration` is in milliseconds, one second unless you set it. Keep it between half a second and two: shorter is easy to do by accident, longer feels broken.
+
+<ComponentPreview name="hold-button/duration" />
+
+### Waiting and failing {/* #pending */}
+
+When `onHold` returns a Promise the button shows `loadingText`, then `successText`, or `errorText` if it rejects. After an error it can be held again.
+
+<ComponentPreview name="hold-button/pending" />
+
+### Icon only {/* #icon */}
+
+An icon-only size keeps the sweep. Give it an `aria-label` that names what it acts on.
+
+<ComponentPreview name="hold-button/icon" />
+
+## Accessibility {/* #accessibility */}
+
+- A native button, described as "Press and hold to confirm".
+- Holding Space or Enter fills it as the pointer does. Letting go, Escape, leaving the button or hiding the tab cancels.
+- A screen reader cannot hold, so it activates twice: the first shows "Press again".
+- The hint after an early release and each result are announced.
+- A `destructive` one carries `data-agent-confirm`, so a person confirms a press made by an agent.
+- Under reduced motion the fill still shows the time, and a cancel clears it at once.
+
+## RTL {/* #rtl */}
+
+- The fill starts at the inline start, so it sweeps from the right in Arabic.
+- The built-in texts follow the language of the provider.
+
+## API reference {/* #api */}
+
+It also takes the props of [Button](/docs/components/button), except the ones for its own results and clicks.
+
+<PropsTable>
+
+| Prop           | Type                                        | Default       | Description                                     |
+| -------------- | ------------------------------------------- | ------------- | ----------------------------------------------- |
+| `onHold`       | `() => void \| Promise<unknown>`            | none          | Runs once, when the hold is complete.           |
+| `holdDuration` | `number`                                    | `1000`        | How long to hold, in milliseconds.              |
+| `variant`      | `"default" \| "secondary" \| "destructive"` | `"secondary"` | The weight of the button and of its fill.       |
+| `onHoldStart`  | `() => void`                                | none          | A hold began.                                   |
+| `onHoldCancel` | `() => void`                                | none          | A hold was let go or cancelled before the end.  |
+| `loadingText`  | `string`                                    | from messages | Shown while the Promise of `onHold` is pending. |
+| `successText`  | `string`                                    | from messages | Shown for a moment after the action succeeds.   |
+| `errorText`    | `string`                                    | from messages | Shown after it fails, until the next hold.      |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### When should I use a Hold Button instead of a Confirm Button? {/* #faq-1 */}
+
+Use a Hold Button when the label already says what happens and a second look is not needed. Use a Confirm Button when the question, a Cancel choice or an Undo helps the person decide.
+
+### Does a short click do anything? {/* #faq-2 */}
+
+No. A short click shows "Keep holding" for a moment and the action does not run.

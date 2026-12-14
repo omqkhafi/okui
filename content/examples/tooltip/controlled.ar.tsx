@@ -11,7 +11,7 @@ export default function TooltipControlledExample() {
   return (
     <div className="flex items-center gap-3">
       <Tooltip open={open} onOpenChange={(next) => setOpen(next)}>
-        <TooltipTrigger render={<Button variant="outline" />}>مشاركة</TooltipTrigger>
+        <TooltipTrigger render={<Button variant="secondary" />}>مشاركة</TooltipTrigger>
         <TooltipContent>يمكن لأي شخص لديه الرابط أن يطّلع عليه</TooltipContent>
       </Tooltip>
       <Button variant="ghost" aria-pressed={open} onClick={() => setOpen((on) => !on)}>

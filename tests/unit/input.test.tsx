@@ -182,7 +182,7 @@ describe("server markup", () => {
         <InputGroupInput aria-label="x" />
       </InputGroup>,
     );
-    expect(html).toContain("focus-visible)]:border-(--ok-mark)!");
+    expect(html).toContain("focus-visible)]:outline-(--ok-mark)");
     const inner = /<input[^>]*class="([^"]*)"/.exec(html)![1]!;
     expect(inner).toContain("focus-visible:outline-none");
     expect(inner).not.toContain("ok-focus-ring");
@@ -281,9 +281,9 @@ describe("Textarea looks", () => {
   const html = (props: React.ComponentProps<typeof Textarea>) =>
     renderToStaticMarkup(<Textarea aria-label="Notes" {...props} />);
 
-  test("outline and the default size are what it was before", () => {
+  test("soft is the default, at the default size", () => {
     const area = html({});
-    expect(area).toContain('data-variant="outline"');
+    expect(area).toContain('data-variant="soft"');
     expect(area).toContain("min-h-(--ok-textarea-min)");
     expect(area).toContain("max-h-(--ok-textarea-max)");
   });

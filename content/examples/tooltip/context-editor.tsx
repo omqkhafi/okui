@@ -66,7 +66,7 @@ export default function TooltipContextEditorExample() {
                 render={
                   <Button
                     size="icon"
-                    variant={active.includes(tool.id) ? "secondary" : "outline"}
+                    variant={active.includes(tool.id) ? "secondary" : "secondary"}
                     aria-pressed={active.includes(tool.id)}
                     onClick={() => toggle(tool.id)}
                   />

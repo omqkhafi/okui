@@ -100,10 +100,10 @@ export default function NavigationMenuControllerExample() {
         </NavigationMenuList>
       </NavigationMenu>
       <div className="flex flex-wrap justify-center gap-2">
-        <Button variant="outline" onClick={() => menu.setValue("components")}>
+        <Button variant="secondary" onClick={() => menu.setValue("components")}>
           Browse Components
         </Button>
-        <Button variant="outline" onClick={() => menu.focus()}>
+        <Button variant="secondary" onClick={() => menu.focus()}>
           Focus the bar
         </Button>
         <Button variant="ghost" onClick={() => menu.close()}>

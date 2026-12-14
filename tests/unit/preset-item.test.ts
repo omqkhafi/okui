@@ -24,7 +24,7 @@ const get = (segment: string) =>
 
 describe("the tokens a preset writes", () => {
   test("a shape is what foundation.css sets on [data-ok-shape], and the default radius is its own", () => {
-    for (const shape of V1.shape) {
+    for (const shape of ["rounded", "sharp"] as const) {
       const rule = declarations(findRule(foundation, `[data-ok-shape="${shape}"]`.trim()));
       expect(
         Object.fromEntries(Object.entries(SHAPE_TOKENS[shape]).map(([k, v]) => [`--${k}`, v])),
@@ -38,11 +38,12 @@ describe("the tokens a preset writes", () => {
     expect(RADIUS_VALUE.small).toBe("0.375rem");
     expect(RADIUS_VALUE.large).toBe("0.75rem");
     expect(RADIUS_VALUE.xlarge).toBe("1rem");
+    expect(RADIUS_VALUE.max).toBe("1.5rem");
   });
 
   test("the default look file is the one Foundation ships", async () => {
     const shipped = await Bun.file(join(root, "registry/okui/lib/look.ts")).text();
-    expect(lookSource("outline", false)).toBe(shipped);
+    expect(lookSource("soft", false)).toBe(shipped);
   });
 });
 
@@ -63,10 +64,12 @@ describe("presetItem", () => {
   });
 
   test("the radius and shape are plain CSS, not cssVars, so the CLI adds no self-referencing @theme line", () => {
-    const item = presetItem(choice({ shape: "pill", radius: "large" }));
+    const item = presetItem(choice({ radius: "max" }));
     expect(item.cssVars).toBeUndefined();
-    expect(item.css[":root"]["--ok-radius"]).toBe("0.75rem");
-    expect(item.css[":root"]["--ok-radius-control"]).toBe("var(--ok-radius-full)");
+    expect(item.css[":root"]["--ok-radius"]).toBe("1.5rem");
+    expect(item.css[":root"]["--ok-radius-control"]).toBe("var(--ok-radius)");
+    // A card stops short of a control, so it never turns into a pill.
+    expect(item.css[":root"]["--ok-radius-surface"]).toBe("min(var(--ok-radius), 1rem)");
     for (const name of Object.keys(item.css[":root"])) expect(name.startsWith("--ok-")).toBe(true);
   });
 
@@ -81,7 +84,7 @@ describe("presetItem", () => {
 
   test("the direction and the color mode are not part of a preset: no rtl in the config", () => {
     expect("rtl" in presetItem(DEFAULT_PRESET).config).toBe(false);
-    expect("rtl" in presetItem(choice({ shape: "pill", variant: "soft" })).config).toBe(false);
+    expect("rtl" in presetItem(choice({ radius: "max", variant: "soft" })).config).toBe(false);
   });
 
   test("the printed steps are the same for every preset and say where to set direction and dark", () => {
@@ -90,7 +93,7 @@ describe("presetItem", () => {
     expect(docs).toContain('<html lang="en" dir="ltr">');
     expect(docs).toContain('lang="ar" dir="rtl" for Arabic');
     expect(docs).toContain('"dark" class');
-    expect(presetItem(choice({ shape: "pill" })).docs).toBe(docs);
+    expect(presetItem(choice({ radius: "max" })).docs).toBe(docs);
   });
 
   test("every base and accent depends on theme items that exist", () => {

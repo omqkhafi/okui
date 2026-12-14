@@ -247,14 +247,14 @@ describe("BarChart look", () => {
     }
     expect(bare).toContain("text-foreground");
     const raised = root(render({ surface: true }));
-    for (const token of ["bg-card", "border", "border-border", "p-4"]) {
+    for (const token of ["bg-card", "border", "border-transparent", "shadow-md", "p-4"]) {
       expect(raised).toContain(token);
     }
     expect(raised).toContain("rounded-(--ok-radius-surface-lg)");
     expect(raised).not.toContain("text-foreground");
   });
 
-  test("the surface wears the look of the page: outline, soft or bare", () => {
+  test("the surface wears the look of the page: soft or bare", () => {
     const rootClass = (variant?: "outline" | "soft" | "bare") => {
       const chart = render({ surface: true });
       const html = variant
@@ -276,6 +276,7 @@ describe("BarChart look", () => {
       return html.match(/^<div data-slot="bar-chart"[^>]*class="([^"]*)"/)?.[1]?.split(" ") ?? [];
     };
     expect(rootClass()).not.toContain("shadow-xs");
+    expect(rootClass()).toContain("shadow-md");
     expect(rootClass("soft")).toContain("shadow-md");
     expect(rootClass("soft")).toContain("border-transparent");
     expect(rootClass("bare")).toContain("bg-transparent");

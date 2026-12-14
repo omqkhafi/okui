@@ -382,7 +382,7 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
 
 /**
  * A button that closes the dialog. It is unstyled; `render` takes the element to use, usually a
- * Button: `<DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>`. `value` is
+ * Button: `<DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>`. `value` is
  * what `onOpenChange` and a controller report as the `returnValue`.
  */
 function DialogClose(props: React.ComponentProps<typeof DialogClosePrimitive>) {
@@ -393,7 +393,7 @@ function DialogClose(props: React.ComponentProps<typeof DialogClosePrimitive>) {
 /** The answer that backs out: an outline Button that closes the dialog. Put it first. */
 function DialogCancel(props: React.ComponentProps<typeof DialogClosePrimitive>) {
   const { Close } = useParts();
-  return <Close render={<Button variant="outline" />} {...props} />;
+  return <Close render={<Button variant="secondary" />} {...props} />;
 }
 
 type DialogActionProps = React.ComponentProps<typeof DialogClosePrimitive> & {

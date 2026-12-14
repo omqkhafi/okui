@@ -123,7 +123,7 @@ const SHELL = [
   GROUP_SURFACE,
   "group/field relative flex min-w-0 items-start gap-1 p-[3px]",
   "has-[input:disabled]:opacity-50",
-  "has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)]",
+  "has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%]",
 ].join(" ");
 
 const SHELL_SIZE: Record<FieldSize, string> = {
@@ -285,7 +285,7 @@ export type TagInputProps<T extends TagValue = string> = Omit<
   size?: FieldSize;
   /** The field fills the width of its container. It is `20rem` wide otherwise. */
   fullWidth?: boolean;
-  /** How the field looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** How the field looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: TagInputVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;

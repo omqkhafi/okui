@@ -3,33 +3,67 @@
   "category": "actions",
   "subcategory": "actions",
   "tags": { "en": ["sort"], "ar": ["ترتيب", "فرز"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M7 4.5v15M3.75 7.75L7 4.5l3.25 3.25", "role": "out", "sec": true },
-          { "d": "M17 19.5v-15M13.75 16.25L17 19.500l3.25-3.25", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M7 4.5v15M3.75 7.75L7 4.5l3.25 3.25", "role": "out", "sec": true },
-          { "d": "M17 19.5v-15M13.75 16.25L17 19.500l3.25-3.25", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M7 4.5v15M3.75 7.75L7 4.5l3.25 3.25", "role": "out", "sec": true },
-          { "d": "M17 19.5v-15M13.75 16.25L17 19.500l3.25-3.25", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M11 8L21 8",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M11 12L21 12",
+          "role": "out"
+        },
+        {
+          "d": "M11 16L21 16",
+          "role": "out"
+        },
+        {
+          "d": "M11 4L21 4",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 3L5.5 21C4.8 21 3.492 19.006 3 18.5",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 21C6.2 21 7.508 19.006 8 18.5",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M11 8L21 8",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M11 12L21 12",
+          "role": "out"
+        },
+        {
+          "d": "M11 16L21 16",
+          "role": "out"
+        },
+        {
+          "d": "M11 4L21 4",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 3L5.5 21C4.8 21 3.492 19.006 3 18.5",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 21C6.2 21 7.508 19.006 8 18.5",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

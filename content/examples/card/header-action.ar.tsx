@@ -9,7 +9,7 @@ export default function CardHeaderActionExample() {
         <CardTitle>تحديث المشروع</CardTitle>
         <CardDescription>ما تغيّر هذا الأسبوع.</CardDescription>
         <CardAction>
-          <Button size="sm" variant="outline">
+          <Button size="sm" variant="secondary">
             تعديل
           </Button>
         </CardAction>

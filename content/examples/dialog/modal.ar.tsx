@@ -32,7 +32,7 @@ export default function DialogModalExample() {
     <div className="flex flex-wrap justify-center gap-3">
       {modes.map((mode) => (
         <Dialog key={String(mode.modal)} modal={mode.modal}>
-          <DialogTrigger render={<Button variant="outline" />}>{mode.label}</DialogTrigger>
+          <DialogTrigger render={<Button variant="secondary" />}>{mode.label}</DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>{mode.label}</DialogTitle>

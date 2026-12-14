@@ -72,7 +72,7 @@ import {
 | `announcement`        | `(change) => string \| null`                                 | مدمج            | ما يسمعه قارئ الشاشة بعد توقف الكتابة، بلغة الصفحة. لا تُستعمل مع وجود `CommandStatus`.               |
 | `pendingAnnouncement` | `string`                                                     | مدمج            | ما يسمعه قارئ الشاشة حين يبقى أمر قيد التنفيذ ثانية.                                                 |
 | `controller`          | `CommandController`                                          | لا شيء          | يقرأ الأمر ويتحكم به من أي مكان. أنشئه بـ `createCommandController()`.                               |
-| `variant`             | `"outline" \| "soft" \| "bare"`                              | `"outline"`     | المظهر، وهو نفسه في كل حقل. و`FieldLookProvider` تضبطه لشجرة كاملة.                                  |
+| `variant`             | `"outline" \| "soft" \| "bare"`                              | `"soft"`        | المظهر، وهو نفسه في كل حقل. و`FieldLookProvider` تضبطه لشجرة كاملة.                                  |
 | `focusRing`           | `boolean`                                                    | `false`         | ترسم الهالة الناعمة والحقل في تركيز لوحة المفاتيح. و`FieldLookProvider` تضبطها أيضًا.                 |
 | `className`           | `string`                                                     | لا شيء          | تُدمج بعد الافتراضيات.                                                                                |
 
@@ -132,7 +132,7 @@ import {
 | `presentation`     | `"auto" \| "sheet" \| "dialog"`       | `"auto"`    | `"sheet"` يرفعه من أسفل الشاشة؛ و`"auto"` يفعل ذلك على شاشات اللمس الصغيرة.                                  |
 | `size`             | `"sm" \| "default" \| "lg" \| "full"` | `"default"` | أقصى عرض للوح.                                                                                               |
 | `modal`            | `boolean \| "trap-focus"`             | `true`      | هل الصفحة خلفه معتمة وغير تفاعلية.                                                                           |
-| `variant`          | `"outline" \| "soft" \| "bare"`       | `"outline"` | مظهر اللوح. والأمر داخله بلا صندوق خاص به.                                                                   |
+| `variant`          | `"outline" \| "soft" \| "bare"`       | `"soft"`    | مظهر اللوح. والأمر داخله بلا صندوق خاص به.                                                                   |
 | `className`        | `string`                              | لا شيء      | تُدمج على اللوح.                                                                                              |
 
 </PropsTable>

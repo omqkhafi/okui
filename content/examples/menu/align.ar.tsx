@@ -21,7 +21,9 @@ export default function MenuAlignExample() {
           key={align}
           onAction={outcome} // @outcome
         >
-          <MenuTrigger render={<Button variant="outline" className="w-36" />}>{label}</MenuTrigger>
+          <MenuTrigger render={<Button variant="secondary" className="w-36" />}>
+            {label}
+          </MenuTrigger>
           <MenuContent align={align} className="min-w-56">
             <MenuItem value="one">الأول</MenuItem>
             <MenuItem value="two">الثاني</MenuItem>

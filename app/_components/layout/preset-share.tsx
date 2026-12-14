@@ -69,7 +69,7 @@ export function CopyCommand({
   const [state, copy] = useCopy(command);
   return (
     <>
-      <Button type="button" variant="outline" size="sm" onClick={copy}>
+      <Button type="button" variant="secondary" size="sm" onClick={copy}>
         <Icon icon={state === "copied" ? CheckIcon : CopyIcon} data-icon="inline-start" />
         {state === "copied" ? m.presetCopied : (label ?? m.presetCopy)}
       </Button>
@@ -172,8 +172,7 @@ export function PresetLoad({ locale }: { locale: Locale }) {
   const id = useId();
   // The button wears the field look chosen in the sheet, as the field beside it does.
   const { variant } = usePreviewSettings();
-  const buttonVariant =
-    variant === "outline" ? "outline" : variant === "soft" ? "secondary" : "ghost";
+  const buttonVariant = variant === "bare" ? "ghost" : "secondary";
   return (
     <form
       className="preset-load"

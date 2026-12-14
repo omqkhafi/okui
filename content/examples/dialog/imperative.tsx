@@ -25,7 +25,7 @@ export default function DialogImperativeExample() {
 
   return (
     <>
-      <Button variant="outline" onClick={publish}>
+      <Button variant="secondary" onClick={publish}>
         Publish from code
       </Button>
       <Dialog controller={dialog}>
@@ -37,7 +37,7 @@ export default function DialogImperativeExample() {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>Not yet</DialogClose>
+            <DialogClose render={<Button variant="secondary" />}>Not yet</DialogClose>
             <DialogClose render={<Button />} value="published">
               Publish
             </DialogClose>

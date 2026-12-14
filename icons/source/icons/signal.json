@@ -4,32 +4,49 @@
   "subcategory": "devices",
   "tags": { "en": ["signal"], "ar": ["إشارة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4 20L4 17M9.25 20L9.25 13M14.75 20L14.75 9", "role": "out" },
-          { "d": "M20 20V4", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4 20L4 17M9.25 20L9.25 13M14.75 20L14.75 9", "role": "out" },
-          { "d": "M20 20V4", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4 20L4 17M9.25 20L9.25 13M14.75 20L14.75 9", "role": "out" },
-          { "d": "M20 20V4", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 20v-3",
+          "role": "out"
+        },
+        {
+          "d": "M9.33 20v-7.5",
+          "role": "out"
+        },
+        {
+          "d": "M14.67 20V8.5",
+          "role": "out"
+        },
+        {
+          "d": "M20 20V4",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 20L4 17",
+          "role": "out"
+        },
+        {
+          "d": "M9.33 20L9.33 12.5",
+          "role": "out"
+        },
+        {
+          "d": "M14.67 20L14.67 8.5",
+          "role": "out"
+        },
+        {
+          "d": "M20 20L20 4",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

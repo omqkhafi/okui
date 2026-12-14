@@ -33,7 +33,7 @@ export default function UndoToastBasicExample() {
       {visible.length === 0 ? (
         <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
           No files left.
-          <Button variant="outline" size="sm" onClick={() => setFiles(FILES)}>
+          <Button variant="secondary" size="sm" onClick={() => setFiles(FILES)}>
             Reset
           </Button>
         </div>

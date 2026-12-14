@@ -16,7 +16,7 @@ import {
 export default function DialogSheetAutoExample() {
   return (
     <Dialog presentation="auto">
-      <DialogTrigger render={<Button variant="outline" />}>إعادة التسمية</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>إعادة التسمية</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>إعادة تسمية الملف</DialogTitle>
@@ -27,7 +27,7 @@ export default function DialogSheetAutoExample() {
           <Input fullWidth defaultValue="التقرير.pdf" />
         </Field>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>إلغاء</DialogClose>
+          <DialogClose render={<Button variant="secondary" />}>إلغاء</DialogClose>
           <DialogClose render={<Button />}>إعادة التسمية</DialogClose>
         </DialogFooter>
       </DialogContent>

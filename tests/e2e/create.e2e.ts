@@ -445,8 +445,6 @@ test.describe("the Create page", () => {
     const panel = controls(page);
     await expect(canvas(page)).toHaveAttribute("data-ok-shape", "rounded");
 
-    await panel.getByRole("radio", { name: "Pill", exact: true }).check();
-    await expect(canvas(page)).toHaveAttribute("data-ok-shape", "pill");
     // Sharp has no corners, so it hides the radius choice.
     await panel.getByRole("radio", { name: "Sharp", exact: true }).check();
     await expect(canvas(page)).toHaveAttribute("data-ok-shape", "sharp");
@@ -512,7 +510,7 @@ test.describe("the Create page", () => {
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, "/en/create");
-    await controls(page).getByRole("radio", { name: "Pill", exact: true }).check();
+    await controls(page).getByRole("radio", { name: "Max", exact: true }).check();
     await pick(page, "Accent color", "Rose");
     const preset = (await code(page).textContent())!;
 
@@ -523,7 +521,7 @@ test.describe("the Create page", () => {
       .newContext({ viewport: { width: 1440, height: 900 } });
     const visitor = await other.newPage();
     await open(visitor, `/en/create?preset=${preset}&scene=inbox&device=tablet&mode=dark&dir=rtl`);
-    await expect(canvas(visitor)).toHaveAttribute("data-ok-shape", "pill");
+    await expect(canvas(visitor)).toHaveCSS("--ok-radius", "1.5rem");
     await expect(code(visitor)).toHaveText(preset);
     await expect(visitor.locator(".create-stage")).toHaveAttribute("data-device", "tablet");
     await expect(canvas(visitor)).toHaveClass(/dark/);
@@ -568,10 +566,10 @@ test.describe("the Create page", () => {
     const before = await chrome();
 
     // Customize changes the frame, and nothing outside it: not the page, its bars or the header.
-    await controls(page).getByRole("radio", { name: "Pill", exact: true }).check();
+    await controls(page).getByRole("radio", { name: "Max", exact: true }).check();
     await pick(page, "Accent color", "Rose");
     await controls(page).getByRole("radio", { name: "Soft", exact: true }).check();
-    await expect(canvas(page)).toHaveAttribute("data-ok-shape", "pill");
+    await expect(canvas(page)).toHaveCSS("--ok-radius", "1.5rem");
     await expect(canvas(page)).toHaveAttribute("data-ok-colors", "");
     expect(await chrome()).toEqual(before);
     expect(await stored(page)).toEqual({});
@@ -586,7 +584,7 @@ test.describe("the Create page", () => {
     await sheet.getByRole("radio", { name: "Dark" }).check();
     await sheet.getByRole("combobox", { name: "Accent color" }).click();
     await page.getByRole("option", { name: "Teal" }).click();
-    await expect(canvas(page)).toHaveAttribute("data-ok-shape", "pill");
+    await expect(canvas(page)).toHaveCSS("--ok-radius", "1.5rem");
     await expect(canvas(page)).not.toHaveClass(/dark/);
     await expect(code(page)).toHaveText(preset!);
     expect(new URL(page.url()).searchParams.get("preset")).toBe(preset);
@@ -724,7 +722,7 @@ test.describe("the Create page", () => {
     await expect(command(page)).toContainText("pnpm dlx shadcn@latest init --preset ");
     await page.getByRole("button", { name: "Copy the install command" }).click();
     expect((await read()).startsWith("pnpm dlx shadcn@latest init --preset ")).toBe(true);
-    await controls(page).getByRole("radio", { name: "Pill", exact: true }).check();
+    await controls(page).getByRole("radio", { name: "Max", exact: true }).check();
     await scene(page, "Inbox").click();
     await frameSwitch(page, /Preview color mode/, "Dark").click();
     await frameSwitch(page, /Preview direction/, "Right to left").click();
@@ -754,14 +752,14 @@ test.describe("the Create page", () => {
     await trigger.click();
     const sheet = page.getByRole("dialog", { name: "Customize" });
     await expect(sheet).toBeVisible();
-    await sheet.getByRole("radio", { name: "Pill", exact: true }).check();
-    await expect(canvas(page)).toHaveAttribute("data-ok-shape", "pill");
+    await sheet.getByRole("radio", { name: "Sharp", exact: true }).check();
+    await expect(canvas(page)).toHaveAttribute("data-ok-shape", "sharp");
     // Each group of the sheet has a reset that is there only while the choice differs.
     await expect(sheet.getByRole("button", { name: "Reset Variant" })).toHaveCount(0);
     await sheet.getByRole("button", { name: "Reset Shape" }).click();
     await expect(canvas(page)).toHaveAttribute("data-ok-shape", "rounded");
     await expect(sheet.getByRole("button", { name: "Reset Shape" })).toHaveCount(0);
-    await sheet.getByRole("radio", { name: "Pill", exact: true }).check();
+    await sheet.getByRole("radio", { name: "Sharp", exact: true }).check();
     // The note on contrast is at the end of the sheet as well.
     await expect(sheet.locator(".create-foot")).toHaveCount(1);
     await page.keyboard.press("Escape");
@@ -856,7 +854,7 @@ test.describe("the screens", () => {
     await expect(
       canvas(page).getByRole("switch", { name: "Push notifications" }),
     ).not.toBeChecked();
-    // Confirm Morph asks first and does nothing until it is confirmed.
+    // Confirm Button asks first and does nothing until it is confirmed.
     await canvas(page).getByRole("button", { name: "Delete account" }).click();
     await expect(canvas(page).getByRole("group", { name: "Delete your account?" })).toBeVisible();
     await expect(canvas(page).getByRole("button", { name: "Delete", exact: true })).toBeVisible();
@@ -978,12 +976,12 @@ test.describe("Arabic", () => {
   test("the header's language link opens the other page and the look stays", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, "/en/create");
-    await controls(page).getByRole("radio", { name: "Pill", exact: true }).check();
+    await controls(page).getByRole("radio", { name: "Max", exact: true }).check();
     const preset = (await code(page).textContent())!;
     await page.getByRole("banner").getByRole("link", { name: "العربية" }).click();
     await expect(page).toHaveURL(/\/ar\/create/);
     await expect(code(page)).toHaveText(preset);
-    await expect(canvas(page)).toHaveAttribute("data-ok-shape", "pill");
+    await expect(canvas(page)).toHaveCSS("--ok-radius", "1.5rem");
   });
 });
 

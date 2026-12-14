@@ -4,44 +4,59 @@
   "subcategory": "navigation-layout",
   "tags": { "en": ["list", "tree"], "ar": ["قائمة", "شجرة"] },
   "rtl": "mirror",
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4 5.5h8", "role": "out" },
-          {
-            "d": "M5.5 9L5.5 10.5A1.5 1.5 0 0 0 7 12L9 12M5.5 12L5.5 17A1.5 1.5 0 0 0 7 18.5L9 18.5",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M12.5 12H20M12.5 18.5H20", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4 5.5h8", "role": "out" },
-          {
-            "d": "M5.5 9L5.5 11.32A0.68 0.68 0 0 0 6.17 12L9 12M5.5 12L5.5 17.82A0.68 0.68 0 0 0 6.17 18.5L9 18.5",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M12.5 12H20M12.5 18.5H20", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4 5.5h8", "role": "out" },
-          { "d": "M5.5 9L5.5 12L9 12M5.5 12L5.5 18.5L9 18.5", "role": "out", "sec": true },
-          { "d": "M12.5 12H20M12.5 18.5H20", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 8L21 8",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 12L17 12",
+          "role": "out"
+        },
+        {
+          "d": "M12 20L17 20",
+          "role": "out"
+        },
+        {
+          "d": "M12 16L21 16",
+          "role": "out"
+        },
+        {
+          "d": "M8 16C6.131 16 5.196 16 4.5 15.598C4.044 15.335 3.665 14.956 3.402 14.5C3 13.804 3 12.869 3 11L3 4C3 4.93 3 5.395 3.102 5.776C3.38 6.812 4.188 7.62 5.224 7.898C5.605 8 6.07 8 7 8L8 8",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 8L21 8",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 12L17 12",
+          "role": "out"
+        },
+        {
+          "d": "M12 20L17 20",
+          "role": "out"
+        },
+        {
+          "d": "M12 16L21 16",
+          "role": "out"
+        },
+        {
+          "d": "M8 16C6.131 16 5.196 16 4.5 15.598C4.044 15.335 3.665 14.956 3.402 14.5C3 13.804 3 12.869 3 11L3 4L3 8L8 8",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

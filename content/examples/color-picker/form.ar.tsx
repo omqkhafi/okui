@@ -22,7 +22,7 @@ export default function ColorPickerFormExample() {
         <Button type="submit" size="sm">
           حفظ
         </Button>
-        <Button type="reset" variant="outline" size="sm">
+        <Button type="reset" variant="secondary" size="sm">
           إعادة تعيين
         </Button>
         {sent ? (

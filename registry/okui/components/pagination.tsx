@@ -38,7 +38,7 @@ import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl";
-type ButtonLook = "default" | "outline" | "secondary" | "ghost";
+type ButtonLook = "default" | "secondary" | "ghost";
 type Shape = "rounded" | "pill";
 type Steps = "icon" | "text" | "both";
 
@@ -80,11 +80,11 @@ const SELECT_WIDTH: Record<Size, string> = {
   xl: "w-28",
 };
 
-// The page buttons of a joined bar share their edges: the corners that meet are square, and the
-// edge between two buttons is drawn once.
+// The page buttons of a joined bar share their edges: the corners that meet are square, and a
+// hairline of the page between two buttons keeps them apart, since a button has no border.
 const JOINED = [
-  "gap-0",
-  "[&>li:not(:first-child)>*]:rounded-s-none [&>li:not(:first-child)>*]:border-s-0",
+  "gap-px",
+  "[&>li:not(:first-child)>*]:rounded-s-none",
   "[&>li:not(:last-child)>*]:rounded-e-none",
 ].join(" ");
 
@@ -127,7 +127,7 @@ type PaginationProps = Omit<
   className?: string;
   /** The parts, for a layout of your own. Without them, the options below lay it out. */
   children?: React.ReactNode;
-  /** The look of every page and step: `ghost` (default), `outline` or `secondary`, or `default` for a filled one. */
+  /** The look of every page and step: `ghost` (default) or `secondary`, or `default` for a filled one. */
   variant?: ButtonLook;
   /** The look of the current page. A filled `default` unless it is told otherwise. */
   currentVariant?: ButtonLook;
@@ -135,7 +135,7 @@ type PaginationProps = Omit<
   size?: Size;
   /** `rounded` (default) follows the radius of the theme, `pill` is fully round. */
   shape?: Shape;
-  /** The buttons share their edges, as one bar. Best with `variant="outline"`. */
+  /** The buttons share their edges, as one bar. Best with `variant="secondary"`. */
   joined?: boolean;
   /** What Previous and Next show: an `icon` (default), `text`, or `both`. They are named either way. */
   steps?: Steps;
@@ -671,8 +671,7 @@ function PaginationStatus({ className, ...props }: React.ComponentProps<"span">)
       data-slot="pagination-status"
       className={cn(
         "ok-text flex items-center justify-center px-2 text-sm font-medium whitespace-nowrap tabular-nums",
-        c.joined &&
-          "border border-[color:var(--border-strong,var(--border))] px-3 text-muted-foreground",
+        c.joined && "bg-secondary px-3 text-muted-foreground",
         c.joined && HEIGHT[c.size],
         className,
       )}
@@ -705,7 +704,7 @@ function PaginationSummary({ className, ...props }: React.ComponentProps<"p">) {
 
 type FieldPartProps = {
   className?: string;
-  /** How the field looks: `outline` (default), `soft` or `bare`, as on every field. */
+  /** How the field looks: `outline`, `soft` (default) or `bare`, as on every field. */
   variant?: FieldVariant;
   /** Shows the soft focus halo. Off by default. */
   focusRing?: boolean;
@@ -792,7 +791,7 @@ function PaginationGoto({ className, variant, focusRing }: FieldPartProps) {
       <FieldLookProvider variant={variant}>
         <Button
           type="submit"
-          variant="outline"
+          variant="secondary"
           size={ICON_SIZE[c.size]}
           disabled={c.disabled}
           aria-label={messages.paginationGotoSubmit}

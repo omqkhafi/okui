@@ -13,7 +13,7 @@ export default function ScrollAreaTypeExample() {
       {types.map((type) => (
         <div key={type} className="flex flex-col gap-2">
           <code className="text-xs text-muted-foreground">type="{type}"</code>
-          <ScrollArea type={type} label={type} bordered className="h-44">
+          <ScrollArea scrollbar type={type} label={type} surface className="h-44">
             <ul className="p-3">
               {tags.map((tag) => (
                 <li key={tag} className="py-1 text-sm">

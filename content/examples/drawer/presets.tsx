@@ -11,7 +11,7 @@ import {
   DrawerTrigger,
 } from "@/components/okui/drawer";
 
-const shapes = ["sharp", "rounded", "pill"] as const;
+const shapes = ["sharp", "rounded"] as const;
 
 // The sheet's corners are `--ok-radius-surface-lg`, so `data-ok-shape` on the page or on a container
 // changes them with the cards. The drawer renders in place, so a container that carries the shape
@@ -22,7 +22,7 @@ export default function DrawerPresetsExample() {
       {shapes.map((shape) => (
         <div key={shape} data-ok-shape={shape}>
           <Drawer>
-            <DrawerTrigger render={<Button variant="outline" />}>{shape}</DrawerTrigger>
+            <DrawerTrigger render={<Button variant="secondary" />}>{shape}</DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
                 <DrawerTitle>Shape: {shape}</DrawerTitle>

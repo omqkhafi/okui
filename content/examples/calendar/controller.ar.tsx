@@ -18,13 +18,13 @@ export default function CalendarControllerExample() {
   return (
     <div className="flex flex-col items-start gap-3">
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" size="sm" onClick={() => choose("2026-12-25")}>
+        <Button variant="secondary" size="sm" onClick={() => choose("2026-12-25")}>
           عيد الميلاد
         </Button>
-        <Button variant="outline" size="sm" onClick={() => choose("2026-11-12")}>
+        <Button variant="secondary" size="sm" onClick={() => choose("2026-11-12")}>
           العودة إلى الثاني عشر
         </Button>
-        <Button variant="outline" size="sm" onClick={() => calendar.next()}>
+        <Button variant="secondary" size="sm" onClick={() => calendar.next()}>
           الشهر التالي
         </Button>
       </div>

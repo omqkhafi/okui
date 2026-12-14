@@ -16,16 +16,16 @@ function Tones() {
   return (
     <div className="flex w-xl max-w-full flex-col gap-4">
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => toast.success("Changes saved")}>
+        <Button variant="secondary" onClick={() => toast.success("Changes saved")}>
           Success
         </Button>
-        <Button variant="outline" onClick={() => toast.warning("Storage is almost full")}>
+        <Button variant="secondary" onClick={() => toast.warning("Storage is almost full")}>
           Warning
         </Button>
-        <Button variant="outline" onClick={() => toast.error("Could not reach the server")}>
+        <Button variant="secondary" onClick={() => toast.error("Could not reach the server")}>
           Error
         </Button>
-        <Button variant="outline" onClick={() => setFailed(true)}>
+        <Button variant="secondary" onClick={() => setFailed(true)}>
           Show an alert
         </Button>
       </div>

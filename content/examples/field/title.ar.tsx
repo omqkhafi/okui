@@ -10,7 +10,7 @@ export default function FieldTitleExample() {
           <FieldTitle>تسجيل الدخول بخطوتين</FieldTitle>
           <FieldDescription>اطلب رمزًا من هاتفك بعد كلمة المرور.</FieldDescription>
         </FieldContent>
-        <Button variant="outline" size="sm">
+        <Button variant="secondary" size="sm">
           إعداد
         </Button>
       </Field>

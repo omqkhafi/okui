@@ -16,7 +16,7 @@ export default function EmptyStateSizesExample() {
           actions={
             <>
               <EmptyStateAction>إنشاء عنصر</EmptyStateAction>
-              <EmptyStateAction variant="outline">استيراد</EmptyStateAction>
+              <EmptyStateAction variant="secondary">استيراد</EmptyStateAction>
             </>
           }
         />

@@ -12,7 +12,7 @@
       "description": "Prepares a project for OKUI: the registry, the Foundation tokens, the neutral theme and the default look.",
       "meta": {
         "license": "Apache-2.0",
-        "preset": "10003k"
+        "preset": "1000f8"
       },
       "registryDependencies": ["@okui/utils", "@okui/foundation", "@okui/theme-neutral"],
       "config": {
@@ -30,16 +30,16 @@
           "--ok-icon-rounded": "inline",
           "--ok-icon-sharp": "none",
           "--ok-radius-control": "var(--ok-radius)",
-          "--ok-radius-surface": "var(--ok-radius)",
+          "--ok-radius-surface": "min(var(--ok-radius), 1rem)",
           "--ok-radius-badge": "calc(var(--ok-radius) / 2)",
           "--ok-radius-avatar": "var(--ok-radius)",
-          "--ok-radius-check": "calc(var(--ok-radius) / 3)",
-          "--ok-radius-control-xs": "calc(var(--ok-radius) * 0.75)",
-          "--ok-radius-control-sm": "calc(var(--ok-radius) * 0.875)",
-          "--ok-radius-control-lg": "calc(var(--ok-radius) * 1.25)",
-          "--ok-radius-control-xl": "calc(var(--ok-radius) * 1.5)",
-          "--ok-radius-control-2xl": "calc(var(--ok-radius) * 1.75)",
-          "--ok-radius-surface-lg": "calc(var(--ok-radius) * 1.5)"
+          "--ok-radius-check": "min(calc(var(--ok-radius) / 3), 0.375rem)",
+          "--ok-radius-control-xs": "var(--ok-radius-control)",
+          "--ok-radius-control-sm": "var(--ok-radius-control)",
+          "--ok-radius-control-lg": "var(--ok-radius-control)",
+          "--ok-radius-control-xl": "var(--ok-radius-control)",
+          "--ok-radius-control-2xl": "var(--ok-radius-control)",
+          "--ok-radius-surface-lg": "min(calc(var(--ok-radius) * 1.5), 1.5rem)"
         }
       },
       "docs": "OKUI is set up. One edit to your root layout is left, because a command does not edit your layout.\nAdd this import to it (use your own alias prefix if it is not @/):\n\n  import { MessagesProvider } from \"@/hooks/okui/use-messages\";\n\nand make the <html> and <body> of the layout read:\n\n  <html lang=\"en\" dir=\"ltr\">\n    <body>\n      <MessagesProvider lang=\"en\">{children}</MessagesProvider>\n    </body>\n  </html>\n\nSet lang and dir from the language of your page: lang=\"ar\" dir=\"rtl\" for Arabic.\nThe dark theme applies under a \"dark\" class on <html> or an ancestor: add it when the reader chooses dark.\nDocs: https://ui.omqkhafi.dev/en/docs/installation"
@@ -133,117 +133,18 @@
         "@layer ui-sdk, ok": {},
         "@layer ok": {
           ":where(:root)": {
-            "--ok-ease-out": "cubic-bezier(0.16, 1, 0.3, 1)",
-            "--ok-ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
-            "--ok-ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
-            "--ok-dur-press": "120ms",
-            "--ok-dur-hover": "150ms",
-            "--ok-dur-popover": "180ms",
-            "--ok-dur-menu": "200ms",
-            "--ok-dur-modal": "300ms",
-            "--ok-dur-ripple": "800ms",
-            "--ok-dur-swap-in": "180ms",
-            "--ok-dur-swap-out": "120ms",
-            "--ok-dur-shake": "450ms",
-            "--ok-dur-draw": "350ms",
-            "--ok-dur-nudge": "200ms",
-            "--ok-dur-switch": "200ms",
-            "--ok-dur-check": "200ms",
-            "--ok-dur-flash": "300ms",
-            "--ok-dur-morph": "280ms",
-            "--ok-dur-morph-out": "100ms",
-            "--ok-dur-morph-delay": "30ms",
-            "--ok-morph-blur": "2px",
-            "--ok-flash-opacity": "0.18",
-            "--ok-stagger-step": "30ms",
-            "--ok-press-scale": "0.97",
-            "--ok-press-scale-surface": "0.985",
-            "--ok-press-scale-choice": "0.92",
-            "--ok-shake-distance": "4px",
-            "--ok-nudge-distance": "2px",
-            "--ok-control-xs": "1.5rem",
-            "--ok-control-sm": "1.75rem",
-            "--ok-control-md": "2rem",
-            "--ok-control-lg": "2.25rem",
-            "--ok-control-xl": "2.5rem",
-            "--ok-control-2xl": "3rem",
-            "--ok-hit-min": "44px",
-            "--ok-avatar-sm": "24px",
-            "--ok-avatar-md": "32px",
-            "--ok-avatar-lg": "40px",
-            "--ok-avatar-xl": "56px",
-            "--ok-choice-size-sm": "14px",
-            "--ok-choice-size-md": "16px",
-            "--ok-choice-size-lg": "20px",
-            "--ok-switch-width-sm": "24px",
-            "--ok-switch-height-sm": "14px",
-            "--ok-switch-thumb-sm": "12px",
-            "--ok-switch-width-md": "32px",
-            "--ok-switch-height-md": "18px",
-            "--ok-switch-thumb-md": "16px",
-            "--ok-switch-width-lg": "48px",
-            "--ok-switch-height-lg": "28px",
-            "--ok-switch-thumb-lg": "20px",
-            "--ok-switch-squish": "1.25",
-            "--ok-textarea-min": "4rem",
-            "--ok-textarea-max": "16rem",
-            "--ok-ring-width": "3px",
-            "--ok-ring-offset": "2px",
-            "--ok-ring-color": "var(--ring, currentColor)",
-            "--ok-icon-stroke": "1.5",
-            "--ok-hover-overlay": "color-mix(in oklab, currentColor 8%, transparent)",
-            "--ok-ripple-opacity": "0.14",
-            "--ok-ripple-opacity-destructive": "0.06",
-            "--ok-spinner-size": "1rem",
-            "--ok-spinner-speed": "700ms",
-            "--ok-skeleton": "color-mix(in srgb, var(--foreground) 13%, transparent)",
-            "--ok-skeleton-shine": "color-mix(in srgb, var(--background) 60%, transparent)",
-            "--ok-skeleton-shimmer-speed": "1.6s",
-            "--ok-skeleton-pulse-speed": "2s",
-            "--ok-skeleton-swap": "240ms",
-            "--ok-pulse-min": "0.5",
-            "--ok-loader-sm": "16px",
-            "--ok-loader-md": "24px",
-            "--ok-loader-lg": "32px",
-            "--ok-loader-xl": "48px",
-            "--ok-loader-dots-stagger": "0.16",
-            "--ok-loader-bars-stagger": "0.12",
-            "--ok-popup-scale": "0.96",
-            "--ok-popup-slide": "4px",
-            "--ok-popup-exit-ratio": "0.65",
-            "--ok-popup-fade": "100ms",
-            "--ok-dir": "1",
-            "--ok-shadow-ink-fallback": "oklch(0.21 0.015 260)",
-            "--ok-shadow-k": "1",
-            "--ok-lit-glow": "white",
-            "--ok-lit-top-a": "30%",
-            "--ok-lift-a": "60%",
-            "--ok-dark": "0",
-            "--ok-radius": "var(--radius-lg, 0.5rem)",
-            "--ok-radius-full": "9999px",
-            "--ok-radius-control": "var(--ok-radius)",
-            "--ok-radius-surface": "var(--ok-radius)",
-            "--ok-radius-badge": "var(--ok-radius-full)",
-            "--ok-radius-avatar": "var(--ok-radius-full)",
-            "--ok-radius-check": "calc(var(--ok-radius) / 3)",
-            "--ok-radius-control-xs": "calc(var(--ok-radius) * 0.75)",
-            "--ok-radius-control-sm": "calc(var(--ok-radius) * 0.875)",
-            "--ok-radius-control-lg": "calc(var(--ok-radius) * 1.25)",
-            "--ok-radius-control-xl": "calc(var(--ok-radius) * 1.5)",
-            "--ok-radius-control-2xl": "calc(var(--ok-radius) * 1.75)",
-            "--ok-radius-surface-lg": "calc(var(--ok-radius) * 1.5)",
-            "--ok-font-sans": "\"Estedad\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans Arabic\", sans-serif",
-            "--ok-font-heading": "var(--ok-font-sans)",
-            "--ok-leading-ar": "1.75"
+            "--ok-beam-1": "oklch(0.7 0.2 350)",
+            "--ok-beam-2": "oklch(0.77 0.16 65)",
+            "--ok-beam-3": "oklch(0.75 0.16 160)",
+            "--ok-beam-4": "oklch(0.66 0.18 265)",
+            "--ok-beam-depth": "min(1.5rem, 32%)",
+            "--ok-beam-speed": "3200ms",
+            "--ok-beam-spread": "1rem",
+            "--ok-beam-hue": "0deg",
+            "--ok-beam-brightness": "1"
           },
           ":where(.dark)": {
-            "--ok-skeleton-shine": "color-mix(in srgb, var(--foreground) 9%, transparent)",
-            "--ok-shadow-ink-fallback": "oklch(0.1 0.01 260)",
-            "--ok-shadow-k": "2.4",
-            "--ok-lit-glow": "var(--foreground, white)",
-            "--ok-lit-top-a": "16%",
-            "--ok-lift-a": "7%",
-            "--ok-dark": "1"
+            "--ok-beam-strength": "0.7"
           },
           "[dir=\"ltr\"]": {
             "--ok-dir": "1"
@@ -256,6 +157,8 @@
             "--ok-shadow-k": "1",
             "--ok-lit-glow": "white",
             "--ok-lit-top-a": "30%",
+            "--ok-hover-quiet": "color-mix(in oklab, currentColor 3%, transparent)",
+            "--ok-press-quiet": "color-mix(in oklab, currentColor 10%, transparent)",
             "--ok-lift-a": "60%",
             "--ok-dark": "0"
           },
@@ -272,6 +175,9 @@
             "--ok-shadow-pressed": "0 1px 1px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent), 0 0 0 0 transparent, 0 0 0 0 transparent, inset 0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent)",
             "--ok-lit": "inset 0 1px 1px -0.5px color-mix(in oklab, var(--ok-lit-glow) var(--ok-lit-top-a), transparent)",
             "--ok-lit-bordered": "inset 0 1px 1px -0.5px color-mix(in oklab, var(--ok-lit-glow) calc(var(--ok-lit-top-a) * 0.6), transparent)"
+          },
+          "[data-ok-pointer]": {
+            "--ok-field-mark": "transparent"
           },
           "[data-ok-shape]": {
             "--ok-icon-rounded": "inline",
@@ -296,31 +202,16 @@
             "--ok-icon-rounded": "inline",
             "--ok-icon-sharp": "none",
             "--ok-radius-control": "var(--ok-radius)",
-            "--ok-radius-surface": "var(--ok-radius)",
+            "--ok-radius-surface": "min(var(--ok-radius), 1rem)",
             "--ok-radius-badge": "calc(var(--ok-radius) / 2)",
             "--ok-radius-avatar": "var(--ok-radius)",
-            "--ok-radius-check": "calc(var(--ok-radius) / 3)",
-            "--ok-radius-control-xs": "calc(var(--ok-radius) * 0.75)",
-            "--ok-radius-control-sm": "calc(var(--ok-radius) * 0.875)",
-            "--ok-radius-control-lg": "calc(var(--ok-radius) * 1.25)",
-            "--ok-radius-control-xl": "calc(var(--ok-radius) * 1.5)",
-            "--ok-radius-control-2xl": "calc(var(--ok-radius) * 1.75)",
-            "--ok-radius-surface-lg": "calc(var(--ok-radius) * 1.5)"
-          },
-          "[data-ok-shape=\"pill\"]": {
-            "--ok-icon-rounded": "inline",
-            "--ok-icon-sharp": "none",
-            "--ok-radius-control": "var(--ok-radius-full)",
-            "--ok-radius-surface": "calc(var(--ok-radius) * 2)",
-            "--ok-radius-badge": "var(--ok-radius-full)",
-            "--ok-radius-avatar": "var(--ok-radius-full)",
-            "--ok-radius-check": "calc(var(--ok-radius) / 2)",
-            "--ok-radius-control-xs": "var(--ok-radius-full)",
-            "--ok-radius-control-sm": "var(--ok-radius-full)",
-            "--ok-radius-control-lg": "var(--ok-radius-full)",
-            "--ok-radius-control-xl": "var(--ok-radius-full)",
-            "--ok-radius-control-2xl": "var(--ok-radius-full)",
-            "--ok-radius-surface-lg": "calc(var(--ok-radius) * 3)"
+            "--ok-radius-check": "min(calc(var(--ok-radius) / 3), 0.375rem)",
+            "--ok-radius-control-xs": "var(--ok-radius-control)",
+            "--ok-radius-control-sm": "var(--ok-radius-control)",
+            "--ok-radius-control-lg": "var(--ok-radius-control)",
+            "--ok-radius-control-xl": "var(--ok-radius-control)",
+            "--ok-radius-control-2xl": "var(--ok-radius-control)",
+            "--ok-radius-surface-lg": "min(calc(var(--ok-radius) * 1.5), 1.5rem)"
           },
           "[data-ok-mirror]": {
             "scale": "var(--ok-dir) 1",
@@ -388,6 +279,9 @@
           "@media (forced-colors: active)": {
             ":where(:root)": {
               "--ok-ring-color": "Highlight"
+            },
+            ".ok-beam, .ok-wave-haze, .ok-wave-front": {
+              "display": "none"
             },
             ":where(:root, .dark, .light, [data-ok-scope])": {
               "--ok-shadow-2xs": "0 0 transparent",
@@ -507,6 +401,194 @@
               "opacity": "0"
             }
           },
+          ":where(:root, .dark, .light)": {
+            "--ok-beam-strength": "0.6"
+          },
+          ".ok-beam[data-tone=\"mono\"], .ok-wave[data-tone=\"mono\"]": {
+            "--ok-beam-1": "var(--foreground)",
+            "--ok-beam-2": "var(--foreground)",
+            "--ok-beam-3": "var(--foreground)",
+            "--ok-beam-4": "var(--foreground)"
+          },
+          ".ok-beam[data-tone=\"ocean\"], .ok-wave[data-tone=\"ocean\"]": {
+            "--ok-beam-1": "oklch(0.65 0.17 255)",
+            "--ok-beam-2": "oklch(0.75 0.12 215)",
+            "--ok-beam-3": "oklch(0.74 0.12 185)",
+            "--ok-beam-4": "oklch(0.58 0.19 275)"
+          },
+          ".ok-beam[data-tone=\"sunset\"], .ok-wave[data-tone=\"sunset\"]": {
+            "--ok-beam-1": "oklch(0.65 0.22 15)",
+            "--ok-beam-2": "oklch(0.71 0.19 45)",
+            "--ok-beam-3": "oklch(0.8 0.16 75)",
+            "--ok-beam-4": "oklch(0.62 0.2 325)"
+          },
+          ".ok-beam[data-tone=\"forest\"], .ok-wave[data-tone=\"forest\"]": {
+            "--ok-beam-1": "oklch(0.6 0.13 155)",
+            "--ok-beam-2": "oklch(0.72 0.16 135)",
+            "--ok-beam-3": "oklch(0.8 0.15 110)",
+            "--ok-beam-4": "oklch(0.66 0.1 180)"
+          },
+          ".ok-beam[data-tone=\"candy\"], .ok-wave[data-tone=\"candy\"]": {
+            "--ok-beam-1": "oklch(0.72 0.2 355)",
+            "--ok-beam-2": "oklch(0.74 0.18 320)",
+            "--ok-beam-3": "oklch(0.8 0.11 225)",
+            "--ok-beam-4": "oklch(0.86 0.13 95)"
+          },
+          ".ok-beam[data-tone=\"ice\"], .ok-wave[data-tone=\"ice\"]": {
+            "--ok-beam-1": "oklch(0.83 0.07 225)",
+            "--ok-beam-2": "oklch(0.74 0.11 240)",
+            "--ok-beam-3": "oklch(0.89 0.05 200)",
+            "--ok-beam-4": "oklch(0.7 0.09 265)"
+          },
+          ".ok-beam[data-tone=\"gold\"], .ok-wave[data-tone=\"gold\"]": {
+            "--ok-beam-1": "oklch(0.68 0.13 65)",
+            "--ok-beam-2": "oklch(0.8 0.15 85)",
+            "--ok-beam-3": "oklch(0.89 0.12 97)",
+            "--ok-beam-4": "oklch(0.75 0.14 75)"
+          },
+          ".ok-beam[data-tone=\"success\"], .ok-wave[data-tone=\"success\"]": {
+            "--ok-beam-1": "var(--success)",
+            "--ok-beam-2": "var(--success)",
+            "--ok-beam-3": "var(--success)",
+            "--ok-beam-4": "var(--success)"
+          },
+          ".ok-beam[data-tone=\"warning\"], .ok-wave[data-tone=\"warning\"]": {
+            "--ok-beam-1": "var(--warning)",
+            "--ok-beam-2": "var(--warning)",
+            "--ok-beam-3": "var(--warning)",
+            "--ok-beam-4": "var(--warning)"
+          },
+          ".ok-beam[data-tone=\"destructive\"], .ok-wave[data-tone=\"destructive\"]": {
+            "--ok-beam-1": "var(--destructive)",
+            "--ok-beam-2": "var(--destructive)",
+            "--ok-beam-3": "var(--destructive)",
+            "--ok-beam-4": "var(--destructive)"
+          },
+          ".ok-wave": {
+            "position": "relative",
+            "isolation": "isolate",
+            "border-radius": "inherit"
+          },
+          ".ok-wave[data-running]": {
+            "overflow": "clip"
+          },
+          ".ok-wave-stack": {
+            "display": "grid"
+          },
+          ".ok-wave-screen": {
+            "grid-area": "1 / 1",
+            "min-inline-size": "0",
+            "outline": "none"
+          },
+          ".ok-wave-haze, .ok-wave-front": {
+            "position": "absolute",
+            "inset": "0",
+            "pointer-events": "none"
+          },
+          ".ok-wave-front": {
+            "inline-size": "100%",
+            "block-size": "100%",
+            "opacity": "0"
+          },
+          ".ok-beam": {
+            "position": "absolute",
+            "inset": "0",
+            "overflow": "clip",
+            "border-radius": "inherit",
+            "pointer-events": "none",
+            "container-type": "size",
+            "opacity": "var(--ok-beam-strength)",
+            "filter": "hue-rotate(var(--ok-beam-hue)) brightness(var(--ok-beam-brightness))",
+            "transition": "opacity var(--ok-dur-modal) var(--ok-ease-out)",
+            "mask-image": "linear-gradient( rgb(255 255 255 / 70%), rgb(255 255 255 / 28%) calc(var(--ok-beam-depth) / 2), transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)), rgb(255 255 255 / 28%) calc(100% - var(--ok-beam-depth) / 2), rgb(255 255 255 / 70%) ), linear-gradient( 90deg, rgb(255 255 255 / 70%), rgb(255 255 255 / 28%) calc(var(--ok-beam-depth) / 2), transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)), rgb(255 255 255 / 28%) calc(100% - var(--ok-beam-depth) / 2), rgb(255 255 255 / 70%) )"
+          },
+          ".ok-beam::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inline-size": "150cqmax",
+            "block-size": "150cqmax",
+            "inset-block-start": "calc(50cqh - 75cqmax)",
+            "inset-inline-start": "calc(50cqw - 75cqmax)",
+            "background": "linear-gradient( 90deg, var(--ok-beam-1), var(--ok-beam-2), var(--ok-beam-3), var(--ok-beam-4) )"
+          },
+          ".ok-beam:is([data-slot=\"button-content\"] > *)": {
+            "border-radius": "var(--ok-radius-self, var(--ok-radius-control))"
+          },
+          ".ok-beam[data-motion=\"pulse\"][data-shape=\"edge\"]:not([data-active=\"false\"])": {
+            "opacity": "calc(var(--ok-beam-strength) * 0.65)"
+          },
+          ".ok-beam[data-shape=\"small\"]": {
+            "--ok-beam-depth": "min(0.5rem, 40%)"
+          },
+          ".ok-beam[data-shape=\"line\"]": {
+            "--ok-beam-depth": "min(2rem, 70%)",
+            "mask-image": "linear-gradient( transparent calc(100% - var(--ok-beam-depth)), rgb(255 255 255 / 28%) calc(100% - var(--ok-beam-depth) / 2), white )"
+          },
+          ".ok-beam[data-shape=\"line\"]::before": {
+            "inline-size": "60cqw",
+            "block-size": "100cqh",
+            "inset-block-start": "0",
+            "inset-inline-start": "20cqw",
+            "background": "radial-gradient(18% 60% at 18% 100%, var(--ok-beam-1), transparent), radial-gradient(20% 100% at 42% 100%, var(--ok-beam-2), transparent), radial-gradient(17% 70% at 64% 100%, var(--ok-beam-3), transparent), radial-gradient(20% 85% at 82% 100%, var(--ok-beam-4), transparent)"
+          },
+          ".ok-beam[data-shape=\"outer\"]": {
+            "overflow": "visible",
+            "mask-image": "none"
+          },
+          ".ok-beam[data-shape=\"outer\"]::before": {
+            "inline-size": "auto",
+            "block-size": "auto",
+            "inset": "0",
+            "border-radius": "inherit",
+            "background": "none",
+            "box-shadow": "0 calc(var(--ok-beam-spread) / -4) var(--ok-beam-spread) var(--ok-beam-1), calc(var(--ok-beam-spread) / 4) 0 var(--ok-beam-spread) var(--ok-beam-2), 0 calc(var(--ok-beam-spread) / 4) var(--ok-beam-spread) var(--ok-beam-3), calc(var(--ok-beam-spread) / -4) 0 var(--ok-beam-spread) var(--ok-beam-4)"
+          },
+          ".ok-beam[data-texture=\"dither\"]:not([data-shape=\"small\"])": {
+            "--ok-beam-depth": "min(2.75rem, 55%)"
+          },
+          ".ok-beam[data-texture=\"dither\"]": {
+            "opacity": "1",
+            "mask-image": "radial-gradient(circle, white 1.4px, transparent 1.8px), linear-gradient( white, transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)), white ), linear-gradient( 90deg, white, transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)), white )",
+            "mask-size": "4px 4px, 100% 100%, 100% 100%",
+            "mask-composite": "intersect, add, add"
+          },
+          ".ok-beam[data-texture=\"dither\"][data-shape=\"line\"]": {
+            "mask-image": "radial-gradient(circle, white 1.4px, transparent 1.8px), linear-gradient(transparent calc(100% - var(--ok-beam-depth)), white)",
+            "mask-size": "4px 4px, 100% 100%",
+            "mask-composite": "intersect, add"
+          },
+          ".ok-beam[data-active=\"false\"]": {
+            "opacity": "0"
+          },
+          ".ok-beam[data-once]": {
+            "animation": "ok-beam-once var(--ok-beam-speed) linear both"
+          },
+          ".ok-beam[data-finish]": {
+            "opacity": "var(--ok-beam-strength)",
+            "mask-image": "none",
+            "animation": "ok-beam-once var(--ok-beam-speed) linear both"
+          },
+          ".ok-beam[data-finish=\"fall\"]": {
+            "opacity": "1",
+            "mask-image": "radial-gradient(circle, white 1.2px, transparent 1.8px)",
+            "mask-size": "5px 5px"
+          },
+          ".ok-beam[data-finish]::before": {
+            "inline-size": "100cqw",
+            "block-size": "100cqh",
+            "inset-block-start": "0",
+            "inset-inline-start": "0",
+            "background": "var(--ok-beam-2)",
+            "opacity": "0.35"
+          },
+          "@keyframes ok-beam-once": {
+            "0%, 100%": {
+              "opacity": "0"
+            },
+            "18%, 68%": {
+              "opacity": "var(--ok-beam-strength)"
+            }
+          },
           "@keyframes ok-bar-grow": {
             "from": {
               "inline-size": "0"
@@ -622,12 +704,105 @@
           },
           ".ok-loader-spinner": {
             "animation-duration": "var(--ok-loader-speed, var(--ok-spinner-speed))"
+          },
+          ".ok-beam[data-motion=\"travel\"]:not([data-shape=\"line\"], [data-shape=\"outer\"])::before": {
+            "background": "conic-gradient( transparent, var(--ok-beam-1) 60deg, var(--ok-beam-2) 100deg, var(--ok-beam-3) 140deg, var(--ok-beam-4) 180deg, transparent 240deg )",
+            "animation": "ok-spin var(--ok-beam-speed) linear infinite"
+          },
+          ".ok-beam[data-motion=\"travel\"]:dir(rtl)::before": {
+            "animation-direction": "reverse"
+          },
+          ".ok-beam[data-motion=\"pulse\"]:not([data-shape=\"line\"], [data-shape=\"outer\"])::before": {
+            "background": "conic-gradient( var(--ok-beam-1), var(--ok-beam-2), var(--ok-beam-3), var(--ok-beam-4), var(--ok-beam-1) )"
+          },
+          ".ok-beam:is([data-motion=\"pulse\"], [data-shape=\"outer\"])::before": {
+            "--ok-pulse-min": "0.15",
+            "animation": "ok-pulse var(--ok-beam-speed) ease-in-out infinite"
+          },
+          ".ok-beam[data-motion=\"pulse\"]:not([data-shape=\"line\"], [data-shape=\"outer\"])::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inline-size": "150cqmax",
+            "block-size": "150cqmax",
+            "inset-block-start": "calc(50cqh - 75cqmax)",
+            "inset-inline-start": "calc(50cqw - 75cqmax)",
+            "background": "conic-gradient( from 180deg, var(--ok-beam-4), var(--ok-beam-3), var(--ok-beam-2), var(--ok-beam-1), var(--ok-beam-4) )",
+            "--ok-pulse-min": "0",
+            "animation": "ok-pulse calc(var(--ok-beam-speed) * 1.37) ease-in-out infinite",
+            "animation-delay": "calc(var(--ok-beam-speed) * -0.6)"
+          },
+          ".ok-beam[data-motion=\"travel\"][data-shape=\"line\"]::before": {
+            "transform-origin": "50% 100%",
+            "animation": "ok-beam-sweep var(--ok-beam-speed) ease-in-out infinite alternate, ok-beam-swell calc(var(--ok-beam-speed) * 1.33) ease-in-out infinite"
+          },
+          ".ok-beam[data-motion]:not( [data-tone=\"mono\"], [data-tone=\"success\"], [data-tone=\"warning\"], [data-tone=\"destructive\"], [data-once] )": {
+            "animation": "ok-beam-drift 12s ease-in-out infinite"
+          },
+          ".ok-beam[data-active=\"false\"]:not([data-finish])::before, .ok-beam[data-active=\"false\"]:not([data-finish])::after": {
+            "animation-play-state": "paused"
+          },
+          ".ok-beam[data-once]::before": {
+            "animation-iteration-count": "1"
+          },
+          ".ok-beam[data-finish=\"wave\"]::before": {
+            "inline-size": "60cqw",
+            "background": "linear-gradient(90deg, transparent, var(--ok-beam-2), transparent)",
+            "opacity": "1",
+            "animation": "ok-beam-wave var(--ok-beam-speed) ease-out both"
+          },
+          ".ok-beam[data-finish=\"fall\"]::before": {
+            "background": "linear-gradient(transparent, var(--ok-beam-2), transparent)",
+            "opacity": "1",
+            "animation": "ok-beam-fall var(--ok-beam-speed) ease-in both"
+          },
+          "@keyframes ok-beam-sweep": {
+            "from": {
+              "translate": "calc(var(--ok-dir) * -45cqw)"
+            },
+            "to": {
+              "translate": "calc(var(--ok-dir) * 45cqw)"
+            }
+          },
+          "@keyframes ok-beam-swell": {
+            "0%, 100%": {
+              "scale": "0.8 0.7"
+            },
+            "50%": {
+              "scale": "1.3 1.15"
+            }
+          },
+          "@keyframes ok-beam-drift": {
+            "0%, 100%": {
+              "filter": "hue-rotate(calc(var(--ok-beam-hue) - 24deg)) brightness(var(--ok-beam-brightness))"
+            },
+            "50%": {
+              "filter": "hue-rotate(calc(var(--ok-beam-hue) + 24deg)) brightness(var(--ok-beam-brightness))"
+            }
+          },
+          "@keyframes ok-beam-wave": {
+            "from": {
+              "translate": "calc(var(--ok-dir) * -100%)"
+            },
+            "to": {
+              "translate": "calc(var(--ok-dir) * 167%)"
+            }
+          },
+          "@keyframes ok-beam-fall": {
+            "from": {
+              "translate": "0 -100%"
+            },
+            "to": {
+              "translate": "0 100%"
+            }
           }
         },
         "@media (hover: hover)": {
           ".ok-hover:hover:not(:disabled, [aria-disabled=\"true\"])": {
             "background-image": "linear-gradient(var(--ok-hover-overlay), var(--ok-hover-overlay))"
           }
+        },
+        ".ok-hover:active:not(:disabled, [aria-disabled=\"true\"])": {
+          "background-image": "linear-gradient(var(--ok-press-overlay), var(--ok-press-overlay))"
         },
         "@utility ok-flash": {
           "position": "relative",
@@ -812,7 +987,7 @@
       "name": "icon",
       "type": "registry:component",
       "title": "Icon",
-      "description": "OKUI icons in three families and five styles, or an element of your own, with token stroke width, accessible naming and RTL mirroring.",
+      "description": "OKUI icons in two families and five styles, or an element of your own, with token stroke width, accessible naming and RTL mirroring.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -903,15 +1078,152 @@
       ]
     },
     {
+      "name": "split-button",
+      "type": "registry:component",
+      "title": "Split Button",
+      "description": "One main action joined to a menu of its near alternatives, such as Publish with Publish and notify and Save as draft. Built on Button, Button Group and Menu.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/menu",
+        "@okui/icon",
+        "@okui/icon-chevron-down"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/split-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/split-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold Button",
+      "description": "A button that acts only after it has been held, for an action a stray click must not start: a fill sweeps from the start of the line while the pointer, Space or Enter is held, letting go or Escape cancels, an async action shows loading, success and error, a screen reader activates twice instead, and the text reads in Arabic and English in every direction.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-check",
+        "@okui/icon-close"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/hold-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/hold-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-button",
+      "type": "registry:component",
+      "title": "Slide Button",
+      "description": "A track whose handle must be dragged to the end before the action runs, so no stray click can start it: it springs back when let go short of the threshold, the handle is a real slider that the arrow keys and a screen reader move too, an async action shows loading, success and error, and it mirrors in right-to-left.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/icon-check",
+        "@okui/icon-chevron-right",
+        "@okui/icon-close"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/slide-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/slide-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "doubt-button",
+      "type": "registry:component",
+      "title": "Doubt Button",
+      "description": "A button that asks one more question on every press, in place, with a bar showing how far is left, and runs only on the press after the last one: Escape, leaving or waiting starts over, double clicks and held keys are ignored, and the texts read in Arabic and English.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/doubt-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/doubt-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reveal-button",
+      "type": "registry:component",
+      "title": "Reveal Button",
+      "description": "A hidden value with an eye button that shows it while held, or until the next press: the value is read and only the button is pressed, it is in the page only while it shows, leaving the field, Escape or leaving the page hides it, the width does not jump, an agent's press is marked for a person to confirm, and the value reads left to right in every direction.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-eye",
+        "@okui/icon-eye-off"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/reveal-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/reveal-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swap-button",
+      "type": "registry:component",
+      "title": "Swap Button",
+      "description": "A button that steps through states, such as Follow and Following or Send and Sent, waiting for a Promise on the way. Built on Button.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-check"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/swap-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/swap-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "float-button",
       "type": "registry:component",
       "title": "Float Button",
-      "description": "A Button kept in one place on the screen, and a speed dial that grows out of one float button. Built on Float and Button.",
+      "description": "A Button kept in one place on the screen. Give it actions and it is a speed dial that grows them out of itself. Built on Float and Button.",
       "meta": {
         "license": "Apache-2.0"
       },
       "dependencies": ["motion@15.0.1"],
-      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/float"],
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/float", "@okui/icon"],
       "files": [
         {
           "path": "registry/okui/components/float-button.tsx",
@@ -1214,9 +1526,9 @@
       ]
     },
     {
-      "name": "confirm-morph",
+      "name": "confirm-button",
       "type": "registry:component",
-      "title": "Confirm Morph",
+      "title": "Confirm Button",
       "description": "A button for a sensitive action that turns into its own question in place, instead of opening a dialog: Cancel and Confirm beside a prompt, with the control growing toward the end of the line (and flipped in right-to-left) on a spring that is a plain swap under reduced motion. It returns on Cancel, Escape, a press outside, the focus leaving, or a timeout with an optional progress bar that waits while the pointer rests on it, a keyboard user holds it, or the tab is hidden; a Confirm that must be held with a fill that shows the time and a keyboard hold on Space or Enter; an async onConfirm with a working face, a result with an optional Undo, an error with Retry and no double submit; controlled open state, a width that can be reserved so nothing beside it moves or stretched to a container, six sizes, the Button looks, a destructive tone that marks the final Confirm for agents, focus that follows the morph, a polite live region with the question in Arabic and English, and text at 4.5:1 in light and dark.",
       "meta": {
         "license": "Apache-2.0"
@@ -1231,14 +1543,14 @@
       ],
       "files": [
         {
-          "path": "registry/okui/components/confirm-morph.tsx",
+          "path": "registry/okui/components/confirm-button.tsx",
           "type": "registry:component",
-          "target": "components/okui/confirm-morph.tsx"
+          "target": "components/okui/confirm-button.tsx"
         },
         {
-          "path": "registry/okui/lib/confirm-morph.ts",
+          "path": "registry/okui/lib/confirm-button.ts",
           "type": "registry:lib",
-          "target": "lib/okui/confirm-morph.ts"
+          "target": "lib/okui/confirm-button.ts"
         },
         {
           "path": "registry/okui/lib/digits.ts",
@@ -1251,41 +1563,24 @@
       "name": "toolbar",
       "type": "registry:component",
       "title": "Toolbar",
-      "description": "A bar of buttons, icon buttons, toggles and toggle groups, links, menu and select triggers and fields with one tab stop and the arrow keys between them (swapped for right-to-left), Home and End, optional looping, horizontal or vertical, with separators and groups that can be disabled or joined. Its size and look pass to the controls inside, whose corners fit the bar, in three looks, three sizes and three surfaces, full width with items pushed to the end, wrapping or scrolling when it is narrow, a controller that moves focus to it, and a warning in development when it has no name.",
+      "description": "A bar of buttons, icon buttons, toggles and toggle groups, links, menu and select triggers and fields with one tab stop and the arrow keys between them (swapped for right-to-left), Home and End, optional looping, horizontal or vertical, with separators and groups that can be disabled or joined, in three sizes, on a filled or a bare bar, wrapping or scrolling when it is narrow. Icon buttons with a label can expand it one at a time on pointer or keyboard, confirm in place with a check and a word that is announced politely, and stay busy while a promise settles.",
       "meta": {
         "license": "Apache-2.0"
       },
       "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
-      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/input", "@okui/toggle"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/toggle",
+        "@okui/icon-check"
+      ],
       "files": [
         {
           "path": "registry/okui/components/toolbar.tsx",
           "type": "registry:component",
           "target": "components/okui/toolbar.tsx"
-        }
-      ]
-    },
-    {
-      "name": "expanding-button-group",
-      "type": "registry:component",
-      "title": "Expanding Button Group",
-      "description": "A compact row of icon buttons where one shows its label: the one you point at or reach with the keyboard opens while the others slide aside, and the group returns to the action open at rest when you leave. Built on the Toolbar, so it has one tab stop, the arrow keys (swapped for right-to-left), Home and End, and each action is a Button in three looks and three sizes. An action can confirm in place with a check and a past-tense word that is announced politely, keep busy while a promise settles and fail without confirming, be a link, be disabled and still focusable, or be a danger action carrying data-agent-confirm. Horizontal or vertical, with a width that springs and never changes when a confirmation appears, a hover that follows real movement only, a first tap that opens and a second that runs on touch, and a quick fade under reduced motion.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": ["motion@15.0.1"],
-      "registryDependencies": [
-        "@okui/foundation",
-        "@okui/icon",
-        "@okui/button",
-        "@okui/toolbar",
-        "@okui/icon-check"
-      ],
-      "files": [
-        {
-          "path": "registry/okui/components/expanding-button-group.tsx",
-          "type": "registry:component",
-          "target": "components/okui/expanding-button-group.tsx"
         }
       ]
     },
@@ -1803,6 +2098,45 @@
           "path": "registry/okui/components/marquee.tsx",
           "type": "registry:component",
           "target": "components/okui/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "beam",
+      "type": "registry:component",
+      "title": "Beam",
+      "description": "Light inside the edge of an element with no line around it, for something that is working or a result that just happened: a layer inside a card, a row or a button that takes its size and corners, travelling or pulsing, on the whole edge, the bottom line, a small control or as an outer halo, smooth or dithered, in eight palettes or the color of a result, with brightness and hue, ending in a fade, a wave or falling dots, following the reading direction, still under reduced motion and not drawn in forced colors.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/components/beam.tsx",
+          "type": "registry:component",
+          "target": "components/okui/beam.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wave",
+      "type": "registry:component",
+      "title": "Wave",
+      "description": "One screen giving way to the next with a wave of color: the content draws in toward the press, then the wave leaves from there, an uneven front with a pale crest and glints bending and blurring what it crosses, with the new screen behind it; up and down, side to side, corner to corner or out from a point, in the Beam palettes, keeping the leaving screen as it was, moving focus to the new one, drawing back into the press for going back, a fade under reduced motion and no bending outside Chromium.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/beam"],
+      "files": [
+        {
+          "path": "registry/okui/components/wave.tsx",
+          "type": "registry:component",
+          "target": "components/okui/wave.tsx"
+        },
+        {
+          "path": "registry/okui/lib/wave-light.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/wave-light.ts"
         }
       ]
     },

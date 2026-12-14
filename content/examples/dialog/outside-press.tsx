@@ -19,7 +19,7 @@ export default function DialogOutsidePressExample() {
       closeOnOutsidePress={false}
       onDismissAttempt={(details) => outcome(details.reason)} // @outcome
     >
-      <DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>Open</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Pick a plan</DialogTitle>

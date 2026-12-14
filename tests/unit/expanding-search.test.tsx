@@ -110,12 +110,12 @@ describe("ExpandingSearch on the server", () => {
 
   test("variant and focusRing come from the field look, as on every field", () => {
     const plain = server(<ExpandingSearch items={ITEMS} />);
-    expect(plain).toContain('data-variant="outline"');
+    expect(plain).toContain('data-variant="soft"');
     expect(plain).not.toContain("outline:var(--ok-ring-width)");
     expect(server(<ExpandingSearch variant="soft" items={ITEMS} />)).toContain(
       'data-variant="soft"',
     );
-    expect(server(<ExpandingSearch focusRing items={ITEMS} />)).toContain(
+    expect(server(<ExpandingSearch focusRing variant="outline" items={ITEMS} />)).toContain(
       "outline:var(--ok-ring-width)",
     );
     const inherited = server(

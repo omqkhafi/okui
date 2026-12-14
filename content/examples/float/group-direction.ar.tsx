@@ -14,7 +14,7 @@ export default function FloatGroupDirectionExample() {
       <div className="p-4">
         <ToggleGroup
           size="sm"
-          variant="outline"
+          variant="soft"
           aria-label="الاتجاه"
           value={[direction]}
           deselectable={false}

@@ -16,7 +16,7 @@ export default function SignaturePadExportExample() {
     <div className="flex flex-col items-start gap-3">
       <SignaturePad controller={controller} downloadFormats={["png", "svg"]} fileName="signature" />
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         onClick={async () => {
           setPng(await controller.toDataURL({ scale: 3, background: "#ffffff" }));

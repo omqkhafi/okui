@@ -29,13 +29,13 @@ export default function FieldInvalidExample() {
         <FieldError>اسم المستخدم هذا مستخدم من قبل</FieldError>
       </Field>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" size="sm" onClick={() => setInvalid(true)}>
+        <Button variant="secondary" size="sm" onClick={() => setInvalid(true)}>
           إظهار الخطأ
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setInvalid(false)}>
+        <Button variant="secondary" size="sm" onClick={() => setInvalid(false)}>
           إخفاء الخطأ
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setInvalid(undefined)}>
+        <Button variant="secondary" size="sm" onClick={() => setInvalid(undefined)}>
           التحقق الأصلي
         </Button>
       </div>

@@ -12,7 +12,7 @@ export default function MenuTriggerShortcutExample() {
     <Menu
       onAction={outcome} // @outcome
     >
-      <MenuTrigger shortcut="mod+j" render={<Button variant="outline" />}>
+      <MenuTrigger shortcut="mod+j" render={<Button variant="secondary" />}>
         Jump to…
       </MenuTrigger>
       <MenuContent>

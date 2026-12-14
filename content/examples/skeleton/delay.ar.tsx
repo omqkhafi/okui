@@ -22,10 +22,10 @@ export default function SkeletonDelayExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
       <div className="flex gap-2">
-        <Button size="sm" variant="outline" disabled={loading} onClick={() => load(200)}>
+        <Button size="sm" variant="secondary" disabled={loading} onClick={() => load(200)}>
           تحميل سريع
         </Button>
-        <Button size="sm" variant="outline" disabled={loading} onClick={() => load(1800)}>
+        <Button size="sm" variant="secondary" disabled={loading} onClick={() => load(1800)}>
           تحميل بطيء
         </Button>
       </div>

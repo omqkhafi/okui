@@ -3,33 +3,51 @@
   "category": "text",
   "subcategory": "text-editor",
   "tags": { "en": ["hashtag"], "ar": ["وسم", "هاشتاق"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M9.5 4 7.5 20M16.5 4l-2 16", "role": "out" },
-          { "d": "M4.5 9H20M4 15h15.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M9.5 4 7.5 20M16.5 4l-2 16", "role": "out" },
-          { "d": "M4.5 9H20M4 15h15.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M9.5 4 7.5 20M16.5 4l-2 16", "role": "out" },
-          { "d": "M4.5 9H20M4 15h15.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M14 21L18 3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6 21L10 3",
+          "role": "out"
+        },
+        {
+          "d": "M5 8L21 8",
+          "role": "out"
+        },
+        {
+          "d": "M3 16L19 16",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M14 21L18 3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6 21L10 3",
+          "role": "out"
+        },
+        {
+          "d": "M5 8L21 8",
+          "role": "out"
+        },
+        {
+          "d": "M3 16L19 16",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

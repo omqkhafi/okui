@@ -83,7 +83,7 @@ export default function PopoverControllerExample() {
                   </select>
                 </Field>
                 <PopoverFooter>
-                  <PopoverClose render={<Button variant="outline" size="sm" />}>
+                  <PopoverClose render={<Button variant="secondary" size="sm" />}>
                     Cancel
                   </PopoverClose>
                   <Button type="submit" size="sm">

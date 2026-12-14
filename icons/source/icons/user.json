@@ -3,40 +3,40 @@
   "category": "users",
   "subcategory": "users",
   "tags": { "en": ["user"], "ar": ["مستخدم"] },
-  "status": "review",
-  "note": "weak in Sharp",
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M8 7.75a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z", "role": "shape", "b1": true },
-          {
-            "d": "M4.5 20.25c.5-3.4 3.6-5.75 7.5-5.75s7 2.35 7.5 5.75",
-            "role": "shape",
-            "sec": true
-          }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M8 7.75a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z", "role": "shape", "b1": true },
-          {
-            "d": "M4.5 20.5L4.5 17.62A2.87 2.87 0 0 1 7.38 14.75L16.62 14.75A2.87 2.87 0 0 1 19.5 17.62L19.5 20.5",
-            "role": "shape",
-            "sec": true
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M8 7.75a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z", "role": "shape", "b1": true },
-          { "d": "M4.5 20.5L4.5 14.75L19.5 14.75L19.5 20.5", "role": "shape", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M20 21C19.713 17.269 16.729 14.315 12.995 14.066L12 14C11.645 14.01 11.313 14.023 11.001 14.038C7.3 14.219 4.284 17.306 4 21",
+          "role": "shape",
+          "sec": true,
+          "duo": true,
+          "solid": "M12 14.1c-4.3 0-7.9 2.9-7.9 5.4 0 .8.7 1.5 1.5 1.5h12.8c.8 0 1.5-.7 1.5-1.5 0-2.5-3.6-5.4-7.9-5.4Z"
+        },
+        {
+          "d": "M8 7A4 4 0 0 0 16 7A4 4 0 0 0 8 7Z",
+          "role": "shape",
+          "duo": true,
+          "b1": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 21C4 17 7.5 14 12 14C16.5 14 20 17 20 21",
+          "role": "shape",
+          "sec": true,
+          "duo": true
+        },
+        {
+          "d": "M8 7A4 4 0 0 0 16 7A4 4 0 0 0 8 7Z",
+          "role": "shape",
+          "duo": true,
+          "b1": true
+        }
+      ]
+    }
   }
 }

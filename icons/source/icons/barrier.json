@@ -4,38 +4,69 @@
   "subcategory": "construction-real-estate",
   "tags": { "en": ["barrier"], "ar": ["حاجز"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M3.75 7h16.5a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-16.5a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1Z",
-            "role": "shape"
-          },
-          { "d": "M7.5 7 5 13M12.5 7 10 13M17.5 7 15 13", "role": "in", "sec": true },
-          { "d": "M6 13v7.5M18 13v7.5M4 20.5h4M16 20.5h4", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M3.2 7h17.6a0.45 0.45 0 0 1 0.45 0.45v5.1a0.45 0.45 0 0 1 -0.45 0.45h-17.6a0.45 0.45 0 0 1 -0.45 -0.45v-5.1a0.45 0.45 0 0 1 0.45 -0.45Z",
-            "role": "shape"
-          },
-          { "d": "M7.5 7 5 13M12.5 7 10 13M17.5 7 15 13", "role": "in", "sec": true },
-          { "d": "M6 13v7.5M18 13v7.5M4 20.5h4M16 20.5h4", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 7h18.5v6h-18.5Z", "role": "shape" },
-          { "d": "M7.5 7 5 13M12.5 7 10 13M17.5 7 15 13", "role": "in", "sec": true },
-          { "d": "M6 13v7.5M18 13v7.5M4 20.5h4M16 20.5h4", "role": "out", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 7H20A1.5 1.5 0 0 1 21.5 8.5V11.5A1.5 1.5 0 0 1 20 13H4A1.5 1.5 0 0 1 2.5 11.5V8.5A1.5 1.5 0 0 1 4 7Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 7l-3 6",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13.5 7l-3 6",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M18.5 7l-3 6",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M6 13v7.5",
+          "role": "out"
+        },
+        {
+          "d": "M18 13v7.5",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 7L21.5 7L21.5 13L2.5 13L2.5 7Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 7L5.5 13",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13.5 7L10.5 13",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M18.5 7L15.5 13",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M6 13L6 20.5",
+          "role": "out"
+        },
+        {
+          "d": "M18 13L18 20.5",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

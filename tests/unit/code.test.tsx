@@ -90,8 +90,8 @@ describe("CodeInput markup", () => {
   test("invalid without a message marks it too, and a plain code is neither", () => {
     expect(html({ invalid: true })).toContain('aria-invalid="true"');
     expect(html({ invalid: true })).not.toContain('role="alert"');
-    expect(html()).not.toContain("aria-invalid");
-    expect(html({ error: "x", invalid: false })).not.toContain("aria-invalid");
+    expect(html()).not.toContain('aria-invalid="');
+    expect(html({ error: "x", invalid: false })).not.toContain('aria-invalid="');
   });
 
   test("success and loading", () => {
@@ -113,7 +113,7 @@ describe("CodeInput markup", () => {
     const out = html();
     expect(out.match(/data-slot="code-ring"/g)).toHaveLength(1);
     expect(out).not.toContain("outline:var(--ok-ring-width)");
-    expect(html({ focusRing: true })).toContain("outline:var(--ok-ring-width)");
+    expect(html({ focusRing: true, variant: "outline" })).toContain("outline:var(--ok-ring-width)");
   });
 
   test("a countdown shows before the code can be sent again", () => {

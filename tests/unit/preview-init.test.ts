@@ -69,7 +69,7 @@ describe("the head script", () => {
   test("writes the stored look on <html>", () => {
     const p = page(
       stored({
-        shape: "pill",
+        shape: "sharp",
         radius: "large",
         variant: "soft",
         ring: true,
@@ -79,7 +79,7 @@ describe("the head script", () => {
     );
     p.run(PREVIEW_HEAD_SCRIPT);
     expect(p.dataset).toMatchObject({
-      pvShape: "pill",
+      pvShape: "sharp",
       pvRadius: String(RADIUS_REM.large),
       pvVariant: "soft",
       pvRing: "",
@@ -93,17 +93,17 @@ describe("the head script", () => {
   test("a depth against the variant's own marks the page, and the raised surfaces follow it", () => {
     const raised = page(stored({ depth: true }), "en", [{ "data-pv": "variant" }]);
     raised.run(PREVIEW_HEAD_SCRIPT);
-    expect(raised.dataset.pvWant).toBe("outline.0.1");
+    expect(raised.dataset.pvWant).toBe("soft.0.1");
     expect("pvStale" in raised.dataset).toBe(true);
     raised.run(PREVIEW_BODY_SCRIPT);
     expect(raised.nodes[0]!.attrs["data-look-depth"]).toBe("");
 
-    // Soft is raised by itself; without it, a page the server drew raised is brought down.
-    const flat = page(stored({ variant: "soft", depth: false }), "en", [
+    // The style is flat: a page the server drew raised is brought down.
+    const flat = page(stored({ variant: "bare", depth: false }), "en", [
       { "data-pv": "variant", "data-look-depth": "" },
     ]);
     flat.run(PREVIEW_HEAD_SCRIPT);
-    expect(flat.dataset.pvWant).toBe("soft.0.0");
+    expect(flat.dataset.pvWant).toBe("bare.0");
     flat.run(PREVIEW_BODY_SCRIPT);
     expect("data-look-depth" in flat.nodes[0]!.attrs).toBe(false);
   });
@@ -130,8 +130,14 @@ describe("the head script", () => {
       expect("pvStale" in p.dataset).toBe(false);
       expect(p.dataset.pvShape).toBe("rounded");
       expect(p.dataset.pvRadius).toBe("");
-      expect(p.dataset.pvVariant).toBe("outline");
+      expect(p.dataset.pvVariant).toBe("soft");
     }
+  });
+
+  test("reads a stored pill shape as the largest radius", () => {
+    const p = page(stored({ shape: "pill" }));
+    p.run(PREVIEW_HEAD_SCRIPT);
+    expect(p.dataset).toMatchObject({ pvShape: "rounded", pvRadius: String(RADIUS_REM.max) });
   });
 
   test("agrees with sanitizeSettings on what is valid", () => {

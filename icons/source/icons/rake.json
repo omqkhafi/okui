@@ -4,44 +4,49 @@
   "subcategory": "agriculture",
   "tags": { "en": ["rake"], "ar": ["مشط زراعي"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M12 3v11", "role": "out" },
-          {
-            "d": "M5 14h14M5 14v4.500M8.500 14v4.500M12 14v4.500M15.500 14v4.500M19 14v4.500",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M12 3v11", "role": "out" },
-          {
-            "d": "M5 14h14M5 14v4.500M8.500 14v4.500M12 14v4.500M15.500 14v4.500M19 14v4.500",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M12 3v11", "role": "out" },
-          {
-            "d": "M5 14h14M5 14v4.500M8.500 14v4.500M12 14v4.500M15.500 14v4.500M19 14v4.500",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 3v12.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M5 20v-4.5h14V20",
+          "role": "out"
+        },
+        {
+          "d": "M9.75 15.5V20",
+          "role": "out"
+        },
+        {
+          "d": "M14.25 15.5V20",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 3L12 15.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M5 20L5 15.5L19 15.5L19 20",
+          "role": "out"
+        },
+        {
+          "d": "M9.75 15.5L9.75 20",
+          "role": "out"
+        },
+        {
+          "d": "M14.25 15.5L14.25 20",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

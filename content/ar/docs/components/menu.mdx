@@ -35,7 +35,7 @@ import { Button } from "@/components/okui/button";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu";
 
 <Menu onAction={(value) => run(value)}>
-  <MenuTrigger render={<Button variant="outline" />}>Actions</MenuTrigger>
+  <MenuTrigger render={<Button variant="secondary" />}>Actions</MenuTrigger>
   <MenuContent>
     <MenuItem value="rename">Rename</MenuItem>
     <MenuItem value="duplicate">Duplicate</MenuItem>
@@ -62,7 +62,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu
 | `onValueChange`        | `(value, details) => void`            | لا شيء      | يعمل حين تتغير أي مجموعة راديو، واسمها في `details.group`.                                                |
 | `items`                | `MenuData`                            | لا شيء      | القائمة كبيانات: إجراءات ومجموعات ومربعات اختيار ومجموعات راديو وقوائم فرعية. واختصاراتها تعمل وهي مغلقة. |
 | `itemShortcuts`        | `boolean`                             | `true`      | هل تنفّذ قائمة البيانات اختصارات عناصرها وهي مغلقة.                                                        |
-| `variant`              | `"outline" \| "soft" \| "bare"`       | `"outline"` | شكل السطح المنبثق، وهو أشكال الحقول الثلاثة نفسها. و`FieldLookProvider` يضبطه لشجرة كاملة.                |
+| `variant`              | `"outline" \| "soft" \| "bare"`       | `"soft"`    | شكل السطح المنبثق، وهو أشكال الحقول الثلاثة نفسها. و`FieldLookProvider` يضبطه لشجرة كاملة.                |
 | `presentation`         | `"popover" \| "sheet" \| "auto"`      | `"auto"`    | `"sheet"` تنزلق من الأسفل؛ و`"auto"` تفعل ذلك على شاشات اللمس الصغيرة. وقائمة السياق لا تفعله أبدًا.       |
 | `modal`                | `"pointer" \| boolean`                | `"pointer"` | `"pointer"` تُغلق بنقرة خارجها فقط، و`true` تجعل الصفحة خاملة أيضًا، و`false` تمرّر النقرة إلى ما تحتها.     |
 | `loop`                 | `boolean`                             | `true`      | هل تلتف الأسهم من العنصر الأخير إلى الأول.                                                                |
@@ -340,7 +340,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu
 | `loop`        | `boolean`                       | `true`         | هل تلتف الأسهم من آخر قائمة إلى الأولى.                                       |
 | `disabled`    | `boolean`                       | `false`        | يمنع كل قائمة من الفتح. وتبقى المُشغِّلات قابلة للتركيز مع `aria-disabled`.      |
 | `modal`       | `"pointer" \| boolean`          | `"pointer"`    | إعداد `modal` لكل قائمة في الشريط لا إعداد لها. ويبقى الشريط صالحًا للاستخدام. |
-| `variant`     | `"outline" \| "soft" \| "bare"` | `"outline"`    | شكل الشريط، ويُمرَّر إلى قوائمه.                                                 |
+| `variant`     | `"outline" \| "soft" \| "bare"` | `"soft"`       | شكل الشريط، ويُمرَّر إلى قوائمه.                                                 |
 | `controller`  | `MenubarController`             | لا شيء         | يركّز على الشريط ويغلق قائمته المفتوحة من أي مكان.                             |
 
 </PropsTable>
@@ -418,7 +418,7 @@ import {
 | `openOnHover`          | `boolean`                       | `true`           | `false` يجعلها بالنقر فقط. والضغط ولوحة المفاتيح واللمس تفتح دائمًا.                                                                                                                          |
 | `closeOnSelect`        | `boolean`                       | `true`           | هل يغلق الضغط على رابط القائمة. و`closeOnSelect` الخاص بالرابط له الغلبة.                                                                                                                    |
 | `orientation`          | `"horizontal" \| "vertical"`    | `"horizontal"`   | أي الأسهم تنتقل بين العناصر، والجهة التي تُفتح عليها اللوحات: أسفل شريط، أو بجانب شريط جانبي.                                                                                                 |
-| `variant`              | `"outline" \| "soft" \| "bare"` | `"outline"`      | مظهر اللوحات، كما للسطح المنبثق في القائمة.                                                                                                                                                  |
+| `variant`              | `"outline" \| "soft" \| "bare"` | `"soft"`         | مظهر اللوحات، كما للسطح المنبثق في القائمة.                                                                                                                                                  |
 | `viewport`             | `boolean \| placement`          | `true`           | إطار عرض واحد لكل اللوحات. و`false` يعطي كلًّا سطحها المنبثق. وكائن يضبط `side` و`align` و`sideOffset` و`alignOffset` و`collisionPadding` و`anchor`. والقائمة المتداخلة بلا إطار عرض افتراضيًا. |
 | `indicator`            | `boolean \| { followHover }`    | `false`          | خط تحت المُشغِّل المفتوح أو الرابط الحالي. و`followHover` يتبع المؤشر أيضًا.                                                                                                                     |
 | `glide`                | `boolean`                       | `true`           | تظليل واحد ينزلق بين روابط اللوحة مع حركة المؤشر أو لوحة المفاتيح، ويخفت حين يغادرها. و`false` يعطي كل رابط خلفيته العادية.                                                                  |

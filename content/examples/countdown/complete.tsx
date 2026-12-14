@@ -19,7 +19,7 @@ export default function CountdownCompleteExample() {
         label="Starts in"
       />
       <div className="flex items-center gap-3">
-        <Button size="sm" variant="outline" onClick={countdown.restart}>
+        <Button size="sm" variant="secondary" onClick={countdown.restart}>
           Restart
         </Button>
         <span className="text-sm text-muted-foreground">Completed: {finished}</span>

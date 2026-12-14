@@ -5,32 +5,33 @@
   "tags": { "en": ["arrow", "long", "left"], "ar": ["سهم", "طويل", "يسار"] },
   "rtl": "mirror",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M21.5 12L3.5 12", "role": "out", "sec": true },
-          { "d": "M7 16.5L2.5 12L7 7.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M21.5 12L3.5 12", "role": "out", "sec": true },
-          { "d": "M7 16.5L2.5 12L7 7.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M21.5 12L3.5 12", "role": "out", "sec": true },
-          { "d": "M7 16.5L2.5 12L7 7.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M21 12H3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M8 7l-5 5l5 5",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M21 12L3 12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M8 7L3 12L8 17",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

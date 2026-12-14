@@ -47,11 +47,16 @@ test("the examples wear the site's own theme until a base or an accent is chosen
 });
 
 test("stored settings keep what is valid and take the default for the rest", () => {
-  const clean = sanitizeSettings({ shape: "pill", base: "nope" as never, accent: "teal" });
-  expect(clean.shape).toBe("pill");
+  const clean = sanitizeSettings({ shape: "sharp", base: "nope" as never, accent: "teal" });
+  expect(clean.shape).toBe("sharp");
   expect(clean.base).toBe("neutral");
   expect(clean.accent).toBe("teal");
   expect(clean.radius).toBe("medium");
+});
+
+test("a stored pill shape becomes the rounded shape at the largest radius", () => {
+  const clean = sanitizeSettings({ shape: "pill" as never, radius: "small" });
+  expect([clean.shape, clean.radius]).toEqual(["rounded", "max"]);
 });
 
 test("shuffle always gives a look that is valid, and reaches every base and accent", () => {
@@ -61,7 +66,7 @@ test("shuffle always gives a look that is valid, and reaches every base and acce
   const accents = new Set<string | null>();
   for (let i = 0; i < 500; i++) {
     const look = shuffled(random);
-    expect(["sharp", "rounded", "pill"]).toContain(look.shape);
+    expect(["sharp", "rounded"]).toContain(look.shape);
     expect(RADII).toContain(look.radius);
     expect(PREVIEW_BASES).toContain(look.base);
     expect(FIELD_VARIANTS).toContain(look.variant);
@@ -79,7 +84,7 @@ test("a preset keeps the look, and neither the color mode nor the direction", ()
     dir: "rtl",
     dirLocale: "ar",
     theme: "dark",
-    shape: "pill",
+    shape: "sharp",
   });
   expect(Object.keys(kept).sort()).toEqual([
     "accent",
@@ -92,14 +97,14 @@ test("a preset keeps the look, and neither the color mode nor the direction", ()
     "tint",
     "variant",
   ]);
-  expect(kept.shape).toBe("pill");
+  expect(kept.shape).toBe("sharp");
 });
 
 test("the color mode and the direction do not count against the default look", () => {
   expect(
     isDefaultSettings({ ...DEFAULT_SETTINGS, theme: "dark", dir: "rtl", dirLocale: "ar" }),
   ).toBe(true);
-  expect(isDefaultSettings({ ...DEFAULT_SETTINGS, shape: "pill" })).toBe(false);
+  expect(isDefaultSettings({ ...DEFAULT_SETTINGS, shape: "sharp" })).toBe(false);
 });
 
 test("a decoded code gives the look and ignores a color mode or direction it carries", () => {
@@ -112,9 +117,9 @@ test("saving a preset adds it, a name taken is replaced, and a full list drops t
   let list: Preset[] = [];
   list = withPreset(list, "  Calm  ", look, "a");
   expect(list.map((preset) => preset.name)).toEqual(["Calm"]);
-  list = withPreset(list, "calm", { ...look, shape: "pill" }, "b");
+  list = withPreset(list, "calm", { ...look, shape: "sharp" }, "b");
   expect(list).toHaveLength(1);
-  expect(list[0]!.settings.shape).toBe("pill");
+  expect(list[0]!.settings.shape).toBe("sharp");
   expect(withPreset(list, "   ", look, "c")).toEqual(list);
   for (let i = 0; i < MAX_PRESETS + 2; i++) list = withPreset(list, `P${i}`, look, `id${i}`);
   expect(list).toHaveLength(MAX_PRESETS);
@@ -136,11 +141,11 @@ test("presets read back from storage, and bad data is dropped", () => {
   expect(parsePresets(null)).toEqual([]);
 });
 
-test("fields default to outline with no ring, and bad stored values fall back", () => {
-  expect(DEFAULT_SETTINGS.variant).toBe("outline");
+test("fields default to soft with no ring, and bad stored values fall back", () => {
+  expect(DEFAULT_SETTINGS.variant).toBe("soft");
   expect(DEFAULT_SETTINGS.ring).toBe(false);
   const clean = sanitizeSettings({ variant: "huge" as never, ring: "yes" as never });
-  expect(clean.variant).toBe("outline");
+  expect(clean.variant).toBe("soft");
   expect(clean.ring).toBe(false);
   expect(sanitizeSettings({ variant: "bare", ring: true })).toMatchObject({
     variant: "bare",

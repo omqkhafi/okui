@@ -4,33 +4,37 @@
   "subcategory": "arrows",
   "tags": { "en": ["forward"], "ar": ["إعادة توجيه", "تقديم"] },
   "rtl": "mirror",
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M19.5 11L8 11A4 4 0 0 0 4 15L4 19", "role": "out", "sec": true },
-          { "d": "M15 5.5L20.5 11L15 16.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M19.5 11L6.7 11A2.7 2.7 0 0 0 4 13.7L4 19", "role": "out", "sec": true },
-          { "d": "M15 5.5L20.5 11L15 16.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M19.5 11L4 11L4 19", "role": "out", "sec": true },
-          { "d": "M15 5.5L20.5 11L15 16.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M19.935 12.626C19.681 13.837 18.327 14.708 15.62 16.448C12.675 18.341 11.203 19.288 10.011 18.923C9.607 18.799 9.235 18.582 8.922 18.288C8 17.418 8 15.612 8 12C8 8.388 8 6.582 8.922 5.712C9.235 5.418 9.607 5.201 10.011 5.077C11.203 4.712 12.675 5.659 15.62 7.552C18.327 9.292 19.681 10.163 19.935 11.374C20.022 11.787 20.022 12.213 19.935 12.626Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M4 5L4 19",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 5L4 19",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M8.5 5.25L20 12L8.5 18.75L8.5 5.25Z",
+          "role": "shape",
+          "duo": true,
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

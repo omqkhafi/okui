@@ -128,7 +128,7 @@ type InputProps = Omit<
   className?: string;
   /** Height from the control tokens: 28, 32 or 36 px. */
   size?: Size;
-  /** How the field looks: `outline` (default), `soft` with no edge, or `bare` with no box at all. */
+  /** How the field looks: `outline`, `soft` (default) with no edge, or `bare` with no box at all. */
   variant?: Variant;
   /** Adds the soft halo around the keyboard focus mark, which is always drawn. Off by default for
    * every variant, on every field; a `FieldLookProvider` can turn it on for a whole tree. */
@@ -991,7 +991,7 @@ function InputGroup({
 }: Omit<React.ComponentProps<typeof InputGroupPrimitive>, "className"> &
   VariantProps<typeof inputGroupVariants> & {
     className?: string;
-    /** How the group looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+    /** How the group looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
     variant?: Variant;
     /** Shows the soft focus halo while a control inside has the focus. Off by default, as on an `Input`. */
     focusRing?: boolean;

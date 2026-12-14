@@ -4,41 +4,67 @@
   "subcategory": "government-legal",
   "tags": { "en": ["law", "book"], "ar": ["قانون", "كتاب"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M6.5 2.75h11a2 2 0 0 1 2 2v14.5a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-14.5a2 2 0 0 1 2 -2Z",
-            "role": "shape"
-          },
-          { "d": "M8 2.75v18.5", "role": "in", "sec": true },
-          { "d": "M11 7.5h5.5M11 10.5h3.5", "role": "in" },
-          { "d": "M12.5 15.5h2.5M13.75 15.5v-2M11.75 13.5h4", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M5.4 2.75h13.2a0.9 0.9 0 0 1 0.9 0.9v16.7a0.9 0.9 0 0 1 -0.9 0.9h-13.2a0.9 0.9 0 0 1 -0.9 -0.9v-16.7a0.9 0.9 0 0 1 0.9 -0.9Z",
-            "role": "shape"
-          },
-          { "d": "M8 2.75v18.5", "role": "in", "sec": true },
-          { "d": "M11 7.5h5.5M11 10.5h3.5", "role": "in" },
-          { "d": "M12.5 15.5h2.5M13.75 15.5v-2M11.75 13.5h4", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4.5 2.75h15v18.5h-15Z", "role": "shape" },
-          { "d": "M8 2.75v18.5", "role": "in", "sec": true },
-          { "d": "M11 7.5h5.5M11 10.5h3.5", "role": "in" },
-          { "d": "M12.5 15.5h2.5M13.75 15.5v-2M11.75 13.5h4", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 2.5H17A3 3 0 0 1 20 5.5V18.5A3 3 0 0 1 17 21.5H7A3 3 0 0 1 4 18.5V5.5A3 3 0 0 1 7 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 2.5v19",
+          "role": "gap"
+        },
+        {
+          "d": "M11 8.5h6",
+          "role": "in"
+        },
+        {
+          "d": "M12.5 8.5V16",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15.5 8.5V16",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M11 16h6",
+          "role": "in"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 2.5L20 2.5L20 21.5L4 21.5L4 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 2.5L8.5 21.5",
+          "role": "gap"
+        },
+        {
+          "d": "M11 8.5L17 8.5",
+          "role": "in"
+        },
+        {
+          "d": "M12.5 8.5L12.5 16",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15.5 8.5L15.5 16",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M11 16L17 16",
+          "role": "in"
+        }
+      ]
+    }
   }
 }

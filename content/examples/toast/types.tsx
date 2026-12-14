@@ -13,23 +13,23 @@ export default function ToastTypesExample() {
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => toast("Event created")}>
+        <Button variant="secondary" onClick={() => toast("Event created")}>
           Default
         </Button>
-        <Button variant="outline" onClick={() => toast.success("Changes saved")}>
+        <Button variant="secondary" onClick={() => toast.success("Changes saved")}>
           Success
         </Button>
-        <Button variant="outline" onClick={() => toast.info("A new version is available")}>
+        <Button variant="secondary" onClick={() => toast.info("A new version is available")}>
           Info
         </Button>
-        <Button variant="outline" onClick={() => toast.warning("Storage is almost full")}>
+        <Button variant="secondary" onClick={() => toast.warning("Storage is almost full")}>
           Warning
         </Button>
-        <Button variant="outline" onClick={() => toast.error("Couldn't save changes")}>
+        <Button variant="secondary" onClick={() => toast.error("Couldn't save changes")}>
           Error
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           onClick={() =>
             toast.promise(upload, {
               loading: "Uploading photos…",

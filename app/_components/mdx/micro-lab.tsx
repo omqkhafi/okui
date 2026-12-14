@@ -65,7 +65,7 @@ function CopySpecimen({ text }: { text: MicroPageText }) {
   const word = failed ? text.copyFailed : copied ? text.copied : text.copy;
   return (
     <LazyMotion features={loadFeatures}>
-      <Button variant="outline" onClick={() => copy(text.copySample)}>
+      <Button variant="secondary" onClick={() => copy(text.copySample)}>
         <span className="relative grid size-4 place-items-center" aria-hidden="true">
           <AnimatePresence initial={false} mode="popLayout">
             <m.span
@@ -120,13 +120,13 @@ export function MicroLab({ locale }: { locale: Locale }) {
         className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
       >
         <Specimen name="hover" hint={t.tryHover} replayLabel={t.replay}>
-          <Button variant="outline">{t.save}</Button>
+          <Button variant="secondary">{t.save}</Button>
         </Specimen>
         <Specimen name="press" hint={t.tryPress} replayLabel={t.replay}>
           <Button>{t.save}</Button>
         </Specimen>
         <Specimen name="focus" hint={t.tryFocus} replayLabel={t.replay}>
-          <Button variant="outline">{t.save}</Button>
+          <Button variant="secondary">{t.save}</Button>
         </Specimen>
         <Specimen name="check" replay={() => setChecked((now) => !now)} replayLabel={t.toggle}>
           <Checkbox
@@ -139,7 +139,12 @@ export function MicroLab({ locale }: { locale: Locale }) {
           <Switch aria-label={t.toggle} checked={on} onCheckedChange={setOn} />
         </Specimen>
         <Specimen name="success" replay={() => flash("success")} replayLabel={t.replay}>
-          <Button ref={ref} variant="outline" className="ok-flash" onClick={() => flash("success")}>
+          <Button
+            ref={ref}
+            variant="secondary"
+            className="ok-flash"
+            onClick={() => flash("success")}
+          >
             {t.save}
           </Button>
         </Specimen>
@@ -163,7 +168,7 @@ export function MicroLab({ locale }: { locale: Locale }) {
         </Specimen>
         <Specimen name="loading" replayLabel={t.replay}>
           <Button
-            variant="outline"
+            variant="secondary"
             loadingText={t.save}
             successText={t.saved}
             onClick={() => new Promise((resolve) => setTimeout(resolve, 900))}

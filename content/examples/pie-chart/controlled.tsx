@@ -37,7 +37,7 @@ export default function PieChartControlledExample() {
           <Button
             key={item.label}
             size="sm"
-            variant={active === index ? "default" : "outline"}
+            variant={active === index ? "default" : "secondary"}
             onClick={() => setActive(active === index ? null : index)}
           >
             {item.label}

@@ -747,7 +747,7 @@ function ImageCropperZoomButton({
   return (
     <Button
       type="button"
-      variant="outline"
+      variant="secondary"
       size="icon"
       data-slot="image-cropper-zoom-button"
       data-direction={direction}
@@ -800,7 +800,7 @@ function ImageCropperRotate({
     return (
       <Button
         type="button"
-        variant="outline"
+        variant="secondary"
         size="icon"
         data-slot="image-cropper-rotate"
         data-direction="counterclockwise"
@@ -821,7 +821,7 @@ function ImageCropperRotate({
       aria-label={label}
       disabled={readOnly || undefined}
       render={
-        <Button type="button" variant="outline" size="icon" className={className} {...props} />
+        <Button type="button" variant="secondary" size="icon" className={className} {...props} />
       }
     >
       {children ?? icon}
@@ -850,7 +850,7 @@ function ImageCropperFlip({
       }
       disabled={readOnly || undefined}
       render={
-        <Button type="button" variant="outline" size="icon" className={className} {...props} />
+        <Button type="button" variant="secondary" size="icon" className={className} {...props} />
       }
     >
       {children ?? <Icon icon={direction === "vertical" ? FlipVerticalIcon : FlipHorizontalIcon} />}
@@ -870,7 +870,7 @@ function ImageCropperReset({
   return (
     <Button
       type="button"
-      variant="outline"
+      variant="secondary"
       data-slot="image-cropper-reset"
       disabled={readOnly || loading || error || disabled}
       className={className}
@@ -917,7 +917,7 @@ function ImageCropperRatios({
     <ToggleGroup
       aria-label={messages.imageCropperRatios}
       data-slot="image-cropper-ratios"
-      variant="outline"
+      variant="soft"
       size="sm"
       spacing={1}
       deselectable={false}
@@ -998,7 +998,7 @@ function ImageCropperFileButton({
     <>
       <Button
         type="button"
-        variant="outline"
+        variant="secondary"
         data-slot="image-cropper-file-button"
         className={className}
         onClick={() => input.current?.click()}
@@ -1055,7 +1055,7 @@ function ImageCropperStatus({ className }: { className?: string }) {
       >
         <Icon icon={ImageOffIcon} size={28} />
         <p>{messages.imageCropperError}</p>
-        <Button type="button" variant="outline" size="sm" onClick={retry}>
+        <Button type="button" variant="secondary" size="sm" onClick={retry}>
           {messages.tryAgain}
         </Button>
       </div>

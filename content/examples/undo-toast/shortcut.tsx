@@ -26,7 +26,7 @@ export default function UndoToastShortcutExample() {
           <Button
             key={option.label}
             size="sm"
-            variant={keys === option.value ? "default" : "outline"}
+            variant={keys === option.value ? "default" : "secondary"}
             aria-pressed={keys === option.value}
             onClick={() => setKeys(option.value)}
           >
@@ -34,7 +34,10 @@ export default function UndoToastShortcutExample() {
           </Button>
         ))}
       </div>
-      <Button variant="outline" onClick={() => undo.push({ key: String(Date.now()), item: null })}>
+      <Button
+        variant="secondary"
+        onClick={() => undo.push({ key: String(Date.now()), item: null })}
+      >
         Delete a draft
       </Button>
       <input

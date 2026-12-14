@@ -17,7 +17,7 @@ import {
 export default function DialogShortcutExample() {
   return (
     <Dialog>
-      <DialogTrigger shortcut="mod+j" render={<Button variant="outline" />}>
+      <DialogTrigger shortcut="mod+j" render={<Button variant="secondary" />}>
         Invite
         <DialogShortcut />
       </DialogTrigger>
@@ -31,7 +31,7 @@ export default function DialogShortcutExample() {
           <Input fullWidth type="email" dir="ltr" placeholder="wren@example.com" />
         </Field>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+          <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
           <DialogClose render={<Button />}>Send invite</DialogClose>
         </DialogFooter>
       </DialogContent>

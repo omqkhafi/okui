@@ -131,8 +131,8 @@ export async function runProbe(
 
 // A look that moves every choice the preset carries away from its default.
 export const INIT_CHOICE: PresetChoice = {
-  shape: "pill",
-  radius: "large",
+  shape: "rounded",
+  radius: "max",
   variant: "soft",
   ring: true,
   depth: null,

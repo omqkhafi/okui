@@ -1,11 +1,11 @@
 ---
 title: Float Button
 nav: Float
-description: "A Float Button keeps a Button in one place on the screen, and a speed dial grows more buttons out of it."
+description: "A Float Button keeps one action in one place on the screen, and with a list of actions it becomes a speed dial."
 kind: component
 group: components
 category: actions
-order: 4
+order: 5
 status: beta
 parent: /docs/components/button
 item: float-button
@@ -17,49 +17,106 @@ related:
 
 ## Usage {/* #usage */}
 
-A Float Button is a [Button](/docs/components/button) kept in a [Float](/docs/components/float). It keeps one action in reach while the page scrolls under it, like "New note" or "Sync". It takes the placement props of Float, and every prop of Button: its variants, its sizes, `loadingText`, `ripple` and the rest.
-
-Its corners follow the control radius of the active shape preset, like every Button. Add `round` for a full circle or pill.
-
-There are two parts:
-
-- **FloatButton** is one button in one place. Use it for the **main action** of a screen.
-- **FloatButtonMenu** is one button that opens more: the items grow out of it and close again. It is the speed dial.
-
-To stack several buttons, or to float something that is not a button, use [Float Group](/docs/components/float#group) and [Float](/docs/components/float).
-
-Installing Float Button also installs Button and Float, and adds `motion`, which only the speed dial uses. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
-
-<Callout type="note" title="Prerequisites">
-  The `@okui` registry must be in your `components.json`, as the installation page shows.
-</Callout>
+A Float Button is a [Button](/docs/components/button) that stays in one corner while the page scrolls under it. Use it for the main action of a screen, such as a new note.
 
 ```tsx
-import {
-  FloatButton,
-  FloatButtonMenu,
-  FloatButtonMenuContent,
-  FloatButtonMenuItem,
-  FloatButtonMenuTrigger,
-} from "@/components/okui/float-button";
+import { FloatButton } from "@/components/okui/float-button";
 import { Icon } from "@/components/okui/icon";
 
-<FloatButton aria-label="New note">
+<FloatButton aria-label="New note" onClick={addNote}>
   <Icon icon={AddIcon} />
 </FloatButton>;
 
-<FloatButtonMenu aria-label="Create">
-  <FloatButtonMenuTrigger aria-label="Create">
-    <Icon icon={AddIcon} />
-  </FloatButtonMenuTrigger>
-  <FloatButtonMenuContent>
-    <FloatButtonMenuItem size="lg">
-      <Icon icon={FileTextIcon} data-icon="inline-start" />
-      Note
-    </FloatButtonMenuItem>
-  </FloatButtonMenuContent>
-</FloatButtonMenu>;
+<FloatButton
+  aria-label="Create"
+  items={[
+    { value: "note", label: "Note", icon: StickyNoteIcon },
+    { value: "photo", label: "Photo", icon: ImageIcon },
+  ]}
+  onAction={create}
+>
+  <Icon icon={AddIcon} />
+</FloatButton>;
 ```
+
+It is one component. Give it `items` and it is a speed dial: a press grows the actions out of it, and the plus turns into a cross. It takes every prop of Button and the placement props of [Float](/docs/components/float).
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows. It
+  installs Button, Float and Icon with it, and adds `motion`.
+</Callout>
+
+## One action {/* #single */}
+
+An icon alone needs an `aria-label`. This one adds a note on every press, at the top of the list, tinted for a moment.
+
+<ComponentPreview name="float-button/basic" />
+
+## With a label {/* #extended */}
+
+A label beside the icon says what the action is. Use a text size, such as `xl`. It takes the states of any Button: return a Promise and it shows loading, success and error. Here each sync adds, edits and removes a note, and each row takes the tint of its change, with a word beside it.
+
+Scroll the list: `collapsed` folds the button to its icon while you read down and opens it again on the way up. The label stays its name. `useFloatCollapse` gives that answer for the page or for an element.
+
+<ComponentPreview name="float-button/extended" />
+
+## Icons alone and direction {/* #menu-direction */}
+
+`hideLabels` keeps the icons alone, and each label becomes the name of its button. `direction` sets where the actions grow: by default away from the nearest edge, here along the line.
+
+<ComponentPreview name="float-button/icons-only" />
+
+## Scrim {/* #menu-scrim */}
+
+`scrim` lays a veil over the page while the actions are shown, so they stand out and a press beside them closes them.
+
+<ComponentPreview name="float-button/scrim" />
+
+## Back to top {/* #back-to-top */}
+
+`visible` shows and hides the button with a short fade, and a hidden button leaves the tab order. `useFloatScroll` says when the list has scrolled.
+
+<ComponentPreview name="float-button/back-to-top" />
+
+## Several buttons {/* #group */}
+
+A [Float Group](/docs/components/float#group) stacks buttons that are always shown, with the first at the corner. Name the group and every button in it.
+
+<ComponentPreview name="float-button/group" />
+
+## Shape {/* #look */}
+
+Corners follow the control radius, and `round` makes a full circle, or a pill around a label. Like every button it is flat: no shadow. A `secondary` one takes a solid fill a step off the page, so it still stands out over content.
+
+<ComponentPreview name="float-button/shape" />
+
+## Place {/* #place */}
+
+`position` takes nine places, a row (`top`, `center`, `bottom`) and a column (`start`, `center`, `end`), and `offset` moves it in from the edge. It stays on the screen, or with `anchor="container"` in the box around it.
+
+<ComponentPreview name="float-button/place" />
+
+## Accessibility {/* #accessibility */}
+
+| Key                            | What it does                                                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Tab                            | Moves to the button, then through the actions. Moving past them closes the dial.                             |
+| Enter and Space                | Press the button or the focused action.                                                                      |
+| Up and Down, or Left and Right | Along the dial: the arrow that points away from the button opens it and moves farther, the other comes back. |
+| Home and End                   | The first and the last action.                                                                               |
+| Escape                         | Closes the dial and returns focus to the button.                                                             |
+
+- The dial is a disclosure, not a menu: the button has `aria-expanded` and `aria-controls`, and the actions are ordinary buttons in a group named by the button.
+- Every action has a `label`, so none is left without a name. An icon-only Float Button needs `aria-label`.
+- Pressing an action or pressing outside closes it. A dial that is hidden is also closed.
+- A float button sits where it is written. Put it after the content, and leave room at the end of the page so it does not cover the last line.
+- On a touch screen the press target is at least 44 px. Reduced motion keeps the dial without the growth and the stagger.
+
+## RTL {/* #rtl */}
+
+- `start` and `end` are logical: `bottom-end` is at the bottom left of an Arabic page.
+- A dial that grows along the line follows the page, and so do its arrow keys.
+- Directional icons flip through `Icon`.
 
 ## API reference {/* #api */}
 
@@ -69,136 +126,68 @@ It takes the placement props of [Float](/docs/components/float#api-float) (`posi
 
 <PropsTable>
 
-| Prop        | Type                             | Default      | Description                                                                            |
-| ----------- | -------------------------------- | ------------ | -------------------------------------------------------------------------------------- |
-| `round`     | `boolean`                        | `false`      | A full circle or pill. Off, the corners follow the control radius of the shape preset. |
-| `elevation` | `"none" \| "sm" \| "md" \| "lg"` | `"lg"`       | The shadow under it.                                                                   |
-| `size`      | the sizes of Button              | `"icon-2xl"` | A 48px square. Use a text size, such as `xl`, with a label for an extended button.     |
-| `variant`   | the variants of Button           | `"default"`  | The look of the button.                                                                |
+| Prop        | Type                   | Default      | Description                                                    |
+| ----------- | ---------------------- | ------------ | -------------------------------------------------------------- |
+| `round`     | `boolean`              | `false`      | A full circle or pill.                                         |
+| `collapsed` | `boolean`              | none         | Folds a labelled button to its icon. The label stays its name. |
+| `size`      | the sizes of Button    | `"icon-2xl"` | A 48 px square. Use a text size with a label.                  |
+| `variant`   | the variants of Button | `"default"`  | The fill of the button.                                        |
 
 </PropsTable>
 
-A FloatButton inside a Float or a group takes no position of its own: the parent places it.
+### Speed dial {/* #api-speed-dial */}
 
-### FloatButtonMenu {/* #api-float-button-menu */}
-
-The root of a speed dial. It takes the props of [Float Group](/docs/components/float#api-float-group), and these:
+These apply when `items` is set.
 
 <PropsTable>
 
-| Prop            | Type                      | Default | Description                                                              |
-| --------------- | ------------------------- | ------- | ------------------------------------------------------------------------ |
-| `open`          | `boolean`                 | none    | Controls whether the items are shown.                                    |
-| `defaultOpen`   | `boolean`                 | `false` | Whether the items are shown at first, when `open` is not set.            |
-| `onOpenChange`  | `(open: boolean) => void` | none    | Called when a press, Escape or a press outside asks to open or close it. |
-| `closeOnSelect` | `boolean`                 | `true`  | Closes the menu after an item is pressed.                                |
+| Prop            | Type                                 | Default     | Description                                            |
+| --------------- | ------------------------------------ | ----------- | ------------------------------------------------------ |
+| `items`         | `FloatButtonAction[]`                | none        | The actions. Setting it makes the button a speed dial. |
+| `onAction`      | `(value: string) => void`            | none        | Called with the value of the pressed action.           |
+| `open`          | `boolean`                            | none        | Whether the actions are shown, when you control it.    |
+| `defaultOpen`   | `boolean`                            | `false`     | Whether they are shown at first.                       |
+| `onOpenChange`  | `(open: boolean) => void`            | none        | Called when something asks to open or close it.        |
+| `closeOnSelect` | `boolean`                            | `true`      | Closes it after an action is pressed.                  |
+| `direction`     | `"up" \| "down" \| "start" \| "end"` | by position | Where the actions grow.                                |
+| `hideLabels`    | `boolean`                            | `false`     | Actions show their icon alone.                         |
+| `scrim`         | `boolean`                            | `false`     | A veil behind the actions.                             |
 
 </PropsTable>
 
-It is a disclosure, not a menu: the trigger has `aria-expanded`, and the items are ordinary buttons in the tab order.
+### FloatButtonAction {/* #api-action */}
 
-### FloatButtonMenuTrigger {/* #api-float-button-menu-trigger */}
+One entry of `items`.
 
-The button that opens and closes the menu. It takes the props of FloatButton except the placement ones, and sets `aria-expanded` and `aria-controls` itself. Its icon turns a quarter of a turn while the menu is open, so a plus becomes a cross. Override it with a class such as `data-open:[&_svg]:rotate-0`.
+<PropsTable>
 
-### FloatButtonMenuContent {/* #api-float-button-menu-content */}
+| Field      | Type         | Description                                    |
+| ---------- | ------------ | ---------------------------------------------- |
+| `value`    | `string`     | Passed to `onAction`.                          |
+| `label`    | `string`     | The text, and the name when labels are hidden. |
+| `icon`     | `IconSource` | OKUI icon data, or an element of your own.     |
+| `disabled` | `boolean`    | It cannot be pressed.                          |
 
-Holds the items. It is mounted only while the menu is open, and its items grow out of the trigger one after another, the nearest first.
-
-### FloatButtonMenuItem {/* #api-float-button-menu-item */}
-
-One action. It takes the props of FloatButton except the placement ones, with `variant="secondary"`, `size="icon-lg"` and `elevation="md"` as its defaults, and it closes the menu after a press. Give an icon-only item an `aria-label`, or use a text size and a label.
-
-## Float button {/* #float-button */}
-
-### Basic {/* #basic */}
-
-An icon-only float button needs an `aria-label`. This one adds a note on every press.
-
-<ComponentPreview name="float-button/basic" />
-
-### Extended {/* #extended */}
-
-A label beside the icon says what the action is. Use a text size, such as `xl`, instead of an icon size. It takes the same states as any Button, such as `loadingText` and `successText`.
-
-<ComponentPreview name="float-button/extended" />
-
-### Back to top {/* #back-to-top */}
-
-`visible` shows and hides the button with a short fade, and a hidden button leaves the tab order. `useFloatScroll` says when the list has scrolled, and the press scrolls it back.
-
-<ComponentPreview name="float-button/back-to-top" />
-
-## Speed dial {/* #menu */}
-
-### Speed dial {/* #speed-dial */}
-
-One button that opens the related actions. The items are extended buttons, each with an icon and a label. Press the trigger, press an item, press outside, or press Escape.
-
-<ComponentPreview name="float-button/overview" />
-
-### Direction {/* #menu-direction */}
-
-`direction` sets where the items grow from the trigger. Here they run along the line from a bottom-start corner, as icon-only buttons with names.
-
-<ComponentPreview name="float-button/menu-direction" />
-
-### With a scrim {/* #menu-scrim */}
-
-Control `open` to do more when the menu opens. Here a veil covers the page, so the items stand out.
-
-<ComponentPreview name="float-button/menu-scrim" />
-
-## Group {/* #group */}
-
-A [Float Group](/docs/components/float#group) stacks several float buttons in one place, with the first at the corner. Name the group, and give every button in it a name.
-
-<ComponentPreview name="float-button/group" />
-
-## Look {/* #look */}
-
-Top left: the default, which follows the control radius. Top center: `round`. Top right: an outline button with no shadow. Bottom: a smaller, softer one with `offset={32}`.
-
-<ComponentPreview name="float-button/options" />
-
-## Accessibility {/* #accessibility */}
-
-- An icon-only float button has no text, so it needs `aria-label`. A missing one logs a warning in development.
-- A group or a menu needs `aria-label` or `aria-labelledby`, and every button in it needs a name.
-- The menu trigger sets `aria-expanded` and `aria-controls`. Escape closes the menu and returns focus to the trigger, and so does pressing an item.
-- A float button sits where it is written in the markup. Put it after the page content, so Tab reaches it after the content and not before.
-- A fixed button can cover the content under it. Leave room at the end of the page, about the size of the button plus its offset, so the last line can scroll clear of it.
-- A hidden float button (`visible={false}`) is also out of the tab order and the accessibility tree.
-- The hit area grows to 44px under `pointer: coarse` without changing the visible size, and the focus ring is drawn on the button. Reduced motion keeps the menu, without the growth and the stagger.
-
-## RTL {/* #rtl */}
-
-- `start` and `end` are logical: `bottom-end` is at the bottom right in right-to-left and at the bottom left in left-to-right. `center` is centered in both.
-- A menu grown along the line (`direction="end"`) follows the page direction too.
-- An icon at the start of an item follows the page direction, and directional icons mirror on their own.
+</PropsTable>
 
 ## FAQ {/* #faq */}
 
 ### What is the difference between Float and Float Button? {/* #faq-1 */}
 
-Float places anything: a notice, a toolbar, a chip. Float Button is a Button placed with it, with the speed dial. Float Button uses Float inside, so it takes the same placement props.
+Float places anything: a notice, a toolbar, a chip. Float Button is a Button placed with it, with the speed dial.
 
-### Can a float button have a label? {/* #faq-2 */}
+### How do I make a speed dial? {/* #faq-2 */}
 
-Yes. Use a text size such as `xl` and put an icon and a text inside it. The icon takes `data-icon="inline-start"`, as in any other Button.
+Pass a list of actions as items and handle them in onAction. There are no other parts to compose.
 
-### How do I make a speed dial? {/* #faq-3 */}
+### Can I open it from code? {/* #faq-3 */}
 
-Use FloatButtonMenu with a trigger and a content part that holds the items. The items grow out of the trigger when it opens, and the menu closes after a press, on Escape, and on a press outside.
+Yes. Set open and onOpenChange to control it, or defaultOpen to start it open.
 
-### Can I keep a speed dial open or open it from code? {/* #faq-4 */}
+### How many float buttons should a screen have? {/* #faq-4 */}
 
-Yes. Set `open` and `onOpenChange` to control it, or `defaultOpen` to start it open. With `closeOnSelect={false}` an item press leaves it open.
+One main action, or one speed dial. For a few actions that are always shown, use a Float Group.
 
-### How do I keep a float button from covering content? {/* #faq-5 */}
+### Does it have a shadow? {/* #faq-5 */}
 
-Leave space at the end of the page, about the height of the button plus its offset. Then the last lines can scroll above it.
-
-### How many float buttons should a screen have? {/* #faq-6 */}
-
-One main action, or one speed dial. For a few related actions, use a FloatButtonMenu or a Float Group rather than several loose buttons.
+No. It is flat like every button, and its fill sets it off from the page.

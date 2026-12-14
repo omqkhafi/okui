@@ -4,35 +4,47 @@
   "subcategory": "events-ticketing",
   "tags": { "en": ["curtain"], "ar": ["ستارة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.75 4h18.5", "role": "out" },
-          { "d": "M4.5 4H11c0 5.5-2 9.25-5 11v5.5H4.5Z", "role": "shape" },
-          { "d": "M19.5 4H13c0 5.5 2 9.25 5 11v5.5h1.5Z", "role": "shape" },
-          { "d": "M8 20.5h8", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M2.75 4h18.5", "role": "out" },
-          { "d": "M4.5 4H11c0 5.5-2 9.25-5 11v5.5H4.5Z", "role": "shape" },
-          { "d": "M19.5 4H13c0 5.5 2 9.25 5 11v5.5h1.5Z", "role": "shape" },
-          { "d": "M8 20.5h8", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 4h18.5", "role": "out" },
-          { "d": "M4.5 4H11c0 5.5-2 9.25-5 11v5.5H4.5Z", "role": "shape" },
-          { "d": "M19.5 4H13c0 5.5 2 9.25 5 11v5.5h1.5Z", "role": "shape" },
-          { "d": "M8 20.5h8", "role": "out", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 4h19",
+          "role": "out"
+        },
+        {
+          "d": "M4 4v16.5h3.5V15c0-4 2.5-6 2.5-11",
+          "role": "shape",
+          "duo": true,
+          "solid": "M4 4v16.5h3.5V15c0-4 2.5-6 2.5-11Z"
+        },
+        {
+          "d": "M20 4v16.5h-3.5V15c0-4-2.5-6-2.5-11",
+          "role": "shape",
+          "duo": true,
+          "sec": true,
+          "solid": "M20 4v16.5h-3.5V15c0-4-2.5-6-2.5-11Z"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 4L21.5 4",
+          "role": "out"
+        },
+        {
+          "d": "M4 4L4 20.5L7.5 20.5L7.5 13.5L10.5 10.5L10.5 4",
+          "role": "shape",
+          "duo": true,
+          "solid": "M4 4v16.5h3.5v-7l3-3V4Z"
+        },
+        {
+          "d": "M20 4L20 20.5L16.5 20.5L16.5 13.5L13.5 10.5L13.5 4",
+          "role": "shape",
+          "duo": true,
+          "sec": true,
+          "solid": "M20 4v16.5h-3.5v-7l-3-3V4Z"
+        }
+      ]
+    }
   }
 }

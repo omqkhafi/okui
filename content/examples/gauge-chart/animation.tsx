@@ -30,7 +30,7 @@ export default function GaugeChartAnimationExample() {
         />
       </div>
       <div className="flex gap-2">
-        <Button variant="outline" onClick={() => setValue(Math.floor(10 + Math.random() * 85))}>
+        <Button variant="secondary" onClick={() => setValue(Math.floor(10 + Math.random() * 85))}>
           Change value
         </Button>
         <Button variant="ghost" onClick={() => setReplay((n) => n + 1)}>

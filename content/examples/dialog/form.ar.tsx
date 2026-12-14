@@ -22,7 +22,7 @@ export default function DialogFormExample() {
         if (!open) outcome(details.returnValue ?? details.reason); // @outcome
       }}
     >
-      <DialogTrigger render={<Button variant="outline" />}>جهة اتصال جديدة</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>جهة اتصال جديدة</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>جهة اتصال جديدة</DialogTitle>
@@ -38,7 +38,7 @@ export default function DialogFormExample() {
             <Input fullWidth required type="email" dir="ltr" placeholder="wren@example.com" />
           </Field>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>إلغاء</DialogClose>
+            <DialogClose render={<Button variant="secondary" />}>إلغاء</DialogClose>
             <Button type="submit" value="saved">
               حفظ جهة الاتصال
             </Button>

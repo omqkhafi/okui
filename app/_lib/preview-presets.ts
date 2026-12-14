@@ -33,7 +33,7 @@ export function presetOf(settings: PreviewSettings): PresetSettings {
 /** A random look: shape, radius, base, accent, field variant and ring. The color mode and the direction stay as the reader set them. */
 export function shuffled(random: () => number = Math.random): PresetSettings {
   const pick = <T>(list: readonly T[]) => list[Math.floor(random() * list.length)]!;
-  const shapes = ["sharp", "rounded", "pill"] as const;
+  const shapes = ["sharp", "rounded"] as const;
   const shape = pick(shapes);
   return {
     shape,

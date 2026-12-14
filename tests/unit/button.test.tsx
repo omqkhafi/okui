@@ -30,7 +30,7 @@ const modes = {
   dark: declarations(findRule(themeNodes, ".dark")),
 };
 
-const VARIANTS = ["default", "outline", "secondary", "ghost", "destructive", "link"] as const;
+const VARIANTS = ["default", "destructive", "secondary", "ghost", "link"] as const;
 const SIZES = [
   "default",
   "xs",
@@ -109,12 +109,8 @@ describe("variant and size mapping", () => {
   test("press, hover and focus come from the CSS utilities; the link is plain text", () => {
     for (const variant of VARIANTS) {
       const classes = buttonVariants({ variant }).split(" ");
-      // The keyboard focus is the look's: an outline button strengthens its edge, any other draws a mark.
-      expect(classes).toContain(
-        variant === "outline"
-          ? "focus-visible:border-(--ok-mark)!"
-          : "focus-visible:outline-(--ok-mark)",
-      );
+      // Every variant draws the same keyboard mark.
+      expect(classes).toContain("focus-visible:outline-(--ok-mark)");
       expect(classes).not.toContain("ok-focus-ring");
       expect(classes.includes("ok-press")).toBe(variant !== "link");
       expect(classes.includes("ok-hover")).toBe(variant !== "link");
@@ -166,7 +162,6 @@ describe("touch hit area", () => {
 type Fill = { token: string; alpha: number } | null;
 const PAINT: Record<(typeof VARIANTS)[number], { text: string; fill: Fill }> = {
   default: { text: "primary-foreground", fill: { token: "primary", alpha: 1 } },
-  outline: { text: "foreground", fill: { token: "card", alpha: 1 } },
   secondary: { text: "secondary-foreground", fill: { token: "secondary", alpha: 1 } },
   ghost: { text: "foreground", fill: null },
   destructive: { text: "destructive", fill: { token: "destructive", alpha: 0 } },
@@ -226,47 +221,42 @@ describe("contrast, computed from the tokens", () => {
 });
 
 describe("source rules", () => {
-  test("an outline button follows the look of the fields around it, and no other variant does", () => {
-    const under = (look: "soft" | "bare", variant: "outline" | "default") =>
-      renderToStaticMarkup(
-        <FieldLookProvider variant={look}>
-          <Button variant={variant}>Save</Button>
-        </FieldLookProvider>,
-      );
-    const soft = under("soft", "outline");
-    expect(soft).toContain('data-look="soft"');
-    expect(soft).toContain("bg-muted");
-    expect(soft).toContain("border-transparent");
-    // A soft surface has no edge, but it is lifted and lit like every soft surface.
-    expect(soft).toContain("shadow-xs");
-    expect(soft).toContain("inset-shadow-lit");
-    expect(soft).not.toContain("inset-shadow-lit-bordered");
-    const bare = under("bare", "outline");
-    expect(bare).toContain("bg-transparent");
-    expect(bare).not.toContain("bg-card");
-    expect(bare).not.toContain("inset-shadow-lit");
-    expect(under("soft", "default")).not.toContain("data-look");
-    expect(under("soft", "default")).toContain("bg-primary");
+  test("no variant draws a border, except in high contrast mode", () => {
+    for (const variant of VARIANTS) {
+      const classes = buttonVariants({ variant }).split(" ");
+      expect(classes.filter((name) => /(^|:)border(-|$)/.test(name))).toEqual([
+        "forced-colors:border",
+      ]);
+    }
   });
 
-  test("the outline variant is the outline look of a field: strong edge, card fill, and flat", () => {
-    const html = renderToStaticMarkup(<Button variant="outline">Save</Button>);
-    for (const name of ["border-(--ok-edge)", "bg-card"]) expect(html).toContain(name);
-    expect(html).not.toContain("shadow-xs");
-    expect(html).not.toContain("inset-shadow-lit");
-  });
-
-  test("a filled button has depth with the soft look, or when the look asks for it", () => {
-    const filled = (variant: "outline" | "soft", depth?: boolean) =>
-      renderToStaticMarkup(
-        <FieldLookProvider variant={variant} depth={depth}>
+  test("every variant is flat: no shadow, edge or ring, under any page look", () => {
+    for (const variant of VARIANTS) {
+      expect(buttonVariants({ variant })).not.toMatch(/(^|[ :])(inset-)?(shadow|ring)-/);
+    }
+    for (const look of ["outline", "soft", "bare"] as const) {
+      const html = renderToStaticMarkup(
+        <FieldLookProvider variant={look} depth>
           <Button>Save</Button>
         </FieldLookProvider>,
       );
-    expect(filled("soft")).toContain("shadow-xs inset-shadow-lit");
-    expect(filled("outline")).not.toContain("inset-shadow-lit");
-    expect(filled("outline", true)).toContain("shadow-xs inset-shadow-lit");
-    expect(filled("soft", false)).not.toContain("inset-shadow-lit");
+      expect(html).not.toMatch(/(^|[ ":])(inset-)?shadow-/);
+    }
+  });
+
+  test("stretch widens the sides of every size with a label, and no icon-only size", () => {
+    const pad = { xs: "px-4", sm: "px-5", default: "px-6", lg: "px-7", xl: "px-8", "2xl": "px-10" };
+    for (const [size, px] of Object.entries(pad)) {
+      const stretched = renderToStaticMarkup(
+        <Button size={size as keyof typeof pad} stretch>
+          Save
+        </Button>,
+      );
+      expect(stretched.split(/[ "]/)).toContain(px);
+      // The narrower padding of the size is merged away.
+      expect(stretched.split(/[ "]/).filter((name) => /^px-/.test(name))).toEqual([px]);
+    }
+    expect(buttonVariants({ size: "icon", stretch: true })).toBe(buttonVariants({ size: "icon" }));
   });
 
   test("starts with SPDX and keeps the adapted MIT notice", () => {
@@ -350,9 +340,9 @@ describe("registry item", () => {
 
 describe("server markup", () => {
   test("a Button renders a button with its slot and variant", () => {
-    const html = renderToStaticMarkup(<Button variant="outline">Save</Button>);
+    const html = renderToStaticMarkup(<Button variant="secondary">Save</Button>);
     expect(html).toContain('data-slot="button"');
-    expect(html).toContain('data-variant="outline"');
+    expect(html).toContain('data-variant="secondary"');
     expect(html).toContain('type="button"');
     expect(html).toContain("Save");
   });

@@ -3,33 +3,43 @@
   "category": "finance",
   "subcategory": "currencies",
   "tags": { "en": ["currency", "lira"], "ar": ["عملة", "ليرة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M9 4.5v15c5 0 8.5-2.75 8.5-7.5", "role": "out" },
-          { "d": "M5.5 10.75l7.5-3M5.5 14.25l7.5-3", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M9 4.5v15c5 0 8.5-2.75 8.5-7.5", "role": "out" },
-          { "d": "M5.5 10.75l7.5-3M5.5 14.25l7.5-3", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M9 4.5v15c5 0 8.5-2.75 8.5-7.5", "role": "out" },
-          { "d": "M5.5 10.75l7.5-3M5.5 14.25l7.5-3", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M10 3L10 20.052C10 20.606 10.45 21.062 10.998 20.993C14.945 20.5 18 17.123 18 13.031",
+          "role": "out"
+        },
+        {
+          "d": "M6 14L16 9",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6 9L16 4",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M10 3L10 20C10 20.606 10.45 21.062 10.998 20.993C14.945 20.5 18 17.123 18 13.031",
+          "role": "out"
+        },
+        {
+          "d": "M6 14L16 9",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6 9L16 4",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

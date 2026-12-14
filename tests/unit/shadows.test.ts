@@ -281,10 +281,10 @@ describe("the light on a surface", () => {
     expect(SURFACE_DEPTH.bare).toBe("");
   });
 
-  test("no look carries depth in its own classes: it is added when the look has it", () => {
-    for (const classes of Object.values(SURFACE_LOOK)) {
+  test("only the soft surface carries a shadow of its own, and no look carries a lit edge", () => {
+    for (const [variant, classes] of Object.entries(SURFACE_LOOK)) {
       expect(classes).not.toContain("inset-shadow-lit");
-      expect(classes).not.toMatch(/(^| )shadow-(?!none)/);
+      expect(/(^| )shadow-(?!none)/.test(classes)).toBe(variant === "soft");
     }
   });
 });
@@ -377,7 +377,7 @@ describe("the components", () => {
           // A part with no border takes its `xs` from the shared depth of a control.
           ok:
             source.includes(use.className) ||
-            (/CONTROL_DEPTH|BOX_DEPTH|SURFACE_DEPTH/.test(source) &&
+            (/CONTROL_DEPTH|BOX_DEPTH|SURFACE_DEPTH|SURFACE_LOOK/.test(source) &&
               lookMaps.includes(use.className)) ||
             // A popup takes its look from the shared maps, which write the class out.
             (source.includes("POPUP_LOOK") && lookMaps.includes(use.className)),
@@ -418,7 +418,7 @@ describe("the components", () => {
     // The popups that float over their field all take the one shared map, which is where the rung is.
     const maps = readFileSync(`${root}/lib/look-maps.ts`, "utf8");
     const soft =
-      /export const POPUP_LOOK: [^=]+= \{[^}]*soft: "border-transparent bg-secondary (shadow-\w+)"/.exec(
+      /export const POPUP_LOOK: [^=]+= \{[\s\S]*?soft: `border-transparent \$\{FLOATING_FILL\} (shadow-\w+)`/.exec(
         maps,
       );
     expect(soft?.[1]).toBe("shadow-lg");
@@ -431,11 +431,9 @@ describe("the components", () => {
   test("a card that answers to the pointer rises, and it does so over the hover duration", () => {
     const source = readFileSync(`${root}/components/card.tsx`, "utf8");
     expect(source).toContain("duration-(--ok-dur-hover)");
+    expect(SURFACE_LOOK.soft).toContain("shadow-md");
     expect(source).toContain(
-      '{ variant: "outline", depth: true, interactive: true, className: "hover:shadow-md" }',
-    );
-    expect(source).toContain(
-      '{ variant: "soft", depth: true, interactive: true, className: "hover:shadow-lg" }',
+      '{ variant: "soft", interactive: true, className: "hover:shadow-lg" }',
     );
     expect(source).toContain("motion-reduce:transition-none");
   });

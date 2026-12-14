@@ -1,17 +1,144 @@
 ---
 title: Button
-description: A native button with built-in pending, opt-in result states and ripple, and a Button Group that joins buttons and inputs into one control.
+description: A button runs one action when it is pressed, and can show that it is working and how it went.
 kind: component
 group: components
 order: 2
 category: actions
 status: beta
 item: button
-example: button/variant-default
+example: button/use-overview
 related:
   - /docs/components/icon
   - /docs/foundation
 ---
+
+## Usage {/* #usage */}
+
+Give the button a short verb that says what happens, such as "Save changes", not "OK". Return a Promise from `onClick` and the button shows that it is working until the Promise settles.
+
+```tsx
+import { Button } from "@/components/okui/button";
+
+<Button onClick={save}>Save changes</Button>;
+```
+
+It renders a native `button`, so `onClick`, `disabled`, `render` and `type` pass straight through. Installing it also installs Foundation, Feedback and Icon.
+
+## Choosing a variant {/* #variants */}
+
+The variant says how much the action matters. All of them are flat: no border and no shadow.
+
+### Primary {/* #variant-default */}
+
+The one action the screen is for. Use it once in a group, at most. Publish the draft, or put it off with the quiet button beside it.
+
+<ComponentPreview name="button/use-primary" />
+
+### Secondary {/* #variant-secondary */}
+
+Actions that matter as much as each other, where none of them leads. Press either one and a row joins the activity.
+
+<ComponentPreview name="button/use-secondary" />
+
+### Ghost {/* #variant-ghost */}
+
+Actions inside something else, such as a row, a card or a toolbar, where a filled button would be too loud. Mark the comment helpful, or reply to it.
+
+<ComponentPreview name="button/use-ghost" />
+
+### Destructive {/* #variant-destructive */}
+
+An action that removes something. If it cannot be taken back, ask first with the [Confirm Button](/docs/components/button/confirm). Delete a project: its row is marked, then leaves. Restore all brings them back.
+
+<ComponentPreview name="button/use-destructive" />
+
+### No confirm {/* #destructive-no-confirm */}
+
+A destructive button carries `data-agent-confirm`, so an agent that drives the page needs a person to confirm the press. Set `agentConfirm={false}` when the action is safe to repeat or undo.
+
+### Link {/* #variant-link */}
+
+A small action in the middle of a sentence. It runs something; to go to another page, use [a link](#as-link). Send the code again: the email arrives elsewhere, so a [toast](/docs/components/toast) says it left.
+
+<ComponentPreview name="button/use-link" />
+
+## Sizes {/* #sizes */}
+
+Match the size to the space: `xs` and `sm` inside rows and tables, the default in forms and dialogs, `lg` and above for the main action of a page. Every size has the same corner radius. The square icon sizes are on the [Icon button](/docs/components/button/icon) page. Under each is its `size`.
+
+<ComponentPreview name="button/use-sizes" />
+
+### Full width {/* #size-full */}
+
+`fullWidth` fills the container. Use it in narrow places, such as a sign-in form or a phone screen. Sign in, or ask for a link: a toast answers each.
+
+<ComponentPreview name="button/use-full-width" />
+
+### Stretch {/* #stretch */}
+
+`stretch` adds space at the sides and keeps the height. Use it when a large button with a short word looks cramped. The same button without it and with it.
+
+<ComponentPreview name="button/use-stretch" />
+
+## Loading and result {/* #working */}
+
+`loadingText`, `successText` and `errorText` say what happened in the button itself, so the reader does not look elsewhere. An error stays until the next press. More on the [Stateful button](/docs/components/button/stateful) page. The first send here fails and the second works, and the message joins the list.
+
+<ComponentPreview name="button/use-loading" />
+
+## As a link {/* #as-link */}
+
+To go somewhere, keep it a link and let it look like a button: pass the anchor to `render`. There is no `asChild`.
+
+<ComponentPreview name="button/use-as-link" />
+
+## Disabled {/* #disabled */}
+
+Disable a button only when the reason is in sight, such as a box that is not yet checked. Accept the terms, then create the account.
+
+<ComponentPreview name="button/use-terms" />
+
+### Focusable when disabled {/* #focusable-when-disabled */}
+
+When the reason needs words, `focusableWhenDisabled` keeps the button in the tab order, so a keyboard or screen reader user reaches it and hears why. Presses still do nothing. Tab to Publish before typing a title, then type one.
+
+<ComponentPreview name="button/focusable-when-disabled" />
+
+## Ripple {/* #ripple */}
+
+`ripple` adds one expanding circle per press, from the pointer, or from the center for a keyboard press. It is off by default, and reduced motion turns it off. Press near an edge to see the circle start there.
+
+<ComponentPreview name="button/ripple" />
+
+## Press feedback and sound {/* #feedback */}
+
+Button emits `press` through the feedback seam once per activation: when a pointer press starts, or on click for the keyboard. It emits `success` and `error` only when the button shows that result. Presses made by an agent carry `source: "agent"`, so a sound handler can stay silent, and they still animate. With no provider, all of it is a no-op.
+
+## Related buttons {/* #more */}
+
+- [Icon button](/docs/components/button/icon): an icon beside the label, or alone in a square.
+- [Stateful button](/docs/components/button/stateful): every loading and result option.
+- [Swap Button](/docs/components/button/swap): the label changes with each press, such as Follow and Following.
+- [Float Button](/docs/components/button/float): a button that stays in one place on the screen.
+- [Confirm Button](/docs/components/button/confirm): asks before it runs.
+- [Button Group](/docs/components/button/group): buttons and inputs joined into one control.
+- [Split Button](/docs/components/button/split): one main action with a menu of its alternatives.
+- [Toggle](/docs/components/button/toggle): a button that stays pressed.
+- [Toolbar](/docs/components/button/toolbar): a bar of controls that is one tab stop.
+
+## Accessibility {/* #accessibility */}
+
+- Enter and Space press a button. A link rendered through `render` activates on Enter only.
+- A disabled button is skipped by Tab. With `focusableWhenDisabled` it is focusable and inert, and says it is disabled.
+- The hit area grows to 44px under `pointer: coarse` without changing the visible size. The extra-small sizes keep at least 24px.
+- A button that is only an icon needs `aria-label`.
+- Contrast of every variant and state is checked in both modes, and so is the focus ring.
+
+## RTL {/* #rtl */}
+
+- Padding and gaps use logical properties. An icon marked `inline-start` sits on the right in right-to-left.
+- Directional icons such as arrows mirror on their own.
 
 ## API reference {/* #api */}
 
@@ -19,164 +146,25 @@ related:
 
 <PropsTable>
 
-| Prop                    | Type                                                                                                                             | Default          | Description                                                                                                                                      |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `variant`               | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"`                                                    | `"default"`      | The look of the button.                                                                                                                          |
-| `look`                  | `"outline" \| "soft" \| "bare"`                                                                                                  | the page's       | The look this button draws over the page's: its edge, fill, depth and keyboard focus mark. Left out, it follows the nearest `FieldLookProvider`. |
-| `depth`                 | `boolean`                                                                                                                        | follows the look | Whether this button has depth: the lit edge and the resting shadow. Only `soft` has it unless you say so.                                        |
-| `size`                  | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "xl" \| "2xl" \| "icon-xl" \| "icon-2xl"` | `"default"`      | Height from the `--ok-control-*` tokens. The icon sizes are square and need `aria-label`.                                                        |
-| `fullWidth`             | `boolean`                                                                                                                        | `false`          | Fills the width of its container.                                                                                                                |
-| `ripple`                | `boolean`                                                                                                                        | `false`          | Adds a ripple on press.                                                                                                                          |
-| `agentConfirm`          | `boolean \| string`                                                                                                              | `true`           | For `variant="destructive"`, sets `data-agent-confirm`. `false` removes it; a string replaces the sentence.                                      |
-| `onClick`               | `(event, { source }) => unknown`                                                                                                 | none             | Return a Promise to make the button pending. `source` says how it was pressed.                                                                   |
-| `disabled`              | `boolean`                                                                                                                        | `false`          | Stops presses and removes the button from the tab order.                                                                                         |
-| `focusableWhenDisabled` | `boolean`                                                                                                                        | `false`          | Keeps a disabled button focusable, with `aria-disabled`.                                                                                         |
-| `render`                | `ReactElement \| (props, state) => ReactElement`                                                                                 | none             | Renders another element, such as a link. There is no `asChild`.                                                                                  |
-| `type`                  | `"button" \| "submit" \| "reset"`                                                                                                | `"button"`       | What a native button does in a form.                                                                                                             |
+| Prop                    | Type                                                                                                                             | Default     | Description                                                                                                 |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------- |
+| `variant`               | `"default" \| "destructive" \| "secondary" \| "ghost" \| "link"`                                                                 | `"default"` | The look of the button.                                                                                     |
+| `size`                  | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "xl" \| "2xl" \| "icon-xl" \| "icon-2xl"` | `"default"` | Height from the `--ok-control-*` tokens. The icon sizes are square and need `aria-label`.                   |
+| `fullWidth`             | `boolean`                                                                                                                        | `false`     | Fills the width of its container.                                                                           |
+| `stretch`               | `boolean`                                                                                                                        | `false`     | More space at the sides of the button. The icon-only sizes keep their square.                               |
+| `tone`                  | `"none" \| "success"`                                                                                                            | `"none"`    | A quiet tint for something that went well.                                                                  |
+| `swapKey`               | `string`                                                                                                                         | none        | When it changes, the content swaps with a short rise and the width follows.                                 |
+| `ripple`                | `boolean`                                                                                                                        | `false`     | Adds a ripple on press.                                                                                     |
+| `agentConfirm`          | `boolean \| string`                                                                                                              | `true`      | For `variant="destructive"`, sets `data-agent-confirm`. `false` removes it; a string replaces the sentence. |
+| `onClick`               | `(event, { source }) => unknown`                                                                                                 | none        | Return a Promise to make the button pending. `source` says how it was pressed.                              |
+| `disabled`              | `boolean`                                                                                                                        | `false`     | Stops presses and removes the button from the tab order.                                                    |
+| `focusableWhenDisabled` | `boolean`                                                                                                                        | `false`     | Keeps a disabled button focusable, with `aria-disabled`.                                                    |
+| `render`                | `ReactElement \| (props, state) => ReactElement`                                                                                 | none        | Renders another element, such as a link. There is no `asChild`.                                             |
+| `type`                  | `"button" \| "submit" \| "reset"`                                                                                                | `"button"`  | What a native button does in a form.                                                                        |
 
 </PropsTable>
 
-A Button follows the look of the page (`FieldLookProvider`); `look` gives one button its own, with its own depth and keyboard mark, and the page keeps its look. See [Mix looks on one page](/docs/components/input#mix-looks).
-
 Other props of a native `button` pass through. `buttonVariants` is exported for other components that need the same classes.
-
-Props that belong to one feature are on its page, with its examples: [Icon button](/docs/components/button/icon) for the square `icon` sizes; [Stateful button](/docs/components/button/stateful) for `state`, `loadingText`, `successText`, `errorText` and `labels`; [Button Group](/docs/components/button/group) for `ButtonGroup`, `ButtonGroupSeparator` and `ButtonGroupText`.
-
-## Usage {/* #usage */}
-
-Installing Button also installs Foundation, Feedback and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core`, `class-variance-authority` and `motion`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
-
-```tsx
-import { Button, ButtonGroup } from "@/components/okui/button";
-
-<Button onClick={save}>Save</Button>
-
-<ButtonGroup aria-label="Range">
-  <Button variant="outline">Day</Button>
-  <Button variant="outline">Week</Button>
-</ButtonGroup>
-```
-
-Button is built on the UI SDK Button: it renders a native `button`, and `onClick`, `disabled`, `focusableWhenDisabled`, `render` and `type` pass straight through. There is no `asChild`.
-
-## Variants {/* #variants */}
-
-There are six variants. [Ripple](#ripple) and the [result states](/docs/components/button/stateful) work on every one of them.
-
-### Default {/* #variant-default */}
-
-<ComponentPreview name="button/variant-default" />
-
-### Outline {/* #variant-outline */}
-
-An outline button looks like a field: the hairline, the card fill and a light shadow. Under a `FieldLookProvider` it follows the look of the fields around it: with `soft` it is the muted fill with no edge, and with `bare` it has no box.
-
-<ComponentPreview name="button/variant-outline" />
-
-### Secondary {/* #variant-secondary */}
-
-<ComponentPreview name="button/variant-secondary" />
-
-### Ghost {/* #variant-ghost */}
-
-<ComponentPreview name="button/variant-ghost" />
-
-### Destructive {/* #variant-destructive */}
-
-A destructive button carries `data-agent-confirm` by default. An agent that drives the page then needs a person to confirm the press.
-
-<ComponentPreview name="button/variant-destructive" />
-
-### No confirm {/* #destructive-no-confirm */}
-
-Set `agentConfirm={false}` for a destructive look on an action that is safe to repeat or undo.
-
-<ComponentPreview name="button/destructive-no-confirm" />
-
-### Link {/* #variant-link */}
-
-<ComponentPreview name="button/variant-link" />
-
-## Sizes {/* #sizes */}
-
-Heights come from the `--ok-control-*` tokens: 32px by default, 24px for `xs`, 28px for `sm`, 36px for `lg`, 40px for `xl` and 48px for `2xl`. The corner radius scales with the size, from `--ok-radius-control-xs` to `--ok-radius-control-2xl`, so the shape presets reach every size. A Button is as wide as its content; `fullWidth` makes it fill its container, and the second choice beside the tabs shows each size both ways. The same prop exists on ButtonGroup, Toggle, ToggleGroup and Badge. The square icon-only sizes are on the [Icon button](/docs/components/button/icon) page.
-
-### Default {/* #size-default */}
-
-<ComponentPreview name="button/size-default" group="Width" option="Natural" />
-<ComponentPreview name="button/size-default-full" group="Width" option="Full width" />
-
-### Tiny {/* #size-xs */}
-
-<ComponentPreview name="button/size-xs" group="Width" option="Natural" />
-<ComponentPreview name="button/size-xs-full" group="Width" option="Full width" />
-
-### Small {/* #size-sm */}
-
-<ComponentPreview name="button/size-sm" group="Width" option="Natural" />
-<ComponentPreview name="button/size-sm-full" group="Width" option="Full width" />
-
-### Large {/* #size-lg */}
-
-<ComponentPreview name="button/size-lg" group="Width" option="Natural" />
-<ComponentPreview name="button/size-lg-full" group="Width" option="Full width" />
-
-### Extra large {/* #size-xl */}
-
-<ComponentPreview name="button/size-xl" group="Width" option="Natural" />
-<ComponentPreview name="button/size-xl-full" group="Width" option="Full width" />
-
-### 2× large {/* #size-2xl */}
-
-<ComponentPreview name="button/size-2xl" group="Width" option="Natural" />
-<ComponentPreview name="button/size-2xl-full" group="Width" option="Full width" />
-
-## Disabled {/* #disabled */}
-
-### Disabled {/* #disabled-basic */}
-
-A disabled button leaves the tab order and ignores presses.
-
-<ComponentPreview name="button/disabled" />
-
-### Focusable when disabled {/* #focusable-when-disabled */}
-
-`focusableWhenDisabled` keeps a disabled button in the tab order, with `aria-disabled` instead of the native attribute, so it can explain why it is unavailable. Presses still do nothing.
-
-<ComponentPreview name="button/focusable-when-disabled" />
-
-## Ripple {/* #ripple */}
-
-`ripple` adds one expanding circle per press, from the pointer position, or from the center for a keyboard press. It is clipped to the button's corners, drawn in the label color at a token opacity, and removed when its animation ends. Reduced motion turns it off.
-
-<ComponentPreview name="button/ripple" />
-
-## More Button pages {/* #more */}
-
-A Button does more than press. Each feature has its own page, with its props and its examples:
-
-- [Icon button](/docs/components/button/icon): an icon at either end of a label, or an icon alone in a square.
-- [Stateful button](/docs/components/button/stateful): pending while a Promise runs, and loading, success and error texts.
-- [Button Group](/docs/components/button/group): buttons, text, separators and inputs joined into one control.
-- [Float Button](/docs/components/button/float): a button kept in one place on the screen, with a speed dial that grows out of it.
-
-## Accessibility {/* #accessibility */}
-
-- Enter and Space press a button. A link rendered through `render` activates on Enter only.
-- A disabled button is skipped by Tab. With `focusableWhenDisabled` it is focusable and inert, and says it is disabled.
-- The hit area grows to 44px under `pointer: coarse` without changing the visible size. The extra-small sizes keep at least 24px.
-- Reduced motion turns the ripple off.
-- Contrast of every variant and state is checked in both modes, and so is the focus ring.
-- A button that is only an icon needs `aria-label` (see [Icon button](/docs/components/button/icon)), and a pending one keeps focus (see [Stateful button](/docs/components/button/stateful)).
-
-## RTL {/* #rtl */}
-
-- Padding and gaps use logical properties. An icon marked `inline-start` sits on the right in right-to-left.
-- Directional icons such as arrows mirror on their own.
-
-## Press feedback and sound {/* #feedback */}
-
-Button emits `press` through the feedback seam once per activation: when a pointer press starts, or on click for the keyboard. It emits `success` and `error` only when the button shows that result. Presses made by an agent carry `source: "agent"`, so a sound handler can stay silent, and they still animate. With no provider, all of it is a no-op.
 
 ## FAQ {/* #faq */}
 

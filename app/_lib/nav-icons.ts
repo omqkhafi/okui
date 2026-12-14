@@ -12,7 +12,6 @@ import { ArrowLeftRightIcon } from "@/lib/okui/icons/arrow-left-right";
 import { BadgeCheckIcon } from "@/lib/okui/icons/badge-check";
 import { BellRingIcon } from "@/lib/okui/icons/bell-ring";
 import { BookIcon } from "@/lib/okui/icons/book";
-import { BookmarkIcon } from "@/lib/okui/icons/bookmark";
 import { CalendarIcon } from "@/lib/okui/icons/calendar";
 import { CalendarAddIcon } from "@/lib/okui/icons/calendar-add";
 import { CardsIcon } from "@/lib/okui/icons/cards";
@@ -66,7 +65,6 @@ import { ProgressCircleIcon } from "@/lib/okui/icons/progress-circle";
 import { RadarIcon } from "@/lib/okui/icons/radar";
 import { RouteIcon } from "@/lib/okui/icons/route";
 import { SalesFunnelIcon } from "@/lib/okui/icons/sales-funnel";
-import { ShieldCheckIcon } from "@/lib/okui/icons/shield-check";
 import { SignatureIcon } from "@/lib/okui/icons/signature";
 import { SpeedometerIcon } from "@/lib/okui/icons/speedometer";
 import { SplitIcon } from "@/lib/okui/icons/split";
@@ -77,7 +75,6 @@ import { TextCursorIcon } from "@/lib/okui/icons/text-cursor";
 import { TextFrameIcon } from "@/lib/okui/icons/text-frame";
 import { TimelineIcon } from "@/lib/okui/icons/timeline";
 import { TimerIcon } from "@/lib/okui/icons/timer";
-import { ToolboxIcon } from "@/lib/okui/icons/toolbox";
 import { UndoIcon } from "@/lib/okui/icons/undo";
 import { UserCircleIcon } from "@/lib/okui/icons/user-circle";
 import { WindowIcon } from "@/lib/okui/icons/window";
@@ -91,9 +88,6 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components": LayoutDashboardIcon,
   // Actions
   "/docs/components/button": CursorClickIcon,
-  "/docs/components/toggle": BookmarkIcon,
-  "/docs/components/confirm-morph": ShieldCheckIcon,
-  "/docs/components/toolbar": ToolboxIcon,
   // Form controls
   "/docs/components/label": TagIcon,
   "/docs/components/field": TextFrameIcon,
@@ -166,6 +160,8 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/code-block": CodeIcon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
+  "/docs/components/beam": StarIcon,
+  "/docs/components/wave": LayersIcon,
   // Overlays
   "/docs/components/tooltip": MessageTextIcon,
   "/docs/components/popover": MessageIcon,

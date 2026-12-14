@@ -34,7 +34,7 @@ const guides = [
   },
 ];
 
-// The panels follow the field `variant`, as the popup of a Menu does: `outline` is the default, `soft`
+// The panels follow the field `variant`, as the popup of a Menu does: `soft` is the default: it
 // has a light fill and no edge, and `bare` has no box.
 export default function NavigationMenuVariantsExample() {
   return (

@@ -58,7 +58,7 @@ describe("Segmented", () => {
     expect(pills(html())).toHaveLength(1);
     expect(pills(html({ defaultValue: undefined }))).toBeNull();
     expect(pills(html({ indicator: false }))).toBeNull();
-    expect(html()).not.toContain("segmented-control-indicator");
+    expect(html()).not.toContain('data-slot="segmented-control-indicator"');
     const own = renderToStaticMarkup(
       <Segmented aria-label="x" indicator={false} defaultValue="a">
         <SegmentedIndicator />
@@ -79,6 +79,20 @@ describe("Segmented", () => {
     // A drag ends on a release and on a cancel, and a change it makes is `drag`, not `select`.
     expect(code).toContain('"pointercancel"');
     expect(code).toContain('if (sending.current) return emit("drag", { source: "pointer" });');
+  });
+
+  test("a wash glides under the pointer, also under the checked item, which covers it", () => {
+    const wash = /data-slot="segmented-control-hover"/g;
+    const itemWash = "hover:bg-foreground/5";
+    expect(html().match(wash)).toHaveLength(1);
+    // The control's wash is the only one: the items draw none of their own.
+    expect(html()).not.toContain(itemWash);
+    expect(html()).toContain("group-hover/segmented:data-visible:opacity-100");
+    expect(html()).toContain("group-data-readonly/segmented:hidden");
+    for (const out of [html({ followHover: true }), html({ indicator: false })]) {
+      expect(out).not.toMatch(wash);
+      expect(out).toContain(itemWash);
+    }
   });
 
   test("followHover uses the SDK's indicator, which follows the pointer, instead of the glide", () => {
@@ -102,7 +116,9 @@ describe("Segmented", () => {
   test("the SDK's indicator is hidden until placed, and slides on an ease that reduced motion turns off", () => {
     const out = html({ followHover: true });
     expect(out).toContain("not-data-visible:opacity-0");
-    expect(out).toContain("data-[activation-direction=none]:transition-none");
+    expect(out).toContain(
+      "data-[activation-direction=none]:not-group-hover/segmented:transition-none",
+    );
     expect(out).toContain("motion-reduce:transition-none");
     expect(out).toContain("transition-[top,inset-inline-start,width,height,background-color]");
     expect(out).toContain("ease-(--ok-ease-out)");
@@ -148,7 +164,11 @@ describe("Segmented", () => {
     const out = html({ readOnly: true });
     expect(out).toContain('data-readonly=""');
     expect(out).not.toContain("<button disabled");
-    expect(out).toContain("not-data-readonly:hover:bg-foreground/5");
+    expect(out).not.toContain("hover:bg-foreground/5");
+    expect(out).toContain("group-data-readonly/segmented:hidden");
+    expect(html({ readOnly: true, followHover: true })).toContain(
+      "not-data-readonly:hover:bg-foreground/5",
+    );
     expect(out).toContain("data-readonly:active:transform-none!");
     // A blocked press plays the nudge, as in Switch and Toggle.
     expect(out).toContain("ok-nudge");
@@ -301,7 +321,7 @@ describe("Segmented is a field look consumer", () => {
     expect(wrapped("bare")).toContain('data-variant="bare"');
     expect(wrapped("soft", { variant: "outline" })).toContain('data-variant="outline"');
     expect(wrapped("soft", { variant: "solid" })).toContain('data-variant="solid"');
-    expect(html()).toContain('data-variant="outline"');
+    expect(html()).toContain('data-variant="soft"');
   });
 
   test("focusRing moves the keyboard focus from the item to a halo around the control", () => {

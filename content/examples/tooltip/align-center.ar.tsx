@@ -5,7 +5,7 @@ export default function TooltipAlignCenterExample() {
   return (
     <div className="flex justify-center py-12">
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline" className="w-40" />}>
+        <TooltipTrigger render={<Button variant="secondary" className="w-40" />}>
           الوسط
         </TooltipTrigger>
         <TooltipContent side="bottom" align="center">

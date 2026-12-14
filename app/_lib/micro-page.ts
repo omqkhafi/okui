@@ -296,7 +296,7 @@ export const MICRO_USES: { behavior: MicroName; uses: Use[] }[] = [
     behavior: "loading",
     uses: [
       { component: "button", part: ["the icon slot", "خانة الأيقونة"] },
-      { component: "expanding-button-group", part: ["the icon", "الأيقونة"] },
+      { component: "toolbar", part: ["the icon", "الأيقونة"] },
     ],
   },
   {
@@ -343,7 +343,7 @@ export const MICRO_USES: { behavior: MicroName; uses: Use[] }[] = [
 /** The morphs the library has, and what each one is made of. */
 export const MORPH_USES: { component: string; change: Pair; made: Pair }[] = [
   {
-    component: "confirm-morph",
+    component: "confirm-button",
     change: ["A button becomes a question, then a result", "زر يصير سؤالًا ثم نتيجة"],
     made: [
       "useMorph, faceMotion and partMotion on the springs of the morph",
@@ -367,11 +367,11 @@ export const MORPH_USES: { component: string; change: Pair; made: Pair }[] = [
     ],
   },
   {
-    component: "expanding-button-group",
+    component: "toolbar",
     change: ["An icon button reveals its word", "زر أيقونة يكشف كلمته"],
     made: [
-      "A measured width on SPRING_SWAP, and swapMotion for the icon",
-      "عرض مقيس على SPRING_SWAP، وswapMotion للأيقونة",
+      "A grid track from 0fr to 1fr, and two layers in one cell for the icon",
+      "مسار شبكة من 0fr إلى 1fr، وطبقتان في خلية واحدة للأيقونة",
     ],
   },
   {
@@ -424,7 +424,6 @@ export const MORPH_TOKENS: { token: string; use: Pair }[] = [
 /** Where the page of a component is, for the few that sit under another one. */
 const PAGES: Record<string, string> = {
   "expanding-search": "/docs/components/input/expanding-search",
-  "expanding-button-group": "/docs/components/button/expanding",
   "morph-select": "/docs/components/select/morph-select",
   "code-input": "/docs/components/input/code",
   "float-button": "/docs/components/button/float",

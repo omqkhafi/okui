@@ -4,35 +4,53 @@
   "subcategory": "science-lab-math",
   "tags": { "en": ["dna"], "ar": ["حمض نووي"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M7 3c0 4.5 10 4.5 10 9s-10 4.5-10 9", "role": "out" },
-          { "d": "M17 3c0 4.5-10 4.5-10 9s10 4.5 10 9", "role": "out" },
-          { "d": "M8.25 6h7.5M8.25 18h7.5M9.5 10.25h5M9.5 13.75h5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M7 3c0 4.5 10 4.5 10 9s-10 4.5-10 9", "role": "out" },
-          { "d": "M17 3c0 4.5-10 4.5-10 9s10 4.5 10 9", "role": "out" },
-          { "d": "M8.25 6h7.5M8.25 18h7.5M9.5 10.25h5M9.5 13.75h5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M7 3c0 4.5 10 4.5 10 9s-10 4.5-10 9", "role": "out" },
-          { "d": "M17 3c0 4.5-10 4.5-10 9s10 4.5 10 9", "role": "out" },
-          { "d": "M8.25 6h7.5M8.25 18h7.5M9.5 10.25h5M9.5 13.75h5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 2.5c0 6 10 5.5 10 9.5s-10 3.5-10 9.5",
+          "role": "out"
+        },
+        {
+          "d": "M17 2.5c0 6-10 5.5-10 9.5s10 3.5 10 9.5",
+          "role": "out"
+        },
+        {
+          "d": "M8.75 6h6.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M8.75 18h6.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 2.5C7 8.5 17 8 17 12C17 16 7 15.5 7 21.5",
+          "role": "out"
+        },
+        {
+          "d": "M17 2.5C17 8.5 7 8 7 12C7 16 17 15.5 17 21.5",
+          "role": "out"
+        },
+        {
+          "d": "M8.75 6L15.25 6",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M8.75 18L15.25 18",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

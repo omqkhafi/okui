@@ -21,7 +21,7 @@ export default function ColorPickerControlledExample() {
         controller={picker}
       />
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="sm" onClick={() => picker.setValue("#663399")}>
+        <Button variant="secondary" size="sm" onClick={() => picker.setValue("#663399")}>
           استخدم البنفسجي
         </Button>
         <span className="text-sm text-muted-foreground">

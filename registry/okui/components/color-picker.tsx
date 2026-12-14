@@ -171,7 +171,10 @@ const HEAD_EDGE: Record<FieldVariant, string> = {
 
 // The swatch that opens the popup is a field too: an edge, a light fill, or nothing.
 const TRIGGER_VARIANT: Record<FieldVariant, string> = {
-  outline: buttonVariants({ variant: "outline" }),
+  outline: cn(
+    buttonVariants({ variant: "ghost" }),
+    "border border-[color:var(--border-strong,var(--border))] bg-card",
+  ),
   soft: cn(
     buttonVariants({ variant: "ghost" }),
     "border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)]",
@@ -1038,7 +1041,7 @@ function ColorPicker({
               disabled={disabled}
               onClick={toggleSaved}
               className={cn(
-                buttonVariants({ variant: "outline", size: "icon-sm" }),
+                buttonVariants({ variant: "secondary", size: "icon-sm" }),
                 "shrink-0 border-dashed",
               )}
             >

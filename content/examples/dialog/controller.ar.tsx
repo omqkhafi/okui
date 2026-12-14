@@ -62,7 +62,7 @@ export default function DialogControllerExample() {
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter>
-                <DialogClose render={<Button variant="outline" />}>إلغاء</DialogClose>
+                <DialogClose render={<Button variant="secondary" />}>إلغاء</DialogClose>
                 <DialogClose render={<Button />} value="sent">
                   إرسال التذكير
                 </DialogClose>

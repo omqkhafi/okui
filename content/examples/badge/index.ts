@@ -15,7 +15,7 @@ import ExampleIcon from "./icon";
 import ExampleLink from "./link";
 import ExampleOverlay from "./overlay";
 import ExampleRemovable from "./removable";
-import ExampleShapePill from "./shape-pill";
+import ExampleShapeMax from "./shape-max";
 import ExampleShapeRounded from "./shape-rounded";
 import ExampleShapeSharp from "./shape-sharp";
 import ExampleSizes from "./sizes";
@@ -39,7 +39,7 @@ export const examples = {
   link: ExampleLink,
   overlay: ExampleOverlay,
   removable: ExampleRemovable,
-  "shape-pill": ExampleShapePill,
+  "shape-max": ExampleShapeMax,
   "shape-rounded": ExampleShapeRounded,
   "shape-sharp": ExampleShapeSharp,
   sizes: ExampleSizes,

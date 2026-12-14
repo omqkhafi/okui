@@ -4,32 +4,53 @@
   "subcategory": "text-editor",
   "tags": { "en": ["text", "size"], "ar": ["نص", "حجم"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.5 19 8 5.5 13.5 19M4.75 14.5h6.5", "role": "out" },
-          { "d": "M14.5 19l3.5-8.5 3.5 8.5M16 16h4", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M2.5 19 8 5.5 13.5 19M4.75 14.5h6.5", "role": "out" },
-          { "d": "M14.5 19l3.5-8.5 3.5 8.5M16 16h4", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.5 19 8 5.5 13.5 19M4.75 14.5h6.5", "role": "out" },
-          { "d": "M14.5 19l3.5-8.5 3.5 8.5M16 16h4", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 19L8.5 5L14 19",
+          "role": "out"
+        },
+        {
+          "d": "M4.77 14.5h7.46",
+          "role": "out"
+        },
+        {
+          "d": "M14.5 19L18 10.5l3.5 8.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M15.74 16h4.52",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 19L8.5 5L14 19",
+          "role": "out"
+        },
+        {
+          "d": "M4.768 14.5L12.232 14.5",
+          "role": "out"
+        },
+        {
+          "d": "M14.5 19L18 10.5L21.5 19",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M15.735 16L20.265 16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

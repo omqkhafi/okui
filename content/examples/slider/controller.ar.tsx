@@ -17,13 +17,17 @@ export default function SliderControllerExample() {
         <Slider defaultValue={40} controller={volume} showValue />
       </Field>
       <div className="flex gap-2">
-        <Button variant="outline" size="sm" onClick={() => volume.setValue(0)}>
+        <Button variant="secondary" size="sm" onClick={() => volume.setValue(0)}>
           كتم
         </Button>
-        <Button variant="outline" size="sm" onClick={() => volume.setValue(volume.getValue() + 10)}>
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => volume.setValue(volume.getValue() + 10)}
+        >
           أعلى
         </Button>
-        <Button variant="outline" size="sm" onClick={() => volume.focus()}>
+        <Button variant="secondary" size="sm" onClick={() => volume.focus()}>
           تركيز
         </Button>
       </div>

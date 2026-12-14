@@ -171,7 +171,7 @@ describe("ColorPicker", () => {
   });
 
   test("the swatch and the popup follow the variant, as a Select does", () => {
-    const outline = html({ popover: true, label: "Accent" });
+    const outline = html({ popover: true, label: "Accent", variant: "outline" });
     const soft = html({ popover: true, label: "Accent", variant: "soft" });
     const bare = html({ popover: true, label: "Accent", variant: "bare" });
     expect(soft).toContain("bg-muted");
@@ -181,7 +181,7 @@ describe("ColorPicker", () => {
     const source = readFileSync("registry/okui/components/color-picker.tsx", "utf8");
     expect(source).toMatch(/POPUP_LOOK_FLAT\[variant\]/);
     expect(readFileSync("registry/okui/lib/look-maps.ts", "utf8")).toMatch(
-      /POPUP_LOOK_FLAT[^=]+= \{[^}]*soft: SECONDARY_LOOK\.soft/,
+      /POPUP_LOOK_FLAT[^=]+= \{[^}]*soft: `border-transparent \$\{FLOATING_FILL\}`/,
     );
   });
 

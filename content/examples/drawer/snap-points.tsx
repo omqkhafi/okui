@@ -28,7 +28,7 @@ const places = [
 export default function DrawerSnapPointsExample() {
   return (
     <Drawer snapPoints={[0.25, 0.5, 1]} defaultSnapPoint={0.5} expandOnScroll>
-      <DrawerTrigger render={<Button variant="outline" />}>Find a place</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>Find a place</DrawerTrigger>
       <DrawerContent handle="button" className="h-[calc(100dvh-3rem)]">
         <DrawerHeader>
           <DrawerTitle>Places nearby</DrawerTitle>

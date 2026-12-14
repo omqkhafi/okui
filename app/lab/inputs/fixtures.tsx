@@ -197,7 +197,7 @@ export function Fixtures() {
             />
             <div className="flex gap-3">
               <Button type="submit">Send</Button>
-              <Button type="reset" variant="outline">
+              <Button type="reset" variant="secondary">
                 Reset
               </Button>
             </div>
@@ -206,7 +206,7 @@ export function Fixtures() {
             <Textarea fullWidth aria-label="Grows" data-testid="grow" />
           </div>
           <Button
-            variant="outline"
+            variant="secondary"
             onClick={() => setWidth((value) => (value === 480 ? 160 : 480))}
           >
             Narrow

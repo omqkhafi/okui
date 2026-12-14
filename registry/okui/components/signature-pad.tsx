@@ -81,7 +81,7 @@ const SURFACE = [
   "relative block w-full touch-none select-none overflow-hidden rounded-(--ok-radius-surface)",
   "border border-(--ok-signature-edge) bg-card text-card-foreground outline-none ok-focus-ring cursor-crosshair",
   "data-readonly:cursor-default data-disabled:cursor-not-allowed data-typed:cursor-default",
-  "in-data-invalid:[--ok-ring-color:var(--destructive)] data-invalid:[--ok-ring-color:var(--destructive)]",
+  "in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%] data-invalid:[--ok-ring-color:var(--destructive)] data-invalid:[--ok-mark-share:100%]",
 ].join(" ");
 
 const HIDDEN = "pointer-events-none absolute size-px overflow-hidden opacity-0";
@@ -771,7 +771,7 @@ export function SignaturePad({
               <ToggleGroup
                 aria-label={messages.signatureInkGroup}
                 size="sm"
-                variant="outline"
+                variant="soft"
                 deselectable={false}
                 disabled={!editable || typing}
                 value={[color]}
@@ -800,7 +800,7 @@ export function SignaturePad({
               <ToggleGroup
                 aria-label={messages.signatureWidthGroup}
                 size="sm"
-                variant="outline"
+                variant="soft"
                 deselectable={false}
                 disabled={!editable || typing}
                 value={[widthName]}
@@ -823,7 +823,7 @@ export function SignaturePad({
                 <Button
                   key={format}
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   size="sm"
                   disabled={empty}
                   onClick={() => void save(format)}

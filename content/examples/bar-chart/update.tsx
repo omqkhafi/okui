@@ -22,7 +22,7 @@ export default function BarChartUpdateExample() {
     <div className="flex w-full flex-col gap-4">
       <div className="flex flex-wrap items-center justify-center gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() =>
             setRows((was) =>
@@ -33,13 +33,13 @@ export default function BarChartUpdateExample() {
           Shuffle values
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => setRows((was) => [...was].sort((a, b) => b.revenue - a.revenue))}
         >
           Sort by value
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setRows(start)}>
+        <Button variant="secondary" size="sm" onClick={() => setRows(start)}>
           Reset
         </Button>
       </div>

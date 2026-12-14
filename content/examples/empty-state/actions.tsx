@@ -19,7 +19,7 @@ export default function EmptyStateActionsExample() {
       </EmptyStateDescription>
       <EmptyStateActions>
         <EmptyStateAction>Create invoice</EmptyStateAction>
-        <EmptyStateAction variant="outline">Import from a file</EmptyStateAction>
+        <EmptyStateAction variant="secondary">Import from a file</EmptyStateAction>
         <EmptyStateAction variant="ghost" render={<a href="#guide" />}>
           Read the guide
         </EmptyStateAction>

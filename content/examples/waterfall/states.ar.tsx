@@ -31,7 +31,7 @@ export default function WaterfallStatesExample() {
           <Button
             key={choice}
             size="sm"
-            variant={state === choice ? "default" : "outline"}
+            variant={state === choice ? "default" : "secondary"}
             aria-pressed={state === choice}
             onClick={() => setState(choice)}
           >

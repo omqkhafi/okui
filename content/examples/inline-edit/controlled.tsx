@@ -18,7 +18,7 @@ export default function InlineEditControlledExample() {
         onEditingChange={setEditing}
         editIcon={false}
       />
-      <Button size="sm" variant="outline" onClick={() => setEditing(true)}>
+      <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>
         Rename
       </Button>
     </div>

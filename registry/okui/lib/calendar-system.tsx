@@ -118,7 +118,7 @@ function classNamesFor(
     dropdowns: "flex items-center justify-center gap-2",
     dropdown_root: cn(
       "relative inline-flex h-(--ok-control-xs) items-center rounded-(--ok-radius-control-xs) bg-secondary px-2 hover:bg-secondary/70",
-      "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--ok-ring-color)",
+      "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--ok-ring-color) contrast-more:has-focus-visible:outline-[color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))]",
     ),
     dropdown: "absolute inset-0 size-full cursor-pointer opacity-0",
     month_grid: cn("ok-text border-separate border-spacing-0", fullWidth && "w-full table-fixed"),

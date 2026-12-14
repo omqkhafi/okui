@@ -96,7 +96,7 @@ const NO_CLIP = "overflow-visible data-[presentation=sheet]:overflow-y-auto";
 // the square and the edge before the measured offset. A sheet has no trigger to point at, and a
 // submenu points at nothing, so neither has one.
 const ARROW = [
-  "pointer-events-none absolute size-2.5 rotate-45 border-(--ok-edge) bg-popover [--arrow-from:calc(var(--arrow-offset)-0.3125rem-1px)] [direction:ltr]",
+  "pointer-events-none absolute size-2.5 rotate-45 border-(--ok-edge) bg-popover dark:group-data-[variant=soft]/popup:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] [--arrow-from:calc(var(--arrow-offset)-0.3125rem-1px)] [direction:ltr]",
   "group-data-[presentation=sheet]/popup:hidden group-data-nested/popup:hidden",
   "group-data-[side=top]/popup:-bottom-1.5 group-data-[side=top]/popup:start-(--arrow-from) group-data-[side=top]/popup:border-e group-data-[side=top]/popup:border-b",
   "group-data-[side=bottom]/popup:-top-1.5 group-data-[side=bottom]/popup:start-(--arrow-from) group-data-[side=bottom]/popup:border-s group-data-[side=bottom]/popup:border-t",
@@ -132,7 +132,7 @@ function around<State>(
 }
 
 type MenuProps = Omit<MenuPrimitiveProps, "presentation"> & {
-  /** How the popup looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** How the popup looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: FieldVariant;
   /**
    * `"auto"` (the default) shows the menu as a bottom sheet on a small touch screen and as a popup
@@ -616,7 +616,7 @@ function MenuItems({ items }: { items: MenuData }) {
 
 type MenubarProps = Omit<React.ComponentProps<typeof MenubarPrimitive>, "className"> & {
   className?: string;
-  /** How the bar looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. The popups follow it. */
+  /** How the bar looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. The popups follow it. */
   variant?: FieldVariant;
 };
 
@@ -776,7 +776,7 @@ type NavigationMenuProps<T extends string = string> = Omit<
 > & {
   className?: string;
   children?: Children<NavigationMenuState<T>>;
-  /** How the panels look: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** How the panels look: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: FieldVariant;
   /**
    * `true` (the default, except in a nested menu) opens every panel in one viewport that resizes and

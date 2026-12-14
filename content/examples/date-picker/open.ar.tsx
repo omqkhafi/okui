@@ -12,7 +12,7 @@ export default function DatePickerOpenExample() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <DatePicker open={open} onOpenChange={setOpen} aria-label="التاريخ" />
-      <Button variant="outline" onClick={() => setOpen((current) => !current)}>
+      <Button variant="secondary" onClick={() => setOpen((current) => !current)}>
         {open ? "إغلاق التقويم" : "فتح التقويم"}
       </Button>
     </div>

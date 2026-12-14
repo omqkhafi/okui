@@ -18,7 +18,7 @@ export default function PopoverFocusExample() {
   return (
     <div className="flex flex-wrap justify-center gap-3">
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>إعادة تسمية</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>إعادة تسمية</PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle>إعادة تسمية الملف</PopoverTitle>
@@ -31,20 +31,20 @@ export default function PopoverFocusExample() {
         </PopoverContent>
       </Popover>
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>نشر</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>نشر</PopoverTrigger>
         <PopoverContent initialFocus="[data-autofocus]">
           <PopoverHeader>
             <PopoverTitle>نشر التغييرات؟</PopoverTitle>
             <PopoverDescription>يبدأ التركيز على «نشر»، لا على «إلغاء».</PopoverDescription>
           </PopoverHeader>
           <PopoverFooter>
-            <PopoverClose render={<Button variant="outline" size="sm" />}>إلغاء</PopoverClose>
+            <PopoverClose render={<Button variant="secondary" size="sm" />}>إلغاء</PopoverClose>
             <PopoverClose render={<Button size="sm" data-autofocus="" />}>نشر</PopoverClose>
           </PopoverFooter>
         </PopoverContent>
       </Popover>
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>الحالة</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>الحالة</PopoverTrigger>
         <PopoverContent initialFocus="none" finalFocus="none">
           <PopoverHeader>
             <PopoverTitle>كل الأنظمة تعمل بشكل طبيعي</PopoverTitle>

@@ -20,7 +20,7 @@ export default function MenuControlledExample() {
           outcome({ open: next, reason: details.reason }); // @outcome
         }}
       >
-        <MenuTrigger render={<Button variant="outline" />}>الخيارات</MenuTrigger>
+        <MenuTrigger render={<Button variant="secondary" />}>الخيارات</MenuTrigger>
         <MenuContent>
           <MenuItem value="one">الأول</MenuItem>
           <MenuItem value="two">الثاني</MenuItem>

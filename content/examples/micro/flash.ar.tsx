@@ -13,7 +13,7 @@ export default function MicroFlashExample() {
     <div className="flex flex-wrap gap-2">
       <Button
         ref={saved.ref}
-        variant="outline"
+        variant="secondary"
         className="ok-flash"
         onClick={() => saved.flash("success")}
       >
@@ -21,7 +21,7 @@ export default function MicroFlashExample() {
       </Button>
       <Button
         ref={failed.ref}
-        variant="outline"
+        variant="secondary"
         className="ok-flash"
         onClick={() => failed.flash("error")}
       >

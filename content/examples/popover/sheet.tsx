@@ -17,7 +17,7 @@ import {
 export default function PopoverSheetExample() {
   return (
     <Popover presentation="sheet">
-      <PopoverTrigger render={<Button variant="outline" />}>Add reminder</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>Add reminder</PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>New reminder</PopoverTitle>
@@ -28,7 +28,7 @@ export default function PopoverSheetExample() {
           <Input fullWidth defaultValue="Send the Q3 roadmap" />
         </Field>
         <PopoverFooter>
-          <PopoverClose render={<Button variant="outline" size="sm" />}>Cancel</PopoverClose>
+          <PopoverClose render={<Button variant="secondary" size="sm" />}>Cancel</PopoverClose>
           <PopoverClose render={<Button size="sm" />}>Save</PopoverClose>
         </PopoverFooter>
       </PopoverContent>

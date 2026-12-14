@@ -3,24 +3,35 @@
   "category": "education",
   "subcategory": "science-lab-math",
   "tags": { "en": ["equal"], "ar": ["يساوي"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [{ "d": "M5 9h14M5 15h14", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [{ "d": "M5 9h14M5 15h14", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [{ "d": "M5 9h14M5 15h14", "role": "out" }],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5 15L19 15",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M5 9L19 9",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 15L19 15",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M5 9L19 9",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

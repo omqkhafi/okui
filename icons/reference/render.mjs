@@ -3,7 +3,7 @@
 // One drawing per icon and family (layers with roles) -> five styles, with every width relative to the stroke.
 // No dependencies. The output of this file at strokeWidth 1.5 is the visual reference for any other implementation.
 
-export const FAMILIES = ["rounded", "standard", "sharp"];
+export const FAMILIES = ["rounded", "sharp"];
 export const STYLES = ["stroke", "twotone", "duotone", "solid", "bulk"];
 export const DEFAULT_STROKE = 1.5;
 
@@ -14,7 +14,6 @@ export const WIDTH = { lineOnlyHeavy: 1.5, crossCut: 3 };
 
 const ROOT = {
   rounded: 'stroke-linecap="round" stroke-linejoin="round"',
-  standard: 'stroke-linecap="round" stroke-linejoin="round"',
   sharp: 'stroke-linecap="square" stroke-linejoin="miter"',
 };
 

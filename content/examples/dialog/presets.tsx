@@ -10,7 +10,7 @@ import {
   DialogTrigger,
 } from "@/components/okui/dialog";
 
-const shapes = ["sharp", "rounded", "pill"] as const;
+const shapes = ["sharp", "rounded"] as const;
 
 // The panel follows `--ok-radius-surface-lg`, so `data-ok-shape` on a container changes it along with the cards: square under sharp, the theme radius under rounded and a larger one under pill.
 export default function DialogPresetsExample() {
@@ -19,7 +19,7 @@ export default function DialogPresetsExample() {
       {shapes.map((shape) => (
         <div key={shape} data-ok-shape={shape}>
           <Dialog>
-            <DialogTrigger render={<Button variant="outline" />}>{shape}</DialogTrigger>
+            <DialogTrigger render={<Button variant="secondary" />}>{shape}</DialogTrigger>
             <DialogContent size="sm">
               <DialogHeader>
                 <DialogTitle>{shape}</DialogTitle>

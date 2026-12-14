@@ -11,9 +11,9 @@ const notes = [
   { version: "v1.10.0", text: "يمكن لصناديق الاختيار تحميل خياراتها أثناء الكتابة." },
 ];
 
-const modes = ["none", "fade", "shadow"] as const;
+const modes = ["fade", "shadow", "none"] as const;
 
-// `edges` marks the sides the content continues past. `fade` turns the content transparent toward
+// `edges` marks the sides the content continues past. `fade`, the default, turns the content transparent toward
 // the edge and `shadow` lays a soft shade over it. Both grow in as the view leaves the edge and are
 // gone at the end of the content.
 export default function ScrollAreaEdgesExample() {
@@ -24,7 +24,7 @@ export default function ScrollAreaEdgesExample() {
           <code className="text-xs text-muted-foreground" dir="ltr">
             edges="{mode}"
           </code>
-          <ScrollArea edges={mode} label={mode} bordered className="h-56">
+          <ScrollArea edges={mode} label={mode} surface className="h-56">
             <div className="flex flex-col gap-4 p-4">
               {notes.map((note) => (
                 <article key={note.version}>

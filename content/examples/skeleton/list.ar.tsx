@@ -28,7 +28,7 @@ export default function SkeletonListExample() {
     <div className="flex w-full max-w-sm flex-col gap-3">
       <Button
         size="sm"
-        variant="outline"
+        variant="secondary"
         className="self-start"
         disabled={loading}
         onClick={() => setLoading(true)}

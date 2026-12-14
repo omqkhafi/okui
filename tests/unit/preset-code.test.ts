@@ -21,22 +21,31 @@ const choice = (patch: Partial<PresetChoice>): PresetChoice => ({ ...DEFAULT_PRE
 
 describe("the tables of version 1", () => {
   test("hold what the settings sheet offers today, so a new option forces a new version", () => {
-    expect([...V1.radius]).toEqual([...RADII]);
-    expect([...V1.variant].sort()).toEqual([...FIELD_VARIANTS].sort());
+    // `max` has no digit of its own: it takes the one the `pill` shape left (preset-code.ts).
+    expect([...V1.radius, "max"]).toEqual([...RADII]);
+    // `outline` is gone and keeps its digit: it reads as `soft` (preset-code.ts).
+    expect([...V1.variant].sort()).toEqual(
+      ["outline", ...FIELD_VARIANTS].sort() as (typeof V1.variant)[number][],
+    );
     expect([...V1.base]).toEqual([...PREVIEW_BASES]);
     expect(V1.accent.filter(Boolean)).toEqual([...PREVIEW_ACCENTS]);
     expect([...V1.shape].sort()).toEqual(["pill", "rounded", "sharp"]);
   });
 
   test("are frozen in order: these codes decode the same for good", () => {
-    expect(encodePreset(DEFAULT_PRESET)).toBe("10003k");
-    expect(encodePreset(choice({ shape: "pill", base: "taupe", accent: "blue" }))).toBe(
-      encodePreset(choice({ shape: "pill", base: "taupe", accent: "blue" })),
-    );
+    expect(encodePreset(DEFAULT_PRESET)).toBe("1000f8");
+    // The default of before, `outline`, is the soft one now.
+    const old = decodePreset("10003k");
+    expect(old.ok && old.choice).toEqual(DEFAULT_PRESET);
+    expect(decodePreset(encodePreset(choice({ radius: "max" })))).toMatchObject({
+      ok: true,
+      choice: { shape: "rounded", radius: "max" },
+    });
     const known = decodePreset("11nhky");
     expect(known.ok && known.choice).toMatchObject({
-      shape: "pill",
-      radius: "large",
+      // An old `pill` code: the rounded shape at the largest radius now.
+      shape: "rounded",
+      radius: "max",
       variant: "soft",
       ring: true,
       base: "taupe",
@@ -66,9 +75,9 @@ describe("encodePreset and decodePreset", () => {
 
   test("every combination of the lists round-trips", () => {
     let count = 0;
-    for (const shape of V1.shape)
-      for (const radius of V1.radius)
-        for (const variant of V1.variant)
+    for (const shape of ["rounded", "sharp"] as const)
+      for (const radius of RADII)
+        for (const variant of FIELD_VARIANTS)
           for (const ring of V1.ring)
             for (const base of V1.base)
               for (const accent of V1.accent) {
@@ -76,10 +85,12 @@ describe("encodePreset and decodePreset", () => {
                 const code = encodePreset({ ...DEFAULT_PRESET, ...value });
                 const back = decodePreset(code);
                 if (!back.ok) throw new Error(`${code}: ${back.error}`);
-                expect(back.choice).toEqual({ ...DEFAULT_PRESET, ...value });
+                // Sharp draws no radius, so `max` under it is kept as `xlarge`.
+                const kept = shape === "sharp" && radius === "max" ? "xlarge" : radius;
+                expect(back.choice).toEqual({ ...DEFAULT_PRESET, ...value, radius: kept });
                 count++;
               }
-    expect(count).toBe(3 * 4 * 3 * 2 * 9 * 18);
+    expect(count).toBe(2 * 5 * 2 * 2 * 9 * 18);
   });
 
   test("a tint and a color of your own round-trip, and each adds its part", () => {
@@ -96,7 +107,7 @@ describe("encodePreset and decodePreset", () => {
   });
 
   test("is case-insensitive and ignores surrounding space", () => {
-    const code = encodePreset(choice({ shape: "pill" }));
+    const code = encodePreset(choice({ radius: "max" }));
     expect(decodePreset(`  ${code.toUpperCase()} `).ok).toBe(true);
   });
 
@@ -136,7 +147,7 @@ describe("encodePreset and decodePreset", () => {
   });
 
   test("a code with one character changed is not another look", () => {
-    const code = encodePreset(choice({ shape: "pill", variant: "soft" }));
+    const code = encodePreset(choice({ radius: "max", variant: "soft" }));
     for (let i = 0; i < code.length; i++) {
       for (const char of "0123456789abcdefghijklmnopqrstuvwxyz") {
         if (char === code[i]) continue;
@@ -170,15 +181,15 @@ describe("the command", () => {
 
 describe("depth in a preset", () => {
   test("a depth that is the variant's own is a code of version 1, the same as before", () => {
-    expect(encodePreset(choice({ depth: false }))).toBe("10003k");
-    const soft = choice({ variant: "soft" });
-    expect(encodePreset({ ...soft, depth: true })).toBe(encodePreset(soft));
-    expect(encodePreset(soft).startsWith("1")).toBe(true);
+    expect(encodePreset(choice({ depth: false }))).toBe("1000f8");
+    const bare = choice({ variant: "bare" });
+    expect(encodePreset({ ...bare, depth: false })).toBe(encodePreset(bare));
+    expect(encodePreset(bare).startsWith("1")).toBe(true);
   });
 
   test("any other depth is version 2, and comes back", () => {
-    for (const variant of V1.variant) {
-      const flipped = choice({ variant, depth: variant !== "soft" });
+    for (const variant of FIELD_VARIANTS) {
+      const flipped = choice({ variant, depth: true });
       const code = encodePreset(flipped);
       expect(code.startsWith("2")).toBe(true);
       expect(decodePreset(code)).toEqual({ ok: true, choice: flipped });

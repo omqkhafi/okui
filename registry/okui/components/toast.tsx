@@ -25,7 +25,6 @@ import * as React from "react";
 
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useFeedback, type FeedbackEvent } from "@/lib/okui/feedback";
 import { AlertIcon } from "@/lib/okui/icons/alert";
@@ -115,7 +114,7 @@ function ToastRegion({
   );
 }
 
-// One toast: a raised surface with the edge and the radius of a Popover. The SDK gives each toast
+// One toast: a raised surface with the radius of a Popover. The SDK gives each toast
 // its place in the stack (--toast-index, --toast-offset) and its own height (--toast-height). A
 // collapsed stack shows the newest in full and the others as thin edges behind it, each a little
 // smaller; an open one lays them out with a gap. A toast leaves by sliding off the edge it came
@@ -123,7 +122,12 @@ function ToastRegion({
 // over --ok-popup-fade, and the stack moves without easing.
 const TOAST = [
   "group/toast ok-text ok-focus-ring pointer-events-auto absolute inset-x-0 z-[calc(100_-_var(--toast-index,0))] box-border flex h-(--toast-height) select-none items-center gap-3 overflow-hidden px-4 py-3 text-sm text-popover-foreground",
-  "rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover shadow-lg [--ok-edge:var(--border-strong,var(--border))]",
+  // Flat: no edge, set off by its shadow. In the dark, where a shadow barely shows, the fill is a
+  // step off the cards it may cover. More contrast and forced colors get an edge back.
+  "rounded-(--ok-radius-surface) bg-popover shadow-lg dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_7%)]",
+  "contrast-more:border contrast-more:border-(--border-strong,var(--border)) forced-colors:border",
+  // The toasts behind in a closed stack are told apart by their fill, not by a line.
+  "not-data-front:not-data-expanded:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] dark:not-data-front:not-data-expanded:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_14%)]",
   "group-data-[variant=tinted]/toast-region:bg-[color-mix(in_oklab,var(--ok-toast-tone)_8%,var(--popover))]",
   "[--ok-toast-tone:var(--muted-foreground)] data-[type=success]:[--ok-toast-tone:var(--success)] data-[type=warning]:[--ok-toast-tone:var(--warning)] data-[type=info]:[--ok-toast-tone:var(--info)] data-[type=error]:[--ok-toast-tone:var(--destructive)]",
   "group-data-[side=bottom]/toast-region:bottom-0 group-data-[side=bottom]/toast-region:origin-bottom group-data-[side=top]/toast-region:top-0 group-data-[side=top]/toast-region:origin-top",
@@ -155,12 +159,11 @@ function hidden(state: ToastState) {
  * be. Its parts are `ToastTitle`, `ToastDescription`, `ToastAction` and `ToastClose`.
  */
 function Toast({ className, render, ...props }: ToastProps) {
-  const { depth } = useFieldLook({});
   return (
     <ToastPrimitive
       {...props}
       render={render ?? ((element, state) => <li {...element} inert={hidden(state)} />)}
-      className={cn(TOAST, depth && "inset-shadow-lit-bordered", className)}
+      className={cn(TOAST, className)}
     />
   );
 }

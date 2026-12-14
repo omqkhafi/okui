@@ -27,7 +27,7 @@ export default function SoundsSettingsExample() {
           onValueChange={(next) => setVolume(Array.isArray(next) ? (next[0] ?? 0) : next)}
           disabled={!enabled}
         />
-        <Button variant="outline">جرّب ضغطة</Button>
+        <Button variant="secondary">جرّب ضغطة</Button>
       </div>
     </SoundProvider>
   );

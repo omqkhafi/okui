@@ -102,7 +102,7 @@ const THUMB = [
   "transition-[scale,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   "has-focus-visible:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] has-focus-visible:[outline-offset:var(--ok-ring-offset)]",
   "not-data-disabled:not-data-readonly:data-dragging:scale-110",
-  "in-data-invalid:border-destructive in-data-invalid:[--ok-ring-color:var(--destructive)]",
+  "in-data-invalid:border-destructive in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%]",
 ].join(" ");
 
 // The thumb with depth: it rests lit and lifted, and rises as it is pointed at and dragged.

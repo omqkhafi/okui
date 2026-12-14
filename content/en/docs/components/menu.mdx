@@ -35,7 +35,7 @@ import { Button } from "@/components/okui/button";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu";
 
 <Menu onAction={(value) => run(value)}>
-  <MenuTrigger render={<Button variant="outline" />}>Actions</MenuTrigger>
+  <MenuTrigger render={<Button variant="secondary" />}>Actions</MenuTrigger>
   <MenuContent>
     <MenuItem value="rename">Rename</MenuItem>
     <MenuItem value="duplicate">Duplicate</MenuItem>
@@ -62,7 +62,7 @@ Menu is built on the UI SDK Menu and Menubar. The trigger is any element you giv
 | `onValueChange`        | `(value, details) => void`            | none        | Runs when any radio group changes, with its name in `details.group`.                                             |
 | `items`                | `MenuData`                            | none        | The menu as data: actions, groups, checkboxes, radio groups and submenus. Its shortcuts work while it is closed. |
 | `itemShortcuts`        | `boolean`                             | `true`      | Whether a data menu runs its items' shortcuts while closed.                                                      |
-| `variant`              | `"outline" \| "soft" \| "bare"`       | `"outline"` | The look of the popup, the same three as a field. A `FieldLookProvider` sets it for a whole tree.                |
+| `variant`              | `"outline" \| "soft" \| "bare"`       | `"soft"`    | The look of the popup, the same three as a field. A `FieldLookProvider` sets it for a whole tree.                |
 | `presentation`         | `"popover" \| "sheet" \| "auto"`      | `"auto"`    | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens. A context menu never does.    |
 | `modal`                | `"pointer" \| boolean`                | `"pointer"` | `"pointer"` only closes on a press outside, `true` also makes the page inert, `false` lets the press through.    |
 | `loop`                 | `boolean`                             | `true`      | Whether the arrow keys wrap from the last item to the first.                                                     |
@@ -340,7 +340,7 @@ A `Menubar` is a row of menus like the one of a desktop application. It is the s
 | `loop`        | `boolean`                       | `true`         | Whether the arrow keys wrap from the last menu to the first.                                 |
 | `disabled`    | `boolean`                       | `false`        | Stops every menu from opening. The triggers stay focusable with `aria-disabled`.             |
 | `modal`       | `"pointer" \| boolean`          | `"pointer"`    | The `modal` setting of every menu in the bar that has none of its own. The bar stays usable. |
-| `variant`     | `"outline" \| "soft" \| "bare"` | `"outline"`    | The look of the bar, passed on to its menus.                                                 |
+| `variant`     | `"outline" \| "soft" \| "bare"` | `"soft"`       | The look of the bar, passed on to its menus.                                                 |
 | `controller`  | `MenubarController`             | none           | Focuses the bar and closes its open menu from anywhere.                                      |
 
 </PropsTable>
@@ -418,7 +418,7 @@ A link has a title and, in a `data-slot="hint"` element, a hint under it. A pane
 | `openOnHover`          | `boolean`                       | `true`            | `false` makes a click-only menu. A press, the keyboard and touch always open.                                                                                                                        |
 | `closeOnSelect`        | `boolean`                       | `true`            | Whether pressing a link closes the menu. A link's own `closeOnSelect` wins.                                                                                                                          |
 | `orientation`          | `"horizontal" \| "vertical"`    | `"horizontal"`    | Which arrow keys move between the items, and the side the panels open on: below a bar, beside a sidebar.                                                                                             |
-| `variant`              | `"outline" \| "soft" \| "bare"` | `"outline"`       | The look of the panels, as the popup of a Menu has.                                                                                                                                                  |
+| `variant`              | `"outline" \| "soft" \| "bare"` | `"soft"`          | The look of the panels, as the popup of a Menu has.                                                                                                                                                  |
 | `viewport`             | `boolean \| placement`          | `true`            | One viewport for every panel. `false` gives each its own popup. An object sets its `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding` and `anchor`. A nested menu has none by default. |
 | `indicator`            | `boolean \| { followHover }`    | `false`           | A line under the open trigger or the current link. `followHover` also follows the pointer.                                                                                                           |
 | `glide`                | `boolean`                       | `true`            | One highlight that glides between the links of a panel as the pointer or the keyboard moves, and fades out when it leaves. `false` gives each link a plain background.                               |

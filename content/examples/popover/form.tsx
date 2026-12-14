@@ -24,7 +24,7 @@ export default function PopoverFormExample() {
   const [open, setOpen] = React.useState(false);
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger render={<Button variant="outline" />}>Edit profile</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>Edit profile</PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>Edit profile</PopoverTitle>
@@ -43,7 +43,7 @@ export default function PopoverFormExample() {
             <Input fullWidth required defaultValue="Hollis Grant" />
           </Field>
           <PopoverFooter>
-            <PopoverClose render={<Button variant="outline" size="sm" />}>Cancel</PopoverClose>
+            <PopoverClose render={<Button variant="secondary" size="sm" />}>Cancel</PopoverClose>
             <Button type="submit" size="sm">
               Save
             </Button>

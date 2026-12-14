@@ -17,7 +17,7 @@ import {
 export default function PopoverSheetAutoExample() {
   return (
     <Popover presentation="auto">
-      <PopoverTrigger render={<Button variant="outline" />}>المرشحات</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>المرشحات</PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>المرشحات</PopoverTitle>

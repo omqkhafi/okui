@@ -1,10 +1,10 @@
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 
-// One card in each of the three looks. `outline` is the edge and is flat, `soft` has no edge and has
-// depth, a shadow (md) that stands in for the edge, and `bare` has neither fill, edge nor shadow.
+// The three kinds of card. None has an edge: `soft` has a shadow (md) that stands in for it,
+// `muted` is a quieter fill, and `bare` has neither.
 const LOOKS = [
-  { variant: "outline", title: "Outline", text: "An edge, flat by itself." },
-  { variant: "soft", title: "Soft", text: "No edge: the shadow draws the card." },
+  { variant: "soft", title: "Soft", text: "A fill set off by a shadow." },
+  { variant: "muted", title: "Muted", text: "A quieter fill, no shadow." },
   { variant: "bare", title: "Bare", text: "Nothing but the content." },
 ] as const;
 

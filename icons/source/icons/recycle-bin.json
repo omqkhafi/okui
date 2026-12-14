@@ -4,38 +4,51 @@
   "subcategory": "nature-environment",
   "tags": { "en": ["recycle", "bin"], "ar": ["إعادة تدوير", "سلة مهملات"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4 7h16M9.500 7V4.500h5V7", "role": "out" },
-          {
-            "d": "M5.5 7L18.5 7L17.37 19.63A1.5 1.5 0 0 1 15.88 21L8.12 21A1.5 1.5 0 0 1 6.63 19.63Z",
-            "role": "shape"
-          },
-          { "d": "M12 11.250l2.750 4.750h-5.500Z", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4 7h16M9.500 7V4.500h5V7", "role": "out" },
-          {
-            "d": "M5.5 7L18.5 7L17.3 20.39A0.68 0.68 0 0 1 16.63 21L7.37 21A0.68 0.68 0 0 1 6.7 20.39Z",
-            "role": "shape"
-          },
-          { "d": "M12 11.250l2.750 4.750h-5.500Z", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4 7h16M9.500 7V4.500h5V7", "role": "out" },
-          { "d": "M5.5 7L18.5 7L17.25 21L6.75 21Z", "role": "shape" },
-          { "d": "M12 11.250l2.750 4.750h-5.500Z", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 6.5h18",
+          "role": "out"
+        },
+        {
+          "d": "M9 6.5v-3h6v3",
+          "role": "out"
+        },
+        {
+          "d": "M5 6.5l.8 12.2a3 3 0 0 0 3 2.8h6.4a3 3 0 0 0 3-2.8L19 6.5",
+          "role": "shape",
+          "duo": true,
+          "solid": "M5 6.5l.8 12.2a3 3 0 0 0 3 2.8h6.4a3 3 0 0 0 3-2.8L19 6.5Z"
+        },
+        {
+          "d": "M12 10.5l2.5 4.5h-5Z",
+          "role": "hole",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 6.5L21 6.5",
+          "role": "out"
+        },
+        {
+          "d": "M9 6.5L9 3.5L15 3.5L15 6.5",
+          "role": "out"
+        },
+        {
+          "d": "M5 6.5L6 21.5L18 21.5L19 6.5",
+          "role": "shape",
+          "duo": true,
+          "solid": "M5 6.5l1 15h12l1-15Z"
+        },
+        {
+          "d": "M12 10.5L14.5 15L9.5 15L12 10.5Z",
+          "role": "hole",
+          "sec": true
+        }
+      ]
+    }
   }
 }

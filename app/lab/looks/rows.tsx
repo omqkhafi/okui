@@ -381,7 +381,7 @@ export const ROWS: Row[] = [
     file: `${C}/popover.tsx`,
     render: () => (
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Open</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Open</PopoverTrigger>
         <PopoverContent>
           <PopoverTitle>Popover</PopoverTitle>
         </PopoverContent>
@@ -399,7 +399,7 @@ export const ROWS: Row[] = [
     file: `${C}/menu.tsx`,
     render: () => (
       <Menu>
-        <MenuTrigger render={<Button variant="outline" />}>Open</MenuTrigger>
+        <MenuTrigger render={<Button variant="secondary" />}>Open</MenuTrigger>
         <MenuContent>
           <MenuItem value="rename">Rename</MenuItem>
           <MenuItem value="archive">Archive</MenuItem>
@@ -459,7 +459,7 @@ export const ROWS: Row[] = [
     file: `${C}/dialog.tsx`,
     render: () => (
       <Dialog>
-        <DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>
+        <DialogTrigger render={<Button variant="secondary" />}>Open</DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Dialog</DialogTitle>
@@ -471,13 +471,11 @@ export const ROWS: Row[] = [
   },
 
   // Action.
-  ...(["outline", "default", "secondary", "ghost", "destructive"] as const).flatMap((variant) =>
+  ...(["default", "destructive", "secondary", "ghost"] as const).flatMap((variant) =>
     eachSize(
       (size) => ({
         ...ACTION,
         ...sized(size),
-        role: variant === "outline" ? "interactive" : undefined,
-        softFill: variant === "outline" ? "--muted" : undefined,
         component: "button",
         variant,
         file: `${C}/button.tsx`,
@@ -487,14 +485,13 @@ export const ROWS: Row[] = [
           </Button>
         ),
       }),
-      variant === "outline" ? SIZES : ["default"],
+      variant === "secondary" ? SIZES : ["default"],
     ),
   ),
-  ...(["default", "outline", "soft", "solid"] as const).flatMap((variant) =>
+  ...(["default", "soft", "solid"] as const).flatMap((variant) =>
     (["sm", "default", "lg"] as const).map((size): Row => ({
       ...ACTION,
       ...sized(size),
-      role: variant === "outline" ? "interactive" : undefined,
       component: "toggle",
       variant,
       file: `${C}/toggle.tsx`,
@@ -532,18 +529,18 @@ export const ROWS: Row[] = [
       </Segmented>
     ),
   })),
-  ...(["ghost", "outline", "secondary"] as const).flatMap((variant) =>
+  ...(["soft", "bare"] as const).flatMap((surface) =>
     (["sm", "default", "lg"] as const).map((size): Row => ({
       group: "action",
       role: "container",
       radius: "--ok-radius-surface",
       softFill: "--secondary",
       component: "toolbar",
-      variant,
+      variant: surface,
       size,
       file: `${C}/toolbar.tsx`,
       render: () => (
-        <Toolbar aria-label="Tools" variant={variant} size={size}>
+        <Toolbar aria-label="Tools" surface={surface} size={size}>
           <ToolbarButton>One</ToolbarButton>
           <ToolbarButton>Two</ToolbarButton>
         </Toolbar>
@@ -675,7 +672,7 @@ export const ROWS: Row[] = [
     file: `${C}/tooltip.tsx`,
     render: () => (
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline" />}>Hover</TooltipTrigger>
+        <TooltipTrigger render={<Button variant="secondary" />}>Hover</TooltipTrigger>
         <TooltipContent>Tip</TooltipContent>
       </Tooltip>
     ),

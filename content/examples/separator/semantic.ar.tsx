@@ -13,7 +13,7 @@ export default function SeparatorSemanticExample() {
           <span>أو</span>
           <Separator />
         </div>
-        <Button variant="outline">أرسل لي رابطًا بالبريد</Button>
+        <Button variant="secondary">أرسل لي رابطًا بالبريد</Button>
       </div>
       <section aria-label="الخطة">
         <p className="font-medium">الخطة</p>

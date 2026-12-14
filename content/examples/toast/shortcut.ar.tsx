@@ -11,7 +11,7 @@ export default function ToastShortcutExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast("أُرسلت الرسالة", {
             action: { label: "تراجع", onAction: () => toast.info("سُحبت الرسالة") },

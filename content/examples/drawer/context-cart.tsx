@@ -31,7 +31,7 @@ export default function DrawerContextCartExample() {
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
   return (
     <Drawer side="end">
-      <DrawerTrigger render={<Button variant="outline" />}>Cart ({count})</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>Cart ({count})</DrawerTrigger>
       <DrawerContent showClose size="lg">
         <DrawerHeader>
           <DrawerTitle>Your cart</DrawerTitle>

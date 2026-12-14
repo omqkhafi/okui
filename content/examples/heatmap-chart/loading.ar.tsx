@@ -26,7 +26,7 @@ export default function HeatmapChartLoadingExample() {
   const [loading, setLoading] = React.useState(true);
   return (
     <div className="flex w-full flex-col items-start gap-4">
-      <Button onClick={() => setLoading((was) => !was)} variant="outline">
+      <Button onClick={() => setLoading((was) => !was)} variant="secondary">
         {loading ? "اعرض البيانات" : "حمّل من جديد"}
       </Button>
       <HeatmapChart

@@ -6,7 +6,7 @@ import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/compone
 export default function PopoverDisabledExample() {
   return (
     <Popover>
-      <PopoverTrigger disabled focusableWhenDisabled render={<Button variant="outline" />}>
+      <PopoverTrigger disabled focusableWhenDisabled render={<Button variant="secondary" />}>
         Team settings
       </PopoverTrigger>
       <PopoverContent>

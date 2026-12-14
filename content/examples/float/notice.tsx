@@ -13,7 +13,7 @@ export default function FloatNoticeExample() {
     <div className="relative h-72 w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <div className="flex items-center justify-between gap-3 p-4">
         <div className="h-3 w-1/3 rounded-full bg-muted" />
-        <Button size="sm" variant="outline" disabled={open} onClick={() => setOpen(true)}>
+        <Button size="sm" variant="secondary" disabled={open} onClick={() => setOpen(true)}>
           Show notice
         </Button>
       </div>

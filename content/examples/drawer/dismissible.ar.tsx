@@ -39,7 +39,7 @@ export default function DrawerDismissibleExample() {
         setAsking(true);
       }}
     >
-      <DrawerTrigger render={<Button variant="outline" />}>كتابة منشور</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>كتابة منشور</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>كتابة منشور</DrawerTitle>
@@ -60,7 +60,7 @@ export default function DrawerDismissibleExample() {
           {asking ? (
             <DrawerClose render={<Button variant="destructive" />}>تجاهل</DrawerClose>
           ) : (
-            <DrawerClose render={<Button variant="outline" />}>إلغاء</DrawerClose>
+            <DrawerClose render={<Button variant="secondary" />}>إلغاء</DrawerClose>
           )}
           <DrawerClose render={<Button />} value="post" disabled={note === ""}>
             نشر
