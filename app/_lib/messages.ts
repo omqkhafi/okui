@@ -44,12 +44,6 @@ const en = {
   lightTheme: "Light theme",
   siteTools: "Site tools",
   repository: "Repository",
-  licence: "Licensed under Apache-2.0",
-  footerNav: "Footer",
-  footerProject: "Project",
-  footerLead:
-    "Finished components for the OK family, with motion, themes and every direction built in. A shadcn registry you install as source.",
-  footerLinks: "Links",
   // Search
   search: "Search",
   searchPlaceholder: "Search pages and headings",
@@ -209,9 +203,11 @@ const en = {
     "Motion, keyboard and focus, themes with guaranteed contrast and every writing direction are already built in. One shadcn command copies a component into your project, with nothing to install from npm.",
   studio: {
     label: "Live components",
-    install: "Install command",
+    turn: "One wall, both directions. Turn it.",
+    language: "Language of the wall",
+    copy: "Copy the install command for these components",
+    copied: "Copied",
   },
-  componentsRow: "Components in the registry",
   // Not found
   notFoundTitle: "Page not found",
   notFoundBody:
@@ -443,12 +439,6 @@ const ar: SiteMessages = {
   lightTheme: "السمة الفاتحة",
   siteTools: "أدوات الموقع",
   repository: "المستودع",
-  licence: "مرخّص بموجب Apache-2.0",
-  footerNav: "التذييل",
-  footerProject: "المشروع",
-  footerLead:
-    "مكوّنات مكتملة التفاصيل لعائلة OK، بالحركة والسمات وكل الاتجاهات. سجل shadcn تثبّته كشيفرة مصدرية.",
-  footerLinks: "روابط",
   search: "بحث",
   searchPlaceholder: "ابحث في الصفحات والعناوين",
   searchLabel: "البحث في التوثيق",
@@ -594,9 +584,11 @@ const ar: SiteMessages = {
     "الحركة، ولوحة المفاتيح والتركيز، وسمات بتباين مضمون، وكل اتجاهات الكتابة: كلها مبنية مسبقًا. أمر واحد من shadcn ينسخ المكوّن إلى مشروعك، ولا شيء يُثبَّت من npm.",
   studio: {
     label: "مكوّنات حية",
-    install: "أمر التثبيت",
+    turn: "جدار واحد، باتجاهين. اقلبه.",
+    language: "لغة الجدار",
+    copy: "انسخ أمر تثبيت هذه المكوّنات",
+    copied: "نُسخ",
   },
-  componentsRow: "مكوّنات السجل",
   notFoundTitle: "الصفحة غير موجودة",
   notFoundBody: "هذه الصفحة غير موجودة، أو لم تُكتب بعد. ابحث عنها، أو ابدأ من إحدى هذه الصفحات.",
   backHome: "الصفحة الرئيسية",

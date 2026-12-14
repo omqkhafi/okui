@@ -13,30 +13,43 @@ import { JsonLd } from "../json-ld";
 import { BUTTON_OUTLINE, BUTTON_PRIMARY } from "../control";
 import { SiteFrame } from "../layout/site-frame";
 import { PlannedList } from "../mdx/page-lists";
-import { PageContent } from "../mdx/page-content";
-import { LazyExample } from "../mdx/lazy-example";
-import { LazyMarquee, LazyMarqueeGroup } from "./band-lazy";
-import type { WallCell } from "./studio";
-import { LazyInstallLine, LazyWall } from "./studio-lazy";
+import { LazyWall } from "./wall-lazy";
 import { HeroGlow } from "./hero-glow";
 import { HomeLook } from "./home-look";
+import type { WallTile } from "./wall/wall";
 import { WorksWith } from "./works-with";
 
-// The examples on the wall, in order, each with the page it comes from, how many of the twelve
-// columns it takes and whether it is two rows tall. They are the files the docs run.
-const WALL: [name: string, path: string, span: WallCell["span"], tall?: boolean][] = [
-  ["heatmap-chart/calendar", "/docs/components/heatmap-chart", 8],
-  ["calendar/basic", "/docs/components/calendar", 4, true],
-  ["confirm-button/overview", "/docs/components/button/confirm", 4],
-  ["slider/overview-wave", "/docs/components/slider", 4],
-  ["button/stateful-overview", "/docs/components/button/stateful", 3],
-  ["rating/overview", "/docs/components/rating", 3],
-  ["countdown/overview", "/docs/components/countdown", 3],
-  ["avatar/group-expand", "/docs/components/avatar", 3],
-  ["color-picker/overview", "/docs/components/color-picker", 4],
-  ["signature-pad/overview", "/docs/components/signature-pad", 4],
-  ["morph-select/people", "/docs/components/select/morph-select", 4],
-];
+// The scenes of the wall, in order: how many of the twelve columns each takes, the registry items
+// it is built from, and the pages named under it.
+const WALL: [scene: WallTile["scene"], span: WallTile["span"], items: string[], pages: string[]][] =
+  [
+    [
+      "composer",
+      7,
+      ["beam", "wave", "textarea", "segmented", "button", "badge", "card", "kbd", "loader"],
+      ["beam", "wave", "textarea", "kbd"],
+    ],
+    ["revenue", 5, ["area-chart", "badge", "segmented", "card"], ["area-chart", "badge"]],
+    [
+      "transfer",
+      5,
+      ["slide-button", "input", "avatar", "segmented", "beam"],
+      ["button/slide", "input/number", "avatar"],
+    ],
+    ["booking", 4, ["slot-picker", "wave", "avatar", "button"], ["slot-picker", "wave"]],
+    ["release", 4, ["timeline", "hold-button", "beam", "card"], ["timeline", "button/hold"]],
+    ["commands", 4, ["command", "kbd", "card"], ["command", "kbd"]],
+    ["storage", 4, ["gauge-chart", "button", "card"], ["gauge-chart"]],
+    ["verify", 4, ["input", "button", "card"], ["input/code"]],
+    [
+      "preferences",
+      4,
+      ["switch", "slider", "segmented", "field"],
+      ["switch", "slider", "segmented"],
+    ],
+  ];
+
+const WALL_LANGS = ["en", "ar"] as const;
 
 export function HomePage({ page }: { page: Page }) {
   const { locale } = page;
@@ -45,22 +58,15 @@ export function HomePage({ page }: { page: Page }) {
   const components = getPages(locale).filter(
     (entry) => entry.kind === "component" && !entry.parent,
   );
-  const half = Math.ceil(components.length / 2);
-  const rows = [components.slice(0, half), components.slice(half)];
-  const cells: WallCell[] = WALL.flatMap(([name, path, span, tall]) => {
-    const entry = getPageByPath(locale, path);
-    return entry
-      ? [
-          {
-            name,
-            span,
-            tall,
-            title: entry.title,
-            href: localePath(locale, path),
-            example: <LazyExample name={name} locale={locale} />,
-          },
-        ]
-      : [];
+  // The wall turns between the languages, so each tile takes its links in both.
+  const tiles: WallTile[] = WALL.map(([scene, span, items, pages]) => {
+    const parts = (lang: (typeof WALL_LANGS)[number]) =>
+      pages.flatMap((page) => {
+        const path = `/docs/components/${page}`;
+        const entry = getPageByPath(lang, path);
+        return entry ? [{ title: entry.title, href: localePath(lang, path) }] : [];
+      });
+    return { scene, span, items, parts: { en: parts("en"), ar: parts("ar") } };
   });
   return (
     <HomeLook>
@@ -94,24 +100,7 @@ export function HomePage({ page }: { page: Page }) {
             </div>
           </div>
           <WorksWith label={m.worksWith} />
-          <LazyWall locale={locale} cells={cells} />
-          <div className="home-band" role="region" aria-label={m.componentsRow}>
-            <LazyMarqueeGroup gap="0.625rem">
-              {rows.map((row, index) => (
-                <LazyMarquee key={index} label={`${m.componentsRow} ${index + 1}`} speed={32} fade>
-                  {row.map((entry) => (
-                    <Link
-                      key={entry.path}
-                      href={localePath(locale, entry.path)}
-                      className="home-chip ok-focus-ring"
-                    >
-                      {entry.title}
-                    </Link>
-                  ))}
-                </LazyMarquee>
-              ))}
-            </LazyMarqueeGroup>
-          </div>
+          <LazyWall locale={locale} tiles={tiles} />
         </section>
 
         {PLANNED.length > 0 ? (
@@ -123,23 +112,6 @@ export function HomePage({ page }: { page: Page }) {
             <PlannedList locale={locale} />
           </section>
         ) : null}
-
-        {/* The page's own text closes it: its heading and paragraph, then the command and the
-            two ways on. */}
-        <section className="home-section home-prose" aria-label={page.title}>
-          <div className="prose ok-text">
-            <PageContent page={page} />
-          </div>
-          <LazyInstallLine locale={locale} />
-          <div className="hero-actions">
-            <Link href={localePath(locale, "/docs/installation")} className={BUTTON_PRIMARY}>
-              {m.readInstallation}
-            </Link>
-            <Link href={localePath(locale, "/docs/components")} className={BUTTON_OUTLINE}>
-              {m.browseComponents}
-            </Link>
-          </div>
-        </section>
       </SiteFrame>
     </HomeLook>
   );

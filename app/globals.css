@@ -489,74 +489,6 @@
     border-block-start: 1px solid var(--border);
     overflow: hidden;
   }
-  .site-footer-bar {
-    display: grid;
-    gap: 2.5rem 3rem;
-    max-inline-size: var(--site-max);
-    margin-inline: auto;
-    padding: clamp(2.5rem, 6vw, 4rem) var(--site-gutter) 0;
-    font-size: 0.875rem;
-    color: var(--muted-foreground);
-  }
-  @media (min-width: 48rem) {
-    .site-footer-bar {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    }
-  }
-  .site-footer-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    max-inline-size: 26rem;
-  }
-  .site-footer-logo {
-    display: inline-flex;
-    border-radius: 0.375rem;
-    color: var(--foreground);
-  }
-  .site-footer-logo svg {
-    block-size: 1.125rem;
-    inline-size: auto;
-    aspect-ratio: 304 / 72;
-  }
-  .site-footer-brand p {
-    line-height: 1.7;
-    text-wrap: pretty;
-  }
-  .site-footer-nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-  }
-  .site-footer-title {
-    margin-block-end: 0.875rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--foreground);
-  }
-  .site-footer-title:lang(ar) {
-    font-size: 0.8125rem;
-    letter-spacing: 0;
-  }
-  .site-footer-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.625rem;
-  }
-  .site-footer-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 0.25rem;
-    transition: color var(--ok-dur-hover) var(--ok-ease-out);
-  }
-  .site-footer-link:hover {
-    color: var(--foreground);
-  }
   /* The wordmark closes the page: as wide as the footer, sunk below its edge and fading into it. */
   .site-footer-mark {
     display: block;
@@ -2911,19 +2843,18 @@
     gap: 0.5rem;
     padding-block: 0.25rem;
     padding-inline: 0.25rem 0.75rem;
-    border: 1px solid var(--border);
     /* The corner outside is the chip's corner plus the gap around it, so the two stay concentric. */
     border-radius: calc(var(--ok-radius-badge) + 0.25rem);
-    background: color-mix(in oklab, var(--card) 80%, transparent);
+    background: color-mix(in oklab, var(--muted) 70%, transparent);
     backdrop-filter: blur(8px);
     font-size: 0.8125rem;
     color: var(--muted-foreground);
     transition:
       color var(--ok-dur-hover) var(--ok-ease-out),
-      border-color var(--ok-dur-hover) var(--ok-ease-out);
+      background-color var(--ok-dur-hover) var(--ok-ease-out);
   }
   .hero-badge:hover {
-    border-color: var(--border-strong);
+    background: var(--muted);
     color: var(--foreground);
   }
   .hero-badge svg {
@@ -3044,108 +2975,165 @@
   }
 
   /* ---------- Home: the wall ---------- */
-  /* Real components on the page's own surface, in twelve columns on a wide screen. */
-  .wall {
-    display: grid;
-    gap: 0.75rem;
+  /* Scenes of a product on trays: the tray is a step of fill, what floats on it is the lightest
+     layer, and there is no line anywhere. Twelve columns on a wide screen. */
+  .showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
     inline-size: min(100%, var(--site-max));
+  }
+  .showcase-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.25rem;
+    font-size: clamp(1rem, 2vw, 1.1875rem);
+    font-weight: 650;
+  }
+  .wall {
+    --tray: color-mix(in oklab, var(--muted) 62%, var(--background));
+    display: grid;
+    gap: 0.875rem;
+    inline-size: 100%;
     text-align: start;
   }
-  @media (min-width: 40rem) {
+  /* In the dark the tray is a well a little under the page, so a surface on it still floats. */
+  .dark .wall {
+    --tray: oklch(from var(--background) calc(l - 0.028) c h);
+  }
+  @media (min-width: 44rem) {
     .wall {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .wall-cell[data-span="8"] {
+    .tile[data-span="7"] {
       grid-column: span 2;
     }
   }
   @media (min-width: 72rem) {
     .wall {
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      grid-auto-flow: dense;
     }
-    .wall-cell {
+    .tile {
       grid-column: span 4;
     }
-    .wall-cell[data-span="3"] {
-      grid-column: span 3;
+    .tile[data-span="5"] {
+      grid-column: span 5;
     }
-    .wall-cell[data-span="8"] {
-      grid-column: span 8;
-    }
-    .wall-cell[data-tall] {
+    .tile[data-span="7"] {
+      grid-column: span 7;
       grid-row: span 2;
     }
   }
-  .wall-cell {
-    position: relative;
+  .tile {
     display: flex;
     flex-direction: column;
     min-inline-size: 0;
-    border: 1px solid var(--border);
-    border-radius: calc(var(--ok-radius-surface) * 2);
-    background: var(--card);
+    padding: 0.5rem;
+    border-radius: calc(var(--ok-radius-surface) * 2.25);
+    background: var(--tray);
     animation: wall-rise 0.6s var(--ok-ease-out) backwards;
     animation-delay: calc(var(--i) * 45ms);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
   }
-  /* In the dark theme the card color is close to the tint of a soft field, so the cell sits a
-     step under it and a tinted track stays visible on it. */
-  .dark .wall-cell {
-    background: color-mix(in oklab, var(--card) 45%, var(--background));
-  }
-  /* The surface follows the field look: an outline draws its edge, soft has none, and bare is a
-     tint with neither edge nor shadow. Depth lifts the cell on a shadow. */
-  .site-look[data-look-variant="soft"] .wall-cell {
-    border-color: transparent;
-  }
-  .site-look[data-look-depth] .wall-cell {
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.06),
-      0 12px 32px -14px rgb(0 0 0 / 0.2);
-  }
-  .dark .site-look[data-look-depth] .wall-cell {
-    box-shadow:
-      var(--ok-lit),
-      0 1px 2px rgb(0 0 0 / 0.4),
-      0 18px 36px -16px rgb(0 0 0 / 0.9);
-  }
-  .site-look[data-look-variant="bare"] .wall-cell {
-    border-color: transparent;
-    background: color-mix(in oklab, var(--muted) 45%, transparent);
-    box-shadow: none;
-  }
-  /* A column of the cell's width, not of the example's, so an example with a width of its own
-     shrinks on a narrow phone. */
-  .wall-stage {
-    position: relative;
+  /* A column of the tray's width, not of the scene's, so a scene shrinks on a narrow phone. */
+  .tile-stage {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    place-items: center;
     flex: 1;
-    min-block-size: 12rem;
-    padding: 2rem 1.25rem 1rem;
-  }
-  .wall-name {
-    position: relative;
-    display: inline-flex;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    align-self: flex-start;
-    gap: 0.375rem;
-    margin: 0 0.75rem 0.75rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: var(--ok-radius-control-sm);
+    justify-items: center;
+    padding: clamp(0.5rem, 2vw, 1.5rem) clamp(0.25rem, 1.5vw, 1rem);
+  }
+  .tile-stage > * {
+    inline-size: 100%;
+    max-inline-size: 27rem;
+  }
+  .tile[data-span="7"] .tile-stage > * {
+    block-size: 100%;
+    max-inline-size: 38rem;
+  }
+  .tile-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-inline: 0.25rem;
     font-size: 0.8125rem;
     color: var(--muted-foreground);
   }
-  .wall-name:hover {
+  .tile-parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem;
+  }
+  .tile-part,
+  .tile-copy {
+    display: inline-flex;
+    align-items: center;
+    block-size: 2rem;
+    border-radius: var(--ok-radius-control-sm);
+    color: var(--muted-foreground);
+    transition:
+      color var(--ok-dur-hover) var(--ok-ease-out),
+      background-color var(--ok-dur-hover) var(--ok-ease-out);
+  }
+  .tile-part {
+    padding-inline: 0.625rem;
+  }
+  .tile-copy {
+    flex: none;
+    justify-content: center;
+    inline-size: 2rem;
+    cursor: pointer;
+  }
+  .tile-part:hover,
+  .tile-copy:hover {
+    background: color-mix(in oklab, var(--foreground) 6%, transparent);
     color: var(--foreground);
   }
-  .wall-name svg {
-    transition: translate var(--ok-dur-hover) var(--ok-ease-out);
+  /* The composer: the answer's lines arrive one after another, and its field is a surface of its
+     own for the light to run in. */
+  .scene-line {
+    display: flex;
+    gap: 0.625rem;
+    animation: wall-rise 0.45s var(--ok-ease-out) backwards;
+    animation-delay: calc(var(--at) * 140ms);
   }
-  .wall-name:dir(rtl) svg {
-    scale: -1 1;
+  /* Six boxes, and three people, have to fit the narrowest tile. The utilities of the components
+     sit in a later layer, hence !important. */
+  .scene-code,
+  .scene-people {
+    container-type: inline-size;
+  }
+  @container (max-width: 17.5rem) {
+    .scene-code [data-slot="otp-input-slot"] {
+      inline-size: 1.875rem !important;
+    }
+    .scene-code [data-slot="otp-input-group"] {
+      gap: 0.25rem !important;
+    }
+    .scene-people [data-slot="avatar"] {
+      display: none !important;
+    }
+  }
+  .scene-compose {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-radius: var(--ok-radius-surface);
+    background: color-mix(in oklab, var(--muted) 55%, transparent);
+  }
+  /* While the wall turns, each tile is its own layer and travels to its mirrored place. */
+  html[data-wall-turn] .tile {
+    view-transition-name: var(--vt);
+  }
+  html[data-wall-turn]::view-transition-group(*) {
+    animation-duration: 0.7s;
+    animation-timing-function: var(--ok-ease-out);
   }
   @keyframes wall-rise {
     from {
@@ -3154,96 +3142,7 @@
     }
   }
 
-  /* ---------- Home: the closing block ---------- */
-  /* The page's own heading and paragraph, centered, then one line to copy and two ways on. */
-  .home-section.home-prose {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-    max-inline-size: 46rem;
-    text-align: center;
-  }
-  .home-prose .prose > h2 {
-    margin: 0 0 1rem;
-    padding: 0;
-    border: 0;
-    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
-    font-weight: 750;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-  .home-prose .prose > h2:lang(ar) {
-    line-height: 1.4;
-    letter-spacing: 0;
-  }
-  .home-prose .prose > p {
-    margin: 0;
-    color: var(--muted-foreground);
-    text-wrap: pretty;
-  }
-  .install-line {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    max-inline-size: 100%;
-    padding-block: 0.375rem;
-    padding-inline: 1rem 0.375rem;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-surface);
-    background: var(--card);
-    text-align: start;
-  }
-  .install-line code {
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-    font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 0.8125rem;
-  }
-  .install-copy {
-    display: grid;
-    place-items: center;
-    flex: none;
-    inline-size: 2rem;
-    block-size: 2rem;
-    border-radius: var(--ok-radius-control-sm);
-    color: var(--muted-foreground);
-    cursor: pointer;
-  }
-  .install-copy:hover {
-    color: var(--foreground);
-  }
-
   /* ---------- Home: sections ---------- */
-  /* The chips close the wall: the same width as its grid, with no rules around them. */
-  .home-band {
-    inline-size: min(100%, var(--site-max));
-    margin-inline: auto;
-    overflow: hidden;
-  }
-  .home-chip {
-    display: inline-flex;
-    align-items: center;
-    block-size: 2.5rem;
-    padding-inline: 1.125rem;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-badge);
-    background: var(--card);
-    font-size: 0.875rem;
-    font-weight: 500;
-    white-space: nowrap;
-    color: var(--muted-foreground);
-    transition:
-      color var(--ok-dur-hover) var(--ok-ease-out),
-      border-color var(--ok-dur-hover) var(--ok-ease-out),
-      background-color var(--ok-dur-hover) var(--ok-ease-out);
-  }
-  .home-chip:hover {
-    border-color: var(--foreground);
-    background: var(--foreground);
-    color: var(--background);
-  }
   .home-section {
     max-inline-size: var(--site-max);
     margin-inline: auto;

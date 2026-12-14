@@ -70,14 +70,13 @@ function withoutPreviews(html: string): string {
   }
 }
 
-// The headings of the part of the page that comes from its Markdown: the article of a docs page,
-// the prose section of the home page.
+// The headings of the part of the page that comes from its Markdown: the article of a docs page.
+// The home page draws no Markdown text, so its twin has no headings below the title.
 function htmlHeadings(html: string, page: Page): [number, string][] {
-  const stripped = withoutPreviews(html);
-  const region =
-    page.kind === "home"
-      ? /<section class="home-section home-prose"[\s\S]*?<\/section>/.exec(stripped)?.[0]
-      : /<article class="docs-content">[\s\S]*<\/article>/.exec(stripped)?.[0];
+  if (page.kind === "home") return [];
+  const region = /<article class="docs-content">[\s\S]*<\/article>/.exec(
+    withoutPreviews(html),
+  )?.[0];
   expect(region, `${page.locale}${page.path} has its content region`).toBeDefined();
   return [...region!.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map(
     (match): [number, string] => [Number(match[1]), squash(match[2]!)],

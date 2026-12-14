@@ -493,26 +493,25 @@ test.describe("home", () => {
     await expect(page.getByRole("link", { name: "Browse components" }).first()).toBeVisible();
     await expect(page.getByText("Works with")).toBeVisible();
 
-    // The wall runs real examples, each with a link to its page.
+    // The wall runs product pieces built from the components, each with links to their pages.
     const wall = page.getByRole("region", { name: "Live components" });
-    await expect(wall.getByRole("link", { name: "Confirm" })).toHaveAttribute(
+    await expect(wall.getByRole("link", { name: "Timeline" })).toHaveAttribute(
       "href",
-      "/en/docs/components/button/confirm",
+      "/en/docs/components/timeline",
     );
-    await expect(wall.getByRole("button", { name: /Delete project/ })).toBeVisible();
+    await expect(wall.getByRole("button", { name: /Hold to deploy/ })).toBeVisible();
 
-    // The page, header included, sits in the box that wears the theme. The command starts with
-    // one component, and the page closes with its own heading.
-    await expect(page.getByRole("heading", { name: "Start with one component" })).toBeVisible();
+    // The wall turns: the same pieces in Arabic, right to left, without leaving the page.
+    await wall.getByText("العربية").click();
+    await expect(wall.getByRole("button", { name: /اضغط مطولًا للنشر/ })).toBeVisible();
+    await expect(wall.locator(".wall")).toHaveAttribute("dir", "rtl");
+    await expect(page).toHaveURL(/\/en$/);
+
+    // The page, header included, sits in the box that wears the theme, and ends with the wall.
     const look = page.locator(".site-look");
-    const take = page.getByRole("group", { name: "Install command" });
     await expect(look.getByRole("banner")).toBeVisible();
     await expect(look).not.toHaveAttribute("data-ok-colors");
-    await expect(take).toHaveText("bunx --bun shadcn@latest add @okui/button");
     await expect(page.getByRole("group", { name: "Theme of this page" })).toHaveCount(0);
-    await expect(
-      page.getByRole("region", { name: "Components in the registry" }).first(),
-    ).toBeVisible();
 
     await expect(page.getByText("Arabic-first")).toHaveCount(0);
     await expect(page.getByRole("region", { name: "Coming soon" })).toHaveCount(0);
