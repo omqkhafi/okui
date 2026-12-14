@@ -29,21 +29,21 @@ export default function ToolbarNarrowExample() {
   return (
     <div className="flex flex-col items-start gap-4">
       {(["wrap", "scroll"] as const).map((overflow) => (
-        <Toolbar
-          key={overflow}
-          overflow={overflow}
-          aria-label={`التحرير، ${overflow}`}
-          className="w-52"
-        >
-          {actions.map((action, index) => (
-            <Fragment key={action.id}>
-              {index === 2 || index === 4 ? <ToolbarSeparator /> : null}
-              <ToolbarButton icon aria-label={action.label}>
-                <Icon icon={action.icon} />
-              </ToolbarButton>
-            </Fragment>
-          ))}
-        </Toolbar>
+        <div key={overflow} className="flex flex-col items-start gap-1">
+          <code dir="ltr" className="text-xs text-muted-foreground">
+            overflow="{overflow}"
+          </code>
+          <Toolbar overflow={overflow} aria-label={`التحرير، ${overflow}`} className="w-52">
+            {actions.map((action, index) => (
+              <Fragment key={action.id}>
+                {index === 2 || index === 4 ? <ToolbarSeparator /> : null}
+                <ToolbarButton icon aria-label={action.label}>
+                  <Icon icon={action.icon} />
+                </ToolbarButton>
+              </Fragment>
+            ))}
+          </Toolbar>
+        </div>
       ))}
     </div>
   );

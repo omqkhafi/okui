@@ -404,7 +404,6 @@ import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
 import { ConfirmButton } from "${h.alias}components/okui/confirm-button";
 import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "${h.alias}components/okui/toolbar";
-import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button-group";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
 import { FeedbackProvider, useFeedback } from "${h.alias}lib/okui/feedback";
 import { EASE_OUT } from "${h.alias}lib/okui/motion";
@@ -521,13 +520,14 @@ function Probe() {
           <ToolbarToggleItem value="bold">Bold</ToolbarToggleItem>
         </ToolbarToggleGroup>
       </Toolbar>
-      <ExpandingButtonGroup
-        aria-label="Actions"
-        items={[
-          { id: "reply", label: "Reply", icon: <span aria-hidden>R</span> },
-          { id: "archive", label: "Archive", doneLabel: "Archived", icon: <span aria-hidden>A</span> },
-        ]}
-      />
+      <Toolbar aria-label="Actions" expandLabels defaultExpanded="Reply">
+        <ToolbarButton label="Reply">
+          <span aria-hidden>R</span>
+        </ToolbarButton>
+        <ToolbarButton label="Archive" doneLabel="Archived">
+          <span aria-hidden>A</span>
+        </ToolbarButton>
+      </Toolbar>
       <Separator />
       <Skeleton className="h-4 w-24" />
       <Skeleton animation="pulse" className="size-8 rounded-full" />

@@ -39,11 +39,6 @@ export default function Page() {
       names: button.filter((name) => !used.has(name)),
     },
     { id: "float", title: { en: "Float button", ar: "الزر العائم" }, names: names("float-button") },
-    {
-      id: "expanding",
-      title: { en: "Expanding Toolbar", ar: "الشريط المتمدد" },
-      names: names("expanding-button-group"),
-    },
   ];
   return <Review sections={sections} />;
 }

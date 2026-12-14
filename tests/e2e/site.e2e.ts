@@ -245,7 +245,7 @@ test.describe("search", () => {
   test("the button opens it and Escape returns focus to the button", async ({ page }) => {
     await open(page, "/en/docs/components");
     const button = header(page).getByRole("button", { name: "Search", exact: true });
-    // The header's expanding group shows a name only for the button in focus, not a Ctrl K hint.
+    // The header's expanding toolbar shows a name only for the button in focus, not a Ctrl K hint.
     await expect(button).toBeVisible();
     await button.click();
     const dialog = page.getByRole("dialog", { name: "Search the documentation" });

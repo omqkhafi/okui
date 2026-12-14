@@ -1,60 +1,38 @@
 import { Icon } from "@/components/okui/icon";
 import { Toggle } from "@/components/okui/toggle";
+import { BellIcon } from "@/lib/okui/icons/bell";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { StarIcon } from "@/lib/okui/icons/star";
-import { useOutcome } from "@/docs/outcome"; // @outcome
 
-// The heights are the Button's: 28, 32 and 36 px. An icon-only toggle is a square of the same size.
+// The heights are the Button's: 28, 32 and 36 px. An icon-only toggle is a square of the same size and
+// needs a name. A directional icon, such as the chevron, flips in RTL on its own.
 export default function ToggleSizesExample() {
-  const outcome = useOutcome(); // @outcome
   return (
-    <div className="flex flex-col items-start gap-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <Toggle
-          onPressedChange={(value) => outcome(value, "toggle")} // @outcome
-          variant="soft"
-          size="sm"
-        >
-          Small
-        </Toggle>
-        <Toggle
-          onPressedChange={(value) => outcome(value, "toggle 2")} // @outcome
-          variant="soft"
-        >
-          Default
-        </Toggle>
-        <Toggle
-          onPressedChange={(value) => outcome(value, "toggle 3")} // @outcome
-          variant="soft"
-          size="lg"
-        >
-          Large
-        </Toggle>
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <Toggle
-          onPressedChange={(value) => outcome(value, "Small star")} // @outcome
-          variant="soft"
-          size="sm"
-          aria-label="Small star"
-        >
-          <Icon icon={StarIcon} />
-        </Toggle>
-        <Toggle
-          onPressedChange={(value) => outcome(value, "Default star")} // @outcome
-          variant="soft"
-          aria-label="Default star"
-        >
-          <Icon icon={StarIcon} />
-        </Toggle>
-        <Toggle
-          onPressedChange={(value) => outcome(value, "Large star")} // @outcome
-          variant="soft"
-          size="lg"
-          aria-label="Large star"
-        >
-          <Icon icon={StarIcon} />
-        </Toggle>
-      </div>
+    <div className="flex flex-col items-start gap-3">
+      {(
+        [
+          ["sm", "Small star"],
+          ["default", "Default star"],
+          ["lg", "Large star"],
+        ] as const
+      ).map(([size, name]) => (
+        <div key={size} className="flex items-center gap-2">
+          <code dir="ltr" className="w-16 text-xs text-muted-foreground">
+            {size}
+          </code>
+          <Toggle variant="soft" size={size} aria-label={name}>
+            <Icon icon={StarIcon} />
+          </Toggle>
+          <Toggle variant="soft" size={size}>
+            <Icon icon={BellIcon} />
+            Notifications
+          </Toggle>
+          <Toggle variant="soft" size={size}>
+            Next
+            <Icon icon={ChevronRightIcon} />
+          </Toggle>
+        </div>
+      ))}
     </div>
   );
 }

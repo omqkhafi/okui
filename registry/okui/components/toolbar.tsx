@@ -13,6 +13,7 @@ import {
 import * as React from "react";
 
 import { Button, type ButtonProps } from "@/components/okui/button";
+import { Icon } from "@/components/okui/icon";
 import { Input, type InputProps } from "@/components/okui/input";
 import {
   Toggle,
@@ -21,41 +22,75 @@ import {
   type ToggleProps,
 } from "@/components/okui/toggle";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { useMessages } from "@/hooks/okui/use-messages";
+import type { FieldVariant } from "@/hooks/okui/use-field-look";
+import { CheckIcon } from "@/lib/okui/icons/check";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
 // A Toolbar is one tab stop with the arrow keys between its controls: buttons, links, toggles,
 // menu and select triggers, and fields. UI SDK owns the keys, the roving focus and the ARIA; this
-// file is the look, and what the controls inside take from it: a size, a variant and the corner
-// that fits inside the bar. The controls are OKUI's own (Button, Toggle, Input), so a toolbar item
-// is exactly one of them with the navigation added.
+// file is the look, and what the controls inside take from the bar: a size and the corner that fits
+// inside it. The controls are OKUI's own (Button, Toggle, Input), so a toolbar item is exactly one
+// of them with the navigation added.
+//
+// A button or a link with a `label` is an icon that knows its name. In a bar with `expandLabels` the
+// open one shows the name while its neighbors slide aside: the one pointed at or reached with the
+// keyboard, else `defaultExpanded`. The widths are a grid track from 0fr to 1fr and the icon and
+// word swaps are two layers in one cell, so CSS does all of it and the server draws it as it rests.
 
-type ItemVariant = "ghost" | "outline" | "secondary";
 type ToolbarSize = "sm" | "default" | "lg";
+type Surface = "soft" | "bare";
 type Overflow = "wrap" | "scroll" | "visible";
 
-type ToolbarLook = { variant: ItemVariant; size: ToolbarSize };
+type ToolbarLook = { size: ToolbarSize };
 
-const LookContext = React.createContext<ToolbarLook | null>(null);
+type BarState = ToolbarLook & {
+  expands: boolean;
+  /** The value of the item whose label shows. */
+  open: string | null;
+  setActive: (value: string | null) => void;
+  announce: (text: string) => void;
+  /** Records what kind of pointer pressed: a finger has no hover to read a label with. */
+  setTouch: (touch: boolean) => void;
+  isTouch: () => boolean;
+  /** Records where the pointer is, and says where it was: `null` when it has just come in. */
+  trackPointer: (x: number, y: number) => { x: number; y: number } | null;
+};
+
+const BarContext = React.createContext<BarState | null>(null);
 // A toggle in a ToolbarToggleGroup takes its look from the group, which takes it from the bar.
 const InToggleGroup = React.createContext(false);
 
 /**
- * The variant and size of the toolbar around, for a control of your own that should follow them.
- * `null` outside a Toolbar.
+ * The size of the toolbar around, for a control of your own that should follow it. `null` outside a
+ * Toolbar.
  */
 function useToolbarLook(): ToolbarLook | null {
-  return React.useContext(LookContext);
+  return React.useContext(BarContext);
 }
 
-// What the one `variant` of the bar is for each kind of control inside it.
-const TOGGLE_VARIANT = { ghost: "default", outline: "soft", secondary: "soft" } as const;
-const FIELD_LOOK = { ghost: "soft", outline: "outline", secondary: "soft" } as const;
-// A Button and a Toggle have no outline look: in an outline bar they are filled.
-const BUTTON_VARIANT = { ghost: "ghost", outline: "secondary", secondary: "secondary" } as const;
-// A button with only an icon is the square of the same size.
+// A button with only an icon is the square of the same size, and a labelled one is that square with
+// the word after it.
 const ICON_SIZE = { sm: "icon-sm", default: "icon", lg: "icon-lg" } as const;
+const ICON_BOX = {
+  sm: "w-(--ok-control-sm)",
+  default: "w-(--ok-control-md)",
+  lg: "w-(--ok-control-lg)",
+} as const;
+const MIN_BOX = {
+  sm: "min-w-(--ok-control-sm)",
+  default: "min-w-(--ok-control-md)",
+  lg: "min-w-(--ok-control-lg)",
+} as const;
+const WORD = { sm: "pe-2.5", default: "pe-3", lg: "pe-3.5" } as const;
+
+// The open item is filled, so the word and the place you are at read together.
+const OPEN = "data-expanded:bg-foreground/10";
+const OPEN_DESTRUCTIVE = "data-expanded:bg-destructive/20";
+
+// How long a confirmation stays.
+const CONFIRM_MS = 1400;
 
 // A control inside a bar with padding is round by the bar's corner minus the padding and the edge,
 // so the two curves share one center. A bar with no box sets no variable and the control keeps its
@@ -63,19 +98,20 @@ const ICON_SIZE = { sm: "icon-sm", default: "icon", lg: "icon-lg" } as const;
 const ITEM_RADIUS = "rounded-[var(--ok-bar-radius,var(--ok-radius-self,var(--ok-radius-control)))]";
 
 const BAR = [
-  "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))]",
+  "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))]",
   "data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
   // A Select or a Combobox in the bar has the same inner corner as the buttons around it.
   "[&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))]",
+  // A toggle's off state is quiet on its own; in a bar it wears the ink of the buttons beside it,
+  // or it would read as disabled, and its fill says that it is on.
+  "[&_[data-slot=toggle]:not([data-pressed])]:text-foreground",
 ].join(" ");
 
-// The bar's own box: the hairline of a container, a fill with no edge, or none. The padding is a variable
-// so the controls can read it for their corner.
-const SURFACE: Record<FieldVariant, string> = {
-  outline:
-    "border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))]",
-  soft: "border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))]",
-  bare: "border-0 bg-transparent [--ok-bar-pad:0px]",
+// The bar's own box: a fill, or none. It has no edge; high contrast mode, which drops fills, gets
+// one back. The padding is a variable so the controls can read it for their corner.
+const SURFACE: Record<Surface, string> = {
+  soft: "bg-secondary forced-colors:border [&_:is([data-slot=input],[data-slot=select-field])]:[--muted:var(--background)] [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)))]",
+  bare: "bg-transparent [--ok-bar-pad:0px]",
 };
 
 // What happens when the controls do not fit: they wrap onto the next line, they scroll along the bar
@@ -96,69 +132,301 @@ const warnWhenBarUnnamed = (bar: HTMLDivElement | null) => {
 
 type ToolbarProps = Omit<React.ComponentProps<typeof ToolbarPrimitive>, "className" | "render"> & {
   className?: string;
-  /** The look of the controls inside: flat (the default), with an edge, or with a light fill. */
-  variant?: ItemVariant;
   /** The size of the controls inside. */
   size?: ToolbarSize;
-  /** The bar's own box: `outline`, `soft` (the default) with a fill, or `bare` with none. */
-  surface?: FieldVariant;
-  /** What happens when the controls do not fit the width: `wrap` (the default), `scroll` or `visible`. */
+  /** The bar's own box: `soft` (the default) with a fill, or `bare` with none. */
+  surface?: Surface;
+  /** What happens when the controls do not fit: `wrap` (the default), `scroll` or `visible`. */
   overflow?: Overflow;
   /** The space between controls, in steps of 0.25rem. */
   spacing?: number;
   /** Fills the width of its container. Push controls to the end with `ms-auto` on the first of them. */
   fullWidth?: boolean;
+  /** Shows the `label` of one item at a time: the one pointed at or focused, else `defaultExpanded`. */
+  expandLabels?: boolean;
+  /** The `value` of the item whose label shows at rest. By default none. */
+  defaultExpanded?: string | null;
+  /** Called with the `value` of the open item, or `null`, whenever the open label changes. */
+  onExpandedChange?: (value: string | null) => void;
 };
 
 /**
  * A bar of controls with one tab stop and the arrow keys between them (swapped in RTL). Tab enters
  * on the first enabled control and comes back to the one focused last; Home and End jump to the
  * ends; `loop` wraps at the ends. `orientation="vertical"` moves with Up and Down. A disabled
- * control stays reachable with `aria-disabled`. Name it with `aria-label`: it has no text to be
- * named by.
+ * control stays reachable with `aria-disabled`. With `expandLabels`, icons show their names one at a
+ * time. Name it with `aria-label`: it has no text to be named by.
  */
 function Toolbar({
   className,
-  variant = "ghost",
   size = "default",
-  surface: ownSurface,
-  overflow = "wrap",
+  surface = "soft",
+  overflow,
   spacing = 1,
   fullWidth = false,
+  expandLabels = false,
+  defaultExpanded = null,
+  onExpandedChange,
   orientation = "horizontal",
   ref,
   style,
+  children,
+  onPointerLeave,
+  onBlur,
   ...props
 }: ToolbarProps) {
-  const { variant: surface } = useFieldLook({ variant: ownSurface });
   const composed = useComposedRefs(ref, warnWhenBarUnnamed);
-  const look = React.useMemo(() => ({ variant, size }), [variant, size]);
   const gap = { "--ok-toolbar-gap": `calc(var(--spacing, 0.25rem) * ${spacing})` };
 
+  // What the pointer or the keyboard opened, over the one open at rest.
+  const [active, setActive] = React.useState<string | null>(null);
+  const shown = active ?? defaultExpanded;
+  const touched = React.useRef(false);
+  const lastPoint = React.useRef<{ x: number; y: number } | null>(null);
+
+  const before = React.useRef(shown);
+  React.useEffect(() => {
+    if (before.current !== shown) onExpandedChange?.(shown);
+    before.current = shown;
+  }, [shown, onExpandedChange]);
+
+  // A tap outside closes a label a finger opened.
+  const root = React.useRef<HTMLDivElement>(null);
+  const bar = useComposedRefs(composed, root);
+  React.useEffect(() => {
+    if (active === null || !touched.current) return;
+    const away = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setActive(null);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [active]);
+
+  // A confirmation is said once by the bar, and again on a repeat: each one is a new node.
+  const [said, setSaid] = React.useState({ text: "", count: 0 });
+  const announce = React.useCallback(
+    (text: string) => setSaid((last) => ({ text, count: last.count + 1 })),
+    [],
+  );
+  const setTouch = React.useCallback((touch: boolean) => {
+    touched.current = touch;
+  }, []);
+  const isTouch = React.useCallback(() => touched.current, []);
+  const trackPointer = React.useCallback((x: number, y: number) => {
+    const last = lastPoint.current;
+    lastPoint.current = { x, y };
+    return last;
+  }, []);
+
+  const state = React.useMemo<BarState>(
+    () => ({
+      size,
+      expands: expandLabels,
+      open: shown,
+      setActive,
+      announce,
+      setTouch,
+      isTouch,
+      trackPointer,
+    }),
+    [size, expandLabels, shown, announce, setTouch, isTouch, trackPointer],
+  );
+
+  const live = (
+    <span aria-live="polite" className="sr-only">
+      <span key={said.count}>{said.text}</span>
+    </span>
+  );
+
   return (
-    <LookContext.Provider value={look}>
+    <BarContext.Provider value={state}>
       <ToolbarPrimitive
-        ref={composed}
+        ref={bar}
         orientation={orientation}
-        data-variant={variant}
         data-size={size}
-        style={(state) => ({
+        style={(current) => ({
           ...(gap as React.CSSProperties),
-          ...(typeof style === "function" ? style(state) : style),
+          ...(typeof style === "function" ? style(current) : style),
         })}
-        className={cn(BAR, SURFACE[surface], OVERFLOW[overflow], fullWidth && "w-full", className)}
+        className={cn(
+          BAR,
+          SURFACE[surface],
+          // A label that opens must not push the last button onto a second line.
+          OVERFLOW[overflow ?? (expandLabels ? "visible" : "wrap")],
+          expandLabels && "data-[orientation=vertical]:items-start",
+          fullWidth && "w-full",
+          className,
+        )}
+        onPointerLeave={(event) => {
+          onPointerLeave?.(event);
+          lastPoint.current = null;
+          // Focus keeps its own item open; only a pointer that opened one lets go of it.
+          if (!touched.current) setActive(null);
+        }}
+        onBlur={(event) => {
+          onBlur?.(event);
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActive(null);
+        }}
         {...props}
-      />
-    </LookContext.Provider>
+      >
+        {typeof children === "function" ? (
+          (current: unknown) => (
+            <>
+              {(children as (state: unknown) => React.ReactNode)(current)}
+              {live}
+            </>
+          )
+        ) : (
+          <>
+            {children}
+            {live}
+          </>
+        )}
+      </ToolbarPrimitive>
+    </BarContext.Provider>
   );
 }
 
+type LabelProps = {
+  /** The name of an icon item. A bar with `expandLabels` shows it while the item is the open one. */
+  label?: string;
+  /** Names the item for `defaultExpanded`; by default its `label`. */
+  value?: string;
+};
+
+type ItemEvents = Pick<
+  React.HTMLAttributes<HTMLElement>,
+  "onPointerDown" | "onPointerMove" | "onFocus"
+>;
+
+// What makes a labelled item of an expanding bar the open one.
+function useOpening(label: string | undefined, value: string | undefined, own: ItemEvents) {
+  const bar = React.useContext(BarContext);
+  const id = value ?? label;
+  const expands = Boolean(label && bar?.expands);
+  const open = expands && bar?.open === id;
+
+  if (!bar || !expands || id === undefined) return { bar, id, expands, open, events: own };
+
+  const events = {
+    "data-expanded": open ? "" : undefined,
+    onPointerDown: (event: React.PointerEvent<HTMLElement>) => {
+      own.onPointerDown?.(event);
+      bar.setTouch(event.pointerType === "touch");
+    },
+    onPointerMove: (event: React.PointerEvent<HTMLElement>) => {
+      own.onPointerMove?.(event);
+      if (event.pointerType === "touch") return;
+      const last = bar.trackPointer(event.clientX, event.clientY);
+      // A button that slides under a pointer at rest is not a move toward it.
+      if (last && last.x === event.clientX && last.y === event.clientY) return;
+      if (!last) return bar.setActive(id);
+      // Next to another button the pointer must be well inside this one: on the line between two,
+      // the open one does not flip back and forth.
+      const box = event.currentTarget.getBoundingClientRect();
+      const inset = 4;
+      const inside =
+        event.clientX >= box.x + inset &&
+        event.clientX <= box.x + box.width - inset &&
+        event.clientY >= box.y + inset &&
+        event.clientY <= box.y + box.height - inset;
+      if (inside) bar.setActive(id);
+    },
+    onFocus: (event: React.FocusEvent<HTMLElement>) => {
+      own.onFocus?.(event);
+      // Only the keyboard opens a label by focus, so a click leaves none open behind.
+      if (event.currentTarget.matches(":focus-visible")) {
+        bar.setTouch(false);
+        bar.setActive(id);
+      }
+    },
+  };
+  return { bar, id, expands, open, events };
+}
+
+// Two layers in one cell: the one shown, and the one gone small or gone past it.
+const LAYER =
+  "col-start-1 row-start-1 inline-flex items-center transition-[opacity,scale,translate] duration-(--ok-dur-swap-in) ease-(--ok-ease-out)";
+
+// The inside of a labelled item: the icon, which a spinner or a check can take the place of, and the
+// word in a track that opens from nothing. Both words are in the track, so it is as wide as the
+// longer one and a confirmation never moves the buttons.
+function Face({
+  children,
+  label,
+  doneLabel,
+  size,
+  expands,
+  open,
+  busy = false,
+  done = false,
+}: {
+  children: React.ReactNode;
+  label: string;
+  doneLabel?: string;
+  size: ToolbarSize;
+  expands: boolean;
+  open: boolean;
+  busy?: boolean;
+  done?: boolean;
+}) {
+  return (
+    <span className="flex items-center">
+      <span
+        aria-hidden="true"
+        data-slot="toolbar-icon"
+        className={cn("grid shrink-0 place-items-center", ICON_BOX[size])}
+      >
+        <span className={cn(LAYER, (busy || done) && "scale-50 opacity-0")}>{children}</span>
+        {doneLabel ? (
+          <span className={cn(LAYER, done ? "ok-draw" : "scale-50 opacity-0")}>
+            <Icon icon={CheckIcon} className="[--ok-draw-length:22]" />
+          </span>
+        ) : null}
+        {busy ? <span className="ok-spinner col-start-1 row-start-1" /> : null}
+      </span>
+      {expands ? (
+        <span
+          aria-hidden="true"
+          data-slot="toolbar-label"
+          className={cn(
+            "grid transition-[grid-template-columns,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out)",
+            open ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0",
+          )}
+        >
+          <span className="min-w-0 overflow-hidden">
+            <span className={cn("grid w-max whitespace-nowrap", WORD[size])}>
+              <span className={cn(LAYER, done && "-translate-y-1.5 opacity-0")}>{label}</span>
+              {doneLabel ? (
+                <span className={cn(LAYER, !done && "translate-y-1.5 opacity-0")}>{doneLabel}</span>
+              ) : null}
+            </span>
+          </span>
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+// The box of a labelled item is as wide as what is inside it, and never narrower than its square.
+const labelled = (size: ToolbarSize) => cn("w-auto justify-start gap-0", MIN_BOX[size]);
+
 type ToolbarButtonProps = Omit<
   React.ComponentProps<typeof ToolbarButtonPrimitive>,
-  "className" | "render" | "children"
+  "className" | "render" | "children" | "onClick" | "value"
 > &
-  Pick<ButtonProps, "variant" | "size" | "ripple" | "agentConfirm" | "children"> & {
+  Pick<ButtonProps, "variant" | "size" | "ripple" | "agentConfirm" | "children"> &
+  LabelProps & {
     className?: string;
+    /**
+     * Runs on press. With a `label`, return a Promise to keep the button busy until it settles, and
+     * `false`, or reject, to say it did not happen.
+     */
+    onClick?: (event: React.MouseEvent<HTMLButtonElement>) => unknown;
+    /** After a press that happened the icon becomes a check and the label this word, such as "Archived". */
+    doneLabel?: string;
+    /** How long that confirmation stays, in milliseconds. */
+    confirmDuration?: number;
     /** Square, for an icon with no text, in the size of the toolbar. Give it an `aria-label`. */
     icon?: boolean;
     /**
@@ -171,11 +439,13 @@ type ToolbarButtonProps = Omit<
   };
 
 /**
- * A Button in the toolbar. It takes `variant` and `size` from the bar, and `icon` makes it the square
- * of that size. Pass a trigger to `render` (`<MenuTrigger />`) to make a menu button of it.
+ * A Button in the toolbar. It takes its `size` from the bar, and `icon` makes it the square of that
+ * size. With a `label` its children are its icon: the label names it, a `doneLabel` confirms in
+ * place, and a bar with `expandLabels` shows the word. Pass a trigger to `render`
+ * (`<MenuTrigger />`) to make a menu button of it.
  */
 function ToolbarButton({
-  variant,
+  variant = "ghost",
   size,
   icon = false,
   plain = false,
@@ -184,17 +454,80 @@ function ToolbarButton({
   className,
   render,
   children,
+  label,
+  value,
+  doneLabel,
+  confirmDuration = CONFIRM_MS,
+  onClick,
+  onPointerDown,
+  onPointerMove,
+  onFocus,
   ...props
 }: ToolbarButtonProps) {
   const look = useToolbarLook();
   const barSize = look?.size ?? "default";
+  const own = { onPointerDown, onPointerMove, onFocus } as ItemEvents;
+  const { bar, id, expands, open, events } = useOpening(label, value, own);
+  const messages = useMessages();
+  // A Button marks its own destructive variant for agents. A `plain` element has no Button to do it.
+  const confirmByPerson =
+    plain && variant === "destructive" && agentConfirm !== false
+      ? typeof agentConfirm === "string"
+        ? agentConfirm
+        : messages.confirmByPerson
+      : undefined;
+  const [busy, setBusy] = React.useState(false);
+  const [done, setDone] = React.useState(false);
+  const hold = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+  React.useEffect(() => () => clearTimeout(hold.current), []);
+
+  const confirm = () => {
+    if (!doneLabel) return;
+    clearTimeout(hold.current);
+    setDone(true);
+    bar?.announce(doneLabel);
+    hold.current = setTimeout(() => setDone(false), confirmDuration);
+  };
+
+  const press = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (!label) return onClick?.(event);
+    if (busy) return event.preventDefault();
+    if (expands && bar?.isTouch() && id !== undefined) {
+      // A finger cannot read an icon's name first, so what cannot be undone takes two taps.
+      if (variant === "destructive" && !open) {
+        event.preventDefault();
+        return bar.setActive(id);
+      }
+      bar.setActive(id);
+    }
+    const out = onClick?.(event);
+    if (out && typeof (out as PromiseLike<unknown>).then === "function") {
+      setBusy(true);
+      (out as PromiseLike<unknown>).then(
+        (result) => {
+          setBusy(false);
+          if (result !== false) confirm();
+        },
+        () => setBusy(false),
+      );
+    } else if (out !== false) {
+      confirm();
+    }
+    return out;
+  };
+
   const button = (
     <Button
-      variant={variant ?? (look ? BUTTON_VARIANT[look.variant] : "ghost")}
-      size={size ?? (icon ? ICON_SIZE[barSize] : barSize)}
+      variant={variant}
+      size={size ?? (icon || label ? ICON_SIZE[barSize] : barSize)}
       ripple={ripple}
       agentConfirm={agentConfirm}
-      className={cn(ITEM_RADIUS, className)}
+      className={cn(
+        ITEM_RADIUS,
+        label && labelled(barSize),
+        expands && (variant === "destructive" ? OPEN_DESTRUCTIVE : OPEN),
+        className,
+      )}
     />
   );
   // The element passed in `render` is the part, and the Button its look: a trigger that renders a
@@ -207,8 +540,31 @@ function ToolbarButton({
         } as Record<string, unknown>)
       : button;
   return (
-    <ToolbarButtonPrimitive render={element} className={plain ? className : undefined} {...props}>
-      {children}
+    <ToolbarButtonPrimitive
+      render={element}
+      className={plain ? className : undefined}
+      aria-label={label}
+      aria-busy={busy ? true : undefined}
+      data-agent-confirm={confirmByPerson}
+      onClick={press}
+      {...(events as Record<string, unknown>)}
+      {...props}
+    >
+      {label && !plain ? (
+        <Face
+          label={label}
+          doneLabel={doneLabel}
+          size={barSize}
+          expands={expands}
+          open={open}
+          busy={busy}
+          done={done}
+        >
+          {children}
+        </Face>
+      ) : (
+        children
+      )}
     </ToolbarButtonPrimitive>
   );
 }
@@ -217,32 +573,64 @@ type ToolbarLinkProps = Omit<
   React.ComponentProps<typeof ToolbarLinkPrimitive>,
   "className" | "render"
 > &
-  Pick<ButtonProps, "variant" | "size"> & {
+  Pick<ButtonProps, "variant" | "size"> &
+  LabelProps & {
     className?: string;
     /** The element to render, `<a />` by default: pass a router link. */
     render?: React.ReactElement;
   };
 
 /**
- * A link in the toolbar, drawn as a Button, with the arrow keys and the tab stop of the bar. It
- * takes `variant` and `size` from the bar, or `variant="link"` for plain underlined text.
+ * A link in the toolbar, drawn as a Button, with the arrow keys and the tab stop of the bar. It takes
+ * `size` from the bar, or `variant="link"` for plain underlined text. With a `label` its children are
+ * its icon, as on `ToolbarButton`.
  */
-function ToolbarLink({ variant, size, className, render, ...props }: ToolbarLinkProps) {
+function ToolbarLink({
+  variant = "ghost",
+  size,
+  className,
+  render,
+  children,
+  label,
+  value,
+  onPointerDown,
+  onPointerMove,
+  onFocus,
+  ...props
+}: ToolbarLinkProps) {
   const look = useToolbarLook();
-  const shown = variant ?? (look ? BUTTON_VARIANT[look.variant] : "ghost");
+  const barSize = look?.size ?? "default";
+  const own = { onPointerDown, onPointerMove, onFocus } as ItemEvents;
+  const { expands, open, events } = useOpening(label, value, own);
   return (
     <ToolbarLinkPrimitive
       render={
         <Button
-          variant={shown}
-          size={size ?? look?.size ?? "default"}
+          variant={variant}
+          size={size ?? (label ? ICON_SIZE[barSize] : barSize)}
           // A link is underlined by the browser; it is a button here, unless it asks to be a link.
-          className={cn(shown !== "link" && "no-underline", ITEM_RADIUS, className)}
+          className={cn(
+            variant !== "link" && "no-underline",
+            ITEM_RADIUS,
+            label && labelled(barSize),
+            expands && OPEN,
+            className,
+          )}
           render={render ?? <a />}
         />
       }
+      aria-label={label}
+      {...(events as Record<string, unknown>)}
       {...props}
-    />
+    >
+      {label ? (
+        <Face label={label} size={barSize} expands={expands} open={open}>
+          {children as React.ReactNode}
+        </Face>
+      ) : (
+        children
+      )}
+    </ToolbarLinkPrimitive>
   );
 }
 
@@ -252,7 +640,7 @@ type ToolbarInputProps = Omit<
 > &
   Pick<InputProps, "size"> & {
     className?: string;
-    /** The look of the field. By default it follows the bar's `variant`. */
+    /** The look of the field, `soft` by default. */
     variant?: FieldVariant;
     /**
      * A field of your own to render as, such as `<NumberInputControl />`. It is used as it is: the
@@ -269,7 +657,7 @@ function ToolbarInput({ variant, size, className, render, ...props }: ToolbarInp
   const look = useToolbarLook();
   const field = render ?? (
     <Input
-      variant={variant ?? FIELD_LOOK[look?.variant ?? "ghost"]}
+      variant={variant ?? "soft"}
       size={size ?? look?.size ?? "default"}
       className={cn(ITEM_RADIUS, "w-48 data-disabled:opacity-50", className)}
     />
@@ -284,17 +672,15 @@ function ToolbarInput({ variant, size, className, render, ...props }: ToolbarInp
 }
 
 // A group is a row (or a column) of its own, with the bar's spacing unless it is told another. At
-// `spacing={0}` it is joined: one bar of controls that keep the rounding of the outer corners only
-// and share one edge, written with the flow so it reads the same in both directions.
+// `spacing={0}` it is joined: controls that touch and keep the rounding of the outer corners only,
+// written with the flow so it reads the same in both directions.
 const GROUP = [
   "gap-(--ok-toolbar-gap) group/toolbar-group flex shrink-0 data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
   "*:focus-visible:relative *:focus-visible:z-10",
   "data-joined:data-[orientation=horizontal]:[&>*:not(:last-child)]:rounded-e-none",
   "data-joined:data-[orientation=horizontal]:[&>*:not(:first-child)]:rounded-s-none",
-  "data-joined:data-[orientation=horizontal]:[&>*:not(:first-child)]:border-s-0",
   "data-joined:data-[orientation=vertical]:[&>*:not(:last-child)]:rounded-b-none",
   "data-joined:data-[orientation=vertical]:[&>*:not(:first-child)]:rounded-t-none",
-  "data-joined:data-[orientation=vertical]:[&>*:not(:first-child)]:border-t-0",
 ].join(" ");
 
 type ToolbarGroupProps = Omit<React.ComponentProps<typeof ToolbarGroupPrimitive>, "className"> & {
@@ -346,8 +732,8 @@ function ToolbarSeparator({ className, ...props }: ToolbarSeparatorProps) {
 type ToolbarToggleProps = ToggleProps;
 
 /**
- * A Toggle for the toolbar. On its own it takes `variant` and `size` from the bar; in a
- * `ToolbarToggleGroup` it takes them from the group. It is one item of the bar and never presses
+ * A Toggle for the toolbar. On its own it takes `size` from the bar; in a `ToolbarToggleGroup` it
+ * takes it from the group. It is one item of the bar and never presses
  * itself when focus moves onto it.
  */
 function ToolbarToggle({ variant, size, className, ...props }: ToolbarToggleProps) {
@@ -356,7 +742,7 @@ function ToolbarToggle({ variant, size, className, ...props }: ToolbarToggleProp
   const own = !grouped && look;
   return (
     <Toggle
-      variant={variant ?? (own ? TOGGLE_VARIANT[own.variant] : undefined)}
+      variant={variant}
       size={size ?? (own ? own.size : undefined)}
       className={cn(ITEM_RADIUS, className)}
       {...props}
@@ -371,8 +757,8 @@ function ToolbarToggleItem(props: ToolbarToggleProps & { value: string }) {
 
 /**
  * A `ToggleGroup` for the toolbar. The group joins the bar's navigation, so it adds no tab stop of
- * its own: the arrow keys move through its toggles and on to the next control. It takes `variant`
- * and `size` from the bar, and `spacing={0}` joins its toggles.
+ * its own: the arrow keys move through its toggles and on to the next control. It takes `size`
+ * from the bar, and `spacing={0}` joins its toggles.
  */
 function ToolbarToggleGroup<T extends string = string>({
   variant,
@@ -384,7 +770,7 @@ function ToolbarToggleGroup<T extends string = string>({
   return (
     <InToggleGroup.Provider value>
       <ToggleGroup<T>
-        variant={variant ?? (look ? TOGGLE_VARIANT[look.variant] : undefined)}
+        variant={variant}
         size={size ?? look?.size}
         className={cn("shrink-0", className)}
         {...props}
@@ -407,7 +793,6 @@ export {
   useToolbarLook,
 };
 export type {
-  ItemVariant as ToolbarVariant,
   Overflow as ToolbarOverflow,
   ToolbarButtonProps,
   ToolbarGroupProps,
@@ -417,5 +802,6 @@ export type {
   ToolbarProps,
   ToolbarSeparatorProps,
   ToolbarSize,
+  Surface as ToolbarSurface,
   ToolbarToggleProps,
 };

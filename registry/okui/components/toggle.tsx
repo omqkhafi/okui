@@ -43,14 +43,17 @@ import { cn } from "@/lib/utils";
 const HIT = "pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)";
 
 // UI SDK marks a pressed toggle with `data-pressed`. The style is flat: no edge and no depth, so
-// the pressed state is a deeper fill (the primary color for solid), a wash of the text color that
-// shows on any surface. Someone who asks for more contrast, or uses forced colors, gets an edge
-// back.
+// on and off differ in two ways at once: off is quiet ink, on is full ink on a fill (the primary
+// color for solid). Every fill is a wash of the text color, so the steps (hover, on, on under the
+// pointer) hold on the page, a card and a card's footer. Someone who asks for more contrast, or
+// uses forced colors, gets an edge back.
 const toggleVariants = cva(
   [
     "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap",
     "rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent",
-    "[--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]",
+    "[--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)]",
+    // Off is quiet; the pointer or the keyboard brings the ink up.
+    "not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground",
     "transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-['']",
@@ -62,9 +65,9 @@ const toggleVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-transparent text-foreground data-pressed:bg-foreground/14",
+        default: "bg-transparent text-foreground data-pressed:bg-foreground/12",
         // A soft fill at rest, so the control reads as a button before it is pressed.
-        soft: "bg-muted text-foreground data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_16%)]",
+        soft: "bg-foreground/6 text-foreground data-pressed:bg-foreground/15",
         // Pressed is the strongest fill, the primary one, for a state that must not be missed.
         solid:
           "bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground",

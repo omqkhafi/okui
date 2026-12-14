@@ -280,7 +280,6 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   dialog: ["a11y", "looks"],
   drawer: ["a11y", "icons-page"],
   "empty-state": ["create"],
-  "expanding-button-group": ["colors", "create"],
   "expanding-search": ["a11y", "looks"],
   field: ["card", "choice", "field", "switch-toggle", "create", "input", "slider", "site"],
   "file-dropzone": ["a11y", "looks"],
@@ -400,7 +399,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   timeline: ["a11y"],
   toast: ["create"],
   toggle: ["estedad", "switch-toggle", "colors", "create", "heatmap-chart", "looks"],
-  toolbar: ["colors", "create", "looks"],
+  toolbar: ["colors", "create", "looks", "site"],
   tooltip: [
     "tooltip",
     "chart-utilities",

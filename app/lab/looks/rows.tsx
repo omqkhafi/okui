@@ -529,18 +529,18 @@ export const ROWS: Row[] = [
       </Segmented>
     ),
   })),
-  ...(["ghost", "outline", "secondary"] as const).flatMap((variant) =>
+  ...(["soft", "bare"] as const).flatMap((surface) =>
     (["sm", "default", "lg"] as const).map((size): Row => ({
       group: "action",
       role: "container",
       radius: "--ok-radius-surface",
       softFill: "--secondary",
       component: "toolbar",
-      variant,
+      variant: surface,
       size,
       file: `${C}/toolbar.tsx`,
       render: () => (
-        <Toolbar aria-label="Tools" variant={variant} size={size}>
+        <Toolbar aria-label="Tools" surface={surface} size={size}>
           <ToolbarButton>One</ToolbarButton>
           <ToolbarButton>Two</ToolbarButton>
         </Toolbar>

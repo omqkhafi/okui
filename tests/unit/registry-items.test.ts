@@ -139,7 +139,6 @@ describe("registry items", () => {
         "confirm-button",
         "segmented",
         "toolbar",
-        "expanding-button-group",
         "tooltip",
         "popover",
         "menu",
@@ -533,19 +532,6 @@ describe("registry items", () => {
       "class-variance-authority@0.7.1",
     ]);
     expect(byName["kbd"]?.files?.map((file) => file.target)).toEqual(["components/okui/kbd.tsx"]);
-  });
-
-  test("expanding-button-group depends on the toolbar and button, and installs one file", () => {
-    expect(byName["expanding-button-group"]?.registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/icon",
-      "@okui/button",
-      "@okui/toolbar",
-    ]);
-    expect(byName["expanding-button-group"]?.dependencies).toEqual(["motion@15.0.1"]);
-    expect(byName["expanding-button-group"]?.files?.map((file) => file.target)).toEqual([
-      "components/okui/expanding-button-group.tsx",
-    ]);
   });
 
   test("confirm-button depends on the foundation, feedback, icon and button, and installs a component and two libs", () => {

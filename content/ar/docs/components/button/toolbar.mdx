@@ -1,0 +1,218 @@
+---
+title: شريط الأدوات
+nav: شريط الأدوات
+description: يجمع شريط الأدوات (Toolbar) الأزرار وأزرار التفعيل والروابط والقوائم والاختيارات والحقول في محطة تبويب واحدة تتنقّل بينها الأسهم، ويمكنه أن يُظهر اسم أيقونة واحدة في كل مرة وأن يؤكد الإجراء في مكانه.
+kind: component
+group: components
+order: 13
+category: actions
+status: beta
+parent: /docs/components/button
+item: toolbar
+example: toolbar/overview
+related:
+  - /docs/components/button/toggle
+  - /docs/components/button
+  - /docs/components/menu
+---
+
+## الاستخدام {/* #usage */}
+
+يجمع شريط الأدوات عناصر التحكم في محرر أو لوحة رسم أو جدول في مكان واحد، ويجعلها محطة واحدة للوحة المفاتيح: يدخله Tab مرة واحدة، وتتنقّل الأسهم داخله، ويخرج منه Tab التالي.
+
+```tsx
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarSeparator,
+  ToolbarToggleGroup,
+  ToolbarToggleItem,
+} from "@/components/okui/toolbar";
+
+<Toolbar aria-label="Text formatting">
+  <ToolbarButton icon aria-label="Undo">
+    <Icon icon={UndoIcon} />
+  </ToolbarButton>
+  <ToolbarSeparator />
+  <ToolbarToggleGroup multiple aria-label="Text style">
+    <ToolbarToggleItem value="bold" aria-label="Bold">
+      <Icon icon={TextBoldIcon} />
+    </ToolbarToggleItem>
+  </ToolbarToggleGroup>
+</Toolbar>;
+```
+
+استعمله لعناصر تعمل على شيء آخر، كنص أو رسالة أو ملف. أما الأزرار القليلة التي تؤلّف إجراءً واحدًا فلها [مجموعة الأزرار](/docs/components/button/group). سمِّ الشريط بـ`aria-label`، وأعطِ كل أيقونة اسمًا أيضًا. والشريط مسطّح: تعبئة بلا حدّ، أو لا شيء مع `surface="bare"`.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في `components.json`، كما تبيّن صفحة التثبيت. ويثبّت Toolbar معه Button
+  وIcon وInput وToggle.
+</Callout>
+
+## الأسماء والتأكيد {/* #labels */}
+
+أعطِ الأيقونة `label` والشريط `expandLabels`: فينفتح في مكانه اسم الزر الذي تشير إليه أو تبلغه بالأسهم. ومع `doneLabel` تصير الأيقونة علامة صح بعد حدوث الضغط، فلا يحتاج إجراء كالأرشفة إلى تنبيه منبثق.
+
+نفّذ إجراءً. «أرشفة» و«تأجيل» و«حذف» يؤكدها الشريط نفسه، أما الرد وإعادة التوجيه فيقعان في مكان آخر، فيخبرك إشعار.
+
+<ComponentPreview name="toolbar/labels" />
+
+```tsx
+<Toolbar aria-label="Message actions" expandLabels>
+  <ToolbarButton
+    label="Archive"
+    doneLabel="Archived"
+    onClick={async () => await archive()} // busy until it settles; false means no confirmation
+  >
+    <Icon icon={ArchiveIcon} />
+  </ToolbarButton>
+</Toolbar>
+```
+
+## القوائم والاختيارات والحقول {/* #controls */}
+
+تنضم القائمة أو الاختيار إلى الشريط عبر `ToolbarButton`: مرّر مُشغّلها إلى `render`، وأضف `plain` ليحتفظ الاختيار بشكله. ويحتفظ `ToolbarInput` بالأسهم لمؤشر الكتابة حتى يبلغ الحافة.
+
+غيّر التكبير أو اكتب في «بحث» فيتبعك المستند تحت الشريط. أما المشاركة والنسخ فلا يُريان، فيخبرك إشعار.
+
+<ComponentPreview name="toolbar/controls" />
+
+## المجموعات {/* #groups */}
+
+يسمّي `ToolbarGroup` عناصر متصلة ويعطّلها معًا، ويضمّها `spacing={0}`. ويدفع `ms-auto` عنصرًا وما بعده إلى نهاية الشريط.
+
+كبّر الصفحة. ويبقى «السجل» معطلًا حتى تنشر مرة.
+
+<ComponentPreview name="toolbar/groups" />
+
+## عمودي {/* #vertical */}
+
+يصنع `orientation="vertical"` لوحة أدوات يُتنقَّل فيها بالسهمين لأعلى ولأسفل. وأعطِ مجموعة التفعيل داخله الاتجاه نفسه.
+
+اختر أداة وأضف إلى اللوحة، ثم اضغط عنصرًا واحذفه.
+
+<ComponentPreview name="toolbar/vertical" />
+
+## المقاسات {/* #sizes */}
+
+يضبط `size` ارتفاع كل عنصر داخل الشريط، والحقل أيضًا.
+
+<ComponentPreview name="toolbar/sizes" />
+
+## حين تضيق المساحة {/* #narrow */}
+
+يترك `overflow="wrap"` (الافتراضي) العناصر تنزل إلى السطر التالي، ويبقيها `overflow="scroll"` في سطر واحد يتمرّر. وفي شريط طويل انقل الإجراءات الأقل استعمالًا إلى [قائمة](/docs/components/menu) في نهايته.
+
+<ComponentPreview name="toolbar/narrow" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+| المفتاح                   | ما يفعله                                    |
+| ------------------------- | ------------------------------------------- |
+| Tab                       | يدخل على العنصر المركَّز آخرًا، ويغادر الشريط. |
+| يمين ويسار، أو أعلى وأسفل | التنقّل على صف، أو على عمود.                 |
+| Home وEnd                 | أول عنصر وآخر عنصر، إلا داخل الحقل.         |
+| Enter والمسافة            | ضغط زر أو زر تفعيل، أو فتح قائمته.          |
+| السهم لأسفل               | يفتح قائمة أو اختيارًا في صف.                |
+
+- للشريط `role="toolbar"`. والشريط الذي بلا اسم يحذّر أثناء التطوير.
+- نقل التركيز لا يضغط زر تفعيل أبدًا.
+- العنصر المعطَّل يبقى قابلًا للتركيز مع `aria-disabled`، و`focusableWhenDisabled={false}` يتخطاه.
+- `label` هو الاسم الميسّر، مفتوحًا كان أو مغلقًا، فلا يُقرأ شيء مرتين.
+- يُعلَن التأكيد بنص `doneLabel` ويظهر علامة صح وكلمة، لا باللون وحده. والزر المشغول يضبط `aria-busy`.
+- على اللمس يعمل الضغط فورًا ويفتح الاسم. أما زر `destructive` فيفتح عند اللمسة الأولى ويعمل عند الثانية، ويطلب من الوكيل شخصًا يؤكد.
+- مساحة الضغط 24px على الأقل، و44px على شاشة اللمس. ومع تقليل الحركة يتغير العرض دفعة واحدة.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+- تتبادل الأسهم أدوارها، وتنفتح الأسماء نحو نهاية السطر.
+- تتبع المسافات وزوايا المجموعات المضمومة والفواصل و`ms-auto` اتجاه الصفحة.
+- الأيقونات الاتجاهية، كالتراجع والإعادة، تنقلب عبر `Icon`.
+
+## مرجع الواجهة {/* #api */}
+
+### Toolbar {/* #api-toolbar */}
+
+ويقبل أيضًا خيارات شريط الأدوات في UI SDK وخصائص `div`.
+
+<PropsTable>
+
+| الخاصية            | النوع                             | الافتراضي      | الوصف                                                      |
+| ------------------ | --------------------------------- | -------------- | ---------------------------------------------------------- |
+| `size`             | `"sm" \| "default" \| "lg"`       | `"default"`    | مقاس العناصر داخله.                                        |
+| `surface`          | `"soft" \| "bare"`                | `"soft"`       | تعبئة، أو بلا صندوق، كما في رأس بطاقة أو تذييلها.          |
+| `orientation`      | `"horizontal" \| "vertical"`      | `"horizontal"` | صف أو عمود، وأي الأسهم تتنقّل.                              |
+| `expandLabels`     | `boolean`                         | `false`        | يُظهر `label` عنصر واحد في كل مرة.                          |
+| `defaultExpanded`  | `string \| null`                  | `null`         | قيمة `value` للعنصر المفتوح في السكون.                     |
+| `onExpandedChange` | `(value: string \| null) => void` | لا شيء         | تُستدعى حين يتغيّر الاسم المفتوح.                            |
+| `overflow`         | `"wrap" \| "scroll" \| "visible"` | `"wrap"`       | ما يحدث حين لا تتسع العناصر. و`visible` مع `expandLabels`. |
+| `spacing`          | `number`                          | `1`            | المسافة بين العناصر، بخطوات 0.25rem.                       |
+| `fullWidth`        | `boolean`                         | `false`        | يملأ عرض حاويته.                                           |
+| `loop`             | `boolean`                         | `true`         | هل تلتف الأسهم من آخر عنصر إلى أوله.                       |
+| `disabled`         | `boolean`                         | `false`        | يعطّل كل عنصر.                                              |
+| `controller`       | `ToolbarController`               | لا شيء         | ينقل التركيز إلى الشريط من أي مكان.                        |
+
+</PropsTable>
+
+### ToolbarButton {/* #api-button */}
+
+يقبل خصائص [Button](/docs/components/button#api-button)، وافتراضه `variant="ghost"` ومقاس الشريط.
+
+<PropsTable>
+
+| الخاصية                 | النوع                | الافتراضي    | الوصف                                                            |
+| ----------------------- | -------------------- | ------------ | ---------------------------------------------------------------- |
+| `icon`                  | `boolean`            | `false`      | مربع بمقاس الشريط، لأيقونة بلا نص. أعطه `aria-label`.            |
+| `label`                 | `string`             | لا شيء       | يسمّي زر أيقونة، وأبناؤه هم أيقونته.                              |
+| `value`                 | `string`             | قيمة `label` | يسمّيه لأجل `defaultExpanded` و`onExpandedChange`.                |
+| `onClick`               | `(event) => unknown` | لا شيء       | مع `label` يبقيه الوعد مشغولًا، و`false` أو الرفض يلغيان التأكيد. |
+| `doneLabel`             | `string`             | لا شيء       | الكلمة التي تظهر مع علامة صح بعد ضغط حدث فعلًا.                   |
+| `confirmDuration`       | `number`             | `1400`       | مدة بقاء التأكيد بالمللي ثانية.                                  |
+| `focusableWhenDisabled` | `boolean`            | `true`       | و`false` يجعل الأسهم تتخطى الزر المعطَّل.                          |
+| `render`                | `ReactElement`       | لا شيء       | جزء آخر يُرسم مكانه، مثل `MenuTrigger`.                           |
+| `plain`                 | `boolean`            | `false`      | يُبقي العنصر الممرَّر في `render` كما هو، مثل `SelectTrigger`.      |
+
+</PropsTable>
+
+### الأجزاء الأخرى {/* #api-parts */}
+
+| الجزء                                                      | ما هو                                                                                                                   |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `ToolbarLink`                                              | رابط يُرسم زرًا. يقبل `label` و`value` وخصائص `a`، و`render` لرابط الموجِّه.                                                |
+| `ToolbarInput`                                             | [Input](/docs/components/input/text) شكله `soft` ما لم تقل `variant` غير ذلك، وعرضه `w-48`. ومرّر حقلًا آخر إلى `render`. |
+| `ToolbarGroup`                                             | مجموعة مسمّاة. تقبل `disabled` و`spacing`.                                                                               |
+| `ToolbarSeparator`                                         | خط يقطع الشريط عرضًا.                                                                                                    |
+| `ToolbarToggleGroup` و`ToolbarToggle` و`ToolbarToggleItem` | [Toggle](/docs/components/button/toggle) وToggle Group بمقاس الشريط.                                                    |
+| `useToolbarLook()`                                         | مقاس الشريط المحيط `{ size }`، أو `null`، لعنصر من عندك.                                                                |
+
+### المتحكّم {/* #api-controller */}
+
+ينقل `createToolbarController()` التركيز إلى العنصر الذي يحمل محطة التبويب في الشريط. أنشئ واحدًا لكل شريط.
+
+```tsx
+const bar = createToolbarController();
+
+<Toolbar aria-label="Editor" controller={bar}>
+  …
+</Toolbar>;
+
+bar.focus(); // from a shortcut, such as Alt+F10
+```
+
+## الأسئلة الشائعة {/* #faq */}
+
+### ما الفرق بين شريط الأدوات ومجموعة الأزرار؟ {/* #faq-1 */}
+
+تضمّ مجموعة الأزرار أزرارًا قليلة في شكل واحد، ويبقى كل منها محطة تبويب. أما شريط الأدوات فيجعل صفًا كاملًا محطة تبويب واحدة، ويتسع لمجموعات وأزرار تفعيل وقوائم وحقول.
+
+### لماذا يتجاوز Tab الأزرار بعد الأول؟ {/* #faq-2 */}
+
+الشريط محطة تبويب واحدة، فمن لا يحتاجه يمرّ به بمفتاح واحد. وتتنقّل الأسهم بين عناصره.
+
+### هل ينطوي الشريط في قائمة «المزيد» حين يضيق؟ {/* #faq-3 */}
+
+ليس من تلقاء نفسه. ضع الإجراءات الأقل استعمالًا في قائمة في نهايته، أو دعه يلتف أو يتمرّر.
+
+### أي الإجراءات تحتاج إلى تأكيد؟ {/* #faq-4 */}
+
+ما ينتهي فورًا ولا يُظهر شيئًا غير ذلك، كالأرشفة والتأجيل ونسخ الرابط. واتركه لإجراء يفتح شيئًا كالرد.

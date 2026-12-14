@@ -3,11 +3,8 @@
 
 import { useRef } from "react";
 
-import {
-  ExpandingButtonGroup,
-  type ExpandingButtonItem,
-} from "@/components/okui/expanding-button-group";
 import { Icon } from "@/components/okui/icon";
+import { Toolbar, ToolbarButton, ToolbarLink } from "@/components/okui/toolbar";
 import { MoonIcon } from "@/lib/okui/icons/moon";
 import { SearchIcon } from "@/lib/okui/icons/search";
 import { SettingsIcon } from "@/lib/okui/icons/settings";
@@ -26,9 +23,9 @@ import { openSearch } from "./search";
 import { PreviewSettingsMenu, type PreviewSettingsHandle } from "./preview-settings";
 import { useSilent } from "./sound-toggle";
 
-// The tools at the end of the header, as one Expanding Button Group of the library: six icons,
-// and the one pointed at or reached with the arrow keys opens its name while the others make
-// room. No name is open at rest, so the group is as narrow as the icons. It is one tab stop.
+// The tools at the end of the header, as one Toolbar of the library with expanding labels: six
+// icons, and the one pointed at or reached with the arrow keys opens its name while the others make
+// room. No name is open at rest, so the bar is as narrow as the icons. It is one tab stop.
 // Search opens the palette, which Ctrl+K or ⌘K also does; the language and the repository are
 // links; the theme and the sound change in place, and the settings open their sheet.
 export function HeaderTools({ locale, languageHref }: { locale: Locale; languageHref: string }) {
@@ -38,61 +35,42 @@ export function HeaderTools({ locale, languageHref }: { locale: Locale; language
   const { enabled } = useSiteSound();
   const settings = useRef<PreviewSettingsHandle>(null);
 
-  const items: ExpandingButtonItem[] = [
-    { id: "search", label: m.search, icon: <Icon icon={SearchIcon} />, onSelect: openSearch },
-    {
-      id: "language",
-      label: m.languageName,
-      icon: <Icon icon={TranslateIcon} />,
-      href: languageHref,
-    },
-    {
-      id: "theme",
-      // The name says what a press gives. Both icons are drawn and the page's class picks one,
-      // so the right one shows before the script has run.
-      label: theme === "dark" ? m.lightTheme : m.darkTheme,
-      icon: (
-        <>
-          <Icon icon={MoonIcon} className="dark:hidden" />
-          <Icon icon={SunIcon} className="hidden dark:block" />
-        </>
-      ),
-      onSelect: () => setPageTheme(theme === "dark" ? "light" : "dark"),
-    },
-    {
-      id: "sound",
-      // A press turns the site's sound on or off; the level is in the settings sheet.
-      label: enabled ? m.soundOff : m.soundOn,
-      icon: <Icon icon={silent ? VolumeOffIcon : VolumeHighIcon} />,
-      onSelect: () => setSiteSound({ enabled: !enabled }),
-    },
-    {
-      id: "repository",
-      label: m.repository,
-      icon: (
-        <Icon>
-          <GithubMark />
-        </Icon>
-      ),
-      href: REPO_URL,
-    },
-    {
-      id: "settings",
-      label: m.previewControls,
-      icon: <Icon icon={SettingsIcon} />,
-      onSelect: () => settings.current?.open(),
-    },
-  ];
-
   return (
     <div className="site-tools">
-      <ExpandingButtonGroup
-        aria-label={m.siteTools}
-        variant="ghost"
-        defaultExpanded={null}
-        spacing={0}
-        items={items}
-      />
+      <Toolbar aria-label={m.siteTools} surface="bare" expandLabels spacing={0}>
+        <ToolbarButton label={m.search} onClick={openSearch}>
+          <Icon icon={SearchIcon} />
+        </ToolbarButton>
+        <ToolbarLink label={m.languageName} href={languageHref}>
+          <Icon icon={TranslateIcon} />
+        </ToolbarLink>
+        {/* The name says what a press gives. Both icons are drawn and the page's class picks one,
+            so the right one shows before the script has run. */}
+        <ToolbarButton
+          label={theme === "dark" ? m.lightTheme : m.darkTheme}
+          value="theme"
+          onClick={() => setPageTheme(theme === "dark" ? "light" : "dark")}
+        >
+          <Icon icon={MoonIcon} className="dark:hidden" />
+          <Icon icon={SunIcon} className="hidden dark:block" />
+        </ToolbarButton>
+        {/* A press turns the site's sound on or off; the level is in the settings sheet. */}
+        <ToolbarButton
+          label={enabled ? m.soundOff : m.soundOn}
+          value="sound"
+          onClick={() => setSiteSound({ enabled: !enabled })}
+        >
+          <Icon icon={silent ? VolumeOffIcon : VolumeHighIcon} />
+        </ToolbarButton>
+        <ToolbarLink label={m.repository} href={REPO_URL}>
+          <Icon>
+            <GithubMark />
+          </Icon>
+        </ToolbarLink>
+        <ToolbarButton label={m.previewControls} onClick={() => settings.current?.open()}>
+          <Icon icon={SettingsIcon} />
+        </ToolbarButton>
+      </Toolbar>
       <PreviewSettingsMenu locale={locale} ref={settings} />
     </div>
   );

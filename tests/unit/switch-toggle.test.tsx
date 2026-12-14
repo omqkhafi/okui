@@ -149,14 +149,16 @@ describe("Toggle on the server", () => {
       </>,
     );
     expect(html).toContain('data-variant="soft"');
-    expect(html).toContain("bg-muted");
+    expect(html).toContain("bg-foreground/6");
     expect(html).toContain('data-variant="solid"');
     expect(html).toContain("data-pressed:bg-primary");
     expect(html).toContain("data-pressed:text-primary-foreground");
   });
 
   test("styles the pressed state from data-pressed, and not from a state attribute of shadcn", () => {
-    expect(toggleCode).toContain("data-pressed:bg-foreground/14");
+    expect(toggleCode).toContain("data-pressed:bg-foreground/12");
+    // Off and on differ in ink as well as in fill.
+    expect(toggleCode).toContain("not-data-pressed:text-muted-foreground");
     // Flat: the only edges are the ones a person who needs contrast gets.
     expect(toggleCode).not.toContain("shadow-[inset");
     expect(toggleCode).not.toContain("--ok-edge");

@@ -86,9 +86,9 @@ describe("Toolbar", () => {
     expect(classes(line)).toContain("data-[orientation=vertical]:w-px");
   });
 
-  test("passes its size and variant to buttons, icon buttons, links, toggles and the field", () => {
+  test("passes its size to buttons, icon buttons, links, toggles and the field", () => {
     const html = server(
-      <Toolbar aria-label="Bar" size="sm" variant="outline">
+      <Toolbar aria-label="Bar" size="sm">
         <ToolbarButton>Text</ToolbarButton>
         <ToolbarButton icon aria-label="Icon">
           i
@@ -105,25 +105,20 @@ describe("Toolbar", () => {
     );
     const button = tag(html, 'data-slot="button"[^>]*type="button"');
     expect(attr(button, "data-size")).toBe("sm");
-    expect(attr(button, "data-variant")).toBe("secondary");
+    expect(attr(button, "data-variant")).toBe("ghost");
     expect(classes(button)).toContain("h-(--ok-control-sm)");
     expect(attr(tag(html, 'aria-label="Icon"'), "data-size")).toBe("icon-sm");
     const link = tag(html, 'href="#x"');
     expect(link.startsWith("<a ")).toBe(true);
     expect(attr(link, "data-size")).toBe("sm");
-    // A toggle has no outline look: in an outline bar it is filled.
-    const group = tag(html, 'data-slot="toggle-group"');
-    expect(attr(group, "data-variant")).toBe("soft");
-    expect(attr(group, "data-size")).toBe("sm");
-    const alone = tag(html, 'aria-label="Alone"');
-    expect(attr(alone, "data-variant")).toBe("soft");
-    expect(attr(alone, "data-size")).toBe("sm");
+    expect(attr(tag(html, 'data-slot="toggle-group"'), "data-size")).toBe("sm");
+    expect(attr(tag(html, 'aria-label="Alone"'), "data-size")).toBe("sm");
     const field = tag(html, 'data-slot="input"');
-    expect(attr(field, "data-variant")).toBe("outline");
+    expect(attr(field, "data-variant")).toBe("soft");
     expect(classes(field)).toContain("h-(--ok-control-sm)");
   });
 
-  test("the default look is flat and default size, and a control can choose its own", () => {
+  test("buttons are flat by default, and a control can choose its own", () => {
     const html = server(
       <Toolbar aria-label="Bar">
         <ToolbarButton>Plain</ToolbarButton>
@@ -142,22 +137,9 @@ describe("Toolbar", () => {
         (m) => `${m[1]} ${m[2]}`,
       ),
     ).toEqual(["ghost default", "destructive lg"]);
-    // A toggle in a group takes the group's choice, not the bar's.
+    // A toggle in a group takes the group's choice.
     expect(attr(tag(html, 'data-slot="toggle-group"'), "data-variant")).toBe("solid");
     expect(attr(tag(html, 'aria-label="A"'), "data-variant")).toBe("solid");
-  });
-
-  test("a toggle in a ToolbarToggleGroup does not take the bar's look over the group's", () => {
-    const html = server(
-      <Toolbar aria-label="Bar" variant="secondary">
-        <ToolbarToggleGroup aria-label="Style" variant="solid">
-          <ToolbarToggleItem value="a" aria-label="A">
-            A
-          </ToolbarToggleItem>
-        </ToolbarToggleGroup>
-      </Toolbar>,
-    );
-    expect(attr(tag(html, 'data-slot="toggle"'), "data-variant")).toBe("solid");
   });
 
   test("controls are rounded by the bar's corner through the token, never a number", () => {
@@ -170,18 +152,18 @@ describe("Toolbar", () => {
     const rounded = "rounded-[var(--ok-bar-radius,var(--ok-radius-self,var(--ok-radius-control)))]";
     expect(classes(tag(html, 'data-slot="button"[^>]*type="button"'))).toContain(rounded);
     expect(classes(tag(html, 'data-slot="toggle"'))).toContain(rounded);
-    // The bar is a surface, and its padding and edge are taken off for what is inside it.
+    // The bar is a surface, and its padding is taken off for what is inside it.
     const bar = classes(tag(html, 'role="toolbar"'));
     expect(bar).toContain("rounded-(--ok-radius-surface)");
     expect(bar).toContain(
-      "[--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))]",
+      "[--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)))]",
     );
     expect(bar).not.toMatch(/rounded-(sm|md|lg|xl|full|\[\d)/);
   });
 
   test("a bare bar has no box and no corner for its controls to fit", () => {
     const bar = classes(tag(server(<Toolbar aria-label="Bar" surface="bare" />), 'role="toolbar"'));
-    expect(bar).toContain("border-0");
+    expect(bar).toContain("bg-transparent");
     expect(bar).toContain("[--ok-bar-pad:0px]");
     expect(bar).not.toContain("[--ok-bar-radius");
   });
@@ -313,16 +295,16 @@ describe("Toolbar", () => {
   test("useToolbarLook gives the bar's look to a control of your own, and null outside", () => {
     function Probe() {
       const look = useToolbarLook();
-      return <i data-look={look ? `${look.variant} ${look.size}` : "none"} />;
+      return <i data-look={look ? look.size : "none"} />;
     }
     expect(server(<Probe />)).toContain('data-look="none"');
     expect(
       server(
-        <Toolbar aria-label="Bar" variant="secondary" size="lg">
+        <Toolbar aria-label="Bar" size="lg">
           <Probe />
         </Toolbar>,
       ),
-    ).toContain('data-look="secondary lg"');
+    ).toContain('data-look="lg"');
   });
 
   test("has a controller that moves focus", () => {
@@ -335,7 +317,7 @@ describe("Toolbar", () => {
 
   test("renders the same markup twice, so a browser hydrates it", () => {
     const element = (
-      <Toolbar aria-label="Bar" variant="outline">
+      <Toolbar aria-label="Bar" size="lg">
         <ToolbarButton>One</ToolbarButton>
         <ToolbarToggleGroup aria-label="Style" multiple>
           <ToolbarToggleItem value="a" aria-label="A">
@@ -403,7 +385,13 @@ describe("Toolbar item and examples", () => {
       }),
     ]);
     expect(item.registryDependencies).toEqual(
-      expect.arrayContaining(["@okui/foundation", "@okui/button", "@okui/input", "@okui/toggle"]),
+      expect.arrayContaining([
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/toggle",
+      ]),
     );
     const sdk = registry.items
       .find((entry) => entry.name === "toggle")!
@@ -416,7 +404,7 @@ describe("Toolbar item and examples", () => {
     const names = readdirSync(dir)
       .filter((file) => /^[a-z-]+\.tsx$/.test(file))
       .map((file) => file.replace(/\.tsx$/, ""));
-    expect(names.length).toBeGreaterThanOrEqual(10);
+    expect(names.length).toBeGreaterThanOrEqual(7);
     for (const name of names) {
       expect(existsSync(join(dir, `${name}.ar.tsx`))).toBe(true);
       expect(/[؀-ۿ]/.test(readFileSync(join(dir, `${name}.ar.tsx`), "utf8"))).toBe(true);
@@ -428,7 +416,7 @@ describe("Toolbar item and examples", () => {
   test("the two pages show the same code and the same examples", () => {
     const blocks = (locale: string) => {
       const text = readFileSync(
-        join(root, `content/${locale}/docs/components/toolbar.mdx`),
+        join(root, `content/${locale}/docs/components/button/toolbar.mdx`),
         "utf8",
       );
       return {
@@ -437,5 +425,78 @@ describe("Toolbar item and examples", () => {
       };
     };
     expect(blocks("ar")).toEqual(blocks("en"));
+  });
+});
+
+// The opening tag of the control named `label`.
+const control = (html: string, label: string) =>
+  html.match(new RegExp(`<(?:button|a)\\b[^>]*aria-label="${label}"[^>]*>`))?.[0] ?? "";
+
+const labelledBar = (props: Partial<React.ComponentProps<typeof Toolbar>> = {}) =>
+  server(
+    <Toolbar aria-label="Actions" expandLabels {...props}>
+      <ToolbarButton value="reply" label="Reply">
+        r
+      </ToolbarButton>
+      <ToolbarButton label="Archive" doneLabel="Archived">
+        a
+      </ToolbarButton>
+      <ToolbarButton variant="destructive" label="Delete">
+        d
+      </ToolbarButton>
+      <ToolbarLink label="Docs" href="/docs">
+        l
+      </ToolbarLink>
+    </Toolbar>,
+  );
+
+describe("Toolbar labels", () => {
+  test("a label names its item, and the word and icon on screen are hidden from readers", () => {
+    const html = labelledBar();
+    for (const label of ["Reply", "Archive", "Delete", "Docs"]) {
+      expect(control(html, label)).not.toBe("");
+    }
+    expect(html).toMatch(/<span aria-hidden="true" data-slot="toolbar-label"/);
+    expect(html).toMatch(/<span aria-hidden="true" data-slot="toolbar-icon"/);
+    expect(control(html, "Docs").startsWith("<a ")).toBe(true);
+  });
+
+  test("none is open at rest, and defaultExpanded opens one by its value or label", () => {
+    expect(labelledBar()).not.toContain('data-expanded=""');
+    const first = labelledBar({ defaultExpanded: "reply" });
+    expect(first.match(/data-expanded=""/g)).toHaveLength(1);
+    expect(control(first, "Reply")).toContain('data-expanded=""');
+    expect(first).toContain("grid-cols-[1fr]");
+    expect(control(labelledBar({ defaultExpanded: "Archive" }), "Archive")).toContain(
+      'data-expanded=""',
+    );
+  });
+
+  test("a bar that does not expand draws the icon alone, still named", () => {
+    const html = labelledBar({ expandLabels: false });
+    expect(html).not.toContain('data-slot="toolbar-label"');
+    expect(control(html, "Reply")).toContain('data-size="icon"');
+  });
+
+  test("both words are in the track, so a confirmation never changes the width", () => {
+    expect(labelledBar()).toContain(">Archived</span>");
+  });
+
+  test("a destructive item is one a person confirms", () => {
+    const html = labelledBar();
+    expect(control(html, "Delete")).toContain("data-agent-confirm");
+    expect(html.match(/data-agent-confirm/g)).toHaveLength(1);
+  });
+
+  test("an expanding bar does not wrap, and a column of it is start-aligned", () => {
+    const bar = classes(tag(labelledBar(), 'role="toolbar"'));
+    expect(bar).toContain("flex-nowrap");
+    const column = classes(tag(labelledBar({ orientation: "vertical" }), 'role="toolbar"'));
+    expect(column).toContain("data-[orientation=vertical]:items-start");
+    expect(column).not.toContain("data-[orientation=vertical]:items-stretch");
+  });
+
+  test("the bar has a polite live region for the confirmation", () => {
+    expect(labelledBar()).toContain('aria-live="polite"');
   });
 });

@@ -5,7 +5,7 @@ import { useId, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 import { Button } from "@/components/okui/button";
-import { ExpandingButtonGroup } from "@/components/okui/expanding-button-group";
+import { Toolbar, ToolbarButton } from "@/components/okui/toolbar";
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import {
@@ -454,33 +454,21 @@ export default function PreviewSettingsPanel({
                 <Icon icon={ZapIcon} className="size-3.5" />
                 {m.settingsActions}
               </legend>
-              <ExpandingButtonGroup
-                aria-label={m.previewControls}
-                variant="ghost"
-                defaultExpanded={null}
-                spacing={0}
-                items={[
-                  {
-                    id: "shuffle",
-                    label: m.shuffle,
-                    icon: <Icon icon={ShuffleIcon} />,
-                    onSelect: () => apply(shuffleLook()),
-                  },
-                  {
-                    id: "save",
-                    label: m.savePreset,
-                    icon: <Icon icon={BookmarkAddIcon} />,
-                    onSelect: () => setNaming(true),
-                  },
-                  {
-                    id: "reset",
-                    label: m.reset,
-                    icon: <Icon icon={RefreshIcon} />,
-                    disabled: isDefaultSettings(settings),
-                    onSelect: resetPreviewSettings,
-                  },
-                ]}
-              />
+              <Toolbar aria-label={m.previewControls} surface="bare" expandLabels spacing={0}>
+                <ToolbarButton label={m.shuffle} onClick={() => apply(shuffleLook())}>
+                  <Icon icon={ShuffleIcon} />
+                </ToolbarButton>
+                <ToolbarButton label={m.savePreset} onClick={() => setNaming(true)}>
+                  <Icon icon={BookmarkAddIcon} />
+                </ToolbarButton>
+                <ToolbarButton
+                  label={m.reset}
+                  disabled={isDefaultSettings(settings)}
+                  onClick={resetPreviewSettings}
+                >
+                  <Icon icon={RefreshIcon} />
+                </ToolbarButton>
+              </Toolbar>
             </fieldset>,
             actions,
           )

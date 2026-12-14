@@ -59,6 +59,30 @@ const config: NextConfig = {
           { source: `${source}.md`, destination: "/:locale/colors.md", permanent: true },
         ],
       ),
+      // Expanding Toolbar is now the Toolbar's expanding labels.
+      ...[
+        "/:locale(en|ar)/docs/components/button/expanding",
+        "/docs/components/button/expanding",
+      ].flatMap((source) => {
+        const destination = source
+          .replace("button/expanding", "button/toolbar")
+          .replace("(en|ar)", "");
+        return [
+          { source, destination, permanent: true },
+          { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+        ];
+      }),
+      // Toggle and Toolbar moved under Button.
+      ...["toggle", "toolbar"].flatMap((page) =>
+        ["/:locale(en|ar)", ""].flatMap((prefix) => {
+          const source = `${prefix}/docs/components/${page}`;
+          const destination = `${prefix.replace("(en|ar)", "")}/docs/components/button/${page}`;
+          return [
+            { source, destination, permanent: true },
+            { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+          ];
+        }),
+      ),
       // Confirm moved under Button.
       ...[
         "/:locale(en|ar)/docs/components/confirm-morph",

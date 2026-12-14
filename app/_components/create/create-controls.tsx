@@ -4,7 +4,7 @@
 import { useId, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/okui/button";
-import { ExpandingButtonGroup } from "@/components/okui/expanding-button-group";
+import { Toolbar, ToolbarButton } from "@/components/okui/toolbar";
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/okui/popover";
@@ -862,28 +862,14 @@ export function CreatePanel({
           <p className="settings-title">{c.controls}</p>
           <p className="settings-note">{c.controlsNote}</p>
         </div>
-        <ExpandingButtonGroup
-          aria-label={c.controls}
-          size="sm"
-          variant="ghost"
-          defaultExpanded={null}
-          spacing={0}
-          items={[
-            {
-              id: "shuffle",
-              label: m.shuffle,
-              icon: <Icon icon={ShuffleIcon} />,
-              onSelect: onShuffle,
-            },
-            {
-              id: "reset",
-              label: c.startOver,
-              icon: <Icon icon={RefreshIcon} />,
-              disabled: isDefault,
-              onSelect: onReset,
-            },
-          ]}
-        />
+        <Toolbar aria-label={c.controls} size="sm" surface="bare" expandLabels spacing={0}>
+          <ToolbarButton label={m.shuffle} onClick={onShuffle}>
+            <Icon icon={ShuffleIcon} />
+          </ToolbarButton>
+          <ToolbarButton label={c.startOver} disabled={isDefault} onClick={onReset}>
+            <Icon icon={RefreshIcon} />
+          </ToolbarButton>
+        </Toolbar>
         {onClose ? (
           <Button variant="ghost" size="icon-sm" aria-label={c.closeControls} onClick={onClose}>
             <Icon icon={CloseIcon} />
