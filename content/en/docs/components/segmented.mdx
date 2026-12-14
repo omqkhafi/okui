@@ -116,7 +116,7 @@ The surface the UI SDK places under the checked item, or under the item you poin
 
 ### Styling {/* #api-styling */}
 
-Every part has a `data-slot` (`segmented-control`, `segmented-control-item`, `segmented-control-indicator`) and the state attributes of the UI SDK: `data-checked` and `data-unchecked` on items, `data-disabled`, `data-readonly` and `data-required` on both, `data-orientation` on the control and the indicator, and `data-dragging` on the control while the surface is dragged. The look is set by four tokens on the root, `--ok-seg-fill`, `--ok-seg-line`, `--ok-seg-on` and `--ok-seg-lift`, and the size by `--ok-seg-h`; set one with a class on the root. The track, the items and the surface take the radius of a control, so the shape setting of the theme reaches them.
+Every part has a `data-slot` (`segmented-control`, `segmented-control-item`, `segmented-control-indicator`, and `segmented-control-hover` for the wash under the pointer) and the state attributes of the UI SDK: `data-checked` and `data-unchecked` on items, `data-disabled`, `data-readonly` and `data-required` on both, `data-orientation` on the control and the indicator, and `data-dragging` on the control while the surface is dragged. The look is set by four tokens on the root, `--ok-seg-fill`, `--ok-seg-line`, `--ok-seg-on` and `--ok-seg-lift`, and the size by `--ok-seg-h`; set one with a class on the root. The track, the items and the surface take the radius of a control, so the shape setting of the theme reaches them.
 
 ## Overview {/* #overview */}
 
@@ -181,6 +181,8 @@ An item takes an `icon` before its text: an OKUI icon, or an element of [another
 <ComponentPreview name="segmented/read-only" />
 
 ## Following the pointer {/* #hover */}
+
+A faint wash glides from item to item with the pointer, and passes under the checked one, whose surface covers it. It leaves with the pointer, and a disabled or read-only control draws none.
 
 `followHover` moves the surface to the item under the pointer and back to the checked one when the pointer leaves. It is a hint of where a press will land, and it never checks anything by itself.
 

@@ -3395,36 +3395,36 @@ exports[`every look map renders the same classes in each look, size and depth se
 {
   "bare/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] [--ok-seg-fill:transparent] [--ok-seg-line:transparent] [--ok-seg-mark:var(--foreground)] [--ok-seg-on:var(--foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
-    "classes": 4,
-    "hash": "f4b4d7a6cbbf6bbc",
+    "classes": 5,
+    "hash": "452e799a869abf30",
   },
   "bare/flat": {
-    "hash": "f4b4d7a6cbbf6bbc",
+    "hash": "452e799a869abf30",
   },
   "bare/raised": {
-    "hash": "6d65613209c8f7f5",
+    "hash": "de94bc7714610740",
   },
   "outline/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:transparent] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
-    "classes": 4,
-    "hash": "2ed5a3a0f085bf65",
+    "classes": 5,
+    "hash": "42847e8d5ad88a21",
   },
   "outline/flat": {
-    "hash": "2ed5a3a0f085bf65",
+    "hash": "42847e8d5ad88a21",
   },
   "outline/raised": {
-    "hash": "a0061aa283944003",
+    "hash": "65fc2e3fa85f7e68",
   },
   "soft/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-line:transparent] [--ok-seg-fill:color-mix(in_oklab,color-mix(in_oklab,var(--background),var(--muted)_calc(100%*var(--ok-dark))),var(--foreground)_calc(10%*var(--ok-dark)))] [--ok-seg-on:var(--foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
-    "classes": 4,
-    "hash": "215959e13a7a6c0f",
+    "classes": 5,
+    "hash": "6b899d9ac485d0e2",
   },
   "soft/flat": {
-    "hash": "215959e13a7a6c0f",
+    "hash": "6b899d9ac485d0e2",
   },
   "soft/raised": {
-    "hash": "dca6d0e927f71692",
+    "hash": "1b730e61557dc382",
   },
 }
 `;
@@ -3433,36 +3433,36 @@ exports[`every look map renders the same classes in each look, size and depth se
 {
   "bare/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] [--ok-seg-fill:transparent] [--ok-seg-line:transparent] [--ok-seg-mark:var(--foreground)] [--ok-seg-on:var(--foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
-    "classes": 4,
-    "hash": "fbee8a23a5365395",
+    "classes": 5,
+    "hash": "3cb20adbc8c6f2a4",
   },
   "bare/flat": {
-    "hash": "fbee8a23a5365395",
+    "hash": "3cb20adbc8c6f2a4",
   },
   "bare/raised": {
-    "hash": "c4d2db5d7c3d3e6d",
+    "hash": "6e61692583ae014e",
   },
   "outline/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:transparent] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
-    "classes": 4,
-    "hash": "91eeb7df7d278022",
+    "classes": 5,
+    "hash": "dac86fff7659e0d1",
   },
   "outline/flat": {
-    "hash": "91eeb7df7d278022",
+    "hash": "dac86fff7659e0d1",
   },
   "outline/raised": {
-    "hash": "41be142a4e603a16",
+    "hash": "041d63b6950d41f1",
   },
   "soft/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-line:transparent] [--ok-seg-fill:color-mix(in_oklab,color-mix(in_oklab,var(--background),var(--muted)_calc(100%*var(--ok-dark))),var(--foreground)_calc(10%*var(--ok-dark)))] [--ok-seg-on:var(--foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
-    "classes": 4,
-    "hash": "9debab8f258b77db",
+    "classes": 5,
+    "hash": "2905dc0e4540ae68",
   },
   "soft/flat": {
-    "hash": "9debab8f258b77db",
+    "hash": "2905dc0e4540ae68",
   },
   "soft/raised": {
-    "hash": "8ec7740c1fe02d39",
+    "hash": "af8fc4d33c7a207e",
   },
 }
 `;
@@ -3471,36 +3471,36 @@ exports[`every look map renders the same classes in each look, size and depth se
 {
   "bare/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] [--ok-seg-fill:transparent] [--ok-seg-line:transparent] [--ok-seg-mark:var(--foreground)] [--ok-seg-on:var(--foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
-    "classes": 4,
-    "hash": "8de4a252d5682759",
+    "classes": 5,
+    "hash": "60397dabaeb2480a",
   },
   "bare/flat": {
-    "hash": "8de4a252d5682759",
+    "hash": "60397dabaeb2480a",
   },
   "bare/raised": {
-    "hash": "bbc72e9762177c25",
+    "hash": "d7b2d348fcb0b704",
   },
   "outline/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:transparent] [--ok-seg-on:var(--accent-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
-    "classes": 4,
-    "hash": "64c3d75cc7b4f83b",
+    "classes": 5,
+    "hash": "d86b73d2b0a33390",
   },
   "outline/flat": {
-    "hash": "64c3d75cc7b4f83b",
+    "hash": "d86b73d2b0a33390",
   },
   "outline/raised": {
-    "hash": "2a54e77f5053ebc7",
+    "hash": "12f86f5f81a31e24",
   },
   "soft/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-line:transparent] [--ok-seg-fill:color-mix(in_oklab,color-mix(in_oklab,var(--background),var(--muted)_calc(100%*var(--ok-dark))),var(--foreground)_calc(10%*var(--ok-dark)))] [--ok-seg-on:var(--foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
-    "classes": 4,
-    "hash": "c0e6229461b5af67",
+    "classes": 5,
+    "hash": "d6e662b5d9dab260",
   },
   "soft/flat": {
-    "hash": "c0e6229461b5af67",
+    "hash": "d6e662b5d9dab260",
   },
   "soft/raised": {
-    "hash": "d65123b049ceb0b3",
+    "hash": "11b77e530a9a2245",
   },
 }
 `;
@@ -3509,36 +3509,36 @@ exports[`every look map renders the same classes in each look, size and depth se
 {
   "bare/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)] [--ok-seg-on:var(--primary-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
-    "classes": 4,
-    "hash": "9e1fb898456c5aea",
+    "classes": 5,
+    "hash": "28866737b7dd32b0",
   },
   "bare/flat": {
-    "hash": "9e1fb898456c5aea",
+    "hash": "28866737b7dd32b0",
   },
   "bare/raised": {
-    "hash": "10e78886c0d1c172",
+    "hash": "64d9f677f364828e",
   },
   "outline/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)] [--ok-seg-on:var(--primary-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
-    "classes": 4,
-    "hash": "9e1fb898456c5aea",
+    "classes": 5,
+    "hash": "28866737b7dd32b0",
   },
   "outline/flat": {
-    "hash": "9e1fb898456c5aea",
+    "hash": "28866737b7dd32b0",
   },
   "outline/raised": {
-    "hash": "10e78886c0d1c172",
+    "hash": "64d9f677f364828e",
   },
   "soft/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)] [--ok-seg-on:var(--primary-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
-    "classes": 4,
-    "hash": "9e1fb898456c5aea",
+    "classes": 5,
+    "hash": "28866737b7dd32b0",
   },
   "soft/flat": {
-    "hash": "9e1fb898456c5aea",
+    "hash": "28866737b7dd32b0",
   },
   "soft/raised": {
-    "hash": "10e78886c0d1c172",
+    "hash": "64d9f677f364828e",
   },
 }
 `;
@@ -3547,36 +3547,36 @@ exports[`every look map renders the same classes in each look, size and depth se
 {
   "bare/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)] [--ok-seg-on:var(--primary-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
-    "classes": 4,
-    "hash": "0bb712ab3b64f976",
+    "classes": 5,
+    "hash": "f9e261c5f944cb54",
   },
   "bare/flat": {
-    "hash": "0bb712ab3b64f976",
+    "hash": "f9e261c5f944cb54",
   },
   "bare/raised": {
-    "hash": "932ee0c8115dd417",
+    "hash": "c153b3bd57ea5dab",
   },
   "outline/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)] [--ok-seg-on:var(--primary-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
-    "classes": 4,
-    "hash": "0bb712ab3b64f976",
+    "classes": 5,
+    "hash": "f9e261c5f944cb54",
   },
   "outline/flat": {
-    "hash": "0bb712ab3b64f976",
+    "hash": "f9e261c5f944cb54",
   },
   "outline/raised": {
-    "hash": "932ee0c8115dd417",
+    "hash": "c153b3bd57ea5dab",
   },
   "soft/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)] [--ok-seg-on:var(--primary-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
-    "classes": 4,
-    "hash": "0bb712ab3b64f976",
+    "classes": 5,
+    "hash": "f9e261c5f944cb54",
   },
   "soft/flat": {
-    "hash": "0bb712ab3b64f976",
+    "hash": "f9e261c5f944cb54",
   },
   "soft/raised": {
-    "hash": "932ee0c8115dd417",
+    "hash": "c153b3bd57ea5dab",
   },
 }
 `;
@@ -3585,36 +3585,36 @@ exports[`every look map renders the same classes in each look, size and depth se
 {
   "bare/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)] [--ok-seg-on:var(--primary-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
-    "classes": 4,
-    "hash": "f07917e00d8199c5",
+    "classes": 5,
+    "hash": "4a250aa04a7f4f60",
   },
   "bare/flat": {
-    "hash": "f07917e00d8199c5",
+    "hash": "4a250aa04a7f4f60",
   },
   "bare/raised": {
-    "hash": "315a6d3a630dbaae",
+    "hash": "6531258e3ed43ef7",
   },
   "outline/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)] [--ok-seg-on:var(--primary-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
-    "classes": 4,
-    "hash": "f07917e00d8199c5",
+    "classes": 5,
+    "hash": "4a250aa04a7f4f60",
   },
   "outline/flat": {
-    "hash": "f07917e00d8199c5",
+    "hash": "4a250aa04a7f4f60",
   },
   "outline/raised": {
-    "hash": "315a6d3a630dbaae",
+    "hash": "6531258e3ed43ef7",
   },
   "soft/default": {
     "box": "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5 p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))] [--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))] rounded-(--ok-seg-radius) font-medium data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-disabled:opacity-50 aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)] bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)] [--ok-seg-on:var(--primary-foreground)] [--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
-    "classes": 4,
-    "hash": "f07917e00d8199c5",
+    "classes": 5,
+    "hash": "4a250aa04a7f4f60",
   },
   "soft/flat": {
-    "hash": "f07917e00d8199c5",
+    "hash": "4a250aa04a7f4f60",
   },
   "soft/raised": {
-    "hash": "315a6d3a630dbaae",
+    "hash": "6531258e3ed43ef7",
   },
 }
 `;

@@ -149,9 +149,24 @@ const INDICATOR = [
   "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-(--ok-seg-fill) shadow-(--ok-seg-lift) inset-shadow-lit",
   "inset-ring inset-ring-(--ok-seg-line)",
   "transition-[top,inset-inline-start,width,height,background-color] duration-(--ok-dur-menu) ease-(--ok-ease-out)",
-  "motion-reduce:transition-none data-[activation-direction=none]:transition-none",
+  // The SDK says `none` until the first choice, so a surface that follows the pointer glides
+  // as soon as the pointer is on the control.
+  "motion-reduce:transition-none data-[activation-direction=none]:not-group-hover/segmented:transition-none",
   "not-data-visible:opacity-0",
   "forced-colors:border forced-colors:border-[Highlight] forced-colors:bg-[Highlight]",
+].join(" ");
+
+// The wash under the pointer is one surface that glides from item to item, and under the checked
+// one, whose own surface covers it. The UI SDK places it. It shows only while the pointer is on
+// the control, so a choice made with the keys leaves nothing behind. Touch draws none.
+const HOVER = [
+  "pointer-events-none absolute -z-10",
+  "top-(--segmented-control-indicator-top) ltr:start-(--segmented-control-indicator-left) rtl:start-(--segmented-control-indicator-right)",
+  "h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width)",
+  "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-foreground/5",
+  "opacity-0 group-hover/segmented:data-visible:opacity-100",
+  "transition-[top,inset-inline-start,width,height,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) motion-reduce:transition-none",
+  "group-data-disabled/segmented:hidden group-data-readonly/segmented:hidden forced-colors:hidden",
 ].join(" ");
 
 // The surface of the default look is a shared element of the control: the checked item renders
@@ -200,7 +215,8 @@ function Checked() {
 }
 
 // An item is a button on the track. The checked one takes the color the look names, and the others
-// the muted text color until they are pointed at. A blocked item (disabled or read-only) does not
+// the muted text color until they are pointed at. The wash behind a pointed item is the control's
+// gliding one; an item draws its own only where there is none (`ITEM_WASH`). A blocked item (disabled or read-only) does not
 // answer to the pointer, and a press on it plays the nudge.
 const ITEM = [
   "ok-press ok-nudge relative isolate inline-flex h-(--ok-seg-item) min-w-(--ok-seg-item) select-none items-center justify-center gap-1.5",
@@ -209,7 +225,6 @@ const ITEM = [
   "transition-[color,background-color,transform] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   "data-checked:text-(--ok-seg-on) forced-colors:data-checked:text-[HighlightText]",
-  "not-data-checked:not-data-disabled:not-data-readonly:hover:bg-foreground/5",
   "not-data-checked:not-data-disabled:not-data-readonly:hover:text-foreground",
   "data-readonly:active:transform-none! data-readonly:cursor-default",
   "data-disabled:pointer-events-none",
@@ -223,6 +238,8 @@ const ITEM = [
   "group-data-drag/segmented:group-data-[orientation=vertical]/segmented:data-checked:[touch-action:pan-x]",
   "group-data-dragging/segmented:active:transform-none!",
 ].join(" ");
+
+const ITEM_WASH = "not-data-checked:not-data-disabled:not-data-readonly:hover:bg-foreground/5";
 
 const ITEM_SLOT = "[data-slot=segmented-control-item]";
 
@@ -359,12 +376,14 @@ function SegmentedItem({ className, icon, children, ref, ...props }: SegmentedIt
   const blocked = useBlockedPress();
   const composed = useComposedRefs(ref, blocked, warnWhenItemUnnamed);
   const focus = React.useContext(FocusContext);
+  // Where the items draw the surface, the control also draws the gliding wash.
+  const washed = React.useContext(PillContext) !== null;
   const iconOnly = Boolean(icon) && (children === undefined || children === null);
   return (
     <SegmentedControlItemPrimitive
       ref={composed}
       data-icon-only={iconOnly ? "" : undefined}
-      className={cn(ITEM, focus, className)}
+      className={cn(ITEM, !washed && ITEM_WASH, focus, className)}
       {...props}
     >
       {(state) => (
@@ -504,6 +523,14 @@ function Segmented<T extends string = string>({
               onValueChange={handleChange}
               {...props}
             >
+              {drawn ? (
+                <SegmentedControlIndicatorPrimitive
+                  followHover
+                  className={HOVER}
+                  // A slot of its own: it is not the surface under the choice.
+                  render={(wash) => <span {...wash} data-slot="segmented-control-hover" />}
+                />
+              ) : null}
               {indicator && followHover ? (
                 <SegmentedIndicator followHover className={marked ? MARK : undefined} />
               ) : null}
