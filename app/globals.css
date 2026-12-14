@@ -3682,13 +3682,19 @@
      canvas under it. On a wide window the canvas fills the frame; for a tablet or a phone it is a
      screen of that width in the middle of a quiet tray. */
   .create-frame {
+    position: relative;
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: var(--ok-radius-surface);
     background: var(--background);
   }
-  .create-frame[data-ready="false"] {
-    opacity: 0;
+  .create-frame[data-ready="false"] > :not(.create-skeleton) {
+    visibility: hidden;
+  }
+  .create-frame[data-ready="false"] > .create-skeleton {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
   }
   .create-frame-bar {
     display: flex;
@@ -3747,8 +3753,27 @@
       transition: max-inline-size var(--ok-dur-modal) var(--ok-ease-out);
     }
   }
+  /* A screen's blocks while it is on the way, at about the height of one. */
   .create-loading {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
     min-block-size: 46rem;
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+  .create-loading-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+  }
+  .create-loading-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: var(--ok-radius-surface);
+    background: var(--card);
+    box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
   }
 }
 

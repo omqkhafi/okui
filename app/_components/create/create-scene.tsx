@@ -5,11 +5,12 @@ import dynamic from "next/dynamic";
 
 import { CREATE_CONTENT, type ContentLang } from "../../_lib/create-content";
 import type { Scene } from "../../_lib/create-state";
+import { SceneSkeleton } from "./create-skeleton";
 
 // Each scene is its own chunk, and only the one on show is fetched: the page's first paint is the
 // controls and the frame, and a reader who never leaves the dashboard never downloads the inbox.
 // A scene still renders on the server for the first one.
-const loading = () => <div className="create-loading" aria-hidden="true" />;
+const loading = () => <SceneSkeleton />;
 const DashboardScene = dynamic(() => import("./scenes/dashboard"), { loading });
 const SettingsScene = dynamic(() => import("./scenes/settings"), { loading });
 const SignInScene = dynamic(() => import("./scenes/signin"), { loading });
