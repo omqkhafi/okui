@@ -4,28 +4,53 @@
   "subcategory": "hr-business",
   "tags": { "en": ["business", "card"], "ar": ["أعمال", "بطاقة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M4.75 5.5h14.5a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14.5a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2Z",
-            "role": "shape"
-          },
-          { "d": "M6 10.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z", "role": "in" },
-          { "d": "M5.25 15a2.5 2.5 0 0 1 5 0", "role": "in" },
-          { "d": "M13 9.5h5M13 12.5h5M13 15.5h3", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 5.5h18.5v13h-18.5Z", "role": "shape" },
-          { "d": "M6 10.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z", "role": "in" },
-          { "d": "M5.25 15a2.5 2.5 0 0 1 5 0", "role": "in" },
-          { "d": "M13 9.5h5M13 12.5h5M13 15.5h3", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5.5 6H18.5A3 3 0 0 1 21.5 9V15A3 3 0 0 1 18.5 18H5.5A3 3 0 0 1 2.5 15V9A3 3 0 0 1 5.5 6Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M5.5 12a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z",
+          "role": "hole",
+          "sec": true
+        },
+        {
+          "d": "M13 10.25h5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13 13.75h3",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 6L21.5 6L21.5 18L2.5 18L2.5 6Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M5.5 12A2.25 2.25 0 0 0 10 12A2.25 2.25 0 0 0 5.5 12Z",
+          "role": "hole",
+          "sec": true
+        },
+        {
+          "d": "M13 10.25L18 10.25",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M13 13.75L16 13.75",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

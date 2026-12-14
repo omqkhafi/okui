@@ -4,34 +4,73 @@
   "subcategory": "agriculture",
   "tags": { "en": ["irrigation"], "ar": ["ري"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M10.500 12C9 8.500 6.500 7 3.500 7.500M13.500 12c1.500-3.500 4-5 7-4.500M12 11.500V5M3.500 11h.01M20.500 11h.01",
-            "role": "out",
-            "sec": true
-          },
-          {
-            "d": "M11 13h2a0.5 0.5 0 0 1 0.5 0.5v4a0.5 0.5 0 0 1 -0.5 0.5h-2a0.5 0.5 0 0 1 -0.5 -0.5v-4a0.5 0.5 0 0 1 0.5 -0.5Z",
-            "role": "shape"
-          },
-          { "d": "M6 20.500h12M12 18v2.500", "role": "out" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M10.500 12C9 8.500 6.500 7 3.500 7.500M13.500 12c1.500-3.500 4-5 7-4.500M12 11.500V5M3.500 11h.01M20.500 11h.01",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M10.5 13h3v5h-3Z", "role": "shape" },
-          { "d": "M6 20.500h12M12 18v2.500", "role": "out" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 21v-8",
+          "role": "out"
+        },
+        {
+          "d": "M9.5 13h5",
+          "role": "out"
+        },
+        {
+          "d": "M6 21h12",
+          "role": "out"
+        },
+        {
+          "d": "M10.5 10c-1-3-3.5-4.75-7-4.75",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M13.5 10c1-3 3.5-4.75 7-4.75",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 9.5V4.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 21L12 13",
+          "role": "out"
+        },
+        {
+          "d": "M9.5 13L14.5 13",
+          "role": "out"
+        },
+        {
+          "d": "M6 21L18 21",
+          "role": "out"
+        },
+        {
+          "d": "M10.5 10C9.5 7 7 5.25 3.5 5.25",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M13.5 10C14.5 7 17 5.25 20.5 5.25",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 9.5L12 4.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

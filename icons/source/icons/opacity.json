@@ -4,26 +4,53 @@
   "subcategory": "design-creative-tools",
   "tags": { "en": ["opacity"], "ar": ["شفافية"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M7.5 3.5h9a4 4 0 0 1 4 4v9a4 4 0 0 1 -4 4h-9a4 4 0 0 1 -4 -4v-9a4 4 0 0 1 4 -4Z",
-            "role": "shape"
-          },
-          { "d": "M3.500 20.500l17-17", "role": "in", "sec": true },
-          { "d": "M11 7h.01M14 7h.01M17 7h.01M14 10h.01M17 10h.01M17 13h.01", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3.5 3.5h17v17h-17Z", "role": "shape" },
-          { "d": "M3.500 20.500l17-17", "role": "in", "sec": true },
-          { "d": "M11 7h.01M14 7h.01M17 7h.01M14 10h.01M17 10h.01M17 13h.01", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 2.5v19",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15.75 4v16",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M19 7v10",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 12A9.5 9.5 0 0 0 21.5 12A9.5 9.5 0 0 0 2.5 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 2.5L12 21.5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15.75 4L15.75 20",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M19 7L19 17",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

@@ -4,34 +4,43 @@
   "subcategory": "healthcare-medical",
   "tags": { "en": ["vial"], "ar": ["قنينة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M9.25 3h5.5a0.75 0.75 0 0 1 0.75 0.75v2a0.75 0.75 0 0 1 -0.75 0.75h-5.5a0.75 0.75 0 0 1 -0.75 -0.75v-2a0.75 0.75 0 0 1 0.75 -0.75Z",
-            "role": "shape",
-            "b1": true
-          },
-          { "d": "M9.5 6.5h5v2.5h-5Z", "role": "shape", "sec": true },
-          {
-            "d": "M8.5 9h7a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1 -1.5 1.5h-7a1.5 1.5 0 0 1 -1.5 -1.5v-9a1.5 1.5 0 0 1 1.5 -1.5Z",
-            "role": "shape"
-          },
-          { "d": "M7 13h10", "role": "in", "sec": true },
-          { "d": "M12 15v3.5M10.25 16.75h3.5", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M8.5 3h7v3.5h-7Z", "role": "shape", "b1": true },
-          { "d": "M9.5 6.5h5v2.5h-5Z", "role": "shape", "sec": true },
-          { "d": "M7 9h10v12h-10Z", "role": "shape" },
-          { "d": "M7 13h10", "role": "in", "sec": true },
-          { "d": "M12 15v3.5M10.25 16.75h3.5", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M9.5 2.5H14.5A1 1 0 0 1 15.5 3.5V4.5A1 1 0 0 1 14.5 5.5H9.5A1 1 0 0 1 8.5 4.5V3.5A1 1 0 0 1 9.5 2.5Z",
+          "role": "shape",
+          "b1": true
+        },
+        {
+          "d": "M9 8.5H15A2.5 2.5 0 0 1 17.5 11V19A2.5 2.5 0 0 1 15 21.5H9A2.5 2.5 0 0 1 6.5 19V11A2.5 2.5 0 0 1 9 8.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10 15h4",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M8.5 2.5L15.5 2.5L15.5 5.5L8.5 5.5L8.5 2.5Z",
+          "role": "shape",
+          "b1": true
+        },
+        {
+          "d": "M6.5 8.5L17.5 8.5L17.5 21.5L6.5 21.5L6.5 8.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10 15L14 15",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

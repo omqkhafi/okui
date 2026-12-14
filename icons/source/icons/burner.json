@@ -3,31 +3,52 @@
   "category": "education",
   "subcategory": "science-lab-math",
   "tags": { "en": ["burner"], "ar": ["موقد"] },
-  "status": "review",
-  "note": "reads poorly",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M12 3c2 2.5 3 4.25 3 6a3 3 0 0 1-6 0c0-1.75 1-3.5 3-6Z", "role": "shape" },
-          { "d": "M10.5 12h3v6.5h-3Z", "role": "shape", "sec": true },
-          { "d": "M13.5 15.5H16", "role": "out", "sec": true },
-          {
-            "d": "M7.5 18.5h9a1 1 0 0 1 1 1v0.75a1 1 0 0 1 -1 1h-9a1 1 0 0 1 -1 -1v-0.75a1 1 0 0 1 1 -1Z",
-            "role": "shape"
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M12 3c2 2.5 3 4.25 3 6a3 3 0 0 1-6 0c0-1.75 1-3.5 3-6Z", "role": "shape" },
-          { "d": "M10.5 12h3v6.5h-3Z", "role": "shape", "sec": true },
-          { "d": "M13.5 15.5H16", "role": "out", "sec": true },
-          { "d": "M6.5 18.5h11v2.75h-11Z", "role": "shape" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 3c-1.5 2-2.5 3.2-2.5 4.7a2.5 2.5 0 0 0 5 0C14.5 6.2 13.5 5 12 3Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10.75 12.5H13.25A0.75 0.75 0 0 1 14 13.25V17.25A0.75 0.75 0 0 1 13.25 18H10.75A0.75 0.75 0 0 1 10 17.25V13.25A0.75 0.75 0 0 1 10.75 12.5Z",
+          "role": "shape",
+          "b1": true,
+          "sec": true
+        },
+        {
+          "d": "M12 18v3",
+          "role": "out"
+        },
+        {
+          "d": "M6.5 21h11",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 3C10.5 5 9.5 6.2 9.5 7.7A2.5 2.5 0 0 0 14.5 7.7C14.5 6.2 13.5 5 12 3Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10 12.5L14 12.5L14 18L10 18L10 12.5Z",
+          "role": "shape",
+          "b1": true,
+          "sec": true
+        },
+        {
+          "d": "M12 18L12 21",
+          "role": "out"
+        },
+        {
+          "d": "M6.5 21L17.5 21",
+          "role": "out"
+        }
+      ]
+    }
   }
 }
