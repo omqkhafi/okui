@@ -483,15 +483,19 @@ test.describe("mobile", () => {
 });
 
 test.describe("home", () => {
-  test("hero, the wall of live components, the page that wears the chosen theme, and no coming soon section", async ({
+  test("the claim, the wall of live components, the page that wears the chosen theme, and no coming soon section", async ({
     page,
   }) => {
     await open(page, "/en");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Components that feel finished.",
+      "Arabic-first components that arrive finished.",
     );
-    await expect(page.getByRole("link", { name: "Browse components" }).first()).toBeVisible();
+    await expect(page.getByText("Full RTL")).toBeVisible();
     await expect(page.getByText("Works with")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Browse all \d+ components/ })).toHaveAttribute(
+      "href",
+      "/en/docs/components",
+    );
 
     // The wall runs product pieces built from the components, each with links to their pages.
     const wall = page.getByRole("region", { name: "Live components" });
@@ -501,8 +505,11 @@ test.describe("home", () => {
     );
     await expect(wall.getByRole("button", { name: /Hold to deploy/ })).toBeVisible();
 
-    // The wall turns: the same pieces in Arabic, right to left, without leaving the page.
-    await wall.getByText("العربية").click();
+    // The page turns: the same claim and pieces in Arabic, right to left, without leaving.
+    await page.getByRole("radio", { name: "العربية" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "مكوّنات وُلدت عربية، وتصلك مكتملة.",
+    );
     await expect(wall.getByRole("button", { name: /اضغط مطولًا للنشر/ })).toBeVisible();
     await expect(wall.locator(".wall")).toHaveAttribute("dir", "rtl");
     await expect(page).toHaveURL(/\/en$/);

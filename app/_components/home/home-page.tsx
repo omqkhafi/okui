@@ -1,23 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
-import { IntentLink as Link } from "../layout/intent-link";
-
-import { Icon } from "@/components/okui/icon";
-import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
-
 import { getPageByPath, getPages, type Page } from "../../_lib/content";
 import { localePath } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
 import { pageJsonLd } from "../../_lib/jsonld";
 import { PLANNED } from "../../_lib/planned";
 import { JsonLd } from "../json-ld";
-import { BUTTON_OUTLINE, BUTTON_PRIMARY } from "../control";
 import { SiteFrame } from "../layout/site-frame";
 import { PlannedList } from "../mdx/page-lists";
 import { LazyWall } from "./wall-lazy";
-import { HeroGlow } from "./hero-glow";
 import { HomeLook } from "./home-look";
 import type { WallTile } from "./wall/wall";
-import { WorksWith } from "./works-with";
 
 // The scenes of the wall, in order: how many of the twelve columns each takes, the registry items
 // it is built from, and the pages named under it.
@@ -73,34 +65,7 @@ export function HomePage({ page }: { page: Page }) {
       <SiteFrame locale={locale} current="/">
         <JsonLd data={pageJsonLd(page)} />
         <section className="hero" aria-labelledby="hero-title">
-          <HeroGlow />
-          <div className="hero-copy">
-            <Link
-              href={localePath(locale, "/docs/components")}
-              className="hero-badge ok-focus-ring"
-            >
-              <span className="hero-badge-count">{components.length}</span>
-              <span>{m.heroBadge}</span>
-              <Icon icon={ChevronRightIcon} size={14} />
-            </Link>
-            <h1 id="hero-title" className="hero-title ok-text">
-              {m.heroTitle} <span className="hero-title-tail">{m.heroTitleTail}</span>
-            </h1>
-            <p className="hero-lead ok-text">{m.heroLead}</p>
-            <div className="hero-actions">
-              <Link href={localePath(locale, "/docs/components")} className={BUTTON_PRIMARY}>
-                {m.browseComponents}
-              </Link>
-              <Link href={localePath(locale, "/docs/installation")} className={BUTTON_OUTLINE}>
-                {m.readInstallation}
-              </Link>
-              <Link href={localePath(locale, "/create")} className={BUTTON_OUTLINE}>
-                {m.nav.create}
-              </Link>
-            </div>
-          </div>
-          <WorksWith label={m.worksWith} />
-          <LazyWall locale={locale} tiles={tiles} />
+          <LazyWall locale={locale} count={components.length} tiles={tiles} />
         </section>
 
         {PLANNED.length > 0 ? (
