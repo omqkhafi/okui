@@ -1,0 +1,81 @@
+---
+title: زر السحب
+nav: سحب
+description: "زر السحب لا ينفّذ إجراءه إلا بعد أن يُسحب مقبضه إلى آخر المسار، فلا تبدأه نقرة عابرة."
+kind: component
+group: components
+category: actions
+order: 9
+status: beta
+parent: /docs/components/button
+item: slide-button
+example: slide-button/overview
+related:
+  - /docs/components/button
+  - /docs/components/button/hold
+  - /docs/components/slider
+---
+
+## الاستخدام {/* #usage */}
+
+يُسحب المقبض على المسار، وينفَّذ الإجراء حين يُفلت في آخره. وإن أُفلت قبل ذلك عاد إلى مكانه. والضغط على المسار لا يفعل شيئًا.
+
+استخدمه على شاشات اللمس لإجراء يحرّك مالًا أو لا رجعة فيه، كالدفع أو النشر. ومع الفأرة ولوحة المفاتيح يطلب [زر الضغط المطوّل](/docs/components/button/hold) دقة أقل.
+
+```tsx
+import { SlideButton } from "@/components/okui/slide-button";
+
+<SlideButton label="Slide to pay" onConfirm={pay} />;
+```
+
+## أمثلة {/* #examples */}
+
+### الأنماط {/* #variants */}
+
+المقبض هو التعبئة الصلبة الوحيدة، بلون النمط.
+
+<ComponentPreview name="slide-button/variants" />
+
+### الانتظار والفشل {/* #pending */}
+
+حين يُرجع `onConfirm` وعدًا يعرض المقبض العمل، ثم النجاح أو الخطأ، ويعود بعد `resetAfter`.
+
+<ComponentPreview name="slide-button/pending" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- المقبض حقل مدى أصلي، واسمه `label`.
+- تحرّكه الأسهم ربع المسار، وتذهب End إلى آخره مباشرة، وتعيده Home أو Escape. ومغادرته تعيده أيضًا.
+- تُعلن كلمات التحميل والنجاح والخطأ.
+- يحمل `data-agent-confirm`، فيؤكد شخص سحبًا من وكيل.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+- يبدأ المقبض من أول السطر ويُسحب نحو آخره، فيجري من اليمين إلى اليسار في العربية.
+- ويتبعه السهم ومفاتيح الأسهم.
+
+## مرجع الواجهة {/* #api */}
+
+يملأ ما يحتويه وينكمش بجوار غيره. ويأخذ خاصيات `div` أيضًا.
+
+<PropsTable>
+
+| الخاصية       | النوع                                       | الافتراضي   | الوصف                                       |
+| ------------- | ------------------------------------------- | ----------- | ------------------------------------------- |
+| `label`       | `string`                                    | من الرسائل  | نص المسار، واسم المقبض.                     |
+| `onConfirm`   | `() => void \| Promise<unknown>`            | لا شيء      | يعمل مرة واحدة حين يبلغ المقبض آخره.        |
+| `variant`     | `"default" \| "secondary" \| "destructive"` | `"default"` | لون المقبض.                                 |
+| `size`        | `"default" \| "lg"`                         | `"default"` | ارتفاع المسار.                              |
+| `threshold`   | `number`                                    | `0.9`       | إلى أين يجب أن يُفلت المقبض.                 |
+| `resetAfter`  | `number`                                    | `1600`      | مدة بقاء النتيجة بالمللي ثانية. `0` تبقيها. |
+| `disabled`    | `boolean`                                   | `false`     | يقفل المقبض.                                |
+| `successText` | `string`                                    | من الرسائل  | يظهر بعد نجاح الإجراء.                      |
+| `errorText`   | `string`                                    | من الرسائل  | يظهر بعد فشله.                              |
+
+</PropsTable>
+
+## أسئلة شائعة {/* #faq */}
+
+### هل زر السحب هو المنزلق؟ {/* #faq-1 */}
+
+لا. المنزلق يختار قيمة ويحتفظ بها. وزر السحب إجراء: مقبضه يبلغ آخر المسار أو يعود.

@@ -1,0 +1,73 @@
+---
+title: زر التشكيك
+nav: تشكيك
+description: "زر التشكيك يطرح سؤالًا جديدًا مع كل ضغطة، ولا ينفّذ إجراءه إلا بالضغطة التي تلي السؤال الأخير."
+kind: component
+group: components
+category: actions
+order: 10
+status: beta
+parent: /docs/components/button
+item: doubt-button
+example: doubt-button/overview
+related:
+  - /docs/components/button
+  - /docs/components/button/confirm
+  - /docs/components/button/hold
+---
+
+## الاستخدام {/* #usage */}
+
+الضغطة الأولى لا تنفّذ: يصير النص سؤالًا، ويبيّن شريط تحته كم بقي. وكل ضغطة تجيب عنه. والضغطة التي تلي السؤال الأخير تشغّل `onConfirm`.
+
+استخدمه حين ينبغي أن يتمهل الشخص ويقرأ، كقبل مسح مساحة العمل. ولسؤال واحد بجانبه «إلغاء» استخدم [زر التأكيد](/docs/components/button/confirm).
+
+```tsx
+import { DoubtButton } from "@/components/okui/doubt-button";
+
+<DoubtButton variant="destructive" onConfirm={deleteProject}>
+  Delete project
+</DoubtButton>;
+```
+
+## أمثلة {/* #examples */}
+
+### أسئلتك {/* #questions */}
+
+`confirmations` قائمة الأسئلة، سؤال لكل ضغطة إضافية. ومن دونها سؤالان.
+
+<ComponentPreview name="doubt-button/questions" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- زر أصلي. كل سؤال هو اسمه ويُعلن حين يصل.
+- تعيده Escape، أو انتقال التركيز، أو خمس ثوان بلا ضغط.
+- النقرة المزدوجة تُحسب مرة، والاستمرار في ضغط Enter لا يمرّ على الأسئلة.
+- النمط `destructive` يحمل `data-agent-confirm`، فيؤكد شخص ضغطةً من وكيل.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+- ينمو الشريط من أول السطر.
+- الأسئلة المدمجة تتبع لغة المزوّد.
+
+## مرجع الواجهة {/* #api */}
+
+ويأخذ خاصيات [الزر](/docs/components/button) أيضًا، عدا ما يخص نقراته ووجوهه.
+
+<PropsTable>
+
+| الخاصية         | النوع                                       | الافتراضي     | الوصف                                       |
+| --------------- | ------------------------------------------- | ------------- | ------------------------------------------- |
+| `confirmations` | `ReactNode[]`                               | سؤالان        | سؤال لكل ضغطة إضافية.                       |
+| `onConfirm`     | `() => void \| Promise<unknown>`            | لا شيء        | يعمل بالضغطة التي تلي السؤال الأخير.        |
+| `variant`       | `"default" \| "secondary" \| "destructive"` | `"secondary"` | وزن الزر.                                   |
+| `timeout`       | `number`                                    | `5000`        | مدة انتظار السؤال بالمللي ثانية. `0` للأبد. |
+| `successText`   | `string`                                    | من الرسائل    | يظهر لحظة بعد نجاح الإجراء.                 |
+
+</PropsTable>
+
+## أسئلة شائعة {/* #faq */}
+
+### كم ضغطة يحتاج؟ {/* #faq-1 */}
+
+ضغطة أكثر من عدد الأسئلة. مع السؤالين المدمجين تنفّذ الضغطة الثالثة.

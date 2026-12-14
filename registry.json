@@ -901,6 +901,120 @@
       ]
     },
     {
+      "name": "split-button",
+      "type": "registry:component",
+      "title": "Split Button",
+      "description": "One main action joined to a menu of its near alternatives, such as Publish with Publish and notify and Save as draft. Built on Button, Button Group and Menu.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/menu",
+        "@okui/icon",
+        "@okui/icon-chevron-down"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/split-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/split-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold Button",
+      "description": "A button that acts only after it has been held, for an action a stray click must not start: a fill sweeps from the start of the line while the pointer, Space or Enter is held, letting go or Escape cancels, an async action shows loading, success and error, a screen reader activates twice instead, and the text reads in Arabic and English in every direction.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-check",
+        "@okui/icon-close"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/hold-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/hold-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-button",
+      "type": "registry:component",
+      "title": "Slide Button",
+      "description": "A track whose handle must be dragged to the end before the action runs, so no stray click can start it: it springs back when let go short of the threshold, the handle is a real slider that the arrow keys and a screen reader move too, an async action shows loading, success and error, and it mirrors in right-to-left.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.24", "@ui-sdk/core@0.1.0-beta.24"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/icon-check",
+        "@okui/icon-chevron-right",
+        "@okui/icon-close"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/slide-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/slide-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "doubt-button",
+      "type": "registry:component",
+      "title": "Doubt Button",
+      "description": "A button that asks one more question on every press, in place, with a bar showing how far is left, and runs only on the press after the last one: Escape, leaving or waiting starts over, double clicks and held keys are ignored, and the texts read in Arabic and English.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/button"],
+      "files": [
+        {
+          "path": "registry/okui/components/doubt-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/doubt-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reveal-button",
+      "type": "registry:component",
+      "title": "Reveal Button",
+      "description": "A hidden value with an eye button that shows it while held, or until the next press: the value is read and only the button is pressed, it is in the page only while it shows, leaving the field, Escape or leaving the page hides it, the width does not jump, an agent's press is marked for a person to confirm, and the value reads left to right in every direction.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/feedback",
+        "@okui/icon",
+        "@okui/button",
+        "@okui/icon-eye",
+        "@okui/icon-eye-off"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/reveal-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/reveal-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "swap-button",
       "type": "registry:component",
       "title": "Swap Button",

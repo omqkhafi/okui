@@ -1,0 +1,91 @@
+---
+title: Split Button
+nav: Split
+description: "A Split Button is one main action joined to a menu of its near alternatives, such as Publish with Publish and notify and Save as draft."
+kind: component
+group: components
+category: actions
+order: 4
+status: beta
+parent: /docs/components/button
+item: split-button
+example: split-button/overview
+related:
+  - /docs/components/button
+  - /docs/components/button/group
+  - /docs/components/menu
+---
+
+## Usage {/* #usage */}
+
+A Split Button is a [Button](/docs/components/button) for the main action and a second, square one that opens a [Menu](/docs/components/menu) of its alternatives. The two read as one surface, as a [Button Group](/docs/components/button/group) does.
+
+Use it when one action is the usual choice and a few others are variations of it: Publish, or Publish and notify; Merge, or Squash and merge. For a list with no usual choice, use a Menu. Keep unrelated commands out of it.
+
+The menu is given as data, with the same `items` and `onAction` as Menu. `children`, `onClick` and the result props belong to the main button.
+
+```tsx
+import { SplitButton } from "@/components/okui/split-button";
+
+<SplitButton
+  items={[
+    { value: "notify", label: "Publish and notify" },
+    { value: "draft", label: "Save as draft" },
+  ]}
+  onAction={(value) => run(value)}
+  onClick={publish}
+>
+  Publish
+</SplitButton>;
+```
+
+## Examples {/* #examples */}
+
+### Waiting on the main action {/* #pending */}
+
+`onClick` returns a Promise, so the button shows `loadingText` and then `successText`, and the menu stays closed until it settles. `onAction` of a menu item can run the same work. Merge the three requests, one by one or through the menu, then start over.
+
+<ComponentPreview name="split-button/pending" />
+
+### Variants and sizes {/* #variants */}
+
+Both halves are `default` or `secondary`, in every text size of Button, and `fullWidth` lets the main half take the room. In a card footer use `default`: a secondary fill is lost on its band. Press a button or open its menu: a toast says the file is ready.
+
+<ComponentPreview name="split-button/variants" />
+
+## Accessibility {/* #accessibility */}
+
+- Both halves are native buttons in a group named by the label.
+- The menu button is named after the action, such as "Publish: more options". `menuLabel` replaces that name.
+- Enter, Space or the down arrow open the menu, the arrow keys move in it, and Escape closes it and returns focus to the menu button.
+- A `destructive` item carries `data-agent-confirm`, so a person confirms a choice made by an agent.
+
+## RTL {/* #rtl */}
+
+- The main action is at the inline start and the chevron at the inline end.
+- The menu lines up with the end of the button and stays on the screen.
+
+## API reference {/* #api */}
+
+It also takes the props of [Button](/docs/components/button) for its main half.
+
+<PropsTable>
+
+| Prop           | Type                                                 | Default        | Description                                                 |
+| -------------- | ---------------------------------------------------- | -------------- | ----------------------------------------------------------- |
+| `items`        | `MenuData`                                           | none           | The alternatives in the menu.                               |
+| `onAction`     | `(value: string) => void`                            | none           | Runs for a plain item, with its `value`.                    |
+| `variant`      | `"default" \| "secondary"`                           | `"default"`    | The weight of both halves.                                  |
+| `size`         | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`    | The height of both halves.                                  |
+| `menuLabel`    | `string`                                             | from the label | The accessible name of the menu button.                     |
+| `presentation` | `"auto" \| "popover" \| "sheet"`                     | `"auto"`       | How the menu shows: a bottom sheet on a small touch screen. |
+| `fullWidth`    | `boolean`                                            | `false`        | Fills its container, the main half taking the room.         |
+| `disabled`     | `boolean`                                            | `false`        | Disables both halves.                                       |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### When should I use a Split Button instead of a Menu? {/* #faq-1 */}
+
+Use a Split Button when one of the actions is what people nearly always want, so it takes one press. If all the actions are equal, use a Menu.

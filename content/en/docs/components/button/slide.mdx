@@ -1,0 +1,81 @@
+---
+title: Slide Button
+nav: Slide
+description: "A Slide Button runs its action only after its handle has been dragged to the end of a track, so no stray click can start it."
+kind: component
+group: components
+category: actions
+order: 9
+status: beta
+parent: /docs/components/button
+item: slide-button
+example: slide-button/overview
+related:
+  - /docs/components/button
+  - /docs/components/button/hold
+  - /docs/components/slider
+---
+
+## Usage {/* #usage */}
+
+The handle is dragged along the track, and the action runs when it is let go at the end. Let go short of it and it springs back. A press on the track does nothing.
+
+Use it on touch screens for an action that moves money or cannot be taken back, such as paying or deploying. With a mouse and keyboard, a [Hold Button](/docs/components/button/hold) asks for less aim.
+
+```tsx
+import { SlideButton } from "@/components/okui/slide-button";
+
+<SlideButton label="Slide to pay" onConfirm={pay} />;
+```
+
+## Examples {/* #examples */}
+
+### Variants {/* #variants */}
+
+The handle is the only solid fill, in the color of the variant.
+
+<ComponentPreview name="slide-button/variants" />
+
+### Waiting and failing {/* #pending */}
+
+When `onConfirm` returns a Promise the handle shows the work, then success or the error, and returns after `resetAfter`.
+
+<ComponentPreview name="slide-button/pending" />
+
+## Accessibility {/* #accessibility */}
+
+- The handle is a native range input, named by `label`.
+- The arrow keys move it a quarter of the track, End goes straight to the end, and Home or Escape returns it. Leaving it returns it too.
+- The loading, success and error words are announced.
+- It carries `data-agent-confirm`, so a person confirms a slide made by an agent.
+
+## RTL {/* #rtl */}
+
+- The handle starts at the inline start and is dragged toward the end, so it runs from right to left in Arabic.
+- The chevron and the arrow keys follow.
+
+## API reference {/* #api */}
+
+It fills its container and shrinks beside a neighbor. It also takes the props of a `div`.
+
+<PropsTable>
+
+| Prop          | Type                                        | Default       | Description                                    |
+| ------------- | ------------------------------------------- | ------------- | ---------------------------------------------- |
+| `label`       | `string`                                    | from messages | The words on the track, and the handle's name. |
+| `onConfirm`   | `() => void \| Promise<unknown>`            | none          | Runs once, when the handle reaches the end.    |
+| `variant`     | `"default" \| "secondary" \| "destructive"` | `"default"`   | The color of the handle.                       |
+| `size`        | `"default" \| "lg"`                         | `"default"`   | The height of the track.                       |
+| `threshold`   | `number`                                    | `0.9`         | How far along the handle must be let go.       |
+| `resetAfter`  | `number`                                    | `1600`        | Milliseconds the result stays. `0` keeps it.   |
+| `disabled`    | `boolean`                                   | `false`       | Locks the handle.                              |
+| `successText` | `string`                                    | from messages | Shown after the action succeeds.               |
+| `errorText`   | `string`                                    | from messages | Shown after it fails.                          |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### Is a Slide Button the same as a Slider? {/* #faq-1 */}
+
+No. A Slider picks a value and keeps it. A Slide Button is an action: its handle goes all the way or returns.

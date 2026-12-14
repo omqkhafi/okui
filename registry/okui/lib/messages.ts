@@ -95,6 +95,27 @@ export type Messages = {
   done: string;
   tryAgain: string;
   confirmByPerson: string;
+  /** Describes a Hold Button: how it is used. */
+  holdButtonHint: string;
+  /** Shown when a Hold Button was let go too early. */
+  holdButtonShort: string;
+  /** Shown after a screen reader activates a Hold Button once. */
+  holdButtonAgain: string;
+  /** The first and the last question of a Doubt Button that is given none. */
+  doubtSure: string;
+  doubtLast: string;
+  /** Describes a Reveal Button that shows its value only while pressed. */
+  revealHoldHint: string;
+  /** The name of a Reveal Button; `{label}` is what it shows. */
+  revealShow: string;
+  /** The label of a Slide Button that is given none. */
+  slideConfirm: string;
+  /** Describes the handle of a Slide Button. */
+  slideHint: string;
+  /** The name of a Split Button's menu button; `{action}` is the label of its main action. */
+  splitMenuFor: string;
+  /** The same when the main action's label is not plain text. */
+  splitMenu: string;
   /** The question of a Confirm Button that has no prompt of its own. */
   confirmButtonPrompt: string;
   /** The name of its Confirm button when it has no `confirmLabel`. */
@@ -1188,6 +1209,17 @@ export const en: Messages = {
   done: "Done",
   tryAgain: "Try again",
   confirmByPerson: "A person must confirm this action",
+  holdButtonHint: "Press and hold to confirm",
+  holdButtonShort: "Keep holding",
+  holdButtonAgain: "Press again",
+  doubtSure: "Are you sure?",
+  doubtLast: "No undo. Still sure?",
+  revealHoldHint: "Press and hold to show",
+  revealShow: "Show {label}",
+  slideConfirm: "Slide to confirm",
+  slideHint: "Slide to the end, or press the arrow keys",
+  splitMenuFor: "{action}: more options",
+  splitMenu: "More options",
   confirmButtonPrompt: "Are you sure?",
   confirmButtonConfirm: "Confirm",
   confirmButtonCancel: "Cancel",
@@ -1989,6 +2021,17 @@ export const ar: Messages = {
   done: "تم",
   tryAgain: "حاول مرة أخرى",
   confirmByPerson: "يجب أن يؤكد شخص هذا الإجراء",
+  holdButtonHint: "اضغط مطوّلًا للتأكيد",
+  holdButtonShort: "استمر بالضغط",
+  holdButtonAgain: "اضغط مجددًا",
+  doubtSure: "متأكد؟",
+  doubtLast: "لا تراجع بعدها. متأكد؟",
+  revealHoldHint: "اضغط مطوّلًا للإظهار",
+  revealShow: "إظهار {label}",
+  slideConfirm: "اسحب للتأكيد",
+  slideHint: "اسحب إلى النهاية، أو استخدم مفاتيح الأسهم",
+  splitMenuFor: "خيارات أخرى: {action}",
+  splitMenu: "خيارات أخرى",
   confirmButtonPrompt: "هل أنت متأكد؟",
   confirmButtonConfirm: "تأكيد",
   confirmButtonCancel: "إلغاء",

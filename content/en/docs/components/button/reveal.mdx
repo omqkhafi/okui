@@ -1,0 +1,77 @@
+---
+title: Reveal Button
+nav: Reveal
+description: "A Reveal Button is the eye beside a hidden value that shows it while held, or until the next press."
+kind: component
+group: components
+category: actions
+order: 11
+status: beta
+parent: /docs/components/button
+item: reveal-button
+example: reveal-button/overview
+related:
+  - /docs/components/button
+  - /docs/components/input/password
+  - /docs/components/button/hold
+---
+
+## Usage {/* #usage */}
+
+A field for a value that should not sit on screen: an API key, a PIN, a recovery code. `label` says what it is, `masked` stands in for it, and `secret` shows on demand. The value is read and can be selected while it shows; only the eye at its end is pressed.
+
+For a value the person types, use a [Password input](/docs/components/input/password).
+
+It hides the value from someone looking over a shoulder, not from the page: a secret the person must not have belongs on the server.
+
+```tsx
+import { RevealButton } from "@/components/okui/reveal-button";
+
+<RevealButton label="API key" secret={key} masked="sk_live_••••••••" />;
+```
+
+## Examples {/* #examples */}
+
+### Hold or toggle {/* #modes */}
+
+`hold`, the default, shows the value only while pressed. `toggle` keeps it until the next press, for a value to be typed elsewhere.
+
+<ComponentPreview name="reveal-button/modes" />
+
+## Accessibility {/* #accessibility */}
+
+- A group named by `label`, with one button named "Show" and the label, and `aria-pressed` while the value shows.
+- Holding Space or Enter on it shows the value in `hold` mode. A screen reader cannot hold, so it toggles.
+- The value is announced when it shows.
+- Escape, moving the focus out of the field or leaving the page hides it.
+- The button carries `data-agent-confirm`, so a person confirms showing a value to an agent.
+
+## RTL {/* #rtl */}
+
+- The label sits at the inline start and the eye at the inline end.
+- The value reads left to right, as keys and codes do.
+
+## API reference {/* #api */}
+
+It fills its container, and also takes the props of a `div`.
+
+<PropsTable>
+
+| Prop               | Type                          | Default     | Description                                    |
+| ------------------ | ----------------------------- | ----------- | ---------------------------------------------- |
+| `label`            | `string`                      | none        | What the value is. It names the field.         |
+| `secret`           | `string`                      | none        | The hidden value, in the page only when shown. |
+| `masked`           | `string`                      | `•••• ••••` | Stands in for the value while hidden.          |
+| `mode`             | `"hold" \| "toggle"`          | `"hold"`    | How long the value stays.                      |
+| `revealed`         | `boolean`                     | none        | Controls whether it shows.                     |
+| `onRevealedChange` | `(revealed: boolean) => void` | none        | Runs when it shows or hides.                   |
+| `disabled`         | `boolean`                     | `false`     | Disables the eye.                              |
+| `agentConfirm`     | `boolean \| string`           | `true`      | Marks the eye for a person to confirm.         |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### Is the secret in the page while it is hidden? {/* #faq-1 */}
+
+No. It is rendered only while it shows. The page still holds it in memory, so this is not a security boundary.

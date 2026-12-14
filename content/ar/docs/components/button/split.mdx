@@ -1,0 +1,91 @@
+---
+title: الزر المنقسم
+nav: منقسم
+description: "الزر المنقسم إجراء رئيسي واحد ملتصق بقائمة بدائله القريبة، مثل «نشر» مع «نشر مع إشعار» و«حفظ كمسودة»."
+kind: component
+group: components
+category: actions
+order: 4
+status: beta
+parent: /docs/components/button
+item: split-button
+example: split-button/overview
+related:
+  - /docs/components/button
+  - /docs/components/button/group
+  - /docs/components/menu
+---
+
+## الاستخدام {/* #usage */}
+
+الزر المنقسم [زر](/docs/components/button) للإجراء الرئيسي، وزر مربع ثانٍ يفتح [قائمة](/docs/components/menu) ببدائله. ويُقرآن سطحًا واحدًا كما في [مجموعة الأزرار](/docs/components/button/group).
+
+استخدمه حين يكون أحد الإجراءات هو الخيار المعتاد والبقية تنويعات عليه: «نشر» أو «نشر مع إشعار»، و«دمج» أو «دمج مع ضغط الإيداعات». أما قائمة لا خيار معتادًا فيها فاستخدم لها القائمة. وأبقِ الأوامر غير المتصلة خارجه.
+
+تُعطى القائمة بيانات، بخاصيتي `items` و`onAction` كما في القائمة. و`children` و`onClick` وخاصيات النتيجة تخص الزر الرئيسي.
+
+```tsx
+import { SplitButton } from "@/components/okui/split-button";
+
+<SplitButton
+  items={[
+    { value: "notify", label: "Publish and notify" },
+    { value: "draft", label: "Save as draft" },
+  ]}
+  onAction={(value) => run(value)}
+  onClick={publish}
+>
+  Publish
+</SplitButton>;
+```
+
+## أمثلة {/* #examples */}
+
+### انتظار الإجراء الرئيسي {/* #pending */}
+
+يُرجع `onClick` وعدًا، فيعرض الزر `loadingText` ثم `successText`، وتبقى القائمة مغلقة حتى ينتهي. ويستطيع `onAction` لعنصر في القائمة أن يشغّل العمل نفسه. ادمج الطلبات الثلاثة واحدًا واحدًا أو من القائمة، ثم ابدأ من جديد.
+
+<ComponentPreview name="split-button/pending" />
+
+### الأنماط والأحجام {/* #variants */}
+
+النصفان `default` أو `secondary`، بكل أحجام النص في Button، و`fullWidth` يجعل النصف الرئيسي يأخذ المساحة. في تذييل البطاقة استعمل `default`: التعبئة الثانوية تضيع على شريطه. اضغط زرًا أو افتح قائمته: يقول إشعار إن الملف جاهز.
+
+<ComponentPreview name="split-button/variants" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- النصفان زران أصليان داخل مجموعة يسمّيها نص الإجراء.
+- يُسمّى زر القائمة باسم الإجراء، مثل «خيارات أخرى: نشر». وتحل `menuLabel` محل هذا الاسم.
+- تفتح Enter أو مسافة أو سهم الأسفل القائمة، وتتنقل الأسهم فيها، وتغلقها Escape وتعيد التركيز إلى زر القائمة.
+- العنصر `destructive` يحمل `data-agent-confirm`، فيؤكد شخص الاختيار الذي يقوم به وكيل.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+- الإجراء الرئيسي في بداية السطر والسهم في نهايته.
+- تصطف القائمة مع نهاية الزر وتبقى داخل الشاشة.
+
+## مرجع الواجهة {/* #api */}
+
+ويقبل أيضًا خاصيات [الزر](/docs/components/button) لنصفه الرئيسي.
+
+<PropsTable>
+
+| الخاصية        | النوع                                                | الافتراضي     | الوصف                                              |
+| -------------- | ---------------------------------------------------- | ------------- | -------------------------------------------------- |
+| `items`        | `MenuData`                                           | لا شيء        | البدائل في القائمة.                                |
+| `onAction`     | `(value: string) => void`                            | لا شيء        | تعمل لكل عنصر عادي، مع `value` الخاصة به.          |
+| `variant`      | `"default" \| "secondary"`                           | `"default"`   | ثقل النصفين.                                       |
+| `size`         | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`   | ارتفاع النصفين.                                    |
+| `menuLabel`    | `string`                                             | من نص الإجراء | الاسم الميسّر لزر القائمة.                          |
+| `presentation` | `"auto" \| "popover" \| "sheet"`                     | `"auto"`      | طريقة ظهور القائمة: ورقة سفلية على شاشة لمس صغيرة. |
+| `fullWidth`    | `boolean`                                            | `false`       | يملأ حاويته، ويأخذ النصف الرئيسي المساحة.          |
+| `disabled`     | `boolean`                                            | `false`       | يعطّل النصفين.                                      |
+
+</PropsTable>
+
+## أسئلة شائعة {/* #faq */}
+
+### متى أستخدم الزر المنقسم بدل القائمة؟ {/* #faq-1 */}
+
+استخدمه حين يكون أحد الإجراءات هو ما يريده الناس غالبًا، فيأخذ ضغطة واحدة. وإن تساوت الإجراءات فاستخدم القائمة.

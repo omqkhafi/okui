@@ -107,6 +107,18 @@ describe("content", () => {
     }
   });
 
+  // A stray character in one row turns the whole table into a paragraph of pipes.
+  test("every PropsTable holds a table", () => {
+    const broken = [...en, ...ar].filter((page) =>
+      jsxNodes(page).some(
+        (node) =>
+          node.name === "PropsTable" &&
+          !(node.children as { type: string }[]).some((child) => child.type === "table"),
+      ),
+    );
+    expect(broken.map((page) => `${page.locale}${page.path}`)).toEqual([]);
+  });
+
   for (const page of en) {
     const twin = ar.find((other) => other.path === page.path);
     test(`${page.path}: same structure in en and ar`, () => {
@@ -280,6 +292,7 @@ describe("navigation and search", () => {
         "/docs/components/button/icon",
         "/docs/components/button/stateful",
         "/docs/components/button/group",
+        "/docs/components/button/split",
         "/docs/components/button/float",
         "/docs/components/button/swap",
         "/docs/components/button/confirm",
@@ -456,6 +469,7 @@ describe("navigation and search", () => {
       "/docs/components/button/icon",
       "/docs/components/button/stateful",
       "/docs/components/button/group",
+      "/docs/components/button/split",
       "/docs/components/button/float",
       "/docs/components/button/swap",
       "/docs/components/button/confirm",
@@ -807,11 +821,12 @@ describe("sidebar names of the pages below another page", () => {
     return getNav(locale).flatMap((group) => find(group.entries) ?? []);
   };
 
-  test("Button lists Icon, Stateful, Group, Float, Expanding, Swap and Confirm, in that order", () => {
+  test("Button lists Icon, Stateful, Group, Split, Float, Swap, Confirm, Hold, Slide, Doubt, Reveal, Toggle and Toolbar, in that order", () => {
     expect(labels("en", "/docs/components/button")).toEqual([
       "Icon",
       "Stateful",
       "Group",
+      "Split",
       "Float",
       "Swap",
       "Confirm",
@@ -822,7 +837,7 @@ describe("sidebar names of the pages below another page", () => {
       "Toggle",
       "Toolbar",
     ]);
-    expect(labels("ar", "/docs/components/button")).toHaveLength(7);
+    expect(labels("ar", "/docs/components/button")).toHaveLength(13);
   });
 
   test("Input lists its types without repeating the word input", () => {
