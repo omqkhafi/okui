@@ -1,0 +1,61 @@
+{
+  "name": "sugar",
+  "category": "nutrition",
+  "subcategory": "nutrition-diets",
+  "tags": {
+    "en": ["sugar", "sweet"],
+    "ar": ["سكر"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 9.5H10.5A1.5 1.5 0 0 1 12 11V17.5A1.5 1.5 0 0 1 10.5 19H4A1.5 1.5 0 0 1 2.5 17.5V11A1.5 1.5 0 0 1 4 9.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M16 4.5H20A1.5 1.5 0 0 1 21.5 6V10A1.5 1.5 0 0 1 20 11.5H16A1.5 1.5 0 0 1 14.5 10V6A1.5 1.5 0 0 1 16 4.5Z",
+          "role": "shape",
+          "duo": true,
+          "sec": true
+        },
+        {
+          "d": "M7.25 14.25h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M18 8h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 9.5L12 9.5L12 19L2.5 19L2.5 9.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M14.5 4.5L21.5 4.5L21.5 11.5L14.5 11.5L14.5 4.5Z",
+          "role": "shape",
+          "duo": true,
+          "sec": true
+        },
+        {
+          "d": "M7.25 14.25h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M18 8h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "measuring-spoon",
+  "category": "nutrition",
+  "subcategory": "nutrition-tracking",
+  "tags": {
+    "en": ["measuring", "spoon"],
+    "ar": ["ملعقة القياس", "ملعقة معيارية"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 16.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M4.5 16.5h6",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M10.7 13.3L20 4",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 16.5A4.5 4.5 0 0 0 12 16.5A4.5 4.5 0 0 0 3 16.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M4.5 16.5L10.5 16.5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M10.7 13.3L20 4",
+          "role": "out"
+        }
+      ]
+    }
+  }
+}

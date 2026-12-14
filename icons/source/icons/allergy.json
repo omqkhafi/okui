@@ -1,0 +1,61 @@
+{
+  "name": "allergy",
+  "category": "nutrition",
+  "subcategory": "nutrition-assessment",
+  "tags": {
+    "en": ["allergy", "intolerance"],
+    "ar": ["حساسية", "تحسس"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 2.5c2.5 0 4.5 2 4.5 4.5c0 1.5-.8 2.5-.8 3.8s1.8 2.4 1.8 5.2a5.5 5.5 0 0 1-11 0c0-2.8 1.8-3.9 1.8-5.2S7.5 8.5 7.5 7c0-2.5 2-4.5 4.5-4.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 12.5V16",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 18.5h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 6.5h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 2.5C14.5 2.5 16.5 4.5 16.5 7C16.5 8.5 15.7 9.5 15.7 10.8C15.7 12.1 17.5 13.2 17.5 16A5.5 5.5 0 0 1 6.5 16C6.5 13.2 8.3 12.1 8.3 10.8C8.3 9.5 7.5 8.5 7.5 7C7.5 4.5 9.5 2.5 12 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 12.5L12 16",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 18.5h.01",
+          "role": "in",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M12 6.5h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    }
+  }
+}

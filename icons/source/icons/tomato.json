@@ -1,0 +1,39 @@
+{
+  "name": "tomato",
+  "category": "nutrition",
+  "subcategory": "nutrition-food-groups",
+  "tags": {
+    "en": ["tomato"],
+    "ar": ["طماطم", "بندورة"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 7c5 0 8.5 2.5 8.5 7s-3.5 7.5-8.5 7.5S3.5 18.5 3.5 14S7 7 12 7Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9 4.5L12 7l3-2.5M12 7V3",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 7C17 7 20.5 9.5 20.5 14C20.5 18.5 17 21.5 12 21.5C7 21.5 3.5 18.5 3.5 14C3.5 9.5 7 7 12 7Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9 4.5L12 7L15 4.5M12 7L12 3",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

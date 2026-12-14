@@ -1,0 +1,57 @@
+{
+  "name": "pineapple",
+  "category": "nutrition",
+  "subcategory": "nutrition-fruit",
+  "tags": {
+    "en": ["pineapple"],
+    "ar": ["أناناس"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6.5 14.5a5.5 7 0 1 0 11 0a5.5 7 0 1 0-11 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 12l7 5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15.5 12l-7 5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M8.5 4L12 7.5L15.5 4M12 7.5v-5",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M6.5 14.5A5.5 7 0 0 0 17.5 14.5A5.5 7 0 0 0 6.5 14.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 12L15.5 17",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15.5 12L8.5 17",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M8.5 4L12 7.5L15.5 4M12 7.5L12 2.5",
+          "role": "out"
+        }
+      ]
+    }
+  }
+}

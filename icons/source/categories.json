@@ -1934,6 +1934,127 @@
       ]
     },
     {
+      "id": "nutrition",
+      "name": {
+        "en": "Nutrition",
+        "ar": "التغذية"
+      },
+      "subcategories": [
+        {
+          "id": "nutrition-assessment",
+          "name": {
+            "en": "Assessment & clinical",
+            "ar": "التقييم السريري"
+          },
+          "icons": [
+            "bmi",
+            "height",
+            "waist-measure",
+            "body-fat",
+            "weight-goal",
+            "glucose-meter",
+            "blood-pressure",
+            "stomach",
+            "allergy",
+            "supplement",
+            "cholesterol",
+            "kidney",
+            "liver",
+            "vitamin"
+          ]
+        },
+        {
+          "id": "nutrition-tracking",
+          "name": {
+            "en": "Plans & tracking",
+            "ar": "الخطط والمتابعة"
+          },
+          "icons": [
+            "meal-plan",
+            "food-diary",
+            "nutrition-label",
+            "portion",
+            "macros",
+            "calories",
+            "hydration",
+            "fasting",
+            "grocery-list",
+            "food-scale",
+            "measuring-cup",
+            "measuring-spoon",
+            "recipe",
+            "blender"
+          ]
+        },
+        {
+          "id": "nutrition-meals",
+          "name": {
+            "en": "Meals",
+            "ar": "الوجبات"
+          },
+          "icons": ["breakfast", "lunch-box", "snack", "salad", "soup", "smoothie"]
+        },
+        {
+          "id": "nutrition-food-groups",
+          "name": {
+            "en": "Food groups",
+            "ar": "المجموعات الغذائية"
+          },
+          "icons": [
+            "broccoli",
+            "banana",
+            "avocado",
+            "egg",
+            "meat",
+            "milk",
+            "cheese",
+            "yogurt",
+            "rice",
+            "nuts",
+            "beans",
+            "olive-oil",
+            "tomato",
+            "lemon"
+          ]
+        },
+        {
+          "id": "nutrition-diets",
+          "name": {
+            "en": "Nutrients & diets",
+            "ar": "العناصر الغذائية والحميات"
+          },
+          "icons": [
+            "protein",
+            "carbs",
+            "fats",
+            "fiber",
+            "sugar",
+            "gluten-free",
+            "sugar-free",
+            "vegan",
+            "lactose-free",
+            "halal"
+          ]
+        },
+        {
+          "id": "nutrition-fruit",
+          "name": {
+            "en": "Fruit",
+            "ar": "الفواكه"
+          },
+          "icons": ["orange", "strawberry", "grapes", "watermelon", "cherry", "pear", "pineapple"]
+        },
+        {
+          "id": "nutrition-vegetables",
+          "name": {
+            "en": "Vegetables",
+            "ar": "الخضروات"
+          },
+          "icons": ["cucumber", "bell-pepper", "onion", "garlic", "potato", "mushroom", "eggplant"]
+        }
+      ]
+    },
+    {
       "id": "health",
       "name": {
         "en": "Health, medical & sports",

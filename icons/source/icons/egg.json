@@ -1,0 +1,39 @@
+{
+  "name": "egg",
+  "category": "nutrition",
+  "subcategory": "nutrition-food-groups",
+  "tags": {
+    "en": ["egg"],
+    "ar": ["بيضة", "بيض"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 2.5c-4 0-7 6-7 11a7 7 0 0 0 14 0c0-5-3-11-7-11Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9 14a3 3 0 0 0 3 3",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 2.5C8 2.5 5 8.5 5 13.5A7 7 0 0 0 19 13.5C19 8.5 16 2.5 12 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9 14A3 3 0 0 0 12 17",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

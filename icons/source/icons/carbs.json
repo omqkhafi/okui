@@ -1,0 +1,39 @@
+{
+  "name": "carbs",
+  "category": "nutrition",
+  "subcategory": "nutrition-diets",
+  "tags": {
+    "en": ["carbs", "carbohydrates"],
+    "ar": ["كربوهيدرات", "نشويات"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3.5 6.5l8.5 4l8.5-4v11l-8.5-4l-8.5 4Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        },
+        {
+          "d": "M12 10v4",
+          "role": "in"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3.5 6.5L12 10.5L20.5 6.5L20.5 17.5L12 13.5L3.5 17.5L3.5 6.5Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        },
+        {
+          "d": "M12 10L12 14",
+          "role": "in"
+        }
+      ]
+    }
+  }
+}

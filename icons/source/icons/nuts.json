@@ -1,0 +1,53 @@
+{
+  "name": "nuts",
+  "category": "nutrition",
+  "subcategory": "nutrition-food-groups",
+  "tags": {
+    "en": ["nuts"],
+    "ar": ["مكسرات"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5 10a7 5.5 0 0 1 14 0Z",
+          "role": "shape",
+          "b1": true,
+          "sec": true
+        },
+        {
+          "d": "M6.5 10c0 6 2.5 10 5.5 11.5c3-1.5 5.5-5.5 5.5-11.5",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6.5 10c0 6 2.5 10 5.5 11.5c3-1.5 5.5-5.5 5.5-11.5Z"
+        },
+        {
+          "d": "M12 4.5v-2",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 10A7 5.5 0 0 1 19 10L5 10Z",
+          "role": "shape",
+          "b1": true,
+          "sec": true
+        },
+        {
+          "d": "M6.5 10C6.5 16 9 20 12 21.5C15 20 17.5 16 17.5 10",
+          "role": "shape",
+          "duo": true,
+          "solid": "M6.5 10c0 6 2.5 10 5.5 11.5c3-1.5 5.5-5.5 5.5-11.5Z"
+        },
+        {
+          "d": "M12 4.5L12 2.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

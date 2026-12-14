@@ -1,0 +1,49 @@
+{
+  "name": "cherry",
+  "category": "nutrition",
+  "subcategory": "nutrition-fruit",
+  "tags": {
+    "en": ["cherry"],
+    "ar": ["كرز"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3.5 17a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M13.5 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M7 13.5C8 9 10.5 5.5 14.5 3.5c1.5 3 2.5 6.5 2.5 10.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3.5 17A3.5 3.5 0 0 0 10.5 17A3.5 3.5 0 0 0 3.5 17Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M13.5 17.5A3.5 3.5 0 0 0 20.5 17.5A3.5 3.5 0 0 0 13.5 17.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M7 13.5C8 9 10.5 5.5 14.5 3.5C16 6.5 17 10 17 14",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

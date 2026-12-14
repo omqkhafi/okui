@@ -1,0 +1,67 @@
+{
+  "name": "height",
+  "category": "nutrition",
+  "subcategory": "nutrition-assessment",
+  "tags": {
+    "en": ["height", "stature"],
+    "ar": ["الطول", "طول القامة"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5.75 5.25a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z",
+          "role": "out"
+        },
+        {
+          "d": "M8 9.5H8A3 3 0 0 1 11 12.5V18.5A3 3 0 0 1 8 21.5H8A3 3 0 0 1 5 18.5V12.5A3 3 0 0 1 8 9.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M17.5 3.5v17",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15 6l2.5-2.5L20 6",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15 18l2.5 2.5L20 18",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5.75 5.25A2.25 2.25 0 0 0 10.25 5.25A2.25 2.25 0 0 0 5.75 5.25Z",
+          "role": "out"
+        },
+        {
+          "d": "M5 9.5L11 9.5L11 21.5L5 21.5L5 9.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M17.5 3.5L17.5 20.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15 6L17.5 3.5L20 6",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15 18L17.5 20.5L20 18",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

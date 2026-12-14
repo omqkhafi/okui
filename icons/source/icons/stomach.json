@@ -1,0 +1,31 @@
+{
+  "name": "stomach",
+  "category": "nutrition",
+  "subcategory": "nutrition-assessment",
+  "tags": {
+    "en": ["stomach", "digestion"],
+    "ar": ["المعدة", "الهضم"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M9.5 3H14v2.5c0 2.5 1.5 4 4 4h2V13h-1.5c-2.5 0-4 1-4 3a5 5 0 0 1-10 0c0-5 5-6.5 5-8.5Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M9.5 3L14 3L14 5.5C14 8 15.5 9.5 18 9.5L20 9.5L20 13L18.5 13C16 13 14.5 14 14.5 16A5 5 0 0 1 4.5 16C4.5 11 9.5 9.5 9.5 7.5L9.5 3Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        }
+      ]
+    }
+  }
+}

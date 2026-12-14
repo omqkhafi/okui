@@ -1,0 +1,57 @@
+{
+  "name": "glucose-meter",
+  "category": "nutrition",
+  "subcategory": "nutrition-assessment",
+  "tags": {
+    "en": ["glucose", "meter", "blood sugar", "diabetes"],
+    "ar": ["جهاز قياس السكر", "سكر الدم", "السكري"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M9 2.5H15A3 3 0 0 1 18 5.5V14A3 3 0 0 1 15 17H9A3 3 0 0 1 6 14V5.5A3 3 0 0 1 9 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9.5 5.25H14.5A0.75 0.75 0 0 1 15.25 6V9.25A0.75 0.75 0 0 1 14.5 10H9.5A0.75 0.75 0 0 1 8.75 9.25V6A0.75 0.75 0 0 1 9.5 5.25Z",
+          "role": "hole",
+          "sec": true
+        },
+        {
+          "d": "M12 13.5h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M10.5 17v4.5h3V17",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M6 2.5L18 2.5L18 17L6 17L6 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.75 5.25L15.25 5.25L15.25 10L8.75 10L8.75 5.25Z",
+          "role": "hole",
+          "sec": true
+        },
+        {
+          "d": "M12 13.5h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M10.5 17L10.5 21.5L13.5 21.5L13.5 17",
+          "role": "out"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "liver",
+  "category": "nutrition",
+  "subcategory": "nutrition-assessment",
+  "tags": {
+    "en": ["liver"],
+    "ar": ["الكبد"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 9c0-3 3-5 8-5h6.5c2.5 0 4 1.5 4 3.5c0 3-3 5-6.5 6.5S9 18 7.5 19.5C5 19.5 3 15 3 9Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M11 4v7.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 9C3 6 6 4 11 4L17.5 4C20 4 21.5 5.5 21.5 7.5C21.5 10.5 18.5 12.5 15 14C11.5 15.5 9 18 7.5 19.5C5 19.5 3 15 3 9Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M11 4L11 11.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

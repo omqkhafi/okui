@@ -1,0 +1,47 @@
+{
+  "name": "olive-oil",
+  "category": "nutrition",
+  "subcategory": "nutrition-food-groups",
+  "tags": {
+    "en": ["olive", "oil"],
+    "ar": ["زيت الزيتون"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M10 2.5h4V7l3 3.5v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9L10 7Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10 5h4",
+          "role": "in"
+        },
+        {
+          "d": "M10 15.25a2 2.5 0 1 0 4 0a2 2.5 0 1 0-4 0Z",
+          "role": "hole",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M10 2.5L14 2.5L14 7L17 10.5L17 21.5L7 21.5L7 10.5L10 7L10 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10 5L14 5",
+          "role": "in"
+        },
+        {
+          "d": "M10 15.25A2 2.5 0 0 0 14 15.25A2 2.5 0 0 0 10 15.25Z",
+          "role": "hole",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

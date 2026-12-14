@@ -1,0 +1,55 @@
+{
+  "name": "lunch-box",
+  "category": "nutrition",
+  "subcategory": "nutrition-meals",
+  "tags": {
+    "en": ["lunch", "box"],
+    "ar": ["علبة الطعام", "علبة الغداء"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5.5 7H18.5A3 3 0 0 1 21.5 10V17A3 3 0 0 1 18.5 20H5.5A3 3 0 0 1 2.5 17V10A3 3 0 0 1 5.5 7Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M2.5 11h19",
+          "role": "gap"
+        },
+        {
+          "d": "M12 11v9",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 7L21.5 7L21.5 20L2.5 20L2.5 7Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M2.5 11L21.5 11",
+          "role": "gap"
+        },
+        {
+          "d": "M12 11L12 20",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M8.5 7L8.5 3.5L15.5 3.5L15.5 7",
+          "role": "out"
+        }
+      ]
+    }
+  }
+}
