@@ -49,7 +49,7 @@ export default function LineChartDataUpdateExample() {
           <Switch checked={axis} onCheckedChange={setAxis} />
           المحور الصادي
         </Label>
-        <Button variant="outline" size="sm" onClick={() => setRun(run + 1)}>
+        <Button variant="secondary" size="sm" onClick={() => setRun(run + 1)}>
           إعادة التشغيل
         </Button>
       </div>

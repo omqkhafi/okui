@@ -53,10 +53,10 @@ export default function WaterfallNestedExample() {
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline" onClick={() => spans.expandAll()}>
+        <Button size="sm" variant="secondary" onClick={() => spans.expandAll()}>
           فتح الكل
         </Button>
-        <Button size="sm" variant="outline" onClick={() => spans.collapseAll()}>
+        <Button size="sm" variant="secondary" onClick={() => spans.collapseAll()}>
           إغلاق الكل
         </Button>
       </div>

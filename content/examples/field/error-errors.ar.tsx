@@ -32,13 +32,13 @@ export default function FieldErrorErrorsExample() {
         <FieldError errors={issues} />
       </Field>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => setIssues(ONE)}>
+        <Button variant="secondary" onClick={() => setIssues(ONE)}>
           مشكلة واحدة
         </Button>
-        <Button variant="outline" onClick={() => setIssues(SEVERAL)}>
+        <Button variant="secondary" onClick={() => setIssues(SEVERAL)}>
           عدة مشكلات
         </Button>
-        <Button variant="outline" onClick={() => setIssues([])}>
+        <Button variant="secondary" onClick={() => setIssues([])}>
           بلا مشكلات
         </Button>
       </div>

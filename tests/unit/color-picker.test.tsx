@@ -166,7 +166,7 @@ describe("ColorPicker", () => {
   });
 
   test("the swatch and the popup follow the variant, as a Select does", () => {
-    const outline = html({ popover: true, label: "Accent" });
+    const outline = html({ popover: true, label: "Accent", variant: "outline" });
     const soft = html({ popover: true, label: "Accent", variant: "soft" });
     const bare = html({ popover: true, label: "Accent", variant: "bare" });
     expect(soft).toContain("bg-muted");

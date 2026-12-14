@@ -15,14 +15,14 @@ export default function ToastIconsExample() {
     <>
       <div className="flex flex-wrap gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           onClick={() =>
             toast("New comment", { description: "Hollis Grant replied to your thread." })
           }
         >
           Default
         </Button>
-        <Button variant="outline" onClick={() => toast.success("Version 2.4 is live")}>
+        <Button variant="secondary" onClick={() => toast.success("Version 2.4 is live")}>
           Success
         </Button>
       </div>

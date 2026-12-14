@@ -9,7 +9,7 @@ export default function ToastSharedExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() => toast.success("حُفظت التغييرات", { description: "ملفك الشخصي محدَّث." })}
       >
         حفظ الملف الشخصي

@@ -34,36 +34,16 @@ import { Icon } from "@/components/okui/icon";
   Send email
 </Button>;
 
-<Button size="icon" variant="outline" aria-label="Search">
+<Button size="icon" variant="secondary" aria-label="Search">
   <Icon icon={SearchIcon} />
 </Button>;
 ```
-
-## مرجع الواجهة {/* #api */}
-
-تأتي هذه الخصائص فوق خصائص [الزر](/docs/components/button#api) التي يأخذها زر الأيقونة أيضًا.
-
-<PropsTable>
-
-| الخاصية      | النوع                                                                      | الافتراضي | الوصف                                                            |
-| ------------ | -------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------- |
-| `size`       | `"icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "icon-xl" \| "icon-2xl"` | لا شيء    | زر مربع بعرض الارتفاع المقابل في الأحجام النصية.                 |
-| `aria-label` | `string`                                                                   | لا شيء    | تسمّي الزر الذي هو أيقونة فقط. وفي التطوير، يسجّل غيابها تحذيرًا.   |
-| `data-icon`  | `"inline-start" \| "inline-end"`                                           | لا شيء    | تُضبط على أيقونة داخل زر ذي تسمية: فيقلّص الزر الحشو في تلك الجهة. |
-
-</PropsTable>
 
 ## مع تسمية {/* #with-label */}
 
 الأيقونة بجانب التسمية زينة: فالتسمية هي التي تسمّي الزر. ضعها في البداية لإجراء، وفي النهاية لاتجاه، مثل المتابعة.
 
-### أيقونة في البداية {/* #icon-start */}
-
-<ComponentPreview name="button/icon-start" />
-
-### أيقونة في النهاية {/* #icon-end */}
-
-<ComponentPreview name="button/icon-end" />
+<ComponentPreview name="button/icon-label" />
 
 ### السابق والتالي {/* #icon-directional */}
 
@@ -73,17 +53,19 @@ import { Icon } from "@/components/okui/icon";
 
 ## أيقونة فقط {/* #icon-only-section */}
 
-الزر بلا نص عرضه كارتفاعه. ويحتاج إلى `aria-label`، لأن الأيقونة وحدها بلا اسم لقارئ الشاشة.
+الزر بلا نص عرضه كارتفاعه، ويحتاج إلى `aria-label`. تعمل معه الأنماط كلها، و`ghost` يُبقي صف الإجراءات هادئًا.
 
-### أيقونة فقط {/* #icon-only */}
+### إجراءات الصف {/* #icon-actions */}
 
-<ComponentPreview name="button/icon-only" />
+إجراءات تخص صفًا واحدًا. ويذكر كل اسم الصف الذي يعمل عليه، فيُفرَّق بين زرَّي «حذف». وتكبر منطقة الإصابة إلى 44 بكسل على شاشة اللمس.
 
-### في كل نمط {/* #icon-variants */}
+<ComponentPreview name="button/icon-actions" />
 
-تعمل الأنماط الستة كلها مع الأيقونة. ويحمل النمط الإتلافي `data-agent-confirm` كأي زر إتلافي.
+### إجراءات المحرر {/* #icon-toolbar */}
 
-<ComponentPreview name="button/icon-variants" />
+أزرار الأيقونة في مجموعة أزرار تُقرأ عنصرًا واحدًا. سمِّ المجموعة، وسمِّ كل زر فيها.
+
+<ComponentPreview name="button/icon-toolbar" />
 
 ### مع تلميح {/* #icon-tooltip */}
 
@@ -91,47 +73,11 @@ import { Icon } from "@/components/okui/icon";
 
 <ComponentPreview name="button/icon-tooltip" />
 
-## في السياق {/* #in-context */}
-
-### شريط أدوات {/* #icon-toolbar */}
-
-أزرار الأيقونة في مجموعة أزرار تُقرأ عنصرًا واحدًا. سمِّ المجموعة، وسمِّ كل زر فيها.
-
-<ComponentPreview name="button/icon-toolbar" />
-
-### إجراءات الصف {/* #icon-actions */}
-
-تُبقي أزرار الأيقونة الشفافة بحجم `icon-sm` الصف هادئًا، وتكبر منطقة الإصابة إلى 44 بكسل على شاشة اللمس.
-
-<ComponentPreview name="button/icon-actions" />
-
 ## الأحجام {/* #sizes */}
 
-أحجام الأيقونة وحدها مربعة: عرض كل منها كارتفاع الحجم المقابل في الأحجام النصية، فـ `icon` بعرض 32 بكسل، و`icon-xs` 24، و`icon-sm` 28، و`icon-lg` 36، و`icon-xl` 40، و`icon-2xl` 48. وأعطِ كلًا منها `aria-label`.
+أحجام الأيقونة وحدها مربعات، عرض كلٍّ منها كارتفاع حجم النص المقابل: `icon-xs` ‏24 بكسل، و`icon-sm` ‏28، و`icon` ‏32، و`icon-lg` ‏36، و`icon-xl` ‏40، و`icon-2xl` ‏48.
 
-### الافتراضي {/* #size-icon */}
-
-<ComponentPreview name="button/size-icon" />
-
-### صغير جدًا {/* #size-icon-xs */}
-
-<ComponentPreview name="button/size-icon-xs" />
-
-### صغير {/* #size-icon-sm */}
-
-<ComponentPreview name="button/size-icon-sm" />
-
-### كبير {/* #size-icon-lg */}
-
-<ComponentPreview name="button/size-icon-lg" />
-
-### كبير جدًا {/* #size-icon-xl */}
-
-<ComponentPreview name="button/size-icon-xl" />
-
-### ضخم {/* #size-icon-2xl */}
-
-<ComponentPreview name="button/size-icon-2xl" />
+<ComponentPreview name="button/icon-sizes" />
 
 ## إمكانية الوصول {/* #accessibility */}
 
@@ -146,6 +92,20 @@ import { Icon } from "@/components/okui/icon";
 - يتبع `inline-start` و`inline-end` اتجاه الصفحة، فالأيقونة المعلَّمة `inline-start` تقع على اليمين عند الكتابة من اليمين إلى اليسار.
 - تنعكس الأيقونات الاتجاهية، مثل الأسهم، من تلقاء نفسها. أما الأيقونة بلا اتجاه، مثل البحث أو علامة الصح، فلا تنعكس.
 - في المجموعة يتبدّل ترتيب الأزرار مع الصفحة، فيُقرأ شريط الأدوات من اليمين عند الكتابة من اليمين إلى اليسار.
+
+## مرجع الواجهة {/* #api */}
+
+تأتي هذه الخصائص فوق خصائص [الزر](/docs/components/button#api) التي يأخذها زر الأيقونة أيضًا.
+
+<PropsTable>
+
+| الخاصية      | النوع                                                                      | الافتراضي | الوصف                                                            |
+| ------------ | -------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------- |
+| `size`       | `"icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "icon-xl" \| "icon-2xl"` | لا شيء    | زر مربع بعرض الارتفاع المقابل في الأحجام النصية.                 |
+| `aria-label` | `string`                                                                   | لا شيء    | تسمّي الزر الذي هو أيقونة فقط. وفي التطوير، يسجّل غيابها تحذيرًا.   |
+| `data-icon`  | `"inline-start" \| "inline-end"`                                           | لا شيء    | تُضبط على أيقونة داخل زر ذي تسمية: فيقلّص الزر الحشو في تلك الجهة. |
+
+</PropsTable>
 
 ## الأسئلة الشائعة {/* #faq */}
 

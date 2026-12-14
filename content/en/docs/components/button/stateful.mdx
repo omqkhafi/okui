@@ -9,14 +9,14 @@ order: 2
 status: beta
 parent: /docs/components/button
 item: button
-example: button/stateful-overview
+example: button/stateful-use
 related:
   - /docs/components/button
 ---
 
 ## Usage {/* #usage */}
 
-A stateful button shows what is happening to its action. It is installed with Button, and the spinner, check and cross come with it.
+A button can show what is happening to its action. It is installed with Button, and the spinner, check and cross come with it.
 
 There are two levels, and you take only the one you need:
 
@@ -37,9 +37,75 @@ import { Button } from "@/components/okui/button";
 </Button>;
 ```
 
+## Pending {/* #pending-section */}
+
+Return a Promise from `onClick` and the button stays pending until it settles. It keeps focus, ignores further presses, sets `aria-busy` and `aria-disabled`, and shows a spinner on its own. After a second it announces "Loading" in the page language.
+
+### While it works {/* #pending */}
+
+The spinner is enough for a short wait. For a longer one, `loadingText` says what is happening, and the text announces itself.
+
+<ComponentPreview name="button/pending" />
+
+### No double submit {/* #stateful-double-press */}
+
+Press it twice in a row. The second press is ignored while the first is pending, so one order is placed.
+
+<ComponentPreview name="button/stateful-double-press" />
+
+## Results {/* #results */}
+
+With no `state`, the button follows the Promise that `onClick` returns. A resolved Promise shows the success text for about 1.5 seconds, on a quiet success tint, with a check that draws itself. A rejected one shows the error text until the next press, so the person can try again.
+
+The three texts also fit in one prop, `labels`, which suits texts that come from a translation. `loadingText`, `successText` and `errorText` win over it.
+
+```tsx
+<Button onClick={save} labels={{ loading: "Saving", success: "Saved", error: "Try again" }}>
+  Save
+</Button>
+```
+
+### Save and confirm {/* #save */}
+
+The common case: the button says it is saving, then that it saved.
+
+<ComponentPreview name="button/stateful-overview" />
+
+### Success and error {/* #state-result */}
+
+Every second press of this one fails, so both results can be seen.
+
+<ComponentPreview name="button/state-result" />
+
+### Destructive action {/* #stateful-destructive */}
+
+A destructive button keeps `data-agent-confirm`, so a person still confirms a press made by an agent. Its texts say what is being done and what was done.
+
+<ComponentPreview name="button/stateful-destructive" />
+
+## Controlled state {/* #controlled */}
+
+`state` is `"idle"`, `"loading"`, `"success"` or `"error"`. When it is set it always wins, and the button no longer follows the Promise. A controlled `"loading"` button ignores presses and is marked busy. Without your own texts, the default ones come from the messages, in the page language.
+
+<ComponentPreview name="button/state-controlled" />
+
+## Accessibility {/* #accessibility */}
+
+- A pending button sets `aria-busy` and `aria-disabled` and keeps focus, so a keyboard user is not thrown out of the page. After a second it announces "Loading" politely, in the page language. With `loadingText`, the label announces itself and the extra announcement is switched off, so nothing is said twice.
+- The label of a result-state button is a polite live region. Each text is announced once.
+- A controlled `"loading"` button ignores presses and is marked busy.
+- Write the texts as short phrases that stand alone, such as "Saving" and "Saved", because a screen reader may read them without the original label.
+- Reduced motion keeps the swap of the text, and drops the movement and the fade.
+
+## RTL {/* #rtl */}
+
+- The width change of a result-state button grows from the inline-start edge, which is the right edge in right-to-left.
+- The spinner, check and cross take the icon slot at the start of the label in both directions.
+- The default texts come from the messages in the page language, so a controlled state reads in Arabic on an Arabic page.
+
 ## API reference {/* #api */}
 
-These props come on top of the props of [Button](/docs/components/button#api), which a stateful button also takes.
+These props come on top of the props of [Button](/docs/components/button#api), which work together with these.
 
 <PropsTable>
 
@@ -55,84 +121,6 @@ These props come on top of the props of [Button](/docs/components/button#api), w
 </PropsTable>
 
 A Promise returned from `onClick` is enough to make a button pending. `state` is only for a button whose state you keep yourself.
-
-## Pending {/* #pending-section */}
-
-Return a Promise from `onClick` and the button stays pending until it settles. It keeps focus, ignores further presses, sets `aria-busy` and `aria-disabled`, and shows a spinner on its own. After a second it announces "Loading" in the page language.
-
-### Pending {/* #pending */}
-
-<ComponentPreview name="button/pending" />
-
-### With a loading text {/* #stateful-loading-text */}
-
-`loadingText` replaces the label while the Promise runs, so the person reads what is happening. The text announces itself, so nothing is said twice.
-
-<ComponentPreview name="button/stateful-loading-text" />
-
-### No double submit {/* #stateful-double-press */}
-
-Press it twice in a row. The second press is ignored while the first is pending, so the action runs once.
-
-<ComponentPreview name="button/stateful-double-press" />
-
-## Results {/* #results */}
-
-With no `state`, the button follows the Promise that `onClick` returns. A resolved Promise shows the success text for about 1.5 seconds. A rejected one shows the error text until the next press, so the person can try again.
-
-### Success and error {/* #state-result */}
-
-Every second press of this one fails, so both results can be seen.
-
-<ComponentPreview name="button/state-result" />
-
-### One object of labels {/* #stateful-labels */}
-
-`labels` holds the three texts in one prop, which suits texts that come from a translation. `loadingText`, `successText` and `errorText` win over it when both are set.
-
-<ComponentPreview name="button/stateful-labels" />
-
-## Controlled state {/* #controlled */}
-
-`state` is `"idle"`, `"loading"`, `"success"` or `"error"`. When it is set it always wins, and the button no longer follows the Promise. A controlled `"loading"` button ignores presses and is marked busy. Without your own texts, the default ones come from the messages, in the page language.
-
-### Controlled state {/* #state-controlled */}
-
-<ComponentPreview name="button/state-controlled" />
-
-### The four states {/* #stateful-states */}
-
-The same button in each state, with the default texts.
-
-<ComponentPreview name="button/stateful-states" />
-
-## In context {/* #in-context */}
-
-### Form submit {/* #stateful-form */}
-
-A submit button that waits for the request and then confirms. The input stays editable, and the button ignores a second press.
-
-<ComponentPreview name="button/stateful-form" />
-
-### Destructive action {/* #stateful-destructive */}
-
-A destructive button keeps `data-agent-confirm`, so a person still confirms a press made by an agent. Its texts say what is being done and what was done.
-
-<ComponentPreview name="button/stateful-destructive" />
-
-## Accessibility {/* #accessibility */}
-
-- A pending button sets `aria-busy` and `aria-disabled` and keeps focus, so a keyboard user is not thrown out of the page. After a second it announces "Loading" politely, in the page language. With `loadingText`, the label announces itself and the extra announcement is switched off, so nothing is said twice.
-- The label of a result-state button is a polite live region. Each text is announced once.
-- A controlled `"loading"` button ignores presses and is marked busy.
-- Write the texts as short phrases that stand alone, such as "Saving" and "Saved", because a screen reader may read them without the original label.
-- Reduced motion keeps the swap of the text, and drops the movement and the fade.
-
-## RTL {/* #rtl */}
-
-- The width change of a result-state button grows from the inline-start edge, which is the right edge in right-to-left.
-- The spinner, check and cross take the icon slot at the start of the label in both directions.
-- The default texts come from the messages in the page language, so a controlled state reads in Arabic on an Arabic page.
 
 ## FAQ {/* #faq */}
 

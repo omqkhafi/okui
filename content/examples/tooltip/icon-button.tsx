@@ -8,7 +8,7 @@ import { SettingsIcon } from "@/lib/okui/icons/settings";
 export default function TooltipIconButtonExample() {
   return (
     <Tooltip type="label">
-      <TooltipTrigger render={<Button size="icon" variant="outline" />}>
+      <TooltipTrigger render={<Button size="icon" variant="secondary" />}>
         <Icon icon={SettingsIcon} />
       </TooltipTrigger>
       <TooltipContent>Settings</TooltipContent>

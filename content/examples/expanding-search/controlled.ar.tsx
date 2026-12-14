@@ -31,10 +31,10 @@ export default function ExpandingSearchControlledExample() {
           outcome(next); // @outcome
         }}
       />
-      <Button variant="outline" size="sm" onClick={() => setOpen((on) => !on)}>
+      <Button variant="secondary" size="sm" onClick={() => setOpen((on) => !on)}>
         {open ? "اطوِه" : "افتحه"}
       </Button>
-      <Button variant="outline" size="sm" onClick={() => setValue("ال")}>
+      <Button variant="secondary" size="sm" onClick={() => setValue("ال")}>
         اكتب «ال»
       </Button>
     </div>

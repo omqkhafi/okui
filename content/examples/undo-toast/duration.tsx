@@ -29,7 +29,7 @@ export default function UndoToastDurationExample() {
           <Button
             key={option.label}
             size="sm"
-            variant={duration === option.value ? "default" : "outline"}
+            variant={duration === option.value ? "default" : "secondary"}
             aria-pressed={duration === option.value}
             onClick={() => setDuration(option.value)}
           >
@@ -37,7 +37,10 @@ export default function UndoToastDurationExample() {
           </Button>
         ))}
       </div>
-      <Button variant="outline" onClick={() => undo.push({ key: String(Date.now()), item: null })}>
+      <Button
+        variant="secondary"
+        onClick={() => undo.push({ key: String(Date.now()), item: null })}
+      >
         Delete a message
       </Button>
       <p className="text-sm text-muted-foreground">Deleted for good: {count}</p>

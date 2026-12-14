@@ -37,7 +37,7 @@ export default function UndoToastPolicyExample() {
           <Button
             key={value}
             size="sm"
-            variant={policy === value ? "default" : "outline"}
+            variant={policy === value ? "default" : "secondary"}
             aria-pressed={policy === value}
             onClick={() => setPolicy(value)}
           >

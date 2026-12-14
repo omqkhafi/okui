@@ -282,8 +282,9 @@ describe("navigation and search", () => {
         "/docs/components/button/group",
         "/docs/components/button/float",
         "/docs/components/button/expanding",
+        "/docs/components/button/swap",
+        "/docs/components/button/confirm",
         "/docs/components/toggle",
-        "/docs/components/confirm-morph",
         "/docs/components/toolbar",
         "/docs/components/label",
         "/docs/components/field",
@@ -454,6 +455,8 @@ describe("navigation and search", () => {
       "/docs/components/button/group",
       "/docs/components/button/float",
       "/docs/components/button/expanding",
+      "/docs/components/button/swap",
+      "/docs/components/button/confirm",
     ]);
   });
 
@@ -796,15 +799,17 @@ describe("sidebar names of the pages below another page", () => {
     return getNav(locale).flatMap((group) => find(group.entries) ?? []);
   };
 
-  test("Button lists Icon, Stateful, Group, Float and Expanding, in that order", () => {
+  test("Button lists Icon, Stateful, Group, Float, Expanding, Swap and Confirm, in that order", () => {
     expect(labels("en", "/docs/components/button")).toEqual([
       "Icon",
       "Stateful",
       "Group",
       "Float",
       "Expanding",
+      "Swap",
+      "Confirm",
     ]);
-    expect(labels("ar", "/docs/components/button")).toHaveLength(5);
+    expect(labels("ar", "/docs/components/button")).toHaveLength(7);
   });
 
   test("Input lists its types without repeating the word input", () => {

@@ -13,7 +13,7 @@ export default function SeparatorSemanticExample() {
           <span>or</span>
           <Separator />
         </div>
-        <Button variant="outline">Email me a link</Button>
+        <Button variant="secondary">Email me a link</Button>
       </div>
       <section aria-label="Plan">
         <p className="font-medium">Plan</p>

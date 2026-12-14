@@ -13,7 +13,7 @@ export default function ToggleContextLikeExample() {
 
   return (
     <Toggle
-      variant="outline"
+      variant="soft"
       pressed={liked}
       onPressedChange={setLiked}
       className="data-pressed:[&_svg]:fill-current"

@@ -48,7 +48,7 @@ export default function LoaderContextCheckoutExample() {
             placeholder="Promo code"
             defaultValue="SPRING10"
           />
-          <Button variant="outline" disabled={applying || applied} onClick={apply}>
+          <Button variant="secondary" disabled={applying || applied} onClick={apply}>
             Apply
           </Button>
         </div>

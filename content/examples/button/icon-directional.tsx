@@ -6,11 +6,11 @@ import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 export default function ButtonIconDirectionalExample() {
   return (
     <ButtonGroup aria-label="Pages">
-      <Button variant="outline">
+      <Button variant="secondary">
         <Icon icon={ChevronLeftIcon} data-icon="inline-start" />
         Back
       </Button>
-      <Button variant="outline">
+      <Button variant="secondary">
         Next
         <Icon icon={ChevronRightIcon} data-icon="inline-end" />
       </Button>

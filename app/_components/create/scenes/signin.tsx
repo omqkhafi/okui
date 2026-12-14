@@ -85,13 +85,13 @@ export default function SignInScene({ c }: { c: C }) {
             <Separator className="flex-1" />
           </div>
           <div className="grid gap-2 @md:grid-cols-2">
-            <Button variant="outline">
+            <Button variant="secondary">
               <Icon>
                 <GithubMark />
               </Icon>
               GitHub
             </Button>
-            <Button variant="outline">
+            <Button variant="secondary">
               <Icon>
                 <GoogleMark />
               </Icon>

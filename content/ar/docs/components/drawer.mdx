@@ -44,7 +44,7 @@ import {
 } from "@/components/okui/drawer";
 
 <Drawer>
-  <DrawerTrigger render={<Button variant="outline" />}>Open drawer</DrawerTrigger>
+  <DrawerTrigger render={<Button variant="secondary" />}>Open drawer</DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
       <DrawerTitle>Move goal</DrawerTitle>
@@ -118,7 +118,7 @@ import {
 | الخاصية        | النوع                                                                 | الافتراضي   | الوصف                                                                                          |
 | -------------- | --------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
 | `size`         | `"sm" \| "default" \| "lg" \| "xl" \| "full"`                         | `"default"` | عرض الورقة من جانب، وأكبر عرض لورقة من الأعلى أو الأسفل.                                       |
-| `variant`      | `"outline" \| "soft" \| "bare"`                                       | `"outline"` | السطح: حافة وتعبئة مرتفعة، أو سطح معبّأ بلا حافة، أو بلا حافة ولا ظل.                           |
+| `variant`      | `"outline" \| "soft" \| "bare"`                                       | `"soft"`    | السطح: حافة وتعبئة مرتفعة، أو سطح معبّأ بلا حافة، أو بلا حافة ولا ظل.                           |
 | `handle`       | `"grip" \| "button" \| false`                                         | `"grip"`    | الشريط عند الحافة الذي تُسحب منه الورقة: شريط للزينة، أو مقبض ينتقل بين نقاط التوقف، أو لا شيء. |
 | `handleLabel`  | `string`                                                              | لغة الصفحة  | اسم المقبض `"button"`.                                                                         |
 | `showClose`    | `boolean`                                                             | `false`     | زر إغلاق في الزاوية، اسمه بلغة الصفحة.                                                         |
@@ -297,7 +297,7 @@ import {
 
 ## أشكال جاهزة {/* #presets */}
 
-زوايا الورقة تتبع `--ok-radius-surface-lg`، فـ `data-ok-shape` على الصفحة أو على حاوية يغيّرها مع البطاقات: مربعة تحت `sharp`، و`radius-lg` ‏×‏1.5 تحت `rounded`، وأكثر استدارة تحت `pill`. والورقة من جانب زواياها مربعة في كل شكل، لأنها ملتصقة بحافة الشاشة من الجهتين.
+زوايا الورقة تتبع `--ok-radius-surface-lg`، فـ `data-ok-shape` على الصفحة أو على حاوية يغيّرها مع البطاقات: مربعة تحت `sharp`، و`radius-lg` ‏×‏1.5 تحت `rounded` بحدّ 1.5rem. والورقة من جانب زواياها مربعة في كل شكل، لأنها ملتصقة بحافة الشاشة من الجهتين.
 
 <ComponentPreview name="drawer/presets" />
 

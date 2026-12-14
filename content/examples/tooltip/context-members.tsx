@@ -39,7 +39,7 @@ export default function TooltipContextMembersExample() {
         </CardTitle>
         <CardDescription>3 of 5 seats used</CardDescription>
         <CardAction>
-          <Button size="sm" variant="outline">
+          <Button size="sm" variant="secondary">
             Invite
           </Button>
         </CardAction>

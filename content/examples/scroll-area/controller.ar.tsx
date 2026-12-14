@@ -16,14 +16,14 @@ export default function ScrollAreaControllerExample() {
     <div className="flex w-56 max-w-full flex-col gap-3">
       <div className="flex gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => controller.scrollToStart({ behavior: "smooth" })}
         >
           إلى الأعلى
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => controller.scrollToEnd({ behavior: "instant" })}
         >

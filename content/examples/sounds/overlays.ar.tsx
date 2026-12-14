@@ -26,20 +26,20 @@ export default function SoundsOverlaysExample() {
     <SoundProvider sounds={{ press: false }}>
       <div className="flex flex-wrap items-center gap-3">
         <Dialog>
-          <DialogTrigger render={<Button variant="outline" />}>حذف المشروع</DialogTrigger>
+          <DialogTrigger render={<Button variant="secondary" />}>حذف المشروع</DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>حذف هذا المشروع؟</DialogTitle>
               <DialogDescription>تبقى ملفاته 30 يومًا ثم تُزال.</DialogDescription>
             </DialogHeader>
             <DialogFooter>
-              <DialogClose render={<Button variant="outline" />}>إلغاء</DialogClose>
+              <DialogClose render={<Button variant="secondary" />}>إلغاء</DialogClose>
               <DialogClose render={<Button variant="destructive" />}>حذف</DialogClose>
             </DialogFooter>
           </DialogContent>
         </Dialog>
         <Popover>
-          <PopoverTrigger render={<Button variant="outline" />}>التفاصيل</PopoverTrigger>
+          <PopoverTrigger render={<Button variant="secondary" />}>التفاصيل</PopoverTrigger>
           <PopoverContent>
             <PopoverHeader>
               <PopoverTitle>آخر تعديل</PopoverTitle>

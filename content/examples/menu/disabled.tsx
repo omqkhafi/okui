@@ -27,7 +27,7 @@ export default function MenuDisabledExample() {
       <Menu
         onAction={outcome} // @outcome
       >
-        <MenuTrigger render={<Button variant="outline" />}>Document</MenuTrigger>
+        <MenuTrigger render={<Button variant="secondary" />}>Document</MenuTrigger>
         <MenuContent>
           <MenuItem value="undo" shortcut="mod+z" disabled>
             Undo
@@ -58,7 +58,7 @@ export default function MenuDisabledExample() {
         </MenuContent>
       </Menu>
       <Menu>
-        <MenuTrigger disabled render={<Button variant="outline" />}>
+        <MenuTrigger disabled render={<Button variant="secondary" />}>
           Locked
         </MenuTrigger>
         <MenuContent>
@@ -66,7 +66,7 @@ export default function MenuDisabledExample() {
         </MenuContent>
       </Menu>
       <Menu>
-        <MenuTrigger disabled focusableWhenDisabled render={<Button variant="outline" />}>
+        <MenuTrigger disabled focusableWhenDisabled render={<Button variant="secondary" />}>
           Locked, in the tab order
         </MenuTrigger>
         <MenuContent>

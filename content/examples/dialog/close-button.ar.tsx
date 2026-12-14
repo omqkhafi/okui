@@ -12,7 +12,7 @@ import {
 export default function DialogCloseButtonExample() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>ما الجديد</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>ما الجديد</DialogTrigger>
       <DialogContent showClose>
         <DialogHeader>
           <DialogTitle>ما الجديد في هذا الإصدار</DialogTitle>

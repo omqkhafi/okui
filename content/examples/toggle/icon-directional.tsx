@@ -10,14 +10,14 @@ export default function ToggleIconDirectionalExample() {
     <div className="flex flex-wrap items-center gap-3">
       <Toggle
         onPressedChange={(value) => outcome(value, "Next")} // @outcome
-        variant="outline"
+        variant="soft"
         aria-label="Next"
       >
         <Icon icon={ChevronRightIcon} />
       </Toggle>
       <Toggle
         onPressedChange={(value) => outcome(value, "toggle")} // @outcome
-        variant="outline"
+        variant="soft"
       >
         Next
         <Icon icon={ChevronRightIcon} />

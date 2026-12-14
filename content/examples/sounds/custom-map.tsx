@@ -10,7 +10,7 @@ export default function SoundsCustomMapExample() {
   return (
     <SoundProvider sounds={{ press: "pop", toggle: { on: "coin", off: "drop" } }}>
       <div className="flex flex-wrap items-center gap-6">
-        <Button variant="outline">Add to cart</Button>
+        <Button variant="secondary">Add to cart</Button>
         <Label>
           <Switch />
           Auto-renew

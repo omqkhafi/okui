@@ -103,10 +103,10 @@ describe("Menu on the server (the real UI SDK)", () => {
     for (const name of [
       "ok-popup",
       "ok-text",
-      "bg-popover",
+      "bg-secondary",
       "text-popover-foreground",
-      "border",
-      "shadow-md",
+      "border-transparent",
+      "shadow-lg",
       "rounded-(--ok-radius-surface)",
       "max-h-(--available-height)",
       "p-(--ok-menu-pad)",
@@ -342,7 +342,7 @@ describe("Menu on the server (the real UI SDK)", () => {
         </MenuContent>
       </Menu>
     );
-    expect(look(menu({}))).toBe("outline");
+    expect(look(menu({}))).toBe("soft");
     expect(look(menu({ variant: "soft" }))).toBe("soft");
     expect(look(menu({ variant: "soft" }, { variant: "bare" }))).toBe("bare");
     expect(look(<FieldLookProvider variant="soft">{menu({})}</FieldLookProvider>)).toBe("soft");

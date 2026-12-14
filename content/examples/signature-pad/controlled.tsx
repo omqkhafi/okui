@@ -23,7 +23,7 @@ export default function SignaturePadControlledExample() {
       />
       <div className="flex items-center gap-3">
         <span className="text-sm text-muted-foreground">Strokes: {value.strokes.length}</span>
-        <Button variant="outline" size="sm" onClick={() => setValue({ strokes: [] })}>
+        <Button variant="secondary" size="sm" onClick={() => setValue({ strokes: [] })}>
           Start over
         </Button>
       </div>

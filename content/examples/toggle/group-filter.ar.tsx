@@ -5,7 +5,7 @@ import { LinkIcon } from "@/lib/okui/icons/link";
 import { VideoIcon } from "@/lib/okui/icons/video";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-// A row of filters: small, outlined, several at once.
+// A row of filters: small, filled, several at once.
 export default function ToggleGroupFilterExample() {
   const outcome = useOutcome(); // @outcome
   return (
@@ -13,7 +13,7 @@ export default function ToggleGroupFilterExample() {
       onValueChange={outcome} // @outcome
       multiple
       size="sm"
-      variant="outline"
+      variant="soft"
       aria-label="أنواع الملفات"
       defaultValue={["photos", "links"]}
     >

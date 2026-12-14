@@ -21,7 +21,7 @@ export default function PopoverKeepMountedExample() {
     <Popover
       onOpenChangeComplete={(open) => outcome(open ? "open" : "closed")} // @outcome
     >
-      <PopoverTrigger render={<Button variant="outline" />}>رد</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>رد</PopoverTrigger>
       <PopoverContent keepMounted>
         <PopoverHeader>
           <PopoverTitle>رد سريع</PopoverTitle>

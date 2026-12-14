@@ -11,16 +11,16 @@ export default function ToastTintedExample() {
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => toast.success("Changes saved")}>
+        <Button variant="secondary" onClick={() => toast.success("Changes saved")}>
           Success
         </Button>
-        <Button variant="outline" onClick={() => toast.info("A new version is available")}>
+        <Button variant="secondary" onClick={() => toast.info("A new version is available")}>
           Info
         </Button>
-        <Button variant="outline" onClick={() => toast.warning("Storage is almost full")}>
+        <Button variant="secondary" onClick={() => toast.warning("Storage is almost full")}>
           Warning
         </Button>
-        <Button variant="outline" onClick={() => toast.error("Couldn't save changes")}>
+        <Button variant="secondary" onClick={() => toast.error("Couldn't save changes")}>
           Error
         </Button>
       </div>

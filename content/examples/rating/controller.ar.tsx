@@ -13,13 +13,13 @@ export default function RatingControllerExample() {
     <div className="flex flex-col items-start gap-3">
       <Rating aria-label="التقييم" defaultValue={2} controller={rating} />
       <div className="flex gap-2">
-        <Button variant="outline" size="sm" onClick={() => rating.setValue(5)}>
+        <Button variant="secondary" size="sm" onClick={() => rating.setValue(5)}>
           خمس نجوم
         </Button>
-        <Button variant="outline" size="sm" onClick={() => rating.setValue(null)}>
+        <Button variant="secondary" size="sm" onClick={() => rating.setValue(null)}>
           مسح
         </Button>
-        <Button variant="outline" size="sm" onClick={() => rating.focus()}>
+        <Button variant="secondary" size="sm" onClick={() => rating.focus()}>
           تركيز
         </Button>
       </div>

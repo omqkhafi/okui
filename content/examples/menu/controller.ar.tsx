@@ -52,7 +52,7 @@ export default function MenuControllerExample() {
         ))}
       </ul>
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         className="self-start"
         onClick={async (event) => {

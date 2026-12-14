@@ -6,10 +6,10 @@ import { MinusIcon } from "@/lib/okui/icons/minus";
 export default function ButtonGroupVerticalExample() {
   return (
     <ButtonGroup orientation="vertical" aria-label="التكبير">
-      <Button variant="outline" size="icon" aria-label="تكبير">
+      <Button variant="secondary" size="icon" aria-label="تكبير">
         <Icon icon={AddIcon} />
       </Button>
-      <Button variant="outline" size="icon" aria-label="تصغير">
+      <Button variant="secondary" size="icon" aria-label="تصغير">
         <Icon icon={MinusIcon} />
       </Button>
     </ButtonGroup>

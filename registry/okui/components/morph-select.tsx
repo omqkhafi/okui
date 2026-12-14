@@ -386,7 +386,7 @@ type MorphSelectProps = {
   loading?: boolean;
   /** The height of the trigger and the rows, from the control tokens. */
   size?: FieldSize;
-  /** `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: SelectVariant;
   /** Shows the soft focus halo. Off by default, as on an `Input`. */
   focusRing?: boolean;

@@ -25,7 +25,6 @@ import ExampleOverview from "./overview";
 import ExampleSizes from "./sizes";
 import ExampleStates from "./states";
 import ExampleVariantDefault from "./variant-default";
-import ExampleVariantOutline from "./variant-outline";
 import ExampleVariantSoft from "./variant-soft";
 import ExampleVariantSolid from "./variant-solid";
 
@@ -55,7 +54,6 @@ export const examples = {
   sizes: ExampleSizes,
   states: ExampleStates,
   "variant-default": ExampleVariantDefault,
-  "variant-outline": ExampleVariantOutline,
   "variant-soft": ExampleVariantSoft,
   "variant-solid": ExampleVariantSolid,
 } as const;

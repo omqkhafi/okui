@@ -17,7 +17,7 @@ const sections = ["Overview", "Components", "Themes", "Foundation", "Corrections
 export default function DrawerContextMenuExample() {
   return (
     <Drawer side="start">
-      <DrawerTrigger render={<Button variant="outline" />}>Menu</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>Menu</DrawerTrigger>
       <DrawerContent size="sm">
         <DrawerHeader>
           <DrawerTitle>Documentation</DrawerTitle>

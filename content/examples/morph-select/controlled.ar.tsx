@@ -26,10 +26,10 @@ export default function MorphSelectControlledExample() {
         onOpenChange={setOpen}
       />
       <div className="flex flex-wrap items-center gap-2">
-        <Button size="sm" variant="outline" onClick={() => setSize("l")}>
+        <Button size="sm" variant="secondary" onClick={() => setSize("l")}>
           اختر «كبير»
         </Button>
-        <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+        <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
           افتح
         </Button>
         <span className="text-sm text-muted-foreground">

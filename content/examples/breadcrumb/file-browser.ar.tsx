@@ -21,7 +21,7 @@ export default function BreadcrumbFileBrowserExample() {
         }))}
       />
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         disabled={depth === folders.length}
         onClick={() => setDepth(Math.min(folders.length, depth + 1))}

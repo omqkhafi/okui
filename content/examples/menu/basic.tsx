@@ -13,7 +13,7 @@ export default function MenuBasicExample() {
     <Menu
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>Actions</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>Actions</MenuTrigger>
       <MenuContent>
         <MenuItem value="rename">Rename</MenuItem>
         <MenuItem value="duplicate">Duplicate</MenuItem>

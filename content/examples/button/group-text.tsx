@@ -6,7 +6,7 @@ export default function ButtonGroupTextExample() {
   return (
     <ButtonGroup aria-label="Sort">
       <ButtonGroupText>Sort by</ButtonGroupText>
-      <Button variant="outline">
+      <Button variant="secondary">
         Newest
         <Icon icon={ChevronDownIcon} data-icon="inline-end" />
       </Button>

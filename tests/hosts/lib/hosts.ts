@@ -61,7 +61,7 @@ export const ITEMS = [
   "radio",
   "switch",
   "toggle",
-  "confirm-morph",
+  "confirm-button",
   "segmented",
   "toolbar",
   "expanding-button-group",
@@ -402,7 +402,7 @@ import { FileDropzone } from "${h.alias}components/okui/file-dropzone";
 import { SignaturePad } from "${h.alias}components/okui/signature-pad";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
-import { ConfirmMorph } from "${h.alias}components/okui/confirm-morph";
+import { ConfirmButton } from "${h.alias}components/okui/confirm-button";
 import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "${h.alias}components/okui/toolbar";
 import { ExpandingButtonGroup } from "${h.alias}components/okui/expanding-button-group";
 import { useMessages } from "${h.alias}hooks/okui/use-messages";
@@ -504,7 +504,7 @@ function Probe() {
         </FieldGroup>
       </form>
       <Toggle variant="outline" size="sm" aria-label="Pin" />
-      <ConfirmMorph label="Delete" prompt="Delete this?" variant="destructive" onConfirm={() => {}} />
+      <ConfirmButton label="Delete" prompt="Delete this?" variant="destructive" onConfirm={() => {}} />
       <Float anchor="container" aria-label="Float">
         <FloatButton aria-label="Add" />
       </Float>

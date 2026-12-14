@@ -522,7 +522,7 @@ test("without a provider, feedback is a no-op", async ({ page }) => {
   const stage = page
     .locator("#variant-default")
     .locator("xpath=following::*[@data-testid='preview'][1]");
-  await stage.getByRole("button", { name: "Default" }).click();
+  await stage.getByRole("button", { name: "Publish article" }).click();
   await page.keyboard.press("Enter");
   expect(errors).toEqual([]);
 });

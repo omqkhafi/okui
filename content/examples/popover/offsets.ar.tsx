@@ -13,21 +13,21 @@ export default function PopoverOffsetsExample() {
   return (
     <div className="flex flex-wrap justify-center gap-3 px-6 py-4">
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>مسافة واسعة</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>مسافة واسعة</PopoverTrigger>
         <PopoverContent sideOffset={24}>
           <PopoverTitle>sideOffset 24</PopoverTitle>
           <PopoverDescription>أربعة وعشرون بكسل عن الزر.</PopoverDescription>
         </PopoverContent>
       </Popover>
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>مُزاح</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>مُزاح</PopoverTrigger>
         <PopoverContent align="start" alignOffset={32}>
           <PopoverTitle>alignOffset 32</PopoverTitle>
           <PopoverDescription>مُزاح 32 بكسل على امتداد الزر.</PopoverDescription>
         </PopoverContent>
       </Popover>
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>هامش</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>هامش</PopoverTrigger>
         <PopoverContent collisionPadding={48}>
           <PopoverTitle>collisionPadding 48</PopoverTitle>
           <PopoverDescription>يبقى على بُعد 48 بكسل من حواف النافذة.</PopoverDescription>

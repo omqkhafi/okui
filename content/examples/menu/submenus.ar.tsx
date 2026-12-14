@@ -23,7 +23,7 @@ export default function MenuSubmenusExample() {
     <Menu
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>تحرير</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>تحرير</MenuTrigger>
       <MenuContent>
         <MenuItem value="undo" shortcut="mod+z">
           تراجع

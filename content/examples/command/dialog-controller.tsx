@@ -21,7 +21,7 @@ export default function CommandDialogControllerExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={async () => {
           const result = await palette.open();
           outcome(result.reason); // @outcome

@@ -33,7 +33,7 @@ export default function PopoverContextFiltersExample() {
         {applied.length ? applied.join(" · ") : "كل المهام"}
       </p>
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger render={<Button variant="outline" />}>
+        <PopoverTrigger render={<Button variant="secondary" />}>
           <Icon icon={FilterIcon} data-icon="inline-start" />
           المرشحات
           {applied.length ? <Badge variant="secondary">{applied.length}</Badge> : null}

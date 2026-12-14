@@ -73,7 +73,7 @@ export default function SwitchContextCookiesExample() {
           <Button type="submit">Save choices</Button>
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             onClick={() => {
               setAnalytics(true);
               setMarketing(true);

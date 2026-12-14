@@ -31,7 +31,7 @@ export default function UndoToastLookExample() {
           <Button
             key={value}
             size="sm"
-            variant={indicator === value ? "default" : "outline"}
+            variant={indicator === value ? "default" : "secondary"}
             aria-pressed={indicator === value}
             onClick={() => setIndicator(value)}
           >
@@ -44,7 +44,7 @@ export default function UndoToastLookExample() {
           <Button
             key={value}
             size="sm"
-            variant={position === value ? "default" : "outline"}
+            variant={position === value ? "default" : "secondary"}
             aria-pressed={position === value}
             onClick={() => setPosition(value)}
           >
@@ -53,7 +53,7 @@ export default function UndoToastLookExample() {
         ))}
       </div>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() => undo.push({ key: String(Date.now()), item: null, kind: "archive" })}
       >
         Archive a thread

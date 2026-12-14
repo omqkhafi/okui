@@ -15,7 +15,7 @@ import {
 export default function DrawerCloseButtonExample() {
   return (
     <Drawer side="end">
-      <DrawerTrigger render={<Button variant="outline" />}>فتح التفاصيل</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>فتح التفاصيل</DrawerTrigger>
       <DrawerContent showClose>
         <DrawerHeader>
           <DrawerTitle>الطلب 4821</DrawerTitle>

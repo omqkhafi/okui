@@ -18,6 +18,7 @@ test.describe("language", () => {
       ["/en/components/button", "/en/docs/components/button"],
       ["/ar/installation", "/ar/docs/installation"],
       ["/en/themes", "/en/docs/themes"],
+      ["/en/docs/components/confirm-morph", "/en/docs/components/button/confirm"],
       ["/en/foundation/motion", "/en/docs/foundation/motion"],
       // The Corrections page is gone: every address it had answers with the docs home.
       ["/en/corrections", "/en/docs"],
@@ -359,11 +360,10 @@ test.describe("preview stage", () => {
     await expect(reset).toBeDisabled();
     await sheet.getByRole("radio", { name: "RTL" }).check();
     await sheet.getByRole("radio", { name: "Dark" }).check();
-    await sheet.getByRole("radio", { name: "Pill" }).check();
-    await sheet.getByRole("radio", { name: "Extra large", exact: true }).check();
-    await expect(preview).toHaveCSS("--ok-radius", "1rem");
+    await sheet.getByRole("radio", { name: "Max", exact: true }).check();
+    await expect(preview).toHaveCSS("--ok-radius", "1.5rem");
     await expect(preview).toHaveAttribute("dir", "rtl");
-    await expect(preview).toHaveAttribute("data-ok-shape", "pill");
+    await expect(preview).toHaveAttribute("data-ok-shape", "rounded");
     await expect(preview).toHaveClass(/dark/);
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await expect(page.locator("html")).not.toHaveClass(/dark/);
@@ -378,11 +378,11 @@ test.describe("preview stage", () => {
     await page.keyboard.press("Escape");
     await expect(sheet).toBeHidden();
     await open(page, "/en/docs/components/card");
-    await expect(page.getByTestId("preview").first()).toHaveAttribute("data-ok-shape", "pill");
+    await expect(page.getByTestId("preview").first()).toHaveCSS("--ok-radius", "1.5rem");
     const again = await openSettings(page);
     await again.getByRole("button", { name: "Reset" }).click();
     await expect(page.getByTestId("preview").first()).toHaveAttribute("data-ok-shape", "rounded");
-    await expect(page.getByTestId("preview").first()).not.toHaveCSS("--ok-radius", "1rem");
+    await expect(page.getByTestId("preview").first()).not.toHaveCSS("--ok-radius", "1.5rem");
     await expect(page.getByTestId("preview").first()).not.toHaveClass(/dark/);
   });
 
@@ -495,9 +495,9 @@ test.describe("home", () => {
 
     // The wall runs real examples, each with a link to its page.
     const wall = page.getByRole("region", { name: "Live components" });
-    await expect(wall.getByRole("link", { name: "Confirm Morph" })).toHaveAttribute(
+    await expect(wall.getByRole("link", { name: "Confirm" })).toHaveAttribute(
       "href",
-      "/en/docs/components/confirm-morph",
+      "/en/docs/components/button/confirm",
     );
     await expect(wall.getByRole("button", { name: /Delete project/ })).toBeVisible();
 
@@ -704,7 +704,7 @@ test.describe("stored Preview settings before hydration", () => {
     await page.addInitScript(() =>
       localStorage.setItem(
         "ok-preview-settings",
-        JSON.stringify({ shape: "pill", radius: "large", variant: "soft", ring: true }),
+        JSON.stringify({ shape: "sharp", radius: "large", variant: "soft", ring: true }),
       ),
     );
     await page.route("**/_next/static/**/*.js", (route) => route.abort());
@@ -713,16 +713,16 @@ test.describe("stored Preview settings before hydration", () => {
     const root = page.locator("html");
     await expect(root).toHaveAttribute("data-pv-stale", "");
     await expect(root).not.toHaveAttribute("data-hydrated", "true");
-    await expect(root).toHaveAttribute("data-pv-shape", "pill");
+    await expect(root).toHaveAttribute("data-pv-shape", "sharp");
     await expect(root).toHaveAttribute("data-pv-variant", "soft");
 
     const bar = page.locator("header.site-header");
-    await expect(bar).toHaveAttribute("data-ok-shape", "pill");
+    await expect(bar).toHaveAttribute("data-ok-shape", "sharp");
     await expect(bar).toHaveAttribute("data-look-variant", "soft");
     expect(await bar.evaluate((el) => el.style.getPropertyValue("--ok-radius"))).toBe("0.75rem");
 
     const canvas = page.getByTestId("preview").first();
-    await expect(canvas).toHaveAttribute("data-ok-shape", "pill");
+    await expect(canvas).toHaveAttribute("data-ok-shape", "sharp");
     // The examples inside are not drawn in the default look: a placeholder bar stands where the
     // control will be, the stage says it is busy, and a hidden line says what it waits for.
     await expect(canvas.locator("> *").first()).toBeHidden();
@@ -736,7 +736,7 @@ test.describe("stored Preview settings before hydration", () => {
     await expect(line).toHaveAttribute("aria-hidden", "true");
     await expect(line).toContainText(/Loading .+…/);
     await expect(line).toContainText("Applying your look:");
-    await expect(line.locator("bdi")).toHaveAttribute("data-look", /^pill, soft/);
+    await expect(line.locator("bdi")).toHaveAttribute("data-look", /^sharp, soft/);
     expect(await line.locator("> span").count()).toBe(4);
     expect(
       await line
@@ -790,9 +790,9 @@ test.describe("stored Preview settings before hydration", () => {
 test.describe("hydration with a stored look", () => {
   const LOOKS: Record<string, Record<string, unknown> | null> = {
     default: null,
-    "pill, large, soft, zinc, teal": {
-      shape: "pill",
-      radius: "large",
+    "max, soft, zinc, teal": {
+      shape: "rounded",
+      radius: "max",
       variant: "soft",
       base: "zinc",
       accent: "teal",

@@ -28,7 +28,7 @@ export default function ShadowsLightExample() {
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Button>Save</Button>
         <Button variant="secondary">Preview</Button>
-        <Button variant="outline">Cancel</Button>
+        <Button variant="secondary">Cancel</Button>
       </div>
     </div>
   );

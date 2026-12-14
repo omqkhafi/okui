@@ -17,7 +17,7 @@ export default function RichTextEditorHistoryExample() {
     <div className="flex w-full max-w-2xl flex-col gap-3">
       <div className="flex items-center gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           disabled={!history.canUndo}
           onClick={() => editor.current?.undo()}
@@ -25,14 +25,14 @@ export default function RichTextEditorHistoryExample() {
           تراجع
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           disabled={!history.canRedo}
           onClick={() => editor.current?.redo()}
         >
           إعادة
         </Button>
-        <Button variant="outline" size="sm" onClick={() => editor.current?.setHTML(SAMPLE)}>
+        <Button variant="secondary" size="sm" onClick={() => editor.current?.setHTML(SAMPLE)}>
           إعادة ضبط
         </Button>
         {words === null ? null : (

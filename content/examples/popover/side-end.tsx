@@ -12,7 +12,7 @@ export default function PopoverSideEndExample() {
   return (
     <div className="flex justify-center px-24 py-24">
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Inline end</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Inline end</PopoverTrigger>
         <PopoverContent side="inline-end">
           <PopoverHeader>
             <PopoverTitle>Delivery window</PopoverTitle>

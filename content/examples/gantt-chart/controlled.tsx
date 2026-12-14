@@ -72,7 +72,7 @@ export default function GanttChartControlledExample() {
             className="h-7 rounded-full text-[12px]"
             onClick={() => setRevealed((value) => !value)}
             size="sm"
-            variant="outline"
+            variant="secondary"
           >
             {revealed ? "Hide past" : "Show past"}
           </Button>

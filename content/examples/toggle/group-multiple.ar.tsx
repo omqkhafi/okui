@@ -8,7 +8,7 @@ export default function ToggleGroupMultipleExample() {
     <ToggleGroup
       onValueChange={outcome} // @outcome
       multiple
-      variant="outline"
+      variant="soft"
       aria-label="التكرار في"
       defaultValue={["sun", "tue"]}
     >

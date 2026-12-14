@@ -180,7 +180,11 @@ describe("shipped-file hygiene", () => {
     }
     expect(found).toBe(1);
     const source = readFileSync(`${shippedRoot}/styles/foundation.css`, "utf8");
-    expect(source.match(/\.ok-hover/g)).toHaveLength(1);
+    // The one other rule is the press, which a finger needs too and which a release always ends.
+    expect(source.match(/\.ok-hover[\w:-]*/g)).toEqual([
+      ".ok-hover:hover:not",
+      ".ok-hover:active:not",
+    ]);
   });
 
   test("foundation.css has no bare element or universal selectors", async () => {

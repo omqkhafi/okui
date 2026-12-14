@@ -19,7 +19,7 @@ export default function CountdownCompleteExample() {
         label="يبدأ بعد"
       />
       <div className="flex items-center gap-3">
-        <Button size="sm" variant="outline" onClick={countdown.restart}>
+        <Button size="sm" variant="secondary" onClick={countdown.restart}>
           إعادة التشغيل
         </Button>
         <span className="text-sm text-muted-foreground">مرات الاكتمال: {finished}</span>

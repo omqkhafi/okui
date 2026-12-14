@@ -44,7 +44,7 @@ export default function FieldFieldsetDisabledExample() {
           </Field>
         </FieldGroup>
       </FieldSet>
-      <Button type="button" variant="outline" onClick={() => setLocked((value) => !value)}>
+      <Button type="button" variant="secondary" onClick={() => setLocked((value) => !value)}>
         {locked ? "Unlock the set" : "Lock the set"}
       </Button>
     </form>

@@ -17,7 +17,7 @@ export default function AnnouncementBarPositionExample() {
           <Button
             key={name}
             size="sm"
-            variant={position === name ? "default" : "outline"}
+            variant={position === name ? "default" : "secondary"}
             aria-pressed={position === name}
             onClick={() => setPosition(name)}
           >

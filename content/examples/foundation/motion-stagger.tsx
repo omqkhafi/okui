@@ -13,7 +13,7 @@ export default function FoundationMotionStaggerExample() {
   const [run, setRun] = useState(0);
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
-      <Button variant="outline" onClick={() => setRun((now) => now + 1)}>
+      <Button variant="secondary" onClick={() => setRun((now) => now + 1)}>
         Replay
       </Button>
       <ul key={run} className="flex flex-col gap-2">

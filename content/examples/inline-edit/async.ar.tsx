@@ -24,7 +24,7 @@ export default function InlineEditAsyncExample() {
         onSave={(next) => rename(next, fail)}
         onValueChange={outcome} // @outcome
       />
-      <Button size="sm" variant="outline" aria-pressed={fail} onClick={() => setFail(!fail)}>
+      <Button size="sm" variant="secondary" aria-pressed={fail} onClick={() => setFail(!fail)}>
         {fail ? "الحفظ التالي سيفشل" : "اجعل الحفظ التالي يفشل"}
       </Button>
     </div>

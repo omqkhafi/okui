@@ -189,13 +189,13 @@ describe("Pagination", () => {
   test("looks: variant, the current page's own variant, size, shape and joined", () => {
     const ghost = html({ defaultPage: 2 });
     expect(ghost).toContain("bg-primary");
-    const outline = html({ variant: "outline", currentVariant: "secondary", defaultPage: 2 });
-    expect(outline).toContain("bg-secondary");
-    expect(outline).toContain("bg-card");
+    const filled = html({ variant: "secondary", currentVariant: "default", defaultPage: 2 });
+    expect(filled).toContain("bg-secondary");
+    expect(filled).toContain("bg-primary");
     expect(html({ size: "xl" })).toContain("min-w-(--ok-control-xl)");
     expect(html({ shape: "pill" })).toContain("rounded-(--ok-radius-full)");
     expect(html()).not.toContain("rounded-(--ok-radius-full)");
-    const joined = html({ joined: true, variant: "outline" });
+    const joined = html({ joined: true, variant: "secondary" });
     expect(joined).toContain('data-joined=""');
     expect(joined).toContain("[&amp;&gt;li:not(:first-child)&gt;*]:rounded-s-none");
     expect(joined).toContain("[&amp;&gt;li:not(:last-child)&gt;*]:rounded-e-none");
@@ -216,7 +216,7 @@ describe("Pagination", () => {
 
   test("the parts lay out a pagination of your own, and read the root's options", () => {
     const out = renderToStaticMarkup(
-      <Pagination pageCount={20} defaultPage={7} variant="outline" size="lg" steps="both">
+      <Pagination pageCount={20} defaultPage={7} variant="secondary" size="lg" steps="both">
         <PaginationList>
           <PaginationItem>
             <PaginationPrevious />

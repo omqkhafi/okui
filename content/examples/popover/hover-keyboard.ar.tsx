@@ -33,7 +33,7 @@ export default function PopoverHoverKeyboardExample() {
           </Button>
         </PopoverContent>
       </Popover>
-      <Button variant="outline" size="sm">
+      <Button variant="secondary" size="sm">
         العنصر التالي
       </Button>
     </div>

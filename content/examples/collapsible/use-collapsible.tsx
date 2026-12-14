@@ -27,7 +27,7 @@ function Details() {
       </div>
       <CollapsiblePanel className="flex flex-col items-start gap-3 pt-3 text-sm">
         <p>Keep extra information tucked away until you need it.</p>
-        <Button variant="outline" size="sm" onClick={() => setOpen(false)}>
+        <Button variant="secondary" size="sm" onClick={() => setOpen(false)}>
           Close details
         </Button>
       </CollapsiblePanel>

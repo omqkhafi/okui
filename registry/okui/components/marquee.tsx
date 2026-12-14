@@ -708,7 +708,7 @@ function Marquee({
       {controls ? (
         <div data-slot="marquee-controls" className="flex justify-end motion-reduce:hidden">
           <Button
-            variant="outline"
+            variant="secondary"
             size="icon-sm"
             aria-label={
               userPaused

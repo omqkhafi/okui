@@ -30,7 +30,7 @@ export default function FloatStatusExample() {
           Saving changes
         </div>
       </Float>
-      <Button className="absolute bottom-4 start-4" variant="outline" onClick={save}>
+      <Button className="absolute bottom-4 start-4" variant="secondary" onClick={save}>
         Save
       </Button>
     </div>

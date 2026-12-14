@@ -37,7 +37,7 @@ export default function SeparatorContextProfileExample() {
         <p className="text-sm text-muted-foreground">
           Wrote the first program for the Analytical Engine.
         </p>
-        <Button variant="outline" fullWidth>
+        <Button variant="secondary" fullWidth>
           Follow
         </Button>
       </CardContent>

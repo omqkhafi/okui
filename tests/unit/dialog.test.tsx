@@ -92,12 +92,12 @@ describe("Dialog on the server (the real UI SDK)", () => {
     expect(content(kept)).toContain('hidden=""');
   });
 
-  test("the panel is a card-like surface: the edge, the popover colors, the surface-lg radius, a shadow", () => {
+  test("the panel is a card-like surface: no visible edge, the popover colors, the surface-lg radius, a shadow", () => {
     const classes = classesOf(content(server(basic)));
     for (const name of [
       "ok-text",
       "border",
-      "border-(--ok-edge)",
+      "border-transparent",
       "bg-popover",
       "text-popover-foreground",
       "shadow-xl",
@@ -371,10 +371,10 @@ describe("Dialog alert on the server (the real UI SDK)", () => {
     expect(button).not.toContain("data-agent-confirm");
   });
 
-  test("the cancel is an outline Button, so the safe answer is the quiet one", () => {
+  test("the cancel is a secondary Button, so the safe answer is the quiet one", () => {
     const html = server(alert(<DialogAction>Delete</DialogAction>));
     const button = /<button[^>]*><span[^>]*>Cancel<\/span><\/button>/.exec(html)![0];
-    expect(attr(button, "data-variant")).toBe("outline");
+    expect(attr(button, "data-variant")).toBe("secondary");
   });
 
   test("an alert dialog has no corner button and shares the header and the footer", () => {

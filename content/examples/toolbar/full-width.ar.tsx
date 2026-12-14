@@ -11,7 +11,7 @@ export default function ToolbarFullWidthExample() {
       <ToolbarButton>تحرير</ToolbarButton>
       <ToolbarButton>عرض</ToolbarButton>
       <ToolbarSeparator className="ms-auto" />
-      <ToolbarButton variant="outline">معاينة</ToolbarButton>
+      <ToolbarButton variant="secondary">معاينة</ToolbarButton>
       <ToolbarButton
         variant="default"
         onClick={() => outcome("published", "إجراء")} // @outcome

@@ -233,7 +233,7 @@ export const IconDetails = memo(function IconDetails({
           {m.downloadSvg}
         </Button>
         <Menu onAction={(value) => void download("png", Number(value))}>
-          <MenuTrigger render={<Button variant="outline" size="sm" />}>
+          <MenuTrigger render={<Button variant="secondary" size="sm" />}>
             {m.downloadPng}
             <Icon icon={ChevronDownIcon} />
           </MenuTrigger>

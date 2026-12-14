@@ -50,8 +50,10 @@ function useToolbarLook(): ToolbarLook | null {
 }
 
 // What the one `variant` of the bar is for each kind of control inside it.
-const TOGGLE_VARIANT = { ghost: "default", outline: "outline", secondary: "soft" } as const;
+const TOGGLE_VARIANT = { ghost: "default", outline: "soft", secondary: "soft" } as const;
 const FIELD_LOOK = { ghost: "soft", outline: "outline", secondary: "soft" } as const;
+// A Button and a Toggle have no outline look: in an outline bar they are filled.
+const BUTTON_VARIANT = { ghost: "ghost", outline: "secondary", secondary: "secondary" } as const;
 // A button with only an icon is the square of the same size.
 const ICON_SIZE = { sm: "icon-sm", default: "icon", lg: "icon-lg" } as const;
 
@@ -98,7 +100,7 @@ type ToolbarProps = Omit<React.ComponentProps<typeof ToolbarPrimitive>, "classNa
   variant?: ItemVariant;
   /** The size of the controls inside. */
   size?: ToolbarSize;
-  /** The bar's own box: `outline` (the default), `soft` with a fill, or `bare` with none. */
+  /** The bar's own box: `outline`, `soft` (the default) with a fill, or `bare` with none. */
   surface?: FieldVariant;
   /** What happens when the controls do not fit the width: `wrap` (the default), `scroll` or `visible`. */
   overflow?: Overflow;
@@ -188,7 +190,7 @@ function ToolbarButton({
   const barSize = look?.size ?? "default";
   const button = (
     <Button
-      variant={variant ?? look?.variant ?? "ghost"}
+      variant={variant ?? (look ? BUTTON_VARIANT[look.variant] : "ghost")}
       size={size ?? (icon ? ICON_SIZE[barSize] : barSize)}
       ripple={ripple}
       agentConfirm={agentConfirm}
@@ -227,7 +229,7 @@ type ToolbarLinkProps = Omit<
  */
 function ToolbarLink({ variant, size, className, render, ...props }: ToolbarLinkProps) {
   const look = useToolbarLook();
-  const shown = variant ?? look?.variant ?? "ghost";
+  const shown = variant ?? (look ? BUTTON_VARIANT[look.variant] : "ghost");
   return (
     <ToolbarLinkPrimitive
       render={

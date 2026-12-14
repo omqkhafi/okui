@@ -343,7 +343,7 @@ export const MICRO_USES: { behavior: MicroName; uses: Use[] }[] = [
 /** The morphs the library has, and what each one is made of. */
 export const MORPH_USES: { component: string; change: Pair; made: Pair }[] = [
   {
-    component: "confirm-morph",
+    component: "confirm-button",
     change: ["A button becomes a question, then a result", "زر يصير سؤالًا ثم نتيجة"],
     made: [
       "useMorph, faceMotion and partMotion on the springs of the morph",

@@ -136,7 +136,6 @@ export const SHADOW_LEVELS: {
         className: "shadow-xs",
       },
       { component: "slider", part: ["The thumb", "المقبض"], className: "shadow-xs" },
-      { component: "button", part: ["A filled button", "الزر الممتلئ"], className: "shadow-xs" },
       { component: "switch", part: ["The thumb", "المقبض"], className: "shadow-xs" },
       { component: "resizable", part: ["The handle", "المقبض"], className: "shadow-xs" },
       { component: "carousel", part: ["The arrows", "الأسهم"], className: "shadow-xs" },

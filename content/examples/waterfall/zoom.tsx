@@ -38,28 +38,28 @@ export default function WaterfallZoomExample() {
       <div className="flex flex-wrap gap-2">
         <Button
           size="sm"
-          variant="outline"
+          variant="secondary"
           onClick={() => setRange(zoomWaterfallRange(range, full, 0.5))}
         >
           Zoom in
         </Button>
         <Button
           size="sm"
-          variant="outline"
+          variant="secondary"
           onClick={() => setRange(zoomWaterfallRange(range, full, 2))}
         >
           Zoom out
         </Button>
         <Button
           size="sm"
-          variant="outline"
+          variant="secondary"
           onClick={() => setRange(panWaterfallRange(range, full, -200))}
         >
           Earlier
         </Button>
         <Button
           size="sm"
-          variant="outline"
+          variant="secondary"
           onClick={() => setRange(panWaterfallRange(range, full, 200))}
         >
           Later

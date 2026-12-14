@@ -12,7 +12,7 @@ export default function FloatVisibleExample() {
   return (
     <div className="relative h-72 w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
       <div className="p-4">
-        <Button variant="outline" size="sm" onClick={() => setVisible((value) => !value)}>
+        <Button variant="secondary" size="sm" onClick={() => setVisible((value) => !value)}>
           {visible ? "إخفاء" : "إظهار"}
         </Button>
       </div>

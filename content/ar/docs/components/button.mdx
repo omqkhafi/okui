@@ -1,164 +1,129 @@
 ---
 title: الزر
-description: زر أصلي مع حالة انتظار مدمجة، وحالات نتيجة وتموّج اختياريين، ومجموعة أزرار تضم الأزرار والحقول في عنصر واحد.
+description: الزر ينفّذ إجراءً واحدًا عند ضغطه، ويستطيع أن يعرض أنه يعمل وكيف انتهى.
 kind: component
 group: components
 order: 2
 category: actions
 status: beta
 item: button
-example: button/variant-default
+example: button/use-overview
 related:
   - /docs/components/icon
   - /docs/foundation
 ---
 
-## مرجع الواجهة {/* #api */}
-
-### الزر Button {/* #api-button */}
-
-<PropsTable>
-
-| الخاصية                 | النوع                                                                                                                            | الافتراضي   | الوصف                                                                                                                 |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------- |
-| `variant`               | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"`                                                    | `"default"` | مظهر الزر.                                                                                                            |
-| `look`                  | `"outline" \| "soft" \| "bare"`                                                                                                  | شكل الصفحة  | الشكل الذي يرسمه هذا الزر فوق شكل الصفحة: حدّه وتعبئته وعمقه وعلامة التركيز. وإن تُرك فهو شكل أقرب `FieldLookProvider`. |
-| `depth`                 | `boolean`                                                                                                                        | يتبع الشكل  | هل لهذا الزر عمق: الحافة المضيئة والظل الساكن. لا يملكه إلا `soft` ما لم تقل غير ذلك.                                 |
-| `size`                  | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "xl" \| "2xl" \| "icon-xl" \| "icon-2xl"` | `"default"` | الارتفاع من رموز `--ok-control-*`. أحجام الأيقونة مربعة وتحتاج `aria-label`.                                          |
-| `fullWidth`             | `boolean`                                                                                                                        | `false`     | يملأ عرض حاويته.                                                                                                      |
-| `ripple`                | `boolean`                                                                                                                        | `false`     | تضيف تموّجًا عند الضغط.                                                                                                 |
-| `agentConfirm`          | `boolean \| string`                                                                                                              | `true`      | مع `variant="destructive"` تضبط `data-agent-confirm`. وتزيلها `false`، وتستبدل السلسلة الجملة.                        |
-| `onClick`               | `(event, { source }) => unknown`                                                                                                 | لا شيء      | أعد وعدًا ليدخل الزر حالة الانتظار. وتخبرك `source` كيف ضُغط الزر.                                                      |
-| `disabled`              | `boolean`                                                                                                                        | `false`     | توقف الضغطات وتُخرج الزر من ترتيب التبويب.                                                                             |
-| `focusableWhenDisabled` | `boolean`                                                                                                                        | `false`     | تُبقي الزر المعطَّل قابلًا للتركيز، مع `aria-disabled`.                                                                   |
-| `render`                | `ReactElement \| (props, state) => ReactElement`                                                                                 | لا شيء      | تعرض عنصرًا آخر، مثل رابط. ولا يوجد `asChild`.                                                                         |
-| `type`                  | `"button" \| "submit" \| "reset"`                                                                                                | `"button"`  | ما يفعله الزر الأصلي داخل النموذج.                                                                                    |
-
-</PropsTable>
-
-يتبع الزر شكل الصفحة (`FieldLookProvider`)، ويعطي `look` زرًّا واحدًا شكله الخاص، بعمقه وعلامة تركيزه، وتبقى الصفحة على شكلها. انظر [اخلط الأشكال في صفحة واحدة](/docs/components/input#mix-looks).
-
-تُمرَّر خصائص `button` الأصلي الأخرى. وتُصدَّر `buttonVariants` للمكوّنات الأخرى التي تحتاج الأصناف نفسها.
-
-الخصائص التي تخص ميزة واحدة في صفحتها مع أمثلتها: [زر أيقونة](/docs/components/button/icon) لأحجام `icon` المربعة؛ و[زر ذو حالات](/docs/components/button/stateful) لـ`state` و`loadingText` و`successText` و`errorText` و`labels`؛ و[مجموعة الأزرار](/docs/components/button/group) لـ`ButtonGroup` و`ButtonGroupSeparator` و`ButtonGroupText`.
-
 ## الاستخدام {/* #usage */}
 
-يثبّت تثبيت الزر معه الأساس والتغذية الراجعة والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`class-variance-authority` و`motion`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون.
+اكتب على الزر فعلًا قصيرًا يقول ما سيحدث، مثل «حفظ التغييرات» لا «موافق». وإذا أعادت `onClick` وعدًا (Promise) عرض الزر أنه يعمل حتى ينتهي.
 
 ```tsx
-import { Button, ButtonGroup } from "@/components/okui/button";
+import { Button } from "@/components/okui/button";
 
-<Button onClick={save}>Save</Button>
-
-<ButtonGroup aria-label="Range">
-  <Button variant="outline">Day</Button>
-  <Button variant="outline">Week</Button>
-</ButtonGroup>
+<Button onClick={save}>Save changes</Button>;
 ```
 
-الزر مبني على زر UI SDK: فهو يعرض `button` أصليًا، وتُمرَّر `onClick` و`disabled` و`focusableWhenDisabled` و`render` و`type` كما هي. ولا يوجد `asChild`.
+يرسم الزر عنصر `button` أصليًا، فتمر إليه `onClick` و`disabled` و`render` و`type` كما هي. وتثبيته يثبت معه Foundation وFeedback وIcon.
 
-## الأنماط {/* #variants */}
+## اختيار النمط {/* #variants */}
 
-للزر ستة أنماط. ويعمل [التموّج](#ripple) و[حالات النتيجة](/docs/components/button/stateful) مع كل منها.
+النمط يقول كم يهم الإجراء. كلها مسطحة: بلا حدود ولا ظلال.
 
-### الافتراضي {/* #variant-default */}
+### الأساسي {/* #variant-default */}
 
-<ComponentPreview name="button/variant-default" />
+الإجراء الذي وُجدت الشاشة من أجله. مرة واحدة في المجموعة على الأكثر.
 
-### المحدَّد {/* #variant-outline */}
-
-الزر المحدَّد يشبه الحقل: الخط الرفيع وتعبئة البطاقة وظل خفيف. وتحت `FieldLookProvider` يتبع شكل الحقول حوله: مع `soft` يصير تعبئة خافتة بلا حد، ومع `bare` بلا صندوق.
-
-<ComponentPreview name="button/variant-outline" />
+<ComponentPreview name="button/use-primary" />
 
 ### الثانوي {/* #variant-secondary */}
 
-<ComponentPreview name="button/variant-secondary" />
+إجراءات متساوية في الأهمية، لا يتقدم أحدها.
 
-### الشفاف {/* #variant-ghost */}
+<ComponentPreview name="button/use-secondary" />
 
-<ComponentPreview name="button/variant-ghost" />
+### الشبحي {/* #variant-ghost */}
 
-### الإتلافي {/* #variant-destructive */}
+إجراءات داخل شيء آخر، كصف أو بطاقة أو شريط أدوات، حيث يكون الزر المملوء صاخبًا.
 
-يحمل الزر الإتلافي `data-agent-confirm` افتراضيًا. فيحتاج الوكيل الذي يقود الصفحة إلى شخص يؤكد الضغطة.
+<ComponentPreview name="button/use-ghost" />
 
-<ComponentPreview name="button/variant-destructive" />
+### الحذف {/* #variant-destructive */}
+
+إجراء يزيل شيئًا. وإذا كان لا يمكن التراجع عنه فاسأل أولًا بـ[زر التأكيد](/docs/components/button/confirm).
+
+<ComponentPreview name="button/use-destructive" />
 
 ### بلا تأكيد {/* #destructive-no-confirm */}
 
-اضبط `agentConfirm={false}` لمظهر إتلافي على إجراء آمن التكرار أو يمكن التراجع عنه.
-
-<ComponentPreview name="button/destructive-no-confirm" />
+يحمل زر الحذف `data-agent-confirm`، فيحتاج الوكيل الذي يقود الصفحة إلى شخص يؤكد الضغطة. اضبط `agentConfirm={false}` حين يكون الإجراء آمنًا للتكرار أو للتراجع.
 
 ### الرابط {/* #variant-link */}
 
-<ComponentPreview name="button/variant-link" />
+إجراء صغير وسط جملة. هو ينفّذ شيئًا؛ وللانتقال إلى صفحة أخرى استخدم [رابطًا](#as-link).
+
+<ComponentPreview name="button/use-link" />
 
 ## الأحجام {/* #sizes */}
 
-تأتي الارتفاعات من رموز `--ok-control-*`: ‏32 بكسل افتراضيًا، و24 لـ `xs`، و28 لـ `sm`، و36 لـ `lg`، و40 لـ `xl`، و48 لـ `2xl`. ويتدرج نصف قطر الزوايا مع الحجم من `--ok-radius-control-xs` إلى `--ok-radius-control-2xl`، فتصل أنماط الشكل إلى كل حجم. والزر بعرض محتواه، و`fullWidth` يجعله يملأ حاويته، والخيار الثاني بجانب التبويبات يعرض كل حجم بالطريقتين. والخاصية نفسها موجودة في مجموعة الأزرار والتبديل ومجموعة التبديل والشارة. وأحجام الأيقونة المربعة في صفحة [زر أيقونة](/docs/components/button/icon).
+اختر الحجم بحسب المكان: `xs` و`sm` داخل الصفوف والجداول، والافتراضي في النماذج والنوافذ، و`lg` فما فوق للإجراء الرئيسي في الصفحة. وكل الأحجام لها نصف قطر واحد. أحجام الأيقونة المربعة في صفحة [زر الأيقونة](/docs/components/button/icon).
 
-### الافتراضي {/* #size-default */}
+<ComponentPreview name="button/use-sizes" />
 
-<ComponentPreview name="button/size-default" group="العرض" option="طبيعي" />
-<ComponentPreview name="button/size-default-full" group="العرض" option="عرض كامل" />
+### العرض الكامل {/* #size-full */}
 
-### صغير جدًا {/* #size-xs */}
+`fullWidth` يملأ الحاوية. استخدمه في الأماكن الضيقة، كنموذج تسجيل الدخول أو شاشة الهاتف.
 
-<ComponentPreview name="button/size-xs" group="العرض" option="طبيعي" />
-<ComponentPreview name="button/size-xs-full" group="العرض" option="عرض كامل" />
+<ComponentPreview name="button/use-full-width" />
 
-### صغير {/* #size-sm */}
+### التمديد {/* #stretch */}
 
-<ComponentPreview name="button/size-sm" group="العرض" option="طبيعي" />
-<ComponentPreview name="button/size-sm-full" group="العرض" option="عرض كامل" />
+`stretch` يزيد المساحة على الجانبين ويبقي الارتفاع. استخدمه حين يبدو الزر الكبير ذو الكلمة القصيرة مزدحمًا.
 
-### كبير {/* #size-lg */}
+<ComponentPreview name="button/use-stretch" />
 
-<ComponentPreview name="button/size-lg" group="العرض" option="طبيعي" />
-<ComponentPreview name="button/size-lg-full" group="العرض" option="عرض كامل" />
+## التحميل والنتيجة {/* #working */}
 
-### كبير جدًا {/* #size-xl */}
+`loadingText` و`successText` و`errorText` تقول ما حدث داخل الزر نفسه، فلا يبحث القارئ في مكان آخر. ويبقى الخطأ حتى الضغطة التالية. والتفاصيل في صفحة [الزر ذي الحالات](/docs/components/button/stateful).
 
-<ComponentPreview name="button/size-xl" group="العرض" option="طبيعي" />
-<ComponentPreview name="button/size-xl-full" group="العرض" option="عرض كامل" />
+<ComponentPreview name="button/use-loading" />
 
-### ضخم {/* #size-2xl */}
+## على هيئة رابط {/* #as-link */}
 
-<ComponentPreview name="button/size-2xl" group="العرض" option="طبيعي" />
-<ComponentPreview name="button/size-2xl-full" group="العرض" option="عرض كامل" />
+للانتقال إلى مكان ما أبقه رابطًا ودعه يبدو زرًا: مرّر عنصر `a` إلى `render`. لا توجد `asChild`.
+
+<ComponentPreview name="button/use-as-link" />
 
 ## التعطيل {/* #disabled */}
 
-### معطَّل {/* #disabled-basic */}
+عطّل الزر فقط حين يكون السبب ظاهرًا أمام القارئ، كمربع لم يُحدَّد بعد.
 
-يخرج الزر المعطَّل من ترتيب التبويب ويتجاهل الضغطات.
+<ComponentPreview name="button/use-terms" />
 
-<ComponentPreview name="button/disabled" />
+### قابل للتركيز وهو معطّل {/* #focusable-when-disabled */}
 
-### قابل للتركيز وهو معطَّل {/* #focusable-when-disabled */}
-
-تُبقي `focusableWhenDisabled` الزر المعطَّل في ترتيب التبويب، مع `aria-disabled` بدل السمة الأصلية، ليشرح سبب عدم توفره. وتبقى الضغطات بلا أثر.
+حين يحتاج السبب إلى كلام، تبقي `focusableWhenDisabled` الزر في ترتيب التنقل، فيصل إليه مستخدم لوحة المفاتيح أو قارئ الشاشة ويسمع السبب. ولا يفعل الضغط شيئًا.
 
 <ComponentPreview name="button/focusable-when-disabled" />
 
 ## التموّج {/* #ripple */}
 
-تضيف `ripple` دائرة متوسعة لكل ضغطة، من موضع المؤشر، أو من المنتصف عند الضغط بلوحة المفاتيح. وهي مقصوصة بزوايا الزر، مرسومة بلون التسمية بشفافية من رمز، وتُزال عند انتهاء حركتها. ويوقفها تقليل الحركة.
+`ripple` تضيف دائرة تتسع مرة لكل ضغطة، من موضع المؤشر، أو من الوسط مع لوحة المفاتيح. متوقفة افتراضيًا، ويوقفها خيار تقليل الحركة.
 
 <ComponentPreview name="button/ripple" />
 
-## المزيد عن الزر {/* #more */}
+## تغذية الضغط والصوت {/* #feedback */}
 
-الزر يفعل أكثر من الضغط. ولكل ميزة صفحتها مع خصائصها وأمثلتها:
+يطلق الزر الحدث `press` عبر مقبس التغذية الراجعة مرة واحدة لكل تفعيل: عند بدء الضغط بالمؤشر، أو عند النقر مع لوحة المفاتيح. ولا يطلق `success` و`error` إلا حين يعرض الزر تلك النتيجة. وتحمل الضغطات التي ينفذها وكيل `source: "agent"`، فيمكن لمعالج الصوت أن يصمت، وتبقى الحركة. وبلا مزوِّد، كل ذلك لا يفعل شيئًا.
 
-- [زر أيقونة](/docs/components/button/icon): أيقونة في أي طرف من التسمية، أو أيقونة وحدها في مربع.
-- [زر ذو حالات](/docs/components/button/stateful): الانتظار ما دام الوعد يعمل، ونصوص التحميل والنجاح والخطأ.
-- [مجموعة الأزرار](/docs/components/button/group): أزرار ونصوص وفواصل وحقول إدخال مضمومة في عنصر واحد.
-- [زر عائم](/docs/components/button/float): زر محفوظ في مكان واحد على الشاشة، مع قائمة عائمة تنمو منه.
+## أزرار ذات صلة {/* #more */}
+
+- [زر الأيقونة](/docs/components/button/icon): أيقونة بجانب النص، أو وحدها في مربع.
+- [الزر ذو الحالات](/docs/components/button/stateful): كل خيارات التحميل والنتيجة.
+- [زر التبديل](/docs/components/button/swap): يتغير نصه مع كل ضغطة، مثل «متابعة» و«تتابعه».
+- [الزر العائم](/docs/components/button/float): زر يبقى في مكان واحد من الشاشة.
+- [زر التأكيد](/docs/components/button/confirm): يسأل قبل أن ينفّذ.
+- [مجموعة الأزرار](/docs/components/button/group): أزرار وحقول ملتصقة في عنصر واحد.
+- [زر التفعيل](/docs/components/toggle): زر يبقى مضغوطًا.
 
 ## إمكانية الوصول {/* #accessibility */}
 
@@ -167,16 +132,38 @@ import { Button, ButtonGroup } from "@/components/okui/button";
 - تكبر منطقة الإصابة إلى 44 بكسل مع `pointer: coarse` دون تغيير الحجم المرئي. وتحتفظ الأحجام الصغيرة جدًا بـ 24 بكسل على الأقل.
 - يوقف تقليل الحركة التموّج.
 - يُفحص تباين كل نمط وحالة في الوضعين، وكذلك حلقة التركيز.
-- الزر الذي هو أيقونة فقط يحتاج إلى `aria-label` (انظر [زر أيقونة](/docs/components/button/icon))، وزر الانتظار يحتفظ بالتركيز (انظر [زر ذو حالات](/docs/components/button/stateful)).
+- الزر الذي هو أيقونة فقط يحتاج إلى `aria-label` (انظر [زر أيقونة](/docs/components/button/icon))، وزر الانتظار يحتفظ بالتركيز (انظر [الزر ذو الحالات](/docs/components/button/stateful)).
 
 ## الكتابة من اليمين إلى اليسار {/* #rtl */}
 
 - يستخدم الحشو والفراغات خصائص منطقية. فالأيقونة المعلَّمة `inline-start` تقع على اليمين عند الكتابة من اليمين إلى اليسار.
 - تنعكس الأيقونات الاتجاهية، مثل الأسهم، من تلقاء نفسها.
 
-## تغذية الضغط والصوت {/* #feedback */}
+## مرجع الواجهة {/* #api */}
 
-يطلق الزر الحدث `press` عبر مقبس التغذية الراجعة مرة واحدة لكل تفعيل: عند بدء الضغط بالمؤشر، أو عند النقر مع لوحة المفاتيح. ولا يطلق `success` و`error` إلا حين يعرض الزر تلك النتيجة. وتحمل الضغطات التي ينفذها وكيل `source: "agent"`، فيمكن لمعالج الصوت أن يصمت، وتبقى الحركة. وبلا مزوِّد، كل ذلك لا يفعل شيئًا.
+### الزر Button {/* #api-button */}
+
+<PropsTable>
+
+| الخاصية                 | النوع                                                                                                                            | الافتراضي   | الوصف                                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
+| `variant`               | `"default" \| "destructive" \| "secondary" \| "ghost" \| "link"`                                                                 | `"default"` | مظهر الزر.                                                                                     |
+| `size`                  | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "xl" \| "2xl" \| "icon-xl" \| "icon-2xl"` | `"default"` | الارتفاع من رموز `--ok-control-*`. أحجام الأيقونة مربعة وتحتاج `aria-label`.                   |
+| `fullWidth`             | `boolean`                                                                                                                        | `false`     | يملأ عرض حاويته.                                                                               |
+| `stretch`               | `boolean`                                                                                                                        | `false`     | مساحة أوسع على جانبي الزر. وأحجام الأيقونة وحدها تبقى مربعة.                                   |
+| `tone`                  | `"none" \| "success"`                                                                                                            | `"none"`    | صبغة هادئة لما تم بنجاح.                                                                       |
+| `swapKey`               | `string`                                                                                                                         | لا شيء      | حين يتغير، يتبدّل المحتوى بارتفاع قصير ويتبعه العرض.                                            |
+| `ripple`                | `boolean`                                                                                                                        | `false`     | تضيف تموّجًا عند الضغط.                                                                          |
+| `agentConfirm`          | `boolean \| string`                                                                                                              | `true`      | مع `variant="destructive"` تضبط `data-agent-confirm`. وتزيلها `false`، وتستبدل السلسلة الجملة. |
+| `onClick`               | `(event, { source }) => unknown`                                                                                                 | لا شيء      | أعد وعدًا ليدخل الزر حالة الانتظار. وتخبرك `source` كيف ضُغط الزر.                               |
+| `disabled`              | `boolean`                                                                                                                        | `false`     | توقف الضغطات وتُخرج الزر من ترتيب التبويب.                                                      |
+| `focusableWhenDisabled` | `boolean`                                                                                                                        | `false`     | تُبقي الزر المعطَّل قابلًا للتركيز، مع `aria-disabled`.                                            |
+| `render`                | `ReactElement \| (props, state) => ReactElement`                                                                                 | لا شيء      | تعرض عنصرًا آخر، مثل رابط. ولا يوجد `asChild`.                                                  |
+| `type`                  | `"button" \| "submit" \| "reset"`                                                                                                | `"button"`  | ما يفعله الزر الأصلي داخل النموذج.                                                             |
+
+</PropsTable>
+
+تُمرَّر خصائص `button` الأصلي الأخرى. وتُصدَّر `buttonVariants` للمكوّنات الأخرى التي تحتاج الأصناف نفسها.
 
 ## الأسئلة الشائعة {/* #faq */}
 

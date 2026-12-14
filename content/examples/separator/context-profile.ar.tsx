@@ -37,7 +37,7 @@ export default function SeparatorContextProfileExample() {
         <p className="text-sm text-muted-foreground">
           تكتب أنظمة تعمل على نطاق واسع، وتشارك ما تعلّمته.
         </p>
-        <Button variant="outline" fullWidth>
+        <Button variant="secondary" fullWidth>
           متابعة
         </Button>
       </CardContent>

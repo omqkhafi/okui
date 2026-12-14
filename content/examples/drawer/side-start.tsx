@@ -14,7 +14,7 @@ import {
 export default function DrawerSideStartExample() {
   return (
     <Drawer side="start">
-      <DrawerTrigger render={<Button variant="outline" />}>Start</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>Start</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Menu</DrawerTitle>

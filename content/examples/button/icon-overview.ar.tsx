@@ -1,27 +1,45 @@
 import { Button } from "@/components/okui/button";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
-import { BellIcon } from "@/lib/okui/icons/bell";
-import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
-import { HeartIcon } from "@/lib/okui/icons/heart";
+import { Input } from "@/components/okui/input";
+import { LinkIcon } from "@/lib/okui/icons/link";
 import { MailIcon } from "@/lib/okui/icons/mail";
 
 export default function ButtonIconOverviewExample() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
-      <Button>
-        <Icon icon={MailIcon} data-icon="inline-start" />
-        إرسال بريد
-      </Button>
-      <Button variant="outline">
-        متابعة
-        <Icon icon={ChevronRightIcon} data-icon="inline-end" />
-      </Button>
-      <Button size="icon" variant="secondary" aria-label="الإشعارات">
-        <Icon icon={BellIcon} />
-      </Button>
-      <Button size="icon" variant="ghost" aria-label="المفضلة">
-        <Icon icon={HeartIcon} />
-      </Button>
-    </div>
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>ادعُ فريقك</CardTitle>
+        <CardDescription>يصلهم رابط للانضمام إلى مساحة العمل.</CardDescription>
+        <CardAction>
+          <Button size="icon-sm" variant="ghost" aria-label="نسخ رابط الدعوة">
+            <Icon icon={LinkIcon} />
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <Input
+          className="w-full"
+          type="email"
+          aria-label="البريد الإلكتروني"
+          placeholder="name@company.com"
+        />
+      </CardContent>
+      <CardFooter className="justify-end gap-2">
+        <Button variant="ghost">لاحقًا</Button>
+        <Button>
+          <Icon icon={MailIcon} data-icon="inline-start" />
+          إرسال الدعوة
+        </Button>
+      </CardFooter>
+    </Card>
   );
 }

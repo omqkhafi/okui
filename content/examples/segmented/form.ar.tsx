@@ -38,7 +38,7 @@ export default function SegmentedFormExample() {
       </Field>
       <div className="flex gap-2">
         <Button type="submit">حفظ</Button>
-        <Button type="reset" variant="outline">
+        <Button type="reset" variant="secondary">
           إعادة ضبط
         </Button>
       </div>

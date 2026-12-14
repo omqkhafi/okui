@@ -21,7 +21,7 @@ export default function PieChartCenterShellExample() {
       <div className="flex gap-2">
         <Button
           size="sm"
-          variant="outline"
+          variant="secondary"
           onClick={() => setValue(Math.round(Math.random() * 100))}
         >
           New value

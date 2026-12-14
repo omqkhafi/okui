@@ -18,7 +18,7 @@ import {
   SelectTrigger,
 } from "../../registry/okui/components/select";
 import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
-import { BOX_DEPTH, CONTROL_FOCUS, CONTROL_FOCUS_EDGED } from "../../registry/okui/lib/look-maps";
+import { CONTROL_FOCUS } from "../../registry/okui/lib/look-maps";
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 
@@ -50,58 +50,22 @@ describe("a field with its own variant inside a page look", () => {
   });
 });
 
-describe("a Button with its own look inside a page look", () => {
-  const outline = (props: Record<string, unknown> = {}) => (
-    <Button variant="outline" {...props}>
-      Go
-    </Button>
+describe("a Button is drawn in one style, whatever the page look is", () => {
+  const button = (variant: "default" | "secondary" | "ghost" = "default") => (
+    <Button variant={variant}>Go</Button>
   );
 
-  test("an outline Button follows the page, and one with look=bare draws as a bare one", () => {
-    expect(classes(inSoft(outline()))).toEqual(classes(html(outline({ look: "soft" }))));
-    expect(classes(inSoft(outline({ look: "bare" })))).toEqual(
-      classes(html(outline({ look: "bare" }))),
-    );
-    expect(classes(inSoft(outline({ look: "bare" })))).not.toEqual(classes(inSoft(outline())));
+  test("a provider changes nothing about it", () => {
+    for (const variant of ["default", "secondary", "ghost"] as const) {
+      expect(classes(inSoft(button(variant)))).toEqual(classes(html(button(variant))));
+    }
   });
 
-  test("each has its own focus mark and its own depth", () => {
-    const soft = inSoft(outline());
-    const bare = inSoft(outline({ look: "bare" }));
-    expect(soft).toContain(CONTROL_FOCUS_EDGED.soft);
-    expect(soft).toContain(BOX_DEPTH.soft.split(" ")[0]!);
-    expect(bare).toContain(CONTROL_FOCUS_EDGED.bare);
-    expect(bare).not.toContain(CONTROL_FOCUS_EDGED.soft);
-    expect(bare).not.toContain(BOX_DEPTH.soft.split(" ")[0]!);
-    // `depth` on its own turns the stack off or on for this one.
-    expect(inSoft(outline({ depth: false }))).not.toContain(BOX_DEPTH.soft.split(" ")[0]!);
-  });
-
-  test("a Button that is not outline takes the mark of its look", () => {
-    expect(inSoft(<Button>Go</Button>)).toContain(CONTROL_FOCUS.soft);
-    expect(inSoft(<Button look="bare">Go</Button>)).toContain(CONTROL_FOCUS.bare);
-  });
-
-  test("the neighbours of an instance with its own look are unchanged", () => {
-    const together = classes(
-      inSoft(
-        <>
-          <Input aria-label="a" />
-          <Button variant="outline" look="bare">
-            Go
-          </Button>
-          <Input aria-label="b" variant="bare" />
-          <Button variant="outline">Go</Button>
-        </>,
-      ),
-    );
-    const alone = [
-      ...classes(inSoft(<Input aria-label="a" />)),
-      ...classes(inSoft(outline({ look: "bare" }))),
-      ...classes(inSoft(<Input aria-label="b" variant="bare" />)),
-      ...classes(inSoft(outline())),
-    ];
-    expect(together).toEqual(alone);
+  test("none has depth, and all show the same focus mark", () => {
+    for (const variant of ["default", "secondary", "ghost"] as const) {
+      expect(html(button(variant))).not.toMatch(/(^|[ "])(inset-)?shadow-(xs|sm|md|lg|lit|raised)/);
+      expect(html(button(variant))).toContain(CONTROL_FOCUS.soft);
+    }
   });
 });
 
@@ -132,7 +96,9 @@ describe("what an instance opens follows its own look", () => {
     expect(classes(inSoft(popover({ look: "bare" })))).toEqual(
       classes(html(popover({ look: "bare" }))),
     );
-    expect(classes(inSoft(popover({ look: "bare" })))).not.toEqual(classes(inSoft(popover())));
+    expect(classes(inSoft(popover({ look: "bare" })))).not.toEqual(
+      classes(html(popover({ look: "outline" }))),
+    );
     expect(classes(inSoft(popover()))).toEqual(classes(html(popover({ look: "soft" }))));
   });
 
@@ -147,7 +113,9 @@ describe("what an instance opens follows its own look", () => {
     expect(classes(inSoft(dialog({ look: "bare" })))).toEqual(
       classes(html(dialog({ look: "bare" }))),
     );
-    expect(classes(inSoft(dialog({ look: "bare" })))).not.toEqual(classes(inSoft(dialog())));
+    expect(classes(inSoft(dialog({ look: "bare" })))).not.toEqual(
+      classes(html(dialog({ look: "outline" }))),
+    );
   });
 });
 

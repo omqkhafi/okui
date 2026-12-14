@@ -12,7 +12,7 @@ export default function PopoverAlignEndExample() {
   return (
     <div className="flex justify-center px-6 py-4">
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>محاذاة النهاية</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>محاذاة النهاية</PopoverTrigger>
         <PopoverContent align="end">
           <PopoverHeader>
             <PopoverTitle>موعد التوصيل</PopoverTitle>

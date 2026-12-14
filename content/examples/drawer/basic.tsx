@@ -14,7 +14,7 @@ import {
 export default function DrawerBasicExample() {
   return (
     <Drawer>
-      <DrawerTrigger render={<Button variant="outline" />}>Open drawer</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>Open drawer</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Move goal</DrawerTitle>
@@ -27,7 +27,7 @@ export default function DrawerBasicExample() {
           </p>
         </DrawerBody>
         <DrawerFooter>
-          <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+          <DrawerClose render={<Button variant="secondary" />}>Cancel</DrawerClose>
           <DrawerClose render={<Button />}>Save goal</DrawerClose>
         </DrawerFooter>
       </DrawerContent>

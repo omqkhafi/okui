@@ -72,7 +72,7 @@ function CopyAction({
     <>
       <Tooltip>
         <TooltipTrigger
-          render={<Button variant="outline" size="icon-sm" aria-label={label} />}
+          render={<Button variant="secondary" size="icon-sm" aria-label={label} />}
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(text);
@@ -227,7 +227,7 @@ export function CreateApp({ locale }: { locale: Locale }) {
         <div className="create-bar-item create-actions">
           {/* Only where the choices are not in a column: below the sidebar's breakpoint. */}
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
             className="create-customize lg:hidden"
             aria-haspopup="dialog"
@@ -243,7 +243,7 @@ export function CreateApp({ locale }: { locale: Locale }) {
             <TooltipTrigger
               render={
                 <Button
-                  variant="outline"
+                  variant="secondary"
                   size="icon-sm"
                   aria-label={m.shuffle}
                   className="lg:hidden"
@@ -259,7 +259,7 @@ export function CreateApp({ locale }: { locale: Locale }) {
             <TooltipTrigger
               render={
                 <Button
-                  variant="outline"
+                  variant="secondary"
                   size="icon-sm"
                   aria-label={c.startOver}
                   className="lg:hidden"

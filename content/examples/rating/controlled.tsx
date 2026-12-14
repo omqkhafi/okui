@@ -22,7 +22,7 @@ export default function RatingControlledExample() {
         }}
         showValue="max"
       />
-      <Button variant="outline" size="sm" onClick={() => setValue(null)}>
+      <Button variant="secondary" size="sm" onClick={() => setValue(null)}>
         Clear
       </Button>
     </div>

@@ -20,7 +20,7 @@ export default function DrawerSizesExample() {
     <div className="flex flex-wrap justify-center gap-3">
       {sizes.map((size) => (
         <Drawer key={size} side="end">
-          <DrawerTrigger render={<Button variant="outline" />}>{size}</DrawerTrigger>
+          <DrawerTrigger render={<Button variant="secondary" />}>{size}</DrawerTrigger>
           <DrawerContent size={size}>
             <DrawerHeader>
               <DrawerTitle>Size: {size}</DrawerTitle>

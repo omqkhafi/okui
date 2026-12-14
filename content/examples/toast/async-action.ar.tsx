@@ -14,7 +14,7 @@ export default function ToastAsyncActionExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast("حُذف الملف", {
             description: "تقرير الربع الثالث.pdf",

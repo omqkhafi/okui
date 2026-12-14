@@ -33,7 +33,7 @@ export default function MorphSelectFormExample() {
         <Button type="submit" size="sm">
           اشتراك
         </Button>
-        <Button type="reset" size="sm" variant="outline">
+        <Button type="reset" size="sm" variant="secondary">
           إعادة ضبط
         </Button>
         <span className="text-sm text-muted-foreground">{sent}</span>

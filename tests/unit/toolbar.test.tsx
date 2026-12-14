@@ -105,18 +105,18 @@ describe("Toolbar", () => {
     );
     const button = tag(html, 'data-slot="button"[^>]*type="button"');
     expect(attr(button, "data-size")).toBe("sm");
-    expect(attr(button, "data-variant")).toBe("outline");
+    expect(attr(button, "data-variant")).toBe("secondary");
     expect(classes(button)).toContain("h-(--ok-control-sm)");
     expect(attr(tag(html, 'aria-label="Icon"'), "data-size")).toBe("icon-sm");
     const link = tag(html, 'href="#x"');
     expect(link.startsWith("<a ")).toBe(true);
     expect(attr(link, "data-size")).toBe("sm");
-    // A toggle takes the look that matches: the bar's `outline` is the toggle's `outline`.
+    // A toggle has no outline look: in an outline bar it is filled.
     const group = tag(html, 'data-slot="toggle-group"');
-    expect(attr(group, "data-variant")).toBe("outline");
+    expect(attr(group, "data-variant")).toBe("soft");
     expect(attr(group, "data-size")).toBe("sm");
     const alone = tag(html, 'aria-label="Alone"');
-    expect(attr(alone, "data-variant")).toBe("outline");
+    expect(attr(alone, "data-variant")).toBe("soft");
     expect(attr(alone, "data-size")).toBe("sm");
     const field = tag(html, 'data-slot="input"');
     expect(attr(field, "data-variant")).toBe("outline");
@@ -150,14 +150,14 @@ describe("Toolbar", () => {
   test("a toggle in a ToolbarToggleGroup does not take the bar's look over the group's", () => {
     const html = server(
       <Toolbar aria-label="Bar" variant="secondary">
-        <ToolbarToggleGroup aria-label="Style" variant="outline">
+        <ToolbarToggleGroup aria-label="Style" variant="solid">
           <ToolbarToggleItem value="a" aria-label="A">
             A
           </ToolbarToggleItem>
         </ToolbarToggleGroup>
       </Toolbar>,
     );
-    expect(attr(tag(html, 'data-slot="toggle"'), "data-variant")).toBe("outline");
+    expect(attr(tag(html, 'data-slot="toggle"'), "data-variant")).toBe("solid");
   });
 
   test("controls are rounded by the bar's corner through the token, never a number", () => {

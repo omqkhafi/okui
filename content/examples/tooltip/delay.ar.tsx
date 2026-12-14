@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/toolt
 export default function TooltipDelayExample() {
   return (
     <Tooltip delay={800}>
-      <TooltipTrigger render={<Button variant="outline" />}>بطيء</TooltipTrigger>
+      <TooltipTrigger render={<Button variant="secondary" />}>بطيء</TooltipTrigger>
       <TooltipContent>ينتظر 800 مللي ثانية</TooltipContent>
     </Tooltip>
   );

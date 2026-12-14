@@ -30,14 +30,14 @@ export default function PieChartUpdateExample() {
       <div className="flex gap-2">
         <Button
           size="sm"
-          variant={quarter === "q1" ? "default" : "outline"}
+          variant={quarter === "q1" ? "default" : "secondary"}
           onClick={() => setQuarter("q1")}
         >
           Q1
         </Button>
         <Button
           size="sm"
-          variant={quarter === "q2" ? "default" : "outline"}
+          variant={quarter === "q2" ? "default" : "secondary"}
           onClick={() => setQuarter("q2")}
         >
           Q2

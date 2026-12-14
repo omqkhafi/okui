@@ -25,7 +25,7 @@ export default function AlertContextStatusExample() {
         <AlertDescription>{current.text}</AlertDescription>
       </Alert>
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         className="self-start"
         onClick={() => setStep((value) => (value + 1) % STEPS.length)}

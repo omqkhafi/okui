@@ -30,7 +30,7 @@ export default function MenuSheetExample() {
       presentation="sheet"
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>الخيارات</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>الخيارات</MenuTrigger>
       <MenuContent>
         <MenuItem value="share">
           <MenuItemIcon>

@@ -20,14 +20,14 @@ export default function AreaChartLoadingExample() {
     <div className="flex w-full flex-col gap-4">
       <div className="flex flex-wrap gap-2">
         <Button
-          variant={status === "loading" ? "default" : "outline"}
+          variant={status === "loading" ? "default" : "secondary"}
           size="sm"
           onClick={() => setStatus("loading")}
         >
           Loading
         </Button>
         <Button
-          variant={status === "ready" ? "default" : "outline"}
+          variant={status === "ready" ? "default" : "secondary"}
           size="sm"
           onClick={() => setStatus("ready")}
         >
@@ -36,14 +36,14 @@ export default function AreaChartLoadingExample() {
       </div>
       <div className="flex flex-wrap gap-2">
         <Button
-          variant={style === "pulse" ? "default" : "outline"}
+          variant={style === "pulse" ? "default" : "secondary"}
           size="sm"
           onClick={() => setStyle("pulse")}
         >
           Pulse
         </Button>
         <Button
-          variant={style === "sweep" ? "default" : "outline"}
+          variant={style === "sweep" ? "default" : "secondary"}
           size="sm"
           onClick={() => setStyle("sweep")}
         >

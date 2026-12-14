@@ -15,7 +15,7 @@ export default function ButtonGroupInputExample() {
         aria-label="Search the docs"
         placeholder="Search"
       />
-      <Button variant="outline" size="icon" aria-label="Search">
+      <Button variant="secondary" size="icon" aria-label="Search">
         <Icon icon={SearchIcon} />
       </Button>
     </ButtonGroup>

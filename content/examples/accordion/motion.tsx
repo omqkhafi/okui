@@ -24,7 +24,7 @@ export default function AccordionMotionExample() {
     <div className="flex w-full max-w-md flex-col gap-3">
       <ToggleGroup
         size="sm"
-        variant="outline"
+        variant="soft"
         aria-label="Motion"
         value={[motion]}
         deselectable={false}

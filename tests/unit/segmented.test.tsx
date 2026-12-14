@@ -301,7 +301,7 @@ describe("Segmented is a field look consumer", () => {
     expect(wrapped("bare")).toContain('data-variant="bare"');
     expect(wrapped("soft", { variant: "outline" })).toContain('data-variant="outline"');
     expect(wrapped("soft", { variant: "solid" })).toContain('data-variant="solid"');
-    expect(html()).toContain('data-variant="outline"');
+    expect(html()).toContain('data-variant="soft"');
   });
 
   test("focusRing moves the keyboard focus from the item to a halo around the control", () => {

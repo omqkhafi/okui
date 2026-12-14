@@ -11,7 +11,7 @@ export default function ToggleFullWidthExample() {
       <Toggle
         onPressedChange={(value) => outcome(value, "toggle")} // @outcome
         fullWidth
-        variant="outline"
+        variant="soft"
         defaultPressed
       >
         <Icon icon={WifiIcon} />
@@ -20,7 +20,7 @@ export default function ToggleFullWidthExample() {
       <Toggle
         onPressedChange={(value) => outcome(value, "toggle 2")} // @outcome
         fullWidth
-        variant="outline"
+        variant="soft"
       >
         <Icon icon={PlaneIcon} />
         وضع الطيران

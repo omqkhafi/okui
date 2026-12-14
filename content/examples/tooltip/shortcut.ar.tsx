@@ -23,7 +23,7 @@ export default function TooltipShortcutExample() {
     <div className="flex items-center gap-3">
       <Tooltip type="label" shortcut="mod+s">
         <TooltipTrigger
-          render={<Button size="icon" variant="outline" onClick={() => setSaved(true)} />}
+          render={<Button size="icon" variant="secondary" onClick={() => setSaved(true)} />}
         >
           <Icon icon={SaveIcon} />
         </TooltipTrigger>

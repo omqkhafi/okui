@@ -10,7 +10,7 @@ export default function ToggleGroupSingleExample() {
   return (
     <ToggleGroup
       onValueChange={outcome} // @outcome
-      variant="outline"
+      variant="soft"
       aria-label="العرض"
       defaultValue={["list"]}
     >

@@ -14,7 +14,7 @@ const FOLLOWS = {
   skeleton: "control",
 } as const;
 const COMPONENTS = Object.keys(FOLLOWS) as (keyof typeof FOLLOWS)[];
-const PRESETS = ["sharp", "rounded", "pill"] as const;
+const PRESETS = ["sharp", "rounded"] as const;
 type Preset = (typeof PRESETS)[number];
 
 async function fixtures(page: Page) {
@@ -87,14 +87,6 @@ const EXPECTED: Record<
     avatar: "8px",
     surface: "8px",
     "surface-lg": "12px",
-  },
-  pill: {
-    control: "9999px",
-    badge: "9999px",
-    check: "4px",
-    avatar: "9999px",
-    surface: "16px",
-    "surface-lg": "24px",
   },
 };
 
@@ -172,7 +164,7 @@ test.describe("shape presets", () => {
 
   test("a project token on the container itself wins over the preset there", async ({ page }) => {
     await fixtures(page);
-    await setShape(page, "#shape-container", "pill");
+    await setShape(page, "#shape-container", "rounded");
     await page.evaluate(() =>
       document
         .querySelector<HTMLElement>("#shape-container")!
@@ -180,7 +172,7 @@ test.describe("shape presets", () => {
     );
     const seen = await radii(page, "#container-samples");
     expect(seen["badge"]!.own).toBe("2px");
-    expect(seen["button"]!.own).toBe("9999px");
+    expect(seen["button"]!.own).toBe("8px");
   });
 
   test("a className radius wins over the preset and over a token", async ({ page }) => {

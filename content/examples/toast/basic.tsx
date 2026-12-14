@@ -11,7 +11,7 @@ export default function ToastBasicExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast("Event created", {
             description: "Friday, June 12 at 10:00 AM",

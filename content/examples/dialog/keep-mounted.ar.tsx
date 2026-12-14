@@ -16,7 +16,7 @@ import {
 export default function DialogKeepMountedExample() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>كتابة رد</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>كتابة رد</DialogTrigger>
       <DialogContent keepMounted>
         <DialogHeader>
           <DialogTitle>كتابة رد</DialogTitle>

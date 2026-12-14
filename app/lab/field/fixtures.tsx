@@ -159,14 +159,14 @@ export function Fixtures() {
             <div className="flex gap-3">
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 onClick={() => setErrors([{ message: "Too short" }])}
               >
                 One issue
               </Button>
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 onClick={() =>
                   setErrors([
                     { message: "Too short" },
@@ -177,7 +177,7 @@ export function Fixtures() {
               >
                 Three issues
               </Button>
-              <Button type="button" variant="outline" onClick={() => setErrors([])}>
+              <Button type="button" variant="secondary" onClick={() => setErrors([])}>
                 Clear issues
               </Button>
             </div>
@@ -215,7 +215,7 @@ export function Fixtures() {
             </Field>
             <div className="flex gap-3">
               <Button type="submit">Check</Button>
-              <Button type="button" variant="outline" onClick={() => setDelay(2000)}>
+              <Button type="button" variant="secondary" onClick={() => setDelay(2000)}>
                 Slow server
               </Button>
             </div>
@@ -238,7 +238,11 @@ export function Fixtures() {
                 </Field>
               </FieldGroup>
             </FieldSet>
-            <Button type="button" variant="outline" onClick={() => setDisabled((value) => !value)}>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => setDisabled((value) => !value)}
+            >
               Toggle fieldset
             </Button>
             <Button type="submit">Send</Button>
@@ -247,7 +251,7 @@ export function Fixtures() {
 
         <section aria-label="Orientation" className="flex flex-col gap-3">
           <Button
-            variant="outline"
+            variant="secondary"
             onClick={() => setWidth((value) => (value === 640 ? 320 : 640))}
           >
             Resize form

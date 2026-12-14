@@ -41,7 +41,7 @@ export default function ScrollAreaStickToEndExample() {
         </ul>
       </ScrollArea>
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         onClick={() =>
           setMessages((current) => [...current, replies[current.length % replies.length]!])

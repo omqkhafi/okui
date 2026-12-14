@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/toolt
 export default function TooltipCloseDelayExample() {
   return (
     <Tooltip closeDelay={600}>
-      <TooltipTrigger render={<Button variant="outline" />}>Lingers</TooltipTrigger>
+      <TooltipTrigger render={<Button variant="secondary" />}>Lingers</TooltipTrigger>
       <TooltipContent>Stays a little after you leave</TooltipContent>
     </Tooltip>
   );

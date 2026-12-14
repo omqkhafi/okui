@@ -14,7 +14,7 @@ import {
 export default function DrawerSideTopExample() {
   return (
     <Drawer side="top">
-      <DrawerTrigger render={<Button variant="outline" />}>الأعلى</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>الأعلى</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>الإشعارات</DrawerTitle>

@@ -12,7 +12,7 @@ import ExampleContextProfile from "./context-profile.ar";
 import ExampleCustom from "./custom.ar";
 import ExampleDelay from "./delay.ar";
 import ExampleList from "./list.ar";
-import ExamplePresetPill from "./preset-pill";
+import ExamplePresetMax from "./preset-max";
 import ExamplePresetRounded from "./preset-rounded";
 import ExamplePresetSharp from "./preset-sharp";
 import ExampleProfile from "./profile";
@@ -37,7 +37,7 @@ export const examples = {
   custom: ExampleCustom,
   delay: ExampleDelay,
   list: ExampleList,
-  "preset-pill": ExamplePresetPill,
+  "preset-max": ExamplePresetMax,
   "preset-rounded": ExamplePresetRounded,
   "preset-sharp": ExamplePresetSharp,
   profile: ExampleProfile,

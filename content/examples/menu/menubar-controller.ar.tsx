@@ -36,7 +36,7 @@ export default function MenubarControllerExample() {
         </Menu>
       </Menubar>
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         onClick={() => {
           menubar.focus();

@@ -17,7 +17,7 @@ export default function KbdPressedExample() {
 
   return (
     <div className="flex flex-wrap items-center gap-6">
-      <Button variant="outline" onClick={run}>
+      <Button variant="secondary" onClick={run}>
         حفظ المسودة
         <Kbd keys="mod+s" pressed={pressed} variant="inherit" size="sm" decorative />
       </Button>

@@ -26,10 +26,10 @@ import type { Theme } from "./theme";
 
 export { depthAttr, depthOf, FIELD_VARIANTS, HEX_COLOR, PREVIEW_KEY, RADIUS_REM, TINT_MAX };
 
-export type FieldVariant = "outline" | "soft" | "bare";
+export type FieldVariant = "soft" | "bare";
 
 export type Dir = "ltr" | "rtl";
-export type Shape = "sharp" | "rounded" | "pill";
+export type Shape = "sharp" | "rounded";
 // The radius levels, named, with the value each gives `--ok-radius` in rem: the base every other
 // radius derives from. The component radii scale from it by size, so no level is a pixel count.
 export type Radius = keyof typeof RADIUS_REM;
@@ -85,15 +85,19 @@ let state: PreviewSettings | undefined;
 
 /** Any stored or imported object as settings: each field kept if valid, else its default. */
 export function sanitizeSettings(value: Partial<PreviewSettings>): PreviewSettings {
+  // There was a `pill` shape. What it asked for is now the rounded shape at the largest radius.
+  const pill = (value.shape as string | undefined) === "pill";
   return {
     dir: value.dir === "ltr" || value.dir === "rtl" ? value.dir : null,
     dirLocale: typeof value.dirLocale === "string" ? value.dirLocale : null,
     theme: value.theme === "light" || value.theme === "dark" ? value.theme : null,
     shape:
-      value.shape === "sharp" || value.shape === "pill" || value.shape === "rounded"
-        ? value.shape
-        : DEFAULT_SETTINGS.shape,
-    radius: RADII.includes(value.radius as Radius) ? (value.radius as Radius) : DEFAULT_RADIUS,
+      value.shape === "sharp" || value.shape === "rounded" ? value.shape : DEFAULT_SETTINGS.shape,
+    radius: pill
+      ? "max"
+      : RADII.includes(value.radius as Radius)
+        ? (value.radius as Radius)
+        : DEFAULT_RADIUS,
     base: PREVIEW_BASES.includes(value.base as PreviewBase)
       ? (value.base as PreviewBase)
       : DEFAULT_SETTINGS.base,

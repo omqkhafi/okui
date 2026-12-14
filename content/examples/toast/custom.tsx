@@ -19,7 +19,7 @@ export default function ToastCustomExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast({
             title: "Hollis Grant",

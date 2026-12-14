@@ -9,7 +9,7 @@ export default function PaginationLinksExample() {
       pageCount={12}
       defaultPage={3}
       getHref={(page) => `#posts-${page}`}
-      variant="outline"
+      variant="secondary"
     />
   );
 }

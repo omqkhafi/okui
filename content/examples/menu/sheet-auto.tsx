@@ -12,7 +12,7 @@ export default function MenuSheetAutoExample() {
     <Menu
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>More</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>More</MenuTrigger>
       <MenuContent>
         <MenuItem value="pin">Pin conversation</MenuItem>
         <MenuItem value="mute">Mute notifications</MenuItem>

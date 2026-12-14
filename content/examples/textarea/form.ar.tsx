@@ -33,7 +33,7 @@ export default function TextareaFormExample() {
       </div>
       <div className="flex items-center gap-2">
         <Button type="submit">إرسال</Button>
-        <Button type="reset" variant="outline">
+        <Button type="reset" variant="secondary">
           إعادة تعيين
         </Button>
       </div>

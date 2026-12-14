@@ -1,5 +1,5 @@
 import { Button } from "@/components/okui/button";
 
 export default function ButtonRippleExample() {
-  return <Button ripple>تموّج</Button>;
+  return <Button ripple>أضف إلى السلة</Button>;
 }

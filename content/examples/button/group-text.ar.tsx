@@ -6,7 +6,7 @@ export default function ButtonGroupTextExample() {
   return (
     <ButtonGroup aria-label="الفرز">
       <ButtonGroupText>فرز حسب</ButtonGroupText>
-      <Button variant="outline">
+      <Button variant="secondary">
         الأحدث
         <Icon icon={ChevronDownIcon} data-icon="inline-end" />
       </Button>

@@ -37,13 +37,13 @@ Every part is optional and they can be used in any order. The parts are spaced b
 
 <PropsTable>
 
-| Prop          | Type                                       | Default     | Description                                                                |
-| ------------- | ------------------------------------------ | ----------- | -------------------------------------------------------------------------- |
-| `size`        | `"default" \| "sm"`                        | `"default"` | Sets `--card-spacing`: 24 or 16 px.                                        |
-| `variant`     | `"outline" \| "muted" \| "soft" \| "bare"` | `"outline"` | A card with an edge, a quiet fill, a shadow instead of an edge, or no box. |
-| `interactive` | `boolean`                                  | `false`     | Hover and press feedback. The card still takes no focus.                   |
-| `selected`    | `boolean \| "auto"`                        | `false`     | The selected look. `"auto"` follows a `data-checked` control inside.       |
-| `className`   | `string`                                   | none        | Merged last, so a radius or a color here wins.                             |
+| Prop          | Type                          | Default     | Description                                                          |
+| ------------- | ----------------------------- | ----------- | -------------------------------------------------------------------- |
+| `size`        | `"default" \| "sm"`           | `"default"` | Sets `--card-spacing`: 24 or 16 px.                                  |
+| `variant`     | `"soft" \| "muted" \| "bare"` | `"soft"`    | A fill set off by a shadow, a quieter fill, or no box.               |
+| `interactive` | `boolean`                     | `false`     | Hover and press feedback. The card still takes no focus.             |
+| `selected`    | `boolean \| "auto"`           | `false`     | The selected look. `"auto"` follows a `data-checked` control inside. |
+| `className`   | `string`                      | none        | Merged last, so a radius or a color here wins.                       |
 
 </PropsTable>
 
@@ -79,11 +79,7 @@ A Card is a header, a content area and a footer, each optional. The header holds
 
 ## Variants {/* #variants */}
 
-`variant` is a card with an edge (`outline`), a quiet fill with no edge for a card on a busy surface (`muted`), a card whose shadow stands in for the edge (`soft`), or no box at all (`bare`). Left out, it takes the look of the nearest `FieldLookProvider`, and `outline` without one.
-
-### Outline {/* #variant-outline */}
-
-<ComponentPreview name="card/variant-outline" />
+A card has no edge: its fill and a shadow set it off the page (`soft`, the default). `muted` is a quieter fill with no shadow, for a card on a busy surface, and `bare` is no box at all. Left out, the card takes the look of the nearest `FieldLookProvider`.
 
 ### Muted {/* #variant-muted */}
 

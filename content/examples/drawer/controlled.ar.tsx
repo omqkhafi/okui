@@ -22,7 +22,7 @@ export default function DrawerControlledExample() {
   const [open, setOpen] = React.useState(false);
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
         فتح من زر
       </Button>
       <Drawer

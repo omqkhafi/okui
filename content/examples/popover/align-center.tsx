@@ -12,7 +12,7 @@ export default function PopoverAlignCenterExample() {
   return (
     <div className="flex justify-center px-6 py-4">
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Align center</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Align center</PopoverTrigger>
         <PopoverContent align="center">
           <PopoverHeader>
             <PopoverTitle>Delivery window</PopoverTitle>

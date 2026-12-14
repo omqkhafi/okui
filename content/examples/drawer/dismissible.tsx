@@ -39,7 +39,7 @@ export default function DrawerDismissibleExample() {
         setAsking(true);
       }}
     >
-      <DrawerTrigger render={<Button variant="outline" />}>Write a post</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>Write a post</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Write a post</DrawerTitle>
@@ -60,7 +60,7 @@ export default function DrawerDismissibleExample() {
           {asking ? (
             <DrawerClose render={<Button variant="destructive" />}>Discard</DrawerClose>
           ) : (
-            <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+            <DrawerClose render={<Button variant="secondary" />}>Cancel</DrawerClose>
           )}
           <DrawerClose render={<Button />} value="post" disabled={note === ""}>
             Post

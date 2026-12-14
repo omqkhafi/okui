@@ -59,7 +59,7 @@ export default function DrawerNonModalExample() {
                 <li>Arrive at {destination}.</li>
               </ol>
               <div className="px-(--ok-drawer-pad)">
-                <DrawerClose render={<Button variant="outline" />}>Done</DrawerClose>
+                <DrawerClose render={<Button variant="secondary" />}>Done</DrawerClose>
               </div>
             </>
           )}

@@ -18,7 +18,7 @@ export default function EmptyStateActionsExample() {
       </EmptyStateDescription>
       <EmptyStateActions>
         <EmptyStateAction>إنشاء فاتورة</EmptyStateAction>
-        <EmptyStateAction variant="outline">استيراد من ملف</EmptyStateAction>
+        <EmptyStateAction variant="secondary">استيراد من ملف</EmptyStateAction>
         <EmptyStateAction variant="ghost" render={<a href="#guide" />}>
           اقرأ الدليل
         </EmptyStateAction>

@@ -32,10 +32,10 @@ describe("the preset code of the Create page", () => {
   });
 
   test("the code is the preset module's, so `shadcn init` and this page agree", () => {
-    const look = cleanLook({ ...DEFAULT_SETTINGS, shape: "pill", base: "zinc", accent: "blue" });
+    const look = cleanLook({ ...DEFAULT_SETTINGS, shape: "sharp", base: "zinc", accent: "blue" });
     const result = decodePreset(encodeLook(look));
     expect(result.ok && result.choice).toMatchObject({
-      shape: "pill",
+      shape: "sharp",
       base: "zinc",
       accent: "blue",
       theme: null,
@@ -44,11 +44,11 @@ describe("the preset code of the Create page", () => {
   });
 
   test("the color mode and the direction are not in the code: the same look is the same code", () => {
-    const look = cleanLook({ ...DEFAULT_SETTINGS, shape: "pill", accent: "teal" });
+    const look = cleanLook({ ...DEFAULT_SETTINGS, shape: "sharp", accent: "teal" });
     // The stored settings carry a mode and a direction for the docs; neither reaches the look.
     const stored = cleanLook({
       ...DEFAULT_SETTINGS,
-      shape: "pill",
+      shape: "sharp",
       accent: "teal",
       dir: "rtl",
       theme: "dark",
@@ -61,7 +61,7 @@ describe("the preset code of the Create page", () => {
 
   test("an older code that carries a mode or a direction still opens, as the look alone", () => {
     // `1` + core with theme=dark (2) and dir=rtl (2) in the frozen v1 radix, made by hand.
-    const look = cleanLook({ ...DEFAULT_SETTINGS, shape: "pill" });
+    const look = cleanLook({ ...DEFAULT_SETTINGS, shape: "sharp" });
     const older = encodePreset({ ...toChoice(look), theme: "dark", dir: "rtl" } as never);
     const decoded = decodeLook(older);
     expect(decoded).toEqual(look);
@@ -105,7 +105,7 @@ describe("the preset code of the Create page", () => {
 
 describe("the address of the page", () => {
   test("it holds the code, then the preview's mode, direction and width, and reads back the same view", () => {
-    const look = cleanLook({ ...DEFAULT_SETTINGS, shape: "pill", base: "slate", accent: "teal" });
+    const look = cleanLook({ ...DEFAULT_SETTINGS, shape: "sharp", base: "slate", accent: "teal" });
     const query = viewToQuery({ look, mode: "dark", dir: "rtl", device: "tablet" });
     expect(query).toStartWith("?preset=");
     expect(query).toContain("mode=dark");

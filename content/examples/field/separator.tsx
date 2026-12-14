@@ -8,7 +8,7 @@ export default function FieldSeparatorExample() {
   return (
     <form className="w-full max-w-sm" onSubmit={(event) => event.preventDefault()}>
       <FieldGroup>
-        <Button type="button" variant="outline">
+        <Button type="button" variant="secondary">
           Continue with a passkey
         </Button>
         <FieldSeparator>or</FieldSeparator>

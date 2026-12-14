@@ -21,7 +21,7 @@ export default function FoundationMotionSpringExample() {
   const reduced = useReducedMotion() ?? false;
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <Button variant="outline" aria-pressed={moved} onClick={() => setMoved((now) => !now)}>
+      <Button variant="secondary" aria-pressed={moved} onClick={() => setMoved((now) => !now)}>
         تشغيل
       </Button>
       {rows.map((row) => (

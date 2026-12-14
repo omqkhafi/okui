@@ -30,7 +30,7 @@ export type CreateLook = Pick<
   "variant" | "shape" | "radius" | "ring" | "depth" | "base" | "accent" | "tint" | "color"
 >;
 
-export const SHAPES: readonly Shape[] = ["sharp", "rounded", "pill"];
+export const SHAPES: readonly Shape[] = ["sharp", "rounded"];
 
 export function lookOf(settings: PreviewSettings): CreateLook {
   const { variant, shape, radius, ring, depth, base, accent, tint, color } = settings;

@@ -8,7 +8,7 @@ export default function ToggleGroupRequiredExample() {
     <ToggleGroup
       onValueChange={outcome} // @outcome
       aria-label="المحاذاة"
-      variant="outline"
+      variant="soft"
       defaultValue={["start"]}
       deselectable={false}
     >

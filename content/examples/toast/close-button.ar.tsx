@@ -12,7 +12,7 @@ export default function ToastCloseButtonExample() {
     <>
       <div className="flex flex-wrap gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           onClick={() =>
             toast("تم إنشاء الحدث", {
               description: "الجمعة ١٢ يونيو الساعة ١٠:٠٠ صباحًا",
@@ -23,7 +23,7 @@ export default function ToastCloseButtonExample() {
           يمكن إغلاقه
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           onClick={() =>
             toast.warning("جارٍ الحفظ. لا تُغلق الصفحة.", { dismissible: false, duration: 6000 })
           }

@@ -11,14 +11,14 @@ export default function ToggleIconTextExample() {
     <div className="flex flex-wrap items-center gap-3">
       <Toggle
         onPressedChange={(value) => outcome(value, "toggle")} // @outcome
-        variant="outline"
+        variant="soft"
       >
         <Icon icon={BellIcon} />
         الإشعارات
       </Toggle>
       <Toggle
         onPressedChange={(value) => outcome(value, "toggle 2")} // @outcome
-        variant="outline"
+        variant="soft"
         defaultPressed
       >
         <Icon icon={TagIcon} />

@@ -17,7 +17,7 @@ const sections = ["نظرة عامة", "المكوّنات", "السمات", "ا
 export default function DrawerContextMenuExample() {
   return (
     <Drawer side="start">
-      <DrawerTrigger render={<Button variant="outline" />}>القائمة</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>القائمة</DrawerTrigger>
       <DrawerContent size="sm">
         <DrawerHeader>
           <DrawerTitle>التوثيق</DrawerTitle>

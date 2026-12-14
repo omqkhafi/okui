@@ -28,21 +28,21 @@ export default function ResizableControllerExample() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" size="sm" onClick={() => editor.collapse("controller-sidebar")}>
+        <Button variant="secondary" size="sm" onClick={() => editor.collapse("controller-sidebar")}>
           طيّ
         </Button>
-        <Button variant="outline" size="sm" onClick={() => editor.expand("controller-sidebar")}>
+        <Button variant="secondary" size="sm" onClick={() => editor.expand("controller-sidebar")}>
           توسيع
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => editor.resize("controller-sidebar", "240px")}
         >
           240px
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={
             () =>

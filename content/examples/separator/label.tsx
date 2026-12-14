@@ -7,7 +7,7 @@ export default function SeparatorLabelExample() {
     <div className="flex w-full max-w-sm flex-col gap-3">
       <Button>Sign in with a passkey</Button>
       <Separator label="or" />
-      <Button variant="outline">Email me a link</Button>
+      <Button variant="secondary">Email me a link</Button>
     </div>
   );
 }

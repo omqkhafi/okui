@@ -51,10 +51,10 @@ export default function MatrixControlledExample() {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="flex gap-2">
-        <Button variant="outline" size="sm" onClick={() => setValue({ row: "2023", column: 6 })}>
+        <Button variant="secondary" size="sm" onClick={() => setValue({ row: "2023", column: 6 })}>
           أفضل شهر
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setValue(null)}>
+        <Button variant="secondary" size="sm" onClick={() => setValue(null)}>
           مسح
         </Button>
       </div>

@@ -9,13 +9,13 @@ export default function PaginationControllerExample() {
   return (
     <div className="flex flex-col items-start gap-3">
       <div className="flex gap-2">
-        <Button size="sm" variant="outline" onClick={() => controller.previous()}>
+        <Button size="sm" variant="secondary" onClick={() => controller.previous()}>
           السابق
         </Button>
-        <Button size="sm" variant="outline" onClick={() => controller.next()}>
+        <Button size="sm" variant="secondary" onClick={() => controller.next()}>
           التالي
         </Button>
-        <Button size="sm" variant="outline" onClick={() => controller.setPage(5)}>
+        <Button size="sm" variant="secondary" onClick={() => controller.setPage(5)}>
           الصفحة 5
         </Button>
       </div>

@@ -84,7 +84,7 @@ export function Harness() {
         <div className="flex items-center justify-start gap-3">
           <Button
             data-testid="morph"
-            variant="outline"
+            variant="secondary"
             loadingText="A much longer loading label"
             successText="OK"
             onClick={wait}
@@ -97,7 +97,7 @@ export function Harness() {
             Ripple on
           </Button>
           <Button variant="secondary">Ripple off</Button>
-          <Button variant="outline" render={<a href="#docs" />}>
+          <Button variant="secondary" render={<a href="#docs" />}>
             Open docs
           </Button>
           <Button variant="destructive" onClick={() => note("delete")}>
@@ -113,9 +113,9 @@ export function Harness() {
         </div>
         <div className="flex flex-wrap items-start gap-6">
           <ButtonGroup aria-label="Horizontal group" data-testid="group-h">
-            <Button variant="outline">Back</Button>
+            <Button variant="secondary">Back</Button>
             <Button
-              variant="outline"
+              variant="secondary"
               loadingText="Working"
               successText="Done it"
               onClick={wait}
@@ -123,12 +123,12 @@ export function Harness() {
             >
               Run
             </Button>
-            <Button variant="outline">Next</Button>
+            <Button variant="secondary">Next</Button>
           </ButtonGroup>
           <ButtonGroup orientation="vertical" aria-label="Vertical group" data-testid="group-v">
-            <Button variant="outline">One</Button>
-            <Button variant="outline">Two</Button>
-            <Button variant="outline">Three</Button>
+            <Button variant="secondary">One</Button>
+            <Button variant="secondary">Two</Button>
+            <Button variant="secondary">Three</Button>
           </ButtonGroup>
         </div>
         <div className="flex gap-3">
@@ -139,7 +139,7 @@ export function Harness() {
             <>
               <Button size="icon">+</Button>
               <ButtonGroup>
-                <Button variant="outline">A</Button>
+                <Button variant="secondary">A</Button>
               </ButtonGroup>
             </>
           ) : null}

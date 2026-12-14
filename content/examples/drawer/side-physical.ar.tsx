@@ -22,7 +22,7 @@ export default function DrawerSidePhysicalExample() {
     <div className="flex flex-wrap justify-center gap-3">
       {sides.map(({ side, label, title }) => (
         <Drawer key={side} side={side}>
-          <DrawerTrigger render={<Button variant="outline" />}>{label}</DrawerTrigger>
+          <DrawerTrigger render={<Button variant="secondary" />}>{label}</DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>{title}</DrawerTitle>

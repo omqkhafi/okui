@@ -69,38 +69,38 @@ The props of Pagination. It also takes the options of the UI SDK pagination: `si
 
 <PropsTable>
 
-| Prop               | Type                                               | Default     | Description                                                                                                                                    |
-| ------------------ | -------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pageCount`        | `number`                                           | none        | How many pages there are. Or pass `total`.                                                                                                     |
-| `total`            | `number`                                           | none        | How many items there are. The pages are counted from it and `pageSize`, with a minimum of one.                                                 |
-| `pageSize`         | `number`                                           | none        | How many items fit on a page, with `total`. Pass it to control the size, with `onPageSizeChange`.                                              |
-| `defaultPageSize`  | `number`                                           | `10`        | The size the page starts with, when the size is not controlled.                                                                                |
-| `onPageSizeChange` | `(size: number) => void`                           | none        | Called when a person chooses another size. The pagination goes back to page 1.                                                                 |
-| `page`             | `number`                                           | none        | The current page, from 1. Use it with `onPageChange`. A page past the end reads as the last one.                                               |
-| `defaultPage`      | `number`                                           | `1`         | The page it starts on.                                                                                                                         |
-| `onPageChange`     | `(page, details) => void`                          | none        | Called when the page wants to change. `details.reason` says why, and `details.cancel()` keeps the page and stops a link from navigating.       |
-| `siblings`         | `number`                                           | `1`         | How many pages show on each side of the current one. Near an end the window slides over instead of shrinking.                                  |
-| `boundaries`       | `number`                                           | `1`         | How many pages always show at each end.                                                                                                        |
-| `getHref`          | `(page: number) => string`                         | none        | The address of a page. With it every page and step is a link, and works before a script has loaded.                                            |
-| `disabled`         | `boolean`                                          | `false`     | Turns every page and step off, as while results load. A controller still pages it.                                                             |
-| `controller`       | `PaginationController`                             | none        | Pages it from anywhere. Create one with `createPaginationController()`.                                                                        |
-| `variant`          | `"ghost" \| "outline" \| "secondary" \| "default"` | `"ghost"`   | The look of every page and step. They are the variants of a [Button](/docs/components/button).                                                 |
-| `currentVariant`   | `"default" \| "outline" \| "secondary" \| "ghost"` | `"default"` | The look of the current page.                                                                                                                  |
-| `size`             | `"xs" \| "sm" \| "default" \| "lg" \| "xl"`        | `"default"` | The height of every button and field, from the control tokens, so it sits level with the controls beside it.                                   |
-| `shape`            | `"rounded" \| "pill"`                              | `"rounded"` | `rounded` follows the radius of the theme, `pill` is fully round.                                                                              |
-| `joined`           | `boolean`                                          | `false`     | The buttons share their edges as one bar, and only the outer corners are round. It looks best with `variant="outline"`.                        |
-| `steps`            | `"icon" \| "text" \| "both"`                       | `"icon"`    | What Previous and Next show. They are named in the language of the page whichever it is.                                                       |
-| `edges`            | `boolean`                                          | `false`     | Adds First and Last.                                                                                                                           |
-| `jump`             | `boolean`                                          | `false`     | A gap can be pressed: it goes to the middle of the pages it hides.                                                                             |
-| `compact`          | `boolean \| "narrow"`                              | `false`     | Shows "Page 3 of 10" in place of the pages. `"narrow"` does it only on a screen narrower than the `sm` breakpoint.                             |
-| `summary`          | `boolean`                                          | `false`     | Shows "Showing 21–30 of 245". It needs `total`.                                                                                                |
-| `pageSizes`        | `number[]`                                         | none        | Shows a select with these sizes. It needs `total`. Choosing one goes back to page 1.                                                           |
-| `goto`             | `boolean`                                          | `false`     | Shows a field to type a page in, with a button that goes there.                                                                                |
-| `fieldVariant`     | `"outline" \| "soft" \| "bare"`                    | inherited   | The look of the page size select and the page field. They follow a `FieldLookProvider` above, and are `outline` without one.                   |
-| `focusRing`        | `boolean`                                          | `false`     | Shows the soft focus halo on the select and the field, as on every field.                                                                      |
-| `locale`           | `string`                                           | see below   | The digits and grouping of every number it shows, a BCP 47 tag. It is the language of the page with Western digits, as every count in OKUI is. |
-| `children`         | `ReactNode`                                        | none        | The parts, for a layout of your own. Without them the options above lay it out.                                                                |
-| `className`        | `string`                                           | none        | Classes for the root.                                                                                                                          |
+| Prop               | Type                                        | Default     | Description                                                                                                                                    |
+| ------------------ | ------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pageCount`        | `number`                                    | none        | How many pages there are. Or pass `total`.                                                                                                     |
+| `total`            | `number`                                    | none        | How many items there are. The pages are counted from it and `pageSize`, with a minimum of one.                                                 |
+| `pageSize`         | `number`                                    | none        | How many items fit on a page, with `total`. Pass it to control the size, with `onPageSizeChange`.                                              |
+| `defaultPageSize`  | `number`                                    | `10`        | The size the page starts with, when the size is not controlled.                                                                                |
+| `onPageSizeChange` | `(size: number) => void`                    | none        | Called when a person chooses another size. The pagination goes back to page 1.                                                                 |
+| `page`             | `number`                                    | none        | The current page, from 1. Use it with `onPageChange`. A page past the end reads as the last one.                                               |
+| `defaultPage`      | `number`                                    | `1`         | The page it starts on.                                                                                                                         |
+| `onPageChange`     | `(page, details) => void`                   | none        | Called when the page wants to change. `details.reason` says why, and `details.cancel()` keeps the page and stops a link from navigating.       |
+| `siblings`         | `number`                                    | `1`         | How many pages show on each side of the current one. Near an end the window slides over instead of shrinking.                                  |
+| `boundaries`       | `number`                                    | `1`         | How many pages always show at each end.                                                                                                        |
+| `getHref`          | `(page: number) => string`                  | none        | The address of a page. With it every page and step is a link, and works before a script has loaded.                                            |
+| `disabled`         | `boolean`                                   | `false`     | Turns every page and step off, as while results load. A controller still pages it.                                                             |
+| `controller`       | `PaginationController`                      | none        | Pages it from anywhere. Create one with `createPaginationController()`.                                                                        |
+| `variant`          | `"ghost" \| "secondary" \| "default"`       | `"ghost"`   | The look of every page and step. They are the variants of a [Button](/docs/components/button).                                                 |
+| `currentVariant`   | `"default" \| "secondary" \| "ghost"`       | `"default"` | The look of the current page.                                                                                                                  |
+| `size`             | `"xs" \| "sm" \| "default" \| "lg" \| "xl"` | `"default"` | The height of every button and field, from the control tokens, so it sits level with the controls beside it.                                   |
+| `shape`            | `"rounded" \| "pill"`                       | `"rounded"` | `rounded` follows the radius of the theme, `pill` is fully round.                                                                              |
+| `joined`           | `boolean`                                   | `false`     | The buttons share their edges as one bar, and only the outer corners are round. It looks best with `variant="secondary"`.                      |
+| `steps`            | `"icon" \| "text" \| "both"`                | `"icon"`    | What Previous and Next show. They are named in the language of the page whichever it is.                                                       |
+| `edges`            | `boolean`                                   | `false`     | Adds First and Last.                                                                                                                           |
+| `jump`             | `boolean`                                   | `false`     | A gap can be pressed: it goes to the middle of the pages it hides.                                                                             |
+| `compact`          | `boolean \| "narrow"`                       | `false`     | Shows "Page 3 of 10" in place of the pages. `"narrow"` does it only on a screen narrower than the `sm` breakpoint.                             |
+| `summary`          | `boolean`                                   | `false`     | Shows "Showing 21–30 of 245". It needs `total`.                                                                                                |
+| `pageSizes`        | `number[]`                                  | none        | Shows a select with these sizes. It needs `total`. Choosing one goes back to page 1.                                                           |
+| `goto`             | `boolean`                                   | `false`     | Shows a field to type a page in, with a button that goes there.                                                                                |
+| `fieldVariant`     | `"outline" \| "soft" \| "bare"`             | inherited   | The look of the page size select and the page field. They follow a `FieldLookProvider` above, and are `soft` without one.                      |
+| `focusRing`        | `boolean`                                   | `false`     | Shows the soft focus halo on the select and the field, as on every field.                                                                      |
+| `locale`           | `string`                                    | see below   | The digits and grouping of every number it shows, a BCP 47 tag. It is the language of the page with Western digits, as every count in OKUI is. |
+| `children`         | `ReactNode`                                 | none        | The parts, for a layout of your own. Without them the options above lay it out.                                                                |
+| `className`        | `string`                                    | none        | Classes for the root.                                                                                                                          |
 
 </PropsTable>
 
@@ -153,7 +153,7 @@ The first and last page always show, with one page on each side of the current o
 
 ## Variants {/* #variants */}
 
-`variant` is the look of every page and step, taken from [Button](/docs/components/button): `ghost`, `outline` or `secondary`. The current page is filled unless `currentVariant` asks for another look.
+`variant` is the look of every page and step, taken from [Button](/docs/components/button): `ghost` or `secondary`. The current page is filled unless `currentVariant` asks for another look.
 
 <ComponentPreview name="pagination/variants" />
 

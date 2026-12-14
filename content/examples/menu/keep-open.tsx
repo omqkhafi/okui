@@ -20,7 +20,7 @@ export default function MenuKeepOpenExample() {
   const [zoom, setZoom] = React.useState(100);
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="outline" />}>Zoom {zoom}%</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>Zoom {zoom}%</MenuTrigger>
       <MenuContent>
         <MenuItem
           closeOnSelect={false}

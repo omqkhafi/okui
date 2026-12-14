@@ -14,7 +14,7 @@ import {
 export default function DrawerBasicExample() {
   return (
     <Drawer>
-      <DrawerTrigger render={<Button variant="outline" />}>فتح الدرج</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>فتح الدرج</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>تعديل الهدف</DrawerTitle>
@@ -26,7 +26,7 @@ export default function DrawerBasicExample() {
           </p>
         </DrawerBody>
         <DrawerFooter>
-          <DrawerClose render={<Button variant="outline" />}>إلغاء</DrawerClose>
+          <DrawerClose render={<Button variant="secondary" />}>إلغاء</DrawerClose>
           <DrawerClose render={<Button />}>حفظ الهدف</DrawerClose>
         </DrawerFooter>
       </DrawerContent>

@@ -61,54 +61,6 @@ import { Icon } from "@/components/okui/icon";
 </FloatButtonMenu>;
 ```
 
-## API reference {/* #api */}
-
-### FloatButton {/* #api-float-button */}
-
-It takes the placement props of [Float](/docs/components/float#api-float) (`position`, `anchor`, `offset`, `visible`, `motion`, `layer`, `safeArea`), the props of [Button](/docs/components/button#api), and these:
-
-<PropsTable>
-
-| Prop        | Type                             | Default      | Description                                                                            |
-| ----------- | -------------------------------- | ------------ | -------------------------------------------------------------------------------------- |
-| `round`     | `boolean`                        | `false`      | A full circle or pill. Off, the corners follow the control radius of the shape preset. |
-| `elevation` | `"none" \| "sm" \| "md" \| "lg"` | `"lg"`       | The shadow under it.                                                                   |
-| `size`      | the sizes of Button              | `"icon-2xl"` | A 48px square. Use a text size, such as `xl`, with a label for an extended button.     |
-| `variant`   | the variants of Button           | `"default"`  | The look of the button.                                                                |
-
-</PropsTable>
-
-A FloatButton inside a Float or a group takes no position of its own: the parent places it.
-
-### FloatButtonMenu {/* #api-float-button-menu */}
-
-The root of a speed dial. It takes the props of [Float Group](/docs/components/float#api-float-group), and these:
-
-<PropsTable>
-
-| Prop            | Type                      | Default | Description                                                              |
-| --------------- | ------------------------- | ------- | ------------------------------------------------------------------------ |
-| `open`          | `boolean`                 | none    | Controls whether the items are shown.                                    |
-| `defaultOpen`   | `boolean`                 | `false` | Whether the items are shown at first, when `open` is not set.            |
-| `onOpenChange`  | `(open: boolean) => void` | none    | Called when a press, Escape or a press outside asks to open or close it. |
-| `closeOnSelect` | `boolean`                 | `true`  | Closes the menu after an item is pressed.                                |
-
-</PropsTable>
-
-It is a disclosure, not a menu: the trigger has `aria-expanded`, and the items are ordinary buttons in the tab order.
-
-### FloatButtonMenuTrigger {/* #api-float-button-menu-trigger */}
-
-The button that opens and closes the menu. It takes the props of FloatButton except the placement ones, and sets `aria-expanded` and `aria-controls` itself. Its icon turns a quarter of a turn while the menu is open, so a plus becomes a cross. Override it with a class such as `data-open:[&_svg]:rotate-0`.
-
-### FloatButtonMenuContent {/* #api-float-button-menu-content */}
-
-Holds the items. It is mounted only while the menu is open, and its items grow out of the trigger one after another, the nearest first.
-
-### FloatButtonMenuItem {/* #api-float-button-menu-item */}
-
-One action. It takes the props of FloatButton except the placement ones, with `variant="secondary"`, `size="icon-lg"` and `elevation="md"` as its defaults, and it closes the menu after a press. Give an icon-only item an `aria-label`, or use a text size and a label.
-
 ## Float button {/* #float-button */}
 
 ### Basic {/* #basic */}
@@ -157,7 +109,7 @@ A [Float Group](/docs/components/float#group) stacks several float buttons in on
 
 ## Look {/* #look */}
 
-Top left: the default, which follows the control radius. Top center: `round`. Top right: an outline button with no shadow. Bottom: a smaller, softer one with `offset={32}`.
+Top left: the default, which follows the control radius. Top center: `round`. Top right: a secondary button with no shadow. Bottom: a smaller, softer one with `offset={32}`.
 
 <ComponentPreview name="float-button/options" />
 
@@ -176,6 +128,54 @@ Top left: the default, which follows the control radius. Top center: `round`. To
 - `start` and `end` are logical: `bottom-end` is at the bottom right in right-to-left and at the bottom left in left-to-right. `center` is centered in both.
 - A menu grown along the line (`direction="end"`) follows the page direction too.
 - An icon at the start of an item follows the page direction, and directional icons mirror on their own.
+
+## API reference {/* #api */}
+
+### FloatButton {/* #api-float-button */}
+
+It takes the placement props of [Float](/docs/components/float#api-float) (`position`, `anchor`, `offset`, `visible`, `motion`, `layer`, `safeArea`), the props of [Button](/docs/components/button#api), and these:
+
+<PropsTable>
+
+| Prop        | Type                             | Default      | Description                                                                            |
+| ----------- | -------------------------------- | ------------ | -------------------------------------------------------------------------------------- |
+| `round`     | `boolean`                        | `false`      | A full circle or pill. Off, the corners follow the control radius of the shape preset. |
+| `elevation` | `"none" \| "sm" \| "md" \| "lg"` | `"lg"`       | The shadow under it.                                                                   |
+| `size`      | the sizes of Button              | `"icon-2xl"` | A 48px square. Use a text size, such as `xl`, with a label for an extended button.     |
+| `variant`   | the variants of Button           | `"default"`  | The look of the button.                                                                |
+
+</PropsTable>
+
+A FloatButton inside a Float or a group takes no position of its own: the parent places it.
+
+### FloatButtonMenu {/* #api-float-button-menu */}
+
+The root of a speed dial. It takes the props of [Float Group](/docs/components/float#api-float-group), and these:
+
+<PropsTable>
+
+| Prop            | Type                      | Default | Description                                                              |
+| --------------- | ------------------------- | ------- | ------------------------------------------------------------------------ |
+| `open`          | `boolean`                 | none    | Controls whether the items are shown.                                    |
+| `defaultOpen`   | `boolean`                 | `false` | Whether the items are shown at first, when `open` is not set.            |
+| `onOpenChange`  | `(open: boolean) => void` | none    | Called when a press, Escape or a press outside asks to open or close it. |
+| `closeOnSelect` | `boolean`                 | `true`  | Closes the menu after an item is pressed.                                |
+
+</PropsTable>
+
+It is a disclosure, not a menu: the trigger has `aria-expanded`, and the items are ordinary buttons in the tab order.
+
+### FloatButtonMenuTrigger {/* #api-float-button-menu-trigger */}
+
+The button that opens and closes the menu. It takes the props of FloatButton except the placement ones, and sets `aria-expanded` and `aria-controls` itself. Its icon turns a quarter of a turn while the menu is open, so a plus becomes a cross. Override it with a class such as `data-open:[&_svg]:rotate-0`.
+
+### FloatButtonMenuContent {/* #api-float-button-menu-content */}
+
+Holds the items. It is mounted only while the menu is open, and its items grow out of the trigger one after another, the nearest first.
+
+### FloatButtonMenuItem {/* #api-float-button-menu-item */}
+
+One action. It takes the props of FloatButton except the placement ones, with `variant="secondary"`, `size="icon-lg"` and `elevation="md"` as its defaults, and it closes the menu after a press. Give an icon-only item an `aria-label`, or use a text size and a label.
 
 ## FAQ {/* #faq */}
 

@@ -26,7 +26,7 @@ export default function MenuIconsExample() {
     <Menu
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>
+      <MenuTrigger render={<Button variant="secondary" />}>
         <Icon icon={ShareIcon} data-icon="inline-start" />
         مشاركة
       </MenuTrigger>

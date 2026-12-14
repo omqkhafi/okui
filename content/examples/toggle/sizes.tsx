@@ -11,20 +11,20 @@ export default function ToggleSizesExample() {
       <div className="flex flex-wrap items-center gap-3">
         <Toggle
           onPressedChange={(value) => outcome(value, "toggle")} // @outcome
-          variant="outline"
+          variant="soft"
           size="sm"
         >
           Small
         </Toggle>
         <Toggle
           onPressedChange={(value) => outcome(value, "toggle 2")} // @outcome
-          variant="outline"
+          variant="soft"
         >
           Default
         </Toggle>
         <Toggle
           onPressedChange={(value) => outcome(value, "toggle 3")} // @outcome
-          variant="outline"
+          variant="soft"
           size="lg"
         >
           Large
@@ -33,7 +33,7 @@ export default function ToggleSizesExample() {
       <div className="flex flex-wrap items-center gap-3">
         <Toggle
           onPressedChange={(value) => outcome(value, "Small star")} // @outcome
-          variant="outline"
+          variant="soft"
           size="sm"
           aria-label="Small star"
         >
@@ -41,14 +41,14 @@ export default function ToggleSizesExample() {
         </Toggle>
         <Toggle
           onPressedChange={(value) => outcome(value, "Default star")} // @outcome
-          variant="outline"
+          variant="soft"
           aria-label="Default star"
         >
           <Icon icon={StarIcon} />
         </Toggle>
         <Toggle
           onPressedChange={(value) => outcome(value, "Large star")} // @outcome
-          variant="outline"
+          variant="soft"
           size="lg"
           aria-label="Large star"
         >

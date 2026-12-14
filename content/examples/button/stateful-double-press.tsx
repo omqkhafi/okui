@@ -7,17 +7,21 @@ import { Button } from "@/components/okui/button";
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function ButtonStatefulDoublePressExample() {
-  const [count, setCount] = useState(0);
+  const [orders, setOrders] = useState(0);
 
-  async function save() {
+  async function order() {
     await wait(1500);
-    setCount((n) => n + 1);
+    setOrders((count) => count + 1);
   }
 
   return (
-    <div className="flex items-center gap-4">
-      <Button onClick={save}>Save</Button>
-      <span className="text-sm text-muted-foreground tabular-nums">Times saved: {count}</span>
+    <div className="flex flex-col items-center gap-3">
+      <Button loadingText="Placing the order" onClick={order}>
+        Place order
+      </Button>
+      <p aria-live="polite" className="text-sm text-muted-foreground tabular-nums">
+        Orders placed: {orders}
+      </p>
     </div>
   );
 }

@@ -12,7 +12,7 @@ export default function ToggleIconOnlyExample() {
     <div className="flex flex-wrap items-center gap-3">
       <Toggle
         onPressedChange={(value) => outcome(value, "حفظ")} // @outcome
-        variant="outline"
+        variant="soft"
         aria-label="حفظ"
         className="data-pressed:[&_svg]:fill-current"
       >
@@ -20,14 +20,14 @@ export default function ToggleIconOnlyExample() {
       </Toggle>
       <Toggle
         onPressedChange={(value) => outcome(value, "تثبيت")} // @outcome
-        variant="outline"
+        variant="soft"
         aria-label="تثبيت"
       >
         <Icon icon={PinIcon} />
       </Toggle>
       <Toggle
         onPressedChange={(value) => outcome(value, "كتم")} // @outcome
-        variant="outline"
+        variant="soft"
         aria-label="كتم"
         defaultPressed
       >

@@ -29,7 +29,7 @@ export default function DrawerActionSheetExample() {
   }
   return (
     <>
-      <Button variant="outline" onClick={choose}>
+      <Button variant="secondary" onClick={choose}>
         خيارات الصورة
       </Button>
       <Drawer controller={photo}>
@@ -39,10 +39,10 @@ export default function DrawerActionSheetExample() {
             <DrawerDescription>التُقطت اليوم عند ٩:٤١.</DrawerDescription>
           </DrawerHeader>
           <DrawerFooter className="sm:flex-col sm:items-stretch">
-            <DrawerClose render={<Button variant="outline" />} value="share">
+            <DrawerClose render={<Button variant="secondary" />} value="share">
               مشاركة
             </DrawerClose>
-            <DrawerClose render={<Button variant="outline" />} value="duplicate">
+            <DrawerClose render={<Button variant="secondary" />} value="duplicate">
               تكرار
             </DrawerClose>
             <DrawerClose render={<Button variant="destructive" />} value="delete">

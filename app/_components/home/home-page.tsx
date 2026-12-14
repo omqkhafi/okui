@@ -27,7 +27,7 @@ import { WorksWith } from "./works-with";
 const WALL: [name: string, path: string, span: WallCell["span"], tall?: boolean][] = [
   ["heatmap-chart/calendar", "/docs/components/heatmap-chart", 8],
   ["calendar/basic", "/docs/components/calendar", 4, true],
-  ["confirm-morph/overview", "/docs/components/confirm-morph", 4],
+  ["confirm-button/overview", "/docs/components/button/confirm", 4],
   ["slider/overview-wave", "/docs/components/slider", 4],
   ["button/stateful-overview", "/docs/components/button/stateful", 3],
   ["rating/overview", "/docs/components/rating", 3],

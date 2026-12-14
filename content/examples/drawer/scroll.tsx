@@ -27,7 +27,7 @@ const notes = [
 export default function DrawerScrollExample() {
   return (
     <Drawer>
-      <DrawerTrigger render={<Button variant="outline" />}>Release notes</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="secondary" />}>Release notes</DrawerTrigger>
       <DrawerContent initialFocus="content" className="h-[28rem]">
         <DrawerHeader>
           <DrawerTitle>Release notes</DrawerTitle>

@@ -30,13 +30,13 @@ export default function ImageCropperControlledExample() {
         controls={false}
       />
       <div className="flex flex-wrap justify-center gap-2">
-        <Button variant="outline" size="sm" onClick={() => controller.setZoom(2)}>
+        <Button variant="secondary" size="sm" onClick={() => controller.setZoom(2)}>
           Zoom 2×
         </Button>
-        <Button variant="outline" size="sm" onClick={() => controller.rotate()}>
+        <Button variant="secondary" size="sm" onClick={() => controller.rotate()}>
           Rotate
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setCrop(undefined)}>
+        <Button variant="secondary" size="sm" onClick={() => setCrop(undefined)}>
           Reset to the first crop
         </Button>
       </div>

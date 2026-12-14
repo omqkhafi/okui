@@ -143,7 +143,7 @@ export function IconsApp({
             <div className="icons-message" role="status">
               {failed ? m.failed : m.loading}
               {failed ? (
-                <Button variant="outline" size="sm" onClick={retry}>
+                <Button variant="secondary" size="sm" onClick={retry}>
                   {m.retry}
                 </Button>
               ) : null}
@@ -154,7 +154,7 @@ export function IconsApp({
                 {m.empty} <bdi>{view.query}</bdi>
               </p>
               <Button
-                variant="outline"
+                variant="secondary"
                 size="sm"
                 onClick={() => change({ query: "", category: "" })}
               >

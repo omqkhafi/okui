@@ -25,10 +25,10 @@ export default function FoundationMotionDirectionExample() {
         الخطوة {step} من 4
       </div>
       <div className="flex items-center justify-between gap-2">
-        <Button variant="outline" disabled={step === 1} onClick={() => go(step - 1)}>
+        <Button variant="secondary" disabled={step === 1} onClick={() => go(step - 1)}>
           السابق
         </Button>
-        <Button variant="outline" disabled={step === 4} onClick={() => go(step + 1)}>
+        <Button variant="secondary" disabled={step === 4} onClick={() => go(step + 1)}>
           التالي
         </Button>
       </div>

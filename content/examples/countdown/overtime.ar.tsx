@@ -15,7 +15,7 @@ export default function CountdownOvertimeExample() {
         units={["minutes", "seconds"]}
         label="موعد المهمة بعد"
       />
-      <Button size="sm" variant="outline" onClick={countdown.restart}>
+      <Button size="sm" variant="secondary" onClick={countdown.restart}>
         إعادة التشغيل
       </Button>
     </div>

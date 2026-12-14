@@ -40,7 +40,7 @@ export default function MenubarOptionsExample() {
           </MenuContent>
         </Menu>
       </Menubar>
-      <Button variant="outline" size="sm" onClick={() => setDisabled((value) => !value)}>
+      <Button variant="secondary" size="sm" onClick={() => setDisabled((value) => !value)}>
         {disabled ? "Enable the bar" : "Disable the bar"}
       </Button>
     </div>

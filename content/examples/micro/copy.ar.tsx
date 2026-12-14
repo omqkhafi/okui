@@ -17,7 +17,7 @@ export default function MicroCopyExample() {
   const { copied, failed, copy } = useCopy();
   return (
     <LazyMotion features={domAnimation}>
-      <Button variant="outline" onClick={() => copy("var(--ok-dur-flash)")}>
+      <Button variant="secondary" onClick={() => copy("var(--ok-dur-flash)")}>
         <span className="relative grid size-4 place-items-center" aria-hidden="true">
           <AnimatePresence initial={false} mode="popLayout">
             <m.span

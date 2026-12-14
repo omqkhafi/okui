@@ -13,7 +13,7 @@ export default function TooltipClosePressExample() {
     <div className="flex flex-wrap items-center justify-center gap-4 py-10">
       <Tooltip>
         <TooltipTrigger
-          render={<Button variant="outline" onClick={() => setCount((n) => n + 1)} />}
+          render={<Button variant="secondary" onClick={() => setCount((n) => n + 1)} />}
         >
           يُغلق عند الضغط
         </TooltipTrigger>
@@ -21,7 +21,7 @@ export default function TooltipClosePressExample() {
       </Tooltip>
       <Tooltip closeOnPress={false}>
         <TooltipTrigger
-          render={<Button variant="outline" onClick={() => setCount((n) => n + 1)} />}
+          render={<Button variant="secondary" onClick={() => setCount((n) => n + 1)} />}
         >
           يبقى عند الضغط
         </TooltipTrigger>

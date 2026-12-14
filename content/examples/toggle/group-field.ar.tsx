@@ -13,7 +13,7 @@ export default function ToggleGroupFieldExample() {
       <ToggleGroup
         onValueChange={outcome} // @outcome
         multiple
-        variant="outline"
+        variant="soft"
         defaultValue={["bold"]}
       >
         <ToggleGroupItem value="bold">غامق</ToggleGroupItem>

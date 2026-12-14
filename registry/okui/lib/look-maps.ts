@@ -9,20 +9,20 @@ import type { FieldVariant } from "@/hooks/okui/use-field-look";
 // Class names are written out in full: Tailwind finds classes by reading the source, so a name
 // built from pieces would never be generated. Whole classes may be joined with a space.
 
-/** Whether a look has depth when nothing says otherwise: only `soft` does. */
-export const hasOwnDepth = (variant: string): boolean => variant === "soft";
+/** Whether a look has depth when nothing says otherwise. The style is flat, so none does. */
+export const hasOwnDepth = (_variant: string): boolean => false;
 
 // ---- Surfaces: a card, a calendar, a chart, a panel ---------------------------------------------
 
 /**
  * What a raised surface (a card, a calendar, a panel) wears in each look, so that a surface and the
- * fields on it change together. `outline` is the edge, `soft` has no edge and a solid fill stands in
- * for it, and `bare` has neither fill nor edge. Depth is not here: add `SURFACE_DEPTH` when the look
- * has it.
+ * fields on it change together. `soft` (the default) has no edge: a solid fill and a shadow set it
+ * off the page. `bare` has neither fill nor edge. `outline` is the edge. `SURFACE_DEPTH` adds the lit
+ * edge where a project asks for `depth`.
  */
 export const SURFACE_LOOK: Record<FieldVariant, string> = {
   outline: "border-border bg-card",
-  soft: "border-transparent bg-card",
+  soft: "border-transparent bg-card shadow-md",
   bare: "border-transparent bg-transparent shadow-none",
 };
 
@@ -44,8 +44,8 @@ export const CONTROL_DEPTH = "shadow-xs inset-shadow-lit";
 export const CONTROL_DEPTH_BORDERED = "shadow-xs inset-shadow-lit-bordered";
 
 /**
- * The depth of a control that is a box in the look it follows: an outline button, an outline
- * toggle. `outline` has its edge, so the lit edge is the quiet one; `soft` has none; `bare` has no box.
+ * The depth of a control that is a box in the look it follows. `outline` has its edge, so the lit
+ * edge is the quiet one; `soft` has none; `bare` has no box.
  */
 export const BOX_DEPTH: Record<FieldVariant, string> = {
   outline: CONTROL_DEPTH_BORDERED,
@@ -119,7 +119,9 @@ export function fieldLook(
 
 /** What an Input and a Textarea share: the look of the box when the control itself is the box. */
 export const TEXT_FIELD_LOOK = fieldLook({
-  soft: "data-filled:bg-muted",
+  // A step of the fill for each state, and no edge in any of them. The filled ones are named too,
+  // since a `data-` variant would otherwise win over the hover and the focus.
+  soft: "data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12",
   bare: "data-filled:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:text-destructive",
 });
 
@@ -149,12 +151,15 @@ export const FIELD_BARE_RING = "rounded-(--ok-radius-control) px-2.5";
 // gap under the mark in `soft`, a box with its padding in `bare`.
 const MARK_STRONG = "[--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))]";
 const MARK_RING = "[--ok-mark:var(--ok-ring-color)]";
+// A text field matches `:focus-visible` on a click too. Foundation turns `--ok-field-mark` clear while
+// the pointer is what moves the focus, so a click shows the deeper fill alone and Tab shows the mark.
+const MARK_FIELD = "[--ok-mark:var(--ok-field-mark,var(--ok-ring-color))]";
 
 const SELF_MARK_OUTLINE = "focus-visible:border-(--ok-mark)!";
 const SELF_HALO_OUTLINE =
   "focus-visible:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] focus-visible:outline-offset-0";
 const SELF_MARK_SOFT =
-  "focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--ok-lit-glow)_var(--ok-lift-a))]";
+  "focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)]";
 const SELF_HALO_SOFT =
   "focus-visible:ring-2 focus-visible:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
 const SELF_MARK_BARE = "focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)]";
@@ -165,7 +170,7 @@ const WITHIN_MARK_OUTLINE =
 const WITHIN_HALO_OUTLINE =
   "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-0";
 const WITHIN_MARK_SOFT =
-  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--ok-lit-glow)_var(--ok-lift-a))]";
+  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)]";
 const WITHIN_HALO_SOFT =
   "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:ring-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
 const WITHIN_MARK_BARE =
@@ -176,7 +181,7 @@ const PART_MARK_OUTLINE = "has-[[data-type]:focus-visible]:border-(--ok-mark)!";
 const PART_HALO_OUTLINE =
   "has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[[data-type]:focus-visible]:outline-offset-0";
 const PART_MARK_SOFT =
-  "has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--ok-lit-glow)_var(--ok-lift-a))]";
+  "has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)]";
 const PART_HALO_SOFT =
   "has-[[data-type]:focus-visible]:ring-2 has-[[data-type]:focus-visible]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
 const PART_MARK_BARE = "has-[[data-type]:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)]";
@@ -187,7 +192,7 @@ const EDITOR_MARK_OUTLINE = "has-[.ProseMirror:focus-visible]:border-(--ok-mark)
 const EDITOR_HALO_OUTLINE =
   "has-[.ProseMirror:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[.ProseMirror:focus-visible]:outline-offset-0";
 const EDITOR_MARK_SOFT =
-  "has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--ok-lit-glow)_var(--ok-lift-a))]";
+  "has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)]";
 const EDITOR_HALO_SOFT =
   "has-[.ProseMirror:focus-visible]:ring-2 has-[.ProseMirror:focus-visible]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
 const EDITOR_MARK_BARE =
@@ -218,12 +223,12 @@ export const FIELD_FOCUS = {
       ring: join(MARK_STRONG, SELF_MARK_OUTLINE, SELF_HALO_OUTLINE),
     },
     soft: {
-      quiet: join(MARK_RING, SELF_MARK_SOFT),
-      ring: join(MARK_RING, SELF_MARK_SOFT, SELF_HALO_SOFT),
+      quiet: join(MARK_FIELD, SELF_MARK_SOFT),
+      ring: join(MARK_FIELD, SELF_MARK_SOFT, SELF_HALO_SOFT),
     },
     bare: {
-      quiet: join(MARK_RING, SELF_MARK_BARE),
-      ring: join(MARK_RING, SELF_MARK_BARE, FIELD_BARE_RING, SELF_HALO_BARE),
+      quiet: join(MARK_FIELD, SELF_MARK_BARE),
+      ring: join(MARK_FIELD, SELF_MARK_BARE, FIELD_BARE_RING, SELF_HALO_BARE),
     },
   },
   within: {
@@ -232,12 +237,12 @@ export const FIELD_FOCUS = {
       ring: join(MARK_STRONG, WITHIN_MARK_OUTLINE, WITHIN_HALO_OUTLINE),
     },
     soft: {
-      quiet: join(MARK_RING, WITHIN_MARK_SOFT),
-      ring: join(MARK_RING, WITHIN_MARK_SOFT, WITHIN_HALO_SOFT),
+      quiet: join(MARK_FIELD, WITHIN_MARK_SOFT),
+      ring: join(MARK_FIELD, WITHIN_MARK_SOFT, WITHIN_HALO_SOFT),
     },
     bare: {
-      quiet: join(MARK_RING, WITHIN_MARK_BARE),
-      ring: join(MARK_RING, WITHIN_MARK_BARE, FIELD_BARE_RING, WITHIN_HALO_BARE),
+      quiet: join(MARK_FIELD, WITHIN_MARK_BARE),
+      ring: join(MARK_FIELD, WITHIN_MARK_BARE, FIELD_BARE_RING, WITHIN_HALO_BARE),
     },
   },
   editor: {
@@ -246,12 +251,12 @@ export const FIELD_FOCUS = {
       ring: join(MARK_STRONG, EDITOR_MARK_OUTLINE, EDITOR_HALO_OUTLINE),
     },
     soft: {
-      quiet: join(MARK_RING, EDITOR_MARK_SOFT),
-      ring: join(MARK_RING, EDITOR_MARK_SOFT, EDITOR_HALO_SOFT),
+      quiet: join(MARK_FIELD, EDITOR_MARK_SOFT),
+      ring: join(MARK_FIELD, EDITOR_MARK_SOFT, EDITOR_HALO_SOFT),
     },
     bare: {
-      quiet: join(MARK_RING, EDITOR_MARK_BARE),
-      ring: join(MARK_RING, EDITOR_MARK_BARE, FIELD_BARE_RING, EDITOR_HALO_BARE),
+      quiet: join(MARK_FIELD, EDITOR_MARK_BARE),
+      ring: join(MARK_FIELD, EDITOR_MARK_BARE, FIELD_BARE_RING, EDITOR_HALO_BARE),
     },
   },
   part: {
@@ -260,12 +265,12 @@ export const FIELD_FOCUS = {
       ring: join(MARK_STRONG, PART_MARK_OUTLINE, PART_HALO_OUTLINE),
     },
     soft: {
-      quiet: join(MARK_RING, PART_MARK_SOFT),
-      ring: join(MARK_RING, PART_MARK_SOFT, PART_HALO_SOFT),
+      quiet: join(MARK_FIELD, PART_MARK_SOFT),
+      ring: join(MARK_FIELD, PART_MARK_SOFT, PART_HALO_SOFT),
     },
     bare: {
-      quiet: join(MARK_RING, PART_MARK_BARE),
-      ring: join(MARK_RING, PART_MARK_BARE, FIELD_BARE_RING, PART_HALO_BARE),
+      quiet: join(MARK_FIELD, PART_MARK_BARE),
+      ring: join(MARK_FIELD, PART_MARK_BARE, FIELD_BARE_RING, PART_HALO_BARE),
     },
   },
 } satisfies Record<"self" | "within" | "part" | "editor", FocusMap>;

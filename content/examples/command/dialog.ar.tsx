@@ -26,7 +26,7 @@ export default function CommandDialogExample() {
   const hint = useShortcutHint("mod+j");
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
         <Icon icon={SearchIcon} />
         بحث
         <kbd className="ms-2 text-xs text-muted-foreground" dir="ltr">

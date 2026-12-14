@@ -8,7 +8,7 @@ export default function ToggleGroupSizesExample() {
     <div className="flex flex-col items-start gap-4">
       <ToggleGroup
         onValueChange={(value) => outcome(value, "صغير")} // @outcome
-        variant="outline"
+        variant="soft"
         size="sm"
         aria-label="صغير"
         defaultValue={["a"]}
@@ -18,7 +18,7 @@ export default function ToggleGroupSizesExample() {
       </ToggleGroup>
       <ToggleGroup
         onValueChange={(value) => outcome(value, "افتراضي")} // @outcome
-        variant="outline"
+        variant="soft"
         aria-label="افتراضي"
         defaultValue={["a"]}
       >
@@ -27,7 +27,7 @@ export default function ToggleGroupSizesExample() {
       </ToggleGroup>
       <ToggleGroup
         onValueChange={(value) => outcome(value, "كبير")} // @outcome
-        variant="outline"
+        variant="soft"
         size="lg"
         aria-label="كبير"
         defaultValue={["a"]}

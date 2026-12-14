@@ -18,7 +18,7 @@ export default function MenuVariantsExample() {
           variant={variant}
           onAction={outcome} // @outcome
         >
-          <MenuTrigger render={<Button variant="outline" />}>{variant}</MenuTrigger>
+          <MenuTrigger render={<Button variant="secondary" />}>{variant}</MenuTrigger>
           <MenuContent>
             <MenuItem value="rename">إعادة التسمية</MenuItem>
             <MenuItem value="duplicate">تكرار</MenuItem>

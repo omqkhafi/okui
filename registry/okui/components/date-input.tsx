@@ -83,7 +83,7 @@ type FieldProps = {
   error?: React.ReactNode;
   /** A button at the end that empties every part, shown while something is typed. */
   clearable?: boolean;
-  /** How the field looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** How the field looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: DateFieldVariant;
   /** Shows the soft focus halo around the field while a part has the focus. Off by default, as on an `Input`. */
   focusRing?: boolean;

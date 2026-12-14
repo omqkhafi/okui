@@ -9,7 +9,7 @@ export default function KbdInControlsExample() {
           حفظ
           <Kbd keys="mod+s" variant="inherit" size="sm" decorative />
         </Button>
-        <Button variant="outline">
+        <Button variant="secondary">
           بحث
           <Kbd keys="mod+k" variant="soft" size="sm" decorative />
         </Button>

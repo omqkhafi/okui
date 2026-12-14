@@ -771,7 +771,7 @@ export function SignaturePad({
               <ToggleGroup
                 aria-label={messages.signatureInkGroup}
                 size="sm"
-                variant="outline"
+                variant="soft"
                 deselectable={false}
                 disabled={!editable || typing}
                 value={[color]}
@@ -800,7 +800,7 @@ export function SignaturePad({
               <ToggleGroup
                 aria-label={messages.signatureWidthGroup}
                 size="sm"
-                variant="outline"
+                variant="soft"
                 deselectable={false}
                 disabled={!editable || typing}
                 value={[widthName]}
@@ -823,7 +823,7 @@ export function SignaturePad({
                 <Button
                   key={format}
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   size="sm"
                   disabled={empty}
                   onClick={() => void save(format)}

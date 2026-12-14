@@ -20,7 +20,7 @@ export default function CardProfileExample() {
         <CardTitle>Ada Lovelace</CardTitle>
         <CardDescription>Mathematician</CardDescription>
         <CardAction className="col-start-3 row-span-2 row-start-1 self-center">
-          <Button size="sm" variant="outline">
+          <Button size="sm" variant="secondary">
             Follow
           </Button>
         </CardAction>

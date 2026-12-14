@@ -30,7 +30,7 @@ export default function PopoverControlledExample() {
           outcome(details.reason); // @outcome
         }}
       >
-        <PopoverTrigger render={<Button variant="outline" />}>تعيين الحالة</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>تعيين الحالة</PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle>تعيين حالة</PopoverTitle>

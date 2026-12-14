@@ -132,7 +132,7 @@ function around<State>(
 }
 
 type MenuProps = Omit<MenuPrimitiveProps, "presentation"> & {
-  /** How the popup looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** How the popup looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: FieldVariant;
   /**
    * `"auto"` (the default) shows the menu as a bottom sheet on a small touch screen and as a popup
@@ -616,7 +616,7 @@ function MenuItems({ items }: { items: MenuData }) {
 
 type MenubarProps = Omit<React.ComponentProps<typeof MenubarPrimitive>, "className"> & {
   className?: string;
-  /** How the bar looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. The popups follow it. */
+  /** How the bar looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. The popups follow it. */
   variant?: FieldVariant;
 };
 
@@ -776,7 +776,7 @@ type NavigationMenuProps<T extends string = string> = Omit<
 > & {
   className?: string;
   children?: Children<NavigationMenuState<T>>;
-  /** How the panels look: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** How the panels look: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: FieldVariant;
   /**
    * `true` (the default, except in a nested menu) opens every panel in one viewport that resizes and

@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/toolt
 export default function TooltipLongTextExample() {
   return (
     <Tooltip>
-      <TooltipTrigger render={<Button variant="outline" />}>Storage quota</TooltipTrigger>
+      <TooltipTrigger render={<Button variant="secondary" />}>Storage quota</TooltipTrigger>
       <TooltipContent>
         Your plan includes 15 GB, shared by every file you keep and every file in the trash. Files
         in the trash are removed after 30 days.

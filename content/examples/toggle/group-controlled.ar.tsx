@@ -11,7 +11,7 @@ export default function ToggleGroupControlledExample() {
   return (
     <div className="flex flex-col items-start gap-3">
       <ToggleGroup
-        variant="outline"
+        variant="soft"
         aria-label="المدى"
         value={value}
         onValueChange={setValue}

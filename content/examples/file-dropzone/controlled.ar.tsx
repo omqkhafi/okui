@@ -13,7 +13,7 @@ export default function FileDropzoneControlledExample() {
   return (
     <div className="flex w-lg max-w-full flex-col gap-3">
       <div className="flex items-center gap-2">
-        <Button size="sm" variant="outline" onClick={() => api.current?.open()}>
+        <Button size="sm" variant="secondary" onClick={() => api.current?.open()}>
           اختيار الملفات
         </Button>
         <Button

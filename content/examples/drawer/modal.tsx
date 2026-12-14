@@ -31,7 +31,7 @@ export default function DrawerModalExample() {
     <div className="flex flex-wrap justify-center gap-3">
       {modes.map((mode) => (
         <Drawer key={String(mode.modal)} modal={mode.modal} closeOnOutsidePress>
-          <DrawerTrigger render={<Button variant="outline" />}>{mode.label}</DrawerTrigger>
+          <DrawerTrigger render={<Button variant="secondary" />}>{mode.label}</DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>{mode.label}</DrawerTitle>

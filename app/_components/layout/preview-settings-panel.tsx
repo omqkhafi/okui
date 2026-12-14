@@ -252,7 +252,7 @@ export default function PreviewSettingsPanel({
             </Button>
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="icon"
               aria-label={m.presetCancel}
               onClick={() => setNaming(false)}
@@ -314,7 +314,7 @@ export default function PreviewSettingsPanel({
           name="settings-shape"
           value={settings.shape}
           onChange={(shape) => setPreviewSettings({ shape })}
-          options={(["sharp", "rounded", "pill"] as const).map((shape) => ({
+          options={(["sharp", "rounded"] as const).map((shape) => ({
             value: shape,
             label: m[shape],
             glyph: shapeGlyph(shape),
@@ -335,7 +335,7 @@ export default function PreviewSettingsPanel({
               <i
                 className="glyph-corner"
                 aria-hidden="true"
-                style={{ "--r": `${RADIUS_REM[radius] * 1.75}rem` } as React.CSSProperties}
+                style={{ "--r": `${RADIUS_REM[radius]}rem` } as React.CSSProperties}
               />
             ),
           }))}
@@ -348,8 +348,8 @@ export default function PreviewSettingsPanel({
           value={settings.ring ? "on" : "off"}
           onChange={(value) => setPreviewSettings({ ring: value === "on" })}
           options={[
-            { value: "off", label: m.ringOff, glyph: fieldGlyph("outline") },
-            { value: "on", label: m.ringOn, glyph: fieldGlyph("outline", true) },
+            { value: "off", label: m.ringOff, glyph: fieldGlyph("soft") },
+            { value: "on", label: m.ringOn, glyph: fieldGlyph("soft", true) },
           ]}
         />
 

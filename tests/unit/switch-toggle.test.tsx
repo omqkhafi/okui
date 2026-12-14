@@ -130,14 +130,14 @@ describe("Toggle on the server", () => {
     const html = server(
       <>
         <Toggle aria-label="a" size="sm" />
-        <Toggle aria-label="b" variant="outline" />
+        <Toggle aria-label="b" variant="soft" />
         <Toggle aria-label="c" size="lg" />
       </>,
     );
     expect(html).toContain("h-(--ok-control-sm)");
     expect(html).toContain("h-(--ok-control-md)");
     expect(html).toContain("h-(--ok-control-lg)");
-    expect(html).toContain('data-variant="outline"');
+    expect(html).toContain('data-variant="soft"');
     expect(html).toContain('data-size="lg"');
   });
 
@@ -156,7 +156,11 @@ describe("Toggle on the server", () => {
   });
 
   test("styles the pressed state from data-pressed, and not from a state attribute of shadcn", () => {
-    expect(toggleCode).toContain("data-pressed:bg-accent");
+    expect(toggleCode).toContain("data-pressed:bg-foreground/14");
+    // Flat: the only edges are the ones a person who needs contrast gets.
+    expect(toggleCode).not.toContain("shadow-[inset");
+    expect(toggleCode).not.toContain("--ok-edge");
+    expect(toggleCode).toContain("forced-colors:border");
     expect(toggleCode).not.toContain("data-[state=on]");
     expect(toggleCode).toContain("ok-press");
     // CSS only: no motion in this item.
@@ -165,7 +169,7 @@ describe("Toggle on the server", () => {
 
   test("a group renders its items, takes the look to them, and is one group", () => {
     const html = server(
-      <ToggleGroup aria-label="Text" multiple variant="outline" size="sm" defaultValue={["b"]}>
+      <ToggleGroup aria-label="Text" multiple variant="soft" size="sm" defaultValue={["b"]}>
         <ToggleGroupItem value="a">A</ToggleGroupItem>
         <ToggleGroupItem value="b">B</ToggleGroupItem>
       </ToggleGroup>,
@@ -173,7 +177,7 @@ describe("Toggle on the server", () => {
     expect(html).toContain('role="group"');
     expect(html).toContain('aria-label="Text"');
     expect([...html.matchAll(/aria-pressed="(\w+)"/g)].map((m) => m[1])).toEqual(["false", "true"]);
-    expect(html.match(/data-variant="outline"/g)?.length).toBe(3);
+    expect(html.match(/data-variant="soft"/g)?.length).toBe(3);
     expect(html.match(/data-size="sm"/g)?.length).toBe(3);
   });
 

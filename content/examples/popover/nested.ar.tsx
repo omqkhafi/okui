@@ -13,14 +13,14 @@ import {
 export default function PopoverNestedExample() {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline" />}>الخيارات</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>الخيارات</PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>الخيارات</PopoverTitle>
           <PopoverDescription>افتح لوحة أخرى من هنا.</PopoverDescription>
         </PopoverHeader>
         <Popover>
-          <PopoverTrigger render={<Button variant="outline" size="sm" />}>متقدم</PopoverTrigger>
+          <PopoverTrigger render={<Button variant="secondary" size="sm" />}>متقدم</PopoverTrigger>
           <PopoverContent side="inline-end" align="start" className="w-56">
             <PopoverTitle>متقدم</PopoverTitle>
             <PopoverDescription>تُغلق أولًا عند الضغط على Escape.</PopoverDescription>

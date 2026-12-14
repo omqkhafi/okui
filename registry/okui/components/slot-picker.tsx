@@ -211,7 +211,7 @@ function SlotPicker({
         <div className="flex items-center gap-1">
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             size="icon-sm"
             aria-label={messages.earlierDays}
             disabled={disabled || current === 0}
@@ -221,7 +221,7 @@ function SlotPicker({
           </Button>
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             size="icon-sm"
             aria-label={messages.laterDays}
             disabled={disabled || current >= pages - 1}

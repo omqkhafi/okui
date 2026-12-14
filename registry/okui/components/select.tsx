@@ -251,7 +251,7 @@ type SelectProps<T = string, Multiple extends boolean | undefined = false> = Sel
   loading?: boolean;
   /** A button that empties the choice, shown while something is chosen. */
   clearable?: boolean;
-  /** How the field looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** How the field looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: SelectVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;

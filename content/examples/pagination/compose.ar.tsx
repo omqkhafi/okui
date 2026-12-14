@@ -13,7 +13,7 @@ import {
 export default function PaginationComposeExample() {
   return (
     <div className="flex flex-col items-start gap-4">
-      <Pagination aria-label="خمس صفحات" pageCount={5} variant="outline">
+      <Pagination aria-label="خمس صفحات" pageCount={5} variant="secondary">
         <PaginationList>
           {[1, 2, 3, 4, 5].map((page) => (
             <PaginationItem key={page}>
@@ -27,7 +27,7 @@ export default function PaginationComposeExample() {
         pageCount={20}
         defaultPage={7}
         steps="both"
-        variant="outline"
+        variant="secondary"
       >
         <PaginationList className="w-72 justify-between">
           <PaginationItem>

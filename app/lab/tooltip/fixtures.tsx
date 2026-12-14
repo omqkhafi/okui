@@ -35,7 +35,7 @@ function Pressed() {
       <Tooltip>
         <TooltipTrigger
           data-testid="press-trigger"
-          render={<Button variant="outline" onClick={() => setCount((n) => n + 1)} />}
+          render={<Button variant="secondary" onClick={() => setCount((n) => n + 1)} />}
         >
           Press me
         </TooltipTrigger>
@@ -54,7 +54,7 @@ function Shortcuts() {
       <Tooltip type="label" shortcut="mod+s">
         <TooltipTrigger
           data-testid="shortcut-trigger"
-          render={<Button size="icon" variant="outline" />}
+          render={<Button size="icon" variant="secondary" />}
         >
           <Icon icon={SettingsIcon} />
         </TooltipTrigger>
@@ -66,7 +66,7 @@ function Shortcuts() {
       <Tooltip type="label" shortcut="mod+1">
         <TooltipTrigger
           data-testid="shortcut-digit-trigger"
-          render={<Button size="icon" variant="outline" />}
+          render={<Button size="icon" variant="secondary" />}
         >
           <Icon icon={SettingsIcon} />
         </TooltipTrigger>
@@ -89,25 +89,25 @@ export function Fixtures() {
 
       <section aria-label="Delay" className="flex flex-wrap items-center gap-4">
         <Tooltip>
-          <TooltipTrigger data-testid="default-trigger" render={<Button variant="outline" />}>
+          <TooltipTrigger data-testid="default-trigger" render={<Button variant="secondary" />}>
             Default delay
           </TooltipTrigger>
           <TooltipContent data-testid="default-content">Opens after 200 ms</TooltipContent>
         </Tooltip>
         <Tooltip delay={0}>
-          <TooltipTrigger data-testid="zero-trigger" render={<Button variant="outline" />}>
+          <TooltipTrigger data-testid="zero-trigger" render={<Button variant="secondary" />}>
             Delay 0
           </TooltipTrigger>
           <TooltipContent data-testid="zero-content">Own delay 0</TooltipContent>
         </Tooltip>
         <Tooltip closeDelay={400}>
-          <TooltipTrigger data-testid="linger-trigger" render={<Button variant="outline" />}>
+          <TooltipTrigger data-testid="linger-trigger" render={<Button variant="secondary" />}>
             Close delay 400
           </TooltipTrigger>
           <TooltipContent data-testid="linger-content">Lingers</TooltipContent>
         </Tooltip>
         <Tooltip disabled>
-          <TooltipTrigger data-testid="off-trigger" render={<Button variant="outline" />}>
+          <TooltipTrigger data-testid="off-trigger" render={<Button variant="secondary" />}>
             Off
           </TooltipTrigger>
           <TooltipContent data-testid="off-content">Never shown</TooltipContent>
@@ -118,7 +118,7 @@ export function Fixtures() {
       <section aria-label="Provider" className="flex flex-wrap items-center gap-4">
         <TooltipProvider delay={700} closeDelay={150}>
           <Tooltip>
-            <TooltipTrigger data-testid="provider-trigger" render={<Button variant="outline" />}>
+            <TooltipTrigger data-testid="provider-trigger" render={<Button variant="secondary" />}>
               From provider
             </TooltipTrigger>
             <TooltipContent data-testid="provider-content">Provider delay</TooltipContent>
@@ -126,7 +126,7 @@ export function Fixtures() {
           <Tooltip delay={0} closeDelay={0}>
             <TooltipTrigger
               data-testid="provider-own-trigger"
-              render={<Button variant="outline" />}
+              render={<Button variant="secondary" />}
             >
               Own props
             </TooltipTrigger>
@@ -134,7 +134,7 @@ export function Fixtures() {
           </Tooltip>
           <TooltipProvider delay={300}>
             <Tooltip>
-              <TooltipTrigger data-testid="nested-trigger" render={<Button variant="outline" />}>
+              <TooltipTrigger data-testid="nested-trigger" render={<Button variant="secondary" />}>
                 Nested
               </TooltipTrigger>
               <TooltipContent data-testid="nested-content">Nested provider</TooltipContent>
@@ -147,7 +147,7 @@ export function Fixtures() {
         <Tooltip type="label">
           <TooltipTrigger
             data-testid="label-trigger"
-            render={<Button size="icon" variant="outline" />}
+            render={<Button size="icon" variant="secondary" />}
           >
             <Icon icon={SettingsIcon} />
           </TooltipTrigger>
@@ -156,7 +156,7 @@ export function Fixtures() {
         <Tooltip>
           <TooltipTrigger
             data-testid="named-trigger"
-            render={<Button size="icon" variant="outline" aria-label="Settings" />}
+            render={<Button size="icon" variant="secondary" aria-label="Settings" />}
           >
             <Icon icon={SettingsIcon} />
           </TooltipTrigger>
@@ -165,14 +165,14 @@ export function Fixtures() {
         <Tooltip type="label">
           <TooltipTrigger
             data-testid="named-label-trigger"
-            render={<Button size="icon" variant="outline" aria-label="Settings" />}
+            render={<Button size="icon" variant="secondary" aria-label="Settings" />}
           >
             <Icon icon={SettingsIcon} />
           </TooltipTrigger>
           <TooltipContent data-testid="named-label-content">Settings</TooltipContent>
         </Tooltip>
         <Tooltip>
-          <TooltipTrigger data-testid="text-trigger" render={<Button variant="outline" />}>
+          <TooltipTrigger data-testid="text-trigger" render={<Button variant="secondary" />}>
             Delete
           </TooltipTrigger>
           <TooltipContent data-testid="text-content">Removes the draft for good</TooltipContent>
@@ -198,7 +198,7 @@ export function Fixtures() {
             <Tooltip key={id as string} type="label">
               <TooltipTrigger
                 data-testid={`bar-${id as string}-trigger`}
-                render={<Button size="icon" variant="outline" />}
+                render={<Button size="icon" variant="secondary" />}
               >
                 <Icon icon={icon as typeof SettingsIcon} />
               </TooltipTrigger>
@@ -228,7 +228,7 @@ export function Fixtures() {
             setEvents((list) => [...list, `${next ? "open" : "close"}:${details.reason}`]);
           }}
         >
-          <TooltipTrigger data-testid="controlled-trigger" render={<Button variant="outline" />}>
+          <TooltipTrigger data-testid="controlled-trigger" render={<Button variant="secondary" />}>
             Controlled
           </TooltipTrigger>
           <TooltipContent data-testid="controlled-content">Controlled tip</TooltipContent>
@@ -246,7 +246,7 @@ export function Fixtures() {
             <Tooltip>
               <TooltipTrigger
                 data-testid="dialog-tip-trigger"
-                render={<Button variant="outline" />}
+                render={<Button variant="secondary" />}
               >
                 In dialog
               </TooltipTrigger>
@@ -262,7 +262,7 @@ export function Fixtures() {
           <Tooltip key={side}>
             <TooltipTrigger
               data-testid={`side-${side}-trigger`}
-              render={<Button variant="outline" />}
+              render={<Button variant="secondary" />}
             >
               {side}
             </TooltipTrigger>
@@ -278,7 +278,7 @@ export function Fixtures() {
           <Tooltip key={align}>
             <TooltipTrigger
               data-testid={`align-${align}-trigger`}
-              render={<Button variant="outline" className="w-48" />}
+              render={<Button variant="secondary" className="w-48" />}
             >
               align {align}
             </TooltipTrigger>
@@ -294,7 +294,7 @@ export function Fixtures() {
           <Tooltip key={side}>
             <TooltipTrigger
               data-testid={`arrow-${side}-trigger`}
-              render={<Button variant="outline" />}
+              render={<Button variant="secondary" />}
             >
               arrow {side}
             </TooltipTrigger>
@@ -307,7 +307,7 @@ export function Fixtures() {
           <Tooltip key={align}>
             <TooltipTrigger
               data-testid={`arrow-align-${align}-trigger`}
-              render={<Button variant="outline" className="w-48" />}
+              render={<Button variant="secondary" className="w-48" />}
             >
               arrow align {align}
             </TooltipTrigger>
@@ -325,7 +325,7 @@ export function Fixtures() {
 
       <section aria-label="Look" className="flex flex-wrap items-center gap-6 py-8">
         <Tooltip>
-          <TooltipTrigger data-testid="one-line-trigger" render={<Button variant="outline" />}>
+          <TooltipTrigger data-testid="one-line-trigger" render={<Button variant="secondary" />}>
             One line
           </TooltipTrigger>
           <TooltipContent data-testid="one-line-content" side="bottom">
@@ -333,7 +333,7 @@ export function Fixtures() {
           </TooltipContent>
         </Tooltip>
         <Tooltip>
-          <TooltipTrigger data-testid="long-trigger" render={<Button variant="outline" />}>
+          <TooltipTrigger data-testid="long-trigger" render={<Button variant="secondary" />}>
             Long
           </TooltipTrigger>
           <TooltipContent data-testid="long-content" side="bottom">
@@ -342,7 +342,7 @@ export function Fixtures() {
           </TooltipContent>
         </Tooltip>
         <Tooltip>
-          <TooltipTrigger data-testid="arabic-trigger" render={<Button variant="outline" />}>
+          <TooltipTrigger data-testid="arabic-trigger" render={<Button variant="secondary" />}>
             <span lang="ar">عربي</span>
           </TooltipTrigger>
           <TooltipContent data-testid="arabic-content" side="bottom" lang="ar">

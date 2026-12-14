@@ -36,7 +36,7 @@ export default function DialogDismissibleExample() {
         setAsking(true);
       }}
     >
-      <DialogTrigger render={<Button variant="outline" />}>Add note</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>Add note</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add a note</DialogTitle>
@@ -55,7 +55,7 @@ export default function DialogDismissibleExample() {
           <div role="alert" className="flex flex-col gap-3 text-sm">
             Discard your note?
             <DialogFooter>
-              <Button variant="outline" onClick={() => setAsking(false)}>
+              <Button variant="secondary" onClick={() => setAsking(false)}>
                 Keep editing
               </Button>
               <Button variant="destructive" onClick={close}>
@@ -65,7 +65,7 @@ export default function DialogDismissibleExample() {
           </div>
         ) : (
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+            <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
             <Button onClick={close}>Save</Button>
           </DialogFooter>
         )}

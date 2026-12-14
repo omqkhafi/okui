@@ -692,7 +692,7 @@ export function CreateBar({
             render={
               <Toggle
                 size="sm"
-                variant="outline"
+                variant="soft"
                 aria-label={m.depth}
                 pressed={depthOf(look.variant, look.depth)}
                 onPressedChange={(pressed) => onChange({ depth: depthChoice(look, pressed) })}

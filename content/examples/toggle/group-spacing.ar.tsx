@@ -8,7 +8,7 @@ export default function ToggleGroupSpacingExample() {
     <div className="flex flex-col items-start gap-4">
       <ToggleGroup
         onValueChange={(value) => outcome(value, "المسافة الافتراضية")} // @outcome
-        variant="outline"
+        variant="soft"
         aria-label="المسافة الافتراضية"
         defaultValue={["a"]}
       >
@@ -18,7 +18,7 @@ export default function ToggleGroupSpacingExample() {
       </ToggleGroup>
       <ToggleGroup
         onValueChange={(value) => outcome(value, "مسافة واسعة")} // @outcome
-        variant="outline"
+        variant="soft"
         spacing={4}
         aria-label="مسافة واسعة"
         defaultValue={["a"]}

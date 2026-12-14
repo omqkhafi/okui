@@ -29,7 +29,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { CARD_FOCUS, SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
+import { CARD_FOCUS, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 // Class names are written out in full: Tailwind finds classes by reading the source.
@@ -40,6 +40,8 @@ import { cn } from "@/lib/utils";
 const cardVariants = cva(
   [
     "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing)",
+    // A footer at the end is a band of its own that reaches the card's edge, so no space is left under it.
+    "has-[>[data-slot=card-footer]:last-child]:pb-0",
     "ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground",
     // An AvatarBadge ring is in the color of what the avatar sits on.
     "[--ok-avatar-ring:var(--card)]",
@@ -52,7 +54,7 @@ const cardVariants = cva(
         sm: "[--card-spacing:1rem]",
       },
       variant: {
-        outline: SURFACE_LOOK.outline,
+        outline: SURFACE_LOOK.soft,
         muted: "border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
         soft: SURFACE_LOOK.soft,
         bare: SURFACE_LOOK.bare,
@@ -63,19 +65,15 @@ const cardVariants = cva(
         true: ["ok-press [--ok-press-scale:var(--ok-press-scale-surface)]"].join(" "),
         false: "",
       },
-      /** The lit edge and the resting shadow. `Card` sets it from the look. */
-      depth: { true: "", false: "" },
     },
-    // With depth a card that answers to a hover rises one step above where it rests: an outline card
-    // from xs to md, a soft one from md to lg, and a bare one stays flat, as it has no box to raise.
+    // A card that answers to the pointer rises one step on a hover: its shadow grows. A muted card
+    // has no shadow, so its fill deepens, and a bare one has no box to answer with.
     compoundVariants: [
-      { variant: "outline", depth: true, className: SURFACE_DEPTH.outline },
-      { variant: "soft", depth: true, className: SURFACE_DEPTH.soft },
-      { variant: "outline", depth: true, interactive: true, className: "hover:shadow-md" },
-      { variant: "muted", depth: true, interactive: true, className: "hover:shadow-sm" },
-      { variant: "soft", depth: true, interactive: true, className: "hover:shadow-lg" },
+      { variant: "outline", interactive: true, className: "hover:shadow-lg" },
+      { variant: "soft", interactive: true, className: "hover:shadow-lg" },
+      { variant: "muted", interactive: true, className: "hover:bg-muted" },
     ],
-    defaultVariants: { size: "default", variant: "outline", interactive: false, depth: false },
+    defaultVariants: { size: "default", variant: "soft", interactive: false },
   },
 );
 
@@ -85,11 +83,6 @@ const SELECTED = "border-primary ring-1 ring-primary bg-primary/5";
 const SELECTED_AUTO =
   "has-data-checked:border-primary has-data-checked:ring-1 has-data-checked:ring-primary has-data-checked:bg-primary/5";
 
-// The stronger edge of a hovered card. A chosen card keeps its primary edge, so it is left out
-// there: two hover rules for one property would be settled by the order of the stylesheet.
-const HOVER_EDGE = "hover:border-[color-mix(in_oklab,var(--border)_50%,var(--foreground))]";
-const HOVER_EDGE_UNLESS_CHECKED = `not-has-data-checked:${HOVER_EDGE}`;
-
 type CardVariants = VariantProps<typeof cardVariants>;
 
 type CardProps = Omit<React.ComponentProps<"div">, "className"> & {
@@ -97,13 +90,13 @@ type CardProps = Omit<React.ComponentProps<"div">, "className"> & {
   /** `default` pads with 24 px, `sm` with 16 px: the `--card-spacing` of the card. */
   size?: NonNullable<CardVariants["size"]>;
   /**
-   * `outline` has an edge and a light shadow, `muted` is a quiet fill with no edge, `soft` has no
-   * edge and a deeper shadow in its place, and `bare` has no box at all. Left out, the card takes
-   * the look the nearest `FieldLookProvider` sets.
+   * A card has no edge: `soft` (the default) is a fill and a shadow, `muted` a quieter fill with
+   * no shadow, and `bare` no box at all. Left out, the card takes the look the nearest
+   * `FieldLookProvider` sets; `outline` there draws the same as `soft`.
    */
   variant?: NonNullable<CardVariants["variant"]>;
   /**
-   * The whole card answers to the pointer: a stronger edge and a shadow on hover, and a small
+   * The whole card answers to the pointer: a deeper shadow on hover, and a small
    * press. It takes no focus and adds no tab stop; put a link or a control inside and stretch it
    * with `cardTargetClass`.
    */
@@ -129,8 +122,7 @@ function Card({
   selected,
   ...props
 }: CardProps) {
-  // A card that names its own look has the depth of that look, not of the one around it.
-  const { variant: look, depth } = useFieldLook({ variant: own === "muted" ? undefined : own });
+  const { variant: look } = useFieldLook({ variant: own === "muted" ? undefined : own });
   const variant = own ?? look;
   return (
     <div
@@ -140,10 +132,8 @@ function Card({
       data-interactive={interactive ? "" : undefined}
       data-selected={selected === true ? "" : undefined}
       className={cn(
-        cardVariants({ size, variant, interactive, depth }),
+        cardVariants({ size, variant, interactive }),
         interactive && CARD_FOCUS[look],
-        interactive && !selected && HOVER_EDGE,
-        interactive && selected === "auto" && HOVER_EDGE_UNLESS_CHECKED,
         selected === true && SELECTED,
         selected === "auto" && SELECTED_AUTO,
         className,
@@ -215,13 +205,18 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-/** A row that follows the page's direction: the first child is at the inline-start. */
+/**
+ * A row that follows the page's direction: the first child is at the inline-start. It is a band a
+ * step off the card's fill, which sets the actions apart from the content without a line.
+ */
 function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center px-(--card-spacing) [.border-t]:pt-(--card-spacing)",
+        "flex items-center px-(--card-spacing) py-[calc(var(--card-spacing)*0.66)] [.border-t]:pt-(--card-spacing)",
+        "bg-muted/60 group-data-[variant=bare]/card:bg-transparent",
+        "last:-mx-px last:-mb-px last:rounded-b-[inherit]",
         className,
       )}
       {...props}

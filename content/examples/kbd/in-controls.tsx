@@ -9,7 +9,7 @@ export default function KbdInControlsExample() {
           Save
           <Kbd keys="mod+s" variant="inherit" size="sm" decorative />
         </Button>
-        <Button variant="outline">
+        <Button variant="secondary">
           Search
           <Kbd keys="mod+k" variant="soft" size="sm" decorative />
         </Button>

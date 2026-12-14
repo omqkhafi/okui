@@ -26,7 +26,7 @@ export default function ToolbarControllerExample() {
           if (event.altKey && event.key === "F10") toolbar.focus();
         }}
       />
-      <Button variant="outline" onClick={() => toolbar.focus()}>
+      <Button variant="secondary" onClick={() => toolbar.focus()}>
         Focus the toolbar
       </Button>
     </div>

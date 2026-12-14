@@ -62,7 +62,7 @@ export function Fixtures() {
               Choose what you hear.
             </CardDescription>
             <CardAction data-testid="action">
-              <Button size="sm" variant="outline">
+              <Button size="sm" variant="secondary">
                 Edit
               </Button>
             </CardAction>

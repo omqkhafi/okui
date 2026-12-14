@@ -40,8 +40,8 @@ A shadow says how high a surface is. The light on the surface itself says that i
 
 It is not part of a rung. A surface asks for it, on itself, so it never reaches what is inside:
 
-- `inset-shadow-lit` for a raised surface with no border: a filled button, a soft card, the chosen item of a Segmented, the thumb of a Switch.
-- `inset-shadow-lit-bordered` for one that has its own border: an outline button or card, a popover, a dialog. The border already draws the edge, so the light is quieter.
+- `inset-shadow-lit` for a raised surface with no border: a soft card, the chosen item of a Segmented, the thumb of a Switch.
+- `inset-shadow-lit-bordered` for one that has its own border: an outline card, a popover, a dialog. The border already draws the edge, so the light is quieter.
 
 <ComponentPreview name="shadows/light" />
 
@@ -109,7 +109,7 @@ Each rung has a meaning, and every component has the one that fits what it is. A
 
 <ShadowUses />
 
-A soft surface has no edge, so it takes one rung more than the outline one: a popup is `md` with an edge and `lg` without. A card that answers to the pointer rises one rung on hover. With depth, raised surfaces also wear the light: filled, secondary and destructive buttons, outline buttons, cards, popups, dialogs, toasts, the chosen item of a Segmented and a pressed Toggle, the thumbs of a Switch and a Slider, and the icon box of an Empty state. Ghost and link buttons, fields and table rows do not.
+A soft surface has no edge, so it takes one rung more than the outline one: a popup is `md` with an edge and `lg` without. A card that answers to the pointer rises one rung on hover. With depth, raised surfaces also wear the light: cards, popups, dialogs, toasts, the chosen item of a Segmented and a pressed Toggle, the thumbs of a Switch and a Slider, and the icon box of an Empty state. Buttons, fields and table rows do not: a Button is flat.
 
 ## Outline, soft and bare {/* #looks */}
 
@@ -119,7 +119,7 @@ A surface takes the look of the fields on it. `outline` is the edge, and flat. `
 
 ## Rising and sinking {/* #hover */}
 
-A shadow that changes is the answer to a touch. A card that is a link rises one rung on hover, and a button sinks to `shadow-pressed` while it is pressed. Every rung has the same three layers, in the same order, so the browser can move one shadow into the other: there is no jump. The pace comes from `--ok-dur-hover` and `--ok-ease-out`, and under reduced motion the duration is 1ms.
+A shadow that changes is the answer to a touch. A card that is a link rises one rung on hover, and a raised control of your own can sink to `shadow-pressed` while it is pressed. Every rung has the same three layers, in the same order, so the browser can move one shadow into the other: there is no jump. The pace comes from `--ok-dur-hover` and `--ok-ease-out`, and under reduced motion the duration is 1ms.
 
 <ComponentPreview name="shadows/hover" />
 

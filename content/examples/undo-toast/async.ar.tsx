@@ -57,7 +57,7 @@ export default function UndoToastAsyncExample() {
       </div>
       {visible.length === 0 ? (
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           className="self-start"
           onClick={() => setProjects(PROJECTS)}

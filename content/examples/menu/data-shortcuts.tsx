@@ -28,7 +28,7 @@ export default function MenuDataShortcutsExample() {
       items={file}
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>File</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>File</MenuTrigger>
       <MenuContent />
     </Menu>
   );

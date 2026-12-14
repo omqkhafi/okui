@@ -40,7 +40,7 @@ export default function TreeCheckStrategyExample() {
           <Button
             key={name}
             size="sm"
-            variant={name === strategy ? "default" : "outline"}
+            variant={name === strategy ? "default" : "secondary"}
             onClick={() => setStrategy(name)}
           >
             {name}

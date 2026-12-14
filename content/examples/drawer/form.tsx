@@ -36,7 +36,7 @@ export default function DrawerFormExample() {
         Signed in as <strong className="text-foreground">{saved}</strong>
       </p>
       <Drawer>
-        <DrawerTrigger render={<Button variant="outline" />}>Edit profile</DrawerTrigger>
+        <DrawerTrigger render={<Button variant="secondary" />}>Edit profile</DrawerTrigger>
         <DrawerContent keepMounted>
           <DrawerHeader>
             <DrawerTitle>Edit profile</DrawerTitle>
@@ -49,7 +49,7 @@ export default function DrawerFormExample() {
             </Field>
           </DrawerBody>
           <DrawerFooter>
-            <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+            <DrawerClose render={<Button variant="secondary" />}>Cancel</DrawerClose>
             <DrawerClose render={<Button />} action={save}>
               {(state) => (state.pending ? "Saving…" : "Save changes")}
             </DrawerClose>

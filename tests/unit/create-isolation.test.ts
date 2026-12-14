@@ -60,7 +60,7 @@ describe("the Create page is not tied to the site's Preview settings", () => {
   });
 
   test("a look in the address is the whole look: the same address is the same page for everyone", () => {
-    const look = cleanLook({ ...DEFAULT_SETTINGS, shape: "pill", accent: "rose" });
+    const look = cleanLook({ ...DEFAULT_SETTINGS, shape: "sharp", accent: "rose" });
     const query = viewToQuery({ look, mode: null, dir: null, device: "desktop" });
     expect(queryToView(query).look).toEqual(look);
   });

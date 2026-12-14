@@ -119,7 +119,7 @@ function Panel({
         return (
           <div key={label.id} className="flex flex-col items-start gap-1">
             <span className="text-xs text-muted-foreground">{label.note}</span>
-            <Button variant="outline" className={size} dir="rtl" lang="ar">
+            <Button variant="secondary" className={size} dir="rtl" lang="ar">
               <Swap key={`${step}-${text}`} text={text} mode={mode} />
             </Button>
           </div>

@@ -79,14 +79,14 @@ export function Fixtures() {
 
       <section aria-label="Controls" className="flex flex-wrap items-center gap-3">
         {STEPS.map((next) => (
-          <Button key={next} variant="outline" size="sm" onClick={() => setStep(next)}>
+          <Button key={next} variant="secondary" size="sm" onClick={() => setStep(next)}>
             Set {next}
           </Button>
         ))}
-        <Button variant="outline" size="sm" onClick={() => setRenders((n) => n + 1)}>
+        <Button variant="secondary" size="sm" onClick={() => setRenders((n) => n + 1)}>
           Rerender
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setArabic("done")}>
+        <Button variant="secondary" size="sm" onClick={() => setArabic("done")}>
           Arabic done
         </Button>
       </section>

@@ -50,11 +50,13 @@ const SIZE = {
   },
 } as const;
 
+// The bar variants a group offers: a Button has no outline look.
+type GroupVariant = Exclude<ToolbarVariant, "outline">;
+
 // What the open button looks like: a fill, so the open label is also the place you are at. A solid
 // button is already filled, and a danger one keeps its own tint.
-const OPEN: Record<ToolbarVariant, string> = {
+const OPEN: Record<GroupVariant, string> = {
   ghost: "data-expanded:bg-accent data-expanded:text-accent-foreground",
-  outline: "data-expanded:bg-accent data-expanded:text-accent-foreground",
   secondary: "data-expanded:bg-accent data-expanded:text-accent-foreground",
 };
 const OPEN_DANGER = "data-expanded:bg-destructive/20";
@@ -91,8 +93,8 @@ type ExpandingButtonGroupProps = Omit<
   items: readonly ExpandingButtonItem[];
   /** The height of the buttons: 28, 36 or 40px. */
   size?: ExpandingButtonSize;
-  /** The look of the buttons: a light fill (the default), an edge, or flat. */
-  variant?: ToolbarVariant;
+  /** The look of the buttons: a light fill (the default), or none. */
+  variant?: GroupVariant;
   /**
    * The id of the action whose label shows at rest. The group returns to it when the pointer and
    * focus leave. By default the first enabled action; `null` shuts every label at rest.

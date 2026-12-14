@@ -44,7 +44,7 @@ export default function CheckboxContextBulkExample() {
             </Label>
             {chosen.length > 0 ? <Badge variant="secondary">{chosen.length} محدَّد</Badge> : null}
             <Button
-              variant="outline"
+              variant="secondary"
               size="sm"
               className="ms-auto"
               disabled={chosen.length === 0}

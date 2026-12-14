@@ -23,7 +23,7 @@ export default function FoundationMediumRadiusExample() {
       />
       <div className="flex flex-wrap items-center gap-2">
         <Button>Save</Button>
-        <Button variant="outline">Cancel</Button>
+        <Button variant="secondary">Cancel</Button>
         <Badge variant="success">Paid</Badge>
       </div>
     </div>

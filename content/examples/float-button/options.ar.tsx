@@ -6,7 +6,7 @@ import { ShareIcon } from "@/lib/okui/icons/share";
 
 export default function ButtonFloatOptionsExample() {
   return (
-    <div className="relative h-72 w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
+    <div className="relative h-72 w-full overflow-hidden rounded-(--ok-radius-surface-lg) bg-card shadow-md">
       <FloatButton anchor="container" position="top-start" aria-label="يتبع نصف القطر">
         <Icon icon={AddIcon} />
       </FloatButton>
@@ -16,9 +16,9 @@ export default function ButtonFloatOptionsExample() {
       <FloatButton
         anchor="container"
         position="top-end"
-        variant="outline"
+        variant="secondary"
         elevation="none"
-        aria-label="محدَّد بلا ظل"
+        aria-label="ثانوي بلا ظل"
       >
         <Icon icon={ShareIcon} />
       </FloatButton>

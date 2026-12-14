@@ -1507,7 +1507,7 @@ function inner<T>(ticks: readonly T[], hide: boolean): T[] {
 
 /**
  * The surface of a chart is the `Card`: its radius, edge, padding of 16 px (the `sm` size) and text color,
- * and the fill, edge and shadow of the look the nearest `FieldLookProvider` sets, `outline` by default.
+ * and the fill, edge and shadow of the look the nearest `FieldLookProvider` sets, `soft` by default.
  */
 const CHART_SURFACE = "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground";
 

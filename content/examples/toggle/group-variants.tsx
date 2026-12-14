@@ -14,15 +14,6 @@ export default function ToggleGroupVariantsExample() {
         <ToggleGroupItem value="b">Two</ToggleGroupItem>
       </ToggleGroup>
       <ToggleGroup
-        onValueChange={(value) => outcome(value, "Outline")} // @outcome
-        variant="outline"
-        aria-label="Outline"
-        defaultValue={["a"]}
-      >
-        <ToggleGroupItem value="a">One</ToggleGroupItem>
-        <ToggleGroupItem value="b">Two</ToggleGroupItem>
-      </ToggleGroup>
-      <ToggleGroup
         onValueChange={(value) => outcome(value, "Soft")} // @outcome
         variant="soft"
         aria-label="Soft"

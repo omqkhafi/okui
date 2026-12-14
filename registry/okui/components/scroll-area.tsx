@@ -171,7 +171,7 @@ function ScrollAreaScrollToEnd({ className, children, ...props }: ScrollAreaScro
   return (
     <ScrollAreaScrollToEndPrimitive
       aria-label={messages.scrollAreaToEnd}
-      className={cn(buttonVariants({ variant: "outline", size: "icon-sm" }), TO_END, className)}
+      className={cn(buttonVariants({ variant: "secondary", size: "icon-sm" }), TO_END, className)}
       {...props}
     >
       {children ?? <Icon icon={ChevronDownIcon} />}

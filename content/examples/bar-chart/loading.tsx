@@ -21,7 +21,7 @@ export default function BarChartLoadingExample() {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="flex justify-center">
-        <Button variant="outline" size="sm" onClick={() => setLoading((was) => !was)}>
+        <Button variant="secondary" size="sm" onClick={() => setLoading((was) => !was)}>
           {loading ? "Show the data" : "Load again"}
         </Button>
       </div>

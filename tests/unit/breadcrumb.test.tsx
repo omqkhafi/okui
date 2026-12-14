@@ -152,7 +152,7 @@ describe("Breadcrumb", () => {
       );
     }
     expect(html({ variant: "soft" })).toContain('data-variant="ghost"');
-    expect(html({ variant: "outline" })).toContain('data-variant="outline"');
+    expect(html({ variant: "outline" })).toContain('data-variant="secondary"');
     expect(html()).toContain('data-variant="link"');
     expect(html({ shape: "pill" })).toContain("rounded-(--ok-radius-full)");
     expect(html({ tone: "primary" })).toContain("text-primary");

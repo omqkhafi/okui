@@ -14,7 +14,7 @@ export default function ToastActionExample() {
   return (
     <div className="flex flex-col items-start gap-3">
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast("أُرشفت الرسالة", {
             action: { label: "تراجع", onAction: () => toast.success("استُعيدت الرسالة") },

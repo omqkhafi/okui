@@ -27,7 +27,7 @@ export default function AnnouncementBarDismissExample() {
         />
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => setVersion((current) => current + 1)}>
+        <Button variant="secondary" onClick={() => setVersion((current) => current + 1)}>
           نشر إصدار جديد
         </Button>
         <Button variant="ghost" onClick={() => clearAnnouncementDismissal("docs-announcement")}>

@@ -22,7 +22,7 @@ Three small utilities decide how every control answers a keyboard and a hand. Th
 | --------------- | ------------------------------------------------------------------------------------------------------- |
 | `ok-focus-ring` | A visible focus ring on `:focus-visible`.                                                               |
 | `ok-press`      | Scales down while pressed, with the press duration and easing.                                          |
-| `ok-hover`      | A subtle overlay on hover, only on devices that can hover.                                              |
+| `ok-hover`      | A subtle overlay on hover, only on devices that can hover, and a deeper one while pressed.              |
 | `ok-text`       | Rules for Arabic and Latin text, described in [Language and direction](/docs/foundation/language#text). |
 
 </PropsTable>
@@ -42,7 +42,7 @@ The ring also answers the person's settings:
 
 ## Press and hover {/* #press */}
 
-`ok-press` gives a control weight under the finger, and `ok-hover` a faint overlay under the pointer. The overlay is only for devices that can hover, so a touch screen never keeps a hover state after a tap.
+`ok-press` gives a control weight under the finger, and `ok-hover` a faint overlay under the pointer. That overlay is only for devices that can hover, so a touch screen never keeps a hover state after a tap. While the control is pressed, by a pointer or a finger, `ok-hover` draws a deeper one, `--ok-press-overlay`, so it reads as gone in without a shadow.
 
 <ComponentPreview name="foundation/press-hover" />
 

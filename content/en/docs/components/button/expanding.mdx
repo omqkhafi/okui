@@ -1,7 +1,7 @@
 ---
-title: Expanding Button Group
+title: Expanding Toolbar
 nav: Expanding
-description: "An Expanding Button Group is a row of icon buttons where the one you point at or focus opens its label while the others make room, and an action can confirm in place."
+description: "An Expanding Toolbar is a row of icon buttons where the one you point at or focus opens its label while the others make room, and an action can confirm in place."
 kind: component
 group: components
 category: actions
@@ -19,7 +19,7 @@ related:
 
 ## Usage {/* #usage */}
 
-An Expanding Button Group is a compact action bar. Every action is an icon, and exactly one shows its label. Point at another, or reach it with the arrow keys, and its label opens while its neighbors slide aside. Leave, and the group goes back to the action open at rest.
+An Expanding Toolbar is a compact action bar. Every action is an icon, and exactly one shows its label. Point at another, or reach it with the arrow keys, and its label opens while its neighbors slide aside. Leave, and the group goes back to the action open at rest.
 
 Use it for a row of three to six related actions on one thing, such as a message, a file or a card, where icons are recognisable but a label helps and space is tight. An action that finishes at once, like Archive or Copy link, can confirm in place with a `doneLabel`, so it needs no toast.
 
@@ -60,52 +60,11 @@ import { Icon } from "@/components/okui/icon";
 
 ### Which one to use {/* #which */}
 
-- **Expanding Button Group** runs actions on one thing, as icons that show their label on demand. Use it when space is tight and there are three to six actions.
+- **Expanding Toolbar** runs actions on one thing, as icons that show their label on demand. Use it when space is tight and there are three to six actions.
 - [Button Group](/docs/components/button/group) joins buttons into one control with shared edges. All the labels stay visible.
 - [Menu](/docs/components/menu) holds more than about six actions, or actions that need a description. It opens a list; this does not.
 - [Float Button](/docs/components/button/float) keeps one action, or a speed dial, in one place on the screen. This group sits in the flow of the page.
 - [Toggle Group](/docs/components/toggle) and [Segmented](/docs/components/segmented) pick a value. Here every button runs an action.
-
-## API reference {/* #api */}
-
-### ExpandingButtonGroup {/* #api-expanding-button-group */}
-
-It takes the props of [Toolbar](/docs/components/toolbar#api-toolbar) except its look, such as `orientation`, `loop`, `spacing` and `className`, and these:
-
-<PropsTable>
-
-| Prop               | Type                                  | Default                  | Description                                                                                                    |
-| ------------------ | ------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `items`            | `ExpandingButtonItem[]`               | none                     | The actions, in order.                                                                                         |
-| `aria-label`       | `string`                              | none                     | The name of the group. It has no text to be named by, so it needs this or `aria-labelledby`.                   |
-| `size`             | `"sm" \| "md" \| "lg"`                | `"md"`                   | The height of the buttons: 28, 36 or 40px, with the icon and text following.                                   |
-| `variant`          | `"secondary" \| "outline" \| "ghost"` | `"secondary"`            | The look of the buttons: a light fill, an edge, or flat.                                                       |
-| `defaultExpanded`  | `string \| null`                      | the first enabled action | The id of the action open at rest. The group returns to it when the pointer and focus leave. `null` shuts all. |
-| `onExpandedChange` | `(id: string \| null) => void`        | none                     | Called with the id of the open action, or `null`, whenever the open label changes.                             |
-| `onAction`         | `(id: string) => void`                | none                     | Called with the id of an action whenever it runs, before its own `onSelect`.                                   |
-| `confirmDuration`  | `number`                              | `1400`                   | How long a confirmation stays, in milliseconds.                                                                |
-| `orientation`      | `"horizontal" \| "vertical"`          | `"horizontal"`           | A row or a column. The arrow keys follow it.                                                                   |
-
-</PropsTable>
-
-### ExpandingButtonItem {/* #api-item */}
-
-One action, an object of `items`:
-
-<PropsTable>
-
-| Property    | Type                                                | Default     | Description                                                                                                     |
-| ----------- | --------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
-| `id`        | `string`                                            | none        | Names the action in `onAction`, `onExpandedChange` and `defaultExpanded`.                                       |
-| `label`     | `string`                                            | none        | Shown when the button is open, and always its accessible name.                                                  |
-| `icon`      | `ReactNode`                                         | none        | The icon: an `Icon` holding an OKUI icon, such as `ArchiveIcon`.                                                |
-| `onSelect`  | `() => void \| boolean \| Promise<void \| boolean>` | none        | Runs the action. Return `false`, or reject, to say it did not happen. Return a promise to keep the button busy. |
-| `doneLabel` | `string`                                            | none        | After a successful `onSelect` the icon becomes a check and the label this word, such as "Archived".             |
-| `tone`      | `"neutral" \| "danger"`                             | `"neutral"` | `danger` is tinted and carries `data-agent-confirm`.                                                            |
-| `disabled`  | `boolean`                                           | `false`     | Stays focusable, opens its label, and does nothing when pressed.                                                |
-| `href`      | `string`                                            | none        | Makes it a link, with `target` and `rel`, drawn as the button and moved to with the arrow keys.                 |
-
-</PropsTable>
 
 ## Examples {/* #examples */}
 
@@ -173,11 +132,52 @@ A link is drawn as a button. A disabled action stays focusable, so it can open i
 - The labels open toward the end of the line, so in right-to-left the row grows to the left. The arrow keys swap on their own.
 - Directional icons, such as Reply and Forward, turn over on their own. Keep the rest, such as a trash can or a check, as they are.
 
+## API reference {/* #api */}
+
+### ExpandingButtonGroup {/* #api-expanding-button-group */}
+
+It takes the props of [Toolbar](/docs/components/toolbar#api-toolbar) except its look, such as `orientation`, `loop`, `spacing` and `className`, and these:
+
+<PropsTable>
+
+| Prop               | Type                           | Default                  | Description                                                                                                    |
+| ------------------ | ------------------------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `items`            | `ExpandingButtonItem[]`        | none                     | The actions, in order.                                                                                         |
+| `aria-label`       | `string`                       | none                     | The name of the group. It has no text to be named by, so it needs this or `aria-labelledby`.                   |
+| `size`             | `"sm" \| "md" \| "lg"`         | `"md"`                   | The height of the buttons: 28, 36 or 40px, with the icon and text following.                                   |
+| `variant`          | `"secondary" \| "ghost"`       | `"secondary"`            | The look of the buttons: a light fill, or none.                                                                |
+| `defaultExpanded`  | `string \| null`               | the first enabled action | The id of the action open at rest. The group returns to it when the pointer and focus leave. `null` shuts all. |
+| `onExpandedChange` | `(id: string \| null) => void` | none                     | Called with the id of the open action, or `null`, whenever the open label changes.                             |
+| `onAction`         | `(id: string) => void`         | none                     | Called with the id of an action whenever it runs, before its own `onSelect`.                                   |
+| `confirmDuration`  | `number`                       | `1400`                   | How long a confirmation stays, in milliseconds.                                                                |
+| `orientation`      | `"horizontal" \| "vertical"`   | `"horizontal"`           | A row or a column. The arrow keys follow it.                                                                   |
+
+</PropsTable>
+
+### ExpandingButtonItem {/* #api-item */}
+
+One action, an object of `items`:
+
+<PropsTable>
+
+| Property    | Type                                                | Default     | Description                                                                                                     |
+| ----------- | --------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
+| `id`        | `string`                                            | none        | Names the action in `onAction`, `onExpandedChange` and `defaultExpanded`.                                       |
+| `label`     | `string`                                            | none        | Shown when the button is open, and always its accessible name.                                                  |
+| `icon`      | `ReactNode`                                         | none        | The icon: an `Icon` holding an OKUI icon, such as `ArchiveIcon`.                                                |
+| `onSelect`  | `() => void \| boolean \| Promise<void \| boolean>` | none        | Runs the action. Return `false`, or reject, to say it did not happen. Return a promise to keep the button busy. |
+| `doneLabel` | `string`                                            | none        | After a successful `onSelect` the icon becomes a check and the label this word, such as "Archived".             |
+| `tone`      | `"neutral" \| "danger"`                             | `"neutral"` | `danger` is tinted and carries `data-agent-confirm`.                                                            |
+| `disabled`  | `boolean`                                           | `false`     | Stays focusable, opens its label, and does nothing when pressed.                                                |
+| `href`      | `string`                                            | none        | Makes it a link, with `target` and `rel`, drawn as the button and moved to with the arrow keys.                 |
+
+</PropsTable>
+
 ## FAQ {/* #faq */}
 
 ### What is the difference between this and a Button Group? {/* #faq-1 */}
 
-A Button Group joins buttons into one control with all labels visible. An Expanding Button Group keeps icons only, and opens one label at a time to save space.
+A Button Group joins buttons into one control with all labels visible. An Expanding Toolbar keeps icons only, and opens one label at a time to save space.
 
 ### When should I use a Menu instead? {/* #faq-2 */}
 

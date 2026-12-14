@@ -33,7 +33,12 @@ export default function AreaChartZoomExample() {
         <ChartTooltip />
       </AreaChart>
       <div className="flex items-center gap-3">
-        <Button variant="outline" size="sm" disabled={!domain} onClick={() => setDomain(undefined)}>
+        <Button
+          variant="secondary"
+          size="sm"
+          disabled={!domain}
+          onClick={() => setDomain(undefined)}
+        >
           عرض الكل
         </Button>
         <p className="text-sm text-muted-foreground">اسحب على الرسم البياني للتكبير على مدى.</p>

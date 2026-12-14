@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/toolt
 export default function TooltipLongTextExample() {
   return (
     <Tooltip>
-      <TooltipTrigger render={<Button variant="outline" />}>حصة التخزين</TooltipTrigger>
+      <TooltipTrigger render={<Button variant="secondary" />}>حصة التخزين</TooltipTrigger>
       <TooltipContent>
         تتضمن خطتك 15 غيغابايت يتشاركها كل ملف تحتفظ به وكل ملف في سلة المحذوفات. وتُحذف الملفات في
         السلة بعد 30 يومًا.

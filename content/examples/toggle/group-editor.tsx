@@ -17,7 +17,7 @@ export default function ToggleGroupEditorExample() {
         onValueChange={(value) => outcome(value, "Text formatting")} // @outcome
         multiple
         spacing={0}
-        variant="outline"
+        variant="soft"
         aria-label="Text formatting"
       >
         <ToggleGroupItem value="bold" aria-label="Bold">
@@ -33,7 +33,7 @@ export default function ToggleGroupEditorExample() {
       <Separator orientation="vertical" className="h-6" />
       <Toggle
         onPressedChange={(value) => outcome(value, "Link")} // @outcome
-        variant="outline"
+        variant="soft"
         aria-label="Link"
       >
         <Icon icon={LinkIcon} />

@@ -140,7 +140,7 @@ export default function DashboardScene({ c }: { c: C }) {
               </Badge>
             </Button>
             <Button
-              variant="outline"
+              variant="secondary"
               onClick={() => toast(c.exportTitle, { description: c.exportText })}
             >
               <Icon icon={DownloadIcon} />
@@ -278,7 +278,7 @@ export default function DashboardScene({ c }: { c: C }) {
                   <EmptyStateTitle>{o.empty.title}</EmptyStateTitle>
                   <EmptyStateDescription>{o.empty.text}</EmptyStateDescription>
                   <EmptyStateActions>
-                    <EmptyStateAction variant="outline" onClick={clear}>
+                    <EmptyStateAction variant="secondary" onClick={clear}>
                       {o.empty.action}
                     </EmptyStateAction>
                   </EmptyStateActions>
@@ -389,7 +389,7 @@ export default function DashboardScene({ c }: { c: C }) {
                     onPageChange={setPage}
                     steps="both"
                     compact="narrow"
-                    variant="outline"
+                    variant="secondary"
                   />
                 </div>
               ) : null}

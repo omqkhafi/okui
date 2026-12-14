@@ -43,7 +43,7 @@ import {
 } from "@/components/okui/dialog";
 
 <Dialog>
-  <DialogTrigger render={<Button variant="outline" />}>Edit profile</DialogTrigger>
+  <DialogTrigger render={<Button variant="secondary" />}>Edit profile</DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Edit profile</DialogTitle>
@@ -276,7 +276,7 @@ import {
 
 ## أشكال الأسطح {/* #presets */}
 
-اللوحة تتبع `--ok-radius-surface-lg`، فيغيّرها `data-ok-shape` على الصفحة أو على حاوية مع البطاقات: مربعة تحت `sharp`، و`radius-lg` مضروبًا في ١٫٥ تحت `rounded`، وثلاثة أمثاله تحت `pill`. والورقة السفلية تحتفظ بزاويتيها العلويتين فقط.
+اللوحة تتبع `--ok-radius-surface-lg`، فيغيّرها `data-ok-shape` على الصفحة أو على حاوية مع البطاقات: مربعة تحت `sharp`، و`radius-lg` مضروبًا في ١٫٥ تحت `rounded` بحدّ 1.5rem. والورقة السفلية تحتفظ بزاويتيها العلويتين فقط.
 
 <ComponentPreview name="dialog/presets" />
 
@@ -312,7 +312,7 @@ import {
 
 ### كيف أجعل المُشغِّل يبدو زرًا؟ {/* #faq-3 */}
 
-مرر زرًا إلى render في المُشغِّل، مثل render بزر من النوع outline. يحتفظ المُشغِّل بسلوكه ويأخذ أصناف الزر. والأمر نفسه لجزء الإغلاق.
+مرر زرًا إلى render في المُشغِّل، مثل render بزر من النوع secondary. يحتفظ المُشغِّل بسلوكه ويأخذ أصناف الزر. والأمر نفسه لجزء الإغلاق.
 
 ### كيف أمنعه من الإغلاق ما دام هناك عمل غير محفوظ؟ {/* #faq-4 */}
 

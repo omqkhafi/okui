@@ -20,7 +20,7 @@ export default function DialogFocusExample() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
       <Dialog>
-        <DialogTrigger render={<Button variant="outline" />}>دعوة زميل</DialogTrigger>
+        <DialogTrigger render={<Button variant="secondary" />}>دعوة زميل</DialogTrigger>
         <DialogContent initialFocus="#invite-email" finalFocus={() => next.current}>
           <DialogHeader>
             <DialogTitle>دعوة زميل</DialogTitle>

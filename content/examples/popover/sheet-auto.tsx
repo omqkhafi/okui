@@ -17,7 +17,7 @@ import {
 export default function PopoverSheetAutoExample() {
   return (
     <Popover presentation="auto">
-      <PopoverTrigger render={<Button variant="outline" />}>Filters</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>Filters</PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>Filters</PopoverTitle>

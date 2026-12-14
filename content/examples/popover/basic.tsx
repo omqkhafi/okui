@@ -15,7 +15,7 @@ import {
 export default function PopoverBasicExample() {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline" />}>Share</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>Share</PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>Share this document</PopoverTitle>
@@ -26,7 +26,7 @@ export default function PopoverBasicExample() {
           <Input readOnly fullWidth dir="ltr" defaultValue="acme.app/d/q3-roadmap" />
         </Field>
         <PopoverFooter>
-          <PopoverClose render={<Button variant="outline" size="sm" />}>Cancel</PopoverClose>
+          <PopoverClose render={<Button variant="secondary" size="sm" />}>Cancel</PopoverClose>
           <PopoverClose render={<Button size="sm" />}>Copy link</PopoverClose>
         </PopoverFooter>
       </PopoverContent>

@@ -279,7 +279,7 @@ function PanelSpecimen({ t, lab }: { t: MicroPageText; lab: Lab }) {
               <Part lab={lab} index={2}>
                 <Button
                   ref={close}
-                  variant="outline"
+                  variant="secondary"
                   size="sm"
                   onClick={() => {
                     setOpen(false);

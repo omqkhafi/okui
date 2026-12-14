@@ -20,7 +20,7 @@ export default function CardProfileExample() {
         <CardTitle>نورة العتيبي</CardTitle>
         <CardDescription>مهندسة برمجيات</CardDescription>
         <CardAction className="col-start-3 row-span-2 row-start-1 self-center">
-          <Button size="sm" variant="outline">
+          <Button size="sm" variant="secondary">
             متابعة
           </Button>
         </CardAction>

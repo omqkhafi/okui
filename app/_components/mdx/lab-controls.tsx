@@ -60,7 +60,7 @@ export function LabControls({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         aria-pressed={lab.slow}
         onClick={() => lab.setSlow((now) => !now)}
@@ -68,7 +68,7 @@ export function LabControls({
         {text.slow}
       </Button>
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         aria-pressed={lab.reduced}
         onClick={() => lab.setReduced((now) => !now)}

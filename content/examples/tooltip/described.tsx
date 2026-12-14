@@ -8,7 +8,7 @@ import { TrashIcon } from "@/lib/okui/icons/trash";
 export default function TooltipDescribedExample() {
   return (
     <Tooltip>
-      <TooltipTrigger render={<Button variant="outline" />}>
+      <TooltipTrigger render={<Button variant="secondary" />}>
         <Icon icon={TrashIcon} data-icon="inline-start" />
         Delete
       </TooltipTrigger>

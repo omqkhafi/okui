@@ -8,7 +8,7 @@ import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@/compo
 export default function MenuLinksExample() {
   return (
     <Menu>
-      <MenuTrigger render={<Button variant="outline" />}>Resources</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>Resources</MenuTrigger>
       <MenuContent>
         <MenuItem render={<a href="#docs" />}>Documentation</MenuItem>
         <MenuItem render={<a href="#changelog" />}>Changelog</MenuItem>

@@ -11,7 +11,7 @@ export default function ToastDestructiveExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast.warning("Delete 3 files?", {
             description: "They will be removed for everyone on your team.",

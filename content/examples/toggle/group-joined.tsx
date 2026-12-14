@@ -12,7 +12,7 @@ export default function ToggleGroupJoinedExample() {
       <ToggleGroup
         onValueChange={(value) => outcome(value, "Range")} // @outcome
         aria-label="Range"
-        variant="outline"
+        variant="soft"
         spacing={0}
         defaultValue={["week"]}
       >

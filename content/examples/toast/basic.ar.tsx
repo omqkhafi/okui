@@ -11,7 +11,7 @@ export default function ToastBasicExample() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast("تم إنشاء الحدث", {
             description: "الجمعة ١٢ يونيو الساعة ١٠:٠٠ صباحًا",

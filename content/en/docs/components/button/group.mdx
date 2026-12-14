@@ -37,11 +37,80 @@ import {
 } from "@/components/okui/button";
 
 <ButtonGroup aria-label="Range">
-  <Button variant="outline">Day</Button>
-  <Button variant="outline">Week</Button>
-  <Button variant="outline">Month</Button>
+  <Button variant="secondary">Day</Button>
+  <Button variant="secondary">Week</Button>
+  <Button variant="secondary">Month</Button>
 </ButtonGroup>;
 ```
+
+## Patterns {/* #patterns */}
+
+### Split button {/* #group-split */}
+
+The main action, and a second button for the other ways to do it. A separator marks the seam between two buttons of the same fill.
+
+<ComponentPreview name="button/group-split" />
+
+### Quantity stepper {/* #group-stepper */}
+
+Two icon buttons around a value. The value is a `ButtonGroupText`, which is a live region here, so a screen reader hears each change. A button at its limit is disabled.
+
+<ComponentPreview name="button/group-stepper" />
+
+### Pagination {/* #group-pagination */}
+
+Page numbers and arrows in one control. The current page is marked with `aria-current="page"` and a different fill, not with the fill alone.
+
+<ComponentPreview name="button/group-pagination" />
+
+### Search field {/* #group-input */}
+
+The input is [Input](/docs/components/input), a separate item. It joins the group by its `data-slot`, and both items keep their own heights, so they sit level.
+
+<ComponentPreview name="button/group-input" />
+
+## Sizes {/* #sizes */}
+
+Size is a property of each button, not of the group, so a group takes whatever sizes its buttons have. `fullWidth` fills the container, and the parts of a row share it.
+
+<ComponentPreview name="button/group-sizes" />
+
+## Vertical {/* #direction */}
+
+A group runs along the line by default. `orientation="vertical"` stacks it, which suits a zoom control. Each icon button still needs its own `aria-label`.
+
+<ComponentPreview name="button/group-vertical" />
+
+## Parts {/* #parts */}
+
+A group holds more than buttons: a separator, text, another group or an input joins it by the same `[data-slot]` rule. Use `ButtonGroupSeparator` where two buttons share a fill and would blur into one, as in the split button.
+
+### Text {/* #group-text */}
+
+`ButtonGroupText` is a muted box for static text, such as the label of the control beside it. Its `render` prop turns it into a `label`.
+
+<ComponentPreview name="button/group-text" />
+
+### Nested groups {/* #group-nested */}
+
+A group inside a group keeps its own edges and its own name, and the outer group spaces them.
+
+<ComponentPreview name="button/group-nested" />
+
+## Accessibility {/* #accessibility */}
+
+- A group is a `div` with `role="group"`, so it needs `aria-label` or `aria-labelledby`. A missing one logs a warning in development.
+- Name the group by what it holds, such as "Range" or "Pagination", so a screen reader announces the context when focus enters it.
+- Tab moves between the buttons in the group, in the order of the markup.
+- A separator is a `div` with `role="separator"` and `aria-orientation`.
+- Every button inside keeps its own name, state and focus ring. An icon-only button in a group still needs `aria-label`.
+- Do not mark the current choice by fill alone. Add `aria-current` or `aria-pressed`.
+
+## RTL {/* #rtl */}
+
+- In a group, the first button's rounded corners and the joined borders are logical, so the whole group mirrors with no extra code.
+- A horizontal group reads in the page direction: its first button is at the right in right-to-left.
+- Directional icons, such as the arrows of a pager, mirror on their own, so "Previous" still points back.
 
 ## API reference {/* #api */}
 
@@ -82,98 +151,7 @@ A `div` with `role="separator"`. It depends on no other component.
 
 </PropsTable>
 
-A bordered, muted box for static text inside a group.
-
-## Direction {/* #direction */}
-
-A group runs along the line by default. `orientation="vertical"` stacks it.
-
-### Horizontal {/* #group-horizontal */}
-
-<ComponentPreview name="button/group-horizontal" />
-
-### Vertical {/* #group-vertical */}
-
-Icon buttons stack well, as in a zoom control. Each one still needs its own `aria-label`.
-
-<ComponentPreview name="button/group-vertical" />
-
-## Patterns {/* #patterns */}
-
-### Split button {/* #group-split */}
-
-The main action, and a second button for the other ways to do it. A separator marks the seam between two buttons of the same fill.
-
-<ComponentPreview name="button/group-split" />
-
-### Quantity stepper {/* #group-stepper */}
-
-Two icon buttons around a value. The value is a `ButtonGroupText`, which is a live region here, so a screen reader hears each change. A button at its limit is disabled.
-
-<ComponentPreview name="button/group-stepper" />
-
-### Pagination {/* #group-pagination */}
-
-Page numbers and arrows in one control. The current page is marked with `aria-current="page"` and a different fill, not with the fill alone.
-
-<ComponentPreview name="button/group-pagination" />
-
-### Search field {/* #group-input */}
-
-The input is [Input](/docs/components/input), a separate item. It joins the group by its `data-slot`, and both items keep their own heights, so they sit level.
-
-<ComponentPreview name="button/group-input" />
-
-## Sizes {/* #sizes */}
-
-Size is a property of each button, not of the group, so a group takes whatever sizes its buttons have.
-
-### Small buttons {/* #group-size-sm */}
-
-<ComponentPreview name="button/group-size-sm" group="Width" option="Natural" />
-<ComponentPreview name="button/group-size-sm-full" group="Width" option="Full width" />
-
-### Large buttons {/* #group-size-lg */}
-
-<ComponentPreview name="button/group-size-lg" group="Width" option="Natural" />
-<ComponentPreview name="button/group-size-lg-full" group="Width" option="Full width" />
-
-## Parts {/* #parts */}
-
-A group holds more than buttons: a separator, text, another group or an input joins it by the same `[data-slot]` rule.
-
-### Separator {/* #group-separator */}
-
-`ButtonGroupSeparator` draws a line between two buttons. Use it where two buttons share a fill and would blur into one.
-
-<ComponentPreview name="button/group-separator" />
-
-### Text {/* #group-text */}
-
-`ButtonGroupText` is a bordered, muted box for static text, such as the label of the control beside it. Its `render` prop turns it into a `label`.
-
-<ComponentPreview name="button/group-text" />
-
-### Nested groups {/* #group-nested */}
-
-A group inside a group keeps its own edges and its own name, and the outer group spaces them.
-
-<ComponentPreview name="button/group-nested" />
-
-## Accessibility {/* #accessibility */}
-
-- A group is a `div` with `role="group"`, so it needs `aria-label` or `aria-labelledby`. A missing one logs a warning in development.
-- Name the group by what it holds, such as "Range" or "Pagination", so a screen reader announces the context when focus enters it.
-- Tab moves between the buttons in the group, in the order of the markup.
-- A separator is a `div` with `role="separator"` and `aria-orientation`.
-- Every button inside keeps its own name, state and focus ring. An icon-only button in a group still needs `aria-label`.
-- Do not mark the current choice by fill alone. Add `aria-current` or `aria-pressed`.
-
-## RTL {/* #rtl */}
-
-- In a group, the first button's rounded corners and the joined borders are logical, so the whole group mirrors with no extra code.
-- A horizontal group reads in the page direction: its first button is at the right in right-to-left.
-- Directional icons, such as the arrows of a pager, mirror on their own, so "Previous" still points back.
+A muted box for static text inside a group.
 
 ## FAQ {/* #faq */}
 

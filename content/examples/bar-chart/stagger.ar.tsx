@@ -21,7 +21,7 @@ export default function BarChartStaggerExample() {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="flex justify-center">
-        <Button variant="outline" size="sm" onClick={() => setRun((count) => count + 1)}>
+        <Button variant="secondary" size="sm" onClick={() => setRun((count) => count + 1)}>
           أعد التشغيل
         </Button>
       </div>

@@ -43,7 +43,7 @@ export default function IconContextPaginationExample() {
       </CardContent>
       <CardFooter className="justify-between">
         <Button
-          variant="outline"
+          variant="secondary"
           disabled={page === 0}
           onClick={() => setPage((current) => current - 1)}
         >
@@ -51,7 +51,7 @@ export default function IconContextPaginationExample() {
           السابق
         </Button>
         <Button
-          variant="outline"
+          variant="secondary"
           disabled={page === pages.length - 1}
           onClick={() => setPage((current) => current + 1)}
         >

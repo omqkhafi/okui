@@ -27,7 +27,7 @@ export default function CountdownControllerExample() {
         >
           {label}
         </Button>
-        <Button size="sm" variant="outline" onClick={countdown.reset}>
+        <Button size="sm" variant="secondary" onClick={countdown.reset}>
           إعادة الضبط
         </Button>
       </div>

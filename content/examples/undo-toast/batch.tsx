@@ -31,7 +31,7 @@ export default function UndoToastBatchExample() {
     <div className="flex w-full max-w-md flex-col gap-2">
       {visible.length === 0 ? (
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           className="self-start"
           onClick={() => setThreads(THREADS)}

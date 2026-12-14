@@ -13,11 +13,11 @@ export default function IconInButtonExample() {
         <Icon icon={MailIcon} data-icon="inline-start" />
         Send email
       </Button>
-      <Button variant="outline">
+      <Button variant="secondary">
         Continue
         <Icon icon={ChevronRightIcon} data-icon="inline-end" />
       </Button>
-      <Button size="icon" variant="outline" aria-label="Download">
+      <Button size="icon" variant="secondary" aria-label="Download">
         <Icon icon={DownloadIcon} />
       </Button>
     </div>

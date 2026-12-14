@@ -42,7 +42,7 @@ import {
 } from "@/components/okui/popover";
 
 <Popover>
-  <PopoverTrigger render={<Button variant="outline" />}>Share</PopoverTrigger>
+  <PopoverTrigger render={<Button variant="secondary" />}>Share</PopoverTrigger>
   <PopoverContent>
     <PopoverHeader>
       <PopoverTitle>Share this document</PopoverTitle>
@@ -362,7 +362,7 @@ import {
 
 ## أشكال الأسطح {/* #presets */}
 
-تتبع اللوحة `--ok-radius-surface`، فيغيّرها `data-ok-shape` على الصفحة أو على حاوية مع البطاقات: مربعة تحت `sharp`، و`radius-lg` تحت `rounded`، و`radius-2xl` تحت `pill`. والسهم مربع بالحدّ نفسه، فيتبع اللوحة في كل شكل.
+تتبع اللوحة `--ok-radius-surface`، فيغيّرها `data-ok-shape` على الصفحة أو على حاوية مع البطاقات: مربعة تحت `sharp`، و`radius-lg` تحت `rounded` بحدّ 1rem. والسهم مربع بالحدّ نفسه، فيتبع اللوحة في كل شكل.
 
 <ComponentPreview name="popover/presets" />
 
@@ -408,7 +408,7 @@ import {
 
 ### كيف أجعل المُشغِّل يبدو زرًا؟ {/* #faq-2 */}
 
-مرّر زرًا إلى render على المُشغِّل، مثلًا الزر بالمتغير outline. يحتفظ المُشغِّل بسلوكه ويأخذ أصناف الزر. وكذلك جزء الإغلاق.
+مرّر زرًا إلى render على المُشغِّل، مثلًا الزر بالمتغير secondary. يحتفظ المُشغِّل بسلوكه ويأخذ أصناف الزر. وكذلك جزء الإغلاق.
 
 ### كيف أمنعها من الإغلاق ما دام هناك عمل غير محفوظ؟ {/* #faq-3 */}
 

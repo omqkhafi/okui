@@ -8,7 +8,7 @@ export default function ToggleGroupVerticalExample() {
     <ToggleGroup
       onValueChange={outcome} // @outcome
       orientation="vertical"
-      variant="outline"
+      variant="soft"
       spacing={0}
       aria-label="Sort by"
       defaultValue={["recent"]}

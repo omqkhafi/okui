@@ -16,7 +16,7 @@ export default function EmptyStateSizesExample() {
           actions={
             <>
               <EmptyStateAction>Create item</EmptyStateAction>
-              <EmptyStateAction variant="outline">Import</EmptyStateAction>
+              <EmptyStateAction variant="secondary">Import</EmptyStateAction>
             </>
           }
         />

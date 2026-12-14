@@ -19,7 +19,7 @@ export default function DialogAsyncActionExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <Dialog alert>
-      <DialogTrigger render={<Button variant="outline" />}>Archive project</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>Archive project</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Archive this project?</DialogTitle>

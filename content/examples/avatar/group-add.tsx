@@ -26,7 +26,7 @@ export default function AvatarGroupAddExample() {
       </AvatarGroup>
       <div className="flex gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           disabled={count >= people.length}
           onClick={() => setCount((value) => value + 1)}

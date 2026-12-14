@@ -9,7 +9,7 @@ export default function ToggleGroupFullWidthExample() {
       <ToggleGroup
         onValueChange={outcome} // @outcome
         fullWidth
-        variant="outline"
+        variant="soft"
         spacing={0}
         aria-label="الفوترة"
         defaultValue={["yearly"]}

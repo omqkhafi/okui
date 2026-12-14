@@ -14,10 +14,14 @@ export default function FoundationMotionReducedExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" aria-pressed={reduced} onClick={() => setReduced((now) => !now)}>
+        <Button
+          variant="secondary"
+          aria-pressed={reduced}
+          onClick={() => setReduced((now) => !now)}
+        >
           Reduce motion
         </Button>
-        <Button variant="outline" aria-expanded={open} onClick={() => setOpen((now) => !now)}>
+        <Button variant="secondary" aria-expanded={open} onClick={() => setOpen((now) => !now)}>
           {open ? "Hide" : "Show"}
         </Button>
       </div>

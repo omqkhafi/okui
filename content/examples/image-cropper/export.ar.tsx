@@ -30,7 +30,7 @@ export default function ImageCropperExportExample() {
         <span>النوع</span>
         <ToggleGroup
           aria-label="النوع"
-          variant="outline"
+          variant="soft"
           size="sm"
           deselectable={false}
           value={[type]}
@@ -43,7 +43,7 @@ export default function ImageCropperExportExample() {
         <span>العرض</span>
         <ToggleGroup
           aria-label="العرض"
-          variant="outline"
+          variant="soft"
           size="sm"
           deselectable={false}
           value={[width]}

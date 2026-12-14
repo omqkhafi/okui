@@ -11,7 +11,7 @@ export default function ToolbarFullWidthExample() {
       <ToolbarButton>Edit</ToolbarButton>
       <ToolbarButton>View</ToolbarButton>
       <ToolbarSeparator className="ms-auto" />
-      <ToolbarButton variant="outline">Preview</ToolbarButton>
+      <ToolbarButton variant="secondary">Preview</ToolbarButton>
       <ToolbarButton
         variant="default"
         onClick={() => outcome("published", "Action")} // @outcome

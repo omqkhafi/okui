@@ -20,7 +20,7 @@ export default function PopoverScrollExample() {
   return (
     <div className="flex flex-wrap justify-center gap-3">
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Teams</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Teams</PopoverTrigger>
         <PopoverContent className="max-h-[min(14rem,var(--available-height))]">
           <PopoverTitle>Teams</PopoverTitle>
           <ul className="flex flex-col gap-1 text-sm">
@@ -31,7 +31,7 @@ export default function PopoverScrollExample() {
         </PopoverContent>
       </Popover>
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>With an arrow</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>With an arrow</PopoverTrigger>
         <PopoverContent arrow>
           <PopoverTitle>Teams</PopoverTitle>
           <ul className="flex max-h-40 flex-col gap-1 overflow-auto text-sm">

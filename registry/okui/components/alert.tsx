@@ -388,11 +388,11 @@ function AlertActions({
 type AlertActionProps = ButtonProps;
 
 /**
- * A Button for an alert: small, and outlined so it reads on a wash, an edge and a fill alike.
+ * A Button for an alert: small, and `secondary`, a flat fill, unless it is told otherwise.
  * A link is `render={<a href="…" />}`. It is a Button in everything else, so a destructive action
  * carries `data-agent-confirm`, and every Button prop and variant works.
  */
-function AlertAction({ variant = "outline", size = "sm", ...props }: AlertActionProps) {
+function AlertAction({ variant = "secondary", size = "sm", ...props }: AlertActionProps) {
   return <Button variant={variant} size={size} {...props} />;
 }
 

@@ -5,7 +5,7 @@ import { DURATION, DURATION_MS, EASE_OUT } from "@/lib/okui/motion";
  * The parts of a morph that need no React: the springs a surface changes size on, what a face does
  * as it arrives and as it leaves, the order the parts move in, and the arithmetic of a FLIP. They
  * are plain functions so a test can check them without a browser, and `useMorph` and the components
- * that morph (Confirm Morph, Expanding Button, Expanding Search) read them instead of keeping
+ * that morph (Confirm Button, Expanding Button, Expanding Search) read them instead of keeping
  * numbers of their own.
  *
  * A morph is one element that changes shape. Three things make it read that way:

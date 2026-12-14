@@ -46,7 +46,7 @@ describe("TriggerMenu on the server (the real UI SDK)", () => {
     const field = /<textarea[^>]*>/.exec(html)![0];
     expect(attr(field, "aria-label")).toBe("Message");
     expect(field).not.toContain("aria-expanded");
-    expect(field).toContain('data-variant="outline"');
+    expect(field).toContain('data-variant="soft"');
     expect(classesOf(field)).toContain("rounded-(--ok-radius-control)");
     expect(classesOf(field)).toContain("w-80");
     expect(field).toContain('dir="auto"');

@@ -102,7 +102,7 @@ export function Fixtures() {
         ) : null}
         <Button
           data-testid="mount-again"
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={() => setAgain(true)}
         >
@@ -181,7 +181,7 @@ export function Fixtures() {
           </AvatarGroup>
           <Button
             data-testid="add"
-            variant="outline"
+            variant="secondary"
             size="sm"
             onClick={() => setShown((n) => Math.min(n + 1, PEOPLE.length))}
           >

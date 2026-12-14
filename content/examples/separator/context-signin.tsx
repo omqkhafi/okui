@@ -16,7 +16,7 @@ export default function SeparatorContextSigninExample() {
         <CardDescription>Sign in to see your projects.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
-        <Button variant="outline" fullWidth>
+        <Button variant="secondary" fullWidth>
           Continue with a passkey
         </Button>
         <Separator label="or sign in with email" />

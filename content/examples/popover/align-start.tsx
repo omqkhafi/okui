@@ -12,7 +12,7 @@ export default function PopoverAlignStartExample() {
   return (
     <div className="flex justify-center px-6 py-4">
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Align start</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Align start</PopoverTrigger>
         <PopoverContent align="start">
           <PopoverHeader>
             <PopoverTitle>Delivery window</PopoverTitle>

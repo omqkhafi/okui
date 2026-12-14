@@ -789,10 +789,9 @@ test.describe("a joined group", () => {
       expect([...start(b), ...end(b)]).toEqual([0, 0, 0, 0]);
       expect(start(c)).toEqual([0, 0]);
       expect(end(c).every((v) => v > 4)).toBe(true);
-      // One edge between neighbors: only the first item has a border at the start.
+      // Flat: no item draws a border.
       const edge = dir === "ltr" ? "borderLeft" : "borderRight";
-      expect([a[edge], b[edge], c[edge]]).toEqual([1, 0, 0]);
-      expect(a.borderTop).toBe(1);
+      expect([a[edge], b[edge], c[edge], a.borderTop]).toEqual([0, 0, 0, 0]);
       // The items touch, and run in the direction of the page.
       const boxes = await Promise.all([0, 1, 2].map((i) => rect(items(page, "joined").nth(i))));
       if (dir === "ltr") {
@@ -824,7 +823,7 @@ test.describe("a joined group", () => {
     expect([a.bottomLeft, a.bottomRight]).toEqual([0, 0]);
     expect([b.topLeft, b.topRight, b.bottomLeft, b.bottomRight]).toEqual([0, 0, 0, 0]);
     expect([c.bottomLeft, c.bottomRight].every((v) => v > 4)).toBe(true);
-    expect([a.borderTop, b.borderTop, c.borderTop]).toEqual([1, 0, 0]);
+    expect([a.borderTop, b.borderTop, c.borderTop]).toEqual([0, 0, 0]);
     const plain = await bar(page, "joined-plain");
     expect(plain[1]!.topLeft + plain[1]!.topRight).toBe(0);
   });
@@ -1004,7 +1003,7 @@ for (const theme of ["light", "dark"] as const) {
       }
     });
 
-    test("the toggle keeps its text, fill, edge and ring in every state", async ({ page }) => {
+    test("the toggle keeps its text and ring in every state", async ({ page }) => {
       await fixtures(page, "ltr", theme);
       const page_ = await pageColor(page);
       const results: Record<string, number> = {};
@@ -1015,26 +1014,13 @@ for (const theme of ["light", "dark"] as const) {
         const fill = await painted(page, control, (await rect(control)).width / 2, 4);
         return contrast(over(await text(control), fill), fill);
       };
-      const edgeAgainstPage = async (control: Locator) => {
-        const color = await control.evaluate((el) => getComputedStyle(el).borderTopColor);
-        return contrast(over(await toRgba(page, color), page_), page_);
-      };
-
       const plain = page.getByRole("button", { name: "Pin", exact: true });
-      const outline = page.getByRole("button", { name: "Outline", exact: true });
+      const soft = page.getByRole("button", { name: "Soft", exact: true });
       const list = items(page, "view").nth(0);
       results["text, off"] = await labelAgainstFill(plain);
-      results["text, outline, off"] = await labelAgainstFill(outline);
-      results["outline edge"] = await edgeAgainstPage(outline);
-      // Pressed: the fill, its text, and the edge that comes with it.
+      results["text, soft, off"] = await labelAgainstFill(soft);
+      // Pressed: the fill and its text.
       results["text, pressed"] = await labelAgainstFill(list);
-      const ring = async (control: Locator) => {
-        // The inset ring is a box shadow: read its color, which is the strong edge.
-        const shadow = await control.evaluate((el) => getComputedStyle(el).boxShadow);
-        const color = /(oklab|oklch|rgb|lab|color)\([^)]*\)/.exec(shadow)?.[0] ?? "";
-        return contrast(over(await toRgba(page, color), page_), page_);
-      };
-      results["pressed edge against the page"] = await ring(list);
       // Hover, off and pressed.
       await plain.hover();
       await page.waitForTimeout(300);

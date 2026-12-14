@@ -7,27 +7,27 @@ export default function ToggleStatesExample() {
     <div className="flex flex-wrap items-center gap-3">
       <Toggle
         onPressedChange={(value) => outcome(value, "toggle")} // @outcome
-        variant="outline"
+        variant="soft"
       >
         متوقف
       </Toggle>
       <Toggle
         onPressedChange={(value) => outcome(value, "toggle 2")} // @outcome
-        variant="outline"
+        variant="soft"
         defaultPressed
       >
         مضغوط
       </Toggle>
       <Toggle
         onPressedChange={(value) => outcome(value, "toggle 3")} // @outcome
-        variant="outline"
+        variant="soft"
         disabled
       >
         معطّل
       </Toggle>
       <Toggle
         onPressedChange={(value) => outcome(value, "toggle 4")} // @outcome
-        variant="outline"
+        variant="soft"
         disabled
         defaultPressed
       >

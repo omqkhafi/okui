@@ -10,7 +10,7 @@ export default function BadgeOverlayExample() {
   return (
     <div className="flex flex-wrap items-center gap-8">
       <BadgeAnchor>
-        <Button variant="outline" size="icon" aria-label="Inbox, 5 unread">
+        <Button variant="secondary" size="icon" aria-label="Inbox, 5 unread">
           <Icon icon={BellIcon} />
         </Button>
         <BadgeOverlay>
@@ -18,7 +18,7 @@ export default function BadgeOverlayExample() {
         </BadgeOverlay>
       </BadgeAnchor>
       <BadgeAnchor>
-        <Button variant="outline" size="icon" aria-label="Inbox, 120 unread">
+        <Button variant="secondary" size="icon" aria-label="Inbox, 120 unread">
           <Icon icon={BellIcon} />
         </Button>
         <BadgeOverlay placement="top-start">
@@ -26,7 +26,7 @@ export default function BadgeOverlayExample() {
         </BadgeOverlay>
       </BadgeAnchor>
       <BadgeAnchor>
-        <Button variant="outline" size="icon" aria-label="Inbox, online">
+        <Button variant="secondary" size="icon" aria-label="Inbox, online">
           <Icon icon={BellIcon} />
         </Button>
         <BadgeOverlay placement="bottom-end">
@@ -34,7 +34,7 @@ export default function BadgeOverlayExample() {
         </BadgeOverlay>
       </BadgeAnchor>
       <BadgeAnchor>
-        <Button variant="outline" size="icon" aria-label="Inbox">
+        <Button variant="secondary" size="icon" aria-label="Inbox">
           <Icon icon={BellIcon} />
         </Button>
         <BadgeOverlay>

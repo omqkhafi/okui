@@ -166,7 +166,7 @@ type DatePickerProps = {
   pageBy?: "month" | "page";
   /** Height from the control tokens, level with an Input and a Button. */
   size?: FieldSize;
-  /** How the field looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** How the field looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: DateFieldVariant;
   /** Shows the soft focus halo around the field while a part has the focus. Off by default, as on an `Input`. */
   focusRing?: boolean;

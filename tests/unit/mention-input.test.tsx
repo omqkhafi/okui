@@ -121,7 +121,7 @@ describe("MentionInput on the server (the real UI SDK)", () => {
     const editor = editorOf(server(field()));
     expect(attr(editor, "aria-label")).toBe("Comment");
     expect(attr(editor, "dir")).toBe("auto");
-    expect(attr(editor, "data-variant")).toBe("outline");
+    expect(attr(editor, "data-variant")).toBe("soft");
     expect(attr(editor, "aria-multiline")).toBe("true");
     expect(editor).toContain('contentEditable="true"');
     expect(classesOf(editor)).toContain("rounded-(--ok-radius-control)");

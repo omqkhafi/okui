@@ -16,7 +16,7 @@ export default function FloatMotionExample() {
       <div className="flex flex-wrap items-center gap-3 p-4">
         <ToggleGroup
           size="sm"
-          variant="outline"
+          variant="soft"
           aria-label="الحركة"
           value={[motion]}
           deselectable={false}
@@ -26,7 +26,7 @@ export default function FloatMotionExample() {
           <ToggleGroupItem value="fade">تلاشٍ</ToggleGroupItem>
           <ToggleGroupItem value="none">بلا</ToggleGroupItem>
         </ToggleGroup>
-        <Button size="sm" variant="outline" onClick={() => setVisible((value) => !value)}>
+        <Button size="sm" variant="secondary" onClick={() => setVisible((value) => !value)}>
           {visible ? "إخفاء" : "إظهار"}
         </Button>
       </div>

@@ -11,7 +11,7 @@ import { useOutcome } from "@/docs/outcome"; // @outcome
 const brands = [
   { name: "Studio", shape: "sharp", style: {} },
   { name: "Market", shape: "rounded", style: { "--ok-radius": "0.75rem" } },
-  { name: "Play", shape: "pill", style: { "--ok-radius": "1rem" } },
+  { name: "Play", shape: "rounded", style: { "--ok-radius": "1.5rem" } },
 ] as const;
 
 export default function FoundationContextBrandExample() {

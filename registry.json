@@ -12,7 +12,7 @@
       "description": "Prepares a project for OKUI: the registry, the Foundation tokens, the neutral theme and the default look.",
       "meta": {
         "license": "Apache-2.0",
-        "preset": "10003k"
+        "preset": "1000f8"
       },
       "registryDependencies": ["@okui/utils", "@okui/foundation", "@okui/theme-neutral"],
       "config": {
@@ -30,16 +30,16 @@
           "--ok-icon-rounded": "inline",
           "--ok-icon-sharp": "none",
           "--ok-radius-control": "var(--ok-radius)",
-          "--ok-radius-surface": "var(--ok-radius)",
+          "--ok-radius-surface": "min(var(--ok-radius), 1rem)",
           "--ok-radius-badge": "calc(var(--ok-radius) / 2)",
           "--ok-radius-avatar": "var(--ok-radius)",
-          "--ok-radius-check": "calc(var(--ok-radius) / 3)",
-          "--ok-radius-control-xs": "calc(var(--ok-radius) * 0.75)",
-          "--ok-radius-control-sm": "calc(var(--ok-radius) * 0.875)",
-          "--ok-radius-control-lg": "calc(var(--ok-radius) * 1.25)",
-          "--ok-radius-control-xl": "calc(var(--ok-radius) * 1.5)",
-          "--ok-radius-control-2xl": "calc(var(--ok-radius) * 1.75)",
-          "--ok-radius-surface-lg": "calc(var(--ok-radius) * 1.5)"
+          "--ok-radius-check": "min(calc(var(--ok-radius) / 3), 0.375rem)",
+          "--ok-radius-control-xs": "var(--ok-radius-control)",
+          "--ok-radius-control-sm": "var(--ok-radius-control)",
+          "--ok-radius-control-lg": "var(--ok-radius-control)",
+          "--ok-radius-control-xl": "var(--ok-radius-control)",
+          "--ok-radius-control-2xl": "var(--ok-radius-control)",
+          "--ok-radius-surface-lg": "min(calc(var(--ok-radius) * 1.5), 1.5rem)"
         }
       },
       "docs": "OKUI is set up. One edit to your root layout is left, because a command does not edit your layout.\nAdd this import to it (use your own alias prefix if it is not @/):\n\n  import { MessagesProvider } from \"@/hooks/okui/use-messages\";\n\nand make the <html> and <body> of the layout read:\n\n  <html lang=\"en\" dir=\"ltr\">\n    <body>\n      <MessagesProvider lang=\"en\">{children}</MessagesProvider>\n    </body>\n  </html>\n\nSet lang and dir from the language of your page: lang=\"ar\" dir=\"rtl\" for Arabic.\nThe dark theme applies under a \"dark\" class on <html> or an ancestor: add it when the reader chooses dark.\nDocs: https://ui.omqkhafi.dev/en/docs/installation"
@@ -192,6 +192,7 @@
             "--ok-ring-color": "var(--ring, currentColor)",
             "--ok-icon-stroke": "1.5",
             "--ok-hover-overlay": "color-mix(in oklab, currentColor 8%, transparent)",
+            "--ok-press-overlay": "color-mix(in oklab, currentColor 16%, transparent)",
             "--ok-ripple-opacity": "0.14",
             "--ok-ripple-opacity-destructive": "0.06",
             "--ok-spinner-size": "1rem",
@@ -217,21 +218,23 @@
             "--ok-shadow-k": "1",
             "--ok-lit-glow": "white",
             "--ok-lit-top-a": "30%",
+            "--ok-hover-quiet": "color-mix(in oklab, currentColor 3%, transparent)",
+            "--ok-press-quiet": "color-mix(in oklab, currentColor 10%, transparent)",
             "--ok-lift-a": "60%",
             "--ok-dark": "0",
             "--ok-radius": "var(--radius-lg, 0.5rem)",
             "--ok-radius-full": "9999px",
             "--ok-radius-control": "var(--ok-radius)",
-            "--ok-radius-surface": "var(--ok-radius)",
+            "--ok-radius-surface": "min(var(--ok-radius), 1rem)",
             "--ok-radius-badge": "var(--ok-radius-full)",
             "--ok-radius-avatar": "var(--ok-radius-full)",
-            "--ok-radius-check": "calc(var(--ok-radius) / 3)",
-            "--ok-radius-control-xs": "calc(var(--ok-radius) * 0.75)",
-            "--ok-radius-control-sm": "calc(var(--ok-radius) * 0.875)",
-            "--ok-radius-control-lg": "calc(var(--ok-radius) * 1.25)",
-            "--ok-radius-control-xl": "calc(var(--ok-radius) * 1.5)",
-            "--ok-radius-control-2xl": "calc(var(--ok-radius) * 1.75)",
-            "--ok-radius-surface-lg": "calc(var(--ok-radius) * 1.5)",
+            "--ok-radius-check": "min(calc(var(--ok-radius) / 3), 0.375rem)",
+            "--ok-radius-control-xs": "var(--ok-radius-control)",
+            "--ok-radius-control-sm": "var(--ok-radius-control)",
+            "--ok-radius-control-lg": "var(--ok-radius-control)",
+            "--ok-radius-control-xl": "var(--ok-radius-control)",
+            "--ok-radius-control-2xl": "var(--ok-radius-control)",
+            "--ok-radius-surface-lg": "min(calc(var(--ok-radius) * 1.5), 1.5rem)",
             "--ok-font-sans": "\"Estedad\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans Arabic\", sans-serif",
             "--ok-font-heading": "var(--ok-font-sans)",
             "--ok-leading-ar": "1.75"
@@ -242,6 +245,8 @@
             "--ok-shadow-k": "2.4",
             "--ok-lit-glow": "var(--foreground, white)",
             "--ok-lit-top-a": "16%",
+            "--ok-hover-quiet": "color-mix(in oklab, currentColor 8%, transparent)",
+            "--ok-press-quiet": "color-mix(in oklab, currentColor 4%, transparent)",
             "--ok-lift-a": "7%",
             "--ok-dark": "1"
           },
@@ -256,6 +261,8 @@
             "--ok-shadow-k": "1",
             "--ok-lit-glow": "white",
             "--ok-lit-top-a": "30%",
+            "--ok-hover-quiet": "color-mix(in oklab, currentColor 3%, transparent)",
+            "--ok-press-quiet": "color-mix(in oklab, currentColor 10%, transparent)",
             "--ok-lift-a": "60%",
             "--ok-dark": "0"
           },
@@ -272,6 +279,9 @@
             "--ok-shadow-pressed": "0 1px 1px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent), 0 0 0 0 transparent, 0 0 0 0 transparent, inset 0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent)",
             "--ok-lit": "inset 0 1px 1px -0.5px color-mix(in oklab, var(--ok-lit-glow) var(--ok-lit-top-a), transparent)",
             "--ok-lit-bordered": "inset 0 1px 1px -0.5px color-mix(in oklab, var(--ok-lit-glow) calc(var(--ok-lit-top-a) * 0.6), transparent)"
+          },
+          "[data-ok-pointer]": {
+            "--ok-field-mark": "transparent"
           },
           "[data-ok-shape]": {
             "--ok-icon-rounded": "inline",
@@ -296,31 +306,16 @@
             "--ok-icon-rounded": "inline",
             "--ok-icon-sharp": "none",
             "--ok-radius-control": "var(--ok-radius)",
-            "--ok-radius-surface": "var(--ok-radius)",
+            "--ok-radius-surface": "min(var(--ok-radius), 1rem)",
             "--ok-radius-badge": "calc(var(--ok-radius) / 2)",
             "--ok-radius-avatar": "var(--ok-radius)",
-            "--ok-radius-check": "calc(var(--ok-radius) / 3)",
-            "--ok-radius-control-xs": "calc(var(--ok-radius) * 0.75)",
-            "--ok-radius-control-sm": "calc(var(--ok-radius) * 0.875)",
-            "--ok-radius-control-lg": "calc(var(--ok-radius) * 1.25)",
-            "--ok-radius-control-xl": "calc(var(--ok-radius) * 1.5)",
-            "--ok-radius-control-2xl": "calc(var(--ok-radius) * 1.75)",
-            "--ok-radius-surface-lg": "calc(var(--ok-radius) * 1.5)"
-          },
-          "[data-ok-shape=\"pill\"]": {
-            "--ok-icon-rounded": "inline",
-            "--ok-icon-sharp": "none",
-            "--ok-radius-control": "var(--ok-radius-full)",
-            "--ok-radius-surface": "calc(var(--ok-radius) * 2)",
-            "--ok-radius-badge": "var(--ok-radius-full)",
-            "--ok-radius-avatar": "var(--ok-radius-full)",
-            "--ok-radius-check": "calc(var(--ok-radius) / 2)",
-            "--ok-radius-control-xs": "var(--ok-radius-full)",
-            "--ok-radius-control-sm": "var(--ok-radius-full)",
-            "--ok-radius-control-lg": "var(--ok-radius-full)",
-            "--ok-radius-control-xl": "var(--ok-radius-full)",
-            "--ok-radius-control-2xl": "var(--ok-radius-full)",
-            "--ok-radius-surface-lg": "calc(var(--ok-radius) * 3)"
+            "--ok-radius-check": "min(calc(var(--ok-radius) / 3), 0.375rem)",
+            "--ok-radius-control-xs": "var(--ok-radius-control)",
+            "--ok-radius-control-sm": "var(--ok-radius-control)",
+            "--ok-radius-control-lg": "var(--ok-radius-control)",
+            "--ok-radius-control-xl": "var(--ok-radius-control)",
+            "--ok-radius-control-2xl": "var(--ok-radius-control)",
+            "--ok-radius-surface-lg": "min(calc(var(--ok-radius) * 1.5), 1.5rem)"
           },
           "[data-ok-mirror]": {
             "scale": "var(--ok-dir) 1",
@@ -629,6 +624,9 @@
             "background-image": "linear-gradient(var(--ok-hover-overlay), var(--ok-hover-overlay))"
           }
         },
+        ".ok-hover:active:not(:disabled, [aria-disabled=\"true\"])": {
+          "background-image": "linear-gradient(var(--ok-press-overlay), var(--ok-press-overlay))"
+        },
         "@utility ok-flash": {
           "position": "relative",
           "&::before": {
@@ -899,6 +897,29 @@
           "path": "registry/okui/components/button.tsx",
           "type": "registry:component",
           "target": "components/okui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swap-button",
+      "type": "registry:component",
+      "title": "Swap Button",
+      "description": "A button that steps through states, such as Follow and Following or Send and Sent, waiting for a Promise on the way. Built on Button.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-check"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/swap-button.tsx",
+          "type": "registry:component",
+          "target": "components/okui/swap-button.tsx"
         }
       ]
     },
@@ -1214,9 +1235,9 @@
       ]
     },
     {
-      "name": "confirm-morph",
+      "name": "confirm-button",
       "type": "registry:component",
-      "title": "Confirm Morph",
+      "title": "Confirm Button",
       "description": "A button for a sensitive action that turns into its own question in place, instead of opening a dialog: Cancel and Confirm beside a prompt, with the control growing toward the end of the line (and flipped in right-to-left) on a spring that is a plain swap under reduced motion. It returns on Cancel, Escape, a press outside, the focus leaving, or a timeout with an optional progress bar that waits while the pointer rests on it, a keyboard user holds it, or the tab is hidden; a Confirm that must be held with a fill that shows the time and a keyboard hold on Space or Enter; an async onConfirm with a working face, a result with an optional Undo, an error with Retry and no double submit; controlled open state, a width that can be reserved so nothing beside it moves or stretched to a container, six sizes, the Button looks, a destructive tone that marks the final Confirm for agents, focus that follows the morph, a polite live region with the question in Arabic and English, and text at 4.5:1 in light and dark.",
       "meta": {
         "license": "Apache-2.0"
@@ -1231,14 +1252,14 @@
       ],
       "files": [
         {
-          "path": "registry/okui/components/confirm-morph.tsx",
+          "path": "registry/okui/components/confirm-button.tsx",
           "type": "registry:component",
-          "target": "components/okui/confirm-morph.tsx"
+          "target": "components/okui/confirm-button.tsx"
         },
         {
-          "path": "registry/okui/lib/confirm-morph.ts",
+          "path": "registry/okui/lib/confirm-button.ts",
           "type": "registry:lib",
-          "target": "lib/okui/confirm-morph.ts"
+          "target": "lib/okui/confirm-button.ts"
         },
         {
           "path": "registry/okui/lib/digits.ts",

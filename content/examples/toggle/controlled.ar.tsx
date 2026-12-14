@@ -14,7 +14,7 @@ export default function ToggleControlledExample() {
   return (
     <div className="flex flex-col items-start gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <Toggle variant="outline" pressed={on} onPressedChange={setOn}>
+        <Toggle variant="soft" pressed={on} onPressedChange={setOn}>
           <Icon icon={BellIcon} />
           الإشعارات
         </Toggle>

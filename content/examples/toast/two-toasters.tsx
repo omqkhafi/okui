@@ -13,12 +13,12 @@ export default function ToastTwoToastersExample() {
     <>
       <div className="flex flex-wrap gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           onClick={() => messages("Hollis Grant", { description: "Can you review the draft?" })}
         >
           New message
         </Button>
-        <Button variant="outline" onClick={() => system.info("A new version is available")}>
+        <Button variant="secondary" onClick={() => system.info("A new version is available")}>
           System notice
         </Button>
       </div>

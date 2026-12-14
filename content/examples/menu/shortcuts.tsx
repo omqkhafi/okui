@@ -12,7 +12,7 @@ export default function MenuShortcutsExample() {
     <Menu
       onAction={outcome} // @outcome
     >
-      <MenuTrigger render={<Button variant="outline" />}>File</MenuTrigger>
+      <MenuTrigger render={<Button variant="secondary" />}>File</MenuTrigger>
       <MenuContent>
         <MenuItem value="new-tab" shortcut="mod+t">
           New tab

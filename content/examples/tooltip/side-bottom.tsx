@@ -5,7 +5,7 @@ export default function TooltipSideBottomExample() {
   return (
     <div className="flex justify-center px-24 py-12">
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline" />}>Bottom</TooltipTrigger>
+        <TooltipTrigger render={<Button variant="secondary" />}>Bottom</TooltipTrigger>
         <TooltipContent side="bottom">Add to library</TooltipContent>
       </Tooltip>
     </div>

@@ -16,7 +16,7 @@ export default function PopoverArrowExample() {
   return (
     <div className="flex flex-wrap justify-center gap-3 px-6 py-4">
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" size="icon" aria-label="Help" />}>
+        <PopoverTrigger render={<Button variant="secondary" size="icon" aria-label="Help" />}>
           <Icon icon={HelpCircleIcon} />
         </PopoverTrigger>
         <PopoverContent arrow>
@@ -27,7 +27,7 @@ export default function PopoverArrowExample() {
         </PopoverContent>
       </Popover>
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Arrow at the end</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Arrow at the end</PopoverTrigger>
         <PopoverContent arrow align="start" side="inline-end">
           <PopoverHeader>
             <PopoverTitle>Keyboard shortcuts</PopoverTitle>

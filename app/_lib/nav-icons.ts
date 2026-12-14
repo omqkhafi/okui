@@ -66,7 +66,6 @@ import { ProgressCircleIcon } from "@/lib/okui/icons/progress-circle";
 import { RadarIcon } from "@/lib/okui/icons/radar";
 import { RouteIcon } from "@/lib/okui/icons/route";
 import { SalesFunnelIcon } from "@/lib/okui/icons/sales-funnel";
-import { ShieldCheckIcon } from "@/lib/okui/icons/shield-check";
 import { SignatureIcon } from "@/lib/okui/icons/signature";
 import { SpeedometerIcon } from "@/lib/okui/icons/speedometer";
 import { SplitIcon } from "@/lib/okui/icons/split";
@@ -92,7 +91,6 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   // Actions
   "/docs/components/button": CursorClickIcon,
   "/docs/components/toggle": BookmarkIcon,
-  "/docs/components/confirm-morph": ShieldCheckIcon,
   "/docs/components/toolbar": ToolboxIcon,
   // Form controls
   "/docs/components/label": TagIcon,

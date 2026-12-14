@@ -31,7 +31,7 @@ export default function DrawerSnapControlledExample() {
         setSnapPoint(next);
       }}
     >
-      <DrawerTrigger render={<Button variant="outline" />}>
+      <DrawerTrigger render={<Button variant="secondary" />}>
         Open at {String(snapPoint)}
       </DrawerTrigger>
       <DrawerContent handle="button" className="h-[calc(100dvh-3rem)]">
@@ -44,7 +44,7 @@ export default function DrawerSnapControlledExample() {
             <Button
               key={String(point)}
               size="sm"
-              variant={point === snapPoint ? "default" : "outline"}
+              variant={point === snapPoint ? "default" : "secondary"}
               onClick={() => setSnapPoint(point)}
             >
               {String(point)}

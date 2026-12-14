@@ -10,10 +10,10 @@ export default function PaginationControlledExample() {
     <div className="flex flex-col items-start gap-3">
       <Pagination aria-label="Messages" pageCount={10} page={page} onPageChange={setPage} />
       <div className="flex items-center gap-2">
-        <Button size="sm" variant="outline" onClick={() => setPage(1)}>
+        <Button size="sm" variant="secondary" onClick={() => setPage(1)}>
           Go to the first page
         </Button>
-        <Button size="sm" variant="outline" onClick={() => setPage(10)}>
+        <Button size="sm" variant="secondary" onClick={() => setPage(10)}>
           Go to the last page
         </Button>
         <span className="text-sm text-muted-foreground tabular-nums">Page {page}</span>

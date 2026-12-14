@@ -26,7 +26,7 @@ export default function EmptyStateMorphExample() {
           <Button
             key={state.preset}
             size="sm"
-            variant={preset === state.preset ? "default" : "outline"}
+            variant={preset === state.preset ? "default" : "secondary"}
             aria-pressed={preset === state.preset}
             onClick={() => setPreset(state.preset)}
           >

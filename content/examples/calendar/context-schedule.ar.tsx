@@ -58,7 +58,7 @@ export default function CalendarContextScheduleExample() {
               <Button
                 key={slot}
                 size="sm"
-                variant={time === slot ? "default" : "outline"}
+                variant={time === slot ? "default" : "secondary"}
                 aria-pressed={time === slot}
                 disabled={taken.includes(slot)}
                 onClick={() => {

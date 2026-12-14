@@ -21,7 +21,7 @@ export default function InlineEditOptimisticExample() {
         defaultValue="تطبيق أطلس"
         onSave={(next) => rename(next, fail)}
       />
-      <Button size="sm" variant="outline" aria-pressed={fail} onClick={() => setFail(!fail)}>
+      <Button size="sm" variant="secondary" aria-pressed={fail} onClick={() => setFail(!fail)}>
         {fail ? "الحفظ يفشل" : "الحفظ ينجح"}
       </Button>
     </div>

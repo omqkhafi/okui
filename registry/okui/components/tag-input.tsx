@@ -285,7 +285,7 @@ export type TagInputProps<T extends TagValue = string> = Omit<
   size?: FieldSize;
   /** The field fills the width of its container. It is `20rem` wide otherwise. */
   fullWidth?: boolean;
-  /** How the field looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** How the field looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: TagInputVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;

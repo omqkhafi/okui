@@ -363,7 +363,7 @@ function PopoverFooter({ className, ...props }: React.ComponentProps<"div">) {
 
 /**
  * A button that closes the popover. It is unstyled; `render` takes the element to use, usually a
- * Button: `<PopoverClose render={<Button variant="outline" />}>Cancel</PopoverClose>`.
+ * Button: `<PopoverClose render={<Button variant="secondary" />}>Cancel</PopoverClose>`.
  */
 function PopoverClose(props: React.ComponentProps<typeof PopoverClosePrimitive>) {
   const hover = React.useContext(ModeContext) === "hover";

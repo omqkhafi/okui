@@ -33,7 +33,7 @@ export default function ToastPromiseExample() {
 
   return (
     <>
-      <Button variant="outline" onClick={saveChanges}>
+      <Button variant="secondary" onClick={saveChanges}>
         Save changes
       </Button>
       <Toaster toaster={toast} />

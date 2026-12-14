@@ -59,6 +59,19 @@ const config: NextConfig = {
           { source: `${source}.md`, destination: "/:locale/colors.md", permanent: true },
         ],
       ),
+      // Confirm moved under Button.
+      ...[
+        "/:locale(en|ar)/docs/components/confirm-morph",
+        "/docs/components/confirm-morph",
+      ].flatMap((source) => {
+        const destination = source
+          .replace("confirm-morph", "button/confirm")
+          .replace("(en|ar)", "");
+        return [
+          { source, destination, permanent: true },
+          { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+        ];
+      }),
       {
         source: `/:locale(en|ar)/:section(${sections})/:path*`,
         destination: "/:locale/docs/:section/:path*",

@@ -23,7 +23,7 @@ export default function PopoverInlineExample() {
               <PopoverDescription>تظهر اللوحة داخل صندوق الزاوية، فوق زرها.</PopoverDescription>
             </PopoverHeader>
             <PopoverFooter>
-              <PopoverClose render={<Button variant="outline" size="sm" />}>إغلاق</PopoverClose>
+              <PopoverClose render={<Button variant="secondary" size="sm" />}>إغلاق</PopoverClose>
             </PopoverFooter>
           </PopoverContent>
           <PopoverTrigger render={<Button />}>ملاحظات</PopoverTrigger>

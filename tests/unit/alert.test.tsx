@@ -211,7 +211,7 @@ describe("Alert on the server", () => {
     expect(attr(tag, "data-orientation")).toBe("vertical");
   });
 
-  test("an action is a small outlined Button, and a destructive one asks a person", () => {
+  test("an action is a small secondary Button, and a destructive one asks a person", () => {
     const html = server(
       <Alert>
         <AlertAction>Update</AlertAction>
@@ -219,7 +219,7 @@ describe("Alert on the server", () => {
       </Alert>,
     );
     const buttons = html.match(/<button[^>]*data-slot="button"[^>]*>/g)!;
-    expect(attr(buttons[0]!, "data-variant")).toBe("outline");
+    expect(attr(buttons[0]!, "data-variant")).toBe("secondary");
     expect(attr(buttons[0]!, "data-size")).toBe("sm");
     expect(buttons[0]).not.toContain("data-agent-confirm");
     expect(buttons[1]).toContain(`data-agent-confirm="${en.confirmByPerson}"`);

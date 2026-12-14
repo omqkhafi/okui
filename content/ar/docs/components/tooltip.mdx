@@ -34,7 +34,7 @@ import { Button } from "@/components/okui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 
 <Tooltip>
-  <TooltipTrigger render={<Button variant="outline" />}>Share</TooltipTrigger>
+  <TooltipTrigger render={<Button variant="secondary" />}>Share</TooltipTrigger>
   <TooltipContent>Anyone with the link can view</TooltipContent>
 </Tooltip>;
 ```
@@ -260,7 +260,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/toolt
 
 ## أشكال الأسطح {/* #presets */}
 
-يتبع التلميح `--ok-radius-surface`، فيغيّره `data-ok-shape` على الصفحة أو على حاوية مع البطاقات: مربع تحت `sharp`، و`radius-lg` تحت `rounded`، و`radius-2xl` تحت `pill`. وتحت `pill` يكون التلميح ذو السطر الواحد كبسولة كاملة، مثل الزر الحبّي بجانبه، وللتلميح ذي الثلاثة أسطر زوايا ١٦px. وكلاهما يُقرأ جيدًا، فلا نصف قطر مستقل للتلميح.
+يتبع التلميح `--ok-radius-surface`، فيغيّره `data-ok-shape` على الصفحة أو على حاوية مع البطاقات: مربع تحت `sharp`، و`radius-lg` تحت `rounded` بحدّ 1rem، فلا نصف قطر مستقل للتلميح.
 
 <ComponentPreview name="tooltip/presets" />
 

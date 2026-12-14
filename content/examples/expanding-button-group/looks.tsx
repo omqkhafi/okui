@@ -18,7 +18,7 @@ export default function ExpandingButtonGroupLooksExample() {
   return (
     <div className="flex flex-col items-start gap-3">
       <ExpandingButtonGroup aria-label="Share, filled" variant="secondary" items={ITEMS} />
-      <ExpandingButtonGroup aria-label="Share, outlined" variant="outline" items={ITEMS} />
+      <ExpandingButtonGroup aria-label="Share, outlined" variant="secondary" items={ITEMS} />
       <ExpandingButtonGroup aria-label="Share, flat" variant="ghost" items={ITEMS} />
     </div>
   );

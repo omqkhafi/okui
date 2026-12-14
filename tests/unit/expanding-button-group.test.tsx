@@ -100,7 +100,7 @@ describe("ExpandingButtonGroup", () => {
     expect(render({ size: "sm" })).toContain("size-(--ok-control-sm)");
     expect(render()).toContain("size-(--ok-control-md)");
     expect(render({ size: "lg" })).toContain("size-(--ok-control-lg)");
-    expect(render({ variant: "outline" })).toContain('data-variant="outline"');
+    expect(render({ variant: "ghost" })).toContain('data-variant="ghost"');
   });
 
   test("it has a polite live region for the confirmation", () => {

@@ -108,7 +108,7 @@ type InlineEditProps = Omit<
   as?: HeadingTag;
   /** The height, from `xs` to `2xl`, as on an Input. Default `"default"`. */
   size?: Size;
-  /** The look of the field: `outline` (default), `soft`, or `bare`, as on every text field. */
+  /** The look of the field: `outline`, `soft` (default), or `bare`, as on every text field. */
   variant?: Variant;
   /** Shows the soft focus halo on the field. Off by default, as on every text field. */
   focusRing?: boolean;

@@ -20,7 +20,7 @@ function Brief({ delay, lives, id }: { delay: number; lives: number; id: string 
     <div className="flex items-center gap-3">
       <Button
         size="sm"
-        variant="outline"
+        variant="secondary"
         onClick={() => setShown(true)}
         data-testid={`${id}-start`}
       >
@@ -85,7 +85,7 @@ export function Fixtures() {
           Save
         </Button>
         <Loader size="sm" data-testid="beside-loader" />
-        <Button size="sm" variant="outline" data-testid="button-with-loader">
+        <Button size="sm" variant="secondary" data-testid="button-with-loader">
           <Loader size="sm" aria-hidden="true" data-testid="hidden-loader" />
           Save
         </Button>
@@ -100,7 +100,7 @@ export function Fixtures() {
       <section aria-label="Loading region" className="flex flex-col gap-3">
         <Button
           size="sm"
-          variant="outline"
+          variant="secondary"
           onClick={() => setBusy((value) => !value)}
           data-testid="toggle-busy"
         >

@@ -13,17 +13,20 @@ import { AddIcon } from "@/lib/okui/icons/add";
 import { ImageIcon } from "@/lib/okui/icons/image";
 import { StickyNoteIcon } from "@/lib/okui/icons/sticky-note";
 
+const NOTES = ["قائمة السفر", "ملاحظات الاجتماع", "كتب للقراءة"];
+
 export default function ButtonFloatMenuScrimExample() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="relative h-72 w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
-      <div className="flex flex-col gap-3 p-4">
-        <div className="h-3 w-1/3 rounded-full bg-muted" />
-        <div className="h-2 w-full rounded-full bg-muted" />
-        <div className="h-2 w-5/6 rounded-full bg-muted" />
-        <div className="h-2 w-2/3 rounded-full bg-muted" />
-      </div>
+    <div className="relative h-72 w-full overflow-hidden rounded-(--ok-radius-surface-lg) bg-card shadow-md">
+      <ul className="flex flex-col gap-2 p-4 text-sm">
+        {NOTES.map((note) => (
+          <li key={note} className="rounded-(--ok-radius-control) bg-muted/50 px-3 py-2">
+            {note}
+          </li>
+        ))}
+      </ul>
       <div
         aria-hidden="true"
         className="absolute inset-0 z-20 bg-background/70 transition-opacity duration-200 data-[open=false]:pointer-events-none data-[open=false]:opacity-0"

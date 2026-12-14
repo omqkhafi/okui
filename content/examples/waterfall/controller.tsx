@@ -40,15 +40,15 @@ export default function WaterfallControllerExample() {
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outline" onClick={() => spans.expandAll()}>
+        <Button size="sm" variant="secondary" onClick={() => spans.expandAll()}>
           Expand all
         </Button>
-        <Button size="sm" variant="outline" onClick={() => spans.collapseAll()}>
+        <Button size="sm" variant="secondary" onClick={() => spans.collapseAll()}>
           Collapse all
         </Button>
         <Button
           size="sm"
-          variant="outline"
+          variant="secondary"
           onClick={() => {
             spans.setValue("db");
             spans.reveal("db");

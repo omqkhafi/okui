@@ -15,7 +15,6 @@ import ExampleSettings from "./settings";
 import ExampleSizeDefault from "./size-default";
 import ExampleSizeSm from "./size-sm";
 import ExampleVariantMuted from "./variant-muted";
-import ExampleVariantOutline from "./variant-outline";
 
 export const examples = {
   basic: ExampleBasic,
@@ -33,5 +32,4 @@ export const examples = {
   "size-default": ExampleSizeDefault,
   "size-sm": ExampleSizeSm,
   "variant-muted": ExampleVariantMuted,
-  "variant-outline": ExampleVariantOutline,
 } as const;

@@ -37,11 +37,80 @@ import {
 } from "@/components/okui/button";
 
 <ButtonGroup aria-label="Range">
-  <Button variant="outline">Day</Button>
-  <Button variant="outline">Week</Button>
-  <Button variant="outline">Month</Button>
+  <Button variant="secondary">Day</Button>
+  <Button variant="secondary">Week</Button>
+  <Button variant="secondary">Month</Button>
 </ButtonGroup>;
 ```
+
+## أنماط {/* #patterns */}
+
+### زر منقسم {/* #group-split */}
+
+الإجراء الرئيسي، وزر ثانٍ لطرق أخرى لتنفيذه. ويعلّم الفاصل الدرزة بين زرين بالتعبئة نفسها.
+
+<ComponentPreview name="button/group-split" />
+
+### عدّاد الكمية {/* #group-stepper */}
+
+زران بأيقونة حول قيمة. والقيمة `ButtonGroupText` وهي هنا منطقة حيّة، فيسمع قارئ الشاشة كل تغيير. ويُعطَّل الزر عند حدّه.
+
+<ComponentPreview name="button/group-stepper" />
+
+### ترقيم الصفحات {/* #group-pagination */}
+
+أرقام الصفحات والأسهم في عنصر واحد. وتُعلَّم الصفحة الحالية بـ `aria-current="page"` وبتعبئة مختلفة، لا بالتعبئة وحدها.
+
+<ComponentPreview name="button/group-pagination" />
+
+### حقل بحث {/* #group-input */}
+
+حقل الإدخال هنا هو [حقل الإدخال](/docs/components/input)، وهو عنصر مستقل. وينضم إلى المجموعة عبر `data-slot`، ويحتفظ كلٌّ من العنصرين بارتفاعه، فيصطفّان على مستوى واحد.
+
+<ComponentPreview name="button/group-input" />
+
+## الأحجام {/* #sizes */}
+
+الحجم خاصية لكل زر، لا للمجموعة، فتأخذ المجموعة الأحجام التي لأزرارها. و`fullWidth` تملأ الحاوية، وتتقاسمها أجزاء الصف.
+
+<ComponentPreview name="button/group-sizes" />
+
+## عمودية {/* #direction */}
+
+تسير المجموعة مع السطر افتراضيًا. و`orientation="vertical"` تكدّسها، وهذا يناسب عنصر التكبير. ويبقى كل زر أيقونة محتاجًا إلى `aria-label`.
+
+<ComponentPreview name="button/group-vertical" />
+
+## الأجزاء {/* #parts */}
+
+تضم المجموعة أكثر من الأزرار: فاصل أو نص أو مجموعة أخرى أو حقل إدخال، وكلها تنضم بقاعدة `[data-slot]` نفسها. استخدم `ButtonGroupSeparator` حيث يشترك زران في التعبئة فيذوبان في واحد، كما في الزر المنقسم.
+
+### نص {/* #group-text */}
+
+`ButtonGroupText` صندوق خافت لنص ثابت، مثل تسمية العنصر الذي بجانبه. وتحوّله خاصية `render` إلى `label`.
+
+<ComponentPreview name="button/group-text" />
+
+### مجموعات متداخلة {/* #group-nested */}
+
+المجموعة داخل مجموعة تحتفظ بحوافها واسمها، وتباعد المجموعة الخارجية بينها.
+
+<ComponentPreview name="button/group-nested" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- المجموعة عنصر `div` بدور `group`، فتحتاج إلى `aria-label` أو `aria-labelledby`. وغيابهما يسجّل تحذيرًا في التطوير.
+- سمِّ المجموعة بما تضمه، مثل «النطاق» أو «الصفحات»، ليعلن قارئ الشاشة السياق عند دخول التركيز إليها.
+- ينتقل Tab بين أزرار المجموعة بترتيب الشيفرة.
+- الفاصل عنصر `div` بدور `separator` و`aria-orientation`.
+- يحتفظ كل زر بداخلها باسمه وحالته وحلقة تركيزه. والزر الذي هو أيقونة فقط يحتاج إلى `aria-label` داخل المجموعة أيضًا.
+- لا تعلّم الاختيار الحالي بالتعبئة وحدها. أضف `aria-current` أو `aria-pressed`.
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+- في المجموعة، زوايا الزر الأول المستديرة والحدود المتصلة منطقية، فتنعكس المجموعة كلها بلا شيفرة إضافية.
+- تُقرأ المجموعة الأفقية باتجاه الصفحة: فزرها الأول على اليمين عند الكتابة من اليمين إلى اليسار.
+- تنعكس الأيقونات الاتجاهية، مثل أسهم منتقي الصفحات، من تلقاء نفسها، فيبقى «السابق» يشير إلى الخلف.
 
 ## مرجع الواجهة {/* #api */}
 
@@ -82,98 +151,7 @@ import {
 
 </PropsTable>
 
-صندوق محدَّد خافت لنص ثابت داخل المجموعة.
-
-## الاتجاه {/* #direction */}
-
-تمتد المجموعة على طول السطر افتراضيًا. و`orientation="vertical"` تكدّسها عموديًا.
-
-### أفقية {/* #group-horizontal */}
-
-<ComponentPreview name="button/group-horizontal" />
-
-### عمودية {/* #group-vertical */}
-
-تتكدّس أزرار الأيقونة جيدًا، كما في عنصر التكبير. ويحتاج كل منها إلى `aria-label` خاص به.
-
-<ComponentPreview name="button/group-vertical" />
-
-## أنماط {/* #patterns */}
-
-### زر منقسم {/* #group-split */}
-
-الإجراء الرئيسي، وزر ثانٍ لطرق أخرى لتنفيذه. ويعلّم الفاصل الدرزة بين زرين بالتعبئة نفسها.
-
-<ComponentPreview name="button/group-split" />
-
-### عدّاد الكمية {/* #group-stepper */}
-
-زران بأيقونة حول قيمة. والقيمة `ButtonGroupText` وهي هنا منطقة حيّة، فيسمع قارئ الشاشة كل تغيير. ويُعطَّل الزر عند حدّه.
-
-<ComponentPreview name="button/group-stepper" />
-
-### ترقيم الصفحات {/* #group-pagination */}
-
-أرقام الصفحات والأسهم في عنصر واحد. وتُعلَّم الصفحة الحالية بـ `aria-current="page"` وبتعبئة مختلفة، لا بالتعبئة وحدها.
-
-<ComponentPreview name="button/group-pagination" />
-
-### حقل بحث {/* #group-input */}
-
-حقل الإدخال هنا هو [حقل الإدخال](/docs/components/input)، وهو عنصر مستقل. وينضم إلى المجموعة عبر `data-slot`، ويحتفظ كلٌّ من العنصرين بارتفاعه، فيصطفّان على مستوى واحد.
-
-<ComponentPreview name="button/group-input" />
-
-## الأحجام {/* #sizes */}
-
-الحجم خاصية لكل زر، لا للمجموعة، فتأخذ المجموعة الأحجام التي لأزرارها.
-
-### أزرار صغيرة {/* #group-size-sm */}
-
-<ComponentPreview name="button/group-size-sm" group="العرض" option="طبيعي" />
-<ComponentPreview name="button/group-size-sm-full" group="العرض" option="عرض كامل" />
-
-### أزرار كبيرة {/* #group-size-lg */}
-
-<ComponentPreview name="button/group-size-lg" group="العرض" option="طبيعي" />
-<ComponentPreview name="button/group-size-lg-full" group="العرض" option="عرض كامل" />
-
-## الأجزاء {/* #parts */}
-
-تضم المجموعة أكثر من الأزرار: فاصل أو نص أو مجموعة أخرى أو حقل إدخال، وكلها تنضم بقاعدة `[data-slot]` نفسها.
-
-### فاصل {/* #group-separator */}
-
-يرسم `ButtonGroupSeparator` خطًا بين زرين. استخدمه حيث يشترك زران في التعبئة فيذوبان في واحد.
-
-<ComponentPreview name="button/group-separator" />
-
-### نص {/* #group-text */}
-
-`ButtonGroupText` صندوق محدَّد خافت لنص ثابت، مثل تسمية العنصر الذي بجانبه. وتحوّله خاصية `render` إلى `label`.
-
-<ComponentPreview name="button/group-text" />
-
-### مجموعات متداخلة {/* #group-nested */}
-
-المجموعة داخل مجموعة تحتفظ بحوافها واسمها، وتباعد المجموعة الخارجية بينها.
-
-<ComponentPreview name="button/group-nested" />
-
-## إمكانية الوصول {/* #accessibility */}
-
-- المجموعة عنصر `div` بدور `group`، فتحتاج إلى `aria-label` أو `aria-labelledby`. وغيابهما يسجّل تحذيرًا في التطوير.
-- سمِّ المجموعة بما تضمه، مثل «النطاق» أو «الصفحات»، ليعلن قارئ الشاشة السياق عند دخول التركيز إليها.
-- ينتقل Tab بين أزرار المجموعة بترتيب الشيفرة.
-- الفاصل عنصر `div` بدور `separator` و`aria-orientation`.
-- يحتفظ كل زر بداخلها باسمه وحالته وحلقة تركيزه. والزر الذي هو أيقونة فقط يحتاج إلى `aria-label` داخل المجموعة أيضًا.
-- لا تعلّم الاختيار الحالي بالتعبئة وحدها. أضف `aria-current` أو `aria-pressed`.
-
-## الكتابة من اليمين إلى اليسار {/* #rtl */}
-
-- في المجموعة، زوايا الزر الأول المستديرة والحدود المتصلة منطقية، فتنعكس المجموعة كلها بلا شيفرة إضافية.
-- تُقرأ المجموعة الأفقية باتجاه الصفحة: فزرها الأول على اليمين عند الكتابة من اليمين إلى اليسار.
-- تنعكس الأيقونات الاتجاهية، مثل أسهم منتقي الصفحات، من تلقاء نفسها، فيبقى «السابق» يشير إلى الخلف.
+صندوق خافت لنص ثابت داخل المجموعة.
 
 ## الأسئلة الشائعة {/* #faq */}
 

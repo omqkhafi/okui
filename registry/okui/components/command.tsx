@@ -111,7 +111,7 @@ type CommandProps = Omit<
    * already filtered.
    */
   filter?: Filter;
-  /** How it looks: `outline` (default), `soft` with a fill and no edge, or `bare` with no box. */
+  /** How it looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: FieldVariant;
   /** Shows the soft focus halo while the search has the keyboard focus. Off by default. */
   focusRing?: boolean;

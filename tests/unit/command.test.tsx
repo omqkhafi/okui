@@ -199,7 +199,7 @@ describe("Command on the server (the real UI SDK)", () => {
 
 describe("the look follows the fields", () => {
   test("outline has the edge, soft a tint with none, bare no box", () => {
-    const outline = classesOf(tag(server(basic()), "command"));
+    const outline = classesOf(tag(server(basic({ variant: "outline" })), "command"));
     expect(outline).toContain("border");
     expect(outline).toContain("bg-popover");
     const soft = classesOf(tag(server(basic({ variant: "soft" })), "command"));
@@ -212,7 +212,9 @@ describe("the look follows the fields", () => {
 
   test("the halo is drawn only with focusRing, and a provider sets both", () => {
     expect(server(basic())).not.toContain("outline:var(--ok-ring-width)");
-    expect(server(basic({ focusRing: true }))).toContain("outline:var(--ok-ring-width)");
+    expect(server(basic({ focusRing: true, variant: "outline" }))).toContain(
+      "outline:var(--ok-ring-width)",
+    );
     const provided = server(
       <FieldLookProvider variant="soft" focusRing>
         {basic()}

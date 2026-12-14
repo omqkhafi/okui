@@ -3,23 +3,35 @@
 import { useState } from "react";
 
 import { Button, type ButtonResultState } from "@/components/okui/button";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/okui/card";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function ButtonStateControlledExample() {
+  // The state lives outside the button, as it would in a store or a form library.
   const [state, setState] = useState<ButtonResultState>("idle");
 
-  async function save() {
+  async function upload() {
     setState("loading");
-    await wait(1200);
+    await wait(1500);
     setState("success");
     await wait(1500);
     setState("idle");
   }
 
   return (
-    <Button state={state} loadingText="جارٍ الحفظ" successText="تم الحفظ" onClick={save}>
-      حفظ
-    </Button>
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>report-2026.pdf</CardTitle>
+      </CardHeader>
+      <CardContent className="text-sm text-muted-foreground">
+        {state === "loading" ? "يُرسل الملف الآن." : "‏2.4 م.ب، جاهز للرفع."}
+      </CardContent>
+      <CardFooter className="justify-end">
+        <Button state={state} loadingText="جارٍ الرفع" successText="تم الرفع" onClick={upload}>
+          رفع
+        </Button>
+      </CardFooter>
+    </Card>
   );
 }

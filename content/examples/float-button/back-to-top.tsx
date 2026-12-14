@@ -13,7 +13,7 @@ export default function ButtonFloatBackToTopExample() {
   const scrolled = useFloatScroll(scroller);
 
   return (
-    <div className="relative h-72 w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
+    <div className="relative h-72 w-full overflow-hidden rounded-(--ok-radius-surface-lg) bg-card shadow-md">
       <div ref={scroller} className="h-full overflow-auto p-4">
         <div className="flex flex-col gap-4">
           {Array.from({ length: 24 }, (_, index) => (
@@ -25,7 +25,7 @@ export default function ButtonFloatBackToTopExample() {
       </div>
       <FloatButton
         anchor="container"
-        variant="outline"
+        variant="secondary"
         visible={scrolled}
         aria-label="Back to top"
         onClick={() => scroller.current?.scrollTo({ top: 0, behavior: "smooth" })}

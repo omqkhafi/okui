@@ -20,7 +20,7 @@ export default function CarouselEffectsExample() {
     <div className="flex w-full max-w-xl flex-col gap-4">
       <ToggleGroup
         aria-label="التأثير"
-        variant="outline"
+        variant="soft"
         value={[effect]}
         onValueChange={(value) => value[0] && setEffect(value[0] as Effect)}
       >
