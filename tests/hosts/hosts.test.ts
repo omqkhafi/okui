@@ -501,9 +501,10 @@ for (const def of selected(HOSTS)) {
       const other = diffSource(rest(r.baseline.globals), rest(r.items.globals));
       expect(other.removed.map((node) => node.id)).toEqual([]);
       expect(removed.map((node) => node.id).filter((id) => id !== "@theme inline")).toEqual([]);
+      // The press wash of ok-hover is a plain rule after the hover query, so that a finger gets it.
       for (const node of other.added) {
         expect(node.id).toMatch(
-          /^(@layer (ui-sdk, ok|ok)|@utility ok-.*|@keyframes ok-.*|@media \((hover: hover|prefers-reduced-motion: no-preference)\))$/,
+          /^(@layer (ui-sdk, ok|ok)|@utility ok-.*|@keyframes ok-.*|@media \((hover: hover|prefers-reduced-motion: no-preference)\)|\.ok-hover:active:not\(:disabled, \[aria-disabled="true"\]\))$/,
         );
       }
     });

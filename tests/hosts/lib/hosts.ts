@@ -64,7 +64,6 @@ export const ITEMS = [
   "confirm-button",
   "segmented",
   "toolbar",
-  "expanding-button-group",
   "calendar",
   "date-picker",
   "slot-picker",
@@ -425,7 +424,7 @@ function Probe() {
         <Icon icon={ChevronLeftIcon} aria-label={messages.done} />
       </button>
       <ButtonGroup aria-label="Probe actions">
-        <Button variant="outline" ripple onClick={() => new Promise<void>((done) => done())}>
+        <Button variant="secondary" ripple onClick={() => new Promise<void>((done) => done())}>
           <Icon icon={ChevronLeftIcon} data-icon="inline-start" />
           Back
         </Button>
@@ -502,12 +501,12 @@ function Probe() {
           <Switch size="sm" aria-label="Small" disabled />
         </FieldGroup>
       </form>
-      <Toggle variant="outline" size="sm" aria-label="Pin" />
+      <Toggle size="sm" aria-label="Pin" />
       <ConfirmButton label="Delete" prompt="Delete this?" variant="destructive" onConfirm={() => {}} />
       <Float anchor="container" aria-label="Float">
         <FloatButton aria-label="Add" />
       </Float>
-      <ToggleGroup aria-label="Formatting" multiple spacing={0} variant="outline">
+      <ToggleGroup aria-label="Formatting" multiple spacing={0}>
         <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
         <ToggleGroupItem value="italic" disabled>
           Italic
