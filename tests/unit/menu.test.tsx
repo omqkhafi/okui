@@ -103,7 +103,7 @@ describe("Menu on the server (the real UI SDK)", () => {
     for (const name of [
       "ok-popup",
       "ok-text",
-      "bg-secondary",
+      "bg-popover",
       "text-popover-foreground",
       "border-transparent",
       "shadow-lg",
@@ -347,7 +347,7 @@ describe("Menu on the server (the real UI SDK)", () => {
     expect(look(menu({ variant: "soft" }, { variant: "bare" }))).toBe("bare");
     expect(look(<FieldLookProvider variant="soft">{menu({})}</FieldLookProvider>)).toBe("soft");
     const soft = classesOf(tag(server(menu({ variant: "soft" })), "menu-content"));
-    expect(soft).toContain("bg-secondary");
+    expect(soft).toContain("bg-popover");
     expect(soft).toContain("border-transparent");
     const bare = classesOf(tag(server(menu({ variant: "bare" })), "menu-content"));
     expect(bare).toContain("shadow-none");
@@ -580,7 +580,7 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
     const content = tag(html, "navigation-menu-content");
     const classes = classesOf(content);
     expect(classes).toContain("ok-popup");
-    expect(classes).toContain("bg-secondary");
+    expect(classes).toContain("bg-popover");
     expect(attr(content, "data-variant")).toBe("soft");
   });
 

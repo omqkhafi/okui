@@ -31,25 +31,25 @@ The variant says how much the action matters. All of them are flat: no border an
 
 ### Primary {/* #variant-default */}
 
-The one action the screen is for. Use it once in a group, at most.
+The one action the screen is for. Use it once in a group, at most. Publish the draft, or put it off with the quiet button beside it.
 
 <ComponentPreview name="button/use-primary" />
 
 ### Secondary {/* #variant-secondary */}
 
-Actions that matter as much as each other, where none of them leads.
+Actions that matter as much as each other, where none of them leads. Press either one and a row joins the activity.
 
 <ComponentPreview name="button/use-secondary" />
 
 ### Ghost {/* #variant-ghost */}
 
-Actions inside something else, such as a row, a card or a toolbar, where a filled button would be too loud.
+Actions inside something else, such as a row, a card or a toolbar, where a filled button would be too loud. Mark the comment helpful, or reply to it.
 
 <ComponentPreview name="button/use-ghost" />
 
 ### Destructive {/* #variant-destructive */}
 
-An action that removes something. If it cannot be taken back, ask first with the [Confirm Button](/docs/components/button/confirm).
+An action that removes something. If it cannot be taken back, ask first with the [Confirm Button](/docs/components/button/confirm). Delete a project: its row is marked, then leaves. Restore all brings them back.
 
 <ComponentPreview name="button/use-destructive" />
 
@@ -59,31 +59,31 @@ A destructive button carries `data-agent-confirm`, so an agent that drives the p
 
 ### Link {/* #variant-link */}
 
-A small action in the middle of a sentence. It runs something; to go to another page, use [a link](#as-link).
+A small action in the middle of a sentence. It runs something; to go to another page, use [a link](#as-link). Send the code again: the email arrives elsewhere, so a [toast](/docs/components/toast) says it left.
 
 <ComponentPreview name="button/use-link" />
 
 ## Sizes {/* #sizes */}
 
-Match the size to the space: `xs` and `sm` inside rows and tables, the default in forms and dialogs, `lg` and above for the main action of a page. Every size has the same corner radius. The square icon sizes are on the [Icon button](/docs/components/button/icon) page.
+Match the size to the space: `xs` and `sm` inside rows and tables, the default in forms and dialogs, `lg` and above for the main action of a page. Every size has the same corner radius. The square icon sizes are on the [Icon button](/docs/components/button/icon) page. Under each is its `size`.
 
 <ComponentPreview name="button/use-sizes" />
 
 ### Full width {/* #size-full */}
 
-`fullWidth` fills the container. Use it in narrow places, such as a sign-in form or a phone screen.
+`fullWidth` fills the container. Use it in narrow places, such as a sign-in form or a phone screen. Sign in, or ask for a link: a toast answers each.
 
 <ComponentPreview name="button/use-full-width" />
 
 ### Stretch {/* #stretch */}
 
-`stretch` adds space at the sides and keeps the height. Use it when a large button with a short word looks cramped.
+`stretch` adds space at the sides and keeps the height. Use it when a large button with a short word looks cramped. The same button without it and with it.
 
 <ComponentPreview name="button/use-stretch" />
 
 ## Loading and result {/* #working */}
 
-`loadingText`, `successText` and `errorText` say what happened in the button itself, so the reader does not look elsewhere. An error stays until the next press. More on the [Stateful button](/docs/components/button/stateful) page.
+`loadingText`, `successText` and `errorText` say what happened in the button itself, so the reader does not look elsewhere. An error stays until the next press. More on the [Stateful button](/docs/components/button/stateful) page. The first send here fails and the second works, and the message joins the list.
 
 <ComponentPreview name="button/use-loading" />
 
@@ -95,19 +95,19 @@ To go somewhere, keep it a link and let it look like a button: pass the anchor t
 
 ## Disabled {/* #disabled */}
 
-Disable a button only when the reason is in sight, such as a box that is not yet checked.
+Disable a button only when the reason is in sight, such as a box that is not yet checked. Accept the terms, then create the account.
 
 <ComponentPreview name="button/use-terms" />
 
 ### Focusable when disabled {/* #focusable-when-disabled */}
 
-When the reason needs words, `focusableWhenDisabled` keeps the button in the tab order, so a keyboard or screen reader user reaches it and hears why. Presses still do nothing.
+When the reason needs words, `focusableWhenDisabled` keeps the button in the tab order, so a keyboard or screen reader user reaches it and hears why. Presses still do nothing. Tab to Publish before typing a title, then type one.
 
 <ComponentPreview name="button/focusable-when-disabled" />
 
 ## Ripple {/* #ripple */}
 
-`ripple` adds one expanding circle per press, from the pointer, or from the center for a keyboard press. It is off by default, and reduced motion turns it off.
+`ripple` adds one expanding circle per press, from the pointer, or from the center for a keyboard press. It is off by default, and reduced motion turns it off. Press near an edge to see the circle start there.
 
 <ComponentPreview name="button/ripple" />
 
@@ -123,7 +123,9 @@ Button emits `press` through the feedback seam once per activation: when a point
 - [Float Button](/docs/components/button/float): a button that stays in one place on the screen.
 - [Confirm Button](/docs/components/button/confirm): asks before it runs.
 - [Button Group](/docs/components/button/group): buttons and inputs joined into one control.
-- [Toggle](/docs/components/toggle): a button that stays pressed.
+- [Split Button](/docs/components/button/split): one main action with a menu of its alternatives.
+- [Toggle](/docs/components/button/toggle): a button that stays pressed.
+- [Toolbar](/docs/components/button/toolbar): a bar of controls that is one tab stop.
 
 ## Accessibility {/* #accessibility */}
 

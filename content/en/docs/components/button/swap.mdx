@@ -9,7 +9,7 @@ order: 6
 status: beta
 parent: /docs/components/button
 item: swap-button
-example: swap-button/follow
+example: swap-button/overview
 related:
   - /docs/components/button
   - /docs/components/button/stateful
@@ -38,19 +38,19 @@ import { SwapButton } from "@/components/okui/swap-button";
 
 ### A toggle that stays {/* #follow */}
 
-Two states that last. The second takes a quieter variant and the success tone, and draws its check.
+Two states that last. The second takes a quieter variant and the success tone, and draws its check. `onValueChange` keeps the follower count in step.
 
 <ComponentPreview name="swap-button/follow" />
 
 ### Send, then ready again {/* #send */}
 
-`onAction` returns a Promise, so the button waits and shows `loadingText`. `holdFor` keeps "Sent" for two seconds and moves back.
+`onAction` returns a Promise, so the button waits and shows `loadingText`. `holdFor` keeps "Sent" for two seconds and moves back. Send the message and watch it join the chat.
 
 <ComponentPreview name="swap-button/send" />
 
 ### When it fails {/* #failure */}
 
-A rejected Promise leaves the button in the state it was in and shows `errorText`. The next press tries again. Press this one twice to see both endings.
+A rejected Promise leaves the button in the state it was in and shows `errorText`. The next press tries again. Press this one twice to see both endings: the line above turns red, then green.
 
 <ComponentPreview name="swap-button/failure" />
 

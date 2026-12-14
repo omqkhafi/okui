@@ -16,10 +16,11 @@ export default function ScrollAreaHideDelayExample() {
         <div key={delay.value} className="flex flex-col gap-2">
           <span className="text-xs text-muted-foreground">{delay.label}</span>
           <ScrollArea
+            scrollbar
             type="scroll"
             scrollHideDelay={delay.value}
             label={delay.label}
-            bordered
+            surface
             className="h-44"
           >
             <ul className="p-3">

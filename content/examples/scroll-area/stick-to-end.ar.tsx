@@ -26,7 +26,7 @@ export default function ScrollAreaStickToEndExample() {
         scrollToEndButton
         label="المحادثة"
         viewportProps={{ role: "log" }}
-        bordered
+        surface
         className="h-64"
       >
         <ul className="flex flex-col gap-2 p-3">

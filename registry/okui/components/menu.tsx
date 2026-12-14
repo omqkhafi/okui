@@ -96,7 +96,7 @@ const NO_CLIP = "overflow-visible data-[presentation=sheet]:overflow-y-auto";
 // the square and the edge before the measured offset. A sheet has no trigger to point at, and a
 // submenu points at nothing, so neither has one.
 const ARROW = [
-  "pointer-events-none absolute size-2.5 rotate-45 border-(--ok-edge) bg-popover [--arrow-from:calc(var(--arrow-offset)-0.3125rem-1px)] [direction:ltr]",
+  "pointer-events-none absolute size-2.5 rotate-45 border-(--ok-edge) bg-popover dark:group-data-[variant=soft]/popup:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] [--arrow-from:calc(var(--arrow-offset)-0.3125rem-1px)] [direction:ltr]",
   "group-data-[presentation=sheet]/popup:hidden group-data-nested/popup:hidden",
   "group-data-[side=top]/popup:-bottom-1.5 group-data-[side=top]/popup:start-(--arrow-from) group-data-[side=top]/popup:border-e group-data-[side=top]/popup:border-b",
   "group-data-[side=bottom]/popup:-top-1.5 group-data-[side=bottom]/popup:start-(--arrow-from) group-data-[side=bottom]/popup:border-s group-data-[side=bottom]/popup:border-t",

@@ -176,7 +176,7 @@ describe("ColorPicker", () => {
     const source = readFileSync("registry/okui/components/color-picker.tsx", "utf8");
     expect(source).toMatch(/POPUP_LOOK_FLAT\[variant\]/);
     expect(readFileSync("registry/okui/lib/look-maps.ts", "utf8")).toMatch(
-      /POPUP_LOOK_FLAT[^=]+= \{[^}]*soft: SECONDARY_LOOK\.soft/,
+      /POPUP_LOOK_FLAT[^=]+= \{[^}]*soft: `border-transparent \$\{FLOATING_FILL\}`/,
     );
   });
 

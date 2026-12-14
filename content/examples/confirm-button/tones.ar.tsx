@@ -4,15 +4,25 @@ import { ConfirmButton } from "@/components/okui/confirm-button";
 // destroys something is destructive, and its Confirm button carries `data-agent-confirm`.
 export default function ConfirmButtonTonesExample() {
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <ConfirmButton variant="secondary" label="نشر" prompt="النشر للجميع؟" confirmLabel="نشر" />
-      <ConfirmButton
-        variant="secondary"
-        tone="destructive"
-        label="إزالة عضو"
-        prompt="إزالة سارة؟"
-        confirmLabel="إزالة"
-      />
+    <div className="flex flex-wrap items-start gap-8">
+      <div className="flex flex-col items-start gap-2">
+        <ConfirmButton variant="secondary" label="نشر" prompt="النشر للجميع؟" confirmLabel="نشر" />
+        <code dir="ltr" className="text-xs text-muted-foreground">
+          tone="default"
+        </code>
+      </div>
+      <div className="flex flex-col items-start gap-2">
+        <ConfirmButton
+          variant="secondary"
+          tone="destructive"
+          label="إزالة عضو"
+          prompt="إزالة سارة؟"
+          confirmLabel="إزالة"
+        />
+        <code dir="ltr" className="text-xs text-muted-foreground">
+          tone="destructive"
+        </code>
+      </div>
     </div>
   );
 }

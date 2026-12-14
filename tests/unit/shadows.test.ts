@@ -418,7 +418,7 @@ describe("the components", () => {
     // The popups that float over their field all take the one shared map, which is where the rung is.
     const maps = readFileSync(`${root}/lib/look-maps.ts`, "utf8");
     const soft =
-      /export const POPUP_LOOK: [^=]+= \{[^}]*soft: "border-transparent bg-secondary (shadow-\w+)"/.exec(
+      /export const POPUP_LOOK: [^=]+= \{[\s\S]*?soft: `border-transparent \$\{FLOATING_FILL\} (shadow-\w+)`/.exec(
         maps,
       );
     expect(soft?.[1]).toBe("shadow-lg");

@@ -415,10 +415,10 @@ for (const variant of ["default", "soft", "solid"] as const) {
     ),
   }));
 }
-for (const variant of ["ghost", "outline", "secondary"] as const) {
-  eachSize(`toolbar ${variant}`, THREE, (size) => ({
+for (const surface of ["soft", "bare"] as const) {
+  eachSize(`toolbar ${surface}`, THREE, (size) => ({
     render: () => (
-      <Toolbar aria-label="x" variant={variant} size={size as "sm"}>
+      <Toolbar aria-label="x" surface={surface} size={size as "sm"}>
         <ToolbarButton>x</ToolbarButton>
       </Toolbar>
     ),

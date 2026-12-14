@@ -13,7 +13,7 @@ related:
   - /docs/components/button
   - /docs/components/dialog
   - /docs/components/toast
-  - /docs/components/toggle
+  - /docs/components/button/toggle
 ---
 
 ## Usage {/* #usage */}
@@ -56,9 +56,13 @@ Pick how the question is answered, and whether the work succeeds.
 
 The place where a Confirm Button does best: a row with an action at its end. The question opens in the row, the work happens in the row, and when the row is gone its control goes with it.
 
+Remove a file: its row says it was removed, then leaves. Remove all three to bring them back.
+
 <ComponentPreview name="confirm-button/list" />
 
 ## Async action {/* #async */}
+
+Rotate a key and watch its value change. The staging key fails every other time, so press Retry there.
 
 Return a promise from `onConfirm` and the control shows a working face with a spinner and `pendingLabel`, then the result with `doneLabel`, then returns to rest by itself. While it works a second press does nothing: the action cannot run twice, however fast the person is. A function that returns at once skips the working face.
 
@@ -74,6 +78,8 @@ If the promise rejects, the face becomes the error, `errorLabel` with Retry. Esc
 
 An action that can be undone may not need the question at all. If you can offer Undo, consider a [Toast](/docs/components/toast) with Undo instead of asking first.
 
+Archive a thread, then press Undo while the result is still there. The thread comes back; without Undo it leaves and the count drops.
+
 <ComponentPreview name="confirm-button/undo" />
 
 ## Hold to confirm {/* #hold */}
@@ -86,6 +92,8 @@ An action that can be undone may not need the question at all. If you can offer 
 
 The fill respects reduced motion: it still shows the time, which is information, but it drains back at once instead of on a spring.
 
+Hold Confirm on each folder and feel the two times. Let go early and nothing happens.
+
 <ComponentPreview name="confirm-button/hold" />
 
 ## Countdown {/* #countdown */}
@@ -95,6 +103,8 @@ The fill respects reduced motion: it still shows the time, which is information,
 - **Choose between hold and countdown by who acts.** A hold asks for an effort to go on; a countdown asks for an effort to stop. Use a hold when a mistake is costly, and a countdown when the usual answer is yes.
 - **The seconds are spoken once,** when the countdown starts, with how to stop it, so a screen reader is not read a number a second. `numerals` writes them in Latin digits by default, or in Arabic-Indic and others.
 - **`countdownLabel` renames** the words before the seconds, for "Sending in" or "Deleting in".
+
+Send, then either wait, press Cancel, or press Enter to send at once. Each report that goes arrives at the top of the list.
 
 <ComponentPreview name="confirm-button/countdown" />
 
@@ -110,6 +120,8 @@ The clock waits while the person might still be deciding:
 - while the **tab is hidden**.
 
 It does not start over when it is released: it goes on with what was left. The error face goes back to rest by the same timeout, and the result by `resultTimeout`.
+
+Open both and take your hands off. The first goes back by itself and says so; the second waits.
 
 <ComponentPreview name="confirm-button/timeout" />
 

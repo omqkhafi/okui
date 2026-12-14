@@ -979,14 +979,14 @@ exports[`every look map renders the same classes in each look, size and depth se
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) has-[[data-readonly]]:bg-transparent has-[[data-valid]]:border-[color:var(--success,var(--ok-edge))] has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:hover:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none group/field relative inline-flex min-w-0 items-center gap-2 has-[[aria-readonly=true]]:bg-transparent has-[[data-slot=select-trigger]:disabled]:opacity-50 has-[[data-slot=select-trigger]:disabled]:pointer-events-none h-(--ok-control-md) rounded-(--ok-radius-control) px-2.5 text-sm border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] has-[[data-slot=select-trigger]:not([data-placeholder])]:bg-muted has-[input:not(:placeholder-shown)]:bg-muted has-[[data-slot=combobox-chip]]:bg-muted has-[[data-filled]]:bg-muted [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] w-60",
     "classes": 8,
-    "hash": "ab57537a40e2cae8",
-    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 max-h-(--available-height) min-w-(--anchor-width) max-w-[calc(100vw-1rem)] rounded-(--ok-radius-surface) border text-popover-foreground whitespace-normal [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-none border-transparent bg-secondary shadow-lg overflow-y-auto overscroll-contain p-1",
+    "hash": "2cf4fc686a12fbda",
+    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 max-h-(--available-height) min-w-(--anchor-width) max-w-[calc(100vw-1rem)] rounded-(--ok-radius-surface) border text-popover-foreground whitespace-normal [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-none border-transparent bg-popover dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] shadow-lg overflow-y-auto overscroll-contain p-1",
   },
   "soft/flat": {
-    "hash": "ab57537a40e2cae8",
+    "hash": "2cf4fc686a12fbda",
   },
   "soft/raised": {
-    "hash": "903c0fb01ce2ab4b",
+    "hash": "c44aeb08a32efb6d",
   },
 }
 `;
@@ -2898,36 +2898,36 @@ exports[`every look map renders the same classes in each look, size and depth ri
 {
   "bare/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge) transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden rounded-none border-0 bg-transparent shadow-none hover:bg-transparent data-filled:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] has-[.ProseMirror:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)]",
-    "classes": 83,
-    "hash": "1a39c4435100f392",
+    "classes": 84,
+    "hash": "e1966c279e6bafe5",
   },
   "bare/flat": {
-    "hash": "1a39c4435100f392",
+    "hash": "e1966c279e6bafe5",
   },
   "bare/raised": {
-    "hash": "1a39c4435100f392",
+    "hash": "e1966c279e6bafe5",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border border-(--ok-edge) bg-input/30 transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden [--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))] has-[.ProseMirror:focus-visible]:border-(--ok-mark)!",
-    "classes": 83,
-    "hash": "6173192a32864943",
+    "classes": 84,
+    "hash": "1b1d90801797fc4e",
   },
   "outline/flat": {
-    "hash": "6173192a32864943",
+    "hash": "1b1d90801797fc4e",
   },
   "outline/raised": {
-    "hash": "6173192a32864943",
+    "hash": "1b1d90801797fc4e",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)]",
-    "classes": 83,
-    "hash": "00492f5ae010e135",
+    "classes": 84,
+    "hash": "bd382cbd4c155bf2",
   },
   "soft/flat": {
-    "hash": "00492f5ae010e135",
+    "hash": "bd382cbd4c155bf2",
   },
   "soft/raised": {
-    "hash": "00492f5ae010e135",
+    "hash": "bd382cbd4c155bf2",
   },
 }
 `;
@@ -2936,36 +2936,36 @@ exports[`every look map renders the same classes in each look, size and depth ri
 {
   "bare/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge) transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden rounded-none border-0 bg-transparent shadow-none hover:bg-transparent data-filled:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] has-[.ProseMirror:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)]",
-    "classes": 83,
-    "hash": "bf0abd388a922cfb",
+    "classes": 84,
+    "hash": "0f40b328fa8422b7",
   },
   "bare/flat": {
-    "hash": "bf0abd388a922cfb",
+    "hash": "0f40b328fa8422b7",
   },
   "bare/raised": {
-    "hash": "bf0abd388a922cfb",
+    "hash": "0f40b328fa8422b7",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border border-(--ok-edge) bg-input/30 transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden [--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))] has-[.ProseMirror:focus-visible]:border-(--ok-mark)!",
-    "classes": 83,
-    "hash": "f31dfe3fde90487b",
+    "classes": 84,
+    "hash": "1824d15aded4f5f2",
   },
   "outline/flat": {
-    "hash": "f31dfe3fde90487b",
+    "hash": "1824d15aded4f5f2",
   },
   "outline/raised": {
-    "hash": "f31dfe3fde90487b",
+    "hash": "1824d15aded4f5f2",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)]",
-    "classes": 83,
-    "hash": "f1a3a247c3769ae7",
+    "classes": 84,
+    "hash": "8f4fecedb0d14704",
   },
   "soft/flat": {
-    "hash": "f1a3a247c3769ae7",
+    "hash": "8f4fecedb0d14704",
   },
   "soft/raised": {
-    "hash": "f1a3a247c3769ae7",
+    "hash": "8f4fecedb0d14704",
   },
 }
 `;
@@ -2974,36 +2974,36 @@ exports[`every look map renders the same classes in each look, size and depth ri
 {
   "bare/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge) transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden rounded-none border-0 bg-transparent shadow-none hover:bg-transparent data-filled:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] has-[.ProseMirror:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)]",
-    "classes": 83,
-    "hash": "2bd6226f135f11af",
+    "classes": 84,
+    "hash": "a7e5c122c7dadbc0",
   },
   "bare/flat": {
-    "hash": "2bd6226f135f11af",
+    "hash": "a7e5c122c7dadbc0",
   },
   "bare/raised": {
-    "hash": "2bd6226f135f11af",
+    "hash": "a7e5c122c7dadbc0",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border border-(--ok-edge) bg-input/30 transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden [--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))] has-[.ProseMirror:focus-visible]:border-(--ok-mark)!",
-    "classes": 83,
-    "hash": "f14e7056aa2ae832",
+    "classes": 84,
+    "hash": "208df261201718c3",
   },
   "outline/flat": {
-    "hash": "f14e7056aa2ae832",
+    "hash": "208df261201718c3",
   },
   "outline/raised": {
-    "hash": "f14e7056aa2ae832",
+    "hash": "208df261201718c3",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)]",
-    "classes": 83,
-    "hash": "9b16286d9d31879c",
+    "classes": 84,
+    "hash": "1783420a37bf03ad",
   },
   "soft/flat": {
-    "hash": "9b16286d9d31879c",
+    "hash": "1783420a37bf03ad",
   },
   "soft/raised": {
-    "hash": "9b16286d9d31879c",
+    "hash": "1783420a37bf03ad",
   },
 }
 `;
@@ -3303,14 +3303,14 @@ exports[`every look map renders the same classes in each look, size and depth co
   "soft/default": {
     "box": "group/button relative inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium ok-text outline-transparent data-disabled:opacity-50 disabled:pointer-events-none [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) forced-colors:border [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon) [--ok-spinner-size:var(--ok-btn-icon)] pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] ok-press ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min) border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] h-auto min-h-(--ok-control-md) max-w-full justify-start gap-2.5 py-1.5 ps-2 pe-3 text-start",
     "classes": 27,
-    "hash": "9054a0b7cbedff21",
-    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto rounded-(--ok-radius-surface) border p-0 text-popover-foreground shadow-md whitespace-normal [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-none border-transparent bg-secondary [--ok-cp-width:20rem] [--ok-cp-area:10rem]",
+    "hash": "4b2bcf21e77621ea",
+    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto rounded-(--ok-radius-surface) border p-0 text-popover-foreground shadow-md whitespace-normal [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-none border-transparent bg-popover dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] [--ok-cp-width:20rem] [--ok-cp-area:10rem]",
   },
   "soft/flat": {
-    "hash": "9054a0b7cbedff21",
+    "hash": "4b2bcf21e77621ea",
   },
   "soft/raised": {
-    "hash": "593a9d4778ae7f17",
+    "hash": "2aa60b69aa639a6d",
   },
 }
 `;
@@ -3686,14 +3686,14 @@ exports[`every look map renders the same classes in each look, size and depth co
   "soft/default": {
     "box": "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 10,
-    "hash": "e336fcf9d2ed9dac",
-    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2 border-transparent bg-secondary shadow-lg",
+    "hash": "5c9c99cb615f8316",
+    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2 border-transparent bg-popover dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] shadow-lg",
   },
   "soft/flat": {
-    "hash": "e336fcf9d2ed9dac",
+    "hash": "5c9c99cb615f8316",
   },
   "soft/raised": {
-    "hash": "644e40af717dd134",
+    "hash": "bafc36d2b5d4c299",
   },
 }
 `;
@@ -3727,14 +3727,14 @@ exports[`every look map renders the same classes in each look, size and depth me
   "soft/default": {
     "box": "",
     "classes": 3,
-    "hash": "869cd8fde42db9ea",
-    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border p-(--ok-menu-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-edge:var(--border-strong,var(--border))] [--ok-menu-inset:2.125rem] [--ok-menu-pad:0.25rem] [--ok-popup-duration:var(--ok-dur-menu)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-menu-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:[--ok-menu-pad:0.5rem] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent bg-secondary shadow-lg",
+    "hash": "a203821628e922d7",
+    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border p-(--ok-menu-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-edge:var(--border-strong,var(--border))] [--ok-menu-inset:2.125rem] [--ok-menu-pad:0.25rem] [--ok-popup-duration:var(--ok-dur-menu)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-menu-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:[--ok-menu-pad:0.5rem] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent bg-popover dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] shadow-lg",
   },
   "soft/flat": {
-    "hash": "869cd8fde42db9ea",
+    "hash": "a203821628e922d7",
   },
   "soft/raised": {
-    "hash": "feebc57b9e3c29aa",
+    "hash": "e562aa3a713c9d06",
   },
 }
 `;
@@ -4815,37 +4815,37 @@ exports[`every look map renders the same classes in each look, size and depth bu
 exports[`every look map renders the same classes in each look, size and depth toggle default sm 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/14 [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/12 [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "ddafc7881026cb2b",
+    "hash": "675165fae384c332",
   },
   "bare/flat": {
-    "hash": "ddafc7881026cb2b",
+    "hash": "675165fae384c332",
   },
   "bare/raised": {
-    "hash": "ddafc7881026cb2b",
+    "hash": "675165fae384c332",
   },
   "outline/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/14 [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/12 [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "ddafc7881026cb2b",
+    "hash": "675165fae384c332",
   },
   "outline/flat": {
-    "hash": "ddafc7881026cb2b",
+    "hash": "675165fae384c332",
   },
   "outline/raised": {
-    "hash": "ddafc7881026cb2b",
+    "hash": "675165fae384c332",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/14 [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/12 [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "ddafc7881026cb2b",
+    "hash": "675165fae384c332",
   },
   "soft/flat": {
-    "hash": "ddafc7881026cb2b",
+    "hash": "675165fae384c332",
   },
   "soft/raised": {
-    "hash": "ddafc7881026cb2b",
+    "hash": "675165fae384c332",
   },
 }
 `;
@@ -4853,37 +4853,37 @@ exports[`every look map renders the same classes in each look, size and depth to
 exports[`every look map renders the same classes in each look, size and depth toggle default default 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/14 h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/12 h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "c1b5635f8392b758",
+    "hash": "84f61464b8c2e2d1",
   },
   "bare/flat": {
-    "hash": "c1b5635f8392b758",
+    "hash": "84f61464b8c2e2d1",
   },
   "bare/raised": {
-    "hash": "c1b5635f8392b758",
+    "hash": "84f61464b8c2e2d1",
   },
   "outline/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/14 h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/12 h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "c1b5635f8392b758",
+    "hash": "84f61464b8c2e2d1",
   },
   "outline/flat": {
-    "hash": "c1b5635f8392b758",
+    "hash": "84f61464b8c2e2d1",
   },
   "outline/raised": {
-    "hash": "c1b5635f8392b758",
+    "hash": "84f61464b8c2e2d1",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/14 h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/12 h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "c1b5635f8392b758",
+    "hash": "84f61464b8c2e2d1",
   },
   "soft/flat": {
-    "hash": "c1b5635f8392b758",
+    "hash": "84f61464b8c2e2d1",
   },
   "soft/raised": {
-    "hash": "c1b5635f8392b758",
+    "hash": "84f61464b8c2e2d1",
   },
 }
 `;
@@ -4891,37 +4891,37 @@ exports[`every look map renders the same classes in each look, size and depth to
 exports[`every look map renders the same classes in each look, size and depth toggle default lg 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/14 [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/12 [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "63b66f08e2bfc348",
+    "hash": "06a9f1405153b0c2",
   },
   "bare/flat": {
-    "hash": "63b66f08e2bfc348",
+    "hash": "06a9f1405153b0c2",
   },
   "bare/raised": {
-    "hash": "63b66f08e2bfc348",
+    "hash": "06a9f1405153b0c2",
   },
   "outline/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/14 [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/12 [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "63b66f08e2bfc348",
+    "hash": "06a9f1405153b0c2",
   },
   "outline/flat": {
-    "hash": "63b66f08e2bfc348",
+    "hash": "06a9f1405153b0c2",
   },
   "outline/raised": {
-    "hash": "63b66f08e2bfc348",
+    "hash": "06a9f1405153b0c2",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/14 [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-foreground/12 [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "63b66f08e2bfc348",
+    "hash": "06a9f1405153b0c2",
   },
   "soft/flat": {
-    "hash": "63b66f08e2bfc348",
+    "hash": "06a9f1405153b0c2",
   },
   "soft/raised": {
-    "hash": "63b66f08e2bfc348",
+    "hash": "06a9f1405153b0c2",
   },
 }
 `;
@@ -4929,37 +4929,37 @@ exports[`every look map renders the same classes in each look, size and depth to
 exports[`every look map renders the same classes in each look, size and depth toggle soft sm 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-muted text-foreground data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_16%)] [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-foreground/6 text-foreground data-pressed:bg-foreground/15 [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "e06d5aa8a9e91b9f",
+    "hash": "dbebf9775789e52b",
   },
   "bare/flat": {
-    "hash": "e06d5aa8a9e91b9f",
+    "hash": "dbebf9775789e52b",
   },
   "bare/raised": {
-    "hash": "e06d5aa8a9e91b9f",
+    "hash": "dbebf9775789e52b",
   },
   "outline/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-muted text-foreground data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_16%)] [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-foreground/6 text-foreground data-pressed:bg-foreground/15 [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "e06d5aa8a9e91b9f",
+    "hash": "dbebf9775789e52b",
   },
   "outline/flat": {
-    "hash": "e06d5aa8a9e91b9f",
+    "hash": "dbebf9775789e52b",
   },
   "outline/raised": {
-    "hash": "e06d5aa8a9e91b9f",
+    "hash": "dbebf9775789e52b",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-muted text-foreground data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_16%)] [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-foreground/6 text-foreground data-pressed:bg-foreground/15 [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "e06d5aa8a9e91b9f",
+    "hash": "dbebf9775789e52b",
   },
   "soft/flat": {
-    "hash": "e06d5aa8a9e91b9f",
+    "hash": "dbebf9775789e52b",
   },
   "soft/raised": {
-    "hash": "e06d5aa8a9e91b9f",
+    "hash": "dbebf9775789e52b",
   },
 }
 `;
@@ -4967,37 +4967,37 @@ exports[`every look map renders the same classes in each look, size and depth to
 exports[`every look map renders the same classes in each look, size and depth toggle soft default 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-muted text-foreground data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_16%)] h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-foreground/6 text-foreground data-pressed:bg-foreground/15 h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "6292c5a8dac5a6dd",
+    "hash": "25cbe7811291081a",
   },
   "bare/flat": {
-    "hash": "6292c5a8dac5a6dd",
+    "hash": "25cbe7811291081a",
   },
   "bare/raised": {
-    "hash": "6292c5a8dac5a6dd",
+    "hash": "25cbe7811291081a",
   },
   "outline/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-muted text-foreground data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_16%)] h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-foreground/6 text-foreground data-pressed:bg-foreground/15 h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "6292c5a8dac5a6dd",
+    "hash": "25cbe7811291081a",
   },
   "outline/flat": {
-    "hash": "6292c5a8dac5a6dd",
+    "hash": "25cbe7811291081a",
   },
   "outline/raised": {
-    "hash": "6292c5a8dac5a6dd",
+    "hash": "25cbe7811291081a",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-muted text-foreground data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_16%)] h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-foreground/6 text-foreground data-pressed:bg-foreground/15 h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "6292c5a8dac5a6dd",
+    "hash": "25cbe7811291081a",
   },
   "soft/flat": {
-    "hash": "6292c5a8dac5a6dd",
+    "hash": "25cbe7811291081a",
   },
   "soft/raised": {
-    "hash": "6292c5a8dac5a6dd",
+    "hash": "25cbe7811291081a",
   },
 }
 `;
@@ -5005,37 +5005,37 @@ exports[`every look map renders the same classes in each look, size and depth to
 exports[`every look map renders the same classes in each look, size and depth toggle soft lg 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-muted text-foreground data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_16%)] [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-foreground/6 text-foreground data-pressed:bg-foreground/15 [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "48978b15df3ff599",
+    "hash": "ed1d85f77e3a6858",
   },
   "bare/flat": {
-    "hash": "48978b15df3ff599",
+    "hash": "ed1d85f77e3a6858",
   },
   "bare/raised": {
-    "hash": "48978b15df3ff599",
+    "hash": "ed1d85f77e3a6858",
   },
   "outline/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-muted text-foreground data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_16%)] [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-foreground/6 text-foreground data-pressed:bg-foreground/15 [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "48978b15df3ff599",
+    "hash": "ed1d85f77e3a6858",
   },
   "outline/flat": {
-    "hash": "48978b15df3ff599",
+    "hash": "ed1d85f77e3a6858",
   },
   "outline/raised": {
-    "hash": "48978b15df3ff599",
+    "hash": "ed1d85f77e3a6858",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-muted text-foreground data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_16%)] [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-foreground/6 text-foreground data-pressed:bg-foreground/15 [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "48978b15df3ff599",
+    "hash": "ed1d85f77e3a6858",
   },
   "soft/flat": {
-    "hash": "48978b15df3ff599",
+    "hash": "ed1d85f77e3a6858",
   },
   "soft/raised": {
-    "hash": "48978b15df3ff599",
+    "hash": "ed1d85f77e3a6858",
   },
 }
 `;
@@ -5043,37 +5043,37 @@ exports[`every look map renders the same classes in each look, size and depth to
 exports[`every look map renders the same classes in each look, size and depth toggle solid sm 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "73d73e2246dbc415",
+    "hash": "bdb1b34272b57b4f",
   },
   "bare/flat": {
-    "hash": "73d73e2246dbc415",
+    "hash": "bdb1b34272b57b4f",
   },
   "bare/raised": {
-    "hash": "73d73e2246dbc415",
+    "hash": "bdb1b34272b57b4f",
   },
   "outline/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "73d73e2246dbc415",
+    "hash": "bdb1b34272b57b4f",
   },
   "outline/flat": {
-    "hash": "73d73e2246dbc415",
+    "hash": "bdb1b34272b57b4f",
   },
   "outline/raised": {
-    "hash": "73d73e2246dbc415",
+    "hash": "bdb1b34272b57b4f",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "73d73e2246dbc415",
+    "hash": "bdb1b34272b57b4f",
   },
   "soft/flat": {
-    "hash": "73d73e2246dbc415",
+    "hash": "bdb1b34272b57b4f",
   },
   "soft/raised": {
-    "hash": "73d73e2246dbc415",
+    "hash": "bdb1b34272b57b4f",
   },
 }
 `;
@@ -5081,37 +5081,37 @@ exports[`every look map renders the same classes in each look, size and depth to
 exports[`every look map renders the same classes in each look, size and depth toggle solid default 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "2561f1474e07f677",
+    "hash": "3b5a42123d084118",
   },
   "bare/flat": {
-    "hash": "2561f1474e07f677",
+    "hash": "3b5a42123d084118",
   },
   "bare/raised": {
-    "hash": "2561f1474e07f677",
+    "hash": "3b5a42123d084118",
   },
   "outline/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "2561f1474e07f677",
+    "hash": "3b5a42123d084118",
   },
   "outline/flat": {
-    "hash": "2561f1474e07f677",
+    "hash": "3b5a42123d084118",
   },
   "outline/raised": {
-    "hash": "2561f1474e07f677",
+    "hash": "3b5a42123d084118",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground h-(--ok-control-md) min-w-(--ok-control-md) px-2 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "2561f1474e07f677",
+    "hash": "3b5a42123d084118",
   },
   "soft/flat": {
-    "hash": "2561f1474e07f677",
+    "hash": "3b5a42123d084118",
   },
   "soft/raised": {
-    "hash": "2561f1474e07f677",
+    "hash": "3b5a42123d084118",
   },
 }
 `;
@@ -5119,379 +5119,265 @@ exports[`every look map renders the same classes in each look, size and depth to
 exports[`every look map renders the same classes in each look, size and depth toggle solid lg 1`] = `
 {
   "bare/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "21792c442447699b",
+    "hash": "67df93f95439598b",
   },
   "bare/flat": {
-    "hash": "21792c442447699b",
+    "hash": "67df93f95439598b",
   },
   "bare/raised": {
-    "hash": "21792c442447699b",
+    "hash": "67df93f95439598b",
   },
   "outline/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "21792c442447699b",
+    "hash": "67df93f95439598b",
   },
   "outline/flat": {
-    "hash": "21792c442447699b",
+    "hash": "67df93f95439598b",
   },
   "outline/raised": {
-    "hash": "21792c442447699b",
+    "hash": "67df93f95439598b",
   },
   "soft/default": {
-    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
+    "box": "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent [--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)] not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-[''] contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [--ok-mark:var(--ok-ring-color)] focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) data-disabled:pointer-events-none data-disabled:opacity-50 bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground [--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)",
     "classes": 1,
-    "hash": "21792c442447699b",
+    "hash": "67df93f95439598b",
   },
   "soft/flat": {
-    "hash": "21792c442447699b",
+    "hash": "67df93f95439598b",
   },
   "soft/raised": {
-    "hash": "21792c442447699b",
+    "hash": "67df93f95439598b",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look, size and depth toolbar ghost sm 1`] = `
+exports[`every look map renders the same classes in each look, size and depth toolbar soft sm 1`] = `
 {
   "bare/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
-    "classes": 3,
-    "hash": "a5d0739adec55891",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-secondary forced-colors:border [&_:is([data-slot=input],[data-slot=select-field])]:[--muted:var(--background)] [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)))] flex-wrap",
+    "classes": 4,
+    "hash": "3151abfc33fa1773",
   },
   "bare/flat": {
-    "hash": "a5d0739adec55891",
+    "hash": "3151abfc33fa1773",
   },
   "bare/raised": {
-    "hash": "a5d0739adec55891",
+    "hash": "3151abfc33fa1773",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "b5a72a0ad71a4d7c",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-secondary forced-colors:border [&_:is([data-slot=input],[data-slot=select-field])]:[--muted:var(--background)] [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)))] flex-wrap",
+    "classes": 4,
+    "hash": "3151abfc33fa1773",
   },
   "outline/flat": {
-    "hash": "b5a72a0ad71a4d7c",
+    "hash": "3151abfc33fa1773",
   },
   "outline/raised": {
-    "hash": "b5a72a0ad71a4d7c",
+    "hash": "3151abfc33fa1773",
   },
   "soft/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "3bb2558bcd9acaa4",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-secondary forced-colors:border [&_:is([data-slot=input],[data-slot=select-field])]:[--muted:var(--background)] [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)))] flex-wrap",
+    "classes": 4,
+    "hash": "3151abfc33fa1773",
   },
   "soft/flat": {
-    "hash": "3bb2558bcd9acaa4",
+    "hash": "3151abfc33fa1773",
   },
   "soft/raised": {
-    "hash": "3bb2558bcd9acaa4",
+    "hash": "3151abfc33fa1773",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look, size and depth toolbar ghost default 1`] = `
+exports[`every look map renders the same classes in each look, size and depth toolbar soft default 1`] = `
 {
   "bare/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
-    "classes": 3,
-    "hash": "0ce5b7219fe8b9fa",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-secondary forced-colors:border [&_:is([data-slot=input],[data-slot=select-field])]:[--muted:var(--background)] [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)))] flex-wrap",
+    "classes": 4,
+    "hash": "0b2e53a19fa45bd0",
   },
   "bare/flat": {
-    "hash": "0ce5b7219fe8b9fa",
+    "hash": "0b2e53a19fa45bd0",
   },
   "bare/raised": {
-    "hash": "0ce5b7219fe8b9fa",
+    "hash": "0b2e53a19fa45bd0",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "0f01b2afdbf42036",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-secondary forced-colors:border [&_:is([data-slot=input],[data-slot=select-field])]:[--muted:var(--background)] [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)))] flex-wrap",
+    "classes": 4,
+    "hash": "0b2e53a19fa45bd0",
   },
   "outline/flat": {
-    "hash": "0f01b2afdbf42036",
+    "hash": "0b2e53a19fa45bd0",
   },
   "outline/raised": {
-    "hash": "0f01b2afdbf42036",
+    "hash": "0b2e53a19fa45bd0",
   },
   "soft/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "0a3d3ec10e52d9e9",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-secondary forced-colors:border [&_:is([data-slot=input],[data-slot=select-field])]:[--muted:var(--background)] [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)))] flex-wrap",
+    "classes": 4,
+    "hash": "0b2e53a19fa45bd0",
   },
   "soft/flat": {
-    "hash": "0a3d3ec10e52d9e9",
+    "hash": "0b2e53a19fa45bd0",
   },
   "soft/raised": {
-    "hash": "0a3d3ec10e52d9e9",
+    "hash": "0b2e53a19fa45bd0",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look, size and depth toolbar ghost lg 1`] = `
+exports[`every look map renders the same classes in each look, size and depth toolbar soft lg 1`] = `
 {
   "bare/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
-    "classes": 3,
-    "hash": "0a174c65098efc36",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-secondary forced-colors:border [&_:is([data-slot=input],[data-slot=select-field])]:[--muted:var(--background)] [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)))] flex-wrap",
+    "classes": 4,
+    "hash": "80861d3fba305a53",
   },
   "bare/flat": {
-    "hash": "0a174c65098efc36",
+    "hash": "80861d3fba305a53",
   },
   "bare/raised": {
-    "hash": "0a174c65098efc36",
+    "hash": "80861d3fba305a53",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "796914add7d1b682",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-secondary forced-colors:border [&_:is([data-slot=input],[data-slot=select-field])]:[--muted:var(--background)] [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)))] flex-wrap",
+    "classes": 4,
+    "hash": "80861d3fba305a53",
   },
   "outline/flat": {
-    "hash": "796914add7d1b682",
+    "hash": "80861d3fba305a53",
   },
   "outline/raised": {
-    "hash": "796914add7d1b682",
+    "hash": "80861d3fba305a53",
   },
   "soft/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "2b0251192190e143",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-secondary forced-colors:border [&_:is([data-slot=input],[data-slot=select-field])]:[--muted:var(--background)] [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)))] flex-wrap",
+    "classes": 4,
+    "hash": "80861d3fba305a53",
   },
   "soft/flat": {
-    "hash": "2b0251192190e143",
+    "hash": "80861d3fba305a53",
   },
   "soft/raised": {
-    "hash": "2b0251192190e143",
+    "hash": "80861d3fba305a53",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look, size and depth toolbar outline sm 1`] = `
+exports[`every look map renders the same classes in each look, size and depth toolbar bare sm 1`] = `
 {
   "bare/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
-    "classes": 3,
-    "hash": "80ed2e26769acba1",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-transparent [--ok-bar-pad:0px] flex-wrap",
+    "classes": 4,
+    "hash": "15ab1dab5e8a6e5d",
   },
   "bare/flat": {
-    "hash": "80ed2e26769acba1",
+    "hash": "15ab1dab5e8a6e5d",
   },
   "bare/raised": {
-    "hash": "80ed2e26769acba1",
+    "hash": "15ab1dab5e8a6e5d",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "23f0f9551908d514",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-transparent [--ok-bar-pad:0px] flex-wrap",
+    "classes": 4,
+    "hash": "15ab1dab5e8a6e5d",
   },
   "outline/flat": {
-    "hash": "23f0f9551908d514",
+    "hash": "15ab1dab5e8a6e5d",
   },
   "outline/raised": {
-    "hash": "23f0f9551908d514",
+    "hash": "15ab1dab5e8a6e5d",
   },
   "soft/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "7b581380ae1e55e5",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-transparent [--ok-bar-pad:0px] flex-wrap",
+    "classes": 4,
+    "hash": "15ab1dab5e8a6e5d",
   },
   "soft/flat": {
-    "hash": "7b581380ae1e55e5",
+    "hash": "15ab1dab5e8a6e5d",
   },
   "soft/raised": {
-    "hash": "7b581380ae1e55e5",
+    "hash": "15ab1dab5e8a6e5d",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look, size and depth toolbar outline default 1`] = `
+exports[`every look map renders the same classes in each look, size and depth toolbar bare default 1`] = `
 {
   "bare/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
-    "classes": 3,
-    "hash": "db7a5ade19043135",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-transparent [--ok-bar-pad:0px] flex-wrap",
+    "classes": 4,
+    "hash": "a7fbcea58e8f3551",
   },
   "bare/flat": {
-    "hash": "db7a5ade19043135",
+    "hash": "a7fbcea58e8f3551",
   },
   "bare/raised": {
-    "hash": "db7a5ade19043135",
+    "hash": "a7fbcea58e8f3551",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "c4af532bd0b01789",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-transparent [--ok-bar-pad:0px] flex-wrap",
+    "classes": 4,
+    "hash": "a7fbcea58e8f3551",
   },
   "outline/flat": {
-    "hash": "c4af532bd0b01789",
+    "hash": "a7fbcea58e8f3551",
   },
   "outline/raised": {
-    "hash": "c4af532bd0b01789",
+    "hash": "a7fbcea58e8f3551",
   },
   "soft/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "ca65f6537d41d1a8",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-transparent [--ok-bar-pad:0px] flex-wrap",
+    "classes": 4,
+    "hash": "a7fbcea58e8f3551",
   },
   "soft/flat": {
-    "hash": "ca65f6537d41d1a8",
+    "hash": "a7fbcea58e8f3551",
   },
   "soft/raised": {
-    "hash": "ca65f6537d41d1a8",
+    "hash": "a7fbcea58e8f3551",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look, size and depth toolbar outline lg 1`] = `
+exports[`every look map renders the same classes in each look, size and depth toolbar bare lg 1`] = `
 {
   "bare/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
-    "classes": 3,
-    "hash": "07e9cc008532a84e",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-transparent [--ok-bar-pad:0px] flex-wrap",
+    "classes": 4,
+    "hash": "f0ef0892889250ec",
   },
   "bare/flat": {
-    "hash": "07e9cc008532a84e",
+    "hash": "f0ef0892889250ec",
   },
   "bare/raised": {
-    "hash": "07e9cc008532a84e",
+    "hash": "f0ef0892889250ec",
   },
   "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "11c08aac1a63bcda",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-transparent [--ok-bar-pad:0px] flex-wrap",
+    "classes": 4,
+    "hash": "f0ef0892889250ec",
   },
   "outline/flat": {
-    "hash": "11c08aac1a63bcda",
+    "hash": "f0ef0892889250ec",
   },
   "outline/raised": {
-    "hash": "11c08aac1a63bcda",
+    "hash": "f0ef0892889250ec",
   },
   "soft/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "88b2c54a68ceccd9",
+    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] [&_[data-slot=toggle]:not([data-pressed])]:text-foreground bg-transparent [--ok-bar-pad:0px] flex-wrap",
+    "classes": 4,
+    "hash": "f0ef0892889250ec",
   },
   "soft/flat": {
-    "hash": "88b2c54a68ceccd9",
+    "hash": "f0ef0892889250ec",
   },
   "soft/raised": {
-    "hash": "88b2c54a68ceccd9",
-  },
-}
-`;
-
-exports[`every look map renders the same classes in each look, size and depth toolbar secondary sm 1`] = `
-{
-  "bare/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
-    "classes": 3,
-    "hash": "80ed2e26769acba1",
-  },
-  "bare/flat": {
-    "hash": "80ed2e26769acba1",
-  },
-  "bare/raised": {
-    "hash": "80ed2e26769acba1",
-  },
-  "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "23f0f9551908d514",
-  },
-  "outline/flat": {
-    "hash": "23f0f9551908d514",
-  },
-  "outline/raised": {
-    "hash": "23f0f9551908d514",
-  },
-  "soft/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "7b581380ae1e55e5",
-  },
-  "soft/flat": {
-    "hash": "7b581380ae1e55e5",
-  },
-  "soft/raised": {
-    "hash": "7b581380ae1e55e5",
-  },
-}
-`;
-
-exports[`every look map renders the same classes in each look, size and depth toolbar secondary default 1`] = `
-{
-  "bare/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
-    "classes": 3,
-    "hash": "db7a5ade19043135",
-  },
-  "bare/flat": {
-    "hash": "db7a5ade19043135",
-  },
-  "bare/raised": {
-    "hash": "db7a5ade19043135",
-  },
-  "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "c4af532bd0b01789",
-  },
-  "outline/flat": {
-    "hash": "c4af532bd0b01789",
-  },
-  "outline/raised": {
-    "hash": "c4af532bd0b01789",
-  },
-  "soft/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "ca65f6537d41d1a8",
-  },
-  "soft/flat": {
-    "hash": "ca65f6537d41d1a8",
-  },
-  "soft/raised": {
-    "hash": "ca65f6537d41d1a8",
-  },
-}
-`;
-
-exports[`every look map renders the same classes in each look, size and depth toolbar secondary lg 1`] = `
-{
-  "bare/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border-0 bg-transparent [--ok-bar-pad:0px] flex-wrap",
-    "classes": 3,
-    "hash": "07e9cc008532a84e",
-  },
-  "bare/flat": {
-    "hash": "07e9cc008532a84e",
-  },
-  "bare/raised": {
-    "hash": "07e9cc008532a84e",
-  },
-  "outline/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-border bg-background [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "11c08aac1a63bcda",
-  },
-  "outline/flat": {
-    "hash": "11c08aac1a63bcda",
-  },
-  "outline/raised": {
-    "hash": "11c08aac1a63bcda",
-  },
-  "soft/default": {
-    "box": "group/toolbar ok-text flex w-fit max-w-full gap-(--ok-toolbar-gap) rounded-(--ok-radius-surface) p-[calc(var(--ok-bar-pad)+var(--ok-bar-gutter,0px))] [--ok-edge:var(--border-strong,var(--border))] data-[orientation=horizontal]:items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&_[data-slot=select-field]]:rounded-[var(--ok-bar-radius,var(--ok-radius-control))] border border-transparent bg-secondary [--ok-bar-pad:0.25rem] [--ok-bar-radius:max(0px,calc(var(--ok-radius-surface)-var(--ok-bar-pad)-1px))] flex-wrap",
-    "classes": 3,
-    "hash": "88b2c54a68ceccd9",
-  },
-  "soft/flat": {
-    "hash": "88b2c54a68ceccd9",
-  },
-  "soft/raised": {
-    "hash": "88b2c54a68ceccd9",
+    "hash": "f0ef0892889250ec",
   },
 }
 `;
@@ -5501,35 +5387,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "62cb42634347d7ff",
+    "hash": "5752f3487b2d5b27",
   },
   "bare/flat": {
-    "hash": "62cb42634347d7ff",
+    "hash": "5752f3487b2d5b27",
   },
   "bare/raised": {
-    "hash": "62cb42634347d7ff",
+    "hash": "5752f3487b2d5b27",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "62cb42634347d7ff",
+    "hash": "5752f3487b2d5b27",
   },
   "outline/flat": {
-    "hash": "62cb42634347d7ff",
+    "hash": "5752f3487b2d5b27",
   },
   "outline/raised": {
-    "hash": "62cb42634347d7ff",
+    "hash": "5752f3487b2d5b27",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "62cb42634347d7ff",
+    "hash": "5752f3487b2d5b27",
   },
   "soft/flat": {
-    "hash": "62cb42634347d7ff",
+    "hash": "5752f3487b2d5b27",
   },
   "soft/raised": {
-    "hash": "62cb42634347d7ff",
+    "hash": "5752f3487b2d5b27",
   },
 }
 `;
@@ -5539,35 +5425,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "2300ffe6c1fccc82",
+    "hash": "99b6e66f1610ed43",
   },
   "bare/flat": {
-    "hash": "2300ffe6c1fccc82",
+    "hash": "99b6e66f1610ed43",
   },
   "bare/raised": {
-    "hash": "2300ffe6c1fccc82",
+    "hash": "99b6e66f1610ed43",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "2300ffe6c1fccc82",
+    "hash": "99b6e66f1610ed43",
   },
   "outline/flat": {
-    "hash": "2300ffe6c1fccc82",
+    "hash": "99b6e66f1610ed43",
   },
   "outline/raised": {
-    "hash": "2300ffe6c1fccc82",
+    "hash": "99b6e66f1610ed43",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "2300ffe6c1fccc82",
+    "hash": "99b6e66f1610ed43",
   },
   "soft/flat": {
-    "hash": "2300ffe6c1fccc82",
+    "hash": "99b6e66f1610ed43",
   },
   "soft/raised": {
-    "hash": "2300ffe6c1fccc82",
+    "hash": "99b6e66f1610ed43",
   },
 }
 `;
@@ -5577,35 +5463,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "dc9494614c58487d",
+    "hash": "4b0b198c2075374b",
   },
   "bare/flat": {
-    "hash": "dc9494614c58487d",
+    "hash": "4b0b198c2075374b",
   },
   "bare/raised": {
-    "hash": "dc9494614c58487d",
+    "hash": "4b0b198c2075374b",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "dc9494614c58487d",
+    "hash": "4b0b198c2075374b",
   },
   "outline/flat": {
-    "hash": "dc9494614c58487d",
+    "hash": "4b0b198c2075374b",
   },
   "outline/raised": {
-    "hash": "dc9494614c58487d",
+    "hash": "4b0b198c2075374b",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "dc9494614c58487d",
+    "hash": "4b0b198c2075374b",
   },
   "soft/flat": {
-    "hash": "dc9494614c58487d",
+    "hash": "4b0b198c2075374b",
   },
   "soft/raised": {
-    "hash": "dc9494614c58487d",
+    "hash": "4b0b198c2075374b",
   },
 }
 `;
@@ -5615,35 +5501,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "96fa8e99155be7d4",
+    "hash": "7923bca7aae3de2d",
   },
   "bare/flat": {
-    "hash": "96fa8e99155be7d4",
+    "hash": "7923bca7aae3de2d",
   },
   "bare/raised": {
-    "hash": "96fa8e99155be7d4",
+    "hash": "7923bca7aae3de2d",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "96fa8e99155be7d4",
+    "hash": "7923bca7aae3de2d",
   },
   "outline/flat": {
-    "hash": "96fa8e99155be7d4",
+    "hash": "7923bca7aae3de2d",
   },
   "outline/raised": {
-    "hash": "96fa8e99155be7d4",
+    "hash": "7923bca7aae3de2d",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "96fa8e99155be7d4",
+    "hash": "7923bca7aae3de2d",
   },
   "soft/flat": {
-    "hash": "96fa8e99155be7d4",
+    "hash": "7923bca7aae3de2d",
   },
   "soft/raised": {
-    "hash": "96fa8e99155be7d4",
+    "hash": "7923bca7aae3de2d",
   },
 }
 `;
@@ -5653,35 +5539,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "37342310fdef307a",
+    "hash": "2f595e7d77b825ae",
   },
   "bare/flat": {
-    "hash": "37342310fdef307a",
+    "hash": "2f595e7d77b825ae",
   },
   "bare/raised": {
-    "hash": "37342310fdef307a",
+    "hash": "2f595e7d77b825ae",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "37342310fdef307a",
+    "hash": "2f595e7d77b825ae",
   },
   "outline/flat": {
-    "hash": "37342310fdef307a",
+    "hash": "2f595e7d77b825ae",
   },
   "outline/raised": {
-    "hash": "37342310fdef307a",
+    "hash": "2f595e7d77b825ae",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "37342310fdef307a",
+    "hash": "2f595e7d77b825ae",
   },
   "soft/flat": {
-    "hash": "37342310fdef307a",
+    "hash": "2f595e7d77b825ae",
   },
   "soft/raised": {
-    "hash": "37342310fdef307a",
+    "hash": "2f595e7d77b825ae",
   },
 }
 `;
@@ -5691,35 +5577,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "7ee5718a8151060e",
+    "hash": "6bcf2aa2e0ee35d7",
   },
   "bare/flat": {
-    "hash": "7ee5718a8151060e",
+    "hash": "6bcf2aa2e0ee35d7",
   },
   "bare/raised": {
-    "hash": "7ee5718a8151060e",
+    "hash": "6bcf2aa2e0ee35d7",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "7ee5718a8151060e",
+    "hash": "6bcf2aa2e0ee35d7",
   },
   "outline/flat": {
-    "hash": "7ee5718a8151060e",
+    "hash": "6bcf2aa2e0ee35d7",
   },
   "outline/raised": {
-    "hash": "7ee5718a8151060e",
+    "hash": "6bcf2aa2e0ee35d7",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "7ee5718a8151060e",
+    "hash": "6bcf2aa2e0ee35d7",
   },
   "soft/flat": {
-    "hash": "7ee5718a8151060e",
+    "hash": "6bcf2aa2e0ee35d7",
   },
   "soft/raised": {
-    "hash": "7ee5718a8151060e",
+    "hash": "6bcf2aa2e0ee35d7",
   },
 }
 `;
@@ -5729,35 +5615,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "1aeee303486791ae",
+    "hash": "f5eb1dc775db3239",
   },
   "bare/flat": {
-    "hash": "1aeee303486791ae",
+    "hash": "f5eb1dc775db3239",
   },
   "bare/raised": {
-    "hash": "1aeee303486791ae",
+    "hash": "f5eb1dc775db3239",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "1aeee303486791ae",
+    "hash": "f5eb1dc775db3239",
   },
   "outline/flat": {
-    "hash": "1aeee303486791ae",
+    "hash": "f5eb1dc775db3239",
   },
   "outline/raised": {
-    "hash": "1aeee303486791ae",
+    "hash": "f5eb1dc775db3239",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "1aeee303486791ae",
+    "hash": "f5eb1dc775db3239",
   },
   "soft/flat": {
-    "hash": "1aeee303486791ae",
+    "hash": "f5eb1dc775db3239",
   },
   "soft/raised": {
-    "hash": "1aeee303486791ae",
+    "hash": "f5eb1dc775db3239",
   },
 }
 `;
@@ -5767,35 +5653,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "4b1698a25b91662e",
+    "hash": "93464c8c8fb38b5a",
   },
   "bare/flat": {
-    "hash": "4b1698a25b91662e",
+    "hash": "93464c8c8fb38b5a",
   },
   "bare/raised": {
-    "hash": "4b1698a25b91662e",
+    "hash": "93464c8c8fb38b5a",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "4b1698a25b91662e",
+    "hash": "93464c8c8fb38b5a",
   },
   "outline/flat": {
-    "hash": "4b1698a25b91662e",
+    "hash": "93464c8c8fb38b5a",
   },
   "outline/raised": {
-    "hash": "4b1698a25b91662e",
+    "hash": "93464c8c8fb38b5a",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "4b1698a25b91662e",
+    "hash": "93464c8c8fb38b5a",
   },
   "soft/flat": {
-    "hash": "4b1698a25b91662e",
+    "hash": "93464c8c8fb38b5a",
   },
   "soft/raised": {
-    "hash": "4b1698a25b91662e",
+    "hash": "93464c8c8fb38b5a",
   },
 }
 `;
@@ -5805,35 +5691,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "235db716b34c4b76",
+    "hash": "700117489e9eeeb1",
   },
   "bare/flat": {
-    "hash": "235db716b34c4b76",
+    "hash": "700117489e9eeeb1",
   },
   "bare/raised": {
-    "hash": "235db716b34c4b76",
+    "hash": "700117489e9eeeb1",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "235db716b34c4b76",
+    "hash": "700117489e9eeeb1",
   },
   "outline/flat": {
-    "hash": "235db716b34c4b76",
+    "hash": "700117489e9eeeb1",
   },
   "outline/raised": {
-    "hash": "235db716b34c4b76",
+    "hash": "700117489e9eeeb1",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "235db716b34c4b76",
+    "hash": "700117489e9eeeb1",
   },
   "soft/flat": {
-    "hash": "235db716b34c4b76",
+    "hash": "700117489e9eeeb1",
   },
   "soft/raised": {
-    "hash": "235db716b34c4b76",
+    "hash": "700117489e9eeeb1",
   },
 }
 `;
@@ -5843,35 +5729,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "9908a5fcdfaeafbc",
+    "hash": "b81802adedf4ad13",
   },
   "bare/flat": {
-    "hash": "9908a5fcdfaeafbc",
+    "hash": "b81802adedf4ad13",
   },
   "bare/raised": {
-    "hash": "9908a5fcdfaeafbc",
+    "hash": "b81802adedf4ad13",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "9908a5fcdfaeafbc",
+    "hash": "b81802adedf4ad13",
   },
   "outline/flat": {
-    "hash": "9908a5fcdfaeafbc",
+    "hash": "b81802adedf4ad13",
   },
   "outline/raised": {
-    "hash": "9908a5fcdfaeafbc",
+    "hash": "b81802adedf4ad13",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "9908a5fcdfaeafbc",
+    "hash": "b81802adedf4ad13",
   },
   "soft/flat": {
-    "hash": "9908a5fcdfaeafbc",
+    "hash": "b81802adedf4ad13",
   },
   "soft/raised": {
-    "hash": "9908a5fcdfaeafbc",
+    "hash": "b81802adedf4ad13",
   },
 }
 `;
@@ -5881,35 +5767,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "b86ef81bc226e07a",
+    "hash": "cb4bddac7f6e6093",
   },
   "bare/flat": {
-    "hash": "b86ef81bc226e07a",
+    "hash": "cb4bddac7f6e6093",
   },
   "bare/raised": {
-    "hash": "b86ef81bc226e07a",
+    "hash": "cb4bddac7f6e6093",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "b86ef81bc226e07a",
+    "hash": "cb4bddac7f6e6093",
   },
   "outline/flat": {
-    "hash": "b86ef81bc226e07a",
+    "hash": "cb4bddac7f6e6093",
   },
   "outline/raised": {
-    "hash": "b86ef81bc226e07a",
+    "hash": "cb4bddac7f6e6093",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "b86ef81bc226e07a",
+    "hash": "cb4bddac7f6e6093",
   },
   "soft/flat": {
-    "hash": "b86ef81bc226e07a",
+    "hash": "cb4bddac7f6e6093",
   },
   "soft/raised": {
-    "hash": "b86ef81bc226e07a",
+    "hash": "cb4bddac7f6e6093",
   },
 }
 `;
@@ -5919,35 +5805,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "51891a08137156d6",
+    "hash": "7e1539ebff566236",
   },
   "bare/flat": {
-    "hash": "51891a08137156d6",
+    "hash": "7e1539ebff566236",
   },
   "bare/raised": {
-    "hash": "51891a08137156d6",
+    "hash": "7e1539ebff566236",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "51891a08137156d6",
+    "hash": "7e1539ebff566236",
   },
   "outline/flat": {
-    "hash": "51891a08137156d6",
+    "hash": "7e1539ebff566236",
   },
   "outline/raised": {
-    "hash": "51891a08137156d6",
+    "hash": "7e1539ebff566236",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "51891a08137156d6",
+    "hash": "7e1539ebff566236",
   },
   "soft/flat": {
-    "hash": "51891a08137156d6",
+    "hash": "7e1539ebff566236",
   },
   "soft/raised": {
-    "hash": "51891a08137156d6",
+    "hash": "7e1539ebff566236",
   },
 }
 `;

@@ -57,6 +57,18 @@ const FADE = {
   both: `${FADE_Y} ${FADE_X} [mask-image:var(--ok-fade-y),var(--ok-fade-x)] [mask-composite:intersect]`,
 } as const;
 
+// No scrollbar is drawn and the browser's is put away: the wheel, touch and the keyboard scroll, and
+// the fade says there is more. The SDK hides the browser's bar only when it has one of its own.
+const NO_BAR = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+
+// The fade is a mask on the viewport, so it takes the viewport's focus ring with it at a faded edge.
+// This draws the ring again over the area, where nothing masks it.
+const RING = [
+  "pointer-events-none absolute inset-0 z-20 rounded-[inherit]",
+  "peer-focus-visible:outline-solid peer-focus-visible:outline-(length:--ok-ring-width)",
+  "peer-focus-visible:outline-(--ok-ring-color) peer-focus-visible:outline-offset-[calc(var(--ok-ring-width)*-1)]",
+].join(" ");
+
 // A shadow is a gradient laid over an edge, as tall (or wide) as the content reaches past it, up to
 // the fade size, so it grows in as the view leaves the edge. The color is one token on the root.
 const SHADOW = "pointer-events-none absolute z-[1]";
@@ -185,17 +197,22 @@ type ScrollAreaEdges = { top: boolean; bottom: boolean; start: boolean; end: boo
 type ScrollAreaProps = Omit<ScrollAreaRootProps, "children" | "onScroll"> & {
   children?: React.ReactNode;
   /**
-   * The axes that scroll, and so the scrollbars drawn: `vertical` (the default), `horizontal`, or
-   * `both`, which also draws the corner. A horizontal area lets its content grow as wide as it
-   * needs instead of wrapping.
+   * The axes that scroll: `vertical` (the default), `horizontal`, or `both`. A horizontal area lets
+   * its content grow as wide as it needs instead of wrapping.
    */
   orientation?: Orientation;
-  /** How thick the scrollbars are: `sm`, `default` or `lg`. */
+  /**
+   * Draws a scrollbar for each axis that scrolls, shown as `type` says. Off by default: the area
+   * scrolls with no bar, and the edges say there is more.
+   */
+  scrollbar?: boolean;
+  /** How thick a drawn scrollbar is: `sm`, `default` or `lg`. */
   size?: Size;
   /**
    * What marks an edge the content continues past: `fade` turns the content transparent toward
    * the edge, and `shadow` lays a soft shade over it. Both grow in as the view leaves the edge and
-   * are gone at the end. `none` is the default.
+   * are gone at the end. `fade` is the default, and `none` with `native`, whose bar a fade would
+   * mask.
    */
   edges?: Edges;
   /**
@@ -203,8 +220,10 @@ type ScrollAreaProps = Omit<ScrollAreaRootProps, "children" | "onScroll"> & {
    * It is 2rem for `fade` and 0.75rem for `shadow`.
    */
   edgeSize?: number | string;
-  /** Draws a border and the corners of a surface around the area. */
-  bordered?: boolean;
+  /**
+   * Sets the area on a raised surface: the card's fill, its soft shadow and corners, with no border.
+   */
+  surface?: boolean;
   /**
    * The tallest the area grows before it scrolls: a number is pixels, a string is any CSS length.
    * Without a height, an area that grows with its content needs this (or `max-h-*`) to scroll.
@@ -254,18 +273,19 @@ type ScrollAreaProps = Omit<ScrollAreaRootProps, "children" | "onScroll"> & {
 };
 
 /**
- * Content in a region of its own that scrolls, with scrollbars that match the theme. The browser
- * still does the scrolling, so the wheel, touch, keyboard and find in page work as usual. Pick the
- * axis with `orientation`, when the scrollbar shows with `type` (`hover`, `scroll`, `auto` or
- * `always`), mark the edges with `edges`, and drive it with a `controller`. Give it a size, such as
+ * Content in a region of its own that scrolls, fading out at an edge it continues past. The browser
+ * does the scrolling, so the wheel, touch, keyboard and find in page work as usual. Pick the axis
+ * with `orientation`, ask for a themed scrollbar with `scrollbar`, change the edges with `edges`,
+ * and drive it with a `controller`. Give it a size, such as
  * `className="h-72"`. It is built on the Scroll Area of UI SDK.
  */
 function ScrollArea({
   orientation = "vertical",
+  scrollbar = false,
   size = "default",
-  edges = "none",
+  edges: givenEdges,
   edgeSize,
-  bordered,
+  surface,
   maxHeight,
   snap,
   wheelToHorizontal = true,
@@ -286,6 +306,7 @@ function ScrollArea({
   children,
   ...props
 }: ScrollAreaProps) {
+  const edges = givenEdges ?? (native ? "none" : "fade");
   const [own] = React.useState(createScrollAreaController);
   const controller: ScrollAreaController = given ?? own;
   const viewport = React.useRef<HTMLDivElement>(null);
@@ -374,7 +395,8 @@ function ScrollArea({
         edges === "fade" && "[--ok-fade:2rem]",
         edges === "shadow" && "[--ok-fade:0.75rem]",
         edges === "shadow" && SHADOW_COLOR,
-        bordered && "rounded-(--ok-radius-surface) border border-border",
+        surface &&
+          "rounded-(--ok-radius-surface) bg-card text-card-foreground shadow-md forced-colors:border",
         className,
       )}
       {...props}
@@ -398,8 +420,10 @@ function ScrollArea({
         ref={ref}
         onScroll={handleScroll}
         className={cn(
+          "peer",
           OVERFLOW,
           fade,
+          !scrollbar && !native && NO_BAR,
           !horizontal && "overflow-x-hidden!",
           !vertical && "overflow-y-hidden!",
           viewportClassName,
@@ -407,8 +431,9 @@ function ScrollArea({
       >
         <ScrollAreaContent className={contentClassName}>{children}</ScrollAreaContent>
       </ScrollAreaViewport>
+      {edges === "fade" ? <div aria-hidden data-slot="scroll-area-ring" className={RING} /> : null}
       {edges === "shadow" ? <Shadows vertical={vertical} horizontal={horizontal} /> : null}
-      {native ? null : (
+      {native || !scrollbar ? null : (
         <>
           {vertical ? <ScrollAreaScrollbar orientation="vertical" /> : null}
           {horizontal ? <ScrollAreaScrollbar orientation="horizontal" /> : null}

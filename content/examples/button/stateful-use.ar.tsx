@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import { Button } from "@/components/okui/button";
 import {
   Card,
@@ -14,17 +16,47 @@ import { Input } from "@/components/okui/input";
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function ButtonStatefulUseExample() {
+  const [name, setName] = useState("سارة حداد");
+  const [draft, setDraft] = useState(name);
+  // يتلوّن الصف ما دام العدد فوق الصفر، ويعود إلى لونه بعد ثانيتين.
+  const [flash, setFlash] = useState(0);
+  useEffect(() => {
+    if (!flash) return;
+    const timer = setTimeout(() => setFlash(0), 2000);
+    return () => clearTimeout(timer);
+  }, [flash]);
+
+  async function save() {
+    await wait(1500);
+    setName(draft);
+    setFlash((count) => count + 1);
+  }
+
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
         <CardTitle>الاسم الظاهر</CardTitle>
-        <CardDescription>يظهر بجانب تعليقاتك.</CardDescription>
+        <CardDescription>غيّره واحفظ وراقب التعليق.</CardDescription>
       </CardHeader>
-      <CardContent>
-        <Input className="w-full" aria-label="الاسم الظاهر" defaultValue="سارة حداد" />
+      <CardContent className="flex flex-col gap-3">
+        <Input
+          className="w-full"
+          aria-label="الاسم الظاهر"
+          value={draft}
+          onValueChange={(value) => setDraft(value)}
+        />
+        <p
+          role="status"
+          className={`flex justify-between gap-3 rounded-(--ok-radius-control) px-3 py-2 text-sm transition-colors duration-700 motion-reduce:transition-none ${flash ? "bg-warning/15" : "bg-muted/50"}`}
+        >
+          <span className="truncate">
+            <strong className="font-medium">{name}</strong>: تبدو جيدة.
+          </span>
+          {flash ? <span className="font-medium text-warning">حُدّث</span> : null}
+        </p>
       </CardContent>
       <CardFooter className="justify-end">
-        <Button loadingText="جارٍ الحفظ" successText="تم الحفظ" onClick={() => wait(1500)}>
+        <Button loadingText="جارٍ الحفظ" successText="تم الحفظ" onClick={save}>
           حفظ
         </Button>
       </CardFooter>

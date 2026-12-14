@@ -299,9 +299,10 @@ for (const { dir, theme } of COMBOS) {
       expect(b.tl + b.tr + b.bl + b.br).toBe(0);
       expect(c[outerEnd]).toBeGreaterThan(0);
       expect(c[dir === "rtl" ? "tr" : "tl"]).toBe(0);
-      expect(a.borderStart).toBeGreaterThan(0);
-      expect(b.borderStart).toBe(0);
-      expect(c.borderStart).toBe(0);
+      // The first part draws no edge; each one after a seam draws the short line on its start side.
+      expect(a.borderStart).toBe(0);
+      expect(b.borderStart).toBeGreaterThan(0);
+      expect(c.borderStart).toBeGreaterThan(0);
 
       const boxes = await Promise.all([0, 1, 2].map((i) => rect(horizontal.nth(i))));
       const ordered = [...boxes].sort((x, y) => x.left - y.left);
@@ -315,9 +316,9 @@ for (const { dir, theme } of COMBOS) {
       expect(v2!.tl + v2!.bl + v2!.tr + v2!.br).toBe(0);
       expect(v3!.bl).toBeGreaterThan(0);
       expect(v3!.tl).toBe(0);
-      expect(v1!.borderTop).toBeGreaterThan(0);
-      expect(v2!.borderTop).toBe(0);
-      expect(v3!.borderTop).toBe(0);
+      expect(v1!.borderTop).toBe(0);
+      expect(v2!.borderTop).toBeGreaterThan(0);
+      expect(v3!.borderTop).toBeGreaterThan(0);
     });
 
     test("a result-state button inside a group keeps the edges joined", async ({ page }) => {

@@ -6,11 +6,18 @@ const SIZES = ["icon-xs", "icon-sm", "icon", "icon-lg", "icon-xl", "icon-2xl"] a
 
 export default function ButtonIconSizesExample() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
+    <div className="flex flex-wrap items-end justify-center gap-4">
       {SIZES.map((size) => (
-        <Button key={size} size={size} variant="secondary" aria-label={`Add (${size})`}>
-          <Icon icon={AddIcon} />
-        </Button>
+        <figure key={size} className="flex flex-col items-center gap-2">
+          <Button size={size} variant="secondary" aria-label={`Add (${size})`}>
+            <Icon icon={AddIcon} />
+          </Button>
+          <figcaption>
+            <code dir="ltr" className="text-xs text-muted-foreground">
+              {size}
+            </code>
+          </figcaption>
+        </figure>
       ))}
     </div>
   );

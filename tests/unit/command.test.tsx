@@ -506,7 +506,7 @@ describe("CommandDialog on the server (the real UI SDK)", () => {
     const soft = classesOf(
       /<div[^>]*data-slot="dialog-content"[^>]*>/.exec(server(palette({ variant: "soft" })))![0],
     );
-    expect(soft).toContain("bg-secondary");
+    expect(soft).toContain("bg-popover");
     expect(soft).toContain("border-transparent");
     const bare = classesOf(
       /<div[^>]*data-slot="dialog-content"[^>]*>/.exec(server(palette({ variant: "bare" })))![0],

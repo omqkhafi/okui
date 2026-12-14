@@ -7,13 +7,17 @@ export default function ConfirmButtonSizesExample() {
   return (
     <div className="flex flex-col items-start gap-3">
       {SIZES.map((size) => (
-        <ConfirmButton
-          key={size}
-          size={size}
-          variant="secondary"
-          label="Discard draft"
-          prompt="Discard this draft?"
-        />
+        <div key={size} className="flex items-center gap-3">
+          <code dir="ltr" className="w-16 text-xs text-muted-foreground">
+            {size}
+          </code>
+          <ConfirmButton
+            size={size}
+            variant="secondary"
+            label="Discard draft"
+            prompt="Discard this draft?"
+          />
+        </div>
       ))}
     </div>
   );

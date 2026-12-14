@@ -15,7 +15,7 @@ export default function ScrollAreaComposeExample() {
   return (
     <ScrollAreaRoot
       type="auto"
-      className="h-72 w-96 max-w-full rounded-(--ok-radius-surface) border border-border [--ok-scrollbar:1rem]"
+      className="h-72 w-96 max-w-full rounded-(--ok-radius-surface) bg-card shadow-md [--ok-scrollbar:1rem]"
     >
       <div
         aria-hidden

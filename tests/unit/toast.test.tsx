@@ -440,20 +440,21 @@ describe("the toast's look", () => {
     return [...match[1]!.matchAll(/"([^"]*)"/g)].flatMap((m) => m[1]!.split(" "));
   };
 
-  test("the surface is a Popover's: the theme's radius, the strong edge, the popover colors", () => {
+  test("the surface is flat: the theme's radius, a shadow and no edge of its own", () => {
     const toast = classes("TOAST");
     for (const name of [
       "rounded-(--ok-radius-surface)",
-      "border",
-      "border-(--ok-edge)",
+      "shadow-lg",
       "bg-popover",
       "text-popover-foreground",
-      "[--ok-edge:var(--border-strong,var(--border))]",
       "ok-text",
       "ok-focus-ring",
+      "forced-colors:border",
+      "contrast-more:border",
     ]) {
       expect(toast).toContain(name);
     }
+    expect(toast).not.toContain("border");
   });
 
   test("the radius is never a fixed one", () => {

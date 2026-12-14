@@ -526,10 +526,22 @@ function Morph({
   );
 }
 
+// A group is one surface: its parts touch, and a short line marks each seam. The line is the start
+// edge of the part after the seam, drawn with a border image, so the part's own fill runs under it
+// and no pseudo-element is taken from the Button. A separator before a button adds no second line:
+// it keeps its role and takes no room. A press does not scale one part away from the others, and a
+// disabled part fades what is in it, not its share of the surface.
+//
+// A field joins the same way. Beside a soft field a secondary button and the group's text take the
+// field's fill, and a field with affixes, whose box is a child of the part, squares that child.
 const buttonGroupVariants = cva(
   [
     "flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10",
     "has-[>[data-slot=button-group]]:gap-2 [&>input]:flex-1",
+    "*:[--ok-press-scale:1]",
+    "*:has-[:focus-visible]:z-10",
+    "[&:has(input[data-variant=soft])>:is([data-variant=secondary]:not([aria-expanded=true]),[data-slot=button-group-text])]:bg-muted",
+    "[&>[data-variant]:is([data-disabled],:disabled)]:opacity-100 [&>[data-variant]:is([data-disabled],:disabled)>*]:opacity-50",
   ],
   {
     variants: {
@@ -539,8 +551,11 @@ const buttonGroupVariants = cva(
           "[&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-e-[var(--ok-radius-self,var(--ok-radius-control))]",
           "[&>[data-slot]~[data-slot]:not([popover])]:rounded-s-none",
           "[&>[data-slot]~[data-slot]:not([popover])]:border-s-0",
-          // Buttons have no border, so a hairline of the page between two keeps them apart.
-          "[&>[data-variant]~[data-variant]]:ms-px",
+          "[&>[data-slot=input-group]:has(~[data-slot]:not([popover]))>input]:rounded-e-none",
+          "[&>[data-slot]~[data-slot=input-group]>input]:rounded-s-none",
+          "[&>[data-slot]~:is(button,a,[data-slot=button-group-text])[data-slot]:not([popover])]:not-forced-colors:border-s",
+          "[&>[data-slot]~:is(button,a,[data-slot=button-group-text])[data-slot]:not([popover])]:not-forced-colors:[border-image:linear-gradient(transparent_28%,color-mix(in_oklab,currentColor_24%,transparent)_28%_72%,transparent_72%)_1]",
+          "[&>[data-slot=button-group-separator]:has(+:is(button,a,[data-slot=button-group-text]))]:w-0",
         ],
         vertical: [
           "flex-col",
@@ -548,7 +563,11 @@ const buttonGroupVariants = cva(
           "[&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-b-[var(--ok-radius-self,var(--ok-radius-control))]",
           "[&>[data-slot]~[data-slot]:not([popover])]:rounded-t-none",
           "[&>[data-slot]~[data-slot]:not([popover])]:border-t-0",
-          "[&>[data-variant]~[data-variant]]:mt-px",
+          "[&>[data-slot=input-group]:has(~[data-slot]:not([popover]))>input]:rounded-b-none",
+          "[&>[data-slot]~[data-slot=input-group]>input]:rounded-t-none",
+          "[&>[data-slot]~:is(button,a,[data-slot=button-group-text])[data-slot]:not([popover])]:not-forced-colors:border-t",
+          "[&>[data-slot]~:is(button,a,[data-slot=button-group-text])[data-slot]:not([popover])]:not-forced-colors:[border-image:linear-gradient(90deg,transparent_28%,color-mix(in_oklab,currentColor_24%,transparent)_28%_72%,transparent_72%)_1]",
+          "[&>[data-slot=button-group-separator]:has(+:is(button,a,[data-slot=button-group-text]))]:h-0",
         ],
       },
       /** Fills the width of its container, and its parts share it equally in a row. */
@@ -593,7 +612,7 @@ function ButtonGroupText({
       { "data-slot": "button-group-text" },
       {
         className: cn(
-          "flex min-h-(--ok-control-md) items-center gap-2 rounded-(--ok-radius-control) bg-muted px-2.5 text-sm font-medium ok-text",
+          "flex min-h-(--ok-control-md) items-center gap-2 rounded-(--ok-radius-control) bg-secondary px-2.5 text-sm font-medium text-secondary-foreground ok-text",
           "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
           className,
         ),

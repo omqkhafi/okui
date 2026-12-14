@@ -23,7 +23,7 @@ export default function ScrollAreaContextNotificationsExample() {
       </CardHeader>
       <CardContent className="min-h-0 flex-1">
         <ScrollArea edges="fade" label="الإشعارات" className="h-full">
-          <ul className="flex flex-col divide-y divide-border">
+          <ul className="flex flex-col">
             {items.map((item) => (
               <li key={item.title} className="flex items-start justify-between gap-3 py-3">
                 <div className="flex flex-col gap-0.5">

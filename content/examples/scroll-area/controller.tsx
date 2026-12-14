@@ -33,7 +33,7 @@ export default function ScrollAreaControllerExample() {
       <ScrollArea
         controller={controller}
         label="Tags"
-        bordered
+        surface
         className="h-64"
         onScroll={() =>
           setEdge(
@@ -47,7 +47,7 @@ export default function ScrollAreaControllerExample() {
       >
         <ul className="p-4">
           {tags.map((tag) => (
-            <li key={tag} className="border-b border-border py-2 text-sm last:border-b-0">
+            <li key={tag} className="py-2 text-sm">
               {tag}
             </li>
           ))}

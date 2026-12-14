@@ -1,6 +1,6 @@
 ---
 title: Scroll Area
-description: A Scroll Area puts content in a region of its own that scrolls natively, with scrollbars that follow the theme on one axis or both, shown on hover, on scroll, when the content overflows or always, a fade or a shade on the edges the content continues past, a follow-the-end mode with a button back to it for a chat or a log, a controller, callbacks at the start and the end, and a start and a scrollbar that follow the direction of the page.
+description: A Scroll Area puts content in a region of its own that scrolls natively, fading at an edge it continues past, with no scrollbar unless you ask for one.
 kind: component
 group: components
 order: 26
@@ -16,7 +16,7 @@ related:
 
 ## Usage {/* #usage */}
 
-A Scroll Area gives a part of a page a height or a width of its own and lets what is inside scroll, with scrollbars that match the theme. The browser still does the scrolling, so the wheel, touch, the keyboard and find in page work as usual; the component only draws the scrollbars, tracks the edges and follows the end.
+A Scroll Area gives a part of a page a height or a width of its own and lets what is inside scroll, fading at an edge it continues past. The browser still does the scrolling, so the wheel, touch, the keyboard and find in page work as usual; the component marks the edges, draws a scrollbar when asked and follows the end.
 
 - **It needs a size.** The viewport fills the root, so give the root a height (`className="h-72"`), a width for a horizontal area, or both. Without one the content just makes it taller.
 - **It is one scroller.** For a whole page, use the page's own scroll. For a row of cards you page through, use a [Carousel](/docs/components/carousel).
@@ -74,16 +74,17 @@ The props of ScrollArea. It also takes the options of the UI SDK scroll area and
 
 | Prop                | Type                                        | Default      | Description                                                                                                                                       |
 | ------------------- | ------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `orientation`       | `"vertical" \| "horizontal" \| "both"`      | `"vertical"` | The axes that scroll, and the scrollbars drawn. `both` also draws the corner.                                                                     |
+| `orientation`       | `"vertical" \| "horizontal" \| "both"`      | `"vertical"` | The axes that scroll. With `scrollbar`, `both` also draws the corner.                                                                             |
+| `scrollbar`         | `boolean`                                   | `false`      | Draws a scrollbar for each axis that scrolls, in the colors of the theme.                                                                         |
 | `type`              | `"hover" \| "scroll" \| "auto" \| "always"` | `"hover"`    | When a scrollbar shows: while the pointer is over the area or it scrolls, only while it scrolls, whenever the content overflows, or always.       |
 | `scrollHideDelay`   | `number`                                    | `600`        | How long a scrollbar stays after scrolling stops or the pointer leaves, in ms, with `hover` and `scroll`.                                         |
-| `size`              | `"sm" \| "default" \| "lg"`                 | `"default"`  | How thick the scrollbars are: 10, 12 or 16 px with their padding. The thumb is slim until the pointer is over its scrollbar.                      |
-| `edges`             | `"none" \| "fade" \| "shadow"`              | `"none"`     | What marks an edge the content continues past: a fade of the content, or a shade over it. Both grow in as the view leaves the edge.               |
+| `size`              | `"sm" \| "default" \| "lg"`                 | `"default"`  | How thick a drawn scrollbar is: 10, 12 or 16 px with its padding.                                                                                 |
+| `edges`             | `"none" \| "fade" \| "shadow"`              | `"fade"`     | What marks an edge the content continues past. `"none"` with `native`.                                                                            |
 | `edgeSize`          | `number \| string`                          | none         | How far a fade or a shade reaches: a number is pixels, a string any CSS length. 2rem for `fade`, 0.75rem for `shadow`.                            |
 | `maxHeight`         | `number \| string`                          | none         | The tallest the area grows before it scrolls. For an area with no height of its own.                                                              |
 | `snap`              | `CSSProperties["scrollSnapType"]`           | none         | The scroll-snap-type of the viewport, such as `"x mandatory"`. The children set their own `snap-start`.                                           |
 | `wheelToHorizontal` | `boolean`                                   | `true`       | Turns the vertical wheel into horizontal scrolling over a horizontal area. It lets go at either end so the page scrolls on.                       |
-| `bordered`          | `boolean`                                   | `false`      | Draws a border and the corners of a surface around the area.                                                                                      |
+| `surface`           | `boolean`                                   | `false`      | Sets the area on a raised surface: the card's fill, a soft shadow and corners.                                                                    |
 | `native`            | `boolean`                                   | `false`      | Keeps the browser's own scrollbars. The state, the edges, sticking to the end and the controller still work.                                      |
 | `label`             | `string`                                    | none         | Names the viewport and makes it a landmark (`role="region"`).                                                                                     |
 | `labelledBy`        | `string`                                    | none         | The id of an element that names the viewport, in place of `label`.                                                                                |
@@ -142,7 +143,7 @@ The UI SDK writes the reach of the content past each edge on the root, `--scroll
 
 ## Overview {/* #overview */}
 
-A list in a region of its own. The scrollbar shows while the pointer is over the list or it scrolls, and `bordered` draws the frame.
+A list in a region of its own. No scrollbar is drawn: the content fades at an edge it continues past, and `surface` sets it on a raised surface, with no border.
 
 <ComponentPreview name="scroll-area/overview" />
 
@@ -158,9 +159,9 @@ A list in a region of its own. The scrollbar shows while the pointer is over the
 
 <ComponentPreview name="scroll-area/both-axes" />
 
-## When scrollbars show {/* #type */}
+## Scrollbar {/* #type */}
 
-`type` decides when a scrollbar shows: `hover` (the default) while the pointer is over the area or it scrolls, `scroll` only while its own axis scrolls, `auto` whenever the content overflows, and `always` even when it fits, with no thumb then. A hidden scrollbar lets presses through to the content under it.
+`scrollbar` draws one for each axis that scrolls, in the colors and shape of the theme. Add it where people need to drag, or to see how far along they are, such as a wide table with a mouse. `type` decides when it shows: `hover` (the default) while the pointer is over the area or it scrolls, `scroll` only while its own axis scrolls, `auto` whenever the content overflows, and `always` even when it fits, with no thumb then.
 
 <ComponentPreview name="scroll-area/type" />
 
@@ -170,21 +171,23 @@ With `hover` and `scroll`, `scrollHideDelay` keeps a scrollbar for a while after
 
 <ComponentPreview name="scroll-area/hide-delay" />
 
+### Sizes {/* #sizes */}
+
+`size` sets how thick a drawn scrollbar is: `sm`, `default` or `lg`.
+
+<ComponentPreview name="scroll-area/sizes" />
+
 ## Max height {/* #max-height */}
 
 An area with no height of its own grows with its content. `maxHeight` stops it at a height and scrolls from there, so a short list stays short and a long one is capped. A `max-h-*` class on the root does the same.
 
 <ComponentPreview name="scroll-area/max-height" />
 
-## Sizes {/* #sizes */}
-
-`size` sets how thick the scrollbars are: `sm`, `default` or `lg`.
-
-<ComponentPreview name="scroll-area/sizes" />
-
 ## Edges {/* #edges */}
 
-`edges` marks the sides the content continues past, so a list that is cut off does not look finished. `fade` turns the content transparent toward the edge, with no color to match to the background, and `shadow` lays a soft shade over it. Both grow in as the view leaves an edge and are gone when it arrives at the other end.
+`fade`, the default, turns the content transparent toward an edge it continues past, so a cut-off list does not look finished. It is a gradient mask, so it needs no color to match the background. `shadow` lays a soft shade over the edge instead, and `none` marks nothing. A fade or a shade grows in as the view leaves an edge and is gone when it arrives at the other end.
+
+A fade covers everything in the viewport. With a sticky header or a sticky column, set `edges="none"`. With `native` it is off unless you ask, so the browser's bar is not faded.
 
 <ComponentPreview name="scroll-area/edges" />
 
@@ -249,7 +252,8 @@ A card keeps its header in place while its list scrolls, and a fade marks that t
 - The viewport is a native scroller, so the arrow keys, Page Up and Down, Home, End and Space scroll it once focus is inside it.
 - A viewport that scrolls and holds nothing focusable is a tab stop, with a focus ring drawn inside its edge. One that holds links or fields is not: Tab reaches them, and they scroll it.
 - `label` or `labelledBy` makes the viewport a named region; give a chat `role="log"` through `viewportProps`.
-- Scrollbars, the corner and the edge shades are hidden from screen readers, which scroll the viewport themselves.
+- With no scrollbar, the wheel, touch and the keyboard still scroll. Add `scrollbar` when some people can only drag.
+- Scrollbars, the corner and the edge marks are hidden from screen readers, which scroll the viewport themselves.
 - Pressing a scrollbar never moves focus. Dragging the thumb with Escape puts the content back where the drag started.
 - The button back to the end is named by the page's language, and under reduced motion the scrollbar and the button change without a fade and a smooth scroll is instant.
 - Color is never the only sign: the thumb is the strong border color against the background, at 3:1, and in forced colors it is drawn in the text color.

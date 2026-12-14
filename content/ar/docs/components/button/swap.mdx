@@ -9,7 +9,7 @@ order: 6
 status: beta
 parent: /docs/components/button
 item: swap-button
-example: swap-button/follow
+example: swap-button/overview
 related:
   - /docs/components/button
   - /docs/components/button/stateful
@@ -38,19 +38,19 @@ import { SwapButton } from "@/components/okui/swap-button";
 
 ### تبديل يبقى {/* #follow */}
 
-حالتان دائمتان. تأخذ الثانية نمطًا أهدأ ولون النجاح، وترسم علامتها.
+حالتان تبقيان. تأخذ الثانية شكلًا أهدأ ونبرة النجاح وترسم علامتها. ويُبقي `onValueChange` عدد المتابعين متوافقًا.
 
 <ComponentPreview name="swap-button/follow" />
 
 ### إرسال ثم جاهز من جديد {/* #send */}
 
-يعيد `onAction` وعدًا، فينتظر الزر ويعرض `loadingText`. ويُبقي `holdFor` كلمة «أُرسلت» ثانيتين ثم يعود.
+يُرجع `onAction` وعدًا، فينتظر الزر ويعرض `loadingText`. ويُبقي `holdFor` كلمة "أُرسلت" ثانيتين ثم يعود. أرسل الرسالة وشاهدها تنضم إلى المحادثة.
 
 <ComponentPreview name="swap-button/send" />
 
 ### حين يفشل {/* #failure */}
 
-الوعد المرفوض يُبقي الزر في حالته ويعرض `errorText`. والضغطة التالية تعيد المحاولة. اضغط هذا مرتين لترى النهايتين.
+الوعد المرفوض يُبقي الزر على حالته ويعرض `errorText`، والضغطة التالية تحاول من جديد. اضغط هذا مرتين لترى النهايتين: يصير السطر أعلاه أحمر ثم أخضر.
 
 <ComponentPreview name="swap-button/failure" />
 

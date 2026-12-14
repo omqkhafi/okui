@@ -84,8 +84,7 @@ export const BOX_LOOK: Record<FieldVariant, string> = {
 };
 
 /**
- * `BOX_LOOK` with the secondary fill in `soft`: the bar of a menu bar, and the fill of a popup that
- * keeps its shadow (`POPUP_LOOK_FLAT`).
+ * `BOX_LOOK` with the secondary fill in `soft`: the bar of a menu bar.
  */
 export const SECONDARY_LOOK: Record<FieldVariant, string> = {
   ...BOX_LOOK,
@@ -339,14 +338,19 @@ export const FIELD_MARK_SLOT: Record<FieldVariant, string> = {
 
 // ---- Popups: the list of a select, a menu, a command ----------------------------------------------
 
+// Depth is in the fill: what floats is the lightest layer. In light that is white (`--popover`), and
+// in the dark, where a shadow barely shows, a step off the cards it may cover.
+const FLOATING_FILL =
+  "bg-popover dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)]";
+
 /**
  * What a popup wears in each look of the field it opens from: `outline` is the popup's own edge,
- * `soft` has no edge and a filled surface that lifts with a larger shadow, `bare` has no edge and no
- * shadow. A popup keeps its drop shadow otherwise: it floats.
+ * `soft` has no edge and the floating fill with a larger shadow, `bare` has no edge and no shadow.
+ * A popup keeps its drop shadow otherwise: it floats.
  */
 export const POPUP_LOOK: Record<FieldVariant, string> = {
   outline: "",
-  soft: "border-transparent bg-secondary shadow-lg",
+  soft: `border-transparent ${FLOATING_FILL} shadow-lg`,
   bare: "border-transparent shadow-none",
 };
 
@@ -364,5 +368,5 @@ export const POPUP_EDGE: Record<FieldVariant, string> = {
 /** The popups that keep the shadow they have in `soft`: a drawer, a color picker, a Tag input's list. */
 export const POPUP_LOOK_FLAT: Record<FieldVariant, string> = {
   ...POPUP_LOOK,
-  soft: SECONDARY_LOOK.soft,
+  soft: `border-transparent ${FLOATING_FILL}`,
 };

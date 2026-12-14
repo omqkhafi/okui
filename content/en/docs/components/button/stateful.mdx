@@ -43,7 +43,7 @@ Return a Promise from `onClick` and the button stays pending until it settles. I
 
 ### While it works {/* #pending */}
 
-The spinner is enough for a short wait. For a longer one, `loadingText` says what is happening, and the text announces itself.
+The spinner is enough for a short wait. For a longer one, `loadingText` says what is happening, and the text announces itself. Each download adds its file to the list when it is ready.
 
 <ComponentPreview name="button/pending" />
 
@@ -67,25 +67,25 @@ The three texts also fit in one prop, `labels`, which suits texts that come from
 
 ### Save and confirm {/* #save */}
 
-The common case: the button says it is saving, then that it saved.
+The common case: the button says it is saving, then that it saved. Save, and the version moves up.
 
 <ComponentPreview name="button/stateful-overview" />
 
 ### Success and error {/* #state-result */}
 
-Every second press of this one fails, so both results can be seen.
+Every second press of this one fails, so both results can be seen. Publish, then publish again.
 
 <ComponentPreview name="button/state-result" />
 
 ### Destructive action {/* #stateful-destructive */}
 
-A destructive button keeps `data-agent-confirm`, so a person still confirms a press made by an agent. Its texts say what is being done and what was done.
+A destructive button keeps `data-agent-confirm`, so a person still confirms a press made by an agent. Its texts say what is being done and what was done. Delete the project, then bring it back.
 
 <ComponentPreview name="button/stateful-destructive" />
 
 ## Controlled state {/* #controlled */}
 
-`state` is `"idle"`, `"loading"`, `"success"` or `"error"`. When it is set it always wins, and the button no longer follows the Promise. A controlled `"loading"` button ignores presses and is marked busy. Without your own texts, the default ones come from the messages, in the page language.
+`state` is `"idle"`, `"loading"`, `"success"` or `"error"`. When it is set it always wins, and the button no longer follows the Promise. A controlled `"loading"` button ignores presses and is marked busy. Without your own texts, the default ones come from the messages, in the page language. Pick a state to see it on the button.
 
 <ComponentPreview name="button/state-controlled" />
 

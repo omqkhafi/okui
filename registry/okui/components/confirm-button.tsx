@@ -81,7 +81,7 @@ const ASKING =
 // A Button that sits in the pill. At rest it only gives the text and the press; the focus ring is
 // drawn inside it, since the pill clips whatever is outside.
 const RING = "focus-visible:outline-offset-[calc(var(--ok-ring-width)*-1)]";
-const BARE = `border-transparent bg-transparent ${RING}`;
+const BARE = `bg-transparent ${RING}`;
 // A button in a panel: it fills the height the panel leaves, with a corner one step smaller than
 // the pill's, so the two stay concentric.
 const INNER = `h-auto rounded-[max(0px,calc(var(--ok-radius-self,var(--ok-radius-control))-0.125rem))] ${RING}`;

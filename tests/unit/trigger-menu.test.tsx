@@ -220,7 +220,7 @@ describe("shipped source", () => {
     // The three looks of the list are the shared popup map's, without the shadow `soft` lifts to.
     expect(source).toContain("POPUP_LOOK_FLAT[variant]");
     expect(readFileSync("registry/okui/lib/look-maps.ts", "utf8")).toMatch(
-      /POPUP_LOOK_FLAT[^=]+= \{\s*\.\.\.POPUP_LOOK,\s*soft: SECONDARY_LOOK\.soft/,
+      /POPUP_LOOK_FLAT[^=]+= \{\s*\.\.\.POPUP_LOOK,\s*soft: `border-transparent \$\{FLOATING_FILL\}`/,
     );
     expect(source).toContain("data-variant={variant}");
     expect(source).toContain("useFieldLook({ variant: ownVariant ?? look.variant })");

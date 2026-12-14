@@ -6,7 +6,6 @@ import ExampleGroupNested from "./group-nested";
 import ExampleGroupOverview from "./group-overview";
 import ExampleGroupPagination from "./group-pagination";
 import ExampleGroupSizes from "./group-sizes";
-import ExampleGroupSplit from "./group-split";
 import ExampleGroupStepper from "./group-stepper";
 import ExampleGroupText from "./group-text";
 import ExampleGroupVertical from "./group-vertical";
@@ -45,7 +44,6 @@ export const examples = {
   "group-overview": ExampleGroupOverview,
   "group-pagination": ExampleGroupPagination,
   "group-sizes": ExampleGroupSizes,
-  "group-split": ExampleGroupSplit,
   "group-stepper": ExampleGroupStepper,
   "group-text": ExampleGroupText,
   "group-vertical": ExampleGroupVertical,
