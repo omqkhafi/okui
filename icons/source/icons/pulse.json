@@ -3,18 +3,23 @@
   "category": "health",
   "subcategory": "healthcare-medical",
   "tags": { "en": ["pulse"], "ar": ["نبض"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [{ "d": "M2.5 12h4l2.5-6 4 12 2.5-6h6", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [{ "d": "M2.5 12h4l2.5-6 4 12 2.5-6h6", "role": "out" }],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2 12L6 12L7.5 8L9.5 15L13 6L15.5 18L18 12L22 12",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2 12L6 12L7.5 8L9.5 15L14.25 6L14.25 18L18 12L22 12",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

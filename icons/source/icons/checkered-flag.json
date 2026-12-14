@@ -3,31 +3,51 @@
   "category": "health",
   "subcategory": "sports-fitness",
   "tags": { "en": ["checkered", "flag"], "ar": ["مربعات", "علم"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M5 3v18", "role": "out" },
-          {
-            "d": "M5 4L18.5 4A1.5 1.5 0 0 1 20 5.5L20 12.5A1.5 1.5 0 0 1 18.5 14L5 14Z",
-            "role": "shape"
-          },
-          { "d": "M10 4h5v5h-5Z", "role": "hole", "sec": true },
-          { "d": "M5 9h5v5h-5Z", "role": "hole", "sec": true },
-          { "d": "M15 9h5v5h-5Z", "role": "hole", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M5 3v18", "role": "out" },
-          { "d": "M5 4L20 4L20 14L5 14Z", "role": "shape" },
-          { "d": "M10 4h5v5h-5Z", "role": "hole", "sec": true },
-          { "d": "M5 9h5v5h-5Z", "role": "hole", "sec": true },
-          { "d": "M15 9h5v5h-5Z", "role": "hole", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5.672 13.909C10 15.932 14 7.842 21 11.887L18 2.785C13.424 -0.3 8.563 6.856 3 4.625L8 22",
+          "role": "out"
+        },
+        {
+          "d": "M19 7.001C13.5 3.001 9 12.001 4.5 9.001",
+          "role": "out"
+        },
+        {
+          "d": "M8 4.905L10.823 13",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M13.177 3L16 10.619",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5.75 14C10 15.932 14 7.842 21 11.887L18 2.75C13.424 -0.3 8.563 6.856 3 4.625L8 22",
+          "role": "out"
+        },
+        {
+          "d": "M19 7C13.5 3.001 9 12.001 4.5 9.001",
+          "role": "out"
+        },
+        {
+          "d": "M8 5L10.75 13",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M13.25 3L16 10.5",
+          "role": "out"
+        }
+      ]
+    }
   }
 }
