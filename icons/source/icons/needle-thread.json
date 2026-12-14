@@ -3,36 +3,42 @@
   "category": "events",
   "subcategory": "fashion-beauty",
   "tags": { "en": ["needle", "thread"], "ar": ["إبرة", "خيط"] },
-  "status": "review",
-  "note": "reads poorly",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M5 19L17.25 6.75", "role": "out" },
-          { "d": "M16.75 5.75a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z", "role": "out" },
-          {
-            "d": "M17 7c-4 0-9.5 1.5-10.5 5.5-.8 3.2 2 5.5 5 4.5 2.5-.8 3-3.5 1.5-5",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M5 19L17.25 6.75", "role": "out" },
-          { "d": "M16.75 5.75a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z", "role": "out" },
-          {
-            "d": "M17 7c-4 0-9.5 1.5-10.5 5.5-.8 3.2 2 5.5 5 4.5 2.5-.8 3-3.5 1.5-5",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 20L18.44 5.56",
+          "role": "out"
+        },
+        {
+          "d": "M18 4.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z",
+          "role": "out"
+        },
+        {
+          "d": "M20.5 5.6c1.5 3.5-1 6-3.5 7.4s-3 4.5 0 6.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 20L18.44 5.56",
+          "role": "out"
+        },
+        {
+          "d": "M18 4.5A1.5 1.5 0 0 0 21 4.5A1.5 1.5 0 0 0 18 4.5Z",
+          "role": "out"
+        },
+        {
+          "d": "M20.5 5.6L20.5 10.5L16 13.5L17 19.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

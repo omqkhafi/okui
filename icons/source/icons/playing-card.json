@@ -4,29 +4,53 @@
   "subcategory": "gaming-entertainment",
   "tags": { "en": ["playing", "card"], "ar": ["لعب", "بطاقة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M7.5 2.75h9a2.5 2.5 0 0 1 2.5 2.5v13.5a2.5 2.5 0 0 1 -2.5 2.5h-9a2.5 2.5 0 0 1 -2.5 -2.5v-13.5a2.5 2.5 0 0 1 2.5 -2.5Z",
-            "role": "shape"
-          },
-          {
-            "d": "M11.68 8.43A0.4 0.4 0 0 1 12.32 8.43L14.82 11.76A0.4 0.4 0 0 1 14.82 12.24L12.32 15.57A0.4 0.4 0 0 1 11.68 15.57L9.18 12.24A0.4 0.4 0 0 1 9.18 11.76Z",
-            "role": "hole"
-          },
-          { "d": "M7.750 5.750v2M16.250 16.250v2", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M5 2.75h14v18.5h-14Z", "role": "shape" },
-          { "d": "M12 8L15 12L12 16L9 12Z", "role": "hole" },
-          { "d": "M7.750 5.750v2M16.250 16.250v2", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M8 2.5H16A3 3 0 0 1 19 5.5V18.5A3 3 0 0 1 16 21.5H8A3 3 0 0 1 5 18.5V5.5A3 3 0 0 1 8 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 8l3 4l-3 4l-3-4Z",
+          "role": "hole",
+          "sec": true
+        },
+        {
+          "d": "M8 6h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M16 18h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 2.5L19 2.5L19 21.5L5 21.5L5 2.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 8L15 12L12 16L9 12L12 8Z",
+          "role": "hole",
+          "sec": true
+        },
+        {
+          "d": "M8 6h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M16 18h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    }
   }
 }

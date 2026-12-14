@@ -4,23 +4,33 @@
   "subcategory": "events-ticketing",
   "tags": { "en": ["stadium"], "ar": ["ملعب"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 6.75 0 1 0 18.5 0a9.25 6.75 0 1 0 -18.5 0Z", "role": "shape" },
-          { "d": "M7 12a5 2.75 0 1 0 10 0a5 2.75 0 1 0 -10 0Z", "role": "in", "sec": true },
-          { "d": "M12 5.25v4M12 14.75v4", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 6.75 0 1 0 18.5 0a9.25 6.75 0 1 0 -18.5 0Z", "role": "shape" },
-          { "d": "M7 12a5 2.75 0 1 0 10 0a5 2.75 0 1 0 -10 0Z", "role": "in", "sec": true },
-          { "d": "M12 5.25v4M12 14.75v4", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 12a9.5 6.5 0 1 0 19 0a9.5 6.5 0 1 0-19 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M7.5 12a4.5 2.5 0 1 0 9 0a4.5 2.5 0 1 0-9 0Z",
+          "role": "hole",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 12A9.5 6.5 0 0 0 21.5 12A9.5 6.5 0 0 0 2.5 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M7.5 12A4.5 2.5 0 0 0 16.5 12A4.5 2.5 0 0 0 7.5 12Z",
+          "role": "hole",
+          "sec": true
+        }
+      ]
+    }
   }
 }

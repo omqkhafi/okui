@@ -4,23 +4,57 @@
   "subcategory": "logistics-shipping",
   "tags": { "en": ["this", "side", "up"], "ar": ["جانب", "أعلى"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M8 17V5.5M5 8.5l3-3 3 3M16 17V5.5M13 8.5l3-3 3 3", "role": "out" },
-          { "d": "M4 20.5h16", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M8 17V5.5M5 8.5l3-3 3 3M16 17V5.5M13 8.5l3-3 3 3", "role": "out" },
-          { "d": "M4 20.5h16", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7.5 16V5.5",
+          "role": "out"
+        },
+        {
+          "d": "M4.5 8.5l3-3l3 3",
+          "role": "out"
+        },
+        {
+          "d": "M16.5 16V5.5",
+          "role": "out"
+        },
+        {
+          "d": "M13.5 8.5l3-3l3 3",
+          "role": "out"
+        },
+        {
+          "d": "M3 20h18",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7.5 16L7.5 5.5",
+          "role": "out"
+        },
+        {
+          "d": "M4.5 8.5L7.5 5.5L10.5 8.5",
+          "role": "out"
+        },
+        {
+          "d": "M16.5 16L16.5 5.5",
+          "role": "out"
+        },
+        {
+          "d": "M13.5 8.5L16.5 5.5L19.5 8.5",
+          "role": "out"
+        },
+        {
+          "d": "M3 20L21 20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

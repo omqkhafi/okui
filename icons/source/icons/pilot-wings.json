@@ -4,27 +4,43 @@
   "subcategory": "aviation-aerospace",
   "tags": { "en": ["pilot", "wings"], "ar": ["طيار", "أجنحة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M9.5 8.75H2.5c.5 3.4 3.2 5.75 8 5.75", "role": "shape", "sec": true },
-          { "d": "M14.5 8.75h7c-.5 3.4-3.2 5.75-8 5.75", "role": "shape", "sec": true },
-          { "d": "M8.5 11.25a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z", "role": "shape" },
-          { "d": "M12 11.25h.01", "role": "in" },
-          { "d": "M12 14.75v3.5", "role": "out" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M9.5 8.75H2.5c.5 3.4 3.2 5.75 8 5.75", "role": "shape", "sec": true },
-          { "d": "M14.5 8.75h7c-.5 3.4-3.2 5.75-8 5.75", "role": "shape", "sec": true },
-          { "d": "M8.5 11.25a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z", "role": "shape" },
-          { "d": "M12 11.25h.01", "role": "in" },
-          { "d": "M12 14.75v3.5", "role": "out" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.73 10.75H4L6 14h3.13",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15.27 10.75H20L18 14h-3.13",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M8.5 12A3.5 3.5 0 0 0 15.5 12A3.5 3.5 0 0 0 8.5 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.73 10.75L4 10.75L6 14L9.13 14",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15.27 10.75L20 10.75L18 14L14.87 14",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }

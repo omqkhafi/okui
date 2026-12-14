@@ -4,29 +4,63 @@
   "subcategory": "events-ticketing",
   "tags": { "en": ["bunting"], "ar": ["زينة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.75 5c3 2.5 6 3.5 9.25 3.5S18.25 7.5 21.25 5", "role": "out" },
-          { "d": "M5 6.6L6.19 11.67A0.5 0.5 0 0 0 7.12 11.78L9 8.1", "role": "shape", "sec": true },
-          { "d": "M10 8.4L11.52 13.05A0.5 0.5 0 0 0 12.48 13.05L14 8.4", "role": "shape" },
-          {
-            "d": "M15 8.1L16.88 11.78A0.5 0.5 0 0 0 17.81 11.67L19 6.6",
-            "role": "shape",
-            "sec": true
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 5c3 2.5 6 3.5 9.25 3.5S18.25 7.5 21.25 5", "role": "out" },
-          { "d": "M5 6.5L6.5 13L9 8", "role": "shape", "sec": true },
-          { "d": "M10 8.5L12 14.5L14 8.5", "role": "shape" },
-          { "d": "M15 8L17.5 13L19 6.5", "role": "shape", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 5c5 3 14 3 19 0",
+          "role": "out"
+        },
+        {
+          "d": "M4.11 5.81L5.99 11.44L7.86 6.89",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "duo": true
+        },
+        {
+          "d": "M9.91 7.16L12.00 12.25L14.09 7.16",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "duo": true
+        },
+        {
+          "d": "M16.14 6.89L18.01 11.44L19.89 5.81",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "duo": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 6L21.5 6",
+          "role": "out"
+        },
+        {
+          "d": "M4 6L6.25 11.5L8.5 6",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "duo": true
+        },
+        {
+          "d": "M9.75 6L12 11.5L14.25 6",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "duo": true
+        },
+        {
+          "d": "M15.5 6L17.75 11.5L20 6",
+          "role": "out",
+          "sec": true,
+          "fade": true,
+          "duo": true
+        }
+      ]
+    }
   }
 }

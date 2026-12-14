@@ -4,28 +4,49 @@
   "subcategory": "aviation-aerospace",
   "tags": { "en": ["departures"], "ar": ["مغادرة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M4.75 4h14.5a2 2 0 0 1 2 2v9.5a2 2 0 0 1 -2 2h-14.5a2 2 0 0 1 -2 -2v-9.5a2 2 0 0 1 2 -2Z",
-            "role": "shape"
-          },
-          { "d": "M6 8h5M6 11h6.5M6 14h4", "role": "in", "sec": true },
-          { "d": "M14.75 12.75 18 9.5M15.25 9.5H18v2.75", "role": "in" },
-          { "d": "M12 17.5v3M8 20.5h8", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 4h18.5v13.5h-18.5Z", "role": "shape" },
-          { "d": "M6 8h5M6 11h6.5M6 14h4", "role": "in", "sec": true },
-          { "d": "M14.75 12.75 18 9.5M15.25 9.5H18v2.75", "role": "in" },
-          { "d": "M12 17.5v3M8 20.5h8", "role": "out", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5.5 3.5H18.5A3 3 0 0 1 21.5 6.5V13.5A3 3 0 0 1 18.5 16.5H5.5A3 3 0 0 1 2.5 13.5V6.5A3 3 0 0 1 5.5 3.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 12.5l6-5",
+          "role": "in"
+        },
+        {
+          "d": "M10.5 7.5h4v4",
+          "role": "in"
+        },
+        {
+          "d": "M7 20.5h10",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 3.5L21.5 3.5L21.5 16.5L2.5 16.5L2.5 3.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 12.5L14.5 7.5",
+          "role": "in"
+        },
+        {
+          "d": "M10.5 7.5L14.5 7.5L14.5 11.5",
+          "role": "in"
+        },
+        {
+          "d": "M7 20.5L17 20.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }
