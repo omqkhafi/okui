@@ -24,4 +24,30 @@ function useFloatScroll(target?: RefObject<HTMLElement | null>, threshold = 80) 
   return past;
 }
 
-export { useFloatScroll };
+/**
+ * Whether a float should be small: `true` while the page (or the target) scrolls down, `false` once
+ * it scrolls back up or is near the top. For a button that gives up its label while someone reads.
+ */
+function useFloatCollapse(target?: RefObject<HTMLElement | null>, threshold = 16) {
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    const element = target?.current ?? null;
+    const at = () => (element ? element.scrollTop : window.scrollY);
+    let from = at();
+    const update = () => {
+      const now = at();
+      // Small steps add up before they count, so a shaking finger does not flicker it.
+      if (now > threshold && Math.abs(now - from) < 8) return;
+      setCollapsed(now > threshold && now > from);
+      from = now;
+    };
+    const source: HTMLElement | Window = element ?? window;
+    source.addEventListener("scroll", update, { passive: true });
+    return () => source.removeEventListener("scroll", update);
+  }, [target, threshold]);
+
+  return collapsed;
+}
+
+export { useFloatCollapse, useFloatScroll };

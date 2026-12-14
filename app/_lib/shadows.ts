@@ -162,11 +162,6 @@ export const SHADOW_LEVELS: {
         className: "shadow-sm",
       },
       {
-        component: "float-button",
-        part: ["The small button", "الزر الصغير"],
-        className: "shadow-sm",
-      },
-      {
         component: "image-cropper",
         part: ["The crop handle", "مقبض القص"],
         className: "shadow-sm",
@@ -189,11 +184,7 @@ export const SHADOW_LEVELS: {
       { component: "color-picker", part: ["The picker", "منتقي اللون"], className: "shadow-md" },
       { component: "tag-input", part: ["The suggestions", "الاقتراحات"], className: "shadow-md" },
       { component: "card", part: ["The soft card", "البطاقة الناعمة"], className: "shadow-md" },
-      {
-        component: "float-button",
-        part: ["The medium button", "الزر المتوسط"],
-        className: "shadow-md",
-      },
+      { component: "scroll-area", part: ["The surface", "السطح"], className: "shadow-md" },
     ],
   },
   {
@@ -212,11 +203,6 @@ export const SHADOW_LEVELS: {
       },
       { component: "menu", part: ["The soft menu", "القائمة الناعمة"], className: "shadow-lg" },
       { component: "select", part: ["The soft list", "اللائحة الناعمة"], className: "shadow-lg" },
-      {
-        component: "float-button",
-        part: ["The large button", "الزر الكبير"],
-        className: "shadow-lg",
-      },
     ],
   },
   {

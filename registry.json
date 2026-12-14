@@ -1046,7 +1046,7 @@
         "license": "Apache-2.0"
       },
       "dependencies": ["motion@15.0.1"],
-      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/float"],
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/float", "@okui/icon"],
       "files": [
         {
           "path": "registry/okui/components/float-button.tsx",
