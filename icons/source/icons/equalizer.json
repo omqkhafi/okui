@@ -4,57 +4,73 @@
   "subcategory": "media",
   "tags": { "en": ["equalizer"], "ar": ["موازن صوت"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M6 4v4.5M6 13.5V20M12 4v9.5M12 18.5V20M18 4v1.5M18 10.5V20",
-            "role": "out",
-            "sec": true
-          },
-          {
-            "d": "M3.75 11a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z",
-            "role": "shape",
-            "b1": true
-          },
-          {
-            "d": "M9.75 16a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z",
-            "role": "shape",
-            "b1": true
-          },
-          {
-            "d": "M15.75 8a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z",
-            "role": "shape",
-            "b1": true
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M6 4v4.5M6 13.5V20M12 4v9.5M12 18.5V20M18 4v1.5M18 10.5V20",
-            "role": "out",
-            "sec": true
-          },
-          {
-            "d": "M3.75 11a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z",
-            "role": "shape",
-            "b1": true
-          },
-          {
-            "d": "M9.75 16a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z",
-            "role": "shape",
-            "b1": true
-          },
-          {
-            "d": "M15.75 8a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z",
-            "role": "shape",
-            "b1": true
-          }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6 3v18",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 3v18",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M18 3v18",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3.5 8h5",
+          "role": "out"
+        },
+        {
+          "d": "M9.5 15.5h5",
+          "role": "out"
+        },
+        {
+          "d": "M15.5 10.5h5",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M6 3L6 21",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M12 3L12 21",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M18 3L18 21",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3.5 8L8.5 8",
+          "role": "out"
+        },
+        {
+          "d": "M9.5 15.5L14.5 15.5",
+          "role": "out"
+        },
+        {
+          "d": "M15.5 10.5L20.5 10.5",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

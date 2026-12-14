@@ -4,26 +4,51 @@
   "subcategory": "devices",
   "tags": { "en": ["scanner"], "ar": ["ماسح ضوئي"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M5.25 12h13.5a2.5 2.5 0 0 1 2.5 2.5v2.5a2.5 2.5 0 0 1 -2.5 2.5h-13.5a2.5 2.5 0 0 1 -2.5 -2.5v-2.5a2.5 2.5 0 0 1 2.5 -2.5Z",
-            "role": "shape"
-          },
-          { "d": "M5 12l13.5-7", "role": "out", "sec": true },
-          { "d": "M6.5 15.75h.01M10 15.75h7.5", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 12h18.5v7.5h-18.5Z", "role": "shape" },
-          { "d": "M5 12l13.5-7", "role": "out", "sec": true },
-          { "d": "M6.5 15.75h.01M10 15.75h7.5", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3.5 9.5L19 4.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M5 12H19A2.5 2.5 0 0 1 21.5 14.5V17A2.5 2.5 0 0 1 19 19.5H5A2.5 2.5 0 0 1 2.5 17V14.5A2.5 2.5 0 0 1 5 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6 15.75h4.5",
+          "role": "in"
+        },
+        {
+          "d": "M17.5 15.75h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3.5 9.5L19 4.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M2.5 12L21.5 12L21.5 19.5L2.5 19.5L2.5 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6 15.75L10.5 15.75",
+          "role": "in"
+        },
+        {
+          "d": "M17.5 15.75h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    }
   }
 }

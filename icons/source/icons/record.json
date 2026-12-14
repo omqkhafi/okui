@@ -4,29 +4,33 @@
   "subcategory": "media",
   "tags": { "en": ["record"], "ar": ["تسجيل"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z", "role": "hole" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z", "role": "hole" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z",
+          "role": "shape",
+          "duo": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 12A9.5 9.5 0 0 0 21.5 12A9.5 9.5 0 0 0 2.5 12Z",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M7.5 12A4.5 4.5 0 0 0 16.5 12A4.5 4.5 0 0 0 7.5 12Z",
+          "role": "shape",
+          "duo": true
+        }
+      ]
+    }
   }
 }

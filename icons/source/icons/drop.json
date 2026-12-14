@@ -4,21 +4,25 @@
   "subcategory": "weather",
   "tags": { "en": ["drop"], "ar": ["قطرة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M12 3c3.5 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 8.5 7 12 3Z", "role": "shape" },
-          { "d": "M9 14a3 3 0 0 0 2.5 2.75", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M12 3c3.5 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 8.5 7 12 3Z", "role": "shape" },
-          { "d": "M9 14a3 3 0 0 0 2.5 2.75", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 2.5C9 7 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10.5 15 7 12 2.5Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 2.5C9 7 5.5 10.5 5.5 14.5A6.5 6.5 0 0 0 18.5 14.5C18.5 10.5 15 7 12 2.5Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        }
+      ]
+    }
   }
 }
