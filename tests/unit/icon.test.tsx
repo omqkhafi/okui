@@ -19,10 +19,12 @@ import { SendIcon } from "@/lib/okui/icons/send";
 import { SkipForwardIcon } from "@/lib/okui/icons/skip-forward";
 import { UndoIcon } from "@/lib/okui/icons/undo";
 import {
+  ICON_VARIANTS,
   toSvg,
   type IconData,
   type IconDrawing,
   type IconPart,
+  type IconStroke,
   type IconVariant,
 } from "../../registry/okui/lib/icon-render";
 import { root } from "./helpers/files";
@@ -212,6 +214,23 @@ describe("Icon with a redrawn sketch", () => {
     expect(tag(html(<Icon icon={HomeIcon} family="sharp" />))).toContain('stroke-linecap="butt"');
     expect(toSvg(HomeIcon, "sharp", "stroke")).toContain('stroke-miterlimit="4"');
     expect(toSvg(HomeIcon, "rounded", "stroke")).not.toContain("miterlimit");
+  });
+
+  test("keeps a dot round with one line cap, also inside a badge of a sharp icon", () => {
+    const layers: IconStroke[] = [
+      { d: "M4 2.5h16v19H4Z", role: "shape" },
+      { d: "M6 9.6L6.01 9.6", role: "out", dot: true, halo: true },
+    ];
+    const icon: IconData = {
+      name: "dot-badge",
+      families: { rounded: { layers }, sharp: { layers } },
+    };
+    for (const variant of ICON_VARIANTS) {
+      const svg = toSvg(icon, "sharp", variant);
+      for (const [element] of svg.matchAll(/<path [^>]*>/g))
+        expect(count(element, "stroke-linecap=")).toBeLessThanOrEqual(1);
+    }
+    expect(toSvg(icon, "sharp", "solid")).toContain('stroke-linecap="round"');
   });
 
   test("fills at the secondary tone in duotone", () => {

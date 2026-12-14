@@ -276,6 +276,8 @@ const KNOCK = { attr: 'fill="#000" stroke="none"' };
 const ROUND_CAP = { attr: 'stroke-linecap="round"' };
 const fixedWidth = (width: number): IconMark => ({ attr: `stroke-width="${width}"` });
 
+const isCap = (mark: IconMark) => "attr" in mark && mark.attr.startsWith("stroke-linecap");
+
 /** One compound path of the strokes, and one of the dots, which stay round. */
 function draw(
   strokes: readonly IconStroke[],
@@ -287,7 +289,11 @@ function draw(
       .filter((stroke) => Boolean(stroke.dot) === dot)
       .map(pick)
       .join("");
-  return path(d(false), marks) + path(d(true), [...marks, ROUND_CAP]);
+  // A second `stroke-linecap` would make the SVG invalid, so the round one takes its place.
+  const capped = marks.some(isCap)
+    ? marks.map((mark) => (isCap(mark) ? ROUND_CAP : mark))
+    : [...marks, ROUND_CAP];
+  return path(d(false), marks) + path(d(true), capped);
 }
 
 const filledPath = (stroke: IconStroke) => stroke.solid ?? stroke.d;
