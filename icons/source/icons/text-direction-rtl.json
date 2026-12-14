@@ -4,33 +4,61 @@
   "subcategory": "text-editor",
   "tags": { "en": ["text", "direction", "rtl"], "ar": ["نص", "اتجاه", "من اليمين لليسار"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M16 3.5H9.5a3.25 3.25 0 0 0 0 6.5H11M11 3.5v10M14.5 3.5v10",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M19.5 18.5H6", "role": "out" },
-          { "d": "M8.5 15.5L5 18.5L8.5 21.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M16 3.5H9.5a3.25 3.25 0 0 0 0 6.5H11M11 3.5v10M14.5 3.5v10",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M19.5 18.5H6", "role": "out" },
-          { "d": "M8.5 15.5L5 18.5L8.5 21.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M17.5 4h-7a3.5 3.5 0 0 0 0 7H12",
+          "role": "out"
+        },
+        {
+          "d": "M12 4v11",
+          "role": "out"
+        },
+        {
+          "d": "M16 4v11",
+          "role": "out"
+        },
+        {
+          "d": "M20 19H3.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6.5 16l-3 3l3 3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M17.5 4L10.5 4A3.5 3.5 0 0 0 10.5 11L12 11",
+          "role": "out"
+        },
+        {
+          "d": "M12 4L12 15",
+          "role": "out"
+        },
+        {
+          "d": "M16 4L16 15",
+          "role": "out"
+        },
+        {
+          "d": "M20 19L3.5 19",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6.5 16L3.5 19L6.5 22",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

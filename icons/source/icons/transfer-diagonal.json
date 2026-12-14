@@ -4,27 +4,53 @@
   "subcategory": "arrows",
   "tags": { "en": ["transfer", "diagonal"], "ar": ["تحويل", "قطري"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M5 13L13.75 4.25", "role": "out" },
-          { "d": "M8.5 3.5L14.5 3.5L14.5 9.5", "role": "out" },
-          { "d": "M19 11L10.25 19.75", "role": "out", "sec": true },
-          { "d": "M9.5 14.5L9.5 20.5L15.5 20.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M5 13L13.75 4.25", "role": "out" },
-          { "d": "M8.5 3.5L14.5 3.5L14.5 9.5", "role": "out" },
-          { "d": "M19 11L10.25 19.75", "role": "out", "sec": true },
-          { "d": "M9.5 14.5L9.5 20.5L15.5 20.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M20.5 3.5l-8 8",
+          "role": "out"
+        },
+        {
+          "d": "M14 3.5h6.5V10",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 20.5l8-8",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M10 20.5H3.5V14",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M20.5 3.5L12.5 11.5",
+          "role": "out"
+        },
+        {
+          "d": "M14 3.5L20.5 3.5L20.5 10",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 20.5L11.5 12.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M10 20.5L3.5 20.5L3.5 14",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

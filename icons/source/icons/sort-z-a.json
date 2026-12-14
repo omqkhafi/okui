@@ -4,30 +4,57 @@
   "subcategory": "text-editor",
   "tags": { "en": ["sort"], "ar": ["ترتيب", "فرز"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M6 4.5v14", "role": "out", "sec": true },
-          { "d": "M2.75 15.75L6 19L9.25 15.75", "role": "out", "sec": true },
-          { "d": "M14.25 3.5H19.25L14.25 10.5H19.25", "role": "out" },
-          { "d": "M14.25 20.5L16.75 13.5L19.25 20.5M15.25 18L18.25 18", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6 4.5v14", "role": "out", "sec": true },
-          { "d": "M2.75 15.75L6 19L9.25 15.75", "role": "out", "sec": true },
-          { "d": "M14.25 3.5L19.25 3.5L19.25 4.5L14.25 9.5L14.25 10.5L19.25 10.5", "role": "out" },
-          {
-            "d": "M14.25 20.5L14.25 15.5L15.75 13.5L17.75 13.5L19.25 15.5L19.25 20.5M14.25 17.75L19.25 17.75",
-            "role": "out"
-          }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 3.5H8.5L4 10H8.5",
+          "role": "out",
+          "thin": true
+        },
+        {
+          "d": "M4 20.5L6.25 14L8.5 20.5M4.9 18.29H7.6",
+          "role": "out",
+          "thin": true
+        },
+        {
+          "d": "M17.5 4v16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M14 16.5l3.5 3.5l3.5-3.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 3.5L8.5 3.5L8.5 4.41L4 9.09L4 10L8.5 10",
+          "role": "out",
+          "thin": true
+        },
+        {
+          "d": "M4 20.5L4 15.82L5.26 14L7.24 14L8.5 15.82L8.5 20.5M4 18.03L8.5 18.03",
+          "role": "out",
+          "thin": true
+        },
+        {
+          "d": "M17.5 4L17.5 20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M14 16.5L17.5 20L21 16.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

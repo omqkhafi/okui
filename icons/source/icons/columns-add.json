@@ -4,26 +4,71 @@
   "subcategory": "text-editor",
   "tags": { "en": ["columns", "add"], "ar": ["أعمدة", "إضافة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M6.25 2.75h4.5a2.5 2.5 0 0 1 2.5 2.5v13.5a2.5 2.5 0 0 1 -2.5 2.5h-4.5a2.5 2.5 0 0 1 -2.5 -2.5v-13.5a2.5 2.5 0 0 1 2.5 -2.5Z",
-            "role": "shape"
-          },
-          { "d": "M8.5 2.75v18.5", "role": "in", "sec": true },
-          { "d": "M15.75 12h5M18.25 9.5v5", "role": "out" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3.75 2.75h9.5v18.5h-9.5Z", "role": "shape" },
-          { "d": "M8.5 2.75v18.5", "role": "in", "sec": true },
-          { "d": "M15.75 12h5M18.25 9.5v5", "role": "out" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6 3.5H18A3.5 3.5 0 0 1 21.5 7V17A3.5 3.5 0 0 1 18 20.5H6A3.5 3.5 0 0 1 2.5 17V7A3.5 3.5 0 0 1 6 3.5Z",
+          "role": "shape",
+          "duo": true,
+          "styles": "fill"
+        },
+        {
+          "d": "M14.192 20.5L6 20.5A3.5 3.5 0 0 1 2.5 17L2.5 7A3.5 3.5 0 0 1 6 3.5L18 3.5A3.5 3.5 0 0 1 21.5 7L21.5 13.192",
+          "role": "shape",
+          "duo": true,
+          "styles": "line",
+          "rd": "M6 3.5H18A3.5 3.5 0 0 1 21.5 7V17A3.5 3.5 0 0 1 18 20.5H6A3.5 3.5 0 0 1 2.5 17V7A3.5 3.5 0 0 1 6 3.5Z"
+        },
+        {
+          "d": "M9 3.5v17",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15 3.5L15 13.587",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M18.5 14.5v6M15.5 17.5h6",
+          "role": "out",
+          "sec": true,
+          "halo": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 3.5L21.5 3.5L21.5 20.5L2.5 20.5L2.5 3.5Z",
+          "role": "shape",
+          "duo": true,
+          "styles": "fill"
+        },
+        {
+          "d": "M14.192 20.5L2.5 20.5L2.5 3.5L21.5 3.5L21.5 13.192",
+          "role": "shape",
+          "duo": true,
+          "styles": "line",
+          "rd": "M2.5 3.5H21.5V20.5H2.5Z"
+        },
+        {
+          "d": "M9 3.5L9 20.5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15 3.5L15 13.587",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M18.5 14.5L18.5 20.5M15.5 17.5L21.5 17.5",
+          "role": "out",
+          "sec": true,
+          "halo": true
+        }
+      ]
+    }
   }
 }

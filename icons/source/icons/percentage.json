@@ -4,25 +4,41 @@
   "subcategory": "data-charts",
   "tags": { "en": ["percentage"], "ar": ["نسبة مئوية"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4.75 7.5a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0Z", "role": "out" },
-          { "d": "M13.75 16.5a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0Z", "role": "out" },
-          { "d": "M18.5 5.5l-13 13", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4.75 7.5a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0Z", "role": "out" },
-          { "d": "M13.75 16.5a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0Z", "role": "out" },
-          { "d": "M18.5 5.5l-13 13", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M19 5L5 19",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 6.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M14.5 17.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M19 5L5 19",
+          "role": "out"
+        },
+        {
+          "d": "M3.5 6.5A3 3 0 0 0 9.5 6.5A3 3 0 0 0 3.5 6.5Z",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M14.5 17.5A3 3 0 0 0 20.5 17.5A3 3 0 0 0 14.5 17.5Z",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

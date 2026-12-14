@@ -4,23 +4,33 @@
   "subcategory": "development",
   "tags": { "en": ["prompt"], "ar": ["أمر نصي"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4.5 7L9.5 12L4.5 17", "role": "out" },
-          { "d": "M12.5 17.5h7", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4.5 7L9.5 12L4.5 17", "role": "out" },
-          { "d": "M12.5 17.5h7", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4 6l6 6l-6 6",
+          "role": "out"
+        },
+        {
+          "d": "M12.5 18.5H20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 6L10 12L4 18",
+          "role": "out"
+        },
+        {
+          "d": "M12.5 18.5L20 18.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

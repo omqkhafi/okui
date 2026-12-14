@@ -4,23 +4,45 @@
   "subcategory": "text-editor",
   "tags": { "en": ["divider"], "ar": ["فاصل"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M3.5 12h17", "role": "out" },
-          { "d": "M7 6.5h10M7 17.5h10", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3.5 12h17", "role": "out" },
-          { "d": "M7 6.5h10M7 17.5h10", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2.5 12h19",
+          "role": "out"
+        },
+        {
+          "d": "M6 5.5h12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6 18.5h12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 12L21.5 12",
+          "role": "out"
+        },
+        {
+          "d": "M6 5.5L18 5.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M6 18.5L18 18.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

@@ -4,25 +4,33 @@
   "subcategory": "arrows",
   "tags": { "en": ["arrow", "diagonal", "alt"], "ar": ["سهم", "قطري", "بديل"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M6.25 6.25L17.75 17.75", "role": "out", "sec": true },
-          { "d": "M18.5 11L18.5 18.5L11 18.5", "role": "out" },
-          { "d": "M13 5.5L5.5 5.5L5.5 13", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6.25 6.25L17.75 17.75", "role": "out", "sec": true },
-          { "d": "M18.5 11L18.5 18.5L11 18.5", "role": "out" },
-          { "d": "M13 5.5L5.5 5.5L5.5 13", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5.5 5.5l13 13",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M9 18.5h9.5V9",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5.5 5.5L18.5 18.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M9 18.5L18.5 18.5L18.5 9",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

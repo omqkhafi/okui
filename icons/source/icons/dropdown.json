@@ -4,26 +4,41 @@
   "subcategory": "interface-components",
   "tags": { "en": ["dropdown"], "ar": ["قائمة منسدلة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M5.25 3.75h13.5a2.5 2.5 0 0 1 2.5 2.5v2a2.5 2.5 0 0 1 -2.5 2.5h-13.5a2.5 2.5 0 0 1 -2.5 -2.5v-2a2.5 2.5 0 0 1 2.5 -2.5Z",
-            "role": "shape"
-          },
-          { "d": "M14.5 6.5l1.75 1.75L18 6.5", "role": "in" },
-          { "d": "M5.75 14.5h12.5M5.75 18.5h8", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 3.75h18.5v7h-18.5Z", "role": "shape" },
-          { "d": "M14.5 6.5l1.75 1.75L18 6.5", "role": "in" },
-          { "d": "M5.75 14.5h12.5M5.75 18.5h8", "role": "out", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6 6H18A3.5 3.5 0 0 1 21.5 9.5V14.5A3.5 3.5 0 0 1 18 18H6A3.5 3.5 0 0 1 2.5 14.5V9.5A3.5 3.5 0 0 1 6 6Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6 12h5",
+          "role": "in"
+        },
+        {
+          "d": "M13.5 10.75l2.25 2.5l2.25-2.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2.5 6L21.5 6L21.5 18L2.5 18L2.5 6Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6 12L11 12",
+          "role": "in"
+        },
+        {
+          "d": "M13.5 10.75L15.75 13.25L18 10.75",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

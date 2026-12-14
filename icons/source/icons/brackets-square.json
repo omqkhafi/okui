@@ -4,23 +4,33 @@
   "subcategory": "development",
   "tags": { "en": ["brackets", "square"], "ar": ["أقواس", "مربع"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M9 4H5.5v16H9", "role": "out" },
-          { "d": "M15 4h3.5v16H15", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M9 4H5.5v16H9", "role": "out" },
-          { "d": "M15 4h3.5v16H15", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M8.5 3.5h-4v17h4",
+          "role": "out"
+        },
+        {
+          "d": "M15.5 3.5h4v17h-4",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M8.5 3.5L4.5 3.5L4.5 20.5L8.5 20.5",
+          "role": "out"
+        },
+        {
+          "d": "M15.5 3.5L19.5 3.5L19.5 20.5L15.5 20.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

@@ -4,27 +4,73 @@
   "subcategory": "text-editor",
   "tags": { "en": ["line", "height"], "ar": ["خط", "ارتفاع"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M11 6h9.5M11 12h9.5M11 18h9.5", "role": "out", "sec": true },
-          { "d": "M5.5 5.5v13", "role": "out" },
-          { "d": "M3 7.5L5.5 5L8 7.5", "role": "out" },
-          { "d": "M3 16.5L5.5 19L8 16.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M11 6h9.5M11 12h9.5M11 18h9.5", "role": "out", "sec": true },
-          { "d": "M5.5 5.5v13", "role": "out" },
-          { "d": "M3 7.5L5.5 5L8 7.5", "role": "out" },
-          { "d": "M3 16.5L5.5 19L8 16.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M11 6h10",
+          "role": "out"
+        },
+        {
+          "d": "M11 12h10",
+          "role": "out"
+        },
+        {
+          "d": "M11 18h10",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 4v16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3 6.5L5.5 4L8 6.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3 17.5L5.5 20L8 17.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M11 6L21 6",
+          "role": "out"
+        },
+        {
+          "d": "M11 12L21 12",
+          "role": "out"
+        },
+        {
+          "d": "M11 18L21 18",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 4L5.5 20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3 6.5L5.5 4L8 6.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3 17.5L5.5 20L8 17.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

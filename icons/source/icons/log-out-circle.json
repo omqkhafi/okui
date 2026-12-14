@@ -5,29 +5,41 @@
   "tags": { "en": ["log", "out", "circle"], "ar": ["تسجيل", "دائرة"] },
   "rtl": "mirror",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M10.5 12h7M14.5 9l3 3-3 3M7.25 8v8", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M10.5 12h7M14.5 9l3 3-3 3M7.25 8v8", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M18.1 4.7A9.5 9.5 0 1 0 18.1 19.3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M10.5 12h11",
+          "role": "out"
+        },
+        {
+          "d": "M18 8.5l3.5 3.5l-3.5 3.5",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M18.1 4.7A9.5 9.5 0 1 0 18.1 19.3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M10.5 12L21.5 12",
+          "role": "out"
+        },
+        {
+          "d": "M18 8.5L21.5 12L18 15.5",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

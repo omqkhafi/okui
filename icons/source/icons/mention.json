@@ -4,31 +4,33 @@
   "subcategory": "text-editor",
   "tags": { "en": ["mention"], "ar": ["إشارة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M15.25 12a3.25 3.25 0 1 1-6.5 0 3.25 3.25 0 0 1 6.5 0Z", "role": "out" },
-          {
-            "d": "M15.25 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.45 8.45 0 1 0-3.4 6.8",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M15.25 12a3.25 3.25 0 1 1-6.5 0 3.25 3.25 0 0 1 6.5 0Z", "role": "out" },
-          {
-            "d": "M15.25 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.45 8.45 0 1 0-3.4 6.8",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M16 8v5.25a2.75 2.75 0 0 0 5.5 0V12a9.5 9.5 0 1 0-3.8 7.6",
+          "role": "out"
+        },
+        {
+          "d": "M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M16 8L16 13.25A2.75 2.75 0 0 0 21.5 13.25L21.5 12A9.5 9.5 0 1 0 17.7 19.6",
+          "role": "out"
+        },
+        {
+          "d": "M8 12A4 4 0 0 0 16 12A4 4 0 0 0 8 12Z",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

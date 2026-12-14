@@ -5,25 +5,41 @@
   "tags": { "en": ["arrow", "right", "to", "dot"], "ar": ["سهم", "يمين", "نقطة"] },
   "rtl": "mirror",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M18.25 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z", "role": "out" },
-          { "d": "M3.5 12L13 12", "role": "out", "sec": true },
-          { "d": "M9.5 7.5L14 12L9.5 16.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M18.25 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z", "role": "out" },
-          { "d": "M3.5 12L13 12", "role": "out", "sec": true },
-          { "d": "M9.5 7.5L14 12L9.5 16.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M17.5 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M2.5 12h12.5",
+          "role": "out"
+        },
+        {
+          "d": "M10 7l5 5l-5 5",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M17.5 12A2 2 0 0 0 21.5 12A2 2 0 0 0 17.5 12Z",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M2.5 12L15 12",
+          "role": "out"
+        },
+        {
+          "d": "M10 7L15 12L10 17",
+          "role": "out"
+        }
+      ]
+    }
   }
 }
