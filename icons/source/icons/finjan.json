@@ -4,23 +4,43 @@
   "subcategory": "arabic-regional",
   "tags": { "en": ["finjan"], "ar": ["فنجان"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M10 3.5c-.8 1 .8 2 0 3M14 3.5c-.8 1 .8 2 0 3", "role": "out", "sec": true },
-          { "d": "M7 9h10l-1.5 8a2 2 0 0 1-2 1.6h-3a2 2 0 0 1-2-1.6L7 9Z", "role": "shape" },
-          { "d": "M8 13h8", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M10 3.5c-.8 1 .8 2 0 3M14 3.5c-.8 1 .8 2 0 3", "role": "out", "sec": true },
-          { "d": "M7 9h10l-1.5 8a2 2 0 0 1-2 1.6h-3a2 2 0 0 1-2-1.6L7 9Z", "role": "shape" },
-          { "d": "M8 13h8", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6 8h12c0 6-1.5 11.5-6 11.5S6 14 6 8Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6.6 12h10.8",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 2.5c-1 1 1 2 0 3",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M6 8L18 8L16 19.5L8 19.5L6 8Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M6.6 12L17.4 12",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12.5 2.5L11.5 4L12.5 5.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }

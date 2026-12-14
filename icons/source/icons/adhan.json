@@ -4,34 +4,61 @@
   "subcategory": "hajj-umrah-religion",
   "tags": { "en": ["adhan"], "ar": ["أذان"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M6.65 8A0.4 0.4 0 0 1 6.29 7.42L7.89 4.22A0.4 0.4 0 0 1 8.61 4.22L10.21 7.42A0.4 0.4 0 0 1 9.85 8Z",
-            "role": "shape",
-            "b1": true
-          },
-          {
-            "d": "M6.5 8h3.5a0.5 0.5 0 0 1 0.5 0.5v12a0.5 0.5 0 0 1 -0.5 0.5h-3.5a0.5 0.5 0 0 1 -0.5 -0.5v-12a0.5 0.5 0 0 1 0.5 -0.5Z",
-            "role": "shape"
-          },
-          { "d": "M4.5 11.5H12", "role": "out" },
-          { "d": "M4.5 21H12", "role": "out", "sec": true },
-          { "d": "M14.5 7.5a4 4 0 0 1 0 6M17.25 5a8 8 0 0 1 0 11", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6 8L8.25 3.5L10.5 8Z", "role": "shape", "b1": true },
-          { "d": "M6 8h4.5v13h-4.5Z", "role": "shape" },
-          { "d": "M4.5 11.5H12", "role": "out" },
-          { "d": "M4.5 21H12", "role": "out", "sec": true },
-          { "d": "M14.5 7.5a4 4 0 0 1 0 6M17.25 5a8 8 0 0 1 0 11", "role": "out", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5.5 21.5V9L8 5l2.5 4v12.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 5V2.5",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 13h5",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M14 8.5a5 5 0 0 1 0 7",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M17 6a9 9 0 0 1 0 12",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5.5 21.5L5.5 9L8 5L10.5 9L10.5 21.5L5.5 21.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 5L8 2.5",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 13L10.5 13",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M14 8.5A5 5 0 0 1 14 15.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M17 6A9 9 0 0 1 17 18",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }

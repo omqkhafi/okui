@@ -4,25 +4,33 @@
   "subcategory": "manufacturing",
   "tags": { "en": ["hook"], "ar": ["خطاف"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M9.5 2.75h5a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M12 7.75v2.75c2.75 0 5 2.25 5 5s-2.25 5-5 5-5-2.25-5-5v-1", "role": "out" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M8.5 2.75h7v5h-7Z", "role": "shape", "sec": true },
-          { "d": "M12 7.75v2.75c2.75 0 5 2.25 5 5s-2.25 5-5 5-5-2.25-5-5v-1", "role": "out" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M10 4.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
+          "role": "out",
+          "sec": true,
+          "duo": true
+        },
+        {
+          "d": "M12 6.5v3c3.5 1 5 3.5 5 6a5 5 0 0 1-10 0v-1",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M10 4.5A2 2 0 0 0 14 4.5A2 2 0 0 0 10 4.5Z",
+          "role": "out",
+          "sec": true,
+          "duo": true
+        },
+        {
+          "d": "M12 6.5L12 10L17 13L17 20.5L7 20.5L7 16",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

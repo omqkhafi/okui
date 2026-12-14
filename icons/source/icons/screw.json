@@ -4,30 +4,51 @@
   "subcategory": "manufacturing",
   "tags": { "en": ["screw"], "ar": ["برغي"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M7.5 3h9a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-9a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1Z",
-            "role": "shape"
-          },
-          {
-            "d": "M9.5 7L14.5 7L14.5 17.5L12.41 20.43A0.5 0.5 0 0 1 11.59 20.43L9.5 17.5Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M9.5 10l5 1.5M9.5 13l5 1.5M9.5 16l5 1.5", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6.5 3h11v4h-11Z", "role": "shape" },
-          { "d": "M9.5 7L14.5 7L14.5 17.5L12 21L9.5 17.5Z", "role": "shape", "sec": true },
-          { "d": "M9.5 10l5 1.5M9.5 13l5 1.5M9.5 16l5 1.5", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 3.5h10l-2.5 4h-5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10 7.5V18l2 3l2-3V7.5",
+          "role": "out"
+        },
+        {
+          "d": "M10 11h4",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M10 14.5h4",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 3.5L17 3.5L14.5 7.5L9.5 7.5L7 3.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10 7.5L10 18L12 21L14 18L14 7.5",
+          "role": "out"
+        },
+        {
+          "d": "M10 11L14 11",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M10 14.5L14 14.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }

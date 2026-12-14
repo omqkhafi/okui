@@ -4,28 +4,59 @@
   "subcategory": "energy-utilities",
   "tags": { "en": ["water", "tower"], "ar": ["ماء", "برج"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M6.5 4h11a1.5 1.5 0 0 1 1.5 1.5v4.5a1.5 1.5 0 0 1 -1.5 1.5h-11a1.5 1.5 0 0 1 -1.5 -1.5v-4.5a1.5 1.5 0 0 1 1.5 -1.5Z",
-            "role": "shape"
-          },
-          { "d": "M5 7.5h14", "role": "in", "sec": true },
-          { "d": "M7 11.5 5.5 21M17 11.5 18.5 21M12 11.5V21", "role": "out" },
-          { "d": "M6.25 16.5h11.5", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M5 4h14v7.5h-14Z", "role": "shape" },
-          { "d": "M5 7.5h14", "role": "in", "sec": true },
-          { "d": "M7 11.5 5.5 21M17 11.5 18.5 21M12 11.5V21", "role": "out" },
-          { "d": "M6.25 16.5h11.5", "role": "out", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7.5 3.5H16.5A2.5 2.5 0 0 1 19 6V9.5A2.5 2.5 0 0 1 16.5 12H7.5A2.5 2.5 0 0 1 5 9.5V6A2.5 2.5 0 0 1 7.5 3.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 12L7 21.5",
+          "role": "out"
+        },
+        {
+          "d": "M15.5 12l1.5 9.5",
+          "role": "out"
+        },
+        {
+          "d": "M7.75 17h8.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M12 12v9.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 3.5L19 3.5L19 12L5 12L5 3.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 12L7 21.5",
+          "role": "out"
+        },
+        {
+          "d": "M15.5 12L17 21.5",
+          "role": "out"
+        },
+        {
+          "d": "M7.711 17L16.289 17",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M12 12L12 21.5",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }

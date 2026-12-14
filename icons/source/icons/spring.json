@@ -4,23 +4,21 @@
   "subcategory": "manufacturing",
   "tags": { "en": ["spring"], "ar": ["نابض"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M6 3.5h12M6 20.5h12", "role": "out" },
-          { "d": "M18 3.5 6 7.75l12 4.25-12 4.25 12 4.25", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6 3.5h12M6 20.5h12", "role": "out" },
-          { "d": "M18 3.5 6 7.75l12 4.25-12 4.25 12 4.25", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 3.5h10L7 7.75L17 12L7 16.25l10 4.25H7",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 3.5L17 3.5L7 7.75L17 12L7 16.25L17 20.5L7 20.5",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

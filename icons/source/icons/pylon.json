@@ -4,31 +4,45 @@
   "subcategory": "energy-utilities",
   "tags": { "en": ["pylon"], "ar": ["برج كهرباء"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M9 21 11 3.5h2L15 21M5 8h14M7 12.5h10", "role": "out" },
-          {
-            "d": "M5 8L5 10M19 8L19 10M7 12.5L7 14.5M17 12.5L17 14.5M9.75 16L14.5 12.5M14.25 16L9.5 12.5",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M9 21 11 3.5h2L15 21M5 8h14M7 12.5h10", "role": "out" },
-          {
-            "d": "M5 8L5 10M19 8L19 10M7 12.5L7 14.5M17 12.5L17 14.5M9.75 16L14.5 12.5M14.25 16L9.5 12.5",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M8 21.5l2.5-18h3l2.5 18",
+          "role": "out"
+        },
+        {
+          "d": "M5 8h14",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3.5 13h17",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M8 21.5L10.5 3.5L13.5 3.5L16 21.5",
+          "role": "out"
+        },
+        {
+          "d": "M5 8L19 8",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3.5 13L20.5 13",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

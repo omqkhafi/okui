@@ -4,25 +4,45 @@
   "subcategory": "hajj-umrah-religion",
   "tags": { "en": ["pilgrim"], "ar": ["حاج"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M9 5.75a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "shape", "b1": true },
-          { "d": "M5.5 21v-3.5a6.5 6.5 0 0 1 13 0V21Z", "role": "shape" },
-          { "d": "M7.25 13c3.25 1.25 6.75 4 9.75 8", "role": "in" },
-          { "d": "M5.5 17.75h5.5", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M9 5.75a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z", "role": "shape", "b1": true },
-          { "d": "M5.5 21v-3.5a6.5 6.5 0 0 1 13 0V21Z", "role": "shape" },
-          { "d": "M7.25 13c3.25 1.25 6.75 4 9.75 8", "role": "in" },
-          { "d": "M5.5 17.75h5.5", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M9.25 5.5a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0Z",
+          "role": "shape",
+          "duo": true,
+          "b1": true
+        },
+        {
+          "d": "M5 21.5c0-6 2.5-10 7-10s7 4 7 10Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 13.5l8.5 8",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M9.25 5.5A2.75 2.75 0 0 0 14.75 5.5A2.75 2.75 0 0 0 9.25 5.5Z",
+          "role": "shape",
+          "duo": true,
+          "b1": true
+        },
+        {
+          "d": "M5 21.5C5 15.5 7.5 11.5 12 11.5C16.5 11.5 19 15.5 19 21.5L5 21.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 13.5L16.5 21.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

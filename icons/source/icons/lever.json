@@ -4,28 +4,41 @@
   "subcategory": "manufacturing",
   "tags": { "en": ["lever"], "ar": ["ذراع"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M12 16 16.5 6.75", "role": "out", "sec": true },
-          { "d": "M14.5 5.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "shape", "b1": true },
-          {
-            "d": "M6.5 16h11a1.5 1.5 0 0 1 1.5 1.5v1.5a1.5 1.5 0 0 1 -1.5 1.5h-11a1.5 1.5 0 0 1 -1.5 -1.5v-1.5a1.5 1.5 0 0 1 1.5 -1.5Z",
-            "role": "shape"
-          },
-          { "d": "M9 18.25h6", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M12 16 16.5 6.75", "role": "out", "sec": true },
-          { "d": "M14.5 5.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "shape", "b1": true },
-          { "d": "M5 16h14v4.5h-14Z", "role": "shape" },
-          { "d": "M9 18.25h6", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 20.5a5 5 0 0 1 10 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 15.5l4.5-10",
+          "role": "out"
+        },
+        {
+          "d": "M15.47 3.9a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 20.5A5 5 0 0 1 17 20.5L7 20.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 15.5L16.5 5.5",
+          "role": "out"
+        },
+        {
+          "d": "M15.47 3.9A1.75 1.75 0 1 0 18.97 3.9A1.75 1.75 0 0 0 15.47 3.9Z",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }

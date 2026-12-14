@@ -4,30 +4,81 @@
   "subcategory": "hajj-umrah-religion",
   "tags": { "en": ["jamarat"], "ar": ["جمرات"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4.5 8h.01M6 12.5h.01M18.5 6.5h.01M19.5 11.5h.01", "role": "out" },
-          {
-            "d": "M10.5 3h3a1.25 1.25 0 0 1 1.25 1.25v12a1.25 1.25 0 0 1 -1.25 1.25h-3a1.25 1.25 0 0 1 -1.25 -1.25v-12a1.25 1.25 0 0 1 1.25 -1.25Z",
-            "role": "shape"
-          },
-          {
-            "d": "M3.5 17.5L20.5 17.5L18.72 20.62A0.75 0.75 0 0 1 18.06 21L5.94 21A0.75 0.75 0 0 1 5.28 20.62Z",
-            "role": "shape",
-            "sec": true
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4.5 8h.01M6 12.5h.01M18.5 6.5h.01M19.5 11.5h.01", "role": "out" },
-          { "d": "M9.25 3h5.5v14.5h-5.5Z", "role": "shape" },
-          { "d": "M3.5 17.5L20.5 17.5L18.5 21L5.5 21Z", "role": "shape", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M8.5 21V9.5a3.5 3.5 0 0 1 7 0V21",
+          "role": "shape",
+          "duo": true,
+          "solid": "M8.5 21V9.5a3.5 3.5 0 0 1 7 0V21Z"
+        },
+        {
+          "d": "M3.5 21h17",
+          "role": "out"
+        },
+        {
+          "d": "M4.5 9h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M6 13.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M19.5 8h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M18.5 13h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M8.5 21L8.5 9.5A3.5 3.5 0 0 1 15.5 9.5L15.5 21",
+          "role": "shape",
+          "duo": true,
+          "solid": "M8.5 21V9.5a3.5 3.5 0 0 1 7 0V21Z"
+        },
+        {
+          "d": "M3.5 21L20.5 21",
+          "role": "out"
+        },
+        {
+          "d": "M4.5 9h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M6 13.5h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M19.5 8h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        },
+        {
+          "d": "M18.5 13h.01",
+          "role": "out",
+          "sec": true,
+          "dot": true
+        }
+      ]
+    }
   }
 }

@@ -3,40 +3,72 @@
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
   "tags": { "en": ["sheep"], "ar": ["خروف"] },
-  "status": "review",
-  "note": "reads poorly",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M8 7.5h3a4.5 4.5 0 0 1 4.5 4.5v0a4.5 4.5 0 0 1 -4.5 4.5h-3a4.5 4.5 0 0 1 -4.5 -4.5v0a4.5 4.5 0 0 1 4.5 -4.5Z",
-            "role": "shape"
-          },
-          {
-            "d": "M17.5 8.5h1.25a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-1.25a2 2 0 0 1 -2 -2v-2a2 2 0 0 1 2 -2Z",
-            "role": "shape",
-            "b1": true
-          },
-          { "d": "M7 16.5v4M12 16.5v4", "role": "out", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M8 7.5h3a4.5 4.5 0 0 1 4.5 4.5v0a4.5 4.5 0 0 1 -4.5 4.5h-3a4.5 4.5 0 0 1 -4.5 -4.5v0a4.5 4.5 0 0 1 4.5 -4.5Z",
-            "role": "shape"
-          },
-          {
-            "d": "M17.5 8.5h1.25a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-1.25a2 2 0 0 1 -2 -2v-2a2 2 0 0 1 2 -2Z",
-            "role": "shape",
-            "b1": true
-          },
-          { "d": "M7 16.5v4M12 16.5v4", "role": "out", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M8.5 10h7v5a3.5 3.5 0 0 1-7 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 10A2.5 2.5 0 0 1 10 6.25a2.5 2.5 0 0 1 4 0A2.5 2.5 0 0 1 15.5 10",
+          "role": "out"
+        },
+        {
+          "d": "M8.5 12h-3",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15.5 12h3",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M10.5 13h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M13.5 13h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M8.5 10L15.5 10L15.5 16L13.5 18.5L10.5 18.5L8.5 16L8.5 10Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.5 10A2.5 2.5 0 0 1 10 6.25A2.5 2.5 0 0 1 14 6.25A2.5 2.5 0 0 1 15.5 10",
+          "role": "out"
+        },
+        {
+          "d": "M8.5 12L5.5 12",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15.5 12L18.5 12",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M10.5 13h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M13.5 13h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    }
   }
 }

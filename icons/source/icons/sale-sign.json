@@ -4,28 +4,69 @@
   "subcategory": "construction-real-estate",
   "tags": { "en": ["sale", "sign"], "ar": ["تخفيضات", "لافتة"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M5 3v18M5 5.5h14", "role": "out" },
-          { "d": "M10.5 5.5v2M16.5 5.5v2", "role": "out", "sec": true },
-          {
-            "d": "M9 7.5h9a1 1 0 0 1 1 1v6.5a1 1 0 0 1 -1 1h-9a1 1 0 0 1 -1 -1v-6.5a1 1 0 0 1 1 -1Z",
-            "role": "shape"
-          },
-          { "d": "M11.25 13.75v-2.25l2.25-1.75 2.25 1.75v2.25Z", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M5 3v18M5 5.5h14", "role": "out" },
-          { "d": "M10.5 5.5v2M16.5 5.5v2", "role": "out", "sec": true },
-          { "d": "M8 7.5h11v8.5h-11Z", "role": "shape" },
-          { "d": "M11.25 13.75v-2.25l2.25-1.75 2.25 1.75v2.25Z", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6 21.5V3.5",
+          "role": "out"
+        },
+        {
+          "d": "M6 5.5h13",
+          "role": "out"
+        },
+        {
+          "d": "M11 5.5v3",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M17 5.5v3",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M10.5 8.5H17.5A1.5 1.5 0 0 1 19 10V15A1.5 1.5 0 0 1 17.5 16.5H10.5A1.5 1.5 0 0 1 9 15V10A1.5 1.5 0 0 1 10.5 8.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M11.5 12.5h5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M6 21.5L6 3.5",
+          "role": "out"
+        },
+        {
+          "d": "M6 5.5L19 5.5",
+          "role": "out"
+        },
+        {
+          "d": "M11 5.5L11 8.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M17 5.5L17 8.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M9 8.5L19 8.5L19 16.5L9 16.5L9 8.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M11.5 12.5L16.5 12.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }
