@@ -43,10 +43,8 @@ const rounded: IconData["families"]["rounded"] = {
       role: "out",
       thin: true,
     },
-    { d: "M4 16L6 19", role: "out", thin: true },
-    { d: "M6 19L8 22", role: "out", thin: true },
-    { d: "M6 19L8 16", role: "out", thin: true },
-    { d: "M6 19L4 22", role: "out", thin: true },
+    { d: "M4 16L6 19L8 22", role: "out", thin: true },
+    { d: "M8 16L6 19L4 22", role: "out", thin: true },
     {
       d: "M20 16L17.5 16C16.948 16 16.5 16.448 16.5 17L16.5 18C16.5 18.552 16.948 19 17.5 19L19 19C19.552 19 20 19.448 20 20L20 21C20 21.552 19.552 22 19 22L16.5 22",
       role: "out",
@@ -57,12 +55,12 @@ const rounded: IconData["families"]["rounded"] = {
 const sharp: IconData["families"]["sharp"] = {
   layers: [
     {
-      d: "M20 13L20 10.75L18.75 7.75L14 3L13.25 2.25L12.75 2L4 2L4 9.5L4 13",
+      d: "M20 13L20 9L14 3C13.593 2.593 13.344 2.344 13.034 2.196L12.75 2C12.514 2 12.161 2 11.456 2C8.211 2 6.588 2 5.489 2.886C5.267 3.065 5.065 3.267 4.886 3.489C4 4.588 4 6.211 4 9.456L4 13",
       role: "out",
       thin: true,
     },
     {
-      d: "M13 2.5L13 3C13 5.828 13 7.243 13.879 8.121C14.757 9 16.172 9 19 9L19.5 9",
+      d: "M13 2.5L13 3C13 5.828 13 7.243 13.879 8.121C14.757 9 16.172 9 19 9L20 9",
       role: "out",
       thin: true,
     },
@@ -71,10 +69,8 @@ const sharp: IconData["families"]["sharp"] = {
       role: "out",
       thin: true,
     },
-    { d: "M4 16L6 19", role: "out", thin: true },
-    { d: "M6 19L8 22", role: "out", thin: true },
-    { d: "M6 19L8 16", role: "out", thin: true },
-    { d: "M6 19L4 22", role: "out", thin: true },
+    { d: "M4 16L8 22", role: "out", thin: true },
+    { d: "M8 16L4 22", role: "out", thin: true },
     {
       d: "M20 16L17.5 16C16.948 16 16.5 16.448 16.5 17L16.5 18C16.5 18.552 16.948 19 17.5 19L19 19C19.552 19 20 19.448 20 20L20 21C20 21.552 19.552 22 19 22L16.5 22",
       role: "out",

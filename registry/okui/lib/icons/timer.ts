@@ -28,27 +28,34 @@ import type { IconData } from "@/lib/okui/icon-render";
 
 const rounded: IconData["families"]["rounded"] = {
   layers: [
-    { d: "M15 2L10 2", role: "out", sec: true, fade: true },
-    { d: "M4 13.5C4 8.806 7.806 5 12.5 5C14.847 5 16.972 5.951 18.51 7.49", role: "out" },
+    { d: "M15 2L10 2", role: "out" },
     {
-      d: "M18.51 7.49C20.049 9.028 21 11.153 21 13.5C21 18.194 17.194 22 12.5 22L3 22",
-      role: "out",
+      d: "M4 13.5C4 8.806 7.806 5 12.5 5C14.847 5 16.972 5.951 18.51 7.49C20.049 9.028 21 11.153 21 13.5C21 18.194 17.194 22 12.5 22L3 22",
+      role: "shape",
+      duo: true,
+      solid:
+        "M4 13.5C4 8.806 7.806 5 12.5 5C14.847 5 16.972 5.951 18.51 7.49C20.049 9.028 21 11.153 21 13.5C21 18.194 17.194 22 12.5 22L3 22L3 22Z",
     },
     { d: "M18.51 7.49L20 6", role: "out" },
-    { d: "M8 19L3 19", role: "out" },
-    { d: "M6 16L3 16", role: "out" },
-    { d: "M12.5 13.5L16 10", role: "out" },
+    { d: "M8 19L3 19", role: "out", sec: true, halo: true },
+    { d: "M6 16L3 16", role: "in", sec: true },
+    { d: "M12.5 13.5L16 10", role: "in", sec: true },
   ],
 };
 const sharp: IconData["families"]["sharp"] = {
   layers: [
-    { d: "M15 2L10 2", role: "out", sec: true, fade: true },
-    { d: "M4 13.5C4 8.806 7.806 5 12.5 5C14.847 5 16.972 5.951 18.51 7.49", role: "out" },
-    { d: "M18.5 7.5C20.049 9.028 21 11.153 21 13.5C21 18.194 17.194 22 12.5 22L3 22", role: "out" },
+    { d: "M15 2L10 2", role: "out" },
+    {
+      d: "M4 13.5C4 8.806 7.806 5 12.5 5C14.847 5 16.972 5.951 18.51 7.49C20.049 9.028 21 11.153 21 13.5C21 18.194 17.194 22 12.5 22L3 22",
+      role: "shape",
+      duo: true,
+      solid:
+        "M4 13.5C4 8.806 7.806 5 12.5 5C14.847 5 16.972 5.951 18.51 7.49C20.049 9.028 21 11.153 21 13.5C21 18.194 17.194 22 12.5 22L3 22L3 22Z",
+    },
     { d: "M18.5 7.5L20 6", role: "out" },
-    { d: "M8 19L3 19", role: "out" },
-    { d: "M6 16L3 16", role: "out" },
-    { d: "M12.5 13.5L16 10", role: "out" },
+    { d: "M8 19L3 19", role: "out", sec: true, halo: true },
+    { d: "M6 16L3 16", role: "in", sec: true },
+    { d: "M12.5 13.5L16 10", role: "in", sec: true },
   ],
 };
 

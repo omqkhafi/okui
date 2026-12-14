@@ -52,7 +52,7 @@
           "sec": true
         },
         {
-          "d": "M21 12L21 4L13 4L11 4L3 4L3 12L3 14L3 22L11 22",
+          "d": "M21 12L21 4L3 4L3 22L11 22",
           "role": "shape",
           "duo": true,
           "solid": "M21 12L21 4L13 4L11 4L3 4L3 12L3 14L3 22L11 22L21 22Z"

@@ -24,12 +24,12 @@
     "sharp": {
       "layers": [
         {
-          "d": "M4 15.5v-12h16v12",
+          "d": "M4 15.5L4 3.5L20 3.5L20 15.5",
           "role": "shape",
           "sec": true
         },
         {
-          "d": "M4 15.5h16l1.25 5H2.75Z",
+          "d": "M4 15.5L20 15.5L21.25 20.5L2.75 20.5L4 15.5Z",
           "role": "shape",
           "duo": true,
           "b1": true,

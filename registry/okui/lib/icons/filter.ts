@@ -37,7 +37,14 @@ const rounded: IconData["families"]["rounded"] = {
   ],
 };
 const sharp: IconData["families"]["sharp"] = {
-  layers: [{ d: "M3 3.5h18V7l-6.5 6.5v6l-5 2v-8L3 7Z", role: "shape", duo: true, halfsec: true }],
+  layers: [
+    {
+      d: "M3 3.5L21 3.5L21 7L14.5 13.5L14.5 19.5L9.5 21.5L9.5 13.5L3 7L3 3.5Z",
+      role: "shape",
+      duo: true,
+      halfsec: true,
+    },
+  ],
 };
 
 export const FilterIcon: IconData = { name: "filter", families: { rounded, sharp } };

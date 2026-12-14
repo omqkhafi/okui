@@ -72,17 +72,10 @@ const sharp: IconData["families"]["sharp"] = {
   layers: [
     { d: "M16 2L16 6", role: "out" },
     { d: "M8 2L8 6", role: "out" },
-    {
-      d: "M13 4L11 4L3 4L3 12L3 14L3 22L11 22L13 22L21 22L21 14L21 12L21 4L13 4Z",
-      role: "shape",
-      duo: true,
-    },
+    { d: "M3 4L3 22L21 22L21 4L3 4Z", role: "shape", duo: true },
     { d: "M3 10L21 10", role: "in", sec: true },
     { d: "M12.25 14L12 14", role: "in", sec: true },
     { d: "M12.25 18L12 18", role: "in", sec: true },
-    { d: "M7.5 14", role: "in", sec: true },
-    { d: "M7.5 18", role: "in", sec: true },
-    { d: "M16.5 14", role: "in", sec: true },
     {
       d: "M12.251 14C12.251 14.138 12.139 14.25 12.001 14.25C11.863 14.25 11.751 14.138 11.751 14C11.751 13.862 11.863 13.75 12.001 13.75C12.139 13.75 12.251 13.862 12.251 14Z",
       role: "in",

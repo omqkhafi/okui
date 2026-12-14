@@ -29,6 +29,8 @@ import type { IconData } from "@/lib/okui/icon-render";
 const rounded: IconData["families"]["rounded"] = {
   layers: [{ d: "M5 14L8.5 17.5L19 6.5", role: "out" }],
 };
-const sharp: IconData["families"]["sharp"] = { layers: [{ d: "M4.5 13l5 5L19.5 7", role: "out" }] };
+const sharp: IconData["families"]["sharp"] = {
+  layers: [{ d: "M4.5 13L9.5 18L19.5 7", role: "out" }],
+};
 
 export const CheckIcon: IconData = { name: "check", families: { rounded, sharp } };

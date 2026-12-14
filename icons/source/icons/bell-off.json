@@ -38,14 +38,14 @@
     "sharp": {
       "layers": [
         {
-          "d": "M9 18a3 3 0 0 0 6 0",
+          "d": "M9 18A3 3 0 0 0 15 18",
           "role": "shape",
           "b1": true,
           "sec": true,
           "solid": "M9.5 20.5h5l-1 1.25h-3Z"
         },
         {
-          "d": "M5 9.5a7 7 0 0 1 14 0V14l2 4H3l2-4Z",
+          "d": "M5 9.5A7 7 0 0 1 19 9.5L19 14L21 18L3 18L5 14L5 9.5Z",
           "role": "shape",
           "duo": true,
           "styles": "fill",

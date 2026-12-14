@@ -33,12 +33,5 @@ const rounded: IconData["families"]["rounded"] = {
     { d: "M4 19L20 19", role: "out" },
   ],
 };
-const sharp: IconData["families"]["sharp"] = {
-  layers: [
-    { d: "M4 5h16", role: "out" },
-    { d: "M4 12h16", role: "out", sec: true, fade: true },
-    { d: "M4 19h16", role: "out" },
-  ],
-};
 
-export const MenuIcon: IconData = { name: "menu", families: { rounded, sharp } };
+export const MenuIcon: IconData = { name: "menu", families: { rounded, sharp: rounded } };

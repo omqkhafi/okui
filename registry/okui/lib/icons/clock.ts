@@ -32,11 +32,5 @@ const rounded: IconData["families"]["rounded"] = {
     { d: "M12 8L12 12L14 14", role: "in", sec: true },
   ],
 };
-const sharp: IconData["families"]["sharp"] = {
-  layers: [
-    { d: "M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0Z", role: "shape", duo: true },
-    { d: "M12 8v4l2 2", role: "in", sec: true },
-  ],
-};
 
-export const ClockIcon: IconData = { name: "clock", families: { rounded, sharp } };
+export const ClockIcon: IconData = { name: "clock", families: { rounded, sharp: rounded } };

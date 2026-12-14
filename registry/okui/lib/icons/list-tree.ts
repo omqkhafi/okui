@@ -33,11 +33,19 @@ const rounded: IconData["families"]["rounded"] = {
     { d: "M12 20L17 20", role: "out" },
     { d: "M12 16L21 16", role: "out" },
     {
-      d: "M3 4L3 11C3 12.869 3 13.804 3.402 14.5C3.665 14.956 4.044 15.335 4.5 15.598C5.196 16 6.131 16 8 16",
+      d: "M8 16C6.131 16 5.196 16 4.5 15.598C4.044 15.335 3.665 14.956 3.402 14.5C3 13.804 3 12.869 3 11L3 4C3 4.93 3 5.395 3.102 5.776C3.38 6.812 4.188 7.62 5.224 7.898C5.605 8 6.07 8 7 8L8 8",
       role: "out",
     },
+  ],
+};
+const sharp: IconData["families"]["sharp"] = {
+  layers: [
+    { d: "M12 8L21 8", role: "out", sec: true, fade: true },
+    { d: "M12 12L17 12", role: "out" },
+    { d: "M12 20L17 20", role: "out" },
+    { d: "M12 16L21 16", role: "out" },
     {
-      d: "M8 8L7 8C6.07 8 5.605 8 5.224 7.898C4.188 7.62 3.38 6.812 3.102 5.776C3 5.395 3 4.93 3 4",
+      d: "M8 16C6.131 16 5.196 16 4.5 15.598C4.044 15.335 3.665 14.956 3.402 14.5C3 13.804 3 12.869 3 11L3 4L3 8L8 8",
       role: "out",
     },
   ],
@@ -46,5 +54,5 @@ const rounded: IconData["families"]["rounded"] = {
 export const ListTreeIcon: IconData = {
   name: "list-tree",
   rtl: "mirror",
-  families: { rounded, sharp: rounded },
+  families: { rounded, sharp },
 };

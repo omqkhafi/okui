@@ -20,7 +20,7 @@
           "role": "out"
         },
         {
-          "d": "M20.5 3.5V9H15",
+          "d": "M20.5 3.5L20.5 9L15 9",
           "role": "out",
           "sec": true,
           "fade": true

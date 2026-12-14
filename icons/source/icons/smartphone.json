@@ -27,7 +27,7 @@
     "sharp": {
       "layers": [
         {
-          "d": "M6 2h12v20H6Z",
+          "d": "M6 2L18 2L18 22L6 22L6 2Z",
           "role": "shape",
           "duo": true
         },

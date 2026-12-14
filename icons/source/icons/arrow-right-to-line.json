@@ -27,7 +27,7 @@
     "sharp": {
       "layers": [
         {
-          "d": "M16 12L3 12",
+          "d": "M17 12L3 12",
           "role": "out",
           "sec": true,
           "fade": true

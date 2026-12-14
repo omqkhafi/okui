@@ -10,22 +10,12 @@
     "rounded": {
       "layers": [
         {
-          "d": "M10 14L12 16",
+          "d": "M10 14L12 16L14 18",
           "role": "in",
           "sec": true
         },
         {
-          "d": "M12 16L14 18",
-          "role": "in",
-          "sec": true
-        },
-        {
-          "d": "M12 16L10 18",
-          "role": "in",
-          "sec": true
-        },
-        {
-          "d": "M12 16L14 14",
+          "d": "M10 18L12 16L14 14",
           "role": "in",
           "sec": true
         },
@@ -52,22 +42,12 @@
     "sharp": {
       "layers": [
         {
-          "d": "M10 14L12 16",
+          "d": "M10 14L14 18",
           "role": "in",
           "sec": true
         },
         {
-          "d": "M12 16L14 18",
-          "role": "in",
-          "sec": true
-        },
-        {
-          "d": "M12 16L10 18",
-          "role": "in",
-          "sec": true
-        },
-        {
-          "d": "M12 16L14 14",
+          "d": "M10 18L14 14",
           "role": "in",
           "sec": true
         },
@@ -85,7 +65,7 @@
           "sec": true
         },
         {
-          "d": "M13 4L11 4L3 4L3 12L3 14L3 22L11 22L13 22L21 22L21 14L21 12L21 4L13 4Z",
+          "d": "M3 4L3 22L21 22L21 4L3 4Z",
           "role": "shape",
           "duo": true
         }

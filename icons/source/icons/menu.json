@@ -26,17 +26,17 @@
     "sharp": {
       "layers": [
         {
-          "d": "M4 5h16",
+          "d": "M4 5L20 5",
           "role": "out"
         },
         {
-          "d": "M4 12h16",
+          "d": "M4 12L20 12",
           "role": "out",
           "sec": true,
           "fade": true
         },
         {
-          "d": "M4 19h16",
+          "d": "M4 19L20 19",
           "role": "out"
         }
       ]

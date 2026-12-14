@@ -28,12 +28,10 @@ import type { IconData } from "@/lib/okui/icon-render";
 
 const rounded: IconData["families"]["rounded"] = {
   layers: [
-    { d: "M15 3L15 21", role: "out", sec: true, fade: true },
+    { d: "M15 21L15 3L21 3", role: "out" },
     { d: "M15 3L10 3", role: "out" },
-    { d: "M15 3L21 3", role: "out" },
-    { d: "M10 12L7.5 12C5.015 12 3 9.985 3 7.5C3 5.015 5.015 3 7.5 3L10 3", role: "out" },
-    { d: "M10 12L10 3", role: "out" },
-    { d: "M10 12L10 21", role: "out" },
+    { d: "M10 3L7.5 3C5.015 3 3 5.015 3 7.5C3 9.985 5.015 12 7.5 12L10 12L10 3Z", role: "out" },
+    { d: "M10 12L10 21", role: "out", sec: true, fade: true },
   ],
 };
 

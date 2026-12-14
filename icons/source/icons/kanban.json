@@ -32,7 +32,7 @@
     "sharp": {
       "layers": [
         {
-          "d": "M3 3H21V21H3Z",
+          "d": "M3 3L21 3L21 21L3 21L3 3Z",
           "role": "shape",
           "duo": true
         },

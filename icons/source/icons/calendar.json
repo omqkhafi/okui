@@ -88,7 +88,7 @@
           "role": "out"
         },
         {
-          "d": "M13 4L11 4L3 4L3 12L3 14L3 22L11 22L13 22L21 22L21 14L21 12L21 4L13 4Z",
+          "d": "M3 4L3 22L21 22L21 4L3 4Z",
           "role": "shape",
           "duo": true
         },
@@ -104,21 +104,6 @@
         },
         {
           "d": "M12.25 18L12 18",
-          "role": "in",
-          "sec": true
-        },
-        {
-          "d": "M7.5 14",
-          "role": "in",
-          "sec": true
-        },
-        {
-          "d": "M7.5 18",
-          "role": "in",
-          "sec": true
-        },
-        {
-          "d": "M16.5 14",
           "role": "in",
           "sec": true
         },

@@ -18,7 +18,7 @@
     "sharp": {
       "layers": [
         {
-          "d": "M5 4L20 10L13.25 13.25L10 20Z",
+          "d": "M5 4L20 10L13.25 13.25L10 20L5 4Z",
           "role": "shape",
           "duo": true,
           "halfsec": true

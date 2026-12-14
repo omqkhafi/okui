@@ -29,7 +29,7 @@ import type { IconData } from "@/lib/okui/icon-render";
 const rounded: IconData["families"]["rounded"] = {
   layers: [{ d: "M9 6C9 6 15 10.419 15 12C15 13.581 9 18 9 18", role: "out" }],
 };
-const sharp: IconData["families"]["sharp"] = { layers: [{ d: "M9 5l7 7l-7 7", role: "out" }] };
+const sharp: IconData["families"]["sharp"] = { layers: [{ d: "M9 5L16 12L9 19", role: "out" }] };
 
 export const ChevronRightIcon: IconData = {
   name: "chevron-right",

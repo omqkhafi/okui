@@ -42,8 +42,8 @@ const rounded: IconData["families"]["rounded"] = {
 };
 const sharp: IconData["families"]["sharp"] = {
   layers: [
-    { d: "M2 6.5l10 6.5l10-6.5", role: "in", sec: true },
-    { d: "M2 4.5h20v15H2Z", role: "shape", duo: true },
+    { d: "M2 6.5L12 13L22 6.5", role: "in", sec: true },
+    { d: "M2 4.5L22 4.5L22 19.5L2 19.5L2 4.5Z", role: "shape", duo: true },
   ],
 };
 

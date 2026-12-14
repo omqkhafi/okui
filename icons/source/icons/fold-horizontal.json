@@ -3,42 +3,22 @@
   "category": "arrows",
   "subcategory": "arrows",
   "tags": { "en": ["fold", "horizontal"], "ar": ["طي", "أفقي"] },
-  "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
-          "d": "M12 2L12 4",
-          "role": "out"
-        },
-        {
-          "d": "M12 8L12 10",
-          "role": "out"
-        },
-        {
-          "d": "M17 12L22 12",
+          "d": "M12 3v2.5M12 8.5v2.5M12 13v2.5M12 18.5V21",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "thin": true
         },
         {
-          "d": "M7 12L2 12",
+          "d": "M3 12h5.5M6 9l3 3l-3 3",
           "role": "out"
         },
         {
-          "d": "M12 14L12 16",
-          "role": "out"
-        },
-        {
-          "d": "M12 20L12 22",
-          "role": "out"
-        },
-        {
-          "d": "M5 15C5 15 8 12.79 8 12C8 11.209 5 9 5 9",
-          "role": "out"
-        },
-        {
-          "d": "M19 15C19 15 16 12.79 16 12C16 11.209 19 9 19 9",
+          "d": "M21 12h-5.5M18 9l-3 3l3 3",
           "role": "out"
         }
       ]
@@ -46,37 +26,18 @@
     "sharp": {
       "layers": [
         {
-          "d": "M12 2L12 4",
-          "role": "out"
-        },
-        {
-          "d": "M12 8L12 10",
-          "role": "out"
-        },
-        {
-          "d": "M17 12L22 12",
+          "d": "M12 3L12 5.5M12 8.5L12 11M12 13L12 15.5M12 18.5L12 21",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "thin": true
         },
         {
-          "d": "M7 12L2 12",
+          "d": "M3 12L9 12M6 9L9 12L6 15",
           "role": "out"
         },
         {
-          "d": "M12 14L12 16",
-          "role": "out"
-        },
-        {
-          "d": "M12 20L12 22",
-          "role": "out"
-        },
-        {
-          "d": "M5 15C5 15 8 12.79 8 12C8 11.209 5 9 5 9",
-          "role": "out"
-        },
-        {
-          "d": "M19 15C19 15 16 12.79 16 12C16 11.209 19 9 19 9",
+          "d": "M21 12L15 12M18 9L15 12L18 15",
           "role": "out"
         }
       ]

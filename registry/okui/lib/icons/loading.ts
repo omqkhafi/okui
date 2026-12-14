@@ -29,5 +29,8 @@ import type { IconData } from "@/lib/okui/icon-render";
 const rounded: IconData["families"]["rounded"] = {
   layers: [{ d: "M12 3a9 9 0 1 0 9 9", role: "out" }],
 };
+const sharp: IconData["families"]["sharp"] = {
+  layers: [{ d: "M12 3A9 9 0 1 0 21 12", role: "out" }],
+};
 
-export const LoadingIcon: IconData = { name: "loading", families: { rounded, sharp: rounded } };
+export const LoadingIcon: IconData = { name: "loading", families: { rounded, sharp } };

@@ -31,7 +31,7 @@
           "duo": true
         },
         {
-          "d": "M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z",
+          "d": "M8 7A4 4 0 0 0 16 7A4 4 0 0 0 8 7Z",
           "role": "shape",
           "duo": true,
           "b1": true

@@ -52,7 +52,7 @@
     "sharp": {
       "layers": [
         {
-          "d": "M3.5 9L20.5 9",
+          "d": "M3 9L21 9",
           "role": "in",
           "sec": true
         },
@@ -87,7 +87,7 @@
           "sec": true
         },
         {
-          "d": "M3 3H21V21H3Z",
+          "d": "M3 3L21 3L21 21L3 21L3 3Z",
           "role": "shape",
           "duo": true
         }

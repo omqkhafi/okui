@@ -37,11 +37,9 @@ const rounded: IconData["families"]["rounded"] = {
     },
   ],
 };
-const sharp: IconData["families"]["sharp"] = {
-  layers: [
-    { d: "M3 8L15 8C18.314 8 21 10.686 21 14C21 17.314 18.314 20 15 20L11 20", role: "out" },
-    { d: "M7 4L5.75 5L3 8L5.75 11L7 12", role: "out", sec: true, fade: true },
-  ],
-};
 
-export const UndoIcon: IconData = { name: "undo", rtl: "mirror", families: { rounded, sharp } };
+export const UndoIcon: IconData = {
+  name: "undo",
+  rtl: "mirror",
+  families: { rounded, sharp: rounded },
+};

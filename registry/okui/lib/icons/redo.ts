@@ -37,11 +37,9 @@ const rounded: IconData["families"]["rounded"] = {
     },
   ],
 };
-const sharp: IconData["families"]["sharp"] = {
-  layers: [
-    { d: "M21 8L9 8C5.686 8 3 10.686 3 14C3 17.314 5.686 20 9 20L13 20", role: "out" },
-    { d: "M17 4L18.25 5L21 8L18.25 11L17 12", role: "out", sec: true, fade: true },
-  ],
-};
 
-export const RedoIcon: IconData = { name: "redo", rtl: "mirror", families: { rounded, sharp } };
+export const RedoIcon: IconData = {
+  name: "redo",
+  rtl: "mirror",
+  families: { rounded, sharp: rounded },
+};
