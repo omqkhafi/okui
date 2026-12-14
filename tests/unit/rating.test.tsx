@@ -4,11 +4,15 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { CircleIcon } from "@/lib/okui/icons/circle";
+import { renderIcon } from "@/lib/okui/icon-render";
 
 import { Field, FieldLabel } from "../../registry/okui/components/field";
 import { Rating, RatingItem } from "../../registry/okui/components/rating";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { ar, en } from "../../registry/okui/lib/messages";
+
+/** The path of the circle icon, which no star draws. */
+const CIRCLE = renderIcon(CircleIcon, "rounded", "stroke").match(/ d="([^"]+)"/)![1]!;
 
 // Without the icon module paths: a path such as `icons/arrow-left` names a drawing, not a side.
 const source = readFileSync("registry/okui/components/rating.tsx", "utf8").replace(
@@ -149,7 +153,7 @@ describe("Rating", () => {
     });
     expect(seen).toContain(1);
     expect(seen).toContain(5);
-    expect(out).toContain("M2.75 12a9.25");
+    expect(out).toContain(CIRCLE);
   });
 
   test("children as a function draw each star from its state", () => {
@@ -170,7 +174,7 @@ describe("Rating", () => {
         <RatingItem icon={CircleIcon} />
       </Rating>,
     );
-    expect(out).toContain("M2.75 12a9.25");
+    expect(out).toContain(CIRCLE);
   });
 
   test("showValue writes the score, hidden from a screen reader, and count the number of ratings", () => {

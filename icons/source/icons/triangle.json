@@ -3,21 +3,27 @@
   "category": "media",
   "subcategory": "shapes",
   "tags": { "en": ["triangle"], "ar": ["مثلث"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M9.83 7.26A2.5 2.5 0 0 1 14.17 7.26L19.34 16.25A2.5 2.5 0 0 1 17.18 20L6.82 20A2.5 2.5 0 0 1 4.66 16.25Z",
-            "role": "shape"
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [{ "d": "M12 3.5L21.5 20L2.5 20Z", "role": "shape" }]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 3.5L21.5 20h-19Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 5L20.5 19.75L3.5 19.75L12 5Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        }
+      ]
+    }
   }
 }

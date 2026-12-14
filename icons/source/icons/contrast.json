@@ -3,22 +3,65 @@
   "category": "media",
   "subcategory": "media",
   "tags": { "en": ["contrast"], "ar": ["تباين"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
-          { "d": "M12 2.75a9.25 9.25 0 0 1 0 18.5Z", "role": "hole", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" },
-          { "d": "M12 2.75a9.25 9.25 0 0 1 0 18.5Z", "role": "hole", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2 12A10 10 0 0 0 22 12A10 10 0 0 0 2 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 22L12 2",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 7L20.5 7",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 17L20.5 17",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 12L22 12",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2 12A10 10 0 0 0 22 12A10 10 0 0 0 2 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 22L12 2",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 7L20.5 7",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 17L20.5 17",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 12L22 12",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

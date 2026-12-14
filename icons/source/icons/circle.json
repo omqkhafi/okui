@@ -3,20 +3,27 @@
   "category": "media",
   "subcategory": "shapes",
   "tags": { "en": ["circle"], "ar": ["دائرة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", "role": "shape" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M2 12A10 10 0 0 0 22 12A10 10 0 0 0 2 12Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2 12A10 10 0 0 0 22 12A10 10 0 0 0 2 12Z",
+          "role": "shape",
+          "duo": true,
+          "halfsec": true
+        }
+      ]
+    }
   }
 }
